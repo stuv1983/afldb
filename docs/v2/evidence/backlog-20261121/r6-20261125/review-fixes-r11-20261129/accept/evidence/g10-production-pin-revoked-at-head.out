@@ -1,0 +1,20 @@
+== case g10-production-pin-revoked-at-head: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate release-g0 --owner-checks unmarked/g10/fx-oc-4.4-bootid.txt --reverify unmarked/g10/fx-reverify-4.5-bootid.txt --version unmarked/g10/fx-version-post-prod.txt --verdict unmarked/g10/fx-g0-pass-post-prod.txt --verdict-exit 0 --pin-rev 8395ed3d8b0037fd141a5daa92cb84c77460fbcc --confirm unmarked/cf/g10-production-pin-revoked-at-head-confirm.txt
+== afldb-gate-accept 2026-11-28T20:11:19Z gate=release-g0 transport=production (read-only; inputs by sha256)
+   4dea76680294906529fa945a776a0a54ce28deb24215b2bf47250a0a94d38fd0  unmarked/g10/fx-oc-4.4-bootid.txt
+   87cb0867d6a406f153042f398690afdfebe79201fb6258645ef014e5577c8c43  unmarked/g10/fx-reverify-4.5-bootid.txt
+   d454aac6bbd48f86c582c49edb5549ddbd81bf090825fbe81b10672bd9ea3a1d  unmarked/g10/fx-version-post-prod.txt
+   1ca586e458a6b53edd3ed203033f88d81799a676868c7c941597fff70052cba4  unmarked/g10/fx-g0-pass-post-prod.txt
+   550bb960baa22a4dec3ead910d74c80d3f1cfd60136db446552dbd407839b970  unmarked/cf/g10-production-pin-revoked-at-head-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T20:05:42Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-28T20:05:36Z, --as-arm 2026-11-28T20:05:38Z (arm has no admin group), verify-install 2026-11-28T20:05:41Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T20:07:50Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both; off-host VERSION PASS from r9-fixtur
+ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T20:09:12Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T20:10:19Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote=file:///D:/tmp/tmp.4XQeOpdBnc/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+INFO authority (test hook) verified checker-rev=abc6d86ebfeebad27efaab0ef6cc76974fb1a34b ref=refs/heads/main@abc6d86ebfeebad27efaab0ef6cc76974fb1a34b record=refs/tags/afldb-gate-reviewed@abc6d86ebfeebad27efaab0ef6cc76974fb1a34b remote=file:///D:/tmp/tmp.4XQeOpdBnc/authority.git
+ACCEPT authority FAIL stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified
+ACCEPT pin FAIL this clone's HEAD has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: the pin committed at 8395ed3d8b0037fd141a5daa92cb84c77460fbcc was revoked or
+ACCEPT fresh PASS verdict 2026-11-28T20:09:12Z is 3 min after the older Phase 4 evidence (2026-11-28T20:05:36Z); checked 2 min later at 2026-11-28T20:11:19Z (workstation clock)
+GATE ACCEPT RELEASE-G0 NO-GO failed=authority,pin reason="authority: stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified"
+== exit 1
