@@ -1,0 +1,18 @@
+== tfc00ac53 2026-11-28T22:07:43Z workstation: afldb-gate-accept.sh --gate release-g0 --rehearsal (counterexample): inputs tfc00ac53-in-3.12-owner-checks.log tfc00ac53-in-3-reverify.log tfc00ac53-in-3.13-version.log tfc00ac53-in-3.13a-a2.log exit 1 confirm tfc00ac53-in-4.6e-confirm.log
+== afldb-gate-accept 2026-11-28T22:07:40Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+   19913752bd5dd71204268db8542bbd5c28928b7c37f5932563feb0c9d8777180  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-3.12-owner-checks.log
+   d618a3bfe690e5143058b084c8f373747c62e44cfdcbc7fa7166b050fea10d79  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-3-reverify.log
+   f40437db39ededfdedddae9cb19e3f291a415fd16a7cf3a9971d8adcf525535a  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-3.13-version.log
+   c98c2dd12c6c2cb017bd418f5c01e8e1d67bfb5eaef687b0439771ed6c2a196c  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-3.13a-a2.log
+   b9568739912bb4aff35ccb00da8d3e833784be17fe091c41558112ff5841768c  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-4.6e-confirm.log
+REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
+ACCEPT owner-checks FAIL BLOCKED, not PASS (a Phase 3.12 output is pre-Phase-4 evidence): OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none
+ACCEPT reverify FAIL the --as-arm process still carries an admin group, so this was saved before Phase 4: BACKUP INSTALL RESULT PASS (as arm via setpriv, no login: uid=1000(arm) gid=1000(arm) groups=1000(arm),27(sudo),997
+ACCEPT version FAIL [after FAILED owner-checks,reverify] release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE qual-sha256=...'; off-host: OWNER VERDICT VERSION STOP
+ACCEPT verdict FAIL need exactly one wrapper header '== afldb-verify-call <ts> mode=g0', found 0
+INFO confirm: not judged (the gate verdict did not pass); its access epoch c155a1242e88fdd62e545f0ec6552aa2 is compared in (f)
+INFO access: the passing parts agree on epoch c155a1242e88fdd62e545f0ec6552aa2; the failed or unjudged parts are not compared
+INFO authority: not checked (rehearsal without --authority-remote)
+INFO pin: --pin-rev not given (rehearsal; the pin is then bound by the wrapper's qual-sha256 only)
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=owner-checks,reverify,version,verdict reason="owner-checks: BLOCKED, not PASS (a Phase 3.12 output is pre-Phase-4 evidence): OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none"
+exit 1

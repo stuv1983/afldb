@@ -1,0 +1,9 @@
+afldb-phase4.sh: OK
+PHASE4 APPLY state /root/afldb-phase4/attempt-20261128T220619Z-49ba8c71 seal 5b51e4f3f62262da298ad32e34b8cf65f28221fb434b1c78b23f493017626191 verified; plan: change=group-only remove=
+PHASE4 APPLY access epoch none -> c155a1242e88fdd62e545f0ec6552aa2 written to /var/lib/afldb-access/epoch (apply of /root/afldb-phase4/attempt-20261128T220619Z-49ba8c71)
+PHASE4 APPLY VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+PHASE4 APPLY ran: gpasswd -d arm sudo
+PHASE4 APPLY check visudo-c PASS
+PHASE4 APPLY next: verify (4.2): (cd /root/afldb-r10-phase4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh verify --state /root/afldb-phase4/attempt-20261128T220619Z-49ba8c71 --seal 5b51e4f3f62262da298ad32e34b8cf65f28221fb434b1c78b23f493017626191
+PHASE4 APPLY if 4.2 STOPs or 4.3 fails, back-out from [CON], also from a fresh console session: (cd /root/afldb-r10-phase4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh backout --state /root/afldb-phase4/attempt-20261128T220619Z-49ba8c71 --seal 5b51e4f3f62262da298ad32e34b8cf65f28221fb434b1c78b23f493017626191
+PHASE4 APPLY RESULT PASS applied /root/afldb-phase4/attempt-20261128T220619Z-49ba8c71 (seal 5b51e4f3f62262da298ad32e34b8cf65f28221fb434b1c78b23f493017626191): change=group-only remove=

@@ -15,6 +15,14 @@ commit.
 
 ## [Unreleased]
 
+### R6 r11: Astra's open cases 2 and 3 (29 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `fc00ac5349d323a66865084410b57a10fa347eb8`; nothing installed or deployed; R6 NO-GO)
+
+- **Revocation effective at acceptance.** `afldb-gate-accept.sh` part (i) asks `https://github.com/stuv1983/afldb.git` (read-only `git ls-remote`) for `refs/heads/main` and the review record `refs/tags/afldb-gate-reviewed`; both, and the checker checkout's HEAD with its committed checker bytes, must be one commit (`failed=authority`: unreachable, unreviewed tip, stale checkout, modified checker); `--pin-rev` must be an ancestor and carry the reviewed wrapper packet tree (`failed=pin`); GO prints `checker-rev=` and `authority-record=`. Rehearsed with a disposable remote through the real entry point (17 runs).
+- **Fresh-workstation qualification.** `afldb-verify-call.sh --known-hosts <file>` (one snapshot as user and global known_hosts, digest in the header); OWNER-PROCEDURE §A `ws-kh` and QUALIFY-OFFHOST `q-enrol` enrol each exact address only on the console fingerprint; candidate calls still exit 3; `V7` defined once from the reviewed pin commit.
+- **Access hold.** `afldb-phase4.sh` `apply`, `backout` and `invalidate` take `/var/lib/afldb-access/lock` first and refuse (`RESULT REFUSED`) while a hold is active; new `hold --epoch --boot [-- cmd]` and `hold-status`; R6 E-1 reboots as the hold's child; the release's arm-run P2–P5 are bracketed (owner decision D3).
+- **Operator commands as printed.** OWNER-PROCEDURE §A: 16 named, self-checking blocks with the reviewed pin table set once (`R7`–`R11` defined before use); 3.8, 3.13, the release RUNBOOK and the R6 plan point at them; superseded pins kept only as history. Time limits 3 h / 1 h / 10 min / 5 min labelled proposed defaults pending owner acceptance.
+- Validation and decisions: [docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129/README.md](docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129/README.md).
+
 ### R6 r10: Astra's four acceptance cases (28 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`; nothing installed or deployed; R6 NO-GO)
 
 - **Receipt, not possession.** `offhost-pull.sh` prints `RECEIVED` only for a dump the run itself transferred in full (rsync itemisation) and verified; the daily wrapper logs `RECEIVED`, `HELD` (possession only) and, after `END rc=0`, a per-dump `RECEIPT`; `g0b-core.sh` takes the G0b receipt only from the identified 03:10 invocation's own `RECEIVED` and `RECEIPT`. A pre-placed copy, a different dump moved by the same job, a failed run and a resumed partial are possession only; the receipt reaches the wrapper on fd 3 only, out of reach of source-side text (round 2).

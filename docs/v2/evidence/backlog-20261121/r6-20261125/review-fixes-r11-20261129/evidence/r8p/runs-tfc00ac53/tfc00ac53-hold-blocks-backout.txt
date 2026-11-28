@@ -1,0 +1,20 @@
+== tfc00ac53 2026-11-28T22:10:48Z console: the adm-hold block (E=AE1 c155a1242e88fdd62e545f0ec6552aa2, B=saved 4.4 BOOT-ID c3524e4759ab4e0f8050875471b56b12) ACTIVE while the back-out 4.1 printed runs as printed
+---- [ADM-ROOT stand-in, root] the adm-hold block, E=c155a1242e88fdd62e545f0ec6552aa2 B=c3524e4759ab4e0f8050875471b56b12, its input the FIFO /root/r8p-hold.1LuJGa/in: (cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"
+R8P HOLD-ID 1b972e930fe69d6f
+PHASE4 HOLD STATUS ACTIVE hold-id=1b972e930fe69d6f epoch=c155a1242e88fdd62e545f0ec6552aa2 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-28T22:10:47Z live-epoch=c155a1242e88fdd62e545f0ec6552aa2
+R8P HB HOLD-STATUS-BEFORE exit 0
+---- [CON] (console stand-in, a fresh session, while the hold is ACTIVE) the back-out command 4.1 printed, run as printed: (cd /root/afldb-r10-phase4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh backout --state /root/afldb-phase4/attempt-20261128T220619Z-49ba8c71 --seal 5b51e4f3f62262da298ad32e34b8cf65f28221fb434b1c78b23f493017626191
+afldb-phase4.sh: OK
+PHASE4 BACKOUT REFUSED: an access hold is active (hold-id=1b972e930fe69d6f epoch=c155a1242e88fdd62e545f0ec6552aa2 since=2026-11-28T22:10:47Z): a GO is being consumed; nothing was changed; this change can run once that hold is released
+PHASE4 BACKOUT RESULT REFUSED an access hold is active (hold-id=1b972e930fe69d6f epoch=c155a1242e88fdd62e545f0ec6552aa2 since=2026-11-28T22:10:47Z): nothing was changed
+R8P HB BACKOUT exit 1
+R8P HB EPOCH identical 7ebf45169b1142b7801819e903a620a238c7869601f0039c6a300835b8b6fdfd
+R8P HB FACTS identical (epoch inode/size/mtime, changes.log, applied pointer, id arm, sudo -l -U arm)
+PHASE4 HOLD STATUS ACTIVE hold-id=1b972e930fe69d6f epoch=c155a1242e88fdd62e545f0ec6552aa2 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-28T22:10:47Z live-epoch=c155a1242e88fdd62e545f0ec6552aa2
+R8P HB HOLD-STATUS-AFTER exit 0
+---- the hold's output, from start to release:
+afldb-phase4.sh: OK
+PHASE4 HOLD ACTIVE hold-id=1b972e930fe69d6f epoch=c155a1242e88fdd62e545f0ec6552aa2 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-28T22:10:47Z
+PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch c155a1242e88fdd62e545f0ec6552aa2 stays live: act on the GO now; bracket an action outside this session (the arm-run release steps) with hold-status --hold-id 1b972e930fe69d6f before and after it; when the action is finished, type release (or end input)
+PHASE4 HOLD RELEASED hold-id=1b972e930fe69d6f epoch=c155a1242e88fdd62e545f0ec6552aa2 from=2026-11-28T22:10:47Z to=2026-11-28T22:10:48Z refused-changes=1 command-exit=none
+R8P HB HOLD exit 0

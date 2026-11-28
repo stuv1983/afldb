@@ -1,0 +1,56 @@
+== r8p-run tfc00ac53 2026-11-28T22:02:25Z workstation Office id=[uid=197609(stuar) gid=197609 groups=197609]; worktree HEAD fc00ac5349d323a66865084410b57a10fa347eb8
+[HARNESS] client C:/Windows/System32/OpenSSH/ssh.exe (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2)
+[HARNESS] workstation values: stage tar (git archive fc00ac5349d323a66865084410b57a10fa347eb8) db0adcc52f2e34c0e86a51f8e11e05a901d299850851cb884335a24c6d295f02; backup SHA256SUMS e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d; verify SHA256SUMS 5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b; owner-checks SHA256SUMS 70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f; phase4 SHA256SUMS 7420e35d8a7ae165229be06b050ab842a99fe750f809a063be6df4dcc0df2408; accept SHA256SUMS 12ab8b0255299cec84c563fe337caf769ccf344fc7a38424d73b9f36b755e05e (workstation side)
+[HARNESS] fresh test keys: admin SHA256:S61xc7nhJI1fKdWq0zjjlkcfq5h0JvesUQfU3bXxsXc, verify SHA256:gkYjK2JGvv+ALPuBmib49aenp0zIxlN2qI4v8nvQaEI, arm SHA256:/I0NCnJOBkRsYxWH+VD9rlTXpKg7vsthu+/87/5aaUE, swap (arm's substitute) SHA256:ByESsem1xpUrvvt0ppKMmV2spjMAVBwJU8BMJdGtLiM; admin and arm passwords random, never printed
+SCENARIO setup PASS expect=arm-with-sudo got=[FIXTURE] arm as on production today: uid=1000(arm) gid=1000(arm) groups=1000(arm),27(sudo); sudo with its own password (passwd -S: P); arm's key installed
+SCENARIO console-phase0 PASS expect=root-console-session got= loginuid: 4294967295 (docker exec stands in for the provider console; production's is UNKNOWN)
+SCENARIO pubkey-swap PASS expect=refused got=refused (a key arm substituted for the carried .pub was not installed; nothing created)
+SCENARIO pubkey-optprefix PASS expect=refused got=refused (the real key behind an options prefix, same fingerprint, was not installed)
+SCENARIO pubkey-crlf PASS expect=accepted got=accepted (the key with a CRLF line end passes the machine test after one CR is stripped; nothing created)
+SCENARIO admin-bootstrap PASS expect=afldb-admin-with-workstation-key got=   afldb-admin: uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin),27(sudo); password P; home afldb-admin:afldb-admin 750; authorized_keys afldb-admin:afldb-admin 600 SHA256:S61xc7nh
+SCENARIO admin-login-1 PASS expect=id+sudo-v+sudo-l got=uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin),27(sudo); sudo -v ok; (ALL : ALL) ALL
+SCENARIO admin-keys PASS expect=arm-key-refused-for-admin got=afldb-admin@r8p-host: Permission denied (publickey,password).
+SCENARIO stage PASS expect=workstation-digests-match got=tar db0adcc52f2e34c0e86a51f8e11e05a901d299850851cb884335a24c6d295f02, three SHA256SUMS and the verify key equal the workstation values
+SCENARIO checks-pre PASS expect=BLOCKED(arm-can-sudo) got=OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none; CHECK B2 FAIL arm is in: sudo (arm's groups: arm sudo); session independent (CHECK A2 PASS )
+SCENARIO arm-sudo-checks PASS expect=BLOCKED(A2) got=OWNER CHECKS RESULT BLOCKED fail=A2,B1,B2,B3 unknown=none (session not independent: no result above counts)
+SCENARIO arm-sudo-installer PASS expect=REFUSED got=REFUSED: root session descends from arm: test ancestor: pid 18489 (sudo) has real/effective uid 1000/0, arm is 1000; test ancestor: pid 9521 (bash) has real/eff
+SCENARIO nothing-installed-via-arm PASS expect=nothing got=nothing (no account, group, drop-in or code directory)
+SCENARIO install-backup PASS expect=install+BACKUP-INSTALL-PASS(root) got=install exit 0, verify-backup-install root exit 0
+SCENARIO verify-backup-as-arm PASS expect=BACKUP-INSTALL-PASS(arm,no-startup-files) got=exit 0 mode=as-arm
+SCENARIO install-verify PASS expect=INSTALL-VERIFY+VERIFY-INSTALL-PASS got=install-verify exit 0, verify-verify-install exit 0
+SCENARIO checks-post-install PASS expect=BLOCKED(installs-alone-do-not-close-F1) got=OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none
+SCENARIO wrapper-version PASS expect=VERSION-PASS(afldb-prod) got=OWNER VERDICT VERSION PASS transport=rehearsal host=afldb-prod role=prod nonce=a5ec9bbf7677197908c76e110451d96d access-e; offhost: OWNER VERDICT VERSION STOP transport=rehearsal host=none role=offhost reason="no qualified off-host endpoint" 
+SCENARIO wrapper-a2-phase3 PASS expect=A2-STOP(container) got=exit 1; OWNER VERDICT A2 STOP transport=rehearsal ssh=ssh.exe current=000000000000-r8p-fixture tue=tue:deferred inv=b56dd52c18784c66a5f9c4099641ea47 window=10:00 day=no
+SCENARIO phase4-entry PASS expect=ENTRY-PASS(group-only) got=PHASE4 ENTRY RESULT PASS change=group-only matches=1 grants-removed=0 state=/root/afldb-phase4/attempt-20261128T220619Z-49ba8c71 seal=5b51e4; PHASE4 ENTRY match /etc/sudoers:53 token %sudo class group-only: %sudo?ALL=(ALL:ALL) ALL
+SCENARIO phase4 PASS expect=apply-as-printed:arm-removed-from-sudo,new-epoch got=   id arm: uid=1000(arm) gid=1000(arm) groups=1000(arm),997(afldb-backup-read); epoch c155a1242e88fdd62e545f0ec6552aa2 (before: none)
+SCENARIO phase4-verify PASS expect=VERIFY-PASS got=PHASE4 VERIFY check sudo-l PASS sudo -l -U arm: arm is not allowed to run sudo
+SCENARIO admin-login-2 PASS expect=admin-login+sudo-after-phase4 got=   session: loginuid 1001; SUDO_USER=afldb-admin; parent chain: sudo:uid=1001 sshd:uid=1001 sshd:uid=0 sshd:uid=0 system
+SCENARIO checks-post-access PASS expect=PASS got=OWNER CHECKS RESULT PASS
+SCENARIO reverify PASS expect=both-install-checks-PASS got=vbi-root 0, vbi-arm 0, vvi 0
+SCENARIO saved-4.4-4.5 PASS expect=saved-files-copied-back got=4.4 cfd5193db619be95, 4.5 342db88696a44187 (both begin with the same BOOT-ID line; last line of 4.4: OWNER CHECKS RESULT PASS)
+SCENARIO wrapper-version-post PASS expect=prod-PASS+offhost-STOP(no-qualified-endpoint) got=exit 1; OWNER VERDICT VERSION PASS transport=rehearsal host=afldb-prod role=prod nonce=1b29e07c6e16109139b0ae61661125e|OWNER VERDICT VERSION STOP transport=rehearsal host=none role=offhost reason="no qualified off-host endpoint" |
+SCENARIO wrapper-a2-post PASS expect=A2-STOP(container) got=exit 1; OWNER VERDICT A2 STOP transport=rehearsal ssh=ssh.exe current=000000000000-r8p-fixture tue=tue:deferred inv=b56dd52c18784c66a5f9c4099641ea47 window=10:00 day=no
+SCENARIO wrapper-g0-post PASS expect=G0-STOP got=exit 1; OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh.exe date=2026-11-28 step=G0a nonce=6b4b8efda6eb3092e71c64440cdfdeed at=2026-11-28T22:07:30Z exit=2 reason="the production verifier answered STOP" qual
+SCENARIO accept-counterexample-release-g0 PASS expect=NO-GO(owner-checks,reverify,version among failed) got=exit 1 failed=owner-checks,reverify,version,verdict
+SCENARIO accept-counterexample-ng-pre PASS expect=NO-GO(owner-checks,reverify,version among failed) got=exit 1 failed=owner-checks,reverify,version,verdict
+SCENARIO accept-post-phase4-ng-pre PASS expect=NO-GO(failed=verdict only: A2 STOPs in a container) got=exit 1 failed=verdict; parts a-c: owner-checks PASS,reverify PASS,version PASS,
+SCENARIO accept-post-phase4-release-g0 PASS expect=NO-GO(failed=version,verdict: off-host unqualified; owner-checks,reverify PASS) got=exit 1 failed=version,verdict
+SCENARIO accept-post-phase4-release-g0-g0verdict PASS expect=NO-GO(failed=version,verdict: off-host unqualified; owner-checks,reverify PASS) got=exit 1 failed=version,verdict
+SCENARIO fc-pg-superuser PASS expect=BLOCKED(D1,D4 name afldb_owner) got=OWNER CHECKS RESULT BLOCKED fail=D1,D4 unknown=none
+SCENARIO fc-group-writable PASS expect=BLOCKED(E2 names /usr/local/lib/afldb-verify) got=OWNER CHECKS RESULT BLOCKED fail=E2 unknown=none
+SCENARIO fc-no-admin PASS expect=BLOCKED(F5 no key; F1 no account) got=both BLOCKED
+SCENARIO fc-pg-nologin-super PASS expect=BLOCKED(D1,D4 name afldb_owner via r8p_super) got=OWNER CHECKS RESULT BLOCKED fail=D1,D4 unknown=none
+SCENARIO fc-admin-key-option PASS expect=BLOCKED(F5 options prefix) got=OWNER CHECKS RESULT BLOCKED fail=F5 unknown=none
+SCENARIO fc-admin-extra-key PASS expect=BLOCKED(F5 two key lines) got=OWNER CHECKS RESULT BLOCKED fail=F5 unknown=none
+SCENARIO fc-c3-gw-other PASS expect=PASS(C3 reports /opt/r8p-gw root:r8pgrp:775, arm not in the group) got=OWNER CHECKS RESULT PASS
+SCENARIO fc-c3-gw-arm PASS expect=BLOCKED(C3 /opt/r8p-gw group-writable by arm's group) got=OWNER CHECKS RESULT BLOCKED fail=C3 unknown=E3
+SCENARIO control-after-revert PASS expect=PASS got=OWNER CHECKS RESULT PASS (console session; every mutation reverted)
+SCENARIO hold-blocks-backout PASS expect=hold=ACTIVE,hold-status=exit:0,backout=exit:1(REFUSED),epoch=identical,released(refused-changes=1),hold-exit=0 got=hold=ACTIVE(1b972e930fe69d6f) hold-status=exit:0 backout=exit:1(REFUSED-hold) epoch=identical facts=identical hold-status-after=exit:0 released=refused-changes=1 command-exit=none hold-exit=0
+SCENARIO phase4-backout PASS expect=BACKOUT-PASS(arm back in sudo, sudo -l as before) got=PHASE4 BACKOUT RESULT PASS the sudoers scope, arm's groups and sudo -l -U arm equal the pre-change record of /root/afldb;    id arm: uid=1000(arm) gid=1000(arm) groups=1000(arm),27(sudo),997(afldb-backup-read)
+SCENARIO hold-void-after-change PASS expect=hold(AE1)=exit:1(REFUSED-VOID),hold(AE2)=ACTIVE->RELEASED(exit 0) got=hold(AE1)=exit:1(REFUSED-VOID) hold(AE2)=ACTIVE(2f35c5e0aa50280d) hold-status=exit:0 released=refused-changes=0 command-exit=none hold(AE2)-exit=0 hold-status-after=exit:1(NONE)
+SCENARIO access-change-saved-void PASS expect=NO-GO(access: saved 4.4/4.5 epoch c155a1242e88fdd62e545f0ec6552aa2, new 4.6 epoch 73330730b8bf5a3e364e61359abce225) got=exit 1 failed=verdict,access; ACCEPT access FAIL VOID: an access change was recorded after the saved 4.4, so 4.4-4.6 and every earlier gate verdict are void, same boot and window included; r
+SCENARIO access-change-all-saved-void PASS expect=NO-GO(access: 4.4-4.6 and the gate verdict all epoch c155a1242e88fdd62e545f0ec6552aa2, confirm 73330730b8bf5a3e364e61359abce225) got=exit 1 failed=verdict,access
+SCENARIO access-change-fresh-blocked PASS expect=fresh-4.4-BLOCKED,NO-GO(owner-checks) got=OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none; CHECK B1 FAIL sudo -l -U arm: arm may run: (ALL : ALL) ALL;|CHECK B2 FAIL arm is in: sudo (arm's groups: arm sudo afldb-|; exit 1 failed=owner-checks,version,verdict,access
+SCENARIO no-secrets PASS expect=0 got=fixture DSN password 0, admin/arm passwords 0, private key blocks 0 in every log
+R8 PROCEDURE HARNESS RESULT PASS
+removed 1 container(s); left: containers 0, images 0, workspace removed, other r8p workspaces: 0
