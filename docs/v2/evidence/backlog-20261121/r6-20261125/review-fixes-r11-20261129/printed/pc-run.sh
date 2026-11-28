@@ -92,6 +92,8 @@ d0023d1060763ab8fe5db1ae1387ba7767f32f87b66f987bb1d5dd920d704cf6 r7 backup SHA25
 221b254a26cb541c6f22aae3b5d076e468fb88f3b7841fe3b94863e1121c9c4d r7 verify SHA256SUMS
 1283172531eabc76928e57dbb3c4c965c2b475a6a6dcaf1c23f6622573ebdec8 superseded pin (OWNER-PROCEDURE/RUNBOOK history)
 0baf090cb0a40de46d1d563de7aa3085627c3d152c3740e394932026f081225e superseded pin (OWNER-PROCEDURE/RUNBOOK history)
+bd17aa8b07698840b07d536aff39e82a15bf6bea r11 round-1 tested revision (superseded by round 2)
+941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0 r11 round-1 pin (superseded by round 2)
 aada42cbcf31cd6a5c434ff4e5bb31c7b0028c2b6e84507a87f5482cc7708bab older backup SHA256SUMS (r7 README; extra)
 5333d2155a1fa26de5e86af3e866f17c0ba0c207a00f94e6682d4fc3a85576e4 older wrapper BUNDLE_SHA (r7 README; extra)
 df3457cca22b51d330fbc3a35b0d6ef302f638270b8728a2380ab2253961f42e older wrapper BUNDLE_SHA (r7 README; extra)
