@@ -1,0 +1,20 @@
+== case e9-production-saved-then-change: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate ng-pre --owner-checks unmarked/e9/fx-oc-4.4-bootid-epoch-before.txt --reverify unmarked/e9/fx-reverify-4.5-bootid-epoch-before.txt --version unmarked/e9/fx-version-post-offhost-unqualified-prod.txt --verdict unmarked/e9/fx-a2-pass-post-prod.txt --verdict-exit 0 --confirm unmarked/cf/e9-production-saved-then-change-confirm.txt
+== afldb-gate-accept 2026-11-28T20:10:36Z gate=ng-pre transport=production (read-only; inputs by sha256)
+   ffbd20b7be66c68561bcc27c2ad78b71979bd6d2f28628d9bca5393cdd313efb  unmarked/e9/fx-oc-4.4-bootid-epoch-before.txt
+   0761eea0a65982c5640c2c2b14f9e336359601d651a534daa83afde4b8ea2941  unmarked/e9/fx-reverify-4.5-bootid-epoch-before.txt
+   d16816f507acf5ba69fe151fbbfef9e881c0c03b74cd6d5961e8f9c15e544be6  unmarked/e9/fx-version-post-offhost-unqualified-prod.txt
+   a48a18ca4b17e54eaa27bd534aaffa564bd175a36962dc05a771e0dd271b9b11  unmarked/e9/fx-a2-pass-post-prod.txt
+   90d32b32d5338c840b02785d2e8989a85c5905e0a958187a005e18ca482f5468  unmarked/cf/e9-production-saved-then-change-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T20:04:48Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-28T20:04:42Z, --as-arm 2026-11-28T20:04:44Z (arm has no admin group), verify-install 2026-11-28T20:04:47Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+INFO version off-host line (not an NG-PRE criterion): OWNER VERDICT VERSION STOP transport=production host=none role=offhost reason="no qualified off-host endpoint" qualification=none qual-sha256=none
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T20:06:56Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both
+ACCEPT verdict PASS OWNER VERDICT A2 PASS at=2026-11-28T20:08:35Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T20:09:36Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access FAIL VOID: an access change was recorded after the saved 4.4, so 4.4-4.6 and every earlier gate verdict are void, same boot and window included; repeat 4.4-4.6, the gate call and the confirm (access epochs
+INFO authority: stub remote=file:///D:/tmp/tmp.4XQeOpdBnc/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+INFO authority (test hook) verified checker-rev=816afb192129e2edd0b2396681134ca04f8469e8 ref=refs/heads/main@816afb192129e2edd0b2396681134ca04f8469e8 record=refs/tags/afldb-gate-reviewed@816afb192129e2edd0b2396681134ca04f8469e8 remote=file:///D:/tmp/tmp.4XQeOpdBnc/authority.git
+ACCEPT authority FAIL stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified
+ACCEPT fresh PASS verdict 2026-11-28T20:08:35Z is 3 min after the older Phase 4 evidence (2026-11-28T20:04:42Z); checked 2 min later at 2026-11-28T20:10:36Z (workstation clock)
+GATE ACCEPT NG-PRE NO-GO failed=access,authority reason="access: VOID: an access change was recorded after the saved 4.4, so 4.4-4.6 and every earlier gate verdict are void, same boot and window included; repeat 4.4-4.6, the gate call and the confirm (access epochs"
+== exit 1

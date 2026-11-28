@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # afldb-gate-accept.sh (R6 r9, review blocker 2; R9-F-1 fix): the owner's WORKSTATION acceptance check for release G0 and R6
-# NG-PRE. Read-only: it reads the saved outputs named below, writes nothing but stdout, and contacts no host.
+# NG-PRE. Read-only: it reads the saved outputs named below and its own git clone, and writes nothing but stdout. r11: it
+# contacts exactly ONE host, read-only: part (i) runs `git ls-remote` against the authority remote (production: always
+# https://github.com/stuv1983/afldb.git) for two refs; it fetches nothing and writes nothing into the clone. A rehearsal without
+# --authority-remote contacts no host.
 #   bash afldb-gate-accept.sh --gate release-g0|ng-pre \
 #     --owner-checks <saved 4.4 output> --reverify <saved 4.5 output> --version <saved 4.6 output> \
 #     --verdict <saved wrapper output of the gate call> --verdict-exit <the wrapper's exit status> \
 #     --confirm <saved wrapper output of a version call made AFTER the gate call, immediately before this check> \
-#     [--pin-rev <rev>] [--rehearsal [--now <UTC>]]
+#     [--pin-rev <rev>] [--rehearsal [--now <UTC>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]
 # GO needs ALL of:
 #  (a) owner checks after Phase 4: first line "BOOT-ID <32 hex>" (printed by root in [ADM-ROOT] before the check), one header
 #      "== afldb-owner-checks (R6 r8) <ts> host=afldb-prod as uid=0", every CHECK line PASS, each required id present (B1, B2, B3
@@ -46,7 +49,8 @@
 #      export"), is NO-GO. In a rehearsal --pin-rev is optional and checked when given.
 #      r10 round 2 (independent review F2): the pin at --pin-rev must also be byte-equal to the pin at this clone's HEAD, so a pin
 #      the owner later revoked (deleted or replaced in a newer reviewed commit) no longer passes with its old --pin-rev. Run the
-#      checker in the owner's clone with the current reviewed head checked out.
+#      checker in the owner's clone with the current reviewed head checked out. r11: that head is now verified against the
+#      authority by (i), and --pin-rev must be on the reviewed history.
 #  (h) CONFIRM (r10 round 2, independent review F1): (a)-(d) are saved files, so an access change made after ALL of them (a
 #      back-out or `invalidate` after the gate call) is invisible in them. --confirm is a wrapper "version" call made AFTER the gate
 #      verdict, immediately before this check: its authenticated production RESULT must be after the verdict's at=, on the same
@@ -55,11 +59,42 @@
 #      confirm call is outside what a saved transcript can show: the procedure makes this check immediately after the confirm
 #      call and acts on GO at once, and any afldb-phase4.sh action after it prints VOID for this GO too. (h) is judged only when
 #      (d) passed (the result is NO-GO otherwise).
+# r11 (29 Nov 2026; owner requirement "make revocation effective at acceptance"): (g)'s HEAD comparison is between two LOCAL
+# values, so a clone left at an old commit A authorises itself after the pin was revoked at B. Part (i) binds this run to the
+# authority, for BOTH gates in production:
+#  (i) AUTHORITY: the authority is the remote https://github.com/stuv1983/afldb.git; the authoritative ref is refs/heads/main;
+#      the review record is the tag refs/tags/afldb-gate-reviewed on that remote, whose (peeled) commit is the reviewed revision.
+#      The owner reviews by moving that tag to the reviewed commit; revoking or superseding a pin is a new reviewed commit plus
+#      moving the tag. (1) This checker's directory is in a git work tree; CHK = its full HEAD. (2) The running checker file and
+#      SHA256SUMS beside it are byte-identical (git hash-object --no-filters) to their blobs at HEAD, and that SHA256SUMS lists the
+#      running checker's sha256: else "the checker being run is not the checkout's committed bytes". (3) `git ls-remote` of the ref
+#      and the record (GIT_TERMINAL_PROMPT=0, 60 s timeout, only the remote's own protocol allowed; no url.*.insteadOf may rewrite
+#      it and, for https, no sslVerify=false): unreachable, timed out, an error, or a ref or record absent or ambiguous is FAIL.
+#      (4) The ref tip must equal the record's commit (else "unreviewed tip"). (5) CHK must equal the record's commit (else "stale
+#      checkout"). So a stale checkout, an unreviewed tip, an unreachable authority and any disagreement give NO-GO, and a stale
+#      copy cannot pass by comparing two local values. PASS prints
+#      "ACCEPT authority PASS checker-rev=<40> ref=<ref>@<40> record=<record>@<40> remote=<url>" and the GO line carries
+#      checker-rev=<40> authority-record=<40>. When (i) passed, (g) also requires --pin-rev to be the reviewed commit or an
+#      ancestor of it (git merge-base --is-ancestor).
+#      Rehearsal: --authority-remote <file:// or https:// url> enables (i) against that remote (--authority-ref and
+#      --authority-record override the two ref names); without it a rehearsal prints "INFO authority: not checked (rehearsal
+#      without --authority-remote)". Production refuses all three flags (exit 2). Test hook: when the environment variable
+#      AFLDB_ACCEPT_AUTHORITY_STUB is set (even empty), a production run uses its value as the authority remote, prints what it
+#      verified, and part authority ALWAYS FAILS ("stub: ..."), so the stub can never give GO (it is ignored in a rehearsal).
+#      Nothing else can name a production authority. A checker copy older than r11 has no part (i): its GO line has no
+#      checker-rev= or authority-record=, so a GO line without both is not an r11 acceptance.
 # Final line: GATE ACCEPT [REHEARSAL ]<RELEASE-G0|NG-PRE> GO|NO-GO ...   Exit: 0 GO, 1 NO-GO, 2 usage.
 set -uo pipefail; export LC_ALL=C
-usage() { echo "usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>]]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
+# r11: git reads only this checker's own clone, as committed: no redirected repository, object store, replacement objects or
+# environment-injected configuration
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_NAMESPACE GIT_COMMON_DIR \
+  GIT_CONFIG_PARAMETERS GIT_CONFIG_COUNT GIT_REPLACE_REF_BASE; export GIT_NO_REPLACE_OBJECTS=1
+usage() { echo "usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
 OC= RV= VS= VD= CF= VX= GATE= TR=production NOWARG= PINREV= PFULL=
 PINPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
+# r11 (i): the production authority. These constants are the only production authority; no flag or variable replaces them for GO.
+AUTH_REMOTE=https://github.com/stuv1983/afldb.git AUTH_REF=refs/heads/main AUTH_RECORD=refs/tags/afldb-gate-reviewed
+AREM= AREMSET= AREFARG= ARECARG= AFLAGS=
 while [ $# -gt 0 ]; do case $1 in
   --owner-checks) OC=${2:-}; shift 2 || usage;;  --reverify) RV=${2:-}; shift 2 || usage;;
   --version) VS=${2:-}; shift 2 || usage;;       --verdict) VD=${2:-}; shift 2 || usage;;
@@ -67,8 +102,27 @@ while [ $# -gt 0 ]; do case $1 in
   --confirm) CF=${2:-}; shift 2 || usage;;
   --pin-rev) PINREV=${2:-}; shift 2 || usage; [[ $PINREV =~ ^[0-9a-f]{7,40}$ ]] || usage "--pin-rev must be a commit id (hex)";;
   --now) NOWARG=${2:-}; shift 2 || usage;;
+  --authority-remote) AREM=${2:-}; AREMSET=1; AFLAGS+=" $1"; shift 2 || usage;;
+  --authority-ref) AREFARG=${2:-}; AFLAGS+=" $1"; shift 2 || usage; [ -n "$AREFARG" ] || usage "--authority-ref needs a ref name";;
+  --authority-record) ARECARG=${2:-}; AFLAGS+=" $1"; shift 2 || usage; [ -n "$ARECARG" ] || usage "--authority-record needs a ref name";;
   --rehearsal) TR=rehearsal; shift;;             *) usage;; esac; done
 case $GATE in release-g0) G=RELEASE-G0; VMODE=g0; VV=G0;; ng-pre) G=NG-PRE; VMODE=a2; VV=A2;; *) usage;; esac
+# (i) mode: production (the constants), stub (production with the test hook set: never GO), rehearsal (--authority-remote), off
+URLRE='^(https|file)://[A-Za-z0-9._~/:@%+=-]+$'; REFRE='^refs/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$'
+if [ "$TR" = production ]; then
+  [ -z "$AFLAGS" ] || usage "${AFLAGS# }: rehearsal-only; production acceptance always uses the authority $AUTH_REMOTE $AUTH_REF $AUTH_RECORD"
+  AMODE=production; AREM=$AUTH_REMOTE; AREF=$AUTH_REF; AREC=$AUTH_RECORD
+  if [ -n "${AFLDB_ACCEPT_AUTHORITY_STUB+x}" ]; then AMODE=stub; AREM=$AFLDB_ACCEPT_AUTHORITY_STUB; fi
+elif [ -n "$AREMSET" ]; then
+  [[ $AREM =~ $URLRE ]] || usage "--authority-remote must be a file:// or https:// URL of the characters [A-Za-z0-9._~/:@%+=-]"
+  AREF=${AREFARG:-$AUTH_REF}; AREC=${ARECARG:-$AUTH_RECORD}
+  for r in "$AREF" "$AREC"; do { [[ $r =~ $REFRE ]] && [[ $r != *..* ]]; } || usage "--authority-ref/--authority-record must be a full ref name refs/<...>"; done
+  [ "$AREF" != "$AREC" ] || usage "--authority-ref and --authority-record must name different refs"
+  AMODE=rehearsal
+else
+  [ -z "$AFLAGS" ] || usage "--authority-ref and --authority-record need --authority-remote"
+  AMODE=off
+fi
 [ -n "$CF" ] || usage "--confirm <a version call made after the gate call, immediately before this check> is required (r10: a saved set cannot show an access change made after it)"
 for f in "$OC" "$RV" "$VS" "$VD" "$CF"; do [ -n "$f" ] && [ -f "$f" ] && [ -r "$f" ] || usage; done
 [[ $VX =~ ^[0-9]{1,3}$ ]] || usage
@@ -277,6 +331,65 @@ elif [ -n "$AEM" ]; then
 elif [ "$AEN" != 5 ]; then echo "INFO access: the passing parts agree on epoch $AEX; the failed or unjudged parts are not compared"
 else good access "4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch $AEX: no access change was recorded from 4.4 to the confirm"; fi
 
+# (i) authority (r11): the checkout supplying this checker is the reviewed revision of the authority remote ------------------
+# Both gates. A production run always uses the constant authority; the stub test hook FAILS this part whatever it verified.
+GD=$(cd "$(dirname "$0")" && pwd -P); CHK= AREFC= ARECC= AUTH_OK=
+if [ "$AMODE" = off ]; then
+  echo "INFO authority: not checked (rehearsal without --authority-remote)"
+  [ -n "${AFLDB_ACCEPT_AUTHORITY_STUB+x}" ] && echo "INFO authority: AFLDB_ACCEPT_AUTHORITY_STUB is ignored in a rehearsal"
+else
+  ASP=; [ "$AMODE" = stub ] && ASP="stub: "
+  abad() { bad authority "$ASP$1"; }
+  SN=$(basename -- "$0"); SELF=$GD/$SN
+  [ "$TR" = rehearsal ] && [ -n "${AFLDB_ACCEPT_AUTHORITY_STUB+x}" ] && echo "INFO authority: AFLDB_ACCEPT_AUTHORITY_STUB is ignored in a rehearsal"
+  echo "INFO authority: $AMODE remote=$(san "$AREM") ref=$AREF record=$AREC"
+  if [ "$(git -C "$GD" rev-parse --is-inside-work-tree 2>/dev/null)" != true ] \
+    || ! CHK=$(git -C "$GD" rev-parse --verify -q 'HEAD^{commit}' 2>/dev/null) || ! [[ $CHK =~ ^[0-9a-f]{40}$ ]]; then
+    CHK=; abad "the checker being run is not in a git work tree with a commit checked out ($GD): run it from the owner's clone"
+  else
+    # (2) the bytes being run are the bytes committed at HEAD (no filters: byte identity, not line-ending-normalised identity)
+    PFXP=$(git -C "$GD" rev-parse --show-prefix 2>/dev/null)
+    HC=$(git -C "$GD" rev-parse --verify -q "HEAD:$PFXP$SN" 2>/dev/null); WC=$(git -C "$GD" hash-object --no-filters -- "$SELF" 2>/dev/null)
+    HS=$(git -C "$GD" rev-parse --verify -q "HEAD:${PFXP}SHA256SUMS" 2>/dev/null); WS=$(git -C "$GD" hash-object --no-filters -- "$GD/SHA256SUMS" 2>/dev/null)
+    SS=$(sha256sum < "$SELF" | cut -c1-64)
+    if [ -z "$HC" ] || [ "$HC" != "$WC" ]; then abad "the checker being run is not the checkout's committed bytes: $SN is ${WC:-unreadable}, HEAD $CHK has ${HC:-none}"
+    elif [ -z "$HS" ] || [ "$HS" != "$WS" ]; then abad "the checker being run is not the checkout's committed bytes: SHA256SUMS is ${WS:-unreadable}, HEAD $CHK has ${HS:-none}"
+    elif [ "$(git -C "$GD" cat-file blob "$HS" 2>/dev/null | grep -cxF "$SS  $SN")" != 1 ]; then
+      abad "the checker being run is not the checkout's committed bytes: SHA256SUMS at HEAD $CHK does not list $SN as $SS"
+    elif ! [[ $AREM =~ $URLRE ]]; then abad "authority unreachable: the remote is not a file:// or https:// URL: $AREM"
+    else
+      # (3) read the ref and the record from the remote; nothing may rewrite the URL or switch off TLS verification
+      IO=$(git -C "$GD" config --get-regexp '^url\..*\.insteadof$' 2>/dev/null | while read -r k v; do [ -n "$v" ] && [[ $AREM == "$v"* ]] && echo "$k"; done | head -n 1)
+      SV=; if [[ $AREM == https://* ]]; then
+        [ -n "${GIT_SSL_NO_VERIFY:-}" ] && SV="GIT_SSL_NO_VERIFY"
+        [ -n "$SV" ] || SV=$(git -C "$GD" config --get-regexp '^http\..*sslverify$' 2>/dev/null | while read -r k v; do case ${v,,} in false|no|off|0) echo "$k=$v";; esac; done | head -n 1)
+      fi
+      if [ -n "$IO" ]; then abad "authority unreachable: git configuration $IO rewrites the authority remote"
+      elif [ -n "$SV" ]; then abad "authority unreachable: $SV switches off TLS verification"
+      else
+        RS=$(GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never GIT_ALLOW_PROTOCOL=${AREM%%://*} timeout 60 \
+          git -C "$GD" ls-remote -- "$AREM" "$AREF" "$AREC" "$AREC^{}" 2>&1); RC=$?
+        if [ "$RC" = 124 ]; then abad "authority unreachable: git ls-remote timed out after 60 s"
+        elif [ "$RC" != 0 ]; then abad "authority unreachable: git ls-remote exited $RC: $(grep -vE $'^[0-9a-f]{40}\t' <<< "$RS" | grep -v '^[[:space:]]*$' | head -n 1)"
+        else
+          # exact ref names only (ls-remote patterns match by tail); an annotated record is peeled (^{}), a lightweight one is direct
+          lr() { awk -F '\t' -v r="$1" '$2 == r { n++; s = $1 } END { if (n == 0) print "absent"; else if (n > 1) print "ambiguous"; else if (length(s) == 40 && s !~ /[^0-9a-f]/) print s; else print "malformed" }' <<< "$RS"; }
+          pk() { case $1 in absent|ambiguous|malformed) echo "$1";; *) if [ "$2" = absent ]; then echo "$1"; else echo "$2"; fi;; esac; }
+          AREFC=$(pk "$(lr "$AREF")" "$(lr "$AREF^{}")"); ARECC=$(pk "$(lr "$AREC")" "$(lr "$AREC^{}")")
+          if ! [[ $AREFC =~ ^[0-9a-f]{40}$ ]]; then abad "the authoritative ref $AREF is $AREFC on the authority remote"; AREFC=
+          elif ! [[ $ARECC =~ ^[0-9a-f]{40}$ ]]; then abad "the review record $AREC is $ARECC on the authority remote: no reviewed revision"; ARECC=
+          elif [ "$AREFC" != "$ARECC" ]; then abad "unreviewed tip: $AREF is at $AREFC, but the review record $AREC is at $ARECC"
+          elif [ "$CHK" != "$ARECC" ]; then abad "stale checkout: checker HEAD $CHK is not the reviewed $ARECC ($AREC); update the clone"
+          elif [ "$AMODE" = stub ]; then AUTH_OK=1
+            echo "INFO authority (test hook) verified checker-rev=$CHK ref=$AREF@$AREFC record=$AREC@$ARECC remote=$(san "$AREM")"
+            abad "AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified"
+          else AUTH_OK=1; echo "ACCEPT authority PASS checker-rev=$CHK ref=$AREF@$AREFC record=$AREC@$ARECC remote=$AREM"; fi
+        fi
+      fi
+    fi
+  fi
+fi
+
 # (g) release-g0: the pin of the reviewed revision (r10, Astra case 2) ------------------------------------------------------
 if [ "$GATE" = release-g0 ]; then
   GD=$(cd "$(dirname "$0")" && pwd -P); PFMT=afldb-offhost-qualification-v1; [ "$TR" = rehearsal ] && PFMT=afldb-offhost-qualification-fixture-v1
@@ -291,6 +404,8 @@ if [ "$GATE" = release-g0 ]; then
     if [ "$PF" != "$PFMT" ]; then bad pin "the pin at $PFULL has format=${PF:-none}; a $TR evaluation needs format=$PFMT (a fixture never satisfies production acceptance)"
     elif [ -z "$OQ" ]; then bad pin "the pin at $PFULL hashes to $PSHA, but the version check named no qualified off-host endpoint to bind it to"
     elif [ "$PSHA" != "$OQ" ]; then bad pin "the pin committed at $PFULL hashes to $PSHA, but 4.6 and the G0 call ran with qual-sha256=$OQ: the export that ran them is not that reviewed revision (or its pin was edited)"
+    elif [ -n "$AUTH_OK" ] && ! git -C "$GD" merge-base --is-ancestor "$PFULL" "$ARECC" 2>/dev/null; then
+      bad pin "--pin-rev $PFULL is not the reviewed commit $ARECC or an ancestor of it: the export did not come from the reviewed history"
     elif ! HSHA=$(git -C "$GD" cat-file blob "HEAD:$PINPATH" 2>/dev/null | sha256sum | cut -c1-64) || ! git -C "$GD" cat-file -e "HEAD:$PINPATH" 2>/dev/null; then
       bad pin "this clone's HEAD has no $PINPATH: the pin committed at $PFULL was revoked or is not on the reviewed head; check out the current reviewed head"
     elif [ "$HSHA" != "$PSHA" ]; then bad pin "the pin at $PFULL ($PSHA) differs from the pin at this clone's HEAD ($HSHA): it was superseded or revoked"
@@ -314,6 +429,6 @@ if [ -n "$D_AT" ]; then
 fi
 
 if [ ${#FAILED[@]} = 0 ]; then
-  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL} owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK"; exit 0
+  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK"; exit 0
 fi
 echo "$PFX $G NO-GO failed=$(IFS=,; echo "${FAILED[*]}") reason=\"$WHY\""; exit 1
