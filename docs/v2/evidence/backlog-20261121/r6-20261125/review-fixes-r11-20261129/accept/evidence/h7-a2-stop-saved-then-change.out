@@ -1,5 +1,5 @@
 == case h7-a2-stop-saved-then-change: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:40:00Z --gate ng-pre --owner-checks unmarked/fx-oc-4.4-bootid-epoch-before.txt --reverify unmarked/fx-reverify-4.5-bootid-epoch-before.txt --version unmarked/fx-version-post-offhost-unqualified-epoch-before.txt --verdict unmarked/fx-a2-stop-attributed-post.txt --verdict-exit 1 --confirm unmarked/h/cf-after-change.txt
-== afldb-gate-accept 2026-11-28T20:11:47Z gate=ng-pre transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-11-28T21:48:56Z gate=ng-pre transport=rehearsal (read-only; inputs by sha256)
    4891e1b1e408ae2024a2eebee5298e99f9f31d9cb573190911b75b6f121590b9  unmarked/fx-oc-4.4-bootid-epoch-before.txt
    a3167c6c8531c0a89325749ec26794a59a5ff52c77359b3da2b1aaf09563782a  unmarked/fx-reverify-4.5-bootid-epoch-before.txt
    4a8e9b34b4920b0e859e2fa15a4a2616baaf60b2e1a81c56b22795cc9d3fe9da  unmarked/fx-version-post-offhost-unqualified-epoch-before.txt

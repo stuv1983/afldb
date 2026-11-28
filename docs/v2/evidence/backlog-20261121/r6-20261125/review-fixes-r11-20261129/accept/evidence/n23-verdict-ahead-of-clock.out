@@ -1,5 +1,5 @@
 == case n23-verdict-ahead-of-clock: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:10:00Z --gate release-g0 --owner-checks unmarked/fx-oc-4.4-bootid.txt --reverify unmarked/fx-reverify-4.5-bootid.txt --version unmarked/fx-version-post.txt --verdict unmarked/fx-g0-pass-post.txt --verdict-exit 0 --confirm unmarked/cf/n23-verdict-ahead-of-clock-confirm.txt
-== afldb-gate-accept 2026-11-28T20:09:00Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-11-28T21:46:08Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  unmarked/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  unmarked/fx-reverify-4.5-bootid.txt
    aeac0257dbc678e38f4431cb02bd5999a9c9ce3735f3b4d78596e40ac601b2a0  unmarked/fx-version-post.txt

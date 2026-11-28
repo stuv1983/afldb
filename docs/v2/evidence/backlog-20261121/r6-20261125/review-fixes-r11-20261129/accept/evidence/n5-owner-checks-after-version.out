@@ -1,5 +1,5 @@
 == case n5-owner-checks-after-version: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:40:00Z --gate release-g0 --owner-checks unmarked/fx-oc-pass-late.txt --reverify unmarked/fx-reverify-4.5-bootid.txt --version unmarked/fx-version-post.txt --verdict unmarked/fx-g0-pass-post.txt --verdict-exit 0 --confirm unmarked/cf/n5-owner-checks-after-version-confirm.txt
-== afldb-gate-accept 2026-11-28T20:07:57Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-11-28T21:45:05Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    f17040fce40fe7fdd2fd0cd0e1df786f45875304ad4788a1b2bc8bc10cf92ddc  unmarked/fx-oc-pass-late.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  unmarked/fx-reverify-4.5-bootid.txt
    aeac0257dbc678e38f4431cb02bd5999a9c9ce3735f3b4d78596e40ac601b2a0  unmarked/fx-version-post.txt

@@ -1,5 +1,5 @@
 == case n16-owner-checks-no-result: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:40:00Z --gate release-g0 --owner-checks unmarked/fx-oc-no-result.txt --reverify unmarked/fx-reverify-4.5-bootid.txt --version unmarked/fx-version-post.txt --verdict unmarked/fx-g0-pass-post.txt --verdict-exit 0 --confirm unmarked/cf/n16-owner-checks-no-result-confirm.txt
-== afldb-gate-accept 2026-11-28T20:08:33Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-11-28T21:45:43Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    a2386630d442cd2e45e200339d41c896f6fff42e9b9cab870af1d4f95e922f0c  unmarked/fx-oc-no-result.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  unmarked/fx-reverify-4.5-bootid.txt
    aeac0257dbc678e38f4431cb02bd5999a9c9ce3735f3b4d78596e40ac601b2a0  unmarked/fx-version-post.txt

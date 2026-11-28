@@ -1,5 +1,5 @@
 == case e5-epoch-none: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:40:00Z --gate release-g0 --owner-checks unmarked/fx-oc-4.4-bootid-epoch-none.txt --reverify unmarked/fx-reverify-4.5-bootid-epoch-none.txt --version unmarked/fx-version-post-epoch-none.txt --verdict unmarked/fx-g0-pass-post-epoch-none.txt --verdict-exit 0 --confirm unmarked/cf/e5-epoch-none-confirm.txt
-== afldb-gate-accept 2026-11-28T20:10:21Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-11-28T21:47:26Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    a05aabf21d1bfa9c877c88eef70ae0d720fb4bd78846f791d1bfa274b9a8e3c4  unmarked/fx-oc-4.4-bootid-epoch-none.txt
    51c1fd3ca3c08f6d70f8652c1920c4376a5955295c1a22f39c1b0d99dce84eac  unmarked/fx-reverify-4.5-bootid-epoch-none.txt
    72003cff7d805520a4a2aefc330678cd8817d705b6f67e4c7d1662f89bc9842b  unmarked/fx-version-post-epoch-none.txt
