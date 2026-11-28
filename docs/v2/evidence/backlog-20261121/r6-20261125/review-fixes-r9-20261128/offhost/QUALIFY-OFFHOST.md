@@ -155,11 +155,10 @@ VC=$VCX && echo "PASS q-vc VC=$VC" || { unset VC; echo "STOP q-vc: VC is unset; 
 M_HOST=<M's kernel host name, as its RESULT lines will print host=>
 M_ADDR=<the exact address the wrapper will connect to; an IP literal is preferred>
 M_FP=<the fingerprint read at M's own console in section 2 step 1, SHA256:...>
-[ -f "$KH" ] && echo "PASS $KH exists (ws-kh made it)" || echo "STOP q-enrol: run ws-kh first"
-enrol "$M_ADDR" "$M_FP"
+[ -f "$KH" ] && type enrol > /dev/null 2>&1 && enrol "$M_ADDR" "$M_FP" && echo "PASS q-enrol" || echo "STOP q-enrol: run ws-vars and ws-kh in this shell first (or the key did not match): no candidate call may run"
 ```
 
-`enrol` is the function `ws-kh` defines (run `ws-kh` first in this shell). It records the key M offers into a temporary file and
+`enrol` is the function `ws-kh` defines (run `ws-vars` and `ws-kh` first in this shell; `ws-kh` never empties an existing `$KH`). It records the key M offers into a temporary file and
 appends it to `$KH` only when it is the one key offered and its fingerprint is `M_FP`; otherwise it prints `STOP … nothing enrolled`
 and the candidate calls below are refused (`… is not among the owner's known_hosts keys …`). A fresh workstation starts with `$KH`
 empty: no other file is consulted for M's key (the wrapper still reads the default known_hosts files, but only to refuse a
@@ -245,8 +244,9 @@ r11: revocation, supersession and every reviewed change take effect at acceptanc
 reviewed ref is `refs/heads/main` on `https://github.com/stuv1983/afldb.git`; the review record is the tag `refs/tags/afldb-gate-reviewed`
 there, which Stu moves to a commit only after its review (`git tag -f -a afldb-gate-reviewed <commit> -m "<reviewer, date, scope>"`,
 then `git push -f origin refs/tags/afldb-gate-reviewed`). To revoke a pin: commit its deletion (or a superseding pin), have it
-reviewed, push it to `main`, move the tag to it. From then on every acceptance (`ws-accept`) asks the remote: a checker checkout or an
-export still at the old commit gives `failed=authority` (stale checkout), and a `main` that moved past the tag gives
+reviewed, push it to `main`, move the tag to it. From then on every acceptance (`ws-accept`) asks the remote: a checker checkout still at
+the old commit gives `failed=authority` (stale checkout), and an export (`V7`, `--pin-rev`) whose pin or wrapper packet `$R7/verify`
+differs from the reviewed commit's gives `failed=pin`, and a `main` that moved past the tag gives
 `failed=authority` (unreviewed tip), until the tag is moved after review. A workstation that cannot reach the remote gets
 `failed=authority` (unreachable): acceptance is never decided from local copies alone.
 

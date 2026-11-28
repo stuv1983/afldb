@@ -64,6 +64,37 @@ mkdir -p "$AC" && echo "PASS ws-vars CK=$CK REV=$REV" || echo "STOP ws-vars"
 `$R8/owner-checks/SHA256SUMS`, `$R10/phase4/SHA256SUMS` and `$R9/accept/SHA256SUMS` at `REV`. §0's table lists the same values.
 
 ```bash
+# BLOCK ws-kh [WS] (r11; contacts production): in EVERY new workstation shell, right after ws-vars; the dedicated known_hosts KH
+# (created empty and production enrolled the first time; checked every later time), and the functions enrol and ADM
+PROD_ADDR=<production's exact address: the IP literal the provider console shows at 0.4, the HostName of the ssh alias afldb>
+PROD_FP=<the production host key fingerprint written down at 0.4, SHA256:...>
+enrol() { local t; t=$(mktemp)
+  C:/Windows/System32/OpenSSH/ssh.exe -F none -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$(cygpath -m "$t")" -o GlobalKnownHostsFile="$(cygpath -m "$t")" -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ConnectTimeout=30 "enrol@$1" true
+  if [ "$(grep -c . "$t")" = 1 ] && [ "$(ssh-keygen -lf "$t" | awk '{print $2}')" = "$2" ]; then
+    cat "$t" >> "$KH" && echo "PASS enrolled $1 $2" || { echo "STOP $1: could not append to $KH"; rm -f "$t"; return 1; }
+  else echo "STOP $1: the key it offered is not $2; nothing enrolled"; rm -f "$t"; return 1; fi
+  rm -f "$t"; }
+khfp() { ssh-keygen -l -F "$1" -f "$KH" 2>/dev/null | tr -d '\r' | awk '!/^#/ {for (i = 1; i <= NF; i++) if ($i ~ /^SHA256:/) print $i}'; }
+ADM() { C:/Windows/System32/OpenSSH/ssh.exe -F none -o IdentitiesOnly=yes -o IdentityAgent=none -o IdentityFile=~/.ssh/afldb_admin \
+  -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$(cygpath -m "$KH")" -o GlobalKnownHostsFile="$(cygpath -m "$KH")" \
+  -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no "afldb-admin@$PROD_ADDR" "$@"; }
+mkdir -p ~/.ssh &&
+chk "$(C:/Windows/System32/OpenSSH/ssh.exe -G afldb | sed -n 's/^hostname //p' | tr -d '\r')" "$PROD_ADDR" "the wrapper's production alias afldb resolves to PROD_ADDR" &&
+if [ -e "$KH" ]; then chk "$(khfp "$PROD_ADDR")" "$PROD_FP" "KH holds exactly production's key for PROD_ADDR"
+else : > "$KH" && echo "PASS $KH created empty" && enrol "$PROD_ADDR" "$PROD_FP"; fi &&
+echo "PASS ws-kh" || echo "STOP ws-kh: no block that uses ADM or contacts production may run"
+```
+
+`ws-kh` creates `$KH` empty only when it does not exist, and enrols production into it then; every later run (each new shell) only
+checks that `$KH` holds exactly production's console fingerprint for `PROD_ADDR`, so it never discards an enrolled candidate. `enrol`
+records the key a host offers into a temporary file and appends it to `$KH` only when it is the one key offered and its fingerprint is
+the console's (the connection itself is refused at authentication, by design); it returns non-zero on every STOP. The candidate's
+address is enrolled the same way (QUALIFY-OFFHOST §3a). `ADM` (the admin path of Phase 1) trusts only `$KH` too. The wrapper reaches
+production through the ssh alias `afldb`: if the check STOPs because the alias is missing, add `Host afldb` with `HostName <PROD_ADDR>`
+to `%USERPROFILE%\.ssh\config` and run `ws-kh` again. The wrapper header prints `known-hosts=` and its sha256, so each transcript
+shows what was trusted.
+
+```bash
 # BLOCK ws-stage [WS] (2.1.1-2.1.3): the bytes, from this clone only, checked against the pin table
 git -C "$CK" fetch origin && chk "$(git -C "$CK" rev-parse --verify --quiet "$REV^{commit}")" "$REV" "2.1.1 the tested revision is in this clone" &&
 git -C "$CK" archive --format=tar -o ~/afldb-r8-stage.tar "$REV" $R7/backup $R7/verify $R8/owner-checks $R10/phase4/afldb-phase4.sh $R10/phase4/SHA256SUMS tools/maintenance/backup.sh &&
@@ -78,7 +109,7 @@ TAR_SHA=$(sha256sum < ~/afldb-r8-stage.tar | cut -c1-64) && echo "PASS ws-stage 
 ```
 
 ```bash
-# BLOCK ws-send [WS] (2.1.4): the stage tar over the admin path (ADM is defined in Phase 1)
+# BLOCK ws-send [WS] (2.1.4): the stage tar over the admin path (ADM is defined by ws-kh)
 ADM 'umask 077; set -C; cat > ~/afldb-r8-stage.tar' < ~/afldb-r8-stage.tar && echo "PASS ws-send" || echo "STOP ws-send (a file already there: remove it in [ADM-ROOT] and resend)"
 ```
 
@@ -121,7 +152,7 @@ echo "PASS adm-backup-stage" || echo "STOP adm-backup-stage"
 
 ```bash
 # BLOCK ws-sendkey [WS] (3.7): the workstation's verify public key over the admin path, and its fingerprint for paper
-tr -d '\r' < ~/.ssh/afldb_verify.pub | ADM 'umask 077; set -C; cat > ~/afldb_verify.pub' && ssh-keygen -lf ~/.ssh/afldb_verify.pub && echo "PASS ws-sendkey (write the fingerprint down)" || echo "STOP ws-sendkey"
+[ -f ~/.ssh/afldb_verify.pub ] && tr -d '\r' < ~/.ssh/afldb_verify.pub | ADM 'umask 077; set -C; cat > ~/afldb_verify.pub' && ssh-keygen -lf ~/.ssh/afldb_verify.pub && echo "PASS ws-sendkey (write the fingerprint down)" || echo "STOP ws-sendkey"
 ```
 
 ```bash
@@ -144,29 +175,13 @@ echo "PASS ws-v7 V7=$V7 export of $PINREV, qualification pin sha256 $(if [ -f "$
 { unset V7 PINREV; echo "STOP ws-v7: V7 and PINREV are unset; no wrapper call may run"; }
 ```
 
+The verify key pair `~/.ssh/afldb_verify` is made once, before `ws-sendkey`, by `ssh-keygen -t ed25519 -f ~/.ssh/afldb_verify -C afldb-verify`
+(verify README §10); `ws-sendkey` STOPs without it. `TAR_SHA` is typed again in every new `adm-vars`, from the `ws-stage` line.
+
 `V7` and `PINREV` are set only after every check passed; a STOP unsets both, so no later block can run an unchecked export. The pin
 sha256 printed is `none` when the export has no pin (then G0 STOPs with `qualification=none`, by design). `V7` is not
 redefined anywhere: a later block that needs the wrapper uses `"$V7/afldb-verify-call.sh"`, and one that needs the checker uses
 `"$CK/$R9/accept/afldb-gate-accept.sh"`.
-
-```bash
-# BLOCK ws-kh [WS] (r11; contacts production): the dedicated known_hosts, created empty once; production's exact address enrolled
-mkdir -p ~/.ssh && : > "$KH" && echo "PASS known_hosts file $KH starts empty" || echo "STOP ws-kh: cannot create $KH"
-enrol() { local t; t=$(mktemp)
-  C:/Windows/System32/OpenSSH/ssh.exe -F none -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$(cygpath -m "$t")" -o GlobalKnownHostsFile="$(cygpath -m "$t")" -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ConnectTimeout=30 "enrol@$1" true
-  if [ "$(grep -c . "$t")" = 1 ] && [ "$(ssh-keygen -lf "$t" | awk '{print $2}')" = "$2" ]; then
-    cat "$t" >> "$KH" && echo "PASS enrolled $1 $2" || { echo "STOP $1: could not append to $KH"; rm -f "$t"; return 1; }
-  else echo "STOP $1: the key it offered is not $2; nothing enrolled"; rm -f "$t"; return 1; fi
-  rm -f "$t"; }
-PROD_ADDR=<production's exact address, an IP literal (written down at Phase 0)>
-PROD_FP=<the production host key fingerprint written down at 0.4, SHA256:...>
-chk "$(C:/Windows/System32/OpenSSH/ssh.exe -G afldb | sed -n 's/^hostname //p' | tr -d '\r')" "$PROD_ADDR" "the wrapper's production alias afldb (Host afldb, HostName in %USERPROFILE%\.ssh\config) resolves to PROD_ADDR" &&
-enrol "$PROD_ADDR" "$PROD_FP"
-```
-
-`ws-kh` runs once per workstation, first: it starts `$KH` empty (re-running it empties it again, so enrol the candidate afterwards). `enrol` records the key into a temporary file and appends it to `$KH` only when it is the one key the host offered and its
-fingerprint is the console's (the connection itself is refused at authentication, by design). The candidate's address is enrolled
-the same way (QUALIFY-OFFHOST §3a). The wrapper header prints `known-hosts=` and its sha256, so each transcript shows what was trusted.
 
 ```bash
 # BLOCK ws-3.13 [WS] (contacts production): installation diagnostic only; authorises nothing (3.13)
@@ -179,23 +194,35 @@ bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version 2>&1 | tee "$AC/afld
 ```
 
 ```bash
-# BLOCK ws-gate-g0 [WS] (contacts production): release G0, then immediately the confirm call
+# BLOCK ws-gate-g0 [WS] (contacts production): release G0 (and R6 A-4r7), then the confirm call after the one-minute spacing of section 0
 G0DATE=<the gate date, YYYY-MM-DD>
-bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"; cat "$AC/g0.txt"
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"; cat "$AC/g0.txt"; sleep 61
 bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version > "$AC/confirm.txt" 2>&1; cat "$AC/confirm.txt"
 ```
 
-For NG-PRE the gate call is `bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" a2 accepted …` with the plan's §1 arguments, saved
-as `$AC/a2.txt` and `$AC/a2.exit`, followed by the same confirm call.
+```bash
+# BLOCK ws-gate-ngpre [WS] (contacts production): R6 A-2, the NG-PRE gate call; then run ws-gate-g0 (A-4r7, which ends with the confirm call)
+CURRENT_ID=<CURRENT_ID as printed by r6-tuesday-handoff.sh on the Tuesday sitting record (R6 plan section 1)>
+R4=<the R4 value of the R6 plan section 1>
+WINDOW=<the WINDOW value of the R6 plan section 1>
+TUESDAY=<TUESDAY as printed by r6-tuesday-handoff.sh on the Tuesday sitting record>
+ATTESTED=<ATTESTED as printed by r6-tuesday-handoff.sh on the Tuesday sitting record>
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" a2 accepted "$CURRENT_ID" r3:yes "$R4" "$WINDOW" "$TUESDAY" "$ATTESTED" > "$AC/a2.txt" 2>&1; echo $? > "$AC/a2.exit"; cat "$AC/a2.txt"; sleep 61
+```
+
+The confirm call comes at least a minute after the gate call (§0 'Connections'; `sleep 61`) and at most 10 minutes before
+`ws-accept` (a proposed default, r11 note 5): run `ws-accept` straight after it.
 
 ```bash
 # BLOCK ws-accept [WS] (r11; reads the authoritative remote): the checker, from CK, immediately after the confirm call
+GATE=<release-g0 for the release gate, or ng-pre for R6>
 rm -f "$AC/accept.txt" "$AC/accept.exit"
-(cd "$CK/$R9/accept" && chk "$(sha256sum < SHA256SUMS | cut -c1-64)" "$P_ACCEPT" "checker pin" && sha256sum -c --strict SHA256SUMS) &&
-bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate release-g0 --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/g0.txt" --verdict-exit "$(cat "$AC/g0.exit")" --confirm "$AC/confirm.txt" --pin-rev "$PINREV" > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt"
+case "$GATE" in release-g0) VD=g0; PR=--pin-rev;; ng-pre) VD=a2; PR=;; *) VD=;; esac
+[ -n "$VD" ] && (cd "$CK/$R9/accept" && chk "$(sha256sum < SHA256SUMS | cut -c1-64)" "$P_ACCEPT" "checker pin" && sha256sum -c --strict SHA256SUMS) &&
+bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate "$GATE" --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/$VD.txt" --verdict-exit "$(cat "$AC/$VD.exit")" --confirm "$AC/confirm.txt" ${PR:+"$PR" "$PINREV"} > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt" 2>/dev/null || echo "STOP ws-accept: GATE is neither release-g0 nor ng-pre, or the checker pin failed"
 ```
 
-For NG-PRE: `--gate ng-pre … --verdict "$AC/a2.txt" --verdict-exit "$(cat "$AC/a2.exit")"` and no `--pin-rev`. Only a final line
+`GATE=ng-pre` judges the A-2 verdict (`$AC/a2.txt`) and passes no `--pin-rev`. Only a final line
 `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …` with exit 0, **carrying
 `checker-rev=` and `authority-record=` with the same commit** (`git ls-remote https://github.com/stuv1983/afldb.git
 refs/tags/afldb-gate-reviewed^{}` shows it), is GO. A GO line without those two fields came from a checker older than r11, which
@@ -209,6 +236,13 @@ E=<the access-epoch= value of the GATE ACCEPT ... GO line>
 B=<the boot= value of the GATE ACCEPT ... GO line>
 (cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"
 ```
+
+Run `adm-hold` in the interactive admin root terminal: it waits for the line `release` on its input and releases at end of input,
+so it is never fed from a pipe or a file. The hold checks only that the typed epoch and boot are the live ones; that the GO is current
+(its age, its gate) is the checker's part, so type `E` and `B` only from the GO line `ws-accept` has just printed. If a hold session
+hangs or is lost, `hold-status` names its hold-id and `/run/afldb-access/hold` its `pid=`: type `release` in its terminal, or
+`kill <pid>` as root (TERM releases the lock and removes the record); a back-out refused with `an access hold is active` can run as
+soon as the hold is released.
 
 `PHASE4 HOLD ACTIVE hold-id=<id> …` means the GO may be used now. `PHASE4 HOLD REFUSED: VOID …` means an access change was recorded
 after the GO was confirmed: the GO is void; repeat 4.4–4.6, the gate call, the confirm and `ws-accept`. When the protected action
@@ -386,7 +420,9 @@ Expected values for 1.10:
 * `authorized_keys` is one line carrying the paper fingerprint;
 * `sshd -T` prints `pubkeyauthentication yes` and `forcecommand none`, and no `allowusers` / `allowgroups` line excludes afldb-admin.
 
-`ADM`, defined on [WS] in Git Bash. `HostKeyAlias` is the name under which `~/.ssh/known_hosts` already holds production's key: run
+`ADM`, defined on [WS] in Git Bash. **r11:** `ADM` is defined by §A block `ws-kh` (run it after `ws-vars`, before 1.11, and in every
+new workstation shell); it trusts only the dedicated `$KH`, into which `ws-kh` enrolled production's exact address against the 0.4
+fingerprint. *(Superseded r8 form, kept as history:)* `HostKeyAlias` is the name under which `~/.ssh/known_hosts` already holds production's key: run
 `ssh-keygen -F 209.38.87.252` and `ssh-keygen -F afldb`, and use whichever is found. Its `ssh-keygen -lF <name>` fingerprint must
 equal the one read in 0.4. If it does not, STOP.
 
@@ -585,7 +621,7 @@ Preconditions:
 
 **An access change voids saved evidence (r10).** A permission change on production (an account, group, key, sudoers or PAM change)
 or a Phase 4 back-out voids every saved 4.4, 4.5 and 4.6 output and every gate verdict made before it, **even on the same boot and
-inside the 3 h freshness window**. All three (4.4, 4.5, 4.6) and a new gate call are then required. The tooling records this itself:
+inside the 3 h freshness window** (3 h: a proposed default pending owner acceptance, r11 note 5). All three (4.4, 4.5, 4.6) and a new gate call are then required. The tooling records this itself:
 `afldb-phase4.sh apply`, `backout` and `invalidate` write a new access epoch to `/var/lib/afldb-access/epoch` **before** they change
 anything and end with `VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID …`;
 the verifier appends `access-epoch=` to every RESULT line; 4.4 and 4.5 save it as their second line; and the gate checker accepts
@@ -701,7 +737,7 @@ What the checker requires (each part prints `ACCEPT <part> PASS|FAIL`):
 
 * **(a)–(e)** as in r9/r10: the 4.4 owner checks PASS, the 4.5 re-verification, a 4.6 version check after both, the gate verdict
   after 4.6 with exit 0, the same production boot throughout, and freshness: the verdict at most 3 h after the OLDER of 4.4 and 4.5
-  (R9-F-11) and the check at most 1 h after the verdict (workstation clock; 5 min skew allowed). Only the exact token
+  (R9-F-11) and the check at most 1 h after the verdict (workstation clock; 5 min skew allowed; r11: all three are proposed defaults pending owner acceptance, note 5). Only the exact token
   `transport=production` counts; a stubbed ssh client prints `transport=production-stub` (R9-F-3), and committed test fixtures
   (`[FIXTURE r9]`) are refused.
 * **(f) access epoch** (r10): one 32-hex epoch across 4.4, 4.5, 4.6, the verdict and the confirm call; any access change after 4.4

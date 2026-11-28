@@ -111,7 +111,10 @@ exact values rests on an owner decision or a measurement.
 ## Decisions only Stu can make
 
 * **D1.** Merge PR 5 (after Astra's verdict) and set the review record `refs/tags/afldb-gate-reviewed` on the reviewed `main` commit.
-  Until then every production acceptance is `failed=authority`, by design.
+  Until then every production acceptance is `failed=authority`, by design. Merge with a merge commit (not squash or rebase), so the
+  tested revision `REV` and the pin commit stay reachable from `main` (a fresh clone otherwise STOPs at 2.1.1). Recommended with it:
+  GitHub protection for the tag and for `main`, since whoever can move either controls acceptance; any later unreviewed push to
+  `main` blocks every acceptance until the tag is moved after review.
 * **D2.** Accept or change the four time limits above (all proposed defaults).
 * **D3.** Whether the hold bracket is acceptable for the release's arm-run P2–P5, or the next release packet must check the hold
   itself (a new packet and review). Not recorded as approved.
