@@ -588,13 +588,15 @@ invalidate() {
 }
 
 # ------------------------------------------------------------------------------------------------ r11: hold (consume a GO under the lock)
-HSTATE=none; HID=; HFROM=; HRUN=0
+HSTATE=none; HID=; HFROM=; HRUN=0; HLINE=
 hold_end() { # CMDEXIT|none SIGNAL|'' SIGEXIT: re-check the epoch under the lock, remove the record, release both locks, report
   local cx=$1 sig=$2 live n rc=0
   HSTATE=released; trap '' INT TERM HUP
   live=$(live_epoch)
   n=$(grep -c "^hold-id=$HID " "$HREF" 2> /dev/null); n=${n:-0}
-  read_hold && [ "$R_ID" = "$HID" ] && rm -f -- "$HREC"
+  # only this hold's own record is removed, compared with external head, not the read builtin: this also runs from the trap,
+  # interrupting the builtin read of the waiting loop, where the read_hold-based check left the record behind (DEV run d2c8b53a)
+  [ "$(head -n 1 -- "$HREC" 2> /dev/null)" = "$HLINE" ] && rm -f -- "$HREC"
   rm -f -- "$HREF"
   flock -u 9; exec 9>&-
   [ "$live" = "$HEPOCH" ] || say "FAIL: the live access epoch is $live at release, not $HEPOCH: it changed while this hold held the access lock, which no supported path can do (a change made outside afldb-phase4.sh, or a defect): the GO is VOID; record the change with invalidate, then repeat 4.4-4.6, the gate call and the confirm"
@@ -633,7 +635,8 @@ hold() {
   read_hold && say "replacing the record of an ended hold (hold-id=$R_ID since=$R_SINCE): its process is gone"
   trap 'hold_sig INT 130' INT; trap 'hold_sig TERM 143' TERM; trap 'hold_sig HUP 129' HUP
   l=$HRD/.hold.$$; rm -f -- "$l" "$HREF"
-  { (set -C; printf 'hold-id=%s epoch=%s boot=%s pid=%s pstart=%s since=%s\n' "$HID" "$HEPOCH" "$HBOOT" "$$" "$pst" "$HFROM" > "$l") \
+  HLINE="hold-id=$HID epoch=$HEPOCH boot=$HBOOT pid=$$ pstart=$pst since=$HFROM"
+  { (set -C; printf '%s\n' "$HLINE" > "$l") \
       && chmod 0644 -- "$l" && mv -f -- "$l" "$HREC"; } || { rm -f -- "$l"; say "REFUSED: cannot write $HREC; nothing is held"; exit 1; }
   HSTATE=active
   say "ACTIVE hold-id=$HID epoch=$HEPOCH boot=$HBOOT since=$HFROM"
