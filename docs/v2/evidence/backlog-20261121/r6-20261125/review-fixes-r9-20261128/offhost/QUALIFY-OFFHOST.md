@@ -1,4 +1,12 @@
-# QUALIFY-OFFHOST: qualifying an independent off-host verifier endpoint (R6 r9, 28 Nov 2026; amended r10, 28 Nov 2026)
+# QUALIFY-OFFHOST: qualifying an independent off-host verifier endpoint (R6 r9, 28 Nov 2026; amended r10, 28 Nov 2026, and r11, 29 Nov 2026)
+
+**r11 (Astra case 2, 29 Nov 2026): runnable from a fresh workstation, and revocable at acceptance.** §3a now starts from an empty
+dedicated known_hosts file and enrols each exact address only after its key matches the fingerprint read at that host's independent
+console; every candidate call runs from an explicit export of the reviewed revision (`VC`), every later call from the one export of the
+pin commit (`V7`, R8 OWNER-PROCEDURE §A `ws-v7`), and the checker from the checker checkout (`CK`). Revocation is a reviewed commit
+plus moving the review record `refs/tags/afldb-gate-reviewed`; the checker asks the authoritative remote at every acceptance, so a
+checkout left at the revoked commit STOPs. The variables used below (`CK`, `R7`, `R9`, `REV`, `P_VERIFY`, `P_BUNDLE`, `KH`, `chk`)
+are set by R8 OWNER-PROCEDURE §A `ws-vars`, which runs first.
 
 **r10 (Astra case 2): no bootstrap loop.** r9's record (§4 step 1) asked for "the `g0` output of the first scheduled night", but `g0`
 STOPs until a pin exists, and the pin needs the record. r10 adds candidate modes to the wrapper (§3a) that collect the same
@@ -128,25 +136,53 @@ failed part-way (rsync exit 23, END rc=1; a later retry cannot replace it) all S
 * nothing may edit the pull log between the night and the check. A missing END gives "possession only … complete-at missing"
   (scenario l1).
 
-## 3a. Candidate evidence before any pin (r10)
+## 3a. Candidate evidence before any pin (r10; r11: from a fresh workstation)
 
-Run these from the owner's clone on [WS] **before** the pin exists, against the candidate M, once M's off-host role (§2) and the
-pull (§3) are installed and one scheduled night has run:
+Run these on [WS], in this order, **before** the pin exists, once M's off-host role (§2) and the pull (§3) are installed and one
+scheduled night has run. Run R8 OWNER-PROCEDURE §A `ws-vars` first in the same shell; `ws-kh` there enrols production, which
+`candidate-g0` calls first.
 
-```text
-bash $R7/verify/afldb-verify-call.sh candidate-version --host <M's host name> --address <address> --hostkey SHA256:<fingerprint>
-bash $R7/verify/afldb-verify-call.sh candidate-g0 <YYYY-MM-DD> --host <M's host name> --address <address> --hostkey SHA256:<fingerprint>
+```bash
+# BLOCK q-vc [WS] (r11): the candidate export VC of the reviewed revision REV (no pin exists yet)
+unset VC; VCX=$(mktemp -d ~/afldb-vc.XXXXXX) && git -C "$CK" archive --format=tar "$REV" $R7/verify $R9/offhost | tar -x -C "$VCX" &&
+chk "$(sha256sum < "$VCX/$R7/verify/SHA256SUMS" | cut -c1-64)" "$P_VERIFY" "q-vc verify packet pin" && (cd "$VCX/$R7/verify" && sha256sum -c --strict --quiet SHA256SUMS) &&
+chk "$(sed -n 's/^BUNDLE_SHA=\([0-9a-f]\{64\}\).*/\1/p' "$VCX/$R7/verify/afldb-verify-call.sh")" "$P_BUNDLE" "q-vc wrapper BUNDLE_SHA" &&
+VC=$VCX && echo "PASS q-vc VC=$VC" || { unset VC; echo "STOP q-vc: VC is unset; no candidate call may run"; }
+```
+
+```bash
+# BLOCK q-enrol [WS] (r11; contacts the candidate): enrol the candidate's exact address in the dedicated known_hosts KH
+M_HOST=<M's kernel host name, as its RESULT lines will print host=>
+M_ADDR=<the exact address the wrapper will connect to; an IP literal is preferred>
+M_FP=<the fingerprint read at M's own console in section 2 step 1, SHA256:...>
+[ -f "$KH" ] && echo "PASS $KH exists (ws-kh made it)" || echo "STOP q-enrol: run ws-kh first"
+enrol "$M_ADDR" "$M_FP"
+```
+
+`enrol` is the function `ws-kh` defines (run `ws-kh` first in this shell). It records the key M offers into a temporary file and
+appends it to `$KH` only when it is the one key offered and its fingerprint is `M_FP`; otherwise it prints `STOP … nothing enrolled`
+and the candidate calls below are refused (`… is not among the owner's known_hosts keys …`). A fresh workstation starts with `$KH`
+empty: no other file is consulted for M's key (the wrapper still reads the default known_hosts files, but only to refuse a
+streamanator key).
+
+```bash
+# BLOCK q-candidate [WS] (r10; r11: export VC, dedicated KH; contacts production and the candidate)
+C_DATE=<the night to collect, YYYY-MM-DD; with these bytes only 2026-11-24..29 (section 1, dated gate)>
+bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-version --host "$M_HOST" --address "$M_ADDR" --hostkey "$M_FP" > ~/afldb-candidate-version.txt 2>&1; echo "candidate-version exit $?"; cat ~/afldb-candidate-version.txt
+bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-g0 "$C_DATE" --host "$M_HOST" --address "$M_ADDR" --hostkey "$M_FP" > ~/afldb-candidate-g0.txt 2>&1; echo "candidate-g0 exit $?"; cat ~/afldb-candidate-g0.txt
 ```
 
 * Each call prints `CANDIDATE MODE: …`, the authenticated RESULT lines, and ends with ONE line
   `CANDIDATE EVIDENCE <G0|VERSION> COMPLETE|INCOMPLETE … qualification=candidate qual-sha256=none candidate-hostkey=… (NOT a gate
-  verdict …)`. It **never** prints an `OWNER VERDICT` line and **never** exits 0 (COMPLETE exits 3, anything else 1), so no runbook
-  step, and no gate checker, can take it as GO (rehearsed: `r10q` T34–T43, harness scenario n `gate-on-candidate:NO-GO`).
+  verdict …)`. It **never** prints an `OWNER VERDICT` line and **never** exits 0: COMPLETE exits **3**, anything else 1, so no runbook
+  step, and no gate checker, can take it as GO (rehearsed: `r10q` T34–T43, harness scenario n `gate-on-candidate:NO-GO`; r11:
+  harness scenario `fresh-workstation`, from an empty `$KH`). An exit 3 is the expected, complete result here, not a failure.
 * The same refusals as a pin apply to the named candidate: streamanator's names, address or host key, production, and a host key not
-  in `known_hosts` for that address.
+  in `$KH` for that exact address.
 * COMPLETE means: the candidate's root-owned verifier answered with this call's nonce and the pinned bundle; for `candidate-g0`, a
   03:10 root cron dispatch on that date, the linked invocation's END rc=0, its RECEIVED record and RECEIPT of G0a's dump with
-  G0a's sha256, and a root re-hash. Copy both outputs into the record (§4 step 1).
+  G0a's sha256, and a root re-hash. Copy both outputs, with the two exit lines, into the record (§4 step 1).
+
 ## 4. Create and commit the qualification pin
 
 1. **Record.** Write `records/QUALIFICATION-<host>-<YYYY-MM-DD>.md` in this directory. Include Q1–Q7 with their outputs, the host
@@ -155,8 +191,9 @@ bash $R7/verify/afldb-verify-call.sh candidate-g0 <YYYY-MM-DD> --host <M's host 
    §3a `candidate-version` and `candidate-g0` outputs of the first scheduled night (r10; r9 asked for a `g0` output, which cannot pass
    before the pin exists). Leave out secrets: no passwords and no private keys, only fingerprints. Compute its digest
    with `sha256sum records/QUALIFICATION-….md`.
-2. **Known hosts.** Add M's host key to the workstation's `~/.ssh/known_hosts` under the exact address you will pin (an IP literal
-   is preferred: then no DNS answer can redirect the call). Check `ssh-keygen -F <address> -l` against the paper fingerprint.
+2. **Known hosts.** r11: M's key is already in the dedicated `$KH` from `q-enrol`, under the exact address you will pin (an IP
+   literal is preferred: then no DNS answer can redirect the call). The record names `$KH`'s M line and `ssh-keygen -lf "$KH"`, compared
+   with the paper fingerprint. Every later wrapper call passes `--known-hosts "$KH"`.
 3. **Pin.** Create `QUALIFIED-ENDPOINT` in this directory. It must be LF-only, `key=value`, each key once, and `#` comments are
    allowed:
 
@@ -177,12 +214,14 @@ bash $R7/verify/afldb-verify-call.sh candidate-g0 <YYYY-MM-DD> --host <M's host 
 4. **Review and commit.** A second reader (the independent reviewer) checks the record against Q1–Q7, and checks the diff, which
    adds the record and the pin and nothing else. The owner commits it. The pin is a deliberate owner act: no script writes it.
    Write down that commit's full SHA: it is the `--pin-rev` of every later release G0 acceptance (r10).
-5. **Check.** From the committed revision, run `bash afldb-verify-call.sh version`. Both lines must be PASS, and the off-host line
-   must be `host=<M> role=offhost … qualification=pinned qual-sha256=<sha256 of the pin>`. Compare that `qual-sha256` with the
-   COMMITTED pin, `git show <rev>:$R9/offhost/QUALIFIED-ENDPOINT | sha256sum`, not with the working-tree file.
+5. **Check.** r11: once the pin commit is reviewed and recorded (step 4, and 'Revocation' for the record tag), run R8
+   OWNER-PROCEDURE §A `ws-v7` with `PINREV=<that commit>`, then `ws-3.13`. Both lines must be PASS, and the off-host line must be
+   `host=<M> role=offhost … qualification=pinned qual-sha256=<sha256 of the pin>`. Compare that `qual-sha256` with the COMMITTED pin,
+   `git -C "$CK" show "$PINREV:$R9/offhost/QUALIFIED-ENDPOINT" | sha256sum` (`ws-v7` prints it too), not with any working-tree file.
 6. **Release use.** The wrapper finds the pin at `../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT` relative to its own
-   directory. A release export must therefore keep repository paths and include both directories:
-   `git archive --format=tar <rev> $R7/verify $R9/offhost`. An export of `$R7/verify` alone has no pin, and G0 STOPs with
+   directory. A release export must therefore keep repository paths and include both directories. r11: that export is `V7`,
+   made once by `ws-v7` (`git archive --format=tar "$PINREV" $R7/verify $R9/offhost`), and it is the only one 4.6, the gate call and
+   the confirm call run from. An export of `$R7/verify` alone has no pin, and G0 STOPs with
    `qualification=none`. Every G0 and VERSION verdict prints `qualification=` and `qual-sha256=`; the release record copies both.
    r10: the acceptance step names the commit: `afldb-gate-accept.sh --gate release-g0 … --pin-rev <the pin commit>` (OWNER-PROCEDURE
    'Saved evidence'). The checker runs in the owner's clone, reads `QUALIFIED-ENDPOINT` from that commit with `git cat-file`, and
@@ -201,6 +240,15 @@ bash $R7/verify/afldb-verify-call.sh candidate-g0 <YYYY-MM-DD> --host <M's host 
 **Revocation.** Delete the pin (and commit) when any of Q1–Q5 stops holding: a new hypervisor or storage, a new admin, a key or
 password that streamanator touched, the pull account gaining a privileged group, or a changed host key. G0 then STOPs again. To
 re-qualify, follow §1–§4 again with a new record.
+
+r11: revocation, supersession and every reviewed change take effect at acceptance through the **review record**. The authoritative
+reviewed ref is `refs/heads/main` on `https://github.com/stuv1983/afldb.git`; the review record is the tag `refs/tags/afldb-gate-reviewed`
+there, which Stu moves to a commit only after its review (`git tag -f -a afldb-gate-reviewed <commit> -m "<reviewer, date, scope>"`,
+then `git push -f origin refs/tags/afldb-gate-reviewed`). To revoke a pin: commit its deletion (or a superseding pin), have it
+reviewed, push it to `main`, move the tag to it. From then on every acceptance (`ws-accept`) asks the remote: a checker checkout or an
+export still at the old commit gives `failed=authority` (stale checkout), and a `main` that moved past the tag gives
+`failed=authority` (unreviewed tip), until the tag is moved after review. A workstation that cannot reach the remote gets
+`failed=authority` (unreachable): acceptance is never decided from local copies alone.
 
 ## 5. What a qualified G0 PASS still does not establish
 

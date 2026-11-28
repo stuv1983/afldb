@@ -1,4 +1,219 @@
-# OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026)
+# OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, 29 Nov 2026)
+
+**r11 amendment (Astra's open cases 2 and 3 on draft PR 5, 29 Nov 2026; PREPARED, NOT RUN).** Record:
+[../review-fixes-r11-20261129/README.md](../review-fixes-r11-20261129/README.md). §A below is now the **only active form** of the
+commands it covers; a table row that names a block runs that block, as printed.
+
+1. **Variables and pins are defined once, before any use (§A `ws-vars`, `adm-vars`).** Every path variable (`R7` to `R11`), the tested
+   revision and the reviewed pin table are set there; no later step relies on a variable it does not set. Steps 2.1.1–2.1.8, 3.1–3.2,
+   3.8 and 3.13 check every digest against that table (3.8 and 3.13 used r9 values before r11).
+2. **Revocation takes effect at acceptance (§A `ws-accept`).** The gate checker asks the authoritative remote
+   (`https://github.com/stuv1983/afldb.git`) for its reviewed ref (`refs/heads/main`) and the review record (the tag
+   `refs/tags/afldb-gate-reviewed`). Both must name one commit, and the checkout supplying the checker must be exactly that commit with
+   the checker's committed bytes. An unreachable remote, an unreviewed tip, a stale checkout or any disagreement is `failed=authority`.
+   GO prints `checker-rev=` beside `pin-rev=`. A checkout left at an older commit can no longer authorise itself.
+3. **Qualification from a fresh workstation (§A `ws-kh`, `ws-v7`; QUALIFY-OFFHOST §3a).** Every wrapper call uses one dedicated
+   known_hosts file (`--known-hosts "$KH"`), created empty. Each exact address is enrolled only after the key it offers matches the
+   fingerprint read at that host's independent console. `V7` is defined once, as the `git archive` export of the reviewed pin
+   commit, and 3.13, 4.6, the gate call and the confirm call all run from it. The checker always runs from the checkout `CK`.
+4. **An access change after confirmation stops the use of GO (§A `adm-hold`, Phase 4 'Consuming a GO').** GO is used only inside an
+   access hold: `afldb-phase4.sh hold` takes the lock that `apply`, `backout` and `invalidate` need, and only after it has checked,
+   under that lock, that the live access epoch and boot equal the GO line's. A change recorded first makes the hold refuse (VOID). A
+   hold taken first makes every supported change refuse until the hold is released, so the action it protects cannot run on a stale
+   epoch. The residuals are stated in 'Consuming a GO'.
+5. **Time limits.** The 3 h, 1 h, 10 min and 5 min limits of the checker are **proposed defaults pending owner acceptance**: no
+   owner decision or measurement supports the exact values (r11 README, 'Time limits'). They are expiry checks only; the access epoch
+   and the hold, not these limits, carry the access-change guarantee.
+
+## A. Active command blocks (r11): set once, then run in order
+
+Rules for every block:
+
+* Each block is pasted whole into the session its first line names: `[WS]` is the owner's workstation (Git Bash, in the owner's
+  clone); `[ADM-ROOT]` is the admin root session of Phase 1. Labels, sessions and stop rules of §0 apply unchanged.
+* A line of the exact form `NAME=<description>` is an **input**: replace the angle-bracketed text with the value it describes before
+  pasting. Nothing else is to be edited. Every other value comes from an earlier block.
+* Every check prints `PASS …` or `STOP …`. A block that ends `STOP …` changed nothing outside its own staging directory: **stop**,
+  and do not run a later block.
+* Blocks marked *(contacts production)* are rehearsed through the harness transports (§9, r11 README), never by the printed-command
+  rehearsal, which runs every other block exactly as printed.
+
+```bash
+# BLOCK ws-vars [WS] (r11): once per workstation shell, in the owner's clone checked out at the current reviewed head
+CK=$(git rev-parse --show-toplevel)
+R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
+R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
+R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
+R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
+R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
+REV=@@REV@@
+P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
+P_VERIFY=@@P_VERIFY@@
+P_BUNDLE=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba
+P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
+P_PHASE4=@@P_PHASE4@@
+P_ACCEPT=@@P_ACCEPT@@
+AC=~/afldb-r9-accept
+KH=~/.ssh/afldb_owner_known_hosts
+chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
+mkdir -p "$AC" && echo "PASS ws-vars CK=$CK REV=$REV" || echo "STOP ws-vars"
+```
+
+`REV` is the tested revision whose bytes are installed. `P_BACKUP` … `P_ACCEPT` are the reviewed pin table: the sha256 of
+`$R7/backup/SHA256SUMS`, `$R7/verify/SHA256SUMS`, `$R7/verify/bundle/SHA256SUMS` (= the wrapper's `BUNDLE_SHA`),
+`$R8/owner-checks/SHA256SUMS`, `$R10/phase4/SHA256SUMS` and `$R9/accept/SHA256SUMS` at `REV`. §0's table lists the same values.
+
+```bash
+# BLOCK ws-stage [WS] (2.1.1-2.1.3): the bytes, from this clone only, checked against the pin table
+git -C "$CK" fetch origin && chk "$(git -C "$CK" rev-parse --verify --quiet "$REV^{commit}")" "$REV" "2.1.1 the tested revision is in this clone" &&
+git -C "$CK" archive --format=tar -o ~/afldb-r8-stage.tar "$REV" $R7/backup $R7/verify $R8/owner-checks $R10/phase4/afldb-phase4.sh $R10/phase4/SHA256SUMS tools/maintenance/backup.sh &&
+chk "$(git -C "$CK" show "$REV:$R7/backup/SHA256SUMS" | sha256sum | cut -c1-64)" "$P_BACKUP" "pin backup" &&
+chk "$(git -C "$CK" show "$REV:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64)" "$P_VERIFY" "pin verify packet" &&
+chk "$(git -C "$CK" show "$REV:$R7/verify/bundle/SHA256SUMS" | sha256sum | cut -c1-64)" "$P_BUNDLE" "pin verify bundle" &&
+chk "$(git -C "$CK" show "$REV:$R7/verify/afldb-verify-call.sh" | sed -n 's/^BUNDLE_SHA=\([0-9a-f]\{64\}\).*/\1/p')" "$P_BUNDLE" "pin wrapper BUNDLE_SHA" &&
+chk "$(git -C "$CK" show "$REV:$R8/owner-checks/SHA256SUMS" | sha256sum | cut -c1-64)" "$P_OWNERCHECKS" "pin owner checks" &&
+chk "$(git -C "$CK" show "$REV:$R10/phase4/SHA256SUMS" | sha256sum | cut -c1-64)" "$P_PHASE4" "pin phase4" &&
+chk "$(git -C "$CK" show "$REV:$R9/accept/SHA256SUMS" | sha256sum | cut -c1-64)" "$P_ACCEPT" "pin acceptance checker" &&
+TAR_SHA=$(sha256sum < ~/afldb-r8-stage.tar | cut -c1-64) && echo "PASS ws-stage TAR_SHA=$TAR_SHA (write it down for adm-vars)" || echo "STOP ws-stage"
+```
+
+```bash
+# BLOCK ws-send [WS] (2.1.4): the stage tar over the admin path (ADM is defined in Phase 1)
+ADM 'umask 077; set -C; cat > ~/afldb-r8-stage.tar' < ~/afldb-r8-stage.tar && echo "PASS ws-send" || echo "STOP ws-send (a file already there: remove it in [ADM-ROOT] and resend)"
+```
+
+```bash
+# BLOCK adm-vars [ADM-ROOT] (r11): first, in EVERY new admin root session; the values are typed from the workstation, never read from production
+export PATH=/usr/sbin:/usr/bin LC_ALL=C; umask 022; cd /
+R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
+R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
+R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
+R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
+P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
+P_VERIFY=@@P_VERIFY@@
+P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
+P_PHASE4=@@P_PHASE4@@
+TAR_SHA=<the TAR_SHA value ws-stage printed on the workstation>
+P4=/root/afldb-r10-phase4; T=/home/afldb-admin/afldb-r8-stage.tar; X=/root/afldb-r8-extract; OC=/root/afldb-r8-owner-checks; BK=/root/afldb-r8-backup; VF=/root/afldb-r8-verify
+chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
+echo "PASS adm-vars"
+```
+
+```bash
+# BLOCK adm-stage [ADM-ROOT] (2.1.5-2.1.8): the workstation's bytes, re-verified as root, staged outside /home
+stat -c '%U %a %s' $T; chk "$(sha256sum < $T | cut -c1-64)" "$TAR_SHA" "2.1.5 the stage tar is the workstation's" &&
+rm -rf $X && install -d -m 0700 $X && tar -x --no-same-owner --no-same-permissions -f $T -C $X && chown -R root:root $X && chmod -R go-w $X &&
+install -d -m 0755 $OC && install -m 0644 $X/$R8/owner-checks/afldb-owner-checks.sh $X/$R8/owner-checks/SHA256SUMS $OC/ &&
+chk "$(sha256sum < $OC/SHA256SUMS | cut -c1-64)" "$P_OWNERCHECKS" "2.1.7 owner checks pin" && (cd $OC && sha256sum -c --strict SHA256SUMS) &&
+install -d -m 0755 $P4 && install -m 0644 $X/$R10/phase4/afldb-phase4.sh $X/$R10/phase4/SHA256SUMS $P4/ &&
+chk "$(sha256sum < $P4/SHA256SUMS | cut -c1-64)" "$P_PHASE4" "2.1.8 phase4 pin" && (cd $P4 && sha256sum -c --strict SHA256SUMS) &&
+echo "PASS adm-stage" || echo "STOP adm-stage"
+```
+
+```bash
+# BLOCK adm-backup-stage [ADM-ROOT] (3.1-3.2): the backup bundle, staged flat and checked against the pin
+rm -rf $BK && install -d -m 0755 $BK &&
+install -m 0644 $X/$R7/backup/{afldb-backup-run,afldb-backup-seal,70-afldb-backup-sealed.conf,sealed-origin.sh,install-backup.sh,verify-backup-install.sh,SHA256SUMS} $BK/ &&
+install -m 0644 $X/tools/maintenance/backup.sh $BK/backup.sh &&
+chk "$(sha256sum < $BK/SHA256SUMS | cut -c1-64)" "$P_BACKUP" "3.2 backup pin" && (cd $BK && sha256sum -c --strict SHA256SUMS) &&
+echo "PASS adm-backup-stage" || echo "STOP adm-backup-stage"
+```
+
+```bash
+# BLOCK ws-sendkey [WS] (3.7): the workstation's verify public key over the admin path, and its fingerprint for paper
+tr -d '\r' < ~/.ssh/afldb_verify.pub | ADM 'umask 077; set -C; cat > ~/afldb_verify.pub' && ssh-keygen -lf ~/.ssh/afldb_verify.pub && echo "PASS ws-sendkey (write the fingerprint down)" || echo "STOP ws-sendkey"
+```
+
+```bash
+# BLOCK adm-verify-stage [ADM-ROOT] (3.8; 3.7 carried afldb_verify.pub over the admin path): the verify packet, checked against the pin
+rm -rf $VF && cp -r $X/$R7/verify $VF && install -m 0644 /home/afldb-admin/afldb_verify.pub $VF/afldb_verify.pub &&
+chown -R root:root $VF && chmod -R go-w $VF && ssh-keygen -lf $VF/afldb_verify.pub &&
+chk "$(sha256sum < $VF/SHA256SUMS | cut -c1-64)" "$P_VERIFY" "3.8 verify packet pin" && (cd $VF && sha256sum -c --strict --quiet SHA256SUMS) &&
+echo "PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)" || echo "STOP adm-verify-stage"
+```
+
+```bash
+# BLOCK ws-v7 [WS] (r11): the ONE export every wrapper call runs from (3.13, 4.6, the gate call, the confirm call)
+PINREV=<the reviewed qualification pin commit (QUALIFY-OFFHOST section 4 step 4); while no endpoint is qualified, the tested revision REV>
+unset V7; P7=$(git -C "$CK" rev-parse --verify --quiet "$PINREV^{commit}") && V7X=$(mktemp -d ~/afldb-v7.XXXXXX) &&
+git -C "$CK" archive --format=tar "$P7" $R7/verify $R9/offhost | tar -x -C "$V7X" &&
+chk "$(sha256sum < "$V7X/$R7/verify/SHA256SUMS" | cut -c1-64)" "$P_VERIFY" "ws-v7 verify packet pin" && (cd "$V7X/$R7/verify" && sha256sum -c --strict --quiet SHA256SUMS) &&
+chk "$(sed -n 's/^BUNDLE_SHA=\([0-9a-f]\{64\}\).*/\1/p' "$V7X/$R7/verify/afldb-verify-call.sh")" "$P_BUNDLE" "ws-v7 wrapper BUNDLE_SHA" &&
+PINREV=$P7 && V7=$V7X/$R7/verify &&
+echo "PASS ws-v7 V7=$V7 export of $PINREV, qualification pin sha256 $(if [ -f "$V7X/$R9/offhost/QUALIFIED-ENDPOINT" ]; then sha256sum < "$V7X/$R9/offhost/QUALIFIED-ENDPOINT" | cut -c1-64; else echo none; fi)" ||
+{ unset V7 PINREV; echo "STOP ws-v7: V7 and PINREV are unset; no wrapper call may run"; }
+```
+
+`V7` and `PINREV` are set only after every check passed; a STOP unsets both, so no later block can run an unchecked export. The pin
+sha256 printed is `none` when the export has no pin (then G0 STOPs with `qualification=none`, by design). `V7` is not
+redefined anywhere: a later block that needs the wrapper uses `"$V7/afldb-verify-call.sh"`, and one that needs the checker uses
+`"$CK/$R9/accept/afldb-gate-accept.sh"`.
+
+```bash
+# BLOCK ws-kh [WS] (r11; contacts production): the dedicated known_hosts, created empty once; production's exact address enrolled
+mkdir -p ~/.ssh && : > "$KH" && echo "PASS known_hosts file $KH starts empty" || echo "STOP ws-kh: cannot create $KH"
+enrol() { local t; t=$(mktemp)
+  C:/Windows/System32/OpenSSH/ssh.exe -F none -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$(cygpath -m "$t")" -o GlobalKnownHostsFile="$(cygpath -m "$t")" -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ConnectTimeout=30 "enrol@$1" true
+  if [ "$(grep -c . "$t")" = 1 ] && [ "$(ssh-keygen -lf "$t" | awk '{print $2}')" = "$2" ]; then
+    cat "$t" >> "$KH" && echo "PASS enrolled $1 $2" || { echo "STOP $1: could not append to $KH"; rm -f "$t"; return 1; }
+  else echo "STOP $1: the key it offered is not $2; nothing enrolled"; rm -f "$t"; return 1; fi
+  rm -f "$t"; }
+PROD_ADDR=<production's exact address, an IP literal (written down at Phase 0)>
+PROD_FP=<the production host key fingerprint written down at 0.4, SHA256:...>
+chk "$(C:/Windows/System32/OpenSSH/ssh.exe -G afldb | sed -n 's/^hostname //p' | tr -d '\r')" "$PROD_ADDR" "the wrapper's production alias afldb (Host afldb, HostName in %USERPROFILE%\.ssh\config) resolves to PROD_ADDR" &&
+enrol "$PROD_ADDR" "$PROD_FP"
+```
+
+`ws-kh` runs once per workstation, first: it starts `$KH` empty (re-running it empties it again, so enrol the candidate afterwards). `enrol` records the key into a temporary file and appends it to `$KH` only when it is the one key the host offered and its
+fingerprint is the console's (the connection itself is refused at authentication, by design). The candidate's address is enrolled
+the same way (QUALIFY-OFFHOST §3a). The wrapper header prints `known-hosts=` and its sha256, so each transcript shows what was trusted.
+
+```bash
+# BLOCK ws-3.13 [WS] (contacts production): installation diagnostic only; authorises nothing (3.13)
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version
+```
+
+```bash
+# BLOCK ws-4.6 [WS] (contacts production): the version check after 4.4 and 4.5
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version 2>&1 | tee "$AC/afldb-r9-4.6.txt"
+```
+
+```bash
+# BLOCK ws-gate-g0 [WS] (contacts production): release G0, then immediately the confirm call
+G0DATE=<the gate date, YYYY-MM-DD>
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"; cat "$AC/g0.txt"
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version > "$AC/confirm.txt" 2>&1; cat "$AC/confirm.txt"
+```
+
+For NG-PRE the gate call is `bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" a2 accepted …` with the plan's §1 arguments, saved
+as `$AC/a2.txt` and `$AC/a2.exit`, followed by the same confirm call.
+
+```bash
+# BLOCK ws-accept [WS] (r11; reads the authoritative remote): the checker, from CK, immediately after the confirm call
+rm -f "$AC/accept.txt" "$AC/accept.exit"
+(cd "$CK/$R9/accept" && chk "$(sha256sum < SHA256SUMS | cut -c1-64)" "$P_ACCEPT" "checker pin" && sha256sum -c --strict SHA256SUMS) &&
+bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate release-g0 --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/g0.txt" --verdict-exit "$(cat "$AC/g0.exit")" --confirm "$AC/confirm.txt" --pin-rev "$PINREV" > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt"
+```
+
+For NG-PRE: `--gate ng-pre … --verdict "$AC/a2.txt" --verdict-exit "$(cat "$AC/a2.exit")"` and no `--pin-rev`. Only a final line
+`GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …` with exit 0, **carrying
+`checker-rev=` and `authority-record=` with the same commit** (`git ls-remote https://github.com/stuv1983/afldb.git
+refs/tags/afldb-gate-reviewed^{}` shows it), is GO. A GO line without those two fields came from a checker older than r11, which
+cannot see a revocation: it is **not** an acceptance. Write down
+its `access-epoch=`, `boot=`, `checker-rev=` and (release) `pin-rev=` values: the next block needs the first two, and the release or
+R6 record keeps all four.
+
+```bash
+# BLOCK adm-hold [ADM-ROOT] (r11): consume the GO inside an access hold; leave this session open until the action it protects is done
+E=<the access-epoch= value of the GATE ACCEPT ... GO line>
+B=<the boot= value of the GATE ACCEPT ... GO line>
+(cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"
+```
+
+`PHASE4 HOLD ACTIVE hold-id=<id> …` means the GO may be used now. `PHASE4 HOLD REFUSED: VOID …` means an access change was recorded
+after the GO was confirmed: the GO is void; repeat 4.4–4.6, the gate call, the confirm and `ws-accept`. When the protected action
+has finished, type `release` in this session (→ `PHASE4 HOLD RELEASED …`). Phase 4 'Consuming a GO' says which action each gate
+protects, how a root action runs as the hold's own child, and how an action that cannot run as its child is bracketed.
 
 **r10 amendment (Astra's four acceptance cases on draft PR 5; PREPARED, NOT RUN).** Record: [../review-fixes-r10-20261128/README.md](../review-fixes-r10-20261128/README.md).
 
@@ -97,24 +312,23 @@ file, in a log or in evidence.
 * wait at least a minute between new connections;
 * if a connection is refused or times out, wait 10 minutes and do not retry in a loop.
 
-**Pins** (r9: the revision, the verify packet, the bundle digest, and the two new r9 rows changed; the backup bundle and the owner
-checks did not). They are filled when the coordinator commits:
+**Pins: the reviewed pin table** (r11: the same values as §A `ws-vars`, which is where every step reads them; r11 changed the
+revision, the verify packet, the Phase 4 script and the acceptance checker; the backup bundle, the verify bundle and the owner checks did
+not). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
+`e253e975…`, phase4 `8bed5629…`, acceptance `6d49ce2a…`.
 
-| Placeholder | What it pins | Expected `[WS]` command |
+| Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d` | the revision whose bytes are installed | `git rev-parse 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d^{commit}` |
-| `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` | `$R7/backup/SHA256SUMS` | `git show 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d:$R7/backup/SHA256SUMS \| sha256sum` |
-| `e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324` | `$R7/verify/SHA256SUMS` | `git show 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d:$R7/verify/SHA256SUMS \| sha256sum` |
-| `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` | `$R8/owner-checks/SHA256SUMS` | `git show 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d:$R8/owner-checks/SHA256SUMS \| sha256sum` |
-| `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` | the wrapper's pinned `BUNDLE_SHA` (verify README §1) | `grep '^BUNDLE_SHA=' $R7/verify/afldb-verify-call.sh` at the tested revision |
-| `8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b` | `$R10/phase4/SHA256SUMS` (r10, the Phase 4 entry/apply/verify/back-out/invalidate script; replaces r9's `$R9/phase4`) | `git show 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d:$R10/phase4/SHA256SUMS \| sha256sum` |
-| `6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539` | `$R9/accept/SHA256SUMS` (r9, the workstation gate acceptance checker; r10 content) | `git show 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d:$R9/accept/SHA256SUMS \| sha256sum` |
+| `@@REV@@` (`REV`) | the revision whose bytes are installed | `git rev-parse --verify "$REV^{commit}"` |
+| `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
+| `@@P_VERIFY@@` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (r11: the wrapper gained `--known-hosts`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
+| `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
+| `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
+| `@@P_PHASE4@@` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
+| `@@P_ACCEPT@@` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
 
-Paths used below:
-
-* `R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128`
-* `R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128`
-* `R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128`
+Paths used below: `R7`, `R8`, `R9`, `R10` and `R11` exactly as §A `ws-vars` sets them on [WS] and `adm-vars` sets them in
+[ADM-ROOT].
 
 **Historical gates are unchanged.** A-2 is dated 2026-11-25, g0 accepts 2026-11-24..29, and the P4 cutoff was 24 Nov 11:30. The
 owner's "before P4" ruling remains unresolved.
@@ -184,14 +398,9 @@ ADM() { C:/Windows/System32/OpenSSH/ssh.exe -F none -o IdentitiesOnly=yes -o Ide
 
 **The admin root session [ADM-ROOT].** In [ADM], run `sudo -k; sudo /usr/bin/bash --noprofile --norc` and type the admin's
 password. Then run `export PATH=/usr/sbin:/usr/bin LC_ALL=C; umask 022; cd /`. Every [ADM-ROOT] step below runs in such a session.
-Each new [ADM-ROOT] session also starts by setting every variable the later steps use (r8 review R8-F-10), typed in full:
-
-* `R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128`
-* `R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128`
-* `R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128`
-* `R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128`
-* `P4=/root/afldb-r10-phase4` (r10: there is no fixed state directory; 4.0 creates one per attempt and prints it)
-* `T=/home/afldb-admin/afldb-r8-stage.tar; X=/root/afldb-r8-extract; OC=/root/afldb-r8-owner-checks; BK=/root/afldb-r8-backup; VF=/root/afldb-r8-verify`
+Each new [ADM-ROOT] session also starts by setting every variable the later steps use (r8 review R8-F-10). r11: that is block
+`adm-vars` of §A, pasted whole; it sets `R7`–`R10`, the pins the session checks, `TAR_SHA`, `P4=/root/afldb-r10-phase4` (r10: there
+is no fixed state directory; 4.0 creates one per attempt and prints it), `T`, `X`, `OC`, `BK`, `VF` and the `chk` helper.
 
 Setting a variable whose directory does not exist yet is harmless. A step run in a session that has not set them fails closed: it
 fails on an empty path and changes nothing, but it costs time on the day.
@@ -205,14 +414,14 @@ Phase 2. Its authentication uses a key and a password arm never held.
 
 | # | Where | Command | Proves | Stop condition |
 |---|---|---|---|---|
-| 2.1.1 | [WS] | `git fetch; git rev-parse 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d^{commit}` | the pinned revision is present in the owner's own clone | unknown revision: STOP |
-| 2.1.2 | [WS] | `git archive --format=tar -o ~/afldb-r8-stage.tar 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d $R7/backup $R7/verify $R8/owner-checks $R10/phase4/afldb-phase4.sh $R10/phase4/SHA256SUMS tools/maintenance/backup.sh` | the only acceptable source of bundle bytes | none |
-| 2.1.3 | [WS] | `sha256sum ~/afldb-r8-stage.tar`, plus the four `git show … \| sha256sum` commands of §0 for backup, verify, owner checks and phase4 (r10: `$R10/phase4`) | the TAR value is written down; the four SHA256SUMS values equal the pins | any pin differs: STOP |
-| 2.1.4 | [WS]→[ADM] | `ADM 'umask 077; set -C; cat > ~/afldb-r8-stage.tar' < ~/afldb-r8-stage.tar` | the bytes travel over the admin path, never through arm | `set -C` refusal (a file already there): remove it in [ADM-ROOT] and resend |
-| 2.1.5 | [ADM-ROOT] | `T=/home/afldb-admin/afldb-r8-stage.tar; stat -c '%U %a %s' $T; sha256sum $T` | owner `afldb-admin 600`, and **the TAR value of 2.1.3** (compared by eye) | different: STOP |
-| 2.1.6 | [ADM-ROOT] | `X=/root/afldb-r8-extract; rm -rf $X; install -d -m 0700 $X; tar -x --no-same-owner --no-same-permissions -f $T -C $X; chown -R root:root $X; chmod -R go-w $X` | root-owned extracted bytes, outside `/home` | tar error: STOP |
-| 2.1.7 | [ADM-ROOT] | `OC=/root/afldb-r8-owner-checks; install -d -m 0755 $OC; install -m 0644 $X/$R8/owner-checks/afldb-owner-checks.sh $X/$R8/owner-checks/SHA256SUMS $OC/; sha256sum $OC/SHA256SUMS; (cd $OC && sha256sum -c --strict SHA256SUMS)` | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` and `OK` | different: STOP |
-| 2.1.8 | [ADM-ROOT] | `P4=/root/afldb-r10-phase4; install -d -m 0755 $P4; install -m 0644 $X/$R10/phase4/afldb-phase4.sh $X/$R10/phase4/SHA256SUMS $P4/; sha256sum $P4/SHA256SUMS; (cd $P4 && sha256sum -c --strict SHA256SUMS)` | `8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b` and `OK` (r10) | different: STOP |
+| 2.1.1 | [WS] | block `ws-stage` (§A; r11: it runs `git fetch` and checks that `REV` is in the clone) | the pinned revision is present in the owner's own clone | `STOP 2.1.1`: STOP |
+| 2.1.2 | [WS] | block `ws-stage` (the `git archive … -o ~/afldb-r8-stage.tar "$REV" …` line) | the only acceptable source of bundle bytes | `STOP ws-stage`: STOP |
+| 2.1.3 | [WS] | block `ws-stage` (each `chk … pin …` line, then `TAR_SHA`) | every SHA256SUMS digest at `REV` equals the reviewed pin table; the TAR value is printed for `adm-vars` | any `STOP pin …`: STOP |
+| 2.1.4 | [WS]→[ADM] | block `ws-send` | the bytes travel over the admin path, never through arm | `set -C` refusal (a file already there): remove it in [ADM-ROOT] and resend |
+| 2.1.5 | [ADM-ROOT] | block `adm-vars` (first, in this session), then block `adm-stage` (its `stat` and first `chk` line) | owner `afldb-admin 600`, and the TAR value of `ws-stage`, compared by `chk` against the value typed into `adm-vars` | `STOP 2.1.5`: STOP |
+| 2.1.6 | [ADM-ROOT] | block `adm-stage` (the `tar -x` line) | root-owned extracted bytes, outside `/home` | `STOP adm-stage`: STOP |
+| 2.1.7 | [ADM-ROOT] | block `adm-stage` (the owner-checks lines) | `PASS 2.1.7 owner checks pin` and `OK` | `STOP 2.1.7`: STOP |
+| 2.1.8 | [ADM-ROOT] | block `adm-stage` (the phase4 lines; r11 bytes) | `PASS 2.1.8 phase4 pin` and `OK`, then `PASS adm-stage` | `STOP 2.1.8`: STOP |
 
 ### 2.2 Run
 
@@ -325,19 +534,19 @@ Phase 2 are that proof.
 
 | # | Where | Command | Proves | Stop condition |
 |---|---|---|---|---|
-| 3.1 | [ADM-ROOT] | `BK=/root/afldb-r8-backup; rm -rf $BK; install -d -m 0755 $BK; for f in afldb-backup-run afldb-backup-seal 70-afldb-backup-sealed.conf sealed-origin.sh install-backup.sh verify-backup-install.sh SHA256SUMS; do install -m 0644 $X/$R7/backup/$f $BK/; done; install -m 0644 $X/tools/maintenance/backup.sh $BK/backup.sh` | the flat root-owned staging outside `/home` that `install-backup.sh` requires | none |
-| 3.2 | [ADM-ROOT] | `sha256sum $BK/SHA256SUMS; (cd $BK && sha256sum -c --strict SHA256SUMS)` | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` and 7× `OK` | different: STOP |
+| 3.1 | [ADM-ROOT] | block `adm-backup-stage` (its staging lines) | the flat root-owned staging outside `/home` that `install-backup.sh` requires | `STOP adm-backup-stage`: STOP |
+| 3.2 | [ADM-ROOT] | block `adm-backup-stage` (its `chk` and `sha256sum -c` lines) | `PASS 3.2 backup pin` (= `P_BACKUP`) and 7× `OK` | `STOP 3.2`: STOP |
 | 3.3 | [ADM-ROOT] | backup README §5 prerequisites, then `bash $BK/install-backup.sh $BK` | the installer completes without `BACKUP INSTALL RESULT FAIL` (backup README §5 step 2) | `REFUSED: root session descends from arm`: you are not in [ADM-ROOT]. Any other failure: STOP, rollback per backup README §6 |
 | 3.4 | [ADM-ROOT] | edit `/etc/postgresql/16/main/pg_ident.conf` (+ `afldbbackup afldb-backup afldb_backup`) and `pg_hba.conf` (+ `local afldb_prod afldb_backup peer map=afldbbackup` **before any broader `local` line**) with root's editor; then `runuser -u postgres -- psql -X -c 'SELECT pg_reload_conf()'` | the dedicated producer can log in by peer | reload not `t`: STOP |
 | 3.5 | [ADM-ROOT] | `bash $BK/verify-backup-install.sh` | `BACKUP INSTALL RESULT PASS` (root checks) | FAIL: STOP |
 | 3.6 | [ADM-ROOT] | `bash $BK/verify-backup-install.sh --as-arm` | `BACKUP INSTALL RESULT PASS` for arm's checks. Root drops to arm with `setpriv --reuid=arm --regid=arm --init-groups --reset-env`, `/usr/bin/bash --noprofile --norc` and stdin `/dev/null`, so the fresh process carries `afldb-backup-read` without any arm login | FAIL: STOP. (This replaces "as arm in a new login".) |
-| 3.7 | [WS]→[ADM] | `ADM 'umask 077; set -C; cat > ~/afldb_verify.pub' < ~/.ssh/afldb_verify.pub`; on [WS] `ssh-keygen -lf ~/.ssh/afldb_verify.pub` (paper) | the verify public key travels over the admin path | none |
-| 3.8 | [ADM-ROOT] | `VF=/root/afldb-r8-verify; rm -rf $VF; cp -r $X/$R7/verify $VF; install -m 0644 /home/afldb-admin/afldb_verify.pub $VF/afldb_verify.pub; chown -R root:root $VF; chmod -R go-w $VF; ssh-keygen -lf $VF/afldb_verify.pub; sha256sum $VF/SHA256SUMS; (cd $VF && sha256sum -c --strict --quiet SHA256SUMS)` | the paper fingerprint (one ed25519 line), `c9910a87b977dc3c8857064a1a31aba3974fe1a6b0e2027a481d0cb00eb873da`, no mismatch | different: STOP |
+| 3.7 | [WS]→[ADM] | block `ws-sendkey` (§A; r11) (paper fingerprint) | the verify public key travels over the admin path | none |
+| 3.8 | [ADM-ROOT] | block `adm-verify-stage` (r11; r10's text compared the r9 value `c9910a87…`, which is superseded) | the paper fingerprint (one ed25519 line), `PASS 3.8 verify packet pin` (= `P_VERIFY` of the reviewed pin table), no mismatch | `STOP 3.8`: STOP |
 | 3.9 | [ADM-ROOT] | verify README §10 prerequisites, then `bash $VF/install-verify.sh --role prod --key $VF/afldb_verify.pub` | `INSTALL-VERIFY RESULT PASS`: the verifier account, forced command, facts socket and units are installed | `REFUSED …`: not [ADM-ROOT]. Other failure: STOP |
 | 3.10 | [ADM-ROOT] | `runuser -u postgres -- psql -X -v ON_ERROR_STOP=1 -d afldb_prod < $VF/verifier-db.sql`; add the `pg-auth-lines.txt` lines (ident map; the hba line directly after the `afldb_backup` line, both before any broader `local`); `runuser -u postgres -- psql -X -c 'SELECT pg_reload_conf()'` | the verifier's read-only DB role and peer map | error: STOP |
 | 3.11 | [ADM-ROOT] | `bash $VF/verify-verify-install.sh --role prod` | `VERIFY-INSTALL RESULT PASS` | FAIL: STOP |
 | 3.12 | [ADM-ROOT] | the Phase 2 command again | still `BLOCKED` on B1, B2 and B3 (arm can sudo): the installs alone do not close F1 (rehearsed: `checks-post-install`) | any **new** FAIL: STOP |
-| 3.13 | [WS] | in the owner's clone at `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`: `grep '^BUNDLE_SHA=' $R7/verify/afldb-verify-call.sh` (= `3ea412092a3b024bd6520d9106694f874e45335974b6be96a85083ffac2ecb95`), then `bash $R7/verify/afldb-verify-call.sh version` | **an installation diagnostic only** (r9): `OWNER VERDICT VERSION PASS … host=afldb-prod role=prod` shows that the installed verifier answers the verify key with the pinned bundle. The off-host line is `OWNER VERDICT VERSION STOP … reason="no qualified off-host endpoint"` (exit 1) until an endpoint is qualified (§8). While 3.12 is BLOCKED, arm can still reach root, so this is **not** an authentic verdict and authorises nothing: no release G0, no NG-PRE, no reboot. `afldb-gate-accept.sh` rejects any Phase 3 output (rehearsed: `ce1`–`ce4`, `n4`) | a production VERSION STOP: STOP and investigate in [ADM-ROOT] |
+| 3.13 | [WS] | block `ws-v7` (r11: defines `V7` once and checks it against `P_VERIFY` and `P_BUNDLE`; r10's text compared the r9 value `3ea41209…` in a working tree, which is superseded), then block `ws-kh` once on a new workstation, then block `ws-3.13` | **an installation diagnostic only** (r9): `OWNER VERDICT VERSION PASS … host=afldb-prod role=prod` shows that the installed verifier answers the verify key with the pinned bundle. The off-host line is `OWNER VERDICT VERSION STOP … reason="no qualified off-host endpoint"` (exit 1) until an endpoint is qualified (§8). While 3.12 is BLOCKED, arm can still reach root, so this is **not** an authentic verdict and authorises nothing: no release G0, no NG-PRE, no reboot. `afldb-gate-accept.sh` rejects any Phase 3 output (rehearsed: `ce1`–`ce4`, `n4`) | `STOP ws-v7`: no wrapper call; a production VERSION STOP: STOP and investigate in [ADM-ROOT] |
 
 **STOP. Phase 3 ends here, and no Phase 3 output is GO evidence (r9).** After 3.5, 3.6, 3.11 and 3.13 pass, the owner checks are
 still BLOCKED on B1, B2 and B3 (3.12): both installs and the VERSION call pass while arm can still reach root. Neither release G0,
@@ -386,6 +595,55 @@ outside this script** is recorded by hand, in [ADM-ROOT] or [CON], before anythi
 (→ `PHASE4 INVALIDATE RESULT PASS` and the VOID line). A change nobody records is not seen by the epoch: 4.4's owner checks
 (B1–B3, F1–F5) are then the only defence, which is why they are repeated after any such change.
 
+**Consuming a GO (r11, Astra case 3).** A saved PASS and the confirm call (h) both end before GO is used, so neither can show a
+change made between the check and the action. r11 therefore serialises the **use** of GO against the access epoch on production.
+A GO line is used only inside an access hold (§A `adm-hold`):
+
+* **Where each GO is consumed.** Release G0: before release P2. The actions that rely on it are P2 to P4 (arm-run release
+  scripts), the owner's restart in [ADM-ROOT] and P5. R6 NG-PRE: the reboot E-1, typed by the owner in [ADM-ROOT].
+* **The hold.** `afldb-phase4.sh hold --epoch E --boot B` takes the root lock `/var/lib/afldb-access/lock`, which `apply`, `backout`
+  and `invalidate` also take, exclusively and without waiting, before they write an epoch or change anything. Holding that lock, it
+  reads the live epoch (`/var/lib/afldb-access/epoch`) and boot id and compares them with the GO line's `access-epoch=` and `boot=`.
+  Equal: `PHASE4 HOLD ACTIVE hold-id=…`. Different: `PHASE4 HOLD REFUSED: VOID …`, and the GO is void.
+* **A change recorded first** (any `apply`, `backout` or `invalidate` that finished after the confirm call): the live epoch is new,
+  so the hold refuses `VOID` and the old verdict cannot be used. Repeat 4.4–4.6, the gate call, the confirm and `ws-accept`. A change
+  **still in progress** holds the lock, so the hold refuses at once; when the change ends, its epoch is new, so a retry is VOID too.
+* **A hold taken first:** `apply`, `backout` and `invalidate` refuse before changing anything (`PHASE4 … REFUSED: an access hold is
+  active …`). The change can proceed only after the hold ends: `release` typed in the hold's session, the protected command
+  returning, or the hold's process ending (interrupt, lost session, kill: the kernel drops the lock). The protected action therefore
+  runs while the live epoch is provably the GO's: the hold compared them under the lock, and no supported path can write a new
+  epoch until that lock is released.
+* **A root action runs as the hold's own child**, so the hold cannot be released before it returns. R6 E-1:
+  `env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B" -- systemctl reboot`.
+  `systemctl reboot` returns once the reboot job is queued, so `RELEASED` can print before shutdown completes; the reboot was
+  already ordered under the matching epoch, and the next boot voids every GO of this boot anyway.
+* **An action that cannot be its child** (release P2–P5, which arm's session runs, and the restart typed in another [ADM-ROOT]
+  session) is bracketed: with `adm-hold` open, run in a second [ADM-ROOT] session, immediately before P2 and again after P5,
+  `env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold-status --hold-id <the hold-id ACTIVE printed>`.
+  Both must print `PHASE4 HOLD STATUS ACTIVE hold-id=<that id> …` and exit 0, and both outputs go into the release record. The same
+  id before and after shows the lock was held throughout. Only then type `release`.
+* **Failure, interruption, retry.** A hold changes no access, so there is nothing to roll back. A hold that is interrupted or killed
+  leaves the lock free and, at most, a stale record that `hold-status` reports as `NONE (stale …)`; a retry is a new `hold`, which
+  compares the epoch again. A protected command that fails ends the hold with `command-exit=<n>`; access changes (a back-out
+  included) are then possible again.
+
+Residuals of the hold (r11):
+
+* **Changes outside the supported paths.** An access change made by hand (an admin editing sudoers, groups, keys or PAM, or a change
+  at the provider) takes no lock and writes no epoch, so neither the epoch nor the hold can see it. The rule: no access change is made
+  on production while a hold is active. An admin who makes or learns of one stops the protected action, releases the hold and records
+  the change with `afldb-phase4.sh invalidate --reason …`, which voids the GO (an `invalidate` attempted while the hold is active is
+  itself refused). 4.4's owner checks remain the only detection, as in r10. A root write to the epoch file that bypasses the script is
+  not prevented; it is detected at release (`PHASE4 HOLD FAIL …`, exit 4) and by `hold-status` (`… STATUS FAIL …`, exit 1).
+* **PENDING STU'S DECISION (not approved; no exclusive maintenance interval is recorded as approved).** The release's P2–P5 run
+  from arm's session, outside the hold's process tree. The bracket proves that the supported paths were locked out from before P2 to
+  after P5. It does not enforce that the owner starts P2 only after `ACTIVE` and releases only after P5; the saved bracket outputs
+  attest that order. Stu decides whether this bracket is acceptable for a release, or whether the next release packet must make its
+  gated steps check the hold themselves. That second option needs a new, reviewed release packet: the 17822b29 packet is historical
+  and its P4 cutoff has passed.
+* **Expiry is separate.** The hold checks no time. The checker's limits (3 h, 1 h, 10 min, 5 min) are expiry checks and are
+  proposed defaults pending owner acceptance (r11 README, 'Time limits').
+
 | # | Where | Command | Proves | Stop condition |
 |---|---|---|---|---|
 | 4.0 | [ADM-ROOT] | `(cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]...` (r10: no `--state`, no `--dispose`) | a NEW root-only attempt directory `/root/afldb-phase4/attempt-<UTC>-<8 hex>` holding the pre-change record: arm's groups, the sudo group line, a copy, sha256, owner and mode of `/etc/sudoers` and every file in `/etc/sudoers.d`, every match (file:line, token) classified group-only (every `%sudo`), selected or unrelated, and for each selected grant the resulting file (the copy minus exactly the selected lines, checked by `visudo -cf`). It prints each change with its exact back-out, then `PHASE4 STATE <dir>`, `PHASE4 SEAL <sha256>` and the apply, verify and back-out commands carrying both, and ends `PHASE4 ENTRY RESULT PASS change=group-only\|group-and-grants … state=<dir> seal=<sha256>`. It writes nothing outside the new directory (rehearsed: group-only, two-grants-one-selected, etc-sudoers-grant, refuse-*) | `REFUSED`: STOP, nothing changed. A grant 4.0 lists as unrelated names the `--remove-grant` token that would select it: decide on that grant, and on every other grant in its file, then re-run Phase 2 and 4.0 (which makes a new directory; the refused one is never applied). Select only grants the owner decided to remove |
@@ -393,9 +651,9 @@ outside this script** is recorded by hand, in [ADM-ROOT] or [CON], before anythi
 | 4.2 | [ADM-ROOT] | the **verify** command 4.0 printed, exactly as printed (`… verify --state <dir> --seal <sha256>`) | `PHASE4 VERIFY RESULT PASS`: arm is no longer in sudo and its other groups are unchanged; every unselected sudoers file has its recorded sha256, owner and mode, and nothing was added; each selected file equals its planned bytes, owner and mode; `sudo -l -U afldb-admin` equals its 4.0 record; includes are still only `/etc/sudoers.d`; `visudo -c` passes; the rescan finds nothing; `sudo -l -U arm` reports "not allowed" | STOP: back-out (below) at once, then dispose of the residual grant separately (Phase 2, then a new 4.0). Never "back to 4.1". A STOP means arm still has a grant 4.0 did not plan for, a grant was added after 4.0, or something changed outside the plan (rehearsed: late-grant, unplanned-edit, state-tamper). If back-out then REFUSES naming a file added or changed after entry, review it in [CON], restore or remove it by hand, and run the same back-out command again until `PHASE4 BACKOUT RESULT PASS` |
 | 4.3 | [ADM] | `exit` the admin session; from [WS] open a **new** `ADM`, run `sudo -k; sudo -v`, then enter [ADM-ROOT] | the admin path still reaches root after the change (rehearsed: `admin-login-2`) | fails: **back-out** (below) |
 | 4.4 | [ADM-ROOT] | `{ echo "BOOT-ID $(/usr/bin/tr -d - < /proc/sys/kernel/random/boot_id)"; echo "ACCESS-EPOCH $(cat /var/lib/afldb-access/epoch 2>/dev/null \|\| echo none)"; env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r8-owner-checks/afldb-owner-checks.sh --admin afldb-admin --admin-fp SHA256:<the paper fingerprint>; } 2>&1 \| tee /root/afldb-r9-4.4.txt` | first line `BOOT-ID <32 hex>`; second line `ACCESS-EPOCH <32 hex>` (the epoch 4.1 wrote; r10); last line `OWNER CHECKS RESULT PASS`, with B1, B2 and B3 PASS (rehearsed: `checks-post-access`). The file is the saved 4.4 evidence. **Void after any later access change or back-out, even on the same boot and within 3 h** | BLOCKED: resolve; F1 stays open until PASS |
-| 4.5 | [ADM-ROOT] | a **new** [ADM-ROOT] session: first set `R7`, `R8`, `R9`, `T`, `X`, `OC`, `BK`, `VF` as in Phase 1, then `{ echo "BOOT-ID $(/usr/bin/tr -d - < /proc/sys/kernel/random/boot_id)"; echo "ACCESS-EPOCH $(cat /var/lib/afldb-access/epoch 2>/dev/null \|\| echo none)"; bash $BK/verify-backup-install.sh; bash $BK/verify-backup-install.sh --as-arm; bash $VF/verify-verify-install.sh --role prod; } 2>&1 \| tee /root/afldb-r9-4.5.txt`; then `install -m 0644 -o afldb-admin -g afldb-admin /root/afldb-r9-4.4.txt /root/afldb-r9-4.5.txt /home/afldb-admin/` | first line `BOOT-ID <32 hex>`; second line `ACCESS-EPOCH <32 hex>`, equal to 4.4's; then in this order: `BACKUP INSTALL RESULT PASS`; `BACKUP INSTALL RESULT PASS (as arm via setpriv, no login: …)` with no `sudo` group; `VERIFY-INSTALL RESULT PASS` (rehearsed: `reverify`) | FAIL: STOP; treat the install as untrusted and reinstall from 3.1 |
+| 4.5 | [ADM-ROOT] | a **new** [ADM-ROOT] session: first block `adm-vars` (r11), then `{ echo "BOOT-ID $(/usr/bin/tr -d - < /proc/sys/kernel/random/boot_id)"; echo "ACCESS-EPOCH $(cat /var/lib/afldb-access/epoch 2>/dev/null \|\| echo none)"; bash $BK/verify-backup-install.sh; bash $BK/verify-backup-install.sh --as-arm; bash $VF/verify-verify-install.sh --role prod; } 2>&1 \| tee /root/afldb-r9-4.5.txt`; then `install -m 0644 -o afldb-admin -g afldb-admin /root/afldb-r9-4.4.txt /root/afldb-r9-4.5.txt /home/afldb-admin/` | first line `BOOT-ID <32 hex>`; second line `ACCESS-EPOCH <32 hex>`, equal to 4.4's; then in this order: `BACKUP INSTALL RESULT PASS`; `BACKUP INSTALL RESULT PASS (as arm via setpriv, no login: …)` with no `sudo` group; `VERIFY-INSTALL RESULT PASS` (rehearsed: `reverify`) | FAIL: STOP; treat the install as untrusted and reinstall from 3.1 |
 | 4.5a | [WS] | at least a minute after the last connection: `mkdir -p ~/afldb-r9-accept && ADM 'tar -cf - afldb-r9-4.4.txt afldb-r9-4.5.txt' \| tar -xf - -C ~/afldb-r9-accept` | 4.4 and 4.5 are saved on the workstation, over the admin path | a file is missing: repeat 4.5a |
-| 4.6 | [WS] | `bash $R7/verify/afldb-verify-call.sh version 2>&1 \| tee ~/afldb-r9-accept/afldb-r9-4.6.txt` | `OWNER VERDICT VERSION PASS … host=afldb-prod role=prod … access-epoch=<the 4.4 value>`, made after 4.4 and 4.5. The off-host line must be PASS (`qualification=pinned`) for release G0 only; until §8's qualification it is `STOP … no qualified off-host endpoint` | production STOP: investigate in [ADM-ROOT] |
+| 4.6 | [WS] | block `ws-4.6` (from the one `V7` of `ws-v7`, with `--known-hosts "$KH"`) | `OWNER VERDICT VERSION PASS … host=afldb-prod role=prod … access-epoch=<the 4.4 value>`, made after 4.4 and 4.5. The off-host line must be PASS (`qualification=pinned`) for release G0 only; until §8's qualification it is `STOP … no qualified off-host endpoint` | production STOP: investigate in [ADM-ROOT] |
 | 4.7 | [CON] | `exit` | the console is closed only after 4.3–4.6 | none |
 
 **Back-out** (r10; if 4.1 errs, 4.2 STOPs or 4.3 fails). In the still-open [CON] root session, or a fresh console session, run the
@@ -431,38 +689,43 @@ There is no fixed state path. Never edit the directory or seal into another atte
 After Phase 4 PASS, G1 and G2 hold against a hostile arm, subject to the §0 residual: arm can no longer reach root by any route the
 checks know, and every root action uses [ADM-ROOT].
 
-**Saved evidence (r9; r10).** F1 can be closed on the saved, unedited outputs `~/afldb-r9-accept/afldb-r9-4.4.txt` and
-`afldb-r9-4.5.txt`. Closing F1 authorises no gate. A gate is GO only when, on [WS] in the owner's clone,
-`(cd $R9/accept && sha256sum -c --strict SHA256SUMS)` passes, `sha256sum $R9/accept/SHA256SUMS` equals `6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539`, and
+**Saved evidence (r9; r10; r11).** F1 can be closed on the saved, unedited outputs `$AC/afldb-r9-4.4.txt` and
+`$AC/afldb-r9-4.5.txt` (`AC=~/afldb-r9-accept`, §A). Closing F1 authorises no gate. A gate is GO only through these §A blocks, in
+this order, on the gate day: 4.4 and 4.5 (above), 4.5a, `ws-4.6`, the gate call with its confirm (`ws-gate-g0`, or the NG-PRE form
+under it), then `ws-accept` at once. `ws-accept` checks the checker's `SHA256SUMS` against `P_ACCEPT` and runs
+`"$CK/$R9/accept/afldb-gate-accept.sh"` from the checker checkout `CK`; every wrapper call runs from the one export `V7`.
+Only `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …` with exit 0 is GO, and it
+is used only inside an access hold ('Consuming a GO').
 
-```
-bash $R9/accept/afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks ~/afldb-r9-accept/afldb-r9-4.4.txt \
-  --reverify ~/afldb-r9-accept/afldb-r9-4.5.txt --version ~/afldb-r9-accept/afldb-r9-4.6.txt \
-  --verdict <saved gate output> --verdict-exit <its exit status> --confirm ~/afldb-r9-accept/confirm.txt \
-  [--pin-rev <reviewed pin commit>]
-```
+What the checker requires (each part prints `ACCEPT <part> PASS|FAIL`):
 
-r10 round 2 (independent review F1): the saved 4.4-4.6 and gate verdict cannot show an access change made AFTER them, so the checker also requires `--confirm`: a wrapper `version` call made after the gate call and **immediately before the check** (`bash $R7/verify/afldb-verify-call.sh version > ~/afldb-r9-accept/confirm.txt 2>&1; cat ~/afldb-r9-accept/confirm.txt`). Its authenticated production RESULT must be after the verdict, on the same boot, with the 4.5 bundle and the same access epoch, and at most 10 min before the check (`failed=confirm` or `failed=access` otherwise). Act on GO at once: an access change after the confirm call is outside what any saved transcript can show, and every `afldb-phase4.sh` action prints VOID for an earlier GO too. A back-out or `invalidate` between the gate call and the confirm is caught (`failed=access`).
+* **(a)–(e)** as in r9/r10: the 4.4 owner checks PASS, the 4.5 re-verification, a 4.6 version check after both, the gate verdict
+  after 4.6 with exit 0, the same production boot throughout, and freshness: the verdict at most 3 h after the OLDER of 4.4 and 4.5
+  (R9-F-11) and the check at most 1 h after the verdict (workstation clock; 5 min skew allowed). Only the exact token
+  `transport=production` counts; a stubbed ssh client prints `transport=production-stub` (R9-F-3), and committed test fixtures
+  (`[FIXTURE r9]`) are refused.
+* **(f) access epoch** (r10): one 32-hex epoch across 4.4, 4.5, 4.6, the verdict and the confirm call; any access change after 4.4
+  (a new epoch), on the same boot and inside the window too, is `failed=access`: repeat 4.4, 4.5, 4.6 and the gate call.
+* **(g) pin** (release-g0, r10): `--pin-rev "$PINREV"` is the reviewed commit that added the qualification pin
+  (`$R9/offhost/QUALIFIED-ENDPOINT`, QUALIFY-OFFHOST.md §4), and `V7` is the `git archive` export of exactly that commit
+  (`ws-v7`). The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
+  checkout's HEAD, and (r11) `PINREV` must be an ancestor of, or equal to, the reviewed commit. `ng-pre` does not take it. (F4) The
+  checker binds the pin's bytes, not the wrapper's: that 4.6 and the G0 call ran from an unedited export is `ws-v7`'s check of
+  `P_VERIFY` and `P_BUNDLE`.
+* **(h) confirm** (r10 round 2): a wrapper `version` call made after the gate call and immediately before the check (the second line
+  of `ws-gate-g0`): its authenticated production RESULT is after the verdict, on the same boot, with the 4.5 bundle, and at most
+  10 min before the check.
+* **(i) authority** (r11, Astra case 2; replaces r10 F2's local comparison as the revocation control). The checker asks
+  `https://github.com/stuv1983/afldb.git` (read-only `git ls-remote`) for `refs/heads/main` and for the review record
+  `refs/tags/afldb-gate-reviewed`. Both must name the same commit, and `CK`'s HEAD must be that commit, with the checker file and
+  `$R9/accept/SHA256SUMS` byte-identical to their committed blobs. `failed=authority` names which of these failed: the remote
+  unreachable, the ref or the record absent, an unreviewed tip (the ref moved past the record), a stale checkout (HEAD is not the
+  reviewed commit), or a checker that is not the checkout's committed bytes. GO then prints `checker-rev=<HEAD> authority-record=<the
+  reviewed commit>` beside `pin-rev=`, and the release or R6 record keeps them. A checkout left at an older commit fails, whatever its
+  own files say: two local values can no longer authorise each other. Before PR 5 is merged and Stu has set the record tag, every
+  production acceptance therefore STOPs here (r11 README, decisions).
 
-r10: for `release-g0`, `--pin-rev` is **required**: the commit, in this clone, that added the reviewed qualification pin
-(`$R9/offhost/QUALIFIED-ENDPOINT`, QUALIFY-OFFHOST.md §3), and the 4.6 and G0 calls must have run from a `git archive` export of that
-commit. The checker reads the pin from that commit and requires its sha256 to equal the `qual-sha256=` of 4.6 and of the G0 PASS
-(`failed=pin` otherwise: an export without the pin, a fixture-format pin, or an edited pin). `ng-pre` does not take it.
-r10 round 2 (F2): run the checker with the owner clone's **current reviewed head** checked out; the pin at `--pin-rev` must equal the
-pin at that HEAD, so a pin revoked or superseded later (QUALIFY-OFFHOST.md "Revocation") fails `failed=pin` with its old
-`--pin-rev`. (F4) The checker binds the pin's bytes, not the wrapper's: that 4.6 and the G0 call ran from an unedited `git archive`
-export of that commit is the owner's procedure step (QUALIFY-OFFHOST.md §4 step 7), not something the checker can prove.
-
-prints `GATE ACCEPT RELEASE-G0 GO transport=production` or `GATE ACCEPT NG-PRE GO transport=production` (exit 0). Run 4.4–4.6
-immediately before the gate call, on the gate day: the gate verdict must come after 4.6 and at most 3 h after the OLDER of 4.4 and
-4.5 (each of them fresh; a 4.4 left over from an earlier day is NO-GO, R9-F-11), and the checker must run at most 1 h after the verdict (workstation clock). The `BOOT-ID` lines of 4.4 and 4.5 must equal the
-`boot=` of the authenticated production RESULT lines of 4.6 and of the verdict, so a reboot between 4.4 and the gate, or evidence from
-another host, is NO-GO: repeat 4.4–4.6 (no further access change). r10: so is any access change after 4.4 (a new access epoch:
-`failed=access`), on the same boot and inside the window too: repeat 4.4, 4.5, 4.6 and the gate call. Only the exact token `transport=production` counts; a stubbed ssh
-client prints `transport=production-stub` (R9-F-3), and committed test fixtures (`[FIXTURE r9]`) are refused.
-Save a gate call as `bash $R7/verify/afldb-verify-call.sh <g0 …|a2 …> > ~/afldb-r9-accept/<g0|a2>.txt 2>&1; echo $? >
-~/afldb-r9-accept/<g0|a2>.exit; cat ~/afldb-r9-accept/<g0|a2>.txt`. Any other final line, `GATE ACCEPT REHEARSAL …` included, is
-NO-GO: no release and no reboot.
+Any other final line, `GATE ACCEPT REHEARSAL …` included, is NO-GO: no release and no reboot.
 
 ## 8. streamanator variant (G0b handoff: off-host verifier install, pull-source change)
 
@@ -571,7 +834,7 @@ same-boot back-out prints VOID, a new 4.6 and verdict judged with the saved 4.4/
 are BLOCKED. Phase 4's own fixtures (refused first entry then a retry in a new directory, two grants one selected, an old or
 mismatched snapshot rejected before mutation, invalidate) are `$R10/phase4/p4-run.sh`.
 
-Re-run with `--verify-rev 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d` after the commit.
+(r10 note; r11 supersedes it: the r11 runs and their revisions are in the r11 README.)
 
 The rehearsal does **not** exercise:
 
@@ -593,20 +856,21 @@ The rehearsal does **not** exercise:
 | 1.4–1.5b | `K=…; setpriv --reuid=arm --regid=arm --init-groups --reset-env /usr/bin/cat /home/arm/afldb_admin.pub < /dev/null > $K`; the 1.5a shape test (one trailing CR stripped, then `KEY-SHAPE-OK`) and the 1.5b fingerprint test (`KEY-FP-MATCH`) | [CON] | the carried key is one bare ed25519 line and is the workstation's | no `KEY-SHAPE-OK` or no `KEY-FP-MATCH`: **STOP**, the carried key is malformed or not the workstation key |
 | 1.6–1.10 | `useradd -m -U -s /bin/bash afldb-admin`; `passwd afldb-admin`; `usermod -a -G sudo afldb-admin`; `chmod 0750 /home/afldb-admin`; `install … $K.line …/authorized_keys` (the type and key fields only); checks | [CON] | the admin account with its own key and password | any unexpected value |
 | 1.11–1.13 | `ADM`; `id; sudo -k; sudo -v; sudo -l`; twice, in new connections | [WS], [ADM] | the admin path reaches root, twice | host key mismatch or failure |
-| 2.1.1–2.1.3 | `git rev-parse 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d^{commit}`; `git archive … -o ~/afldb-r8-stage.tar`; `sha256sum` | [WS] | workstation bytes and expected digests | a pin differs |
-| 2.1.4 | `ADM 'umask 077; set -C; cat > ~/afldb-r8-stage.tar' < ~/afldb-r8-stage.tar` | [WS]→[ADM] | bytes over the admin path | none |
-| 2.1.5–2.1.8 | `sha256sum $T`; extract; stage owner checks and the Phase 4 script; `sha256sum -c` | [ADM-ROOT] | the same bytes on production | TAR or pin differs |
+| 2.1.1–2.1.3 | blocks `ws-vars`, then `ws-stage` (§A) | [WS] | workstation bytes; every digest equals the reviewed pin table | any `STOP`: STOP |
+| 2.1.4 | block `ws-send` | [WS]→[ADM] | bytes over the admin path | none |
+| 2.1.5–2.1.8 | blocks `adm-vars`, then `adm-stage` | [ADM-ROOT] | the same bytes on production | any `STOP`: STOP |
 | 2.2 | `env -i … afldb-owner-checks.sh --admin afldb-admin --admin-fp SHA256:…` | [ADM-ROOT] | the Phase 2 facts | expected BLOCKED (B1, B2, B3; B3 classified at 4.0) only; any other FAIL/UNKNOWN: resolve |
-| 3.1–3.6 | stage `$BK`; `sha256sum -c`; `install-backup.sh $BK`; pg lines; reload; `verify-backup-install.sh`; `verify-backup-install.sh --as-arm` | [ADM-ROOT] | sealed backup installed and checked | FAIL or `REFUSED` |
-| 3.7–3.11 | verify key over [ADM]; stage `$VF`; `install-verify.sh --role prod --key …`; `verifier-db.sql`; pg lines; `verify-verify-install.sh --role prod` | [ADM-ROOT] | verifier installed and checked | FAIL or `REFUSED` |
+| 3.1–3.6 | block `adm-backup-stage` (3.1–3.2); `install-backup.sh $BK`; pg lines; reload; `verify-backup-install.sh`; `verify-backup-install.sh --as-arm` | [ADM-ROOT] | sealed backup installed and checked | `STOP`, FAIL or `REFUSED` |
+| 3.7–3.11 | verify key over [ADM]; block `adm-verify-stage` (3.8, `P_VERIFY`); `install-verify.sh --role prod --key …`; `verifier-db.sql`; pg lines; `verify-verify-install.sh --role prod` | [ADM-ROOT] | verifier installed and checked | `STOP`, FAIL or `REFUSED` |
 | 3.12 | Phase 2 again | [ADM-ROOT] | installs do not close F1 | any new FAIL |
-| 3.13 | `bash $R7/verify/afldb-verify-call.sh version` | [WS] | installation diagnostic only: the verifier answers. **Not** GO evidence while 3.12 is BLOCKED | production VERSION STOP: **STOP** |
+| 3.13 | blocks `ws-v7` (defines `V7` once), `ws-kh` (once per workstation), `ws-3.13` | [WS] | installation diagnostic only: the verifier answers. **Not** GO evidence while 3.12 is BLOCKED | `STOP ws-v7`; production VERSION STOP: **STOP** |
 | 3.end | — | — | **Phase 3 ends in STOP**: the owner checks are BLOCKED (B1, B2, B3). No release, NG-PRE or reboot on Phase 3 outputs | — |
 | 4.0 | `env -i … $P4/afldb-phase4.sh entry [--remove-grant TOKEN]…` (one token per reviewed grant to remove) | [ADM-ROOT], console open | a new attempt directory, classification, exact back-out; `RESULT PASS change=…`; **write down `PHASE4 STATE`, `PHASE4 SEAL` and the printed apply, verify and back-out commands** | `REFUSED`: STOP; decide each named grant (its token is printed) and re-run 4.0 |
 | 4.1 | the printed apply command (`… apply --state <dir> --seal <sha256>`) | [ADM-ROOT], console open | only the approved change; a new access epoch | `REFUSED`/`FAIL`: STOP |
 | 4.2 | the printed verify command | [ADM-ROOT] | realised change = plan; arm not allowed to sudo | STOP: back-out, then dispose of the residual separately; never back to 4.1 |
 | 4.3 | new `ADM`; `sudo -k; sudo -v` | [WS], [ADM] | admin path survives | fails: back-out in [CON] with **the back-out command printed for this attempt** (`… backout --state <dir> --seal <sha256>`) → `PHASE4 BACKOUT RESULT PASS` |
-| 4.4–4.6 | `BOOT-ID` and `ACCESS-EPOCH` lines plus the Phase 2 command `\| tee /root/afldb-r9-4.4.txt`; a new [ADM-ROOT] with both install checks and `verify-verify-install.sh --role prod`, after `BOOT-ID` and `ACCESS-EPOCH` lines, `\| tee /root/afldb-r9-4.5.txt`; copy both to [WS] (4.5a); wrapper `version \| tee ~/afldb-r9-accept/afldb-r9-4.6.txt` | [ADM-ROOT], [WS] | `OWNER CHECKS RESULT PASS`; both installs intact with arm out of `sudo`; VERSION PASS after both; all three saved on [WS], one access epoch | BLOCKED or FAIL: F1 stays open. **Any later permission change or back-out voids all three and the gate verdict, same boot and inside 3 h included: repeat 4.4–4.6 and G** (record an outside change first with `afldb-phase4.sh invalidate --reason …`) |
-| G | the gate call saved with its exit status, then **immediately** the confirm `version` call saved as `confirm.txt`, then `bash $R9/accept/afldb-gate-accept.sh --gate release-g0\|ng-pre … --confirm ~/afldb-r9-accept/confirm.txt` (release-g0: `--pin-rev <reviewed pin commit>`, current reviewed head checked out); act on GO at once | [WS] | `GATE ACCEPT RELEASE-G0 GO transport=production` or `GATE ACCEPT NG-PRE GO transport=production`, exit 0 | any other final line: **NO-GO** (no release, no reboot) |
+| 4.4–4.6 | `BOOT-ID` and `ACCESS-EPOCH` lines plus the Phase 2 command `\| tee /root/afldb-r9-4.4.txt`; a new [ADM-ROOT] (`adm-vars` first) with both install checks and `verify-verify-install.sh --role prod`, after `BOOT-ID` and `ACCESS-EPOCH` lines, `\| tee /root/afldb-r9-4.5.txt`; copy both to [WS] (4.5a); block `ws-4.6` | [ADM-ROOT], [WS] | `OWNER CHECKS RESULT PASS`; both installs intact with arm out of `sudo`; VERSION PASS after both; all three saved on [WS], one access epoch | BLOCKED or FAIL: F1 stays open. **Any later permission change or back-out voids all three and the gate verdict, same boot and inside 3 h included: repeat 4.4–4.6 and G** (record an outside change first with `afldb-phase4.sh invalidate --reason …`) |
+| G | blocks `ws-gate-g0` (or its NG-PRE form: the gate call saved with its exit status, then **immediately** the confirm call), then `ws-accept` at once (from `CK`; release-g0 with `--pin-rev "$PINREV"`) | [WS] | `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …`, exit 0, with `checker-rev=` and `authority-record=` | any other final line (`failed=authority` included): **NO-GO** (no release, no reboot) |
+| H | block `adm-hold` with the GO line's `access-epoch=` and `boot=`; a root action as its child (`… hold … -- systemctl reboot`), or a bracket of `hold-status --hold-id <id>` before and after (release P2–P5); then `release` | [ADM-ROOT] | `PHASE4 HOLD ACTIVE …` before the action; no supported access change can run until `PHASE4 HOLD RELEASED …` | `PHASE4 HOLD REFUSED: VOID …`: the GO is void; repeat 4.4–4.6, G and H. A bracket that does not show the same hold-id ACTIVE twice: record it and stop (Phase 4 'Consuming a GO') |
 | 4.7 | close [CON] | [CON] | — | only after 4.3–4.6 |
 | S | Qualify an independent off-host endpoint by `$R9/offhost/QUALIFY-OFFHOST.md` (r10 §3: candidate evidence by `candidate-g0`/`candidate-version`, owner review, pin commit, then the gate from an export of that commit; Q1–Q7, record, second reader). streamanator is refused | the endpoint's console / its [ADM-ROOT] / [WS] | G0B independent of streamanator's arm | no committed pin, or the off-host `version` line is not PASS with `qualification=pinned`: G0 STOPs and the release stops before P2. There is no arm-attested alternative |
