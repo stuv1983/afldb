@@ -14,7 +14,8 @@
 # set lacks them; production root has them) --security-opt apparmor=unconfined. Labels r7v.run=<RID> on the image and containers.
 # r8: the image adds sudo, used only by r8-sudo-on (arm gets sudo INSIDE the prod container for scenario h; r8-sudo-off removes it).
 # r10: m-prep <case> <token>... and m-manual <name> drive scenario m (receipt cases; see r7v-container.sh m-stage).
-# Usage: bash r7v-host.sh <WS> <RID> up|hostile|tamper|untamper|forge|unforge|r8-sudo-on|r8-sudo-off|r8-libsh|pull-log|r9-drop-end|r9-restore-end|r9-drop-dispatch|m-prep|m-manual|down [--keep-image]
+# r11: console-fp is scenario o's "independent console" stand-in: root in each container reads its own ed25519 host key fingerprint.
+# Usage: bash r7v-host.sh <WS> <RID> up|hostile|tamper|untamper|forge|unforge|r8-sudo-on|r8-sudo-off|r8-libsh|pull-log|r9-drop-end|r9-restore-end|r9-drop-dispatch|m-prep|m-manual|console-fp|down [--keep-image]
 set -uo pipefail; export LC_ALL=C
 [ "$(hostname)" != afldb-prod ] || { echo "REFUSED: rehearsal never runs on production"; exit 2; }
 WS=${1:?workspace}; RID=${2:?rid}; CMD=${3:?command}; KEEP=${4:-}
@@ -94,6 +95,8 @@ m-prep) # r10 scenario m: m-prep <case> <token>...  (tokens as r7v-container.sh 
 m-manual) # r10 scenario m4: m-manual <name>: make the denied source file readable, then the owner's retry BY HAND (not cron)
   docker exec "$B" bash "$CT" m-stage "allow:${4:?name}" && docker exec "$B" bash "$CT" m-manual
   docker exec "$B" bash "$CT" pull-log | tail -n 40 | sed 's/^/   pull-log | /';;
+console-fp) # r11 scenario o: the console stand-in (root, docker exec), never the transport the enrolment used
+  for c in "prod $A" "offhost $B"; do echo "R7V CONSOLE ${c%% *} $(docker exec -u root "${c#* }" ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub)"; done;;
 down)
   n=$(docker ps -aq --filter "label=$LBL" | wc -l); [ "$n" = 0 ] || docker ps -aq --filter "label=$LBL" | xargs -r docker rm -f > /dev/null
   [ "$KEEP" = --keep-image ] || docker rmi "$IMG" > /dev/null 2>&1

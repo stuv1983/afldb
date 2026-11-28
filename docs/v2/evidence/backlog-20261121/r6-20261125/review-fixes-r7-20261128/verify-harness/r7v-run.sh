@@ -42,6 +42,17 @@
 #                      answers STOP and the wrapper says "possession only ... complete-at missing"; restored. l2 (LAST, after b):
 #                      the journal holding the 03:10 dispatch is vacuumed: "possession only ... dispatch-at missing"
 #   j  also runs version unqualified: production PASS line, off-host "no qualified off-host endpoint" STOP, exit 1
+#   r11 addition (fresh workstation; the wrapper's --known-hosts <file>):
+#   o  fresh-workstation  a DEDICATED known_hosts that starts EMPTY: a candidate call before enrolment is refused (exit 1, no
+#                      OWNER VERDICT, no COMPLETE); each exact rehearsal target is enrolled by QUALIFY-OFFHOST's enrol (rehearsal form:
+#                      -F <rehearsal config> for -F none) only after its fingerprint equals the "independent console" stand-in (root
+#                      in that container: ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub, by docker exec); a console MISMATCH is the
+#                      documented STOP (nothing enrolled, the file unchanged) and the candidate call stays refused; candidate-version and
+#                      candidate-g0 then give CANDIDATE EVIDENCE ... COMPLETE, exit 3, no OWNER VERDICT; a streamanator-named line for
+#                      the candidate key in the DEFAULT known_hosts is still refused with --known-hosts; then ONE $V7 (git archive of
+#                      the pin commit C1 of scenario n) serves the 4.6 version, the gate g0 and the confirm version, all --known-hosts.
+#                      Each call's own wrapper exit and decisive line are logged apart from the harness's judgment of it.
+# r11: the worktree is the one holding this script (git rev-parse --show-toplevel), no longer a fixed path.
 # Logs: verify-harness/logs/<RID>-*.log (workstation), or --log-dir. Containers, image, workspace and test keys are removed at the end.
 # Development only (never in a recorded run): R7V_IMAGE=<kept image> reuses an image; --keep-image keeps it; R7V_KEEP_CTRS=1 keeps
 # the containers and workspace for inspection (the summary prints the `down` command).
@@ -49,7 +60,7 @@ set -uo pipefail; export LC_ALL=C
 VREV=; KEEPIMG=; LOGDIR=
 while :; do case ${1:-} in --verify-rev) VREV=${2:?rev}; shift 2;; --keep-image) KEEPIMG=--keep-image; shift;; --log-dir) LOGDIR=${2:?dir}; shift 2;; *) break;; esac; done
 RID=${1:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
-WT=/d/dev/afldb-closeout-20261127
+WT=$(cygpath -u "$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)") || { echo "STOP cannot find the worktree holding r7v-run.sh"; exit 2; }
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 HV=$WT/$R7/verify-harness; LOGS=$HV/logs
 case $LOGDIR in "") ;; /*) LOGS=$LOGDIR;; *) LOGS=$WT/$LOGDIR;; esac; mkdir -p "$LOGS"
@@ -429,6 +440,110 @@ out=$(HOME="$KDM/nhome" AFLDB_VERIFY_SSH="$KD/n-never" bash "$KD/exp1/$R7/verify
 if [ "$N7" = 1 ] && grep -q '^OWNER VERDICT G0 STOP transport=production-stub .*step=qualification .*qualification=refused' <<< "$out" && [ "$(wc -l < "$KD/n-never.log")" = 0 ]; then NL+="production-on-fixture-pin:refused(no-ssh) "
 else NL+="production-on-fixture-pin:UNEXPECTED($N7) "; NOK=0; fi
 [ "$NOK" = 1 ] && res n "PASS candidate-sequence: $NL" || res n "FAIL candidate-sequence: $NL"
+
+# ---- o (r11): a FRESH WORKSTATION with a DEDICATED known_hosts. Runs after n (it reuses n's owner clone and pin commit C1) and
+# before l/b/m (which damage the off-host evidence). Each wrapper call's own exit status and decisive line(s) are logged as
+# "[HARNESS] CALL", and the harness's judgment of that call separately as "[HARNESS] CHECK" (a CHECK PASS on an expected nonzero exit
+# says so).
+LO=$LOGS/$RID-o-fresh-workstation.log; hdr o "$LO"
+OOK=1; OL=
+mkdir -p "$KD/fresh-ws"; KH=$KD/fresh-ws/known_hosts; KHM=$(cygpath -m "$KH")
+[ -e "$KH" ] || : > "$KH"
+khs() { sha256sum < "$KH" | cut -c1-64; }
+khl() { { echo "[HARNESS] $1: dedicated known_hosts sha256 $(khs), $(grep -c . "$KH") line(s); ssh-keygen -lf:"; ssh-keygen -lf "$KH" 2>&1 | sed 's/^/     /'; } >> "$LO"; }
+ochk() { # id ok want-exit: the wrapper's own exit and decisive line(s), then the harness's judgment
+  local id=$1 ok=$2 want=$3
+  { echo "[HARNESS] CALL $id: wrapper exit $WRC; decisive line(s):"; grep -E '^(OWNER VERDICT|CANDIDATE EVIDENCE|STOP |usage: )' <<< "$WOUT" | sed 's/^/     /'
+    echo "[HARNESS] CHECK $id: $([ "$ok" = 1 ] && echo PASS || echo FAIL) (expected wrapper exit $want$([ "$want" != 0 ] && echo '; a harness PASS here is on an expected NONZERO wrapper exit'))"; } >> "$LO"
+  OL+="$id:exit$WRC$([ "$ok" = 1 ] || echo '(UNEXPECTED)') "; [ "$ok" = 1 ] || OOK=0; }
+kwcall() { wcall "$LO" --known-hosts "$KHM" "$@"; }
+noverdict() { ! grep -q '^OWNER VERDICT' <<< "$WOUT"; }
+nocomplete() { ! grep -qE '^CANDIDATE EVIDENCE [A-Z0-9]+ COMPLETE( |$)' <<< "$WOUT"; }
+khhdr() { grep -q "^== afldb-verify-call .* known-hosts=$KHM kh-sha256=$(khs)\$" <<< "$WOUT"; }
+# the "independent console" stand-in: root in each container reads its own ed25519 host key fingerprint
+CON=$("${DEVSSH[@]}" "$HOSTSH console-fp" 2>&1); printf '%s\n' "$CON" | sed 's/^/[CONSOLE stand-in] /' >> "$LO"
+CFP_P=$(awk '$1 == "R7V" && $2 == "CONSOLE" && $3 == "prod" {print $5}' <<< "$CON"); CFP_O=$(awk '$1 == "R7V" && $2 == "CONSOLE" && $3 == "offhost" {print $5}' <<< "$CON")
+if [[ $CFP_P =~ ^SHA256:[A-Za-z0-9+/]{43}$ && $CFP_O =~ ^SHA256:[A-Za-z0-9+/]{43}$ && $CFP_O == "$OFP" ]]; then OL+="console:prod,offhost(offhost=harness-pin-key) "
+else OL+="console:UNEXPECTED($CFP_P/$CFP_O) "; OOK=0; fi
+khl "o0 created empty"
+# o1: before any enrolment the candidate call is refused (no connection is made: the host key check comes first)
+kwcall candidate-version --host r7v-offhost --address r7v-offhost --hostkey "$CFP_O" --utc-offset "$OFFOFF"
+ok=0; [ "$WRC" = 1 ] && noverdict && nocomplete && khhdr && grep -q "^CANDIDATE EVIDENCE VERSION INCOMPLETE .*is not among the owner's known_hosts keys for r7v-offhost in the dedicated --known-hosts file" <<< "$WOUT" && ok=1
+ochk o1-candidate-version-before-enrolment "$ok" 1
+# QUALIFY-OFFHOST's enrol, REHEARSAL form: -F <the rehearsal ssh config> in place of -F none, the rehearsal target name as ADDRESS
+enrol() { # enrol ADDRESS SHA256:FP   (FP read at that host's independent console)
+  local t; t=$(mktemp)
+  C:/Windows/System32/OpenSSH/ssh.exe -F "$KDM/cfg" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$(cygpath -m "$t")" -o GlobalKnownHostsFile="$(cygpath -m "$t")" -o HostKeyAlgorithms=ssh-ed25519 -o PubkeyAuthentication=no -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o ConnectTimeout=30 "enrol@$1" true
+  if [ "$(grep -c . "$t")" = 1 ] && [ "$(ssh-keygen -lf "$t" | awk '{print $2}')" = "$2" ]; then cat "$t" >> "$KH"; echo "PASS enrolled $1 $2"; else echo "STOP $1: the key it offered is not $2; nothing enrolled"; fi
+  rm -f "$t"; }
+oenrol() { # id address console-fp expected(PASS|STOP)
+  local id=$1 out before after ok=0; before=$(khs)
+  sleep 4; out=$(enrol "$2" "$3" 2>&1); after=$(khs)
+  { echo "\$ enrol $2 $3   (rehearsal form; ssh output, then the documented PASS/STOP line)"; printf '%s\n' "$out" | tr -d '\r' | sed 's/^/     /'; } >> "$LO"
+  case $4 in
+    PASS) grep -q "^PASS enrolled $2 $3\$" <<< "$out" && [ "$before" != "$after" ] && ok=1;;
+    STOP) grep -q "^STOP $2: the key it offered is not $3; nothing enrolled\$" <<< "$out" && [ "$before" = "$after" ] && ok=1;;
+  esac
+  echo "[HARNESS] ENROL $id: $(grep -E '^(PASS|STOP) ' <<< "$out" | tail -1); known_hosts sha256 before $before after $after; CHECK $([ $ok = 1 ] && echo PASS || echo FAIL) (expected $4)" >> "$LO"
+  OL+="$id:$(grep -oE '^(PASS|STOP)' <<< "$out" | tail -1)$([ $ok = 1 ] || echo '(UNEXPECTED)') "; [ "$ok" = 1 ] || OOK=0; khl "after $id"; }
+oenrol o2-enrol-prod r7v-prod "$CFP_P" PASS
+# o3: the console says one key, the network offers another (stand-in: the prod container's console fingerprint is compared with the
+# off-host target's key): the documented STOP, nothing enrolled, and the candidate call stays refused
+oenrol o3-enrol-offhost-console-mismatch r7v-offhost "$CFP_P" STOP
+kwcall candidate-version --host r7v-offhost --address r7v-offhost --hostkey "$CFP_O" --utc-offset "$OFFOFF"
+ok=0; [ "$WRC" = 1 ] && noverdict && nocomplete && khhdr && grep -q "^CANDIDATE EVIDENCE VERSION INCOMPLETE .*is not among the owner's known_hosts keys for r7v-offhost in the dedicated --known-hosts file" <<< "$WOUT" && ok=1
+ochk o3-candidate-version-after-mismatch "$ok" 1
+oenrol o4-enrol-offhost r7v-offhost "$CFP_O" PASS
+ok=0; [ "$(ssh-keygen -lf "$KH" | awk '{print $2" "$3}' | sort | tr '\n' '|')" = "$(printf '%s\n' "$CFP_O r7v-offhost" "$CFP_P r7v-prod" | sort | tr '\n' '|')" ] && [ "$(grep -c . "$KH")" = 2 ] && ok=1
+echo "[HARNESS] CHECK o4-known-hosts-content: $([ $ok = 1 ] && echo PASS || echo FAIL) (exactly the two enrolled lines, each the console fingerprint for its exact target)" >> "$LO"
+OL+="o4-content:$([ $ok = 1 ] && echo 2-lines-console-match || echo UNEXPECTED) "; [ "$ok" = 1 ] || OOK=0
+# o5/o6: candidate collection with the dedicated file: COMPLETE, exit 3, never an OWNER VERDICT
+sleep 4; kwcall candidate-version --host r7v-offhost --address r7v-offhost --hostkey "$CFP_O" --utc-offset "$OFFOFF"
+ok=0; [ "$WRC" = 3 ] && noverdict && khhdr && grep -q '^-- host key: the dedicated --known-hosts file (kh-sha256 in the header) holds the pinned ' <<< "$WOUT" \
+  && grep -q '^CANDIDATE EVIDENCE VERSION COMPLETE transport=rehearsal .*host=r7v-offhost role=offhost .*qualification=candidate qual-sha256=none' <<< "$WOUT" && ok=1
+ochk o5-candidate-version "$ok" 3
+sleep 4; kwcall candidate-g0 "$DAY" --host r7v-offhost --address r7v-offhost --hostkey "$CFP_O" --utc-offset "$OFFOFF"
+ok=0; [ "$WRC" = 3 ] && noverdict && khhdr && grep -q '^AFLDB-VERIFY RESULT G0 PASS ' <<< "$WOUT" && grep -q '^AFLDB-VERIFY RESULT G0B PASS ' <<< "$WOUT" \
+  && grep -q '^CANDIDATE EVIDENCE G0 COMPLETE transport=rehearsal .*qualification=candidate qual-sha256=none candidate-hostkey=' <<< "$WOUT" && ok=1
+ochk o6-candidate-g0 "$ok" 3
+# o7: a streamanator-named line for the candidate's key in the DEFAULT known_hosts (here: the rehearsal config's UserKnownHostsFile)
+# is still refused with --known-hosts
+{ cat "$KD/known_hosts"; echo "streamanator $(sed -n 's/^R7V HOSTKEY offhost //p' "$SETUP")"; } > "$KD/known_hosts-stream"
+sed "s#$KDM/known_hosts\$#$KDM/known_hosts-stream#" "$KD/cfg" > "$KD/cfg-stream"
+WOUT=$(bash "$CALL" --rehearsal "$KDM/cfg-stream" --key "$KV" --known-hosts "$KHM" candidate-version --host r7v-offhost --address r7v-offhost --hostkey "$CFP_O" --utc-offset "$OFFOFF" 2>&1); WRC=$?
+{ echo "\$ bash afldb-verify-call.sh --rehearsal <cfg whose default known_hosts adds 'streamanator <the candidate key>'> --key <fresh verify key> --known-hosts <dedicated> candidate-version ..."
+  echo "[HARNESS] default known_hosts lines naming streamanator: $(grep -c '^streamanator ' "$KD/known_hosts-stream"); config known_hosts lines: $(grep -c 'known_hosts-stream$' "$KD/cfg-stream")"; printf '%s\n' "$WOUT"; echo "[HARNESS] wrapper exit $WRC"; } >> "$LO"
+ok=0; [ "$WRC" = 1 ] && noverdict && nocomplete && [ "$(grep -c 'known_hosts-stream$' "$KD/cfg-stream")" = 2 ] \
+  && grep -q "^CANDIDATE EVIDENCE VERSION INCOMPLETE .*is one the owner's known_hosts records for streamanator" <<< "$WOUT" && ok=1
+ochk o7-streamanator-key-in-default-file "$ok" 1
+# o8: the post-review flow. $V7 is defined ONCE, as the git archive export of the pin commit (scenario n's C1, a rehearsal-format pin),
+# and the 4.6 version, the release g0 and the confirm version all run $V7's wrapper with --known-hosts.
+if [ -n "${NC1:-}" ] && [ -n "${NPS:-}" ]; then
+  V7=$KD/v7; mkdir -p "$V7"
+  git -C "$SR" -c core.autocrlf=false -c core.eol=lf archive --format=tar "$NC1" "$R7/verify" "$R9P/offhost" | tar -x -C "$V7"
+  echo "[HARNESS] V7 defined once: V7=\$(export of: git archive --format=tar $NC1 \$R7/verify \$R9/offhost); its pin sha256 $(sha256sum < "$V7/$R9P/offhost/QUALIFIED-ENDPOINT" | cut -c1-64) (committed pin $NPS); its wrapper sha256 $(sha256sum < "$V7/$R7/verify/afldb-verify-call.sh" | cut -c1-64)" >> "$LO"
+  vcall() { # name args...: $V7's wrapper, rehearsal transport, --known-hosts, no --qualification-fixture
+    local nm=$1; shift
+    WOUT=$(bash "$V7/$R7/verify/afldb-verify-call.sh" --rehearsal "$CFG" --key "$KV" --known-hosts "$KHM" "$@" 2>&1); WRC=$?
+    printf '%s\n' "$WOUT" > "$KD/o-$nm.txt"
+    { echo "\$ bash \$V7/\$R7/verify/afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> --known-hosts <dedicated> $*"; printf '%s\n' "$WOUT"; echo "[HARNESS] wrapper exit $WRC"; } >> "$LO"; }
+  sleep 4; vcall v46 version
+  ok=0; [ "$WRC" = 0 ] && khhdr && grep -q "^OWNER VERDICT VERSION PASS transport=rehearsal host=afldb-prod role=prod .*qualification=FIXTURE qual-sha256=$NPS\$" <<< "$WOUT" \
+    && grep -q "^OWNER VERDICT VERSION PASS transport=rehearsal host=r7v-offhost role=offhost .*qualification=FIXTURE qual-sha256=$NPS\$" <<< "$WOUT" && ok=1
+  ochk o8a-V7-4.6-version "$ok" 0
+  sleep 4; vcall g0 g0 "$DAY"
+  ok=0; [ "$WRC" = 0 ] && khhdr && [[ $(vline "$WOUT") == "OWNER VERDICT G0 PASS transport=rehearsal"*" qualification=FIXTURE qual-sha256=$NPS" ]] && ok=1
+  ochk o8b-V7-release-g0 "$ok" 0
+  sleep 4; vcall confirm version
+  ok=0; [ "$WRC" = 0 ] && khhdr && [ "$(grep -c "^OWNER VERDICT VERSION PASS transport=rehearsal .*qualification=FIXTURE qual-sha256=$NPS\$" <<< "$WOUT")" = 2 ] && ok=1
+  ochk o8c-V7-confirm-version "$ok" 0
+  # information only (not judged): the gate checker in the owner clone on these three transcripts (4.4/4.5 are placeholders here)
+  out=$(bash "$SR/$R9P/accept/afldb-gate-accept.sh" --rehearsal --gate release-g0 --owner-checks "$KD/n-cand-g0.txt" --reverify "$KD/n-cand-g0.txt" \
+    --version "$KD/o-v46.txt" --verdict "$KD/o-g0.txt" --verdict-exit 0 --confirm "$KD/o-confirm.txt" --pin-rev "$NC1" 2>&1)
+  { echo "[HARNESS] information only: afldb-gate-accept.sh --rehearsal --gate release-g0 ... --pin-rev $NC1 on the V7 transcripts:"; printf '%s\n' "$out" | sed 's/^/     /'; } >> "$LO"
+  OL+="info-checker:$(grep -oE '^ACCEPT (pin|version|verdict|confirm) (PASS|FAIL)' <<< "$out" | awk '{print $2"="$3}' | tr '\n' ',') "
+else OL+="V7:UNEXPECTED(no pin commit from scenario n) "; OOK=0; fi
+[ "$OOK" = 1 ] && res o "PASS fresh-workstation: $OL" || res o "FAIL fresh-workstation: $OL"
 
 # ---- l1 (r9): the copy is present and qualified (FIXTURE), but the pull log's END is missing: possession only
 LL=$LOGS/$RID-l-possession-only.log; hdr l "$LL"
