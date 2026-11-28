@@ -23,11 +23,41 @@ when given `--authority-remote` (production refuses that flag), so no flag or va
 GO. r10's local comparison (pin at `--pin-rev` = pin at HEAD) is kept, but it no longer carries revocation: a stale checkout satisfies
 it trivially, which is the defect Astra named.
 
-@@CASE2A@@
+**Rehearsal (disposable remote, the real entry point).** `accept/authority-rehearsal.sh`: a bare `file://` remote with `main`
+and the record tag; the owner's clone and export at commit A, qualified at A. Revocation at reviewed commit B (pin removed, tag moved to
+B) and supersession at B′ (pin replaced): with the clone and the export still at A, the checker run from that clone prints
+`NO-GO failed=authority reason="authority: stale checkout: checker HEAD A is not the reviewed B …"` (exit 1). The same run
+without the authority check (r10's local comparison) still says GO, which is the gap closed. Positive controls: the clone at B′ with
+B′'s pin, `--pin-rev` B′, prints `GO … pin-rev=B′ checker-rev=B′ authority-record=B′` (exit 0). Also refused: an unreviewed tip
+(main past the tag), an unreachable remote, a deleted record, a working-tree edit of the checker, and a `--pin-rev` that is not an
+ancestor of the record. 15 runs, all as expected. The r11 suite (106 cases: the 76 r10 cases plus 30 for part (i)) passes; production
+cases run through the test hook, which never gives GO, so the production path against GitHub itself has never run (no network was
+allowed); its first live run will be the owner's first acceptance after D1.
+
+**Residuals.** A copy of the checker older than r11 has no part (i) and can still print GO from a stale clone; the procedure therefore
+treats a GO line without `checker-rev=` and `authority-record=` (equal to the tag's commit) as not an acceptance, and `P_ACCEPT`
+pins the r11 bytes. An edited checker can delete the check (the guarantee covers honest stale copies and stray edits, not a hostile
+workstation). Whoever can push `main` or move the tag controls acceptance: GitHub tag protection is recommended (D1). Any unreviewed
+push to `main` blocks every acceptance until the tag catches up, by design.
 
 ## Case 2b. Qualification from a fresh workstation
 
-@@CASE2B@@
+**Procedure.** QUALIFY-OFFHOST §3a and OWNER-PROCEDURE §A: `ws-kh` starts a dedicated known_hosts file `KH` empty, checks that the
+wrapper's alias `afldb` resolves to the typed `PROD_ADDR`, and enrols that exact address only when the key it offers (captured in a
+temporary file with `StrictHostKeyChecking=accept-new`) has the fingerprint read at the provider console; `q-enrol` does the same
+for the candidate's exact address. `q-vc` exports the tested revision for the candidate calls; `q-candidate` runs
+`candidate-version` and `candidate-g0` with `--known-hosts "$KH"`, and exit 3 (COMPLETE, no OWNER VERDICT) is the expected
+result. `ws-v7` defines `V7` once, from the reviewed pin commit's archive, after checking it against `P_VERIFY` and `P_BUNDLE`;
+4.6 (`ws-4.6`), release G0 (`ws-gate-g0`) and the confirm call use that `V7`, and the checker runs from the checkout `CK`
+(`ws-accept`). A STOP in `ws-v7` or `q-vc` unsets `V7`/`VC`, so no later block can use an unchecked export.
+
+**Wrapper.** `--known-hosts <file>` (before the mode): every ssh call uses one private snapshot of that file as both user and
+global known_hosts; the header names its sha256; a missing or unreadable file STOPs before any ssh call; without the option nothing
+changes. **DEV (scenario o, r7v):** empty file → candidate-version exit 1 (INCOMPLETE, not enrolled); enrol production stand-in with
+the console fingerprint → PASS; enrol the candidate with a wrong fingerprint → STOP, file unchanged, still exit 1; correct
+fingerprint → enrolled, file exactly 2 lines; candidate-version exit 3 and candidate-g0 exit 3 (COMPLETE, no OWNER VERDICT line);
+a streamanator-named key → exit 1 refused; `$V7` 4.6, g0 and confirm exit 0 with the committed pin. The production-form enrolment
+command was run once on this workstation's Windows OpenSSH 9.5p2 against streamanator (never production): PASS.
 
 ## Case 3. An access change after confirmation stops the use of GO
 
@@ -39,7 +69,21 @@ followed a saved transcript and a confirm call, so a change between the check an
 exclusively and without waiting as their first action, before any check, epoch write or change. The new `hold --epoch E --boot B`
 takes the same lock, then compares the live epoch and boot with the GO line's `access-epoch=` and `boot=` while holding it.
 
-@@CASE3@@
+**Both orderings, coordinated by FIFOs, not timing** (`afldb-phase4.sh` DEV harness, 38 scenarios; procedure harness, 50).
+*Change first:* after `invalidate` (or the printed back-out) records a new epoch, `hold --epoch <old>` prints
+`PHASE4 HOLD REFUSED: VOID: the live access epoch is <new>, not the GO's <old>` (exit 1) and nothing is held; a change still in
+progress makes `hold` refuse (lock held) and, once it records, the old GO is VOID. *Consumption first:* while a hold is ACTIVE,
+`invalidate`, the planned `apply` as printed and the printed `backout` each exit 1 with `RESULT REFUSED an access hold is
+active … nothing was changed`; the epoch file, `changes.log` and the applied record are byte-identical; the change can proceed
+exactly when the hold prints `RELEASED … refused-changes=<n>`, i.e. after the action that relied on GO has finished (with
+`hold … -- <action>` the action is the hold's child: `ACTION-DONE` is followed directly by `RELEASED … command-exit=0`). So the
+authorised action cannot run on a stale epoch: the epoch it was checked against cannot change through a supported path until it ends.
+*Failure, interrupt, retry:* a failing action returns its exit (7) and frees the lock; SIGTERM gives `RELEASED … interrupted=TERM`
+(exit 143), record removed; `kill -9` leaves a stale record that `hold-status` reports as ended and the next hold replaces;
+`kill -9` during an action keeps the lock until that action exits (changes still refused); every case was followed by a successful
+change or hold. In the owner's procedure path (procedure harness), the `adm-hold` block as printed, with the run's real epoch and boot,
+refused the printed back-out (exit 1, epoch identical, `refused-changes=1`), the back-out then passed after release, and a hold on
+the old epoch was VOID.
 
 **Residuals and the boundary left to Stu.** (1) An access change made outside `afldb-phase4.sh` takes no lock and writes no epoch;
 the rule is that no access change is made while a hold is active, and one that is made or discovered is recorded with `invalidate`
