@@ -1,0 +1,352 @@
+== r7v-run t54a4aa48 2026-11-28T20:10:07Z workstation Office user stuar; worktree HEAD 54a4aa4844e70d62e30ced4028cb861f337b83c5
+[HARNESS] inputs sent (sha256, worktree):
+   4d2437d34a5991a506228ad47410096ff7fd689ca63e07f2f58f0e08cc82d2a7  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-container.sh
+   8a60b07463ad05f6f58b37ca9cddc34fc2b41cf6fd7324b8d147fa758752d026  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-host.sh
+   b19c0ff898854d8b95770d2139b60c2b13eb92a8901109c2a075c811ebfa0cb1  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-run.sh
+   3037a8eb8b9fc26e8f0af511344e218f9b5ec3d803f7e90f8f79ed569f4c5858  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/README.md
+   5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS
+   f17d67cc5089b6c1d97c12f361bec06a1263bf7410f9c804b0dd7791e3a25314  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh
+   ca739de772b31b466bdbb9c6295c8c4646f7b1746c71d7b618d92b606aee9bfb  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/authorized_keys.template
+   15fdd32cb7bb960d569358eb0306cf7b5aec03a9289c5167929156b2b3c9215a  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/build-sums.sh
+   8dff9dfb65f9978cc1fb980f290ef62ff1692f1e8d6cf799d8e5eccab66bbb43  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/60-afldb-verify.conf
+   059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/SHA256SUMS
+   175c4a85240ce554bf3bdbbc4677b7306186cf0d7bd590d8181ef4b973ea4b4c  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/a2-core.sh
+   d80838cbb7162c3877ab9bf0c87d70a575b55fbc7f902bcc74d4bc6f9e65abd8  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-settle-failure-status.sh
+   dc7a9e86c6fa4984385eea22050cb2e50a85b9d1898dc9da7387e63894f0dd13  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-dispatch
+   048485260d5f16c3567c22f89548f5e87184584d4a069e46d876669e98145359  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-entry
+   300827fe5e89a61ecd217ef1398ad944b90916e39406ccec17c3fe62a1157d7a  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-py
+   a030bf040818706250aecc87700c1df4b010c7707fe9d9422822c9309d8920da  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-rootfacts
+   d6ea0e0c9cc454e124de0af2860792d38e5ee0038589c7edc83c94a71276c093  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-rootfacts.socket
+   f97c946d3e90c6deedc820c9dacdfb0c4661f8722e2d79d2ff22403777fb3bcc  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-rootfacts@.service
+   d2afbe6177c4fc9b27a6d7609cf803175d2e99568142e52a3d0506d50ba8bb6f  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh
+   66c2f0376d25422cff6467aaba6e98fe8922596c8252157a704959e114a83d34  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0b-core.sh
+   e8a0b13111d5564318ef5e5738386f3adb0262a081cd0d4a5f54b80683f2b369  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/lib.sh
+   a733e67b898879d03e76b7d446d0f8bfbe0dd13923a586c19b42cdffd828887e  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/sealed-origin.sh
+   f8c95fb103e7c394adcd837de6c7a55060361a38b45f9b829097dd79ce862417  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/install-verify.sh
+   062f2dd3ed1791f92059cc38438942406ba80c98dc46b069375d3ac0c07bdd3f  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/pg-auth-lines.txt
+   d7e71ed7bf8756d0b3d4d1bea38be7354f4c5cc22c79f6daa6fca0b9d7b99cd7  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/verifier-db.sql
+   4b3d5ed11cf9cb833f5ad6cb20acd885e2d640a4cd18e1663f0c441fd29ce9ff  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/verify-verify-install.sh
+   f8a18580e8638f0a0923519b4280c24c3e94f4eba5c82f23a03a65b7fb7fbdeb  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/70-afldb-backup-sealed.conf
+   e1dec9c218d9a25991a2e2e56ced05f49cbd1fbe8fcc6fa9f695ad2b21713d0f  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/README.md
+   e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/SHA256SUMS
+   2c62ff919908cddadd4ccf57bd6f0344d3aba4be2ae49a413ab13a58e8658085  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/afldb-backup-run
+   793e94bef7e9797815709da530beab09652e4cce200f7a769fdd5fb092a2ece5  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/afldb-backup-seal
+   21c33fa42acbd083ac9368907d4fb243598fb33e264058d9cf64d40b52d68fff  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/install-backup.sh
+   a733e67b898879d03e76b7d446d0f8bfbe0dd13923a586c19b42cdffd828887e  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/sealed-origin.sh
+   66b5be10f7d6a94e24e0d9c2e44c7673a777bf9dbcce774e54435625f3e3d73a  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/verify-backup-install.sh
+   edf002913282e7b1b0fe39970f652ab0120d9963a52b1696768cf928893bbdc8  deploy/afldb-backup.service
+   76a7ab3ad73377a543434f4174f7948859ac4f28978013a3fa98215fff0e9d84  deploy/afldb-backup.timer
+   c6a5b5fe573c000a908ef6dd0d7c28fc16878e1eada8fdaf3bed034c823f8b61  deploy/afldb-backup-failed.service
+   df609046a6a322db3f651d9d2c9cf1820fdb9ca0d0d4d9ae9f67c3dede1be3be  tools/maintenance/backup.sh
+   4c99c7ae57a39ebfdb65740a01bc09669be9b734dc86ce814ad1db77681e4982  deploy/release.mjs
+   d80838cbb7162c3877ab9bf0c87d70a575b55fbc7f902bcc74d4bc6f9e65abd8  deploy/afldb-settle-failure-status.sh
+   183691d90ff3777ce199b8d3d154c812532aad6be4c195f324cc3141b506350e  deploy/host-policy/needrestart-afldb-hold.conf
+   4a277b8b6e7c7c8b8d2cb347f8949260941327cd24dbd5f3664b317611648810  deploy/host-policy/apt-52-afldb-unattended.conf
+   7e2b470aed441208b990204115f892b3c0c4e9c402800a4c038aadc386105903  tools/maintenance/scheduled-backup.sh
+   fd81ca851561b977f0d580ba1a2bfdc75a1cb7612958e215f32fec5e1e746792  docs/v2/evidence/backlog-20261121/kits/afldb-offhost-pull-daily.sh
+   d9544e2638865e2acc8b1e5cc2effc2d08413395fc1e1eff4769b2c3229649f8  tools/maintenance/offhost-pull.sh
+   1b3f7d6547c85a0a907d1ef8613e1f9bd058fb6bb40c4bed4099a514ed7a5525  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/accept/afldb-gate-accept.sh
+   81f638dc03fd58039ae48527c6880c4679aaa8698a88dc9d5fe6b7e3bd3cb621  docs/v2/evidence/release-17822b29-20261124/scripts/r1-g0-dump.sh
+   97b85721690ea31e2ddb5b73a6f2f4e88444363ed542c0923d1cfb49c2abe218  docs/v2/evidence/backlog-20261121/r6-20261125/r6-pre-verify.sh
+[TRANSPORT] pre-send verification against 54a4aa4844e70d62e30ced4028cb861f337b83c5:
+   untracked files in the sent directories: 0
+   result: every sent file equals its blob at 54a4aa4844e70d62e30ced4028cb861f337b83c5
+PASS bundle digest 059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+[HARNESS] r8 contrast blobs (r7 revision 7e2ef51a): install-verify-r7.sh 7ab4ba61ef0785db... call-r7.sh fe49c3dd2580b1e6...
+[HARNESS] fresh keys: verify AAAAC3NzaC1lZDI1NTE5AAAA... other AAAAC3NzaC1lZDI1NTE5AAAA... arm AAAAC3NzaC1lZDI1NTE5AAAA...
+workspace /home/arm/r7v-ws.9K961u
+51
+[HARNESS] r9 FIXTURE qualification Q-ok (sha256 d3fec858b675197dd849b313bb4753cc76e322b12ca0ab5677bc0aa44d692dd9), record sha256 12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387:
+   # FIXTURE qualification (r7v-run.sh t54a4aa48): rehearsal transport only
+   format=afldb-offhost-qualification-fixture-v1
+   host=r7v-offhost
+   address=r7v-offhost
+   hostkey=SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk
+   record-file=records/r7v-fixture.txt
+   record-sha256=12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387
+   qualified-on=2026-11-29
+   rehearsal-utc-offset=24780
+[HARNESS] r9 also: Q-streamanator (host=streamanator), Q-wrongkey (a host key not in the rehearsal known_hosts)
+
+== scenario m (2026-11-28T20:24:39Z)
+[HARNESS] m: published dump afldb_prod-20261129-022000.dump sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c; other dumps afldb_prod-20261129-022700.dump (m3), afldb_prod-20261129-022800.dump (m4)
+== m-prep m2 rm:afldb_prod-20261129-022000.dump dest:afldb_prod-20261129-022000.dump
+== r7v-t54a4aa48-offhost m-prep m2: rm:afldb_prod-20261129-022000.dump dest:afldb_prod-20261129-022000.dump
+[FIXTURE] m-stage rm afldb_prod-20261129-022000.dump (sha256 e974d97ce8f1d0ed...; destination now: quarantine )
+[FIXTURE] m-stage dest afldb_prod-20261129-022000.dump (sha256 e974d97ce8f1d0ed...; destination now: afldb_prod-20261129-022000.dump afldb_prod-20261129-022000.dump.sha256 quarantine )
+[FIXTURE] zone moved: local 2026-11-29 03:10:00 = real 2026-11-28T20:26:00Z; now local 2026-11-29 03:08:42 AEDT; journal CRON lines left: 0
+R7V M-OFFSET 24240
+R7V M-DISPATCH 1795897560
+   pull-log | 2026-11-28T20:26:01Z BEGIN run=2026-11-28T20:26:01Z-7223 cron_pid=7220 lineage=7223:sh:1795897561,7222:sh:1795897561,7220:cron:1795897561,7098:cron:1795897482
+   pull-log | OUTPUT run=2026-11-28T20:26:01Z-7223 2026-11-28T20:26:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:26:01Z-7223 2026-11-28T20:26:01Z offhost-pull: verified afldb_prod-20261129-022000.dump
+   pull-log | OUTPUT run=2026-11-28T20:26:01Z-7223 2026-11-28T20:26:01Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 1 dump(s) held
+   pull-log | 2026-11-28T20:26:01Z HELD run=2026-11-28T20:26:01Z-7223 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+   pull-log | 2026-11-28T20:26:01Z END run=2026-11-28T20:26:01Z-7223 rc=0
+R7V M-ENDS 2 (before: 1)
+[HARNESS] m m2: Q-m rehearsal-utc-offset=24240 (sha256 9db37a2a9988d96500a24b116678c99912e04d9a3ab877c7c17b61ff1cf1b4c2)
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> --qualification-fixture C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/qual/Q-m g0 2026-11-29
+== afldb-verify-call 2026-11-28T20:26:08Z mode=g0 transport=rehearsal pinned-bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba key=C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/verify qualification=FIXTURE qual-sha256=9db37a2a9988d96500a24b116678c99912e04d9a3ab877c7c17b61ff1cf1b4c2
+-- qualification: FIXTURE host=r7v-offhost address=r7v-offhost hostkey=SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk record-sha256=12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387 pin-sha256=9db37a2a9988d96500a24b116678c99912e04d9a3ab877c7c17b61ff1cf1b4c2
+-- G0a: production, g0 2026-11-29
+== afldb-verify G0 host=afldb-prod role=prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-11-28T20:26:16Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0 (verifier) 2026-11-28T20:26:16Z local Sun 2026-11-29 02:32:16 AEDT day 2026-11-29
+  sealed-origin: seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal: invocation e3eb4944da05419795a14e77e01881ed, job 394 created by afldb-backup.timer at 1795896840670821 us (2026-11-29 02:20:00 AEDT), dispatch=scheduled 133.4 s after timer activation, dump afldb_prod-20261129-022000.dump 3992 bytes sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service scheduled run SEALED: timer dispatch Sun 2026-11-29 02:20:00 AEDT (1795896840670821 us), invocation e3eb4944da05419795a14e77e01881ed, root seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal; published dump afldb_prod-20261129-022000.dump 3992 B, full re-hash = seal = root sidecar
+DISPATCH scheduled 133.4 s after timer activation
+BACKUP-EVIDENCE r7 e3eb4944da05419795a14e77e01881ed 1795896840670821 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c scheduled /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service Result=success (PID 1: the last run did not fail)
+PASS no FAILED marker in /home/arm/backups/afldb-scheduled/.state (arm-produced evidence)
+INFO afldb-backup-verify.service last: success  0 (record; not a G0 criterion)
+G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+AFLDB-VERIFY RESULT G0 PASS nonce=8420d8cf8be5e2ec8f8eea9432f76677 host=afldb-prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:26:19Z exit=0 date=2026-11-29 invocation=e3eb4944da05419795a14e77e01881ed dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch=scheduled access-epoch=none
+-- host key: the owner's known_hosts holds the pinned SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk for r7v-offhost (1 line(s)); ssh accepts only that key for this call
+-- G0b: qualified off-host endpoint r7v-offhost at r7v-offhost (qualification=FIXTURE), g0b 2026-11-29 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (values from the authenticated G0a RESULT line only)
+== afldb-verify G0B host=r7v-offhost role=offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=999(afldb-verify) gid=996(afldb-verify) groups=996(afldb-verify),999(systemd-journal) at 2026-11-28T20:26:26Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0B (verifier) 2026-11-28T20:26:26Z host=r7v-offhost day 2026-11-29 dump afldb_prod-20261129-022000.dump sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+COPY VERIFIED afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (bytes re-hashed by the root facts reader, named sidecar, verified marker, no hold) [the bytes: root re-hash; sidecar, marker and hold: ARM-PRODUCED]
+SCHEDULE crontab pair present: 10 3 * * * [ARM-PRODUCED: read from the root-only spool, but arm edits its crontab]
+DISPATCH journal: pid=7222 at 2026-11-29 03:10:01 AEDT (a root syslog entry: _UID=0, SYSLOG_PID=_PID)
+INVOCATION linked to dispatch: run=2026-11-28T20:26:01Z-7223 (lineage contains pid 7222, started within 5 s of the journal record) [ARM-PRODUCED: the pull log is arm's; the dispatch is root cron's journald record]
+UNPROVEN scheduled origin: possession only: the scheduled invocation did not receive afldb_prod-20261129-022000.dump (RECEIVED records for afldb_prod-20261129-022000.dump with this checksum: 0; it HELD a copy: 1 time(s); it received: nothing)
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+RESULT COPY-VERIFIED-ORIGIN-UNPROVEN
+R6 OFFHOST RESULT COPY-VERIFIED-ORIGIN-UNPROVEN (not a PASS: record the gap; a retry cannot supply the missing scheduled evidence)
+AFLDB-VERIFY RESULT G0B STOP nonce=6150583aae49641c8727f24a6518d2d3 host=r7v-offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:26:26Z exit=10 date=2026-11-29 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch-at=2026-11-28T20:26:01Z received-at=none complete-at=2026-11-28T20:26:01Z received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c access-epoch=none
+OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh.exe date=2026-11-29 step=G0b g0a-nonce=8420d8cf8be5e2ec8f8eea9432f76677 g0b-nonce=6150583aae49641c8727f24a6518d2d3 exit=10 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c offhost=r7v-offhost dispatch-at=2026-11-28T20:26:01Z received-at=none complete-at=2026-11-28T20:26:01Z received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c reason="the off-host verifier answered STOP; possession only: the invocation dispatched at 2026-11-28T20:26:01Z did not itself receive this file (no RECEIVED record and per-dump RECEIPT: received-at or received-sha256 missing)" qualification=FIXTURE qual-sha256=9db37a2a9988d96500a24b116678c99912e04d9a3ab877c7c17b61ff1cf1b4c2
+[HARNESS] wrapper exit 1
+== m-prep m3 src:afldb_prod-20261129-022700.dump
+R7V M-DUMP afldb_prod-20261129-022700.dump 3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457
+== r7v-t54a4aa48-offhost m-prep m3: src:afldb_prod-20261129-022700.dump
+[FIXTURE] m-stage src afldb_prod-20261129-022700.dump (sha256 3b95245309460361...; destination now: .verified-afldb_prod-20261129-022000.dump afldb_prod-20261129-022000.dump afldb_prod-20261129-022000.dump.sha256 quarantine )
+[FIXTURE] zone moved: local 2026-11-29 03:10:00 = real 2026-11-28T20:28:00Z; now local 2026-11-29 03:08:31 AEDT; journal CRON lines left: 0
+R7V M-OFFSET 24120
+R7V M-DISPATCH 1795897680
+   pull-log | 2026-11-28T20:28:01Z BEGIN run=2026-11-28T20:28:01Z-7908 cron_pid=7905 lineage=7908:sh:1795897681,7907:sh:1795897681,7905:cron:1795897681,7771:cron:1795897591
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: transferred afldb_prod-20261129-022700.dump item=>f+++++++++ size=2042 bytes=2082
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: transferred afldb_prod-20261129-022700.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: verified afldb_prod-20261129-022700.dump
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: RECEIVED afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457 bytes=2082 size=2042
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 2 dump(s) held
+   pull-log | 2026-11-28T20:28:02Z RECEIVED run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457 bytes=2082
+   pull-log | 2026-11-28T20:28:02Z HELD run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+   pull-log | 2026-11-28T20:28:02Z HELD run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457
+   pull-log | 2026-11-28T20:28:02Z END run=2026-11-28T20:28:01Z-7908 rc=0
+   pull-log | 2026-11-28T20:28:02Z RECEIPT run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457 bytes=2082 end=2026-11-28T20:28:02Z
+R7V M-ENDS 3 (before: 2)
+[HARNESS] m m3: Q-m rehearsal-utc-offset=24120 (sha256 09d2b7aaf7f6e828afea592bd33568b5a40cd30b3ce6eb39cd4bc3f400505cf5)
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> --qualification-fixture C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/qual/Q-m g0 2026-11-29
+== afldb-verify-call 2026-11-28T20:28:07Z mode=g0 transport=rehearsal pinned-bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba key=C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/verify qualification=FIXTURE qual-sha256=09d2b7aaf7f6e828afea592bd33568b5a40cd30b3ce6eb39cd4bc3f400505cf5
+-- qualification: FIXTURE host=r7v-offhost address=r7v-offhost hostkey=SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk record-sha256=12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387 pin-sha256=09d2b7aaf7f6e828afea592bd33568b5a40cd30b3ce6eb39cd4bc3f400505cf5
+-- G0a: production, g0 2026-11-29
+== afldb-verify G0 host=afldb-prod role=prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-11-28T20:28:13Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0 (verifier) 2026-11-28T20:28:13Z local Sun 2026-11-29 02:34:13 AEDT day 2026-11-29
+  sealed-origin: seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal: invocation e3eb4944da05419795a14e77e01881ed, job 394 created by afldb-backup.timer at 1795896840670821 us (2026-11-29 02:20:00 AEDT), dispatch=scheduled 133.4 s after timer activation, dump afldb_prod-20261129-022000.dump 3992 bytes sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service scheduled run SEALED: timer dispatch Sun 2026-11-29 02:20:00 AEDT (1795896840670821 us), invocation e3eb4944da05419795a14e77e01881ed, root seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal; published dump afldb_prod-20261129-022000.dump 3992 B, full re-hash = seal = root sidecar
+DISPATCH scheduled 133.4 s after timer activation
+BACKUP-EVIDENCE r7 e3eb4944da05419795a14e77e01881ed 1795896840670821 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c scheduled /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service Result=success (PID 1: the last run did not fail)
+PASS no FAILED marker in /home/arm/backups/afldb-scheduled/.state (arm-produced evidence)
+INFO afldb-backup-verify.service last: success  0 (record; not a G0 criterion)
+G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+AFLDB-VERIFY RESULT G0 PASS nonce=3db9ac1f8f36afdd74fc45746befa2f4 host=afldb-prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:28:16Z exit=0 date=2026-11-29 invocation=e3eb4944da05419795a14e77e01881ed dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch=scheduled access-epoch=none
+-- host key: the owner's known_hosts holds the pinned SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk for r7v-offhost (1 line(s)); ssh accepts only that key for this call
+-- G0b: qualified off-host endpoint r7v-offhost at r7v-offhost (qualification=FIXTURE), g0b 2026-11-29 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (values from the authenticated G0a RESULT line only)
+== afldb-verify G0B host=r7v-offhost role=offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=999(afldb-verify) gid=996(afldb-verify) groups=996(afldb-verify),999(systemd-journal) at 2026-11-28T20:28:22Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0B (verifier) 2026-11-28T20:28:22Z host=r7v-offhost day 2026-11-29 dump afldb_prod-20261129-022000.dump sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+COPY VERIFIED afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (bytes re-hashed by the root facts reader, named sidecar, verified marker, no hold) [the bytes: root re-hash; sidecar, marker and hold: ARM-PRODUCED]
+SCHEDULE crontab pair present: 10 3 * * * [ARM-PRODUCED: read from the root-only spool, but arm edits its crontab]
+DISPATCH journal: pid=7907 at 2026-11-29 03:10:01 AEDT (a root syslog entry: _UID=0, SYSLOG_PID=_PID)
+INVOCATION linked to dispatch: run=2026-11-28T20:28:01Z-7908 (lineage contains pid 7907, started within 5 s of the journal record) [ARM-PRODUCED: the pull log is arm's; the dispatch is root cron's journald record]
+UNPROVEN scheduled origin: possession only: the scheduled invocation did not receive afldb_prod-20261129-022000.dump (RECEIVED records for afldb_prod-20261129-022000.dump with this checksum: 0; it HELD a copy: 1 time(s); it received: afldb_prod-20261129-022700.dump )
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+RESULT COPY-VERIFIED-ORIGIN-UNPROVEN
+R6 OFFHOST RESULT COPY-VERIFIED-ORIGIN-UNPROVEN (not a PASS: record the gap; a retry cannot supply the missing scheduled evidence)
+AFLDB-VERIFY RESULT G0B STOP nonce=3c6ca8c64f87eae4be98d4f8cacdbef0 host=r7v-offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:28:23Z exit=10 date=2026-11-29 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch-at=2026-11-28T20:28:01Z received-at=none complete-at=2026-11-28T20:28:02Z received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c access-epoch=none
+OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh.exe date=2026-11-29 step=G0b g0a-nonce=3db9ac1f8f36afdd74fc45746befa2f4 g0b-nonce=3c6ca8c64f87eae4be98d4f8cacdbef0 exit=10 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c offhost=r7v-offhost dispatch-at=2026-11-28T20:28:01Z received-at=none complete-at=2026-11-28T20:28:02Z received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c reason="the off-host verifier answered STOP; possession only: the invocation dispatched at 2026-11-28T20:28:01Z did not itself receive this file (no RECEIVED record and per-dump RECEIPT: received-at or received-sha256 missing)" qualification=FIXTURE qual-sha256=09d2b7aaf7f6e828afea592bd33568b5a40cd30b3ce6eb39cd4bc3f400505cf5
+[HARNESS] wrapper exit 1
+== m-prep m4 rm:afldb_prod-20261129-022000.dump deny:afldb_prod-20261129-022800.dump
+R7V M-DUMP afldb_prod-20261129-022800.dump dd071745bda1119ac275a271dc762d0edae6d84e2627124a7a0e2f1ba999a3d2
+== r7v-t54a4aa48-offhost m-prep m4: rm:afldb_prod-20261129-022000.dump deny:afldb_prod-20261129-022800.dump
+[FIXTURE] m-stage rm afldb_prod-20261129-022000.dump (sha256 e974d97ce8f1d0ed...; destination now: .verified-afldb_prod-20261129-022700.dump afldb_prod-20261129-022700.dump afldb_prod-20261129-022700.dump.sha256 quarantine )
+[FIXTURE] m-stage deny afldb_prod-20261129-022800.dump (sha256 dd071745bda1119a...; destination now: .verified-afldb_prod-20261129-022700.dump afldb_prod-20261129-022700.dump afldb_prod-20261129-022700.dump.sha256 quarantine )
+[FIXTURE] zone moved: local 2026-11-29 03:10:00 = real 2026-11-28T20:30:00Z; now local 2026-11-29 03:08:27 AEDT; journal CRON lines left: 0
+R7V M-OFFSET 24000
+R7V M-DISPATCH 1795897800
+   pull-log | 2026-11-28T20:30:01Z BEGIN run=2026-11-28T20:30:01Z-8628 cron_pid=8625 lineage=8628:sh:1795897801,8627:sh:1795897801,8625:cron:1795897801,8481:cron:1795897707
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 rsync: [sender] send_files failed to open "/srv/afldb-src/afldb_prod-20261129-022800.dump": Permission denied (13)
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1887) [generator=3.2.7]
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: transferred afldb_prod-20261129-022000.dump item=>f+++++++++ size=3992 bytes=4032
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: transferred afldb_prod-20261129-022000.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: transferred afldb_prod-20261129-022800.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: rsync failed (exit 23); no receipt is issued for any file of this run
+   pull-log | 2026-11-28T20:30:02Z END run=2026-11-28T20:30:01Z-8628 rc=1
+R7V M-ENDS 4 (before: 3)
+[HARNESS] m m4: Q-m rehearsal-utc-offset=24000 (sha256 29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28)
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> --qualification-fixture C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/qual/Q-m g0 2026-11-29
+== afldb-verify-call 2026-11-28T20:30:09Z mode=g0 transport=rehearsal pinned-bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba key=C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/verify qualification=FIXTURE qual-sha256=29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28
+-- qualification: FIXTURE host=r7v-offhost address=r7v-offhost hostkey=SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk record-sha256=12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387 pin-sha256=29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28
+-- G0a: production, g0 2026-11-29
+== afldb-verify G0 host=afldb-prod role=prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-11-28T20:30:15Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0 (verifier) 2026-11-28T20:30:15Z local Sun 2026-11-29 02:36:15 AEDT day 2026-11-29
+  sealed-origin: seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal: invocation e3eb4944da05419795a14e77e01881ed, job 394 created by afldb-backup.timer at 1795896840670821 us (2026-11-29 02:20:00 AEDT), dispatch=scheduled 133.4 s after timer activation, dump afldb_prod-20261129-022000.dump 3992 bytes sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service scheduled run SEALED: timer dispatch Sun 2026-11-29 02:20:00 AEDT (1795896840670821 us), invocation e3eb4944da05419795a14e77e01881ed, root seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal; published dump afldb_prod-20261129-022000.dump 3992 B, full re-hash = seal = root sidecar
+DISPATCH scheduled 133.4 s after timer activation
+BACKUP-EVIDENCE r7 e3eb4944da05419795a14e77e01881ed 1795896840670821 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c scheduled /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service Result=success (PID 1: the last run did not fail)
+PASS no FAILED marker in /home/arm/backups/afldb-scheduled/.state (arm-produced evidence)
+INFO afldb-backup-verify.service last: success  0 (record; not a G0 criterion)
+G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+AFLDB-VERIFY RESULT G0 PASS nonce=ab7f01918e250998dc74be1524589edd host=afldb-prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:30:18Z exit=0 date=2026-11-29 invocation=e3eb4944da05419795a14e77e01881ed dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch=scheduled access-epoch=none
+-- host key: the owner's known_hosts holds the pinned SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk for r7v-offhost (1 line(s)); ssh accepts only that key for this call
+-- G0b: qualified off-host endpoint r7v-offhost at r7v-offhost (qualification=FIXTURE), g0b 2026-11-29 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (values from the authenticated G0a RESULT line only)
+== afldb-verify G0B host=r7v-offhost role=offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=999(afldb-verify) gid=996(afldb-verify) groups=996(afldb-verify),999(systemd-journal) at 2026-11-28T20:30:24Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0B (verifier) 2026-11-28T20:30:24Z host=r7v-offhost day 2026-11-29 dump afldb_prod-20261129-022000.dump sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+FAIL scheduled pull: dump or verified marker missing
+RESULT COPY-FAILED
+R6 OFFHOST RESULT FAIL (verifier exit 1)
+AFLDB-VERIFY RESULT G0B STOP nonce=dffb1f81e0b6104c14605bb610b2df96 host=r7v-offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:30:24Z exit=1 date=2026-11-29 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch-at=none received-at=none complete-at=none received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c access-epoch=none
+OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh.exe date=2026-11-29 step=G0b g0a-nonce=ab7f01918e250998dc74be1524589edd g0b-nonce=dffb1f81e0b6104c14605bb610b2df96 exit=1 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c offhost=r7v-offhost dispatch-at=none received-at=none complete-at=none received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c reason="the off-host verifier answered STOP; possession only: the copy re-hashes to G0a's sha256, but no 03:10 root cron dispatch is linked to it (dispatch-at missing)" qualification=FIXTURE qual-sha256=29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28
+[HARNESS] wrapper exit 1
+== m-manual afldb_prod-20261129-022800.dump
+[FIXTURE] m-stage allow afldb_prod-20261129-022800.dump (sha256 dd071745bda1119a...; destination now: .verified-afldb_prod-20261129-022700.dump afldb_prod-20261129-022000.dump afldb_prod-20261129-022000.dump.sha256 afldb_prod-20261129-022700.dump afldb_prod-20261129-022700.dump.sha256 afldb_prod-20261129-022800.dump.sha256 quarantine )
+R7V M-MANUAL exit 0
+   pull-log | 2026-11-28T20:26:01Z BEGIN run=2026-11-28T20:26:01Z-7223 cron_pid=7220 lineage=7223:sh:1795897561,7222:sh:1795897561,7220:cron:1795897561,7098:cron:1795897482
+   pull-log | OUTPUT run=2026-11-28T20:26:01Z-7223 2026-11-28T20:26:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:26:01Z-7223 2026-11-28T20:26:01Z offhost-pull: verified afldb_prod-20261129-022000.dump
+   pull-log | OUTPUT run=2026-11-28T20:26:01Z-7223 2026-11-28T20:26:01Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 1 dump(s) held
+   pull-log | 2026-11-28T20:26:01Z HELD run=2026-11-28T20:26:01Z-7223 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+   pull-log | 2026-11-28T20:26:01Z END run=2026-11-28T20:26:01Z-7223 rc=0
+   pull-log | 2026-11-28T20:28:01Z BEGIN run=2026-11-28T20:28:01Z-7908 cron_pid=7905 lineage=7908:sh:1795897681,7907:sh:1795897681,7905:cron:1795897681,7771:cron:1795897591
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: transferred afldb_prod-20261129-022700.dump item=>f+++++++++ size=2042 bytes=2082
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: transferred afldb_prod-20261129-022700.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: verified afldb_prod-20261129-022700.dump
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: RECEIVED afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457 bytes=2082 size=2042
+   pull-log | OUTPUT run=2026-11-28T20:28:01Z-7908 2026-11-28T20:28:02Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 2 dump(s) held
+   pull-log | 2026-11-28T20:28:02Z RECEIVED run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457 bytes=2082
+   pull-log | 2026-11-28T20:28:02Z HELD run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+   pull-log | 2026-11-28T20:28:02Z HELD run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457
+   pull-log | 2026-11-28T20:28:02Z END run=2026-11-28T20:28:01Z-7908 rc=0
+   pull-log | 2026-11-28T20:28:02Z RECEIPT run=2026-11-28T20:28:01Z-7908 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457 bytes=2082 end=2026-11-28T20:28:02Z
+   pull-log | 2026-11-28T20:30:01Z BEGIN run=2026-11-28T20:30:01Z-8628 cron_pid=8625 lineage=8628:sh:1795897801,8627:sh:1795897801,8625:cron:1795897801,8481:cron:1795897707
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 rsync: [sender] send_files failed to open "/srv/afldb-src/afldb_prod-20261129-022800.dump": Permission denied (13)
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1887) [generator=3.2.7]
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: transferred afldb_prod-20261129-022000.dump item=>f+++++++++ size=3992 bytes=4032
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: transferred afldb_prod-20261129-022000.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: transferred afldb_prod-20261129-022800.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:30:01Z-8628 2026-11-28T20:30:02Z offhost-pull: rsync failed (exit 23); no receipt is issued for any file of this run
+   pull-log | 2026-11-28T20:30:02Z END run=2026-11-28T20:30:01Z-8628 rc=1
+   pull-log | 2026-11-28T20:30:25Z BEGIN run=2026-11-28T20:30:25Z-9093 cron_pid=none lineage=9093:sh:1795897825,9092:runuser:1795897825,9086:bash:1795897825
+   pull-log | OUTPUT run=2026-11-28T20:30:25Z-9093 2026-11-28T20:30:25Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:30:25Z-9093 2026-11-28T20:30:26Z offhost-pull: transferred afldb_prod-20261129-022800.dump item=>f+++++++++ size=2042 bytes=2082
+   pull-log | OUTPUT run=2026-11-28T20:30:25Z-9093 2026-11-28T20:30:26Z offhost-pull: verified afldb_prod-20261129-022000.dump
+   pull-log | OUTPUT run=2026-11-28T20:30:25Z-9093 2026-11-28T20:30:26Z offhost-pull: verified afldb_prod-20261129-022800.dump
+   pull-log | OUTPUT run=2026-11-28T20:30:25Z-9093 2026-11-28T20:30:26Z offhost-pull: RECEIVED afldb_prod-20261129-022800.dump sha256=dd071745bda1119ac275a271dc762d0edae6d84e2627124a7a0e2f1ba999a3d2 bytes=2082 size=2042
+   pull-log | OUTPUT run=2026-11-28T20:30:25Z-9093 2026-11-28T20:30:26Z offhost-pull: done: 2 newly verified, 0 pending, 0 failed; 3 dump(s) held
+   pull-log | 2026-11-28T20:30:26Z RECEIVED run=2026-11-28T20:30:25Z-9093 dump=afldb_prod-20261129-022800.dump sha256=dd071745bda1119ac275a271dc762d0edae6d84e2627124a7a0e2f1ba999a3d2 bytes=2082
+   pull-log | 2026-11-28T20:30:26Z HELD run=2026-11-28T20:30:25Z-9093 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+   pull-log | 2026-11-28T20:30:26Z HELD run=2026-11-28T20:30:25Z-9093 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457
+   pull-log | 2026-11-28T20:30:26Z HELD run=2026-11-28T20:30:25Z-9093 dump=afldb_prod-20261129-022800.dump sha256=dd071745bda1119ac275a271dc762d0edae6d84e2627124a7a0e2f1ba999a3d2
+   pull-log | 2026-11-28T20:30:26Z END run=2026-11-28T20:30:25Z-9093 rc=0
+   pull-log | 2026-11-28T20:30:26Z RECEIPT run=2026-11-28T20:30:25Z-9093 dump=afldb_prod-20261129-022800.dump sha256=dd071745bda1119ac275a271dc762d0edae6d84e2627124a7a0e2f1ba999a3d2 bytes=2082 end=2026-11-28T20:30:26Z
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> --qualification-fixture C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/qual/Q-m g0 2026-11-29
+== afldb-verify-call 2026-11-28T20:30:30Z mode=g0 transport=rehearsal pinned-bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba key=C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/verify qualification=FIXTURE qual-sha256=29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28
+-- qualification: FIXTURE host=r7v-offhost address=r7v-offhost hostkey=SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk record-sha256=12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387 pin-sha256=29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28
+-- G0a: production, g0 2026-11-29
+== afldb-verify G0 host=afldb-prod role=prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-11-28T20:30:36Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0 (verifier) 2026-11-28T20:30:36Z local Sun 2026-11-29 02:36:36 AEDT day 2026-11-29
+  sealed-origin: seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal: invocation e3eb4944da05419795a14e77e01881ed, job 394 created by afldb-backup.timer at 1795896840670821 us (2026-11-29 02:20:00 AEDT), dispatch=scheduled 133.4 s after timer activation, dump afldb_prod-20261129-022000.dump 3992 bytes sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service scheduled run SEALED: timer dispatch Sun 2026-11-29 02:20:00 AEDT (1795896840670821 us), invocation e3eb4944da05419795a14e77e01881ed, root seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal; published dump afldb_prod-20261129-022000.dump 3992 B, full re-hash = seal = root sidecar
+DISPATCH scheduled 133.4 s after timer activation
+BACKUP-EVIDENCE r7 e3eb4944da05419795a14e77e01881ed 1795896840670821 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c scheduled /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service Result=success (PID 1: the last run did not fail)
+PASS no FAILED marker in /home/arm/backups/afldb-scheduled/.state (arm-produced evidence)
+INFO afldb-backup-verify.service last: success  0 (record; not a G0 criterion)
+G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+AFLDB-VERIFY RESULT G0 PASS nonce=067a64f148c21c03547aed1d17e16d00 host=afldb-prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:30:39Z exit=0 date=2026-11-29 invocation=e3eb4944da05419795a14e77e01881ed dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch=scheduled access-epoch=none
+-- host key: the owner's known_hosts holds the pinned SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk for r7v-offhost (1 line(s)); ssh accepts only that key for this call
+-- G0b: qualified off-host endpoint r7v-offhost at r7v-offhost (qualification=FIXTURE), g0b 2026-11-29 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (values from the authenticated G0a RESULT line only)
+== afldb-verify G0B host=r7v-offhost role=offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=999(afldb-verify) gid=996(afldb-verify) groups=996(afldb-verify),999(systemd-journal) at 2026-11-28T20:30:45Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0B (verifier) 2026-11-28T20:30:45Z host=r7v-offhost day 2026-11-29 dump afldb_prod-20261129-022000.dump sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+COPY VERIFIED afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (bytes re-hashed by the root facts reader, named sidecar, verified marker, no hold) [the bytes: root re-hash; sidecar, marker and hold: ARM-PRODUCED]
+SCHEDULE crontab pair present: 10 3 * * * [ARM-PRODUCED: read from the root-only spool, but arm edits its crontab]
+DISPATCH journal: pid=8627 at 2026-11-29 03:10:01 AEDT (a root syslog entry: _UID=0, SYSLOG_PID=_PID)
+INVOCATION linked to dispatch: run=2026-11-28T20:30:01Z-8628 (lineage contains pid 8627, started within 5 s of the journal record) [ARM-PRODUCED: the pull log is arm's; the dispatch is root cron's journald record]
+FAIL scheduled pull: scheduled invocation failed (rc=1); a later retry cannot replace it
+RESULT COPY-FAILED
+R6 OFFHOST RESULT FAIL (verifier exit 1)
+AFLDB-VERIFY RESULT G0B STOP nonce=f2a0adf8a3d52b93230fc22d3ebf91f6 host=r7v-offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:30:45Z exit=1 date=2026-11-29 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch-at=2026-11-28T20:30:01Z received-at=none complete-at=none received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c access-epoch=none
+OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh.exe date=2026-11-29 step=G0b g0a-nonce=067a64f148c21c03547aed1d17e16d00 g0b-nonce=f2a0adf8a3d52b93230fc22d3ebf91f6 exit=1 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c offhost=r7v-offhost dispatch-at=2026-11-28T20:30:01Z received-at=none complete-at=none received-sha256=none rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c reason="the off-host verifier answered STOP; possession only: the copy re-hashes to G0a's sha256, but the transfer dispatched at 2026-11-28T20:30:01Z has no completion record (complete-at missing)" qualification=FIXTURE qual-sha256=29cd621427b032476b0a76401fe1e5d08a516f9eac43e0c929b027db4b327e28
+[HARNESS] wrapper exit 1
+== m-prep m1 rm:afldb_prod-20261129-022000.dump
+== r7v-t54a4aa48-offhost m-prep m1: rm:afldb_prod-20261129-022000.dump
+[FIXTURE] m-stage rm afldb_prod-20261129-022000.dump (sha256 e974d97ce8f1d0ed...; destination now: .verified-afldb_prod-20261129-022700.dump .verified-afldb_prod-20261129-022800.dump afldb_prod-20261129-022700.dump afldb_prod-20261129-022700.dump.sha256 afldb_prod-20261129-022800.dump afldb_prod-20261129-022800.dump.sha256 quarantine )
+[FIXTURE] zone moved: local 2026-11-29 03:10:00 = real 2026-11-28T20:33:00Z; now local 2026-11-29 03:07:48 AEDT; journal CRON lines left: 0
+R7V M-OFFSET 23820
+R7V M-DISPATCH 1795897980
+   pull-log | 2026-11-28T20:33:01Z BEGIN run=2026-11-28T20:33:01Z-9870 cron_pid=9867 lineage=9870:sh:1795897981,9869:sh:1795897981,9867:cron:1795897981,9667:cron:1795897848
+   pull-log | OUTPUT run=2026-11-28T20:33:01Z-9870 2026-11-28T20:33:01Z offhost-pull: pull r7vsrc@r7v-src:/ -> /mnt/ssd/afldb-offhost-prod/ keep=30
+   pull-log | OUTPUT run=2026-11-28T20:33:01Z-9870 2026-11-28T20:33:02Z offhost-pull: transferred afldb_prod-20261129-022000.dump item=>f+++++++++ size=3992 bytes=4032
+   pull-log | OUTPUT run=2026-11-28T20:33:01Z-9870 2026-11-28T20:33:02Z offhost-pull: transferred afldb_prod-20261129-022000.dump.sha256 item=>f+++++++++ size=98 bytes=138
+   pull-log | OUTPUT run=2026-11-28T20:33:01Z-9870 2026-11-28T20:33:02Z offhost-pull: verified afldb_prod-20261129-022000.dump
+   pull-log | OUTPUT run=2026-11-28T20:33:01Z-9870 2026-11-28T20:33:02Z offhost-pull: RECEIVED afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c bytes=4032 size=3992
+   pull-log | OUTPUT run=2026-11-28T20:33:01Z-9870 2026-11-28T20:33:02Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 3 dump(s) held
+   pull-log | 2026-11-28T20:33:02Z RECEIVED run=2026-11-28T20:33:01Z-9870 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c bytes=4032
+   pull-log | 2026-11-28T20:33:02Z HELD run=2026-11-28T20:33:01Z-9870 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+   pull-log | 2026-11-28T20:33:02Z HELD run=2026-11-28T20:33:01Z-9870 dump=afldb_prod-20261129-022700.dump sha256=3b9524530946036150d0596531fb4cb7136721a3b6433d851b302c590919a457
+   pull-log | 2026-11-28T20:33:02Z HELD run=2026-11-28T20:33:01Z-9870 dump=afldb_prod-20261129-022800.dump sha256=dd071745bda1119ac275a271dc762d0edae6d84e2627124a7a0e2f1ba999a3d2
+   pull-log | 2026-11-28T20:33:02Z END run=2026-11-28T20:33:01Z-9870 rc=0
+   pull-log | 2026-11-28T20:33:02Z RECEIPT run=2026-11-28T20:33:01Z-9870 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c bytes=4032 end=2026-11-28T20:33:02Z
+R7V M-ENDS 6 (before: 5)
+[HARNESS] m m1: Q-m rehearsal-utc-offset=23820 (sha256 e7e41bb84e8b8a9a72639ec630989d2a79c66a29878798e111bedcd3d7132560)
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> --qualification-fixture C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/qual/Q-m g0 2026-11-29
+== afldb-verify-call 2026-11-28T20:33:11Z mode=g0 transport=rehearsal pinned-bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba key=C:/Users/stuar/AppData/Local/Temp/tmp.UTnM2FT0UD/verify qualification=FIXTURE qual-sha256=e7e41bb84e8b8a9a72639ec630989d2a79c66a29878798e111bedcd3d7132560
+-- qualification: FIXTURE host=r7v-offhost address=r7v-offhost hostkey=SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk record-sha256=12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387 pin-sha256=e7e41bb84e8b8a9a72639ec630989d2a79c66a29878798e111bedcd3d7132560
+-- G0a: production, g0 2026-11-29
+== afldb-verify G0 host=afldb-prod role=prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-11-28T20:33:17Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0 (verifier) 2026-11-28T20:33:17Z local Sun 2026-11-29 02:39:17 AEDT day 2026-11-29
+  sealed-origin: seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal: invocation e3eb4944da05419795a14e77e01881ed, job 394 created by afldb-backup.timer at 1795896840670821 us (2026-11-29 02:20:00 AEDT), dispatch=scheduled 133.4 s after timer activation, dump afldb_prod-20261129-022000.dump 3992 bytes sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service scheduled run SEALED: timer dispatch Sun 2026-11-29 02:20:00 AEDT (1795896840670821 us), invocation e3eb4944da05419795a14e77e01881ed, root seal /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal; published dump afldb_prod-20261129-022000.dump 3992 B, full re-hash = seal = root sidecar
+DISPATCH scheduled 133.4 s after timer activation
+BACKUP-EVIDENCE r7 e3eb4944da05419795a14e77e01881ed 1795896840670821 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c scheduled /var/lib/afldb-backup/seals/e3eb4944da05419795a14e77e01881ed.seal
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+PASS afldb-backup.service Result=success (PID 1: the last run did not fail)
+PASS no FAILED marker in /home/arm/backups/afldb-scheduled/.state (arm-produced evidence)
+INFO afldb-backup-verify.service last: success  0 (record; not a G0 criterion)
+G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+AFLDB-VERIFY RESULT G0 PASS nonce=43398e8c01c84495be7dcab9f3c254cd host=afldb-prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:33:20Z exit=0 date=2026-11-29 invocation=e3eb4944da05419795a14e77e01881ed dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch=scheduled access-epoch=none
+-- host key: the owner's known_hosts holds the pinned SHA256:W7DxQxCAOKFrSckk8Jwcmhv2YHWlo180MR0e9pRlrKk for r7v-offhost (1 line(s)); ssh accepts only that key for this call
+-- G0b: qualified off-host endpoint r7v-offhost at r7v-offhost (qualification=FIXTURE), g0b 2026-11-29 afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (values from the authenticated G0a RESULT line only)
+== afldb-verify G0B host=r7v-offhost role=offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=999(afldb-verify) gid=996(afldb-verify) groups=996(afldb-verify),999(systemd-journal) at 2026-11-28T20:33:26Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0B (verifier) 2026-11-28T20:33:26Z host=r7v-offhost day 2026-11-29 dump afldb_prod-20261129-022000.dump sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+COPY VERIFIED afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c (bytes re-hashed by the root facts reader, named sidecar, verified marker, no hold) [the bytes: root re-hash; sidecar, marker and hold: ARM-PRODUCED]
+SCHEDULE crontab pair present: 10 3 * * * [ARM-PRODUCED: read from the root-only spool, but arm edits its crontab]
+DISPATCH journal: pid=9869 at 2026-11-29 03:10:01 AEDT (a root syslog entry: _UID=0, SYSLOG_PID=_PID)
+INVOCATION linked to dispatch: run=2026-11-28T20:33:01Z-9870 (lineage contains pid 9869, started within 5 s of the journal record) [ARM-PRODUCED: the pull log is arm's; the dispatch is root cron's journald record]
+RECEIPT dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c bytes=4032 invocation=run=2026-11-28T20:33:01Z-9870 dispatch-at=2026-11-28T20:33:01Z received-at=2026-11-28T20:33:02Z complete-at=2026-11-28T20:33:02Z rc=0 [ARM-PRODUCED: the RECEIVED and RECEIPT lines are arm's pull log; the dispatch is root cron's journald record; the re-hash is root's]
+PASS scheduled pull date=2026-11-29 dispatch_pid=9869 run=2026-11-28T20:33:01Z-9870 completion=2026-11-28T20:33:02Z rc=0 [ARM-PRODUCED: invocation, completion, RECEIVED and RECEIPT lines are arm's pull log]
+OFFHOST-COMPARE afldb_prod-20261129-022000.dump e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c
+RESULT SCHEDULED-COPY-VERIFIED
+R6 OFFHOST RESULT PASS
+AFLDB-VERIFY RESULT G0B PASS nonce=23de24bf0d9919620d028fab0d401ddb host=r7v-offhost boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T20:33:26Z exit=0 date=2026-11-29 dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch-at=2026-11-28T20:33:01Z received-at=2026-11-28T20:33:02Z complete-at=2026-11-28T20:33:02Z received-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c access-epoch=none
+G0 SCOPE: a PASS establishes that the sealed timer run (root seal, PID 1) produced afldb_prod-20261129-022000.dump with sha256 e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c on production, and that the qualified off-host endpoint r7v-offhost (pin sha256 e7e41bb84e8b8a9a72639ec630989d2a79c66a29878798e111bedcd3d7132560, record sha256 12596c6ac98b2ffc1a92a5a4886e6a492b2eb34ca6972ce07710d9cf562e7387) reports through its root-owned verifier a 03:10 root cron dispatch at 2026-11-28T20:33:01Z, a transfer by that dispatch that received and verified these bytes at 2026-11-28T20:33:02Z and completed at 2026-11-28T20:33:02Z, and a root re-hash at check time; the pull-log lines linking dispatch, receipt and completion are written by the off-host pull account; the endpoint's independence rests on the owner's qualification record; qualification=FIXTURE: the endpoint's independence is SIMULATED by a rehearsal fixture, which is fixture evidence and never owner evidence
+OWNER VERDICT G0 PASS transport=rehearsal ssh=ssh.exe date=2026-11-29 invocation=e3eb4944da05419795a14e77e01881ed dump=afldb_prod-20261129-022000.dump sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c dispatch=scheduled g0a-nonce=43398e8c01c84495be7dcab9f3c254cd g0a-at=2026-11-28T20:33:20Z g0a-boot=c3524e4759ab4e0f8050875471b56b12 g0a-access-epoch=none offhost=r7v-offhost g0b-nonce=23de24bf0d9919620d028fab0d401ddb g0b-at=2026-11-28T20:33:26Z dispatch-at=2026-11-28T20:33:01Z received-at=2026-11-28T20:33:02Z complete-at=2026-11-28T20:33:02Z received-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c rehash-sha256=e974d97ce8f1d0ed6b02fa54cb91bba95f79f67cf12ebe964e9b35ae48c3017c qualification=FIXTURE qual-sha256=e7e41bb84e8b8a9a72639ec630989d2a79c66a29878798e111bedcd3d7132560
+[HARNESS] wrapper exit 0
