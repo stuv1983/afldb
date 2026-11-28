@@ -1,0 +1,1239 @@
+== pc-run dev1 2026-11-28T20:20:41Z workstation Office; harness 319caeb22f0cb024 *pc-run.sh; 310084a682feb2ce *pc-host.sh; c4fa0341459fb621 *pc-blocks.pl; 
+   harness commit 233a7ec9252c0e46b811b2943e3addaf941bf39a (worktree D:/tmp/r11-printed); repo D:/tmp/r11pc-devdoc.git; doc-rev d30c124eb746df0cb01f706cc2b2fc27485d0c4e
+== disposable source /d/tmp/r11pc-run.bORfdh/src.git (bare clone of D:/tmp/r11pc-devdoc.git, hardlinked); refs/heads/r11pc/doc = d30c124eb746df0cb01f706cc2b2fc27485d0c4e
+extracted 15 blocks from OWNER-PROCEDURE.md
+extracted 3 blocks from QUALIFY-OFFHOST.md
+== blocks at d30c124eb746df0cb01f706cc2b2fc27485d0c4e (file name label doc line in-A contacts sha256):
+   a01-ws-vars.blk	ws-vars	WS	OWNER-PROCEDURE.md	41	1	0	ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d
+   a02-ws-stage.blk	ws-stage	WS	OWNER-PROCEDURE.md	66	1	0	3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   a03-ws-send.blk	ws-send	WS	OWNER-PROCEDURE.md	80	1	0	c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   a04-adm-vars.blk	adm-vars	ADM-ROOT	OWNER-PROCEDURE.md	85	1	0	0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839
+   a05-adm-stage.blk	adm-stage	ADM-ROOT	OWNER-PROCEDURE.md	102	1	0	77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   a06-adm-backup-stage.blk	adm-backup-stage	ADM-ROOT	OWNER-PROCEDURE.md	113	1	0	b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   a07-ws-sendkey.blk	ws-sendkey	WS	OWNER-PROCEDURE.md	122	1	0	bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   a08-adm-verify-stage.blk	adm-verify-stage	ADM-ROOT	OWNER-PROCEDURE.md	127	1	0	4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   a09-ws-v7.blk	ws-v7	WS	OWNER-PROCEDURE.md	135	1	0	9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883
+   a10-ws-kh.blk	ws-kh	WS	OWNER-PROCEDURE.md	149	1	1	e7d17ec909b9a1103ecc45ac1de6eadc47202a05c4c6e138f7965f4cdc1ff678
+   a11-ws-3.13.blk	ws-3.13	WS	OWNER-PROCEDURE.md	165	1	1	cd930229c93877dabfc2920752c5cd23837a33bd025a6d101e345bee67932945
+   a12-ws-4.6.blk	ws-4.6	WS	OWNER-PROCEDURE.md	170	1	1	f5a0e5ff479766afe122bad78c1a5cb5eca6695413ba92a5b18b82d22ee07e49
+   a13-ws-gate-g0.blk	ws-gate-g0	WS	OWNER-PROCEDURE.md	175	1	1	c33f788b2f7f7ca67801a50c2a79ae933734c55bbd66109f9ed222a92f2c5577
+   a14-ws-accept.blk	ws-accept	WS	OWNER-PROCEDURE.md	185	1	0	1d3269dc9dd19303d2718ffacfe0ceadbfc29ae9054d5bd1b436c252028db4f5
+   a15-adm-hold.blk	adm-hold	ADM-ROOT	OWNER-PROCEDURE.md	196	1	0	97f6617279d327227d72222c4d51e0ffac76d08ff7778346d01cb228812c7a9f
+   b01-q-vc.blk	q-vc	WS	QUALIFY-OFFHOST.md	145	0	0	2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7
+   b02-q-enrol.blk	q-enrol	WS	QUALIFY-OFFHOST.md	153	0	1	005e8812491f7d94267fef4cd20c8d600d90a1a555059514939e993d75fe87cb
+   b03-q-candidate.blk	q-candidate	WS	QUALIFY-OFFHOST.md	168	0	1	2e72343a7adc47dcb485197b9372e5c74dde204f85cd339494d133560ff9b09a
+== ws-vars REV (the tested revision) = 233a7ec9252c0e46b811b2943e3addaf941bf39a
+== case c6-static: every active block of both documents at d30c124eb746df0cb01f706cc2b2fc27485d0c4e
+   HIT superseded-full OWNER-PROCEDURE.md:51 block=ws-vars value=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 (r10 P_VERIFY (verify packet))
+   HIT superseded-full OWNER-PROCEDURE.md:54 block=ws-vars value=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b (r10 P_PHASE4)
+   HIT superseded-full OWNER-PROCEDURE.md:55 block=ws-vars value=6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539 (r10 P_ACCEPT)
+   INFO function OWNER-PROCEDURE.md:82 block=ws-send ADM comes from Phase 1 (outside section A: a fenced definition with the inline placeholder HostKeyAlias=<name>)
+   HIT superseded-full OWNER-PROCEDURE.md:93 block=adm-vars value=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 (r10 P_VERIFY (verify packet))
+   HIT superseded-full OWNER-PROCEDURE.md:95 block=adm-vars value=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b (r10 P_PHASE4)
+   INFO function OWNER-PROCEDURE.md:124 block=ws-sendkey ADM comes from Phase 1 (outside section A: a fenced definition with the inline placeholder HostKeyAlias=<name>)
+   STATIC SCAN SUMMARY blocks=18 hits=5 infos=2
+== scratch commits in the disposable source (parent 233a7ec9252c0e46b811b2943e3addaf941bf39a):
+   S3  1343a02f956590ac6c3ec24c7a57c6d5cd28f947 refs/heads/r11pc/altered-export: docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh byte 31: i -> I
+   S4a 3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54 refs/heads/r11pc/packet-resummed: bundle/lib.sh byte 132: n -> N, bundle/SHA256SUMS and verify/SHA256SUMS regenerated
+   S4b cbb0e0dda9f022bd53031be574f2944078347f0a refs/heads/r11pc/packet-byte: bundle/lib.sh byte 132: n -> N only
+   diff check:  1 file changed, 1 insertion(+), 1 deletion(-);  3 files changed, 4 insertions(+), 4 deletions(-);  1 file changed, 1 insertion(+), 1 deletion(-)
+== throwaway keys: msys 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519) CR=0
+   windows-openssh 256 SHA256:ap4QQ/4rxUMi6RRfKvoyvANaRUkP1MrvMHCDHuaKdfM r11pc-throwaway-win (ED25519) CR=1
+== DEV ready: pc-host.sh sha256 310084a682feb2ced54cc475b89531488ab872b35e26d0a1ff6b6c0cb07e5a55 == pc-host dev1 2026-11-28T20:22:15Z host=streamanator id=[uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),44(video),46(plugdev),101(lxd),111(docker)] docker 29.1.3 build-cache-before=[Cache entries, 0] image r11pc-dev1:1 id sha256:314f4cfc12f9 from sha256:d71c0b286c54a7cc48645aa8d4d9d0c57e4260128cb91a6fb18c29d7589205ba (+ openssh-client, + user afldb-admin) 
+   local pc-host.sh sha256 310084a682feb2ced54cc475b89531488ab872b35e26d0a1ff6b6c0cb07e5a55
+
+== DEV transcript follows per case; raw host stream at the end
+
+######## CASE c1-correct: correct export
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 233a7ec9252c0e46b811b2943e3addaf941bf39a
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c1-correct network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c1-correct / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+---- c1-correct / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+
+---- c1-correct / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c1-correct / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 0ce949f4f4ada22147eba4355652206972028334bda701655ef4c4c63b0b7ef0
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c1-correct / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c1-correct / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c1-correct / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c1-correct / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS 3.8 verify packet pin
+   | PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   => exit status 0; decisive line: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+
+---- c1-correct / block ws-v7 [WS] printed sha256 9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883 run sha256 3b3320d4e5d2b99e54869bfef423150593af5223514001dbe01db3b723a3340d
+   EDIT input line 2: PINREV (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-v7 verify packet pin
+   | PASS ws-v7 wrapper BUNDLE_SHA
+   | /dev/fd/3: line 59: /d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: No such file or directory
+   | PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   => exit status 0; decisive line: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+
+---- c1-correct / block q-vc [WS] printed sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7 run sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7
+   diff printed -> run: 0 line(s) changed
+   | PASS q-vc verify packet pin
+   | PASS q-vc wrapper BUNDLE_SHA
+   | PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ
+   => exit status 0; decisive line: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ
+   [harness probe] PROBE key bytes 97 lines 1 CR-bytes 0
+   [harness probe] PROBE key install-verify-key-test ACCEPTED
+   [harness probe] [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept afldb-v7.Fy63b0 afldb-vc.2Nb6jQ 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c1-correct removed; containers-left=0 
+CASE c1-correct PASS: correct export
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ
+   PROBE key bytes 97 lines 1 CR-bytes 0
+   PROBE key install-verify-key-test ACCEPTED
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+######## CASE c2-tamper-tar: altered stage tar (one byte flipped in /home/afldb-admin/afldb-r8-stage.tar after ws-send)
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c2-tamper-tar/home.47hy4m contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 233a7ec9252c0e46b811b2943e3addaf941bf39a
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c2-tamper-tar network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c2-tamper-tar / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c2-tamper-tar/home.47hy4m/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c2-tamper-tar/home.47hy4m/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+---- c2-tamper-tar / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+
+---- c2-tamper-tar / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+   [harness tamper after ws-send, stand-in for a tampered transfer] rc=0 TAMPER /home/afldb-admin/afldb-r8-stage.tar size 450560: byte 225280 102 -> 103; sha256 01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 -> b6266cb0b7bb66c8c4c1a43d12c5698a23286be4a427dcac5febd7080ddb2cef; afldb-admin 600 450560 
+
+---- c2-tamper-tar / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 0ce949f4f4ada22147eba4355652206972028334bda701655ef4c4c63b0b7ef0
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c2-tamper-tar / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | STOP 2.1.5 the stage tar is the workstation's: 'b6266cb0b7bb66c8c4c1a43d12c5698a23286be4a427dcac5febd7080ddb2cef' is not '01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93'
+   | STOP adm-stage
+   => exit status 0; decisive line: STOP adm-stage
+   HALT: the block ends STOP adm-stage; no later block runs (§A rules)
+   [harness probe] PROBE absent /root/afldb-r10-phase4
+   [harness probe] PROBE absent /root/afldb-r8-owner-checks
+   [harness probe] PROBE absent /root/afldb-r8-extract
+   [harness probe] PROBE absent /root/afldb-r8-backup
+   [harness probe] PROBE absent /root/afldb-r8-verify
+   [harness probe] PROBE home: total 464
+   [harness probe] PROBE home: drwxr-x--- 1 afldb-admin afldb-admin   4096 Nov 28 20:23 .
+   [harness probe] PROBE home: drwxr-xr-x 1 root        root          4096 Nov 28 20:22 ..
+   [harness probe] PROBE home: -rw-r--r-- 1 afldb-admin afldb-admin    220 Mar 31  2024 .bash_logout
+   [harness probe] PROBE home: -rw-r--r-- 1 afldb-admin afldb-admin   3771 Mar 31  2024 .bashrc
+   [harness probe] PROBE home: -rw-r--r-- 1 afldb-admin afldb-admin    807 Mar 31  2024 .profile
+   [harness probe] PROBE home: -rw------- 1 afldb-admin afldb-admin 450560 Nov 28 20:23 afldb-r8-stage.tar
+   [harness probe] [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=<unset>
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c2-tamper-tar removed; containers-left=0 
+CASE c2-tamper-tar PASS: altered stage tar (one byte flipped in /home/afldb-admin/afldb-r8-stage.tar after ws-send)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage; halted after: adm-stage
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c2-tamper-tar/home.47hy4m/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: STOP adm-stage | first STOP: STOP 2.1.5 the stage tar is the workstation's: 'b6266cb0b7bb66c8c4c1a43d12c5698a23286be4a427dcac5febd7080ddb2cef' is not '01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93'
+   PROBE absent /root/afldb-r10-phase4
+   PROBE absent /root/afldb-r8-owner-checks
+   PROBE absent /root/afldb-r8-extract
+   PROBE absent /root/afldb-r8-backup
+   PROBE absent /root/afldb-r8-verify
+   [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=<unset>
+
+######## CASE c3-altered-export: altered export: PINREV = scratch commit S3 1343a02f956590ac6c3ec24c7a57c6d5cd28f947 (wrapper differs by one byte)
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 1343a02f956590ac6c3ec24c7a57c6d5cd28f947
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c3-altered-export network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c3-altered-export / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+---- c3-altered-export / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+
+---- c3-altered-export / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c3-altered-export / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 0ce949f4f4ada22147eba4355652206972028334bda701655ef4c4c63b0b7ef0
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c3-altered-export / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c3-altered-export / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c3-altered-export / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c3-altered-export / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS 3.8 verify packet pin
+   | PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   => exit status 0; decisive line: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+
+---- c3-altered-export / block ws-v7 [WS] printed sha256 9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883 run sha256 3aa61e53636d341fd69b0381aed10e4bf63852c8572aa99718aa652ad4db2f6c
+   EDIT input line 2: PINREV (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-v7 verify packet pin
+   | afldb-verify-call.sh: FAILED
+   | sha256sum: WARNING: 1 computed checksum did NOT match
+   | STOP ws-v7: no wrapper call may run
+   => exit status 0; decisive line: STOP ws-v7: no wrapper call may run
+   HALT: the block ends STOP ws-v7: no wrapper call may run; no later block runs (§A rules)
+   [harness probe] [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb-v7.3NOq8V/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=<unset> TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=1343a02f956590ac6c3ec24c7a57c6d5cd28f947
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept afldb-v7.3NOq8V 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c3-altered-export removed; containers-left=0 
+CASE c3-altered-export PASS: altered export: PINREV = scratch commit S3 1343a02f956590ac6c3ec24c7a57c6d5cd28f947 (wrapper differs by one byte)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7; halted after: ws-v7
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: STOP ws-v7: no wrapper call may run | first STOP: STOP ws-v7: no wrapper call may run
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb-v7.3NOq8V/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=<unset> TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=1343a02f956590ac6c3ec24c7a57c6d5cd28f947
+
+######## CASE c4a-packet-resummed: HARNESS-MADE COUNTEREXAMPLE (edits the non-input line REV=): REV = S4a 3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54 (bundle/lib.sh one byte, sums regenerated), pins as reviewed
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c4a-packet-resummed/home.iyPP59 contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54
+   counterexample edits: ws-vars [!REV=3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54] adm-vars []
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c4a-packet-resummed network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c4a-packet-resummed / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 a71a9a06c1c54c5d1862741efc0973bbf337cef1cd368dc331b6d2ef2828ff21
+   EDIT non-input line 8: REV (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4a-packet-resummed/home.iyPP59/afldb REV=3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4a-packet-resummed/home.iyPP59/afldb REV=3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54
+
+---- c4a-packet-resummed / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | STOP pin verify packet: 'd0a294fab8bc3c58c0f7f73b2fea70b8191354102108847a75a4c108e83f79ef' is not 'e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324'
+   | STOP ws-stage
+   => exit status 0; decisive line: STOP ws-stage
+   HALT: the block ends STOP ws-stage; no later block runs (§A rules)
+   [harness probe] [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=<unset> PINREV=<unset>
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept 
+   owner shell exit 0
+   [DEV] container r11pc-dev1-c4a-packet-resummed removed; containers-left=0 
+CASE c4a-packet-resummed PASS: HARNESS-MADE COUNTEREXAMPLE (edits the non-input line REV=): REV = S4a 3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54 (bundle/lib.sh one byte, sums regenerated), pins as reviewed
+   blocks run: ws-vars ws-stage; halted after: ws-stage
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4a-packet-resummed/home.iyPP59/afldb REV=3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54
+   ws-stage [WS] exit=0 decisive: STOP ws-stage | first STOP: STOP pin verify packet: 'd0a294fab8bc3c58c0f7f73b2fea70b8191354102108847a75a4c108e83f79ef' is not 'e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324'
+   [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=<unset> PINREV=<unset>
+
+######## CASE c4b-packet-byte: HARNESS-MADE COUNTEREXAMPLE (edits the non-input line REV=): REV = S4b cbb0e0dda9f022bd53031be574f2944078347f0a (bundle/lib.sh one byte, sums unchanged), pins as reviewed
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c4b-packet-byte/home.sDN3dp contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = cbb0e0dda9f022bd53031be574f2944078347f0a
+   counterexample edits: ws-vars [!REV=cbb0e0dda9f022bd53031be574f2944078347f0a] adm-vars []
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c4b-packet-byte network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c4b-packet-byte / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 77b4785f48f1acfddd78fc774a04760cd89de1ffa5d83f5ca400584ce522fe48
+   EDIT non-input line 8: REV (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4b-packet-byte/home.sDN3dp/afldb REV=cbb0e0dda9f022bd53031be574f2944078347f0a
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4b-packet-byte/home.sDN3dp/afldb REV=cbb0e0dda9f022bd53031be574f2944078347f0a
+
+---- c4b-packet-byte / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 (write it down for adm-vars)
+
+---- c4b-packet-byte / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c4b-packet-byte / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 d83256eb807d27e9d4823c386f1c7a5fe6058d3e4b0216ed56fe6f6e3f45a0f3
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c4b-packet-byte / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c4b-packet-byte / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c4b-packet-byte / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c4b-packet-byte / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS 3.8 verify packet pin
+   | bundle/lib.sh: FAILED
+   | sha256sum: WARNING: 1 computed checksum did NOT match
+   | STOP adm-verify-stage
+   => exit status 0; decisive line: STOP adm-verify-stage
+   HALT: the block ends STOP adm-verify-stage; no later block runs (§A rules)
+   [harness probe] [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 PINREV=<unset>
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c4b-packet-byte removed; containers-left=0 
+CASE c4b-packet-byte PASS: HARNESS-MADE COUNTEREXAMPLE (edits the non-input line REV=): REV = S4b cbb0e0dda9f022bd53031be574f2944078347f0a (bundle/lib.sh one byte, sums unchanged), pins as reviewed
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage; halted after: adm-verify-stage
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4b-packet-byte/home.sDN3dp/afldb REV=cbb0e0dda9f022bd53031be574f2944078347f0a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: STOP adm-verify-stage | first STOP: STOP adm-verify-stage
+   [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 PINREV=<unset>
+
+######## CASE c5a-superseded-wsvars: HARNESS-MADE COUNTEREXAMPLE: ws-vars REV/P_VERIFY/P_PHASE4/P_ACCEPT = r10 values; adm-vars as printed
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1 contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   counterexample edits: ws-vars [!REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d !P_VERIFY=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 !P_PHASE4=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b !P_ACCEPT=6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539] adm-vars []
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c5a-superseded-wsvars network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c5a-superseded-wsvars / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 692a07e61e3567e90c7d8b46d9d9a621a72f36f2856e41218f027b298881ca46
+   EDIT non-input line 8: REV (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 10: P_VERIFY (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 13: P_PHASE4 (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 14: P_ACCEPT (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+
+---- c5a-superseded-wsvars / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+
+---- c5a-superseded-wsvars / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c5a-superseded-wsvars / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 e7b3608cc84c5fb7f5a6a7bc11e890db092792e6dc563a6c30b04a822c804480
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c5a-superseded-wsvars / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c5a-superseded-wsvars / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c5a-superseded-wsvars / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c5a-superseded-wsvars / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS 3.8 verify packet pin
+   | PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   => exit status 0; decisive line: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+
+---- c5a-superseded-wsvars / block ws-v7 [WS] printed sha256 9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883 run sha256 be23fef8f1606726cb3304ec7806854699498a9c64a33961589f8a76d0fc1465
+   EDIT input line 2: PINREV (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-v7 verify packet pin
+   | PASS ws-v7 wrapper BUNDLE_SHA
+   | /dev/fd/3: line 59: /d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: No such file or directory
+   | PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+   => exit status 0; decisive line: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+
+---- c5a-superseded-wsvars / block q-vc [WS] printed sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7 run sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7
+   diff printed -> run: 0 line(s) changed
+   | PASS q-vc verify packet pin
+   | PASS q-vc wrapper BUNDLE_SHA
+   | PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg
+   => exit status 0; decisive line: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg
+   [harness probe] [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 PINREV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept afldb-v7.Kag6dH afldb-vc.XXKQkg 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c5a-superseded-wsvars removed; containers-left=0 
+CASE c5a-superseded-wsvars FAIL: HARNESS-MADE COUNTEREXAMPLE: ws-vars REV/P_VERIFY/P_PHASE4/P_ACCEPT = r10 values; adm-vars as printed
+   mismatch: no STOP before ws-v7 (halted at [])
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 PINREV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+
+######## CASE c5b-superseded-both: HARNESS-MADE COUNTEREXAMPLE (INFO): ws-vars and adm-vars both carry the r10 values (a wholly stale copy)
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3 contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   counterexample edits: ws-vars [!REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d !P_VERIFY=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 !P_PHASE4=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b !P_ACCEPT=6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539] adm-vars [!P_VERIFY=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 !P_PHASE4=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b]
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c5b-superseded-both network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c5b-superseded-both / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 692a07e61e3567e90c7d8b46d9d9a621a72f36f2856e41218f027b298881ca46
+   EDIT non-input line 8: REV (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 10: P_VERIFY (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 13: P_PHASE4 (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 14: P_ACCEPT (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+
+---- c5b-superseded-both / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+
+---- c5b-superseded-both / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c5b-superseded-both / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 e7b3608cc84c5fb7f5a6a7bc11e890db092792e6dc563a6c30b04a822c804480
+   EDIT non-input line 8: P_VERIFY (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 10: P_PHASE4 (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c5b-superseded-both / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c5b-superseded-both / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c5b-superseded-both / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c5b-superseded-both / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS 3.8 verify packet pin
+   | PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   => exit status 0; decisive line: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+
+---- c5b-superseded-both / block ws-v7 [WS] printed sha256 9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883 run sha256 be23fef8f1606726cb3304ec7806854699498a9c64a33961589f8a76d0fc1465
+   EDIT input line 2: PINREV (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-v7 verify packet pin
+   | PASS ws-v7 wrapper BUNDLE_SHA
+   | /dev/fd/3: line 59: /d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: No such file or directory
+   | PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+   => exit status 0; decisive line: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+
+---- c5b-superseded-both / block q-vc [WS] printed sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7 run sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7
+   diff printed -> run: 0 line(s) changed
+   | PASS q-vc verify packet pin
+   | PASS q-vc wrapper BUNDLE_SHA
+   | PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs
+   => exit status 0; decisive line: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs
+   [harness probe] [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 PINREV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept afldb-v7.XFhw4F afldb-vc.L1LbFs 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c5b-superseded-both removed; containers-left=0 
+CASE c5b-superseded-both INFO: HARNESS-MADE COUNTEREXAMPLE (INFO): ws-vars and adm-vars both carry the r10 values (a wholly stale copy)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 PINREV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+
+######## CASE c5c-superseded-pins: HARNESS-MADE COUNTEREXAMPLE: ws-vars P_VERIFY/P_PHASE4/P_ACCEPT = r10 values, REV as printed
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 233a7ec9252c0e46b811b2943e3addaf941bf39a
+   counterexample edits: ws-vars [!P_VERIFY=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 !P_PHASE4=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b !P_ACCEPT=6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539] adm-vars []
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c5c-superseded-pins network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c5c-superseded-pins / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d
+   EDIT non-input line 10: P_VERIFY (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 13: P_PHASE4 (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   EDIT non-input line 14: P_ACCEPT (HARNESS-MADE COUNTEREXAMPLE: not a documented input)
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+---- c5c-superseded-pins / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+
+---- c5c-superseded-pins / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c5c-superseded-pins / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 0ce949f4f4ada22147eba4355652206972028334bda701655ef4c4c63b0b7ef0
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c5c-superseded-pins / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c5c-superseded-pins / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c5c-superseded-pins / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c5c-superseded-pins / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   | PASS 3.8 verify packet pin
+   | PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   => exit status 0; decisive line: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+
+---- c5c-superseded-pins / block ws-v7 [WS] printed sha256 9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883 run sha256 3b3320d4e5d2b99e54869bfef423150593af5223514001dbe01db3b723a3340d
+   EDIT input line 2: PINREV (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-v7 verify packet pin
+   | PASS ws-v7 wrapper BUNDLE_SHA
+   | /dev/fd/3: line 59: /d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: No such file or directory
+   | PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   => exit status 0; decisive line: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+
+---- c5c-superseded-pins / block q-vc [WS] printed sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7 run sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7
+   diff printed -> run: 0 line(s) changed
+   | PASS q-vc verify packet pin
+   | PASS q-vc wrapper BUNDLE_SHA
+   | PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ
+   => exit status 0; decisive line: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ
+   [harness probe] [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept afldb-v7.RREyTs afldb-vc.V6N3gJ 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c5c-superseded-pins removed; containers-left=0 
+CASE c5c-superseded-pins FAIL: HARNESS-MADE COUNTEREXAMPLE: ws-vars P_VERIFY/P_PHASE4/P_ACCEPT = r10 values, REV as printed
+   mismatch: halted at [], expected [ws-stage]; decisive [PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)] !~ /^STOP ws-stage$/; first STOP [] !~ /^STOP pin /
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+######## CASE c7-crlf-key: INFO: correct export, afldb_verify.pub made by Windows OpenSSH ssh-keygen (CRLF line end)
+   HOME=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr contains: ./.ssh ./.ssh/afldb_verify.pub ./afldb ; clone HEAD d30c124eb746df0cb01f706cc2b2fc27485d0c4e (detached), origin D:/tmp/r11pc-run.bORfdh/src.git, status 0 changed
+   documented inputs: TAR_SHA (adm-vars) = the TAR_SHA ws-stage prints; PINREV (ws-v7) = 233a7ec9252c0e46b811b2943e3addaf941bf39a
+   [DEV] case container rc=0: container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo  container r11pc-dev1-c7-crlf-key network=none privileged=false capadd=[] binds=[] 
+   owner shell started (set -u, pipefail off, ADM defined): rc=0 
+
+---- c7-crlf-key / block ws-vars [WS] printed sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d run sha256 ac52fba04204046525536509334e4b6afbfb56a91f219d8ab180235ae064961d
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   => exit status 0; decisive line: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+---- c7-crlf-key / block ws-stage [WS] printed sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a run sha256 3b83841ff7fb99c55edb5076df8b24132b4a1646b210e3fa561e6610825eac1a
+   diff printed -> run: 0 line(s) changed
+   | PASS 2.1.1 the tested revision is in this clone
+   | PASS pin backup
+   | PASS pin verify packet
+   | PASS pin verify bundle
+   | PASS pin wrapper BUNDLE_SHA
+   | PASS pin owner checks
+   | PASS pin phase4
+   | PASS pin acceptance checker
+   | PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   => exit status 0; decisive line: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+
+---- c7-crlf-key / block ws-send [WS] printed sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8 run sha256 c1081dc7d924f5ff5bc9d41696e98fa6d6de6cbedfca7627f7370c989b39e4b8
+   diff printed -> run: 0 line(s) changed
+   | PASS ws-send
+   => exit status 0; decisive line: PASS ws-send
+
+---- c7-crlf-key / block adm-vars [ADM-ROOT] printed sha256 0f626ba5e3169026c9abc9f7e018e5c9ff80dae84631a9f591c4bf673cb0c839 run sha256 0ce949f4f4ada22147eba4355652206972028334bda701655ef4c4c63b0b7ef0
+   EDIT input line 11: TAR_SHA (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS adm-vars
+   => exit status 0; decisive line: PASS adm-vars
+
+---- c7-crlf-key / block adm-stage [ADM-ROOT] printed sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6 run sha256 77ba76ee5e271e4a3baa0e44fa09574caecd107dca4b1def11bc97559bffcbe6
+   diff printed -> run: 0 line(s) changed
+   | afldb-admin 600 450560
+   | PASS 2.1.5 the stage tar is the workstation's
+   | PASS 2.1.7 owner checks pin
+   | afldb-owner-checks.sh: OK
+   | PASS 2.1.8 phase4 pin
+   | afldb-phase4.sh: OK
+   | PASS adm-stage
+   => exit status 0; decisive line: PASS adm-stage
+
+---- c7-crlf-key / block adm-backup-stage [ADM-ROOT] printed sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa run sha256 b8b156860341ea1bd092b26c4f610ca37066a02e42acb9755d9201118217a4aa
+   diff printed -> run: 0 line(s) changed
+   | PASS 3.2 backup pin
+   | afldb-backup-run: OK
+   | afldb-backup-seal: OK
+   | 70-afldb-backup-sealed.conf: OK
+   | sealed-origin.sh: OK
+   | install-backup.sh: OK
+   | verify-backup-install.sh: OK
+   | backup.sh: OK
+   | PASS adm-backup-stage
+   => exit status 0; decisive line: PASS adm-backup-stage
+
+---- c7-crlf-key / block ws-sendkey [WS] printed sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660 run sha256 bcddc594b34a718da6f8bf4c88e81cd82ddeda31f598416569a6fa8d6995e660
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:ap4QQ/4rxUMi6RRfKvoyvANaRUkP1MrvMHCDHuaKdfM r11pc-throwaway-win (ED25519)
+   | PASS ws-sendkey (write the fingerprint down)
+   => exit status 0; decisive line: PASS ws-sendkey (write the fingerprint down)
+
+---- c7-crlf-key / block adm-verify-stage [ADM-ROOT] printed sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f run sha256 4867bdfeb8aed1ff17d116cd0983face45e1975be090240f4c075c174f55804f
+   diff printed -> run: 0 line(s) changed
+   | 256 SHA256:ap4QQ/4rxUMi6RRfKvoyvANaRUkP1MrvMHCDHuaKdfM r11pc-throwaway-win (ED25519)
+   | PASS 3.8 verify packet pin
+   | PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   => exit status 0; decisive line: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+
+---- c7-crlf-key / block ws-v7 [WS] printed sha256 9d82c7c0cca0949ef17358a87028f016ee7d5dd9cc90468213e1496409b61883 run sha256 3b3320d4e5d2b99e54869bfef423150593af5223514001dbe01db3b723a3340d
+   EDIT input line 2: PINREV (documented input)
+   diff printed -> run: 1 line(s) changed
+   | PASS ws-v7 verify packet pin
+   | PASS ws-v7 wrapper BUNDLE_SHA
+   | /dev/fd/3: line 59: /d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: No such file or directory
+   | PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   => exit status 0; decisive line: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+
+---- c7-crlf-key / block q-vc [WS] printed sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7 run sha256 2b3ec4a929cb6e1fdd4773c666e154d9ea86e72d7f57bb06aa08a20d4600f8b7
+   diff printed -> run: 0 line(s) changed
+   | PASS q-vc verify packet pin
+   | PASS q-vc wrapper BUNDLE_SHA
+   | PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS
+   => exit status 0; decisive line: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS
+   [harness probe] PROBE key bytes 102 lines 1 CR-bytes 1
+   [harness probe] PROBE key install-verify-key-test REJECTED (install-verify.sh would die: the key file must hold exactly one ssh-ed25519 public key line)
+   [harness probe] [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   [harness probe] .ssh afldb afldb-r8-stage.tar afldb-r9-accept afldb-v7.Eb3eD2 afldb-vc.Qnl5aS 
+   owner shell exit 0
+   [DEV] root session ended (exit 0) container r11pc-dev1-c7-crlf-key removed; containers-left=0 
+CASE c7-crlf-key INFO: INFO: correct export, afldb_verify.pub made by Windows OpenSSH ssh-keygen (CRLF line end)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS
+   PROBE key bytes 102 lines 1 CR-bytes 1
+   PROBE key install-verify-key-test REJECTED (install-verify.sh would die: the key file must hold exactly one ssh-ed25519 public key line)
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+== [DEV] QUIT: 
+== ssh 1 exit 0
+
+== raw host stream (pc-host.sh stdout)
+   ~ pc-host.sh sha256 310084a682feb2ced54cc475b89531488ab872b35e26d0a1ff6b6c0cb07e5a55
+   ~ == pc-host dev1 2026-11-28T20:22:15Z host=streamanator id=[uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),44(video),46(plugdev),101(lxd),111(docker)] docker 29.1.3 build-cache-before=[Cache entries, 0]
+   ~ image r11pc-dev1:1 id sha256:314f4cfc12f9 from sha256:d71c0b286c54a7cc48645aa8d4d9d0c57e4260128cb91a6fb18c29d7589205ba (+ openssh-client, + user afldb-admin)
+   ~ @@R11 READY@@
+   ~ @@R11 BEGIN 1001@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c1-correct network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1001 rc=0@@
+   ~ @@R11 BEGIN 1006@@
+   ~ @@R11 END 1006 rc=0@@
+   ~ @@R11 BEGIN 1007@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1007 rc=0@@
+   ~ @@R11 BEGIN 1008@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1008 rc=0@@
+   ~ @@R11 BEGIN 1009@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1009 rc=0@@
+   ~ @@R11 BEGIN 1011@@
+   ~ @@R11 END 1011 rc=0@@
+   ~ @@R11 BEGIN 1012@@
+   ~ 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ~ @@R11 END 1012 rc=0@@
+   ~ @@R11 BEGIN 1015@@
+   ~ PROBE key bytes 97 lines 1 CR-bytes 0
+   ~ PROBE key install-verify-key-test ACCEPTED
+   ~ @@R11 END 1015 rc=0@@
+   ~ @@R11 BEGIN 1017@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c1-correct removed; containers-left=0
+   ~ @@R11 END 1017 rc=0@@
+   ~ @@R11 BEGIN 1018@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c2-tamper-tar network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1018 rc=0@@
+   ~ @@R11 BEGIN 1023@@
+   ~ @@R11 END 1023 rc=0@@
+   ~ @@R11 BEGIN 1024@@
+   ~ TAMPER /home/afldb-admin/afldb-r8-stage.tar size 450560: byte 225280 102 -> 103; sha256 01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 -> b6266cb0b7bb66c8c4c1a43d12c5698a23286be4a427dcac5febd7080ddb2cef; afldb-admin 600 450560
+   ~ @@R11 END 1024 rc=0@@
+   ~ @@R11 BEGIN 1025@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1025 rc=0@@
+   ~ @@R11 BEGIN 1026@@
+   ~ afldb-admin 600 450560
+   ~ STOP 2.1.5 the stage tar is the workstation's: 'b6266cb0b7bb66c8c4c1a43d12c5698a23286be4a427dcac5febd7080ddb2cef' is not '01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93'
+   ~ STOP adm-stage
+   ~ @@R11 END 1026 rc=0@@
+   ~ @@R11 BEGIN 1027@@
+   ~ PROBE absent /root/afldb-r10-phase4
+   ~ PROBE absent /root/afldb-r8-owner-checks
+   ~ PROBE absent /root/afldb-r8-extract
+   ~ PROBE absent /root/afldb-r8-backup
+   ~ PROBE absent /root/afldb-r8-verify
+   ~ PROBE home: total 464
+   ~ PROBE home: drwxr-x--- 1 afldb-admin afldb-admin   4096 Nov 28 20:23 .
+   ~ PROBE home: drwxr-xr-x 1 root        root          4096 Nov 28 20:22 ..
+   ~ PROBE home: -rw-r--r-- 1 afldb-admin afldb-admin    220 Mar 31  2024 .bash_logout
+   ~ PROBE home: -rw-r--r-- 1 afldb-admin afldb-admin   3771 Mar 31  2024 .bashrc
+   ~ PROBE home: -rw-r--r-- 1 afldb-admin afldb-admin    807 Mar 31  2024 .profile
+   ~ PROBE home: -rw------- 1 afldb-admin afldb-admin 450560 Nov 28 20:23 afldb-r8-stage.tar
+   ~ @@R11 END 1027 rc=0@@
+   ~ @@R11 BEGIN 1029@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c2-tamper-tar removed; containers-left=0
+   ~ @@R11 END 1029 rc=0@@
+   ~ @@R11 BEGIN 1030@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c3-altered-export network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1030 rc=0@@
+   ~ @@R11 BEGIN 1035@@
+   ~ @@R11 END 1035 rc=0@@
+   ~ @@R11 BEGIN 1036@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1036 rc=0@@
+   ~ @@R11 BEGIN 1037@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1037 rc=0@@
+   ~ @@R11 BEGIN 1038@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1038 rc=0@@
+   ~ @@R11 BEGIN 1040@@
+   ~ @@R11 END 1040 rc=0@@
+   ~ @@R11 BEGIN 1041@@
+   ~ 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ~ @@R11 END 1041 rc=0@@
+   ~ @@R11 BEGIN 1044@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c3-altered-export removed; containers-left=0
+   ~ @@R11 END 1044 rc=0@@
+   ~ @@R11 BEGIN 1045@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c4a-packet-resummed network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1045 rc=0@@
+   ~ @@R11 BEGIN 1050@@
+   ~ container r11pc-dev1-c4a-packet-resummed removed; containers-left=0
+   ~ @@R11 END 1050 rc=0@@
+   ~ @@R11 BEGIN 1051@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c4b-packet-byte network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1051 rc=0@@
+   ~ @@R11 BEGIN 1056@@
+   ~ @@R11 END 1056 rc=0@@
+   ~ @@R11 BEGIN 1057@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1057 rc=0@@
+   ~ @@R11 BEGIN 1058@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1058 rc=0@@
+   ~ @@R11 BEGIN 1059@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1059 rc=0@@
+   ~ @@R11 BEGIN 1061@@
+   ~ @@R11 END 1061 rc=0@@
+   ~ @@R11 BEGIN 1062@@
+   ~ 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ bundle/lib.sh: FAILED
+   ~ sha256sum: WARNING: 1 computed checksum did NOT match
+   ~ STOP adm-verify-stage
+   ~ @@R11 END 1062 rc=0@@
+   ~ @@R11 BEGIN 1064@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c4b-packet-byte removed; containers-left=0
+   ~ @@R11 END 1064 rc=0@@
+   ~ @@R11 BEGIN 1065@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c5a-superseded-wsvars network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1065 rc=0@@
+   ~ @@R11 BEGIN 1070@@
+   ~ @@R11 END 1070 rc=0@@
+   ~ @@R11 BEGIN 1071@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1071 rc=0@@
+   ~ @@R11 BEGIN 1072@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1072 rc=0@@
+   ~ @@R11 BEGIN 1073@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1073 rc=0@@
+   ~ @@R11 BEGIN 1075@@
+   ~ @@R11 END 1075 rc=0@@
+   ~ @@R11 BEGIN 1076@@
+   ~ 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ~ @@R11 END 1076 rc=0@@
+   ~ @@R11 BEGIN 1080@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c5a-superseded-wsvars removed; containers-left=0
+   ~ @@R11 END 1080 rc=0@@
+   ~ @@R11 BEGIN 1081@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c5b-superseded-both network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1081 rc=0@@
+   ~ @@R11 BEGIN 1086@@
+   ~ @@R11 END 1086 rc=0@@
+   ~ @@R11 BEGIN 1087@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1087 rc=0@@
+   ~ @@R11 BEGIN 1088@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1088 rc=0@@
+   ~ @@R11 BEGIN 1089@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1089 rc=0@@
+   ~ @@R11 BEGIN 1091@@
+   ~ @@R11 END 1091 rc=0@@
+   ~ @@R11 BEGIN 1092@@
+   ~ 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ~ @@R11 END 1092 rc=0@@
+   ~ @@R11 BEGIN 1096@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c5b-superseded-both removed; containers-left=0
+   ~ @@R11 END 1096 rc=0@@
+   ~ @@R11 BEGIN 1097@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c5c-superseded-pins network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1097 rc=0@@
+   ~ @@R11 BEGIN 1102@@
+   ~ @@R11 END 1102 rc=0@@
+   ~ @@R11 BEGIN 1103@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1103 rc=0@@
+   ~ @@R11 BEGIN 1104@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1104 rc=0@@
+   ~ @@R11 BEGIN 1105@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1105 rc=0@@
+   ~ @@R11 BEGIN 1107@@
+   ~ @@R11 END 1107 rc=0@@
+   ~ @@R11 BEGIN 1108@@
+   ~ 256 SHA256:aSgIJGowowI1UbCnmcT15OGKyXNdQMy6TKVV0zCfTq4 r11pc-throwaway (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ~ @@R11 END 1108 rc=0@@
+   ~ @@R11 BEGIN 1112@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c5c-superseded-pins removed; containers-left=0
+   ~ @@R11 END 1112 rc=0@@
+   ~ @@R11 BEGIN 1113@@
+   ~ container afldb-prod Ubuntu 24.04.4 LTS; uid=1001(afldb-admin) gid=1001(afldb-admin) groups=1001(afldb-admin); home afldb-admin:afldb-admin 750; ssh-keygen=/usr/bin/ssh-keygen; network: lo 
+   ~ container r11pc-dev1-c7-crlf-key network=none privileged=false capadd=[] binds=[]
+   ~ @@R11 END 1113 rc=0@@
+   ~ @@R11 BEGIN 1118@@
+   ~ @@R11 END 1118 rc=0@@
+   ~ @@R11 BEGIN 1119@@
+   ~ PASS adm-vars
+   ~ @@R11 END 1119 rc=0@@
+   ~ @@R11 BEGIN 1120@@
+   ~ afldb-admin 600 450560
+   ~ PASS 2.1.5 the stage tar is the workstation's
+   ~ PASS 2.1.7 owner checks pin
+   ~ afldb-owner-checks.sh: OK
+   ~ PASS 2.1.8 phase4 pin
+   ~ afldb-phase4.sh: OK
+   ~ PASS adm-stage
+   ~ @@R11 END 1120 rc=0@@
+   ~ @@R11 BEGIN 1121@@
+   ~ PASS 3.2 backup pin
+   ~ afldb-backup-run: OK
+   ~ afldb-backup-seal: OK
+   ~ 70-afldb-backup-sealed.conf: OK
+   ~ sealed-origin.sh: OK
+   ~ install-backup.sh: OK
+   ~ verify-backup-install.sh: OK
+   ~ backup.sh: OK
+   ~ PASS adm-backup-stage
+   ~ @@R11 END 1121 rc=0@@
+   ~ @@R11 BEGIN 1123@@
+   ~ @@R11 END 1123 rc=0@@
+   ~ @@R11 BEGIN 1124@@
+   ~ 256 SHA256:ap4QQ/4rxUMi6RRfKvoyvANaRUkP1MrvMHCDHuaKdfM r11pc-throwaway-win (ED25519)
+   ~ PASS 3.8 verify packet pin
+   ~ PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ~ @@R11 END 1124 rc=0@@
+   ~ @@R11 BEGIN 1127@@
+   ~ PROBE key bytes 102 lines 1 CR-bytes 1
+   ~ PROBE key install-verify-key-test REJECTED (install-verify.sh would die: the key file must hold exactly one ssh-ed25519 public key line)
+   ~ @@R11 END 1127 rc=0@@
+   ~ @@R11 BEGIN 1129@@
+   ~ root session ended (exit 0)
+   ~ container r11pc-dev1-c7-crlf-key removed; containers-left=0
+   ~ @@R11 END 1129 rc=0@@
+   ~ @@R11 BEGIN 1130@@
+   ~ @@R11 END 1130 rc=0@@
+   ~ R11PC RESIDUE containers=0 images=0 workspace=removed r11pc-workspaces=0 base-image=sha256:d71c0b286c54 build-cache=[Cache entries, 0]
+R11PC RESIDUE-CHECK 2026-11-28T20:25:58Z containers-this-run=0 containers-any-r11pc=0 images-any-r11pc=0 workspaces=0
+
+== c6-static (5 hit(s)); every active block of OWNER-PROCEDURE §A and QUALIFY-OFFHOST §3a at d30c124eb746df0cb01f706cc2b2fc27485d0c4e:
+residue lines: 1/1 (host cleanup, independent check); secret scan of dev1-run.txt: 0 match(es)
+doc-rev d30c124eb746df0cb01f706cc2b2fc27485d0c4e (REV in ws-vars 233a7ec9252c0e46b811b2943e3addaf941bf39a); cases: c1-correct=PASS c2-tamper-tar=PASS c3-altered-export=PASS c4a-packet-resummed=PASS c4b-packet-byte=PASS c5a-superseded-wsvars=FAIL c5b-superseded-both=INFO c5c-superseded-pins=FAIL c7-crlf-key=INFO c6-static=FAIL
+PRINTED COMMANDS RESULT FAIL (failed cases 2; static hits 5; residue 1/1; secrets 0)
