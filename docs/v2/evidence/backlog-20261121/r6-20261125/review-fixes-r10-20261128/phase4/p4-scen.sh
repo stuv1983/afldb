@@ -7,7 +7,7 @@
 # own state directory and prints PHASE4 STATE/SEAL; apply, verify and backout are run ONLY with the state and seal parsed from the
 # output of the step before, and each printed command is run as printed, by a FRESH `env -i bash -c` process standing in for a new
 # console session. r9's scenarios that used --dispose are replaced by --remove-grant ones; the refusal scenarios are kept.
-# r11 (29 Nov 2026): ten scenarios for the access lock, hold and hold-status. Every ordering is coordinated by FIFOs: a hold runs in
+# r11 (29 Nov 2026): twelve scenarios for the access lock, hold and hold-status. Every ordering is coordinated by FIFOs: a hold runs in
 # the background with its stdin and stdout on FIFOs, and the scenario acts only after a BLOCKING read has seen the line it waits for
 # (ACTIVE, ACTION-STARTED, `locked`); `read -t 120` is a failure guard, never a synchronisation. No sleep orders any step.
 # Usage: bash p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
@@ -439,6 +439,39 @@ hold-interrupted)      # r11: SIGTERM to the hold: its trap releases (RELEASED .
   hs; [ $RC = 1 ] && [ "$(grep '^PHASE4 HOLD STATUS' <<< "$OUT")" = "PHASE4 HOLD STATUS NONE" ]; need "hold-status NONE" $?
   inval "after the interrupted hold"
   X="SIGTERM:RELEASED(interrupted=TERM,exit 143),record-removed,lock-free";;
+hold-term-during-action) # r11: SIGTERM to the hold while its COMMAND runs: the lock stays held until the command ends; then RELEASED
+                       # with the command's exit and interrupted=TERM
+  inval "fixture: E1"; E1=$(epoch)
+  AD=$(mktemp -d /root/r11act.XXXXXX); mkfifo "$AD/go"
+  hold_bg --epoch "$E1" --boot "$BOOT" -- /usr/bin/bash -c "echo ACTION-STARTED; read -r x < $AD/go; echo ACTION-DONE \$x; exit 5"; HT=$HID
+  hold_until '^ACTION-STARTED$'; need "the action started under the hold" $?
+  L HARNESS "kill -TERM $HPID (the hold, not the action)"; kill -TERM "$HPID"
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is active (hold-id=$HT epoch=$E1" "$FP4 invalidate --reason 'after TERM, during the action'"
+  hs --hold-id "$HT"; [ $RC = 0 ]; need "hold-status --hold-id: still ACTIVE after TERM while the action runs" $?
+  L HARNESS "the action is allowed to finish"; echo go > "$AD/go"
+  hold_wait; rm -rf "$AD"
+  [ $HRC = 143 ]; need "hold exit 143" $?
+  grep -A1 '^ACTION-DONE go$' <<< "$HOUT" | grep -q '^PHASE4 HOLD RELEASED '; need "RELEASED comes only after the action ended" $?
+  released_is "$HT" "$E1" 1 5 TERM; no_record; lock_free
+  inval "after the action"
+  X="TERM-during-action:invalidate=REFUSED,still-ACTIVE,RELEASED-after-action(command-exit=5,interrupted=TERM,exit 143)";;
+hold-killed-during-action) # r11: kill -9 of the hold while its COMMAND runs: the command keeps the access lock it inherited, so changes
+                       # stay refused until the command ends; hold-status reports no active hold and names the lock's holder
+  inval "fixture: E1"; E1=$(epoch)
+  AD=$(mktemp -d /root/r11act.XXXXXX); mkfifo "$AD/go"
+  hold_bg --epoch "$E1" --boot "$BOOT" -- /usr/bin/bash -c "echo ACTION-STARTED pid \$\$; read -r x < $AD/go; echo ACTION-DONE \$x"; HK=$HID
+  hold_until '^ACTION-STARTED pid [0-9]+$'; need "the action started under the hold" $?
+  APID=$(sed -n 's/^ACTION-STARTED pid //p' <<< "$HOUT")
+  L HARNESS "kill -9 $HPID (the hold, not the action $APID)"; kill -9 "$HPID"; wait "$HPID"; KRC=$?
+  [ $KRC = 137 ]; need "the hold exited 137" $?
+  hs; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS NONE (stale record hold-id=$HK: its process ended; the access lock file is open in: $APID(bash))"; need "hold-status NONE, naming the action as the lock's holder" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: another access change holds the access lock (open in: $APID(bash))" "$FP4 invalidate --reason 'during the orphaned action'"
+  L HARNESS "the action is allowed to finish"; echo go > "$AD/go"
+  exec 6>&-; while IFS= read -r -t 120 -u 5 l; do HOUT+="$l"$'\n'; printf '    [hold %s] %s\n' "$HPID" "$l"; done; exec 5<&-; rm -rf "$HD" "$AD"
+  has "$HOUT" "ACTION-DONE go" && ! has "$HOUT" "HOLD RELEASED"; need "the action ended; no RELEASED line (the hold was killed)" $?
+  flock -w 120 -x $AED/lock true; need "the access lock is free once the action has exited (a blocking flock; 120 s is a failure guard)" $?
+  inval "after the orphaned action ended"
+  X="kill-9-during-action:status=NONE(names action),invalidate=REFUSED-until-action-ends,then=PASS";;
 hold-wrong-boot)       # r11: a GO from another boot is refused
   inval "fixture: E1"; E1=$(epoch); WB=$(printf '%s' "$BOOT" | tr '0-9a-f' '1-9a-f0'); [ "$WB" != "$BOOT" ]
   run p4 hold --epoch "$E1" --boot "$WB"

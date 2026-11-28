@@ -21,7 +21,7 @@ SCEN=(group-only group-only-backout grant-refused-then-retry two-grants-one-sele
       refuse-90-arm refuse-user-alias refuse-group-adm refuse-admin-group refuse-include refuse-escaped-alias residual-uid residual-all
       refuse-uid-alias refuse-continued refuse-negated refuse-nsswitch
       hold-blocks-change change-first-voids-hold change-in-progress-refuses-hold hold-runs-action hold-killed-recoverable
-      hold-interrupted hold-wrong-boot hold-epoch-none hold-bad-args bracket)
+      hold-interrupted hold-term-during-action hold-killed-during-action hold-wrong-boot hold-epoch-none hold-bad-args bracket)
 FILES=("$R10/phase4/afldb-phase4.sh" "$R10/phase4/SHA256SUMS" "$R10/phase4/p4-scen.sh" "$R10/phase4/p4-host.sh" "$R8/owner-checks/afldb-owner-checks.sh")
 say() { printf '%s\n' "$*" | tee -a "$SUM" >> "$RUN"; printf '%s\n' "$*"; }
 for f in "${FILES[@]}" "$R10/phase4/p4-run.sh"; do grep -q $'\r' "$WT/$f" && { echo "STOP $f contains CR bytes"; exit 2; }; done
