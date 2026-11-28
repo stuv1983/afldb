@@ -13,6 +13,9 @@
 #    every other part printed PASS (8 PASS lines for release-g0, 7 for ng-pre): the stub is the only thing between them and GO.
 #  * GS is created before the cases (r10 created it before g1), with SHA256SUMS added and the authority published after each commit.
 # New: i1-i19 (authority), u1-u7 (usage), s1-s2 (the stub). r10 header follows.
+# r11 round 2 (independent review F1, F10): GS also carries the wrapper packet $R7/verify (the real afldb-verify-call.sh) from C0;
+# (g) requires its tree at --pin-rev to equal its tree at HEAD (w1, w1c, w2); the TLS guard refuses GIT_SSL_NO_VERIFY set even
+# empty, GIT_SSL_CAINFO and GIT_SSL_CAPATH (t1-t3).
 # test-gate-accept-r10.sh (R6 r10, 28 Nov 2026): r9's test-gate-accept.sh run against the r10 checker
 # ../../review-fixes-r9-20261128/accept/afldb-gate-accept.sh, with evidence under ./evidence/ (r9's evidence is kept unchanged).
 # r10 changes: (1) every DERIVED fixture also gets the r10 access epoch (an "ACCESS-EPOCH <hex>" line after BOOT-ID, and
@@ -207,6 +210,9 @@ cmp -s "$CHK" "$GC" && cmp -s "$SUMS" "$GS/$RP/accept/SHA256SUMS" || { echo "STO
 # the repository's real .gitattributes (LF everywhere): a Windows checkout under core.autocrlf=true then writes LF bytes, as the
 # owner's real clone does (without it, a restored or cloned checker is CRLF, and part (i) rightly refuses it as not committed bytes)
 cp "$R/../../../../../.gitattributes" "$GS/.gitattributes" || { echo "STOP no .gitattributes"; exit 2; }
+# r11 round 2 (F1): the wrapper packet $R7/verify, whose tree (g) compares between --pin-rev and HEAD (one real file stands for it)
+R7V=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify; mkdir -p "$GS/$R7V"
+cp "$R/review-fixes-r7-20261128/verify/afldb-verify-call.sh" "$GS/$R7V/afldb-verify-call.sh" || { echo "STOP no wrapper"; exit 2; }
 gg() { git -C "$GS" -c user.name=r11-accept-test -c user.email=r11-accept-test@invalid -c commit.gpgsign=false -c tag.gpgsign=false "$@" > /dev/null; }
 gg init -q -b main; gg add -A; gg commit -q -m 'C0: checker, no qualification pin'; C0=$(git -C "$GS" rev-parse HEAD)
 git init -q --bare "$GB" || exit 2
@@ -477,8 +483,16 @@ gg checkout -q --detach "$C4"
 WANTRE="^ACCEPT authority FAIL stale checkout: checker HEAD $C4 is not the reviewed $C5 " NOTRE=' checker-rev=' \
   CHKX=$GC case_ i14-rehearsal-authority-remote-stale "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "authority" $NGR --authority-remote "$GAURL"
 gg checkout -q main
-WANTRE='^ACCEPT authority FAIL authority unreachable: GIT_SSL_NO_VERIFY switches off TLS verification' GIT_SSL_NO_VERIFY=1 \
+WANTRE='^ACCEPT authority FAIL authority unreachable: GIT_SSL_NO_VERIFY .set in the environment. would change TLS verification' GIT_SSL_NO_VERIFY=1 \
   CHKX=$GC case_ i15-rehearsal-https-tls-verification-off "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "authority" $NGR --authority-remote https://127.0.0.1:9/afldb.git
+# t1-t3 (r11 round 2, F10): git skips TLS verification when GIT_SSL_NO_VERIFY is set at all, even empty; a CA override in the
+# environment is refused as well (configuration-level http.sslCAInfo/sslCAPath stay trusted as configured)
+WANTRE='^ACCEPT authority FAIL authority unreachable: GIT_SSL_NO_VERIFY .set in the environment. would change TLS verification' GIT_SSL_NO_VERIFY= \
+  CHKX=$GC case_ t1-rehearsal-https-ssl-no-verify-empty "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "authority" $NGR --authority-remote https://127.0.0.1:9/afldb.git
+WANTRE='^ACCEPT authority FAIL authority unreachable: GIT_SSL_CAINFO .set in the environment. would change TLS verification' GIT_SSL_CAINFO=/nonexistent/ca.pem \
+  CHKX=$GC case_ t2-rehearsal-https-cainfo-env "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "authority" $NGR --authority-remote https://127.0.0.1:9/afldb.git
+WANTRE='^ACCEPT authority FAIL authority unreachable: GIT_SSL_CAPATH .set in the environment. would change TLS verification' GIT_SSL_CAPATH= \
+  CHKX=$GC case_ t3-rehearsal-https-capath-env-empty "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "authority" $NGR --authority-remote https://127.0.0.1:9/afldb.git
 gg push -q -f "$GB" "$C5:refs/heads/rehearsal-main" "$C5:refs/tags/rehearsal-reviewed"
 WANTRE="^ACCEPT authority PASS checker-rev=$C5 ref=refs/heads/rehearsal-main@$C5 record=refs/tags/rehearsal-reviewed@$C5 " \
   CHKX=$GC case_ i16-rehearsal-ref-and-record-overrides "GATE ACCEPT REHEARSAL NG-PRE GO" "" $NGR --authority-remote "$GAURL" --authority-ref refs/heads/rehearsal-main --authority-record refs/tags/rehearsal-reviewed
@@ -493,6 +507,18 @@ printf 'local\n' > "$GS/LOCAL.txt"; gg add -A; gg commit -q -m 'C6: local, unpub
 WANTRE="${SF}stale checkout: checker HEAD $C6 is not the reviewed $C5 " \
   CHKX=$GC case_ i19-production-clone-ahead-of-record "GATE ACCEPT NG-PRE NO-GO" "authority" $NGI
 gg reset -q --hard "$C5"
+# w1/w1c/w2 (r11 round 2, F1; the independent reviewer's run): W supersedes the wrapper at the reviewed head with the pin file
+# unchanged; the clone is at W, the export and --pin-rev still at C5. The pin checks all pass; only the packet tree differs.
+printf '# r11 round 2: wrapper superseded at W\n' >> "$GS/$R7V/afldb-verify-call.sh"; gg commit -q -a -m 'W: wrapper superseded, pin unchanged'
+W=$(git -C "$GS" rev-parse HEAD); pub
+WANTRE="^ACCEPT pin FAIL the wrapper packet .R7/verify at --pin-rev $C5 \(tree [0-9a-f]{12}\) is not the reviewed one at HEAD \(tree [0-9a-f]{12}\)" \
+WANTRE2="^INFO pin: wrapper packet .R7/verify tree at --pin-rev $C5 [0-9a-f]{40}, at HEAD $W [0-9a-f]{40}\$" \
+  CHKX=$GC case_ w1-production-wrapper-superseded-old-pin-rev "GATE ACCEPT RELEASE-G0 NO-GO" "authority,pin" $GPI11 --pin-rev $C5
+STUBV=$W NPASSL=8 CHKX=$GC case_ w1c-production-wrapper-superseded-pin-rev-W "GATE ACCEPT RELEASE-G0 NO-GO" "authority" $GPI11 --pin-rev $W
+git -C "$GS" rm -q -r "$R7V"; gg commit -q -m 'WX: no wrapper packet'; WX=$(git -C "$GS" rev-parse HEAD); pub
+WANTRE="^ACCEPT pin FAIL the wrapper packet .R7/verify at --pin-rev $W \(tree [0-9a-f]{12}\) is not the reviewed one at HEAD \(tree absent\)" \
+  CHKX=$GC case_ w2-production-head-without-wrapper-packet "GATE ACCEPT RELEASE-G0 NO-GO" "authority,pin" $GPI11 --pin-rev $W
+gg reset -q --hard "$W"; pub
 # u1-u7: the three authority flags are rehearsal-only, and validated
 case_ u1-production-authority-remote USAGE "" $NGI --authority-remote "$GAURL"
 case_ u2-production-authority-ref USAGE "" $NGI --authority-ref refs/heads/main

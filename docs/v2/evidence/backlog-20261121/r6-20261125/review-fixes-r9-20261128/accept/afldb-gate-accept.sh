@@ -51,6 +51,11 @@
 #      the owner later revoked (deleted or replaced in a newer reviewed commit) no longer passes with its old --pin-rev. Run the
 #      checker in the owner's clone with the current reviewed head checked out. r11: that head is now verified against the
 #      authority by (i), and --pin-rev must be on the reviewed history.
+#      r11 round 2 (independent review F1): the pin alone does not bind the export. Whenever --pin-rev is given (production and
+#      rehearsal), the wrapper packet $R7/verify (review-fixes-r7-20261128/verify) must have the SAME git tree id at --pin-rev as
+#      at HEAD (git rev-parse <rev>:<path>), else failed=pin: an export of an older --pin-rev whose wrapper was later superseded
+#      at the reviewed head (pin file unchanged) no longer passes. Only the packet tree and the pin file are compared, not the
+#      whole $R9/offhost directory (it also holds documents). An INFO line prints both tree ids.
 #  (h) CONFIRM (r10 round 2, independent review F1): (a)-(d) are saved files, so an access change made after ALL of them (a
 #      back-out or `invalidate` after the gate call) is invisible in them. --confirm is a wrapper "version" call made AFTER the gate
 #      verdict, immediately before this check: its authenticated production RESULT must be after the verdict's at=, on the same
@@ -69,7 +74,10 @@
 #      SHA256SUMS beside it are byte-identical (git hash-object --no-filters) to their blobs at HEAD, and that SHA256SUMS lists the
 #      running checker's sha256: else "the checker being run is not the checkout's committed bytes". (3) `git ls-remote` of the ref
 #      and the record (GIT_TERMINAL_PROMPT=0, 60 s timeout, only the remote's own protocol allowed; no url.*.insteadOf may rewrite
-#      it and, for https, no sslVerify=false): unreachable, timed out, an error, or a ref or record absent or ambiguous is FAIL.
+#      it and, for https, no sslVerify=false and none of GIT_SSL_NO_VERIFY (set at all, even empty: git then skips verification),
+#      GIT_SSL_CAINFO or GIT_SSL_CAPATH in the environment): unreachable, timed out, an error, or a ref or record absent or
+#      ambiguous is FAIL. Residual: configuration-level http.sslCAInfo / http.sslCAPath, http.proxy and credential helpers are
+#      the owner's own git configuration and are trusted as configured.
 #      (4) The ref tip must equal the record's commit (else "unreviewed tip"). (5) CHK must equal the record's commit (else "stale
 #      checkout"). So a stale checkout, an unreviewed tip, an unreachable authority and any disagreement give NO-GO, and a stale
 #      copy cannot pass by comparing two local values. PASS prints
@@ -92,6 +100,7 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OB
 usage() { echo "usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
 OC= RV= VS= VD= CF= VX= GATE= TR=production NOWARG= PINREV= PFULL=
 PINPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
+R7VPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify   # (g) the wrapper packet that V7 exports
 # r11 (i): the production authority. These constants are the only production authority; no flag or variable replaces them for GO.
 AUTH_REMOTE=https://github.com/stuv1983/afldb.git AUTH_REF=refs/heads/main AUTH_RECORD=refs/tags/afldb-gate-reviewed
 AREM= AREMSET= AREFARG= ARECARG= AFLAGS=
@@ -361,11 +370,12 @@ else
       # (3) read the ref and the record from the remote; nothing may rewrite the URL or switch off TLS verification
       IO=$(git -C "$GD" config --get-regexp '^url\..*\.insteadof$' 2>/dev/null | while read -r k v; do [ -n "$v" ] && [[ $AREM == "$v"* ]] && echo "$k"; done | head -n 1)
       SV=; if [[ $AREM == https://* ]]; then
-        [ -n "${GIT_SSL_NO_VERIFY:-}" ] && SV="GIT_SSL_NO_VERIFY"
+        for ev in GIT_SSL_NO_VERIFY GIT_SSL_CAINFO GIT_SSL_CAPATH; do   # set at all, even empty, is refused
+          [ -z "$SV" ] && [ -n "${!ev+set}" ] && SV="$ev (set in the environment)"; done
         [ -n "$SV" ] || SV=$(git -C "$GD" config --get-regexp '^http\..*sslverify$' 2>/dev/null | while read -r k v; do case ${v,,} in false|no|off|0) echo "$k=$v";; esac; done | head -n 1)
       fi
       if [ -n "$IO" ]; then abad "authority unreachable: git configuration $IO rewrites the authority remote"
-      elif [ -n "$SV" ]; then abad "authority unreachable: $SV switches off TLS verification"
+      elif [ -n "$SV" ]; then abad "authority unreachable: $SV would change TLS verification of the authority remote"
       else
         RS=$(GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never GIT_ALLOW_PROTOCOL=${AREM%%://*} timeout 60 \
           git -C "$GD" ls-remote -- "$AREM" "$AREF" "$AREC" "$AREC^{}" 2>&1); RC=$?
@@ -391,6 +401,7 @@ else
 fi
 
 # (g) release-g0: the pin of the reviewed revision (r10, Astra case 2) ------------------------------------------------------
+vtree() { local t; t=$(git -C "$GD" rev-parse --verify -q "$1:$R7VPATH" 2>/dev/null) && [ "$(git -C "$GD" cat-file -t "$t" 2>/dev/null)" = tree ] && echo "$t"; return 0; }
 if [ "$GATE" = release-g0 ]; then
   GD=$(cd "$(dirname "$0")" && pwd -P); PFMT=afldb-offhost-qualification-v1; [ "$TR" = rehearsal ] && PFMT=afldb-offhost-qualification-fixture-v1
   if [ -z "$PINREV" ]; then
@@ -409,6 +420,10 @@ if [ "$GATE" = release-g0 ]; then
     elif ! HSHA=$(git -C "$GD" cat-file blob "HEAD:$PINPATH" 2>/dev/null | sha256sum | cut -c1-64) || ! git -C "$GD" cat-file -e "HEAD:$PINPATH" 2>/dev/null; then
       bad pin "this clone's HEAD has no $PINPATH: the pin committed at $PFULL was revoked or is not on the reviewed head; check out the current reviewed head"
     elif [ "$HSHA" != "$PSHA" ]; then bad pin "the pin at $PFULL ($PSHA) differs from the pin at this clone's HEAD ($HSHA): it was superseded or revoked"
+    elif VT1=$(vtree "$PFULL"); VT2=$(vtree HEAD)
+      echo "INFO pin: wrapper packet \$R7/verify tree at --pin-rev $PFULL ${VT1:-absent}, at HEAD $(git -C "$GD" rev-parse -q --verify HEAD) ${VT2:-absent}"
+      [ -z "$VT1" ] || [ -z "$VT2" ] || [ "$VT1" != "$VT2" ]; then
+      bad pin "the wrapper packet \$R7/verify at --pin-rev $PFULL (tree $(cut -c1-12 <<< "${VT1:-absent}")) is not the reviewed one at HEAD (tree $(cut -c1-12 <<< "${VT2:-absent}")): export V7 again from the reviewed commit"
     else good pin "the pin committed at $PFULL (format=$PF) hashes to $PSHA = the qual-sha256 of 4.6 and the G0 PASS"; fi
   fi
 fi

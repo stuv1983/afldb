@@ -8,6 +8,8 @@
 # refs/heads/main and the annotated tag refs/tags/afldb-gate-reviewed at A. The owner's clone is a `git clone` of that remote.
 # The repository's real .gitattributes is committed too, so a clone on Windows (core.autocrlf=true) checks out LF bytes, as the
 # owner's real clone does; without it the checkout is CRLF and part (i) refuses it as not the committed bytes.
+# r11 round 2 (independent review F1): the repository also carries the wrapper packet $R7/verify (the real afldb-verify-call.sh);
+# runs W1/W1c supersede it at a reviewed W with the pin file unchanged.
 # Inputs: the r11 suite's committed rehearsal fixtures (./evidence/inputs/fx-*.txt, unmarked at run time, never committed
 # unmarked), with qual-sha256 set to the sha256 of the pin they claim; --now 2026-11-28T05:40:00Z (the suite's N5 test clock).
 # Writes ./evidence/rehearsal/<run>.out (each checker transcript, the scratch path shown as <TD>), ./evidence/
@@ -46,6 +48,8 @@ git init -q --bare "$BARE" || exit 2
 mkdir -p "$DEV/$RP/accept" "$DEV/$RP/offhost"; cp "$CHK" "$DEV/$RP/accept/afldb-gate-accept.sh"; cp "$SUMS" "$DEV/$RP/accept/SHA256SUMS"
 cmp -s "$CHK" "$DEV/$RP/accept/afldb-gate-accept.sh" && cmp -s "$SUMS" "$DEV/$RP/accept/SHA256SUMS" || { echo "STOP copies differ"; exit 2; }
 cp "$R/../../../../../.gitattributes" "$DEV/.gitattributes" || { echo "STOP no .gitattributes"; exit 2; }   # the repository's LF rules
+R7V=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify; mkdir -p "$DEV/$R7V"   # r11 round 2: the wrapper
+cp "$R/review-fixes-r7-20261128/verify/afldb-verify-call.sh" "$DEV/$R7V/afldb-verify-call.sh" || { echo "STOP no wrapper"; exit 2; }
 mkpin 203.0.113.20 > "$DEV/$PIN"
 gm init -q -b main; gm add -A; gm commit -q -m 'A: checker and a rehearsal pin'; A=$(git -C "$DEV" rev-parse HEAD); PA=$(sha256sum < "$DEV/$PIN" | cut -c1-64)
 echo "   A  $A (pin sha256 $PA)"; review "$A"
@@ -122,6 +126,13 @@ gm checkout -q --detach "$A"; mkpin 203.0.113.21 > "$DEV/$PIN"; gm add -A; gm co
 S=$(git -C "$DEV" rev-parse HEAD); git -C "$TD/own-Bp" fetch -q "$DEV" HEAD 2> /dev/null; echo "   S  $S (pin sha256 $(sha256sum < "$DEV/$PIN" | cut -c1-64), a side commit from A)"
 run U4-pin-rev-not-ancestor-of-reviewed 1 "^GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason=.pin: --pin-rev $S is not the reviewed commit $BP or an ancestor of it" own-Bp Bp "$S" "$AURL"
 run U5-control-same-inputs-pin-rev-Bp 0 "^GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal .* pin-rev=$BP checker-rev=$BP authority-record=$BP " own-Bp Bp "$BP" "$AURL"
+
+echo "-- r11 round 2 (independent review F1): W (on B') supersedes the wrapper \$R7/verify, the pin file unchanged, and is reviewed;"
+echo "   the owner's clone is at W, the export and --pin-rev still at B'"
+gm checkout -q --detach "$BP"; printf '# r11 round 2: wrapper superseded at W\n' >> "$DEV/$R7V/afldb-verify-call.sh"
+gm commit -q -a -m 'W: wrapper superseded, pin unchanged'; W=$(git -C "$DEV" rev-parse HEAD); echo "   W  $W"; review "$W"; owner own-W "$W"
+run W1-wrapper-superseded-pin-rev-Bp 1 "^GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason=.pin: the wrapper packet .R7/verify at --pin-rev $BP \(tree [0-9a-f]{12}\) is not the reviewed one at HEAD " own-W Bp "$BP" "$AURL"
+run W1c-control-pin-rev-W 0 "^GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal .* pin-rev=$W checker-rev=$W authority-record=$W " own-W Bp "$W" "$AURL"
 
 RES=FAIL; [ "$NOK" = "$NR" ] && RES=PASS
 echo "AUTHORITY REHEARSAL RESULT $RES runs=$NR as-expected=$NOK checker-sha256=$(sha256sum < "$CHK" | cut -c1-64)" | tee -a "$EV/authority-rehearsal-summary.txt"
