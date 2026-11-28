@@ -7,6 +7,9 @@
 # own state directory and prints PHASE4 STATE/SEAL; apply, verify and backout are run ONLY with the state and seal parsed from the
 # output of the step before, and each printed command is run as printed, by a FRESH `env -i bash -c` process standing in for a new
 # console session. r9's scenarios that used --dispose are replaced by --remove-grant ones; the refusal scenarios are kept.
+# r11 (29 Nov 2026): ten scenarios for the access lock, hold and hold-status. Every ordering is coordinated by FIFOs: a hold runs in
+# the background with its stdin and stdout on FIFOs, and the scenario acts only after a BLOCKING read has seen the line it waits for
+# (ACTIVE, ACTION-STARTED, `locked`); `read -t 120` is a failure guard, never a synchronisation. No sleep orders any step.
 # Usage: bash p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -94,6 +97,33 @@ agree() { # every file owner-checks B3 reports is among entry's matched files (e
   [ -z "$miss" ]; need "every B3 file is among entry's matches (missing:${miss:- none})" $?; }
 exact() { # FILE COPY: bytes, owner, group, mode equal the fixture copy
   cmp -s "$2" "$1" && [ "$(stat -c '%u %g %a' "$1")" = "$(stat -c '%u %g %a' "$2")" ]; need "$1 has the fixture's bytes, owner, group and mode ($(stat -c '%U:%G %a' "$1"))" $?; }
+# ------------------------------------------------------------------------------------------------ r11: holds, coordinated by FIFOs
+BOOT=$(tr -d - < /proc/sys/kernel/random/boot_id); HREC=/run/afldb-access/hold
+P4CMD=(env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc "$P4")
+FP4="env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4"   # the fresh-console form, for refuse_is
+hold_bg() { # `hold ARGS...` in the background, stdin on FIFO $HD/in (our fd 6), stdout+stderr on FIFO $HD/out (our fd 5); reads its
+            # output (blocking) until PROTECTS or REFUSED. Sets HPID HOUT HID
+  HD=$(mktemp -d /root/r11hold.XXXXXX); mkfifo "$HD/in" "$HD/out"; HOUT=; HID=
+  "${P4CMD[@]}" hold "$@" < "$HD/in" > "$HD/out" 2>&1 &
+  HPID=$!; exec 6> "$HD/in"; exec 5< "$HD/out"
+  L RUN "background (pid $HPID): afldb-phase4.sh hold $*"
+  hold_until '^PHASE4 HOLD (PROTECTS|REFUSED)'
+  HID=$(sed -n 's/^PHASE4 HOLD ACTIVE hold-id=\([0-9a-f]\{16\}\) .*/\1/p' <<< "$HOUT" | tail -n 1)
+}
+hold_until() { # read the hold's output lines until one matches ERE $1; 1 at EOF (120 s per line is a failure guard only)
+  local l; while IFS= read -r -t 120 -u 5 l; do HOUT+="$l"$'\n'; printf '    [hold %s] %s\n' "$HPID" "$l"; [[ $l =~ $1 ]] && return 0; done; return 1; }
+hold_wait() { # close the hold's stdin, read its output to EOF, reap it; sets HRC
+  local l; exec 6>&-
+  while IFS= read -r -t 120 -u 5 l; do HOUT+="$l"$'\n'; printf '    [hold %s] %s\n' "$HPID" "$l"; done
+  wait "$HPID"; HRC=$?; exec 5<&-; rm -rf "$HD"; L RUN "hold pid $HPID ended (exit $HRC)"; }
+hold_release() { L HARNESS "the owner types: release"; printf 'release\n' >&6; hold_wait; }
+released_is() { # ID EPOCH REFUSED CMDEXIT [INTERRUPTED]: the RELEASED line
+  grep -qE "^PHASE4 HOLD RELEASED hold-id=$1 epoch=$2 from=[0-9TZ:-]+ to=[0-9TZ:-]+ refused-changes=$3 command-exit=$4${5:+ interrupted=$5}\$" <<< "$HOUT"
+  need "RELEASED hold-id=$1 epoch=$2 refused-changes=$3 command-exit=$4${5:+ interrupted=$5}" $?; }
+lock_free() { flock -n -x /var/lib/afldb-access/lock true; need "the access lock is free" $?; }
+no_record() { [ ! -e $HREC ]; need "no hold record in /run/afldb-access" $?; }
+inval() { run p4 invalidate --reason "$1"; [ $RC = 0 ] && has "$OUT" "PHASE4 INVALIDATE RESULT PASS"; need "invalidate PASS ($1): epoch now $(epoch)" $?; }
+hs() { run p4 hold-status "$@"; }
 
 fixture
 case $N in
@@ -310,6 +340,144 @@ refuse-nsswitch)       # sudo rules from another source (sssd) that entry cannot
   printf 'sudoers: files sss\n' >> /etc/nsswitch.conf; L FIXTURE "/etc/nsswitch.conf: $(grep -n '^sudoers' /etc/nsswitch.conf)"
   entry_refused "/etc/nsswitch.conf:$(grep -n '^sudoers' /etc/nsswitch.conf | cut -d: -f1) names sudoers-source:files,sss ('sudoers: files sss'): a sudo rule source entry cannot read"
   X="entry=REFUSED(nsswitch sudoers: files sss),nothing-changed";;
+hold-blocks-change)    # r11: consumption first. While a hold is ACTIVE, invalidate, a planned apply and a backout are REFUSED and change
+                       # nothing; after `release` each runs; a second hold over an applied attempt refuses its back-out the same way
+  inval "fixture: an access change recorded before the GO"; E1=$(epoch)
+  entry_ok group-only                                     # a real planned attempt, not applied yet
+  hold_bg --epoch "$E1" --boot "$BOOT"; H1=$HID
+  [[ $H1 =~ ^[0-9a-f]{16}$ ]] && has "$HOUT" "PHASE4 HOLD ACTIVE hold-id=$H1 epoch=$E1 boot=$BOOT since="; need "hold ACTIVE hold-id=$H1 epoch=$E1 boot=$BOOT" $?
+  has "$HOUT" "PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing"; need "hold says what it protects" $?
+  hs --hold-id "$H1"; [ $RC = 0 ] && has "$OUT" "PHASE4 HOLD STATUS ACTIVE hold-id=$H1 epoch=$E1 boot=$BOOT since="; need "hold-status --hold-id $H1: ACTIVE, exit 0" $?
+  D0=$(sha256sum $AED/epoch $AED/changes.log)
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is active (hold-id=$H1 epoch=$E1 since=" "$FP4 invalidate --reason 'a change during the hold'"
+  has "$OUT" "a GO is being consumed; nothing was changed; this change can run once that hold is released"; need "the refusal says why and when it can run" $?
+  refuse_is APPLY "PHASE4 APPLY REFUSED: an access hold is active (hold-id=$H1" "$(printed ENTRY "apply (4.1, [ADM-ROOT])" "$E")"
+  refuse_is BACKOUT "PHASE4 BACKOUT REFUSED: an access hold is active (hold-id=$H1" "$(printed ENTRY "back-out ([CON], also from a fresh console session)" "$E")"
+  [ "$(sha256sum $AED/epoch $AED/changes.log)" = "$D0" ]; need "epoch and changes.log byte-identical through the three refused changes" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0 after release" $?
+  released_is "$H1" "$E1" 3 none; no_record; lock_free
+  apply_ok                                                # the refused apply, run again as printed: it proceeds (new epoch)
+  E2=$(epoch); verify_is PASS
+  hold_bg --epoch "$E2" --boot "$BOOT"; H2=$HID; [ -n "$H2" ] && [ "$H2" != "$H1" ]; need "a second hold ACTIVE with a new hold-id ($H2) for the apply's epoch $E2" $?
+  refuse_is BACKOUT "PHASE4 BACKOUT REFUSED: an access hold is active (hold-id=$H2 epoch=$E2" "$(backout_cmd)"
+  [ "$(cat $AED/applied)" = "$ST $SL" ]; need "the refused back-out left the applied record as it was" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$H2" "$E2" 1 none
+  backout_is PASS                                         # the refused back-out, run again: it proceeds
+  X="hold=ACTIVE,invalidate/apply/backout=REFUSED(hold, nothing changed),released(refused-changes=3),apply=PASS,hold2:backout=REFUSED,released(1),backout=PASS";;
+change-first-voids-hold) # r11: the change completes first; consuming the old verdict stops (VOID); the new epoch can be held
+  inval "fixture: E1"; E1=$(epoch); inval "the access change, completed before consumption"; E2=$(epoch)
+  run p4 hold --epoch "$E1" --boot "$BOOT"
+  [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD REFUSED: VOID: the live access epoch is $E2, not the GO's $E1: an access change was recorded after that GO was confirmed, so it is void; repeat 4.4-4.6, the gate call and the confirm"
+  need "hold --epoch E1 REFUSED VOID, exit 1" $?
+  ! has "$OUT" "HOLD ACTIVE"; need "no ACTIVE line" $?; no_record; lock_free
+  [ "$(epoch)" = "$E2" ]; need "the refused hold changed no epoch" $?
+  hold_bg --epoch "$E2" --boot "$BOOT"; [ -n "$HID" ]; need "hold --epoch E2 ACTIVE ($HID)" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$HID" "$E2" 0 none
+  X="change-first:hold(E1)=REFUSED-VOID(exit 1),hold(E2)=ACTIVE->RELEASED";;
+change-in-progress-refuses-hold) # r11: a change holds the access lock (a stand-in for an apply in progress, until a FIFO says go):
+                       # hold REFUSED; after it ends, the real change's new epoch makes the old GO VOID
+  inval "fixture: E1"; E1=$(epoch)
+  CD=$(mktemp -d /root/r11chg.XXXXXX); mkfifo "$CD/locked" "$CD/go"
+  ( exec 8<> $AED/lock; flock -x 8; echo locked > "$CD/locked"; read -r _ < "$CD/go" ) &
+  CPID=$!; read -r -t 120 x < "$CD/locked"; [ "${x:-}" = locked ]; need "the stand-in change (pid $CPID) holds the access lock" $?
+  run p4 hold --epoch "$E1" --boot "$BOOT"
+  [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD REFUSED: the access lock is held by another process (an access change in progress: apply, backout or invalidate; open in: $CPID(bash))"
+  need "hold REFUSED: lock held, naming the holder $CPID, exit 1" $?
+  no_record
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: another access change holds the access lock (open in: $CPID(bash))" "$FP4 invalidate --reason 'concurrent'"
+  L HARNESS "the stand-in change ends"; echo go > "$CD/go"; wait $CPID; rm -rf "$CD"
+  entry_ok group-only; apply_ok; E2=$(epoch)            # the change itself, completed: a real apply with a new epoch
+  run p4 hold --epoch "$E1" --boot "$BOOT"
+  [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD REFUSED: VOID: the live access epoch is $E2, not the GO's $E1"; need "after the change: hold --epoch E1 REFUSED VOID" $?
+  hold_bg --epoch "$E2" --boot "$BOOT"; [ -n "$HID" ]; need "hold --epoch E2 ACTIVE" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$HID" "$E2" 0 none
+  backout_is PASS
+  X="lock-held:hold=REFUSED(names holder),invalidate=REFUSED,after-change:hold(E1)=VOID,hold(E2)=ACTIVE->RELEASED";;
+hold-runs-action)      # r11: hold -- COMMAND; the command blocks on a FIFO; a change attempted meanwhile is REFUSED; when it ends the
+                       # hold releases with its exit status; a failing command (exit 7) releases too and leaves the lock free
+  inval "fixture: E1"; E1=$(epoch)
+  AD=$(mktemp -d /root/r11act.XXXXXX); mkfifo "$AD/go"
+  hold_bg --epoch "$E1" --boot "$BOOT" -- /usr/bin/bash -c "echo ACTION-STARTED; read -r x < $AD/go; echo ACTION-DONE \$x; exit 0"
+  [ -n "$HID" ] && has "$HOUT" "running it now as a child under the access lock: /usr/bin/bash -c"; need "hold ACTIVE ($HID), running the action" $?
+  hold_until '^ACTION-STARTED$'; need "the action started under the hold" $?
+  hs --hold-id "$HID"; [ $RC = 0 ]; need "hold-status --hold-id: ACTIVE while the action runs" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is active (hold-id=$HID epoch=$E1" "$FP4 invalidate --reason 'during the action'"
+  L HARNESS "the action is allowed to finish"; echo go > "$AD/go"
+  hold_wait; rm -rf "$AD"
+  [ $HRC = 0 ]; need "hold exit 0 (the action's status)" $?
+  grep -A1 '^ACTION-DONE go$' <<< "$HOUT" | grep -q '^PHASE4 HOLD RELEASED '; need "RELEASED comes only after the action ended" $?
+  released_is "$HID" "$E1" 1 0; no_record; lock_free
+  inval "after the action"; E2=$(epoch)
+  hold_bg --epoch "$E2" --boot "$BOOT" -- /usr/bin/bash -c 'echo FAILING-ACTION; exit 7'; HF=$HID
+  hold_wait; [ $HRC = 7 ]; need "hold exit 7 (the failing action's status)" $?
+  released_is "$HF" "$E2" 0 7; no_record; lock_free
+  hs; [ $RC = 1 ] && [ "$(grep '^PHASE4 HOLD STATUS' <<< "$OUT")" = "PHASE4 HOLD STATUS NONE" ]; need "hold-status NONE after the failed action" $?
+  hold_bg --epoch "$E2" --boot "$BOOT"; [ -n "$HID" ]; need "retry: a new hold on the same GO is ACTIVE" $?
+  hold_release; [ $HRC = 0 ]; need "retry hold exit 0" $?; released_is "$HID" "$E2" 0 none
+  inval "after the retry"
+  X="action:invalidate=REFUSED,RELEASED-after-action(command-exit=0),failing-action:RELEASED(command-exit=7,exit 7),lock-free,retry=ACTIVE";;
+hold-killed-recoverable) # r11: kill -9 of the hold: the kernel drops the lock; the stale record is not an active hold; a change proceeds;
+                       # a retry on the old GO is VOID, on the new epoch ACTIVE
+  inval "fixture: E1"; E1=$(epoch)
+  hold_bg --epoch "$E1" --boot "$BOOT"; HK=$HID
+  RP=$(sed -n 's/.* pid=\([0-9]*\) .*/\1/p' $HREC); [ "$RP" = "$HPID" ]; need "the record names the hold's pid ($RP)" $?
+  L HARNESS "kill -9 $HPID"; kill -9 "$HPID"; hold_wait
+  [ $HRC = 137 ] && ! has "$HOUT" "HOLD RELEASED"; need "the killed hold exited 137 without RELEASED" $?
+  [ -f $HREC ]; need "the killed hold left its record" $?
+  hs; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS NONE (stale record hold-id=$HK: its process ended; the lock is free)"; need "hold-status: NONE (stale record), exit 1" $?
+  hs --hold-id "$HK"; [ $RC = 1 ]; need "hold-status --hold-id $HK exit 1" $?
+  inval "after the killed hold"; E2=$(epoch); [ "$E2" != "$E1" ]; need "invalidate proceeds (new epoch)" $?
+  run p4 hold --epoch "$E1" --boot "$BOOT"; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD REFUSED: VOID: the live access epoch is $E2, not the GO's $E1"; need "retry with the old epoch: VOID" $?
+  hold_bg --epoch "$E2" --boot "$BOOT"; [ -n "$HID" ] && has "$HOUT" "replacing the record of an ended hold (hold-id=$HK"; need "retry with the new epoch ACTIVE, replacing the stale record" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$HID" "$E2" 0 none; no_record
+  X="kill-9:no-RELEASED,status=NONE(stale),invalidate=PASS,old-epoch=VOID,new-epoch=ACTIVE->RELEASED";;
+hold-interrupted)      # r11: SIGTERM to the hold: its trap releases (RELEASED ... interrupted=TERM, exit 143) and removes the record
+  inval "fixture: E1"; E1=$(epoch)
+  hold_bg --epoch "$E1" --boot "$BOOT"; HI=$HID
+  L HARNESS "kill -TERM $HPID"; kill -TERM "$HPID"; hold_wait
+  [ $HRC = 143 ]; need "hold exit 143" $?; released_is "$HI" "$E1" 0 none TERM; no_record; lock_free
+  hs; [ $RC = 1 ] && [ "$(grep '^PHASE4 HOLD STATUS' <<< "$OUT")" = "PHASE4 HOLD STATUS NONE" ]; need "hold-status NONE" $?
+  inval "after the interrupted hold"
+  X="SIGTERM:RELEASED(interrupted=TERM,exit 143),record-removed,lock-free";;
+hold-wrong-boot)       # r11: a GO from another boot is refused
+  inval "fixture: E1"; E1=$(epoch); WB=$(printf '%s' "$BOOT" | tr '0-9a-f' '1-9a-f0'); [ "$WB" != "$BOOT" ]
+  run p4 hold --epoch "$E1" --boot "$WB"
+  [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD REFUSED: the live boot is $BOOT, not the GO's $WB: that GO was confirmed on another boot, so it is void"; need "hold REFUSED (another boot), exit 1" $?
+  no_record; lock_free; [ "$(epoch)" = "$E1" ]; need "the epoch is unchanged" $?
+  X="wrong-boot:REFUSED(exit 1),nothing-held";;
+hold-epoch-none)       # r11: no epoch file on the host: no GO epoch can match
+  X1=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+  run p4 hold --epoch "$X1" --boot "$BOOT"
+  [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD REFUSED: VOID: the live access epoch is none, not the GO's $X1"; need "hold REFUSED VOID (live epoch none), exit 1" $?
+  [ ! -e $AED/epoch ]; need "no epoch file was written" $?; no_record; lock_free
+  X="epoch-none:REFUSED-VOID(exit 1),nothing-written";;
+hold-bad-args)         # r11: malformed hold and hold-status calls are usage errors (exit 2) and create nothing
+  Z=$(printf '0%.0s' {1..32}); U=$(printf "A%.0s" {1..32})
+  for a in "hold" "hold --epoch $Z" "hold --boot $BOOT" "hold --epoch ${U} --boot $BOOT" "hold --epoch ${Z:1} --boot $BOOT" \
+           "hold --epoch $Z --boot $BOOT --" "hold --epoch $Z --boot $BOOT --state /root/x" "hold --epoch $Z --boot $BOOT --hold-id 0123456789abcdef" \
+           "hold --epoch $Z --boot $BOOT extra" "hold-status --hold-id xyz" "hold-status --epoch $Z" "invalidate --reason x --epoch $Z" \
+           "apply --epoch $Z" "invalidate --reason x -- /usr/bin/true" "holdx"; do
+    read -ra av <<< "$a"; run p4 "${av[@]}"; [ $RC = 2 ] && has "$OUT" "usage: afldb-phase4.sh"; need "usage error (exit 2): $a" $?
+  done
+  [ ! -e /run/afldb-access ] && [ ! -e $AED ]; need "nothing was created (/run/afldb-access, $AED absent)" $?
+  X="15-malformed-calls=usage(exit 2),nothing-created";;
+bracket)               # r11: an action that cannot be a child (an arm-run step) bracketed by hold-status --hold-id before and after
+  inval "fixture: E1"; E1=$(epoch)
+  hold_bg --epoch "$E1" --boot "$BOOT"; HB=$HID
+  hs --hold-id "$HB"; B1=$(grep '^PHASE4 HOLD STATUS ACTIVE' <<< "$OUT")
+  [ $RC = 0 ] && [ "$B1" = "PHASE4 HOLD STATUS ACTIVE hold-id=$HB epoch=$E1 boot=$BOOT since=$(sed -n 's/.* since=\([^ ]*\)$/\1/p' $HREC) live-epoch=$E1" ]
+  need "before: hold-status --hold-id $HB ACTIVE, exit 0" $?
+  AR=$(setpriv --reuid=arm --regid=arm --init-groups /usr/bin/id -un 2>&1 < /dev/null); [ "$AR" = arm ]; need "the stand-in action ran as arm, not as a child of the hold ($AR)" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is active (hold-id=$HB epoch=$E1" "$FP4 invalidate --reason 'between the brackets'"
+  hs --hold-id "$HB"; [ $RC = 0 ] && [ "$(grep '^PHASE4 HOLD STATUS ACTIVE' <<< "$OUT")" = "$B1" ]; need "after: hold-status --hold-id $HB ACTIVE, the same line, exit 0" $?
+  hs --hold-id "$(printf '%016x' 1)"; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS MISMATCH: the active hold is $HB"; need "another hold-id: MISMATCH, exit 1" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$HB" "$E1" 1 none
+  hs --hold-id "$HB"; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS NONE"; need "after release: hold-status --hold-id $HB NONE, exit 1" $?
+  inval "a change between two holds"; E2=$(epoch)
+  hold_bg --epoch "$E2" --boot "$BOOT"; HB2=$HID
+  hs --hold-id "$HB"; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS MISMATCH: the active hold is $HB2, not $HB"; need "a new hold does not satisfy the old bracket: MISMATCH, exit 1" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$HB2" "$E2" 0 none
+  X="bracket:status(before)=ACTIVE,invalidate=REFUSED,status(after)=same,other-id=MISMATCH,released->NONE,new-hold->MISMATCH";;
 *) echo "STOP unknown scenario $N"; exit 2;;
 esac
 [ $OKS = 1 ] && echo "SCENARIO $N PASS expect=$X got=$X" || echo "SCENARIO $N FAIL expect=$X got=failed:$WHY"

@@ -1,6 +1,7 @@
 #!/usr/bin/bash
-# afldb-phase4.sh (R6 r10, 28 Nov 2026): entry, apply, realised-change check, back-out and access-epoch invalidation for removing
-# arm's sudo, OWNER-PROCEDURE.md Phase 4 (steps 4.0-4.2 and the back-out). PREPARED, NOT RUN ON PRODUCTION BY CLAUDE; rehearsed only
+# afldb-phase4.sh (R6 r10, 28 Nov 2026; r11, 29 Nov 2026: the access lock, hold and hold-status): entry, apply, realised-change
+# check, back-out and access-epoch invalidation for removing arm's sudo, OWNER-PROCEDURE.md Phase 4 (steps 4.0-4.2 and the back-out),
+# and (r11) consuming a GO under the access lock. PREPARED, NOT RUN ON PRODUCTION BY CLAUDE; rehearsed only
 # in disposable containers on streamanator (p4-run.sh). Run AS ROOT from the root-owned staged copy, never in a session that
 # descends from arm:   env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh CMD ...
 #   entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]...
@@ -22,6 +23,24 @@
 #           mode) and arm's sudo membership, runs visudo -c, and proves the pre-change state.
 #   invalidate --reason TEXT        [ADM-ROOT] or [CON]. Writes a NEW access epoch and logs TEXT. For an access change made outside
 #           this script (an account, group, key, sudoers or PAM change the owner knows of): it voids every saved 4.4-4.6 and gate verdict.
+#   hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...]   [ADM-ROOT] (r11). Consumes a GO: EPOCH and BOOT are the GO line's
+#           access-epoch= and boot= values. Under the access lock (below) it refuses unless the live access epoch is EPOCH and the live
+#           boot is BOOT; then it prints `PHASE4 HOLD ACTIVE hold-id=<16 hex> ...` and keeps the lock, so apply, backout and invalidate
+#           refuse and change nothing until it prints `PHASE4 HOLD RELEASED ...`. With a COMMAND it runs it as a child under the lock
+#           (the action that relies on the GO) and releases when it ends, exiting with its status; without one it waits until the
+#           owner types the line `release` (or input ends). It never expires by itself: freshness is afldb-gate-accept.sh's job.
+#   hold-status [--hold-id ID]      read-only (r11). `PHASE4 HOLD STATUS ACTIVE ...` (exit 0) only while a hold's process is alive
+#           AND holds the hold lock, and the live epoch is the hold's; with --hold-id, only if that hold is the active one. The owner
+#           brackets an action that cannot run as a child (the arm-run release steps) with hold-status --hold-id ID before and after:
+#           the same active ID both times proves the lock was held throughout, so no supported access change came in between.
+# ACCESS LOCK (r11): /var/lib/afldb-access/lock (root 0600), taken with flock(1) on fd 8, EXCLUSIVE and NON-BLOCKING, by apply,
+# backout, invalidate and hold as their first action after the root check, before any other check, epoch write or change, and
+# kept until the process exits (hold: until RELEASED). A change that finds it held prints `PHASE4 <APPLY|BACKOUT|INVALIDATE>
+# REFUSED: ...` and `... RESULT REFUSED ...` and changes nothing (no epoch, no log line); it can be run again after the release.
+# entry, verify and hold-status do not take it. A hold also holds /run/afldb-access/hold.lock (fd 9; never given to its COMMAND)
+# and writes /run/afldb-access/hold (root 0644: hold-id epoch boot pid pstart since); a hold is active only while that lock is held
+# AND the record's pid lives with the recorded start time, so a record left by a killed hold is never taken for an active one.
+# Refusals during a hold are counted in /run/afldb-access/hold.refused for the RELEASED line. changes.log is unchanged.
 # ACCESS EPOCH (r10, Astra case 3): /var/lib/afldb-access/epoch (root, 0644, 32 hex; history in changes.log; the applied attempt in
 # applied). apply, backout and invalidate write a new value BEFORE they change anything. The owner verifier appends it to every
 # RESULT line (access-epoch=) and 4.4/4.5 save it on their second line; afldb-gate-accept.sh requires one value from 4.4 to the
@@ -49,16 +68,22 @@
 # same rescan), whose answer is then STOP: back out, dispose of it separately. Conservative by design: when unsure, it refuses.
 # Output: `PHASE4 <CMD> ...` lines, ending `PHASE4 ENTRY RESULT PASS change=group-only|group-and-grants ...` or `... REFUSED
 # <reasons>`, `PHASE4 APPLY RESULT PASS|REFUSED|FAIL`, `PHASE4 VERIFY RESULT PASS|STOP`, `PHASE4 BACKOUT RESULT PASS|REFUSED|FAIL`,
-# `PHASE4 INVALIDATE RESULT PASS|FAIL`. REFUSED always means nothing was changed. Exit 0 PASS, 1 otherwise, 2 usage.
+# `PHASE4 INVALIDATE RESULT PASS|FAIL|REFUSED` (REFUSED: r11, the access lock is held). REFUSED always means nothing was changed.
+# Exit 0 PASS, 1 otherwise, 2 usage. r11 hold: `PHASE4 HOLD REFUSED: <why>` (exit 1, nothing held), `PHASE4 HOLD ACTIVE hold-id=<id>
+# epoch=<E> boot=<B> since=<UTC>`, `PHASE4 HOLD PROTECTS: ...`, `PHASE4 HOLD FAIL: ...` (the epoch changed during the hold: a defect
+# or a change outside this script; exit 4), `PHASE4 HOLD RELEASED hold-id=<id> epoch=<E> from=<UTC> to=<UTC> refused-changes=<n>
+# command-exit=<n|none>[ interrupted=<INT|TERM|HUP>]` (exit: COMMAND's status, else 0; interrupted 128+signal; 4 as above).
+# hold-status: `PHASE4 HOLD STATUS ACTIVE hold-id=<id> epoch=<E> boot=<B> since=<UTC> live-epoch=<x>` (exit 0; 1 with a MISMATCH or
+# FAIL line), `PHASE4 HOLD STATUS NONE` or `... NONE (stale record hold-id=<id>: its process ended; <lock state>)` (exit 1).
 # No secret is read or printed: sudoers files hold none, and only group names and members are read, never a gshadow password field.
 set -u -o pipefail
 export LC_ALL=C PATH=/usr/sbin:/usr/bin
 umask 077
 cd / || exit 90
 shopt -s nullglob
-usage() { echo "usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
+usage() { echo "usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
 CMD=${1:-}; [ $# -gt 0 ] && shift
-STATE=; SEAL=; SEL=(); REASON=
+STATE=; SEAL=; SEL=(); REASON=; HEPOCH=; HBOOT=; HQID=; HCMD=()   # r11: HEPOCH HBOOT HCMD (hold), HQID (hold-status)
 while [ $# -gt 0 ]; do
   case $1 in
     --state) [ $# -ge 2 ] || usage; STATE=$2; shift 2;;
@@ -66,6 +91,10 @@ while [ $# -gt 0 ]; do
     --remove-grant) [ $# -ge 2 ] && [ "$CMD" = entry ] || usage; SEL+=("$2"); shift 2;;
     --reason) [ $# -ge 2 ] && [ "$CMD" = invalidate ] || usage; REASON=$2; shift 2;;
     --dispose) usage "--dispose (r9, file-wide) is withdrawn in r10: run entry without options, then select each reviewed grant with the --remove-grant token entry prints";;
+    --epoch) [ $# -ge 2 ] && [ "$CMD" = hold ] || usage; HEPOCH=$2; shift 2;;          # r11
+    --boot) [ $# -ge 2 ] && [ "$CMD" = hold ] || usage; HBOOT=$2; shift 2;;            # r11
+    --hold-id) [ $# -ge 2 ] && [ "$CMD" = hold-status ] || usage; HQID=$2; shift 2;;   # r11
+    --) [ "$CMD" = hold ] || usage; shift; [ $# -gt 0 ] || usage "hold -- needs a COMMAND after --"; HCMD=("$@"); break;;   # r11
     *) usage;;
   esac
 done
@@ -75,13 +104,18 @@ case $CMD in
   apply|backout) WORD=REFUSED;;
   verify) WORD=STOP;;
   invalidate) WORD=FAIL; [ -z "$STATE$SEAL" ] || usage; [ -n "$REASON" ] || usage "invalidate needs --reason TEXT (what changed, outside this script)";;
+  hold) WORD=REFUSED; [ -z "$STATE$SEAL" ] || usage   # r11
+    [[ $HEPOCH =~ ^[0-9a-f]{32}$ ]] || usage "hold needs --epoch EPOCH: the GO line's access-epoch= value (32 lowercase hex)"
+    [[ $HBOOT =~ ^[0-9a-f]{32}$ ]] || usage "hold needs --boot BOOT: the GO line's boot= value (32 lowercase hex)";;
+  hold-status) WORD=REFUSED; [ -z "$STATE$SEAL" ] || usage   # r11
+    [[ -z $HQID || $HQID =~ ^[0-9a-f]{16}$ ]] || usage "--hold-id must be the 16-hex hold-id that hold printed";;
   *) usage;;
 esac
 if [[ $CMD == apply || $CMD == verify || $CMD == backout ]]; then
   [[ $STATE =~ ^$P4ROOT/attempt-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$ ]] || usage "--state must be the directory entry printed: $P4ROOT/attempt-<YYYYMMDDTHHMMSSZ>-<8 hex>"
   [[ $SEAL =~ ^[0-9a-f]{64}$ ]] || usage "--seal must be the 64-hex PHASE4 SEAL value entry printed"
 fi
-TAG=${CMD^^}; S=$STATE; BAD=()
+TAG=${CMD^^}; TAG=${TAG/-/ }; S=$STATE; BAD=()   # r11: hold-status prints PHASE4 HOLD STATUS
 san() { printf '%s' "$*" | tr -c '\40-\176' '?' | cut -c1-2000; }
 say() { printf 'PHASE4 %s %s\n' "$TAG" "$(san "$*")"; }
 flag() { BAD+=("$(san "$*")"); say "$WORD $*"; }
@@ -94,8 +128,62 @@ finish() { # PASS detail
 }
 die() { flag "$*"; finish; }
 
+# ------------------------------------------------------------------------------------------------ r11: the access lock and the hold
+AED=/var/lib/afldb-access; AEF=$AED/epoch; ALOG=$AED/changes.log; APTR=$AED/applied   # (r11: moved up from the facts section)
+ALCK=$AED/lock; HRD=/run/afldb-access; HREC=$HRD/hold; HLCK=$HRD/hold.lock; HREF=$HRD/hold.refused
+plain_dir() { [ ! -L "$1" ] && { [ ! -e "$1" ] || [ -d "$1" ]; } && install -d -o 0 -g 0 -m 0755 "$1"; }
+plain_file() { [ ! -L "$1" ] && { [ ! -e "$1" ] || [ -f "$1" ]; }; }
+access_lock() { # fd 8: the access lock, EXCLUSIVE and NON-BLOCKING. 0 taken (kept until exit or release), 1 held elsewhere, 2 error
+  plain_dir "$AED" || { LOCKERR="$AED is not a plain directory, or cannot be created"; return 2; }
+  plain_file "$ALCK" || { LOCKERR="$ALCK is not a regular file"; return 2; }
+  exec 8<> "$ALCK" || { LOCKERR="cannot open $ALCK"; return 2; }
+  chown 0:0 "$ALCK" && chmod 0600 "$ALCK" || { LOCKERR="cannot make $ALCK root 0600"; return 2; }
+  flock -n -x 8 || return 1
+}
+live_epoch() { # the live access epoch: 32 hex, or none (no file), untrusted (not a root regular file) or malformed
+  local x
+  if [ ! -e "$AEF" ] && [ ! -L "$AEF" ]; then echo none; return; fi
+  [ -f "$AEF" ] && [ ! -L "$AEF" ] && [ "$(stat -c %u "$AEF")" = 0 ] || { echo untrusted; return; }
+  x=$(head -c 40 "$AEF"); [[ $x =~ ^[0-9a-f]{32}$ ]] && [ "$(stat -c %s "$AEF")" = 33 ] && echo "$x" || echo malformed; }
+live_boot() { tr -d '-' < /proc/sys/kernel/random/boot_id 2> /dev/null || echo unknown; }
+pstart() { local s; s=$(cat "/proc/$1/stat" 2> /dev/null) || return 1; s=${s##*') '}; set -f; set -- $s; set +f; echo "${20:-}"; }   # start time
+read_hold() { # the /run record into R_ID R_EP R_BOOT R_PID R_PST R_SINCE; 1 if absent or malformed
+  local l w ws; R_ID=; R_EP=; R_BOOT=; R_PID=; R_PST=; R_SINCE=
+  [ -f "$HREC" ] && [ ! -L "$HREC" ] && IFS= read -r l < "$HREC" || return 1
+  read -ra ws <<< "$l"
+  for w in "${ws[@]}"; do case $w in hold-id=*) R_ID=${w#*=};; epoch=*) R_EP=${w#*=};; boot=*) R_BOOT=${w#*=};; pid=*) R_PID=${w#*=};;
+    pstart=*) R_PST=${w#*=};; since=*) R_SINCE=${w#*=};; esac; done
+  [[ $R_ID =~ ^[0-9a-f]{16}$ && $R_EP =~ ^[0-9a-f]{32}$ && $R_BOOT =~ ^[0-9a-f]{32}$ && $R_PID =~ ^[1-9][0-9]*$ && $R_PST =~ ^[0-9]+$ ]]
+}
+hold_alive() { # 0 only when a hold is ACTIVE: its record's process lives (pid AND start time) AND the hold lock is held. The probe
+  # is a shared non-blocking flock on the HOLD lock, released at once; it never touches the access lock, so it cannot make a change
+  # refuse. A record alone (a killed hold leaves one) is never enough.
+  read_hold && [ "$(pstart "$R_PID")" = "$R_PST" ] && [ -f "$HLCK" ] && [ ! -L "$HLCK" ] || return 1
+  ( exec 7< "$HLCK" || exit 3; flock -n -s 7 && exit 0; exit 1 ) 2> /dev/null
+  [ $? = 1 ]
+}
+holders() { # the processes (other than this one) that have the access lock file open: pid(comm) ...
+  local f p o= seen=" $$ $BASHPID "
+  while IFS= read -r f; do p=${f#/proc/}; p=${p%%/*}; [[ $seen == *" $p "* ]] && continue; seen+="$p "
+    o+="$p($(tr -cd 'A-Za-z0-9._-' < "/proc/$p/comm" 2> /dev/null)) "; done < <(find /proc/[0-9]*/fd -maxdepth 1 -lname "$ALCK" 8<&- 2> /dev/null)
+  echo "${o% }" | sed 's/^$/none/'; }
+lock_refused() { # apply, backout or invalidate found the access lock held: nothing was changed
+  local why
+  if hold_alive; then
+    { [ -L "$HREF" ] || printf 'hold-id=%s at=%s cmd=%s pid=%s\n' "$R_ID" "$(date -u +%FT%TZ)" "$CMD" "$$" >> "$HREF"; } 2> /dev/null
+    say "REFUSED: an access hold is active (hold-id=$R_ID epoch=$R_EP since=$R_SINCE): a GO is being consumed; nothing was changed; this change can run once that hold is released"
+    why="an access hold is active (hold-id=$R_ID epoch=$R_EP since=$R_SINCE)"
+  else
+    say "REFUSED: another access change holds the access lock (open in: $(holders)): nothing was changed; this change can run once it has finished"
+    why="another access change holds the access lock"
+  fi
+  say "RESULT REFUSED $why: nothing was changed"; exit 1
+}
+
 # ------------------------------------------------------------------------------------------------ the session
 [ "$(id -u)" = 0 ] || die "not root: run in [ADM-ROOT] (entry, verify) or [CON] as root (backout)"
+case $CMD in apply|backout|invalidate)   # r11: the access lock FIRST, before any other check, epoch write or change; kept until exit
+  access_lock; case $? in 0) ;; 1) lock_refused;; *) die "$LOCKERR (nothing was changed)";; esac;; esac
 ARM_UID=$(id -u arm 2>/dev/null) || die "no account arm on this host"
 p=$$; n=0
 while [ "$p" -gt 0 ] 2>/dev/null && [ $n -lt 64 ]; do
@@ -223,7 +311,6 @@ admin_l() { # the admin account's own sudo route (step 1.8), which no Phase 4 ch
   if getent passwd afldb-admin > /dev/null; then sudo -n -l -U afldb-admin 2>&1 < /dev/null | cat; else echo "no account afldb-admin"; fi; }
 admin_summary() { grep -E '^[[:space:]]+\(' <<< "$1" | sed 's/^ *//' | tr '\n' ';'; }
 SEALED="attempt groups.pre gid.pre sudo-group.pre sudo-l.pre admin-l.pre dir.pre inv.pre copies matches.pre classified.pre includes.pre selected touched plan RESULT"
-AED=/var/lib/afldb-access; AEF=$AED/epoch; ALOG=$AED/changes.log; APTR=$AED/applied
 self() { printf 'env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc %s' "$0"; }
 cmdline() { printf '(cd %s && sha256sum -c --strict SHA256SUMS) && %s %s --state %s --seal %s' "${0%/*}" "$(self)" "$1" "$S" "$SEAL"; }
 VOIDTXT="STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call"
@@ -500,4 +587,78 @@ invalidate() {
   finish "a new access epoch is recorded for: $(san "$REASON")"
 }
 
-$CMD
+# ------------------------------------------------------------------------------------------------ r11: hold (consume a GO under the lock)
+HSTATE=none; HID=; HFROM=; HRUN=0
+hold_end() { # CMDEXIT|none SIGNAL|'' SIGEXIT: re-check the epoch under the lock, remove the record, release both locks, report
+  local cx=$1 sig=$2 live n rc=0
+  HSTATE=released; trap '' INT TERM HUP
+  live=$(live_epoch)
+  n=$(grep -c "^hold-id=$HID " "$HREF" 2> /dev/null); n=${n:-0}
+  read_hold && [ "$R_ID" = "$HID" ] && rm -f -- "$HREC"
+  rm -f -- "$HREF"
+  flock -u 9; exec 9>&-
+  [ "$live" = "$HEPOCH" ] || say "FAIL: the live access epoch is $live at release, not $HEPOCH: it changed while this hold held the access lock, which no supported path can do (a change made outside afldb-phase4.sh, or a defect): the GO is VOID; record the change with invalidate, then repeat 4.4-4.6, the gate call and the confirm"
+  flock -u 8; exec 8>&-
+  say "RELEASED hold-id=$HID epoch=$HEPOCH from=$HFROM to=$(date -u +%FT%TZ) refused-changes=$n command-exit=$cx${sig:+ interrupted=$sig}"
+  [ "$cx" = none ] || rc=$cx
+  [ -z "$sig" ] || rc=$3
+  [ "$live" = "$HEPOCH" ] || rc=4
+  exit "$rc"
+}
+hold_sig() { # SIGNAL SIGEXIT (INT, TERM, HUP). While a COMMAND runs in the foreground bash runs this trap only after it has ended,
+  # so the access lock is never released under a running COMMAND by a signal to the hold
+  local st=$? cx=none
+  [ "$HRUN" = 1 ] && cx=$st
+  [ "$HSTATE" = active ] && hold_end "$cx" "$1" "$2"
+  say "REFUSED: interrupted ($1) before the hold was active; nothing is held"; exit "$2"
+}
+hold() {
+  local rc l pst
+  access_lock; rc=$?
+  if [ $rc = 2 ]; then say "REFUSED: $LOCKERR; nothing is held"; exit 1; fi
+  if [ $rc = 1 ]; then
+    if hold_alive; then say "REFUSED: the access lock is held: another hold is active (hold-id=$R_ID epoch=$R_EP since=$R_SINCE); nothing is held"
+    else say "REFUSED: the access lock is held by another process (an access change in progress: apply, backout or invalidate; open in: $(holders)); nothing is held: run hold again once it has ended; if it recorded an access change, its new epoch voids this GO"; fi
+    exit 1
+  fi
+  # under the access lock: no supported access change can run from here until hold_end releases it
+  l=$(live_epoch)
+  [ "$l" = "$HEPOCH" ] || { say "REFUSED: VOID: the live access epoch is $l, not the GO's $HEPOCH: an access change was recorded after that GO was confirmed, so it is void; repeat 4.4-4.6, the gate call and the confirm"; exit 1; }
+  l=$(live_boot)
+  [ "$l" = "$HBOOT" ] || { say "REFUSED: the live boot is $l, not the GO's $HBOOT: that GO was confirmed on another boot, so it is void; repeat 4.4-4.6, the gate call and the confirm"; exit 1; }
+  plain_dir "$HRD" && plain_file "$HLCK" || { say "REFUSED: $HRD or $HLCK is not plain (a link or another type); nothing is held"; exit 1; }
+  { exec 9<> "$HLCK"; } && flock -w 30 -x 9 || { say "REFUSED: cannot take $HLCK; nothing is held"; exit 1; }
+  HID=$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n'); pst=$(pstart $$); HFROM=$(date -u +%FT%TZ)
+  [[ $HID =~ ^[0-9a-f]{16}$ && $pst =~ ^[0-9]+$ ]] || { say "REFUSED: cannot draw a hold-id or read this process's start time; nothing is held"; exit 1; }
+  read_hold && say "replacing the record of an ended hold (hold-id=$R_ID since=$R_SINCE): its process is gone"
+  trap 'hold_sig INT 130' INT; trap 'hold_sig TERM 143' TERM; trap 'hold_sig HUP 129' HUP
+  l=$HRD/.hold.$$; rm -f -- "$l" "$HREF"
+  { (set -C; printf 'hold-id=%s epoch=%s boot=%s pid=%s pstart=%s since=%s\n' "$HID" "$HEPOCH" "$HBOOT" "$$" "$pst" "$HFROM" > "$l") \
+      && chmod 0644 -- "$l" && mv -f -- "$l" "$HREC"; } || { rm -f -- "$l"; say "REFUSED: cannot write $HREC; nothing is held"; exit 1; }
+  HSTATE=active
+  say "ACTIVE hold-id=$HID epoch=$HEPOCH boot=$HBOOT since=$HFROM"
+  if [ ${#HCMD[@]} -gt 0 ]; then
+    say "PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch $HEPOCH stays live while the GO's action runs; running it now as a child under the access lock: $(printf '%q ' "${HCMD[@]}")"
+    HRUN=1; "${HCMD[@]}" 9>&-; rc=$?; HRUN=0
+    hold_end "$rc" "" ""
+  fi
+  say "PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch $HEPOCH stays live: act on the GO now; bracket an action outside this session (the arm-run release steps) with hold-status --hold-id $HID before and after it; when the action is finished, type release (or end input)"
+  while IFS= read -r l; do [ "$l" = release ] && break; say "still ACTIVE hold-id=$HID: type exactly release to release it"; done
+  hold_end none "" ""
+}
+hold_status() { # read-only
+  local l h; l=$(live_epoch)
+  if hold_alive; then
+    say "ACTIVE hold-id=$R_ID epoch=$R_EP boot=$R_BOOT since=$R_SINCE live-epoch=$l"
+    if [ -n "$HQID" ] && [ "$HQID" != "$R_ID" ]; then say "MISMATCH: the active hold is $R_ID, not $HQID: hold $HQID is not active, so the access lock was not held throughout for it"; exit 1; fi
+    [ "$l" = "$R_EP" ] || { say "FAIL: the live access epoch is $l, not the hold's $R_EP (a change made outside afldb-phase4.sh, or a defect): its GO is VOID"; exit 1; }
+    exit 0
+  fi
+  h=$(holders); [ "$h" = none ] && h="the lock is free" || h="the access lock file is open in: $h"
+  if read_hold; then say "NONE (stale record hold-id=$R_ID: its process ended; $h)"
+  elif [ -e "$HREC" ] || [ -L "$HREC" ]; then say "NONE (an unreadable record $HREC is not an active hold; $h)"
+  else say "NONE"; fi
+  exit 1
+}
+
+case $CMD in hold) hold;; hold-status) hold_status;; *) $CMD;; esac   # r11
