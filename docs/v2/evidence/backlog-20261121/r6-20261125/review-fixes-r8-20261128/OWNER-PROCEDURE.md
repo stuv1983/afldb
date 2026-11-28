@@ -46,13 +46,13 @@ R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
-REV=bd17aa8b07698840b07d536aff39e82a15bf6bea
+REV=fc00ac5349d323a66865084410b57a10fa347eb8
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
 P_VERIFY=5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b
 P_BUNDLE=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=7420e35d8a7ae165229be06b050ab842a99fe750f809a063be6df4dcc0df2408
-P_ACCEPT=941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0
+P_ACCEPT=12ab8b0255299cec84c563fe337caf769ccf344fc7a38424d73b9f36b755e05e
 AC=~/afldb-r9-accept
 KH=~/.ssh/afldb_owner_known_hosts
 chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
@@ -348,18 +348,18 @@ file, in a log or in evidence.
 
 **Pins: the reviewed pin table** (r11: the same values as §A `ws-vars`, which is where every step reads them; r11 changed the
 revision, the verify packet, the Phase 4 script and the acceptance checker; the backup bundle, the verify bundle and the owner checks did
-not). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
+not). Superseded r11 round-1 values (pin commit 8434f2e6, never published), never to be used: revision `bd17aa8b07698840b07d536aff39e82a15bf6bea`, acceptance `941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0` (the other round-1 pins are unchanged). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
 `e253e975…`, phase4 `8bed5629…`, acceptance `6d49ce2a…`.
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `bd17aa8b07698840b07d536aff39e82a15bf6bea` (`REV`) | the revision whose bytes are installed | `git rev-parse --verify "$REV^{commit}"` |
+| `fc00ac5349d323a66865084410b57a10fa347eb8` (`REV`) | the revision whose bytes are installed | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
 | `5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (r11: the wrapper gained `--known-hosts`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
 | `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
 | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
 | `7420e35d8a7ae165229be06b050ab842a99fe750f809a063be6df4dcc0df2408` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
-| `941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
+| `12ab8b0255299cec84c563fe337caf769ccf344fc7a38424d73b9f36b755e05e` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
 
 Paths used below: `R7`, `R8`, `R9`, `R10` and `R11` exactly as §A `ws-vars` sets them on [WS] and `adm-vars` sets them in
 [ADM-ROOT].
