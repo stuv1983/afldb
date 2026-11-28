@@ -113,7 +113,7 @@ sub shell_scan {
     if ($lines[$k] =~ /^([A-Z_][A-Z0-9_]*)=<.*>$/) { $asg{$1} //= $k + 1; $lines[$k] = ''; }
   }
   my $t = join("\n", @lines) . "\n"; my $n = length $t; my $i = 0; my $ln = 1;
-  my @st = (['N', 0]); my $cmdpos = 1; my $declmode = 0;
+  my @st = (['N', 0]); my $cmdpos = 1; my $declmode = 0; my $incase = 0;   # incase: inside case ... esac, where `)` ends a pattern and a command follows
   my $at_word_start = 1;
   while ($i < $n) {
     my $c = substr($t, $i, 1); my $ctx = $st[-1][0];
@@ -132,7 +132,7 @@ sub shell_scan {
     if ($c eq ' ' || $c eq "\t") { $at_word_start = 1; $i++; next; }
     if ($c eq ';' || $c eq '&' || $c eq '|') { $cmdpos = 1; $declmode = 0; $at_word_start = 1; $i++; next; }
     if ($c eq '(') { if ($ctx eq 'C') { $st[-1][1]++; } $cmdpos = 1; $at_word_start = 1; $i++; next; }
-    if ($c eq ')') { if ($ctx eq 'C') { if ($st[-1][1] == 0) { pop @st; } else { $st[-1][1]--; } } $cmdpos = 0; $at_word_start = 0; $i++; next; }
+    if ($c eq ')') { if ($ctx eq 'C') { if ($st[-1][1] == 0) { pop @st; } else { $st[-1][1]--; } } $cmdpos = ($ctx eq 'N' && $incase) ? 1 : 0; $at_word_start = 0; $i++; next; }
     if ($c eq '<' || $c eq '>') { $i++; $i++ while $i < $n && substr($t, $i, 1) =~ /[<>&]/; $at_word_start = 1; next; }
     if ($c eq '$') { $i = dollar($t, $i, $ln, \%use, \%safe, \@st, \$cmdpos); $at_word_start = 0; $cmdpos = 0 unless $declmode; next; }
     # a word
@@ -146,6 +146,8 @@ sub shell_scan {
       if ($cmdpos) {
         if ($rest =~ /^([A-Za-z_][A-Za-z0-9_-]*)\s*\(\)/) { $fdef{$1} //= $ln; $i += length($&); $cmdpos = 1; next; }
         if ($rest =~ /^(export|local|declare|readonly|typeset)(?=\s)/) { $declmode = 1; $cmdpos = 0; $i += length($1); next; }
+        if ($rest =~ /^case\s/) { $incase++; $cmdpos = 0; $i += 4; next; }
+        if ($rest =~ /^esac(?=[\s;)]|$)/) { $incase-- if $incase; $i += 4; next; }
         if ($rest =~ /^(then|do|else|elif|if|while|until|!|\{|\}|time)(?=[\s;]|$)/) { $i += length($1); next; }
         if ($rest =~ /^for\s+([A-Za-z_][A-Za-z0-9_]*)\s+in\b/) { $asg{$1} //= $ln; $i += length($&); $cmdpos = 0; next; }
         if ($rest =~ /^([A-Za-z_][A-Za-z0-9_.:\/-]*)/) { $cmd{$1} //= $ln; $i += length($1); $cmdpos = 0; $at_word_start = 0; next; }
