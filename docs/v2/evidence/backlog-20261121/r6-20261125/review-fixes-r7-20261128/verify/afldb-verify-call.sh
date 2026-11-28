@@ -57,6 +57,14 @@
 #     refuses that format there. So a fixture can never qualify a production call, and a rehearsal can exercise the pin's location.
 #   * Production verdict lines show the RESULT's access-epoch= (A2, VERSION prod; G0 as g0a-access-epoch=), for the owner to read; the
 #     acceptance check reads it from the authenticated RESULT lines.
+# r11 (fresh workstation): --known-hosts <file> (production or rehearsal, before the mode, like --rehearsal) names a DEDICATED
+#   known_hosts file, which must be a readable regular file and may be empty. The wrapper copies it ONCE to a private snapshot, prints
+#   "known-hosts=<path> kh-sha256=<sha256 of the snapshot>" at the end of its header line (so a transcript shows exactly what was
+#   trusted), and gives EVERY ssh call -o UserKnownHostsFile= and -o GlobalKnownHostsFile= naming the snapshot (cygpath -m form): no
+#   default known_hosts file is consulted. Production calls (G0a, a2, version's production line) therefore need production's key in
+#   the file too. An endpoint call (candidate or pin) still gets only the lines for the pinned key, now taken ONLY from the snapshot;
+#   the streamanator refusal checks the snapshot AND ssh -G's default UserKnownHostsFile list, so a dedicated file cannot hide a
+#   streamanator key. Enrolment (writing the file) is not a wrapper feature: QUALIFY-OFFHOST.md. Without the option nothing changes.
 # What a verdict establishes (r8, R8 DEPENDENCIES.md; printed as one SCOPE line before each A2/G0 verdict):
 #   OWNER VERDICT A2 PASS: the pinned root-owned verifier on the authenticated production host, at at=, found every A-2 check passing
 #     for THESE seven arguments (the live host matched them). It does NOT establish that the arguments are right: they come from the
@@ -81,11 +89,13 @@ AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (20
 SSHBIN=${AFLDB_VERIFY_SSH:-C:/Windows/System32/OpenSSH/ssh.exe}
 KEYGEN=ssh-keygen
 KEY=$HOME/.ssh/afldb_verify; TRANSPORT=production; CFG=; QFIX=
-usage() { echo "usage: afldb-verify-call.sh [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 accepted <CURRENT_ID> <r3:..> <r4:..> <10:00|14:00> <tue:..> <inv:..> | version | candidate-g0 <date> --host H --address A --hostkey SHA256:.. [--utc-offset S] | candidate-version --host H --address A --hostkey SHA256:.."; exit 2; }
+KHF=; KHS=; KHOPTS=(); KH_HDR=   # r11: --known-hosts <file>, its private snapshot, the ssh options naming it, the header suffix
+usage() { echo "usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 accepted <CURRENT_ID> <r3:..> <r4:..> <10:00|14:00> <tue:..> <inv:..> | version | candidate-g0 <date> --host H --address A --hostkey SHA256:.. [--utc-offset S] | candidate-version --host H --address A --hostkey SHA256:.."; exit 2; }
 while :; do case ${1:-} in
   --rehearsal) CFG=${2:-}; TRANSPORT=rehearsal; shift 2 || usage;;
   --key) [ "$TRANSPORT" = rehearsal ] || usage; KEY=${2:-}; shift 2 || usage;;
   --qualification-fixture) QFIX=${2:-}; shift 2 || usage; [ -n "$QFIX" ] || usage;;
+  --known-hosts) [ -z "$KHF" ] || usage; KHF=${2:-}; shift 2 || usage; [ -n "$KHF" ] || usage;;
   *) break;; esac; done
 # r9 (independent review R9-F-3): AFLDB_VERIFY_SSH replaces the ssh client (a test hook). On production transport its verdicts are
 # labelled transport=production-stub, never transport=production, so a stub's answer can never pass for a production verdict.
@@ -96,6 +106,8 @@ if [ -n "${AFLDB_VERIFY_SSH:-}" ] && [ "$TRANSPORT" = production ]; then
 fi
 if [ -n "$QFIX" ] && [ "$TRANSPORT" != rehearsal ]; then
   echo "STOP --qualification-fixture is accepted with --rehearsal only: production transport never takes a fixture qualification (simulated independence is not owner evidence)"; exit 2; fi
+if [ -n "$KHF" ] && ! { [ -f "$KHF" ] && [ -r "$KHF" ]; }; then   # r11: refused before any ssh invocation (ssh -G included)
+  echo "STOP --known-hosts $KHF is not a readable regular file (create it empty, then enrol each exact address by QUALIFY-OFFHOST.md)"; exit 2; fi
 [[ $BUNDLE_SHA =~ ^[0-9a-f]{64}$ ]] || { echo "STOP the wrapper has no pinned bundle digest (run build-sums.sh)"; exit 2; }
 [ -r "$KEY" ] || { echo "STOP no verify key at $KEY"; exit 2; }
 SELF_DIR=$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || { echo "STOP cannot locate the wrapper's own directory"; exit 2; }
@@ -116,6 +128,12 @@ nonce() { od -An -N16 -tx1 /dev/urandom | tr -d ' \n'; }
 upath() { if command -v cygpath > /dev/null 2>&1; then cygpath -u -- "$1"; else printf '%s' "$1"; fi; }
 mpath() { if command -v cygpath > /dev/null 2>&1; then cygpath -m -- "$1"; else printf '%s' "$1"; fi; }
 iso() { date -u -d "@$1" +%Y-%m-%dT%H:%M:%SZ; }
+# r11: the dedicated known_hosts (checked above). ssh reads only the private snapshot, and kh-sha256 names the snapshot's bytes.
+if [ -n "$KHF" ]; then
+  KHS=$(mktemp) && TMPS+=("$KHS") && cat -- "$KHF" > "$KHS" || { echo "STOP cannot copy --known-hosts $KHF to a private snapshot"; exit 2; }
+  KHOPTS=(-o "UserKnownHostsFile=$(mpath "$KHS")" -o "GlobalKnownHostsFile=$(mpath "$KHS")")
+  KH_HDR=" known-hosts=$(printf '%s' "$(mpath "$KHF")" | tr -c '\41-\176' '?') kh-sha256=$(sha256sum < "$KHS" | cut -c1-64)"
+fi
 
 # ---- r9: the qualification pin (or, in rehearsal, the fixture). Sets Q_RC (0 accepted or none, 1 refused), Q_KIND, Q_SHA, Q_WHY,
 # Q_HOST, Q_ADDR, Q_HK, Q_RECSHA, Q_OFF, Q_T.
@@ -213,6 +231,8 @@ kh_fps() {
 }
 # qual_hostkey: the pinned fingerprint must be among the owner's known_hosts keys for the endpoint (ssh -G's UserKnownHostsFile list
 # and HostKeyAlias or HostName); sets CALL_XOPTS to a known_hosts file holding ONLY the matching lines. Q_WHY on refusal.
+# r11: with --known-hosts the endpoint's lines come ONLY from its snapshot (ssh -G still names the endpoint, without the option);
+# the streamanator refusal reads the snapshot AND ssh -G's default list.
 qual_hostkey() {
   local g name files kh lines n
   g=$("$SSHBIN" -G "${GOPT[@]}" "$Q_T" 2>/dev/null | tr -d '\r')
@@ -221,15 +241,21 @@ qual_hostkey() {
   [ -n "$name" ] && [ -n "$files" ] || { Q_WHY="ssh -G gave no host name or known_hosts file for $Q_T"; return 1; }
   # shellcheck disable=SC2086
   # (the real streamanator's names, also in rehearsal, where INFO_NAME is the rehearsal container)
-  if kh_fps 10.0.40.100 $files | cut -d' ' -f1 | grep -qxF "$Q_HK" || kh_fps streamanator $files | cut -d' ' -f1 | grep -qxF "$Q_HK"; then
+  if kh_fps 10.0.40.100 $files ${KHS:+"$KHS"} | cut -d' ' -f1 | grep -qxF "$Q_HK" || kh_fps streamanator $files ${KHS:+"$KHS"} | cut -d' ' -f1 | grep -qxF "$Q_HK"; then
     Q_WHY="refused: the pinned host key $Q_HK is one the owner's known_hosts records for streamanator; $DENY_WHY"; return 1; fi
   # shellcheck disable=SC2086
-  lines=$(kh_fps "$name" $files | awk -v k="$Q_HK" '$1 == k {sub(/^[^ ]+ /, ""); print}')
+  if [ -n "$KHS" ]; then lines=$(kh_fps "$name" "$KHS" | awk -v k="$Q_HK" '$1 == k {sub(/^[^ ]+ /, ""); print}')
+  else lines=$(kh_fps "$name" $files | awk -v k="$Q_HK" '$1 == k {sub(/^[^ ]+ /, ""); print}'); fi
   n=$(grep -c . <<< "$lines")
-  [ "$n" -ge 1 ] || { Q_WHY="the pinned host key $Q_HK is not among the owner's known_hosts keys for $name (add it from the qualification record, then retry)"; return 1; }
+  if [ -n "$KHS" ]; then
+    [ "$n" -ge 1 ] || { Q_WHY="the pinned host key $Q_HK is not among the owner's known_hosts keys for $name in the dedicated --known-hosts file (enrol that exact address by QUALIFY-OFFHOST.md, then retry)"; return 1; }
+  else
+    [ "$n" -ge 1 ] || { Q_WHY="the pinned host key $Q_HK is not among the owner's known_hosts keys for $name (add it from the qualification record, then retry)"; return 1; }
+  fi
   kh=$(mktemp); TMPS+=("$kh"); printf '%s\n' "$lines" > "$kh"
   CALL_XOPTS=(-o "UserKnownHostsFile=$(mpath "$kh")" -o "GlobalKnownHostsFile=$(mpath "$kh")")
-  echo "-- host key: the owner's known_hosts holds the pinned $Q_HK for $name ($n line(s)); ssh accepts only that key for this call"
+  if [ -n "$KHS" ]; then echo "-- host key: the dedicated --known-hosts file (kh-sha256 in the header) holds the pinned $Q_HK for $name ($n line(s)); ssh accepts only that key for this call"
+  else echo "-- host key: the owner's known_hosts holds the pinned $Q_HK for $name ($n line(s)); ssh accepts only that key for this call"; fi
 }
 
 # show <relayed text> (review round 1, F2): prints what the host sent so that nothing in it can draw on Stu's terminal or pass for a
@@ -252,14 +278,15 @@ show() {
 }
 
 # call <target> <MODE> <expected host> <command words...>: runs one verifier call; sets V_LINE, V_RC, V_WHY, and V[] (RESULT fields).
-# r9: CALL_XOPTS (set by qual_hostkey for a qualified endpoint) adds the pinned known_hosts.
+# r9: CALL_XOPTS (set by qual_hostkey for a qualified endpoint) adds the pinned known_hosts. r11: otherwise KHOPTS (--known-hosts).
 declare -A V
 CALL_XOPTS=()
 call() {
   local target=$1 mode=$2 ehost=$3 n out err rc line re now at kv k; shift 3
   n=$(nonce); V=(); V_WHY=; V_LINE=
   [[ $n =~ ^[0-9a-f]{32}$ ]] || { V_WHY="no nonce"; V_RC=1; return 1; }
-  err=$(mktemp); out=$("$SSHBIN" "${OPTS[@]}" "${CALL_XOPTS[@]}" "$target" "$* $n" 2> "$err"); rc=$?
+  local -a xo=("${CALL_XOPTS[@]}"); [ "${#xo[@]}" -gt 0 ] || xo=("${KHOPTS[@]}")
+  err=$(mktemp); out=$("$SSHBIN" "${OPTS[@]}" "${xo[@]}" "$target" "$* $n" 2> "$err"); rc=$?
   out=${out//$'\r'/}
   show "$out"
   [ -s "$err" ] && tr -d '\r' < "$err" | tr -c '\n\40-\176' '?' | sed "s/^/${SHOW_PFX}[ssh stderr] /"; rm -f "$err"
@@ -327,7 +354,7 @@ case $MODE in
   candidate-version) CAND=1; cand_load 0 "$@"; Q_RC=$?; set --; MODE=candidate-version;;
   *) qual_load; Q_RC=$?;;
 esac
-echo "== afldb-verify-call $(date -u +%FT%TZ) mode=$HMODE transport=$TRANSPORT pinned-bundle=$BUNDLE_SHA key=$KEY $(qf)"
+echo "== afldb-verify-call $(date -u +%FT%TZ) mode=$HMODE transport=$TRANSPORT pinned-bundle=$BUNDLE_SHA key=$KEY $(qf)$KH_HDR"
 [ -z "$CAND" ] || echo "CANDIDATE MODE: the endpoint below is NOT qualified; this call collects evidence for the owner's qualification record only and can never give a gate verdict (QUALIFY-OFFHOST.md section 3)"
 case $MODE in
   candidate-version)

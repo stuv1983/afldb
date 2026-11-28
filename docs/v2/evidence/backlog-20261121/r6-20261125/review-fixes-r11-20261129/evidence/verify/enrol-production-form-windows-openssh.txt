@@ -1,0 +1,8 @@
+== r11 production-form enrolment check 2026-11-28T20:06:20Z: Windows OpenSSH (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2), -F none, a REAL address. Target: streamanator 10.0.40.100 (DEV; never production). This checks the command's mechanics only: streamanator is never a qualifiable endpoint, and its 'console' here is an arm login over ssh, not an independent console.
+console stand-in (arm@streamanator: ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub): 256 SHA256:zmbCbhp+LzaHKDUYceHgRsb/Y/j5ePfOoWwbyZYo1CY root@streamanator (ED25519)
+$ enrol 10.0.40.100 <console fingerprint>
+Warning: Permanently added '10.0.40.100' (ED25519) to the list of known hosts.
+enrol@10.0.40.100: Permission denied (publickey,password).
+[check] ssh exit 255; temp file: 1 line(s), 94 bytes, CR bytes 1; ssh-keygen -lf: 256 SHA256:zmbCbhp+LzaHKDUYceHgRsb/Y/j5ePfOoWwbyZYo1CY 10.0.40.100 (ED25519)
+PASS enrolled 10.0.40.100 SHA256:zmbCbhp+LzaHKDUYceHgRsb/Y/j5ePfOoWwbyZYo1CY
+dedicated known_hosts now: 1 line(s); 10.0.40.100 ssh-ed25519; ssh-keygen -lf: 256 SHA256:zmbCbhp+LzaHKDUYceHgRsb/Y/j5ePfOoWwbyZYo1CY 10.0.40.100 (ED25519)
