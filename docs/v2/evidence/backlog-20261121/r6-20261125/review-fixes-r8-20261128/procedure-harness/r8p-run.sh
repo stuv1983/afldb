@@ -24,11 +24,20 @@
 # printed, in a fresh session. 4.4 and 4.5 carry ACCESS-EPOCH. access-change: after the saved 4.4-4.6 PASS, the back-out (a same-boot
 # access change) prints VOID; a new 4.6 and gate verdict with the saved 4.4/4.5 is NO-GO failed=access; fresh 4.4r is BLOCKED and
 # NO-GO failed=owner-checks.
+# r11 (access lock and hold in afldb-phase4.sh): hold-blocks-backout, immediately before the console back-out: the adm-hold block
+# (OWNER-PROCEDURE section A) runs at the console stand-in with E = AE1 (the epoch 4.1 recorded, equal to the saved 4.4 ACCESS-EPOCH
+# line) and B = the saved 4.4 BOOT-ID line (no GO line exists in a rehearsal: A2/G0 STOP in a container; these are the values the
+# GO line's access-epoch= and boot= would carry), in the background with its stdin a FIFO; while it is ACTIVE, hold-status --hold-id
+# exits 0 and the back-out 4.1 printed, run as printed, is REFUSED (exit 1) with the epoch file byte-identical and nothing changed;
+# `release` then gives RELEASED refused-changes=1. The back-out after it runs unchanged. hold-void-after-change, after the back-out:
+# the adm-hold block with AE1 is REFUSED: VOID (exit 1); with AE2 it is ACTIVE, then RELEASED (exit 0) by `release`. The checker's
+# rehearsal line `INFO authority: not checked` is not a failed part. WT is now the worktree holding this script (was fixed to the
+# coordinator's checkout), so a run from another worktree reads and logs only there.
 set -uo pipefail; export LC_ALL=C
 VREV=; BREV=
 while :; do case ${1:-} in --verify-rev) VREV=${2:?rev}; shift 2;; --bundles-rev) BREV=${2:?rev}; shift 2;; *) break;; esac; done
 RID=${1:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
-WT=/d/dev/afldb-closeout-20261127
+WT=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel) || { echo "STOP the harness is not inside a git worktree"; exit 2; }
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
@@ -375,6 +384,26 @@ grep -q '^OWNER CHECKS RESULT BLOCKED' <<< "$B" && grep -q '^CHECK C3 FAIL.*/opt
 B=$(blk control)
 grep -qx 'OWNER CHECKS RESULT PASS' <<< "$B" && res control-after-revert PASS "expect=PASS got=OWNER CHECKS RESULT PASS (console session; every mutation reverted)" || res control-after-revert FAIL "expect=PASS got=$(grep -E '^CHECK [A-Z0-9]+ (FAIL|UNKNOWN)|^OWNER CHECKS' <<< "$B" | cut -c1-160 | tr '\n' '|')"
 
+# ------------------------------------------------------------------------------------------ r11 hold-blocks-backout (console stand-in)
+# E and B as the adm-hold block takes them from the GATE ACCEPT GO line (access-epoch=, boot=). A rehearsal has no GO line (A2/G0 STOP
+# in a container), so: E = AE1, the epoch 4.1 (apply) recorded, which must equal the saved 4.4 ACCESS-EPOCH line (the access-epoch= a
+# GO from these files would carry); B = the saved 4.4 BOOT-ID line (the checker requires it equal to 4.5's and to the version call's
+# boot, i.e. the GO line's boot=). BOCMD is the back-out 4.1 printed, as printed.
+BOOT=$(sed -n '1s/^BOOT-ID \([0-9a-f]\{32\}\)$/\1/p' "$(IN 4.4-owner-checks)"); SAE=$(sed -n '2s/^ACCESS-EPOCH //p' "$(IN 4.4-owner-checks)")
+log "[HARNESS] hold values: E=AE1 $AE1 (saved 4.4 ACCESS-EPOCH $SAE); B=$BOOT (saved 4.4 BOOT-ID line)"
+if [[ $AE1 =~ ^[0-9a-f]{32}$ && $BOOT =~ ^[0-9a-f]{32}$ ]] && [ "$SAE" = "$AE1" ] && [ -n "$BOCMD" ]; then
+  pace
+  O=$(printf '%s\n' "$BOCMD" | HX exec hold-blocks-backout "$AE1" "$BOOT" 2>&1); printf '%s\n' "$O" | L hold-blocks-backout "console: the adm-hold block (E=AE1 $AE1, B=saved 4.4 BOOT-ID $BOOT) ACTIVE while the back-out 4.1 printed runs as printed"
+  HID=$(sed -n 's/^R8P HOLD-ID //p' <<< "$O" | head -n 1)
+  HSB=$(ex 'HB HOLD-STATUS-BEFORE'); HBO=$(ex 'HB BACKOUT'); HSA=$(ex 'HB HOLD-STATUS-AFTER'); HHX=$(ex 'HB HOLD')
+  HREL=$(grep -m1 '^PHASE4 HOLD RELEASED ' <<< "$O")
+  HGOT="hold=$(grep -q "^PHASE4 HOLD ACTIVE hold-id=$HID epoch=$AE1 boot=$BOOT " <<< "$O" && [[ $HID =~ ^[0-9a-f]{16}$ ]] && echo "ACTIVE($HID)" || echo not-active) hold-status=exit:${HSB:-none} backout=exit:${HBO:-none}($(grep -q '^PHASE4 BACKOUT RESULT REFUSED an access hold is active' <<< "$O" && echo REFUSED-hold || grep -m1 -o '^PHASE4 BACKOUT RESULT [A-Z]*' <<< "$O")) epoch=$(grep -q '^R8P HB EPOCH identical' <<< "$O" && echo identical || echo DIFFERS) facts=$(grep -q '^R8P HB FACTS identical' <<< "$O" && echo identical || echo DIFFER) hold-status-after=exit:${HSA:-none} released=$(sed -n 's/.* \(refused-changes=[0-9]* command-exit=[a-z0-9]*\).*/\1/p' <<< "$HREL") hold-exit=${HHX:-none}"
+  [[ $HGOT == "hold=ACTIVE($HID) hold-status=exit:0 backout=exit:1(REFUSED-hold) epoch=identical facts=identical hold-status-after=exit:0 released=refused-changes=1 command-exit=none hold-exit=0" ]] \
+    && [[ $HREL == "PHASE4 HOLD RELEASED hold-id=$HID epoch=$AE1 from="* ]] \
+    && res hold-blocks-backout PASS "expect=hold=ACTIVE,hold-status=exit:0,backout=exit:1(REFUSED),epoch=identical,released(refused-changes=1),hold-exit=0 got=$HGOT" \
+    || res hold-blocks-backout FAIL "expect=hold=ACTIVE,hold-status=exit:0,backout=exit:1(REFUSED),epoch=identical,released(refused-changes=1),hold-exit=0 got=$HGOT; $(grep -E '^PHASE4 (HOLD|BACKOUT) (REFUSED|RESULT|FAIL|STATUS)|^STOP|R8P HOLD aborted' <<< "$O" | tr '\n' '|' | cut -c1-400)"
+else res hold-blocks-backout FAIL "expect=hold-values got=AE1=${AE1:-none} saved-4.4-epoch=${SAE:-none} boot=${BOOT:-none} bocmd=${BOCMD:+present}; not run"; fi
+
 # ------------------------------------------------------------------------------------------ r9 Phase 4 back-out (console stand-in), after every scenario above
 pace
 O=$(printf '%s\n' "$BOCMD" | HX exec phase4-backout 2>&1); printf '%s\n' "$O" | L phase4-backout "console (fresh session): the back-out command 4.1 printed, as printed"
@@ -383,6 +412,20 @@ grep -q '^PHASE4 BACKOUT RESULT PASS' <<< "$O" && [ "$(ex P4-BACKOUT)" = 0 ] && 
   && grep -q "^PHASE4 BACKOUT VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID" <<< "$O" && [[ $AE2 =~ ^[0-9a-f]{32}$ && $AE2 != "$AE1" ]] \
   && res phase4-backout PASS "expect=BACKOUT-PASS(arm back in sudo, sudo -l as before) got=$(grep -m1 '^PHASE4 BACKOUT RESULT' <<< "$O" | cut -c1-120); $(grep -m1 '^   id arm: ' <<< "$O" | cut -c1-120)" \
   || res phase4-backout FAIL "expect=BACKOUT-PASS got=$(grep -E '^PHASE4 BACKOUT|R8P P4-BACKOUT|^STOP' <<< "$O" | tr '\n' '|' | cut -c1-300)"
+
+# ------------------------------------------------------------------------------------------ r11 hold-void-after-change (console stand-in)
+# the back-out above recorded AE2: a GO of AE1 is VOID at the hold (exit 1, nothing held); a GO of AE2 (same boot) holds and releases.
+if [[ $AE2 =~ ^[0-9a-f]{32}$ && $AE1 =~ ^[0-9a-f]{32}$ && $BOOT =~ ^[0-9a-f]{32}$ ]]; then
+  pace
+  O=$(HX exec hold-void-after-change "$AE1" "$AE2" "$BOOT" < /dev/null 2>&1); printf '%s\n' "$O" | L hold-void-after-change "console: the adm-hold block after the back-out, with E=AE1 $AE1 then E=AE2 $AE2 (B=$BOOT)"
+  HID=$(sed -n 's/^R8P HOLD-ID //p' <<< "$O" | head -n 1); HREL=$(grep -m1 '^PHASE4 HOLD RELEASED ' <<< "$O")
+  V1=$(ex 'HV HOLD-E1'); VS=$(ex 'HV HOLD-STATUS'); V2=$(ex 'HV HOLD-E2'); VA=$(ex 'HV HOLD-STATUS-AFTER')
+  HGOT="hold(AE1)=exit:${V1:-none}($(grep -q "^PHASE4 HOLD REFUSED: VOID: the live access epoch is $AE2, not the GO's $AE1" <<< "$O" && echo REFUSED-VOID || echo no-VOID-line)) hold(AE2)=$(grep -q "^PHASE4 HOLD ACTIVE hold-id=$HID epoch=$AE2 boot=$BOOT " <<< "$O" && [[ $HID =~ ^[0-9a-f]{16}$ ]] && echo "ACTIVE($HID)" || echo not-active) hold-status=exit:${VS:-none} released=$(sed -n 's/.* \(refused-changes=[0-9]* command-exit=[a-z0-9]*\).*/\1/p' <<< "$HREL") hold(AE2)-exit=${V2:-none} hold-status-after=exit:${VA:-none}($(grep -q '^PHASE4 HOLD STATUS NONE' <<< "$O" && echo NONE || echo not-NONE))"
+  [[ $HGOT == "hold(AE1)=exit:1(REFUSED-VOID) hold(AE2)=ACTIVE($HID) hold-status=exit:0 released=refused-changes=0 command-exit=none hold(AE2)-exit=0 hold-status-after=exit:1(NONE)" ]] \
+    && [[ $HREL == "PHASE4 HOLD RELEASED hold-id=$HID epoch=$AE2 from="* ]] && ! grep -q "^PHASE4 HOLD ACTIVE .*epoch=$AE1 " <<< "$O" \
+    && res hold-void-after-change PASS "expect=hold(AE1)=exit:1(REFUSED-VOID),hold(AE2)=ACTIVE->RELEASED(exit 0) got=$HGOT" \
+    || res hold-void-after-change FAIL "expect=hold(AE1)=exit:1(REFUSED-VOID),hold(AE2)=ACTIVE->RELEASED(exit 0) got=$HGOT; $(grep -E '^PHASE4 HOLD (REFUSED|FAIL|RELEASED|STATUS)|^STOP|R8P HOLD aborted' <<< "$O" | tr '\n' '|' | cut -c1-400)"
+else res hold-void-after-change FAIL "expect=hold-values got=AE1=${AE1:-none} AE2=${AE2:-none} boot=${BOOT:-none}; not run"; fi
 
 # ------------------------------------------------------------------------------------------ r10 access-change (Astra case 3): the back-out
 # above is a same-boot access change made after the saved 4.4-4.6 PASS. Its printed VOID line stops progress (asserted above); a new

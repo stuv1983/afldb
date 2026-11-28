@@ -20,6 +20,11 @@
 #   phase4-backout     (r9; r10) the documented Phase 4 back-out at the console stand-in, from a FRESH session: it reads ONE line on
 #                      stdin, the back-out command that 4.1 (apply) printed, carrying the attempt's state directory and seal, and
 #                      runs it as printed (no fixed state path); run after every other scenario that needs the post-Phase-4 state
+#   hold-blocks-backout E B  (r11; stdin: the back-out command 4.1 printed) the adm-hold block (OWNER-PROCEDURE section A) with E/B
+#                      runs in the background (stdin a FIFO); while it is ACTIVE: hold-status --hold-id, the printed back-out as
+#                      printed (must be REFUSED, nothing changed), hold-status again; then `release` is written to the FIFO
+#   hold-void-after-change E1 E2 B  (r11; after the back-out) the adm-hold block with the pre-back-out epoch E1 (must be REFUSED:
+#                      VOID), then with the new epoch E2 (ACTIVE, hold-status, released by `release`), then hold-status (NONE)
 #   final              (stdin: every log of the run) `id` of every identity, then the count of fixture-password occurrences
 # Labels: [REAL-SYSTEMD] [REAL] [FIXTURE] [FIXTURE-ATTACK] [HARNESS].
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -160,6 +165,46 @@ fc_case() { # case fp
   echo "R8P FC $CASE checks-exit $rc (reverted)"
 }
 
+# r11 hold helpers (console stand-in). HOLDLINE is the adm-hold block's command verbatim (OWNER-PROCEDURE section A; E and B are the
+# GO line's access-epoch= and boot=), run as root with P4, E and B set as the block sets them. It runs in the background, its stdin
+# a FIFO this session holds open on fd 6: writing the line `release` there is the owner typing release. Steps are ordered by the
+# hold's own output (a bounded wait for its ACTIVE or REFUSED line), never by sleeps.
+P4=/root/afldb-r10-phase4; AEF=/var/lib/afldb-access/epoch
+HOLDLINE='(cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"'
+HW=; HP=; HID=; HRC=; HSRC=
+hold_ready() {
+  [ -f $P4/afldb-phase4.sh ] || { echo "STOP the Phase 4 script was not staged by the admin session"; exit 1; }
+  HW=$(mktemp -d /root/r8p-hold.XXXXXX) && mkfifo -m 0600 "$HW/in" || { echo "STOP hold workspace"; exit 1; }
+  trap '' PIPE; trap hold_abort EXIT
+}
+hold_abort() { # on every exit: end the hold's input (EOF releases a waiting hold); TERM one still running after 10 s; remove the workspace
+  local i; { exec 6>&-; } 2> /dev/null
+  if [ -n "$HP" ]; then for i in $(seq 1 100); do kill -0 "$HP" 2> /dev/null || break; sleep 0.1; done
+    kill -0 "$HP" 2> /dev/null && { pkill -TERM -f "$P4/afldb-phase4.sh hold " ; echo "R8P HOLD aborted (TERM)"; }; fi
+  rm -rf -- "$HW"
+}
+hold_start() { # E B NAME: start the adm-hold block; HID = the hold-id of its ACTIVE line (empty if it did not become active)
+  local i
+  echo "---- [ADM-ROOT stand-in, root] the adm-hold block, E=$1 B=$2, its input the FIFO $HW/in: $HOLDLINE"
+  env -i PATH=/usr/sbin:/usr/bin LC_ALL=C P4=$P4 E="$1" B="$2" /usr/bin/bash --noprofile --norc -c "$HOLDLINE" < "$HW/in" > "$HW/$3.out" 2>&1 &
+  HP=$!
+  exec 6> "$HW/in"
+  for i in $(seq 1 600); do grep -qE '^PHASE4 HOLD (ACTIVE|REFUSED)' "$HW/$3.out" 2> /dev/null && break; kill -0 "$HP" 2> /dev/null || break; sleep 0.1; done
+  HID=$(sed -n 's/^PHASE4 HOLD ACTIVE hold-id=\([0-9a-f]\{16\}\) .*/\1/p' "$HW/$3.out" | head -n 1)
+}
+hold_finish() { # NAME: type release (if it still runs), wait for it, HRC = its exit; print everything it printed
+  kill -0 "$HP" 2> /dev/null && printf 'release\n' >&6
+  exec 6>&-
+  wait "$HP"; HRC=$?; HP=
+  echo "---- the hold's output, from start to release:"; cat "$HW/$1.out"
+}
+hold_status_call() { env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold-status --hold-id "$1" < /dev/null; HSRC=$?; }
+facts() { # what a refused change must leave as it was
+  local f; for f in "$AEF" /var/lib/afldb-access/changes.log /var/lib/afldb-access/applied; do
+    echo "$f $(stat -c '%i %s %Y %a %U:%G' "$f" 2>&1) $(sha256sum < "$f" 2>&1 | cut -c1-64)"; done
+  echo "id arm: $(id arm)"; echo "sudo -l -U arm: $(sudo -n -l -U arm 2>&1 | tail -1)"
+}
+
 case $CMD in
 setup) setup;;
 console)
@@ -190,6 +235,33 @@ phase4-backout) # r9: the documented back-out at the console stand-in, after the
   echo "R8P P4-BACKOUT exit $?"
   echo "   access epoch after: $(cat /var/lib/afldb-access/epoch 2>/dev/null || echo none)"
   echo "   id arm: $(id arm)"; echo "   sudo -l -U arm: $(sudo -n -l -U arm 2>&1 | tail -1)";;
+hold-blocks-backout) # r11: the adm-hold block (OWNER-PROCEDURE section A) holds the GO; the back-out 4.1 printed must be REFUSED
+  E1=${2:?epoch}; BT=${3:?boot}; hold_ready
+  IFS= read -r BC || { echo "STOP no back-out command on stdin"; exit 2; }
+  [[ $BC == "(cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh backout --state /root/afldb-phase4/attempt-"*" --seal "* ]] \
+    || { echo "STOP the line on stdin is not a printed afldb-phase4.sh back-out command: $BC"; exit 2; }
+  hold_start "$E1" "$BT" h1
+  echo "R8P HOLD-ID $HID"
+  [ -n "$HID" ] || { hold_finish h1; exit 1; }
+  hold_status_call "$HID"; echo "R8P HB HOLD-STATUS-BEFORE exit $HSRC"
+  facts > $HW/facts.before; cp -p "$AEF" $HW/epoch.before
+  echo "---- [CON] (console stand-in, a fresh session, while the hold is ACTIVE) the back-out command 4.1 printed, run as printed: $BC"
+  env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc -c "$BC" < /dev/null; echo "R8P HB BACKOUT exit $?"
+  facts > $HW/facts.after
+  cmp -s "$AEF" $HW/epoch.before && echo "R8P HB EPOCH identical $(sha256sum < "$AEF" | cut -c1-64)" || echo "R8P HB EPOCH differs before $(cat $HW/epoch.before) after $(cat "$AEF" 2>&1)"
+  cmp -s $HW/facts.before $HW/facts.after && echo "R8P HB FACTS identical (epoch inode/size/mtime, changes.log, applied pointer, id arm, sudo -l -U arm)" \
+    || { echo "R8P HB FACTS differ:"; diff $HW/facts.before $HW/facts.after; }
+  hold_status_call "$HID"; echo "R8P HB HOLD-STATUS-AFTER exit $HSRC"
+  hold_finish h1; echo "R8P HB HOLD exit $HRC";;
+hold-void-after-change) # r11: after the back-out (a recorded access change) the GO of epoch E1 is VOID; a GO of the new epoch E2 holds
+  E1=${2:?epoch1}; E2=${3:?epoch2}; BT=${4:?boot}; hold_ready
+  echo "---- [ADM-ROOT stand-in] the adm-hold block with the PRE-back-out epoch $E1"
+  env -i PATH=/usr/sbin:/usr/bin LC_ALL=C P4=$P4 E="$E1" B="$BT" /usr/bin/bash --noprofile --norc -c "$HOLDLINE" < /dev/null; echo "R8P HV HOLD-E1 exit $?"
+  hold_start "$E2" "$BT" h2
+  echo "R8P HOLD-ID $HID"
+  if [ -n "$HID" ]; then hold_status_call "$HID"; echo "R8P HV HOLD-STATUS exit $HSRC"; fi
+  hold_finish h2; echo "R8P HV HOLD-E2 exit $HRC"
+  echo "---- hold-status after the release"; env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold-status < /dev/null; echo "R8P HV HOLD-STATUS-AFTER exit $?";;
 final)
   for u in root arm afldb-admin afldb-backup afldb-verify postgres; do echo "   id $u: $(id "$u" 2>&1)"; done
   n=$(grep -c -F -f /root/r8p-fixture-pw); echo "R8P SECRET-SCAN fixture-password-occurrences ${n:-0}";;
