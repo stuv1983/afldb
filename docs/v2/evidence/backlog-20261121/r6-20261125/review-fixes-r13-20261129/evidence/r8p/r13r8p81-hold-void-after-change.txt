@@ -1,0 +1,21 @@
+== r13r8p81 2026-11-29T08:51:15Z console: the adm-hold block after the back-out, with E=AE1 687025eeb82a66c70b419c1f5c6ffcee then E=AE2 e600ce3c000c0ce1c076a17fec252998 (B=c3524e4759ab4e0f8050875471b56b12)
+---- [ADM-ROOT stand-in] the adm-hold block with the PRE-back-out epoch 687025eeb82a66c70b419c1f5c6ffcee
+afldb-phase4.sh: OK
+PHASE4 HOLD REFUSED: VOID: the live access epoch is e600ce3c000c0ce1c076a17fec252998, not the GO's 687025eeb82a66c70b419c1f5c6ffcee: an access change was recorded after that GO was confirmed, so it is void; repeat 4.4-4.6, the gate call and the confirm
+R8P HV HOLD-E1 exit 1
+---- [ADM-ROOT stand-in, root] the adm-hold block, E=e600ce3c000c0ce1c076a17fec252998 B=c3524e4759ab4e0f8050875471b56b12, its input the FIFO /root/r8p-hold.HeE0o1/in: (cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"
+R8P HOLD-ID 5b9799c5ee5cf568
+PHASE4 HOLD STATUS ACTIVE hold-id=5b9799c5ee5cf568 epoch=e600ce3c000c0ce1c076a17fec252998 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-29T08:51:14Z live-epoch=e600ce3c000c0ce1c076a17fec252998
+PHASE4 HOLD LEASES none
+R8P HV HOLD-STATUS exit 0
+---- the hold's output, from start to release:
+afldb-phase4.sh: OK
+PHASE4 HOLD ACTIVE hold-id=5b9799c5ee5cf568 epoch=e600ce3c000c0ce1c076a17fec252998 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-29T08:51:14Z
+PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch e600ce3c000c0ce1c076a17fec252998 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 5b9799c5ee5cf568 -- COMMAND; as arm, the r12 release steps with 5b9799c5ee5cf568 and release.mjs promote --access-hold 5b9799c5ee5cf568), and this hold waits for it at release; when the work is finished, type release (or end input)
+PHASE4 HOLD DRAINED hold-id=5b9799c5ee5cf568: no protected work holds the use lease (waited-s=0)
+PHASE4 HOLD RELEASED hold-id=5b9799c5ee5cf568 epoch=e600ce3c000c0ce1c076a17fec252998 from=2026-11-29T08:51:14Z to=2026-11-29T08:51:15Z refused-changes=0 command-exit=none
+R8P HV HOLD-E2 exit 0
+---- hold-status after the release
+PHASE4 HOLD STATUS NONE
+PHASE4 HOLD LEASES none
+R8P HV HOLD-STATUS-AFTER exit 1

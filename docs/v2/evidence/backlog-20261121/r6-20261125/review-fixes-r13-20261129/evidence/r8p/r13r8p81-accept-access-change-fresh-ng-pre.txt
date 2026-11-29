@@ -1,0 +1,19 @@
+== r13r8p81 2026-11-29T08:52:13Z workstation: afldb-gate-accept.sh --gate ng-pre --rehearsal (access-change-fresh): inputs r13r8p81-in-4.4r-owner-checks.log r13r8p81-in-4.5-reverify.log r13r8p81-in-4.6c-version.log r13r8p81-in-4.6d-a2.log exit 1 confirm r13r8p81-in-4.6c-version.log
+== afldb-gate-accept 2026-11-29T08:52:09Z gate=ng-pre transport=rehearsal (read-only; inputs by sha256)
+   c4c7611c23419c758ef8478dc0592944e7c56fdd66db5f307b185a59a4c2fbd5  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r13r8p81-in-4.4r-owner-checks.log
+   c6abfcdf90069c46541cd7fc6c8c91ef0647f12a2e5f30ca240225c6d2aeaf2e  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r13r8p81-in-4.5-reverify.log
+   f2e1a950cebd8ad8d89559c656f50b8e62b1c88a72c468446fed0405a062139d  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r13r8p81-in-4.6c-version.log
+   e33c91306cf1cee515ec7c7fb4419069ce9de8712a5102faf00926226f8073ab  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r13r8p81-in-4.6d-a2.log
+   f2e1a950cebd8ad8d89559c656f50b8e62b1c88a72c468446fed0405a062139d  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r13r8p81-in-4.6c-version.log
+REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
+ACCEPT owner-checks FAIL BLOCKED, not PASS (a Phase 3.12 output is pre-Phase-4 evidence): OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none
+ACCEPT reverify PASS root 2026-11-29T08:47:06Z, --as-arm 2026-11-29T08:47:09Z (arm has no admin group), verify-install 2026-11-29T08:47:11Z, bundle 059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba, boot c3
+ACCEPT version FAIL [after FAILED owner-checks] made at 2026-11-29T08:51:25Z, not after the owner checks (2026-11-29T08:51:48Z) and the re-verification (2026-11-29T08:47:11Z): a Phase 3 version check is an installation d
+ACCEPT verdict FAIL the last line is not 'OWNER VERDICT A2 PASS transport=rehearsal ...': OWNER VERDICT A2 STOP transport=rehearsal ssh=ssh.exe current=000000000000-r8p-fixture tue=tue:deferred inv=ad8436802d0b5d7f99b197
+INFO confirm: not judged (the gate verdict did not pass); its access epoch e600ce3c000c0ce1c076a17fec252998 is compared in (f)
+ACCEPT access FAIL VOID: an access change was recorded after the saved 4.4, so 4.4-4.6 and every earlier gate verdict are void, same boot and window included; repeat 4.4-4.6, the gate call and the confirm (access epochs
+INFO authority: not checked (rehearsal without --authority-remote)
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; gate call 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f = the reviewed packet at HEAD = --wrapper-packet
+GATE ACCEPT REHEARSAL NG-PRE NO-GO failed=owner-checks,version,verdict,access reason="owner-checks: BLOCKED, not PASS (a Phase 3.12 output is pre-Phase-4 evidence): OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none"
+exit 1

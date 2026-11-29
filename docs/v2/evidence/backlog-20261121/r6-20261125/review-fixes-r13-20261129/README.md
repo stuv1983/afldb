@@ -17,7 +17,7 @@ remain Stu's decisions. Production release and production reboot remain **NO-GO*
 Astra's INFO on r11: the r11 README's Verification table now points to the r12 list of superseded suites (and on to r13).
 
 **Revisions.** Tested revision (every executable and harness byte): `8196566cf2613525601c9080cec570d8293cc10e` (round 5). Pin commit
-(text only on top of it): `PIN_COMMIT`. Rounds 1 `d46f3bed`, 2 `918ac811`, 3 `8a0ac5b1` and 4 `5867e8d2` were never published.
+(text only on top of it): `5c96daf1725aad477553c8f159386bfbe845af7b`. Rounds 1 `d46f3bed`, 2 `918ac811`, 3 `8a0ac5b1` and 4 `5867e8d2` were never published.
 Round 2 changed only the r13 suite (six expectations, below); round 3 only the three DEV image builders (the conditional apt mirror
 fallback) and the r13 `pc-run.sh` header; round 4 only one r8p expectation (below); round 5 made the mirror unconditional in
 `r8p-host.sh` and the r13 `pc-host.sh` (the archive was flapping). `git diff --name-only 918ac811 8196566c` is `p4-host.sh`,
@@ -53,7 +53,7 @@ The harness verdict is what the harness concluded; the caller exit is what the i
 | r8 procedure harness `r8p-run.sh --verify-rev` (DEV; real wrapper-to-checker chain) | `8196566c` | `R8 PROCEDURE HARNESS RESULT PASS` (50 of 50); residue 0; the real chain: 8 acceptances print `INFO wrapper: reviewed packet at HEAD 60650b37…`; 6 `ACCEPT wrapper PASS`; 2 `ACCEPT wrapper FAIL`, both where the release-g0 gate is given the A2 call (`accept-post-phase4-release-g0`, expected `version,verdict,wrapper`; `accept-counterexample-release-g0`, now `owner-checks,reverify,version,verdict,wrapper`, whose scenario checks only its owner-checks/reverify refusal); the real-G0 variant has no wrapper failure | 0 | `evidence/r8p/r13r8p81-*` |
 | r8 procedure harness, round 4 | `5867e8d2` | `STOP image build failed`, `STOP setup failed`, `RESULT FAIL`: the first `apt-get update` succeeded, so the conditional fallback did not fire, and the package downloads from archive.ubuntu.com then failed; no scenario ran. This led to round 5 | 1 | `evidence/r8p/r13r8p58-caller.txt` |
 | r8 procedure harness, round 3 | `8a0ac5b1` | `R8 PROCEDURE HARNESS RESULT FAIL (1 failed, 0 pending)`: 49 of 50; `accept-post-phase4-release-g0` (the release gate given the real **A2** call, mode=a2) got `failed=version,verdict,wrapper`, the r12 expectation was `version,verdict`. The same class as suite case n17: (j) now refuses a packet from a header of the wrong mode. Round 4 changed the expectation; the real-G0 variant `accept-post-phase4-release-g0-g0verdict` passed with `version,verdict` in both rounds | 1 | `evidence/r8p/r13r8p8a-caller.txt` |
-| Printed-commands harness `printed/pc-run.sh` (DEV, fresh HOME and clone) | `PIN_COMMIT` (`REV` in `ws-vars` = the tested revision) | PC_RESULT | PC_EXIT | `evidence/printed/` |
+| Printed-commands harness `printed/pc-run.sh` (DEV, fresh HOME and clone) | `5c96daf1725aad477553c8f159386bfbe845af7b` (`REV` in `ws-vars` = the tested revision) | `PRINTED COMMANDS RESULT PASS`: c1 correct export, c2 altered tar, c3 altered export, c4a/c4b packet, c5a/c5c superseded pins each as expected (PASS); c5b wholly stale copy and c7 CRLF key INFO, as in r12; c6 static scan 20 blocks, 0 hits; residue 1/1; secret scan 0 | 0 | `evidence/printed/r13pc5c96-*` |
 
 **Environment deviation (rounds 3 and 5).** At 08:17Z streamanator could not reach `archive.ubuntu.com` or `security.ubuntu.com` (HTTP
 timeouts; github.com, example.com and `mirror.aarnet.edu.au` answered). The three image builders (`p4-host.sh`, `r8p-host.sh`, the r13

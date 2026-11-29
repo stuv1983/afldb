@@ -1,0 +1,4 @@
+== case x11-usage-malformed-wrapper-packet: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:40:00Z --gate ng-pre --owner-checks unmarked/fx-oc-4.4-bootid.txt --reverify unmarked/fx-reverify-4.5-bootid.txt --version unmarked/fx-version-post-offhost-unqualified.txt --verdict unmarked/fx-a2-pass-post.txt --verdict-exit 0 --wrapper-packet xyz --confirm unmarked/cf/x11-usage-malformed-wrapper-packet-confirm.txt
+usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F --wrapper-packet <P_VERIFY> [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]
+refused: --wrapper-packet must be the 64-hex P_VERIFY of the reviewed pin table
+== exit 2

@@ -1,0 +1,21 @@
+== case n28-fixture-marked-all: bash afldb-gate-accept.sh --rehearsal --now 2026-11-28T05:40:00Z --gate release-g0 --owner-checks inputs/fx-oc-4.4-bootid.txt --reverify inputs/fx-reverify-4.5-bootid.txt --version inputs/fx-version-post.txt --verdict inputs/fx-g0-pass-post.txt --verdict-exit 0 --confirm unmarked/cf/n28-fixture-marked-all-confirm.txt
+== afldb-gate-accept 2026-11-29T08:08:29Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+   1b0b09e9d916ebff150c5e3ab0a13b70105d3c9c8b235c81422b5332ef9f6768  inputs/fx-oc-4.4-bootid.txt
+   d21c1beacdc65640a0af1fdf02d539e9b96e5db4a442a03b148ae0fc21dceeaf  inputs/fx-reverify-4.5-bootid.txt
+   7c29b0a5dc81d5c422bcc9f62fdb09fb914751b46bb571971399a4605eda1429  inputs/fx-version-post.txt
+   e6baf023c97c090204cf36b618a533f251a77aba4a9a867c740936b13fbfdcc6  inputs/fx-g0-pass-post.txt
+   dd2e7828301bd3f423a8e1e843cc47faf64c76cddcbd0c08d610afa5b308f375  unmarked/cf/n28-fixture-marked-all-confirm.txt
+REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
+TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
+ACCEPT owner-checks FAIL the input is a committed test fixture (a line begins '[FIXTURE r9]'); fixtures are never evidence
+ACCEPT reverify FAIL the input is a committed test fixture (a line begins '[FIXTURE r9]'); fixtures are never evidence
+ACCEPT version FAIL the input is a committed test fixture (a line begins '[FIXTURE r9]'); fixtures are never evidence
+ACCEPT verdict FAIL the input is a committed test fixture (a line begins '[FIXTURE r9]'); fixtures are never evidence
+INFO confirm: not judged (the gate verdict did not pass); its access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605 is compared in (f)
+INFO access: the passing parts agree on epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605; the failed or unjudged parts are not compared
+INFO authority: not checked (rehearsal without --authority-remote)
+INFO pin: --pin-rev not given (rehearsal; the pin is then bound by the wrapper's qual-sha256 only)
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; gate call 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet none
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f = the reviewed packet at HEAD
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=owner-checks,reverify,version,verdict reason="owner-checks: the input is a committed test fixture (a line begins '[FIXTURE r9]'); fixtures are never evidence"
+== exit 1

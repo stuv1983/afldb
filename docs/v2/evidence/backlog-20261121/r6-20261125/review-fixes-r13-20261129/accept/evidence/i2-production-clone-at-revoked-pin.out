@@ -1,0 +1,22 @@
+== case i2-production-clone-at-revoked-pin: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate release-g0 --owner-checks unmarked/i2/fx-oc-4.4-bootid.txt --reverify unmarked/i2/fx-reverify-4.5-bootid.txt --version unmarked/i2/fx-version-post-prod.txt --verdict unmarked/i2/fx-g0-pass-post-prod.txt --verdict-exit 0 --pin-rev 16d21467a900063114bf9f9613a270295777bc9e --confirm unmarked/cf/i2-production-clone-at-revoked-pin-confirm.txt --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+== afldb-gate-accept 2026-11-29T08:11:13Z gate=release-g0 transport=production (read-only; inputs by sha256)
+   3068e6df068b9ebcca1ed4fc4abe0ee2294df438f6b8d5b4e8dad6ed7ac5c4f9  unmarked/i2/fx-oc-4.4-bootid.txt
+   e68a67e220c9c173f33d3e535872c08c1c463f3953de686e9f73bf9a2a38f1eb  unmarked/i2/fx-reverify-4.5-bootid.txt
+   2ad87438ba06d920afff6334795c2cc0bc41ba885e4713f0b5cb3f1f889c201e  unmarked/i2/fx-version-post-prod.txt
+   d28daa3659948dad8ac288fb430e355d1c4900a1e890ab23877d657c5c6cf37f  unmarked/i2/fx-g0-pass-post-prod.txt
+   fb33a97f3e646c64760217f01acd841161e93b55b84f8368543cb7598e23e7db  unmarked/cf/i2-production-clone-at-revoked-pin-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-29T08:05:36Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-29T08:05:30Z, --as-arm 2026-11-29T08:05:32Z (arm has no admin group), verify-install 2026-11-29T08:05:35Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T08:07:44Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both; off-host VERSION PASS from r9-fixtur
+ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-29T08:09:06Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T08:10:13Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote=file:///D:/tmp/r13t/tmp/tmp.9LNK5tt3vn/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+ACCEPT authority FAIL stub: stale checkout: checker HEAD 16d21467a900063114bf9f9613a270295777bc9e is not the reviewed 1eee67d103de1dfe24cd762c4e2d08de14c89da2 (refs/tags/afldb-gate-reviewed); update the clone
+INFO pin: wrapper packet $R7/verify tree at --pin-rev 16d21467a900063114bf9f9613a270295777bc9e 25987d8fb67dcfbba0a72fcbf23b4cd43d28a5c9, at HEAD 16d21467a900063114bf9f9613a270295777bc9e 25987d8fb67dcfbba0a72fcbf23b4cd43d28a5c9
+ACCEPT pin PASS the pin committed at 16d21467a900063114bf9f9613a270295777bc9e (format=afldb-offhost-qualification-v1) hashes to eef0b5a1218e20bc4ad19f0e0b5cc59f5f5f7b64aa12b624d94a5f6b6547ace6 = the qual-sha256 of 4.
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; gate call 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT fresh PASS verdict 2026-11-29T08:09:06Z is 3 min after the older Phase 4 evidence (2026-11-29T08:05:30Z); checked 2 min later at 2026-11-29T08:11:13Z (workstation clock)
+GATE ACCEPT RELEASE-G0 NO-GO failed=authority reason="authority: stub: stale checkout: checker HEAD 16d21467a900063114bf9f9613a270295777bc9e is not the reviewed 1eee67d103de1dfe24cd762c4e2d08de14c89da2 (refs/tags/afldb-gate-reviewed); update the clone"
+== exit 1
