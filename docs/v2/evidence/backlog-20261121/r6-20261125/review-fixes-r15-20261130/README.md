@@ -45,8 +45,9 @@ text stays byte-for-byte as committed, and one command's behaviour changes.
 | c1 r13 contrast | the r13 block (RUNBOOK at `8755136d`) under v3's failure, its earlier tar from its own `SREV` | reproduces r13 MED 3: `SUCC VERIFIED`, rc 0 |
 | c2 r14 contrast, digest | the r14 block (RUNBOOK at `ea881863`) under v6's shim | reproduces r14 MED 1: `SUCC VERIFIED`, rc 0 |
 | c3 r14 contrast, enumeration | the r14 block under v7's shim | reproduces r14 MED 1: `SUCC VERIFIED`, rc 0 |
+| d1 another shell's staging survives | after v1, a separate process makes a directory with the block's own `mktemp` template and a marker file; no block run reports it | present and intact after cleanup (the r14 harness's snapshot cleanup would have deleted it); the harness then removes it by its recorded path |
 
-PASS needs all 11 as expected, every reported directory removed, none failing the ownership checks, and the reserved tar removed.
+PASS needs all 12 as expected, every reported directory removed, none failing the ownership checks, and the reserved tar removed.
 
 ## Verification
 

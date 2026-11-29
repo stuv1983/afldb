@@ -18,6 +18,8 @@
 #   c1 CONTRAST: the r13 block (RUNBOOK at <r13-rev>) under v3's failure -> reproduces r13 MED 3: SUCC VERIFIED, rc=0
 #   c2 CONTRAST: the r14 block (RUNBOOK at <r14-rev>) under v6's shim   -> reproduces r14 MED 1 (digest): SUCC VERIFIED, rc=0
 #   c3 CONTRAST: the r14 block under v7's shim                          -> reproduces r14 MED 1 (entry count): SUCC VERIFIED, rc=0
+#   d1 a stand-in for another shell's staging directory, created mid-run (after v1) by a separate process with the block's mktemp
+#      template and a marker file -> still present and intact after cleanup; then removed by the harness by its recorded path
 # Cleanup (r15, Astra r14 MED 2): the harness removes ONLY the directories its own block runs reported on their HARNESS-SU lines
 # (each must match /tmp/afldb-r1-succ.XXXXXX, be a directory and not a link). It never lists /tmp to decide what to delete, so a
 # staging directory made by another shell is never touched. The r13 fixed tar is reserved by an exclusive create (noclobber,
@@ -63,7 +65,9 @@ cleanup() {
   done
   [ "$FIXED_OWNED" = yes ] && rm -f -- "$FIXED"
 }
-trap cleanup EXIT
+FOREIGN=
+drop_foreign() { [[ $FOREIGN =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && rm -rf -- "$FOREIGN"; return 0; }
+trap 'cleanup; drop_foreign' EXIT
 if ( set -C; : > "$FIXED" ) 2> /dev/null; then FIXED_OWNED=yes
 else say "STOP $FIXED exists (an earlier r13 staging, or another harness run): this harness never overwrites or deletes it"; exit 2; fi
 
@@ -104,6 +108,11 @@ say "[BLOCK r14 $R14] sha256 $(printf '%s\n' "$B14" | sha256sum | cut -c1-64); [
 say "[TOOLS] find: $(command -v find) ($(find --version 2> /dev/null | head -n 1)); sha256sum: $(command -v sha256sum)"
 say "[RESERVE] $FIXED created exclusively by this run (noclobber)"
 check v1-valid "$(run '' "$B")" "SUCC VERIFIED" 0 set 4
+# d1: a stand-in for another shell's staging, made DURING the run by a separate process with the block's own mktemp template and a
+# marker file. No block run reports it, so cleanup must leave it intact; the harness removes it last, by its recorded path only.
+FOREIGN=$(bash --noprofile --norc -c 'd=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && echo foreign > "$d/marker" && echo "$d"') \
+  || { say "STOP could not create the foreign stand-in"; exit 2; }
+say "[SETUP d1] foreign staging stand-in created mid-run by a separate process: $FOREIGN"
 check v2-missing-revision "$(run '' "$(mut_rev "$B")")" "SUCC STOP" 1 unset 0
 # v3: a valid tar from an earlier run at the r13 fixed path and an earlier verified extraction are both present
 earlier_tar "$B"
@@ -123,6 +132,10 @@ check c2-r14-contrast-digest-exit1 "$(run "$SHIM_DIGEST" "$B14")" "SUCC VERIFIED
 check c3-r14-contrast-enumeration-exit1 "$(run "$SHIM_ENUM" "$B14")" "SUCC VERIFIED" 0 set 4
 cleanup
 say "[RESIDUE] directories reported by this run's blocks: $NTR; removed: $NRM; left: $LEFT; failed ownership checks: $BAD; earlier-run tar $([ -e "$FIXED" ] && echo LEFT || echo 'removed (reserved by this run)')"
-if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] && [ ! -e "$FIXED" ]; then
-  say "SUCC BLOCK TESTS RESULT PASS scenarios=11 pass=$NP fail=0"; exit 0
-else say "SUCC BLOCK TESTS RESULT FAIL scenarios=$NS pass=$NP fail=$NF left=$LEFT bad=$BAD"; exit 1; fi
+D1=FAIL; [ -d "$FOREIGN" ] && [ "$(cat "$FOREIGN/marker" 2> /dev/null)" = foreign ] && D1=PASS
+say "SCENARIO d1-foreign-staging-survives-cleanup $D1 ($FOREIGN $([ -d "$FOREIGN" ] && echo present || echo GONE) after cleanup)"
+drop_foreign
+say "[RESIDUE d1] stand-in removed by its recorded path: $([ -e "$FOREIGN" ] && echo NO || echo yes)"
+if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] && [ ! -e "$FIXED" ] && [ "$D1" = PASS ] && [ ! -e "$FOREIGN" ]; then
+  say "SUCC BLOCK TESTS RESULT PASS scenarios=12 pass=12 fail=0"; exit 0
+else say "SUCC BLOCK TESTS RESULT FAIL scenarios=$NS pass=$NP fail=$NF left=$LEFT bad=$BAD d1=$D1"; exit 1; fi
