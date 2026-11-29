@@ -6,6 +6,13 @@ re-review**; neither is claimed closed here. D1 and D2 (r11 README) remain Stu's
 Historical sitting artefacts and the r7–r11 evidence are unchanged; r12 adds files and amends the operator documents in place, each
 amendment labelled r12.
 
+> **r13 amendment (29 Nov 2026; [r13 record](../review-fixes-r13-20261129/README.md)).** Astra's review of r12 at `75f65a21` found
+> two MED items on OPEN 1 (a held promotion also printed a bare restart; the runbook's P2–P5 redirections named the successor
+> scripts by bare filename from the historical `scripts/` directory) and kept F-02 (LOW) open for both gates. r13 fixes all three;
+> OPEN 1 and OPEN 2 stay **OPEN pending Astra's re-review**. The r12 pins `REV fb424862…` and `P_ACCEPT 16f517e6…` are superseded
+> (every other r12 pin is unchanged), and the r12 checker suite, authority rehearsal and printed-commands harness are superseded by
+> their r13 copies: the r12 suite's x1/x4/x5 expect the r12 wording of the (j) message, and six of its cases expect no `wrapper`.
+
 ## Result
 
 | Astra item | r12 status | What changed |

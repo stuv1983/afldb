@@ -40,6 +40,12 @@ superseded. Reviewed pin table: `P_VERIFY 5fad80b9…`, `P_PHASE4 7420e35d…`, 
 | Printed commands (§A as printed, DEV) | doc `1cff256b` | `PRINTED COMMANDS RESULT PASS` (run final2b; final2 FAILed only on a false hit of the harness scanner, fixed in the harness and kept as history); static scan blocks=19 hits=0 | each block's own PASS/STOP line; every block exits 0 even when it prints STOP (the text is the signal) | `evidence/printed/final2-*` |
 | Independent review | doc `8434f2e6` | requirements 1–3 MET, 4 PARTLY; 5 MED, no CRIT/HIGH; all MED fixed in round 2 | — | `INDEPENDENT-REVIEW-R11.md` |
 
+> **Superseded suites (r12 and r13 pointer, 29 Nov 2026).** The r11q wrapper suite, the checker suite, the authority rehearsal and
+> the printed-commands harness above drive the current wrapper and checker, and cannot pass as written after r12: the wrapper header
+> gained `wrapper-packet=` and production GO needs `--wrapper-packet`. They are the record of this round only. The list and the
+> superseding copies are in the [r12 README, Verification, "Superseded suites (review F-09)"](../review-fixes-r12-20261129/README.md#verification);
+> r13 supersedes the r12 checker suite, authority rehearsal and printed-commands harness in turn ([r13 README](../review-fixes-r13-20261129/README.md)).
+
 The production path of part (i) against GitHub, the enrolment against production, every block marked *(contacts production)* and
 the hold on production were not run: production access was out of scope.
 

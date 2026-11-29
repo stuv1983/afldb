@@ -102,11 +102,11 @@ sha256sum SHA256SUMS
 sha256sum "$ST/$O"
 ```
 
-**r13 (Astra MED 2): the successor P2–P5 scripts**, staged once from their reviewed revision and checked against their published
-manifest. Run it after the block above, in the same shell:
+**r13 (Astra MED 2): the successor P2–P5 scripts**, staged once from their reviewed revision (`SREV` = OWNER-PROCEDURE `REV`) and checked
+against their published manifest. Run it after the block above, in the same shell:
 
 ```bash
-SREV=fb42486215d074dbe7d4a2774caf5134f14a5a87
+SREV=8196566cf2613525601c9080cec570d8293cc10e
 SD=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
 git -C /d/dev/afldb archive --format=tar --output=/tmp/afldb-r1-succ.tar "$SREV" "$SD"
 SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX)

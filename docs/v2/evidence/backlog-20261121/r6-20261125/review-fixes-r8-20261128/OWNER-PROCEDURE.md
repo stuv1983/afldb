@@ -1,4 +1,22 @@
-# OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11 and r12, 29 Nov 2026)
+# OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, r12 and r13, 29 Nov 2026)
+
+**r13 amendment (Astra's r12 findings on draft PR 5, 29 Nov 2026; PREPARED, NOT RUN; OPEN pending Astra's re-review).** Record:
+[../review-fixes-r13-20261129/README.md](../review-fixes-r13-20261129/README.md). It amends r12 items 1 to 3 below; where r12 text
+and r13 text disagree, r13 governs.
+
+1. **After a held promotion the only restart printed is the leased one (§A `adm-use-restart`).** `release.mjs promote --access-hold
+   <id>` used to print the ordinary bare `systemctl restart afldb` and then the leased form; it now prints only `afldb-phase4.sh use
+   --hold-id <id> -- systemctl restart afldb`. A rollback and an unheld promotion keep the ordinary instruction. Never run a bare
+   restart after a held promotion: it would activate the new release where `use` would refuse.
+2. **The release P2–P5 are the successor scripts, by path (release RUNBOOK §0 and §4).** The runbook stages the successor directory
+   once, verifies it against its manifest (`SUCC VERIFIED`) and redirects P2, P3, P4 and P5 from `"$SUCC/…"`; a bare filename in the
+   staged `scripts/` directory is the historical script and must not run.
+3. **Part (j) binds the packet to the validated header (§A `ws-accept`).** The checker reads the wrapper packet only from each
+   input's one wrapper header, on the same line as the expected mode and exactly the evaluation's transport, from the texts it has
+   already read. A saved record that combines two calls' headers is `failed=wrapper`.
+4. **Pins.** `REV` and `P_ACCEPT` change (§0); every other pin is unchanged. The r12 values (`REV fb424862…`, `P_ACCEPT 16f517e6…`)
+   are superseded and must not be used.
+
 
 **r12 amendment (Astra's OPEN 1, release case 3, and OPEN 2, F1, on draft PR 5, 29 Nov 2026; PREPARED, NOT RUN; both OPEN pending
 Astra's re-review).** Record: [../review-fixes-r12-20261129/README.md](../review-fixes-r12-20261129/README.md). It amends r11 items 1, 3
@@ -48,7 +66,7 @@ commands it covers; a table row that names a block runs that block, as printed.
    owner decision or measurement supports the exact values (r11 README, 'Time limits'). They are expiry checks only; the access epoch
    and the hold, not these limits, carry the access-change guarantee.
 
-## A. Active command blocks (r11, amended r12): set once, then run in order
+## A. Active command blocks (r11, amended r12 and r13): set once, then run in order
 
 Rules for every block:
 
@@ -62,7 +80,7 @@ Rules for every block:
   rehearsal, which runs every other block exactly as printed.
 
 ```bash
-# BLOCK ws-vars [WS] (r11; r12 pins): once per workstation shell, in the owner's clone checked out at the current reviewed head
+# BLOCK ws-vars [WS] (r11; r13 pins): once per workstation shell, in the owner's clone checked out at the current reviewed head
 CK=$(git rev-parse --show-toplevel)
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
@@ -70,13 +88,13 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-REV=fb42486215d074dbe7d4a2774caf5134f14a5a87
+REV=8196566cf2613525601c9080cec570d8293cc10e
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
 P_VERIFY=60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
 P_BUNDLE=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
-P_ACCEPT=16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51
+P_ACCEPT=9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5
 AC=~/afldb-r9-accept
 KH=~/.ssh/afldb_owner_known_hosts
 chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
@@ -395,18 +413,18 @@ file, in a log or in evidence.
 
 **Pins: the reviewed pin table** (r11: the same values as §A `ws-vars`, which is where every step reads them; r11 changed the
 revision, the verify packet, the Phase 4 script and the acceptance checker; the backup bundle, the verify bundle and the owner checks did
-not). Superseded r11 round-1 values (pin commit 8434f2e6, never published), never to be used: revision `bd17aa8b07698840b07d536aff39e82a15bf6bea`, acceptance `941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0` (the other round-1 pins are unchanged). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
+not). Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5134f14a5a87`, acceptance `16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51` (r13 changed no other pin). Superseded r11 round-1 values (pin commit 8434f2e6, never published), never to be used: revision `bd17aa8b07698840b07d536aff39e82a15bf6bea`, acceptance `941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0` (the other round-1 pins are unchanged). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
 `e253e975…`, phase4 `8bed5629…`, acceptance `6d49ce2a…`.
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `fb42486215d074dbe7d4a2774caf5134f14a5a87` (`REV`) | the revision whose bytes are installed (r12) | `git rev-parse --verify "$REV^{commit}"` |
+| `8196566cf2613525601c9080cec570d8293cc10e` (`REV`) | the revision whose bytes are installed (r13) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
 | `60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
 | `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
 | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
 | `d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`; r12: the use lease and `use`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
-| `16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check; r12: part (j), the wrapper packet) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
+| `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check; r12: part (j), the wrapper packet; r13: (j) reads the packet only from the validated header) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
 
 Paths used below: `R7`, `R8`, `R9`, `R10`, `R11` and `R12` exactly as §A `ws-vars` sets them on [WS] and `adm-vars` sets them in
 [ADM-ROOT].
