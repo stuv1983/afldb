@@ -1,5 +1,9 @@
 # OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, r12 and r13, 29 Nov 2026)
 
+**r14 amendment (Astra's r13 findings on draft PR 5, 30 Nov 2026; PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
+[../review-fixes-r14-20261130/README.md](../review-fixes-r14-20261130/README.md). Only `REV` changes (the release RUNBOOK's successor
+P2–P5 scripts, staged from `SREV` = `REV`, changed in their usage comments). Every other pin and every block are unchanged.
+
 **r13 amendment (Astra's r12 findings on draft PR 5, 29 Nov 2026; PREPARED, NOT RUN; OPEN pending Astra's re-review).** Record:
 [../review-fixes-r13-20261129/README.md](../review-fixes-r13-20261129/README.md). It amends r12 items 1 to 3 below; where r12 text
 and r13 text disagree, r13 governs.
@@ -80,7 +84,7 @@ Rules for every block:
   rehearsal, which runs every other block exactly as printed.
 
 ```bash
-# BLOCK ws-vars [WS] (r11; r13 pins): once per workstation shell, in the owner's clone checked out at the current reviewed head
+# BLOCK ws-vars [WS] (r11; r14 pins): once per workstation shell, in the owner's clone checked out at the current reviewed head
 CK=$(git rev-parse --show-toplevel)
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
@@ -88,7 +92,7 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-REV=8196566cf2613525601c9080cec570d8293cc10e
+REV=b83a71307e53f82ba92d1d113ea10cfb1c84df9d
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
 P_VERIFY=60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
 P_BUNDLE=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba
@@ -413,12 +417,13 @@ file, in a log or in evidence.
 
 **Pins: the reviewed pin table** (r11: the same values as §A `ws-vars`, which is where every step reads them; r11 changed the
 revision, the verify packet, the Phase 4 script and the acceptance checker; the backup bundle, the verify bundle and the owner checks did
-not). Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5134f14a5a87`, acceptance `16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51` (r13 changed no other pin). Superseded r11 round-1 values (pin commit 8434f2e6, never published), never to be used: revision `bd17aa8b07698840b07d536aff39e82a15bf6bea`, acceptance `941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0` (the other round-1 pins are unchanged). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
+not). Superseded r13 value, never to be used: revision `8196566cf2613525601c9080cec570d8293cc10e` (r14 changed no other pin).
+Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5134f14a5a87`, acceptance `16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51` (r13 changed no other pin). Superseded r11 round-1 values (pin commit 8434f2e6, never published), never to be used: revision `bd17aa8b07698840b07d536aff39e82a15bf6bea`, acceptance `941c7f2588e5d9c8be95a22cad9b5e11fa9b78668128fc18d72af2d8e95fb1a0` (the other round-1 pins are unchanged). Superseded r10 values, never to be used in an active step: revision `6d0e75ad86bf4b9e2c49b85f453b5fff201c558d`, verify packet
 `e253e975…`, phase4 `8bed5629…`, acceptance `6d49ce2a…`.
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `8196566cf2613525601c9080cec570d8293cc10e` (`REV`) | the revision whose bytes are installed (r13) | `git rev-parse --verify "$REV^{commit}"` |
+| `b83a71307e53f82ba92d1d113ea10cfb1c84df9d` (`REV`) | the revision whose bytes are installed (r14) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
 | `60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
 | `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |

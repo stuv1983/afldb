@@ -117,14 +117,14 @@ an earlier run could have left behind), extracts there, verifies, and sets `SUCC
 `SUCC STOP`, leaves `SUCC` unset and returns status 1:
 
 ```bash
-SREV=<R14-TESTED-REV>
+SREV=b83a71307e53f82ba92d1d113ea10cfb1c84df9d
 SD=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
 unset SUCC SU
-if SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU/succ.tar" "$SREV" "$SD" && mkdir "$SU/x" && tar -xf "$SU/succ.tar" -C "$SU/x" && (cd "$SU/x/$SD" && sha256sum -c --strict SHA256SUMS) && [ "$(sha256sum < "$SU/x/$SD/SHA256SUMS" | cut -c1-64)" = <R14-SUCC-MANIFEST-SHA256> ] && [ "$(ls -A "$SU/x/$SD" | wc -l)" -eq 5 ]; then SUCC="$SU/x/$SD"; echo "SUCC VERIFIED $SUCC"; else unset SUCC; echo "SUCC STOP"; false; fi
+if SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU/succ.tar" "$SREV" "$SD" && mkdir "$SU/x" && tar -xf "$SU/succ.tar" -C "$SU/x" && (cd "$SU/x/$SD" && sha256sum -c --strict SHA256SUMS) && [ "$(sha256sum < "$SU/x/$SD/SHA256SUMS" | cut -c1-64)" = 55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383 ] && [ "$(ls -A "$SU/x/$SD" | wc -l)" -eq 5 ]; then SUCC="$SU/x/$SD"; echo "SUCC VERIFIED $SUCC"; else unset SUCC; echo "SUCC STOP"; false; fi
 ```
 
 STOP before P2 unless the four `r1-p*.sh` lines say `OK` and the last line is `SUCC VERIFIED <path>` (the manifest digest is the
-r14 pin, and the directory holds exactly the manifest and its four members). `SUCC STOP`, or any `git`, `mktemp`, `tar` or
+r14 pin `55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383` at `SREV` = OWNER-PROCEDURE `REV`, and the directory holds exactly the manifest and its four members). `SUCC STOP`, or any `git`, `mktemp`, `tar` or
 `sha256sum` error, means STOP: `SUCC` is unset, so §4's rows cannot run. §4's P2, P3, P4 and P5 rows use only
 `"$SUCC/<script>"`. A new shell has no `$SUCC`: repeat this block, never fall back to a bare filename. *(r13 form, superseded: separate
 unchecked archive, `mktemp` and `tar` lines around the fixed `/tmp/afldb-r1-succ.tar`, with `SUCC` set before verification, manifest
