@@ -10,6 +10,8 @@
 #    input. m1 the G0 verdict, m2 the A2 verdict (NG-PRE), m3 4.6 for release-g0, m4 4.6 for NG-PRE: each NO-GO failed=wrapper.
 #    m1r12/m2r12 run the r12 checker (the blob at 75f65a21, copied next to the checker for its own clone) on m1/m2's inputs: GO,
 #    which is the defect. m5: a stale-packet header of the right mode plus a reviewed one of another mode (token twice): NO-GO.
+#  * six r12 cases whose header has the wrong mode (n17, r8) or transport (n12, n13, n30, r4) already failed version or verdict;
+#    (j) now reads the packet only from a header of the expected mode and transport, so they also fail wrapper (round 1, d46f3bed).
 # r12 text follows.
 # test-gate-accept-r12.sh (R6 r12, 29 Nov 2026; F1, Astra OPEN 2; OPEN pending Astra's re-review): the r11 suite below, copied and
 # run against the r12 checker ../../review-fixes-r9-20261128/accept/afldb-gate-accept.sh, whose part (j) WRAPPER binds 4.6, the gate
@@ -332,14 +334,14 @@ case_ n8-no-as-arm "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "reverify,version,ve
 case_ n9-relayed-pass-before-stop "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "verdict" --rehearsal $N5 --gate ng-pre $OK4 --version $U/fx-version-post.txt --verdict $U/fx-a2-relayed-pass-before-stop.txt --verdict-exit 0
 case_ n10-relayed-pass-last "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "verdict" --rehearsal $N5 --gate ng-pre $OK4 --version $U/fx-version-post.txt --verdict $U/fx-a2-relayed-pass-last.txt --verdict-exit 0
 case_ n11-relayed-version "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "version,verdict" --rehearsal $N5 --gate ng-pre $OK4 --version $U/fx-version-relayed-prod.txt --verdict $U/fx-a2-pass-post.txt --verdict-exit 0
-case_ n12-rehearsal-for-real-gate "GATE ACCEPT RELEASE-G0 NO-GO" "version,verdict,authority,pin" --gate release-g0 $OK4 --version $U/fx-version-post.txt --verdict $U/fx-g0-pass-post.txt --verdict-exit 0
-case_ n13-production-with-rehearsal-flag "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict" --rehearsal $N5 --gate release-g0 $OK4 --version $U/fx-version-post-prod.txt --verdict $U/fx-g0-pass-post-prod.txt --verdict-exit 0
+case_ n12-rehearsal-for-real-gate "GATE ACCEPT RELEASE-G0 NO-GO" "version,verdict,authority,pin,wrapper" --gate release-g0 $OK4 --version $U/fx-version-post.txt --verdict $U/fx-g0-pass-post.txt --verdict-exit 0   # r13: (j) judges the mode/transport line too
+case_ n13-production-with-rehearsal-flag "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict,wrapper" --rehearsal $N5 --gate release-g0 $OK4 --version $U/fx-version-post-prod.txt --verdict $U/fx-g0-pass-post-prod.txt --verdict-exit 0   # r13: (j) judges the mode/transport line too
 case_ n14-a2-pass-exit1 "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "verdict" --rehearsal $N5 --gate ng-pre $OK4 --version $U/fx-version-post.txt --verdict $U/fx-a2-pass-post.txt --verdict-exit 1
 case_ n15-owner-checks-two-runs "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "owner-checks,version" --rehearsal $N5 --gate release-g0 \
   --owner-checks $U/fx-oc-two-runs.txt --reverify $U/fx-reverify-4.5-bootid.txt --version $U/fx-version-post.txt --verdict $U/fx-g0-pass-post.txt --verdict-exit 0
 case_ n16-owner-checks-no-result "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "owner-checks,version" --rehearsal $N5 --gate release-g0 \
   --owner-checks $U/fx-oc-no-result.txt --reverify $U/fx-reverify-4.5-bootid.txt --version $U/fx-version-post.txt --verdict $U/fx-g0-pass-post.txt --verdict-exit 0
-case_ n17-release-g0-given-a2 "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "verdict" --rehearsal $N5 --gate release-g0 $OK4 --version $U/fx-version-post.txt --verdict $U/fx-a2-pass-post.txt --verdict-exit 0
+case_ n17-release-g0-given-a2 "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "verdict,wrapper" --rehearsal $N5 --gate release-g0 $OK4 --version $U/fx-version-post.txt --verdict $U/fx-a2-pass-post.txt --verdict-exit 0   # r13: (j) judges the mode/transport line too
 case_ n18-release-g0-offhost-unqualified "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict" --rehearsal $N5 --gate release-g0 $OK4 --version $U/fx-version-post-offhost-unqualified.txt --verdict $U/fx-g0-pass-post.txt --verdict-exit 0
 case_ n19-g0-other-qualification "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "verdict" --rehearsal $N5 --gate release-g0 $OK4 --version $U/fx-version-post.txt --verdict $U/fx-g0-pass-post-other-qual.txt --verdict-exit 0
 case_ n20-phase4-evidence-2days "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "fresh" --rehearsal --now 2026-11-30T05:40:00Z --gate release-g0 $OK4 --version $U/fx-version-post-2days.txt --verdict $U/fx-g0-pass-post-2days.txt --verdict-exit 0
@@ -359,7 +361,8 @@ case_ n28-fixture-marked-all "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "owner-che
 case_ n29-fixture-marked-production "GATE ACCEPT RELEASE-G0 NO-GO" "owner-checks,reverify,version,verdict,authority,pin" --gate release-g0 \
   --owner-checks $I/fx-oc-4.4-bootid.txt --reverify $I/fx-reverify-4.5-bootid.txt --version $I/fx-version-post-prod.txt --verdict $I/fx-g0-pass-post-prod.txt --verdict-exit 0
 shift_now n30 $U/fx-oc-4.4-bootid.txt $U/fx-reverify-4.5-bootid.txt $U/fx-version-post-stub.txt $U/fx-g0-pass-post-stub.txt
-case_ n30-production-stub "GATE ACCEPT RELEASE-G0 NO-GO" "version,verdict,authority,pin" --gate release-g0 \
+# r13: (j) judges the mode/transport line too (n30)
+case_ n30-production-stub "GATE ACCEPT RELEASE-G0 NO-GO" "version,verdict,authority,pin,wrapper" --gate release-g0 \
   --owner-checks $U/n30/fx-oc-4.4-bootid.txt --reverify $U/n30/fx-reverify-4.5-bootid.txt --version $U/n30/fx-version-post-stub.txt --verdict $U/n30/fx-g0-pass-post-stub.txt --verdict-exit 0
 case_ n31-now-without-rehearsal USAGE "" --gate release-g0 --now 2026-11-28T05:40:00Z \
   --owner-checks $U/p3/fx-oc-4.4-bootid.txt --reverify $U/p3/fx-reverify-4.5-bootid.txt --version $U/p3/fx-version-post-prod.txt --verdict $U/p3/fx-g0-pass-post-prod.txt --verdict-exit 0
@@ -372,11 +375,11 @@ case_ n33-stale-reverify-fresh-owner-checks "GATE ACCEPT REHEARSAL RELEASE-G0 NO
 case_ r1-r9-real-g0-pass "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict" --rehearsal $N7 --gate release-g0 $OK4 --version $I/real-r9-version-fixture-qualified.txt --verdict $I/real-r9-g0-pass-fixture-qualified.txt --verdict-exit 0
 case_ r2-r9-real-g0-unqualified "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict" --rehearsal $N7 --gate release-g0 $OK4 --version $I/real-r9-version-unqualified.txt --verdict $I/real-r9-g0-stop-unqualified.txt --verdict-exit 1
 case_ r3-r9-real-a2-stop "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "version,verdict" --rehearsal $N7 --gate ng-pre $OK4 --version $I/real-r9-version-unqualified.txt --verdict $I/real-r9-a2-stop-attributed.txt --verdict-exit 1
-case_ r4-r9-real-g0-pass-production "GATE ACCEPT RELEASE-G0 NO-GO" "version,verdict,authority,pin" --gate release-g0 $OK4 --version $I/real-r9-version-fixture-qualified.txt --verdict $I/real-r9-g0-pass-fixture-qualified.txt --verdict-exit 0
+case_ r4-r9-real-g0-pass-production "GATE ACCEPT RELEASE-G0 NO-GO" "version,verdict,authority,pin,wrapper" --gate release-g0 $OK4 --version $I/real-r9-version-fixture-qualified.txt --verdict $I/real-r9-g0-pass-fixture-qualified.txt --verdict-exit 0   # r13: (j) judges the mode/transport line too
 case_ r5-r9-g0-pass "GATE ACCEPT REHEARSAL RELEASE-G0 GO" "" --rehearsal $N7 --gate release-g0 $OK4 --version $U/fx-r9-version.txt --verdict $U/fx-r9-g0-pass.txt --verdict-exit 0
 case_ r6-r9-g0-unqualified-version "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict" --rehearsal $N7 --gate release-g0 $OK4 --version $U/fx-r9-version-unqualified.txt --verdict $U/fx-r9-g0-pass.txt --verdict-exit 0
 case_ r7-r9-g0-stop-unqualified "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO" "version,verdict" --rehearsal $N7 --gate release-g0 $OK4 --version $U/fx-r9-version-unqualified.txt --verdict $U/fx-r9-g0-stop-unqualified.txt --verdict-exit 1
-case_ r8-r9-ng-pre-g0-verdict "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "verdict" --rehearsal $N7 --gate ng-pre $OK4 --version $U/fx-r9-version-unqualified.txt --verdict $U/fx-r9-g0-pass.txt --verdict-exit 0
+case_ r8-r9-ng-pre-g0-verdict "GATE ACCEPT REHEARSAL NG-PRE NO-GO" "verdict,wrapper" --rehearsal $N7 --gate ng-pre $OK4 --version $U/fx-r9-version-unqualified.txt --verdict $U/fx-r9-g0-pass.txt --verdict-exit 0   # r13: (j) judges the mode/transport line too
 # ---- r10 (Astra case 3): the access epoch. A saved PASS followed by a same-boot access change: every part made before the change
 # carries the OLD epoch AO, every part after it the new AE. Only a fresh 4.4, 4.5, 4.6 and a new gate call (all AE) can give GO.
 REG="--rehearsal $N5 --gate release-g0"; NGP="--rehearsal $N5 --gate ng-pre"
