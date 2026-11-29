@@ -1,0 +1,110 @@
+== succ-block-test r15sb-4274 2026-11-29T21:38:23Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 4274d717578d7e0d58ff9dde7500698a42b54ea5; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness 6ec3401e1ef7e622897d9701e21096f1cb226447366b07b9708f72edecc17e8a
+[BLOCK 4274d717578d7e0d58ff9dde7500698a42b54ea5] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum
+[RESERVE] /tmp/afldb-r1-succ.tar created exclusively by this run (noclobber)
+== v1-valid
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.5xRPzW/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.5xRPzW
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.5xRPzW/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO v1-valid PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.bpVUu3
+== v2-missing-revision
+   fatal: not a tree object: 0000000000000000000000000000000000000000
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.17efMi
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+[SETUP] earlier verified extraction present: /tmp/afldb-r1-succ.UnZclD/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+[SETUP] earlier-run tar at /tmp/afldb-r1-succ.tar: present
+== v3-failed-archive-previous-tar
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-r15': No such file or directory
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.y7ZQvb
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v3-failed-archive-previous-tar PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+== v4-same-shell-valid-then-failed
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.sMpIbN/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.sMpIbN
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-r15': No such file or directory
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.QjhcYl
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v4-same-shell-valid-then-failed PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v5-wrong-manifest-pin
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.mgONpx
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v6-digest-expected-text-exit1
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.UTZv6U
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v7-enumeration-expected-text-exit1
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.QxdPLB
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v8-extra-entry
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.HX51OI
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v8-extra-entry PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+[SETUP c1] earlier-run tar at /tmp/afldb-r1-succ.tar rewritten from the r13 block's SREV: present
+== c1-r13-contrast-failed-archive
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-r15': No such file or directory
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.l0zNi7/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.l0zNi7
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.l0zNi7/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO c1-r13-contrast-failed-archive PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+== c2-r14-contrast-digest-exit1
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.bHftt4/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.bHftt4
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.bHftt4/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO c2-r14-contrast-digest-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+== c3-r14-contrast-enumeration-exit1
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.j2Rdeg/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.j2Rdeg
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.j2Rdeg/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO c3-r14-contrast-enumeration-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[RESIDUE] directories reported by this run's blocks: 13; removed: 13; left: 0; failed ownership checks: 0; earlier-run tar removed (reserved by this run)
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-r1-succ.bpVUu3 present after cleanup)
+[RESIDUE d1] stand-in removed by its recorded path: yes
+SUCC BLOCK TESTS RESULT PASS scenarios=12 pass=12 fail=0

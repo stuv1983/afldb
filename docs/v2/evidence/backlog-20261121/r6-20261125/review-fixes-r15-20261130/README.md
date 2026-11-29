@@ -51,7 +51,22 @@ PASS needs all 12 as expected, every reported directory removed, none failing th
 
 ## Verification
 
-PENDING.
+**Revisions.** Tested revision (every harness byte and the RUNBOOK block): `4274d717578d7e0d58ff9dde7500698a42b54ea5` (round 2).
+Round 1, `63cdcaac42b835f92786175ff60117cb64eedcf2`, had the same RUNBOOK block (sha256 `4f9f0f0e…`) and no d1 scenario; round 2
+added d1 to the harness only. The evidence commit follows the tested revision. There is no pin commit (no pin changed).
+
+Authorised by Stu on 30 Nov 2026 (local commit and harness run, push to the branch, PR 5 body). The harness verdict is what the
+harness concluded; the caller exit is what the invoking command returned.
+
+| Run | Revision | Harness verdict | Caller exit | Evidence |
+|---|---|---|---|---|
+| `succ/succ-block-test.sh 4274d717 ea881863 8755136d r15sb-4274` (Git Bash 5.3.15, workstation, clone `/d/dev/afldb`, GNU find 4.11.0) | `4274d717` (block sha256 `4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed`, 4 lines) | `SUCC BLOCK TESTS RESULT PASS scenarios=12 pass=12 fail=0`. v1 VERIFIED rc 0; v2, v3 STOP rc 1 with no `OK`; v4 VERIFIED then STOP, rc 1 unset; v5, v6, v7, v8 four `OK` then STOP rc 1 unset; **c1 (r13 block, failed archive), c2 (r14 block, digest exits 1 after the true text) and c3 (r14 block, enumeration exits 1 after the true text): `SUCC VERIFIED` rc 0, the defects reproduced**; 13 reported directories, 13 removed, 0 left, 0 failing ownership checks, reserved tar removed; **d1 the mid-run stand-in `/tmp/afldb-r1-succ.bpVUu3` present and intact after cleanup**, then removed by its recorded path | 0 | `evidence/succ/r15sb-4274-*` |
+| Round 1: the same command at `63cdcaac`, RID `r15sb-63cd` | `63cdcaac` (same block sha256) | `PASS scenarios=11 pass=11 fail=0` (no d1); 13 reported, 13 removed, 0 left | 0 | `evidence/succ/r15sb-63cd-*` |
+
+**Not re-run, and why.** `git diff --name-only 0708ba28 4274d717` touches only `CHANGELOG.md`, the RUNBOOK, the r14 README and
+`review-fixes-r15-20261130/`. The printed-commands harness reads OWNER-PROCEDURE's fenced blocks (unchanged; `REV` unchanged). The
+Phase 4 harness sends the successor scripts and `deploy/release.mjs` (unchanged). The checker suite, authority rehearsal, vitest,
+r7v, r8p and r12q inputs are unchanged, and the dated window has ended in any case (Melbourne 29 Nov).
 
 ## Residuals
 
