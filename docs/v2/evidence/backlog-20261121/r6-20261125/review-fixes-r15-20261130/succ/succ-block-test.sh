@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# succ-block-test.sh (R6 r15, 30 Nov 2026; Astra r14 MED 1 and MED 2). Exercises the release RUNBOOK section 0 successor-staging
+# block AS PRINTED, in Git Bash on the workstation. It reads the block from the RUNBOOK committed at <pin-rev> (never the working
+# tree): the lines from the single '^SREV=' line up to the closing fence. Each scenario runs the block in a fresh
+# 'bash --noprofile --norc' fed on stdin. After each copy of a block a line reports that copy's $SU (and preserves its status);
+# a final probe line reports the status and whether SUCC is set.
+# Two kinds of change, named per scenario: a textual mutation of the block (v2, v3, v5), or a SHIM: shell functions defined BEFORE
+# the block, which leave the printed text byte-for-byte unchanged and change what one command does (v6, v7, v8, c2, c3).
+#   v1 valid revision, as printed                                    -> four OK, SUCC VERIFIED, rc=0, SUCC set
+#   v2 missing revision (SREV = 40 zeros)                            -> SUCC STOP, rc=1, SUCC unset, no OK line
+#   v3 failed archive (clone path does not exist), with a valid tar from an earlier run at the r13 fixed path
+#      /tmp/afldb-r1-succ.tar and an earlier verified extraction present -> SUCC STOP, rc=1, SUCC unset
+#   v4 the same shell: v1, then v3                                   -> VERIFIED, then STOP; at the end rc=1 and SUCC unset
+#   v5 wrong manifest pin (expected digest = 64 zeros)                -> four OK, SUCC STOP, rc=1, SUCC unset
+#   v6 SHIM digest: 'sha256sum' with no arguments prints the true digest, then exits 1 -> four OK, SUCC STOP, rc=1, SUCC unset
+#   v7 SHIM enumeration: 'find' and 'ls' print their true output, then exit 1          -> four OK, SUCC STOP, rc=1, SUCC unset
+#   v8 SHIM extra entry: 'tar' succeeds, then a sixth file appears in the successor directory -> four OK, SUCC STOP, rc=1
+#   c1 CONTRAST: the r13 block (RUNBOOK at <r13-rev>) under v3's failure -> reproduces r13 MED 3: SUCC VERIFIED, rc=0
+#   c2 CONTRAST: the r14 block (RUNBOOK at <r14-rev>) under v6's shim   -> reproduces r14 MED 1 (digest): SUCC VERIFIED, rc=0
+#   c3 CONTRAST: the r14 block under v7's shim                          -> reproduces r14 MED 1 (entry count): SUCC VERIFIED, rc=0
+# Cleanup (r15, Astra r14 MED 2): the harness removes ONLY the directories its own block runs reported on their HARNESS-SU lines
+# (each must match /tmp/afldb-r1-succ.XXXXXX, be a directory and not a link). It never lists /tmp to decide what to delete, so a
+# staging directory made by another shell is never touched. The r13 fixed tar is reserved by an exclusive create (noclobber,
+# O_EXCL) before any scenario; if that create fails the harness STOPs having written nothing, and it removes the tar only if it
+# created it. Cleanup also runs on an early exit (trap EXIT).
+# Writes nothing else outside its private evidence files.
+# Usage: bash succ-block-test.sh <pin-rev> <r14-rev> <r13-rev> <RID>   (clone: /d/dev/afldb, the block's own path)
+set -uo pipefail; export LC_ALL=C
+PIN=${1:?pin-rev}; R14=${2:?r14-rev}; R13=${3:?r13-rev}; RID=${4:?rid}
+[[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
+CLONE=/d/dev/afldb
+RB=docs/v2/evidence/release-17822b29-20261124/RUNBOOK.md
+WT=$(cd "$(dirname "$0")" && git rev-parse --show-toplevel) || { echo "STOP no worktree"; exit 2; }
+EV=$WT/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ; mkdir -p "$EV"
+OUT=$EV/$RID-run.txt; : > "$OUT"
+FIXED=/tmp/afldb-r1-succ.tar
+say() { printf '%s\n' "$*" | tee -a "$OUT"; }
+block_at() { # REV -> the block text from the RUNBOOK at REV; fails unless exactly one ^SREV= line
+  local t; t=$(git -C "$CLONE" show "$1:$RB") || return 1
+  [ "$(grep -c '^SREV=' <<< "$t")" = 1 ] || return 1
+  awk '/^SREV=/{f=1} f&&/^```$/{exit} f{print}' <<< "$t"
+}
+B=$(block_at "$PIN") || { say "STOP cannot read one SREV block at $PIN"; exit 2; }
+B14=$(block_at "$R14") || { say "STOP cannot read one SREV block at $R14"; exit 2; }
+B13=$(block_at "$R13") || { say "STOP cannot read one SREV block at $R13"; exit 2; }
+grep -qE '<R1[0-9]-' <<< "$B" && { say "STOP the block at $PIN still has an unfilled <R1x-...> placeholder"; exit 2; }
+[ "$B" != "$B14" ] || { say "STOP the block at $PIN equals the r14 block at $R14"; exit 2; }
+
+# --- what this invocation owns
+TRACKED=(); FIXED_OWNED=no; CLEANED=no; NTR=0; NRM=0; LEFT=0; BAD=0
+track() { # OUTPUT: record every $SU that a block run in this invocation reported
+  local d; while IFS= read -r d; do [ -n "$d" ] && TRACKED+=("$d"); done < <(sed -n 's/^HARNESS-SU //p' <<< "$1")
+}
+cleanup() {
+  [ "$CLEANED" = yes ] && return 0; CLEANED=yes
+  local d
+  for d in "${TRACKED[@]}"; do
+    NTR=$((NTR+1))
+    if [[ $d =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && [ -d "$d" ] && [ ! -L "$d" ]; then
+      rm -rf -- "$d"; NRM=$((NRM+1)); [ -e "$d" ] && LEFT=$((LEFT+1))
+    elif [ -e "$d" ] || [ -L "$d" ]; then BAD=$((BAD+1)); say "[RESIDUE] reported path not removed (fails the ownership checks): $d"
+    fi
+  done
+  [ "$FIXED_OWNED" = yes ] && rm -f -- "$FIXED"
+}
+trap cleanup EXIT
+if ( set -C; : > "$FIXED" ) 2> /dev/null; then FIXED_OWNED=yes
+else say "STOP $FIXED exists (an earlier r13 staging, or another harness run): this harness never overwrites or deletes it"; exit 2; fi
+
+earlier_tar() { # BLOCK: write the earlier-run tar at the (reserved) r13 fixed path from that block's own SREV and SD
+  local srev sd; srev=$(sed -n 's/^SREV=//p' <<< "$1"); sd=$(sed -n 's/^SD=//p' <<< "$1")
+  git -C "$CLONE" archive --format=tar --output="$FIXED" "$srev" "$sd" || { say "STOP could not create the earlier-run tar"; exit 2; }
+}
+SUPROBE='__hrc=$?; echo "HARNESS-SU ${SU-}"; (exit $__hrc)'
+PROBE='echo "HARNESS-STATE rc=$? succ=${SUCC-<unset>}"'
+run() { # PRELUDE BLOCK... : the prelude (shims or empty), then each block followed by its SU line, then the probe
+  local pre=$1 b; shift
+  { [ -n "$pre" ] && printf '%s\n' "$pre"; for b in "$@"; do printf '%s\n' "$b" "$SUPROBE"; done; printf '%s\n' "$PROBE"; } \
+    | bash --noprofile --norc 2>&1
+}
+SHIM_DIGEST='sha256sum() { if [ $# -eq 0 ]; then command sha256sum; return 1; fi; command sha256sum "$@"; }'
+SHIM_ENUM='find() { command find "$@"; return 1; }; ls() { command ls "$@"; return 1; }'
+SHIM_EXTRA='tar() { command tar "$@" || return; : > "$SU/x/$SD/extra-r15"; }'
+mut_rev()   { sed 's/^SREV=.*/SREV=0000000000000000000000000000000000000000/' <<< "$1"; }
+mut_clone() { sed 's#git -C /d/dev/afldb #git -C /d/dev/afldb-no-such-clone-r15 #' <<< "$1"; }
+mut_pin()   { sed -E 's/= [0-9a-f]{64} \]/= 0000000000000000000000000000000000000000000000000000000000000000 ]/' <<< "$1"; }
+NP=0; NF=0; NS=0
+check() { # NAME OUTPUT EXPECT-LAST EXPECT-RC EXPECT-SUCC(set|unset) EXPECT-OK-COUNT
+  local n=$1 o=$2 last=$3 rc=$4 sc=$5 ok=$6 st gotlast gotrc gotsc gotok
+  track "$o"; NS=$((NS+1))
+  st=$(grep '^HARNESS-STATE ' <<< "$o" | tail -n 1)
+  gotlast=$(grep -E '^SUCC (VERIFIED|STOP)' <<< "$o" | tail -n 1 | cut -d' ' -f1-2)
+  gotrc=$(sed -E 's/^HARNESS-STATE rc=([0-9]+) .*/\1/' <<< "$st")
+  case $st in *'succ=<unset>') gotsc=unset;; *) gotsc=set;; esac
+  gotok=$(grep -c ': OK$' <<< "$o")
+  { echo "== $n"; sed 's/^/   /' <<< "$o"; } >> "$OUT"
+  if [ "$gotlast" = "$last" ] && [ "$gotrc" = "$rc" ] && [ "$gotsc" = "$sc" ] && [ "$gotok" = "$ok" ]; then
+    NP=$((NP+1)); say "SCENARIO $n PASS last='$gotlast' rc=$gotrc succ=$gotsc ok-lines=$gotok"
+  else NF=$((NF+1)); say "SCENARIO $n FAIL got last='$gotlast' rc=$gotrc succ=$gotsc ok-lines=$gotok; expected '$last' rc=$rc succ=$sc ok-lines=$ok"; fi
+}
+say "== succ-block-test $RID $(date -u +%FT%TZ) $(hostname) bash $BASH_VERSION; clone $CLONE; pin-rev $PIN; r14-rev $R14; r13-rev $R13; harness $(sha256sum < "$0" | cut -c1-64)"
+say "[BLOCK $PIN] sha256 $(printf '%s\n' "$B" | sha256sum | cut -c1-64), $(wc -l <<< "$B") lines"
+say "[BLOCK r14 $R14] sha256 $(printf '%s\n' "$B14" | sha256sum | cut -c1-64); [BLOCK r13 $R13] sha256 $(printf '%s\n' "$B13" | sha256sum | cut -c1-64)"
+say "[TOOLS] find: $(command -v find) ($(find --version 2> /dev/null | head -n 1)); sha256sum: $(command -v sha256sum)"
+say "[RESERVE] $FIXED created exclusively by this run (noclobber)"
+check v1-valid "$(run '' "$B")" "SUCC VERIFIED" 0 set 4
+check v2-missing-revision "$(run '' "$(mut_rev "$B")")" "SUCC STOP" 1 unset 0
+# v3: a valid tar from an earlier run at the r13 fixed path and an earlier verified extraction are both present
+earlier_tar "$B"
+E=$(run '' "$B"); track "$E"
+grep -q '^SUCC VERIFIED ' <<< "$E" && say "[SETUP] earlier verified extraction present: $(grep '^SUCC VERIFIED ' <<< "$E" | cut -d' ' -f3)"
+say "[SETUP] earlier-run tar at $FIXED: $([ -s "$FIXED" ] && echo present || echo ABSENT)"
+check v3-failed-archive-previous-tar "$(run '' "$(mut_clone "$B")")" "SUCC STOP" 1 unset 0
+check v4-same-shell-valid-then-failed "$(run '' "$B" "$(mut_clone "$B")")" "SUCC STOP" 1 unset 4
+check v5-wrong-manifest-pin "$(run '' "$(mut_pin "$B")")" "SUCC STOP" 1 unset 4
+check v6-digest-expected-text-exit1 "$(run "$SHIM_DIGEST" "$B")" "SUCC STOP" 1 unset 4
+check v7-enumeration-expected-text-exit1 "$(run "$SHIM_ENUM" "$B")" "SUCC STOP" 1 unset 4
+check v8-extra-entry "$(run "$SHIM_EXTRA" "$B")" "SUCC STOP" 1 unset 4
+earlier_tar "$B13"   # the r13 block's own earlier run: its tar holds the r13 revision's successor bytes
+say "[SETUP c1] earlier-run tar at $FIXED rewritten from the r13 block's SREV: $([ -s "$FIXED" ] && echo present || echo ABSENT)"
+check c1-r13-contrast-failed-archive "$(run '' "$(mut_clone "$B13")")" "SUCC VERIFIED" 0 set 4
+check c2-r14-contrast-digest-exit1 "$(run "$SHIM_DIGEST" "$B14")" "SUCC VERIFIED" 0 set 4
+check c3-r14-contrast-enumeration-exit1 "$(run "$SHIM_ENUM" "$B14")" "SUCC VERIFIED" 0 set 4
+cleanup
+say "[RESIDUE] directories reported by this run's blocks: $NTR; removed: $NRM; left: $LEFT; failed ownership checks: $BAD; earlier-run tar $([ -e "$FIXED" ] && echo LEFT || echo 'removed (reserved by this run)')"
+if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] && [ ! -e "$FIXED" ]; then
+  say "SUCC BLOCK TESTS RESULT PASS scenarios=11 pass=$NP fail=0"; exit 0
+else say "SUCC BLOCK TESTS RESULT FAIL scenarios=$NS pass=$NP fail=$NF left=$LEFT bad=$BAD"; exit 1; fi

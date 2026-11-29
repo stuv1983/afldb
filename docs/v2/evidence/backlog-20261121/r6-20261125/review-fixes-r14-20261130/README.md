@@ -83,3 +83,7 @@ and the dated window has ended in any case (Melbourne 29 Nov).
   rehearsal (D4). Part (j) is still self-attested. F-03 and the P3 tmux path are unchanged. The window was not re-dated, so no r7v or
   r8p re-run is possible.
 * No independent pre-review of r14. Astra's re-review is the review.
+* *(r15 record correction, Astra r14 MED 2.)* This harness's cleanup removes every `/tmp/afldb-r1-succ.*` directory that appeared
+  during the run, so it could delete another shell's staging directory, and its fixed-tar check is check-then-create. The
+  `residue 0` above holds for that run only. r15's copy removes only what its own runs reported and reserves the tar exclusively
+  ([r15 README](../review-fixes-r15-20261130/README.md)).

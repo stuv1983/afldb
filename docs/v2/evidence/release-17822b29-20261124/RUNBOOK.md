@@ -10,6 +10,13 @@
 | Rehearsal | Clean export of SCRIPT_REV, streamanator, **87 passed, 0 failed** ([REHEARSAL.md](rehearsal/REHEARSAL.md)) |
 | Out of scope | `.env`, schema, database, award and Brownlow data changes; publishing this prep commit; Wednesday's reboot (R6, separate approval, §8) |
 
+> **Correction r15 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
+> [r15 README](../backlog-20261121/r6-20261125/review-fixes-r15-20261130/README.md). Astra's r14 verdict at `0708ba28` (two MED,
+> under OPEN 1): (1) §0's successor block now captures the manifest digest and the entry count by checked assignments
+> (`SM=$(sha256sum < …)`, `SN=$(find … -printf x)`), so a producer that prints the expected value and exits nonzero takes the STOP
+> path. `SREV`, `REV` and every pin are unchanged. (2) The §0 harness (r15 copy) removes only the directories its own runs reported
+> and reserves the r13 contrast tar by exclusive create.
+>
 > **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
 > [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
 > under OPEN 1): (1) the §2 11:35 restart-cutoff row now names OWNER-PROCEDURE §A `adm-use-restart` with the active `HOLD_ID`; the
@@ -114,21 +121,26 @@ sha256sum "$ST/$O"
 against their published manifest. Run it after the block above, in the same shell. **r14 (Astra r13 MED 3):** the block is one
 checked chain. It first unsets `SUCC`, then creates a private directory, archives into that directory (never a fixed `/tmp` path that
 an earlier run could have left behind), extracts there, verifies, and sets `SUCC` only when every step succeeded. Any failure prints
-`SUCC STOP`, leaves `SUCC` unset and returns status 1:
+`SUCC STOP`, leaves `SUCC` unset and returns status 1. **r15 (Astra r14 MED 1):** every value the chain compares is first captured
+by an assignment that is itself a link of the chain, so the producing command's own exit status is checked before its value is
+compared. The manifest digest is `SM=$(sha256sum < …)` (no pipeline; its first 64 characters are compared). The entry count is
+`SN=$(find … -mindepth 1 -maxdepth 1 -printf x)`, which must be exactly `xxxxx` (no pipeline, no `wc`):
 
 ```bash
 SREV=b83a71307e53f82ba92d1d113ea10cfb1c84df9d
 SD=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
-unset SUCC SU
-if SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU/succ.tar" "$SREV" "$SD" && mkdir "$SU/x" && tar -xf "$SU/succ.tar" -C "$SU/x" && (cd "$SU/x/$SD" && sha256sum -c --strict SHA256SUMS) && [ "$(sha256sum < "$SU/x/$SD/SHA256SUMS" | cut -c1-64)" = 55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383 ] && [ "$(ls -A "$SU/x/$SD" | wc -l)" -eq 5 ]; then SUCC="$SU/x/$SD"; echo "SUCC VERIFIED $SUCC"; else unset SUCC; echo "SUCC STOP"; false; fi
+unset SUCC SU SM SN
+if SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU/succ.tar" "$SREV" "$SD" && mkdir "$SU/x" && tar -xf "$SU/succ.tar" -C "$SU/x" && (cd "$SU/x/$SD" && sha256sum -c --strict SHA256SUMS) && SM=$(sha256sum < "$SU/x/$SD/SHA256SUMS") && [ "${SM:0:64}" = 55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383 ] && SN=$(find "$SU/x/$SD" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN" = xxxxx ]; then SUCC="$SU/x/$SD"; echo "SUCC VERIFIED $SUCC"; else unset SUCC; echo "SUCC STOP"; false; fi
 ```
 
 STOP before P2 unless the four `r1-p*.sh` lines say `OK` and the last line is `SUCC VERIFIED <path>` (the manifest digest is the
-r14 pin `55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383` at `SREV` = OWNER-PROCEDURE `REV`, and the directory holds exactly the manifest and its four members). `SUCC STOP`, or any `git`, `mktemp`, `tar` or
-`sha256sum` error, means STOP: `SUCC` is unset, so §4's rows cannot run. §4's P2, P3, P4 and P5 rows use only
-`"$SUCC/<script>"`. A new shell has no `$SUCC`: repeat this block, never fall back to a bare filename. *(r13 form, superseded: separate
-unchecked archive, `mktemp` and `tar` lines around the fixed `/tmp/afldb-r1-succ.tar`, with `SUCC` set before verification, manifest
-pin `5ecc952e…` at `8196566c`.)*
+r14 pin `55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383` at `SREV` = OWNER-PROCEDURE `REV`, and the directory holds exactly the manifest and its four members). `SUCC STOP`, or any `git`, `mktemp`, `tar`,
+`sha256sum` or `find` error, means STOP: `SUCC` is unset, so §4's rows cannot run. §4's P2, P3, P4 and P5 rows use only
+`"$SUCC/<script>"`. A new shell has no `$SUCC`: repeat this block, never fall back to a bare filename. `SREV` and the manifest pin
+are unchanged in r15: the successor bytes are the r14 ones. *(r14 form, superseded: the digest and entry count compared the text of
+`sha256sum … | cut` and `ls -A … | wc -l` command substitutions inside `[ … ]`, so a producer that printed the expected text and
+then exited nonzero still took the success path. r13 form, superseded: separate unchecked archive, `mktemp` and `tar` lines around
+the fixed `/tmp/afldb-r1-succ.tar`, with `SUCC` set before verification, manifest pin `5ecc952e…` at `8196566c`.)*
 
 STOP unless all 12 lines say `OK`, the manifest digest is `b4e9e584ea47bfc3080cb7f336d50a417b4595a8b06beda93522eb6a0702d87c`, and `r6-offhost-verify.sh` is `429eec29acf254179c3b7ae7d6489a6c695981fd90996c5c2ce1301314bcc18c` (byte-identical to R6's reviewed pin). This exact sequence was run on 23 Nov 22:02 AEDT (REHEARSAL.md §1).
 

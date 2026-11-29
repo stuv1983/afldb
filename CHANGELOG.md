@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### R6 r15: Astra's r14 findings (30 November 2026; on `claude/closeout-20261127`, draft PR 5; tested revision in the r15 README; nothing installed or deployed; OPEN 1 pending Astra's re-review; R6 NO-GO)
+
+- **Successor staging checks the status behind every compared value.** RUNBOOK §0 now captures the manifest digest as `SM=$(sha256sum < …)` and the entry count as `SN=$(find … -mindepth 1 -maxdepth 1 -printf x)`, each assignment a link of the `if` chain, so a producer that prints the expected value and then exits nonzero leads to `SUCC STOP`. The r14 form compared the text of `sha256sum | cut` and `ls -A | wc -l` substitutions. `SREV`, `REV` and every pin are unchanged.
+- **The §0 harness deletes only what it made.** New `review-fixes-r15-20261130/succ/succ-block-test.sh` removes only the directories its own block runs reported, never a `/tmp` listing, and reserves the r13 contrast tar by exclusive create. It adds shimmed scenarios (digest and enumeration print the expected text and exit 1; an extra entry) and r14 contrasts that reproduce Astra's MED 1.
+- Validation and decisions: [docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/README.md](docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/README.md).
+
 ### R6 r14: Astra's r13 findings (30 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `b83a71307e53f82ba92d1d113ea10cfb1c84df9d`, pin commit `ea881863`; nothing installed or deployed; OPEN 1 pending Astra's re-review, OPEN 2 closed by Astra at `8755136d`; R6 NO-GO)
 
 - **The 11:35 restart-cutoff row names the leased restart.** RUNBOOK §2 now directs OWNER-PROCEDURE §A `adm-use-restart` with the active `HOLD_ID` after a held promotion, never a bare `systemctl restart afldb`; §4.2's bare restart stays the rollback form only.
