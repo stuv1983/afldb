@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# succ-block-test.sh (R6 r15, 30 Nov 2026; Astra r14 MED 1 and MED 2). Exercises the release RUNBOOK section 0 successor-staging
+# succ-block-test.sh (R6 r15, 30 Nov 2026; Astra r14 MED 1 and MED 2; round 3: re-review LOW 1 and INFO). Exercises the release RUNBOOK section 0 successor-staging
 # block AS PRINTED, in Git Bash on the workstation. It reads the block from the RUNBOOK committed at <pin-rev> (never the working
 # tree): the lines from the single '^SREV=' line up to the closing fence. Each scenario runs the block in a fresh
 # 'bash --noprofile --norc' fed on stdin. After each copy of a block a line reports that copy's $SU (and preserves its status);
@@ -20,11 +20,18 @@
 #   c3 CONTRAST: the r14 block under v7's shim                          -> reproduces r14 MED 1 (entry count): SUCC VERIFIED, rc=0
 #   d1 a stand-in for another shell's staging directory, created mid-run (after v1) by a separate process with the block's mktemp
 #      template and a marker file -> still present and intact after cleanup; then removed by the harness by its recorded path
+#      (the path is recorded as soon as mktemp prints it, so a stand-in whose marker write fails is still removed on exit; it is
+#      removed once only, and the EXIT trap does not repeat the removal)
 # Cleanup (r15, Astra r14 MED 2): the harness removes ONLY the directories its own block runs reported on their HARNESS-SU lines
 # (each must match /tmp/afldb-r1-succ.XXXXXX, be a directory and not a link). It never lists /tmp to decide what to delete, so a
-# staging directory made by another shell is never touched. The r13 fixed tar is reserved by an exclusive create (noclobber,
-# O_EXCL) before any scenario; if that create fails the harness STOPs having written nothing, and it removes the tar only if it
-# created it. Cleanup also runs on an early exit (trap EXIT).
+# staging directory made by another shell is never touched.
+# Reservation (round 3, re-review LOW 1): bash noclobber opens with O_EXCL only when the path does not exist; an existing
+# non-regular file (a FIFO, a device, a link to /dev/null) is opened WITHOUT O_EXCL and the redirection succeeds. So excl_create
+# (1) refuses any existing path or link, (2) creates with noclobber, which for an absent path is O_CREAT|O_EXCL, and (3) claims the
+# file only if it is then a regular, non-link, empty file. The r13 fixed tar is reserved this way before any scenario and before
+# anything else is written: if the reservation fails the harness STOPs having written nothing (its STOP line goes to stdout only).
+# It removes the tar only if it reserved it. The evidence file <RID>-run.txt is then created the same way, so an existing RID is
+# refused and committed evidence is never truncated. Cleanup also runs on an early exit (trap EXIT).
 # Writes nothing else outside its private evidence files.
 # Usage: bash succ-block-test.sh <pin-rev> <r14-rev> <r13-rev> <RID>   (clone: /d/dev/afldb, the block's own path)
 set -uo pipefail; export LC_ALL=C
@@ -33,10 +40,15 @@ PIN=${1:?pin-rev}; R14=${2:?r14-rev}; R13=${3:?r13-rev}; RID=${4:?rid}
 CLONE=/d/dev/afldb
 RB=docs/v2/evidence/release-17822b29-20261124/RUNBOOK.md
 WT=$(cd "$(dirname "$0")" && git rev-parse --show-toplevel) || { echo "STOP no worktree"; exit 2; }
-EV=$WT/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ; mkdir -p "$EV"
-OUT=$EV/$RID-run.txt; : > "$OUT"
+EV=$WT/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ
+OUT=$EV/$RID-run.txt; LOG=   # LOG is set only after this run has itself created OUT (below); until then say() writes to stdout only
 FIXED=/tmp/afldb-r1-succ.tar
-say() { printf '%s\n' "$*" | tee -a "$OUT"; }
+say() { printf '%s\n' "$*"; [ -z "$LOG" ] || printf '%s\n' "$*" >> "$LOG"; }
+excl_create() { # PATH: succeed only if this call created PATH as a new, empty, regular, non-link file
+  if [ -e "$1" ] || [ -L "$1" ]; then return 1; fi   # anything already there (this also avoids opening an existing FIFO)
+  ( set -C; : > "$1" ) 2> /dev/null || return 1       # absent path: noclobber opens with O_CREAT|O_EXCL
+  [ -f "$1" ] && [ ! -L "$1" ] && [ ! -s "$1" ]       # a non-regular object that appeared in between was opened without O_EXCL: not ours
+}
 block_at() { # REV -> the block text from the RUNBOOK at REV; fails unless exactly one ^SREV= line
   local t; t=$(git -C "$CLONE" show "$1:$RB") || return 1
   [ "$(grep -c '^SREV=' <<< "$t")" = 1 ] || return 1
@@ -65,11 +77,19 @@ cleanup() {
   done
   [ "$FIXED_OWNED" = yes ] && rm -f -- "$FIXED"
 }
-FOREIGN=
-drop_foreign() { [[ $FOREIGN =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && rm -rf -- "$FOREIGN"; return 0; }
+FOREIGN=; D1PATH=
+drop_foreign() { # remove the d1 stand-in by its recorded path, once: the recorded path is cleared first, so a second call is a no-op
+  local d=$FOREIGN; FOREIGN=
+  [[ $d =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && [ -d "$d" ] && [ ! -L "$d" ] && rm -rf -- "$d"
+  return 0
+}
 trap 'cleanup; drop_foreign' EXIT
-if ( set -C; : > "$FIXED" ) 2> /dev/null; then FIXED_OWNED=yes
-else say "STOP $FIXED exists (an earlier r13 staging, or another harness run): this harness never overwrites or deletes it"; exit 2; fi
+if excl_create "$FIXED"; then FIXED_OWNED=yes
+else say "STOP $FIXED exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it"; exit 2; fi
+if ! mkdir -p "$EV" || ! excl_create "$OUT"; then
+  say "STOP evidence file $OUT exists or could not be created as a new regular file (use a new RID): nothing overwritten; the reserved tar is removed on exit"; exit 2
+fi
+LOG=$OUT
 
 earlier_tar() { # BLOCK: write the earlier-run tar at the (reserved) r13 fixed path from that block's own SREV and SD
   local srev sd; srev=$(sed -n 's/^SREV=//p' <<< "$1"); sd=$(sed -n 's/^SD=//p' <<< "$1")
@@ -106,13 +126,15 @@ say "== succ-block-test $RID $(date -u +%FT%TZ) $(hostname) bash $BASH_VERSION; 
 say "[BLOCK $PIN] sha256 $(printf '%s\n' "$B" | sha256sum | cut -c1-64), $(wc -l <<< "$B") lines"
 say "[BLOCK r14 $R14] sha256 $(printf '%s\n' "$B14" | sha256sum | cut -c1-64); [BLOCK r13 $R13] sha256 $(printf '%s\n' "$B13" | sha256sum | cut -c1-64)"
 say "[TOOLS] find: $(command -v find) ($(find --version 2> /dev/null | head -n 1)); sha256sum: $(command -v sha256sum)"
-say "[RESERVE] $FIXED created exclusively by this run (noclobber)"
+say "[RESERVE] $FIXED created by this run (absent beforehand; noclobber O_EXCL create; then a regular, non-link, empty file); evidence $OUT created the same way"
 check v1-valid "$(run '' "$B")" "SUCC VERIFIED" 0 set 4
 # d1: a stand-in for another shell's staging, made DURING the run by a separate process with the block's own mktemp template and a
 # marker file. No block run reports it, so cleanup must leave it intact; the harness removes it last, by its recorded path only.
-FOREIGN=$(bash --noprofile --norc -c 'd=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && echo foreign > "$d/marker" && echo "$d"') \
-  || { say "STOP could not create the foreign stand-in"; exit 2; }
-say "[SETUP d1] foreign staging stand-in created mid-run by a separate process: $FOREIGN"
+# The path is printed before the marker is written, so FOREIGN records it even if the marker write fails (then removed on exit).
+FOREIGN=$(bash --noprofile --norc -c 'd=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) || exit 1; printf "%s\n" "$d"; echo foreign > "$d/marker"') \
+  || { say "STOP could not create the foreign stand-in${FOREIGN:+ ($FOREIGN, removed on exit by its recorded path)}"; exit 2; }
+D1PATH=$FOREIGN
+say "[SETUP d1] foreign staging stand-in created mid-run by a separate process: $D1PATH"
 check v2-missing-revision "$(run '' "$(mut_rev "$B")")" "SUCC STOP" 1 unset 0
 # v3: a valid tar from an earlier run at the r13 fixed path and an earlier verified extraction are both present
 earlier_tar "$B"
@@ -132,10 +154,10 @@ check c2-r14-contrast-digest-exit1 "$(run "$SHIM_DIGEST" "$B14")" "SUCC VERIFIED
 check c3-r14-contrast-enumeration-exit1 "$(run "$SHIM_ENUM" "$B14")" "SUCC VERIFIED" 0 set 4
 cleanup
 say "[RESIDUE] directories reported by this run's blocks: $NTR; removed: $NRM; left: $LEFT; failed ownership checks: $BAD; earlier-run tar $([ -e "$FIXED" ] && echo LEFT || echo 'removed (reserved by this run)')"
-D1=FAIL; [ -d "$FOREIGN" ] && [ "$(cat "$FOREIGN/marker" 2> /dev/null)" = foreign ] && D1=PASS
-say "SCENARIO d1-foreign-staging-survives-cleanup $D1 ($FOREIGN $([ -d "$FOREIGN" ] && echo present || echo GONE) after cleanup)"
+D1=FAIL; [ -d "$D1PATH" ] && [ "$(cat "$D1PATH/marker" 2> /dev/null)" = foreign ] && D1=PASS
+say "SCENARIO d1-foreign-staging-survives-cleanup $D1 ($D1PATH $([ -d "$D1PATH" ] && echo present || echo GONE) after cleanup)"
 drop_foreign
-say "[RESIDUE d1] stand-in removed by its recorded path: $([ -e "$FOREIGN" ] && echo NO || echo yes)"
-if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] && [ ! -e "$FIXED" ] && [ "$D1" = PASS ] && [ ! -e "$FOREIGN" ]; then
+say "[RESIDUE d1] stand-in removed by its recorded path: $([ -e "$D1PATH" ] && echo NO || echo yes); recorded path cleared: $([ -z "$FOREIGN" ] && echo yes || echo NO)"
+if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] && [ ! -e "$FIXED" ] && [ "$D1" = PASS ] && [ ! -e "$D1PATH" ] && [ -z "$FOREIGN" ]; then
   say "SUCC BLOCK TESTS RESULT PASS scenarios=12 pass=12 fail=0"; exit 0
 else say "SUCC BLOCK TESTS RESULT FAIL scenarios=$NS pass=$NP fail=$NF left=$LEFT bad=$BAD d1=$D1"; exit 1; fi
