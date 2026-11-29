@@ -191,7 +191,7 @@ use_end() { local l; L HARNESS "the stand-in restart is allowed to finish"; time
 releasing_is() { # HOLD-ID LESSEE-PID: the hold printed RELEASING, naming the lessee as pid(comm,uid=N) and the root kill line
   hold_until "^PHASE4 HOLD RELEASING hold-id=$1: "; need "the hold is RELEASING: it waits for the protected work under it" $?
   grep -E "^PHASE4 HOLD RELEASING hold-id=$1: " <<< "$HOUT" | grep -qE "open in: ([^;]* )?$2\([a-z]+,uid=[0-9]+\)" \
-    && grep -E "^PHASE4 HOLD RELEASING hold-id=$1: " <<< "$HOUT" | grep -qE "to end it now, as root: kill ([0-9 ]* )?$2( |\))"
+    && grep -E "^PHASE4 HOLD RELEASING hold-id=$1: " <<< "$HOUT" | grep -qE "to end it now, as root: kill ([0-9 ]* )?$2( |;|\))"
   need "RELEASING names the lessee $2 as pid(comm,uid=N) and prints the root kill line" $?; }
 drained_ok() { has "$HOUT" "PHASE4 HOLD DRAINED hold-id=$1: no protected work holds the use lease (waited-s="; need "the hold printed DRAINED before RELEASED" $?
   grep -A1 "^PHASE4 HOLD DRAINED hold-id=$1" <<< "$HOUT" | grep -q '^PHASE4 HOLD RELEASED '; need "RELEASED follows DRAINED" $?; }
@@ -477,7 +477,9 @@ hold-runs-action)      # r11: hold -- COMMAND; the command blocks on a FIFO; a c
   L HARNESS "the action is allowed to finish"; echo go > "$AD/go"
   hold_wait; rm -rf "$AD"
   [ $HRC = 0 ]; need "hold exit 0 (the action's status)" $?
-  grep -A1 '^ACTION-DONE go$' <<< "$HOUT" | grep -q '^PHASE4 HOLD RELEASED '; need "RELEASED comes only after the action ended" $?
+  # r12: the hold now prints DRAINED (no lessee) between the action's end and RELEASED
+  [ "$(grep -A2 '^ACTION-DONE go$' <<< "$HOUT" | sed -n '2s/ hold-id=.*//p;3s/ hold-id=.*//p' | tr '\n' ,)" = "PHASE4 HOLD DRAINED,PHASE4 HOLD RELEASED," ]
+  need "RELEASED comes only after the action ended (r12: DRAINED, then RELEASED)" $?
   released_is "$HID" "$E1" 1 0; no_record; lock_free
   inval "after the action"; E2=$(epoch)
   hold_bg --epoch "$E2" --boot "$BOOT" -- /usr/bin/bash -c 'echo FAILING-ACTION; exit 7'; HF=$HID
@@ -523,7 +525,9 @@ hold-term-during-action) # r11: SIGTERM to the hold while its COMMAND runs: the 
   L HARNESS "the action is allowed to finish"; echo go > "$AD/go"
   hold_wait; rm -rf "$AD"
   [ $HRC = 143 ]; need "hold exit 143" $?
-  grep -A1 '^ACTION-DONE go$' <<< "$HOUT" | grep -q '^PHASE4 HOLD RELEASED '; need "RELEASED comes only after the action ended" $?
+  # r12: the hold now prints DRAINED (no lessee) between the action's end and RELEASED
+  [ "$(grep -A2 '^ACTION-DONE go$' <<< "$HOUT" | sed -n '2s/ hold-id=.*//p;3s/ hold-id=.*//p' | tr '\n' ,)" = "PHASE4 HOLD DRAINED,PHASE4 HOLD RELEASED," ]
+  need "RELEASED comes only after the action ended (r12: DRAINED, then RELEASED)" $?
   released_is "$HT" "$E1" 1 5 TERM; no_record; lock_free
   inval "after the action"
   X="TERM-during-action:invalidate=REFUSED,still-ACTIVE,RELEASED-after-action(command-exit=5,interrupted=TERM,exit 143)";;
@@ -758,7 +762,21 @@ lease-squatter)        # r12 (F-03): only root and arm's group can open the use 
   kill "$SQ"; wait "$SQ" 2> /dev/null; pkill -u arm -x sleep
   hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$H" "$E1" 0 none; ln_none
   inval "after the squatters"
-  X="other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED";;
+  # r12 round 2 (review F-01): a RESPAWNING arm squatter (two staggered loops) is not ended by a plain kill; the remedy printed with
+  # the kill line (chmod 0600 the lease as root, then kill its holders) lets the access change run; the next hold restores 0640
+  RL=(); for d in 0 1; do setpriv --reuid=arm --regid=arm --init-groups /usr/bin/bash -c "sleep $d; while :; do /usr/bin/flock -s $ULK /usr/bin/sleep 2; done" \
+    < /dev/null > /dev/null 2>&1 4<&- 5<&- 6>&- & RL+=($!); done; L HARNESS "two staggered arm loops ${RL[*]} keep re-taking the lease SHARED"
+  sleep 3; x=$(lessees); [ -n "$x" ]; need "the respawning squatter holds the lease (found: $x)" $?
+  run p4 invalidate --reason 'respawning squatter'; [ $RC = 1 ] && has "$OUT" "if a holder comes back, first chmod 0600 $ULK (no new non-root holder can open it; the next hold restores 0640), then kill again"
+  need "the refusal prints the durable remedy (chmod 0600, then kill)" $?
+  L HARNESS "as root, as the refusal says: chmod 0600 $ULK, then kill the holders"; chmod 0600 "$ULK"
+  for i in $(seq 1 50); do x=$(lessees); [ -z "$x" ] && break; kill $x 2> /dev/null; sleep 0.2; done
+  [ -z "$(lessees)" ]; need "after chmod 0600 and kill, no process holds the lease (the loops cannot re-open it)" $?
+  E0=$(epoch); run p4 invalidate --reason 'after the remedy'; [ $RC = 0 ] && [ "$(epoch)" != "$E0" ]; need "invalidate PASSes after the remedy, exit 0, new epoch" $?
+  kill "${RL[@]}" 2> /dev/null; wait "${RL[@]}" 2> /dev/null; pkill -u arm -x sleep; pkill -u arm -x flock; E1=$(epoch)
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ "$(stat -c '%a %u' "$ULK")" = "640 0" ]; need "the next hold restores the lease to root:arm 0640" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; ln_none
+  X="other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED,respawning squat->remedy(chmod 0600+kill)->invalidate PASS,next hold 0640";;
 lease-preamble)        # r12: the use-lease block of the four leased successor P-scripts (byte-identical), run as arm: STOP with no lease,
                        # no hold, another id, a releasing hold; LEASE ACTIVE under the ACTIVE hold, and the lease is then held
   inval "fixture: E1"; E1=$(epoch)

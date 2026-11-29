@@ -203,11 +203,14 @@ lholders() { # r12: the processes (other than this one) holding the use lease fi
   for f in "${fl[@]}"; do p=${f#/proc/}; p=${p%%/*}; [[ $seen == *" $p "* ]] && continue; seen+="$p "
     if [ -n "$x" ] && { [ "$p" = "$x" ] || { [ "$(awk '/^PPid:/ {print $2}' "/proc/$p/status" 6<&- 2> /dev/null)" = "$x" ] \
       && [ "$(cat "/proc/$p/comm" 6<&- 2> /dev/null)" = flock ]; }; }; then continue; fi
-    u=$(awk '/^Uid:/ {print $2}' "/proc/$p/status" 6<&- 2> /dev/null)
-    o+="$p($(tr -cd 'A-Za-z0-9._-' < "/proc/$p/comm" 6<&- 2> /dev/null),uid=${u:-?}) "; LPIDS+="$p "
+    u=$(awk '/^Uid:/ {print $2}' "/proc/$p/status" 6<&- 2> /dev/null); [ -n "$u" ] || continue   # ended since the scan: not a lessee
+    o+="$p($(tr -cd 'A-Za-z0-9._-' 2> /dev/null 6<&- < "/proc/$p/comm"),uid=$u) "; LPIDS+="$p "   # 2> first: a vanished pid prints nothing
   done
   LPIDS=${LPIDS% }; LHOUT=${o% }; LHOUT=${LHOUT:-none}; }
-killline() { [ -n "$LPIDS" ] && echo "to end it now, as root: kill $LPIDS" || echo "it holds no open file any more"; }
+# r12 round 2 (review F-01): arm's group can open the lease, so a holder that keeps coming back could outlast a plain kill; the
+# durable remedy is printed with the kill line: chmod 0600 the lease as root first (open descriptors are kept, no new non-root
+# holder can open it), then kill; the next hold restores root:arm 0640
+killline() { [ -n "$LPIDS" ] && echo "to end it now, as root: kill $LPIDS; if a holder comes back, first chmod 0600 $ULCK (no new non-root holder can open it; the next hold restores 0640), then kill again" || echo "it holds no open file any more"; }
 lease_excl() { # r12, apply|backout|invalidate after the access lock: the use lease EXCLUSIVE, NON-BLOCKING, kept until exit (fd 6).
   # 0 taken or no lease file (no hold has made one on this boot, so no lessee can exist), 1 a lessee holds it, 2 error
   if [ ! -e "$ULCK" ] && [ ! -L "$ULCK" ]; then return 0; fi
