@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# succ-block-test.sh (R6 r15, 30 Nov 2026; Astra r14 MED 1 and MED 2; round 3: re-review LOW 1 and INFO). Exercises the release RUNBOOK section 0 successor-staging
+# succ-block-test.sh (R6 r15, 30 Nov 2026; Astra r14 MED 1 and MED 2; round 3: re-review LOW 1 and INFO; round 4: Astra's MED and
+# two LOW at 8fe09e29). Exercises the release RUNBOOK section 0 successor-staging
 # block AS PRINTED, in Git Bash on the workstation. It reads the block from the RUNBOOK committed at <pin-rev> (never the working
 # tree): the lines from the single '^SREV=' line up to the closing fence. Each scenario runs the block in a fresh
 # 'bash --noprofile --norc' fed on stdin. After each copy of a block a line reports that copy's $SU (and preserves its status);
@@ -30,8 +31,20 @@
 # (1) refuses any existing path or link, (2) creates with noclobber, which for an absent path is O_CREAT|O_EXCL, and (3) claims the
 # file only if it is then a regular, non-link, empty file. The r13 fixed tar is reserved this way before any scenario and before
 # anything else is written: if the reservation fails the harness STOPs having written nothing (its STOP line goes to stdout only).
-# It removes the tar only if it reserved it. The evidence file <RID>-run.txt is then created the same way, so an existing RID is
-# refused and committed evidence is never truncated. Cleanup also runs on an early exit (trap EXIT).
+# The evidence file <RID>-run.txt is then created the same way, so an existing RID is refused and committed evidence is never
+# truncated. Cleanup also runs on an early exit (trap EXIT).
+# Identity (round 4, Astra's MED at 8fe09e29): exclusive creation protects only the initial open. The file is then closed, and every
+# later check, write and removal resolves the pathname again. So the harness records each object's device:inode (stat %d:%i) when
+# it takes it: the tar just after creating it, each reported staging directory as soon as its block run returns, the d1 stand-in
+# when it is made. Immediately before each archive write and each removal, and after each archive write, it re-checks the type, that
+# it is not a link, and that identity. On a mismatch it neither writes nor removes (the tar: STOP and it is no longer treated as
+# owned; a directory: counted as failing the checks). This NARROWS the window and does not close it: a process allowed to replace
+# the entry (the same user, or root) that does so between a re-check and the write or rm that follows can still have its
+# replacement written or removed. The harness guards against accidental reuse of a name, not against a hostile same-user process.
+# Counting (round 4, Astra's LOW 1 and LOW 2): a removal counts only when rm itself succeeded on the identity-checked object; a
+# reported directory already absent at cleanup counts as MISSING; PASS needs removed = reported, with none missing, left or failing
+# the checks. The verdict on the tar and on the d1 stand-in comes from rm's own status, never from a later existence test, which a
+# second invocation reserving the freed name could falsify.
 # Writes nothing else outside its private evidence files.
 # Usage: bash succ-block-test.sh <pin-rev> <r14-rev> <r13-rev> <RID>   (clone: /d/dev/afldb, the block's own path)
 set -uo pipefail; export LC_ALL=C
@@ -49,6 +62,13 @@ excl_create() { # PATH: succeed only if this call created PATH as a new, empty, 
   ( set -C; : > "$1" ) 2> /dev/null || return 1       # absent path: noclobber opens with O_CREAT|O_EXCL
   [ -f "$1" ] && [ ! -L "$1" ] && [ ! -s "$1" ]       # a non-regular object that appeared in between was opened without O_EXCL: not ours
 }
+ident() { stat -c '%d:%i' -- "$1" 2> /dev/null; }     # PATH -> device:inode of the object now at PATH (empty if none)
+same_file() { # PATH ID: PATH is now a regular, non-link file with identity ID
+  local id; [ -f "$1" ] && [ ! -L "$1" ] && id=$(ident "$1") && [ -n "$2" ] && [ "$id" = "$2" ]
+}
+same_dir() { # PATH ID: PATH is now a /tmp/afldb-r1-succ.XXXXXX directory, not a link, with identity ID
+  local id; [[ $1 =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && [ -d "$1" ] && [ ! -L "$1" ] && id=$(ident "$1") && [ -n "$2" ] && [ "$id" = "$2" ]
+}
 block_at() { # REV -> the block text from the RUNBOOK at REV; fails unless exactly one ^SREV= line
   local t; t=$(git -C "$CLONE" show "$1:$RB") || return 1
   [ "$(grep -c '^SREV=' <<< "$t")" = 1 ] || return 1
@@ -61,31 +81,36 @@ grep -qE '<R1[0-9]-' <<< "$B" && { say "STOP the block at $PIN still has an unfi
 [ "$B" != "$B14" ] || { say "STOP the block at $PIN equals the r14 block at $R14"; exit 2; }
 
 # --- what this invocation owns
-TRACKED=(); FIXED_OWNED=no; CLEANED=no; NTR=0; NRM=0; LEFT=0; BAD=0
-track() { # OUTPUT: record every $SU that a block run in this invocation reported
-  local d; while IFS= read -r d; do [ -n "$d" ] && TRACKED+=("$d"); done < <(sed -n 's/^HARNESS-SU //p' <<< "$1")
+TRACKED=(); TRACKID=(); FIXED_OWNED=no; FIXED_ID=; FIXED_RM=no; CLEANED=no; NTR=0; NRM=0; LEFT=0; BAD=0; MISS=0
+track() { # OUTPUT: record every $SU that a block run in this invocation reported, with its identity read now
+  local d; while IFS= read -r d; do [ -n "$d" ] && { TRACKED+=("$d"); TRACKID+=("$(ident "$d")"); }; done < <(sed -n 's/^HARNESS-SU //p' <<< "$1")
 }
 cleanup() {
   [ "$CLEANED" = yes ] && return 0; CLEANED=yes
-  local d
-  for d in "${TRACKED[@]}"; do
-    NTR=$((NTR+1))
-    if [[ $d =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && [ -d "$d" ] && [ ! -L "$d" ]; then
-      rm -rf -- "$d"; NRM=$((NRM+1)); [ -e "$d" ] && LEFT=$((LEFT+1))
-    elif [ -e "$d" ] || [ -L "$d" ]; then BAD=$((BAD+1)); say "[RESIDUE] reported path not removed (fails the ownership checks): $d"
+  local i d
+  for i in "${!TRACKED[@]}"; do
+    d=${TRACKED[$i]}; NTR=$((NTR+1))
+    if same_dir "$d" "${TRACKID[$i]}"; then
+      if rm -rf -- "$d"; then NRM=$((NRM+1)); else LEFT=$((LEFT+1)); say "[RESIDUE] rm failed on reported directory: $d"; fi
+    elif [ -e "$d" ] || [ -L "$d" ]; then BAD=$((BAD+1)); say "[RESIDUE] reported path not removed (fails the ownership or identity checks): $d"
+    else MISS=$((MISS+1)); say "[RESIDUE] reported directory already absent at cleanup (not removed by this harness): $d"
     fi
   done
-  [ "$FIXED_OWNED" = yes ] && rm -f -- "$FIXED"
+  if [ "$FIXED_OWNED" = yes ]; then
+    if same_file "$FIXED" "$FIXED_ID" && rm -f -- "$FIXED"; then FIXED_RM=yes
+    else say "[RESIDUE] $FIXED not removed: it is no longer the file this run created (identity $FIXED_ID), or rm failed"; fi
+  fi
 }
-FOREIGN=; D1PATH=
-drop_foreign() { # remove the d1 stand-in by its recorded path, once: the recorded path is cleared first, so a second call is a no-op
+FOREIGN=; FOREIGN_ID=; D1PATH=; D1RM=no
+drop_foreign() { # remove the d1 stand-in by its recorded path and identity, once: the recorded path is cleared first, so a second call is a no-op
   local d=$FOREIGN; FOREIGN=
-  [[ $d =~ ^/tmp/afldb-r1-succ\.[A-Za-z0-9]{6}$ ]] && [ -d "$d" ] && [ ! -L "$d" ] && rm -rf -- "$d"
+  [ -n "$d" ] && same_dir "$d" "$FOREIGN_ID" && rm -rf -- "$d" && D1RM=yes
   return 0
 }
 trap 'cleanup; drop_foreign' EXIT
-if excl_create "$FIXED"; then FIXED_OWNED=yes
-else say "STOP $FIXED exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it"; exit 2; fi
+excl_create "$FIXED" || { say "STOP $FIXED exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it"; exit 2; }
+FIXED_ID=$(ident "$FIXED"); [ -n "$FIXED_ID" ] || { say "STOP $FIXED was created empty but its identity could not be read: it is left in place, nothing else written"; exit 2; }
+FIXED_OWNED=yes
 if ! mkdir -p "$EV" || ! excl_create "$OUT"; then
   say "STOP evidence file $OUT exists or could not be created as a new regular file (use a new RID): nothing overwritten; the reserved tar is removed on exit"; exit 2
 fi
@@ -93,7 +118,9 @@ LOG=$OUT
 
 earlier_tar() { # BLOCK: write the earlier-run tar at the (reserved) r13 fixed path from that block's own SREV and SD
   local srev sd; srev=$(sed -n 's/^SREV=//p' <<< "$1"); sd=$(sed -n 's/^SD=//p' <<< "$1")
+  same_file "$FIXED" "$FIXED_ID" || { FIXED_OWNED=no; say "STOP $FIXED is no longer the file this run created (identity $FIXED_ID): not written, not removed"; exit 2; }
   git -C "$CLONE" archive --format=tar --output="$FIXED" "$srev" "$sd" || { say "STOP could not create the earlier-run tar"; exit 2; }
+  same_file "$FIXED" "$FIXED_ID" || { FIXED_OWNED=no; say "STOP $FIXED changed identity during the archive write: not removed"; exit 2; }
 }
 SUPROBE='__hrc=$?; echo "HARNESS-SU ${SU-}"; (exit $__hrc)'
 PROBE='echo "HARNESS-STATE rc=$? succ=${SUCC-<unset>}"'
@@ -126,14 +153,14 @@ say "== succ-block-test $RID $(date -u +%FT%TZ) $(hostname) bash $BASH_VERSION; 
 say "[BLOCK $PIN] sha256 $(printf '%s\n' "$B" | sha256sum | cut -c1-64), $(wc -l <<< "$B") lines"
 say "[BLOCK r14 $R14] sha256 $(printf '%s\n' "$B14" | sha256sum | cut -c1-64); [BLOCK r13 $R13] sha256 $(printf '%s\n' "$B13" | sha256sum | cut -c1-64)"
 say "[TOOLS] find: $(command -v find) ($(find --version 2> /dev/null | head -n 1)); sha256sum: $(command -v sha256sum)"
-say "[RESERVE] $FIXED created by this run (absent beforehand; noclobber O_EXCL create; then a regular, non-link, empty file); evidence $OUT created the same way"
+say "[RESERVE] $FIXED created by this run (absent beforehand; noclobber O_EXCL create; then a regular, non-link, empty file; identity $FIXED_ID, re-checked before and after each write and before removal); evidence $OUT created the same way"
 check v1-valid "$(run '' "$B")" "SUCC VERIFIED" 0 set 4
 # d1: a stand-in for another shell's staging, made DURING the run by a separate process with the block's own mktemp template and a
 # marker file. No block run reports it, so cleanup must leave it intact; the harness removes it last, by its recorded path only.
 # The path is printed before the marker is written, so FOREIGN records it even if the marker write fails (then removed on exit).
 FOREIGN=$(bash --noprofile --norc -c 'd=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) || exit 1; printf "%s\n" "$d"; echo foreign > "$d/marker"') \
-  || { say "STOP could not create the foreign stand-in${FOREIGN:+ ($FOREIGN, removed on exit by its recorded path)}"; exit 2; }
-D1PATH=$FOREIGN
+  || { FOREIGN_ID=$(ident "$FOREIGN"); say "STOP could not create the foreign stand-in${FOREIGN:+ ($FOREIGN, removed on exit by its recorded path and identity)}"; exit 2; }
+FOREIGN_ID=$(ident "$FOREIGN"); D1PATH=$FOREIGN
 say "[SETUP d1] foreign staging stand-in created mid-run by a separate process: $D1PATH"
 check v2-missing-revision "$(run '' "$(mut_rev "$B")")" "SUCC STOP" 1 unset 0
 # v3: a valid tar from an earlier run at the r13 fixed path and an earlier verified extraction are both present
@@ -153,11 +180,12 @@ check c1-r13-contrast-failed-archive "$(run '' "$(mut_clone "$B13")")" "SUCC VER
 check c2-r14-contrast-digest-exit1 "$(run "$SHIM_DIGEST" "$B14")" "SUCC VERIFIED" 0 set 4
 check c3-r14-contrast-enumeration-exit1 "$(run "$SHIM_ENUM" "$B14")" "SUCC VERIFIED" 0 set 4
 cleanup
-say "[RESIDUE] directories reported by this run's blocks: $NTR; removed: $NRM; left: $LEFT; failed ownership checks: $BAD; earlier-run tar $([ -e "$FIXED" ] && echo LEFT || echo 'removed (reserved by this run)')"
-D1=FAIL; [ -d "$D1PATH" ] && [ "$(cat "$D1PATH/marker" 2> /dev/null)" = foreign ] && D1=PASS
-say "SCENARIO d1-foreign-staging-survives-cleanup $D1 ($D1PATH $([ -d "$D1PATH" ] && echo present || echo GONE) after cleanup)"
+say "[RESIDUE] directories reported by this run's blocks: $NTR; removed (rm succeeded on the identity-checked directory): $NRM; missing: $MISS; left: $LEFT; failed ownership or identity checks: $BAD; earlier-run tar removed by this run (rm succeeded on the identity-checked file): $FIXED_RM"
+D1=FAIL; same_dir "$D1PATH" "$FOREIGN_ID" && [ "$(cat "$D1PATH/marker" 2> /dev/null)" = foreign ] && D1=PASS
+say "SCENARIO d1-foreign-staging-survives-cleanup $D1 ($D1PATH $([ -d "$D1PATH" ] && echo present || echo GONE) after cleanup, identity $([ "$(ident "$D1PATH")" = "$FOREIGN_ID" ] && echo unchanged || echo CHANGED))"
 drop_foreign
-say "[RESIDUE d1] stand-in removed by its recorded path: $([ -e "$D1PATH" ] && echo NO || echo yes); recorded path cleared: $([ -z "$FOREIGN" ] && echo yes || echo NO)"
-if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] && [ ! -e "$FIXED" ] && [ "$D1" = PASS ] && [ ! -e "$D1PATH" ] && [ -z "$FOREIGN" ]; then
+say "[RESIDUE d1] stand-in removed by its recorded path and identity (rm succeeded): $D1RM; recorded path cleared: $([ -z "$FOREIGN" ] && echo yes || echo NO)"
+if [ "$NS" = 11 ] && [ "$NP" = 11 ] && [ "$NF" = 0 ] && [ "$NTR" -gt 0 ] && [ "$NRM" = "$NTR" ] && [ "$MISS" = 0 ] && [ "$LEFT" = 0 ] && [ "$BAD" = 0 ] \
+   && [ "$FIXED_RM" = yes ] && [ "$D1" = PASS ] && [ "$D1RM" = yes ] && [ -z "$FOREIGN" ]; then
   say "SUCC BLOCK TESTS RESULT PASS scenarios=12 pass=12 fail=0"; exit 0
-else say "SUCC BLOCK TESTS RESULT FAIL scenarios=$NS pass=$NP fail=$NF left=$LEFT bad=$BAD d1=$D1"; exit 1; fi
+else say "SUCC BLOCK TESTS RESULT FAIL scenarios=$NS pass=$NP fail=$NF reported=$NTR removed=$NRM missing=$MISS left=$LEFT bad=$BAD tar-removed=$FIXED_RM d1=$D1 d1-removed=$D1RM"; exit 1; fi
