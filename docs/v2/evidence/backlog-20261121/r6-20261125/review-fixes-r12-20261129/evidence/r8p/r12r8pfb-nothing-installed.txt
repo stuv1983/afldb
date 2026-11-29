@@ -1,0 +1,2 @@
+== r12r8pfb 2026-11-29T01:29:48Z console: nothing installed after arm's attempt
+R8P NOTHING-INSTALLED yes

@@ -1,0 +1,22 @@
+== case p3-release-g0-production-no-pin-rev: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate release-g0 --owner-checks unmarked/p3/fx-oc-4.4-bootid.txt --reverify unmarked/p3/fx-reverify-4.5-bootid.txt --version unmarked/p3/fx-version-post-prod.txt --verdict unmarked/p3/fx-g0-pass-post-prod.txt --verdict-exit 0 --confirm unmarked/cf/p3-release-g0-production-no-pin-rev-confirm.txt --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+== afldb-gate-accept 2026-11-29T00:47:18Z gate=release-g0 transport=production (read-only; inputs by sha256)
+   7c6d3aab362f5ec7d3b967fb92e22f022a615ff115b0ee060c77910a9d2fe03e  unmarked/p3/fx-oc-4.4-bootid.txt
+   b3688ed9789529656278c853bbf94d22881b2f50ddc833d750a099c3b8cdebbf  unmarked/p3/fx-reverify-4.5-bootid.txt
+   9d7b2e130bfc6274d794ab4b5d113a6922108553b4b7a6e233e24767d98cdeb8  unmarked/p3/fx-version-post-prod.txt
+   08cf939e10d25a7edbb54c5a0d312a068d1aab5dee364d5bff2dbdd83f2ab81b  unmarked/p3/fx-g0-pass-post-prod.txt
+   dfed7a67df8fb6c639a970d760ef698abfc5d48cf14d2dbd9944d477eac2f0da  unmarked/cf/p3-release-g0-production-no-pin-rev-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-29T00:41:41Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-29T00:41:35Z, --as-arm 2026-11-29T00:41:37Z (arm has no admin group), verify-install 2026-11-29T00:41:40Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T00:43:49Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both; off-host VERSION PASS from r9-fixtur
+ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-29T00:45:11Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T00:46:18Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote=file:///C:/Users/stuar/AppData/Local/Temp/r12t/tmp.K7P3wtzPYF/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+INFO authority (test hook) verified checker-rev=82ca647afde649582f70ca8c09d9d5cd0f517c05 ref=refs/heads/main@82ca647afde649582f70ca8c09d9d5cd0f517c05 record=refs/tags/afldb-gate-reviewed@82ca647afde649582f70ca8c09d9d5cd0f517c05 remote=file:///C:/Users/stuar/AppData/Local/Temp/r12t/tmp.K7P3wtzPYF/authority.git
+ACCEPT authority FAIL stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified
+ACCEPT pin FAIL release-g0 needs --pin-rev <the reviewed commit that adds the qualification pin, whose git archive export ran 4.6 and the G0 call>
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; gate call 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT fresh PASS verdict 2026-11-29T00:45:11Z is 3 min after the older Phase 4 evidence (2026-11-29T00:41:35Z); checked 2 min later at 2026-11-29T00:47:18Z (workstation clock)
+GATE ACCEPT RELEASE-G0 NO-GO failed=authority,pin reason="authority: stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified"
+== exit 1

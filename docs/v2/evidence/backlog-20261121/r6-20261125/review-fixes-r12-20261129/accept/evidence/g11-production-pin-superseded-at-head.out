@@ -1,0 +1,22 @@
+== case g11-production-pin-superseded-at-head: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate release-g0 --owner-checks unmarked/g10/fx-oc-4.4-bootid.txt --reverify unmarked/g10/fx-reverify-4.5-bootid.txt --version unmarked/g10/fx-version-post-prod.txt --verdict unmarked/g10/fx-g0-pass-post-prod.txt --verdict-exit 0 --pin-rev 81e04561539d19f7920589a15c747ae1a221da00 --confirm unmarked/cf/g11-production-pin-superseded-at-head-confirm.txt --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+== afldb-gate-accept 2026-11-29T00:51:23Z gate=release-g0 transport=production (read-only; inputs by sha256)
+   17d400b691b47b191d648c41394c6b3a5fd38e9b43985d2f60a16dc6ac0b2993  unmarked/g10/fx-oc-4.4-bootid.txt
+   a5c2ec12324c1d47a58645609fd0074d3921b4f9712ce7e956742223e6832e79  unmarked/g10/fx-reverify-4.5-bootid.txt
+   462e6c9560a3b6cc71150a0235e2bdadaf2068896c2fae467d1fd4b5637847c2  unmarked/g10/fx-version-post-prod.txt
+   bde8baf2e313df25733c60e76ccf8e17d4a9ac99da5f3b13207dfac4dbec3236  unmarked/g10/fx-g0-pass-post-prod.txt
+   219d403e1e863003c627fd33cf61a1d9ce51859712e765dede8e8caf19e90585  unmarked/cf/g11-production-pin-superseded-at-head-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-29T00:45:41Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-29T00:45:35Z, --as-arm 2026-11-29T00:45:37Z (arm has no admin group), verify-install 2026-11-29T00:45:40Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T00:47:49Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both; off-host VERSION PASS from r9-fixtur
+ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-29T00:49:11Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T00:50:23Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote=file:///C:/Users/stuar/AppData/Local/Temp/r12t/tmp.K7P3wtzPYF/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+INFO authority (test hook) verified checker-rev=f287869bc45f903323a184c0b874bbc92e9cebda ref=refs/heads/main@f287869bc45f903323a184c0b874bbc92e9cebda record=refs/tags/afldb-gate-reviewed@f287869bc45f903323a184c0b874bbc92e9cebda remote=file:///C:/Users/stuar/AppData/Local/Temp/r12t/tmp.K7P3wtzPYF/authority.git
+ACCEPT authority FAIL stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified
+ACCEPT pin FAIL the pin at 81e04561539d19f7920589a15c747ae1a221da00 (eef0b5a1218e20bc4ad19f0e0b5cc59f5f5f7b64aa12b624d94a5f6b6547ace6) differs from the pin at this clone's HEAD (a7e6467f770938b645df7a1805ed30b89c1de5
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; gate call 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT fresh PASS verdict 2026-11-29T00:49:11Z is 3 min after the older Phase 4 evidence (2026-11-29T00:45:35Z); checked 2 min later at 2026-11-29T00:51:23Z (workstation clock)
+GATE ACCEPT RELEASE-G0 NO-GO failed=authority,pin reason="authority: stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified"
+== exit 1

@@ -14,7 +14,7 @@ amendment labelled r12.
 | OPEN 2, F1 (the checker did not bind the wrapper packet; W1c-style substitution passed; NG-PRE had no wrapper check) | fixed in the repository; **OPEN pending Astra's re-review** | the wrapper records its verified packet digest in every call; the checker's part (j) requires it, equal to the reviewed packet, in 4.6, the gate verdict and the confirm, for both gates |
 
 **Revisions.** Tested revision (every executable and harness byte): `fb42486215d074dbe7d4a2774caf5134f14a5a87` (round 2, after the
-independent review). Pin commit (text only on top of it; the reviewed pin table): the commit that adds this README (its hash is recorded in the evidence commit that follows, below the table). Round 1 (tested
+independent review). Pin commit (text only on top of it; the reviewed pin table): `56bd107ae7a24f4573849bfc258506a2bc2d8c43`. Round 1 (tested
 `00171511dbd72286ed97f7e914a566fccce8217e`) was never published; `git diff --name-only 00171511 fb424862` is the three
 `$R10/phase4` files `afldb-phase4.sh`, `SHA256SUMS` and `p4-scen.sh` only, so its `P_PHASE4 8a534691…` is superseded and every
 other pin is unchanged.
@@ -48,7 +48,7 @@ containers on streamanator as arm; the residue line is the harness's own second-
 | r7 verify harness `r7v-run.sh --verify-rev` (DEV) | `fb424862` (every sent file equals its blob; untracked 0) | `R7 VERIFY HARNESS RESULT PASS` (15 of 15 scenarios, a–o); residue 0 | 0 | `evidence/r7v/` |
 | r8 procedure harness `r8p-run.sh --verify-rev` (DEV; real wrapper-to-checker chain, `--wrapper-packet`) | `fb424862` | `R8 PROCEDURE HARNESS RESULT PASS` (50 of 50); every acceptance prints `INFO wrapper: reviewed packet at HEAD 60650b37…`, 0 `failed=wrapper`; residue 0 | 0 | `evidence/r8p/` (logs copied as `.txt`) |
 | Focused vitest `tests/deploy-release.test.ts` (DEV, Node v22.23.2, workspace from `git archive`) | `fb424862` | `Test Files 1 passed (1)`, `Tests 64 passed (64)` | vitest 0, caller 0 | `evidence/vitest/tfb424862-deploy-release.txt` |
-| Printed-commands harness `printed/pc-run.sh` (DEV, fresh HOME and clone) | the pin commit | see below the table (run after the pin commit) | | `evidence/printed/` |
+| Printed-commands harness `printed/pc-run.sh` (DEV, fresh HOME and clone) | `56bd107ae7a24f4573849bfc258506a2bc2d8c43` (the pin commit; `REV` in `ws-vars` = `fb424862`) | `PRINTED COMMANDS RESULT PASS`: c1 correct export PASS; c2 altered tar, c3 altered export, c4a/c4b packet, c5a/c5c superseded r11 pins each STOP at the expected block (PASS); c5b wholly stale copy and c7 CRLF key INFO, as in r11; c6 static scan 20 blocks, 0 hits; residue 1/1; secret scan 0 | 0 | `evidence/printed/` |
 
 **Superseded suites (review F-09).** The r9–r11 suites that drive the current wrapper or checker (r9q, r10q, r11q,
 `test-gate-accept-r10.sh`, `test-gate-accept-r11.sh`, the r11 `authority-rehearsal.sh` and the r11 `pc-run.sh`) cannot pass as

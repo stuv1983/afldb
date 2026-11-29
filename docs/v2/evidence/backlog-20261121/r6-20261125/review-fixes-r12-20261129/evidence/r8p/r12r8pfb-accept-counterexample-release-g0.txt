@@ -1,0 +1,20 @@
+== r12r8pfb 2026-11-29T01:32:17Z workstation: afldb-gate-accept.sh --gate release-g0 --rehearsal (counterexample): inputs r12r8pfb-in-3.12-owner-checks.log r12r8pfb-in-3-reverify.log r12r8pfb-in-3.13-version.log r12r8pfb-in-3.13a-a2.log exit 1 confirm r12r8pfb-in-4.6e-confirm.log
+== afldb-gate-accept 2026-11-29T01:32:14Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+   e4efb287821dd11ee3685b19e7e0dd1ec189eaa8cb6ca7cfa99bbe7d26fdebf9  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r12r8pfb-in-3.12-owner-checks.log
+   92eb6cd9a89f0d0f091a9caca4e7cb1a859f08b5825fcc26953bd257d338745f  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r12r8pfb-in-3-reverify.log
+   2f0c47a3c5c931b35d19435b24bfe08ca373effd0b4045649ab6627ec48adba9  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r12r8pfb-in-3.13-version.log
+   e527a5ad1decbd1eb6245b2b106f27854612146bfb0665b9ed37414ef1bfa589  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r12r8pfb-in-3.13a-a2.log
+   e7647ec80ce97049ba80980f24b45b9f0047f29551091f76fe9d1cbf84813cbc  D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/r12r8pfb-in-4.6e-confirm.log
+REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
+ACCEPT owner-checks FAIL BLOCKED, not PASS (a Phase 3.12 output is pre-Phase-4 evidence): OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none
+ACCEPT reverify FAIL the --as-arm process still carries an admin group, so this was saved before Phase 4: BACKUP INSTALL RESULT PASS (as arm via setpriv, no login: uid=1000(arm) gid=1000(arm) groups=1000(arm),27(sudo),997
+ACCEPT version FAIL [after FAILED owner-checks,reverify] release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE qual-sha256=...'; off-host: OWNER VERDICT VERSION STOP
+ACCEPT verdict FAIL need exactly one wrapper header '== afldb-verify-call <ts> mode=g0', found 0
+INFO confirm: not judged (the gate verdict did not pass); its access epoch 73a144f573d1b4014ecc91d6f659f9c6 is compared in (f)
+INFO access: the passing parts agree on epoch 73a144f573d1b4014ecc91d6f659f9c6; the failed or unjudged parts are not compared
+INFO authority: not checked (rehearsal without --authority-remote)
+INFO pin: --pin-rev not given (rehearsal; the pin is then bound by the wrapper's qual-sha256 only)
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; gate call 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f = the reviewed packet at HEAD = --wrapper-packet
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=owner-checks,reverify,version,verdict reason="owner-checks: BLOCKED, not PASS (a Phase 3.12 output is pre-Phase-4 evidence): OWNER CHECKS RESULT BLOCKED fail=B1,B2,B3 unknown=none"
+exit 1
