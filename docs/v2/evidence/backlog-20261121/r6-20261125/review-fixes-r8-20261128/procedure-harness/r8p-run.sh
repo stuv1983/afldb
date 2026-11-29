@@ -356,9 +356,11 @@ ACC post-phase4 ng-pre "$(IN 4.4-owner-checks)" "$(IN 4.5-reverify)" "$(IN 4.6-v
 [ "$ARC" = 1 ] && [[ $AF == "GATE ACCEPT REHEARSAL NG-PRE NO-GO "* ]] && [ "$AFAIL" = verdict ] \
   && res accept-post-phase4-ng-pre PASS "expect=NO-GO(failed=verdict only: A2 STOPs in a container) got=exit $ARC failed=$AFAIL; parts a-c: $(grep -E '^ACCEPT (owner-checks|reverify|version) ' <<< "$AO" | cut -d' ' -f2,3 | tr '\n' ',')" \
   || res accept-post-phase4-ng-pre FAIL "expect=NO-GO(failed=verdict only) got=exit $ARC $(cut -c1-240 <<< "$AF"); $(grep -E '^ACCEPT [a-z-]+ FAIL' <<< "$AO" | cut -c1-200 | tr '\n' '|')"
+# r13 (Astra F-02): the release gate given the A2 call (mode=a2) also fails part (j), which reads the packet only from a header of the
+# expected mode (g0); r12 took it from any header. The next case (the real g0 call) still fails version,verdict only.
 ACC post-phase4 release-g0 "$(IN 4.4-owner-checks)" "$(IN 4.5-reverify)" "$(IN 4.6-version)" "$(IN 4.6a-a2)" "$A2X_POST" "$(IN 4.6e-confirm)"
-[ "$ARC" = 1 ] && [[ $AF == "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO "* ]] && [ "$AFAIL" = version,verdict ] \
-  && res accept-post-phase4-release-g0 PASS "expect=NO-GO(failed=version,verdict: off-host unqualified; owner-checks,reverify PASS) got=exit $ARC failed=$AFAIL" \
+[ "$ARC" = 1 ] && [[ $AF == "GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO "* ]] && [ "$AFAIL" = version,verdict,wrapper ] \
+  && res accept-post-phase4-release-g0 PASS "expect=NO-GO(failed=version,verdict,wrapper: off-host unqualified, an A2 call given to the G0 gate; owner-checks,reverify PASS) got=exit $ARC failed=$AFAIL" \
   || res accept-post-phase4-release-g0 FAIL "expect=NO-GO(version) got=exit $ARC $(cut -c1-240 <<< "$AF")"
 # the same with the release gate's own verdict, the real g0 call after 4.6 (it STOPs: no qualified off-host endpoint)
 ACC post-phase4-g0 release-g0 "$(IN 4.4-owner-checks)" "$(IN 4.5-reverify)" "$(IN 4.6-version)" "$(IN 4.6b-g0)" "$G0X_POST" "$(IN 4.6e-confirm)"
