@@ -15,11 +15,18 @@ commit.
 
 ## [Unreleased]
 
+### R6 r14: Astra's r13 findings (30 November 2026; on `claude/closeout-20261127`, draft PR 5; PREPARED, tested revision and pins pending; nothing installed or deployed; OPEN 1 pending Astra's re-review, OPEN 2 closed by Astra at `8755136d`; R6 NO-GO)
+
+- **The 11:35 restart-cutoff row names the leased restart.** RUNBOOK §2 now directs OWNER-PROCEDURE §A `adm-use-restart` with the active `HOLD_ID` after a held promotion, never a bare `systemctl restart afldb`; §4.2's bare restart stays the rollback form only.
+- **The successor P2–P5 usage comments name the verified path.** Each successor script's `# Run` line is now `tr -d '\r' < "$SUCC/<script>" | …`, the §4 row, instead of a bare filename that selects the historical script from the staged `scripts/`. The successor manifest changes; its pin and `REV` are set in the r14 pin commit.
+- **Successor staging is one checked chain.** RUNBOOK §0 creates a private directory first, archives and extracts inside it, verifies, and sets `SUCC` only on `SUCC VERIFIED`; any failure prints `SUCC STOP`, leaves `SUCC` unset and returns 1. New Git Bash harness `review-fixes-r14-20261130/succ/succ-block-test.sh` runs the printed block (valid, missing revision, failed archive with an earlier tar present, same shell, wrong pin, and an r13 contrast).
+- Validation and decisions: [docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md](docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md).
+
 ### R6 r13: Astra's r12 findings (29 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `8196566cf2613525601c9080cec570d8293cc10e`; nothing installed or deployed; OPEN 1 and OPEN 2 pending Astra's re-review; R6 NO-GO)
 
 - **A held promotion prints only the leased restart.** `deploy/release.mjs promote --access-hold <id>` no longer prints the bare `systemctl restart afldb` before the protected instruction; it prints only `afldb-phase4.sh use --hold-id <id> -- systemctl restart afldb`. Rollback and unheld promotion are unchanged (new exported `restartInstruction()`; vitest and Phase 4 harness assertions).
 - **The release runbook runs the successor P2–P5 by path.** RUNBOOK §0 stages and verifies the successor directory as `$SUCC` (`SUCC VERIFIED`, else STOP before P2); §4 redirects P2, P3, P4 and P5 from `"$SUCC/…"`, never from the historical `scripts/`.
-- **Gate checker part (j) binds the packet to the validated header.** `afldb-gate-accept.sh` reads the wrapper packet only from each input's one wrapper header, on the line with the expected mode and transport, from the texts already read; a mixed saved record is `failed=wrapper` (suite cases m1–m5; the r12 checker gave GO on m1/m2). `P_ACCEPT` and `REV` change; every other pin is unchanged.
+- **Gate checker part (j) binds the packet to the validated header.** `afldb-gate-accept.sh` reads the wrapper packet only from each input's one wrapper header, on the line with the expected mode and transport, from the texts already read; a mixed saved record is `failed=wrapper` (suite cases m1–m5; the r12 checker gave GO on m1/m2). `P_ACCEPT` (now `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5`; r14 correction, Astra) and `REV` change; every other pin is unchanged.
 - Validation and decisions: [docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r13-20261129/README.md](docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r13-20261129/README.md).
 
 ### R6 r12: Astra's OPEN 1 (release case 3) and OPEN 2 (F1) (29 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `fb42486215d074dbe7d4a2774caf5134f14a5a87`; nothing installed or deployed; both OPEN pending Astra's re-review; R6 NO-GO)

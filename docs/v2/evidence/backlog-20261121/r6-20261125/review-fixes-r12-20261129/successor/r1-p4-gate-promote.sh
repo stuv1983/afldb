@@ -22,7 +22,10 @@
 # print exactly "release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active" (a release.mjs that predates r12 prints no such line, so
 # P4 STOPs before promote: CAND 17822b29's release.mjs predates it, see owner decision D4); promote --access-hold HOLD_ID takes the
 # lease itself and re-checks the hold inside the links lock after the deadline check, immediately before the two renames.
-# Run: tr -d '\r' < r1-p4-gate-promote.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <HOLD_ID>
+# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P4 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+# sets only on SUCC VERIFIED; a bare r1-p4-gate-promote.sh in the staged scripts/ directory is the HISTORICAL P4, which reads only
+# its first argument and promotes without --access-hold (a HOLD_ID given to it protects nothing):
+#   tr -d '\r' < "$SUCC/r1-p4-gate-promote.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <HOLD_ID>
 # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
 # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
 # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process

@@ -8,7 +8,8 @@
 # scenario (p4-host.sh), the second proves the residue independently. The owner-checks script travels too, only so that each
 # scenario can compare entry's matches with owner-checks B3 (and show B1/B2/B3/B5 before and after).
 # r13, 29 Nov 2026: evidence under review-fixes-r13-20261129/evidence/phase4; nothing else changed.
-# Usage: bash p4-run.sh <RID>. Writes $R13/evidence/phase4/<RID>-run.txt and <RID>-summary.txt (.txt: *.log and logs/ are git-ignored).
+# r14, 30 Nov 2026: evidence under review-fixes-r14-20261130/evidence/phase4 (the successor scripts it sends changed in comments only); nothing else changed.
+# Usage: bash p4-run.sh <RID>. Writes $R14/evidence/phase4/<RID>-run.txt and <RID>-summary.txt (.txt: *.log and logs/ are git-ignored).
 set -uo pipefail; export LC_ALL=C
 RID=${1:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
 WT=${P4_WT:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)} || { echo "STOP no worktree"; exit 2; }
@@ -17,9 +18,9 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-R13=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r13-20261129   # r13: evidence only
+R14=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r14-20261130   # r14: evidence only
 RELR=docs/v2/evidence/release-17822b29-20261124/rehearsal
-P=$WT/$R10/phase4; EV=$WT/$R13/evidence/phase4; mkdir -p "$EV"
+P=$WT/$R10/phase4; EV=$WT/$R14/evidence/phase4; mkdir -p "$EV"
 RUN=$EV/$RID-run.txt; SUM=$EV/$RID-summary.txt; : > "$RUN"; : > "$SUM"
 DEVSSH=(ssh -o BatchMode=yes -i "$HOME/.ssh/afldb_dev" arm@10.0.40.100)
 SCEN=(group-only group-only-backout grant-refused-then-retry two-grants-one-selected selection-refused old-snapshot-rejected

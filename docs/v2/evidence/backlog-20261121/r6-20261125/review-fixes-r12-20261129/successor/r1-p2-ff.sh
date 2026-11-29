@@ -14,7 +14,9 @@
 # reviewed sha256; any migration, dependency, Next config, unit or drop-in change; deploy/server-cluster.mjs at CAND != the pinned
 # blob; TESTED 69538980 (Astra: READY FOR ATTENDED APPLICATION RELEASE) .. CAND touches anything but records and tests/python;
 # the executable tree of CAND minus tests/python != TESTED's.
-# Run: tr -d '\r' < r1-p2-ff.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> <HOLD_ID>
+# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P2 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+# sets only on SUCC VERIFIED; a bare r1-p2-ff.sh in the staged scripts/ directory is the HISTORICAL P2, which takes no lease:
+#   tr -d '\r' < "$SUCC/r1-p2-ff.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> <HOLD_ID>
 # Test seam: R1_LIB_ONLY=1 when sourced; p2_checks <checkout> <prep> [<pre-ff hook>] runs every check and the ff in another clone.
 # r12: main passes the hook "afldb_lease_check <HOLD_ID> before-ff", run immediately before the merge (the lease still held).
 p2_checks() { # checkout prep

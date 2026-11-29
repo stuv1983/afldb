@@ -11,7 +11,9 @@
 # r12: P3 takes the lease for its own run; the build runs in tmux, whose server must not inherit it, so tmux is started with fd 9
 # closed and the build is a script file in $HOME that takes the lease itself and makes the same checks under it before it
 # builds, logging LEASE-HELD (then builds) or LEASE-REFUSED (BUILD_EXIT=75, nothing built). P3 waits for that line first.
-# Run: tr -d '\r' < r1-p3-build.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <HOLD_ID>
+# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P3 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+# sets only on SUCC VERIFIED; a bare r1-p3-build.sh in the staged scripts/ directory is the HISTORICAL P3, which takes no lease:
+#   tr -d '\r' < "$SUCC/r1-p3-build.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <HOLD_ID>
 # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
 # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
 # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process

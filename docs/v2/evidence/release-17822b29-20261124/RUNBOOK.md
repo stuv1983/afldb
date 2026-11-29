@@ -10,6 +10,14 @@
 | Rehearsal | Clean export of SCRIPT_REV, streamanator, **87 passed, 0 failed** ([REHEARSAL.md](rehearsal/REHEARSAL.md)) |
 | Out of scope | `.env`, schema, database, award and Brownlow data changes; publishing this prep commit; Wednesday's reboot (R6, separate approval, §8) |
 
+> **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
+> [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
+> under OPEN 1): (1) the §2 11:35 restart-cutoff row now names OWNER-PROCEDURE §A `adm-use-restart` with the active `HOLD_ID`; the
+> bare restart stays §4.2's form after a rollback only. (2) The four successor scripts' own `# Run` comments now name
+> `"$SUCC/<script>"` (the §4 rows), not a bare filename that selects the historical script from `scripts/`; the successor manifest
+> and its pin change (§0). (3) §0's successor block is one checked chain in a private directory: `SUCC` is set only on
+> `SUCC VERIFIED`, and any failure prints `SUCC STOP`, leaves `SUCC` unset and returns 1.
+>
 > **Correction r13 — 29 November 2026 (PREPARED, NOT RUN; OPEN pending Astra's re-review).** Record:
 > [r13 README](../backlog-20261121/r6-20261125/review-fixes-r13-20261129/README.md). Astra (MED 2): §4 runs from the staged
 > historical `scripts/` directory, but the r12 P2, P3, P4 and P5 rows named their successor scripts by bare filename, so the
@@ -22,7 +30,7 @@
 > Stu's decisions).** Record: [r12 README](../backlog-20261121/r6-20261125/review-fixes-r12-20261129/README.md). r11's access hold was bracketed by two `hold-status` checks around
 > P2–P5; Astra showed that a status check just before promotion still leaves a race (the hold can be released after the check). r12
 > replaces the bracket with the hold's **use lease**: the successor scripts `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p2-ff.sh`, `r1-p3-build.sh`,
-> `r1-p4-gate-promote.sh` and `r1-p5-accept.sh` (manifest `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/SHA256SUMS`, sha256 `5ecc952e67efd13549457cf946457809826a84571cbaf548720c3e038c6a6679`; the original
+> `r1-p4-gate-promote.sh` and `r1-p5-accept.sh` (manifest `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/SHA256SUMS`, r12/r13 sha256 `5ecc952e67efd13549457cf946457809826a84571cbaf548720c3e038c6a6679`, superseded by r14's pin in §0; the original
 > `scripts/` bytes are unchanged and are history) each take `HOLD_ID` and hold the lease while they run; P4 passes
 > `--access-hold HOLD_ID` to `release.mjs`, which re-checks the hold immediately before the link switch; the owner's restart runs
 > through OWNER-PROCEDURE §A `adm-use-restart`. Ending the hold waits for every step holding the lease. **D4 (Stu's decision):** the
@@ -103,21 +111,24 @@ sha256sum "$ST/$O"
 ```
 
 **r13 (Astra MED 2): the successor P2–P5 scripts**, staged once from their reviewed revision (`SREV` = OWNER-PROCEDURE `REV`) and checked
-against their published manifest. Run it after the block above, in the same shell:
+against their published manifest. Run it after the block above, in the same shell. **r14 (Astra r13 MED 3):** the block is one
+checked chain. It first unsets `SUCC`, then creates a private directory, archives into that directory (never a fixed `/tmp` path that
+an earlier run could have left behind), extracts there, verifies, and sets `SUCC` only when every step succeeded. Any failure prints
+`SUCC STOP`, leaves `SUCC` unset and returns status 1:
 
 ```bash
-SREV=8196566cf2613525601c9080cec570d8293cc10e
+SREV=<R14-TESTED-REV>
 SD=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
-git -C /d/dev/afldb archive --format=tar --output=/tmp/afldb-r1-succ.tar "$SREV" "$SD"
-SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX)
-tar -xf /tmp/afldb-r1-succ.tar -C "$SU"
-SUCC="$SU/$SD"
-(cd "$SUCC" && sha256sum -c --strict SHA256SUMS) && [ "$(sha256sum < "$SUCC/SHA256SUMS" | cut -c1-64)" = 5ecc952e67efd13549457cf946457809826a84571cbaf548720c3e038c6a6679 ] && [ "$(ls -A "$SUCC" | wc -l)" = 5 ] && echo "SUCC VERIFIED $SUCC" || echo "SUCC STOP"
+unset SUCC SU
+if SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU/succ.tar" "$SREV" "$SD" && mkdir "$SU/x" && tar -xf "$SU/succ.tar" -C "$SU/x" && (cd "$SU/x/$SD" && sha256sum -c --strict SHA256SUMS) && [ "$(sha256sum < "$SU/x/$SD/SHA256SUMS" | cut -c1-64)" = <R14-SUCC-MANIFEST-SHA256> ] && [ "$(ls -A "$SU/x/$SD" | wc -l)" -eq 5 ]; then SUCC="$SU/x/$SD"; echo "SUCC VERIFIED $SUCC"; else unset SUCC; echo "SUCC STOP"; false; fi
 ```
 
 STOP before P2 unless the four `r1-p*.sh` lines say `OK` and the last line is `SUCC VERIFIED <path>` (the manifest digest is the
-r12 pin `5ecc952e…`, and the directory holds exactly the manifest and its four members). §4's P2, P3, P4 and P5 rows use only
-`"$SUCC/<script>"`. A new shell has no `$SUCC`: repeat this block, never fall back to a bare filename.
+r14 pin, and the directory holds exactly the manifest and its four members). `SUCC STOP`, or any `git`, `mktemp`, `tar` or
+`sha256sum` error, means STOP: `SUCC` is unset, so §4's rows cannot run. §4's P2, P3, P4 and P5 rows use only
+`"$SUCC/<script>"`. A new shell has no `$SUCC`: repeat this block, never fall back to a bare filename. *(r13 form, superseded: separate
+unchecked archive, `mktemp` and `tar` lines around the fixed `/tmp/afldb-r1-succ.tar`, with `SUCC` set before verification, manifest
+pin `5ecc952e…` at `8196566c`.)*
 
 STOP unless all 12 lines say `OK`, the manifest digest is `b4e9e584ea47bfc3080cb7f336d50a417b4595a8b06beda93522eb6a0702d87c`, and `r6-offhost-verify.sh` is `429eec29acf254179c3b7ae7d6489a6c695981fd90996c5c2ce1301314bcc18c` (byte-identical to R6's reviewed pin). This exact sequence was run on 23 Nov 22:02 AEDT (REHEARSAL.md §1).
 
@@ -189,7 +200,7 @@ Budgets, with worst-case values:
 | 12:15 | End of P6 and the journal count | Last P6 tick about 12:12, journal count 12:13–12:15 |
 | 11:42 | P6 start | 12:15 − 33 |
 | 11:36 | Acceptance start | 11:42 − 6 |
-| **11:35** | **Restart cutoff**: the owner issues `sudo systemctl restart afldb` (r8: in the admin session) no later than this | 11:36 − 1 |
+| **11:35** | **Restart cutoff**: r14 (Astra r13 MED 1): after P4's held promotion the owner runs OWNER-PROCEDURE §A `adm-use-restart` with the active `HOLD_ID` (`afldb-phase4.sh use --hold-id "$HOLD_ID" -- /usr/bin/systemctl restart afldb`, in a second [ADM-ROOT] session) no later than this, never a bare `systemctl restart afldb`. `PHASE4 USE REFUSED …` means the hold has ended: do not restart under this GO; the recovery is §6 (rollback) or a new hold on a GO that is still current (OWNER-PROCEDURE `adm-use-restart`). The bare restart of §4.2 is the form after a rollback's `links` only. *(r8 form, superseded: "the owner issues `sudo systemctl restart afldb` (in the admin session)".)* | 11:36 − 1 |
 | **11:30** | **Promotion cutoff**: P4 refuses after it. Promotion is permitted up to and including 11:30:00.000 and refused from 1 ms later. P4 checks it at its start, requires `release.mjs host-gate --not-after` to state that the tool enforces it, and `release.mjs promote --not-after` checks it again after all validation, immediately before the links move. A refusal moves no link and writes no event | 11:35 − 2 (P4) − 3 (handover margin) |
 
 **The asked-for 11:00–12:30 does not fit the worst case.** From 11:00, the steps before promotion take 5+4+2+2+25+2 = 40 minutes in the worst case. Promotion would come at 11:40, past the 11:30 cutoff: the release would defer with nothing served changed. It fits only with a build near Sunday's 5 minutes (promotion about 11:21), which leaves 9 minutes of slack for everything.

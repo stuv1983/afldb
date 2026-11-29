@@ -16,7 +16,9 @@
 #      naming ordinals 1 and 2. A FAIL here is recorded and taken to the owner; NOT a rollback trigger by itself and never
 #      "fixed" by another restart (the site serves; Sunday rule).
 # Then run r1-rawhead.sh check, S9, start r1-p6-observe.sh and the owner's browser check.
-# Run: tr -d '\r' < r1-p5-accept.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID> <HOLD_ID>
+# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P5 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+# sets only on SUCC VERIFIED; a bare r1-p5-accept.sh in the staged scripts/ directory is the HISTORICAL P5, which takes no lease:
+#   tr -d '\r' < "$SUCC/r1-p5-accept.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID> <HOLD_ID>
 # Test seam: R1_LIB_ONLY=1 when sourced; serving_identity (verbatim from r1-p1-precheck.sh) and revalidate_ordinals.
 
 serving_identity() { # unit release-dir supervisor-sha256 [proc-root]
