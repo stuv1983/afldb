@@ -1,6 +1,6 @@
 # R6 r14: Astra's r13 findings on draft PR 5 (30 November 2026)
 
-**Status: PREPARED, NOT YET TESTED OR PINNED. Nothing installed. Production was not contacted. R6 stays NO-GO. PR 5 stays draft and
+**Status: PROPOSED, tested and pinned (below). Nothing installed. Production was not contacted. R6 stays NO-GO. PR 5 stays draft and
 unmerged.** Astra's verdict at `8755136d` was FINDINGS: OPEN 1 stays OPEN on three MED items. OPEN 2 is CLOSED (release-G0 and
 NG-PRE). This round fixes the three MED items in the repository. **OPEN 1 stays OPEN pending Astra's re-review.** Production release
 and production reboot remain **NO-GO**. D1, D2 and D4, Phase 4 approval, endpoint qualification and re-dating remain Stu's.
@@ -15,14 +15,33 @@ and production reboot remain **NO-GO**. D1, D2 and D4, Phase 4 approval, endpoin
 | Record detail: r13 README said `accept-counterexample-release-g0` checks only owner-checks/reverify | corrected in the r13 README | It asserts exit 1, NO-GO and the presence of `owner-checks`, `reverify` and `version`. `wrapper` is observed but not asserted |
 | CHANGELOG r13 omitted the literal `P_ACCEPT` | corrected | `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5` |
 
+**Revisions.** Tested revision (every executable and harness byte): `b83a71307e53f82ba92d1d113ea10cfb1c84df9d` (round 1, the only
+round). Pin commit (text only on top of it: RUNBOOK `SREV` and the successor manifest pin, OWNER-PROCEDURE `REV`):
+`ea8818638c38a583d5923962532828254b71efaf`. The evidence commit follows it.
+
+**Pin table:**
+
+| Pin | r14 value | r13 value |
+|---|---|---|
+| `REV` (OWNER-PROCEDURE §0, `ws-vars`) = RUNBOOK `SREV` | `b83a71307e53f82ba92d1d113ea10cfb1c84df9d` | `8196566cf2613525601c9080cec570d8293cc10e` (superseded) |
+| successor manifest (`review-fixes-r12-20261129/successor/SHA256SUMS`) | `55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383` | `5ecc952e…` (superseded) |
+| `P_ACCEPT`, `P_VERIFY`, `P_PHASE4`, `P_BUNDLE`, `P_BACKUP`, `P_OWNERCHECKS` | unchanged: `9e57adfe…`, `60650b37…`, `d08e6ab0…`, `059f2ad4…`, `e3a68821…`, `70d05b10…` | the same |
+
+Successor members: `r1-p2-ff.sh` `a54fbd95…`, `r1-p3-build.sh` `4afa90cc…`, `r1-p4-gate-promote.sh` `1f07eb8f…`, `r1-p5-accept.sh`
+`1b713f53…`. `git diff -U0` of the four scripts against `8755136d` has only `#` comment lines; each has no CR byte and passes `bash -n`.
+
 ## Files changed
 
-* `docs/v2/evidence/release-17822b29-20261124/RUNBOOK.md`: the r14 correction note, the §2 11:35 row, the §0 successor block (with
-  `SREV=<R14-TESTED-REV>` and `<R14-SUCC-MANIFEST-SHA256>` placeholders for the pin commit; until they are filled the block is a
-  shell syntax error and fails closed), and the r12 manifest pin marked superseded.
-* `review-fixes-r12-20261129/successor/r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-p4-gate-promote.sh`, `r1-p5-accept.sh`: the `# Run` comments only.
-* `review-fixes-r12-20261129/successor/SHA256SUMS`: **PENDING**, to be regenerated from the four files.
-* `review-fixes-r14-20261130/succ/succ-block-test.sh` (new) and this README.
+* `docs/v2/evidence/release-17822b29-20261124/RUNBOOK.md`: the r14 correction note, the §2 11:35 row, the §0 successor block, and
+  the r12 manifest pin marked superseded (pin commit: `SREV` and the manifest pin filled in).
+* `review-fixes-r12-20261129/successor/r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-p4-gate-promote.sh`, `r1-p5-accept.sh`: the `# Run`
+  comments only; `SHA256SUMS` regenerated.
+* `review-fixes-r8-20261128/OWNER-PROCEDURE.md` (pin commit): the r14 amendment note, `REV` in `ws-vars` and the pin table, the r13
+  revision listed as superseded.
+* `review-fixes-r10-20261128/phase4/p4-run.sh`: evidence directory r14 (not in `P_PHASE4`'s manifest).
+* `review-fixes-r14-20261130/`: this README, `succ/succ-block-test.sh` (new), `printed/` (r14 copy of the r13 printed-commands
+  harness: `pc-run.sh` adds the r13 tested revision and pin commit to the static scan's superseded list and uses an r14 lock;
+  `pc-host.sh` and `pc-blocks.pl` are byte-identical to r13's), `evidence/`.
 * `review-fixes-r13-20261129/README.md` (record correction) and `CHANGELOG.md`.
 
 ## The §0 block harness (`succ/succ-block-test.sh`, Git Bash, workstation)
@@ -45,15 +64,18 @@ It STOPs if `/tmp/afldb-r1-succ.tar` exists before the run, and never overwrites
 
 ## Verification
 
-**PENDING: none of this has run.** Command execution was not authorised in this session (CLAUDE.md §9).
+Authorised by Stu on 30 Nov 2026 (same scope as r13). The harness verdict is what the harness concluded; the caller exit is what
+the invoking command returned.
 
-| Run | Needed for | Status |
-|---|---|---|
-| Regenerate `successor/SHA256SUMS`; `sha256sum -c --strict`; `bash -n` on the four scripts; no CR bytes | finding 2, new pin | pending |
-| Tested-revision commit; pin commit filling `SREV`, the manifest pin and `REV` (OWNER-PROCEDURE §0 and `ws-vars`) | all | pending |
-| `succ/succ-block-test.sh <pin-rev> 8755136d <RID>` | finding 3 (Astra's three cases, plus same-shell, wrong pin and the contrast) | pending |
-| Printed-commands harness `pc-run.sh --doc-rev <pin-rev>` (DEV) | `REV` change in `ws-vars` | pending |
-| Phase 4 DEV harness (sends the four successor scripts; `lease-preamble` checks the lease block) | finding 2 (comment-only change) | pending; recommended, because the bytes it sends change |
+| Run | Revision | Harness verdict | Caller exit | Evidence |
+|---|---|---|---|---|
+| §0 block harness `succ/succ-block-test.sh ea881863 8755136d r14sb-ea88` (Git Bash, workstation, clone `/d/dev/afldb`) | pin `ea881863` (block from the committed RUNBOOK; archives `SREV` = `b83a7130`) | `SUCC BLOCK TESTS RESULT PASS scenarios=6 pass=6 fail=0`: v1 VERIFIED rc 0 with four `OK`; v2 missing revision STOP rc 1 unset; v3 failed archive (`fatal: cannot change to 'D:/dev/afldb-no-such-clone-r14'`) with an earlier tar and an earlier verified extraction present: STOP rc 1 unset; v4 same shell VERIFIED then STOP, rc 1 unset; v5 wrong pin: four `OK`, STOP rc 1 unset; **c1 the r13 block under v3's failure: `SUCC VERIFIED` rc 0, the defect reproduced**; residue 0 | 0 | `evidence/succ/r14sb-ea88-*` |
+| Printed-commands harness `printed/pc-run.sh --doc-rev ea881863` (DEV, fresh HOME and clone) | pin `ea881863` (`REV` in `ws-vars` = `b83a7130`) | `PRINTED COMMANDS RESULT PASS`: c1–c4b, c5a, c5c PASS; c5b and c7 INFO, as in r13; c6 static scan 20 blocks, 0 hits; 7 superseded mentions, all prose history; residue 1/1; secret scan 0 | 0 | `evidence/printed/r14pcea88-*` |
+| Phase 4 DEV harness `p4-run.sh tea881863` (real `deploy/release.mjs`; sends the four successor scripts, new hashes in `[TRANSPORT]`) | `ea881863` (`[TREE] … clean`; harness and sent bytes = the tested revision's) | `R12 PHASE4 HARNESS RESULT PASS (49 of 49 scenarios; residue 0 containers, 0 images, 0 workspaces)`; 826 `[CHECK] ok`, 0 FAIL (as r13); `lease-preamble`: the lease block is byte-identical in P2–P5 (sha256 `d954320b…`, 40 lines); secret scan 0 | 0 | `evidence/phase4/tea881863-*` |
+
+**Not re-run, and why.** The checker suite, the authority rehearsal and vitest have byte-identical inputs: `git diff --name-only
+8755136d b83a7130` touches neither `accept/`, `deploy/release.mjs` nor `tests/`. r7v, r8p and r12q also have byte-identical inputs,
+and the dated window has ended in any case (Melbourne 29 Nov).
 
 ## Residuals
 

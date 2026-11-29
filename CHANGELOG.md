@@ -15,10 +15,10 @@ commit.
 
 ## [Unreleased]
 
-### R6 r14: Astra's r13 findings (30 November 2026; on `claude/closeout-20261127`, draft PR 5; PREPARED, tested revision and pins pending; nothing installed or deployed; OPEN 1 pending Astra's re-review, OPEN 2 closed by Astra at `8755136d`; R6 NO-GO)
+### R6 r14: Astra's r13 findings (30 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `b83a71307e53f82ba92d1d113ea10cfb1c84df9d`, pin commit `ea881863`; nothing installed or deployed; OPEN 1 pending Astra's re-review, OPEN 2 closed by Astra at `8755136d`; R6 NO-GO)
 
 - **The 11:35 restart-cutoff row names the leased restart.** RUNBOOK §2 now directs OWNER-PROCEDURE §A `adm-use-restart` with the active `HOLD_ID` after a held promotion, never a bare `systemctl restart afldb`; §4.2's bare restart stays the rollback form only.
-- **The successor P2–P5 usage comments name the verified path.** Each successor script's `# Run` line is now `tr -d '\r' < "$SUCC/<script>" | …`, the §4 row, instead of a bare filename that selects the historical script from the staged `scripts/`. The successor manifest changes; its pin and `REV` are set in the r14 pin commit.
+- **The successor P2–P5 usage comments name the verified path.** Each successor script's `# Run` line is now `tr -d '\r' < "$SUCC/<script>" | …`, the §4 row, instead of a bare filename that selects the historical script from the staged `scripts/`. The successor manifest is now `55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383` and `REV`/`SREV` is `b83a7130`; every other pin is unchanged.
 - **Successor staging is one checked chain.** RUNBOOK §0 creates a private directory first, archives and extracts inside it, verifies, and sets `SUCC` only on `SUCC VERIFIED`; any failure prints `SUCC STOP`, leaves `SUCC` unset and returns 1. New Git Bash harness `review-fixes-r14-20261130/succ/succ-block-test.sh` runs the printed block (valid, missing revision, failed archive with an earlier tar present, same shell, wrong pin, and an r13 contrast).
 - Validation and decisions: [docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md](docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md).
 
