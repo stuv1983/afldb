@@ -10,6 +10,14 @@
 | Rehearsal | Clean export of SCRIPT_REV, streamanator, **87 passed, 0 failed** ([REHEARSAL.md](rehearsal/REHEARSAL.md)) |
 | Out of scope | `.env`, schema, database, award and Brownlow data changes; publishing this prep commit; Wednesday's reboot (R6, separate approval, §8) |
 
+> **Correction r13 — 29 November 2026 (PREPARED, NOT RUN; OPEN pending Astra's re-review).** Record:
+> [r13 README](../backlog-20261121/r6-20261125/review-fixes-r13-20261129/README.md). Astra (MED 2): §4 runs from the staged
+> historical `scripts/` directory, but the r12 P2, P3, P4 and P5 rows named their successor scripts by bare filename, so the
+> printed redirections selected the historical bytes; the historical P4 ignores the extra `HOLD_ID` and promotes without
+> `--access-hold`. r13: §0 stages the successor directory once, from its reviewed revision, as `$SUCC`, and verifies it against its
+> published manifest (`SUCC VERIFIED`, else STOP before P2); the four rows redirect from `"$SUCC/…"` explicitly. Only P3b (read-only)
+> still comes from `scripts/`. Astra (MED 1): a held promotion now prints only the leased restart (`release.mjs`).
+>
 > **Correction r12 — 29 November 2026 (PREPARED, NOT RUN; release case 3 and F1 are OPEN pending Astra's re-review; D1 and D2 remain
 > Stu's decisions).** Record: [r12 README](../backlog-20261121/r6-20261125/review-fixes-r12-20261129/README.md). r11's access hold was bracketed by two `hold-status` checks around
 > P2–P5; Astra showed that a status check just before promotion still leaves a race (the hold can be released after the check). r12
@@ -93,6 +101,23 @@ cd "$ST/$R/scripts" && sha256sum -c SHA256SUMS
 sha256sum SHA256SUMS
 sha256sum "$ST/$O"
 ```
+
+**r13 (Astra MED 2): the successor P2–P5 scripts**, staged once from their reviewed revision and checked against their published
+manifest. Run it after the block above, in the same shell:
+
+```bash
+SREV=fb42486215d074dbe7d4a2774caf5134f14a5a87
+SD=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+git -C /d/dev/afldb archive --format=tar --output=/tmp/afldb-r1-succ.tar "$SREV" "$SD"
+SU=$(mktemp -d /tmp/afldb-r1-succ.XXXXXX)
+tar -xf /tmp/afldb-r1-succ.tar -C "$SU"
+SUCC="$SU/$SD"
+(cd "$SUCC" && sha256sum -c --strict SHA256SUMS) && [ "$(sha256sum < "$SUCC/SHA256SUMS" | cut -c1-64)" = 5ecc952e67efd13549457cf946457809826a84571cbaf548720c3e038c6a6679 ] && [ "$(ls -A "$SUCC" | wc -l)" = 5 ] && echo "SUCC VERIFIED $SUCC" || echo "SUCC STOP"
+```
+
+STOP before P2 unless the four `r1-p*.sh` lines say `OK` and the last line is `SUCC VERIFIED <path>` (the manifest digest is the
+r12 pin `5ecc952e…`, and the directory holds exactly the manifest and its four members). §4's P2, P3, P4 and P5 rows use only
+`"$SUCC/<script>"`. A new shell has no `$SUCC`: repeat this block, never fall back to a bare filename.
 
 STOP unless all 12 lines say `OK`, the manifest digest is `b4e9e584ea47bfc3080cb7f336d50a417b4595a8b06beda93522eb6a0702d87c`, and `r6-offhost-verify.sh` is `429eec29acf254179c3b7ae7d6489a6c695981fd90996c5c2ce1301314bcc18c` (byte-identical to R6's reviewed pin). This exact sequence was run on 23 Nov 22:02 AEDT (REHEARSAL.md §1).
 
@@ -216,7 +241,7 @@ If P3b has not passed by **11:30**, stop: production stays unchanged, and the bu
 
 ## 4. Procedure
 
-Claude runs each line from the staged `scripts/` directory (`cd "$ST/$R/scripts"`), with `S='C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb'`. Every script prints PASS/STOP lines and a `RESULT` line. Any STOP before P4 means: production unchanged, the release is deferred, and the owner decides.
+Claude runs each line from the staged `scripts/` directory (`cd "$ST/$R/scripts"`), with `S='C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb'`. **r13 (Astra MED 2):** that directory holds the *historical* `r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-p4-gate-promote.sh` and `r1-p5-accept.sh`, which must not run: the P2, P3, P4 and P5 rows redirect from `"$SUCC/…"`, the successor directory §0's r13 block verified (`SUCC VERIFIED`); without it, STOP before P2. Every script prints PASS/STOP lines and a `RESULT` line. Any STOP before P4 means: production unchanged, the release is deferred, and the owner decides.
 
 | Time (latest) | Step | Command | PASS line |
 |---|---|---|---|
@@ -225,12 +250,12 @@ Claude runs each line from the staged `scripts/` directory (`cd "$ST/$R/scripts"
 | — | *superseded by r7, information only:* `tr -d '\r' < r1-g0-dump.sh \| $S bash -s -- 2026-11-24` (G0a as arm) and `r6-offhost-verify.sh` over arm's ssh to streamanator (G0b as arm) | as before | their `G0 PROD RESULT PASS` / `R6 OFFHOST RESULT PASS` lines are **not GO evidence** |
 | 10:35 | **P1** serving release and route (read-only) | `tr -d '\r' < r1-p1-precheck.sh \| $S bash -s -- <PREP>` | `P1 RESULT PASS`; note `UNACCEPTED_YEARS` |
 | 10:39 | **Baseline** raw head (writes `/home/arm/r1-rawhead-baseline.json` only) | `tr -d '\r' < r1-rawhead.sh \| $S bash -s -- baseline <UNACCEPTED_YEARS>` | `RAWHEAD RESULT baseline PASS` |
-| 10:41 | **P2** fast-forward to CAND exactly (checkout only) | r12: from `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/`: `tr -d '\r' < r1-p2-ff.sh \| $S bash -s -- <PREP> <HOLD_ID>` *(r11 form, from `scripts/`, without `<HOLD_ID>`: superseded)* | `LEASE ACTIVE …`, then `P2 RESULT PASS`; any `LEASE STOP`: STOP, nothing changed |
-| 10:43 | **P3** build in tmux (builds and releases only) | r12: `tr -d '\r' < r1-p3-build.sh \| $S bash -s -- <HOLD_ID>` (from `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/`; the build takes the lease inside tmux) *(r11 form without `<HOLD_ID>`: superseded)* | `LEASE ACTIVE …`, `P3 build finished` + `LOG …`; the build log has `LEASE-HELD` (`LEASE-REFUSED`, `BUILD_EXIT=75`: STOP) |
-| — | **P3b** (read-only) | `tr -d '\r' < r1-p3b-build-check.sh \| MSYS_NO_PATHCONV=1 $S bash -s -- <LOG>` | `P3b RESULT BUILD PASS <NEW_ID>` + `BUILD_ID <NEW_BUILD>` |
-| **≤11:30** | **P4** host gate + promote (owner present) | r12: `tr -d '\r' < r1-p4-gate-promote.sh \| $S bash -s -- <NEW_ID> <HOLD_ID>` (from `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/`) *(r11 form without `<HOLD_ID>`: superseded)* | `LEASE ACTIVE …`, `release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active`, `P4 RESULT PROMOTED`; with CAND 17822b29 P4 STOPs at the ENFORCED check (D4) |
+| 10:41 | **P2** fast-forward to CAND exactly (checkout only) | r13: `tr -d '\r' < "$SUCC/r1-p2-ff.sh" \| $S bash -s -- <PREP> <HOLD_ID>` (§0 r13 block; never the bare filename, which is the historical script) *(r12 form by bare filename and r11 form from `scripts/` without `<HOLD_ID>`: superseded)* | `LEASE ACTIVE …`, then `P2 RESULT PASS`; any `LEASE STOP`: STOP, nothing changed |
+| 10:43 | **P3** build in tmux (builds and releases only) | r13: `tr -d '\r' < "$SUCC/r1-p3-build.sh" \| $S bash -s -- <HOLD_ID>` (the build takes the lease inside tmux) *(r12 bare-filename form and r11 form without `<HOLD_ID>`: superseded)* | `LEASE ACTIVE …`, `P3 build finished` + `LOG …`; the build log has `LEASE-HELD` (`LEASE-REFUSED`, `BUILD_EXIT=75`: STOP) |
+| — | **P3b** (read-only; r13: the one historical script between P3 and P4, from `scripts/`) | `tr -d '\r' < r1-p3b-build-check.sh \| MSYS_NO_PATHCONV=1 $S bash -s -- <LOG>` | `P3b RESULT BUILD PASS <NEW_ID>` + `BUILD_ID <NEW_BUILD>` |
+| **≤11:30** | **P4** host gate + promote (owner present) | r13: `tr -d '\r' < "$SUCC/r1-p4-gate-promote.sh" \| $S bash -s -- <NEW_ID> <HOLD_ID>` (the successor P4, which checks `--access-hold` support before promoting) *(r12 bare-filename form, which ran the historical P4 from `scripts/`, and r11 form: superseded)* | `LEASE ACTIVE …`, `release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active`, `P4 RESULT PROMOTED`; r13: release.mjs prints only the leased restart (`afldb-phase4.sh use --hold-id <HOLD_ID> -- systemctl restart afldb`), never a bare one; a P4 result without `LEASE ACTIVE` before it means the historical P4 ran: do not restart, and the owner decides; with CAND 17822b29 P4 STOPs at the ENFORCED check (D4) |
 | **≤11:35** | **Restart** (owner, §4.2; r12: OWNER-PROCEDURE §A `adm-use-restart` with `HOLD_ID`) | | `PHASE4 USE DONE hold-id=<HOLD_ID> command-exit=0`; InvocationID reported |
-| +1 | **P5** acceptance | r12: `tr -d '\r' < r1-p5-accept.sh \| $S bash -s -- <NEW_ID> <INV> <HOLD_ID>` (from `../backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/`) *(r11 form without `<HOLD_ID>`: superseded)*; then `release` in the hold session | `LEASE ACTIVE …`, `P5 RESULT ACCEPT PASS (1-4)`; then `PHASE4 HOLD DRAINED …`, `PHASE4 HOLD RELEASED …` |
+| +1 | **P5** acceptance | r13: `tr -d '\r' < "$SUCC/r1-p5-accept.sh" \| $S bash -s -- <NEW_ID> <INV> <HOLD_ID>` *(r12 bare-filename form and r11 form: superseded)*; then `release` in the hold session | `LEASE ACTIVE …`, `P5 RESULT ACCEPT PASS (1-4)`; then `PHASE4 HOLD DRAINED …`, `PHASE4 HOLD RELEASED …` |
 | +3 | **Raw-head check** | `tr -d '\r' < r1-rawhead.sh \| $S bash -s -- check <UNACCEPTED_YEARS>` | `RAWHEAD RESULT check PASS`; `R6-NOTE …` recorded |
 | +5 | **P6** observation, one connection, ≈31 min, in the background | `tr -d '\r' < r1-p6-observe.sh \| $S bash -s -- <NEW_ID> <INV>` | `P6 RESULT OBSERVATION PASS (4 ticks)` |
 | during P6 | **S9** public smoke (workstation) | `bash r1-s9-public-smoke.sh <NEW_BUILD> XWruOm_9nLCSMY8nGPqYU` | `S9 RESULT PASS` |

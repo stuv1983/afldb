@@ -16,6 +16,7 @@ import {
   checkAccessHold,
   cmdHostGate,
   parseAccessHold,
+  restartInstruction,
   auditActivation,
   checkRollbackLedger,
   classifyDrift,
@@ -633,6 +634,13 @@ describe('AFLDB-ISSUE-351 — the attended gate and the activation audit (pure)'
     expect(() => parseArgs(['promote', 'x', '--access-hold'])).toThrow(/--access-hold needs a value/);
     expect(accessHoldEnforcedLine('0123456789abcdef')).toBe('ACCESS HOLD ENFORCED hold-id=0123456789abcdef active');
     // production paths are constants; the CLI has no option that redirects them
+    // R6 r13 (Astra MED 1): a held promotion's next step is the leased restart only; rollback and unheld promotion keep the bare one
+    const held = restartInstruction('0123456789abcdef');
+    expect(held).toContain('afldb-phase4.sh use --hold-id 0123456789abcdef -- systemctl restart afldb');
+    expect(held.match(/systemctl restart afldb/g)).toHaveLength(1);
+    expect(held).not.toContain('never sudo in this arm session: systemctl restart afldb');
+    expect(restartInstruction()).toMatch(/never sudo in this arm session: systemctl restart afldb$/);
+    expect(restartInstruction(null)).not.toContain('use --hold-id');
     expect(ACCESS_PATHS).toEqual({ lease: '/run/afldb-access/use.lock', record: '/run/afldb-access/hold', epoch: '/var/lib/afldb-access/epoch',
       bootId: '/proc/sys/kernel/random/boot_id', proc: '/proc', owner: 0, flock: '/usr/bin/flock' });
     expect(Object.isFrozen(ACCESS_PATHS)).toBe(true);

@@ -101,6 +101,11 @@
 #      input), each equal to RPK. Production also REQUIRES --wrapper-packet <the owner's P_VERIFY of the reviewed pin table>, equal
 #      to RPK (rehearsal: checked when given). Else failed=wrapper. The GO line carries wrapper-packet=<RPK>. Residual: the value is
 #      self-attested by the wrapper; it binds a stale or substituted export, not a forged transcript.
+# r13 (29 Nov 2026, Astra F-02 LOW; OPEN pending Astra's re-review): (j) took the digest from any packet-bearing header of any mode
+# and transport, and reread the files, so a mixed saved record (a stale-packet header of the right mode and transport, plus a
+# reviewed-packet header of another) could pass (j). (j) now uses the inputs (c), (d) and (h) already read, never a second read,
+# and requires each input to hold exactly ONE wrapper header line, with the expected mode (version, version, g0|a2), exactly
+# transport=<this evaluation's> and wrapper-packet=<64 hex> all on that same line; the whole-input token count stays 1.
 # Final line: GATE ACCEPT [REHEARSAL ]<RELEASE-G0|NG-PRE> GO|NO-GO ...   Exit: 0 GO, 1 NO-GO, 2 usage.
 set -uo pipefail; export LC_ALL=C
 # r11: git reads only this checker's own clone, as committed: no redirected repository, object store, replacement objects or
@@ -441,23 +446,25 @@ fi
 
 # (j) wrapper packet (r12, F1): 4.6, the gate verdict and the confirm ran the reviewed workstation wrapper packet, for BOTH gates --
 GD=$(cd "$(dirname "$0")" && pwd -P)
-WHR="^== afldb-verify-call $TS mode=[^ ]+ transport=[^ ]+ pinned-bundle=[0-9a-f]{64} wrapper-packet=([0-9a-f]{64}) key="
-wpk() { # text: the wrapper-packet value of its one wrapper header (positional), when the token occurs exactly once in the input
-  [ "$(cnt "$WHR" "$1")" = 1 ] && [ "$(grep -o 'wrapper-packet=' <<< "$1" | wc -l)" = 1 ] && grep -E "$WHR" <<< "$1" | sed -E "s/$WHR.*/\1/"; return 0; }
+wpk() { # text mode: the wrapper-packet value of the input's ONE wrapper header, read from that same line, which must also carry
+  # mode=<mode> and exactly transport=$TR (positional, as whdr judges them); the token wrapper-packet= occurs once in the input (r13)
+  local re="^== afldb-verify-call $TS mode=$2 transport=$TR pinned-bundle=[0-9a-f]{64} wrapper-packet=([0-9a-f]{64}) key="
+  [ "$(cnt '^== afldb-verify-call ' "$1")" = 1 ] && [ "$(cnt "$re" "$1")" = 1 ] && [ "$(grep -o 'wrapper-packet=' <<< "$1" | wc -l)" = 1 ] \
+    && grep -E "$re" <<< "$1" | sed -E "s/$re.*/\1/"; return 0; }
 # Every ACCEPT line is cut to 200 characters (san), so the FAIL lines carry 12-hex prefixes and the INFO line the full values.
 c12() { if [ -n "$1" ]; then printf '%s' "${1:0:12}"; else printf none; fi; }
 if ! git -C "$GD" cat-file -e "HEAD:$R7VPATH/SHA256SUMS" 2>/dev/null; then
   bad wrapper "this clone's HEAD has no \$R7/verify/SHA256SUMS: no reviewed wrapper packet to bind 4.6, the gate call and the confirm to (check out the reviewed commit)"
 else
   RPK=$(git -C "$GD" cat-file blob "HEAD:$R7VPATH/SHA256SUMS" | sha256sum | cut -c1-64)
-  WV=$(wpk "$(rd "$VS")"); WD=$(wpk "$(rd "$VD")"); WE=$(wpk "$(rd "$CF")")
+  WV=$(wpk "$C" version); WD=$(wpk "$D" "$VMODE"); WE=$(wpk "$E" version)   # r13: the texts (c), (d), (h) parsed, never reread
   echo "INFO wrapper: reviewed packet at HEAD $RPK; 4.6 ${WV:-none}; gate call ${WD:-none}; confirm ${WE:-none}; --wrapper-packet ${WPARG:-none}"
   if [ "$TR" = production ] && [ -z "$WPARG" ]; then
     bad wrapper "--wrapper-packet <P_VERIFY of the reviewed pin table> is required (the reviewed packet at HEAD is $RPK)"
   elif [ -n "$WPARG" ] && [ "$WPARG" != "$RPK" ]; then
     bad wrapper "pin table and HEAD disagree: --wrapper-packet $(c12 "$WPARG"), reviewed packet at HEAD $RPK (check the pin table and the checkout)"
   elif [ -z "$WV" ] || [ -z "$WD" ] || [ -z "$WE" ]; then
-    bad wrapper "need one header 'pinned-bundle=<hex> wrapper-packet=<hex> key=' (token once) per input: 4.6 [$(c12 "$WV")], verdict [$(c12 "$WD")], confirm [$(c12 "$WE")]; pre-r12 wrappers record none"
+    bad wrapper "need one wrapper header per input with mode, transport=$TR and wrapper-packet= on that one line (token once): 4.6 [$(c12 "$WV")], verdict [$(c12 "$WD")], confirm [$(c12 "$WE")]; pre-r12 wrappers record none"
   elif [ "$WV" != "$RPK" ] || [ "$WD" != "$RPK" ] || [ "$WE" != "$RPK" ]; then
     bad wrapper "not the reviewed packet at HEAD $(c12 "$RPK"): 4.6 ran $(c12 "$WV"), the gate call $(c12 "$WD"), the confirm $(c12 "$WE"); export V7 again from the reviewed commit, repeat 4.6, gate call, confirm"
   else good wrapper "4.6, the gate call and the confirm each ran wrapper packet $RPK = the reviewed packet at HEAD${WPARG:+ = --wrapper-packet}"; fi

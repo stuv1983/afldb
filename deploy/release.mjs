@@ -1196,8 +1196,21 @@ function serviceRelease(opts) {
   return { pid, cwd: readlinkSync(`/proc/${pid}/cwd`) };
 }
 
-function afterSwitch(id, root, attendedWindow) {
-  log('next, NOW and attended, as root in the owner\'s admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb');
+/**
+ * The operator's next step after a link switch. `holdId` (R6 r13) names the access hold a promotion ran under: its restart is
+ * protected work of that hold, so the only restart printed is the leased one. A bare `systemctl restart afldb` would activate
+ * the new release where `use --hold-id` would refuse. Rollback and unheld promotion keep the ordinary instruction.
+ */
+export function restartInstruction(holdId = null) {
+  if (holdId !== null) {
+    return `next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold ${holdId}: `
+      + `afldb-phase4.sh use --hold-id ${holdId} -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)`;
+  }
+  return 'next, NOW and attended, as root in the owner\'s admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb';
+}
+
+function afterSwitch(id, root, attendedWindow, holdId = null) {
+  log(restartInstruction(holdId));
   log(`then: node deploy/release.mjs status --expect ${id}${rootArg(root)}`);
   if (attendedWindow) {
     log('the activation window is OPEN: `current` names the new release but the service still runs the old one; any '
@@ -1513,10 +1526,8 @@ function promoteUnderLinksLock(opts, id, now, root, notAfter, holdId, access) {
     event(root, 'promote', { id, previous: current, attended: true, hostGateSkipped: gate.skipped, window: gate.window,
       ...(notAfter !== null ? { notAfter } : {}), ...(hold !== null ? { accessHold: hold } : {}) });
     log(`PROMOTED ${id}; previous ${current ?? '(none)'}. The running service is unchanged until it restarts.`);
-    afterSwitch(id, root, true);
-    if (hold !== null) {
-      log(`R6 r12: the restart is protected work of access hold ${holdId}: as root, afldb-phase4.sh use --hold-id ${holdId} -- systemctl restart afldb`);
-    }
+    // R6 r13 (Astra MED 1): a held promotion prints only the leased restart, never the bare one.
+    afterSwitch(id, root, true, hold !== null ? holdId : null);
     return 0;
   });
 }

@@ -14,6 +14,7 @@
 # arm under a hold, paused by r12-pause.cjs where Astra paused it; after every scenario that made a use lease, no process holds it.
 # The container has CAP_SYS_PTRACE (p4-host.sh, r12) so that root, as on production, can read /proc/<pid>/fd of arm's processes:
 # without it the lessee lists and every leases=none check would be blind to arm (iteration run it1, 29 Nov).
+# r13 (29 Nov 2026, Astra MED 1): a held promotion prints only the leased restart; rollback keeps the ordinary one.
 # Usage: bash p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -26,6 +27,7 @@ fresh() { env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --no
 OKS=1; WHY=
 need() { if [ "$2" = 0 ]; then L CHECK "ok   $1"; else L CHECK "FAIL $1"; OKS=0; WHY="$WHY $1;"; fi; }
 has() { grep -qF -- "$2" <<< "$1"; }
+BARE='never sudo in this arm session: systemctl restart afldb'   # r13 (Astra MED 1): the unleased restart line
 snap() { sha256sum /etc/sudoers /etc/sudoers.d/* /etc/group /etc/gshadow; stat -c '%n %u %g %a' /etc/sudoers /etc/sudoers.d /etc/sudoers.d/*; id arm; sudo -n -l -U arm 2>&1 < /dev/null; }
 snapa() { snap; echo "epoch $(cat $AED/epoch 2>/dev/null || echo none) applied $(cat $AED/applied 2>/dev/null || echo none) log $(wc -l < $AED/changes.log 2>/dev/null || echo 0)"; }
 epoch() { cat $AED/epoch 2>/dev/null || echo none; }
@@ -654,12 +656,15 @@ promote-after-check-eof) # r12: promotion paused AFTER its final check, just bef
   prom_resume
   [ $PRC = 0 ] && has "$POUT" "release: PROMOTED $RB; previous $RA." && has "$POUT" "afldb-phase4.sh use --hold-id $H -- systemctl restart afldb"
   need "the promotion completed (exit 0) and names the restart under the hold" $?
+  ! has "$POUT" "$BARE" && [ "$(grep -c 'systemctl restart afldb' <<< "$POUT")" = 1 ]
+  need "r13: the held promotion prints only the leased restart (no bare systemctl restart afldb)" $?
   [ "$(readlink $RR/current) $(readlink $RR/previous)" = "releases/$RB releases/$RA" ]; need "links current=$RB previous=$RA" $?
   tail -n 1 $RR/events.log | grep -q "\"accessHold\":{\"holdId\":\"$H\",\"epoch\":\"$E1\",\"boot\":\"$BOOT\"}"; need "the promote event records accessHold {holdId, epoch, boot}" $?
   [ "$(epoch)" = "$E1" ]; need "the access epoch was unchanged through the switch" $?
   hold_wait; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 1 none; no_record; lock_free; ln_none
   run both asarm $NODE $CHK/deploy/release.mjs rollback --to $RA --attended --root $RR --no-live --access-hold "$H"
   [ $RC = 0 ] && has "$OUT" "--access-hold ignored: a rollback (the emergency path) is never gated by an access hold"; need "rollback with no hold at all: exit 0, --access-hold ignored" $?
+  has "$OUT" "$BARE" && ! has "$OUT" "use --hold-id"; need "r13: rollback keeps the ordinary restart instruction" $?
   [ "$(readlink $RR/current) $(readlink $RR/previous)" = "releases/$RA releases/$RB" ]; need "rolled back: current=$RA previous=$RB" $?
   inval "after the hold"
   X="pause-after-check:EOF->RELEASING,invalidate=REFUSED,switch completes(exit 0,accessHold in event),epoch unchanged,RELEASED after promote,rollback ungated";;
@@ -674,6 +679,7 @@ promote-checks)        # r12: promote --access-hold with no use lease, with anot
   [ "$(lk)" = "$L0" ]; need "nothing changed" $?
   prom_now "$H"; [ $RC = 0 ] && has "$OUT" "release: access hold $H ACTIVE (epoch $E1); its use lease is held until this promotion ends" && has "$OUT" "release: PROMOTED $RB"
   need "the ACTIVE hold: PROMOTED, exit 0" $?
+  has "$OUT" "afldb-phase4.sh use --hold-id $H -- systemctl restart afldb" && ! has "$OUT" "$BARE"; need "r13: only the leased restart is printed" $?
   ln_none
   hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none
   grep -q "waited-s=0)" <<< "$HOUT"; need "nothing to wait for at release (waited-s=0)" $?
