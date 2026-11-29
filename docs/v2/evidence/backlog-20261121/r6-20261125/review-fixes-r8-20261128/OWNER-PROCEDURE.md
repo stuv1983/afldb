@@ -1,4 +1,27 @@
-# OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, 29 Nov 2026)
+# OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11 and r12, 29 Nov 2026)
+
+**r12 amendment (Astra's OPEN 1, release case 3, and OPEN 2, F1, on draft PR 5, 29 Nov 2026; PREPARED, NOT RUN; both OPEN pending
+Astra's re-review).** Record: [../review-fixes-r12-20261129/README.md](../review-fixes-r12-20261129/README.md). It amends r11 items 1, 3
+and 4 below; where r11 text and r12 text disagree, r12 governs and the r11 text is history.
+
+1. **The access lock is held across the protected work (§A `adm-hold`, `adm-use-restart`; Phase 4 'Consuming a GO').** r11's
+   `hold-status` bracket around P2–P5 is **withdrawn**: a status check proves only that the hold was active at that moment, and the
+   owner could release in between. An r12 hold also creates a **use lease**, `/run/afldb-access/use.lock`. Every protected step takes it
+   SHARED and checks, under it, that the named hold is ACTIVE on the live epoch and boot: `release.mjs promote --access-hold <id>`
+   (checked before validation and again immediately before the link switch, holding the lease for the whole promotion), the owner's
+   restart through `afldb-phase4.sh use --hold-id <id> -- systemctl restart afldb`, and the r12 successor release scripts P2–P5 (their
+   `LEASE` preamble; P3's build takes it inside its own tmux session). Ending a hold (`release`, end of input, INT, TERM or HUP) first
+   marks it `releasing`, so that no new lessee is admitted, then **waits until every lessee has ended** before it unlocks; while it waits,
+   `apply`, `backout` and `invalidate` still refuse. A hold killed with `kill -9` cannot wait, but every access change also takes the
+   lease EXCLUSIVELY, so it still refuses while any lessee runs. `hold-status` names each lessee and the root kill line.
+2. **The wrapper packet is bound at acceptance, for both gates (§A `ws-4.6`, `ws-gate-g0`, `ws-gate-ngpre`, `ws-accept`).** The
+   wrapper verifies its own packet against the `SHA256SUMS` beside it before any call and prints its digest (`P_VERIFY`) in every
+   header as `wrapper-packet=`. `ws-accept` passes `--wrapper-packet "$P_VERIFY"`; the checker's part (j) requires 4.6, the gate
+   verdict and the confirm to carry the packet digest of `HEAD:$R7/verify/SHA256SUMS` of the reviewed checkout, for `release-g0` and
+   `ng-pre` alike. A verdict made by an export that is not the reviewed packet is `failed=wrapper`.
+3. **Pins.** The reviewed pin table changes: `REV`, `P_VERIFY`, `P_PHASE4` and `P_ACCEPT` (§0); `P_BUNDLE`, `P_BACKUP` and
+   `P_OWNERCHECKS` are unchanged. The r11 values (`REV fc00ac53…`, `P_VERIFY 5fad80b9…`, `P_PHASE4 7420e35d…`, `P_ACCEPT 12ab8b02…`)
+   are superseded and must not be used.
 
 **r11 amendment (Astra's open cases 2 and 3 on draft PR 5, 29 Nov 2026; PREPARED, NOT RUN).** Record:
 [../review-fixes-r11-20261129/README.md](../review-fixes-r11-20261129/README.md). §A below is now the **only active form** of the
@@ -25,7 +48,7 @@ commands it covers; a table row that names a block runs that block, as printed.
    owner decision or measurement supports the exact values (r11 README, 'Time limits'). They are expiry checks only; the access epoch
    and the hold, not these limits, carry the access-change guarantee.
 
-## A. Active command blocks (r11): set once, then run in order
+## A. Active command blocks (r11, amended r12): set once, then run in order
 
 Rules for every block:
 
@@ -39,20 +62,21 @@ Rules for every block:
   rehearsal, which runs every other block exactly as printed.
 
 ```bash
-# BLOCK ws-vars [WS] (r11): once per workstation shell, in the owner's clone checked out at the current reviewed head
+# BLOCK ws-vars [WS] (r11; r12 pins): once per workstation shell, in the owner's clone checked out at the current reviewed head
 CK=$(git rev-parse --show-toplevel)
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
-REV=fc00ac5349d323a66865084410b57a10fa347eb8
+R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
+REV=fb42486215d074dbe7d4a2774caf5134f14a5a87
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b
+P_VERIFY=60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
 P_BUNDLE=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
-P_PHASE4=7420e35d8a7ae165229be06b050ab842a99fe750f809a063be6df4dcc0df2408
-P_ACCEPT=12ab8b0255299cec84c563fe337caf769ccf344fc7a38424d73b9f36b755e05e
+P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
+P_ACCEPT=16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51
 AC=~/afldb-r9-accept
 KH=~/.ssh/afldb_owner_known_hosts
 chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
@@ -114,16 +138,16 @@ ADM 'umask 077; set -C; cat > ~/afldb-r8-stage.tar' < ~/afldb-r8-stage.tar && ec
 ```
 
 ```bash
-# BLOCK adm-vars [ADM-ROOT] (r11): first, in EVERY new admin root session; the values are typed from the workstation, never read from production
+# BLOCK adm-vars [ADM-ROOT] (r11; r12 pins): first, in EVERY new admin root session; the values are typed from the workstation, never read from production
 export PATH=/usr/sbin:/usr/bin LC_ALL=C; umask 022; cd /
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b
+P_VERIFY=60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
-P_PHASE4=7420e35d8a7ae165229be06b050ab842a99fe750f809a063be6df4dcc0df2408
+P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
 TAR_SHA=<the TAR_SHA value ws-stage printed on the workstation>
 P4=/root/afldb-r10-phase4; T=/home/afldb-admin/afldb-r8-stage.tar; X=/root/afldb-r8-extract; OC=/root/afldb-r8-owner-checks; BK=/root/afldb-r8-backup; VF=/root/afldb-r8-verify
 chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
@@ -189,49 +213,54 @@ bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version
 ```
 
 ```bash
-# BLOCK ws-4.6 [WS] (contacts production): the version check after 4.4 and 4.5
+# BLOCK ws-4.6 [WS] (contacts production; r12 header check): the version check after 4.4 and 4.5
 bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version 2>&1 | tee "$AC/afldb-r9-4.6.txt"
+grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$P_BUNDLE wrapper-packet=$P_VERIFY key=" "$AC/afldb-r9-4.6.txt" && echo "PASS ws-4.6 wrapper-packet=P_VERIFY" || echo "STOP ws-4.6: the wrapper header does not carry wrapper-packet=$P_VERIFY (not the reviewed packet, or a wrapper older than r12): do not run ws-accept"
 ```
 
 ```bash
-# BLOCK ws-gate-g0 [WS] (contacts production): release G0 (and R6 A-4r7), then the confirm call after the one-minute spacing of section 0
+# BLOCK ws-gate-g0 [WS] (contacts production; r12 header checks): release G0 (and R6 A-4r7), then the confirm call after the one-minute spacing of section 0
 G0DATE=<the gate date, YYYY-MM-DD>
 bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"; cat "$AC/g0.txt"; sleep 61
 bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version > "$AC/confirm.txt" 2>&1; cat "$AC/confirm.txt"
+grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$P_BUNDLE wrapper-packet=$P_VERIFY key=" "$AC/g0.txt" && echo "PASS ws-gate-g0 G0 call wrapper-packet=P_VERIFY" || echo "STOP ws-gate-g0 G0 call: the wrapper header does not carry wrapper-packet=$P_VERIFY (not the reviewed packet, or a wrapper older than r12): do not run ws-accept"
+grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$P_BUNDLE wrapper-packet=$P_VERIFY key=" "$AC/confirm.txt" && echo "PASS ws-gate-g0 confirm call wrapper-packet=P_VERIFY" || echo "STOP ws-gate-g0 confirm call: the wrapper header does not carry wrapper-packet=$P_VERIFY (not the reviewed packet, or a wrapper older than r12): do not run ws-accept"
 ```
 
 ```bash
-# BLOCK ws-gate-ngpre [WS] (contacts production): R6 A-2, the NG-PRE gate call; then run ws-gate-g0 (A-4r7, which ends with the confirm call)
+# BLOCK ws-gate-ngpre [WS] (contacts production; r12 header check): R6 A-2, the NG-PRE gate call; then run ws-gate-g0 (A-4r7, which ends with the confirm call)
 CURRENT_ID=<CURRENT_ID as printed by r6-tuesday-handoff.sh on the Tuesday sitting record (R6 plan section 1)>
 R4=<the R4 value of the R6 plan section 1>
 WINDOW=<the WINDOW value of the R6 plan section 1>
 TUESDAY=<TUESDAY as printed by r6-tuesday-handoff.sh on the Tuesday sitting record>
 ATTESTED=<ATTESTED as printed by r6-tuesday-handoff.sh on the Tuesday sitting record>
-bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" a2 accepted "$CURRENT_ID" r3:yes "$R4" "$WINDOW" "$TUESDAY" "$ATTESTED" > "$AC/a2.txt" 2>&1; echo $? > "$AC/a2.exit"; cat "$AC/a2.txt"; sleep 61
+bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" a2 accepted "$CURRENT_ID" r3:yes "$R4" "$WINDOW" "$TUESDAY" "$ATTESTED" > "$AC/a2.txt" 2>&1; echo $? > "$AC/a2.exit"; cat "$AC/a2.txt"
+grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$P_BUNDLE wrapper-packet=$P_VERIFY key=" "$AC/a2.txt" && echo "PASS ws-gate-ngpre A-2 call wrapper-packet=P_VERIFY" || echo "STOP ws-gate-ngpre A-2 call: the wrapper header does not carry wrapper-packet=$P_VERIFY (not the reviewed packet, or a wrapper older than r12): do not run ws-accept"; sleep 61
 ```
 
 The confirm call comes at least a minute after the gate call (§0 'Connections'; `sleep 61`) and at most 10 minutes before
 `ws-accept` (a proposed default, r11 note 5): run `ws-accept` straight after it.
 
 ```bash
-# BLOCK ws-accept [WS] (r11; reads the authoritative remote): the checker, from CK, immediately after the confirm call
+# BLOCK ws-accept [WS] (r11; r12 --wrapper-packet; reads the authoritative remote): the checker, from CK, immediately after the confirm call
 GATE=<release-g0 for the release gate, or ng-pre for R6>
 rm -f "$AC/accept.txt" "$AC/accept.exit"
 case "$GATE" in release-g0) VD=g0; PR=--pin-rev;; ng-pre) VD=a2; PR=;; *) VD=;; esac
 [ -n "$VD" ] && (cd "$CK/$R9/accept" && chk "$(sha256sum < SHA256SUMS | cut -c1-64)" "$P_ACCEPT" "checker pin" && sha256sum -c --strict SHA256SUMS) &&
-bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate "$GATE" --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/$VD.txt" --verdict-exit "$(cat "$AC/$VD.exit")" --confirm "$AC/confirm.txt" ${PR:+"$PR" "$PINREV"} > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt" 2>/dev/null || echo "STOP ws-accept: GATE is neither release-g0 nor ng-pre, or the checker pin failed"
+bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate "$GATE" --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/$VD.txt" --verdict-exit "$(cat "$AC/$VD.exit")" --confirm "$AC/confirm.txt" --wrapper-packet "$P_VERIFY" ${PR:+"$PR" "$PINREV"} > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt" 2>/dev/null || echo "STOP ws-accept: GATE is neither release-g0 nor ng-pre, or the checker pin failed"
 ```
 
 `GATE=ng-pre` judges the A-2 verdict (`$AC/a2.txt`) and passes no `--pin-rev`. Only a final line
 `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …` with exit 0, **carrying
 `checker-rev=` and `authority-record=` with the same commit** (`git ls-remote https://github.com/stuv1983/afldb.git
 refs/tags/afldb-gate-reviewed^{}` shows it), is GO. A GO line without those two fields came from a checker older than r11, which
-cannot see a revocation: it is **not** an acceptance. Write down
+cannot see a revocation: it is **not** an acceptance. r12: the GO line also carries `wrapper-packet=`, which must equal `P_VERIFY`; a GO
+line without it came from a checker older than r12, which does not bind the wrapper packet: it is **not** an acceptance either. Write down
 its `access-epoch=`, `boot=`, `checker-rev=` and (release) `pin-rev=` values: the next block needs the first two, and the release or
 R6 record keeps all four.
 
 ```bash
-# BLOCK adm-hold [ADM-ROOT] (r11): consume the GO inside an access hold; leave this session open until the action it protects is done
+# BLOCK adm-hold [ADM-ROOT] (r11; r12 lease): consume the GO inside an access hold; leave this session open until the action it protects is done
 E=<the access-epoch= value of the GATE ACCEPT ... GO line>
 B=<the boot= value of the GATE ACCEPT ... GO line>
 (cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"
@@ -241,13 +270,31 @@ Run `adm-hold` in the interactive admin root terminal: it waits for the line `re
 so it is never fed from a pipe or a file. The hold checks only that the typed epoch and boot are the live ones; that the GO is current
 (its age, its gate) is the checker's part, so type `E` and `B` only from the GO line `ws-accept` has just printed. If a hold session
 hangs or is lost, `hold-status` names its hold-id and `/run/afldb-access/hold` its `pid=`: type `release` in its terminal, or
-`kill <pid>` as root (TERM releases the lock and removes the record); a back-out refused with `an access hold is active` can run as
-soon as the hold is released.
+`kill <pid>` as root; a back-out refused with `an access hold is active` can run as soon as the hold is released. *(r11 text, superseded
+by r12: "TERM releases the lock and removes the record".)* **r12:** `release`, end of input, INT, TERM and HUP all end the hold the same
+way: `PHASE4 HOLD RELEASING …` (no new protected step is admitted from then on), then, once no protected step holds the use lease,
+`PHASE4 HOLD DRAINED …` and `PHASE4 HOLD RELEASED …`. While it waits it names each step still running and prints the root kill line;
+end that step (or let it finish) and the hold unlocks. A back-out that cannot wait for a running promotion or restart therefore
+means: end that step first.
 
 `PHASE4 HOLD ACTIVE hold-id=<id> …` means the GO may be used now. `PHASE4 HOLD REFUSED: VOID …` means an access change was recorded
 after the GO was confirmed: the GO is void; repeat 4.4–4.6, the gate call, the confirm and `ws-accept`. When the protected action
 has finished, type `release` in this session (→ `PHASE4 HOLD RELEASED …`). Phase 4 'Consuming a GO' says which action each gate
-protects, how a root action runs as the hold's own child, and how an action that cannot run as its child is bracketed.
+protects, how a root action runs as the hold's own child, and (r12) how every other protected step takes the hold's use lease. *(r11
+text, superseded: "how an action that cannot run as its child is bracketed".)*
+
+```bash
+# BLOCK adm-use-restart [ADM-ROOT] (r12): the owner's restart after P4, as protected work of the ACTIVE hold (a second [ADM-ROOT] session, adm-vars first)
+HOLD_ID=<the hold-id= value that PHASE4 HOLD ACTIVE printed in the adm-hold session>
+(cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh use --hold-id "$HOLD_ID" -- /usr/bin/systemctl restart afldb
+systemctl show afldb -p InvocationID
+journalctl -u afldb -n 20 --no-pager | grep 'serving build'
+```
+
+`PHASE4 USE ACTIVE hold-id=<id> …` then `PHASE4 USE DONE hold-id=<id> command-exit=0` (exit 0) means the restart ran under the lease
+of that hold, on the GO's epoch and boot. `PHASE4 USE REFUSED …` (exit 1) means nothing was run: the hold is not ACTIVE (released,
+releasing, killed, or another id), the epoch or boot changed, or an access change holds the lease. Then do not restart under this GO;
+the recovery is in the release RUNBOOK §6 (rollback) or a new hold on a GO that is still current.
 
 **r10 amendment (Astra's four acceptance cases on draft PR 5; PREPARED, NOT RUN).** Record: [../review-fixes-r10-20261128/README.md](../review-fixes-r10-20261128/README.md).
 
@@ -353,15 +400,15 @@ not). Superseded r11 round-1 values (pin commit 8434f2e6, never published), neve
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `fc00ac5349d323a66865084410b57a10fa347eb8` (`REV`) | the revision whose bytes are installed | `git rev-parse --verify "$REV^{commit}"` |
+| `fb42486215d074dbe7d4a2774caf5134f14a5a87` (`REV`) | the revision whose bytes are installed (r12) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
-| `5fad80b9cba508e1cf146158e7ea1ab1695ba4b0e2b493f067a84bea581a9b0b` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (r11: the wrapper gained `--known-hosts`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
+| `60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
 | `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
 | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
-| `7420e35d8a7ae165229be06b050ab842a99fe750f809a063be6df4dcc0df2408` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
-| `12ab8b0255299cec84c563fe337caf769ccf344fc7a38424d73b9f36b755e05e` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
+| `d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`; r12: the use lease and `use`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
+| `16f517e6c3fda4ff33dfc34c54a43c9143f56395f6ae0dbb6ad43d862eed0e51` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check; r12: part (j), the wrapper packet) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
 
-Paths used below: `R7`, `R8`, `R9`, `R10` and `R11` exactly as §A `ws-vars` sets them on [WS] and `adm-vars` sets them in
+Paths used below: `R7`, `R8`, `R9`, `R10`, `R11` and `R12` exactly as §A `ws-vars` sets them on [WS] and `adm-vars` sets them in
 [ADM-ROOT].
 
 **Historical gates are unchanged.** A-2 is dated 2026-11-25, g0 accepts 2026-11-24..29, and the P4 cutoff was 24 Nov 11:30. The
@@ -637,6 +684,17 @@ A GO line is used only inside an access hold (§A `adm-hold`):
 
 * **Where each GO is consumed.** Release G0: before release P2. The actions that rely on it are P2 to P4 (arm-run release
   scripts), the owner's restart in [ADM-ROOT] and P5. R6 NG-PRE: the reboot E-1, typed by the owner in [ADM-ROOT].
+* **r12: the use lease (OPEN pending Astra's re-review).** An r12 hold creates `/run/afldb-access/use.lock` (root:arm 0640; arm can
+  only read it). A protected step opens it, takes it **shared** without waiting, and then, under it, reads the hold record and
+  requires: that hold-id, `state=active`, the hold's process alive (pid and start time), the live boot and the live access epoch equal
+  the record's. Otherwise it changes nothing and exits nonzero. It keeps the lease until the step ends (children inherit it). The
+  steps: P2–P5 of the r12 successor release scripts (`$R12/successor/`, each taking `HOLD_ID`), `release.mjs promote --access-hold
+  <id>` inside P4 (checked again immediately before the link switch), and `adm-use-restart`. Ending a hold first rewrites its record to
+  `state=releasing`, so every later check refuses, then takes the lease **exclusively**, waiting (in 30 s rounds, naming the lessees
+  and the root kill line) until every lessee has ended, and only then unlocks the access lock. Every access change (`apply`,
+  `backout`, `invalidate`) takes the lease exclusively without waiting right after the access lock, so it refuses while any lessee
+  runs, even after a `kill -9` of the hold. The race of r11 (a status check, then a release, then the step) is closed: a step admitted
+  before `releasing` holds the lease, and the hold cannot unlock until it ends; a step that checks after `releasing` refuses.
 * **The hold.** `afldb-phase4.sh hold --epoch E --boot B` takes the root lock `/var/lib/afldb-access/lock`, which `apply`, `backout`
   and `invalidate` also take, exclusively and without waiting, before they write an epoch or change anything. Holding that lock, it
   reads the live epoch (`/var/lib/afldb-access/epoch`) and boot id and compares them with the GO line's `access-epoch=` and `boot=`.
@@ -653,7 +711,8 @@ A GO line is used only inside an access hold (§A `adm-hold`):
   `env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B" -- systemctl reboot`.
   `systemctl reboot` returns once the reboot job is queued, so `RELEASED` can print before shutdown completes; the reboot was
   already ordered under the matching epoch, and the next boot voids every GO of this boot anyway.
-* **An action that cannot be its child** (release P2–P5, which arm's session runs, and the restart typed in another [ADM-ROOT]
+* *(r11, superseded by r12's use lease and withdrawn: the bracket below proves only that the hold was active at two moments.)*
+  **An action that cannot be its child** (release P2–P5, which arm's session runs, and the restart typed in another [ADM-ROOT]
   session) is bracketed: with `adm-hold` open, run in a second [ADM-ROOT] session, immediately before P2 and again after P5,
   `env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold-status --hold-id <the hold-id ACTIVE printed>`.
   Both must print `PHASE4 HOLD STATUS ACTIVE hold-id=<that id> …` and exit 0, and both outputs go into the release record. The same
@@ -663,7 +722,7 @@ A GO line is used only inside an access hold (§A `adm-hold`):
   compares the epoch again. A protected command that fails ends the hold with `command-exit=<n>`; access changes (a back-out
   included) are then possible again.
 
-Residuals of the hold (r11):
+Residuals of the hold (r11; r12 additions at the end of this list):
 
 * **Changes outside the supported paths.** An access change made by hand (an admin editing sudoers, groups, keys or PAM, or a change
   at the provider) takes no lock and writes no epoch, so neither the epoch nor the hold can see it. The rule: no access change is made
@@ -671,12 +730,21 @@ Residuals of the hold (r11):
   the change with `afldb-phase4.sh invalidate --reason …`, which voids the GO (an `invalidate` attempted while the hold is active is
   itself refused). 4.4's owner checks remain the only detection, as in r10. A root write to the epoch file that bypasses the script is
   not prevented; it is detected at release (`PHASE4 HOLD FAIL …`, exit 4) and by `hold-status` (`… STATUS FAIL …`, exit 1).
-* **PENDING STU'S DECISION (not approved; no exclusive maintenance interval is recorded as approved).** The release's P2–P5 run
+* *(r11, superseded by r12: the steps now take the use lease, so this decision is replaced by D4 of the r12 record.)*
+  **PENDING STU'S DECISION (not approved; no exclusive maintenance interval is recorded as approved).** The release's P2–P5 run
   from arm's session, outside the hold's process tree. The bracket proves that the supported paths were locked out from before P2 to
   after P5. It does not enforce that the owner starts P2 only after `ACTIVE` and releases only after P5; the saved bracket outputs
   attest that order. Stu decides whether this bracket is acceptable for a release, or whether the next release packet must make its
   gated steps check the hold themselves. That second option needs a new, reviewed release packet: the 17822b29 packet is historical
   and its P4 cutoff has passed.
+* **r12: what the lease does not cover.** Only the steps that take it are protected: a command typed by hand in an arm or root
+  session, outside P2–P5, `promote --access-hold` and `use`, is not. A root process can open the lease file and hold it shared
+  without checking the hold (a squatter); that delays the hold's unlock (it is named in `RELEASING`, with the kill line) but admits no
+  step. *(r12 round 2, review F-01)* So can any process of arm's group, since the lease is root:arm 0640, and while it holds the
+  lease `apply`, `backout` and `invalidate` refuse. A holder that keeps coming back is ended by the remedy printed with every kill
+  line: as root, `chmod 0600 /run/afldb-access/use.lock` first (descriptors already open are kept, but no non-root process can open
+  it again), then kill the holders; the next `hold` restores root:arm 0640 (rehearsed: `lease-squatter`, respawning squatter). P3's build runs under the lease in its own tmux session; that path is not exercised by the harness (r12 README, residuals).
+  The release candidate 17822b29's `release.mjs` predates `--access-hold`, so the successor P4 STOPs there by design (D4).
 * **Expiry is separate.** The hold checks no time. The checker's limits (3 h, 1 h, 10 min, 5 min) are expiry checks and are
   proposed defaults pending owner acceptance (r11 README, 'Time limits').
 
@@ -907,6 +975,6 @@ The rehearsal does **not** exercise:
 | 4.3 | new `ADM`; `sudo -k; sudo -v` | [WS], [ADM] | admin path survives | fails: back-out in [CON] with **the back-out command printed for this attempt** (`… backout --state <dir> --seal <sha256>`) → `PHASE4 BACKOUT RESULT PASS` |
 | 4.4–4.6 | `BOOT-ID` and `ACCESS-EPOCH` lines plus the Phase 2 command `\| tee /root/afldb-r9-4.4.txt`; a new [ADM-ROOT] (`adm-vars` first) with both install checks and `verify-verify-install.sh --role prod`, after `BOOT-ID` and `ACCESS-EPOCH` lines, `\| tee /root/afldb-r9-4.5.txt`; copy both to [WS] (4.5a); block `ws-4.6` | [ADM-ROOT], [WS] | `OWNER CHECKS RESULT PASS`; both installs intact with arm out of `sudo`; VERSION PASS after both; all three saved on [WS], one access epoch | BLOCKED or FAIL: F1 stays open. **Any later permission change or back-out voids all three and the gate verdict, same boot and inside 3 h included: repeat 4.4–4.6 and G** (record an outside change first with `afldb-phase4.sh invalidate --reason …`) |
 | G | blocks `ws-gate-g0` (or its NG-PRE form: the gate call saved with its exit status, then **immediately** the confirm call), then `ws-accept` at once (from `CK`; release-g0 with `--pin-rev "$PINREV"`) | [WS] | `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …`, exit 0, with `checker-rev=` and `authority-record=` | any other final line (`failed=authority` included): **NO-GO** (no release, no reboot) |
-| H | block `adm-hold` with the GO line's `access-epoch=` and `boot=`; a root action as its child (`… hold … -- systemctl reboot`), or a bracket of `hold-status --hold-id <id>` before and after (release P2–P5); then `release` | [ADM-ROOT] | `PHASE4 HOLD ACTIVE …` before the action; no supported access change can run until `PHASE4 HOLD RELEASED …` | `PHASE4 HOLD REFUSED: VOID …`: the GO is void; repeat 4.4–4.6, G and H. A bracket that does not show the same hold-id ACTIVE twice: record it and stop (Phase 4 'Consuming a GO') |
+| H | block `adm-hold` with the GO line's `access-epoch=` and `boot=`; a root action as its child (`… hold … -- systemctl reboot`); r12: every other protected step takes the hold's use lease (release P2–P5 of `$R12/successor/` with `HOLD_ID`, `promote --access-hold`, block `adm-use-restart`); then `release`, which waits for those steps *(r11 bracket of `hold-status` before and after: withdrawn)* | [ADM-ROOT] | `PHASE4 HOLD ACTIVE …` before the action; no supported access change can run until `PHASE4 HOLD RELEASED …` | `PHASE4 HOLD REFUSED: VOID …`: the GO is void; repeat 4.4–4.6, G and H. r12: any `LEASE STOP`, `USE REFUSED` or `release: REFUSED: access hold …`: that step changed nothing; stop (Phase 4 'Consuming a GO') |
 | 4.7 | close [CON] | [CON] | — | only after 4.3–4.6 |
 | S | Qualify an independent off-host endpoint by `$R9/offhost/QUALIFY-OFFHOST.md` (r10 §3: candidate evidence by `candidate-g0`/`candidate-version`, owner review, pin commit, then the gate from an export of that commit; Q1–Q7, record, second reader). streamanator is refused | the endpoint's console / its [ADM-ROOT] / [WS] | G0B independent of streamanator's arm | no committed pin, or the off-host `version` line is not PASS with `qualification=pinned`: G0 STOPs and the release stops before P2. There is no arm-attested alternative |

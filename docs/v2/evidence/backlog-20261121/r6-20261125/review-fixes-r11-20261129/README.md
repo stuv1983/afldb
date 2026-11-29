@@ -5,12 +5,21 @@ changed. R6 stays NO-GO. PR 5 stays draft and unmerged.** Cases 1 (receipt) and 
 r10; their evidence is reused where their implementation and callers did not change (see Verification). Historical sitting artefacts
 and the r7–r10 evidence are unchanged; r11 adds files and amends the operator documents in place, each amendment labelled r11.
 
+> **r12 amendment (29 Nov 2026; [r12 record](../review-fixes-r12-20261129/README.md)).** Astra's review of r11 left two items open:
+> **OPEN 1, release case 3** (a status check just before promotion still leaves a race: the hold can be released after it) and
+> **OPEN 2, F1** (the checker did not bind the wrapper packet that made 4.6, the gate verdict and the confirm, so W1c-style
+> substitution passed, and NG-PRE had no wrapper check at all). The "CLOSED in the repository" statements of this README for cases 2
+> and 3 are **withdrawn**: Astra has not re-reviewed them as closed. After r12 both cases are **OPEN pending Astra's re-review**; D1
+> and D2 remain Stu's decisions, and r11's D3 (the bracket) is superseded by r12's lease and D4. The r11 pin table (`REV fc00ac53…`,
+> `P_VERIFY 5fad80b9…`, `P_PHASE4 7420e35d…`, `P_ACCEPT 12ab8b02…`) is superseded by r12's. Two counts below are corrected in
+> place (r12 label): the suite has 112 cases and the authority rehearsal 17 runs, as the Verification table already said.
+
 ## Result
 
 | Astra case | r11 status | Why |
 |---|---|---|
-| 2 (revocation at acceptance; qualification from a fresh workstation) | **CLOSED in the repository** | the checker asks the authority itself; a stale checkout or export refuses through the real entry point; qualification starts from an empty dedicated known_hosts with console-verified enrolment. Live use waits on D1 |
-| 3 (access change after confirmation) | **CLOSED in the repository, one boundary left to Stu (D3)** | GO is consumed inside the access hold; both orderings, failure, interrupt and retry rehearsed on DEV; the release's arm-run P2–P5 are bracketed, not serialised, pending Stu |
+| 2 (revocation at acceptance; qualification from a fresh workstation) | ~~CLOSED in the repository~~ **r12: OPEN pending Astra's re-review** (F1, her OPEN 2, is fixed in r12) | the checker asks the authority itself; a stale checkout or export refuses through the real entry point; qualification starts from an empty dedicated known_hosts with console-verified enrolment. Live use waits on D1 |
+| 3 (access change after confirmation) | ~~CLOSED in the repository, one boundary left to Stu (D3)~~ **r12: OPEN pending Astra's re-review** (her OPEN 1; the bracket is replaced by the use lease) | GO is consumed inside the access hold; both orderings, failure, interrupt and retry rehearsed on DEV; the release's arm-run P2–P5 are bracketed, not serialised, pending Stu |
 
 **Revisions.** Tested revision (every executable and harness byte): `fc00ac5349d323a66865084410b57a10fa347eb8` (round 2, after the
 independent review). Pin commit (text only on top of it; the reviewed pin table): `1cff256bc1f61ea15da33a55766df40d61c8f0af`.
@@ -57,7 +66,8 @@ B) and supersession at B′ (pin replaced): with the clone and the export still 
 without the authority check (r10's local comparison) still says GO, which is the gap closed. Positive controls: the clone at B′ with
 B′'s pin, `--pin-rev` B′, prints `GO … pin-rev=B′ checker-rev=B′ authority-record=B′` (exit 0). Also refused: an unreviewed tip
 (main past the tag), an unreachable remote, a deleted record, a working-tree edit of the checker, and a `--pin-rev` that is not an
-ancestor of the record. 15 runs, all as expected. The r11 suite (106 cases: the 76 r10 cases plus 30 for part (i)) passes; production
+ancestor of the record. ~~15~~ 17 runs (r12 correction: with the round-2 W1 and W1c), all as expected. The r11 suite (~~106~~ 112 cases
+(r12 correction: the 76 r10 cases plus 36 added in r11, round 2 included)) passes; production
 cases run through the test hook, which never gives GO, so the production path against GitHub itself has never run (no network was
 allowed); its first live run will be the owner's first acceptance after D1.
 
@@ -87,6 +97,9 @@ a streamanator-named key → exit 1 refused; `$V7` 4.6, g0 and confirm exit 0 wi
 command was run once on this workstation's Windows OpenSSH 9.5p2 against streamanator (never production): PASS.
 
 ## Case 3. An access change after confirmation stops the use of GO
+
+> **r12:** OPEN pending Astra's re-review. The `hold-status` bracket described below is withdrawn and replaced by the hold's use lease
+> ([r12 record](../review-fixes-r12-20261129/README.md), Case 3).
 
 **Where GO is consumed.** Release G0 is consumed before release P2; the actions relying on it are P2–P4 (arm-run release scripts),
 the owner's restart in [ADM-ROOT] and P5. R6 NG-PRE is consumed by the reboot E-1, typed by the owner in [ADM-ROOT]. In r10 both
