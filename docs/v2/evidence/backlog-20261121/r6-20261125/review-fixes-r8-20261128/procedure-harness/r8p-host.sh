@@ -20,7 +20,10 @@ up)
   echo "== r8p host up $(date -u +%FT%TZ) host=$(hostname) id=[$(id)] docker $(docker version -f '{{.Server.Version}}') rootless=$(docker info -f '{{range .SecurityOptions}}{{.}} {{end}}' 2>/dev/null | grep -c rootless)"
   if ! docker image inspect "$IMG" > /dev/null 2>&1; then
     mkdir -p "$WS/build"
-    printf 'FROM %s\nLABEL %s\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends systemd systemd-sysv dbus libpam-systemd util-linux coreutils procps passwd sudo acl postgresql-16 postgresql-client-16 openssh-server openssh-client netcat-openbsd python3 tzdata && rm -rf /var/lib/apt/lists/* && systemctl --version | head -1\n' \
+# r13 (29 Nov 2026, environment): streamanator could not reach archive.ubuntu.com or security.ubuntu.com (08:17Z); if the first
+# apt-get update reports Err:, the build rewrites the image's apt sources to the AARNet mirror (apt still verifies the signed
+# Release files). With the archive reachable the build is unchanged. The bytes under test are not affected.
+    printf 'FROM %s\nLABEL %s\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update 2>&1 | grep -q "^Err:" && sed -i "s#http://archive.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g; s#http://security.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g" /etc/apt/sources.list.d/ubuntu.sources; true\nRUN apt-get update && apt-get install -y --no-install-recommends systemd systemd-sysv dbus libpam-systemd util-linux coreutils procps passwd sudo acl postgresql-16 postgresql-client-16 openssh-server openssh-client netcat-openbsd python3 tzdata && rm -rf /var/lib/apt/lists/* && systemctl --version | head -1\n' \
       "$PIN" "$LBL" > "$WS/build/Dockerfile"
     docker build --label "$LBL" -t "$IMG" "$WS/build" > "$WS/build/build.log" 2>&1 || { tail -20 "$WS/build/build.log"; echo "STOP image build failed"; exit 1; }
   fi

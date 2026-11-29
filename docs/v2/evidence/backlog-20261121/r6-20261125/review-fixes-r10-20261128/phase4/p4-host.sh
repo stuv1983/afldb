@@ -28,7 +28,10 @@ docker image inspect "$PIN" > /dev/null 2>&1 || { echo "STOP the pinned base ima
 mkdir -p "$WS/build"
 NODEBIN=/home/arm/.nvm/versions/node/v22.23.2/bin/node   # r12: the DEV host's Node 22 (the version production runs)
 cp "$NODEBIN" "$WS/build/node" || { echo "STOP cannot copy $NODEBIN"; exit 1; }
-printf 'FROM %s\nLABEL %s\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends sudo && rm -rf /var/lib/apt/lists/*\nCOPY node /usr/local/bin/node\nRUN chmod 0755 /usr/local/bin/node && /usr/local/bin/node -v\n' "$PIN" "$LBL" > "$WS/build/Dockerfile"
+# r13 (29 Nov 2026, environment): streamanator could not reach archive.ubuntu.com or security.ubuntu.com (08:17Z); if the first
+# apt-get update reports Err:, the build rewrites the image's apt sources to the AARNet mirror (apt still verifies the signed
+# Release files). With the archive reachable the build is unchanged. The bytes under test are not affected.
+printf 'FROM %s\nLABEL %s\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update 2>&1 | grep -q "^Err:" && sed -i "s#http://archive.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g; s#http://security.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g" /etc/apt/sources.list.d/ubuntu.sources; true\nRUN apt-get update && apt-get install -y --no-install-recommends sudo && rm -rf /var/lib/apt/lists/*\nCOPY node /usr/local/bin/node\nRUN chmod 0755 /usr/local/bin/node && /usr/local/bin/node -v\n' "$PIN" "$LBL" > "$WS/build/Dockerfile"
 docker build --label "$LBL" -t "$IMG" "$WS/build" > "$WS/build/build.out" 2>&1 || { tail -20 "$WS/build/build.out"; echo "STOP image build failed"; exit 1; }
 echo "node in the image: $(sha256sum < "$WS/build/node" | cut -c1-16) $("$NODEBIN" -v) (from $NODEBIN)"
 echo "image $IMG id $(docker image inspect -f '{{.Id}}' "$IMG" | cut -c1-19) from $PIN (tags $(docker image inspect -f '{{.RepoTags}} entrypoint {{.Config.Entrypoint}}' "$PIN"): an Ubuntu 24.04 userland; the entrypoint is replaced by /bin/bash)"

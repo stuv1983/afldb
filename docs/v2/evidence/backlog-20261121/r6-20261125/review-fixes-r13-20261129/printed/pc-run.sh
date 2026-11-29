@@ -2,7 +2,8 @@
 # pc-run.sh, R13 copy (R6 r13, 29 Nov 2026; OPEN pending Astra's re-review): the r12 copy below, unchanged except that the r12
 # tested revision (fb424862...), pin commit (56bd107a...) and P_ACCEPT (16f517e6...), all superseded by r13, join the static scan's
 # list, and the DEV lock is r13's. The c5 counterexamples keep the r11 values: a coherent stale copy (r13 changes only REV and
-# P_ACCEPT). pc-host.sh and pc-blocks.pl are byte-identical copies of r12's. Evidence: ../evidence/printed/.
+# P_ACCEPT). pc-blocks.pl is a byte-identical copy of r12's; pc-host.sh is r12's plus the r13 apt-mirror fallback
+# (environment only). Evidence: ../evidence/printed/.
 # r12 text follows.
 # pc-run.sh, R12 copy (R6 r12, 29 Nov 2026; OPEN pending Astra's re-review): r11's printed-command rehearsal below, unchanged except
 # that the superseded values are now r11's (REV fc00ac53..., P_VERIFY 5fad80b9..., P_PHASE4 7420e35d..., P_ACCEPT 12ab8b02...), added
