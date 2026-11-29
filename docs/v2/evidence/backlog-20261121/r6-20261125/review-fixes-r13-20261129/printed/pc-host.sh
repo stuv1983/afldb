@@ -35,15 +35,15 @@ trap cleanup EXIT
 reply() { printf '@@R11 BEGIN %s@@\n' "$1"; [ -s "$3" ] && sed '$a\' "$3"; printf '@@R11 END %s rc=%s@@\n' "$1" "$2"; }
 echo "== pc-host $RID $(date -u +%FT%TZ) host=$(hostname) id=[$(id)] docker $(docker version -f '{{.Server.Version}}') build-cache-before=[$(cache)]"
 docker image inspect "$PIN" > /dev/null 2>&1 || { echo "STOP the pinned base image $PIN is not present (it is never pulled by this harness)"; exit 1; }
-# r13 (29 Nov 2026, environment): streamanator could not reach archive.ubuntu.com or security.ubuntu.com (08:17Z); if the first
-# apt-get update reports Err:, the build rewrites the image's apt sources to the AARNet mirror (apt still verifies the signed
-# Release files). With the archive reachable the build is unchanged. The bytes under test are not affected.
+# r13 (29 Nov 2026, environment): archive.ubuntu.com and security.ubuntu.com were unreachable or flapping from streamanator
+# (08:17Z, 08:40Z: an index update succeeded and the package downloads then failed), so the build always rewrites the image's
+# apt sources to the AARNet mirror (apt still verifies the signed Release files). The bytes under test are not affected.
 mkdir -p "$WS/build"
 cat > "$WS/build/Dockerfile" <<EOF
 FROM $PIN
 LABEL $LBL
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update 2>&1 | grep -q "^Err:" && sed -i "s#http://archive.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g; s#http://security.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g" /etc/apt/sources.list.d/ubuntu.sources; true
+RUN sed -i "s#http://archive.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g; s#http://security.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g" /etc/apt/sources.list.d/ubuntu.sources
 RUN apt-get update && apt-get install -y --no-install-recommends openssh-client && rm -rf /var/lib/apt/lists/* \\
  && useradd -m -U -s /bin/bash afldb-admin && chmod 0750 /home/afldb-admin
 EOF
