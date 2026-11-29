@@ -8,6 +8,7 @@
 #     --owner-checks <saved 4.4 output> --reverify <saved 4.5 output> --version <saved 4.6 output> \
 #     --verdict <saved wrapper output of the gate call> --verdict-exit <the wrapper's exit status> \
 #     --confirm <saved wrapper output of a version call made AFTER the gate call, immediately before this check> \
+#     --wrapper-packet <P_VERIFY> \
 #     [--pin-rev <rev>] [--rehearsal [--now <UTC>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]
 # GO needs ALL of:
 #  (a) owner checks after Phase 4: first line "BOOT-ID <32 hex>" (printed by root in [ADM-ROOT] before the check), one header
@@ -91,14 +92,23 @@
 #      verified, and part authority ALWAYS FAILS ("stub: ..."), so the stub can never give GO (it is ignored in a rehearsal).
 #      Nothing else can name a production authority. A checker copy older than r11 has no part (i): its GO line has no
 #      checker-rev= or authority-record=, so a GO line without both is not an r11 acceptance.
+# r12 (29 Nov 2026, F1, Astra OPEN 2; OPEN pending Astra's re-review): W1 and W1c used identical saved inputs, because nothing in
+# them identified the workstation wrapper packet. The r12 wrapper verifies its own packet before every call and records its digest:
+#  (j) WRAPPER: for BOTH gates, production and rehearsal, the reviewed packet digest RPK is the sha256 of the blob
+#      HEAD:$R7VPATH/SHA256SUMS of this checker's own clone (HEAD is the authority-verified reviewed commit when (i) passed); absent
+#      is failed=wrapper. 4.6 (--version), the gate verdict and the confirm must each carry exactly one wrapper header
+#      "... pinned-bundle=<64 hex> wrapper-packet=<64 hex> key=..." (positional; the token wrapper-packet= exactly once in the
+#      input), each equal to RPK. Production also REQUIRES --wrapper-packet <the owner's P_VERIFY of the reviewed pin table>, equal
+#      to RPK (rehearsal: checked when given). Else failed=wrapper. The GO line carries wrapper-packet=<RPK>. Residual: the value is
+#      self-attested by the wrapper; it binds a stale or substituted export, not a forged transcript.
 # Final line: GATE ACCEPT [REHEARSAL ]<RELEASE-G0|NG-PRE> GO|NO-GO ...   Exit: 0 GO, 1 NO-GO, 2 usage.
 set -uo pipefail; export LC_ALL=C
 # r11: git reads only this checker's own clone, as committed: no redirected repository, object store, replacement objects or
 # environment-injected configuration
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_NAMESPACE GIT_COMMON_DIR \
   GIT_CONFIG_PARAMETERS GIT_CONFIG_COUNT GIT_REPLACE_REF_BASE; export GIT_NO_REPLACE_OBJECTS=1
-usage() { echo "usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
-OC= RV= VS= VD= CF= VX= GATE= TR=production NOWARG= PINREV= PFULL=
+usage() { echo "usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F --wrapper-packet <P_VERIFY> [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
+OC= RV= VS= VD= CF= VX= GATE= TR=production NOWARG= PINREV= PFULL= WPARG= RPK=   # r12: WPARG (--wrapper-packet), RPK (j)
 PINPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
 R7VPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify   # (g) the wrapper packet that V7 exports
 # r11 (i): the production authority. These constants are the only production authority; no flag or variable replaces them for GO.
@@ -110,6 +120,7 @@ while [ $# -gt 0 ]; do case $1 in
   --verdict-exit) VX=${2:-}; shift 2 || usage;;  --gate) GATE=${2:-}; shift 2 || usage;;
   --confirm) CF=${2:-}; shift 2 || usage;;
   --pin-rev) PINREV=${2:-}; shift 2 || usage; [[ $PINREV =~ ^[0-9a-f]{7,40}$ ]] || usage "--pin-rev must be a commit id (hex)";;
+  --wrapper-packet) WPARG=${2:-}; shift 2 || usage; [[ $WPARG =~ ^[0-9a-f]{64}$ ]] || usage "--wrapper-packet must be the 64-hex P_VERIFY of the reviewed pin table";;   # r12
   --now) NOWARG=${2:-}; shift 2 || usage;;
   --authority-remote) AREM=${2:-}; AREMSET=1; AFLAGS+=" $1"; shift 2 || usage;;
   --authority-ref) AREFARG=${2:-}; AFLAGS+=" $1"; shift 2 || usage; [ -n "$AREFARG" ] || usage "--authority-ref needs a ref name";;
@@ -428,6 +439,30 @@ if [ "$GATE" = release-g0 ]; then
   fi
 fi
 
+# (j) wrapper packet (r12, F1): 4.6, the gate verdict and the confirm ran the reviewed workstation wrapper packet, for BOTH gates --
+GD=$(cd "$(dirname "$0")" && pwd -P)
+WHR="^== afldb-verify-call $TS mode=[^ ]+ transport=[^ ]+ pinned-bundle=[0-9a-f]{64} wrapper-packet=([0-9a-f]{64}) key="
+wpk() { # text: the wrapper-packet value of its one wrapper header (positional), when the token occurs exactly once in the input
+  [ "$(cnt "$WHR" "$1")" = 1 ] && [ "$(grep -o 'wrapper-packet=' <<< "$1" | wc -l)" = 1 ] && grep -E "$WHR" <<< "$1" | sed -E "s/$WHR.*/\1/"; return 0; }
+# Every ACCEPT line is cut to 200 characters (san), so the FAIL lines carry 12-hex prefixes and the INFO line the full values.
+c12() { if [ -n "$1" ]; then printf '%s' "${1:0:12}"; else printf none; fi; }
+if ! git -C "$GD" cat-file -e "HEAD:$R7VPATH/SHA256SUMS" 2>/dev/null; then
+  bad wrapper "this clone's HEAD has no \$R7/verify/SHA256SUMS: no reviewed wrapper packet to bind 4.6, the gate call and the confirm to (check out the reviewed commit)"
+else
+  RPK=$(git -C "$GD" cat-file blob "HEAD:$R7VPATH/SHA256SUMS" | sha256sum | cut -c1-64)
+  WV=$(wpk "$(rd "$VS")"); WD=$(wpk "$(rd "$VD")"); WE=$(wpk "$(rd "$CF")")
+  echo "INFO wrapper: reviewed packet at HEAD $RPK; 4.6 ${WV:-none}; gate call ${WD:-none}; confirm ${WE:-none}; --wrapper-packet ${WPARG:-none}"
+  if [ "$TR" = production ] && [ -z "$WPARG" ]; then
+    bad wrapper "--wrapper-packet <P_VERIFY of the reviewed pin table> is required (the reviewed packet at HEAD is $RPK)"
+  elif [ -n "$WPARG" ] && [ "$WPARG" != "$RPK" ]; then
+    bad wrapper "pin table and HEAD disagree: --wrapper-packet $(c12 "$WPARG"), reviewed packet at HEAD $RPK (check the pin table and the checkout)"
+  elif [ -z "$WV" ] || [ -z "$WD" ] || [ -z "$WE" ]; then
+    bad wrapper "need one header 'pinned-bundle=<hex> wrapper-packet=<hex> key=' (token once) per input: 4.6 [$(c12 "$WV")], verdict [$(c12 "$WD")], confirm [$(c12 "$WE")]; pre-r12 wrappers record none"
+  elif [ "$WV" != "$RPK" ] || [ "$WD" != "$RPK" ] || [ "$WE" != "$RPK" ]; then
+    bad wrapper "not the reviewed packet at HEAD $(c12 "$RPK"): 4.6 ran $(c12 "$WV"), the gate call $(c12 "$WD"), the confirm $(c12 "$WE"); export V7 again from the reviewed commit, repeat 4.6, gate call, confirm"
+  else good wrapper "4.6, the gate call and the confirm each ran wrapper packet $RPK = the reviewed packet at HEAD${WPARG:+ = --wrapper-packet}"; fi
+fi
+
 # (e) fresh: the verdict close to (a)/(b), and this check close to the verdict ------------------------------------------------
 # EACH of (a) and (b) must be at most 3 h before the verdict, so the OLDER decides ((c) already had to follow both). A part with
 # no time has already failed above and is skipped here, so the result stays NO-GO.
@@ -444,6 +479,6 @@ if [ -n "$D_AT" ]; then
 fi
 
 if [ ${#FAILED[@]} = 0 ]; then
-  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK"; exit 0
+  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} wrapper-packet=$RPK owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK"; exit 0
 fi
 echo "$PFX $G NO-GO failed=$(IFS=,; echo "${FAILED[*]}") reason=\"$WHY\""; exit 1

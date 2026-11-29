@@ -10,6 +10,10 @@
 # r11 (29 Nov 2026): twelve scenarios for the access lock, hold and hold-status. Every ordering is coordinated by FIFOs: a hold runs in
 # the background with its stdin and stdout on FIFOs, and the scenario acts only after a BLOCKING read has seen the line it waits for
 # (ACTIVE, ACTION-STARTED, `locked`); `read -t 120` is a failure guard, never a synchronisation. No sleep orders any step.
+# r12 (29 Nov 2026, Astra release case 3): eleven scenarios for the use lease, `use`, and the REAL deploy/release.mjs promote run as
+# arm under a hold, paused by r12-pause.cjs where Astra paused it; after every scenario that made a use lease, no process holds it.
+# The container has CAP_SYS_PTRACE (p4-host.sh, r12) so that root, as on production, can read /proc/<pid>/fd of arm's processes:
+# without it the lessee lists and every leases=none check would be blind to arm (iteration run it1, 29 Nov).
 # Usage: bash p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -104,7 +108,7 @@ FP4="env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P
 hold_bg() { # `hold ARGS...` in the background, stdin on FIFO $HD/in (our fd 6), stdout+stderr on FIFO $HD/out (our fd 5); reads its
             # output (blocking) until PROTECTS or REFUSED. Sets HPID HOUT HID
   HD=$(mktemp -d /root/r11hold.XXXXXX); mkfifo "$HD/in" "$HD/out"; HOUT=; HID=
-  "${P4CMD[@]}" hold "$@" < "$HD/in" > "$HD/out" 2>&1 &
+  "${HOLDPFX[@]}" "${P4CMD[@]}" hold "$@" < "$HD/in" > "$HD/out" 2>&1 &   # r12: HOLDPFX (the INT case)
   HPID=$!; exec 6> "$HD/in"; exec 5< "$HD/out"
   L RUN "background (pid $HPID): afldb-phase4.sh hold $*"
   hold_until '^PHASE4 HOLD (PROTECTS|REFUSED)'
@@ -124,6 +128,74 @@ lock_free() { flock -n -x /var/lib/afldb-access/lock true; need "the access lock
 no_record() { [ ! -e $HREC ]; need "no hold record in /run/afldb-access" $?; }
 inval() { run p4 invalidate --reason "$1"; [ $RC = 0 ] && has "$OUT" "PHASE4 INVALIDATE RESULT PASS"; need "invalidate PASS ($1): epoch now $(epoch)" $?; }
 hs() { run p4 hold-status "$@"; }
+
+# ------------------------------------------------------------------------------------------------ r12: the use lease and REAL promotion
+# r12 (29 Nov 2026, Astra release case 3): promotion is the REAL deploy/release.mjs of the tested revision, run as arm by the DEV host's
+# Node 22 binary (copied into the image by p4-host.sh) on a fixture release root made with the tool's own hashing (make-release.mjs of
+# the release-17822b29 rehearsal, byte-identical). r12-pause.cjs pauses it on a FIFO handshake at the final access-hold check (Astra's
+# point) or just before the first rename. Every background process here closes the harness's FIFO descriptors 4, 5 and 6, so only
+# the harness holds the hold's stdin. As in r11, every ordering is a BLOCKING read of a line; `-t 120` is a failure guard only.
+NODE=/usr/local/bin/node; CHK=/srv/r12chk; RR=/srv/r12rel; ULK=/run/afldb-access/use.lock
+RP=cccccccccccc-r12FixtureP; RA=aaaaaaaaaaaa-r12FixtureA; RB=bbbbbbbbbbbb-r12FixtureB
+FAR=$(( $(date +%s) + 86400 )); HOLDPFX=()
+ASARM=(setpriv --reuid=arm --regid=arm --init-groups env -i PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C HOME=/home/arm)
+asarm() { "${ASARM[@]}" "$@"; }
+both() { "$@" 2>&1; }   # release.mjs prints its REFUSED lines on stderr: run captures both
+r12_setup() { # the release tool, a fixture release root owned by arm: current=RA previous=RP, RB built and not promoted
+  local id
+  install -d -m 0755 $CHK $CHK/deploy $CHK/tools $CHK/tools/build $CHK/r12 \
+    && install -m 0644 $IN/release.mjs $CHK/deploy/release.mjs && install -m 0644 $IN/env-in-standalone.mjs $CHK/tools/build/env-in-standalone.mjs \
+    && install -m 0644 $IN/make-release.mjs $IN/r12-pause.cjs $CHK/r12/ && install -d -o arm -g arm -m 0755 $RR $RR/releases \
+    || { echo "STOP r12 setup"; exit 1; }
+  for id in $RP $RA $RB; do
+    asarm /usr/bin/bash -c "d=$RR/releases/$id && mkdir -p \$d/deploy \$d/.next/standalone/.next && printf '// r12 fixture supervisor %s\n' $id > \$d/deploy/server-cluster.mjs && printf 'module.exports = 0;\n' > \$d/.next/standalone/server.js && printf '%s' ${id#*-} > \$d/.next/standalone/.next/BUILD_ID && $NODE $CHK/r12/make-release.mjs $CHK \$d $id $(printf '%.0s0' {1..40}) ${id#*-}" > /dev/null \
+      || { echo "STOP fixture release $id"; exit 1; }
+  done
+  asarm ln -s releases/$RA $RR/current && asarm ln -s releases/$RP $RR/previous || { echo "STOP fixture links"; exit 1; }
+  L FIXTURE "release root $RR (arm): current=$RA previous=$RP, new $RB; release.mjs sha256 $(sha256sum < $CHK/deploy/release.mjs | cut -c1-16); node $($NODE -v)"
+}
+lk() { echo "current=$(readlink $RR/current) previous=$(readlink $RR/previous) events=$(cat $RR/events.log 2> /dev/null | sha256sum | cut -c1-16)"; }
+ptrace_ok() { local x; x=$(lessees); [[ " $x " == *" $1 "* ]]; need "root sees arm's lessee $1 in /proc/$1/fd (CAP_SYS_PTRACE; leases=none checks are not blind)" $?; }
+lessees() { find /proc/[0-9]*/fd -maxdepth 1 -lname "$ULK" 2> /dev/null | sed 's|^/proc/\([0-9]*\)/.*|\1|' | sort -u | tr '\n' ' '; }
+lessees_but() { # PID: the lessees other than the hold PID itself and its own flock helper (its RELEASING wait), as hold-status excludes them
+  local p o=; for p in $(lessees); do [ "$p" = "$1" ] && continue
+    [ "$(awk '/^PPid:/{print $2}' "/proc/$p/status" 2> /dev/null)" = "$1" ] && [ "$(cat "/proc/$p/comm" 2> /dev/null)" = flock ] && continue
+    o+="$p "; done; printf '%s' "$o"; }
+ln_none() { local x; x=$(lessees); [ -z "$x" ]; need "leases=none: no process holds the use lease (found: ${x:-none})" $?; }
+prom_bg() { # MODE HOLD-ID: the real promote of RB as arm, paused at MODE (final|rename); blocking read of AT-POINT. Sets PRPID PZ AT
+  PZ=$(mktemp -d /srv/r12pz.XXXXXX); mkfifo "$PZ/at" "$PZ/go"; chown -R arm:arm "$PZ"; chmod 0755 "$PZ"
+  # the array, not the function asarm: run in the background, a function is a subshell, and $! must be node's own pid
+  "${ASARM[@]}" R12_PAUSE="$1" R12_PAUSE_DIR="$PZ" $NODE --require $CHK/r12/r12-pause.cjs $CHK/deploy/release.mjs promote $RB --attended \
+    --root $RR --no-live --not-after $FAR --access-hold "$2" > "$PZ/out" 2>&1 < /dev/null 4<&- 5<&- 6>&- &
+  PRPID=$!; L RUN "background (pid $PRPID), as arm: release.mjs promote $RB --attended --root $RR --no-live --not-after $FAR --access-hold $2 (r12-pause.cjs at $1)"
+  exec 3<> "$PZ/at"; AT=; IFS= read -r -t 120 -u 3 AT; exec 3<&-
+  L HARNESS "promotion says: ${AT:-nothing in 120 s}"
+  [[ $AT == "AT-POINT "*" pid $PRPID" ]]
+}
+prom_resume() { L HARNESS "promotion resumes"; timeout 60 /usr/bin/bash -c "echo resume > '$PZ/go'"; wait "$PRPID"; PRC=$?
+  POUT=$(cat "$PZ/out"); L RUN "promotion pid $PRPID ended (exit $PRC)"; printf '%s\n' "$POUT" | sed 's/^/    [promote] /'; rm -rf "$PZ"; }
+prom_now() { # HOLD-ID [args]: the real promote of RB as arm, not paused; sets OUT RC
+  local h=$1; shift
+  run both asarm $NODE $CHK/deploy/release.mjs promote $RB --attended --root $RR --no-live --not-after $FAR --access-hold "$h" "$@"; }
+use_bg() { # HOLD-ID [EXIT]: `use --hold-id ID -- <stand-in restart>` as root; the stand-in blocks on FIFO $UD/go; output on FIFO $UD/out
+           # (our fd 4), read (blocking) until USE-STARTED or REFUSED. Sets UPID UOUT
+  UD=$(mktemp -d /root/r12use.XXXXXX); mkfifo "$UD/go" "$UD/out"; UOUT=
+  "${P4CMD[@]}" use --hold-id "$1" -- /usr/bin/bash -c "echo USE-STARTED pid \$\$; read -r x < $UD/go; echo USE-DONE \$x; exit ${2:-0}" \
+    > "$UD/out" 2>&1 < /dev/null 4<&- 5<&- 6>&- &
+  UPID=$!; exec 4< "$UD/out"; L RUN "background (pid $UPID): afldb-phase4.sh use --hold-id $1 -- <stand-in restart, exit ${2:-0}>"
+  use_until '^(USE-STARTED pid [0-9]+|PHASE4 USE REFUSED.*)$'; }
+use_until() { local l; while IFS= read -r -t 120 -u 4 l; do UOUT+="$l"$'\n'; printf '    [use %s] %s\n' "$UPID" "$l"; [[ $l =~ $1 ]] && return 0; done; return 1; }
+use_end() { local l; L HARNESS "the stand-in restart is allowed to finish"; timeout 60 /usr/bin/bash -c "echo go > '$UD/go'"
+  while IFS= read -r -t 120 -u 4 l; do UOUT+="$l"$'\n'; printf '    [use %s] %s\n' "$UPID" "$l"; done
+  wait "$UPID"; URC=$?; exec 4<&-; rm -rf "$UD"; L RUN "use pid $UPID ended (exit $URC)"; }
+releasing_is() { # HOLD-ID LESSEE-PID: the hold printed RELEASING, naming the lessee as pid(comm,uid=N) and the root kill line
+  hold_until "^PHASE4 HOLD RELEASING hold-id=$1: "; need "the hold is RELEASING: it waits for the protected work under it" $?
+  grep -E "^PHASE4 HOLD RELEASING hold-id=$1: " <<< "$HOUT" | grep -qE "open in: ([^;]* )?$2\([a-z]+,uid=[0-9]+\)" \
+    && grep -E "^PHASE4 HOLD RELEASING hold-id=$1: " <<< "$HOUT" | grep -qE "to end it now, as root: kill ([0-9 ]* )?$2( |\))"
+  need "RELEASING names the lessee $2 as pid(comm,uid=N) and prints the root kill line" $?; }
+drained_ok() { has "$HOUT" "PHASE4 HOLD DRAINED hold-id=$1: no protected work holds the use lease (waited-s="; need "the hold printed DRAINED before RELEASED" $?
+  grep -A1 "^PHASE4 HOLD DRAINED hold-id=$1" <<< "$HOUT" | grep -q '^PHASE4 HOLD RELEASED '; need "RELEASED follows DRAINED" $?; }
+wait_lessee() { local i; for i in $(seq 1 1200); do [[ " $(lessees) " == *" $1 "* ]] && return 0; sleep 0.1; done; return 1; }   # polls a state, 120 s guard
 
 fixture
 case $N in
@@ -511,6 +583,212 @@ bracket)               # r11: an action that cannot be a child (an arm-run step)
   hs --hold-id "$HB"; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS MISMATCH: the active hold is $HB2, not $HB"; need "a new hold does not satisfy the old bracket: MISMATCH, exit 1" $?
   hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$HB2" "$E2" 0 none
   X="bracket:status(before)=ACTIVE,invalidate=REFUSED,status(after)=same,other-id=MISMATCH,released->NONE,new-hold->MISMATCH";;
+promote-hold-eof)      # r12, Astra case 3 (EOF): promotion paused at its final hold check; the owner ends the hold by end of input. The
+                       # hold cannot release the access lock while promotion holds the lease (RELEASING, invalidate REFUSED); promotion
+                       # resumes and REFUSES (the hold is releasing): no link moves; only then does the hold print RELEASED
+  inval "fixture: E1"; E1=$(epoch); r12_setup; L0=$(lk)
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "hold ACTIVE ($H)" $?
+  [ "$(stat -c '%U:%G %a %F' $ULK)" = "root:arm 640 regular empty file" ]; need "the hold made the use lease root:arm 0640 ($(stat -c '%U:%G %a' $ULK))" $?
+  prom_bg final "$H"; need "the real promotion paused at its final access-hold check, inside the links lock" $?
+  ptrace_ok "$PRPID"
+  [ -e $RR/links.lock ]; need "promotion holds the links lock at the pause" $?
+  L HARNESS "the owner ends the hold by end of input (Astra's EOF case) while promotion is paused"; exec 6>&-
+  releasing_is "$H" "$PRPID"
+  hs --hold-id "$H"; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS RELEASING hold-id=$H epoch=$E1" && grep -qE "^PHASE4 HOLD LEASES ([^ ]+ )*$PRPID\(node,uid=1000\)" <<< "$OUT"
+  need "hold-status --hold-id: RELEASING (not active), exit 1; LEASES names the promotion $PRPID(node,uid=1000)" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=$H epoch=$E1)" "$FP4 invalidate --reason 'Astra: during the paused promotion'"
+  [ "$(epoch)" = "$E1" ] && ! has "$HOUT" "HOLD RELEASED"; need "epoch unchanged and no RELEASED while promotion holds the lease" $?
+  prom_resume
+  [ $PRC = 1 ] && has "$POUT" "release: REFUSED: access hold $H (after validation, immediately before the link switch): the hold is releasing"
+  need "the resumed promotion REFUSED at its final check (the hold is releasing), exit 1" $?
+  has "$POUT" "No link was switched and events.log was not written. Nothing was changed."; need "the refusal says no link was switched" $?
+  [ "$(lk)" = "$L0" ] && [ ! -e $RR/links.lock ]; need "links and events.log unchanged ($(lk)); links lock released" $?
+  hold_wait; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 1 none; no_record; lock_free; ln_none
+  inval "after the hold"
+  X="pause-at-final-check:EOF->RELEASING(names promote),status=RELEASING,invalidate=REFUSED,promote=REFUSED(exit 1,links unchanged),then DRAINED->RELEASED";;
+promote-hold-term)     # r12, Astra case 3 (TERM): the same with SIGTERM to the hold: RELEASED interrupted=TERM (exit 143) only after promotion
+  inval "fixture: E1"; E1=$(epoch); r12_setup; L0=$(lk)
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  prom_bg final "$H"; need "the real promotion paused at its final access-hold check" $?
+  L HARNESS "kill -TERM $HPID (Astra's TERM case) while promotion is paused"; kill -TERM "$HPID"
+  releasing_is "$H" "$PRPID"
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=$H" "$FP4 invalidate --reason 'Astra: TERM, during the paused promotion'"
+  prom_resume
+  [ $PRC = 1 ] && has "$POUT" "release: REFUSED: access hold $H (after validation, immediately before the link switch): the hold is releasing"
+  need "the resumed promotion REFUSED (the hold is releasing), exit 1" $?
+  [ "$(lk)" = "$L0" ]; need "links and events.log unchanged" $?
+  hold_wait; [ $HRC = 143 ]; need "hold exit 143" $?; drained_ok "$H"; released_is "$H" "$E1" 1 none TERM; no_record; lock_free; ln_none
+  inval "after the hold"
+  X="pause-at-final-check:TERM->RELEASING,invalidate=REFUSED,promote=REFUSED(links unchanged),RELEASED(interrupted=TERM,exit 143)";;
+promote-hold-kill9)    # r12: kill -9 of the hold at the pause: the kernel drops the access lock, but the promotion's lease still makes every
+                       # access change refuse; the resumed promotion REFUSES (the hold's process ended); then the change proceeds
+  inval "fixture: E1"; E1=$(epoch); r12_setup; L0=$(lk)
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  prom_bg final "$H"; need "the real promotion paused at its final access-hold check" $?
+  L HARNESS "kill -9 $HPID while promotion is paused"; kill -9 "$HPID"; hold_wait
+  [ $HRC = 137 ] && ! has "$HOUT" "HOLD RELEASED"; need "the killed hold exited 137 without RELEASED" $?
+  hs; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS NONE (stale record hold-id=$H: its process ended; the lock is free)" && grep -qE "^PHASE4 HOLD LEASES ([^ ]+ )*$PRPID\(node,uid=1000\)" <<< "$OUT"
+  need "hold-status after kill -9: NONE (stale record), LEASES names the promotion, exit 1" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease $ULK (open in: $PRPID(node,uid=1000))" "$FP4 invalidate --reason 'after kill -9, during the paused promotion'"
+  has "$OUT" "to end it now, as root: kill $PRPID"; need "the refusal prints the root kill line" $?
+  prom_resume
+  [ $PRC = 1 ] && grep -qE "release: REFUSED: access hold $H \(after validation, immediately before the link switch\): the hold's process [0-9]+ has ended" <<< "$POUT"
+  need "the resumed promotion REFUSED (the hold's process ended), exit 1" $?
+  [ "$(lk)" = "$L0" ]; need "links and events.log unchanged" $?; ln_none
+  inval "after the promotion ended"; [ "$(epoch)" != "$E1" ]; need "the change proceeds once no lessee is left" $?
+  X="pause-at-final-check:kill-9->status=NONE(LEASES names promote),invalidate=REFUSED(lease),promote=REFUSED(links unchanged),then invalidate=PASS";;
+promote-after-check-eof) # r12: promotion paused AFTER its final check, just before the first rename; EOF: the switch completes, but the access
+                       # lock stays effective through it (RELEASING, invalidate REFUSED, epoch unchanged); RELEASED only after promote exits.
+                       # Rollback (the emergency path) is never gated by the hold
+  inval "fixture: E1"; E1=$(epoch); r12_setup
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  prom_bg rename "$H"; need "the real promotion paused just before its first rename (after the final check)" $?
+  L HARNESS "the owner ends the hold by end of input"; exec 6>&-
+  releasing_is "$H" "$PRPID"
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=$H" "$FP4 invalidate --reason 'during the switch'"
+  ! has "$HOUT" "HOLD DRAINED"; need "no DRAINED before the promotion has exited" $?
+  prom_resume
+  [ $PRC = 0 ] && has "$POUT" "release: PROMOTED $RB; previous $RA." && has "$POUT" "afldb-phase4.sh use --hold-id $H -- systemctl restart afldb"
+  need "the promotion completed (exit 0) and names the restart under the hold" $?
+  [ "$(readlink $RR/current) $(readlink $RR/previous)" = "releases/$RB releases/$RA" ]; need "links current=$RB previous=$RA" $?
+  tail -n 1 $RR/events.log | grep -q "\"accessHold\":{\"holdId\":\"$H\",\"epoch\":\"$E1\",\"boot\":\"$BOOT\"}"; need "the promote event records accessHold {holdId, epoch, boot}" $?
+  [ "$(epoch)" = "$E1" ]; need "the access epoch was unchanged through the switch" $?
+  hold_wait; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 1 none; no_record; lock_free; ln_none
+  run both asarm $NODE $CHK/deploy/release.mjs rollback --to $RA --attended --root $RR --no-live --access-hold "$H"
+  [ $RC = 0 ] && has "$OUT" "--access-hold ignored: a rollback (the emergency path) is never gated by an access hold"; need "rollback with no hold at all: exit 0, --access-hold ignored" $?
+  [ "$(readlink $RR/current) $(readlink $RR/previous)" = "releases/$RA releases/$RB" ]; need "rolled back: current=$RA previous=$RB" $?
+  inval "after the hold"
+  X="pause-after-check:EOF->RELEASING,invalidate=REFUSED,switch completes(exit 0,accessHold in event),epoch unchanged,RELEASED after promote,rollback ungated";;
+promote-checks)        # r12: promote --access-hold with no use lease, with another hold-id, and with the ACTIVE hold (no pause)
+  inval "fixture: E1"; E1=$(epoch); r12_setup; L0=$(lk)
+  prom_now 0123456789abcdef; [ $RC = 1 ] && has "$OUT" "release: REFUSED: access hold 0123456789abcdef (taking the use lease): $ULK does not exist"
+  need "no use lease on this boot: REFUSED before validation, exit 1" $?
+  [ "$(lk)" = "$L0" ]; need "nothing changed" $?
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  prom_now 0123456789abcdef; [ $RC = 1 ] && has "$OUT" "(before validation): the hold on record is $H, not 0123456789abcdef"; need "another hold-id: REFUSED before validation" $?
+  prom_now "${H^^}"; [ $RC = 1 ] && has "$OUT" "--access-hold must be the 16-hex hold-id"; need "an upper-case hold-id: REFUSED as malformed" $?
+  [ "$(lk)" = "$L0" ]; need "nothing changed" $?
+  prom_now "$H"; [ $RC = 0 ] && has "$OUT" "release: access hold $H ACTIVE (epoch $E1); its use lease is held until this promotion ends" && has "$OUT" "release: PROMOTED $RB"
+  need "the ACTIVE hold: PROMOTED, exit 0" $?
+  ln_none
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none
+  grep -q "waited-s=0)" <<< "$HOUT"; need "nothing to wait for at release (waited-s=0)" $?
+  X="no-lease=REFUSED,other-id=REFUSED,malformed=REFUSED,active=PROMOTED,release waited-s=0";;
+use-restart-eof)       # r12 (F-05, F-08): the owner's restart under `use`; EOF while it runs: RELEASING until it ends; a late lessee (use,
+                       # promote) is REFUSED and does not extend the wait; after release, use is REFUSED; recovery = a new hold, then use
+  inval "fixture: E1"; E1=$(epoch); r12_setup
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  use_bg "$H"; has "$UOUT" "PHASE4 USE ACTIVE hold-id=$H epoch=$E1 boot=$BOOT: the use lease is held"; need "use ACTIVE: the stand-in restart runs under the lease" $?
+  US=$(sed -n 's/^USE-STARTED pid //p' <<< "$UOUT")
+  L HARNESS "the owner ends the hold by end of input while the restart runs"; exec 6>&-
+  releasing_is "$H" "$US"
+  run p4 use --hold-id "$H" -- /usr/bin/true; [ $RC = 1 ] && has "$OUT" "PHASE4 USE REFUSED: hold $H is being released (state=releasing): the GO may no longer be used; nothing was run"
+  need "a late use is REFUSED (state=releasing), exit 1" $?
+  prom_now "$H"; [ $RC = 1 ] && has "$OUT" "(before validation): the hold is releasing"; need "a late promotion is REFUSED before validation" $?
+  [ "$(lessees_but "$HPID")" = "$(printf '%s\n' $UPID $US | sort -u | tr '\n' ' ')" ]; need "only the restart holds the lease (the hold and its drain wait excluded): the refused lessees left no lease" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=$H" "$FP4 invalidate --reason 'during the restart'"
+  use_end; [ $URC = 0 ] && has "$UOUT" "PHASE4 USE DONE hold-id=$H command-exit=0"; need "use DONE command-exit=0, exit 0" $?
+  hold_wait; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 1 none; ln_none
+  run p4 use --hold-id "$H" -- /usr/bin/true; [ $RC = 1 ] && has "$OUT" "PHASE4 USE REFUSED: no access hold is active (use needs the ACTIVE hold $H); nothing was run"
+  need "after release: use is REFUSED, nothing run (recovery: roll back, or a new hold then use)" $?
+  hold_bg --epoch "$E1" --boot "$BOOT"; H2=$HID; [ -n "$H2" ] && [ "$H2" != "$H" ]; need "recovery: a new hold on the same GO is ACTIVE ($H2)" $?
+  run p4 use --hold-id "$H2" -- /usr/bin/bash -c 'echo RESTARTED'; [ $RC = 0 ] && has "$OUT" "RESTARTED" && has "$OUT" "PHASE4 USE DONE hold-id=$H2 command-exit=0"
+  need "recovery: use under the new hold runs the restart, exit 0" $?
+  run p4 use --hold-id "$H2" -- /usr/bin/bash -c 'exit 9'; [ $RC = 9 ] && has "$OUT" "PHASE4 USE DONE hold-id=$H2 command-exit=9"; need "use passes the command's exit status (9)" $?
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$H2" "$E1" 0 none; ln_none
+  inval "after the holds"
+  X="use=ACTIVE,EOF->RELEASING(names restart),late use/promote=REFUSED(no extra lease),invalidate=REFUSED,DONE->RELEASED,after:use=REFUSED,new hold+use=PASS";;
+hold-killed-during-use) # r12 (F-08): kill -9 of the hold while the restart runs under use: changes stay REFUSED on the lease until it ends
+  inval "fixture: E1"; E1=$(epoch)
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  use_bg "$H"; US=$(sed -n 's/^USE-STARTED pid //p' <<< "$UOUT"); [ -n "$US" ]; need "use ACTIVE, the stand-in restart started ($US)" $?
+  L HARNESS "kill -9 $HPID (the hold, not the restart)"; kill -9 "$HPID"; hold_wait; [ $HRC = 137 ]; need "the hold exited 137" $?
+  hs; [ $RC = 1 ] && has "$OUT" "PHASE4 HOLD STATUS NONE (stale record hold-id=$H: its process ended; the lock is free)" && grep -qE "^PHASE4 HOLD LEASES .*$US\(bash,uid=0\)" <<< "$OUT"
+  need "hold-status after kill -9: NONE (stale), LEASES names the restart" $?
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease" "$FP4 invalidate --reason 'during the orphaned restart'"
+  run p4 use --hold-id "$H" -- /usr/bin/true; [ $RC = 1 ] && has "$OUT" "PHASE4 USE REFUSED: hold $H is not active: its process ended"; need "a second use is REFUSED (the hold's process ended)" $?
+  use_end; [ $URC = 0 ]; need "the orphaned restart ran to its end (exit 0)" $?; ln_none
+  inval "after the orphaned restart ended"
+  X="kill-9-during-use:status=NONE(LEASES names restart),invalidate=REFUSED(lease),use=REFUSED,then invalidate=PASS";;
+hold-drain-signals)    # r12 (F-08): hold -- COMMAND ending while a lessee is open waits for it; HUP with a lessee open waits for it too
+                       # (interrupted=HUP, exit 129); INT (default disposition restored by a wrapper) releases at once (exit 130)
+  inval "fixture: E1"; E1=$(epoch)
+  AD=$(mktemp -d /root/r12act.XXXXXX); mkfifo "$AD/go"
+  hold_bg --epoch "$E1" --boot "$BOOT" -- /usr/bin/bash -c "echo ACTION-STARTED; read -r x < $AD/go; exit 0"; H=$HID
+  hold_until '^ACTION-STARTED$'; need "the hold's own COMMAND started" $?
+  [ -z "$(lessees)" ]; need "the hold's COMMAND does not hold the use lease (it runs with the lease closed)" $?
+  use_bg "$H"; US=$(sed -n 's/^USE-STARTED pid //p' <<< "$UOUT"); [ -n "$US" ]; need "a lessee (use) runs beside the COMMAND" $?
+  L HARNESS "the hold's COMMAND ends while the lessee is open"; timeout 60 /usr/bin/bash -c "echo go > '$AD/go'"
+  releasing_is "$H" "$US"
+  use_end; [ $URC = 0 ]; need "the lessee ended (exit 0)" $?
+  hold_wait; rm -rf "$AD"; [ $HRC = 0 ]; need "hold exit 0 (its COMMAND's status)" $?; drained_ok "$H"; released_is "$H" "$E1" 0 0; ln_none
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  use_bg "$H"; US=$(sed -n 's/^USE-STARTED pid //p' <<< "$UOUT")
+  L HARNESS "kill -HUP $HPID with a lessee open"; kill -HUP "$HPID"
+  releasing_is "$H" "$US"
+  use_end; hold_wait; [ $HRC = 129 ]; need "hold exit 129" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none HUP; ln_none
+  HOLDPFX=(perl -e '$SIG{INT} = "DEFAULT"; exec @ARGV or die "exec: $!"' --)
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; HOLDPFX=()
+  [ "$(awk '/^SigIgn:/ {print $2}' /proc/$HPID/status)" = 0000000000000000 ] || [ $(( 0x$(awk '/^SigIgn:/ {print $2}' /proc/$HPID/status) & 2 )) = 0 ]
+  need "the hold does not ignore SIGINT (a background job would; the wrapper restored the default)" $?
+  L HARNESS "kill -INT $HPID, no lessee"; kill -INT "$HPID"
+  hold_wait; [ $HRC = 130 ]; need "hold exit 130" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none INT; grep -q "waited-s=0)" <<< "$HOUT"; need "no wait (waited-s=0)" $?
+  no_record; lock_free; ln_none
+  X="COMMAND-end with lessee->RELEASING->RELEASED(command-exit=0),HUP with lessee->RELEASED(interrupted=HUP,129),INT->RELEASED(interrupted=INT,130)";;
+lease-squatter)        # r12 (F-03): only root and arm's group can open the use lease; an arm squatter (shared or exclusive) is named with
+                       # its uid and the root kill line, and ending it as root unblocks
+  inval "fixture: E1"; E1=$(epoch)
+  useradd -M -u 1001 -U -s /bin/bash other || { echo "STOP fixture other"; exit 1; }
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  O=$(setpriv --reuid=other --regid=other --init-groups /usr/bin/flock -n -s $ULK /usr/bin/true 2>&1 < /dev/null); ORC=$?
+  [ $ORC != 0 ] && has "$O" "Permission denied"; need "another account cannot open the use lease (exit $ORC: $O)" $?
+  setpriv --reuid=arm --regid=arm --init-groups /usr/bin/flock -o -s $ULK /usr/bin/sleep 600 < /dev/null > /dev/null 2>&1 4<&- 5<&- 6>&- &
+  SQ=$!; wait_lessee "$SQ"; need "the squatter $SQ holds the lease" $?; L HARNESS "an arm process $SQ squats on the lease SHARED"
+  L HARNESS "the owner types: release"; printf 'release\n' >&6
+  releasing_is "$H" "$SQ"
+  grep -q "$SQ(flock,uid=1000)" <<< "$HOUT"; need "the squatter is named $SQ(flock,uid=1000)" $?
+  L HARNESS "as root, as the kill line says: kill $SQ"; kill "$SQ"; wait "$SQ" 2> /dev/null; pkill -u arm -x sleep
+  hold_wait; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none; ln_none
+  setpriv --reuid=arm --regid=arm --init-groups /usr/bin/flock -o -x $ULK /usr/bin/sleep 600 < /dev/null > /dev/null 2>&1 4<&- 5<&- 6>&- &
+  SQ=$!; wait_lessee "$SQ"; need "the squatter $SQ holds the lease" $?; L HARNESS "an arm process $SQ squats on the lease EXCLUSIVELY (no hold)"
+  refuse_is INVALIDATE "PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease $ULK (open in: $SQ(flock,uid=1000))" "$FP4 invalidate --reason 'squatter'"
+  has "$OUT" "to end it now, as root: kill $SQ"; need "the refusal prints the root kill line" $?
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "a hold can still be taken (it does not need the lease until release)" $?
+  run p4 use --hold-id "$H" -- /usr/bin/true; [ $RC = 1 ] && has "$OUT" "PHASE4 USE REFUSED: the use lease is held EXCLUSIVELY"; need "use is REFUSED while the lease is held exclusively" $?
+  kill "$SQ"; wait "$SQ" 2> /dev/null; pkill -u arm -x sleep
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$H" "$E1" 0 none; ln_none
+  inval "after the squatters"
+  X="other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED";;
+lease-preamble)        # r12: the use-lease block of the four leased successor P-scripts (byte-identical), run as arm: STOP with no lease,
+                       # no hold, another id, a releasing hold; LEASE ACTIVE under the ACTIVE hold, and the lease is then held
+  inval "fixture: E1"; E1=$(epoch)
+  for f in r1-p2-ff.sh r1-p3-build.sh r1-p4-gate-promote.sh r1-p5-accept.sh; do
+    sed -n '/^# --- R6 r12 use lease/,/^# --- end of the r12 use lease$/p' $IN/$f > /srv/r12-lease-$f; done
+  BS=$(sha256sum /srv/r12-lease-* | awk '{print $1}' | sort -u); [ "$(wc -l <<< "$BS")" = 1 ] && [ "$(wc -l < /srv/r12-lease-r1-p2-ff.sh)" -gt 20 ]
+  need "the lease block is byte-identical in P2, P3, P4 and P5 (sha256 ${BS:0:16}, $(wc -l < /srv/r12-lease-r1-p2-ff.sh) lines)" $?
+  install -m 0644 /srv/r12-lease-r1-p2-ff.sh /srv/r12-lease.sh
+  pre() { run asarm /usr/bin/bash -c "set -euo pipefail; . /srv/r12-lease.sh; afldb_lease $1; echo HELD-BY \$\$ \$(find /proc/\$\$/fd -maxdepth 1 -lname $ULK | wc -l); afldb_lease_check $1 before-ff"; }
+  pre 0123456789abcdef; [ $RC = 1 ] && has "$OUT" "LEASE STOP: no use lease $ULK (root-owned, regular) on this boot"; need "no use lease: STOP" $?
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID
+  pre "$H"; [ $RC = 0 ] && has "$OUT" "LEASE ACTIVE (start): hold-id=$H epoch=$E1 boot=$BOOT" && grep -qE '^HELD-BY [0-9]+ 1$' <<< "$OUT" && has "$OUT" "LEASE ACTIVE (before-ff): hold-id=$H"
+  need "the ACTIVE hold: LEASE ACTIVE, the lease is held on fd 9, the re-check passes" $?
+  pre 0123456789abcdef; [ $RC = 1 ] && has "$OUT" "LEASE STOP (start): the hold on record is $H, not 0123456789abcdef"; need "another hold-id: STOP" $?
+  pre XYZ; [ $RC = 1 ] && has "$OUT" "LEASE STOP: HOLD_ID must be the 16-hex hold-id"; need "a malformed hold-id: STOP" $?
+  use_bg "$H"; US=$(sed -n 's/^USE-STARTED pid //p' <<< "$UOUT"); exec 6>&-; releasing_is "$H" "$US"
+  pre "$H"; [ $RC = 1 ] && has "$OUT" "LEASE STOP (start): hold $H is releasing"; need "a releasing hold: STOP" $?
+  use_end; hold_wait; [ $HRC = 0 ]; need "hold exit 0" $?; released_is "$H" "$E1" 0 none
+  pre "$H"; [ $RC = 1 ] && has "$OUT" "LEASE STOP (start): no access hold record"; need "after release: STOP (no hold)" $?
+  ln_none
+  X="block identical in P2-P5;no-lease=STOP,active=LEASE ACTIVE(held, re-check),other-id=STOP,malformed=STOP,releasing=STOP,released=STOP";;
+use-bad-args)          # r12: malformed use calls are usage errors (exit 2), run nothing and create nothing
+  for a in "use" "use --hold-id 0123456789abcdef" "use --hold-id xyz -- /usr/bin/true" "use --hold-id 0123456789ABCDEF -- /usr/bin/true" \
+           "use -- /usr/bin/true" "use --hold-id 0123456789abcdef --epoch $(printf '0%.0s' {1..32}) -- /usr/bin/true" \
+           "use --hold-id 0123456789abcdef --state /root/x -- /usr/bin/true" "hold-status --hold-id 0123456789abcdef -- /usr/bin/true"; do
+    run p4 $a; [ $RC = 2 ] && has "$OUT" "usage: afldb-phase4.sh"; need "usage error, exit 2: $a" $?
+  done
+  [ ! -e /run/afldb-access ] && [ ! -e $AED ]; need "nothing was created (/run/afldb-access, $AED absent)" $?
+  X="8-malformed-use-calls=usage(exit 2),nothing-created";;
 *) echo "STOP unknown scenario $N"; exit 2;;
 esac
+[ -e "$ULK" ] && ln_none   # r12: no process holds the use lease at the end of any scenario
 [ $OKS = 1 ] && echo "SCENARIO $N PASS expect=$X got=$X" || echo "SCENARIO $N FAIL expect=$X got=failed:$WHY"

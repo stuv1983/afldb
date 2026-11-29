@@ -21,12 +21,15 @@
  *   node deploy/release.mjs verify   <id>
  *   node deploy/release.mjs promote  <id> --attended [--skip-host-gate "<reason>"] [--window-min 90] [--strict]
  *                                    [--not-after <epoch seconds>]   promotion deadline, re-checked immediately before the link switch
+ *                                    [--access-hold <hold-id>]       R6 r12: only under that ACTIVE access hold's use lease,
+ *                                                                    re-checked immediately before the link switch
  *   node deploy/release.mjs rollback [--to <id>] --attended [--ledger-head <name> [--accept-schema-ahead <name>]]
  *   node deploy/release.mjs status   [--expect <id>] [--url http://127.0.0.1:3100] [--checkout <dir>]
  *                                    [--confirm-restart-invocation <InvocationID>]   owner-attested restart, that invocation only
  *                                    [--confirm-attended-restart]                    legacy unbound form, kept for compatibility
  *   node deploy/release.mjs host-gate [--mode promote|rollback] [--strict] [--window-min 90]     read-only packet gate
  *                                    [--not-after <epoch seconds>]   also proves this tool enforces that deadline (one exact line)
+ *                                    [--access-hold <hold-id>]       also proves this tool enforces the access hold (one exact line)
  *   node deploy/release.mjs check-node-modules --checkout <dir>                                  installed tree vs lock
  *   node deploy/release.mjs adopt    --checkout <dir> --revision <sha> --afldb-env production
  *                                    [--from-manifest <sha256sum file>] [--expect-build-id <id>]
@@ -42,9 +45,9 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import {
-  appendFileSync, closeSync, constants as fsConstants, copyFileSync, existsSync, lstatSync, mkdirSync,
+  appendFileSync, closeSync, constants as fsConstants, copyFileSync, existsSync, fstatSync, lstatSync, mkdirSync,
   openSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, statfsSync,
-  symlinkSync, writeFileSync, writeSync,
+  statSync, symlinkSync, writeFileSync, writeSync,
 } from 'node:fs';
 import { createConnection } from 'node:net';
 import { hostname } from 'node:os';
@@ -1268,6 +1271,117 @@ export function collectHostState(opts) {
   return state;
 }
 
+/**
+ * R6 r12 (Astra release case 3): promotion inside the owner's access hold. `afldb-phase4.sh hold` (root) keeps the access lock
+ * that every supported access change needs; protected work that cannot be its child holds a SHARED flock on the hold's use lease
+ * (/run/afldb-access/use.lock, root:<arm's group> 0640) and checks under it that the hold it names is ACTIVE. A hold that ends first
+ * marks its record state=releasing, then waits for the lease EXCLUSIVE, i.e. for this process to exit, before it releases the
+ * access lock; apply, backout and invalidate refuse while any lessee holds it. So with `--access-hold <id>`: the lease is taken
+ * before anything is read and held until this command returns, and the hold is checked twice, before validation and inside the
+ * links lock as the last act before the renames. A hold that was released, interrupted or killed in between makes promotion
+ * refuse with no link switched; an access change cannot interleave with the switch, because it needs the lease this process holds.
+ * Node has no flock binding: `flock -s -n 3` locks the open file description this process opened and passes as fd 3, and that lock
+ * stays with this process's descriptor after the helper exits (flock(2) locks belong to the open file description).
+ * The paths are constants; tests inject others only through the function parameter (no CLI flag redirects them).
+ */
+export const ACCESS_PATHS = Object.freeze({
+  lease: '/run/afldb-access/use.lock', record: '/run/afldb-access/hold', epoch: '/var/lib/afldb-access/epoch',
+  bootId: '/proc/sys/kernel/random/boot_id', proc: '/proc', owner: 0, flock: '/usr/bin/flock',
+});
+
+/** `--access-hold <hold-id>`: absent is null (no hold, exactly as before); otherwise exactly the 16-hex id `hold` printed ACTIVE. */
+export function parseAccessHold(value) {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string' || !/^[0-9a-f]{16}$/.test(value)) {
+    throw new Refusal(`--access-hold must be the 16-hex hold-id that afldb-phase4.sh hold printed ACTIVE, got ${JSON.stringify(value)}. Nothing was changed.`);
+  }
+  return value;
+}
+
+function accessRefusal(holdId, stage, why) {
+  return new Refusal(`access hold ${holdId} (${stage}): ${why}. No link was switched and events.log was not written. Nothing was changed.`);
+}
+
+/** A regular, non-link file owned by `owner` that no group or other may write; else a reason. */
+function ownedFileProblem(path, owner) {
+  let st;
+  try { st = lstatSync(path); } catch { return `${path} does not exist`; }
+  if (st.isSymbolicLink() || !st.isFile()) return `${path} is not a regular file`;
+  if (st.uid !== owner) return `${path} is owned by uid ${st.uid}, not ${owner}`;
+  if ((st.mode & 0o022) !== 0) return `${path} is writable by group or others (mode ${(st.mode & 0o777).toString(8)})`;
+  return null;
+}
+
+/** Take the use lease SHARED and non-blocking; returns the descriptor that holds it (close it to release). */
+export function takeAccessLease(paths, holdId) {
+  const problem = ownedFileProblem(paths.lease, paths.owner);
+  if (problem) throw accessRefusal(holdId, 'taking the use lease', `${problem}: no hold has made the use lease on this boot`);
+  const fd = openSync(paths.lease, fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW);
+  let ok = false;
+  try {
+    const r = spawnSync(paths.flock, ['-s', '-n', '3'], { stdio: ['ignore', 'ignore', 'pipe', fd], timeout: 30_000 });
+    if (r.error || r.status !== 0) {
+      throw accessRefusal(holdId, 'taking the use lease', `the use lease ${paths.lease} is held exclusively (an access change is running, or the hold has drained it), or ${paths.flock} failed (exit ${r.status ?? r.error?.code})`);
+    }
+    const a = fstatSync(fd);
+    const b = statSync(paths.lease);
+    if (a.ino !== b.ino || a.dev !== b.dev) throw accessRefusal(holdId, 'taking the use lease', `${paths.lease} was replaced after it was opened`);
+    ok = true;
+    return fd;
+  } finally {
+    if (!ok) closeSync(fd);
+  }
+}
+
+/** The start time of a LIVE process (field 22 of /proc/<pid>/stat); null when it is gone or a zombie (exited, not yet reaped). */
+function procStart(proc, pid) {
+  try {
+    const stat = readFileSync(`${proc}/${pid}/stat`, 'utf8');
+    const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ');
+    if (fields[0] === 'Z' || fields[0] === 'X') return null;
+    return fields[19] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Synchronous (file reads only: no spawn, no await): hold `holdId` is the ACTIVE hold on the live access epoch and boot.
+ * Returns { holdId, epoch, boot }; otherwise a Refusal naming `stage`.
+ */
+export function checkAccessHold(paths, holdId, stage) {
+  const no = (why) => accessRefusal(holdId, stage, why);
+  const recProblem = ownedFileProblem(paths.record, paths.owner);
+  if (recProblem) throw no(`no access hold record: ${recProblem}`);
+  const line = readFileSync(paths.record, 'utf8').split('\n')[0];
+  const rec = {};
+  for (const word of line.split(' ')) {
+    const at = word.indexOf('=');
+    if (at > 0) rec[word.slice(0, at)] = word.slice(at + 1);
+  }
+  if (!(/^[0-9a-f]{16}$/.test(rec['hold-id'] ?? '') && /^[0-9a-f]{32}$/.test(rec.epoch ?? '') && /^[0-9a-f]{32}$/.test(rec.boot ?? '')
+    && /^[1-9][0-9]*$/.test(rec.pid ?? '') && /^[0-9]+$/.test(rec.pstart ?? '') && /^(active|releasing)$/.test(rec.state ?? ''))) {
+    throw no(`the hold record is malformed or older than r12 (no state=): ${JSON.stringify(line.slice(0, 200))}`);
+  }
+  if (rec['hold-id'] !== holdId) throw no(`the hold on record is ${rec['hold-id']}, not ${holdId}`);
+  if (rec.state !== 'active') throw no(`the hold is ${rec.state}: it was ended (release, end of input or a signal), so the GO may no longer be used`);
+  if (procStart(paths.proc, rec.pid) !== rec.pstart) throw no(`the hold's process ${rec.pid} has ended (killed, or its session was lost)`);
+  let boot;
+  try { boot = readFileSync(paths.bootId, 'utf8').trim().replace(/-/g, ''); } catch { boot = 'unreadable'; }
+  if (boot !== rec.boot) throw no(`the live boot is ${boot}, not the hold's ${rec.boot}`);
+  const epProblem = ownedFileProblem(paths.epoch, paths.owner);
+  if (epProblem) throw no(`the access epoch cannot be trusted: ${epProblem}`);
+  const epText = readFileSync(paths.epoch, 'utf8');
+  const live = /^[0-9a-f]{32}\n$/.test(epText) ? epText.slice(0, 32) : 'malformed';
+  if (live !== rec.epoch) throw no(`the live access epoch is ${live}, not the hold's ${rec.epoch}: an access change was recorded, the GO is VOID`);
+  return { holdId, epoch: rec.epoch, boot: rec.boot };
+}
+
+/** The exact line `host-gate --access-hold <id>` prints when this tool enforces the access hold and that hold is ACTIVE now. */
+export function accessHoldEnforcedLine(holdId) {
+  return `ACCESS HOLD ENFORCED hold-id=${holdId} active`;
+}
+
 /** ISSUE-351: promote and rollback are one attended step with the owner's restart, never a standalone switch. */
 function requireAttended(opts, what) {
   if (opts.attended) return;
@@ -1355,11 +1469,26 @@ function gitMigrationHead(checkout, revision) {
  * writes no event. One check covers both renames: nothing is re-checked between `previous` and `current`, so a
  * promotion is never left half-switched.
  */
-export async function cmdPromote(opts, id, now = Date.now) {
+export async function cmdPromote(opts, id, now = Date.now, access = ACCESS_PATHS) {
   const root = resolve(opts.root);
   requireAttended(opts, 'promote');
   const notAfter = parseNotAfter(opts['not-after']);
+  const holdId = parseAccessHold(opts['access-hold']);
   if (notAfter !== null) refuseAfterDeadline(notAfter, now(), 'before validation');
+  // R6 r12: the use lease first (held until this function returns), then the hold, before anything is read
+  const lease = holdId !== null ? takeAccessLease(access, holdId) : null;
+  try {
+    if (holdId !== null) {
+      const held = checkAccessHold(access, holdId, 'before validation');
+      log(`access hold ${holdId} ACTIVE (epoch ${held.epoch}); its use lease is held until this promotion ends`);
+    }
+    return await promoteUnderLinksLock(opts, id, now, root, notAfter, holdId, access);
+  } finally {
+    if (lease !== null) closeSync(lease);
+  }
+}
+
+function promoteUnderLinksLock(opts, id, now, root, notAfter, holdId, access) {
   return withLock(root, 'links', 'promote', async () => {
     const { drift } = await verifyRelease(root, id);
     reportDrift(id, drift);
@@ -1375,14 +1504,19 @@ export async function cmdPromote(opts, id, now = Date.now) {
       }
     }
     const gate = runHostGate(opts, 'promote');
-    // Nothing may be added between this check and the two renames.
+    // Nothing may be added between these checks and the two renames: the deadline, then (r12) the access hold, which is
+    // synchronous file reads only (no spawn, no await), so no other work runs between it and the renames.
     if (notAfter !== null) refuseAfterDeadline(notAfter, now(), 'after validation, immediately before the link switch');
+    const hold = holdId !== null ? checkAccessHold(access, holdId, 'after validation, immediately before the link switch') : null;
     if (current) switchLink(root, 'previous', `releases/${current}`);
     switchLink(root, 'current', `releases/${id}`);
     event(root, 'promote', { id, previous: current, attended: true, hostGateSkipped: gate.skipped, window: gate.window,
-      ...(notAfter !== null ? { notAfter } : {}) });
+      ...(notAfter !== null ? { notAfter } : {}), ...(hold !== null ? { accessHold: hold } : {}) });
     log(`PROMOTED ${id}; previous ${current ?? '(none)'}. The running service is unchanged until it restarts.`);
     afterSwitch(id, root, true);
+    if (hold !== null) {
+      log(`R6 r12: the restart is protected work of access hold ${holdId}: as root, afldb-phase4.sh use --hold-id ${holdId} -- systemctl restart afldb`);
+    }
     return 0;
   });
 }
@@ -1405,6 +1539,7 @@ async function cmdRollback(opts) {
   const root = resolve(opts.root);
   requireAttended(opts, 'rollback');
   if (opts['not-after'] !== undefined) log('--not-after ignored: a rollback has no deadline');
+  if (opts['access-hold'] !== undefined) log('--access-hold ignored: a rollback (the emergency path) is never gated by an access hold');
   return withLock(root, 'links', 'rollback', async () => {
     const current = readReleaseLink(root, 'current');
     const target = opts.to ?? readReleaseLink(root, 'previous');
@@ -1618,7 +1753,7 @@ async function cmdCheckNodeModules(opts) {
 }
 
 /** `host-gate [--mode promote|rollback] [--strict] [--window-min N]`: the packet gate. Read-only; exit 1 on refusal. */
-export async function cmdHostGate(opts, now = Date.now) {
+export async function cmdHostGate(opts, now = Date.now, access = ACCESS_PATHS) {
   const mode = opts.mode ?? 'promote';
   if (!['promote', 'rollback'].includes(mode)) throw new Refusal('--mode must be promote or rollback');
   // A rollback has no deadline: --not-after is validated and enforced for --mode promote only.
@@ -1637,7 +1772,20 @@ export async function cmdHostGate(opts, now = Date.now) {
     if (late) console.error(`release: REFUSE promotion deadline passed: --not-after ${notAfter} (${new Date(notAfter * 1000).toISOString()}), now ${new Date(nowMs).toISOString()}`);
     else log(deadlineEnforcedLine(notAfter));
   }
-  const ok = verdict.ok && !late;
+  // R6 r12: read-only proof for a packet script that this tool enforces the access hold it is about to pass to `promote`
+  let unheld = false;
+  const holdId = mode === 'promote' ? parseAccessHold(opts['access-hold']) : null;
+  if (holdId !== null) {
+    try {
+      checkAccessHold(access, holdId, 'host-gate');
+      log(accessHoldEnforcedLine(holdId));
+    } catch (error) {
+      if (!(error instanceof Refusal)) throw error;
+      unheld = true;
+      console.error(`release: REFUSE ${error.message}`);
+    }
+  }
+  const ok = verdict.ok && !late && !unheld;
   log(ok ? 'HOST GATE PASS' : 'HOST GATE REFUSED');
   return ok ? 0 : 1;
 }

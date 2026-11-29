@@ -57,6 +57,9 @@
 #     refuses that format there. So a fixture can never qualify a production call, and a rehearsal can exercise the pin's location.
 #   * Production verdict lines show the RESULT's access-epoch= (A2, VERSION prod; G0 as g0a-access-epoch=), for the owner to read; the
 #     acceptance check reads it from the authenticated RESULT lines.
+# r12 (29 Nov 2026, F1, Astra OPEN 2; OPEN pending Astra's re-review): every call first verifies this packet (SHA256SUMS beside the
+#   wrapper and every file it lists; else STOP, exit 2, no ssh) and the header carries "wrapper-packet=<sha256 of SHA256SUMS>" right
+#   after pinned-bundle= (production and rehearsal alike); afldb-gate-accept.sh requires it equal to the reviewed packet for both gates.
 # r11 (fresh workstation): --known-hosts <file> (production or rehearsal, before the mode, like --rehearsal) names a DEDICATED
 #   known_hosts file, which must be a readable regular file and may be empty. The wrapper copies it ONCE to a private snapshot, prints
 #   "known-hosts=<path> kh-sha256=<sha256 of the snapshot>" at the end of its header line (so a transcript shows exactly what was
@@ -111,6 +114,13 @@ if [ -n "$KHF" ] && ! { [ -f "$KHF" ] && [ -r "$KHF" ]; }; then   # r11: refused
 [[ $BUNDLE_SHA =~ ^[0-9a-f]{64}$ ]] || { echo "STOP the wrapper has no pinned bundle digest (run build-sums.sh)"; exit 2; }
 [ -r "$KEY" ] || { echo "STOP no verify key at $KEY"; exit 2; }
 SELF_DIR=$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || { echo "STOP cannot locate the wrapper's own directory"; exit 2; }
+# r12 (F1, Astra OPEN 2): before any call, the wrapper verifies its own packet (SHA256SUMS beside it, every file it lists, this file
+# included) and records that packet's digest, the sha256 of SHA256SUMS (the owner's P_VERIFY), in every header as wrapper-packet=,
+# so the acceptance checker binds 4.6, the gate call and the confirm of BOTH gates to the reviewed packet. Self-attested: it binds a
+# stale or substituted export of the packet, not a forged transcript (the transcript is the owner's own saved output).
+(cd "$SELF_DIR" && sha256sum -c --strict --quiet SHA256SUMS) > /dev/null 2>&1 \
+  || { echo "STOP the wrapper packet in $SELF_DIR does not verify against its SHA256SUMS (a changed, missing or extra-edited file): this is not a reviewed wrapper packet; export it again from the reviewed commit"; exit 2; }
+WPK=$(sha256sum < "$SELF_DIR/SHA256SUMS" | cut -c1-64); [[ $WPK =~ ^[0-9a-f]{64}$ ]] || { echo "STOP cannot hash the wrapper packet's SHA256SUMS"; exit 2; }
 QPIN=$SELF_DIR/$QPIN_REL
 TMPS=(); trap 'rm -f "${TMPS[@]}"' EXIT
 OPTS=(-o BatchMode=yes -o IdentitiesOnly=yes -o "IdentityFile=$KEY" -o IdentityAgent=none -o StrictHostKeyChecking=yes
@@ -354,7 +364,7 @@ case $MODE in
   candidate-version) CAND=1; cand_load 0 "$@"; Q_RC=$?; set --; MODE=candidate-version;;
   *) qual_load; Q_RC=$?;;
 esac
-echo "== afldb-verify-call $(date -u +%FT%TZ) mode=$HMODE transport=$TRANSPORT pinned-bundle=$BUNDLE_SHA key=$KEY $(qf)$KH_HDR"
+echo "== afldb-verify-call $(date -u +%FT%TZ) mode=$HMODE transport=$TRANSPORT pinned-bundle=$BUNDLE_SHA wrapper-packet=$WPK key=$KEY $(qf)$KH_HDR"   # r12: wrapper-packet=
 [ -z "$CAND" ] || echo "CANDIDATE MODE: the endpoint below is NOT qualified; this call collects evidence for the owner's qualification record only and can never give a gate verdict (QUALIFY-OFFHOST.md section 3)"
 case $MODE in
   candidate-version)

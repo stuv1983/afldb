@@ -33,6 +33,11 @@
 # the adm-hold block with AE1 is REFUSED: VOID (exit 1); with AE2 it is ACTIVE, then RELEASED (exit 0) by `release`. The checker's
 # rehearsal line `INFO authority: not checked` is not a failed part. WT is now the worktree holding this script (was fixed to the
 # coordinator's checkout), so a run from another worktree reads and logs only there.
+# r12 (29 Nov 2026; F1, Astra OPEN 2; OPEN pending Astra's re-review): the r12 wrapper verifies its own packet (SHA256SUMS beside it)
+# and the r12 checker's part (j) reads the reviewed packet digest from HEAD:$R7/verify/SHA256SUMS of its own clone. The workstation
+# side is therefore a stand-in OWNER CLONE, $KD/ws: a git repository holding the WHOLE $R7/verify packet from the stage tar (the bytes
+# under test, as before) and the checker pair, committed; the wrapper and the checker run from it, and ACC passes --wrapper-packet
+# <VSUMS> (the P_VERIFY the workstation computed), as the r12 ws-accept does. Nothing else changes.
 set -uo pipefail; export LC_ALL=C
 VREV=; BREV=
 while :; do case ${1:-} in --verify-rev) VREV=${2:?rev}; shift 2;; --bundles-rev) BREV=${2:?rev}; shift 2;; *) break;; esac; done
@@ -116,7 +121,15 @@ mkdir -p "$KD/stagekeys/keys"; cp "$KD/verify.pub.lf" "$KD/stagekeys/keys/afldb_
 tar -C "$KD/stagekeys" -rf "$KD/stage.tar" keys/afldb_verify.pub || { echo "STOP append key"; exit 2; }
 TAR_SHA=$(sha256sum < "$KD/stage.tar" | cut -c1-64)
 # the workstation wrapper is the one in the bytes under test (the same tar), never a separately edited worktree copy
-tar -xOf "$KD/stage.tar" "$R7/verify/afldb-verify-call.sh" > "$KD/afldb-verify-call.sh" || { echo "STOP wrapper"; exit 2; }
+# r12: the stand-in owner clone $KD/ws (see the header): the whole packet from the same tar, the checker pair, one commit
+mkdir -p "$KD/ws/$R9/accept"; tar -C "$KD/ws" -xf "$KD/stage.tar" "$R7/verify" || { echo "STOP wrapper packet"; exit 2; }
+cp "$KD/accept/afldb-gate-accept.sh" "$KD/accept/SHA256SUMS" "$KD/ws/$R9/accept/" || { echo "STOP checker copy"; exit 2; }
+(cd "$KD/ws/$R7/verify" && sha256sum -c --strict --quiet SHA256SUMS) || { echo "STOP the wrapper packet in the stage tar does not verify"; exit 2; }
+git -C "$KD/ws" init -q && git -C "$KD/ws" -c core.autocrlf=false add -A \
+  && git -C "$KD/ws" -c user.name=r8p-owner-clone -c user.email=r8p@invalid -c commit.gpgsign=false commit -q -m 'r8p stand-in owner clone' \
+  || { echo "STOP owner clone commit"; exit 2; }
+[ "$(git -C "$KD/ws" cat-file blob "HEAD:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64)" = "$VSUMS" ] || { echo "STOP owner clone packet digest"; exit 2; }
+log "[HARNESS] r12: stand-in owner clone <KD>/ws at $(git -C "$KD/ws" rev-parse HEAD): the whole \$R7/verify packet (digest $VSUMS) and the checker pair"
 mkdir -p "$KD/fix/keys" "$KD/fix/deploy"
 cp "$WT/$R8/procedure-harness/r8p-host.sh" "$WT/$R8/procedure-harness/r8p-container.sh" "$KD/fix/"
 for u in afldb-backup.service afldb-backup.timer afldb-backup-failed.service; do cp "$WT/deploy/$u" "$KD/fix/deploy/"; done
@@ -177,14 +190,14 @@ fetch() {
 # r9: one rehearsal wrapper call; raw output to $(IN <name>), exit status in WRC
 WCALL() {
   local n=$1; shift
-  WO=$(bash "$KD/afldb-verify-call.sh" --rehearsal "$KDM/cfg" --key "$KDM/verify" "$@" 2>&1); WRC=$?
+  WO=$(bash "$KD/ws/$R7/verify/afldb-verify-call.sh" --rehearsal "$KDM/cfg" --key "$KDM/verify" "$@" 2>&1); WRC=$?
   WO=$(tr -d '\r' <<< "$WO"); printf '%s\n' "$WO" > "$(IN "$n")"
   printf '%s\nexit %s\n' "$WO" "$WRC" | L "wrapper-$n" "workstation: afldb-verify-call.sh $*"
 }
 # r9: the acceptance checker (bytes under test) in --rehearsal mode; AF = its last line, ARC = its exit, AFAIL = its failed= list
 ACC() {
   local n=$1 g=$2
-  AO=$(bash "$KD/accept/afldb-gate-accept.sh" --gate "$g" --owner-checks "$3" --reverify "$4" --version "$5" --verdict "$6" --verdict-exit "$7" --confirm "$8" --rehearsal 2>&1); ARC=$?
+  AO=$(bash "$KD/ws/$R9/accept/afldb-gate-accept.sh" --gate "$g" --owner-checks "$3" --reverify "$4" --version "$5" --verdict "$6" --verdict-exit "$7" --confirm "$8" --rehearsal --wrapper-packet "$VSUMS" 2>&1); ARC=$?   # r12: the owner clone, --wrapper-packet
   printf '%s\nexit %s\n' "$AO" "$ARC" | L "accept-$n-$g" "workstation: afldb-gate-accept.sh --gate $g --rehearsal ($n): inputs ${3##*/} ${4##*/} ${5##*/} ${6##*/} exit $7 confirm ${8##*/}"
   AF=$(tail -n 1 <<< "$AO"); AFAIL=$(sed -n 's/.* NO-GO failed=\([^ ]*\) .*/\1/p' <<< "$AF")
 }

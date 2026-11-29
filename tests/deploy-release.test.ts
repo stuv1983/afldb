@@ -1,16 +1,21 @@
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import {
-  appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync,
+  appendFileSync, chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync,
   utimesSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { verifyClaim } from '../src/lib/auth/tokens';
 import {
+  ACCESS_PATHS,
   DEFAULTS,
   Refusal,
+  accessHoldEnforcedLine,
+  checkAccessHold,
+  cmdHostGate,
+  parseAccessHold,
   auditActivation,
   checkRollbackLedger,
   classifyDrift,
@@ -616,6 +621,22 @@ describe('AFLDB-ISSUE-351 — the attended gate and the activation audit (pure)'
     // The line a packet script requires from host-gate before it calls promote.
     expect(deadlineEnforcedLine(cutoff)).toBe('PROMOTION DEADLINE ENFORCED not-after=1795480200 not-reached');
   });
+
+  it('R6 r12: --access-hold is optional and strict, and host-gate names the hold it enforces in one exact line', () => {
+    expect(parseArgs(['promote', 'x', '--attended']).opts['access-hold']).toBeUndefined();
+    expect(parseAccessHold(undefined)).toBeNull();
+    expect(parseArgs(['promote', 'x', '--access-hold', '0123456789abcdef']).opts['access-hold']).toBe('0123456789abcdef');
+    expect(parseAccessHold('0123456789abcdef')).toBe('0123456789abcdef');
+    for (const bad of ['', '0123456789ABCDEF', '0123456789abcde', '0123456789abcdef0', ' 0123456789abcdef', 'release', 123, true]) {
+      expect(() => parseAccessHold(bad), JSON.stringify(bad)).toThrow(/^--access-hold must be the 16-hex hold-id .* Nothing was changed\.$/s);
+    }
+    expect(() => parseArgs(['promote', 'x', '--access-hold'])).toThrow(/--access-hold needs a value/);
+    expect(accessHoldEnforcedLine('0123456789abcdef')).toBe('ACCESS HOLD ENFORCED hold-id=0123456789abcdef active');
+    // production paths are constants; the CLI has no option that redirects them
+    expect(ACCESS_PATHS).toEqual({ lease: '/run/afldb-access/use.lock', record: '/run/afldb-access/hold', epoch: '/var/lib/afldb-access/epoch',
+      bootId: '/proc/sys/kernel/random/boot_id', proc: '/proc', owner: 0, flock: '/usr/bin/flock' });
+    expect(Object.isFrozen(ACCESS_PATHS)).toBe(true);
+  });
 });
 
 // ---------------------------------------------------------------------------- Linux route test
@@ -1189,6 +1210,120 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     expect(readReleaseLink(root, 'current')).toBe(ids[0]);
     expect(readReleaseLink(root, 'previous')).toBe(ids[1]);
   }, 60_000);
+
+  it('R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check', async () => {
+    const snap = () => [readlinkSync(join(root, 'current')), readlinkSync(join(root, 'previous')), readFileSync(join(root, 'events.log'), 'hex')].join('|');
+    const before = snap();
+    expect(before.startsWith(`releases/${ids[0]}|releases/${ids[1]}|`)).toBe(true);
+    // Injected paths: the same files the tool reads on production, owned here by this test's uid (streamanator has no sudo; the
+    // uid-0 rule is exercised as root in the Phase 4 container scenarios). The hold's process is a real sleep.
+    const acc = mkdtempSync(join(base, 'access-'));
+    const P = { lease: join(acc, 'use.lock'), record: join(acc, 'hold'), epoch: join(acc, 'epoch'), bootId: join(acc, 'boot_id'),
+      proc: '/proc', owner: process.getuid!(), flock: '/usr/bin/flock' };
+    const EP = 'e'.repeat(32); const EP2 = 'f'.repeat(32); const BOOT = 'b'.repeat(32); const HID = '0123456789abcdef';
+    const put = (file: string, text: string, mode: number) => { writeFileSync(file, text); chmodSync(file, mode); };
+    put(P.epoch, `${EP}\n`, 0o644); put(P.bootId, 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\n', 0o444);
+    const holder = spawn('sleep', ['600'], { stdio: 'ignore' });
+    const startOf = (pid: number) => { const s = readFileSync(`/proc/${pid}/stat`, 'utf8'); return s.slice(s.lastIndexOf(')') + 2).split(' ')[19]; };
+    const pst = startOf(holder.pid!);
+    const rec = (state: string, id = HID) => put(P.record, `hold-id=${id} epoch=${EP} boot=${BOOT} pid=${holder.pid} pstart=${pst} state=${state} since=2026-11-29T00:00:00Z\n`, 0o644);
+    const exclusiveBlocked = () => spawnSync('/usr/bin/flock', ['-x', '-n', P.lease, 'true']).status !== 0;
+    const far = String(Math.floor(Date.now() / 1000) + 86_400);
+    const opts = (hold: string) => parseArgs(['promote', ids[1], ...att(), ...live(), '--root', root, '--not-after', far, '--access-hold', hold]).opts;
+    // now() is called before validation and again at the final check, inside the links lock, just before the renames: the hook
+    // runs `at` there, which is exactly where Astra paused promotion and ended the hold
+    const atFinal = (at: () => void) => { let i = 0; return () => { i += 1; if (i === 2) at(); return Date.now(); }; };
+    const refusedWith = async (o: Record<string, unknown>, clock: () => number, re: RegExp, leaseFreeAfter = true) => {
+      const error = await cmdPromote(o, ids[1], clock, P).then(() => null, (e: unknown) => e);
+      expect(error).toBeInstanceOf(Refusal);
+      expect((error as Error).message).toMatch(re);
+      expect((error as Error).message).toMatch(/No link was switched and events\.log was not written\. Nothing was changed\.$/);
+      expect(snap()).toBe(before);
+      expect(existsSync(join(root, 'links.lock'))).toBe(false);
+      if (leaseFreeAfter) expect(exclusiveBlocked()).toBe(false);   // the lease is released when promote returns
+    };
+    try {
+      // no use lease on this boot (no hold has made one)
+      await refusedWith(opts(HID), Date.now, /^access hold 0123456789abcdef \(taking the use lease\): .*use\.lock does not exist/);
+      put(P.lease, '', 0o640);
+      // the lease, but no hold record; then a hold record of another hold; then one that is already releasing
+      await refusedWith(opts(HID), Date.now, /\(before validation\): no access hold record/);
+      rec('active', 'fedcba9876543210');
+      await refusedWith(opts(HID), Date.now, /\(before validation\): the hold on record is fedcba9876543210, not 0123456789abcdef/);
+      rec('releasing');
+      await refusedWith(opts(HID), Date.now, /\(before validation\): the hold is releasing/);
+      // a lease held EXCLUSIVELY (an access change running, or a drained hold): refused before anything is read
+      rec('active');
+      // -o: flock itself keeps the lock and the command does not inherit it; the group is killed whole (a forked child that
+      // inherited the locked descriptor would keep the lock after flock was killed)
+      const ex = spawn('/usr/bin/flock', ['-o', '-x', P.lease, 'sleep', '600'], { stdio: 'ignore', detached: true });
+      while (!exclusiveBlocked()) await new Promise((r) => setTimeout(r, 20));
+      try { await refusedWith(opts(HID), Date.now, /\(taking the use lease\): the use lease .* is held exclusively/, false); }
+      finally {
+        const gone = new Promise((r) => ex.once('exit', r));
+        process.kill(-ex.pid!, 'SIGKILL'); await gone;
+        while (exclusiveBlocked()) await new Promise((r) => setTimeout(r, 20));
+      }
+      // Astra's EOF/TERM case: the hold is ended (its record marked releasing) while promotion is at its final check. While promote
+      // runs, an exclusive lease (what the hold's release and every access change need) is refused; promotion then refuses.
+      let heldAtFinal = false;
+      await refusedWith(opts(HID), atFinal(() => { heldAtFinal = exclusiveBlocked(); rec('releasing'); }),
+        /^access hold 0123456789abcdef \(after validation, immediately before the link switch\): the hold is releasing/);
+      expect(heldAtFinal).toBe(true);
+      // an access change recorded at the final check (only possible outside the supported paths): VOID
+      rec('active');
+      await refusedWith(opts(HID), atFinal(() => put(P.epoch, `${EP2}\n`, 0o644)),
+        /\(after validation, immediately before the link switch\): the live access epoch is f{32}, not the hold's e{32}/);
+      put(P.epoch, `${EP}\n`, 0o644);
+      // a lease file or record that is group-writable is not trusted
+      chmodSync(P.lease, 0o660);
+      await refusedWith(opts(HID), Date.now, /\(taking the use lease\): .*writable by group or others/);
+      chmodSync(P.lease, 0o640);
+      // host-gate --access-hold: the one exact line while the hold is ACTIVE, a refusal otherwise (read-only, no lease taken)
+      const clear = join(base, 'host-state-clear.json');
+      const lines: string[] = [];
+      const spy = vi.spyOn(console, 'log').mockImplementation((m: unknown) => { lines.push(String(m)); });
+      const espy = vi.spyOn(console, 'error').mockImplementation((m: unknown) => { lines.push(String(m)); });
+      try {
+        expect(await cmdHostGate(parseArgs(['host-gate', '--host-state', clear, '--access-hold', HID]).opts, Date.now, P)).toBe(0);
+        expect(lines.filter((l) => l === `release: ${accessHoldEnforcedLine(HID)}`)).toHaveLength(1);
+        lines.length = 0; rec('releasing');
+        expect(await cmdHostGate(parseArgs(['host-gate', '--host-state', clear, '--access-hold', HID]).opts, Date.now, P)).toBe(1);
+        expect(lines.some((l) => l.includes('ENFORCED'))).toBe(false);
+        expect(lines).toContain('release: HOST GATE REFUSED');
+      } finally { spy.mockRestore(); espy.mockRestore(); }
+      rec('active');
+      expect(checkAccessHold(P, HID, 'probe')).toEqual({ holdId: HID, epoch: EP, boot: BOOT });
+      // the hold's process is killed at the final check (kill -9: its record still says active): refused
+      const doomed = spawn('sleep', ['600'], { stdio: 'ignore' }); const dpst = startOf(doomed.pid!);
+      put(P.record, `hold-id=${HID} epoch=${EP} boot=${BOOT} pid=${doomed.pid} pstart=${dpst} state=active since=2026-11-29T00:00:00Z\n`, 0o644);
+      await refusedWith(opts(HID), atFinal(() => {
+        process.kill(doomed.pid!, 'SIGKILL');
+        // until the kernel has ended it (a zombie, not yet reaped, counts as ended)
+        for (let k = 0; k < 500; k += 1) { const s = (() => { try { return readFileSync(`/proc/${doomed.pid}/stat`, 'utf8'); } catch { return ''; } })(); if (!s || s.slice(s.lastIndexOf(')') + 2)[0] === 'Z') break; spawnSync('sleep', ['0.02']); }
+      }), /\(after validation, immediately before the link switch\): the hold's process \d+ has ended/);
+      // positive: the ACTIVE hold through both checks. At the final check the lease is held (an exclusive request fails), and the
+      // promote event records the hold it ran under.
+      rec('active');
+      let blockedAtFinal = false;
+      expect(await cmdPromote(opts(HID), ids[1], atFinal(() => { blockedAtFinal = exclusiveBlocked(); }), P)).toBe(0);
+      expect(blockedAtFinal).toBe(true);
+      expect(exclusiveBlocked()).toBe(false);
+      expect(readReleaseLink(root, 'current')).toBe(ids[1]);
+      expect(readReleaseLink(root, 'previous')).toBe(ids[0]);
+      const last = JSON.parse(readFileSync(join(root, 'events.log'), 'utf8').trim().split('\n').at(-1)!);
+      expect(last).toMatchObject({ op: 'promote', id: ids[1], previous: ids[0], accessHold: { holdId: HID, epoch: EP, boot: BOOT } });
+      // rollback is never gated by the hold, and restores the order for the tests that follow
+      rec('releasing');
+      const back = await tool('rollback', '--to', ids[0], ...att(), '--access-hold', HID);
+      expect(back.code, back.out).toBe(0);
+      expect(back.out).toMatch(/--access-hold ignored: a rollback \(the emergency path\) is never gated by an access hold/);
+      expect(readReleaseLink(root, 'current')).toBe(ids[0]);
+      expect(readReleaseLink(root, 'previous')).toBe(ids[1]);
+    } finally {
+      holder.kill('SIGKILL');
+    }
+  }, 120_000);
 
   it('verify fails a tampered release and tolerates the server\'s ISR output', async () => {
     const isr = join(root, 'releases', ids[0], '.next', 'standalone', '.next', 'server', 'app', 'matches');

@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# afldb-phase4.sh (R6 r10, 28 Nov 2026; r11, 29 Nov 2026: the access lock, hold and hold-status): entry, apply, realised-change
+# afldb-phase4.sh (R6 r10, 28 Nov 2026; r11, 29 Nov 2026: the access lock, hold and hold-status; r12, 29 Nov 2026: the use lease and use): entry, apply, realised-change
 # check, back-out and access-epoch invalidation for removing arm's sudo, OWNER-PROCEDURE.md Phase 4 (steps 4.0-4.2 and the back-out),
 # and (r11) consuming a GO under the access lock. PREPARED, NOT RUN ON PRODUCTION BY CLAUDE; rehearsed only
 # in disposable containers on streamanator (p4-run.sh). Run AS ROOT from the root-owned staged copy, never in a session that
@@ -41,6 +41,21 @@
 # and writes /run/afldb-access/hold (root 0644: hold-id epoch boot pid pstart since); a hold is active only while that lock is held
 # AND the record's pid lives with the recorded start time, so a record left by a killed hold is never taken for an active one.
 # Refusals during a hold are counted in /run/afldb-access/hold.refused for the RELEASED line. changes.log is unchanged.
+# USE LEASE (r12, 29 Nov 2026, Astra release case 3): the protected work of a GO that cannot be the hold's child (the release's
+# arm-run steps and promotion, the owner's restart) holds a SHARED flock on /run/afldb-access/use.lock (root:<arm's group> 0640,
+# made by hold before ACTIVE, never replaced) for as long as it runs, and checks UNDER that lease that the hold it names is ACTIVE
+# (record state=active, its process alive, live epoch and boot the hold's). A hold that ends (release, end of input, its COMMAND
+# ending, INT/TERM/HUP) first rewrites its record state=releasing, then WAITS for an EXCLUSIVE flock on the lease, i.e. for every
+# lessee to end (`PHASE4 HOLD RELEASING ...` names them with uid and the root kill line), and only then releases the access lock
+# (`PHASE4 HOLD DRAINED ... waited-s=<n>`, then RELEASED as before). apply, backout and invalidate take the lease EXCLUSIVE and
+# NON-BLOCKING right after the access lock and refuse while a lessee runs, so a hold killed with -9 (the kernel drops the access
+# lock) still cannot let a change interleave with outstanding protected work. A lessee that starts after the hold began releasing
+# sees state=releasing and refuses. Root lessee: use --hold-id ID -- COMMAND (the owner's restart); arm lessees: the r12 release
+# step forms and `release.mjs promote --access-hold ID`, which re-checks the hold inside its links lock just before the switch.
+#   use --hold-id ID -- COMMAND [ARG]...   [ADM-ROOT] (r12). Takes the lease SHARED (non-blocking), checks under it that hold ID is
+#           ACTIVE on the live epoch and boot, prints `PHASE4 USE ACTIVE ...`, runs COMMAND as a child that inherits the lease (so it
+#           stays held while COMMAND runs, even if this process is killed), prints `PHASE4 USE DONE ... command-exit=<n>`, exits <n>.
+#           `PHASE4 USE REFUSED: ...` (exit 1): nothing was run. Rollback and its restart are never gated by the lease.
 # ACCESS EPOCH (r10, Astra case 3): /var/lib/afldb-access/epoch (root, 0644, 32 hex; history in changes.log; the applied attempt in
 # applied). apply, backout and invalidate write a new value BEFORE they change anything. The owner verifier appends it to every
 # RESULT line (access-epoch=) and 4.4/4.5 save it on their second line; afldb-gate-accept.sh requires one value from 4.4 to the
@@ -75,13 +90,18 @@
 # command-exit=<n|none>[ interrupted=<INT|TERM|HUP>]` (exit: COMMAND's status, else 0; interrupted 128+signal; 4 as above).
 # hold-status: `PHASE4 HOLD STATUS ACTIVE hold-id=<id> epoch=<E> boot=<B> since=<UTC> live-epoch=<x>` (exit 0; 1 with a MISMATCH or
 # FAIL line), `PHASE4 HOLD STATUS NONE` or `... NONE (stale record hold-id=<id>: its process ended; <lock state>)` (exit 1).
+# r12: every hold-status also prints `PHASE4 HOLD LEASES <pid(comm,uid=N) ...|none>` (not a STATUS line); a hold that is draining prints
+# `PHASE4 HOLD STATUS RELEASING ...` (exit 1: it is not active). A releasing hold prints `PHASE4 HOLD RELEASING ...` (while a
+# lessee runs, again every 30 s) and `PHASE4 HOLD DRAINED hold-id=<id> ... (waited-s=<n>)` before RELEASED; a lease missing at
+# release is `PHASE4 HOLD FAIL ...` (exit 4). apply/backout/invalidate refused on the lease: `... REFUSED: protected work that
+# relies on a GO still holds the use lease ...` with the root kill line. The hold record gains `state=active|releasing`.
 # No secret is read or printed: sudoers files hold none, and only group names and members are read, never a gshadow password field.
 set -u -o pipefail
 export LC_ALL=C PATH=/usr/sbin:/usr/bin
 umask 077
 cd / || exit 90
 shopt -s nullglob
-usage() { echo "usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID]"; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
+usage() { echo "usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]..."; [ -n "${1:-}" ] && echo "refused: $1"; exit 2; }
 CMD=${1:-}; [ $# -gt 0 ] && shift
 STATE=; SEAL=; SEL=(); REASON=; HEPOCH=; HBOOT=; HQID=; HCMD=()   # r11: HEPOCH HBOOT HCMD (hold), HQID (hold-status)
 while [ $# -gt 0 ]; do
@@ -93,8 +113,8 @@ while [ $# -gt 0 ]; do
     --dispose) usage "--dispose (r9, file-wide) is withdrawn in r10: run entry without options, then select each reviewed grant with the --remove-grant token entry prints";;
     --epoch) [ $# -ge 2 ] && [ "$CMD" = hold ] || usage; HEPOCH=$2; shift 2;;          # r11
     --boot) [ $# -ge 2 ] && [ "$CMD" = hold ] || usage; HBOOT=$2; shift 2;;            # r11
-    --hold-id) [ $# -ge 2 ] && [ "$CMD" = hold-status ] || usage; HQID=$2; shift 2;;   # r11
-    --) [ "$CMD" = hold ] || usage; shift; [ $# -gt 0 ] || usage "hold -- needs a COMMAND after --"; HCMD=("$@"); break;;   # r11
+    --hold-id) [ $# -ge 2 ] && [[ $CMD == hold-status || $CMD == use ]] || usage; HQID=$2; shift 2;;   # r11; r12: use
+    --) [[ $CMD == hold || $CMD == use ]] || usage; shift; [ $# -gt 0 ] || usage "$CMD -- needs a COMMAND after --"; HCMD=("$@"); break;;   # r11; r12: use
     *) usage;;
   esac
 done
@@ -109,6 +129,9 @@ case $CMD in
     [[ $HBOOT =~ ^[0-9a-f]{32}$ ]] || usage "hold needs --boot BOOT: the GO line's boot= value (32 lowercase hex)";;
   hold-status) WORD=REFUSED; [ -z "$STATE$SEAL" ] || usage   # r11
     [[ -z $HQID || $HQID =~ ^[0-9a-f]{16}$ ]] || usage "--hold-id must be the 16-hex hold-id that hold printed";;
+  use) WORD=REFUSED; [ -z "$STATE$SEAL" ] || usage   # r12
+    [[ $HQID =~ ^[0-9a-f]{16}$ ]] || usage "use needs --hold-id ID: the 16-hex hold-id that hold printed ACTIVE"
+    [ ${#HCMD[@]} -gt 0 ] || usage "use needs -- COMMAND (the protected root action, e.g. systemctl restart afldb)";;
   *) usage;;
 esac
 if [[ $CMD == apply || $CMD == verify || $CMD == backout ]]; then
@@ -118,6 +141,7 @@ fi
 TAG=${CMD^^}; TAG=${TAG/-/ }; S=$STATE; BAD=()   # r11: hold-status prints PHASE4 HOLD STATUS
 san() { printf '%s' "$*" | tr -c '\40-\176' '?' | cut -c1-2000; }
 say() { printf 'PHASE4 %s %s\n' "$TAG" "$(san "$*")"; }
+sayl() { printf 'PHASE4 HOLD LEASES %s\n' "$(san "$LHOUT")"; }   # r12: hold-status, the use lease's holders (not a STATUS line)
 flag() { BAD+=("$(san "$*")"); say "$WORD $*"; }
 finish() { # PASS detail
   if [ ${#BAD[@]} = 0 ]; then say "RESULT PASS $*"; exit 0; fi
@@ -131,6 +155,7 @@ die() { flag "$*"; finish; }
 # ------------------------------------------------------------------------------------------------ r11: the access lock and the hold
 AED=/var/lib/afldb-access; AEF=$AED/epoch; ALOG=$AED/changes.log; APTR=$AED/applied   # (r11: moved up from the facts section)
 ALCK=$AED/lock; HRD=/run/afldb-access; HREC=$HRD/hold; HLCK=$HRD/hold.lock; HREF=$HRD/hold.refused
+ULCK=$HRD/use.lock   # r12: the use lease (see USE LEASE above)
 plain_dir() { [ ! -L "$1" ] && { [ ! -e "$1" ] || [ -d "$1" ]; } && install -d -o 0 -g 0 -m 0755 "$1"; }
 plain_file() { [ ! -L "$1" ] && { [ ! -e "$1" ] || [ -f "$1" ]; }; }
 access_lock() { # fd 8: the access lock, EXCLUSIVE and NON-BLOCKING. 0 taken (kept until exit or release), 1 held elsewhere, 2 error
@@ -148,12 +173,13 @@ live_epoch() { # the live access epoch: 32 hex, or none (no file), untrusted (no
 live_boot() { tr -d '-' < /proc/sys/kernel/random/boot_id 2> /dev/null || echo unknown; }
 pstart() { local s; s=$(cat "/proc/$1/stat" 2> /dev/null) || return 1; s=${s##*') '}; set -f; set -- $s; set +f; echo "${20:-}"; }   # start time
 read_hold() { # the /run record into R_ID R_EP R_BOOT R_PID R_PST R_SINCE; 1 if absent or malformed
-  local l w ws; R_ID=; R_EP=; R_BOOT=; R_PID=; R_PST=; R_SINCE=
+  local l w ws; R_ID=; R_EP=; R_BOOT=; R_PID=; R_PST=; R_SINCE=; R_STATE=   # r12: R_STATE active|releasing
   [ -f "$HREC" ] && [ ! -L "$HREC" ] && IFS= read -r l < "$HREC" || return 1
   read -ra ws <<< "$l"
   for w in "${ws[@]}"; do case $w in hold-id=*) R_ID=${w#*=};; epoch=*) R_EP=${w#*=};; boot=*) R_BOOT=${w#*=};; pid=*) R_PID=${w#*=};;
-    pstart=*) R_PST=${w#*=};; since=*) R_SINCE=${w#*=};; esac; done
-  [[ $R_ID =~ ^[0-9a-f]{16}$ && $R_EP =~ ^[0-9a-f]{32}$ && $R_BOOT =~ ^[0-9a-f]{32}$ && $R_PID =~ ^[1-9][0-9]*$ && $R_PST =~ ^[0-9]+$ ]]
+    pstart=*) R_PST=${w#*=};; since=*) R_SINCE=${w#*=};; state=*) R_STATE=${w#*=};; esac; done
+  [[ $R_ID =~ ^[0-9a-f]{16}$ && $R_EP =~ ^[0-9a-f]{32}$ && $R_BOOT =~ ^[0-9a-f]{32}$ && $R_PID =~ ^[1-9][0-9]*$ && $R_PST =~ ^[0-9]+$ \
+    && $R_STATE =~ ^(active|releasing)$ ]]
 }
 hold_alive() { # 0 only when a hold is ACTIVE: its record's process lives (pid AND start time) AND the hold lock is held. The probe
   # is a shared non-blocking flock on the HOLD lock, released at once; it never touches the access lock, so it cannot make a change
@@ -167,9 +193,40 @@ holders() { # the processes (other than this one) that have the access lock file
   while IFS= read -r f; do p=${f#/proc/}; p=${p%%/*}; [[ $seen == *" $p "* ]] && continue; seen+="$p "
     o+="$p($(tr -cd 'A-Za-z0-9._-' < "/proc/$p/comm" 2> /dev/null)) "; done < <(find /proc/[0-9]*/fd -maxdepth 1 -lname "$ALCK" 8<&- 2> /dev/null)
   echo "${o% }" | sed 's/^$/none/'; }
+LPIDS=; LHOUT=none
+lholders() { # r12: the processes (other than this one) holding the use lease file open: sets LHOUT "pid(comm,uid=N) ..." (or none)
+  # and LPIDS "pid ..."; run in the current shell, never in $(...)
+  # the scan completes before any helper runs, and no helper inherits this process's lease descriptor (fd 6), so none lists itself.
+  # [HOLDPID] (hold-status): the live hold itself and its own flock(1) drain helper are not lessees, so they are not listed
+  local f p o= seen=" $$ $BASHPID " u fl x=${1:-}; LPIDS=
+  mapfile -t fl < <(find /proc/[0-9]*/fd -maxdepth 1 -lname "$ULCK" 6<&- 2> /dev/null)
+  for f in "${fl[@]}"; do p=${f#/proc/}; p=${p%%/*}; [[ $seen == *" $p "* ]] && continue; seen+="$p "
+    if [ -n "$x" ] && { [ "$p" = "$x" ] || { [ "$(awk '/^PPid:/ {print $2}' "/proc/$p/status" 6<&- 2> /dev/null)" = "$x" ] \
+      && [ "$(cat "/proc/$p/comm" 6<&- 2> /dev/null)" = flock ]; }; }; then continue; fi
+    u=$(awk '/^Uid:/ {print $2}' "/proc/$p/status" 6<&- 2> /dev/null)
+    o+="$p($(tr -cd 'A-Za-z0-9._-' < "/proc/$p/comm" 6<&- 2> /dev/null),uid=${u:-?}) "; LPIDS+="$p "
+  done
+  LPIDS=${LPIDS% }; LHOUT=${o% }; LHOUT=${LHOUT:-none}; }
+killline() { [ -n "$LPIDS" ] && echo "to end it now, as root: kill $LPIDS" || echo "it holds no open file any more"; }
+lease_excl() { # r12, apply|backout|invalidate after the access lock: the use lease EXCLUSIVE, NON-BLOCKING, kept until exit (fd 6).
+  # 0 taken or no lease file (no hold has made one on this boot, so no lessee can exist), 1 a lessee holds it, 2 error
+  if [ ! -e "$ULCK" ] && [ ! -L "$ULCK" ]; then return 0; fi
+  plain_file "$ULCK" || { LOCKERR="$ULCK is not a regular file"; return 2; }
+  exec 6< "$ULCK" || { LOCKERR="cannot open $ULCK"; return 2; }
+  flock -n -x 6 || return 1
+}
+lease_refused() { # r12: protected work of a GO still holds the use lease: nothing was changed
+  lholders
+  say "REFUSED: protected work that relies on a GO still holds the use lease $ULCK (open in: $LHOUT): nothing was changed; this change can run once it has ended ($(killline))"
+  say "RESULT REFUSED protected work still holds the use lease: nothing was changed"; exit 1
+}
 lock_refused() { # apply, backout or invalidate found the access lock held: nothing was changed
   local why
-  if hold_alive; then
+  if hold_alive && [ "$R_STATE" = releasing ]; then   # r12 (counted in the hold's refused-changes like an active hold's refusals)
+    { [ -L "$HREF" ] || printf 'hold-id=%s at=%s cmd=%s pid=%s\n' "$R_ID" "$(date -u +%FT%TZ)" "$CMD" "$$" >> "$HREF"; } 2> /dev/null
+    say "REFUSED: an access hold is being released (hold-id=$R_ID epoch=$R_EP): it waits for the protected work under it to end, and keeps the access lock until then; nothing was changed; this change can run once it prints RELEASED"
+    why="an access hold is being released (hold-id=$R_ID epoch=$R_EP)"
+  elif hold_alive; then
     { [ -L "$HREF" ] || printf 'hold-id=%s at=%s cmd=%s pid=%s\n' "$R_ID" "$(date -u +%FT%TZ)" "$CMD" "$$" >> "$HREF"; } 2> /dev/null
     say "REFUSED: an access hold is active (hold-id=$R_ID epoch=$R_EP since=$R_SINCE): a GO is being consumed; nothing was changed; this change can run once that hold is released"
     why="an access hold is active (hold-id=$R_ID epoch=$R_EP since=$R_SINCE)"
@@ -183,7 +240,8 @@ lock_refused() { # apply, backout or invalidate found the access lock held: noth
 # ------------------------------------------------------------------------------------------------ the session
 [ "$(id -u)" = 0 ] || die "not root: run in [ADM-ROOT] (entry, verify) or [CON] as root (backout)"
 case $CMD in apply|backout|invalidate)   # r11: the access lock FIRST, before any other check, epoch write or change; kept until exit
-  access_lock; case $? in 0) ;; 1) lock_refused;; *) die "$LOCKERR (nothing was changed)";; esac;; esac
+  access_lock; case $? in 0) ;; 1) lock_refused;; *) die "$LOCKERR (nothing was changed)";; esac
+  lease_excl; case $? in 0) ;; 1) lease_refused;; *) die "$LOCKERR (nothing was changed)";; esac;; esac   # r12: the use lease next
 ARM_UID=$(id -u arm 2>/dev/null) || die "no account arm on this host"
 p=$$; n=0
 while [ "$p" -gt 0 ] 2>/dev/null && [ $n -lt 64 ]; do
@@ -588,23 +646,46 @@ invalidate() {
 }
 
 # ------------------------------------------------------------------------------------------------ r11: hold (consume a GO under the lock)
-HSTATE=none; HID=; HFROM=; HRUN=0; HLINE=
-hold_end() { # CMDEXIT|none SIGNAL|'' SIGEXIT: re-check the epoch under the lock, remove the record, release both locks, report
+HSTATE=none; HID=; HFROM=; HRUN=0; HLINE=; HDRAIN=ok
+put_rec() { # LINE: replace the /run record atomically (r12: also marks it state=releasing)
+  local t=$HRD/.hold.$$; rm -f -- "$t"
+  { (set -C; printf '%s\n' "$1" > "$t") && chmod 0644 -- "$t" && mv -f -- "$t" "$HREC"; } || { rm -f -- "$t"; return 1; }; }
+hold_drain() { # r12: mark the record state=releasing, THEN wait for the use lease EXCLUSIVE (fd 6), i.e. until every lessee has
+  # ended. Lessees check the state under their SHARED lease, so one either holds the lease now (and is waited for) or sees releasing.
+  local w0=$SECONDS nl=${HLINE/ state=active / state=releasing }
+  if put_rec "$nl"; then HLINE=$nl
+  else say "WARNING: cannot mark $HREC state=releasing; a lessee that starts now still takes the lease, and this hold waits for it too"; fi
+  if [ -L "$ULCK" ] || [ ! -f "$ULCK" ] || ! { exec 6< "$ULCK"; } 2> /dev/null; then
+    HDRAIN=fail
+    say "FAIL: the use lease $ULCK is missing or not a regular file at release, so the end of the protected work cannot be proven (a change outside this script, or a defect): treat the GO as VOID"
+    return
+  fi
+  if ! flock -n -x 6; then
+    lholders
+    say "RELEASING hold-id=$HID: waiting for the protected work under this hold to end before the access lock is released (open in: $LHOUT; $(killline)); access changes refuse until then"
+    until flock -w 30 -x 6; do lholders; say "still RELEASING hold-id=$HID after $((SECONDS - w0)) s (open in: $LHOUT; $(killline))"; done
+  fi
+  say "DRAINED hold-id=$HID: no protected work holds the use lease (waited-s=$((SECONDS - w0)))"
+}
+hold_end() { # CMDEXIT|none SIGNAL|'' SIGEXIT: drain the use lease (r12), re-check the epoch under the lock, remove the record,
+  # release the locks, report
   local cx=$1 sig=$2 live n rc=0
-  HSTATE=released; trap '' INT TERM HUP
+  HSTATE=released; trap '' INT TERM HUP PIPE   # r12: PIPE too (a closed output must not end the hold inside the drain)
+  hold_drain
   live=$(live_epoch)
   n=$(grep -c "^hold-id=$HID " "$HREF" 2> /dev/null); n=${n:-0}
   # only this hold's own record is removed, compared with external head, not the read builtin: this also runs from the trap,
   # interrupting the builtin read of the waiting loop, where the read_hold-based check left the record behind (DEV run d2c8b53a)
   [ "$(head -n 1 -- "$HREC" 2> /dev/null)" = "$HLINE" ] && rm -f -- "$HREC"
   rm -f -- "$HREF"
+  { flock -u 6; exec 6<&-; } 2> /dev/null   # r12: the use lease, after the record is gone
   flock -u 9; exec 9>&-
   [ "$live" = "$HEPOCH" ] || say "FAIL: the live access epoch is $live at release, not $HEPOCH: it changed while this hold held the access lock, which no supported path can do (a change made outside afldb-phase4.sh, or a defect): the GO is VOID; record the change with invalidate, then repeat 4.4-4.6, the gate call and the confirm"
   flock -u 8; exec 8>&-
   say "RELEASED hold-id=$HID epoch=$HEPOCH from=$HFROM to=$(date -u +%FT%TZ) refused-changes=$n command-exit=$cx${sig:+ interrupted=$sig}"
   [ "$cx" = none ] || rc=$cx
   [ -z "$sig" ] || rc=$3
-  [ "$live" = "$HEPOCH" ] || rc=4
+  [ "$live" = "$HEPOCH" ] && [ "$HDRAIN" = ok ] || rc=4
   exit "$rc"
 }
 hold_sig() { # SIGNAL SIGEXIT (INT, TERM, HUP). While a COMMAND runs in the foreground bash runs this trap only after it has ended,
@@ -615,7 +696,7 @@ hold_sig() { # SIGNAL SIGEXIT (INT, TERM, HUP). While a COMMAND runs in the fore
   say "REFUSED: interrupted ($1) before the hold was active; nothing is held"; exit "$2"
 }
 hold() {
-  local rc l pst
+  local rc l pst ag
   access_lock; rc=$?
   if [ $rc = 2 ]; then say "REFUSED: $LOCKERR; nothing is held"; exit 1; fi
   if [ $rc = 1 ]; then
@@ -629,15 +710,19 @@ hold() {
   l=$(live_boot)
   [ "$l" = "$HBOOT" ] || { say "REFUSED: the live boot is $l, not the GO's $HBOOT: that GO was confirmed on another boot, so it is void; repeat 4.4-4.6, the gate call and the confirm"; exit 1; }
   plain_dir "$HRD" && plain_file "$HLCK" || { say "REFUSED: $HRD or $HLCK is not plain (a link or another type); nothing is held"; exit 1; }
+  # r12: the use lease, root:<arm's group> 0640 (arm's release steps take it; no other account can open it), created once per boot
+  ag=$(id -g arm 2> /dev/null); [[ $ag =~ ^[0-9]+$ ]] || { say "REFUSED: cannot read arm's group id for the use lease; nothing is held"; exit 1; }
+  if [ ! -e "$ULCK" ] && [ ! -L "$ULCK" ]; then install -m 0640 -o 0 -g "$ag" /dev/null "$ULCK" || { say "REFUSED: cannot create the use lease $ULCK; nothing is held"; exit 1; }; fi
+  [ ! -L "$ULCK" ] && [ -f "$ULCK" ] && chown "0:$ag" -- "$ULCK" && chmod 0640 -- "$ULCK" || { say "REFUSED: the use lease $ULCK is not a regular file, or cannot be made root:$ag 0640; nothing is held"; exit 1; }
   { exec 9<> "$HLCK"; } && flock -w 30 -x 9 || { say "REFUSED: cannot take $HLCK; nothing is held"; exit 1; }
   HID=$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n'); pst=$(pstart $$); HFROM=$(date -u +%FT%TZ)
   [[ $HID =~ ^[0-9a-f]{16}$ && $pst =~ ^[0-9]+$ ]] || { say "REFUSED: cannot draw a hold-id or read this process's start time; nothing is held"; exit 1; }
   read_hold && say "replacing the record of an ended hold (hold-id=$R_ID since=$R_SINCE): its process is gone"
+  lholders; [ "$LHOUT" = none ] || say "NOTE: the use lease is still open in: $LHOUT (protected work of an ended hold: it refuses at its next check, because it names another hold-id; this hold waits for it at release)"
   trap 'hold_sig INT 130' INT; trap 'hold_sig TERM 143' TERM; trap 'hold_sig HUP 129' HUP
-  l=$HRD/.hold.$$; rm -f -- "$l" "$HREF"
-  HLINE="hold-id=$HID epoch=$HEPOCH boot=$HBOOT pid=$$ pstart=$pst since=$HFROM"
-  { (set -C; printf '%s\n' "$HLINE" > "$l") \
-      && chmod 0644 -- "$l" && mv -f -- "$l" "$HREC"; } || { rm -f -- "$l"; say "REFUSED: cannot write $HREC; nothing is held"; exit 1; }
+  rm -f -- "$HREF"
+  HLINE="hold-id=$HID epoch=$HEPOCH boot=$HBOOT pid=$$ pstart=$pst state=active since=$HFROM"   # r12: state= (before since=)
+  put_rec "$HLINE" || { say "REFUSED: cannot write $HREC; nothing is held"; exit 1; }
   HSTATE=active
   say "ACTIVE hold-id=$HID epoch=$HEPOCH boot=$HBOOT since=$HFROM"
   if [ ${#HCMD[@]} -gt 0 ]; then
@@ -645,14 +730,20 @@ hold() {
     HRUN=1; "${HCMD[@]}" 9>&-; rc=$?; HRUN=0
     hold_end "$rc" "" ""
   fi
-  say "PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch $HEPOCH stays live: act on the GO now; bracket an action outside this session (the arm-run release steps) with hold-status --hold-id $HID before and after it; when the action is finished, type release (or end input)"
+  say "PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch $HEPOCH stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id $HID -- COMMAND; as arm, the r12 release steps with $HID and release.mjs promote --access-hold $HID), and this hold waits for it at release; when the work is finished, type release (or end input)"
   while IFS= read -r l; do [ "$l" = release ] && break; say "still ACTIVE hold-id=$HID: type exactly release to release it"; done
   hold_end none "" ""
 }
 hold_status() { # read-only
   local l h; l=$(live_epoch)
+  if read_hold && [ "$(pstart "$R_PID")" = "$R_PST" ]; then lholders "$R_PID"; else lholders; fi   # r12
   if hold_alive; then
+    if [ "$R_STATE" = releasing ]; then   # r12
+      say "RELEASING hold-id=$R_ID epoch=$R_EP boot=$R_BOOT since=$R_SINCE live-epoch=$l: it is waiting for the protected work under it to end (open in: $LHOUT); it is not active"
+      sayl; exit 1
+    fi
     say "ACTIVE hold-id=$R_ID epoch=$R_EP boot=$R_BOOT since=$R_SINCE live-epoch=$l"
+    sayl   # r12
     if [ -n "$HQID" ] && [ "$HQID" != "$R_ID" ]; then say "MISMATCH: the active hold is $R_ID, not $HQID: hold $HQID is not active, so the access lock was not held throughout for it"; exit 1; fi
     [ "$l" = "$R_EP" ] || { say "FAIL: the live access epoch is $l, not the hold's $R_EP (a change made outside afldb-phase4.sh, or a defect): its GO is VOID"; exit 1; }
     exit 0
@@ -661,7 +752,28 @@ hold_status() { # read-only
   if read_hold; then say "NONE (stale record hold-id=$R_ID: its process ended; $h)"
   elif [ -e "$HREC" ] || [ -L "$HREC" ]; then say "NONE (an unreadable record $HREC is not an active hold; $h)"
   else say "NONE"; fi
+  sayl   # r12: outstanding protected work of an ended hold still blocks every access change until it ends
   exit 1
 }
+use_refuse() { say "REFUSED: $*; nothing was run"; exit 1; }
+use_cmd() { # r12: a root lessee of hold HQID (the owner's restart): the lease SHARED (fd 6, inherited by COMMAND), checked under it
+  local l rc
+  [ ! -L "$ULCK" ] && [ -f "$ULCK" ] || use_refuse "there is no use lease $ULCK on this boot (no hold has made one)"
+  { exec 6< "$ULCK"; } 2> /dev/null || use_refuse "cannot open the use lease $ULCK"
+  if ! flock -n -s 6; then lholders; use_refuse "the use lease is held EXCLUSIVELY (an access change is running, or a hold has drained it; open in: $LHOUT)"; fi
+  [ "$(stat -Lc %d:%i /proc/$$/fd/6)" = "$(stat -c %d:%i -- "$ULCK")" ] || use_refuse "the use lease file was replaced after it was opened"
+  if ! hold_alive; then
+    if read_hold; then use_refuse "hold $R_ID is not active: its process ended (use needs the ACTIVE hold $HQID)"; fi
+    use_refuse "no access hold is active (use needs the ACTIVE hold $HQID)"
+  fi
+  [ "$R_ID" = "$HQID" ] || use_refuse "the active hold is $R_ID, not $HQID"
+  [ "$R_STATE" = active ] || use_refuse "hold $R_ID is being released (state=$R_STATE): the GO may no longer be used"
+  l=$(live_epoch); [ "$l" = "$R_EP" ] || use_refuse "the live access epoch is $l, not hold $R_ID's $R_EP: its GO is VOID"
+  l=$(live_boot); [ "$l" = "$R_BOOT" ] || use_refuse "the live boot is $l, not hold $R_ID's $R_BOOT"
+  say "ACTIVE hold-id=$R_ID epoch=$R_EP boot=$R_BOOT: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: $(printf '%q ' "${HCMD[@]}")"
+  "${HCMD[@]}"; rc=$?   # COMMAND inherits fd 6: the lease stays held while it runs, even if this process is killed
+  say "DONE hold-id=$R_ID command-exit=$rc"
+  exit "$rc"
+}
 
-case $CMD in hold) hold;; hold-status) hold_status;; *) $CMD;; esac   # r11
+case $CMD in hold) hold;; hold-status) hold_status;; use) use_cmd;; *) $CMD;; esac   # r11; r12: use
