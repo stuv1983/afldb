@@ -16,7 +16,11 @@
 > (`SM=$(sha256sum < …)`, `SN=$(find … -printf x)`), so a producer that prints the expected value and exits nonzero takes the STOP
 > path. `SREV`, `REV` and every pin are unchanged. (2) The §0 harness (r15 copy) removes only the directories its own runs reported
 > and reserves the r13 contrast tar only as a new, regular, non-link, empty file (round 3: it refuses any existing path, since
-> bash noclobber opens an existing non-regular file without `O_EXCL`).
+> bash noclobber opens an existing non-regular file without `O_EXCL`). That exclusive create protects only the first open (round
+> 4, Astra's MED at `8fe09e29`): every later write and removal resolves the name again, so the harness re-checks the recorded
+> device and inode of the tar and of each directory immediately before it writes or removes. This narrows the window and does
+> not close it: a process allowed to replace the entry (the same user, or root) that does so between that check and the action
+> can still have its replacement written or removed.
 >
 > **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
 > [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
