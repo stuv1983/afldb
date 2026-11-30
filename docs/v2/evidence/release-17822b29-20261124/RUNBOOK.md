@@ -18,9 +18,15 @@
 > and reserves the r13 contrast tar only as a new, regular, non-link, empty file (round 3: it refuses any existing path, since
 > bash noclobber opens an existing non-regular file without `O_EXCL`). That exclusive create protects only the first open (round
 > 4, Astra's MED at `8fe09e29`): every later write and removal resolves the name again, so the harness re-checks the recorded
-> device and inode of the tar and of each directory immediately before it writes or removes. This narrows the window and does
-> not close it: a process allowed to replace the entry (the same user, or root) that does so between that check and the action
-> can still have its replacement written or removed.
+> device and inode of the tar and of each directory immediately before it writes or removes. Round 5 (Astra's MED at `148e79b8`):
+> round 4 read each first identity only after the creating step had finished, so an object that replaced the new one in between
+> became the expected identity. The harness now takes each first identity at creation. The tar's fixed name is made with `ln -T`
+> as a second link of a file in the harness's private directory and is claimed only if it is that file. Every write goes through
+> the private name. A recorder reports each staging directory's identity as soon as `mktemp` returns, and the d1 process reports
+> its own. On a mismatch the harness STOPs before a write, or STOPs after a write, or leaves the object in place at cleanup
+> and FAILs. It narrows the windows and does not close them. A process allowed to replace the entry (the same user, or root)
+> can still have its replacement recorded, written or removed if it acts between a staging directory's creation and its
+> recorded read, or between any later re-check and the action that follows (r15 README, Residuals).
 >
 > **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
 > [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
