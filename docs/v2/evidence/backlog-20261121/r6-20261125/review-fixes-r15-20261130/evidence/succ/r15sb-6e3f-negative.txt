@@ -1,0 +1,130 @@
+== caller: placed the round 4 harness (git show 8e367156:.../succ-block-test.sh) at succ/r4-harness-tmp-r15sb-6e3f.sh, sha256 a6ff4900d78552f5cb41365b5c44407c6faf5651283b220e19bde370265828dd
+== r15 round 6 negative checks r15sb-6e3f 2026-11-30T04:24:04Z; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691; driver 5b338c2e47bf114ba9bdaab1e3b036f31d2ca19c406b5dd13f3433bc93d6a032; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b
+== command for each: bash succ/succ-block-test.sh 6e3fd281ea21d1b221296efb47def5fc9d43869b ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 <RID>
+== before: staging directories 0, private directories 0; driver private directory /tmp/afldb-r16n.F4J5Xt (identity 1421795873:11821949021864945)
+== n1 reused RID r15sb-6e3f: evidence sha256 before 4550ab04d3a6be206bc4fadce14b707dc7d61c0ccdfa204553e14ae4eb833d4d
+STOP evidence file D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-run.txt exists (use a new RID): it is not opened or changed; the tar link and private directory are removed on exit
+   caller exit 2
+   evidence sha256 after 4550ab04d3a6be206bc4fadce14b707dc7d61c0ccdfa204553e14ae4eb833d4d; tar absent; private directories 0
+== n2 a regular file already at /tmp/afldb-r1-succ.tar (created by this check, identity 1421795873:5629499534688335)
+STOP /tmp/afldb-r1-succ.tar already exists (an earlier r13 staging, another harness run, a FIFO, a link or any other object) or could not be linked: this harness never opens, writes or deletes it; only its own private directory was written, and it is removed on exit
+   caller exit 2
+   /tmp/afldb-r1-succ.tar content now: operator-tar; evidence r15sb-6e3f-n2-run.txt absent; private directories 0
+   this check removed its file: yes
+== n3 a FIFO already at /tmp/afldb-r1-succ.tar (created by this check, identity 196:5910974511398991)
+STOP /tmp/afldb-r1-succ.tar already exists (an earlier r13 staging, another harness run, a FIFO, a link or any other object) or could not be linked: this harness never opens, writes or deletes it; only its own private directory was written, and it is removed on exit
+   caller exit 2 (124 would mean a hang)
+   FIFO still present: yes; evidence r15sb-6e3f-n3-run.txt absent; private directories 0
+   this check removed its FIFO: yes
+== n4 the fixed tar replaced after the write (watcher made by this check); RID r15sb-6e3f-n4
+== succ-block-test r15sb-6e3f-n4 2026-11-30T04:24:07Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691
+[BLOCK 6e3fd281ea21d1b221296efb47def5fc9d43869b] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[RESERVE] private directory /tmp/afldb-r15h.pO160l (identity sampled by name after mktemp: 1421795873:8162774325084242); private file /tmp/afldb-r15h.pO160l/t.tar created by this shell with noclobber on descriptor 11, kept open (fstat: regular empty file before the link; identity 1421795873:3377699721003122); /tmp/afldb-r1-succ.tar created by ln -T as a second link (absent beforehand; identity by name 1421795873:3377699721003122 = the created file; the descriptor reports 2 links); the one write goes through the descriptor; both names re-checked before and after it and before c1, each name before removal
+[EVIDENCE] D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-n4-run.txt created by this shell with noclobber on descriptor 12, kept open (identity 3157351680:2533274792055308 from the descriptor); every line is written through it
+SCENARIO v1-valid PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.Nb825Z (identity at creation 1421795873:2251799814160560)
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+STOP after the write: /tmp/afldb-r1-succ.tar or /tmp/afldb-r15h.pO160l/t.tar is no longer the file this shell created (identity 1421795873:3377699721003122); the write went to that file through its descriptor; /tmp/afldb-r1-succ.tar is left in place
+   caller exit 2
+   watcher: replaced /tmp/afldb-r1-succ.tar after poll 78, new identity 1421795873:2814749767581891
+   /tmp/afldb-r1-succ.tar now: present, identity 1421795873:2814749767581891, content 'intruder'; staging directories 0; private directories 0
+== end n4: this check removed the watcher's file: yes
+== n5: a staging directory replaced while its block runs (watcher made by this check); RID r15sb-6e3f-n5
+== succ-block-test r15sb-6e3f-n5 2026-11-30T04:24:09Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691
+[BLOCK 6e3fd281ea21d1b221296efb47def5fc9d43869b] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[RESERVE] private directory /tmp/afldb-r15h.6qIdjT (identity sampled by name after mktemp: 1421795873:4785074604556402); private file /tmp/afldb-r15h.6qIdjT/t.tar created by this shell with noclobber on descriptor 11, kept open (fstat: regular empty file before the link; identity 1421795873:3377699721003135); /tmp/afldb-r1-succ.tar created by ln -T as a second link (absent beforehand; identity by name 1421795873:3377699721003135 = the created file; the descriptor reports 2 links); the one write goes through the descriptor; both names re-checked before and after it and before c1, each name before removal
+[EVIDENCE] D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-n5-run.txt created by this shell with noclobber on descriptor 12, kept open (identity 3157351680:2533274792055309 from the descriptor); every line is written through it
+SCENARIO v1-valid FAIL got last='SUCC STOP' rc=1 succ=unset ok-lines=4; expected 'SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.sxpcBr (identity at creation 1421795873:2814749767581882)
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+[SETUP] earlier verified extraction present: /tmp/afldb-r1-succ.EAhyzl/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+[SETUP] earlier-run tar at /tmp/afldb-r1-succ.tar, written through the creating descriptor from the r13 block's SREV: present, 61440 bytes
+SCENARIO v3-failed-archive-previous-tar PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+SCENARIO v4-same-shell-valid-then-failed PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v8-extra-entry PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+[SETUP c1] the r13 block reads the earlier-run tar at /tmp/afldb-r1-succ.tar by that name (still the created file, identity 1421795873:3377699721003135, links 2)
+SCENARIO c1-r13-contrast-failed-archive PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+SCENARIO c2-r14-contrast-digest-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+SCENARIO c3-r14-contrast-enumeration-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[RESIDUE] left in place: /tmp/afldb-r1-succ.jNI6HA is no longer the directory created there (identity at creation 1421795873:3096224744292486)
+[RESIDUE] directories the recorder saw this run's blocks create: 13; removed (rm returned 0 after a matching identity sample): 12; missing: 0; left: 0; failing the type or identity checks: 1; HARNESS-SU reports without a creation record: 0; tar fixed name removed (after a matching sample; the created file's links then 1): yes; private name removed (after a matching sample): yes; links left on the created file (fstat on its descriptor before closing): 0; private directory removed: yes
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-r1-succ.sxpcBr present after cleanup, identity unchanged since creation)
+[RESIDUE d1] stand-in removed by its reported path and identity (rm returned 0 after a matching sample): yes; recorded path cleared: yes
+[EVIDENCE] before the verdict: write errors: no; the name still has the creating descriptor's identity and holds exactly the bytes written through it: yes
+SUCC BLOCK TESTS RESULT FAIL scenarios=11 pass=10 fail=1 created=13 removed=12 missing=0 left=0 bad=1 no-record=0 tar-removed=yes private-name-removed=yes links-left=0 private-removed=yes d1=PASS d1-removed=yes evidence-bound=yes
+   caller exit 1
+   watcher: after poll 43 moved /tmp/afldb-r1-succ.jNI6HA into the driver's private directory (identity 1421795873:3096224744292486) and made a replacement there (identity 1421795873:2814749767581873, marker 'intruder')
+   replacement /tmp/afldb-r1-succ.jNI6HA now: present, identity 1421795873:2814749767581873, marker 'intruder'
+   this check removed its replacement: yes
+   after: staging directories 0; private directories 0; /tmp/afldb-r1-succ.tar absent
+== n5c CONTRAST (round 4 harness a6ff4900d78552f5cb41365b5c44407c6faf5651283b220e19bde370265828dd): a staging directory replaced while its block runs (watcher made by this check); RID r15sb-6e3f-n5c
+== succ-block-test r15sb-6e3f-n5c 2026-11-30T04:24:16Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness a6ff4900d78552f5cb41365b5c44407c6faf5651283b220e19bde370265828dd
+[BLOCK 6e3fd281ea21d1b221296efb47def5fc9d43869b] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum
+[RESERVE] /tmp/afldb-r1-succ.tar created by this run (absent beforehand; noclobber O_EXCL create; then a regular, non-link, empty file; identity 1421795873:4785074604556415, re-checked before and after each write and before removal); evidence D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-n5c-run.txt created the same way
+SCENARIO v1-valid FAIL got last='SUCC STOP' rc=1 succ=unset ok-lines=0; expected 'SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.O2ZZM7
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+[SETUP] earlier verified extraction present: /tmp/afldb-r1-succ.YA8tNh/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+[SETUP] earlier-run tar at /tmp/afldb-r1-succ.tar: present
+SCENARIO v3-failed-archive-previous-tar PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+SCENARIO v4-same-shell-valid-then-failed PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v8-extra-entry PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+[SETUP c1] earlier-run tar at /tmp/afldb-r1-succ.tar rewritten from the r13 block's SREV: present
+SCENARIO c1-r13-contrast-failed-archive PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+SCENARIO c2-r14-contrast-digest-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+SCENARIO c3-r14-contrast-enumeration-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[RESIDUE] directories reported by this run's blocks: 13; removed (rm succeeded on the identity-checked directory): 13; missing: 0; left: 0; failed ownership or identity checks: 0; earlier-run tar removed by this run (rm succeeded on the identity-checked file): yes
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-r1-succ.O2ZZM7 present after cleanup, identity unchanged)
+[RESIDUE d1] stand-in removed by its recorded path and identity (rm succeeded): yes; recorded path cleared: yes
+SUCC BLOCK TESTS RESULT FAIL scenarios=11 pass=10 fail=1 reported=13 removed=13 missing=0 left=0 bad=0 tar-removed=yes d1=PASS d1-removed=yes
+   caller exit 1
+   watcher: after poll 28 moved /tmp/afldb-r1-succ.01I93i into the driver's private directory (identity 1421795873:3096224744292529) and made a replacement there (identity 1421795873:2814749767582015, marker 'intruder')
+   replacement /tmp/afldb-r1-succ.01I93i now: GONE (removed by the harness)
+   after: staging directories 0; private directories 0; /tmp/afldb-r1-succ.tar absent
+== n6 the evidence file replaced mid-run (watcher made by this check); RID r15sb-6e3f-n6
+== succ-block-test r15sb-6e3f-n6 2026-11-30T04:24:23Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691
+[BLOCK 6e3fd281ea21d1b221296efb47def5fc9d43869b] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[RESERVE] private directory /tmp/afldb-r15h.d8bAz3 (identity sampled by name after mktemp: 1421795873:6192449488109695); private file /tmp/afldb-r15h.d8bAz3/t.tar created by this shell with noclobber on descriptor 11, kept open (fstat: regular empty file before the link; identity 1421795873:3096224744292671); /tmp/afldb-r1-succ.tar created by ln -T as a second link (absent beforehand; identity by name 1421795873:3096224744292671 = the created file; the descriptor reports 2 links); the one write goes through the descriptor; both names re-checked before and after it and before c1, each name before removal
+[EVIDENCE] D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-n6-run.txt created by this shell with noclobber on descriptor 12, kept open (identity 3157351680:2533274792055311 from the descriptor); every line is written through it
+SCENARIO v1-valid PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.t6GLum (identity at creation 1421795873:3940649674427089)
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+[SETUP] earlier verified extraction present: /tmp/afldb-r1-succ.DzBmMR/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+[SETUP] earlier-run tar at /tmp/afldb-r1-succ.tar, written through the creating descriptor from the r13 block's SREV: present, 61440 bytes
+SCENARIO v3-failed-archive-previous-tar PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+SCENARIO v4-same-shell-valid-then-failed PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+SCENARIO v8-extra-entry PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+[SETUP c1] the r13 block reads the earlier-run tar at /tmp/afldb-r1-succ.tar by that name (still the created file, identity 1421795873:3096224744292671, links 2)
+SCENARIO c1-r13-contrast-failed-archive PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+SCENARIO c2-r14-contrast-digest-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+SCENARIO c3-r14-contrast-enumeration-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[RESIDUE] directories the recorder saw this run's blocks create: 13; removed (rm returned 0 after a matching identity sample): 13; missing: 0; left: 0; failing the type or identity checks: 0; HARNESS-SU reports without a creation record: 0; tar fixed name removed (after a matching sample; the created file's links then 1): yes; private name removed (after a matching sample): yes; links left on the created file (fstat on its descriptor before closing): 0; private directory removed: yes
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-r1-succ.t6GLum present after cleanup, identity unchanged since creation)
+[RESIDUE d1] stand-in removed by its reported path and identity (rm returned 0 after a matching sample): yes; recorded path cleared: yes
+[EVIDENCE] before the verdict: write errors: no; the name still has the creating descriptor's identity and holds exactly the bytes written through it: no
+SUCC BLOCK TESTS RESULT FAIL scenarios=11 pass=11 fail=0 created=13 removed=13 missing=0 left=0 bad=0 no-record=0 tar-removed=yes private-name-removed=yes links-left=0 private-removed=yes d1=PASS d1-removed=yes evidence-bound=no
+   caller exit 1
+   watcher: after poll 41 added r15sb-6e3f-n6-run-moved.txt (ln -T), removed r15sb-6e3f-n6-run.txt and created a new file there (identity 3157351680:2533274792055312)
+   r15sb-6e3f-n6-run.txt now: 'intruder'; moved name: 133 lines, last: SUCC BLOCK TESTS RESULT FAIL scenarios=11 pass=11 fail=0 created=13 removed=13 missing=0 left=0 bad=0 no-record=0 tar-removed=yes private-name-removed=yes links-left=0 private-removed=yes d1=PASS d1-removed=yes evidence-bound=no
+   this check removed its replacement file: yes
+   driver private directory removed: yes
+== end: staging directories 0; private directories 0; /tmp/afldb-r1-succ.tar absent
+== caller: driver exit 0
+== caller: removed the temporary round 4 copy: yes

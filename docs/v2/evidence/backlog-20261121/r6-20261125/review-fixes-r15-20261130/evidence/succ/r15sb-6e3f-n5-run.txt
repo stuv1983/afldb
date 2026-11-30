@@ -1,0 +1,135 @@
+== succ-block-test r15sb-6e3f-n5 2026-11-30T04:24:09Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691
+[BLOCK 6e3fd281ea21d1b221296efb47def5fc9d43869b] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[RESERVE] private directory /tmp/afldb-r15h.6qIdjT (identity sampled by name after mktemp: 1421795873:4785074604556402); private file /tmp/afldb-r15h.6qIdjT/t.tar created by this shell with noclobber on descriptor 11, kept open (fstat: regular empty file before the link; identity 1421795873:3377699721003135); /tmp/afldb-r1-succ.tar created by ln -T as a second link (absent beforehand; identity by name 1421795873:3377699721003135 = the created file; the descriptor reports 2 links); the one write goes through the descriptor; both names re-checked before and after it and before c1, each name before removal
+[EVIDENCE] D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-n5-run.txt created by this shell with noclobber on descriptor 12, kept open (identity 3157351680:2533274792055309 from the descriptor); every line is written through it
+== v1-valid
+   HARNESS-MK /tmp/afldb-r1-succ.jNI6HA 1421795873:3096224744292486
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   find: '/tmp/afldb-r1-succ.jNI6HA/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor': No such file or directory
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.jNI6HA
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v1-valid FAIL got last='SUCC STOP' rc=1 succ=unset ok-lines=4; expected 'SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.sxpcBr (identity at creation 1421795873:2814749767581882)
+== v2-missing-revision
+   HARNESS-MK /tmp/afldb-r1-succ.FscgrP 1421795873:2533274790871237
+   fatal: not a tree object: 0000000000000000000000000000000000000000
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.FscgrP
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+== setup: earlier verified extraction
+   HARNESS-MK /tmp/afldb-r1-succ.EAhyzl 1421795873:2251799814160587
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.EAhyzl/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.EAhyzl
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.EAhyzl/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+[SETUP] earlier verified extraction present: /tmp/afldb-r1-succ.EAhyzl/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+[SETUP] earlier-run tar at /tmp/afldb-r1-succ.tar, written through the creating descriptor from the r13 block's SREV: present, 61440 bytes
+== v3-failed-archive-previous-tar
+   HARNESS-MK /tmp/afldb-r1-succ.Pei3oV 1421795873:2251799814161279
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-r15': No such file or directory
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.Pei3oV
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v3-failed-archive-previous-tar PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+== v4-same-shell-valid-then-failed
+   HARNESS-MK /tmp/afldb-r1-succ.CYSF0o 1421795873:8162774325086784
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.CYSF0o/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.CYSF0o
+   HARNESS-MK /tmp/afldb-r1-succ.Qts0y1 1421795873:3096224744295135
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-r15': No such file or directory
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.Qts0y1
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v4-same-shell-valid-then-failed PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v5-wrong-manifest-pin
+   HARNESS-MK /tmp/afldb-r1-succ.ATlX0H 1421795873:3096224744295136
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.ATlX0H
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v6-digest-expected-text-exit1
+   HARNESS-MK /tmp/afldb-r1-succ.Q07jOX 1421795873:7881299348403844
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.Q07jOX
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v7-enumeration-expected-text-exit1
+   HARNESS-MK /tmp/afldb-r1-succ.z3FrbX 1421795873:9288674231991547
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.z3FrbX
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+== v8-extra-entry
+   HARNESS-MK /tmp/afldb-r1-succ.UPCo7A 1421795873:29554872555160013
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.UPCo7A
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v8-extra-entry PASS last='SUCC STOP' rc=1 succ=unset ok-lines=4
+[SETUP c1] the r13 block reads the earlier-run tar at /tmp/afldb-r1-succ.tar by that name (still the created file, identity 1421795873:3377699721003135, links 2)
+== c1-r13-contrast-failed-archive
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-r15': No such file or directory
+   HARNESS-MK /tmp/afldb-r1-succ.MDVaSG 1421795873:3377699721069126
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.MDVaSG/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.MDVaSG
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.MDVaSG/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO c1-r13-contrast-failed-archive PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+== c2-r14-contrast-digest-exit1
+   HARNESS-MK /tmp/afldb-r1-succ.68pOxI 1421795873:16325548649759419
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.68pOxI/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.68pOxI
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.68pOxI/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO c2-r14-contrast-digest-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+== c3-r14-contrast-enumeration-exit1
+   HARNESS-MK /tmp/afldb-r1-succ.F0aW9u 1421795873:3096224744362220
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.F0aW9u/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.F0aW9u
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.F0aW9u/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO c3-r14-contrast-enumeration-exit1 PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[RESIDUE] left in place: /tmp/afldb-r1-succ.jNI6HA is no longer the directory created there (identity at creation 1421795873:3096224744292486)
+[RESIDUE] directories the recorder saw this run's blocks create: 13; removed (rm returned 0 after a matching identity sample): 12; missing: 0; left: 0; failing the type or identity checks: 1; HARNESS-SU reports without a creation record: 0; tar fixed name removed (after a matching sample; the created file's links then 1): yes; private name removed (after a matching sample): yes; links left on the created file (fstat on its descriptor before closing): 0; private directory removed: yes
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-r1-succ.sxpcBr present after cleanup, identity unchanged since creation)
+[RESIDUE d1] stand-in removed by its reported path and identity (rm returned 0 after a matching sample): yes; recorded path cleared: yes
+[EVIDENCE] before the verdict: write errors: no; the name still has the creating descriptor's identity and holds exactly the bytes written through it: yes
+SUCC BLOCK TESTS RESULT FAIL scenarios=11 pass=10 fail=1 created=13 removed=12 missing=0 left=0 bad=1 no-record=0 tar-removed=yes private-name-removed=yes links-left=0 private-removed=yes d1=PASS d1-removed=yes evidence-bound=yes
