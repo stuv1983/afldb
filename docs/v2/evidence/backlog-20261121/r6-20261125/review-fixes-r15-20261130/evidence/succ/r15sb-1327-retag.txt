@@ -1,0 +1,27 @@
+== caller: reuse of tag r15sb-1327 with the round 7 driver; saved evidence before (this transcript excluded from both lists):
+   a3ccd2447dd1d9e2ccd7af8c42309ca7ce1ed74d97c6fc55540fbb7af806a1d0 3157351680:3096224745476664 links=1 r15sb-1327-caller.txt
+   68a5f601580dbfcf58e2d22c2afa53bfe6b14992e0bebd8ebdee8eb23c0aa4ab 3157351680:2533274792055356 links=1 r15sb-1327-n4-run.txt
+   cbf11681858aed8f772b44cf29622a4edded97222b962ff571403b1e34e9d7c3 3157351680:2533274792055357 links=1 r15sb-1327-n5-run.txt
+   0bdfe77e8a0e1a0d12d9223d696063614fae84eac668e7b46ddd24f61b46415a 3157351680:2533274792055358 links=1 r15sb-1327-n5c-run.txt
+   c172acdfa3ef8df8c17bb0ac1f603596a0b8affc975cc413dc7d0b0e3a682390 3157351680:2533274792055359 links=1 r15sb-1327-n6-run-moved.txt
+   b330ed1f84c88f639a0928adda9b8bb92bdeaa4cec2783b9e3ed1fbad251a6f5 3157351680:3377699722187322 links=1 r15sb-1327-negative.txt
+   3a56ad7b7b4d3b042ed9600bb89ae184f04ede0a1dfd2b5a7fd3a2e95509f235 3157351680:3377699722187311 links=1 r15sb-1327-run.txt
+== caller: planted sentinel /tmp/afldb-r1-succ.tar, regular file 1421795873:16888498603184751 15 bytes, sha256 6b8e504aa0726b828d5a9356a6b01dd759d83dbc4711c59abfae3cc4d3384c79
+== caller: /tmp entries before: /tmp/afldb-r1-succ.tar 
+== caller: bash succ/succ-negative-checks.sh 1327e10837f303ce8c7c027d8af427375e28646d ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 r15sb-1327 r15sb-1327
+== r15 round 7 negative checks r15sb-1327 2026-11-30T06:31:40Z; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691; driver 99eb4b15c7c90f451f3bdac680eab7b16935d398307e36f433f9f5c9b5f1b766; pin-rev 1327e10837f303ce8c7c027d8af427375e28646d
+== command for each: bash succ/succ-block-test.sh 1327e10837f303ce8c7c027d8af427375e28646d ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 <RID>
+STOP /d/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-1327-n4-run.txt exists: use a new tag (no evidence file opened, moved or removed; nothing planted)
+== caller: driver exit 2
+== caller: saved evidence after:
+   a3ccd2447dd1d9e2ccd7af8c42309ca7ce1ed74d97c6fc55540fbb7af806a1d0 3157351680:3096224745476664 links=1 r15sb-1327-caller.txt
+   68a5f601580dbfcf58e2d22c2afa53bfe6b14992e0bebd8ebdee8eb23c0aa4ab 3157351680:2533274792055356 links=1 r15sb-1327-n4-run.txt
+   cbf11681858aed8f772b44cf29622a4edded97222b962ff571403b1e34e9d7c3 3157351680:2533274792055357 links=1 r15sb-1327-n5-run.txt
+   0bdfe77e8a0e1a0d12d9223d696063614fae84eac668e7b46ddd24f61b46415a 3157351680:2533274792055358 links=1 r15sb-1327-n5c-run.txt
+   c172acdfa3ef8df8c17bb0ac1f603596a0b8affc975cc413dc7d0b0e3a682390 3157351680:2533274792055359 links=1 r15sb-1327-n6-run-moved.txt
+   b330ed1f84c88f639a0928adda9b8bb92bdeaa4cec2783b9e3ed1fbad251a6f5 3157351680:3377699722187322 links=1 r15sb-1327-negative.txt
+   3a56ad7b7b4d3b042ed9600bb89ae184f04ede0a1dfd2b5a7fd3a2e95509f235 3157351680:3377699722187311 links=1 r15sb-1327-run.txt
+== caller: sentinel after: regular file 1421795873:16888498603184751 15 bytes, sha256 6b8e504aa0726b828d5a9356a6b01dd759d83dbc4711c59abfae3cc4d3384c79
+== caller: /tmp entries after: /tmp/afldb-r1-succ.tar 
+== caller: removed its sentinel: absent
+== caller: end
