@@ -30,7 +30,11 @@
 > mismatch the harness STOPs before the write, or STOPs after it or before c1 reads the tar, or leaves the object in place at
 > cleanup and FAILs. It narrows the windows and does not close them. A process allowed to replace the entry (the same user, or
 > root) can still have its replacement recorded or removed if it replaces a directory between its creation and that sample,
-> or acts between any later re-check and the `rm` or `ln` that follows (r15 README, Residuals).
+> or acts between any later re-check and the `rm` or `ln` that follows (r15 README, Residuals). Round 7 (Astra's MED at
+> `a0141fcc`) changes only the negative-check driver, not the harness or this block. The driver now writes to a file it plants
+> only after `fstat` on the kept descriptor shows the noclobber open created a regular file, and it removes files with `rm -f`
+> and its own directories with `rmdir`. Its FIFO and directory identities remain samples by name, and its `rm -rf` of the
+> staging directories its watchers moved aside checks only their top-level identity (r15 README, Residuals).
 >
 > **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
 > [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
