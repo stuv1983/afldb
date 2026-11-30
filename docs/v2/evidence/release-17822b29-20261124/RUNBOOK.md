@@ -20,13 +20,17 @@
 > 4, Astra's MED at `8fe09e29`): every later write and removal resolves the name again, so the harness re-checks the recorded
 > device and inode of the tar and of each directory immediately before it writes or removes. Round 5 (Astra's MED at `148e79b8`):
 > round 4 read each first identity only after the creating step had finished, so an object that replaced the new one in between
-> became the expected identity. The harness now takes each first identity at creation. The tar's fixed name is made with `ln -T`
-> as a second link of a file in the harness's private directory and is claimed only if it is that file. Every write goes through
-> the private name. A recorder reports each staging directory's identity as soon as `mktemp` returns, and the d1 process reports
-> its own. On a mismatch the harness STOPs before a write, or STOPs after a write, or leaves the object in place at cleanup
-> and FAILs. It narrows the windows and does not close them. A process allowed to replace the entry (the same user, or root)
-> can still have its replacement recorded, written or removed if it acts between a staging directory's creation and its
-> recorded read, or between any later re-check and the action that follows (r15 README, Residuals).
+> became the expected identity. Round 6 (Astra's MED at `59647fda`): round 5 still sampled the tar's private file by name
+> after a subshell had created it, so that sample did not show it was the created file. Now each *file* the harness creates (the
+> tar's private file, the evidence file) is created in the harness's own shell on a kept noclobber descriptor, and its identity
+> and link count come from that descriptor. The tar's fixed name is made with `ln -T` as a second link and is claimed only if
+> its identity by name equals the descriptor's with two links. The one write goes through the descriptor. At cleanup the
+> descriptor's link count must fall to 0. Each *directory's* first identity (staging directories via a recorder, the d1 stand-in
+> via its creating process, the harness's private directory) is still a sample by name taken just after `mktemp` returns. On a
+> mismatch the harness STOPs before the write, or STOPs after it or before c1 reads the tar, or leaves the object in place at
+> cleanup and FAILs. It narrows the windows and does not close them. A process allowed to replace the entry (the same user, or
+> root) can still have its replacement recorded or removed if it replaces a directory between its creation and that sample,
+> or acts between any later re-check and the `rm` or `ln` that follows (r15 README, Residuals).
 >
 > **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
 > [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
