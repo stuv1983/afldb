@@ -10,7 +10,7 @@
 | Rehearsal | Clean export of SCRIPT_REV, streamanator, **87 passed, 0 failed** ([REHEARSAL.md](rehearsal/REHEARSAL.md)) |
 | Out of scope | `.env`, schema, database, award and Brownlow data changes; publishing this prep commit; Wednesday's reboot (R6, separate approval, §8) |
 
-> **Correction r15 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
+> **Correction r15 — 30 November 2026 (PREPARED, NOT RUN; Astra CLOSED the round 7 driver MED at `378a9c65`).** Record:
 > [r15 README](../backlog-20261121/r6-20261125/review-fixes-r15-20261130/README.md). Astra's r14 verdict at `0708ba28` (two MED,
 > under OPEN 1): (1) §0's successor block now captures the manifest digest and the entry count by checked assignments
 > (`SM=$(sha256sum < …)`, `SN=$(find … -printf x)`), so a producer that prints the expected value and exits nonzero takes the STOP
@@ -34,7 +34,9 @@
 > `a0141fcc`) changes only the negative-check driver, not the harness or this block. The driver now writes to a file it plants
 > only after `fstat` on the kept descriptor shows the noclobber open created a regular file, and it removes files with `rm -f`
 > and its own directories with `rmdir`. Its FIFO and directory identities remain samples by name, and its `rm -rf` of the
-> staging directories its watchers moved aside checks only their top-level identity (r15 README, Residuals).
+> staging directories its watchers moved aside checks only their top-level identity (r15 README, Residuals). Astra closed
+> that MED at `378a9c65` after checking the delivered code and hashes and reading the retained results; she did not rerun them,
+> and the limits she accepted are listed in the r15 README ("Astra's verdict at `378a9c65`").
 >
 > **Correction r14 — 30 November 2026 (PREPARED, NOT RUN; OPEN 1 pending Astra's re-review).** Record:
 > [r14 README](../backlog-20261121/r6-20261125/review-fixes-r14-20261130/README.md). Astra's r13 verdict at `8755136d` (three MED, all
