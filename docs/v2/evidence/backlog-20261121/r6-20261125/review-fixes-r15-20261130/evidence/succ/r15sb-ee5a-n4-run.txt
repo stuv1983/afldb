@@ -1,0 +1,25 @@
+== succ-block-test r15sb-ee5a-n4 2026-11-30T02:50:31Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev ee5a9daaf9f29b94b51b655d7ee63226e9e3009c; r14-rev ea8818638c38a583d5923962532828254b71efaf; r13-rev 8755136d7b71edefbe3c6af20fe2e6bc15f43a24; harness e30dcfd50e44df7253c116da36f08af719e049850f4d7eb041f788ea719f1fdc
+[BLOCK ee5a9daaf9f29b94b51b655d7ee63226e9e3009c] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[BLOCK r14 ea8818638c38a583d5923962532828254b71efaf] sha256 5167579e720a22408ad860e3f2ab732c4af229dd1ab639bab577557409fe5cc3; [BLOCK r13 8755136d7b71edefbe3c6af20fe2e6bc15f43a24] sha256 dbdbf7aa126429e3f754aebddac63f044568d06e6c6f0613a5da670c79782f92
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[RESERVE] private directory /tmp/afldb-r15h.kCyOVZ (identity 1421795873:24206847997133589); private file /tmp/afldb-r15h.kCyOVZ/t.tar created empty with noclobber (identity 1421795873:11540474045355679); /tmp/afldb-r1-succ.tar created by ln -T as its second link (absent beforehand; identity 1421795873:11540474045355679 = private file, links 2); writes go through the private name only; both names re-checked before and after each write, the fixed name before removal
+[EVIDENCE] D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-ee5a-n4-run.txt created with noclobber on descriptor 11, kept open; every line is written through it
+== v1-valid
+   HARNESS-MK /tmp/afldb-r1-succ.bM7Yhb 1421795873:14355223812651925
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.bM7Yhb/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU /tmp/afldb-r1-succ.bM7Yhb
+   HARNESS-STATE rc=0 succ=/tmp/afldb-r1-succ.bM7Yhb/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO v1-valid PASS last='SUCC VERIFIED' rc=0 succ=set ok-lines=4
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-r1-succ.Gg13m7 (identity at creation 1421795873:10696049115428913)
+== v2-missing-revision
+   HARNESS-MK /tmp/afldb-r1-succ.1XV3B1 1421795873:43065671437155381
+   fatal: not a tree object: 0000000000000000000000000000000000000000
+   SUCC STOP
+   HARNESS-SU /tmp/afldb-r1-succ.1XV3B1
+   HARNESS-STATE rc=1 succ=<unset>
+SCENARIO v2-missing-revision PASS last='SUCC STOP' rc=1 succ=unset ok-lines=0
+STOP after the write: /tmp/afldb-r1-succ.tar or /tmp/afldb-r15h.kCyOVZ/t.tar is no longer the file this run linked (identity 1421795873:11540474045355679); the write went to /tmp/afldb-r15h.kCyOVZ/t.tar; /tmp/afldb-r1-succ.tar is left in place

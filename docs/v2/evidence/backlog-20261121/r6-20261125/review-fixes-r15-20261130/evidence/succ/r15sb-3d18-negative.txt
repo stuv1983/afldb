@@ -1,0 +1,15 @@
+== r15 round 3 negative checks, harness at 3d18b61050e169c7565abe1f90b2e4dfb5762ff4 (harness sha256 d6775800bcdb2e4af9267d9446e37e4c4821f175795672e5c017c48ebf9afc37), Git Bash, workstation, 30 Nov 2026, after r15sb-3d18 PASS
+== command for each: bash succ/succ-block-test.sh 3d18b61050e169c7565abe1f90b2e4dfb5762ff4 ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 <RID>
+== n1 reused RID r15sb-3d18: evidence sha256 before 48adfb9b0eec71757586fac107366240f844883e424a81aecd2125bd64f41b82
+STOP evidence file D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-3d18-run.txt exists or could not be created as a new regular file (use a new RID): nothing overwritten; the reserved tar is removed on exit
+   caller exit 2
+   evidence sha256 after 48adfb9b0eec71757586fac107366240f844883e424a81aecd2125bd64f41b82; tar absent
+== n2 pre-existing regular file at /tmp/afldb-r1-succ.tar (made by this check)
+STOP /tmp/afldb-r1-succ.tar exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it
+   caller exit 2
+   /tmp/afldb-r1-succ.tar content now: operator-tar; evidence r15sb-n2-run.txt absent
+== n3 pre-existing FIFO at /tmp/afldb-r1-succ.tar (made by this check)
+STOP /tmp/afldb-r1-succ.tar exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it
+   caller exit 2 (124 would mean a hang)
+   FIFO still present: yes; evidence r15sb-n3-run.txt absent
+== end: /tmp/afldb-r1-succ.tar absent (the check's own file and FIFO removed by the check)

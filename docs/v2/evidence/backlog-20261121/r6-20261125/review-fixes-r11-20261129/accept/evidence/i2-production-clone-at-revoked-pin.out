@@ -1,0 +1,20 @@
+== case i2-production-clone-at-revoked-pin: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate release-g0 --owner-checks unmarked/i2/fx-oc-4.4-bootid.txt --reverify unmarked/i2/fx-reverify-4.5-bootid.txt --version unmarked/i2/fx-version-post-prod.txt --verdict unmarked/i2/fx-g0-pass-post-prod.txt --verdict-exit 0 --pin-rev 7263048acc9409d22614703f2d3d03d099fa2d12 --confirm unmarked/cf/i2-production-clone-at-revoked-pin-confirm.txt
+== afldb-gate-accept 2026-11-28T21:49:06Z gate=release-g0 transport=production (read-only; inputs by sha256)
+   8c2b50013110cacead9451012591e607176a38b0665f5111f36f915e4438d963  unmarked/i2/fx-oc-4.4-bootid.txt
+   6f261b2a89bb58e882e9edfd3947ef66b8bdd5a5947f1f408c1762eeecb090e5  unmarked/i2/fx-reverify-4.5-bootid.txt
+   fd17c0ad1fd34461a865250157c72fd30ae5b7d61b3d4e9afd57eb96f9a1f181  unmarked/i2/fx-version-post-prod.txt
+   91fcfaac6ec485be59123fc001603d3e81c2f3b57b1532443a0a1e2e4ac6eec9  unmarked/i2/fx-g0-pass-post-prod.txt
+   d801b11562e1cbebe7441adf409d52f13f3bcafc25a7d02964ec5b15229e34e7  unmarked/cf/i2-production-clone-at-revoked-pin-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T21:43:29Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-28T21:43:23Z, --as-arm 2026-11-28T21:43:25Z (arm has no admin group), verify-install 2026-11-28T21:43:28Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T21:45:37Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both; off-host VERSION PASS from r9-fixtur
+ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T21:46:59Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T21:48:05Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote=file:///D:/tmp/tmp.b1rtQg0iT0/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+ACCEPT authority FAIL stub: stale checkout: checker HEAD 7263048acc9409d22614703f2d3d03d099fa2d12 is not the reviewed 1547e26d2cfc118e1289fcc581fe935457482c71 (refs/tags/afldb-gate-reviewed); update the clone
+INFO pin: wrapper packet $R7/verify tree at --pin-rev 7263048acc9409d22614703f2d3d03d099fa2d12 578d560cf469d1bf8ce6169857d20e00b3457ed6, at HEAD 7263048acc9409d22614703f2d3d03d099fa2d12 578d560cf469d1bf8ce6169857d20e00b3457ed6
+ACCEPT pin PASS the pin committed at 7263048acc9409d22614703f2d3d03d099fa2d12 (format=afldb-offhost-qualification-v1) hashes to eef0b5a1218e20bc4ad19f0e0b5cc59f5f5f7b64aa12b624d94a5f6b6547ace6 = the qual-sha256 of 4.
+ACCEPT fresh PASS verdict 2026-11-28T21:46:59Z is 3 min after the older Phase 4 evidence (2026-11-28T21:43:23Z); checked 2 min later at 2026-11-28T21:49:05Z (workstation clock)
+GATE ACCEPT RELEASE-G0 NO-GO failed=authority reason="authority: stub: stale checkout: checker HEAD 7263048acc9409d22614703f2d3d03d099fa2d12 is not the reviewed 1547e26d2cfc118e1289fcc581fe935457482c71 (refs/tags/afldb-gate-reviewed); update the clone"
+== exit 1

@@ -1,0 +1,18 @@
+== tfc00ac53 2026-11-28T22:11:22Z workstation: afldb-gate-accept.sh --gate ng-pre --rehearsal (access-change): inputs tfc00ac53-in-4.4-owner-checks.log tfc00ac53-in-4.5-reverify.log tfc00ac53-in-4.6c-version.log tfc00ac53-in-4.6d-a2.log exit 1 confirm tfc00ac53-in-4.6c-version.log
+== afldb-gate-accept 2026-11-28T22:11:18Z gate=ng-pre transport=rehearsal (read-only; inputs by sha256)
+   cfd5193db619be95a17a1bc0799953e241bd764be2b98a3d0124fab95126d9ca  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-4.4-owner-checks.log
+   342db88696a44187938515ce9312c86ca19ad2a4fc9aa72c68d3afa44b26501b  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-4.5-reverify.log
+   4963733398cd928edcd1710c1d4f46311878e48c0f9db7069ffb8c76e26bd46b  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-4.6c-version.log
+   3b2047841392ea0684c4af4cade109322ccad5157872406ea1f77a8e8f6d1273  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-4.6d-a2.log
+   4963733398cd928edcd1710c1d4f46311878e48c0f9db7069ffb8c76e26bd46b  D:/tmp/r11-local/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tfc00ac53-in-4.6c-version.log
+REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T22:06:26Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-28T22:06:47Z, --as-arm 2026-11-28T22:06:50Z (arm has no admin group), verify-install 2026-11-28T22:06:52Z, bundle 059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba, boot c3
+INFO version off-host line (not an NG-PRE criterion): OWNER VERDICT VERSION STOP transport=rehearsal host=none role=offhost reason="no qualified off-host endpoint" qualification=none qual-sha256=none
+ACCEPT version PASS production VERSION PASS nonce=361a9cfe346eb79cc33979fdf5c59260 at=2026-11-28T22:11:08Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both
+ACCEPT verdict FAIL the last line is not 'OWNER VERDICT A2 PASS transport=rehearsal ...': OWNER VERDICT A2 STOP transport=rehearsal ssh=ssh.exe current=000000000000-r8p-fixture tue=tue:deferred inv=b56dd52c18784c66a5f9c4
+INFO confirm: not judged (the gate verdict did not pass); its access epoch 73330730b8bf5a3e364e61359abce225 is compared in (f)
+ACCEPT access FAIL VOID: an access change was recorded after the saved 4.4, so 4.4-4.6 and every earlier gate verdict are void, same boot and window included; repeat 4.4-4.6, the gate call and the confirm (access epochs
+INFO authority: not checked (rehearsal without --authority-remote)
+GATE ACCEPT REHEARSAL NG-PRE NO-GO failed=verdict,access reason="verdict: the last line is not 'OWNER VERDICT A2 PASS transport=rehearsal ...': OWNER VERDICT A2 STOP transport=rehearsal ssh=ssh.exe current=000000000000-r8p-fixture tue=tue:deferred inv=b56dd52c18784c66a5f9c4"
+exit 1

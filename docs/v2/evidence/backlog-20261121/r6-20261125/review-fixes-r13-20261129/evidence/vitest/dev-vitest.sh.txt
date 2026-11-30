@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# dev-vitest.sh REV OUT: focused vitest of tests/deploy-release.test.ts on DEV (streamanator, as arm) in a disposable workspace made
+# from `git archive REV` (the whole tree), with an existing node_modules linked in and Node v22.23.2. The workspace is removed after.
+set -uo pipefail
+REV=${1:?rev}; OUT=${2:?out}; WT=D:/dev/afldb-closeout-20261127
+DEVSSH=(ssh -o BatchMode=yes -o ServerAliveInterval=30 -i "$HOME/.ssh/afldb_dev" arm@10.0.40.100)
+TAR=$(mktemp); trap 'rm -f "$TAR"' EXIT
+git -C "$WT" archive --format=tar -o "$TAR" "$REV" || exit 2
+TS=$(sha256sum < "$TAR" | cut -c1-64)
+{ echo "== dev-vitest $(date -u +%FT%TZ) rev=$(git -C "$WT" rev-parse "$REV") tar-sha256=$TS tests=tests/deploy-release.test.ts"
+  "${DEVSSH[@]}" "set -u; W=\$(mktemp -d /mnt/ssd/r13-vitest.XXXXXX); trap 'rm -rf \"\$W\"' EXIT; cd \"\$W\" && tar -xf - \
+    && ln -s /mnt/ssd/afldb-verify-20261108T002136Z/node_modules node_modules \
+    && export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:\$PATH && echo \"host \$(hostname) node \$(node -v) workspace \$W\" \
+    && npx vitest run tests/deploy-release.test.ts; rc=\$?; echo \"== vitest exit \$rc\"; cd /; rm -rf \"\$W\"; [ -e \"\$W\" ] && echo \"RESIDUE \$W\" || echo \"workspace removed\"; exit \$rc" < "$TAR"
+  echo "== caller exit $?"; } > "$OUT" 2>&1
+tail -n 12 "$OUT"

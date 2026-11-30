@@ -1,0 +1,8 @@
+
+== c6-static (0 hit(s)); every active block of OWNER-PROCEDURE §A and QUALIFY-OFFHOST §3a at 5c96daf1725aad477553c8f159386bfbe845af7b:
+   STATIC SCAN SUMMARY blocks=20 hits=0 infos=0
+supplementary (INFO): 6 document line(s) name a superseded value (listed in r13pc5c96-run.txt; prose history is allowed, an active command is not)
+residue lines: 1/1 (host cleanup, independent check); secret scan of r13pc5c96-run.txt: 0 match(es)
+doc-rev 5c96daf1725aad477553c8f159386bfbe845af7b (REV in ws-vars 8196566cf2613525601c9080cec570d8293cc10e); cases: c1-correct=PASS c2-tamper-tar=PASS c3-altered-export=PASS c4a-packet-resummed=PASS c4b-packet-byte=PASS c5a-superseded-wsvars=PASS c5b-superseded-both=INFO c5c-superseded-pins=PASS c7-crlf-key=INFO c6-static=PASS
+PRINTED COMMANDS RESULT PASS
+== caller exit 0

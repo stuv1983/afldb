@@ -1,0 +1,8 @@
+== afldb-verify-call 2026-11-28T22:07:24Z mode=g0 transport=rehearsal pinned-bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba key=C:/Users/stuar/AppData/Local/Temp/tmp.WgAIX7TqtQ/verify qualification=none qual-sha256=none
+-- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)
+-- G0a: production, g0 2026-11-28
+== afldb-verify G0 host=afldb-prod role=prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba identity: uid=997(afldb-verify) gid=995(afldb-verify) groups=995(afldb-verify),997(afldb-backup-read),999(systemd-journal) at 2026-11-28T22:07:29Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+STOP today (Melbourne) is 2026-11-29, not 2026-11-28
+AFLDB-VERIFY RESULT G0 STOP nonce=6b4b8efda6eb3092e71c64440cdfdeed host=afldb-prod boot=c3524e4759ab4e0f8050875471b56b12 bundle=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba at=2026-11-28T22:07:30Z exit=2 date=2026-11-28 invocation=none dump=none sha256=none dispatch=none access-epoch=c155a1242e88fdd62e545f0ec6552aa2
+OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh.exe date=2026-11-28 step=G0a nonce=6b4b8efda6eb3092e71c64440cdfdeed at=2026-11-28T22:07:30Z exit=2 reason="the production verifier answered STOP" qualification=none qual-sha256=none

@@ -1,0 +1,18 @@
+== tbd17aa8b 2026-11-28T20:46:44Z workstation: afldb-gate-accept.sh --gate release-g0 --rehearsal (post-phase4): inputs tbd17aa8b-in-4.4-owner-checks.log tbd17aa8b-in-4.5-reverify.log tbd17aa8b-in-4.6-version.log tbd17aa8b-in-4.6a-a2.log exit 1 confirm tbd17aa8b-in-4.6e-confirm.log
+== afldb-gate-accept 2026-11-28T20:46:40Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+   2fb377ab0a821f87472422ac366af64da7715e6ee0a6a632c837a0de48b1ecec  D:/tmp/r11-r8p/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tbd17aa8b-in-4.4-owner-checks.log
+   ce5f775c9d7da73dbb7f2921190fc0c71810eb8043f99285acab685dbe416e4d  D:/tmp/r11-r8p/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tbd17aa8b-in-4.5-reverify.log
+   3b7ae0021fe835428a8c601da5d5f2a81d64913080a3a9f99d7bf2641d2da0eb  D:/tmp/r11-r8p/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tbd17aa8b-in-4.6-version.log
+   dae2dc79020682c54adec62d93b6ce3f62c0c9582e038579efa38acaa76b55ff  D:/tmp/r11-r8p/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tbd17aa8b-in-4.6a-a2.log
+   ce9a9f08e64c2342981ccf695f036d37df3569258fccc1d0eb87adf33d5e52dd  D:/tmp/r11-r8p/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/logs/tbd17aa8b-in-4.6e-confirm.log
+REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T20:45:16Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-28T20:45:37Z, --as-arm 2026-11-28T20:45:40Z (arm has no admin group), verify-install 2026-11-28T20:45:42Z, bundle 059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba, boot c3
+ACCEPT version FAIL release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE qual-sha256=...'; off-host: OWNER VERDICT VERSION STOP transport=rehearsal host=none role=o
+ACCEPT verdict FAIL need exactly one wrapper header '== afldb-verify-call <ts> mode=g0', found 0
+INFO confirm: not judged (the gate verdict did not pass); its access epoch 4feeac495cb560e520ca67ea946803a9 is compared in (f)
+INFO access: the passing parts agree on epoch 4feeac495cb560e520ca67ea946803a9; the failed or unjudged parts are not compared
+INFO authority: not checked (rehearsal without --authority-remote)
+INFO pin: --pin-rev not given (rehearsal; the pin is then bound by the wrapper's qual-sha256 only)
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=version,verdict reason="version: release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE qual-sha256=...'; off-host: OWNER VERDICT VERSION STOP transport=rehearsal host=none role=o"
+exit 1

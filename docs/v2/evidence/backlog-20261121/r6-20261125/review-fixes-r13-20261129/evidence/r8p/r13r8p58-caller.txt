@@ -1,0 +1,28 @@
+== r8p-run r13r8p58 2026-11-29T08:37:33Z workstation Office id=[uid=197609(stuar) gid=197609 groups=197609]; worktree HEAD 5867e8d29b9797f0c11f0d1ed3a71b697175fd84
+[HARNESS] client C:/Windows/System32/OpenSSH/ssh.exe (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2)
+[HARNESS] workstation values: stage tar (git archive 5867e8d29b9797f0c11f0d1ed3a71b697175fd84) c963b1657872379fa0814589b73493f8e3873d8bfde094c528a56bbe301b8f0a; backup SHA256SUMS e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d; verify SHA256SUMS 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; owner-checks SHA256SUMS 70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f; phase4 SHA256SUMS d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80; accept SHA256SUMS 9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5 (workstation side)
+[HARNESS] fresh test keys: admin SHA256:LbJRKSp4weUZaWuK+CW0W/BPvEpZUEhrfuC6c+eQbHI, verify SHA256:qZc45vB0+ErCmvbTBDxOukWtcpLyufkyB08cd91zcyY, arm SHA256:dBUhzBrKy894CyyFKDmaQuC2J6MFdj1TmIoHUJ2f0oc, swap (arm's substitute) SHA256:h3ZUcyuPEIuq8MmukoeDKUJ8mkBgDXvZUEQtOcfupsI; admin and arm passwords random, never printed
+E: [0m[91mFailed to fetch http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus-system-bus-common_1.14.10-4ubuntu4.1_all.deb  Unable to connect to archive.ubuntu.com:80:
+E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.14.10-4ubuntu4.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:[0m[91m
+E[0m[91m: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: [0m[91mFailed to fetch http://archive.ubuntu.com/ubuntu/pool/main/s/systemd/libpam-systemd_255.4-1ubuntu8.19_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/libx/libxml2/libxml2_2.9.14%2bdfsg-1.3ubuntu3.10_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E[0m[91m: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/g/glibc/locales_2.39-0ubuntu8.12_all.deb  Unable to connect to archive.ubuntu.com:80:
+E[0m[91m: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/n/netcat-openbsd/netcat-openbsd_1.226-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5-3ubuntu5.24.04.4_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+[0m[91mE: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/a/acl/acl_2.3.2-1build1.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/libsasl2-modules-db_2.1.28%2bdfsg1-5ubuntu3.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E[0m[91m: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28%2bdfsg1-5ubuntu3.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: [0m[91mFailed to fetch http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/libldap2_2.6.10%2bdfsg-0ubuntu0.24.04.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: [0m[91mFailed to fetch http://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-17/libllvm17t64_17.0.6-9ubuntu1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E[0m[91m: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+[0m[91mE: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: [0m[91mFailed to fetch http://security.ubuntu.com/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb  Unable to connect to archive.ubuntu.com:80:
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+[0mThe command '/bin/sh -c apt-get update && apt-get install -y --no-install-recommends systemd systemd-sysv dbus libpam-systemd util-linux coreutils procps passwd sudo acl postgresql-16 postgresql-client-16 openssh-server openssh-client netcat-openbsd python3 tzdata && rm -rf /var/lib/apt/lists/* && systemctl --version | head -1' returned a non-zero code: 100
+STOP image build failed
+STOP setup failed
+R8 PROCEDURE HARNESS RESULT FAIL
+removed 1 container(s); left: containers 0, images 0, workspace removed, other r8p workspaces: 0
+== caller exit 1

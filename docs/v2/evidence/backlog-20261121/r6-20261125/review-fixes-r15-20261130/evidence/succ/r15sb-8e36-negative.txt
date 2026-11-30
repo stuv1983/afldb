@@ -1,0 +1,22 @@
+== r15 round 4 negative checks, harness at 8e3671562557ca83886b19e9da50bbcbbfe6b21a (harness sha256 a6ff4900d78552f5cb41365b5c44407c6faf5651283b220e19bde370265828dd), Git Bash, workstation, 30 Nov 2026, after r15sb-8e36 PASS
+== command for each: bash succ/succ-block-test.sh 8e3671562557ca83886b19e9da50bbcbbfe6b21a ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 <RID>
+== n1 reused RID r15sb-8e36: evidence sha256 before 3675da7b81661fb6e9d99c35c5dad39cf77c0cd49c795786f1be544816283947
+STOP evidence file D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-8e36-run.txt exists or could not be created as a new regular file (use a new RID): nothing overwritten; the reserved tar is removed on exit
+   caller exit 2
+   evidence sha256 after 3675da7b81661fb6e9d99c35c5dad39cf77c0cd49c795786f1be544816283947; tar absent
+== n2 pre-existing regular file at /tmp/afldb-r1-succ.tar (made by this check)
+STOP /tmp/afldb-r1-succ.tar exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it
+   caller exit 2
+   /tmp/afldb-r1-succ.tar content now: operator-tar; evidence r15sb-n2-run.txt absent
+== n3 pre-existing FIFO at /tmp/afldb-r1-succ.tar (made by this check)
+STOP /tmp/afldb-r1-succ.tar exists or could not be created as a new regular file (an earlier r13 staging, another harness run, or a non-regular object): this harness wrote nothing and never overwrites or deletes it
+   caller exit 2 (124 would mean a hang)
+   FIFO still present: yes; evidence r15sb-n3-run.txt absent
+== end: /tmp/afldb-r1-succ.tar absent (the check's own file and FIFO removed by the check)
+== n4 identity: a separate watcher waits until the reserved tar is non-empty (v3's earlier-run tar written), then removes it and creates a new file with the same name (made by this check); RID r15sb-n4
+   watcher: replaced /tmp/afldb-r1-succ.tar after poll 14, new identity 1421795873:7318349394941931
+[RESERVE] /tmp/afldb-r1-succ.tar created by this run (absent beforehand; noclobber O_EXCL create; then a regular, non-link, empty file; identity 1421795873:7036874418231275, re-checked before and after each write and before removal); evidence D:/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-n4-run.txt created the same way
+STOP /tmp/afldb-r1-succ.tar is no longer the file this run created (identity 1421795873:7036874418231275): not written, not removed
+   caller exit 2
+   /tmp/afldb-r1-succ.tar now: present, content 'intruder'; staging dirs left: 0
+== end n4: /tmp/afldb-r1-succ.tar absent (the watcher's file removed by the check)

@@ -1,0 +1,21 @@
+== case n30-production-stub: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate release-g0 --owner-checks unmarked/n30/fx-oc-4.4-bootid.txt --reverify unmarked/n30/fx-reverify-4.5-bootid.txt --version unmarked/n30/fx-version-post-stub.txt --verdict unmarked/n30/fx-g0-pass-post-stub.txt --verdict-exit 0 --confirm unmarked/cf/n30-production-stub-confirm.txt --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+== afldb-gate-accept 2026-11-29T08:08:33Z gate=release-g0 transport=production (read-only; inputs by sha256)
+   d5bf6f72bd4f1c4ce484b842a4c99b00491c99ad6285000d573e033d6be04fda  unmarked/n30/fx-oc-4.4-bootid.txt
+   c2228644107e89d3fc4c9b0659c7fcdda558654ff6e5920fe904b04377c6e143  unmarked/n30/fx-reverify-4.5-bootid.txt
+   9d6b23547fb9f8798cb9d74c05b5cd6cf16d28bc702f29f0e6f3167fb9111a1e  unmarked/n30/fx-version-post-stub.txt
+   23cea01ae57bc8e4c43790141fb0fa8cbde8ab3cfe30632bf55a7f4075e4c916  unmarked/n30/fx-g0-pass-post-stub.txt
+   48fe52b507d2b1495f15eb7bfed0926c852368a80d2597326dba024dd038b5e5  unmarked/cf/n30-production-stub-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-29T08:02:56Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-29T08:02:50Z, --as-arm 2026-11-29T08:02:52Z (arm has no admin group), verify-install 2026-11-29T08:02:55Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+ACCEPT version FAIL transport=production-stub, but this evaluation is production (only the exact token transport=production is production; a rehearsal is evaluated only with --rehearsal and never accepted for a real gate
+ACCEPT verdict FAIL transport=production-stub, but this evaluation is production (only the exact token transport=production is production; a rehearsal is evaluated only with --rehearsal and never accepted for a real gate
+INFO confirm: not judged (the gate verdict did not pass); its access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605 is compared in (f)
+INFO access: the passing parts agree on epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605; the failed or unjudged parts are not compared
+INFO authority: stub remote=file:///D:/tmp/r13t/tmp/tmp.9LNK5tt3vn/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+INFO authority (test hook) verified checker-rev=e9eff5c08be22e884506c7c2b0cc8c57f7217479 ref=refs/heads/main@e9eff5c08be22e884506c7c2b0cc8c57f7217479 record=refs/tags/afldb-gate-reviewed@e9eff5c08be22e884506c7c2b0cc8c57f7217479 remote=file:///D:/tmp/r13t/tmp/tmp.9LNK5tt3vn/authority.git
+ACCEPT authority FAIL stub: AFLDB_ACCEPT_AUTHORITY_STUB is set (a test hook): a stub authority never gives GO, whatever it verified
+ACCEPT pin FAIL release-g0 needs --pin-rev <the reviewed commit that adds the qualification pin, whose git archive export ran 4.6 and the G0 call>
+INFO wrapper: reviewed packet at HEAD 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; 4.6 none; gate call none; confirm 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f; --wrapper-packet 60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f
+ACCEPT wrapper FAIL need one wrapper header per input with mode, transport=production and wrapper-packet= on that one line (token once): 4.6 [none], verdict [none], confirm [60650b37cd07]; pre-r12 wrappers record none
+GATE ACCEPT RELEASE-G0 NO-GO failed=version,verdict,authority,pin,wrapper reason="version: transport=production-stub, but this evaluation is production (only the exact token transport=production is production; a rehearsal is evaluated only with --rehearsal and never accepted for a real gate"
+== exit 1

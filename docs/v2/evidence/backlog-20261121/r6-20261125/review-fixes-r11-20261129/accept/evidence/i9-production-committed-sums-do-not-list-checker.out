@@ -1,0 +1,19 @@
+== case i9-production-committed-sums-do-not-list-checker: AFLDB_ACCEPT_AUTHORITY_STUB=<scratch authority> bash afldb-gate-accept.sh --gate ng-pre --owner-checks unmarked/i/fx-oc-4.4-bootid.txt --reverify unmarked/i/fx-reverify-4.5-bootid.txt --version unmarked/i/fx-version-post-offhost-unqualified-prod.txt --verdict unmarked/i/fx-a2-pass-post-prod.txt --verdict-exit 0 --confirm unmarked/cf/i9-production-committed-sums-do-not-list-checker-confirm.txt
+== afldb-gate-accept 2026-11-28T21:49:43Z gate=ng-pre transport=production (read-only; inputs by sha256)
+   5241d877d2ed561d50d2af9e0770d1f7e7446a45dfe667865f07c6b9d75a0fd2  unmarked/i/fx-oc-4.4-bootid.txt
+   1a11e633d678de9ff512210090011d54fc64c447258c5a306360126aac455646  unmarked/i/fx-reverify-4.5-bootid.txt
+   6693b5065e75d4771ed6dc1bc4eef0dce4d839305e6bcea02cf48950f229c1e2  unmarked/i/fx-version-post-offhost-unqualified-prod.txt
+   499836bae335c36ca89fc6677a9a356a4d54629c2b46546d6cc3e552fb68dd1f  unmarked/i/fx-a2-pass-post-prod.txt
+   06ea3e332d9e57c582752e506f89b77db0e3cb18baf1309228a31c069be7562e  unmarked/cf/i9-production-committed-sums-do-not-list-checker-confirm.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T21:43:12Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-28T21:43:06Z, --as-arm 2026-11-28T21:43:08Z (arm has no admin group), verify-install 2026-11-28T21:43:11Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+INFO version off-host line (not an NG-PRE criterion): OWNER VERDICT VERSION STOP transport=production host=none role=offhost reason="no qualified off-host endpoint" qualification=none qual-sha256=none
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T21:45:20Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both
+ACCEPT verdict PASS OWNER VERDICT A2 PASS at=2026-11-28T21:46:59Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T21:48:43Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote=file:///D:/tmp/tmp.b1rtQg0iT0/authority.git ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+ACCEPT authority FAIL stub: the checker being run is not the checkout's committed bytes: SHA256SUMS at HEAD 59166fdb135ab4af9870e7167d10cc8715eeac62 does not list afldb-gate-accept.sh as f24eb6dfd495c8380165407622126824e57
+ACCEPT fresh PASS verdict 2026-11-28T21:46:59Z is 3 min after the older Phase 4 evidence (2026-11-28T21:43:06Z); checked 2 min later at 2026-11-28T21:49:43Z (workstation clock)
+GATE ACCEPT NG-PRE NO-GO failed=authority reason="authority: stub: the checker being run is not the checkout's committed bytes: SHA256SUMS at HEAD 59166fdb135ab4af9870e7167d10cc8715eeac62 does not list afldb-gate-accept.sh as f24eb6dfd495c8380165407622126824e57"
+== exit 1

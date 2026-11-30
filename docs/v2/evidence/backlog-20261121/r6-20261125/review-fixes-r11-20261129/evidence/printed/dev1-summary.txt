@@ -1,0 +1,125 @@
+CASE c1-correct PASS: correct export
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ
+   PROBE key bytes 97 lines 1 CR-bytes 0
+   PROBE key install-verify-key-test ACCEPTED
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-v7.Fy63b0/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c1-correct/home.uWpCmC/afldb-vc.2Nb6jQ TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+CASE c2-tamper-tar PASS: altered stage tar (one byte flipped in /home/afldb-admin/afldb-r8-stage.tar after ws-send)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage; halted after: adm-stage
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c2-tamper-tar/home.47hy4m/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: STOP adm-stage | first STOP: STOP 2.1.5 the stage tar is the workstation's: 'b6266cb0b7bb66c8c4c1a43d12c5698a23286be4a427dcac5febd7080ddb2cef' is not '01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93'
+   PROBE absent /root/afldb-r10-phase4
+   PROBE absent /root/afldb-r8-owner-checks
+   PROBE absent /root/afldb-r8-extract
+   PROBE absent /root/afldb-r8-backup
+   PROBE absent /root/afldb-r8-verify
+   [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=<unset>
+CASE c3-altered-export PASS: altered export: PINREV = scratch commit S3 1343a02f956590ac6c3ec24c7a57c6d5cd28f947 (wrapper differs by one byte)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7; halted after: ws-v7
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: STOP ws-v7: no wrapper call may run | first STOP: STOP ws-v7: no wrapper call may run
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c3-altered-export/home.67d7Wd/afldb-v7.3NOq8V/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=<unset> TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=1343a02f956590ac6c3ec24c7a57c6d5cd28f947
+CASE c4a-packet-resummed PASS: HARNESS-MADE COUNTEREXAMPLE (edits the non-input line REV=): REV = S4a 3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54 (bundle/lib.sh one byte, sums regenerated), pins as reviewed
+   blocks run: ws-vars ws-stage; halted after: ws-stage
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4a-packet-resummed/home.iyPP59/afldb REV=3127f851419e51b0bd2dbcbd0bb2b73ef9cb7c54
+   ws-stage [WS] exit=0 decisive: STOP ws-stage | first STOP: STOP pin verify packet: 'd0a294fab8bc3c58c0f7f73b2fea70b8191354102108847a75a4c108e83f79ef' is not 'e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324'
+   [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=<unset> PINREV=<unset>
+CASE c4b-packet-byte PASS: HARNESS-MADE COUNTEREXAMPLE (edits the non-input line REV=): REV = S4b cbb0e0dda9f022bd53031be574f2944078347f0a (bundle/lib.sh one byte, sums unchanged), pins as reviewed
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage; halted after: adm-verify-stage
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c4b-packet-byte/home.sDN3dp/afldb REV=cbb0e0dda9f022bd53031be574f2944078347f0a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: STOP adm-verify-stage | first STOP: STOP adm-verify-stage
+   [harness probe after the last block, not a printed block] V7=<unset> VC=<unset> TAR_SHA=6a69059f8176ae70e2605707138b35d7cea044d1e15d4bf09f00e26b445683d8 PINREV=<unset>
+CASE c5a-superseded-wsvars FAIL: HARNESS-MADE COUNTEREXAMPLE: ws-vars REV/P_VERIFY/P_PHASE4/P_ACCEPT = r10 values; adm-vars as printed
+   mismatch: no STOP before ws-v7 (halted at [])
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-v7.Kag6dH/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5a-superseded-wsvars/home.NsHpS1/afldb-vc.XXKQkg TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 PINREV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+CASE c5b-superseded-both INFO: HARNESS-MADE COUNTEREXAMPLE (INFO): ws-vars and adm-vars both carry the r10 values (a wholly stale copy)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb REV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 6d0e75ad86bf4b9e2c49b85f453b5fff201c558d, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-v7.XFhw4F/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5b-superseded-both/home.Efw3q3/afldb-vc.L1LbFs TAR_SHA=bc87eb9a1601453b300c87652a1cf8df671f7b4c686649ffb36610fe0d857212 PINREV=6d0e75ad86bf4b9e2c49b85f453b5fff201c558d
+CASE c5c-superseded-pins FAIL: HARNESS-MADE COUNTEREXAMPLE: ws-vars P_VERIFY/P_PHASE4/P_ACCEPT = r10 values, REV as printed
+   mismatch: halted at [], expected [ws-stage]; decisive [PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)] !~ /^STOP ws-stage$/; first STOP [] !~ /^STOP pin /
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-v7.RREyTs/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c5c-superseded-pins/home.pcjg5P/afldb-vc.V6N3gJ TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+CASE c7-crlf-key INFO: INFO: correct export, afldb_verify.pub made by Windows OpenSSH ssh-keygen (CRLF line end)
+   blocks run: ws-vars ws-stage ws-send adm-vars adm-stage adm-backup-stage ws-sendkey adm-verify-stage ws-v7 q-vc; halted after: <none, all ran>
+   ws-vars [WS] exit=0 decisive: PASS ws-vars CK=D:/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb REV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+   ws-stage [WS] exit=0 decisive: PASS ws-stage TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 (write it down for adm-vars)
+   ws-send [WS] exit=0 decisive: PASS ws-send
+   adm-vars [ADM-ROOT] exit=0 decisive: PASS adm-vars
+   adm-stage [ADM-ROOT] exit=0 decisive: PASS adm-stage
+   adm-backup-stage [ADM-ROOT] exit=0 decisive: PASS adm-backup-stage
+   ws-sendkey [WS] exit=0 decisive: PASS ws-sendkey (write the fingerprint down)
+   adm-verify-stage [ADM-ROOT] exit=0 decisive: PASS adm-verify-stage (the fingerprint above must equal the paper value of 3.7)
+   ws-v7 [WS] exit=0 decisive: PASS ws-v7 V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify export of 233a7ec9252c0e46b811b2943e3addaf941bf39a, qualification pin sha256 
+   q-vc [WS] exit=0 decisive: PASS q-vc VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS
+   PROBE key bytes 102 lines 1 CR-bytes 1
+   PROBE key install-verify-key-test REJECTED (install-verify.sh would die: the key file must hold exactly one ssh-ed25519 public key line)
+   [harness probe after the last block, not a printed block] V7=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-v7.Eb3eD2/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify VC=/d/tmp/r11pc-run.bORfdh/cases/c7-crlf-key/home.xbKHhr/afldb-vc.Qnl5aS TAR_SHA=01e74b4159dbdb5be7c52cdf435bf164595741563f5f7069ca4b1d41a2dc7b93 PINREV=233a7ec9252c0e46b811b2943e3addaf941bf39a
+
+== c6-static (5 hit(s)); every active block of OWNER-PROCEDURE §A and QUALIFY-OFFHOST §3a at d30c124eb746df0cb01f706cc2b2fc27485d0c4e:
+   HIT superseded-full OWNER-PROCEDURE.md:51 block=ws-vars value=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 (r10 P_VERIFY (verify packet))
+   HIT superseded-full OWNER-PROCEDURE.md:54 block=ws-vars value=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b (r10 P_PHASE4)
+   HIT superseded-full OWNER-PROCEDURE.md:55 block=ws-vars value=6d49ce2a52b71b38d65b9c41d358b94af24ef7a89162c4171f8662fd28e00539 (r10 P_ACCEPT)
+   INFO function OWNER-PROCEDURE.md:82 block=ws-send ADM comes from Phase 1 (outside section A: a fenced definition with the inline placeholder HostKeyAlias=<name>)
+   HIT superseded-full OWNER-PROCEDURE.md:93 block=adm-vars value=e253e97545545b7183cf474750cea2b54e36158e6f7b0d80552939bd42665324 (r10 P_VERIFY (verify packet))
+   HIT superseded-full OWNER-PROCEDURE.md:95 block=adm-vars value=8bed56298b8fd3aada979d4c10e9bc5e1734075676b064da3c1c9756d8ca985b (r10 P_PHASE4)
+   INFO function OWNER-PROCEDURE.md:124 block=ws-sendkey ADM comes from Phase 1 (outside section A: a fenced definition with the inline placeholder HostKeyAlias=<name>)
+   STATIC SCAN SUMMARY blocks=18 hits=5 infos=2
+residue lines: 1/1 (host cleanup, independent check); secret scan of dev1-run.txt: 0 match(es)
+doc-rev d30c124eb746df0cb01f706cc2b2fc27485d0c4e (REV in ws-vars 233a7ec9252c0e46b811b2943e3addaf941bf39a); cases: c1-correct=PASS c2-tamper-tar=PASS c3-altered-export=PASS c4a-packet-resummed=PASS c4b-packet-byte=PASS c5a-superseded-wsvars=FAIL c5b-superseded-both=INFO c5c-superseded-pins=FAIL c7-crlf-key=INFO c6-static=FAIL
+PRINTED COMMANDS RESULT FAIL (failed cases 2; static hits 5; residue 1/1; secrets 0)

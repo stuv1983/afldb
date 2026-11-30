@@ -1,0 +1,23 @@
+== caller: reuse of tag r15sb-6e3f with the round 6 driver (Astra's MED 2 at 59647fda); saved evidence before:
+   1f688bc552de2382ca89dfe87b6d3554a060621bd9ea01a8397e6bcaaadd8a38 r15sb-6e3f-caller.txt
+   0e466c1ae297ce93f877d7d7010b729596e2117f92fc3714e12a32f7d46e04a2 r15sb-6e3f-n4-run.txt
+   3245ae3ab477410c4ca726e5667f8609412cb8103470f192ea673dd98020b133 r15sb-6e3f-n5-run.txt
+   6568ee0cbd54c2462f59f64db1cd75860ce26edd4714138d2fb01a48f6e22442 r15sb-6e3f-n5c-run.txt
+   b59e94e35ae3baa48dcb916c2833624cf738d53880da4257d14ebbeaac0252f9 r15sb-6e3f-n6-run-moved.txt
+   a424148f2f25b013a106d88cc4de0d4ce5d975e78e63c3aa6169436290889e27 r15sb-6e3f-negative.txt
+   3d5ea36e9791808bb84ac516a5d254c1233a7467c1ba906a024baee2d1fc18a0 r15sb-6e3f-retag.txt
+   4550ab04d3a6be206bc4fadce14b707dc7d61c0ccdfa204553e14ae4eb833d4d r15sb-6e3f-run.txt
+== caller: bash succ/succ-negative-checks.sh 6e3fd281ea21d1b221296efb47def5fc9d43869b ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 r15sb-6e3f r15sb-6e3f
+== r15 round 6 negative checks r15sb-6e3f 2026-11-30T04:24:46Z; harness eea19707dca311ed94315ca746f520f530e6b809b772b29b568728b8abcce691; driver 5b338c2e47bf114ba9bdaab1e3b036f31d2ca19c406b5dd13f3433bc93d6a032; pin-rev 6e3fd281ea21d1b221296efb47def5fc9d43869b
+== command for each: bash succ/succ-block-test.sh 6e3fd281ea21d1b221296efb47def5fc9d43869b ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 <RID>
+STOP /d/dev/afldb-closeout-20261127/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r15-20261130/evidence/succ/r15sb-6e3f-n4-run.txt exists: use a new tag (nothing opened, moved or removed)
+== caller: driver exit 2
+== caller: saved evidence after:
+   1f688bc552de2382ca89dfe87b6d3554a060621bd9ea01a8397e6bcaaadd8a38 r15sb-6e3f-caller.txt
+   0e466c1ae297ce93f877d7d7010b729596e2117f92fc3714e12a32f7d46e04a2 r15sb-6e3f-n4-run.txt
+   3245ae3ab477410c4ca726e5667f8609412cb8103470f192ea673dd98020b133 r15sb-6e3f-n5-run.txt
+   6568ee0cbd54c2462f59f64db1cd75860ce26edd4714138d2fb01a48f6e22442 r15sb-6e3f-n5c-run.txt
+   b59e94e35ae3baa48dcb916c2833624cf738d53880da4257d14ebbeaac0252f9 r15sb-6e3f-n6-run-moved.txt
+   a424148f2f25b013a106d88cc4de0d4ce5d975e78e63c3aa6169436290889e27 r15sb-6e3f-negative.txt
+   4550ab04d3a6be206bc4fadce14b707dc7d61c0ccdfa204553e14ae4eb833d4d r15sb-6e3f-run.txt
+== caller: end

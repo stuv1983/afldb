@@ -1,0 +1,18 @@
+== tbd17aa8b 2026-11-28T20:49:47Z console: the adm-hold block after the back-out, with E=AE1 4feeac495cb560e520ca67ea946803a9 then E=AE2 b95900570474c4bfde2e7030478bef55 (B=c3524e4759ab4e0f8050875471b56b12)
+---- [ADM-ROOT stand-in] the adm-hold block with the PRE-back-out epoch 4feeac495cb560e520ca67ea946803a9
+afldb-phase4.sh: OK
+PHASE4 HOLD REFUSED: VOID: the live access epoch is b95900570474c4bfde2e7030478bef55, not the GO's 4feeac495cb560e520ca67ea946803a9: an access change was recorded after that GO was confirmed, so it is void; repeat 4.4-4.6, the gate call and the confirm
+R8P HV HOLD-E1 exit 1
+---- [ADM-ROOT stand-in, root] the adm-hold block, E=b95900570474c4bfde2e7030478bef55 B=c3524e4759ab4e0f8050875471b56b12, its input the FIFO /root/r8p-hold.FaP9go/in: (cd $P4 && sha256sum -c --strict SHA256SUMS) && env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc $P4/afldb-phase4.sh hold --epoch "$E" --boot "$B"
+R8P HOLD-ID be6b4c4956a80de9
+PHASE4 HOLD STATUS ACTIVE hold-id=be6b4c4956a80de9 epoch=b95900570474c4bfde2e7030478bef55 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-28T20:49:46Z live-epoch=b95900570474c4bfde2e7030478bef55
+R8P HV HOLD-STATUS exit 0
+---- the hold's output, from start to release:
+afldb-phase4.sh: OK
+PHASE4 HOLD ACTIVE hold-id=be6b4c4956a80de9 epoch=b95900570474c4bfde2e7030478bef55 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-11-28T20:49:46Z
+PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch b95900570474c4bfde2e7030478bef55 stays live: act on the GO now; bracket an action outside this session (the arm-run release steps) with hold-status --hold-id be6b4c4956a80de9 before and after it; when the action is finished, type release (or end input)
+PHASE4 HOLD RELEASED hold-id=be6b4c4956a80de9 epoch=b95900570474c4bfde2e7030478bef55 from=2026-11-28T20:49:46Z to=2026-11-28T20:49:46Z refused-changes=0 command-exit=none
+R8P HV HOLD-E2 exit 0
+---- hold-status after the release
+PHASE4 HOLD STATUS NONE
+R8P HV HOLD-STATUS-AFTER exit 1

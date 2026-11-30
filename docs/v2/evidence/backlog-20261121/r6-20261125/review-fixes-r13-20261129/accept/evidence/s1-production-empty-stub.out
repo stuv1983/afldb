@@ -1,0 +1,21 @@
+== case s1-production-empty-stub: AFLDB_ACCEPT_AUTHORITY_STUB=<> bash afldb-gate-accept.sh --gate ng-pre --owner-checks unmarked/w5/fx-oc-4.4-bootid.txt --reverify unmarked/w5/fx-reverify-4.5-bootid.txt --version unmarked/w5/fx-version-post-offhost-unqualified-prod.txt --verdict unmarked/w5/fx-a2-pass-post-prod.txt --verdict-exit 0 --wrapper-packet 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c --confirm unmarked/w5/cf.txt
+== afldb-gate-accept 2026-11-29T08:14:49Z gate=ng-pre transport=production (read-only; inputs by sha256)
+   50478e9e8f043cc7de9cabdced9a43d5419c014b9e48ca568968f97b19fcfe0a  unmarked/w5/fx-oc-4.4-bootid.txt
+   de12daa834fc587a60d9e29dbdc28c48fd3044e83a694f23159ed384e281d148  unmarked/w5/fx-reverify-4.5-bootid.txt
+   d089ca90754ef1c5f4333a4c55369b344e3d527a9226e59e383656f94b72e1b1  unmarked/w5/fx-version-post-offhost-unqualified-prod.txt
+   373d8628ebc7702f261b75b4a3ab9494b1d2bab1ff91954811c04c4fed824ab0  unmarked/w5/fx-a2-pass-post-prod.txt
+   8fbf69021366872b5c85716ced194508db0cfb8bc6f4341760e77fd957751867  unmarked/w5/cf.txt
+ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-29T08:05:20Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
+ACCEPT reverify PASS root 2026-11-29T08:05:14Z, --as-arm 2026-11-29T08:05:16Z (arm has no admin group), verify-install 2026-11-29T08:05:19Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
+INFO version off-host line (not an NG-PRE criterion): OWNER VERDICT VERSION STOP transport=production host=none role=offhost reason="no qualified off-host endpoint" qualification=none qual-sha256=none
+ACCEPT version PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T08:07:28Z boot=c3524e4759ab4e0f8050875471b56b12, after (a) and (b), same boot as both
+ACCEPT verdict PASS OWNER VERDICT A2 PASS at=2026-11-29T08:09:07Z boot=c3524e4759ab4e0f8050875471b56b12, exit 0, after the version check
+ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-29T08:13:49Z, after the verdict, same boot and bundle, 1 min before this check
+ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
+INFO authority: stub remote= ref=refs/heads/main record=refs/tags/afldb-gate-reviewed
+ACCEPT authority FAIL stub: authority unreachable: the remote is not a file:// or https:// URL: 
+INFO wrapper: reviewed packet at HEAD 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c; 4.6 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c; gate call 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c; confirm 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c; --wrapper-packet 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 7fc06b7f7e08119862b69dc4dc5cc057bb3f7c741c0626858efd659dc7215c5c = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT fresh PASS verdict 2026-11-29T08:09:07Z is 3 min after the older Phase 4 evidence (2026-11-29T08:05:14Z); checked 5 min later at 2026-11-29T08:14:49Z (workstation clock)
+GATE ACCEPT NG-PRE NO-GO failed=authority reason="authority: stub: authority unreachable: the remote is not a file:// or https:// URL: "
+== exit 1

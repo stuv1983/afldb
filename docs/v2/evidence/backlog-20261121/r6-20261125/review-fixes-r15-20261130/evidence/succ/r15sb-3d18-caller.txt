@@ -1,0 +1,2 @@
+== caller: bash succ/succ-block-test.sh 3d18b61050e169c7565abe1f90b2e4dfb5762ff4 ea8818638c38a583d5923962532828254b71efaf 8755136d7b71edefbe3c6af20fe2e6bc15f43a24 r15sb-3d18 (Git Bash, workstation)
+== caller exit 0
