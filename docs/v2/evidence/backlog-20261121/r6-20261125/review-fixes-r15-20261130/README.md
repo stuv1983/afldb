@@ -56,10 +56,10 @@ records her verdict; the tested scripts and the evidence are unchanged by it.
      descendant added before `rm -rf` can be removed too. Both asides were inside this run's private directory. The n5
      post-move identity `1421795873:3377699721073299` matches the current harness's `HARNESS-MK` record; the round 4 harness
      has no equivalent creation record for `n5c-aside`. Round 7's Residuals already limit this claim.
-  4. Cleanup compares the current name's device and inode before `rm -f` or empty-only `rmdir`. The expected identity comes
-     from the descriptor for regular files, and from a by-name sample after creation for the n3 FIFO, the replacement
-     directories and the driver's private directory. Watcher records are read back by name. The deliberate n4 and n6 unlinks
-     that induce the test conditions are separate from cleanup of the planted replacements.
+* **Removal and ownership.** Cleanup compares the current name's device and inode before `rm -f` or empty-only `rmdir`. The
+  expected identity comes from the descriptor for regular files, and from a by-name sample after creation for the n3 FIFO, the
+  replacement directories and the driver's private directory. Watcher records are read back by name. The deliberate n4 and n6
+  unlinks that induce the test conditions are separate from cleanup of the planted replacements.
 * **Scope.** The verdict covers the round 7 driver MED at `378a9c65` only. It does not change any pin, install anything, merge
   PR 5, or authorise the release or the reboot.
 
