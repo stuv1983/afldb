@@ -23,7 +23,7 @@
 #   ledger 118; 2026 Brownlow published revision 3 (183 rows, 1,242 votes, 14 ineligible); lists every season with votes that the
 #   accepted-row rule hides (ISSUE-367 live controls for r1-rawhead.sh; "none" means only repository test evidence applies).
 # Run (workstation Git Bash, one connection; never at minute :16-:18):
-#   tr -d '\r' < r1-p1-precheck.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> [<expected InvocationID>]
+#   tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> [<expected InvocationID>]
 # Test seam: R1_LIB_ONLY=1 when sourced defines the functions and returns (rehearsal only; never set over ssh).
 
 # The unit's effective route. Returns 0 only when systemd starts the relative supervisor inside <root>/current.

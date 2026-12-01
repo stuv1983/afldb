@@ -15,6 +15,16 @@
 #   2. DROPPED: the sudoers/apply scenarios and the other hold scenarios (afldb-phase4.sh access changes are not touched this round).
 #   3. NEW, after the helpers: a small d4 helper section (fixtures, host-gate runner), then the scenarios hostgate-enforced,
 #      hostgate-old-tool and p4-script-negatives (appended before the `*)` default arm).
+#   4. D4 AMENDED (2 Dec 2026): the candidate is now CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-);
+#      the superseded 18a018d6 is refused everywhere a candidate id was accepted. p4-script-negatives' whole-script run therefore uses
+#      NEW_ID a21eeb05c18f-d4P4Fixture (was 18a018d6c086-d4P4Fixture; P4's NEW_ID pattern now requires a21eeb05c18f-); nothing else in
+#      the earlier scenarios changed. The image now also carries git and tzdata (d4p4-host.sh), so Australia/Melbourne reads AEDT/AEST
+#      and p4-script-negatives takes its tz-database-present branch. NEW scenarios op-pending, op-p1-gate and op-rollback-drift drive
+#      the SHIPPED r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-rawhead.sh and r1-rollback.sh as arm in the operator's form
+#      (`bash -s -- ARGS < script`) on a container whose hostname is afldb-prod. They share the helper section "D4 amended" (op_fixture:
+#      /home/arm/projects/afldb and a NODE LOGGING SHIM at arm's real node path that appends `NODE-CALL <argv>` to /srv/op-node.log and
+#      execs /usr/local/bin/node, so every node call a script makes is recorded; op_clone: a clone AS arm of the git bundle
+#      /root/p4/rehearse.bundle, shipped by d4p4-host.sh to op-* scenarios only).
 # Usage: bash d4p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -238,6 +248,77 @@ HL() { echo "release: ACCESS HOLD ENFORCED hold-id=$1 active"; }
 cntl() { grep -Fxc -- "$1" <<< "$OUT"; }   # number of output lines equal to $1 (what P4's `grep -Fxc` counts)
 cnts() { grep -Fc -- "$1" <<< "$OUT"; }    # number of output lines containing $1
 cnt_in() { if [ -e "$1" ]; then grep -c -- "$2" "$1"; else echo 0; fi; }   # FILE PATTERN: matching lines, 0 when the file does not exist
+
+# ------------------------------------------------------------------ D4 amended (2 Dec 2026): the SHIPPED operator scripts, run as the operator runs them
+# The scripts are the bytes sent from git (r1-*.sh in /root/p4), run as arm in the operator's form `bash -s -- ARGS < script` (copied to
+# /srv, mode 0644, because /root/p4 is root-only). arm's real node path holds a LOGGING SHIM: it appends `NODE-CALL <argv>` to
+# /srv/op-node.log (pre-created 0666) and execs /usr/local/bin/node, so a "zero node calls" assertion is not blind (op_fixture proves
+# the shim logs, then truncates the log). The release fixtures below are built with /usr/local/bin/node directly, never through the shim.
+OPLOG=/srv/op-node.log; OPNODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; OPCHK=/home/arm/projects/afldb; OPROOT=/home/arm/afldb-releases
+OPBUN=/srv/rehearse.bundle; OPFIX=/srv/op-p1-fixture.sh; OPRB=/srv/op-rollback.sh
+OPPREP=1175f212491f92d5bf81b080a00a683646839cbd; OPCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
+OPOLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OPSERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OPBLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891
+OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=a21eeb05c18f-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+gc() { asarm git -C $OPCHK "$@"; }   # git in the operator's checkout, as arm
+op_fixture() { # /home/arm/projects/afldb (empty, arm's) and the node logging shim at arm's real node path; the log is empty afterwards
+  asarm /usr/bin/bash -c "mkdir -p $(dirname $OPNODE) $OPCHK" || { echo "STOP op fixture dirs"; exit 1; }
+  : > $OPLOG && chmod 0666 $OPLOG || { echo "STOP op log"; exit 1; }
+  cat > $OPNODE << 'SHIM'
+#!/bin/bash
+printf 'NODE-CALL %s\n' "$*" >> /srv/op-node.log
+exec /usr/local/bin/node "$@"
+SHIM
+  chown arm:arm $OPNODE && chmod 0755 $OPNODE || { echo "STOP op shim"; exit 1; }
+  L FIXTURE "node shim $OPNODE ($(stat -c '%U:%G %a' $OPNODE)) logs to $OPLOG ($(stat -c '%a' $OPLOG)); checkout dir $OPCHK ($(stat -c '%U' $OPCHK)); hostname $(hostname)"
+  local o; o=$(asarm $OPNODE -v 2>&1); [[ $o =~ ^v22\. ]] && [ "$(cat $OPLOG)" = "NODE-CALL -v" ]; need "the node shim runs the real node ($o) and logs the call (the zero-call checks below are not blind)" $?
+  : > $OPLOG
+}
+op_clone() { # the git bundle cloned AS arm into $OPCHK: main = PREP, and CAND, 18a018d6, OLD and SERVE are present
+  [ -s $IN/rehearse.bundle ] || { echo "STOP $IN/rehearse.bundle is absent (d4p4-host.sh ships it to op-* scenarios only)"; exit 1; }
+  install -m 0644 $IN/rehearse.bundle $OPBUN || { echo "STOP op bundle"; exit 1; }
+  run both asarm git clone -q -b main $OPBUN $OPCHK
+  [ $RC = 0 ] && [ "$(gc rev-parse HEAD)" = $OPPREP ] && [ "$(stat -c %U $OPCHK/.git)" = arm ]; need "the bundle cloned as arm: main = PREP ${OPPREP:0:8}, .git owned by arm" $?
+  local c; for c in $OPCAND $OPSUPC $OPOLD $OPSERVE; do gc cat-file -e "$c^{commit}"; need "the clone holds commit ${c:0:8}" $?; done
+}
+op_root() { # a fixture release root $OPROOT owned by arm: OLDR, NEWR, PREVR built with CAND's hashing (as d4_root); current=NEWR previous=OLDR
+  local id
+  install -d -o arm -g arm -m 0755 $OPROOT $OPROOT/releases || { echo "STOP op root"; exit 1; }
+  for id in $OLDR $NEWR $PREVR; do
+    asarm /usr/bin/bash -c "d=$OPROOT/releases/$id && mkdir -p \$d/deploy \$d/.next/standalone/.next && printf '// op fixture supervisor %s\n' $id > \$d/deploy/server-cluster.mjs && printf 'module.exports = 0;\n' > \$d/.next/standalone/server.js && printf '%s' ${id#*-} > \$d/.next/standalone/.next/BUILD_ID && $NODE $CHK/r12/make-release.mjs $CHK \$d $id $(printf '%.0s0' {1..40}) ${id#*-}" > /dev/null \
+      || { echo "STOP op fixture release $id"; exit 1; }
+  done
+  rb_links $NEWR $OLDR
+  L FIXTURE "release root $OPROOT (arm): $(rbl); also releases/$PREVR; hashed by $CHK/deploy/release.mjs"
+}
+rb_links() { # CURRENT PREVIOUS (release ids): reset the two links as arm
+  asarm /usr/bin/bash -c "cd $OPROOT && rm -f current previous && ln -s releases/$1 current && ln -s releases/$2 previous" || { echo "STOP op links"; exit 1; }
+}
+rbl() { echo "current=$(readlink $OPROOT/current) previous=$(readlink $OPROOT/previous)"; }
+rb_run() { # LABEL ARGS...: the shipped r1-rollback.sh in operator form as arm (TMPDIR unset, so /tmp); sets OUT RC NC L0 L1
+  local lbl=$1; shift
+  : > $OPLOG; L0=$(rbl)
+  L RUN "$lbl: r1-rollback.sh $*"
+  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- $* < $OPRB"
+  NC=$(grep -c '' $OPLOG); L1=$(rbl)
+}
+rb_check() { # LABEL: the bound-tools assertions after a `links` run on a drifted checkout (OUT RC NC L0 L1 from rb_run)
+  has "$OUT" "TOOLS BOUND"; need "$1: the output has TOOLS BOUND" $?
+  ! has "$OUT" DRIFTED-TOOL-RAN && ! grep -qF DRIFTED-TOOL-RAN $OPLOG; need "$1: DRIFTED-TOOL-RAN appears nowhere (script output, node log)" $?
+  grep -F '/tmp/r1-tools.' $OPLOG | grep -F "/deploy/release.mjs verify $OLDR" > /dev/null; need "$1: node ran /tmp/r1-tools.*/deploy/release.mjs verify $OLDR" $?
+  ! grep -qF "$OPCHK/deploy/release.mjs" $OPLOG; need "$1: no node call names the checkout's own deploy/release.mjs" $?
+  [ -z "$(ls -d /tmp/r1-tools.* 2> /dev/null)" ]; need "$1: no /tmp/r1-tools.* directory remains after exit (the EXIT trap removed it)" $?
+  if [ "$(readlink $OPROOT/current)" = "releases/$NEWR" ]; then [ "$L1" = "$L0" ]; need "$1: the links did not switch and are unchanged ($L1)" $?
+  else L REAL "RECORD $1: the links SWITCHED ($L0 -> $L1): the host gate admitted the rollback in this container"; fi
+  L REAL "RECORD $1: exit $RC; node calls $NC; last 15 lines: $(tail -n 15 <<< "$OUT" | tr '\n' '|')"
+}
+p1case() { # LABEL: the fixture-dated P1 in operator form with PREP; sets OUT RC NC H0 H1 S0 S1 (node calls, HEAD and a hash of git status before and after)
+  : > $OPLOG
+  H0=$(asarm git -C $OPCHK rev-parse HEAD 2>&1); S0=$(asarm git -C $OPCHK status --porcelain 2>&1 | sha256sum | cut -c1-16)
+  L CASE "$1: before: HEAD $H0, status hash $S0"
+  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- $OPPREP < $OPFIX"
+  NC=$(grep -c '' $OPLOG); H1=$(asarm git -C $OPCHK rev-parse HEAD 2>&1); S1=$(asarm git -C $OPCHK status --porcelain 2>&1 | sha256sum | cut -c1-16)
+  L CASE "$1: after: exit $RC, node calls $NC, HEAD $H1, status hash $S1"
+}
 
 fixture
 case $N in
@@ -548,13 +629,132 @@ p4-script-negatives)   # d4 (c): the NEW r1-p4-gate-promote.sh. Sourced with R1_
   AR=/home/arm/afldb-releases
   asarm /usr/bin/bash -c "mkdir -p /home/arm/projects/afldb $AR/releases && ln -s releases/d4-cur $AR/current && ln -s releases/d4-prev $AR/previous" || { echo "STOP fixture links"; exit 1; }
   LK0="$(readlink $AR/current) $(readlink $AR/previous)"; [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
-  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 18a018d6c086-d4P4Fixture 0123456789abcdef < $P4S"
+  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < $P4S"
   [ $RC = 1 ]; need "the NEW P4 script, literal unchanged, exits 1" $?
   has "$OUT" STOP && has "$OUT" PENDING; need "it STOPs on the PENDING cutoff" $?
   ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ -z "$(lessees)" ]; need "no use lease was taken: no LEASE line, no /run/afldb-access, no lessee" $?
   ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote"; need "neither the host-gate nor the promote step was reached" $?
   [ "$(readlink $AR/current) $(readlink $AR/previous)" = "$LK0" ] && [ ! -e $AR/events.log ]; need "links unchanged and no events.log written ($LK0)" $?
   X="p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,whole script STOPs on PENDING exit 1 before the lease and any link";;
+op-pending)            # D4 amended (a): the five shipped scripts whose literal is `SITTING_DATE='PENDING'` (P1, P2, P3, r1-rawhead.sh baseline and check),
+                       # as arm in operator form on a host named afldb-prod: each must STOP on the PENDING date right after the host guard, exit 1,
+                       # before any lease, node call or git call. The checkout directory exists but is not a git repository, and no hold or
+                       # use lease exists, so only the date gate can stop them. Nothing under /home/arm may be written.
+  op_fixture
+  [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
+  mark; PENDLN='STOP sitting date PENDING'
+  for e in "p1|r1-p1-precheck.sh|$OPPREP|$PENDLN" "p2|r1-p2-ff.sh|$OPPREP 0123456789abcdef|$PENDLN" "p3|r1-p3-build.sh|0123456789abcdef|$PENDLN" \
+           "rawhead-baseline|r1-rawhead.sh|baseline none|$PENDLN" "rawhead-check|r1-rawhead.sh|check none|$PENDLN: check mode needs the dated baseline file"; do
+    IFS='|' read -r lbl scr args want <<< "$e"
+    install -m 0644 $IN/$scr /srv/op-$lbl.sh || { echo "STOP staging $scr"; exit 1; }
+    [ "$(grep -c "^SITTING_DATE='PENDING'" /srv/op-$lbl.sh)" = 1 ]; need "$lbl: the shipped $scr carries the top-level literal SITTING_DATE='PENDING' once" $?
+    : > $OPLOG
+    run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- $args < /srv/op-$lbl.sh"
+    [ $RC = 1 ]; need "$lbl: exit 1" $?
+    has "$OUT" "$want"; need "$lbl: the output has '$want'" $?
+    ! has "$OUT" LEASE && [ ! -e /run/afldb-access ]; need "$lbl: no LEASE line and no /run/afldb-access was created" $?
+    [ "$(grep -c '' $OPLOG)" = 0 ]; need "$lbl: zero node calls (/srv/op-node.log is empty)" $?
+    ! has "$OUT" "PASS sitting date" && ! has "$OUT" "PASS checkout" && ! has "$OUT" "PASS start checkout"; need "$lbl: no PASS line past the date gate" $?
+  done
+  W=$(find /home/arm -newer $IN/marker 2> /dev/null); L CHECK "paths under /home/arm newer than the marker: $(tr '\n' ' ' <<< "$W")"
+  [ -z "$W" ]; need "no file under /home/arm was created or changed by any of the five runs (found: ${W//$'\n'/ })" $?
+  X="P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm";;
+op-p1-gate)            # D4 amended (b): P1's start-checkout gate, on a FIXTURE-dated copy of the shipped r1-p1-precheck.sh (only the SITTING_DATE line
+                       # and a line-2 banner differ; asserted with diff) in a bundle clone of the repository at /home/arm/projects/afldb. Cases (a)-(e)
+                       # must STOP at the gate with zero node calls; (e) is the corrupt .git/index whose `git status` exits 128 with EMPTY stdout, which
+                       # the old `[ -z "$(git status --porcelain)" ]` test passed. (f) is the positive control: P1 passes the gate, then reaches its
+                       # first node call. The fixture copy lives only in /srv, is marked FIXTURE-NOT-APPROVED and is never shipped.
+  op_fixture; op_clone
+  ZA=$(TZ=Australia/Melbourne date +%Z); SD=$(TZ=Australia/Melbourne date +%F); RE='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
+  L FIXTURE "TZ=Australia/Melbourne reads '$ZA', today there is $SD; /usr/share/zoneinfo/Australia/Melbourne is $([ -e /usr/share/zoneinfo/Australia/Melbourne ] && echo present || echo ABSENT)"
+  [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads '$ZA'; without tzdata r1_sitting_date admits no date at all)" $?
+  [[ $SD =~ $RE ]]; need "today's Australia/Melbourne date '$SD' is a YYYY-MM-DD the P1 date check accepts" $?
+  [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p1-precheck.sh)" = 1 ]; need "the shipped P1 has exactly one top-level SITTING_DATE='PENDING' line" $?
+  sed -e "s/^SITTING_DATE='PENDING'.*\$/SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED/" \
+      -e '1a # FIXTURE-NOT-APPROVED: a fixture-dated copy made by the d4p4 harness; never ship it' $IN/r1-p1-precheck.sh > $OPFIX && chmod 0644 $OPFIX || { echo "STOP fixture P1"; exit 1; }
+  DF=$(diff $IN/r1-p1-precheck.sh $OPFIX); L FIXTURE "diff shipped P1 -> $OPFIX (sha256 $(sha256sum < $OPFIX | cut -c1-16)): $(tr '\n' '|' <<< "$DF" | cut -c1-400)"
+  [ "$(grep -c '^> ' <<< "$DF")" = 2 ] && [ "$(grep -c '^< ' <<< "$DF")" = 1 ] && [ "$(grep -c '^[<>] ' <<< "$DF")" = 3 ] \
+    && grep -q "^< SITTING_DATE='PENDING'" <<< "$DF" && grep -qxF "> SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED" <<< "$DF" \
+    && [ "$(sed -n 2p $OPFIX)" = '# FIXTURE-NOT-APPROVED: a fixture-dated copy made by the d4p4 harness; never ship it' ]
+  need "the fixture copy differs from the shipped P1 by exactly two added lines (banner at line 2, dated literal) and one removed line (the PENDING literal)" $?
+  asarm /usr/bin/bash -c "mkdir -p $OPROOT/releases && ln -s releases/$OLDR $OPROOT/current && ln -s releases/$PREVR $OPROOT/previous" || { echo "STOP op root links"; exit 1; }
+  # (a) the superseded candidate 18a018d6
+  gc checkout -q main && gc reset -q --hard $OPSUPC; [ "$(gc rev-parse HEAD)" = $OPSUPC ]; need "(a) setup: main is at the superseded 18a018d6" $?
+  p1case a
+  [ $RC = 1 ] && has "$OUT" "STOP checkout HEAD $OPSUPC is none of SERVE" && ! has "$OUT" "PASS start checkout" && [ "$NC" = 0 ] && [ "$H1" = "$H0" ] && [ "$H0" = $OPSUPC ] && [ "$S1" = "$S0" ]
+  need "(a) HEAD at 18a018d6: exit 1, 'STOP checkout HEAD $OPSUPC is none of SERVE', zero node calls, HEAD and git status unchanged" $?
+  # (b) PREP (origin/main): the tip of main is never a start state
+  gc reset -q --hard $OPPREP; [ "$(gc rev-parse HEAD)" = $OPPREP ]; need "(b) setup: main is at PREP" $?
+  p1case b
+  [ $RC = 1 ] && has "$OUT" "STOP checkout HEAD $OPPREP is none of SERVE" && ! has "$OUT" "PASS start checkout" && [ "$NC" = 0 ] && [ "$H1" = "$H0" ] && [ "$H0" = $OPPREP ] && [ "$S1" = "$S0" ]
+  need "(b) HEAD at PREP: exit 1, 'STOP checkout HEAD $OPPREP is none of SERVE', zero node calls, HEAD and git status unchanged" $?
+  # (c) clean OLD, detached
+  gc checkout -q --detach $OPOLD; [ "$(gc rev-parse HEAD)" = $OPOLD ] && [ -z "$(gc status --porcelain)" ]; need "(c) setup: clean OLD, detached HEAD" $?
+  p1case c
+  [ $RC = 1 ] && has "$OUT" "is on 'HEAD', not main" && ! has "$OUT" "PASS start checkout" && [ "$NC" = 0 ] && [ "$H1" = "$H0" ] && [ "$S1" = "$S0" ]
+  need "(c) detached HEAD at OLD: exit 1, \"is on 'HEAD', not main\", zero node calls, HEAD and git status unchanged" $?
+  # (d) OLD on main with an untracked file
+  gc checkout -q main && gc reset -q --hard $OPOLD && asarm /usr/bin/bash -c "echo stray > $OPCHK/op-untracked.txt"; [ "$(gc rev-parse HEAD)" = $OPOLD ] && [ "$(gc status --porcelain)" = '?? op-untracked.txt' ]
+  need "(d) setup: OLD on main with one untracked file" $?
+  p1case d
+  [ $RC = 1 ] && has "$OUT" "is not clean" && ! has "$OUT" "PASS start checkout" && [ "$NC" = 0 ] && [ "$H1" = "$H0" ] && [ -e $OPCHK/op-untracked.txt ] && [ "$S1" = "$S0" ]
+  need "(d) untracked file: exit 1, 'is not clean', zero node calls, HEAD unchanged, the untracked file is still there" $?
+  rm -f $OPCHK/op-untracked.txt; [ -z "$(gc status --porcelain)" ]; need "(d) cleanup: the checkout is clean again" $?
+  # (e) OLD on main with a corrupt index
+  cp -p $OPCHK/.git/index /srv/op-index.save && asarm /usr/bin/bash -c "printf 'GARBAGEGARBAGE!!' > $OPCHK/.git/index" && [ "$(stat -c %s $OPCHK/.git/index)" = 16 ]; need "(e) setup: .git/index replaced by 16 garbage bytes (the original saved)" $?
+  o=$(asarm git -C $OPCHK status --porcelain 2> /dev/null); rc=$?; L CHECK "(e) git status --porcelain as arm: exit $rc, stdout [${o}]"
+  [ $rc != 0 ] && [ -z "$o" ]; need "(e) the defect: git status --porcelain exits non-zero ($rc) with EMPTY stdout" $?
+  OLDSTYLE=$(asarm /usr/bin/bash -c "[ -z \"\$(git -C $OPCHK status --porcelain 2>/dev/null)\" ] && echo OLD-STYLE-PASSES")
+  [ "$OLDSTYLE" = OLD-STYLE-PASSES ]; need "(e) the old test [ -z \"\$(git status --porcelain)\" ] wrongly PASSES on the corrupt index ($OLDSTYLE)" $?
+  p1case e
+  [ $RC = 1 ] && has "$OUT" "STOP git status failed" && ! has "$OUT" "PASS start checkout" && [ "$NC" = 0 ] && [ "$H1" = "$H0" ]
+  need "(e) corrupt index: exit 1, 'STOP git status failed', no 'PASS start checkout' line, zero node calls, HEAD unchanged" $?
+  cp -p /srv/op-index.save $OPCHK/.git/index && chown arm:arm $OPCHK/.git/index; [ -z "$(gc status --porcelain)" ]; need "(e) cleanup: the original index is restored and the checkout is clean" $?
+  # (f) positive control: clean OLD on main
+  [ "$(gc rev-parse HEAD)" = $OPOLD ] && [ "$(gc rev-parse --abbrev-ref HEAD)" = main ] && [ -z "$(gc status --porcelain --untracked-files=all)" ]; need "(f) setup: clean OLD on main" $?
+  p1case f
+  L REAL "RECORD (f): P1 exit $RC after the gate (expected to fail later: the fixture has no release; any exit is acceptable); node calls $NC"
+  has "$OUT" "PASS sitting date $SD = today (Australia/Melbourne, $ZA)"; need "(f) PASS sitting date" $?
+  has "$OUT" "PASS start checkout $OPOLD on main"; need "(f) PASS start checkout 17822b29 on main" $?
+  [ "$NC" -gt 0 ] && [ -s $OPLOG ]; need "(f) P1 reached a node call ($NC) after the gate: /srv/op-node.log is non-empty" $?
+  ! has "$OUT" "STOP checkout" && ! has "$OUT" "STOP git status"; need "(f) no start-checkout STOP line" $?
+  LP=$(grep -n 'PASS start checkout' <<< "$OUT" | head -n 1 | cut -d: -f1); LR=$(grep -nE 'release\.json|verify' <<< "$OUT" | head -n 1 | cut -d: -f1)
+  [ -n "$LP" ] && { [ -z "$LR" ] || [ "$LP" -lt "$LR" ]; }; need "(f) order: 'PASS start checkout' (output line $LP) comes before any line naming release.json or verify (output line ${LR:-none})" $?
+  [ "$H1" = "$H0" ] && [ "$S1" = "$S0" ]; need "(f) P1 is read-only here: HEAD and git status unchanged" $?
+  X="tz AEDT/AEST,fixture copy = shipped P1 +2/-1 lines,(a) 18a018d6=STOP none of SERVE,(b) PREP=STOP none of SERVE,(c) detached=STOP on 'HEAD',(d) untracked=STOP not clean,(e) corrupt index=STOP git status failed (old test passed),each with zero node calls,(f) clean OLD=PASS start checkout then a node call";;
+op-rollback-drift)     # D4 amended (c): the shipped r1-rollback.sh reads CAND's tools from the checkout's OBJECT DATABASE (r1_bind_tools: git archive of seven pinned
+                       # paths into a fresh /tmp/r1-tools.XXXXXX, sha256 pins verified), never from its working tree. The checkout is at CAND with deploy/release.mjs
+                       # overwritten by a stub that prints DRIFTED-TOOL-RAN and exits 97, plus an untracked file; then (run 2) HEAD is moved to OLD with
+                       # `git reset --soft`, which keeps the drifted tree. In a container the release.mjs host gate may refuse the rollback itself; that is
+                       # recorded, not required: the scenario proves the wiring (which release.mjs ran, and that the private directory is removed).
+  op_fixture; op_clone; d4_tool; op_root
+  gc checkout -q main && gc reset -q --hard $OPCAND; [ "$(gc rev-parse HEAD)" = $OPCAND ] && [ "$(gc rev-parse HEAD:deploy/release.mjs)" = $OPBLOB ]; need "setup: main is at CAND and its deploy/release.mjs is blob ${OPBLOB:0:8}" $?
+  asarm /usr/bin/bash -c "printf 'PORT=3100\n' > $OPCHK/.env && mkdir -p $OPCHK/node_modules" && [ -f $OPCHK/.env ] && [ -d $OPCHK/node_modules ]; need "setup: .env (PORT=3100) and an empty node_modules in the checkout, both arm's" $?
+  install -m 0644 $IN/r1-rollback.sh $OPRB || { echo "STOP staging rollback"; exit 1; }
+  printf '%s\n' 'console.log("DRIFTED-TOOL-RAN"); process.exit(97)' > /srv/op-drift.mjs && chmod 0644 /srv/op-drift.mjs \
+    && asarm cp /srv/op-drift.mjs $OPCHK/deploy/release.mjs && asarm /usr/bin/bash -c "echo untracked > $OPCHK/op-drift-untracked.txt"
+  [ "$(gc rev-parse HEAD:deploy/release.mjs)" = $OPBLOB ] && grep -qF DRIFTED-TOOL-RAN $OPCHK/deploy/release.mjs && [ -n "$(gc status --porcelain)" ]
+  need "setup: the working tree is drifted (deploy/release.mjs is the stub, one untracked file) while the object database still holds blob ${OPBLOB:0:8}" $?
+  [ -z "$(ls -d /tmp/r1-tools.* 2> /dev/null)" ]; need "before: no /tmp/r1-tools.* directory" $?
+  rb_links $NEWR $OLDR; rb_run drift-1 links; rb_check "run 1 (drifted tree, HEAD at CAND)"
+  gc reset -q --soft $OPOLD; [ "$(gc rev-parse HEAD)" = $OPOLD ] && grep -qF DRIFTED-TOOL-RAN $OPCHK/deploy/release.mjs; need "setup: HEAD moved to OLD with git reset --soft (the drifted tree is kept)" $?
+  rb_links $NEWR $OLDR; rb_run drift-2 links; rb_check "run 2 (drifted tree, HEAD at OLD)"
+  # the retained rollback target missing: a STOP before the tools are bound
+  rb_links $NEWR $OLDR; asarm mv $OPROOT/releases/$OLDR $OPROOT/releases/$OLDR.aside || { echo "STOP op aside"; exit 1; }
+  rb_run missing-target links
+  [ $RC = 1 ] && has "$OUT" "STOP the retained rollback target releases/$OLDR is missing" && ! has "$OUT" "TOOLS BOUND" && [ "$NC" = 0 ] && [ "$L1" = "$L0" ] && [ -z "$(ls -d /tmp/r1-tools.* 2> /dev/null)" ]
+  need "missing target: exit 1, 'STOP the retained rollback target releases/$OLDR is missing', no TOOLS BOUND, zero node calls, links unchanged ($L1), no /tmp/r1-tools.*" $?
+  asarm mv $OPROOT/releases/$OLDR.aside $OPROOT/releases/$OLDR; [ -d $OPROOT/releases/$OLDR ]; need "the retained release is restored" $?
+  # verify mode refusals (no host gate, no systemd): current is not the rollback target; the BUILD_ID is not previous's
+  INVX=0123456789abcdef0123456789abcdef
+  rb_links $NEWR $OLDR; rb_run verify-wrong-current verify $INVX d4RbFixture
+  [ $RC = 1 ] && has "$OUT" "STOP current is releases/$NEWR, not the rollback target" && [ "$NC" = 0 ] && [ "$L1" = "$L0" ]
+  need "verify with current -> $NEWR: exit 1, 'STOP current is releases/$NEWR, not the rollback target', zero node calls, links unchanged" $?
+  rb_links $OLDR $NEWR; rb_run verify-wrong-build verify $INVX WrongBuild
+  [ $RC = 1 ] && has "$OUT" "STOP WrongBuild is not the BUILD_ID of the rolled-back-from release" && has "$OUT" "BUILD_ID d4RbFixture" && [ "$NC" = 0 ] && [ "$L1" = "$L0" ]
+  need "verify with current -> $OLDR previous -> $NEWR and BUILD_ID WrongBuild: exit 1, 'is not the BUILD_ID of the rolled-back-from release' (previous's is d4RbFixture), zero node calls" $?
+  [ -z "$(ls -d /tmp/r1-tools.* 2> /dev/null)" ]; need "at the end: no /tmp/r1-tools.* directory" $?
+  X="links on a drifted checkout (HEAD at CAND, then at OLD): TOOLS BOUND,node ran /tmp/r1-tools.*/deploy/release.mjs verify $OLDR,never DRIFTED-TOOL-RAN,never the checkout's release.mjs,/tmp/r1-tools.* removed,links unchanged unless the gate admitted; missing target=STOP exit 1 no node call; verify wrong current=STOP; verify wrong BUILD_ID=STOP";;
 *) echo "STOP unknown scenario $N"; exit 2;;
 esac
 [ -e "$ULK" ] && ln_none   # r12: no process holds the use lease at the end of any scenario

@@ -17,7 +17,7 @@
 # journalctl exit 0 AND return no entry, and prints JOURNAL PASS or JOURNAL FAIL with the exit code and the entry count.
 # A tick not OK = rollback trigger, decided with the owner. The owner's browser check (r1-browser.cjs) and S9 run during this
 # block; they do not touch the service.
-# Run: tr -d '\r' < r1-p6-observe.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID>
+# Run: tr -d '\r' < "$SUCC4/r1-p6-observe.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID>
 # Test seam: R1_LIB_ONLY=1 when sourced; p6_tick <env-file> <port> prints "codes|titles" for the three GETs;
 # p6_journal_errs <since> prints 0, N or unreadable; p6_owner_block <since> prints the owner's two lines.
 p6_journal_errs() { # since

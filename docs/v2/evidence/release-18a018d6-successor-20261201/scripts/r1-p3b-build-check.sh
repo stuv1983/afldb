@@ -9,7 +9,7 @@
 # and its MANIFEST pins that hash (so promotion selects these supervisor bytes); release.mjs verify PASS; links untouched.
 # Any failure: STOP before promotion; production unchanged; the unpromoted release directory is harmless.
 # Prints NEW_ID and the new BUILD_ID (for S9, the browser check and the rollback record).
-# Run: tr -d '\r' < r1-p3b-build-check.sh | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <LOG>
+# Run: tr -d '\r' < "$SUCC4/r1-p3b-build-check.sh" | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <LOG>
 #      (MSYS_NO_PATHCONV=1 on ssh.exe: Git Bash would otherwise rewrite the /home/arm/... argument; Sunday defect D2)
 # Test seam: R1_LIB_ONLY=1 when sourced; release_pins <release-dir> <revision> <supervisor-sha256>.
 release_pins() { # release-dir revision supervisor-sha256

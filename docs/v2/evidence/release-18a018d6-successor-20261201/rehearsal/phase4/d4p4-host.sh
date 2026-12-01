@@ -12,6 +12,11 @@
 # these changes: labels, image, container names, workspace pattern and the residue line renamed r12p4 -> d4p4 (R12P4 -> D4P4); the
 # scenario file run in each container is d4p4-scen.sh (was p4-scen.sh); the first echo says d4p4-host. Kept: the pinned base image check
 # (the base is never pulled), the AARNet mirror fallback, the Node 22 copy, --network none, --cap-add SYS_PTRACE only, the cleanup trap.
+# D4 AMENDED (2 Dec 2026), the only changes to the body above: (1) the image's one apt-get install line gains the packages `git tzdata`
+# (it read `sudo`; the same single network step): the op-* scenarios clone a git bundle as arm and need real Australia/Melbourne zone
+# data (AEDT/AEST) for the shipped scripts' sitting-date check; (2) the file set tarred into each scenario's container excludes
+# ./rehearse.bundle unless the scenario name starts with `op-` (d4p4-run.sh adds the bundle to the sent files; the other scenarios never
+# see it). Header text above is kept as history. Everything else, including --network none and the single added capability, is unchanged.
 # Usage: bash d4p4-host.sh <WS> <RID> <scenario>...
 # Usage: bash p4-host.sh <WS> <RID> <scenario>...
 set -uo pipefail; export LC_ALL=C
@@ -36,7 +41,7 @@ cp "$NODEBIN" "$WS/build/node" || { echo "STOP cannot copy $NODEBIN"; exit 1; }
 # r13 (29 Nov 2026, environment): streamanator could not reach archive.ubuntu.com or security.ubuntu.com (08:17Z); if the first
 # apt-get update reports Err:, the build rewrites the image's apt sources to the AARNet mirror (apt still verifies the signed
 # Release files). With the archive reachable the build is unchanged. The bytes under test are not affected.
-printf 'FROM %s\nLABEL %s\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update 2>&1 | grep -q "^Err:" && sed -i "s#http://archive.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g; s#http://security.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g" /etc/apt/sources.list.d/ubuntu.sources; true\nRUN apt-get update && apt-get install -y --no-install-recommends sudo && rm -rf /var/lib/apt/lists/*\nCOPY node /usr/local/bin/node\nRUN chmod 0755 /usr/local/bin/node && /usr/local/bin/node -v\n' "$PIN" "$LBL" > "$WS/build/Dockerfile"
+printf 'FROM %s\nLABEL %s\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update 2>&1 | grep -q "^Err:" && sed -i "s#http://archive.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g; s#http://security.ubuntu.com/ubuntu#http://mirror.aarnet.edu.au/pub/ubuntu/archive#g" /etc/apt/sources.list.d/ubuntu.sources; true\nRUN apt-get update && apt-get install -y --no-install-recommends sudo git tzdata && rm -rf /var/lib/apt/lists/*\nCOPY node /usr/local/bin/node\nRUN chmod 0755 /usr/local/bin/node && /usr/local/bin/node -v\n' "$PIN" "$LBL" > "$WS/build/Dockerfile"
 docker build --label "$LBL" -t "$IMG" "$WS/build" > "$WS/build/build.out" 2>&1 || { tail -20 "$WS/build/build.out"; echo "STOP image build failed"; exit 1; }
 echo "node in the image: $(sha256sum < "$WS/build/node" | cut -c1-16) $("$NODEBIN" -v) (from $NODEBIN)"
 echo "image $IMG id $(docker image inspect -f '{{.Id}}' "$IMG" | cut -c1-19) from $PIN (tags $(docker image inspect -f '{{.RepoTags}} entrypoint {{.Config.Entrypoint}}' "$PIN"): an Ubuntu 24.04 userland; the entrypoint is replaced by /bin/bash)"
@@ -44,7 +49,8 @@ echo "files sent: $(cd "$WS/fix" && sha256sum -- * | awk '{printf "%s %s; ", sub
 for n in "$@"; do
   [[ $n =~ ^[a-z0-9-]{1,32}$ ]] || { echo "STOP bad scenario name $n"; exit 2; }
   echo "== scenario $n $(date -u +%T)"
-  tar -C "$WS/fix" -cf - . | docker run -i --rm --pull never --name "d4p4-$RID-$n" --label "$LBL" --network none --cap-add SYS_PTRACE --hostname afldb-prod --entrypoint /bin/bash "$IMG" \
+  ex=(--exclude=./rehearse.bundle); [[ $n == op-* ]] && ex=()   # D4 amended (2 Dec): the git bundle reaches the op-* scenarios only
+  tar -C "$WS/fix" ${ex[@]+"${ex[@]}"} -cf - . | docker run -i --rm --pull never --name "d4p4-$RID-$n" --label "$LBL" --network none --cap-add SYS_PTRACE --hostname afldb-prod --entrypoint /bin/bash "$IMG" \
     -c 'mkdir -m 700 /root/p4 && tar -C /root/p4 -xf - && chown -R root:root /root/p4 && exec /bin/bash /root/p4/d4p4-scen.sh "$0"' "$n" 2>&1
   echo "== scenario $n exit $? containers-left=$(docker ps -aq --filter "label=$LBL" | wc -l)"
 done

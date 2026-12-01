@@ -22,7 +22,7 @@
 # Admission: production runs the beta gate, so the probe mints a 15-minute beta claim from .env IN MEMORY (as signClaim does);
 # the claim, cookie and secret are never printed or written. x-afldb-worker is recorded when present (tracing is off on production,
 # so per-response worker identity is normally absent; the per-worker guarantee is P5 check 4 plus every sample passing).
-# Run: tr -d '\r' < r1-rawhead.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- baseline|check <UNACCEPTED_YEARS>
+# Run: tr -d '\r' < "$SUCC4/r1-rawhead.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- baseline|check <UNACCEPTED_YEARS>
 # Test seam: R1_LIB_ONLY=1 when sourced; rawhead_run <env-file> <port> <mode> <baseline-file> <unaccepted> <sunday-file>.
 rawhead_run() {
 local envf=$1 port=$2 mode=$3 bl=$4 unacc=$5 sunday=$6 js rc=0
