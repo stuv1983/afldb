@@ -1,5 +1,15 @@
 # AFLDB Waiting and Blocker Register
 
+> **2026-12-01 D4 successor packet (current for the release; supersedes the release items of the 27 Nov banner).** Branch `claude/successor-packet-d4-20261201` from `dbbfc524`, draft PR, unapproved. CAND = `18a018d6`; production serves `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`; release and R6 **NO-GO**. Packet and DEV evidence: `docs/v2/evidence/release-18a018d6-successor-20261201/`.
+> - **Release 18a018d6 is waiting on:**
+>   - ISSUE-378: CAND fails `npm run typecheck`, so P3 STOPs (`TC_EVIDENCE='PENDING'`); owner chooses a fixed candidate or a scoped evidence statement;
+>   - a sitting date and window (P4 `CUTOFF_LOCAL`/`RESTART_BY_LOCAL` are `PENDING` and STOP), filled by a reviewed re-pin;
+>   - re-dating and owner reinstall of the verify bundle (G0 gates accept 24–29 Nov only);
+>   - off-host endpoint qualification (`QUALIFIED-ENDPOINT` absent);
+>   - Astra's review of the packet, a merge-commit merge, then moving `afldb-gate-reviewed` to the new `main`;
+>   - an owner approval statement (RUNBOOK §6).
+> - Open issues: 10 (332, 348, 350, 351, 352, 357, 362, 367, 376, 378).
+
 > **2026-11-27 closeout (current; supersedes the date-bound items in every banner below).** Branch `claude/closeout-20261127` from `cdeaf31f`, local, pending Astra's review of R6 r3. Production serves `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`.
 > - **Resolved today:** 368 (owner D1/D2), 374, 375 and 377 (owner confirmation).
 > - **Release 17822b29 (367, 376; also carries 362's masking):** the Tue 24 Nov sitting was DEFERRED before promotion. The record is in `docs/v2/evidence/release-17822b29-20261124/SITTING-20261124.md`. **Waiting on:**

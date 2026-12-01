@@ -1,0 +1,38 @@
+== D4 TC 2026-12-01T10:31:03Z host=streamanator user=arm ws=/mnt/ssd/afldb-d4tc.qkrkEt node=v22.23.2 npm=10.9.8
+cand.tar sha256 3bf05a5eb699d538e40f813570977b8ddfc1a95e1e819ce4f6bfb5155a65019c
+git get-tar-commit-id = 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+package-lock.json sha256 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+deploy/release.mjs sha256 9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182; tests/deploy-release.test.ts sha256 6e0ff8df8aacc6616143ff2d91d2152cb03a8c1f9cdb2d654c0874bb77966525
+PASS no node_modules in the export before npm ci
+-- npm ci 10:31:06
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages in 13s
+NPM CI EXIT 0 10:31:19
+-- npm run typecheck 10:31:19
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+tests/deploy-release.test.ts(638,37): error TS2345: Argument of type '"0123456789abcdef"' is not assignable to parameter of type 'null | undefined'.
+tests/deploy-release.test.ts(1245,56): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1296,120): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1299,120): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1317,107): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+TYPECHECK EXIT 2 10:33:28
+-- scoped diagnostic: tsc --noEmit -p tsconfig.d4-scoped.json (= tsconfig.json, excluding ONLY tests/deploy-release.test.ts) 10:33:28
+docs/v2/evidence/production-execution-20261030/session-20261030T210000Z/session-scripts/navsets.ts(1,29): error TS2307: Cannot find module 'D:/dev/afldbV2/src/app/admin/nav-model.ts' or its corresponding type declarations.
+SCOPED TSC EXIT 2 10:35:33
+D4 TC2 RESULT full-typecheck=2 scoped-excluding-tests/deploy-release.test.ts=2
+CLEANUP workspace /mnt/ssd/afldb-d4tc.qkrkEt removed: yes
+ssh exit 1

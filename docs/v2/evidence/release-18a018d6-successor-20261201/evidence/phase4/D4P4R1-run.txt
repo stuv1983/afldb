@@ -1,0 +1,36 @@
+== d4p4-run D4P4R1 2026-12-01T10:56:01Z workstation Office; worktree D:/dev/afldb-succ-d4-20261201
+[REV] git rev-parse 5fac7af4c431bda71f35154477d06a971e00fe07^{commit} = 5fac7af4c431bda71f35154477d06a971e00fe07
+[CAND] 18a018d6c0862f4bf4c24e3f352ece3607bfff65 deploy/release.mjs blob 7b192a9a362ffe0be467567d7e0b86bffc88f891   [OLD] 17822b29e6de2b6248cd7ada4221800fd81e0003 deploy/release.mjs blob a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed
+[SELF] the running d4p4-run.sh equals 5fac7af4c431bda71f35154477d06a971e00fe07:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/phase4/d4p4-run.sh: 6c75fbc602b8f9f5fa0ba0f406af9fb0e7036458c15053e5bba6262a9db2193a
+[TRANSPORT] bytes sent (all from git, none from the working tree), sha256  name  <- ref:path:
+   cbb44183f5732023b604aaef8557c81d5c784ebb70ac2b06954a31546980b414  afldb-phase4.sh  <- 5fac7af4:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128/phase4/afldb-phase4.sh
+   d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80  SHA256SUMS  <- 5fac7af4:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128/phase4/SHA256SUMS
+   f7199e1a9ddc4fa423d2353d9bbcb86f1659845b1c7ec4befbe037ecdbc18b86  d4p4-scen.sh  <- 5fac7af4:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/phase4/d4p4-scen.sh
+   fe379cbaf0681e60ea34ff8e5896a92b8fa5bbb7b95b660115927028ec9f11f4  d4p4-host.sh  <- 5fac7af4:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/phase4/d4p4-host.sh
+   5f2f9d8bc6572a8007517ac3beed62e63520469c04f5ddd60bfd0b69251c59aa  afldb-owner-checks.sh  <- 5fac7af4:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/owner-checks/afldb-owner-checks.sh
+   9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  release.mjs  <- 18a018d6:deploy/release.mjs
+   a6b9ecca4df71914fdda4307a6c5d07a7ed867f68871605342076a588a7cdbf0  release-old.mjs  <- 17822b29:deploy/release.mjs
+   99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  env-in-standalone.mjs  <- 18a018d6:tools/build/env-in-standalone.mjs
+   c2dd2bfc3aaa0835a742389db67a0ebbd42e94666d32b639b318bee4fc643674  make-release.mjs  <- 5fac7af4:docs/v2/evidence/release-17822b29-20261124/rehearsal/make-release.mjs
+   9ff0c8aa5967226d9d2ec192a4ba999351d0b5a5e232e86125304351271a49b2  r12-pause.cjs  <- 5fac7af4:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/phase4/r12-pause.cjs
+   1d7f533685099063435f55153b4a6eb73e1ebf2a46c2fe7e4cbb2af492870e39  r1-p2-ff.sh  <- 5fac7af4:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+   90676ae156afa6ce753e1a472ac0ab884e158ac71f4b289167930549dcc156a9  r1-p3-build.sh  <- 5fac7af4:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+   1115c838af0745a8358a5909cb20aa7a790b9f8561bea47d411eb5be931abfa3  r1-p4-gate-promote.sh  <- 5fac7af4:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+   57b023fe23ebbccd70ab2151e45ed626922c04ee9021710ba1734e89ea88fc6c  r1-p5-accept.sh  <- 5fac7af4:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
+[PIN] afldb-phase4.sh: OK d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80 is the sha256 of SHA256SUMS
+== d4p4-host D4P4R1 2026-12-01T10:56:03Z host=streamanator id=[uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),44(video),46(plugdev),101(lxd),111(docker)] docker 29.1.3 build-cache-before=[Cache entries, 0]
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+invalid argument "d4p4-D4P4R1:1" for "-t, --tag" flag: invalid reference format: repository name (library/d4p4-D4P4R1) must be lowercase
+
+Usage:  docker build [OPTIONS] PATH | URL | -
+
+Run 'docker build --help' for more information
+STOP image build failed
+D4P4 RESIDUE containers=0 images=0 workspace=removed d4p4-workspaces=0 base-image=sha256:d71c0b286c54 build-cache=[Cache entries, 0]
+== ssh 1 exit 1
+D4P4 RESIDUE-CHECK 2026-12-01T10:56:10Z containers-this-run=0 containers-any-d4p4=0 images-any-d4p4=0 workspaces=0
+secret scan of D4P4R1-run.txt: 0 match(es) for private key blocks, DSNs, password= assignments or crypt hashes
+D4 PHASE4 HARNESS RESULT FAIL (pass=0 fail=0 of 15; residue lines 1/1; secret matches 0)

@@ -15,6 +15,11 @@ commit.
 
 ## [Unreleased]
 
+### D4 successor release packet for candidate 18a018d6 (1 December 2026; branch `claude/successor-packet-d4-20261201`, draft PR; unapproved; release and R6 NO-GO)
+
+- **New successor packet** `docs/v2/evidence/release-18a018d6-successor-20261201/`: the P1–P6, raw-head, rollback, S9 and browser scripts re-pinned to CAND `18a018d6` (T `f83c19cc`, `scripts/SHA256SUMS` `fe9431c5…`) and a RUNBOOK (P `5fac7af4`, revised after independent review at P′ `8b42d0f7` with an unchanged §0) whose §0 `SUCC4` chain selects only those bytes. P1/P2 accept start HEAD 7d92042f, 17822b29 or 18a018d6 and fast-forward to exactly 18a018d6. P4 refuses unless the checkout is a clean CAND and CAND's `release.mjs` prints both `ACCESS HOLD ENFORCED` and `PROMOTION DEADLINE ENFORCED`; its cutoff and restart-by literals are `PENDING` (STOP) until an approved window is re-pinned. P3 carries `TC_EVIDENCE='PENDING'` (STOP) because CAND fails `npm run typecheck` (new AFLDB-ISSUE-378). D2's limits are applied unchanged; historical packets are unchanged.
+- **DEV rehearsal:** SUCC4 block 13/13; Phase 4 access hold and lease 15/15 against CAND's real `release.mjs`; release rehearsal 192/0, including a stale-candidate tool and wrong pins stopping the procedure. Record: [evidence README](docs/v2/evidence/release-18a018d6-successor-20261201/evidence/README.md).
+
 ### R6 r15: Astra's r14 findings (30 November 2026; on `claude/closeout-20261127`, draft PR 5; tested `4274d717578d7e0d58ff9dde7500698a42b54ea5`, harness round 5 tested `ee5a9daaf9f29b94b51b655d7ee63226e9e3009c`, round 6 tested `6e3fd281ea21d1b221296efb47def5fc9d43869b`, round 7 (driver only) tested `1327e10837f303ce8c7c027d8af427375e28646d`, no pin change; nothing installed or deployed; Astra CLOSED the round 7 driver MED at `378a9c65` (code and hashes checked, retained results read, not rerun); R6 NO-GO)
 
 - **Successor staging checks the status behind every compared value.** RUNBOOK §0 now captures the manifest digest as `SM=$(sha256sum < …)` and the entry count as `SN=$(find … -mindepth 1 -maxdepth 1 -printf x)`, each assignment a link of the `if` chain, so a producer that prints the expected value and then exits nonzero leads to `SUCC STOP`. The r14 form compared the text of `sha256sum | cut` and `ls -A | wc -l` substitutions. `SREV`, `REV` and every pin are unchanged.
