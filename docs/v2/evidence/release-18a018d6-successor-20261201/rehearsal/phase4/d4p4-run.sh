@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# d4p4-run.sh (D4 successor rehearsal, 1 Dec 2026): REHEARSAL of the access hold and the use lease against the D4 candidate's REAL
+# deploy/release.mjs and the NEW successor scripts, from the WORKSTATION (Git Bash). REHEARSAL ONLY: disposable containers on streamanator,
+# never production (209.38.87.252 / alias afldb is never contacted). Two ssh connections, spaced: one runs every scenario (d4p4-host.sh),
+# the second proves the residue independently.
+# SOURCE: docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128/phase4/p4-run.sh (r10, extended r11 to r14), git blob
+# 9c96af785834c7ca1c0376b1f206e0991a98a9a7 (`git rev-parse 18a018d6:<that path>`). CHANGES against it:
+#   1. Usage is `bash d4p4-run.sh <REV> <RID>`. EVERY file sent is taken from GIT BYTES (`git show <ref>:<path>`) into a private temp
+#      directory, never from the working tree, and its sha256 is printed. <REV> supplies afldb-phase4.sh and SHA256SUMS (r10 phase4
+#      directory), the three d4p4 harness files, afldb-owner-checks.sh (r8), make-release.mjs (release-17822b29 rehearsal), r12-pause.cjs
+#      (r12 phase4) and the four leased scripts r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh and r1-p5-accept.sh (this directory's
+#      ../../scripts/). CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 is a fixed literal (not <REV>): deploy/release.mjs (sent as release.mjs,
+#      blob 7b192a9a, has --access-hold and --not-after) and tools/build/env-in-standalone.mjs. OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003:
+#      deploy/release.mjs (sent as release-old.mjs, blob a0c82aa2, predates --access-hold). `git rev-parse <REV>^{commit}` is printed and must be
+#      40 hex; the two blobs are checked; the running d4p4-run.sh must equal <REV>'s bytes.
+#   2. Labels, workspaces, image and container names r12p4 -> d4p4 (image d4p4-$RID:1, label d4p4.run=$RID, workspace $HOME/d4p4-ws.XXXXXX,
+#      containers d4p4-$RID-<scenario>); the RESIDUE lines read D4P4 RESIDUE ...; the final line is `D4 PHASE4 HARNESS RESULT PASS|FAIL (...)`.
+#   3. The scenario list is the twelve kept r12 scenarios plus hostgate-enforced, hostgate-old-tool and p4-script-negatives.
+#   4. Evidence is written in the working tree under release-18a018d6-successor-20261201/evidence/phase4/ (<RID>-run.txt, <RID>-summary.txt).
+#   Kept: the CR check, the [PIN] line, the two spaced ssh connections (DEVSSH), the residue check and the secret scan.
+# Writes: $WT/docs/v2/evidence/release-18a018d6-successor-20261201/evidence/phase4/<RID>-run.txt and <RID>-summary.txt (.txt: *.log and logs/ are git-ignored).
+set -uo pipefail; export LC_ALL=C
+REV=${1:?rev}; RID=${2:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
+[[ $REV != -* ]] || { echo "STOP bad REV"; exit 2; }
+WT=${D4P4_WT:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)} || { echo "STOP no worktree"; exit 2; }
+COMMIT=$(git -C "$WT" rev-parse "$REV^{commit}" 2> /dev/null) || COMMIT=
+[[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <REV> $REV does not resolve to a 40-hex commit (git rev-parse $REV^{commit} gave: ${COMMIT:-nothing})"; exit 2; }
+CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65; CAND_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891   # CAND's deploy/release.mjs
+OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OLD_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed       # the stale candidate's deploy/release.mjs
+R6=docs/v2/evidence/backlog-20261121/r6-20261125
+R8=$R6/review-fixes-r8-20261128
+R10=$R6/review-fixes-r10-20261128
+R12=$R6/review-fixes-r12-20261129
+RELR=docs/v2/evidence/release-17822b29-20261124/rehearsal
+SUCC=docs/v2/evidence/release-18a018d6-successor-20261201
+H4=$SUCC/rehearsal/phase4
+EV=$WT/$SUCC/evidence/phase4; mkdir -p "$EV"
+RUN=$EV/$RID-run.txt; SUM=$EV/$RID-summary.txt; : > "$RUN"; : > "$SUM"
+DEVSSH=(ssh -o BatchMode=yes -i "$HOME/.ssh/afldb_dev" arm@10.0.40.100)
+SCEN=(promote-checks promote-hold-eof promote-hold-term promote-hold-kill9 promote-after-check-eof use-restart-eof hold-killed-during-use
+      hold-wrong-boot hold-epoch-none lease-squatter lease-preamble use-bad-args hostgate-enforced hostgate-old-tool p4-script-negatives)
+# ref|path in the repository|name inside the container's /root/p4 (and in the private workspace's fix directory)
+SENT=("$COMMIT|$R10/phase4/afldb-phase4.sh|afldb-phase4.sh" "$COMMIT|$R10/phase4/SHA256SUMS|SHA256SUMS"
+      "$COMMIT|$H4/d4p4-scen.sh|d4p4-scen.sh" "$COMMIT|$H4/d4p4-host.sh|d4p4-host.sh"
+      "$COMMIT|$R8/owner-checks/afldb-owner-checks.sh|afldb-owner-checks.sh"
+      "$CAND|deploy/release.mjs|release.mjs" "$OLD|deploy/release.mjs|release-old.mjs" "$CAND|tools/build/env-in-standalone.mjs|env-in-standalone.mjs"
+      "$COMMIT|$RELR/make-release.mjs|make-release.mjs" "$COMMIT|$R12/phase4/r12-pause.cjs|r12-pause.cjs"
+      "$COMMIT|$SUCC/scripts/r1-p2-ff.sh|r1-p2-ff.sh" "$COMMIT|$SUCC/scripts/r1-p3-build.sh|r1-p3-build.sh"
+      "$COMMIT|$SUCC/scripts/r1-p4-gate-promote.sh|r1-p4-gate-promote.sh" "$COMMIT|$SUCC/scripts/r1-p5-accept.sh|r1-p5-accept.sh")
+say() { printf '%s\n' "$*" | tee -a "$SUM" >> "$RUN"; printf '%s\n' "$*"; }
+[ "$(git -C "$WT" rev-parse "$CAND^{commit}")" = "$CAND" ] && [ "$(git -C "$WT" rev-parse "$OLD^{commit}")" = "$OLD" ] || { echo "STOP CAND or OLD is not in this repository"; exit 2; }
+[ "$(git -C "$WT" rev-parse "$CAND:deploy/release.mjs")" = "$CAND_BLOB" ] || { echo "STOP $CAND:deploy/release.mjs is not blob $CAND_BLOB"; exit 2; }
+[ "$(git -C "$WT" rev-parse "$OLD:deploy/release.mjs")" = "$OLD_BLOB" ] || { echo "STOP $OLD:deploy/release.mjs is not blob $OLD_BLOB"; exit 2; }
+KD=$(mktemp -d); trap 'rm -rf "$KD"' EXIT; mkdir "$KD/fix" "$KD/harness"
+for e in "${SENT[@]}"; do
+  IFS='|' read -r ref path name <<< "$e"
+  git -C "$WT" show "$ref:$path" > "$KD/fix/$name" 2> /dev/null && [ -s "$KD/fix/$name" ] || { echo "STOP git show $ref:$path failed or is empty"; exit 2; }
+done
+git -C "$WT" show "$COMMIT:$H4/d4p4-run.sh" > "$KD/harness/d4p4-run.sh" 2> /dev/null && [ -s "$KD/harness/d4p4-run.sh" ] || { echo "STOP git show $COMMIT:$H4/d4p4-run.sh failed or is empty"; exit 2; }
+for f in "$KD"/fix/* "$KD"/harness/*; do grep -q $'\r' "$f" && { echo "STOP ${f#$KD/} (git bytes) contains CR bytes"; exit 2; }; done
+cmp -s "$0" "$KD/harness/d4p4-run.sh" || { echo "STOP the running $0 is not $COMMIT:$H4/d4p4-run.sh (run it from a checkout of <REV> with no local change)"; exit 2; }
+{ echo "== d4p4-run $RID $(date -u +%FT%TZ) workstation $(hostname); worktree $WT"
+  echo "[REV] git rev-parse $REV^{commit} = $COMMIT"
+  echo "[CAND] $CAND deploy/release.mjs blob $(git -C "$WT" rev-parse "$CAND:deploy/release.mjs")   [OLD] $OLD deploy/release.mjs blob $(git -C "$WT" rev-parse "$OLD:deploy/release.mjs")"
+  echo "[SELF] the running d4p4-run.sh equals $COMMIT:$H4/d4p4-run.sh: $(sha256sum < "$KD/harness/d4p4-run.sh" | cut -c1-64)"
+  echo "[TRANSPORT] bytes sent (all from git, none from the working tree), sha256  name  <- ref:path:"
+  for e in "${SENT[@]}"; do IFS='|' read -r ref path name <<< "$e"; echo "   $(sha256sum < "$KD/fix/$name" | cut -c1-64)  $name  <- ${ref:0:8}:$path"; done
+  echo "[PIN] $(cd "$KD/fix" && sha256sum -c --strict SHA256SUMS 2>&1 | tr '\n' ' ')$(sha256sum < "$KD/fix/SHA256SUMS" | cut -c1-64) is the sha256 of SHA256SUMS"; } | tee -a "$RUN"
+tar -C "$KD/fix" -cf - . | "${DEVSSH[@]}" "W=\$(mktemp -d -p \"\$HOME\" d4p4-ws.XXXXXX) && mkdir -m 700 \"\$W/fix\" && tar -C \"\$W/fix\" -xf - && exec bash \"\$W/fix/d4p4-host.sh\" \"\$W\" '$RID' ${SCEN[*]}" >> "$RUN" 2>&1
+echo "== ssh 1 exit $?" >> "$RUN"
+sleep 6   # the owner's home firewall IPS blocks bursts of SSH connections: keep them few and spaced
+"${DEVSSH[@]}" "echo D4P4 RESIDUE-CHECK \$(date -u +%FT%TZ) containers-this-run=\$(docker ps -aq --filter label=d4p4.run=$RID | wc -l) containers-any-d4p4=\$(docker ps -aq --filter label=d4p4.run | wc -l) images-any-d4p4=\$(docker images -q --filter label=d4p4.run | wc -l) workspaces=\$(ls -d \$HOME/d4p4-ws.* 2>/dev/null | wc -l)" >> "$RUN" 2>&1
+grep -E '^(SCENARIO|D4P4 RESIDUE)' "$RUN" | tee -a "$SUM"
+np=$(grep -c '^SCENARIO .* PASS ' "$RUN"); nf=$(grep -c '^SCENARIO .* FAIL ' "$RUN")
+res0=$(grep -c '^D4P4 RESIDUE containers=0 images=0 workspace=removed d4p4-workspaces=0 ' "$RUN")
+res1=$(grep -c '^D4P4 RESIDUE-CHECK .* containers-this-run=0 containers-any-d4p4=0 images-any-d4p4=0 workspaces=0$' "$RUN")
+sec=$(grep -ciE 'PRIVATE KEY|postgres(ql)?://|password=|\$[0-9y]\$[^ ]{8,}' "$RUN")
+say "secret scan of $RID-run.txt: $sec match(es) for private key blocks, DSNs, password= assignments or crypt hashes"
+if [ "$np" = ${#SCEN[@]} ] && [ "$nf" = 0 ] && [ "$res0" = 1 ] && [ "$res1" = 1 ] && [ "$sec" = 0 ]; then say "D4 PHASE4 HARNESS RESULT PASS ($np of ${#SCEN[@]} scenarios; residue 0 containers, 0 images, 0 workspaces)"
+else say "D4 PHASE4 HARNESS RESULT FAIL (pass=$np fail=$nf of ${#SCEN[@]}; residue lines $res0/$res1; secret matches $sec)"; fi
