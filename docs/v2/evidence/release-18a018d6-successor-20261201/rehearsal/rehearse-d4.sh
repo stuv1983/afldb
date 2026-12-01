@@ -438,6 +438,9 @@ t "a SECOND disposable checkout reset to SERVE 7d92042f: p2_checks PASS and fast
 t "the checkout's deploy/release.mjs is now CAND's blob and equals the exported copy" bash -c "[ \"\$(git hash-object --no-filters '$CHK/deploy/release.mjs')\" = $CAND_RELEASE_BLOB ] && cmp -s '$CHK/deploy/release.mjs' '$CREL'"
 t "release.mjs verify $NEW from the checkout at CAND" "$NODE" "$CHK/deploy/release.mjs" verify "$NEW" --root "$ROOT"
 ln -s "$NM" "$CHK/node_modules"
+# Production's node_modules is a real directory, ignored by .gitignore's `node_modules/`; that pattern matches directories only, so
+# this fixture SYMLINK would show as untracked (run d4reh5). Exclude it locally so the checkout's clean state matches production's.
+echo /node_modules >> "$CHK/.git/info/exclude"
 RV=$(cd "$CHK" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1); RC=$?; echo "$RV" | tail -n 2
 t "a21eeb05 revalidate CLI against the old-build cluster: 2/2, ordinals 1 and 2" revalidate_ordinals "$RV" "$RC" 2026
 

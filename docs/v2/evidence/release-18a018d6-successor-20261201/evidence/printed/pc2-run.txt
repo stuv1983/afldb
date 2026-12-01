@@ -1,0 +1,38 @@
+== printed-check pc2 2026-12-01T20:44:16Z Office; T 2756f9b1046ff5dd844098ca583ba9a93a5c8678; RUNBOOK sha256 f640372b338671547e097a9e1e20f9caa81cf546acc7ecb050d1253613df5736
+[BLOCK] SREV4=13c176a0f10d72a01141096980d61a48ae610de6 manifest=076612e541360009cc99e691621728d648c408eb22677351f47013f833a2cc97, 4 lines
+PRINTED PASS row 3 as printed: after SUCC4 VERIFIED it sends exactly r1-p1-precheck.sh at SREV4 (sha256 16a3aa620bff4638, CRs removed) with 'bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd'
+PRINTED PASS row 3 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 4 as printed: after SUCC4 VERIFIED it sends exactly r1-rawhead.sh at SREV4 (sha256 49e4028aca78a57c, CRs removed) with 'bash -s -- baseline 1897'
+PRINTED PASS row 4 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 5 as printed: after SUCC4 VERIFIED it sends exactly r1-p2-ff.sh at SREV4 (sha256 721d78797104184d, CRs removed) with 'bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 5 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 6 as printed: after SUCC4 VERIFIED it sends exactly r1-p3-build.sh at SREV4 (sha256 d2e81dbb8b3e8975, CRs removed) with 'bash -s -- 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 6 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 7 as printed: after SUCC4 VERIFIED it sends exactly r1-p3b-build-check.sh at SREV4 (sha256 482dbf25b27aa908, CRs removed) with 'bash -s -- /home/arm/afldb-build-a21eeb05.log'
+PRINTED PASS row 7 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 8 as printed: after SUCC4 VERIFIED it sends exactly r1-p4-gate-promote.sh at SREV4 (sha256 6a20ecafab18a186, CRs removed) with 'bash -s -- a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 8 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 10 as printed: after SUCC4 VERIFIED it sends exactly r1-p5-accept.sh at SREV4 (sha256 5daa9da01c9e671c, CRs removed) with 'bash -s -- a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 10 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 11 as printed: after SUCC4 VERIFIED it sends exactly r1-rawhead.sh at SREV4 (sha256 49e4028aca78a57c, CRs removed) with 'bash -s -- check 1897'
+PRINTED PASS row 11 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 12 as printed: after SUCC4 VERIFIED it sends exactly r1-p6-observe.sh at SREV4 (sha256 977dbacc991f4516, CRs removed) with 'bash -s -- a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 12 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row R prints R2 as '… -- verify <INV> <NEW_BUILD>' (R1 with its arguments replaced)
+PRINTED PASS row R1 as printed: sends exactly r1-rollback.sh at SREV4 with 'bash -s -- links'
+PRINTED PASS row R2 as printed: sends exactly r1-rollback.sh at SREV4 with 'bash -s -- verify 0123456789abcdef0123456789abcdef PrintedCheckBuild0000'
+    | PENDING sitting-date: SITTING_DATE is PENDING in P1, P2, P3 and r1-rawhead.sh (owner input; new bytes, a new SREV4 and a new review)
+    | PENDING window: CUTOFF_LOCAL='PENDING' RESTART_BY_LOCAL='PENDING' in r1-p4-gate-promote.sh (owner input)
+    | READY type-check PASS TC_EVIDENCE names CAND a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | PENDING approval: no approval can be checked without a sitting date (docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK HEAD)
+    | PENDING endpoint: docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT is absent at CK HEAD: G0 answers qualification=none (owner qualification act, QUALIFY-OFFHOST.md)
+    | PENDING g0-date: cannot read the G0 date rule at CK HEAD (g0-core.sh / afldb-verify-call.sh changed shape): review by hand
+    | READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date): do not run row 1 or any later row; nothing was contacted or changed
+    | ROW-EXIT=1
+PRINTED PASS row 0 as printed: READY RESULT STOP with the five pending inputs (exit 1), type-check PASS, no curl call
+PRINTED PASS row 13 as printed + --print-config: live origin https://beta.afldb.com, evidence dir $SIT/s9-promote, nothing created, no curl call
+PRINTED PASS row 13 with an inherited S9_BASE: refused (exit 2), no curl call
+PRINTED PASS row 14 as printed + --print-config: live origin, output dir $SIT/browser, headless=no cookie-seam=no, nothing created
+PRINTED PASS row 14 with an inherited R1_HEADLESS: refused, nothing created
+[RESIDUE] staging directories made by the section 0 block in this run and removed: 16
+PRINTED CHECK RESULT PASS: 26 passed, 0 failed
