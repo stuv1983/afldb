@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p2-ff.sh at 18a018d6, sha256 a54fbd952f55a5b91ddb4cab9e6d9a823f9bf660b31366a3f2ef137820c69b91.
-# Roles: BASE/main = dbbfc524 (merge commit; never a release target; PREP is origin/main and must descend from CAND); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
+# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target; PREP is origin/main and must descend from CAND); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
 # Executable changes (p2_checks only; the r12 use lease block and main are untouched): constants re-pinned (OLD added; DELTA 2460 paths, DELTA_EXEC 40 lines, D4_DELTA, TREE_APP, TREE_APP_D4); start HEAD in {SERVE, OLD, CAND}; new checks TESTED..OLD ancestry and records-only, OLD..CAND ancestry, TREE_APP of OLD = TESTED, D4_DELTA of OLD..CAND = the six D4 paths, TREE_APP_D4 of CAND = TESTED; the final file listing prints same/CHANGED against SERVE and against OLD (and adds deploy/release.mjs to it).
+# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; the start and post-merge checkout checks require `git status` exit 0 with empty porcelain (r1_start_checkout, r1_at_cand); DELTA, DELTA_EXEC and D4_DELTA re-derived for a21eeb05 (TREE_APP and TREE_APP_D4 unchanged).
 # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p2-ff.sh of release-17822b29, the original
 # (sha256 d3dfe89318ae07ffc43aa0de6c8190c42e8d8a80815217932d1b1682ceb8ffc9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
 # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
-# Release 18a018d6 (D4 successor), block P2: fast-forward the production checkout to CAND = 18a018d6 EXACTLY (never to a later
+# Release a21eeb05 (D4 successor), block P2: fast-forward the production checkout to CAND = a21eeb05 EXACTLY (never to a later
 # origin/main = PREP = BASE dbbfc524). The start HEAD is SERVE 7d92042f, or OLD 17822b29 (the 24 Nov P2 left the checkout there), or
 # CAND on a re-run. PRODUCTION, as arm. Writes: the checkout only (git fetch + ff). The running site, the release links and the
 # database are untouched; the service does not run from the checkout (P1 route check).
 # Why the fast-forward: acceptance runs tools/maintenance/revalidate-season.ts and deploy/post-install-check.sh (a D4 path) FROM THE
 # CHECKOUT, and the checkout must match the serving release afterwards. Side effect, named here: the backup units, the settle units
-# and the R6 helpers run checkout files, so from now on they run the 18a018d6 versions (printed at the end, same/CHANGED against
+# and the R6 helpers run checkout files, so from now on they run the a21eeb05 versions (printed at the end, same/CHANGED against
 # both SERVE and OLD). Two of the six D4 paths are maintenance scripts (tools/maintenance/scheduled-backup.sh and offhost-pull.sh);
 # this script does not assert that R6's pinned blobs are unchanged at CAND.
 # STOP before any change when: origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
@@ -23,27 +24,24 @@
 # deploy/post-install-check.sh, deploy/release.mjs, tests/deploy-release.test.ts, tests/deploy-web-unit.test.ts,
 # tools/maintenance/offhost-pull.sh, tools/maintenance/scheduled-backup.sh); the executable tree minus those six paths of CAND or
 # TESTED != the reviewed pin (so CAND's application tree is the reviewed 69538980 tree except the six D4 paths).
-# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P2 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
-# sets only on SUCC VERIFIED; a bare r1-p2-ff.sh in the staged scripts/ directory is the HISTORICAL P2, which takes no lease:
-#   tr -d '\r' < "$SUCC/r1-p2-ff.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> <HOLD_ID>
+# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P2 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
+# sets only on SUCC4 VERIFIED; a bare r1-p2-ff.sh in the staged scripts/ directory is the HISTORICAL P2, which takes no lease:
+#   tr -d '\r' < "$SUCC4/r1-p2-ff.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> <HOLD_ID>
 # Test seam: R1_LIB_ONLY=1 when sourced; p2_checks <checkout> <prep> [<pre-ff hook>] runs every check and the ff in another clone.
 # r12: main passes the hook "afldb_lease_check <HOLD_ID> before-ff", run immediately before the merge (the lease still held).
 p2_checks() { # checkout prep
   local chk=$1 PREP=$2 hook=${3:-} HEAD0 OM D D4 TO TC TT TC4 TT4 f
-  local SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003 CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65 TESTED=6953898083f184e9624996dc97b74884e5262250
-  local DELTA=cd6b45a2969d9e3c2cb2414596c1caf13928e5ca632961c0613206dde9586a53      # 7d92042f..CAND --raw, 2460 paths
-  local DELTA_EXEC=8baefef40801008b11e0c97253cb3e7f2b2fdcb5fe3ca8f55871224837e77756 # its 40 non-records lines
-  local D4_DELTA=fa15ea41db94c52a0ae0668f25f98562463223ba20f9e8b21f3581138774747d   # 17822b29..CAND --raw non-records lines: exactly the six D4 paths
+  local SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003 CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de TESTED=6953898083f184e9624996dc97b74884e5262250
+  local DELTA=46e62d7bea52e6210baf79f837e2a3e57ad9779693fcdd5e70344f2f089bf47f      # 7d92042f..CAND --raw, 2460 paths
+  local DELTA_EXEC=d25f6b26eace867ef849456283573c2cc41991b3d94c39415fbbcf6c868d6f52 # its 40 non-records lines
+  local D4_DELTA=37bfa08a1159fe9b4a11bbd2bf3c6170f8b6e0a547c131330249d98008ff69d8   # 17822b29..CAND --raw non-records lines: exactly the six D4 paths
   local TREE_APP=a8c3623f918ec01b913520329aa952d7e7d2b6409784ec6ed821c03af8c2ab7c   # ls-tree -r minus records and tests/python: OLD 17822b29 = TESTED 69538980 (the reviewed basis)
   local TREE_APP_D4=70807dd4a656c0d0c23fdb279a9e18474c4b07864d5289217eb7cd25bb63663d # the same minus the six D4 paths: CAND = TESTED 69538980
   local SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
   local REC='^(docs/|documentation/|issues/|[^/]+[.]md$)'
   cd "$chk"
+  r1_start_checkout "$chk" "$SERVE" "$OLD" "$CAND" || return 1   # D4 amended: git status must exit 0 AND print nothing
   HEAD0=$(git rev-parse HEAD)
-  [ "$HEAD0" = "$SERVE" ] || [ "$HEAD0" = "$OLD" ] || [ "$HEAD0" = "$CAND" ] || { echo "STOP start HEAD $HEAD0 is none of SERVE 7d92042f, OLD 17822b29, CAND 18a018d6"; return 1; }
-  [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || { echo "STOP not on main"; return 1; }
-  [ -z "$(git status --porcelain)" ] || { echo "STOP checkout not clean"; return 1; }
-  echo "PASS start state $HEAD0 on main, clean"
   git fetch origin
   OM=$(git rev-parse refs/remotes/origin/main); echo "origin/main = $OM"
   [ "$OM" = "$PREP" ] || { echo "STOP unexpected remote drift: origin/main is $OM, the approved pin is $PREP"; return 1; }
@@ -77,9 +75,8 @@ p2_checks() { # checkout prep
   echo "PASS application tree minus the six D4 paths: CAND = 69538980 = $TREE_APP_D4"
   if [ -n "$hook" ]; then $hook || return 1; fi   # r12: the hold is re-checked under the lease, the last act before the merge
   if [ "$HEAD0" != "$CAND" ]; then git merge --ff-only "$CAND"; else echo "NOTE start HEAD already CAND (re-run): no merge"; fi
-  [ "$(git rev-parse HEAD)" = "$CAND" ] && [ -z "$(git status --porcelain)" ] || { echo "STOP HEAD or porcelain after the merge"; return 1; }
-  echo "PASS HEAD = $(git rev-parse HEAD), porcelain empty"
-  echo "-- checkout files run by units and acceptance (now the 18a018d6 versions; same/CHANGED against SERVE 7d92042f and against OLD 17822b29)"
+  r1_at_cand "$chk" "$CAND" || { echo "STOP HEAD or git status after the merge"; return 1; }
+  echo "-- checkout files run by units and acceptance (now the a21eeb05 versions; same/CHANGED against SERVE 7d92042f and against OLD 17822b29)"
   for f in tools/maintenance/scheduled-backup.sh tools/maintenance/backup.sh tools/maintenance/restore-test.sh tools/maintenance/revalidate-season.ts \
            src/lib/acquisition/season-revalidation.ts deploy/post-install-check.sh deploy/release.mjs deploy/afldb-settle-afl-api.sh deploy/afldb-settle-failure-status.sh \
            deploy/Caddyfile.production deploy/host-policy/needrestart-afldb-hold.conf deploy/host-policy/apt-52-afldb-unattended.conf; do
@@ -127,6 +124,56 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
 }
 # --- end of the r12 use lease
 
+# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
+# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
+# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
+# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
+r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
+  local out rc
+  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
+  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
+  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
+  return 0
+}
+r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
+  local h
+  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
+  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
+  r1_clean "$1" || return 1
+  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
+}
+r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
+  local h b
+  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
+  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
+  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
+  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
+  r1_clean "$1" || return 1
+  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
+}
+r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
+  local as nr
+  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
+  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
+  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
+  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
+  return 1
+}
+r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
+  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
+  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
+  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
+  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
+  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
+  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
+  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
+}
+# --- end of the D4 amended checks
+
+# The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P2 then STOPs before the lease and before any
+# fetch or merge. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
+SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
+
 main() {
 set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
@@ -135,8 +182,9 @@ CHK=/home/arm/projects/afldb
 PREP=${1:?PREP}; [[ $PREP =~ ^[0-9a-f]{40}$ ]]; HOLD_ID=${2:?HOLD_ID}
 echo "== R1 P2 $(date -u +%FT%TZ)"
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+r1_sitting_date "$SITTING_DATE" || exit 1
 afldb_lease "$HOLD_ID" || exit 1
-p2_checks "$CHK" "$PREP" "afldb_lease_check $HOLD_ID before-ff"
+p2_checks "$CHK" "$PREP" "afldb_lease_check $HOLD_ID before-ff" || exit 1
 cd "$CHK"
 "$N" deploy/release.mjs status
 "$N" deploy/release.mjs check-node-modules --checkout "$CHK" || echo "RECORD check-node-modules exit=$? (record; not a stop: package-lock.json is unchanged)"

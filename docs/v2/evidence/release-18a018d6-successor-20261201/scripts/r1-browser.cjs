@@ -1,4 +1,11 @@
-// Release 17822b29, block B: signed-in browser observations (Visual Evidence Mandate). WORKSTATION, the owner present.
+// D4 AMENDED FORM (2 Dec 2026; owner amended D4: CAND a21eeb05; PREPARED, NOT RUN, NOT APPROVED). Predecessor: this file at SREV4
+// f83c19cc (the 1 Dec D4 form, byte-identical to docs/v2/evidence/release-17822b29-20261124/scripts/r1-browser.cjs).
+// Executable changes: the origin and a NEW output directory are REQUIRED arguments; R1_BROWSER_BASE and R1_BROWSER_OUT are withdrawn
+// (set at all, they are refused), and with the live origin R1_BROWSER_COOKIE, R1_HEADLESS and R1_PLAYWRIGHT are refused too, so a
+// shell left over from a rehearsal can neither point the live command at a stub nor reuse its settings; the output directory is
+// created non-recursively before the browser starts and an existing one is refused (earlier screenshots are never mixed in or
+// overwritten); --print-config prints the resolved configuration and exits before creating anything or starting a browser.
+// Release a21eeb05, block B: signed-in browser observations (Visual Evidence Mandate). WORKSTATION, the owner present.
 // Read-only GETs through the public edge. Headed Chromium opens /beta; the OWNER signs in there (beta sign-in); the runner polls
 // until /brownlow/2026 answers 200 without a redirect, copies that session into fresh desktop (1280x800) and mobile (390x844)
 // contexts, and checks, per viewport:
@@ -10,23 +17,33 @@
 //   each UNACCEPTED year from P1 (argument): HTTP 404 with the not-found title (ISSUE-367 live control; omitted when "none")
 // plus no page errors and no console errors per viewport; then an anonymous context proves the beta gate still redirects
 // /brownlow/2026 and /seasons/2026 (307 to /beta?from=...). Screenshots and result.json go to OUT; the session is discarded.
-// Run (workstation, a Node 22 on PATH or by full path; Playwright from the primary checkout's install):
-//   node r1-browser.cjs <UNACCEPTED_YEARS|none>
+// Run (workstation, a Node 22 by full path; Playwright from the primary checkout's install), only as RUNBOOK section 4 prints it:
+//   "/c/Program Files/nodejs/node.exe" "$SUCC4/r1-browser.cjs" https://beta.afldb.com <NEW OUTPUT DIR> <UNACCEPTED_YEARS|none> [--print-config]
 // Output: VERDICT PASS n/n | VERDICT FAIL; tool failure prints STOP and exits 2 => record VISUAL: UNVERIFIED (never a silent pass).
-// Rehearsal seam (refused unless R1_BROWSER_BASE is http://127.0.0.1:<port>): R1_BROWSER_BASE, R1_BROWSER_COOKIE (pre-minted
-// cookie instead of the owner's sign-in), R1_HEADLESS=1, R1_PLAYWRIGHT (module path), R1_BROWSER_OUT.
+// Rehearsal form: the origin argument http://127.0.0.1:<port>; only then may R1_BROWSER_COOKIE (pre-minted cookie instead of the
+// owner's sign-in), R1_HEADLESS=1 and R1_PLAYWRIGHT (module path) be set.
 'use strict';
 const fs = require('fs'), path = require('path');
-const BASE = process.env.R1_BROWSER_BASE || 'https://beta.afldb.com';
-const LOCAL = /^http:\/\/127\.0\.0\.1:\d+$/.test(BASE);
-if (BASE !== 'https://beta.afldb.com' && !LOCAL) { console.error('STOP bad R1_BROWSER_BASE'); process.exit(2); }
-if (!LOCAL && (process.env.R1_BROWSER_COOKIE || process.env.R1_HEADLESS)) { console.error('STOP rehearsal seams are refused against production'); process.exit(2); }
-const unaccArg = process.argv[2];
-if (!/^(none|\d{4}(,\d{4})*)$/.test(unaccArg || '')) { console.error('STOP usage: node r1-browser.cjs <UNACCEPTED_YEARS|none>'); process.exit(2); }
+const LIVE = 'https://beta.afldb.com';
+const stop = (m) => { console.error('STOP ' + m + '; no browser was started'); process.exit(2); };
+for (const v of ['R1_BROWSER_BASE', 'R1_BROWSER_OUT']) if (v in process.env) stop(v + ' is set in this environment (that seam is withdrawn): open a new shell');
+const args = process.argv.slice(2);
+const printOnly = args.length === 4 && args[3] === '--print-config';
+if (!(args.length === 3 || printOnly)) stop('usage: node r1-browser.cjs <origin> <new output dir> <UNACCEPTED_YEARS|none> [--print-config]');
+const [BASE, outArg, unaccArg] = args;
+const LOCAL = /^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(BASE);
+if (BASE !== LIVE && !LOCAL) stop('origin ' + JSON.stringify(BASE) + ' is neither ' + LIVE + ' nor a loopback rehearsal stub');
+if (!LOCAL) for (const v of ['R1_BROWSER_COOKIE', 'R1_HEADLESS', 'R1_PLAYWRIGHT']) if (v in process.env) stop(v + ' is set: rehearsal settings are refused with the live origin');
+if (!/^(none|\d{4}(,\d{4})*)$/.test(unaccArg || '')) stop('UNACCEPTED_YEARS must be none or a comma list of years');
 const UNACC = unaccArg === 'none' ? [] : unaccArg.split(',');
-const { chromium } = require(process.env.R1_PLAYWRIGHT || 'D:/dev/afldb/node_modules/@playwright/test');
-const OUT = process.env.R1_BROWSER_OUT || 'D:/dev/afldb/.local-r1-browser-20261124';
-fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.resolve(outArg);
+const PW = process.env.R1_PLAYWRIGHT || 'D:/dev/afldb/node_modules/@playwright/test';
+let pwPath; try { pwPath = require.resolve(PW); } catch { pwPath = 'NOT FOUND'; }
+console.log('BROWSER CONFIG origin=' + BASE + ' mode=' + (LOCAL ? 'rehearsal' : 'live') + ' out=' + OUT + ' unaccepted=' + unaccArg + ' playwright=' + pwPath
+  + ' headless=' + (LOCAL && process.env.R1_HEADLESS ? 'yes' : 'no') + ' cookie-seam=' + (LOCAL && process.env.R1_BROWSER_COOKIE ? 'yes' : 'no'));
+if (printOnly) { console.log('BROWSER CONFIG ONLY: nothing was created, no browser was started and nothing was contacted'); process.exit(0); }
+try { fs.mkdirSync(OUT); } catch (e) { stop('output directory ' + OUT + ' already exists or cannot be created (' + e.code + '): each run needs a NEW one; the old one is kept as it is'); }
+const { chromium } = require(PW);
 const T_BROWNLOW = '2026 Brownlow Medal — Winner, Votes & Leaderboard | AFLDB';
 const T_SEASON = '2026 AFL Season — Ladder, Results & Finals | AFLDB';
 const T_404 = 'Page not found | AFLDB';
