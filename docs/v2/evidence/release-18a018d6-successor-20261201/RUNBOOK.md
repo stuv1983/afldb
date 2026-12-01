@@ -4,7 +4,7 @@
 |---|---|
 | Release candidate (CAND, the build target) | `18a018d6c0862f4bf4c24e3f352ece3607bfff65`, release ids `18a018d6c086-<BUILD_ID>`. D4 (owner, 1 Dec): it replaces `17822b29` ([decision record](../../../../issues.md), ISSUE-351 "D4 APPROVED"). |
 | Reviewed base (BASE) | `origin/main` = `dbbfc524f1c6436d58d902229042a0b72a977972` on 1 Dec, the merge of PR #6 (parents `18a018d6`, `df0d043b`). The tag `afldb-gate-reviewed` peels to it. BASE is the PREP that P1/P2 compare with `origin/main`; it is never built. P2 builds CAND exactly. |
-| Stale candidate (OLD) | `17822b29e6de2b6248cd7ada4221800fd81e0003`. Its `deploy/release.mjs` (blob `a0c82aa2`) has neither `--access-hold` nor `--not-after`, so every path that would release it STOPs (§4, rehearsal N1). The production checkout was left at OLD by the 24 Nov P2 ([sitting record](../release-17822b29-20261124/SITTING-20261124.md):198). |
+| Stale candidate (OLD) | `17822b29e6de2b6248cd7ada4221800fd81e0003`. Its `deploy/release.mjs` (blob `a0c82aa2`) has neither `--access-hold` nor `--not-after`, so every path that would release it STOPs (§4; Phase 4 scenario `hostgate-old-tool` and release rehearsal section P4, [evidence README](evidence/README.md) runs 6 and 9). The production checkout was left at OLD by the 24 Nov P2 ([sitting record](../release-17822b29-20261124/SITTING-20261124.md):198). |
 | Serving now, rollback target (live state, re-checked by P1 on the day) | `7d92042fd110-XWruOm_9nLCSMY8nGPqYU` (revision `7d92042f`), previous `c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC`, as recorded on 24 Nov. |
 | Scripts | `scripts/` in this directory, eleven members plus `SHA256SUMS`, staged only from `SREV4` (§0). Nothing is staged from the historical `release-17822b29-20261124/scripts/`. |
 | Window | **PENDING (owner input).** P4 carries `CUTOFF_LOCAL='PENDING'` and `RESTART_BY_LOCAL='PENDING'` as literals and STOPs on them (§2). |
@@ -15,8 +15,22 @@ P1–P6, raw head, S9, browser and rollback ([historical RUNBOOK](../release-178
 [APPROVAL-20261124.md](../release-17822b29-20261124/APPROVAL-20261124.md), the [sitting record](../release-17822b29-20261124/SITTING-20261124.md),
 its PARSER logs, `scripts/` and every `review-fixes-r*` record are records and are unchanged: no SHA or date in them was rewritten.
 Where this file is silent, the historical RUNBOOK §3 (route), §4.1/§4.1a (G0 owner path and its installation preconditions), §4.2,
-§4.3, §5, §6 (rollback; the scripts now come from `"$SUCC4/…"`) and §7 still describe the procedure, and OWNER-PROCEDURE §A is still
-the only active form of every owner block. Their pins (`REV b83a7130`, `P_BACKUP`, `P_VERIFY`, `P_BUNDLE`, `P_OWNERCHECKS`, `P_PHASE4`,
+§4.3, §5, §6 (rollback; the scripts now come from `"$SUCC4/…"`) and §7 still describe the procedure, **with the substitutions
+below**, and OWNER-PROCEDURE §A is still the only active form of every owner block.
+
+| Historical text (17822b29 RUNBOOK) | Read instead, for this packet |
+|---|---|
+| §4.2 :456 restart "no later than 11:35" | by P4's `RESTART_BY_LOCAL` (PENDING, §2) |
+| §4.2 :467 expected journal line `… release <NEW_ID> revision 17822b29e6de2b6248cd7ada4221800fd81e0003` | `[afldb] serving build <NEW_BUILD> release <NEW_ID> revision 18a018d6c0862f4bf4c24e3f352ece3607bfff65` (`<NEW_ID>` = `18a018d6c086-<NEW_BUILD>`); a line naming `17822b29…` after a promote is a STOP (wrong release serving). After a rollback, unchanged: `… release 7d92042fd110-XWruOm_9nLCSMY8nGPqYU revision 7d92042f…` |
+| §4.3 :481-482 `cd "$ST/$R/scripts"` then `node.exe r1-browser.cjs …` | `"/c/Program Files/nodejs/node.exe" "$SUCC4/r1-browser.cjs" <UNACCEPTED_YEARS>` (run from a scratch working directory; it still writes `.local-r1-browser-20261124/` there, a stale label in pinned bytes) |
+| §6 :542 rollback "start no later than 12:15" | **PENDING**: window end − 15 min of the approved window (§2) |
+| §6 :544 "refuses unless `current` is a 17822b29e6de-* release" | refuses unless `current` is a `18a018d6c086-*` release (`r1-rollback.sh`) |
+| §7 :559 record in `release-17822b29-20261124/SITTING-20261124.md` | record in a **new** file `docs/v2/evidence/release-18a018d6-successor-20261201/SITTING-<YYYYMMDD>.md` named for the sitting date. Never append to or edit `SITTING-20261124.md` or any other historical record |
+
+**Script header run lines are superseded.** The usage comments inside the pinned scripts still read as the historical packet's
+(`"$SUCC"` / `SUCC VERIFIED` in P2–P5, bare file names in the others; reviewer F-001). They are not instructions: run a script only
+as its §4 row prints it, from `"$SUCC4"`. A shell in which the historical §0 block also ran must not be used; open a new shell and
+repeat §0 of this file. The header lines are corrected at the next re-pin (§5 item 1). Their pins (`REV b83a7130`, `P_BACKUP`, `P_VERIFY`, `P_BUNDLE`, `P_OWNERCHECKS`, `P_PHASE4`,
 `P_ACCEPT`) are byte-identical at `b83a7130`, CAND and BASE ([PINS.md](PINS.md) §3), so they are not candidate-dependent and do not change.
 
 **D2 (owner, 1 Dec): the four evidence-freshness limits are accepted unchanged, as policy values and not measurements.** 3 h, 1 h,
@@ -91,6 +105,12 @@ Unchanged from the historical RUNBOOK §3. CAND's supervisor blob equals OLD's, 
 Claude runs each arm row with `S='C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb'`, only after §0 printed `SUCC4 VERIFIED`,
 and only under a new owner approval statement (§6). The owner rows are OWNER-PROCEDURE §A blocks, as printed there.
 
+**No row is runnable today: no approval (§6) exists.** Only P3 and P4 carry a PENDING STOP of their own. P1 contacts production,
+row 4 writes `/home/arm/r1-rawhead-baseline-18a018d6.json` (which then makes the real sitting's baseline STOP) and P2 fast-forwards
+the checkout (which changes the `scheduled-backup.sh` the nightly units run) without any PENDING guard; nothing but the missing
+approval and the missing G0 GO stops them. Never run rows 3–5 as "preparation". At the window re-pin a sitting-date literal is added to
+P1, P2 and raw-head baseline so that every pending item refuses before the first production write (§5 item 1).
+
 | Order | Step | Command | PASS line |
 |---|---|---|---|
 | 1 | **G0** (owner path) and acceptance | OWNER-PROCEDURE §A `ws-vars`, `ws-kh`, `ws-v7`, `ws-4.6`, `ws-gate-g0` with `G0DATE=<the sitting date>`, `ws-accept` | `GATE ACCEPT RELEASE-G0 GO transport=production` (historical §4.1). **Blocked today (§5 items 2, 3, 5):** the installed-bundle G0 accepts 2026-11-24..29 only, and no endpoint is qualified (`qualification=none`) |
@@ -106,8 +126,10 @@ and only under a new owner approval statement (§6). The owner rows are OWNER-PR
 | 11 | **Raw-head check** | `tr -d '\r' < "$SUCC4/r1-rawhead.sh" \| $S bash -s -- check <UNACCEPTED_YEARS>` | `RAWHEAD RESULT check PASS` |
 | 12 | **P6** observation | `tr -d '\r' < "$SUCC4/r1-p6-observe.sh" \| $S bash -s -- <NEW_ID> <INV>` | `P6 RESULT OBSERVATION PASS (4 ticks)` |
 | 13 | **S9** (workstation) | `bash "$SUCC4/r1-s9-public-smoke.sh" <NEW_BUILD> XWruOm_9nLCSMY8nGPqYU` | `S9 RESULT PASS` |
-| 14 | **B** browser (owner) | historical §4.3 with `"$SUCC4/r1-browser.cjs"` | `VERDICT PASS n/n` |
-| R | **Rollback** (historical §6) | `tr -d '\r' < "$SUCC4/r1-rollback.sh" \| $S bash -s -- links`, then `verify <INV> <NEW_BUILD>` after the owner's bare restart | as historical §6; `current` must be a `18a018d6c086-*` release |
+| 14 | **B** browser (owner) | historical §4.3 with `"$SUCC4/r1-browser.cjs"` (substitution table above) | `VERDICT PASS n/n` |
+| 15 | **Owner journal check**, end of P6 (admin session) | the two lines P6 prints (historical §4.2 :470-473) | `JOURNAL PASS rc=0 entries=0` |
+| N | **Next-morning backup acceptance** (owner path; read-only), required **whenever P2 ran**, including a sitting deferred after P2 | the same blocks as row 1 with `G0DATE=<the next day's date>`: the first sealed 02:20 backup and its off-host copy produced under CAND's `scheduled-backup.sh` | as row 1 (`GATE ACCEPT RELEASE-G0 GO transport=production`) for that date; any other answer is an incident for ISSUE-352 before any further sitting. Blocked by the same gate re-dating as row 1 (§5 item 2) |
+| R | **Rollback** (historical §6) | `tr -d '\r' < "$SUCC4/r1-rollback.sh" \| $S bash -s -- links`, then `verify <INV> <NEW_BUILD>` after the owner's bare restart | as historical §6; `current` must be a `18a018d6c086-*` release. Pass the `<NEW_BUILD>` of this sitting's promoted release, never the leftover `dbJRijbyEKVd4WDNTmOju` (`verify` does not bind it to `previous`; reviewer F-008) |
 
 ## 5. Pending owner inputs and blocking dependencies (nothing here is chosen by this packet)
 
@@ -117,6 +139,10 @@ and only under a new owner approval statement (§6). The owner rows are OWNER-PR
    clean) and whether the build then runs `--typecheck off-host` with that text. Either way: new P3 bytes, a new `SREV4`, pin, review.
    Tracked as AFLDB-ISSUE-378.
 1. **Sitting date and window** (§2): Stu supplies or approves them; then new P4 bytes, a new `SREV4` and pin, rerun harnesses, review, approval.
+   That re-pin also carries the independent review's script items (1 Dec, [evidence README](evidence/README.md)): a sitting-date
+   literal that STOPs P1, P2 and raw-head baseline unless it matches the Melbourne date (F-003); `$SUCC4` header run lines (F-001); and,
+   if accepted, a date-named baseline file (F-006), stale-label cleanup (F-007), rollback `verify` bound to `previous` (F-008), a
+   proximity bound on the cutoff and restart-by (F-010), `: "${SUCC4:?}" &&` row prefixes (F-011) and the P1 live pins in PINS.md (F-012).
 2. **G0 gate date (installed verify bundle, not this packet).** `review-fixes-r7-20261128/verify/bundle/g0-core.sh`:18 accepts
    `^2026-11-2[4-9]$` only; the wrapper `verify/afldb-verify-call.sh`:378 does the same and :91 fixes `AEDT=39600`, which is right only
    while Melbourne is on daylight time (it ends in early April 2027; the date must be checked against zoneinfo when re-dating, and
