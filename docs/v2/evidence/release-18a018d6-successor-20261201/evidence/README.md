@@ -3,8 +3,10 @@
 **D4 amended, 2 December 2026.** The owner amended D4: CAND is now `a21eeb05c18f9885bb7fc7605e056a92201f23de` (PR #8, merged by
 merge commit; PREP = `main` = `1175f212491f92d5bf81b080a00a683646839cbd`; `afldb-gate-reviewed` moved under a lease from object
 `bab01eb0…` to `a9cbdb93ab90478ad4e919e80026863ecddbe228`, which peels to PREP). The six PR #7 review findings (a)–(f) are fixed
-in the scripts, the packet is re-pinned (SREV4 `13c176a0`, manifest `076612e5…`) and re-proved on DEV: see
-[D4 amended](#d4-amended-2-december-2026-the-six-pr-7-findings) below and runs 13–19. AFLDB-ISSUE-378 is resolved. Production
+in the scripts and the packet was re-pinned (SREV4 `13c176a0`, manifest `076612e5…`; runs 13–19, where the full rehearsal ended
+306/2). An independent review of that delivered packet found no CRIT or HIGH; its findings are answered in **re-pin r2** (SREV4
+`59a39c20`, manifest `9613bd23…`; runs 20–23): see [D4 amended](#d4-amended-2-december-2026-the-six-pr-7-findings) and
+[Re-pin r2](#re-pin-r2-2-december-2026-the-independent-review-of-the-delivered-packet) below. AFLDB-ISSUE-378 is resolved. Production
 release and R6 remain **NO-GO**; the sitting date and window, the off-host endpoint, the verify-bundle re-dating, the owner
 approval and Astra's review remain **PENDING**. Everything below this paragraph down to "D4 amended" is the 1 December record,
 unchanged except where marked.
@@ -76,7 +78,7 @@ pass 64/64 at runtime. `release.mjs build --typecheck off-host` requires evidenc
 (`deploy/release.mjs:1017-1019`), and no truthful evidence exists, so P3 carries `TC_EVIDENCE='PENDING'` and STOPs. Owner
 decision: (a) a new candidate with the typings fixed, or (b) an approved, scoped evidence statement.
 
-### Owner chose (a), 2 December 2026: proposed candidate `a21eeb05` (draft PR #8), NOT adopted
+### Owner chose (a), 2 December 2026: proposed candidate `a21eeb05` (draft PR #8), NOT adopted (superseded the same day: adopted by D4 amended, below)
 
 Commit `a21eeb05c18f9885bb7fc7605e056a92201f23de` (parent BASE `dbbfc524`; branch `claude/issue-378-typings-20261202`;
 [draft PR #8](https://github.com/stuv1983/afldb/pull/8)) changes only `tests/deploy-release.test.ts` (+4/−2; blob `082ef080`,
@@ -90,7 +92,7 @@ unchanged (blob `7b192a9a`).
 | 11 | `typecheck/i378tc-fix-run.txt` | `a21eeb05` (tar sha256 `e3ce879f…`) | DEV workspace, removed | **0** | `I378 TC RESULT PASS` | fresh `npm ci` exit 0 (lock `984b4422…`); `npm run typecheck` exit 0, 0 TS errors; vitest 64/64; `release.mjs` sha256 `9b810a01…` = CAND's |
 | 12 | `typecheck/i378tc-contrast-run.txt` | `18a018d6` | DEV workspace, removed | 1 | `I378 TC RESULT FAIL (typecheck 2, vitest 0)` | the same harness still finds exactly 5 TS errors in CAND, so it discriminates |
 
-This packet still pins CAND `18a018d6`, and P3 still STOPs on `TC_EVIDENCE='PENDING'`. Adopting `a21eeb05` needs an owner
+*(Superseded the same day by D4 amended, below; kept as written.)* This packet still pins CAND `18a018d6`, and P3 still STOPs on `TC_EVIDENCE='PENDING'`. Adopting `a21eeb05` needs an owner
 amendment of D4, a merge-commit merge of PR #8 (P2 requires CAND to be an ancestor of `origin/main`) and a re-pin. The re-pin
 covers the CAND/PREP constants, `DELTA` `46e62d7b…` (2460 paths), `DELTA_EXEC` `d25f6b26…` (40 lines), `D4_DELTA` `37bfa08a…`
 (6 lines), the PINS §2 test blob and P3's `TC_EVIDENCE`. `TREE_APP_D4` `70807dd4…` is unchanged. A new `SREV4` and manifest pin,
@@ -175,7 +177,7 @@ is empty); nothing under `release-17822b29-20261124/` or `backlog-20261121/` cha
 
 | Finding | Fix (in the SREV4 bytes) | Proof |
 |---|---|---|
-| (a) git status and service state | P1–P4 and rollback check `git status --porcelain` through a function that STOPs when git fails (`STOP git status failed`) and otherwise requires empty output, HEAD on `main` and in the allowed set; P1 does this before its first checkout tool; `r1_service_state` prints PASS only for `ActiveState=active` and `NRestarts=0` and STOPs otherwise; P5 check 5 is a rollback trigger | runs 14 (`op-p1-gate`, `op-pending`), 19 (function tests, corrupt-index P2, real user units: active PASS, restarted, stopped and absent units STOP) |
+| (a) git status and service state | P1–P4 check `git status --porcelain` through a function that STOPs when git fails (`STOP git status failed`) and otherwise requires empty output, HEAD on `main` and in the allowed set; P1 does this before its first checkout tool; `r1_service_state` prints PASS only for `ActiveState=active` and `NRestarts=0` and STOPs otherwise; P5 check 5 is a rollback trigger | runs 14 (`op-p1-gate`, `op-pending`), 19 (function tests, corrupt-index P2, real user units: active PASS, restarted, stopped and absent units STOP) |
 | (b) bound tools | P5 and rollback run `release.mjs`, `post-install-check.sh` and `revalidate-season.ts` only from `r1_bind_tools`: a `git archive` of CAND from the checkout's object database into a fresh directory, checked against seven sha256 pins (PINS.md §2a); never from the working tree | runs 14 (`op-rollback-drift`, operator form) and 19 (section H: rollback to the retained `7d92042fd110-…` and the season refresh through the bound copy with the checkout drifted; bind refusals for a missing CAND and an altered pin) |
 | (c) S9 and browser origin and evidence | the origin and a new evidence directory are arguments; `S9_BASE`, `R1_BROWSER_BASE` and `R1_BROWSER_OUT` are refused if set; the live origin refuses the cookie, headless and Playwright overrides; an existing directory is refused before anything is written or a browser starts; `--print-config` prints the live configuration and contacts nothing | runs 17 (printed rows 13 and 14) and 19 (section A refusals with a curl shim and a fake Playwright; sections G and H: S9 and the browser against the loopback stub into new directories, reuse refused with the earlier files byte-identical) |
 | (d) next-morning sequence | new `r1-next-morning.sh` (`preserve`, `check`, `classify`) and RUNBOOK row N in order | run 19 (section N fixtures: preserve refusals and byte-identical move; stale, byte-equal, malformed and fresh 4.4–4.6; PASS, BACKUP FAILURE (real-shaped G0 FAIL lines with the wrapper's STOP), BLOCKED, EVIDENCE and UNCLASSIFIED) |
@@ -196,3 +198,57 @@ is empty); nothing under `release-17822b29-20261124/` or `backlog-20261121/` cha
 
 Unchanged from the 1 Dec list: production state, the G0 / verify-bundle gates (24–29 Nov only), the off-host endpoint, R6. The
 owner's G0 path in row N is not run (its classification is proved on fixtures); real production P1–P6 never ran.
+
+## Re-pin r2 (2 December 2026): the independent review of the delivered packet
+
+A fresh afldb-reviewer (Claude, not the author; **not Astra**) reviewed the pushed head `ce03ddd1` (SREV4 `13c176a0`): delivered
+script bytes, pins, printed commands and retained outputs. Verdict: **no CRIT, no HIGH**; five MED, eight LOW, one INFO. Its
+read-only settle commands (R2-014) were run before the re-pin and all matched: nothing under `release-17822b29-20261124/` or
+`backlog-20261121/` changed since `dbbfc524`; `scripts/` at `ce03ddd1` = SREV4 `13c176a0`; the manifest at `ce03ddd1` hashes to
+`076612e5…`; the seven `R1_TOOLS_PINS` equal the sha256 of the seven files at CAND, in order; `dbbfc524` is an ancestor of `a21eeb05`.
+Full return: `.phaneslight/returns/succd4-20261202/06-reviewer-independent-ce03ddd1.md` (local working memory, not committed).
+
+### Packet commits (re-pin r2)
+
+| Id | Commit | Content |
+|---|---|---|
+| SREV4 (r2) | `59a39c200f6e2f0909dc23ac2a845af12eecf8e9` | scripts (nine members changed, 13 members); `scripts/SHA256SUMS` sha256 `9613bd23025c74ae2d9af8def21531472399c50421041c31854b717dccce725c`; rehearsal sections R, N and ordering tests |
+| R2 | `56376501bab80073d0a542968037a3f4624167d4` | RUNBOOK (§0 = SREV4 r2 and the pin above; rows 0, 13, 14, N, R; §4a), PINS §5, `AMENDED.diff` regenerated, `printed-check.sh` extended |
+
+Superseded: SREV4 `13c176a0` / `076612e5…`.
+
+### Disposition of the review findings
+
+| Id | Grade | Finding (short) | Disposition |
+|---|---|---|---|
+| R2-001 | MED | READY did not bind its SREV4 and digest arguments to the staged bytes | **Fixed.** `r1-ready.sh` input 0 `packet`: the staged scripts verify, their manifest's sha256 is the digest argument, and it equals `SHA256SUMS` at SREV4 in the clone; row 0 passes the §0 block's own `"$SREV4" "${SM4:0:64}"`. Proof: runs 20 (stale approval digest, older SREV4, absent SREV4, tampered member: each `PENDING packet`) and 23 (row 0 as printed: `READY packet PASS`) |
+| R2-002 | MED | the next-morning marker was never retired | **Fixed.** `r1-next-morning.sh close <NEXT_DATE>` (row N step 6) moves the morning's directory, marker included, to `~/afldb-r9-accept-morning-<NEXT_DATE>` and leaves none; `preserve` names an unclosed earlier cycle; `r1-ready.sh` input 7 STOPs while a marker exists. Proof: run 20 (close refusals, byte-identical close, a second cycle whose check sees only its own files; READY `PENDING next-morning`) |
+| R2-003 | MED | P1's service check came after its first checkout tool | **Fixed.** `r1_service_state afldb || exit 1` now directly precedes `deploy/release.mjs verify`. Proof: run 20 ordering test; run 21 `op-p1-gate` |
+| R2-004 | MED | `$SIT` unset on an early rollback | **Fixed (RUNBOOK).** `$SIT` is made directly after row 0; rows 13, 14 and R's S9 start with `: "${SIT:?}" &&`. Proof: run 23 (rows 13 and 14 refused in a shell without `SIT`; row R guarded) |
+| R2-005 | MED | no full rehearsal PASS at the final bytes | **Fixed.** Run 20 is the full rehearsal at SREV4 r2: `D4 REHEARSAL DRIVER RESULT PASS (323 passed, 0 skipped; residue none; ssh exit 0)` |
+| R2-006 | LOW | P3b and P6 ran the working-tree tool without a prior checkout check | **P3b fixed** (`r1_at_cand` before its first `verify`, kept at the end; run 20 ordering test). **P6 not changed** (LOW: `status` is read-only; recorded in PINS.md) |
+| R2-007 | LOW | residual errexit patterns in P2, P3, P1 | **Not changed** (LOW; each is fail-closed or covered by a pin, as the review says) |
+| R2-008 | LOW | P4 has no sitting-date check | **Not changed** (LOW; P4 also needs the owner's G0 GO and access hold); listed for the owner |
+| R2-009 | LOW | `classify` wording and remedies | **Not changed** (LOW; the PASS path is sound, as the review says) |
+| R2-010 | LOW | §4a incomplete; three commands without the SUCC4 prefix | **Fixed (RUNBOOK)**; run 23 checks the prefixes |
+| R2-011 | LOW | stale BASE/Wednesday wording; two README statements | **Fixed** (script comments and one raw-head output line; README marked superseded, "and rollback" removed) |
+| R2-012 | LOW | QUALIFIED-ENDPOINT accepted on existence; raw-head baseline written on a FAIL | **Not changed** (LOW; the wrapper refuses a malformed endpoint at row 1); listed for the owner |
+| R2-013 | LOW | no rollback fallback when tools cannot be bound | **Fixed (RUNBOOK row R)** |
+| R2-014 | INFO | settle commands | **Run; all matched** (above) |
+| D4A-01 | LOW | S9 two-argument form exited 1 with a bash message | **Fixed.** The argument count is checked first: `STOP usage`, exit 2. Proof: run 20 |
+
+### Runs (re-pin r2)
+
+| # | Run (RID) | Commit | Where | Caller exit | Verdict | What it established |
+|---|---|---|---|---|---|---|
+| 20 | `rehearsal/d4reh6-run.txt` (`rehearse-d4-run.sh SREV4r2 d4reh6`) | SREV4 r2 | DEV workspace + systemd user units | 0 | `D4 REHEARSAL DRIVER RESULT PASS (323 passed, 0 skipped; residue none; ssh exit 0)` | every check of run 19, now with no failure (D4A-01 fixed; the fixture node_modules link excluded), plus re-pin r2: P1 service check and P3b `r1_at_cand` precede their first checkout tool; `r1-ready.sh` on fixture clones holding the staged bytes PASSes `packet` and STOPs `PENDING packet` for a stale approval digest, an older SREV4, an absent SREV4 and a tampered member, and `PENDING next-morning` for an unclosed marker; a filled FIXTURE-NOT-APPROVED copy with its own manifest and SREV4 gives `READY RESULT PASS` with eight PASS lines; `close` refusals (bad date, not after the sitting, existing destination), a byte-identical close leaving no directory, and a second cycle whose `check` sees only its own files |
+| 21 | `phase4/d4p4r4-run.txt` (`d4p4-run.sh SREV4r2 d4p4r4`) | SREV4 r2 | DEV docker, CAND's real `release.mjs` | 0 | `D4 PHASE4 HARNESS RESULT PASS (18 of 18 scenarios; residue 0 containers, 0 images, 0 workspaces)` | the 18 scenarios of run 14 against the r2 bytes, including `op-pending`, `op-p1-gate` (P1 with the moved service check) and `op-rollback-drift` |
+| 22 | `succ4/D4S4-run.txt` (`succ4-block-test.sh R2 D4S4`) | R2 | workstation | 0 | `SUCC4 HARNESS RESULT PASS (13 of 13)` | the §0 block as printed at R2 discovers SREV4 `59a39c20` and pin `9613bd23…` |
+| 23 | `printed/pc3-run.txt` (`printed-check.sh R2 pc3`) | R2 | workstation | 0 | `PRINTED CHECK RESULT PASS: 30 passed, 0 failed` | run 17's checks against the r2 RUNBOOK, plus: row 0 prints `READY packet PASS` for the §0 block's own SREV4 and manifest and `READY next-morning PASS`; rows 13 and 14 are refused in a shell without `SIT`; row N's four commands and row R's S9 carry their prefixes |
+
+### Fresh results and byte identity (re-pin r2)
+
+- **Fresh at SREV4 r2:** runs 20 and 21 (scripts exported from `59a39c20`), 22 and 23 (RUNBOOK at R2, whose §0 block stages
+  `59a39c20`). The scripts are byte-identical from `59a39c20` to the head of this branch.
+- **By byte identity:** the type-check result (runs 11 and 18) is about CAND's export (tar sha256 `e3ce879f…`), which the re-pin does
+  not touch, and `tc-d4.sh` is unchanged; it was not re-run. Runs 13–19 are superseded by runs 20–23 for the script bytes.
