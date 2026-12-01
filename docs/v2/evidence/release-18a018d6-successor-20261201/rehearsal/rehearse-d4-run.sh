@@ -16,7 +16,7 @@
 # after `sleep 6` (the owner's home firewall IPS blocks bursts of ssh connections), a SECOND ssh residue check, a secret scan and the
 # host's final verdict line. Exit 0 only when the host verdict is PASS, ssh exited 0, no REH FAIL line, the cleanup and residue lines
 # are clean and the secret scan is 0.
-set -uo pipefail; export LC_ALL=C; export MSYS_NO_PATHCONV=1
+set -uo pipefail; export LC_ALL=C   # no MSYS_NO_PATHCONV: git.exe must receive converted /tmp paths (run d4reh1 STOPped on it)
 T=${1:?commit (40 hex)}; RID=${2:?run label}
 [[ $T =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <T> must be a 40-hex commit id, got '$T'"; exit 2; }
 [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID (1-24 of A-Za-z0-9-)"; exit 2; }
