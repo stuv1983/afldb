@@ -107,7 +107,7 @@ tn "the guard helper is not vacuous (P4 without its HOLD_ID argument stops for a
 t "the guard runs wrote nothing in /home/arm (no r1-* file, no tmux session r1-build)" bash -c "[ -z \"\$(ls -d /home/arm/r1-* 2>/dev/null)\" ] && ! tmux has-session -t r1-build 2>/dev/null"
 t "S9 refuses a non-loopback S9_BASE" bash -c "S9_BASE=https://example.invalid bash '$S/r1-s9-public-smoke.sh' a b; [ \$? = 2 ]"
 t "browser refuses rehearsal seams against production" bash -c "R1_HEADLESS=1 '$NODE' '$S/r1-browser.cjs' none; [ \$? = 2 ]"
-fn() { local b; b=$(sed -n "/^$2() {/,/^}/p" "$1"); if [ "$(printf '%s\n' "$b" | wc -l)" -gt 5 ]; then printf '%s\n' "$b" | sha256sum | cut -c1-64; else echo "EMPTY:$1"; fi; }
+fn() { local b; b=$(sed -n "/^$2() {/,/^}/p" "$1"); if [ "$(printf '%s\n' "$b" | wc -l)" -ge 3 ] && [ "$(printf '%s\n' "$b" | tail -n 1)" = "}" ]; then printf '%s\n' "$b" | sha256sum | cut -c1-64; else echo "EMPTY:$1"; fi; }
 t "serving_identity identical in P1, P5 and rollback" bash -c "[ '$(fn "$S/r1-p1-precheck.sh" serving_identity)' = '$(fn "$S/r1-p5-accept.sh" serving_identity)' ] && [ '$(fn "$S/r1-p5-accept.sh" serving_identity)' = '$(fn "$S/r1-rollback.sh" serving_identity)' ]"
 t "revalidate_ordinals identical in P5 and rollback" bash -c "[ '$(fn "$S/r1-p5-accept.sh" revalidate_ordinals)' = '$(fn "$S/r1-rollback.sh" revalidate_ordinals)' ]"
 for g in afldb_root_file afldb_lease_check afldb_lease; do
@@ -184,8 +184,11 @@ t "P3 guard line control: a non-PENDING value lets the line through (the line is
 t "P3 STOPs on PENDING before the lease and before the build (guard line < afldb_lease < tmux new-session); TC_EVIDENCE is used once, as --typecheck-evidence" tc_order
 P3H=$(sed -n '/^\[ "\$(git rev-parse HEAD)" = "\$CAND" ]; \[ -z /p' "$P3S"); echo "  extracted P3 HEAD line: $P3H"
 P4H=$(sed -n '/^{ \[ "\$(git rev-parse HEAD)" = "\$CAND" ] && \[ -z /p' "$S/r1-p4-gate-promote.sh"); echo "  extracted P4 HEAD line: $P4H"
-cl_ok() { gate_line_ok "$1" || return 1; ( cd "$W/a2" || exit 1; set -e; eval "$1"; echo GATE-OPEN ) 2>&1 | grep -q GATE-OPEN; }
-cl_no() { gate_line_ok "$1" || return 1; ! ( cd "$W/a2" || exit 1; set -e; eval "$1"; echo GATE-OPEN ) 2>&1 | grep -q GATE-OPEN; }
+# The line runs in a NEW bash process with set -euo pipefail at its top level, as in the script's main: set -e is inert in a
+# subshell of t's condition context, which made run d4reh2 report P3's set -e line as open (a harness defect, not a P3 one).
+cl_run() { ( cd "$W/a2" || exit 1; CAND=$CAND bash -c 'set -euo pipefail; eval "$1"; echo GATE-OPEN' cl-run "$1" ) 2>&1 | grep -q GATE-OPEN; }
+cl_ok() { gate_line_ok "$1" || return 1; cl_run "$1"; }
+cl_no() { gate_line_ok "$1" || return 1; ! cl_run "$1"; }
 git -C "$W/a2" reset -q --hard "$BASE"
 t "P3 HEAD check refuses a checkout at BASE dbbfc524 (clean)" cl_no "$P3H"
 t "P4 HEAD check refuses a checkout at BASE dbbfc524 (clean)" cl_no "$P4H"
