@@ -635,7 +635,8 @@ describe('AFLDB-ISSUE-351 — the attended gate and the activation audit (pure)'
     expect(accessHoldEnforcedLine('0123456789abcdef')).toBe('ACCESS HOLD ENFORCED hold-id=0123456789abcdef active');
     // production paths are constants; the CLI has no option that redirects them
     // R6 r13 (Astra MED 1): a held promotion's next step is the leased restart only; rollback and unheld promotion keep the bare one
-    const held = restartInstruction('0123456789abcdef');
+    // ISSUE-378: tsc infers `holdId = null` in the .mjs as `null | undefined`; the runtime contract is a hold-id string or null
+    const held = (restartInstruction as (holdId?: string | null) => string)('0123456789abcdef');
     expect(held).toContain('afldb-phase4.sh use --hold-id 0123456789abcdef -- systemctl restart afldb');
     expect(held.match(/systemctl restart afldb/g)).toHaveLength(1);
     expect(held).not.toContain('never sudo in this arm session: systemctl restart afldb');
@@ -1226,8 +1227,9 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     // Injected paths: the same files the tool reads on production, owned here by this test's uid (streamanator has no sudo; the
     // uid-0 rule is exercised as root in the Phase 4 container scenarios). The hold's process is a real sleep.
     const acc = mkdtempSync(join(base, 'access-'));
+    // ISSUE-378: tsc types the `access = ACCESS_PATHS` parameter as the frozen literal paths; these injected paths share its shape
     const P = { lease: join(acc, 'use.lock'), record: join(acc, 'hold'), epoch: join(acc, 'epoch'), bootId: join(acc, 'boot_id'),
-      proc: '/proc', owner: process.getuid!(), flock: '/usr/bin/flock' };
+      proc: '/proc', owner: process.getuid!(), flock: '/usr/bin/flock' } as unknown as typeof ACCESS_PATHS;
     const EP = 'e'.repeat(32); const EP2 = 'f'.repeat(32); const BOOT = 'b'.repeat(32); const HID = '0123456789abcdef';
     const put = (file: string, text: string, mode: number) => { writeFileSync(file, text); chmodSync(file, mode); };
     put(P.epoch, `${EP}\n`, 0o644); put(P.bootId, 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\n', 0o444);
