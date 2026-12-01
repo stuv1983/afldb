@@ -31,7 +31,7 @@ Pin classes: **C** candidate-dependent (re-derived here); **W** date/window (PEN
 | 8 | ADM-ROOT | OP §A `adm-hold`, later `adm-use-restart` | `$P4/afldb-phase4.sh` (`P_PHASE4`) | I |
 | 0 | WS | RUNBOOK §4 row 0 `r1-ready.sh` | the staged scripts and Git objects of the owner's clone; no network | C, W |
 | 9 | WS | RUNBOOK §0 `SREV4` block | `git archive SREV4 SD4`, manifest pin, 14 entries (was 12) | C (new) |
-| 10–21 | arm via `$S` / WS | RUNBOOK §4 rows P1, rawhead, P2, P3, P3b, P4, P5, rawhead, P6, S9, browser, N, rollback | `"$SUCC4/<script>"`; on the host P2–P4 run `deploy/release.mjs` of the checkout (= CAND after P2, checked by `r1_at_cand`); P5 and rollback run the **bound** tools (§2a) | C, W (P1, P2, P3, rawhead, P4), L |
+| 10–21 | arm via `$S` / WS | RUNBOOK §4 rows P1, rawhead, P2, P3, P3b, P4, P5, rawhead, P6, S9, browser, N, rollback | `"$SUCC4/<script>"`; on the host P1, P2–P4 and P6 run `deploy/release.mjs` of the checkout (P1 after its start-checkout gate; P2–P4 = CAND after P2, checked by `r1_at_cand`, P3b before its first `verify` since re-pin r2; P6 reads `status` only and has no checkout check, R2-006 LOW, recorded); P5 and rollback run the **bound** tools (§2a) | C, W (P1, P2, P3, rawhead, P4), L |
 | — | arm | inside P3/P4: `node deploy/release.mjs build/host-gate/promote` from the checkout (= CAND after P2) | CAND `deploy/release.mjs` blob `7b192a9a` | C |
 | — | arm | inside P5/rollback: `deploy/release.mjs`, `tools/maintenance/revalidate-season.ts`, `deploy/post-install-check.sh` from a private `git archive` of CAND out of the checkout's object database, never its working tree (D4 amended, finding (b)) | the seven pins of §2a | C |
 
@@ -108,8 +108,8 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 
 ## 5. The new packet's own pins
 
-`SREV4` = `13c176a0f10d72a01141096980d61a48ae610de6` and the `scripts/SHA256SUMS` digest `076612e541360009cc99e691621728d648c408eb22677351f47013f833a2cc97`
-(13 members, 14 entries) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`. The 1 Dec values (`f83c19cc…`, `fe9431c5…`,
-11 members) are superseded. `AMENDED.diff` shows every member at the new `SREV4` against the 1 Dec one.
+`SREV4` = `59a39c200f6e2f0909dc23ac2a845af12eecf8e9` and the `scripts/SHA256SUMS` digest `9613bd23025c74ae2d9af8def21531472399c50421041c31854b717dccce725c`
+(13 members, 14 entries; re-pin r2, after the 2 Dec independent review) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
+Superseded: `13c176a0…` / `076612e5…` (2 Dec, first D4-amended pin) and the 1 Dec `f83c19cc…` / `fe9431c5…` (11 members). `AMENDED.diff` shows every member at the new `SREV4` against the 1 Dec one.
 `PREDECESSOR.diff` shows each member against its predecessor at CAND (`review-fixes-r12-20261129/successor/` for P2–P5,
 `release-17822b29-20261124/scripts/` for the rest).

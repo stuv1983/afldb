@@ -10,6 +10,9 @@
 #     (browser) with `--print-config` appended must print their live configuration and create nothing. A PATH shim for curl logs any
 #     call, so "no network" is checked, not assumed. Refusals: the S9 row with an inherited S9_BASE, the browser row with an inherited
 #     R1_HEADLESS, and any row in a shell without SUCC4 (its `: "${SUCC4:?}"` prefix must fail before the fake ssh is called).
+#   * re-pin r2: row 0 must print READY packet PASS (its SREV4 and digest come from the section 0 block) and READY next-morning PASS;
+#     rows 13 and 14 in a shell without SIT must be refused by `: "${SIT:?}"` and create nothing; every r1-next-morning.sh command of
+#     row N and row R's S9 command carry the SUCC4 (and, for S9, SIT) prefix.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/printed/<RID>-run.txt
 set -uo pipefail; export LC_ALL=C
 T=${1:?commit}; RID=${2:?rid}
@@ -76,7 +79,8 @@ done
 C0=$(row 0 | SUBS); : > "$W/net.log"
 o0=$(printf '%s\n' "$BLOCK" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0"; printf '%s\n' "$o0" | grep -E '^(READY|PENDING|ROW-EXIT)' | sed 's/^/    | /'
 grep -qx 'ROW-EXIT=1' <<< "$o0" && grep -q '^READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)' <<< "$o0" && grep -q '^READY type-check PASS' <<< "$o0" && [ ! -s "$W/net.log" ] \
-  && ok "row 0 as printed: READY RESULT STOP with the five pending inputs (exit 1), type-check PASS, no curl call" || no "row 0: $(tr '\n' '|' <<< "$o0" | tail -c 300)"
+  && grep -q "^READY packet PASS staged scripts verify; manifest $MAN = SHA256SUMS at SREV4 ${SREV4:0:12}" <<< "$o0" && grep -q '^READY next-morning PASS ' <<< "$o0" \
+  && ok "row 0 as printed: READY packet PASS (the section 0 block's SREV4 and manifest), next-morning PASS, type-check PASS, READY RESULT STOP with the five pending inputs (exit 1), no curl call" || no "row 0: $(tr '\n' '|' <<< "$o0" | tail -c 300)"
 # rows 13 and 14 with --print-config: live configuration printed; nothing created, nothing contacted
 C13=$(row 13 | SUBS); C14=$(row 14 | SUBS); SITL='SIT=$HOME/afldb-d4-sitting-PRINTED && mkdir -- "$SIT"'
 o13=$(printf '%s\n' "$BLOCK" "$SITL" "$C13 --print-config" 'echo ROW-EXIT=$?' 'ls -A "$SIT" | wc -l | sed "s/^/SIT-ENTRIES=/"' | run_shell 2>&1); unstage "$o13"
@@ -93,6 +97,18 @@ grep -qx 'ROW-EXIT=0' <<< "$o14" && grep -q "^BROWSER CONFIG origin=https://beta
 rm -r -- "$W/home/afldb-d4-sitting-PRINTED"
 o14b=$(printf '%s\n' "$BLOCK" "$SITL" 'export R1_HEADLESS=1' "$C14" 'echo ROW-EXIT=$?' 'ls -A "$SIT" | wc -l | sed "s/^/SIT-ENTRIES=/"' | run_shell PATH="$W/shim:/usr/bin:/bin:/mingw64/bin:$NODEW:$PATH" 2>&1); unstage "$o14b"
 ! grep -qx 'ROW-EXIT=0' <<< "$o14b" && grep -q 'R1_HEADLESS is set' <<< "$o14b" && grep -qx 'SIT-ENTRIES=0' <<< "$o14b" && ok "row 14 with an inherited R1_HEADLESS: refused, nothing created" || no "row 14 R1_HEADLESS: $(tr '\n' '|' <<< "$o14b" | tail -c 300)"
+# re-pin r2 (R2-004): rows 13 and 14 in a shell where row 0's SIT line did not run
+for e in "13|$C13" "14|$C14"; do IFS='|' read -r o c <<< "$e"; : > "$W/net.log"
+  o3=$(printf '%s\n' "$BLOCK" "$c --print-config" 'echo ROW-EXIT=$?' | run_shell PATH="$W/shim:/usr/bin:/bin:/mingw64/bin:$NODEW:$PATH" 2>&1); unstage "$o3"
+  if grep -qF ': "${SIT:?}" && ' <<< "$c" && grep -q 'SIT' <<< "$o3" && ! grep -qx 'ROW-EXIT=0' <<< "$o3" && ! grep -q 'CONFIG' <<< "$o3" && [ ! -e "$W/home/s9-promote" ] && [ ! -e "$W/home/browser" ] && [ ! -s "$W/net.log" ]
+  then ok "row $o in a shell WITHOUT SIT: refused by the prefix before the script ran; nothing created"; else no "row $o without SIT: $(tr '\n' '|' <<< "$o3" | tail -c 300)"; fi
+done
+# re-pin r2 (R2-010, R2-002): every r1-next-morning.sh command of row N carries the SUCC4 prefix, and close is step (6); row R's S9 is guarded
+CN=$(row N); nb=$(grep -o 'bash "$SUCC4/r1-next-morning.sh" [a-z]*' <<< "$CN" | wc -l); np=$(grep -o ': "${SUCC4:?}" && bash "$SUCC4/r1-next-morning.sh" [a-z]*' <<< "$CN" | wc -l)
+[ "$nb" = 4 ] && [ "$np" = 4 ] && grep -qF '(6), whatever (5) said' <<< "$CN" && grep -qF ': "${SUCC4:?}" && bash "$SUCC4/r1-next-morning.sh" close <the next day' <<< "$CN" \
+  && ok "row N: preserve, check, classify and close all carry the SUCC4 prefix ($np of $nb); close is step (6)" || no "row N: $nb commands, $np prefixed"
+grep -qF 'then `: "${SUCC4:?}" && : "${SIT:?}" && bash "$SUCC4/r1-s9-public-smoke.sh" https://beta.afldb.com "$SIT/s9-rollback"' <<< "$RC" && ok "row R: the S9-after-rollback command carries the SUCC4 and SIT prefixes" || no "row R: S9 command unguarded"
+
 echo "[RESIDUE] staging directories made by the section 0 block in this run and removed: $NSTG"
 echo "PRINTED CHECK RESULT $([ $NF = 0 ] && echo PASS || echo FAIL): $NP passed, $NF failed"
 [ $NF = 0 ]
