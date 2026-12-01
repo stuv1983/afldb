@@ -1,0 +1,1425 @@
+# AMENDED.diff (D4 amended, 2 Dec 2026): every scripts/ member at SREV4 13c176a0f10d72a01141096980d61a48ae610de6 against the 1 Dec SREV4
+# f83c19ccd9bf44e68f019fd0bbf36c5299acf83e (git diff --no-renames f83c19cc 13c176a0 -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts). Generated from Git objects; not a packet member.
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+index 254b0a9f..40ea5370 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+@@ -1,11 +1,13 @@
+-ed3ac6d1fc8427d2692fe5103dd5caa96a34008b7c5a385b616867c00a01af7c  r1-browser.cjs
+-77a35024dcf8aeb2ff3250242002a9be3aa82d683d9d004d93c2bc62b38df12d  r1-p1-precheck.sh
+-1d7f533685099063435f55153b4a6eb73e1ebf2a46c2fe7e4cbb2af492870e39  r1-p2-ff.sh
+-90676ae156afa6ce753e1a472ac0ab884e158ac71f4b289167930549dcc156a9  r1-p3-build.sh
+-62ea474ff6294275edbebff023cc4283fc223b52f993f45d41053447eaf984c8  r1-p3b-build-check.sh
+-1115c838af0745a8358a5909cb20aa7a790b9f8561bea47d411eb5be931abfa3  r1-p4-gate-promote.sh
+-57b023fe23ebbccd70ab2151e45ed626922c04ee9021710ba1734e89ea88fc6c  r1-p5-accept.sh
+-fd2ae213a8c6728d9f3ad1bb9774abe3ec41400b2ab5ae4b482191623342f6e3  r1-p6-observe.sh
+-b408914de9fe39bb0d4cb3839c7f4c39bf1e3323b173cbb43a596cc63a2eb4dd  r1-rawhead.sh
+-0cc5d412952801213e3b61bf2888da439a15acd591d823d6ece6074891d55391  r1-rollback.sh
+-ea85c56a6ed2fc7f9628adc6828d3d352f4507e8d11b4735c5c51e03c4c61bba  r1-s9-public-smoke.sh
++1f208a6c87fb9ffe0688043e0488cfabfa9931cf308c6a6db65e915703c5b1be  r1-browser.cjs
++c4cbd83a743cd544cdaa735555785ae9388cd6a6d89e58e9aad3eaa486be1961  r1-next-morning.sh
++16a3aa620bff463854423ac5942c75c07e4dab71ceb022bcae218067b0a830b8  r1-p1-precheck.sh
++721d78797104184d01f7f51572f2a9bab8aaaa2df685cc081aaefa817ddcd753  r1-p2-ff.sh
++d2e81dbb8b3e897579ba7abff8a7d5e9e48c7d652b1a846c2b5e0a89e9468c89  r1-p3-build.sh
++482dbf25b27aa90816c9215144b2f465ca01e94bff47f5a93100ea37310a7809  r1-p3b-build-check.sh
++6a20ecafab18a1865c4f31e7adb2e2e664d80ae5214486975f0f57a23a665e51  r1-p4-gate-promote.sh
++5daa9da01c9e671c5ed33c98dd9dce34b93a496f082c1e03037ba0f86b3eabba  r1-p5-accept.sh
++977dbacc991f45169f5ecba0266f22a0bff1999f5b6f7a963e35df4155d6be1b  r1-p6-observe.sh
++49e4028aca78a57c38c7793469ec690a095971eb2ce5b8c7f5a65d40d989cd92  r1-rawhead.sh
++0ab4a1407b2dc3b1345491ce24699c754709ab0f6f56686e972b2b70c7789b3a  r1-ready.sh
++04bcb7a8f754b58be7fa6afbb53994773c4ad988d632fc6e8498c64a734f9e30  r1-rollback.sh
++018e834917bdf3e19924deb41fe8e30336b76be6563e8db52b6a3e888d226003  r1-s9-public-smoke.sh
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs
+index cb8e5cc5..51a2ee24 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs
+@@ -1,4 +1,11 @@
+-// Release 17822b29, block B: signed-in browser observations (Visual Evidence Mandate). WORKSTATION, the owner present.
++// D4 AMENDED FORM (2 Dec 2026; owner amended D4: CAND a21eeb05; PREPARED, NOT RUN, NOT APPROVED). Predecessor: this file at SREV4
++// f83c19cc (the 1 Dec D4 form, byte-identical to docs/v2/evidence/release-17822b29-20261124/scripts/r1-browser.cjs).
++// Executable changes: the origin and a NEW output directory are REQUIRED arguments; R1_BROWSER_BASE and R1_BROWSER_OUT are withdrawn
++// (set at all, they are refused), and with the live origin R1_BROWSER_COOKIE, R1_HEADLESS and R1_PLAYWRIGHT are refused too, so a
++// shell left over from a rehearsal can neither point the live command at a stub nor reuse its settings; the output directory is
++// created non-recursively before the browser starts and an existing one is refused (earlier screenshots are never mixed in or
++// overwritten); --print-config prints the resolved configuration and exits before creating anything or starting a browser.
++// Release a21eeb05, block B: signed-in browser observations (Visual Evidence Mandate). WORKSTATION, the owner present.
+ // Read-only GETs through the public edge. Headed Chromium opens /beta; the OWNER signs in there (beta sign-in); the runner polls
+ // until /brownlow/2026 answers 200 without a redirect, copies that session into fresh desktop (1280x800) and mobile (390x844)
+ // contexts, and checks, per viewport:
+@@ -10,23 +17,33 @@
+ //   each UNACCEPTED year from P1 (argument): HTTP 404 with the not-found title (ISSUE-367 live control; omitted when "none")
+ // plus no page errors and no console errors per viewport; then an anonymous context proves the beta gate still redirects
+ // /brownlow/2026 and /seasons/2026 (307 to /beta?from=...). Screenshots and result.json go to OUT; the session is discarded.
+-// Run (workstation, a Node 22 on PATH or by full path; Playwright from the primary checkout's install):
+-//   node r1-browser.cjs <UNACCEPTED_YEARS|none>
++// Run (workstation, a Node 22 by full path; Playwright from the primary checkout's install), only as RUNBOOK section 4 prints it:
++//   "/c/Program Files/nodejs/node.exe" "$SUCC4/r1-browser.cjs" https://beta.afldb.com <NEW OUTPUT DIR> <UNACCEPTED_YEARS|none> [--print-config]
+ // Output: VERDICT PASS n/n | VERDICT FAIL; tool failure prints STOP and exits 2 => record VISUAL: UNVERIFIED (never a silent pass).
+-// Rehearsal seam (refused unless R1_BROWSER_BASE is http://127.0.0.1:<port>): R1_BROWSER_BASE, R1_BROWSER_COOKIE (pre-minted
+-// cookie instead of the owner's sign-in), R1_HEADLESS=1, R1_PLAYWRIGHT (module path), R1_BROWSER_OUT.
++// Rehearsal form: the origin argument http://127.0.0.1:<port>; only then may R1_BROWSER_COOKIE (pre-minted cookie instead of the
++// owner's sign-in), R1_HEADLESS=1 and R1_PLAYWRIGHT (module path) be set.
+ 'use strict';
+ const fs = require('fs'), path = require('path');
+-const BASE = process.env.R1_BROWSER_BASE || 'https://beta.afldb.com';
+-const LOCAL = /^http:\/\/127\.0\.0\.1:\d+$/.test(BASE);
+-if (BASE !== 'https://beta.afldb.com' && !LOCAL) { console.error('STOP bad R1_BROWSER_BASE'); process.exit(2); }
+-if (!LOCAL && (process.env.R1_BROWSER_COOKIE || process.env.R1_HEADLESS)) { console.error('STOP rehearsal seams are refused against production'); process.exit(2); }
+-const unaccArg = process.argv[2];
+-if (!/^(none|\d{4}(,\d{4})*)$/.test(unaccArg || '')) { console.error('STOP usage: node r1-browser.cjs <UNACCEPTED_YEARS|none>'); process.exit(2); }
++const LIVE = 'https://beta.afldb.com';
++const stop = (m) => { console.error('STOP ' + m + '; no browser was started'); process.exit(2); };
++for (const v of ['R1_BROWSER_BASE', 'R1_BROWSER_OUT']) if (v in process.env) stop(v + ' is set in this environment (that seam is withdrawn): open a new shell');
++const args = process.argv.slice(2);
++const printOnly = args.length === 4 && args[3] === '--print-config';
++if (!(args.length === 3 || printOnly)) stop('usage: node r1-browser.cjs <origin> <new output dir> <UNACCEPTED_YEARS|none> [--print-config]');
++const [BASE, outArg, unaccArg] = args;
++const LOCAL = /^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(BASE);
++if (BASE !== LIVE && !LOCAL) stop('origin ' + JSON.stringify(BASE) + ' is neither ' + LIVE + ' nor a loopback rehearsal stub');
++if (!LOCAL) for (const v of ['R1_BROWSER_COOKIE', 'R1_HEADLESS', 'R1_PLAYWRIGHT']) if (v in process.env) stop(v + ' is set: rehearsal settings are refused with the live origin');
++if (!/^(none|\d{4}(,\d{4})*)$/.test(unaccArg || '')) stop('UNACCEPTED_YEARS must be none or a comma list of years');
+ const UNACC = unaccArg === 'none' ? [] : unaccArg.split(',');
+-const { chromium } = require(process.env.R1_PLAYWRIGHT || 'D:/dev/afldb/node_modules/@playwright/test');
+-const OUT = process.env.R1_BROWSER_OUT || 'D:/dev/afldb/.local-r1-browser-20261124';
+-fs.mkdirSync(OUT, { recursive: true });
++const OUT = path.resolve(outArg);
++const PW = process.env.R1_PLAYWRIGHT || 'D:/dev/afldb/node_modules/@playwright/test';
++let pwPath; try { pwPath = require.resolve(PW); } catch { pwPath = 'NOT FOUND'; }
++console.log('BROWSER CONFIG origin=' + BASE + ' mode=' + (LOCAL ? 'rehearsal' : 'live') + ' out=' + OUT + ' unaccepted=' + unaccArg + ' playwright=' + pwPath
++  + ' headless=' + (LOCAL && process.env.R1_HEADLESS ? 'yes' : 'no') + ' cookie-seam=' + (LOCAL && process.env.R1_BROWSER_COOKIE ? 'yes' : 'no'));
++if (printOnly) { console.log('BROWSER CONFIG ONLY: nothing was created, no browser was started and nothing was contacted'); process.exit(0); }
++try { fs.mkdirSync(OUT); } catch (e) { stop('output directory ' + OUT + ' already exists or cannot be created (' + e.code + '): each run needs a NEW one; the old one is kept as it is'); }
++const { chromium } = require(PW);
+ const T_BROWNLOW = '2026 Brownlow Medal — Winner, Votes & Leaderboard | AFLDB';
+ const T_SEASON = '2026 AFL Season — Ladder, Results & Finals | AFLDB';
+ const T_404 = 'Page not found | AFLDB';
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-next-morning.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-next-morning.sh
+new file mode 100644
+index 00000000..2642e813
+--- /dev/null
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-next-morning.sh
+@@ -0,0 +1,86 @@
++#!/usr/bin/env bash
++# r1-next-morning.sh (D4 amended, 2 Dec 2026; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
++# backup acceptance, required whenever P2 ran (P2 changes the checkout's tools/maintenance/scheduled-backup.sh, which the nightly
++# backup units run). WORKSTATION (Git Bash), local files only: it contacts no host and changes nothing on production.
++# It keeps the owner's G0 path byte-for-byte (OWNER-PROCEDURE section A blocks; no installed bundle is touched) and adds three
++# workstation steps around it:
++#   preserve <SITTING_DATE>  BEFORE the morning's 4.4: moves the sitting's evidence directory ~/afldb-r9-accept (AC, ws-vars) to
++#                            ~/afldb-r9-accept-sitting-<SITTING_DATE> (refused if that exists: never overwritten, never merged), then
++#                            makes a NEW empty AC holding only the marker .r1-next-morning (the move time). So the sitting's 4.4, 4.5,
++#                            4.6, gate and acceptance files are kept as they were, and nothing from the sitting can be re-used.
++#   check                    AFTER 4.4, 4.5, 4.5a and ws-4.6, BEFORE the gate call: afldb-r9-4.4.txt, -4.5.txt and -4.6.txt must be in
++#                            the new AC, newer than the marker, not byte-equal to the preserved sitting copies, 4.4 and 4.5 starting
++#                            with BOOT-ID and ACCESS-EPOCH lines. Otherwise: EVIDENCE STOP (stale or missing OWNER evidence; repeat
++#                            4.4-4.6; NOT a backup failure).
++#   classify <NEXT_DATE>     AFTER ws-gate-g0 (G0DATE=<NEXT_DATE>) and ws-accept: one verdict line that separates
++#                              PASS            GATE ACCEPT RELEASE-G0 GO transport=production carrying checker-rev=,
++#                                              authority-record= and wrapper-packet= (OWNER-PROCEDURE ws-accept), exit 0: the first
++#                                              sealed backup under CAND's script is accepted;
++#                              BACKUP FAILURE  the G0 core reports a failed backup check (a FAIL line of the sealed origin, PID 1's
++#                                              Result=, the FAILED marker or arm's state; or G0 PROD RESULT FAIL) AND the wrapper's own
++#                                              verdict is OWNER VERDICT G0 STOP "the production verifier answered STOP": an incident
++#                                              for AFLDB-ISSUE-352 before any further sitting;
++#                              BLOCKED         the gate never judged the backup: the installed G0 refuses the date (not re-dated) or no
++#                                              off-host endpoint is qualified (RUNBOOK section 5 items 2 and 3);
++#                              EVIDENCE        NO-GO only on owner-evidence parts (owner-checks, reverify, version, fresh, access,
++#                                              confirm, wrapper, pin, authority): stale or missing owner evidence; repeat 4.4-4.6 and
++#                                              the gate; NOT a backup failure;
++#                              UNCLASSIFIED    anything else: the owner reads g0.txt and accept.txt (treated as a possible incident).
++# Usage: bash "$SUCC4/r1-next-morning.sh" preserve <SITTING_DATE> | check | classify <NEXT_DATE>
++set -uo pipefail; export LC_ALL=C
++AC=$HOME/afldb-r9-accept; MK=$AC/.r1-next-morning
++isdate() { [[ $1 =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ]; }
++mk() { sed -n "s/^$1=//p" "$MK" 2> /dev/null | head -n 1; }
++MODE=${1:-}
++case $MODE in
++preserve)
++  SD=${2:-}; isdate "$SD" || { echo "STOP usage: preserve <SITTING_DATE YYYY-MM-DD>"; exit 2; }
++  DEST=$HOME/afldb-r9-accept-sitting-$SD
++  [ -d "$AC" ] && [ ! -L "$AC" ] || { echo "STOP $AC is not a directory: there is no sitting evidence to preserve (owner); nothing was moved"; exit 1; }
++  [ ! -e "$MK" ] || { echo "STOP $AC already holds a next-morning marker ($(mk sitting) preserved at $(mk at)): preserve runs once per morning; nothing was moved"; exit 1; }
++  [ ! -e "$DEST" ] && [ ! -L "$DEST" ] || { echo "STOP $DEST already exists: the sitting's evidence is never overwritten or merged; nothing was moved"; exit 1; }
++  mv -T -- "$AC" "$DEST" || { echo "STOP cannot move $AC to $DEST; check both by hand"; exit 1; }
++  mkdir -- "$AC" || { echo "STOP the sitting evidence is at $DEST, but a new $AC cannot be made"; exit 1; }
++  printf 'sitting=%s\npreserved=%s\nat=%s\n' "$SD" "$DEST" "$(date -u +%s)" > "$MK" || { echo "STOP cannot write $MK"; exit 1; }
++  echo "NEXT-MORNING PRESERVED $DEST ($(find "$DEST" -maxdepth 1 -type f | wc -l) files, kept unchanged):"
++  (cd "$DEST" && find . -maxdepth 1 -type f -printf '%f\n' | sort | while read -r f; do printf '  %s  %s\n' "$(sha256sum < "$f" | cut -c1-64)" "$f"; done)
++  echo "NEXT-MORNING NEW $AC (empty but for the marker): now 4.4, 4.5, 4.5a, ws-4.6, then check";;
++check)
++  [ -f "$MK" ] || { echo "NEXT-MORNING EVIDENCE STOP: no marker $MK (run preserve first): the evidence in $AC cannot be told from the sitting's; NOT a backup failure"; exit 1; }
++  AT=$(mk at); DEST=$(mk preserved); [[ $AT =~ ^[0-9]{9,}$ ]] && [ -d "$DEST" ] || { echo "NEXT-MORNING EVIDENCE STOP: marker $MK is malformed or the preserved directory is gone"; exit 1; }
++  bad=()
++  for n in afldb-r9-4.4.txt afldb-r9-4.5.txt afldb-r9-4.6.txt; do
++    f=$AC/$n
++    if [ ! -s "$f" ]; then bad+=("$n MISSING"); continue; fi
++    [ "$(stat -c %Y "$f")" -gt "$AT" ] || { bad+=("$n STALE (not newer than the preserve marker)"); continue; }
++    if [ -f "$DEST/$n" ] && cmp -s "$f" "$DEST/$n"; then bad+=("$n STALE (byte-equal to the sitting's copy)"); continue; fi
++    case $n in *4.4.txt|*4.5.txt)
++      { sed -n 1p "$f" | grep -qE '^BOOT-ID [0-9a-f]{32}$' && sed -n 2p "$f" | grep -qE '^ACCESS-EPOCH [0-9a-f]{32}$'; } || bad+=("$n MALFORMED (no BOOT-ID / ACCESS-EPOCH first lines)");;
++    esac
++  done
++  if [ ${#bad[@]} = 0 ]; then echo "NEXT-MORNING EVIDENCE FRESH: 4.4, 4.5 and 4.6 are this morning's (newer than the marker, unlike the sitting's copies): now ws-gate-g0 and ws-accept"; exit 0; fi
++  printf '  %s\n' "${bad[@]}"
++  echo "NEXT-MORNING EVIDENCE STOP: stale or missing OWNER evidence (${#bad[@]}): repeat 4.4, 4.5, 4.5a and ws-4.6 into $AC; this is NOT a backup failure"; exit 1;;
++classify)
++  ND=${2:-}; isdate "$ND" || { echo "STOP usage: classify <NEXT_DATE YYYY-MM-DD> (the G0DATE used)"; exit 2; }
++  [ -f "$MK" ] || { echo "NEXT-MORNING RESULT UNCLASSIFIED: no marker $MK: these files cannot be told from the sitting's"; exit 1; }
++  for n in g0.txt accept.txt accept.exit; do [ -s "$AC/$n" ] && [ "$(stat -c %Y "$AC/$n")" -gt "$(mk at)" ] || { echo "NEXT-MORNING RESULT EVIDENCE: $AC/$n is missing or older than the marker: run ws-gate-g0 and ws-accept this morning; NOT a backup failure"; exit 1; }; done
++  G=$(cat "$AC/g0.txt"); A=$(cat "$AC/accept.txt"); AX=$(tr -dc 0-9 < "$AC/accept.exit")
++  LAST=$(grep -E '^GATE ACCEPT ' <<< "$A" | tail -n 1)
++  if [ "$AX" = 0 ] && [[ $LAST == "GATE ACCEPT RELEASE-G0 GO transport=production "* && $LAST == *" checker-rev="* && $LAST == *" authority-record="* && $LAST == *" wrapper-packet="* ]]; then
++    echo "NEXT-MORNING RESULT PASS: $LAST"; echo "  the first sealed backup and its off-host copy after P2, for $ND, are accepted"; exit 0; fi
++  # The core's FAIL lines are relayed host text (afldb-verify-call.sh show() prints them unprefixed); they count only beside the
++  # wrapper's own authenticated verdict that the production verifier answered STOP.
++  BF=$(grep -E '^(FAIL (scheduled origin|afldb-backup\.service|FAILED marker|arm.s backup state)|G0 PROD RESULT FAIL)' <<< "$G")
++  if [ -n "$BF" ] && grep -qE '^OWNER VERDICT G0 STOP .*reason="the production verifier answered STOP"' <<< "$G"; then printf '%s\n' "$BF" | sed 's/^/  /'
++    echo "NEXT-MORNING RESULT BACKUP FAILURE: the G0 verdict for $ND reports a failed backup check: an incident for AFLDB-ISSUE-352 before any further sitting (owner)"; exit 1; fi
++  if grep -qE '^(STOP usage: <YYYY-MM-DD Melbourne date|usage: afldb-verify-call\.sh )|^OWNER VERDICT G0 STOP .*reason="no qualified off-host endpoint' <<< "$G"; then
++    grep -E '^(STOP usage: |usage: afldb-verify-call|OWNER VERDICT G0 STOP )' <<< "$G" | head -n 3 | cut -c1-200 | sed 's/^/  /'
++    echo "NEXT-MORNING RESULT BLOCKED: the gate did not judge the backup for $ND (G0 date not accepted by the installed bundle, or no qualified off-host endpoint; RUNBOOK section 5 items 2 and 3); NOT a backup failure, and NOT an acceptance"; exit 1; fi
++  FL=$(sed -n 's/^GATE ACCEPT RELEASE-G0 NO-GO failed=\([^ ]*\) .*$/\1/p' <<< "$LAST")
++  if [ -n "$FL" ]; then ev=1; IFS=, read -r -a parts <<< "$FL"
++    for p in "${parts[@]}"; do case $p in owner-checks|reverify|version|fresh|access|confirm|wrapper|pin|authority) ;; *) ev=0;; esac; done
++    if [ "$ev" = 1 ]; then echo "NEXT-MORNING RESULT EVIDENCE: NO-GO on owner-evidence parts only (failed=$FL): stale or missing owner evidence; repeat 4.4-4.6 and the gate; NOT a backup failure"; exit 1; fi; fi
++  echo "NEXT-MORNING RESULT UNCLASSIFIED: ${LAST:-no GATE ACCEPT line}: the owner reads $AC/g0.txt and $AC/accept.txt (a possible incident for AFLDB-ISSUE-352)"; exit 1;;
++*) echo "STOP usage: r1-next-morning.sh preserve <SITTING_DATE> | check | classify <NEXT_DATE>"; exit 2;;
++esac
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
+index bfa618b8..ba04beaf 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p1-precheck.sh at 18a018d6, sha256 95adf6290446275b41b721a319b082e9fdcf4feb61ba8788c4bbc33c367d89b9.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate, prefix 17822b29e6de-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target).
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate, prefix 17822b29e6de-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target).
+ # Executable changes: CAND constant is 18a018d6, new OLD constant (17822b29); the start-HEAD allowed set is {SERVE, OLD, CAND} (STOP otherwise); RECORD lines for any existing releases/17822b29e6de-* and releases/18a018d6c086-* (never promoted); message wording only elsewhere.
+-# Release 18a018d6 (attended, D4 successor sitting; date and window PENDING owner approval), block P1: verify the ACTUAL serving release before any change. PRODUCTION, as arm,
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (PENDING: STOP before anything is read); the shared D4 amended checks block; the start checkout (HEAD in {SERVE, OLD, CAND}, branch main, `git status` exit 0 with empty porcelain) is established BEFORE any checkout tool runs and re-checked at the end (HEAD unchanged); an inactive service or NRestarts other than 0 STOPs before any PASS (r1_service_state); RECORD prefixes include a21eeb05c18f- and 18a018d6c086-.
++# Release a21eeb05 (attended, D4 successor sitting; date and window PENDING owner approval), block P1: verify the ACTUAL serving release before any change. PRODUCTION, as arm,
+ # READ-ONLY (one read-only transaction through the backup role; nothing written; no sudo).
+ # Expected state = Sunday's accepted A1 (SITTING-A1-A2-20261122.md) plus nothing since:
+ #   current  -> releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU (revision 7d92042f, BUILD_ID XWruOm_9nLCSMY8nGPqYU) = the ROLLBACK TARGET
+@@ -13,16 +14,16 @@
+ #   restart InvocationID 342040625f6d4012a35d598dfbf9afe6 (Sun 22 Nov 14:42:40) unless the owner names a later, explained one;
+ #   two workers with AFLDB_WORKER_ID 1 and 2; revalidation names present and non-empty in the primary and both workers.
+ #   checkout /home/arm/projects/afldb on main, clean, HEAD 7d92042f (SERVE), or 17822b29 (OLD: the 24 Nov P2 left the checkout there),
+-#   or 18a018d6 (CAND: an earlier attempt of this release already fast-forwarded it); STOP for any other HEAD;
++#   or a21eeb05 (CAND: an earlier attempt of this release already fast-forwarded it); STOP for any other HEAD;
+ #   origin/main (ls-remote) = PREP, the tip the owner confirms at the start (BASE dbbfc524 on 1 Dec 2026); PREP must descend from
+-#   CAND 18a018d6 (checked in P2). The release builds CAND exactly, never PREP.
++#   CAND a21eeb05 (checked in P2). The release builds CAND exactly, never PREP.
+ #   .env: beta gate on, AFLDB_WORKERS=2, PORT absent or 3100, both revalidation names once and non-empty (Sunday's E2), tracing off.
+-#   The backup DSN password contains neither "%" nor "\" (count-only): the 18a018d6 backup.sh percent-decodes it, so this proves
++#   The backup DSN password contains neither "%" nor "\" (count-only): the a21eeb05 backup.sh percent-decodes it, so this proves
+ #   the first scheduled backup under the fast-forwarded checkout passes the same credential bytes as today.
+ #   ledger 118; 2026 Brownlow published revision 3 (183 rows, 1,242 votes, 14 ineligible); lists every season with votes that the
+ #   accepted-row rule hides (ISSUE-367 live controls for r1-rawhead.sh; "none" means only repository test evidence applies).
+ # Run (workstation Git Bash, one connection; never at minute :16-:18):
+-#   tr -d '\r' < r1-p1-precheck.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> [<expected InvocationID>]
++#   tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> [<expected InvocationID>]
+ # Test seam: R1_LIB_ONLY=1 when sourced defines the functions and returns (rehearsal only; never set over ssh).
+ 
+ # The unit's effective route. Returns 0 only when systemd starts the relative supervisor inside <root>/current.
+@@ -78,12 +79,62 @@ serving_identity() { # unit release-dir supervisor-sha256 [proc-root]
+   return $f
+ }
+ 
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
++
++# The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P1 then STOPs before it reads anything. A value
++# is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
++SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; SC=systemctl
+ CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
+-SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65
++SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
+ CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; CUR_BUILD=XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+ SUP_OLD=d82f24c48e2bc310857826e8fecc2e5ad90381ec3267c0d1ddba5ae19a822865
+ ROUTE_SHA=14942fc53421ff60eddb738b338e7a3db38a22429839fb4eabd8978edea1f5ff; UNIT_SHA=a3444840e0bd5f94ea05ea4b01508e0e8209d65ae452be665c1049c6b34e149a
+@@ -91,6 +142,12 @@ PREP=${1:?PREP}; [[ $PREP =~ ^[0-9a-f]{40}$ ]]
+ EXP_INV=${2:-342040625f6d4012a35d598dfbf9afe6}; [[ $EXP_INV =~ ^[0-9a-f]{32}$ ]]
+ echo "== R1 P1 $(date -u +%FT%TZ) host=$(hostname) user=$(id -un)"
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }; echo "PASS host afldb-prod, user arm"
++r1_sitting_date "$SITTING_DATE" || exit 1
++
++# D4 amended (2 Dec): the checkout is proved BEFORE any checkout tool runs (deploy/release.mjs verify below is the first one).
++echo "-- checkout (before any checkout tool)"
++r1_start_checkout "$CHK" "$SERVE" "$OLD" "$CAND" || exit 1
++HEAD0=$(git rev-parse HEAD); echo "checkout HEAD = $HEAD0 (the service does not run from it; see the route below)"
+ 
+ echo "-- serving release (rollback target)"
+ [ "$(readlink "$ROOT/current")" = "releases/$CUR" ];   echo "PASS current -> $CUR"
+@@ -106,20 +163,17 @@ service_route afldb "$ROOT" "$N" "$ROUTE_SHA" "$UNIT_SHA"; echo "PASS route: the
+ echo "-- running process"
+ INV=$(systemctl show afldb -p InvocationID --value); NR=$(systemctl show afldb -p NRestarts --value); AS=$(systemctl show afldb -p ActiveState --value)
+ echo "InvocationID $INV NRestarts $NR ActiveState $AS since $(systemctl show afldb -p ActiveEnterTimestamp --value)"
+-[ "$AS" = active ] && [ "$NR" = 0 ]; echo "PASS active, NRestarts 0"
++r1_service_state afldb || exit 1
+ [ "$INV" = "$EXP_INV" ] || { echo "STOP InvocationID $INV is not the expected $EXP_INV (an unrecorded restart since Sunday?): the owner explains it and names it as the second argument, or stop"; exit 1; }
+ echo "PASS InvocationID = expected $EXP_INV"
+ serving_identity afldb "$REL" "$SUP_OLD"; echo "PASS identity: primary in $REL, supervisor $SUP_OLD, workers 1 and 2, names 1/1 in all three"
+ 
+-echo "-- checkout and remote"
+-HEAD0=$(git rev-parse HEAD)
+-[ "$HEAD0" = "$SERVE" ] || [ "$HEAD0" = "$OLD" ] || [ "$HEAD0" = "$CAND" ] || { echo "STOP checkout HEAD $HEAD0 is none of SERVE 7d92042f, OLD 17822b29, CAND 18a018d6"; exit 1; }
+-echo "PASS checkout HEAD = $HEAD0 (the service does not run from it; see the route above)"
+-[ "$(git rev-parse --abbrev-ref HEAD)" = main ];             echo "PASS branch main"
+-[ -z "$(git status --porcelain)" ];                          echo "PASS porcelain empty"
++echo "-- checkout (again, after the reads above) and remote"
++r1_start_checkout "$CHK" "$SERVE" "$OLD" "$CAND" || exit 1
++[ "$(git rev-parse HEAD)" = "$HEAD0" ] || { echo "STOP checkout HEAD moved during P1 (was $HEAD0)"; exit 1; }
+ [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$PREP" ]; echo "PASS origin/main = PREP $PREP (ls-remote)"
+ [ -z "$(ls "$ROOT"/*.lock 2>/dev/null || true)" ];            echo "PASS no release locks"
+-for PFX in 17822b29e6de 18a018d6c086; do   # OLD's and CAND's release-id prefixes: a leftover build is recorded, never a stop
++for PFX in 17822b29e6de 18a018d6c086 a21eeb05c18f; do   # the stale OLD, the superseded 1 Dec CAND and the current CAND release-id prefixes: a leftover build is recorded, never a stop
+   if ls -d "$ROOT"/releases/$PFX-* >/dev/null 2>&1; then echo "RECORD an earlier $PFX-* release exists (never promoted): $(ls -d "$ROOT"/releases/$PFX-* | xargs -n1 basename | tr '\n' ' ')"; fi
+ done
+ "$N" deploy/release.mjs status     # plain form: --expect would append a status line to events.log
+@@ -142,7 +196,7 @@ echo "-- .env (counts only; values never read out)"
+ PL=$(grep '^PORT=' .env || true); echo "PORT line: ${PL:-none (default 3100)}"; [ -z "$PL" ] || [ "$PL" = PORT=3100 ]; echo "PASS app port 3100"
+ U=$(grep -c '^AFLDB_REVALIDATE_URL=[^[:space:]]' .env || true); S=$(grep -c '^AFLDB_REVALIDATE_SECRET=[^[:space:]]' .env || true)
+ [ "$U/$S" = 1/1 ] || { echo "STOP .env revalidation names $U/$S (Sunday left 1/1): owner decides"; exit 1; }; echo "PASS .env revalidation names 1/1, non-empty (no env change in this release)"
+-T=$(grep -c '^AFLDB_TRACE_REQUESTS=on' .env || true); echo "RECORD AFLDB_TRACE_REQUESTS=on lines: $T (0 = the 18a018d6 trace change is inert on production)"
++T=$(grep -c '^AFLDB_TRACE_REQUESTS=on' .env || true); echo "RECORD AFLDB_TRACE_REQUESTS=on lines: $T (0 = the a21eeb05 trace change is inert on production)"
+ [ "$(tail -c1 .env | wc -l)" = 1 ]; echo "PASS .env ends with a newline ($(wc -l < .env) lines)"
+ test -f node_modules/tsx/package.json; test -f node_modules/postgres/package.json; echo "PASS deps tsx+postgres"
+ [ "$(node --version)" = v22.23.2 ]; echo "PASS node v22.23.2"
+@@ -168,7 +222,7 @@ ROLLBACK;
+ SQL
+ ) )
+ echo "$RO"
+-grep -qx 'pwshape|0|0' <<< "$RO" || { echo "STOP the backup DSN password contains % or \\: the 18a018d6 backup.sh would pass different bytes than 7d92042f's; owner decides"; exit 1; }
++grep -qx 'pwshape|0|0' <<< "$RO" || { echo "STOP the backup DSN password contains % or \\: the a21eeb05 backup.sh would pass different bytes than 7d92042f's; owner decides"; exit 1; }
+ echo "PASS backup password has no % and no \\: the new percent-decoding is a no-op for this credential"
+ grep -qx 'ledger|118|118_fixtures_unconfirmed_participants.sql' <<< "$RO"; echo "PASS ledger head 118_fixtures_unconfirmed_participants.sql (118 rows)"
+ grep -qx 'pub2026|3' <<< "$RO";            echo "PASS 2026 Brownlow published revision 3"
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+index db3eb379..12734a61 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+@@ -1,17 +1,18 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p2-ff.sh at 18a018d6, sha256 a54fbd952f55a5b91ddb4cab9e6d9a823f9bf660b31366a3f2ef137820c69b91.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target; PREP is origin/main and must descend from CAND); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target; PREP is origin/main and must descend from CAND); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
+ # Executable changes (p2_checks only; the r12 use lease block and main are untouched): constants re-pinned (OLD added; DELTA 2460 paths, DELTA_EXEC 40 lines, D4_DELTA, TREE_APP, TREE_APP_D4); start HEAD in {SERVE, OLD, CAND}; new checks TESTED..OLD ancestry and records-only, OLD..CAND ancestry, TREE_APP of OLD = TESTED, D4_DELTA of OLD..CAND = the six D4 paths, TREE_APP_D4 of CAND = TESTED; the final file listing prints same/CHANGED against SERVE and against OLD (and adds deploy/release.mjs to it).
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; the start and post-merge checkout checks require `git status` exit 0 with empty porcelain (r1_start_checkout, r1_at_cand); DELTA, DELTA_EXEC and D4_DELTA re-derived for a21eeb05 (TREE_APP and TREE_APP_D4 unchanged).
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p2-ff.sh of release-17822b29, the original
+ # (sha256 d3dfe89318ae07ffc43aa0de6c8190c42e8d8a80815217932d1b1682ceb8ffc9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+-# Release 18a018d6 (D4 successor), block P2: fast-forward the production checkout to CAND = 18a018d6 EXACTLY (never to a later
++# Release a21eeb05 (D4 successor), block P2: fast-forward the production checkout to CAND = a21eeb05 EXACTLY (never to a later
+ # origin/main = PREP = BASE dbbfc524). The start HEAD is SERVE 7d92042f, or OLD 17822b29 (the 24 Nov P2 left the checkout there), or
+ # CAND on a re-run. PRODUCTION, as arm. Writes: the checkout only (git fetch + ff). The running site, the release links and the
+ # database are untouched; the service does not run from the checkout (P1 route check).
+ # Why the fast-forward: acceptance runs tools/maintenance/revalidate-season.ts and deploy/post-install-check.sh (a D4 path) FROM THE
+ # CHECKOUT, and the checkout must match the serving release afterwards. Side effect, named here: the backup units, the settle units
+-# and the R6 helpers run checkout files, so from now on they run the 18a018d6 versions (printed at the end, same/CHANGED against
++# and the R6 helpers run checkout files, so from now on they run the a21eeb05 versions (printed at the end, same/CHANGED against
+ # both SERVE and OLD). Two of the six D4 paths are maintenance scripts (tools/maintenance/scheduled-backup.sh and offhost-pull.sh);
+ # this script does not assert that R6's pinned blobs are unchanged at CAND.
+ # STOP before any change when: origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
+@@ -23,27 +24,24 @@
+ # deploy/post-install-check.sh, deploy/release.mjs, tests/deploy-release.test.ts, tests/deploy-web-unit.test.ts,
+ # tools/maintenance/offhost-pull.sh, tools/maintenance/scheduled-backup.sh); the executable tree minus those six paths of CAND or
+ # TESTED != the reviewed pin (so CAND's application tree is the reviewed 69538980 tree except the six D4 paths).
+-# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P2 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+-# sets only on SUCC VERIFIED; a bare r1-p2-ff.sh in the staged scripts/ directory is the HISTORICAL P2, which takes no lease:
+-#   tr -d '\r' < "$SUCC/r1-p2-ff.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> <HOLD_ID>
++# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P2 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
++# sets only on SUCC4 VERIFIED; a bare r1-p2-ff.sh in the staged scripts/ directory is the HISTORICAL P2, which takes no lease:
++#   tr -d '\r' < "$SUCC4/r1-p2-ff.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> <HOLD_ID>
+ # Test seam: R1_LIB_ONLY=1 when sourced; p2_checks <checkout> <prep> [<pre-ff hook>] runs every check and the ff in another clone.
+ # r12: main passes the hook "afldb_lease_check <HOLD_ID> before-ff", run immediately before the merge (the lease still held).
+ p2_checks() { # checkout prep
+   local chk=$1 PREP=$2 hook=${3:-} HEAD0 OM D D4 TO TC TT TC4 TT4 f
+-  local SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003 CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65 TESTED=6953898083f184e9624996dc97b74884e5262250
+-  local DELTA=cd6b45a2969d9e3c2cb2414596c1caf13928e5ca632961c0613206dde9586a53      # 7d92042f..CAND --raw, 2460 paths
+-  local DELTA_EXEC=8baefef40801008b11e0c97253cb3e7f2b2fdcb5fe3ca8f55871224837e77756 # its 40 non-records lines
+-  local D4_DELTA=fa15ea41db94c52a0ae0668f25f98562463223ba20f9e8b21f3581138774747d   # 17822b29..CAND --raw non-records lines: exactly the six D4 paths
++  local SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003 CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de TESTED=6953898083f184e9624996dc97b74884e5262250
++  local DELTA=46e62d7bea52e6210baf79f837e2a3e57ad9779693fcdd5e70344f2f089bf47f      # 7d92042f..CAND --raw, 2460 paths
++  local DELTA_EXEC=d25f6b26eace867ef849456283573c2cc41991b3d94c39415fbbcf6c868d6f52 # its 40 non-records lines
++  local D4_DELTA=37bfa08a1159fe9b4a11bbd2bf3c6170f8b6e0a547c131330249d98008ff69d8   # 17822b29..CAND --raw non-records lines: exactly the six D4 paths
+   local TREE_APP=a8c3623f918ec01b913520329aa952d7e7d2b6409784ec6ed821c03af8c2ab7c   # ls-tree -r minus records and tests/python: OLD 17822b29 = TESTED 69538980 (the reviewed basis)
+   local TREE_APP_D4=70807dd4a656c0d0c23fdb279a9e18474c4b07864d5289217eb7cd25bb63663d # the same minus the six D4 paths: CAND = TESTED 69538980
+   local SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
+   local REC='^(docs/|documentation/|issues/|[^/]+[.]md$)'
+   cd "$chk"
++  r1_start_checkout "$chk" "$SERVE" "$OLD" "$CAND" || return 1   # D4 amended: git status must exit 0 AND print nothing
+   HEAD0=$(git rev-parse HEAD)
+-  [ "$HEAD0" = "$SERVE" ] || [ "$HEAD0" = "$OLD" ] || [ "$HEAD0" = "$CAND" ] || { echo "STOP start HEAD $HEAD0 is none of SERVE 7d92042f, OLD 17822b29, CAND 18a018d6"; return 1; }
+-  [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || { echo "STOP not on main"; return 1; }
+-  [ -z "$(git status --porcelain)" ] || { echo "STOP checkout not clean"; return 1; }
+-  echo "PASS start state $HEAD0 on main, clean"
+   git fetch origin
+   OM=$(git rev-parse refs/remotes/origin/main); echo "origin/main = $OM"
+   [ "$OM" = "$PREP" ] || { echo "STOP unexpected remote drift: origin/main is $OM, the approved pin is $PREP"; return 1; }
+@@ -77,9 +75,8 @@ p2_checks() { # checkout prep
+   echo "PASS application tree minus the six D4 paths: CAND = 69538980 = $TREE_APP_D4"
+   if [ -n "$hook" ]; then $hook || return 1; fi   # r12: the hold is re-checked under the lease, the last act before the merge
+   if [ "$HEAD0" != "$CAND" ]; then git merge --ff-only "$CAND"; else echo "NOTE start HEAD already CAND (re-run): no merge"; fi
+-  [ "$(git rev-parse HEAD)" = "$CAND" ] && [ -z "$(git status --porcelain)" ] || { echo "STOP HEAD or porcelain after the merge"; return 1; }
+-  echo "PASS HEAD = $(git rev-parse HEAD), porcelain empty"
+-  echo "-- checkout files run by units and acceptance (now the 18a018d6 versions; same/CHANGED against SERVE 7d92042f and against OLD 17822b29)"
++  r1_at_cand "$chk" "$CAND" || { echo "STOP HEAD or git status after the merge"; return 1; }
++  echo "-- checkout files run by units and acceptance (now the a21eeb05 versions; same/CHANGED against SERVE 7d92042f and against OLD 17822b29)"
+   for f in tools/maintenance/scheduled-backup.sh tools/maintenance/backup.sh tools/maintenance/restore-test.sh tools/maintenance/revalidate-season.ts \
+            src/lib/acquisition/season-revalidation.ts deploy/post-install-check.sh deploy/release.mjs deploy/afldb-settle-afl-api.sh deploy/afldb-settle-failure-status.sh \
+            deploy/Caddyfile.production deploy/host-policy/needrestart-afldb-hold.conf deploy/host-policy/apt-52-afldb-unattended.conf; do
+@@ -127,6 +124,56 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
+ }
+ # --- end of the r12 use lease
+ 
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
++
++# The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P2 then STOPs before the lease and before any
++# fetch or merge. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
++SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+@@ -135,8 +182,9 @@ CHK=/home/arm/projects/afldb
+ PREP=${1:?PREP}; [[ $PREP =~ ^[0-9a-f]{40}$ ]]; HOLD_ID=${2:?HOLD_ID}
+ echo "== R1 P2 $(date -u +%FT%TZ)"
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
++r1_sitting_date "$SITTING_DATE" || exit 1
+ afldb_lease "$HOLD_ID" || exit 1
+-p2_checks "$CHK" "$PREP" "afldb_lease_check $HOLD_ID before-ff"
++p2_checks "$CHK" "$PREP" "afldb_lease_check $HOLD_ID before-ff" || exit 1
+ cd "$CHK"
+ "$N" deploy/release.mjs status
+ "$N" deploy/release.mjs check-node-modules --checkout "$CHK" || echo "RECORD check-node-modules exit=$? (record; not a stop: package-lock.json is unchanged)"
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+index e52929b2..45655f61 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+@@ -1,25 +1,27 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p3-build.sh at 18a018d6, sha256 4afa90ccc7b1018726815ff22fa4497371b1b147c21baa15dfd3cb073cf7e120.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-; the only revision built); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate); SERVE = 7d92042f (serving, rollback target); TESTED = 69538980.
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-; the only revision built); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate); SERVE = 7d92042f (serving, rollback target); TESTED = 69538980.
+ # Executable changes: the CAND constant is 18a018d6; the --typecheck-evidence argument is the literal TC_EVIDENCE, which is PENDING, and P3 STOPs on it before the lease and before any build (no passing `npm run typecheck` of 18a018d6 exists: 1 Dec DEV run, 5 TS2345 errors in tests/deploy-release.test.ts; see the D4 evidence README); the rest (lease, tmux, build file) is unchanged.
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; TC_EVIDENCE names the passing `npm run typecheck` of a clean a21eeb05 export (evidence README run 11); HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain).
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p3-build.sh of release-17822b29, the original
+ # (sha256 14e1c25fa0ff7ce5daaafc57518e101829c689c4bd94ed75c6bb01d29f7cb0ae, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+-# Release 18a018d6 (D4 successor), block P3: build CAND = 18a018d6 in detached tmux and wait for it in this one connection (at most 9 min, polling
++# Release a21eeb05 (D4 successor), block P3: build CAND = a21eeb05 in detached tmux and wait for it in this one connection (at most 9 min, polling
+ # the log on the host). PRODUCTION, as arm. Writes builds/ and releases/ via release.mjs only; never moves current/previous;
+ # nothing served changes. `release.mjs build` extracts CAND by `git archive` (deploy/release.mjs:993 at CAND) and copies CAND's own
+ # deploy/server-cluster.mjs beside the bundle (:1102), so the release carries the CAND supervisor whatever the checkout holds.
+ # Type-check off-host needs evidence that THIS revision passed `npm run typecheck` (deploy/release.mjs:1018). The 1 Dec DEV run of a
+-# clean 18a018d6 export FAILED it (5 TS2345 errors, all in tests/deploy-release.test.ts; vitest of that file 64/64 PASS), and the
+-# in-build type-check covers tests/**/*.ts too (tsconfig.json include), so no truthful evidence exists: TC_EVIDENCE stays PENDING and
+-# P3 STOPs until the owner decides (a new candidate with the test typings fixed, or an approved scoped evidence text, which means new
+-# bytes, a new tested commit, a new manifest pin and a new review). If the wait ends before BUILD_EXIT, run r1-p3b-build-check.sh <LOG>.
++# clean 18a018d6 export FAILED it (5 TS2345 errors, all in tests/deploy-release.test.ts), so the owner chose a new candidate (AFLDB-ISSUE-378,
++# option (a)) and amended D4 on 2 Dec: CAND a21eeb05 changes only that test file, and a clean export of exactly a21eeb05 passed
++# `npm run typecheck` (exit 0) after a fresh npm ci on DEV (evidence README run 11). TC_EVIDENCE names that run and that commit; it is
++# recorded in release.json by release.mjs build. P3 now STOPs on the PENDING SITTING_DATE instead (before the lease and any build).
++# If the wait ends before BUILD_EXIT, run r1-p3b-build-check.sh <LOG>.
+ # r12: P3 takes the lease for its own run; the build runs in tmux, whose server must not inherit it, so tmux is started with fd 9
+ # closed and the build is a script file in $HOME that takes the lease itself and makes the same checks under it before it
+ # builds, logging LEASE-HELD (then builds) or LEASE-REFUSED (BUILD_EXIT=75, nothing built). P3 waits for that line first.
+-# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P3 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+-# sets only on SUCC VERIFIED; a bare r1-p3-build.sh in the staged scripts/ directory is the HISTORICAL P3, which takes no lease:
+-#   tr -d '\r' < "$SUCC/r1-p3-build.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <HOLD_ID>
++# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P3 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
++# sets only on SUCC4 VERIFIED; a bare r1-p3-build.sh in the staged scripts/ directory is the HISTORICAL P3, which takes no lease:
++#   tr -d '\r' < "$SUCC4/r1-p3-build.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <HOLD_ID>
+ # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
+ # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
+ # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
+@@ -61,18 +63,69 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
+ }
+ # --- end of the r12 use lease
+ 
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
++
++# The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P3 then STOPs before the lease and before any
++# build. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
++SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
+ CHK=/home/arm/projects/afldb; cd "$CHK"
+-CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65; HOLD_ID=${1:?HOLD_ID}
+-TC_EVIDENCE='PENDING'   # where 18a018d6 passed `npm run typecheck`; PENDING (owner decision); never an argument or environment variable
++CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; HOLD_ID=${1:?HOLD_ID}
++TC_EVIDENCE='DEV streamanator 2026-12-01T19:26Z (owner-authorised): clean git archive of a21eeb05c18f9885bb7fc7605e056a92201f23de (tar commit id = CAND), fresh npm ci, npm run typecheck exit 0 (0 TS errors), vitest tests/deploy-release.test.ts 64/64; record docs/v2/evidence/release-18a018d6-successor-20261201/evidence/typecheck/i378tc-fix-run.txt'   # where CAND passed `npm run typecheck` (D4 amended); never an argument or environment variable
+ echo "== R1 P3 $(date -u +%FT%TZ)"
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+-[ "$TC_EVIDENCE" != PENDING ] || { echo "STOP type-check evidence PENDING: no passing npm run typecheck of CAND 18a018d6 is recorded (owner decision); nothing built; production unchanged"; exit 1; }
++r1_sitting_date "$SITTING_DATE" || exit 1
++[ "$TC_EVIDENCE" != PENDING ] || { echo "STOP type-check evidence PENDING: no passing npm run typecheck of CAND a21eeb05 is recorded (owner decision); nothing built; production unchanged"; exit 1; }
+ afldb_lease "$HOLD_ID" || exit 1
+-[ "$(git rev-parse HEAD)" = "$CAND" ]; [ -z "$(git status --porcelain)" ]; echo "PASS checkout CAND, porcelain empty"
++r1_at_cand "$CHK" "$CAND" || exit 1
+ if tmux has-session -t r1-build 2>/dev/null; then echo "STOP tmux session r1-build already exists"; exit 1; fi
+ TS=$(date -u +%Y%m%dT%H%M%SZ); LOG=/home/arm/r1-build-$TS.log; BF=/home/arm/r1-build-$TS.sh; [ ! -e "$LOG" ] && [ ! -e "$BF" ]
+ BARGS=(deploy/release.mjs build --checkout "$CHK" --revision "$CAND" --afldb-env production --typecheck off-host
+@@ -95,4 +148,5 @@ tail -n 5 "$LOG"
+ if ! grep -q '^BUILD_EXIT=' "$LOG"; then echo "P3 RESULT STILL RUNNING: run r1-p3b-build-check.sh $LOG"; exit 0; fi
+ echo "P3 build finished $(date -u +%FT%TZ): run r1-p3b-build-check.sh $LOG"
+ }
++if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
+ main "$@" < /dev/null
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh
+index 9fd29bd2..9feb31c3 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh
+@@ -1,14 +1,15 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p3b-build-check.sh at 18a018d6, sha256 5e51be60dbae2cc2e64a78315e5b312ad6038e9cbe5443751212ab93d9ac8e0c.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR = 7d92042f (serving, rollback target).
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR = 7d92042f (serving, rollback target).
+ # Executable changes: the CAND constant and the release-id pattern (^18a018d6c086-...) with its STOP message; nothing else.
+-# Release 18a018d6, block P3b: post-build checks (read-only) BEFORE any promotion. PRODUCTION, as arm.
+-# Waits up to 9 min for BUILD_EXIT, then requires: BUILD_EXIT=0; the release id starts 18a018d6c086-; release.json revision is the
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain).
++# Release a21eeb05, block P3b: post-build checks (read-only) BEFORE any promotion. PRODUCTION, as arm.
++# Waits up to 9 min for BUILD_EXIT, then requires: BUILD_EXIT=0; the release id starts a21eeb05c18f-; release.json revision is the
+ # full CAND; the release's deploy/server-cluster.mjs is byte-equal to Git blob CAND:deploy/server-cluster.mjs (sha256 4e8ea9b5...)
+ # and its MANIFEST pins that hash (so promotion selects these supervisor bytes); release.mjs verify PASS; links untouched.
+ # Any failure: STOP before promotion; production unchanged; the unpromoted release directory is harmless.
+ # Prints NEW_ID and the new BUILD_ID (for S9, the browser check and the rollback record).
+-# Run: tr -d '\r' < r1-p3b-build-check.sh | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <LOG>
++# Run: tr -d '\r' < "$SUCC4/r1-p3b-build-check.sh" | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <LOG>
+ #      (MSYS_NO_PATHCONV=1 on ssh.exe: Git Bash would otherwise rewrite the /home/arm/... argument; Sunday defect D2)
+ # Test seam: R1_LIB_ONLY=1 when sourced; release_pins <release-dir> <revision> <supervisor-sha256>.
+ release_pins() { # release-dir revision supervisor-sha256
+@@ -20,12 +21,57 @@ release_pins() { # release-dir revision supervisor-sha256
+   grep -qx "$sup  deploy/server-cluster.mjs" "$rel/MANIFEST.sha256" || { echo "STOP MANIFEST does not pin deploy/server-cluster.mjs = $sup"; return 1; }
+   echo "PASS release.json revision = $rev; supervisor = Git blob ($sup) and pinned in MANIFEST.sha256"
+ }
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
+ CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
+-CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65; CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
++CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+ SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
+ LOG=${1:?LOG}; [[ $LOG =~ ^/home/arm/r1-build-[0-9]{8}T[0-9]{6}Z\.log$ ]]
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+@@ -35,14 +81,14 @@ if ! grep -q '^BUILD_EXIT=' "$LOG"; then echo "P3b RESULT STILL RUNNING"; exit 0
+ echo "== R1 P3b $(date -u +%FT%TZ)"
+ NEW_ID=$(sed -n 's/^release: RELEASE READY \([^ ]*\) .*$/\1/p' "$LOG" | tail -n 1); echo "NEW_ID $NEW_ID"
+ grep -q '^BUILD_EXIT=0$' "$LOG"; echo "PASS BUILD_EXIT=0"
+-[[ $NEW_ID =~ ^18a018d6c086-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP release id does not start 18a018d6c086-: the tooling did not pin the candidate; do NOT promote"; exit 1; }
++[[ $NEW_ID =~ ^a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP release id does not start a21eeb05c18f-: the tooling did not pin the candidate; do NOT promote"; exit 1; }
+ release_pins "$ROOT/releases/$NEW_ID" "$CAND" "$SUP_NEW"
+ tail -n 1 "$ROOT/events.log"
+ "$N" deploy/release.mjs verify "$NEW_ID"
+ echo "BUILD_ID $(cat "$ROOT/releases/$NEW_ID/.next/standalone/.next/BUILD_ID")"
+ [ "$(readlink "$ROOT/current")" = "releases/$CUR" ]; [ "$(readlink "$ROOT/previous")" = "releases/$PREV" ]; echo "PASS links untouched"
+ grep -E '^release: (admission|smoke|build:|npm ci:)' "$LOG" || true
+-[ -z "$(git status --porcelain)" ]; [ "$(git rev-parse HEAD)" = "$CAND" ]; echo "PASS checkout CAND, porcelain empty"
++r1_at_cand "$CHK" "$CAND" || exit 1
+ echo "P3b RESULT BUILD PASS $NEW_ID"
+ }
+ if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+index 88a76b00..d6524958 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+@@ -1,15 +1,16 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p4-gate-promote.sh at 18a018d6, sha256 1f07eb8fd9d0743c59b18665ac4d48041bf80a1fd37083ed46e6a3861180a822.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
+ # Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain); RESTART_BY_LOCAL at most 30 minutes after CUTOFF_LOCAL.
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p4-gate-promote.sh of release-17822b29, the original
+ # (sha256 3a8a2f386ec7b52782a353d09d190556977401258f1a2ca4825c3335530c6fb9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+-# Release 18a018d6 (D4 successor), block P4: host-gate (never --strict, never --skip-host-gate) then promote --attended. PRODUCTION, as arm.
++# Release a21eeb05 (D4 successor), block P4: host-gate (never --strict, never --skip-host-gate) then promote --attended. PRODUCTION, as arm.
+ # Only with the owner present and ready to restart, and not after the PROMOTION CUTOFF: the literal CUTOFF_LOCAL below
+ # (Australia/Melbourne wall time), PENDING until the owner approves a sitting date and window. Promote moves current/previous by rename(2) only; it does not restart. The running service keeps the release it
+ # started in (systemd resolved WorkingDirectory=/home/arm/afldb-releases/current once, at start; P1), so nothing served changes until
+-# the owner's RESTART, which then starts `node deploy/server-cluster.mjs` inside releases/<NEW_ID>, i.e. the 18a018d6 supervisor (the same deploy/server-cluster.mjs blob as 17822b29).
++# the owner's RESTART, which then starts `node deploy/server-cluster.mjs` inside releases/<NEW_ID>, i.e. the a21eeb05 supervisor (the same deploy/server-cluster.mjs blob as 17822b29).
+ # No .env change in this release (revalidation names already 1/1 since Sunday).
+ # The cutoff rule, everywhere: promotion is permitted up to and including CUTOFF_LOCAL at :00.000 and refused from 1 ms after it. It is
+ # enforced three times, the last one by the tool that moves the links:
+@@ -23,12 +24,12 @@
+ # Writes: the two links and one events.log line, by promote only. Everything before promote is read-only.
+ # r12: the access hold, enforced the same way and by the same tool: P4 holds the use lease; host-gate --access-hold HOLD_ID must
+ # print exactly "release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active" (a release.mjs that predates r12 prints no such line, so
+-# P4 STOPs before promote; CAND 18a018d6's release.mjs carries it (owner decision D4: deploy/release.mjs is a D4 path), the stale 17822b29's predates it); promote --access-hold HOLD_ID takes the
++# P4 STOPs before promote; CAND a21eeb05's release.mjs carries it (owner decision D4: deploy/release.mjs is a D4 path), the stale 17822b29's predates it); promote --access-hold HOLD_ID takes the
+ # lease itself and re-checks the hold inside the links lock after the deadline check, immediately before the two renames.
+-# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P4 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+-# sets only on SUCC VERIFIED; a bare r1-p4-gate-promote.sh in the staged scripts/ directory is the HISTORICAL P4, which reads only
++# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P4 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
++# sets only on SUCC4 VERIFIED; a bare r1-p4-gate-promote.sh in the staged scripts/ directory is the HISTORICAL P4, which reads only
+ # its first argument and promotes without --access-hold (a HOLD_ID given to it protects nothing):
+-#   tr -d '\r' < "$SUCC/r1-p4-gate-promote.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <HOLD_ID>
++#   tr -d '\r' < "$SUCC4/r1-p4-gate-promote.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <HOLD_ID>
+ # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
+ # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
+ # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
+@@ -95,19 +96,65 @@ p4_before_cutoff() { # CUTOFF_S NOW_MS: 0 iff NOW_MS <= CUTOFF_S*1000 (permitted
+   [ "$2" -le "${1}000" ]
+ }
+ 
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
+ CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
+ CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+-CAND=18a018d6c0862f4bf4c24e3f352ece3607bfff65
+-NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^18a018d6c086-[A-Za-z0-9_-]{1,64}$ ]]; HOLD_ID=${2:?HOLD_ID}
++CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
++NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]]; HOLD_ID=${2:?HOLD_ID}
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+ CUTOFF=$(p4_cutoff "$CUTOFF_LOCAL") || { printf '%s\n' "$CUTOFF"; exit 1; }
+ RESTART_BY=$(p4_cutoff "$RESTART_BY_LOCAL" "restart deadline") || { printf '%s\n' "$RESTART_BY"; exit 1; }
+ [ "$RESTART_BY" -gt "$CUTOFF" ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is not after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
+-{ [ "$(git rev-parse HEAD)" = "$CAND" ] && [ -z "$(git status --porcelain)" ]; } || { echo "STOP checkout is not CAND 18a018d6 or not clean: do not promote; production unchanged"; exit 1; }
++[ $((RESTART_BY - CUTOFF)) -le 1800 ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is more than 30 min after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
++r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND a21eeb05 (or git status failed): do not promote; production unchanged"; exit 1; }
+ afldb_lease "$HOLD_ID" || exit 1
+ NOW_MS=$(date +%s%3N); [[ $NOW_MS =~ ^[0-9]{13}$ ]]
+ p4_before_cutoff "$CUTOFF" "$NOW_MS" || { echo "STOP past the promotion cutoff ($CUTOFF_LOCAL Australia/Melbourne): do not promote; production unchanged; reschedule"; exit 1; }
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
+index 8d7cf93e..591705f2 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
+@@ -1,27 +1,28 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p5-accept.sh at 18a018d6, sha256 1b713f535a6fc619a96a12c261e3c623d30b19b01cf3ce84b4ee4e7bd3c39772.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR_OLD = 7d92042f (serving before the restart, rollback target; CUR_OLD/OLD_BUILD below name that release).
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR_OLD = 7d92042f (serving before the restart, rollback target; CUR_OLD/OLD_BUILD below name that release).
+ # Executable changes: the NEW_ID pattern (^18a018d6c086-...) and the PASS 3 message naming the candidate; SUP_NEW unchanged (deploy/server-cluster.mjs is one blob at 17822b29 and 18a018d6). The r12 use lease block is byte-identical to the predecessor.
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block and the bound-tools block: release.mjs status, post-install-check.sh and revalidate-season.ts run from a fresh copy of a21eeb05 verified against seven sha256 pins at the point of use (r1_bind_tools), never from the checkout working tree; new check 5, service active with NRestarts 0 (a rollback trigger).
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p5-accept.sh of release-17822b29, the original
+ # (sha256 13a7a8a61d4b8c77b19c5ea5133f0fd7ef505ac1a263222494356ed86ede8523, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+-# Release 18a018d6, block P5: acceptance after the owner's restart. PRODUCTION, as arm. READ-ONLY except the named writes:
++# Release a21eeb05, block P5: acceptance after the owner's restart. PRODUCTION, as arm. READ-ONLY except the named writes:
+ # one `status-pass` line in events.log (status --expect), post-install-check.sh's own writes (its header: an events.log line and
+ # one POST to the retired email-intake route, which answers 410), and the season refresh (loopback POST fan-out that expires
+ # /seasons/2026 and /brownlow/2026 on every worker; no data write).
+ #   1. release.mjs status --expect NEW_ID --confirm-restart-invocation <owner's InvocationID>             (rollback trigger)
+ #   2. post-install-check.sh --confirm-restart-invocation <INV> NEW_ID XWruOm_9nLCSMY8nGPqYU              (rollback trigger)
+ #      (health, manifests, the previous BUILD_ID answers 404 at the origin, assets, journal as arm can see it)
+-#   3. identity: the primary runs `node deploy/server-cluster.mjs` in releases/NEW_ID and that file is the 18a018d6 blob
++#   3. identity: the primary runs `node deploy/server-cluster.mjs` in releases/NEW_ID and that file is the a21eeb05 blob
+ #      (4e8ea9b5...); exactly two workers in that release with AFLDB_WORKER_ID 1 and 2, AFLDB_WORKER_COUNT 2; revalidation names
+ #      present and non-empty in all three (counts only)                                                    (rollback trigger)
+ #   4. revalidate-season.ts --season 2026: exit 0 and exactly one "REVALIDATED season 2026: 2/2 worker(s) reached (a,b)" line
+ #      naming ordinals 1 and 2. A FAIL here is recorded and taken to the owner; NOT a rollback trigger by itself and never
+ #      "fixed" by another restart (the site serves; Sunday rule).
+ # Then run r1-rawhead.sh check, S9, start r1-p6-observe.sh and the owner's browser check.
+-# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P5 row prints it, from "$SUCC", which the RUNBOOK section 0 successor block
+-# sets only on SUCC VERIFIED; a bare r1-p5-accept.sh in the staged scripts/ directory is the HISTORICAL P5, which takes no lease:
+-#   tr -d '\r' < "$SUCC/r1-p5-accept.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID> <HOLD_ID>
++# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P5 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
++# sets only on SUCC4 VERIFIED; a bare r1-p5-accept.sh in the staged scripts/ directory is the HISTORICAL P5, which takes no lease:
++#   tr -d '\r' < "$SUCC4/r1-p5-accept.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID> <HOLD_ID>
+ # Test seam: R1_LIB_ONLY=1 when sourced; serving_identity (verbatim from r1-p1-precheck.sh) and revalidate_ordinals.
+ 
+ serving_identity() { # unit release-dir supervisor-sha256 [proc-root]
+@@ -109,6 +110,84 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
+ }
+ # --- end of the r12 use lease
+ 
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
++# --- D4 amended bound tools (2 Dec 2026): byte-identical in r1-p5-accept.sh and r1-rollback.sh. The tools P5 and rollback EXECUTE
++# are CAND's bytes, verified at the point of use: `git archive` of CAND from the checkout's OBJECT DATABASE (never its working tree)
++# into a fresh private directory, every extracted file compared with the sha256 pinned below, then only those copies are run. A
++# checkout whose working tree, index or HEAD has drifted neither substitutes a tool nor stops recovery; only a missing CAND object or
++# a byte that differs from the pin stops it, before anything runs. .env and node_modules are linked from the checkout (configuration
++# and the installed packages, not tools; package-lock.json is unchanged SERVE..CAND, P2).
++R1_TOOLS_REV=a21eeb05c18f9885bb7fc7605e056a92201f23de
++R1_TOOLS_PINS='9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  deploy/release.mjs
++99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  tools/build/env-in-standalone.mjs
++4cdb7d9a812b012ed0b4b0f806eac61114ac949903cc107dcf99d6f87b629972  deploy/post-install-check.sh
++20ee3b452da9cb025a938a75c3200f44101fb094c1ad4662e70673df3d96b14e  tools/maintenance/revalidate-season.ts
++bd88c915c2643fc1bc8ec005c5c6825d43af0742b33ca83f0461e9348414dbc9  src/lib/acquisition/season-revalidation.ts
++5aba1478ee44dd0c6e48585777ebf0066cf2a97c529b0e4445c7c7d3e9958d6d  tsconfig.json
++f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f  package.json'
++R1_TB=
++r1_bind_tools() { # CHECKOUT: sets R1_TB to a fresh private directory holding CAND's verified tools; a STOP line and 1 otherwise
++  local chk=$1 tb paths n
++  R1_TB=
++  git -C "$chk" cat-file -e "$R1_TOOLS_REV^{commit}" 2> /dev/null || { echo "STOP CAND $R1_TOOLS_REV is not in $chk's object database: the tools cannot be bound; nothing was run"; return 1; }
++  tb=$(mktemp -d "${TMPDIR:-/tmp}/r1-tools.XXXXXX") || { echo "STOP cannot make a private tool directory; nothing was run"; return 1; }
++  paths=$(awk '{print $2}' <<< "$R1_TOOLS_PINS")
++  # shellcheck disable=SC2086
++  if ! git -C "$chk" archive --format=tar "$R1_TOOLS_REV" -- $paths | tar -x -C "$tb"; then
++    rm -rf -- "$tb"; echo "STOP git archive of the tools at CAND failed; nothing was run"; return 1; fi
++  if ! (cd "$tb" && sha256sum -c --strict --quiet <<< "$R1_TOOLS_PINS"); then
++    rm -rf -- "$tb"; echo "STOP an extracted tool differs from its pin; nothing was run"; return 1; fi
++  n=$(find "$tb" -type f | wc -l)
++  [ "$n" = "$(grep -c . <<< "$R1_TOOLS_PINS")" ] || { rm -rf -- "$tb"; echo "STOP the tool directory holds $n files, not exactly the pinned set; nothing was run"; return 1; }
++  ln -s "$chk/.env" "$tb/.env" && ln -s "$chk/node_modules" "$tb/node_modules" || { rm -rf -- "$tb"; echo "STOP cannot link .env and node_modules; nothing was run"; return 1; }
++  R1_TB=$tb
++  echo "TOOLS BOUND $tb: $n files of CAND ${R1_TOOLS_REV:0:8} from the object database, each equal to its pin (deploy/release.mjs ${R1_TOOLS_PINS:0:16}...); the checkout's working tree is not executed"
++}
++# --- end of the D4 amended bound tools
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+@@ -116,24 +195,27 @@ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/ver
+ CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
+ CUR_OLD=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; OLD_BUILD=XWruOm_9nLCSMY8nGPqYU
+ SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
+-NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^18a018d6c086-[A-Za-z0-9_-]{1,64}$ ]]
++NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]]
+ INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; HOLD_ID=${3:?HOLD_ID}
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+ afldb_lease "$HOLD_ID" || exit 1
+ echo "== R1 P5 $(date -u +%FT%TZ)"
+ [ "$(readlink "$ROOT/current")" = "releases/$NEW_ID" ]; [ "$(readlink "$ROOT/previous")" = "releases/$CUR_OLD" ]; echo "PASS links"
+ [ "$(systemctl show afldb -p InvocationID --value)" = "$INV" ]; echo "PASS running invocation = the owner's restart $INV"
++# D4 amended (2 Dec): every tool executed below is a verified CAND copy in TB, never the checkout's working tree.
++r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT
+ F=0; T=0
+-"$N" deploy/release.mjs status --expect "$NEW_ID" --confirm-restart-invocation "$INV" && echo "PASS 1 status --expect" || { echo "FAIL 1 status --expect (rollback trigger)"; F=1; T=1; }
+-bash deploy/post-install-check.sh --confirm-restart-invocation "$INV" "$NEW_ID" "$OLD_BUILD" && echo "PASS 2 post-install-check" || { echo "FAIL 2 post-install-check (rollback trigger)"; F=1; T=1; }
+-if serving_identity afldb "$(realpath "$ROOT/releases/$NEW_ID")" "$SUP_NEW"; then echo "PASS 3 identity: 18a018d6 supervisor in releases/$NEW_ID, workers 1 and 2, names 1/1"
++"$N" "$TB/deploy/release.mjs" status --expect "$NEW_ID" --confirm-restart-invocation "$INV" && echo "PASS 1 status --expect" || { echo "FAIL 1 status --expect (rollback trigger)"; F=1; T=1; }
++CHECKOUT="$TB" bash "$TB/deploy/post-install-check.sh" --confirm-restart-invocation "$INV" "$NEW_ID" "$OLD_BUILD" && echo "PASS 2 post-install-check" || { echo "FAIL 2 post-install-check (rollback trigger)"; F=1; T=1; }
++if serving_identity afldb "$(realpath "$ROOT/releases/$NEW_ID")" "$SUP_NEW"; then echo "PASS 3 identity: a21eeb05 supervisor in releases/$NEW_ID, workers 1 and 2, names 1/1"
+ else echo "FAIL 3 identity (rollback trigger)"; F=1; T=1; fi
+-OUT=$(npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
++OUT=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
+ printf '%s\n' "$OUT" | tail -n 5; echo "revalidate exit=$RC"
+ if revalidate_ordinals "$OUT" "$RC" 2026; then echo "PASS 4 functional revalidation 2/2, workers 1 and 2"
+ else echo "FAIL 4 functional revalidation (NOT a rollback trigger; record, owner; never restart again)"; F=1; fi
+ systemctl show afldb -p ActiveState -p NRestarts -p InvocationID -p ActiveEnterTimestamp
+-[ $F = 0 ] && echo "P5 RESULT ACCEPT PASS (1-4)" || { [ $T = 1 ] && echo "P5 RESULT FAIL: ROLLBACK TRIGGER (1, 2 or 3)" || echo "P5 RESULT FAIL: check 4 only (owner decides; not a rollback trigger)"; exit 1; }
++if r1_service_state afldb; then echo "PASS 5 service active, NRestarts 0"; else echo "FAIL 5 service state (rollback trigger)"; F=1; T=1; fi
++[ $F = 0 ] && echo "P5 RESULT ACCEPT PASS (1-5)" || { [ $T = 1 ] && echo "P5 RESULT FAIL: ROLLBACK TRIGGER (1, 2, 3 or 5)" || echo "P5 RESULT FAIL: check 4 only (owner decides; not a rollback trigger)"; exit 1; }
+ }
+ if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
+ main "$@" < /dev/null
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh
+index 166d7670..958f6f72 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p6-observe.sh at 18a018d6, sha256 7288411cc13c37da2767114fe32f626ccff22bd6555304034d61bbdc1a1cfe1f.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (accepted after a rollback).
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (accepted after a rollback).
+ # Executable changes: the NEW_ID pattern is ^(18a018d6c086-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$; nothing else.
+-# Release 18a018d6, block P6: the full observation, about 31 minutes, READ-ONLY, in ONE connection: four ticks 10 minutes apart
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the NEW_ID pattern names a21eeb05c18f-; nothing else.
++# Release a21eeb05, block P6: the full observation, about 31 minutes, READ-ONLY, in ONE connection: four ticks 10 minutes apart
+ # (t+0, +10, +20, +30) then release.mjs status (plain form, no events.log write). Each tick requires: ActiveState active, NRestarts 0,
+ # InvocationID = the owner's restart, the primary still running in releases/<NEW_ID>, loopback /api/health "status":"ok",
+ # /seasons/2026 and /brownlow/2026 200 with exactly one document <title> equal to the expected text (outside <script> and <svg>;
+@@ -16,7 +17,7 @@
+ # journalctl exit 0 AND return no entry, and prints JOURNAL PASS or JOURNAL FAIL with the exit code and the entry count.
+ # A tick not OK = rollback trigger, decided with the owner. The owner's browser check (r1-browser.cjs) and S9 run during this
+ # block; they do not touch the service.
+-# Run: tr -d '\r' < r1-p6-observe.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID>
++# Run: tr -d '\r' < "$SUCC4/r1-p6-observe.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <InvocationID>
+ # Test seam: R1_LIB_ONLY=1 when sourced; p6_tick <env-file> <port> prints "codes|titles" for the three GETs;
+ # p6_journal_errs <since> prints 0, N or unreadable; p6_owner_block <since> prints the owner's two lines.
+ p6_journal_errs() { # since
+@@ -57,7 +58,7 @@ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
+ C=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$C"
+-NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^(18a018d6c086-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$ ]]   # the second form after a rollback
++NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^(a21eeb05c18f-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$ ]]   # the second form after a rollback
+ INV0=${2:?InvocationID}; [[ $INV0 =~ ^[0-9a-f]{32}$ ]]
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+ P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
+index fd84fe4e..911605ae 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
+@@ -1,8 +1,10 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rawhead.sh at 18a018d6, sha256 29cb4dfa4e85b1d48b3288675ef0eb2175e2b019fdebb7baff595153bc757576.
+ # Executable change: the baseline file is /home/arm/r1-rawhead-baseline-18a018d6.json (the 24 Nov sitting already wrote /home/arm/r1-rawhead-baseline.json, and baseline mode refuses to overwrite). Nothing else changed.
+-# Release 17822b29, raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
+-#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-18a018d6.json (refuses to overwrite).
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (baseline mode STOPs on PENDING before reading or writing anything); the baseline file is /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json; the shared D4 amended checks block.
++# Release a21eeb05 (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
++#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json (refuses to
++#             overwrite; D4 amended: named for the sitting date, so a deferred sitting's file never blocks the next one; reviewer F-006).
+ #   check     (after the restart and the season refresh; and after a rollback): compares with that baseline.
+ # Pages /brownlow/2026 and /seasons/2026, 8 samples each, EVERY request on a NEW connection (agent:false; the cluster primary
+ # distributes connections round-robin across AFLDB_WORKERS=2): 200; exactly one document <title> (outside <script> and <svg>)
+@@ -20,7 +22,7 @@
+ # Admission: production runs the beta gate, so the probe mints a 15-minute beta claim from .env IN MEMORY (as signClaim does);
+ # the claim, cookie and secret are never printed or written. x-afldb-worker is recorded when present (tracing is off on production,
+ # so per-response worker identity is normally absent; the per-worker guarantee is P5 check 4 plus every sample passing).
+-# Run: tr -d '\r' < r1-rawhead.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- baseline|check <UNACCEPTED_YEARS>
++# Run: tr -d '\r' < "$SUCC4/r1-rawhead.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- baseline|check <UNACCEPTED_YEARS>
+ # Test seam: R1_LIB_ONLY=1 when sourced; rawhead_run <env-file> <port> <mode> <baseline-file> <unaccepted> <sunday-file>.
+ rawhead_run() {
+ local envf=$1 port=$2 mode=$3 bl=$4 unacc=$5 sunday=$6 js rc=0
+@@ -115,6 +117,57 @@ NODE
+ ( set -a; . "$envf"; set +a; node "$js" "$port" "$mode" "$bl" "$unacc" "$sunday" ) || rc=$?
+ rm -f "$js"; return $rc
+ }
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
++
++# The sitting date. PENDING until the owner (Stu) approves a sitting date and window; baseline mode then STOPs before it reads or
++# writes anything, and check mode STOPs too (it names the baseline file). A value is new bytes: a new tested commit, a new manifest pin
++# and a new review. Never an argument or an environment variable.
++SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+@@ -123,9 +176,11 @@ C=/home/arm/projects/afldb
+ MODE=${1:?mode}; [[ $MODE =~ ^(baseline|check)$ ]]
+ UNACC=${2:?UNACCEPTED_YEARS from P1 (none or a comma list)}; [[ $UNACC =~ ^(none|[0-9]{4}(,[0-9]{4})*)$ ]]
+ { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
++if [ "$MODE" = baseline ]; then r1_sitting_date "$SITTING_DATE" || exit 1
++else [[ $SITTING_DATE =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] || { echo "STOP sitting date $SITTING_DATE: check mode needs the dated baseline file"; exit 1; }; fi
+ echo "== R1 rawhead $MODE $(date -u +%FT%TZ) unaccepted=$UNACC"
+ P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}; [[ $P =~ ^[0-9]+$ ]]
+-rawhead_run "$C/.env" "$P" "$MODE" /home/arm/r1-rawhead-baseline-18a018d6.json "$UNACC" /home/arm/a1-rawhead-baseline.json
++rawhead_run "$C/.env" "$P" "$MODE" "/home/arm/r1-rawhead-baseline-a21eeb05-$SITTING_DATE.json" "$UNACC" /home/arm/a1-rawhead-baseline.json
+ }
+ if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
+ main "$@" < /dev/null
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
+new file mode 100644
+index 00000000..b06418da
+--- /dev/null
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
+@@ -0,0 +1,78 @@
++#!/usr/bin/env bash
++# r1-ready.sh (D4 amended, 2 Dec 2026; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
++# WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
++# against the manifest pin) and Git objects of the owner's clone CK. It contacts no host and writes nothing.
++# It checks every mandatory packet input BEFORE the first row that contacts or changes production (row 1, the owner's G0 path, then
++# row 2, the access hold, the first production state change). While any input is PENDING it prints one PENDING line per input and
++# `READY RESULT STOP ...` and exits 1, and the RUNBOOK forbids every later row. The inputs:
++#   1. the sitting date: the SITTING_DATE literal of r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh and r1-rawhead.sh (one value,
++#      a real date, the same in all four);
++#   2. the promotion window: CUTOFF_LOCAL and RESTART_BY_LOCAL of r1-p4-gate-promote.sh (on the sitting date; restart-by after the
++#      cutoff and at most 30 minutes after it);
++#   3. the type-check evidence: TC_EVIDENCE of r1-p3-build.sh names the full CAND;
++#   4. the owner approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's HEAD, naming CAND,
++#      the scripts' tested commit SREV4, the manifest digest, the cutoff and the restart deadline;
++#   5. the off-host endpoint qualification: review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD;
++#   6. the G0 gate date: the G0 core and the wrapper of the reviewed verify packet at CK's HEAD accept the sitting date and the next
++#      day (row N). The INSTALLED bundle on production is the owner's reinstall (RUNBOOK section 5 item 2); G0 itself refuses an
++#      un-reinstalled one, so this check is necessary, not sufficient.
++# Usage: bash "$SUCC4/r1-ready.sh" <CK> <SREV4 40 hex> <manifest digest 64 hex>
++set -uo pipefail; export LC_ALL=C
++CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
++PKT=docs/v2/evidence/release-18a018d6-successor-20261201
++R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
++R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
++CK=${1:?CK (the owner clone)}; SREV=${2:?SREV4}; MAN=${3:?manifest digest}
++[[ $SREV =~ ^[0-9a-f]{40}$ && $MAN =~ ^[0-9a-f]{64}$ ]] || { echo "STOP usage: r1-ready.sh <CK> <SREV4 40 hex> <manifest digest 64 hex>"; exit 2; }
++D=$(cd "$(dirname "$0")" && pwd) || { echo "STOP cannot locate the staged scripts"; exit 2; }
++H=$(git -C "$CK" rev-parse --verify --quiet HEAD) || { echo "STOP $CK is not a Git work tree"; exit 2; }
++echo "== R1 READY $(date -u +%FT%TZ) CK=$CK HEAD=$H scripts=$D (no host is contacted)"
++P=(); pend() { P+=("$1"); echo "PENDING $1: $2"; }; ok() { echo "READY $1 PASS $2"; }
++lit() { # FILE NAME: the single-quoted value of the one top-level NAME='...' line; prints MISSING or MULTIPLE otherwise
++  local v; v=$(sed -n "s/^$2='\([^']*\)'.*\$/\1/p" "$D/$1" 2> /dev/null)
++  case $(grep -c . <<< "$v") in 1) printf '%s' "$v";; 0) printf MISSING;; *) printf MULTIPLE;; esac; }
++isdate() { [[ $1 =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ]; }
++
++# 1. the sitting date
++SD=$(lit r1-p1-precheck.sh SITTING_DATE); SD_OK=0
++for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do [ "$(lit "$f" SITTING_DATE)" = "$SD" ] || SD=DIFFERS; done
++if [ "$SD" = PENDING ]; then pend sitting-date "SITTING_DATE is PENDING in P1, P2, P3 and r1-rawhead.sh (owner input; new bytes, a new SREV4 and a new review)"
++elif [ "$SD" = DIFFERS ] || ! isdate "$SD"; then pend sitting-date "the SITTING_DATE literals are not one real YYYY-MM-DD date in all four scripts"
++else SD_OK=1; ok sitting-date "$SD in P1, P2, P3 and r1-rawhead.sh"; fi
++
++# 2. the promotion window
++CU=$(lit r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(lit r1-p4-gate-promote.sh RESTART_BY_LOCAL)
++re='^(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ([01][0-9]|2[0-3]):([0-5][0-9])$'
++if [ "$CU" = PENDING ] || [ "$RB" = PENDING ]; then pend window "CUTOFF_LOCAL='$CU' RESTART_BY_LOCAL='$RB' in r1-p4-gate-promote.sh (owner input)"
++elif [[ $CU =~ $re ]] && cd_=${BASH_REMATCH[1]} && cm=$((10#${BASH_REMATCH[2]} * 60 + 10#${BASH_REMATCH[3]})) && [[ $RB =~ $re ]] \
++  && rd_=${BASH_REMATCH[1]} && rm_=$((10#${BASH_REMATCH[2]} * 60 + 10#${BASH_REMATCH[3]})) && [ "$SD_OK" = 1 ] && [ "$cd_" = "$SD" ] && [ "$rd_" = "$SD" ] \
++  && [ "$rm_" -gt "$cm" ] && [ $((rm_ - cm)) -le 30 ]; then ok window "cutoff $CU, restart by $RB (Australia/Melbourne)"
++else pend window "CUTOFF_LOCAL='$CU' RESTART_BY_LOCAL='$RB' are not both on the sitting date with the restart 1-30 minutes after the cutoff"; fi
++
++# 3. the type-check evidence
++TC=$(lit r1-p3-build.sh TC_EVIDENCE)
++if [ "$TC" != PENDING ] && [[ $TC == *"$CAND"* ]]; then ok type-check "TC_EVIDENCE names CAND $CAND"
++else pend type-check "TC_EVIDENCE in r1-p3-build.sh is PENDING or does not name CAND $CAND"; fi
++
++# 4. the owner approval statement, committed at CK's HEAD
++if [ "$SD_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"
++elif ! A=$(git -C "$CK" show "HEAD:$PKT/APPROVAL-$SD.md" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
++else miss=; for w in "$CAND" "$SREV" "$MAN" "$CU" "$RB" "Production release only"; do grep -qF -- "$w" <<< "$A" || miss="$miss [$w]"; done
++  if [ -z "$miss" ]; then ok approval "$PKT/APPROVAL-$SD.md names CAND, SREV4, the manifest digest, the cutoff and the restart deadline"
++  else pend approval "$PKT/APPROVAL-$SD.md does not name:$miss"; fi; fi
++
++# 5. the off-host endpoint qualification
++if git -C "$CK" cat-file -e "HEAD:$R9/offhost/QUALIFIED-ENDPOINT" 2> /dev/null; then ok endpoint "$R9/offhost/QUALIFIED-ENDPOINT is committed at CK HEAD"
++else pend endpoint "$R9/offhost/QUALIFIED-ENDPOINT is absent at CK HEAD: G0 answers qualification=none (owner qualification act, QUALIFY-OFFHOST.md)"; fi
++
++# 6. the G0 gate date (the reviewed verify packet at CK HEAD; the installed copy is the owner's reinstall)
++g0re=$(git -C "$CK" show "HEAD:$R7/verify/bundle/g0-core.sh" 2> /dev/null | sed -n 's/^DAY=\${1:-}; \[\[ \$DAY =~ \(\^[^ ]*\$\) \]\].*$/\1/p' | head -n 1)
++wre=$(git -C "$CK" show "HEAD:$R7/verify/afldb-verify-call.sh" 2> /dev/null | sed -n 's/^ *\[ \$# = 1 \] && \[\[ \$1 =~ \(\^[^ ]*\$\) \]\] || usage; D=\$1$/\1/p' | head -n 1)
++if [ -z "$g0re" ] || [ -z "$wre" ]; then pend g0-date "cannot read the G0 date rule at CK HEAD (g0-core.sh / afldb-verify-call.sh changed shape): review by hand"
++elif [ "$SD_OK" != 1 ]; then pend g0-date "the verify packet accepts only $g0re (core) and $wre (wrapper); no sitting date to test"
++else ND=$(date -u -d "$SD + 1 day" +%F)
++  if [[ $SD =~ $g0re && $ND =~ $g0re && $SD =~ $wre && $ND =~ $wre ]]; then ok g0-date "the reviewed G0 core and wrapper accept $SD and the next-morning $ND (the installed copy must be the reinstalled one)"
++  else pend g0-date "the reviewed G0 core ($g0re) and wrapper ($wre) do not accept both $SD and $ND: re-date the verify packet, review, owner reinstall (RUNBOOK section 5 item 2)"; fi; fi
++
++if [ ${#P[@]} = 0 ]; then echo "READY RESULT PASS: every mandatory packet input is present; continue with row 1"; exit 0; fi
++echo "READY RESULT STOP: ${#P[@]} input(s) pending (${P[*]}): do not run row 1 or any later row; nothing was contacted or changed"; exit 1
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
+index 03994c0d..6e039d09 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
+@@ -1,25 +1,26 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rollback.sh at 18a018d6, sha256 d9e2e32a25d3adc3aa58a040c764ad2e7d19da64f0ff65d502e5494da70ba1b7.
+-# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
++# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
+ # Executable changes: `current` must match releases/18a018d6c086-*; STOP, usage and PASS messages name 18a018d6 and its BUILD_ID; nothing else.
+-# Release 18a018d6, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
++# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block and the bound-tools block: links and verify run release.mjs, post-install-check.sh and revalidate-season.ts from a fresh copy of a21eeb05 verified at the point of use, so a drifted checkout cannot change what runs; links STOPs if the retained target is missing; verify STOPs unless current is the rollback target and <a21eeb05 BUILD_ID> is the BUILD_ID of `previous` (reviewer F-008), and adds the service-state check.
++# Release a21eeb05, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
+ # Two modes, the owner's restart between them:
+ #   links   release.mjs rollback --attended --to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --ledger-head 118_fixtures_unconfirmed_participants.sql
+-#           (renames current back to the retained 7d92042f release, previous becomes the 18a018d6 release; rebuilds nothing). Then
++#           (renames current back to the retained 7d92042f release, previous becomes the a21eeb05 release; rebuilds nothing). Then
+ #           OWNER: the RESTART block of the runbook (systemd then starts `node deploy/server-cluster.mjs` inside the 7d92042f release
+ #           directory, i.e. the 7d92042f supervisor bytes d82f24c4..., whatever the checkout holds).
+ #   verify  1. status --expect 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --confirm-restart-invocation <INV>
+-#           2. post-install-check.sh against the 18a018d6 BUILD_ID (the rolled-back-from build must answer 404 at the origin)
++#           2. post-install-check.sh against the a21eeb05 BUILD_ID (the rolled-back-from build must answer 404 at the origin)
+ #           3. identity: primary in releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU, supervisor d82f24c4..., workers 1 and 2, names 1/1
+-#           4. season refresh 2/2 with ordinals 1 and 2 (the 18a018d6 CLI sends the unchanged season-only body the 7d92042f route
++#           4. season refresh 2/2 with ordinals 1 and 2 (the a21eeb05 CLI sends the unchanged season-only body the 7d92042f route
+ #              accepts); record only.
+ #           Then r1-rawhead.sh check none (the 2026 pages, the genuine 404 controls and the sitemap codes must PASS; the ISSUE-367
+ #           live controls are left out, because the 7d92042f build serves unaccepted years exactly as it did before) and S9 with
+ #           XWruOm_9nLCSMY8nGPqYU.
+-# The checkout stays at 18a018d6 (harmless: the service runs the release tree; the 18a018d6 tools are compatible with the 7d92042f
++# The checkout stays at a21eeb05 (harmless: the service runs the release tree; the a21eeb05 tools are compatible with the 7d92042f
+ # release: no migration, dependency or unit change; P2). R6 then runs with outcome `accepted`, CURRENT_ID 7d92042fd110-XWruOm_9nLCSMY8nGPqYU.
+-# Run: tr -d '\r' < r1-rollback.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- links
+-#      tr -d '\r' < r1-rollback.sh | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify <InvocationID> <18a018d6 BUILD_ID>
++# Run: tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- links
++#      tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify <InvocationID> <a21eeb05 BUILD_ID>
+ # Test seam: R1_LIB_ONLY=1 when sourced (serving_identity and revalidate_ordinals, verbatim from r1-p5-accept.sh).
+ 
+ serving_identity() { # unit release-dir supervisor-sha256 [proc-root]
+@@ -64,6 +65,84 @@ revalidate_ordinals() { # cli-output exit-code season
+   echo "  revalidate: 2/2, ordinals $ords"
+ }
+ 
++# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
++# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
++# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
++# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
++r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
++  local out rc
++  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
++  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
++  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
++  return 0
++}
++r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
++  local h
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
++}
++r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
++  local h b
++  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
++  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
++  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
++  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
++  r1_clean "$1" || return 1
++  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
++}
++r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
++  local as nr
++  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
++  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
++  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
++  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
++  return 1
++}
++r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
++  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
++  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
++  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
++  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
++  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
++  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
++  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
++}
++# --- end of the D4 amended checks
++# --- D4 amended bound tools (2 Dec 2026): byte-identical in r1-p5-accept.sh and r1-rollback.sh. The tools P5 and rollback EXECUTE
++# are CAND's bytes, verified at the point of use: `git archive` of CAND from the checkout's OBJECT DATABASE (never its working tree)
++# into a fresh private directory, every extracted file compared with the sha256 pinned below, then only those copies are run. A
++# checkout whose working tree, index or HEAD has drifted neither substitutes a tool nor stops recovery; only a missing CAND object or
++# a byte that differs from the pin stops it, before anything runs. .env and node_modules are linked from the checkout (configuration
++# and the installed packages, not tools; package-lock.json is unchanged SERVE..CAND, P2).
++R1_TOOLS_REV=a21eeb05c18f9885bb7fc7605e056a92201f23de
++R1_TOOLS_PINS='9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  deploy/release.mjs
++99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  tools/build/env-in-standalone.mjs
++4cdb7d9a812b012ed0b4b0f806eac61114ac949903cc107dcf99d6f87b629972  deploy/post-install-check.sh
++20ee3b452da9cb025a938a75c3200f44101fb094c1ad4662e70673df3d96b14e  tools/maintenance/revalidate-season.ts
++bd88c915c2643fc1bc8ec005c5c6825d43af0742b33ca83f0461e9348414dbc9  src/lib/acquisition/season-revalidation.ts
++5aba1478ee44dd0c6e48585777ebf0066cf2a97c529b0e4445c7c7d3e9958d6d  tsconfig.json
++f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f  package.json'
++R1_TB=
++r1_bind_tools() { # CHECKOUT: sets R1_TB to a fresh private directory holding CAND's verified tools; a STOP line and 1 otherwise
++  local chk=$1 tb paths n
++  R1_TB=
++  git -C "$chk" cat-file -e "$R1_TOOLS_REV^{commit}" 2> /dev/null || { echo "STOP CAND $R1_TOOLS_REV is not in $chk's object database: the tools cannot be bound; nothing was run"; return 1; }
++  tb=$(mktemp -d "${TMPDIR:-/tmp}/r1-tools.XXXXXX") || { echo "STOP cannot make a private tool directory; nothing was run"; return 1; }
++  paths=$(awk '{print $2}' <<< "$R1_TOOLS_PINS")
++  # shellcheck disable=SC2086
++  if ! git -C "$chk" archive --format=tar "$R1_TOOLS_REV" -- $paths | tar -x -C "$tb"; then
++    rm -rf -- "$tb"; echo "STOP git archive of the tools at CAND failed; nothing was run"; return 1; fi
++  if ! (cd "$tb" && sha256sum -c --strict --quiet <<< "$R1_TOOLS_PINS"); then
++    rm -rf -- "$tb"; echo "STOP an extracted tool differs from its pin; nothing was run"; return 1; fi
++  n=$(find "$tb" -type f | wc -l)
++  [ "$n" = "$(grep -c . <<< "$R1_TOOLS_PINS")" ] || { rm -rf -- "$tb"; echo "STOP the tool directory holds $n files, not exactly the pinned set; nothing was run"; return 1; }
++  ln -s "$chk/.env" "$tb/.env" && ln -s "$chk/node_modules" "$tb/node_modules" || { rm -rf -- "$tb"; echo "STOP cannot link .env and node_modules; nothing was run"; return 1; }
++  R1_TB=$tb
++  echo "TOOLS BOUND $tb: $n files of CAND ${R1_TOOLS_REV:0:8} from the object database, each equal to its pin (deploy/release.mjs ${R1_TOOLS_PINS:0:16}...); the checkout's working tree is not executed"
++}
++# --- end of the D4 amended bound tools
+ main() {
+ set -euo pipefail; export LC_ALL=C
+ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+@@ -77,25 +156,32 @@ case $MODE in
+   links)
+     echo "== R1 rollback links $(date -u +%FT%TZ)"
+     FROM=$(readlink "$ROOT/current"); echo "current before: $FROM"
+-    [[ $FROM =~ ^releases/18a018d6c086-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP current is not an 18a018d6 release: nothing to roll back (record the state; owner)"; exit 1; }
+-    [ -d "$ROOT/releases/$OLD" ]; "$N" deploy/release.mjs verify "$OLD"
+-    "$N" deploy/release.mjs rollback --attended --to "$OLD" --ledger-head "$LEDGER"
++    [[ $FROM =~ ^releases/a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP current is not an a21eeb05 release: nothing to roll back (record the state; owner)"; exit 1; }
++    [ -d "$ROOT/releases/$OLD" ] || { echo "STOP the retained rollback target releases/$OLD is missing (owner)"; exit 1; }
++    r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
++    "$N" "$TB/deploy/release.mjs" verify "$OLD"
++    "$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER"
+     [ "$(readlink "$ROOT/current")" = "releases/$OLD" ]; [ "$(readlink "$ROOT/previous")" = "$FROM" ]; echo "PASS current -> $OLD, previous -> ${FROM#releases/}"
+     tail -n 1 "$ROOT/events.log"
+     echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)";;
+   verify)
+-    INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; NEWB=${3:?18a018d6 BUILD_ID}; [[ $NEWB =~ ^[A-Za-z0-9_-]{1,64}$ ]]
++    INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; NEWB=${3:?a21eeb05 BUILD_ID}; [[ $NEWB =~ ^[A-Za-z0-9_-]{1,64}$ ]]
+     echo "== R1 rollback verify $(date -u +%FT%TZ)"
++    [ "$(readlink "$ROOT/current")" = "releases/$OLD" ] || { echo "STOP current is $(readlink "$ROOT/current"), not the rollback target releases/$OLD: run links first (owner)"; exit 1; }
++    PB=$(cat "$ROOT/previous/.next/standalone/.next/BUILD_ID" 2> /dev/null) || PB=unreadable
++    [ "$NEWB" = "$PB" ] || { echo "STOP $NEWB is not the BUILD_ID of the rolled-back-from release (previous -> $(readlink "$ROOT/previous"), BUILD_ID $PB): pass that one (reviewer F-008)"; exit 1; }
+     [ "$(systemctl show afldb -p InvocationID --value)" = "$INV" ]; echo "PASS running invocation = the owner's rollback restart $INV"
++    r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
+     F=0
+-    "$N" deploy/release.mjs status --expect "$OLD" --confirm-restart-invocation "$INV" && echo "PASS 1 status --expect $OLD" || { echo "FAIL 1"; F=1; }
+-    bash deploy/post-install-check.sh --confirm-restart-invocation "$INV" "$OLD" "$NEWB" && echo "PASS 2 post-install-check (18a018d6 build answers 404)" || { echo "FAIL 2"; F=1; }
++    "$N" "$TB/deploy/release.mjs" status --expect "$OLD" --confirm-restart-invocation "$INV" && echo "PASS 1 status --expect $OLD" || { echo "FAIL 1"; F=1; }
++    CHECKOUT="$TB" bash "$TB/deploy/post-install-check.sh" --confirm-restart-invocation "$INV" "$OLD" "$NEWB" && echo "PASS 2 post-install-check (a21eeb05 build answers 404)" || { echo "FAIL 2"; F=1; }
+     serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" && echo "PASS 3 identity: 7d92042f supervisor in releases/$OLD, workers 1 and 2" || { echo "FAIL 3"; F=1; }
+-    OUT=$(npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
++    if r1_service_state afldb; then :; else echo "FAIL 3s service state"; F=1; fi
++    OUT=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
+     printf '%s\n' "$OUT" | tail -n 3
+     revalidate_ordinals "$OUT" "$RC" 2026 && echo "PASS 4 season refresh 2/2 on the rolled-back release" || echo "RECORD 4 season refresh did not pass (record; owner; never restart again)"
+     [ $F = 0 ] && echo "ROLLBACK RESULT VERIFIED (1-3): now r1-rawhead.sh check and S9 with $(cut -d- -f2- <<< "$OLD")" || { echo "ROLLBACK RESULT VERIFY FAIL: owner; site state as printed"; exit 1; };;
+-  *) echo "usage: links | verify <InvocationID> <18a018d6 BUILD_ID>"; exit 2;;
++  *) echo "usage: links | verify <InvocationID> <a21eeb05 BUILD_ID>"; exit 2;;
+ esac
+ }
+ if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-s9-public-smoke.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-s9-public-smoke.sh
+index fecf47d1..452678c0 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-s9-public-smoke.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-s9-public-smoke.sh
+@@ -1,28 +1,44 @@
+ #!/usr/bin/env bash
+-# Release 17822b29, block S9 = public smoke from the WORKSTATION (unauthenticated; beta gate on). Read-only: GETs only.
++# D4 AMENDED FORM (2 Dec 2026; owner amended D4: CAND a21eeb05; PREPARED, NOT RUN, NOT APPROVED). Predecessor: this file at SREV4
++# f83c19cc (the 1 Dec D4 form, byte-identical to docs/v2/evidence/release-17822b29-20261124/scripts/r1-s9-public-smoke.sh).
++# Executable changes: the origin is a REQUIRED first argument and the S9_BASE environment seam is withdrawn (an inherited S9_BASE,
++# set at all, is refused), so a shell left over from a rehearsal can never point the live command at a loopback stub; every run
++# writes its transcript into a NEW evidence directory (the second argument) that must not exist, created before any request and
++# refused if it does; --print-config prints the resolved configuration and exits before creating anything or contacting anyone;
++# curl runs with -q (no ~/.curlrc) and --noproxy '*' (no inherited proxy).
++# Release a21eeb05, block S9 = public smoke from the WORKSTATION (unauthenticated; beta gate on). Read-only: GETs only.
+ # Same expectations as Sunday's a1-s9-public-smoke.sh (B1-RUNBOOK S9), plus: the PREVIOUS build's manifest must answer 404 (the
+ # edge serves the new build only) and the unauthenticated sitemap/robots codes are recorded (the gate redirects them).
+ # A 5xx, a 503, or the "Beta gate is on but ..." text anywhere is a rollback trigger.
+-# Run (workstation Git Bash): bash r1-s9-public-smoke.sh <SERVING BUILD_ID> <OTHER BUILD_ID>
+-#   after promotion: <17822b29 BUILD_ID from P3b> XWruOm_9nLCSMY8nGPqYU;  after a rollback: XWruOm_9nLCSMY8nGPqYU <17822b29 BUILD_ID>
+-# Test seam: S9_BASE overrides the origin ONLY for the rehearsal stub (must be http://127.0.0.1:<port>); never set it on Tuesday.
++# Run (workstation Git Bash), only as RUNBOOK section 4 prints it, from "$SUCC4":
++#   bash "$SUCC4/r1-s9-public-smoke.sh" https://beta.afldb.com <NEW EVIDENCE DIR> <SERVING BUILD_ID> <OTHER BUILD_ID> [--print-config]
++#   after promotion: <a21eeb05 BUILD_ID from P3b> XWruOm_9nLCSMY8nGPqYU;  after a rollback: XWruOm_9nLCSMY8nGPqYU <a21eeb05 BUILD_ID>
++# The only other origin accepted is a loopback rehearsal stub, http://127.0.0.1:<port>, and only as that explicit first argument.
+ set -uo pipefail
+-B=${S9_BASE:-https://beta.afldb.com}
+-[ "$B" = https://beta.afldb.com ] || [[ $B =~ ^http://127\.0\.0\.1:[0-9]+$ ]] || { echo "bad S9_BASE"; exit 2; }
+-BID=${1:?serving BUILD_ID}; OTHER=${2:?other BUILD_ID}
+-[[ $BID =~ ^[A-Za-z0-9_-]{1,64}$ && $OTHER =~ ^[A-Za-z0-9_-]{1,64}$ && $BID != "$OTHER" ]] || { echo "bad BUILD_ID arguments"; exit 2; }
++LIVE=https://beta.afldb.com
++[ -z "${S9_BASE+x}" ] || { echo "STOP S9_BASE is set in this shell (the rehearsal seam is withdrawn): open a new shell; nothing was contacted"; exit 2; }
++B=${1:?origin (https://beta.afldb.com)}; OUT=${2:?new evidence directory}
++BID=${3:?serving BUILD_ID}; OTHER=${4:?other BUILD_ID}; PC=${5:-}
++{ [ $# = 4 ] || { [ $# = 5 ] && [ "$PC" = --print-config ]; }; } || { echo "STOP usage: <origin> <new evidence dir> <serving BUILD_ID> <other BUILD_ID> [--print-config]"; exit 2; }
++if [ "$B" = "$LIVE" ]; then MODE=live; elif [[ $B =~ ^http://127\.0\.0\.1:[0-9]{1,5}$ ]]; then MODE=rehearsal; else echo "STOP origin '$B' is neither $LIVE nor a loopback rehearsal stub; nothing was contacted"; exit 2; fi
++[[ $BID =~ ^[A-Za-z0-9_-]{1,64}$ && $OTHER =~ ^[A-Za-z0-9_-]{1,64}$ && $BID != "$OTHER" ]] || { echo "STOP bad BUILD_ID arguments"; exit 2; }
++echo "S9 CONFIG origin=$B mode=$MODE evidence=$OUT serving=$BID other=$OTHER curl=-q,--noproxy-all"
++if [ "$PC" = --print-config ]; then echo "S9 CONFIG ONLY: nothing was created and nothing was contacted"; exit 0; fi
++mkdir -- "$OUT" 2> /dev/null || { echo "STOP evidence directory $OUT already exists or cannot be created (each S9 run needs a NEW one; the old one is kept as it is); nothing was contacted"; exit 2; }
++exec > >(tee "$OUT/s9.txt") 2>&1
+ T=$(mktemp); trap 'rm -f "$T"' EXIT
+-echo "== R1 S9 $(date -u +%FT%TZ) base $B serving $BID"
++echo "== R1 S9 $(date -u +%FT%TZ) base $B ($MODE) serving $BID evidence $OUT"
+ fails=0
++C() { curl -q --noproxy '*' "$@"; }
+ chk() { # <label> <expected code> <url> [<expected location path or body fragment>]
+-  local out code loc ok=1; out=$(curl -s -m 30 -o "$T" -w '%{http_code} %{redirect_url}' "$3"); code=${out%% *}; loc=${out#"$code"}; loc=${loc# }
++  local out code loc ok=1; out=$(C -s -m 30 -o "$T" -w '%{http_code} %{redirect_url}' "$3"); code=${out%% *}; loc=${out#"$code"}; loc=${loc# }
+   [ "$code" = "$2" ] || ok=0
+   if [ -n "${4:-}" ]; then case $2 in 30*) [[ $loc =~ ^https?://[^/]+(/.*)?$ ]] && [ "${BASH_REMATCH[1]:-/}" = "$4" ] || ok=0;; *) grep -q -- "$4" "$T" || ok=0;; esac; fi
+   grep -q 'Beta gate is on but' "$T" && ok=0
+   [ $ok = 1 ] && echo "  ok    $1: $code ${loc}" || { echo "  FAIL  $1: $code ${loc} (expected $2 ${4:-})"; fails=$((fails+1)); }
+ }
+ rec() { # <label> <url>: record only
+-  local out; out=$(curl -s -m 30 -o "$T" -w '%{http_code} %{redirect_url}' "$2"); echo "  rec   $1: $out"
++  local out; out=$(C -s -m 30 -o "$T" -w '%{http_code} %{redirect_url}' "$2"); echo "  rec   $1: $out"
+   case ${out%% *} in 5*) echo "  FAIL  $1: 5xx"; fails=$((fails+1));; esac
+ }
+ chk health 200 "$B/api/health" '"database":"ok"'
+@@ -32,7 +48,7 @@ chk brownlow-2026 307 "$B/brownlow/2026" '/beta?from=%2Fbrownlow%2F2026'
+ chk admin 307 "$B/admin/operations" /admin/login
+ chk build-manifest 200 "$B/_next/static/$BID/_buildManifest.js"
+ chk other-build-manifest 404 "$B/_next/static/$OTHER/_buildManifest.js"
+-r=$(curl -s -m 30 -D - -o /dev/null "$B/beta" | tr -d '\r'); c=$(echo "$r" | head -1 | awk '{print $2}')
++r=$(C -s -m 30 -D - -o /dev/null "$B/beta" | tr -d '\r'); c=$(echo "$r" | head -1 | awk '{print $2}')
+ if [ "$c" = 200 ] && echo "$r" | grep -qi '^x-robots-tag: noindex, nofollow'; then echo "  ok    beta: 200 noindex, nofollow"; else echo "  FAIL  beta: $c (expected 200 with X-Robots-Tag noindex, nofollow)"; fails=$((fails+1)); fi
+ rec sitemap "$B/sitemap.xml"
+ rec robots "$B/robots.txt"
