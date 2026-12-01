@@ -17,9 +17,9 @@
 set -uo pipefail
 LIVE=https://beta.afldb.com
 [ -z "${S9_BASE+x}" ] || { echo "STOP S9_BASE is set in this shell (the rehearsal seam is withdrawn): open a new shell; nothing was contacted"; exit 2; }
-B=${1:?origin (https://beta.afldb.com)}; OUT=${2:?new evidence directory}
-BID=${3:?serving BUILD_ID}; OTHER=${4:?other BUILD_ID}; PC=${5:-}
-{ [ $# = 4 ] || { [ $# = 5 ] && [ "$PC" = --print-config ]; }; } || { echo "STOP usage: <origin> <new evidence dir> <serving BUILD_ID> <other BUILD_ID> [--print-config]"; exit 2; }
+# re-pin r2 (D4A-01): the argument count is checked first, so the withdrawn two-argument form gets STOP usage (exit 2), not a bash message
+{ [ $# = 4 ] || { [ $# = 5 ] && [ "$5" = --print-config ]; }; } || { echo "STOP usage: <origin> <new evidence dir> <serving BUILD_ID> <other BUILD_ID> [--print-config]"; exit 2; }
+B=$1; OUT=$2; BID=$3; OTHER=$4; PC=${5:-}
 if [ "$B" = "$LIVE" ]; then MODE=live; elif [[ $B =~ ^http://127\.0\.0\.1:[0-9]{1,5}$ ]]; then MODE=rehearsal; else echo "STOP origin '$B' is neither $LIVE nor a loopback rehearsal stub; nothing was contacted"; exit 2; fi
 [[ $BID =~ ^[A-Za-z0-9_-]{1,64}$ && $OTHER =~ ^[A-Za-z0-9_-]{1,64}$ && $BID != "$OTHER" ]] || { echo "STOP bad BUILD_ID arguments"; exit 2; }
 echo "S9 CONFIG origin=$B mode=$MODE evidence=$OUT serving=$BID other=$OTHER curl=-q,--noproxy-all"

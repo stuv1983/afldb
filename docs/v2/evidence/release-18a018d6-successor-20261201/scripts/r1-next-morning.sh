@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# r1-next-morning.sh (D4 amended, 2 Dec 2026; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
+# r1-next-morning.sh (D4 amended, 2 Dec 2026, re-pin r2; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
 # backup acceptance, required whenever P2 ran (P2 changes the checkout's tools/maintenance/scheduled-backup.sh, which the nightly
 # backup units run). WORKSTATION (Git Bash), local files only: it contacts no host and changes nothing on production.
 # It keeps the owner's G0 path byte-for-byte (OWNER-PROCEDURE section A blocks; no installed bundle is touched) and adds three
@@ -26,7 +26,11 @@
 #                                              confirm, wrapper, pin, authority): stale or missing owner evidence; repeat 4.4-4.6 and
 #                                              the gate; NOT a backup failure;
 #                              UNCLASSIFIED    anything else: the owner reads g0.txt and accept.txt (treated as a possible incident).
-# Usage: bash "$SUCC4/r1-next-morning.sh" preserve <SITTING_DATE> | check | classify <NEXT_DATE>
+#   close <NEXT_DATE>        LAST, whatever classify said (re-pin r2, independent review R2-002): moves the morning's AC, marker
+#                            included, to ~/afldb-r9-accept-morning-<NEXT_DATE> (refused if that exists), leaving NO AC. So a later
+#                            sitting starts a fresh AC, its row 1 cannot overwrite this morning's record, and its own next morning
+#                            cannot be judged against this cycle's marker. r1-ready.sh (row 0) STOPs while an unclosed marker exists.
+# Usage: bash "$SUCC4/r1-next-morning.sh" preserve <SITTING_DATE> | check | classify <NEXT_DATE> | close <NEXT_DATE>
 set -uo pipefail; export LC_ALL=C
 AC=$HOME/afldb-r9-accept; MK=$AC/.r1-next-morning
 isdate() { [[ $1 =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ]; }
@@ -37,7 +41,7 @@ preserve)
   SD=${2:-}; isdate "$SD" || { echo "STOP usage: preserve <SITTING_DATE YYYY-MM-DD>"; exit 2; }
   DEST=$HOME/afldb-r9-accept-sitting-$SD
   [ -d "$AC" ] && [ ! -L "$AC" ] || { echo "STOP $AC is not a directory: there is no sitting evidence to preserve (owner); nothing was moved"; exit 1; }
-  [ ! -e "$MK" ] || { echo "STOP $AC already holds a next-morning marker ($(mk sitting) preserved at $(mk at)): preserve runs once per morning; nothing was moved"; exit 1; }
+  [ ! -e "$MK" ] || { echo "STOP $AC already holds a next-morning marker (sitting $(mk sitting), preserved at $(mk at)): preserve runs once per morning; if that is an earlier cycle, its row N step (6) close was not run (owner); nothing was moved"; exit 1; }
   [ ! -e "$DEST" ] && [ ! -L "$DEST" ] || { echo "STOP $DEST already exists: the sitting's evidence is never overwritten or merged; nothing was moved"; exit 1; }
   mv -T -- "$AC" "$DEST" || { echo "STOP cannot move $AC to $DEST; check both by hand"; exit 1; }
   mkdir -- "$AC" || { echo "STOP the sitting evidence is at $DEST, but a new $AC cannot be made"; exit 1; }
@@ -82,5 +86,13 @@ classify)
     for p in "${parts[@]}"; do case $p in owner-checks|reverify|version|fresh|access|confirm|wrapper|pin|authority) ;; *) ev=0;; esac; done
     if [ "$ev" = 1 ]; then echo "NEXT-MORNING RESULT EVIDENCE: NO-GO on owner-evidence parts only (failed=$FL): stale or missing owner evidence; repeat 4.4-4.6 and the gate; NOT a backup failure"; exit 1; fi; fi
   echo "NEXT-MORNING RESULT UNCLASSIFIED: ${LAST:-no GATE ACCEPT line}: the owner reads $AC/g0.txt and $AC/accept.txt (a possible incident for AFLDB-ISSUE-352)"; exit 1;;
-*) echo "STOP usage: r1-next-morning.sh preserve <SITTING_DATE> | check | classify <NEXT_DATE>"; exit 2;;
+close)
+  ND=${2:-}; isdate "$ND" || { echo "STOP usage: close <NEXT_DATE YYYY-MM-DD> (the G0DATE used)"; exit 2; }
+  [ -d "$AC" ] && [ ! -L "$AC" ] && [ -f "$MK" ] || { echo "STOP $AC holds no next-morning marker: nothing to close (run preserve first); nothing was moved"; exit 1; }
+  SDM=$(mk sitting); isdate "$SDM" && [[ $ND > $SDM ]] || { echo "STOP $ND is not after the marker's sitting date ${SDM:-none}; nothing was moved"; exit 2; }
+  MD=$HOME/afldb-r9-accept-morning-$ND
+  [ ! -e "$MD" ] && [ ! -L "$MD" ] || { echo "STOP $MD already exists: never overwritten or merged; nothing was moved"; exit 1; }
+  mv -T -- "$AC" "$MD" || { echo "STOP cannot move $AC to $MD; check both by hand"; exit 1; }
+  echo "NEXT-MORNING CLOSED $MD (sitting $SDM, $(find "$MD" -maxdepth 1 -type f | wc -l) files incl. the marker, kept unchanged); there is no $AC now";;
+*) echo "STOP usage: r1-next-morning.sh preserve <SITTING_DATE> | check | classify <NEXT_DATE> | close <NEXT_DATE>"; exit 2;;
 esac

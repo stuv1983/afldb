@@ -18,7 +18,7 @@
 # both must answer 404 in baseline and check; /robots.txt must answer 200 with a body equal to the baseline. The accepted-only
 # sitemap CONTENT is proven by tests (brownlow-pending-projection 17/17, Astra's matched 17/17), not live.
 # Check mode also compares titles/robots with Sunday's /home/arm/a1-rawhead-baseline.json when present (R6's post-reboot raw-head
-# check reuses that file): a difference prints R6-NOTE, which is not a release failure but must be resolved before Wednesday.
+# check reuses that file): a difference prints R6-NOTE, which is not a release failure but must be resolved before R6 (NO-GO).
 # Admission: production runs the beta gate, so the probe mints a 15-minute beta claim from .env IN MEMORY (as signClaim does);
 # the claim, cookie and secret are never printed or written. x-afldb-worker is recorded when present (tracing is off on production,
 # so per-response worker identity is normally absent; the per-worker guarantee is P5 check 4 plus every sample passing).
@@ -110,7 +110,7 @@ out.bad = bad; out.pass = bad === 0;
 if (!bl) { if (existsSync(blFile)) { console.log(`STOP baseline file ${blFile} already exists`); process.exit(1); } writeFileSync(blFile, JSON.stringify(out, null, 1)); }
 console.log(JSON.stringify({ mode, pages: Object.fromEntries(Object.entries(out.pages).map(([k, v]) => [k, { title: v.title, robots: v.robots, codes: v.samples.map((s) => s.code), cache: v.samples.map((s) => s.cache), workers: v.samples.map((s) => s.worker), badges: v.samples.map((s) => s.badges ?? null) }])), controls: out.controls, unaccepted: out.unaccepted, sitemap: out.sitemap, fails: out.fails ?? [], bad }, null, 1));
 for (const n of out.r6note) console.log(`R6-NOTE ${n}`);
-if (bl && sundayFile && existsSync(sundayFile) && out.r6note.length === 0) console.log("R6-NOTE none: titles and robots equal Sunday's a1-rawhead baseline (Wednesday's raw-head check stays valid)");
+if (bl && sundayFile && existsSync(sundayFile) && out.r6note.length === 0) console.log("R6-NOTE none: titles and robots equal Sunday's a1-rawhead baseline (R6's raw-head check stays valid)");
 console.log(out.pass ? `RAWHEAD RESULT ${mode} PASS` : `RAWHEAD RESULT ${mode} FAIL (${bad})`);
 process.exit(out.pass ? 0 : 1);
 NODE

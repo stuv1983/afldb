@@ -18,7 +18,7 @@
 #           live controls are left out, because the 7d92042f build serves unaccepted years exactly as it did before) and S9 with
 #           XWruOm_9nLCSMY8nGPqYU.
 # The checkout stays at a21eeb05 (harmless: the service runs the release tree; the a21eeb05 tools are compatible with the 7d92042f
-# release: no migration, dependency or unit change; P2). R6 then runs with outcome `accepted`, CURRENT_ID 7d92042fd110-XWruOm_9nLCSMY8nGPqYU.
+# release: no migration, dependency or unit change; P2). R6 (NO-GO; a separate owner decision) would then run with outcome `accepted`, CURRENT_ID 7d92042fd110-XWruOm_9nLCSMY8nGPqYU.
 # Run: tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- links
 #      tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify <InvocationID> <a21eeb05 BUILD_ID>
 # Test seam: R1_LIB_ONLY=1 when sourced (serving_identity and revalidate_ordinals, verbatim from r1-p5-accept.sh).

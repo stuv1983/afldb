@@ -82,6 +82,7 @@ echo "== R1 P3b $(date -u +%FT%TZ)"
 NEW_ID=$(sed -n 's/^release: RELEASE READY \([^ ]*\) .*$/\1/p' "$LOG" | tail -n 1); echo "NEW_ID $NEW_ID"
 grep -q '^BUILD_EXIT=0$' "$LOG"; echo "PASS BUILD_EXIT=0"
 [[ $NEW_ID =~ ^a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP release id does not start a21eeb05c18f-: the tooling did not pin the candidate; do NOT promote"; exit 1; }
+r1_at_cand "$CHK" "$CAND" || exit 1   # re-pin r2 (R2-006): before the first checkout tool, and again at the end
 release_pins "$ROOT/releases/$NEW_ID" "$CAND" "$SUP_NEW"
 tail -n 1 "$ROOT/events.log"
 "$N" deploy/release.mjs verify "$NEW_ID"

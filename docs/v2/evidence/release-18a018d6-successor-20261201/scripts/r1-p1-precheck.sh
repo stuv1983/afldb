@@ -15,7 +15,7 @@
 #   two workers with AFLDB_WORKER_ID 1 and 2; revalidation names present and non-empty in the primary and both workers.
 #   checkout /home/arm/projects/afldb on main, clean, HEAD 7d92042f (SERVE), or 17822b29 (OLD: the 24 Nov P2 left the checkout there),
 #   or a21eeb05 (CAND: an earlier attempt of this release already fast-forwarded it); STOP for any other HEAD;
-#   origin/main (ls-remote) = PREP, the tip the owner confirms at the start (BASE dbbfc524 on 1 Dec 2026); PREP must descend from
+#   origin/main (ls-remote) = PREP, the tip the owner confirms at the start (PREP 1175f212 since 2 Dec 2026); PREP must descend from
 #   CAND a21eeb05 (checked in P2). The release builds CAND exactly, never PREP.
 #   .env: beta gate on, AFLDB_WORKERS=2, PORT absent or 3100, both revalidation names once and non-empty (Sunday's E2), tracing off.
 #   The backup DSN password contains neither "%" nor "\" (count-only): the a21eeb05 backup.sh percent-decodes it, so this proves
@@ -144,7 +144,8 @@ echo "== R1 P1 $(date -u +%FT%TZ) host=$(hostname) user=$(id -un)"
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }; echo "PASS host afldb-prod, user arm"
 r1_sitting_date "$SITTING_DATE" || exit 1
 
-# D4 amended (2 Dec): the checkout is proved BEFORE any checkout tool runs (deploy/release.mjs verify below is the first one).
+# D4 amended (2 Dec): the checkout is proved BEFORE any checkout tool runs (deploy/release.mjs verify below is the first one);
+# re-pin r2 (independent review R2-003): so is the service state, checked directly before that first checkout tool.
 echo "-- checkout (before any checkout tool)"
 r1_start_checkout "$CHK" "$SERVE" "$OLD" "$CAND" || exit 1
 HEAD0=$(git rev-parse HEAD); echo "checkout HEAD = $HEAD0 (the service does not run from it; see the route below)"
@@ -157,13 +158,14 @@ RJ=$("$N" -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf
 [ "$RJ" = "$CUR $SERVE $CUR_BUILD" ]; echo "PASS release.json: id, revision $SERVE, buildId $CUR_BUILD"
 [ "$(cat "$REL/.next/standalone/.next/BUILD_ID")" = "$CUR_BUILD" ]; echo "PASS bundle BUILD_ID $CUR_BUILD"
 grep -qx "$SUP_OLD  deploy/server-cluster.mjs" "$REL/MANIFEST.sha256"; echo "PASS release MANIFEST pins deploy/server-cluster.mjs = Git blob 7d92042f ($SUP_OLD)"
+echo "-- service state (before the first checkout tool)"
+r1_service_state afldb || exit 1
 "$N" deploy/release.mjs verify "$CUR"
 echo "-- service route (where systemd loads deploy/server-cluster.mjs)"
 service_route afldb "$ROOT" "$N" "$ROUTE_SHA" "$UNIT_SHA"; echo "PASS route: the supervisor is loaded from $ROOT/current, resolved once at start"
 echo "-- running process"
 INV=$(systemctl show afldb -p InvocationID --value); NR=$(systemctl show afldb -p NRestarts --value); AS=$(systemctl show afldb -p ActiveState --value)
 echo "InvocationID $INV NRestarts $NR ActiveState $AS since $(systemctl show afldb -p ActiveEnterTimestamp --value)"
-r1_service_state afldb || exit 1
 [ "$INV" = "$EXP_INV" ] || { echo "STOP InvocationID $INV is not the expected $EXP_INV (an unrecorded restart since Sunday?): the owner explains it and names it as the second argument, or stop"; exit 1; }
 echo "PASS InvocationID = expected $EXP_INV"
 serving_identity afldb "$REL" "$SUP_OLD"; echo "PASS identity: primary in $REL, supervisor $SUP_OLD, workers 1 and 2, names 1/1 in all three"
@@ -229,7 +231,7 @@ grep -qx 'pub2026|3' <<< "$RO";            echo "PASS 2026 Brownlow published re
 grep -qx 'bsv2026|183|1242|14' <<< "$RO";  echo "PASS 2026 season votes 183 rows, 1242 votes, 14 ineligible"
 UNACC=$(sed -n 's/^brownlow_years|[0-9]*|//p' <<< "$RO"); [[ $UNACC =~ ^(none|[0-9]{4}(,[0-9]{4})*)$ ]]
 echo "UNACCEPTED_YEARS $UNACC (pass to r1-rawhead.sh; 'none' = no live ISSUE-367 example, repository tests apply)"
-[ -s /home/arm/a1-rawhead-baseline.json ] && echo "RECORD Sunday's raw-head baseline /home/arm/a1-rawhead-baseline.json present (Wednesday R6 reuses it)" || echo "RECORD no Sunday raw-head baseline"
+[ -s /home/arm/a1-rawhead-baseline.json ] && echo "RECORD Sunday's raw-head baseline /home/arm/a1-rawhead-baseline.json present (R6, NO-GO, would reuse it)" || echo "RECORD no Sunday raw-head baseline"
 echo "previous BUILD_ID for the rollback record: $CUR_BUILD"
 echo "P1 RESULT PASS"
 }

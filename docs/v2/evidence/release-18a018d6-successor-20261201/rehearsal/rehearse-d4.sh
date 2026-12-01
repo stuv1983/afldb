@@ -254,6 +254,8 @@ t "P1: the sitting-date check precedes the start-checkout gate"                 
 t "P1: the start-checkout gate precedes the FIRST node call (no checkout tool runs on an unproved checkout)" before "$S/r1-p1-precheck.sh" 'r1_start_checkout "$CHK" "$SERVE" "$OLD" "$CAND" || exit 1' '"$N"'
 p1_service() { [ "$(mainof "$S/r1-p1-precheck.sh" | grep -cx 'r1_service_state afldb || exit 1')" = 1 ] && ! mainof "$S/r1-p1-precheck.sh" | grep -q 'echo "PASS active'; }
 t "P1: the service state is checked by r1_service_state with || exit 1, and no other line prints a service PASS" p1_service
+t "P1 (re-pin r2, R2-003): the service-state check precedes the first checkout tool (deploy/release.mjs verify)" before "$S/r1-p1-precheck.sh" 'r1_service_state afldb || exit 1' '"$N" deploy/release.mjs verify "$CUR"'
+t "P3b (re-pin r2, R2-006): r1_at_cand precedes the first checkout tool (deploy/release.mjs verify)" before "$S/r1-p3b-build-check.sh" 'r1_at_cand "$CHK" "$CAND" || exit 1' '"$N" deploy/release.mjs verify "$NEW_ID"'
 t "P2: the sitting-date check precedes the lease"                                    before "$S/r1-p2-ff.sh" 'r1_sitting_date "$SITTING_DATE" || exit 1' 'afldb_lease "$HOLD_ID" || exit 1'
 t "P3: the sitting-date check precedes the TC guard"                                 before "$S/r1-p3-build.sh" 'r1_sitting_date "$SITTING_DATE" || exit 1' '[ "$TC_EVIDENCE" != PENDING ]'
 t "P3: the TC guard precedes the lease"                                              before "$S/r1-p3-build.sh" '[ "$TC_EVIDENCE" != PENDING ]' 'afldb_lease "$HOLD_ID" || exit 1'
@@ -679,48 +681,91 @@ nm_cls_old() { nmr "$NH" classify 2026-12-10; [ "$NMRC" = 1 ] && grep -q '^NEXT-
 t "classify gate files older than the marker (the sitting's, say): RESULT EVIDENCE, never a PASS" nm_cls_old
 nm_kept() { [ "$(cd "$DEST" && sha256sum -- * | sort)" = "$SH0" ]; }
 t "the preserved sitting evidence is still byte-identical after every check and classify" nm_kept
+# re-pin r2 (independent review R2-002): close retires the cycle, so a second sitting's cycle starts clean
+nmsum() { (cd "$1" && sha256sum -- * .r1-next-morning | sort); }
+nm_close_bad() { nmr "$NH" close 2026-02-30; [ "$NMRC" = 2 ] && grep -q 'STOP usage: close' <<< "$NMO" && [ -f "$AC/.r1-next-morning" ]; }
+t "close with an impossible date: exit 2, nothing moved" nm_close_bad
+nm_close_early() { nmr "$NH" close "$SDT"; [ "$NMRC" = 2 ] && grep -q "is not after the marker's sitting date $SDT" <<< "$NMO" && [ -f "$AC/.r1-next-morning" ]; }
+t "close with a date that is not after the sitting: exit 2, nothing moved" nm_close_early
+MD1=$NH/afldb-r9-accept-morning-2026-12-10; SHM=$(nmsum "$AC")
+nm_close() { nmr "$NH" close 2026-12-10; [ "$NMRC" = 0 ] && grep -q "^NEXT-MORNING CLOSED $MD1 (sitting $SDT, [0-9]* files incl. the marker" <<< "$NMO" && [ ! -e "$AC" ] && [ "$(nmsum "$MD1")" = "$SHM" ] && nm_kept; }
+t "close 2026-12-10: the morning's directory, marker included, moved byte-identical to afldb-r9-accept-morning-2026-12-10; no afldb-r9-accept is left; the sitting copy unchanged" nm_close
+nm_close2() { nmr "$NH" close 2026-12-10; [ "$NMRC" = 1 ] && grep -q 'holds no next-morning marker: nothing to close' <<< "$NMO" && [ "$(nmsum "$MD1")" = "$SHM" ]; }
+t "close again: exit 1 (there is no afldb-r9-accept), the closed copy unchanged" nm_close2
+SDT2=2026-12-16; mkdir -p "$AC"; ev44 e f sitting2 "$AC/afldb-r9-4.4.txt"; ev44 e f sitting2 "$AC/afldb-r9-4.5.txt"; echo '== afldb-verify-call (sitting 2 4.6)' > "$AC/afldb-r9-4.6.txt"
+nm_cyc2() { nmr "$NH" preserve "$SDT2"; [ "$NMRC" = 0 ] && [ -f "$NH/afldb-r9-accept-sitting-$SDT2/afldb-r9-4.6.txt" ] && [ "$(ls -A "$AC")" = .r1-next-morning ] && grep -qx "sitting=$SDT2" "$AC/.r1-next-morning" \
+  && [ "$(nmsum "$MD1")" = "$SHM" ] && nm_kept; }
+t "a second cycle (the owner's mkdir -p makes a fresh afldb-r9-accept for sitting $SDT2): preserve works, the marker names $SDT2, cycle 1's morning record and sitting copy unchanged" nm_cyc2
+nm_cyc2chk() { nmr "$NH" check; [ "$NMRC" = 1 ] && [ "$(grep -c ' MISSING$' <<< "$NMO")" = 3 ]; }
+t "the second cycle's check sees only its own new directory: EVIDENCE STOP, three MISSING (cycle 1's files cannot count)" nm_cyc2chk
+mkdir -p "$NH/afldb-r9-accept-morning-2026-12-17"
+nm_close_exists() { nmr "$NH" close 2026-12-17; [ "$NMRC" = 1 ] && grep -q 'already exists: never overwritten or merged' <<< "$NMO" && [ -f "$AC/.r1-next-morning" ]; }
+t "close when the morning destination already exists: exit 1, nothing moved" nm_close_exists
 
 echo "-- R. r1-ready.sh (finding (f)): the shipped bytes STOP on every pending input; a FIXTURE-NOT-APPROVED copy with every input filled PASSes; no network"
-SREVX=$(printf 'a%.0s' $(seq 1 40)); MANX=$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)
-rdy() { RDO=$( ( cd "$W" && env PATH="$SHIM:$PATH" bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }
-rd_shipped() { rdy "$S/r1-ready.sh" "$W/a2" "$SREVX" "$MANX"; [ "$RDRC" = 1 ] && grep -q '^PENDING sitting-date: SITTING_DATE is PENDING' <<< "$RDO" && grep -q '^PENDING window: ' <<< "$RDO" \
+RH=$W/rhome; mkdir -p "$RH"   # a private HOME for r1-ready.sh: no next-morning marker unless a test makes one
+rdy() { RDO=$( ( cd "$W" && env HOME="$RH" PATH="$SHIM:$PATH" bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }
+ckg() { git -C "$1" add -A && git -C "$1" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q --allow-empty -m "$2"; }
+PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
+# The bundle carries no packet commit, so a fixture owner clone CKS holds (1) an OLDER re-pin's manifest, SREVO, then (2) exactly the
+# staged bytes, SREVS. r1-ready.sh (re-pin r2, R2-001) must bind its SREV4 and digest arguments to the staged directory.
+CKS=$W/cks; git init -q "$CKS"; mkdir -p "$CKS/$PK/scripts"; sed 's/^[0-9a-f]/0/' "$S/SHA256SUMS" > "$CKS/$PK/scripts/SHA256SUMS"; ckg "$CKS" 'FIXTURE an older re-pin'
+SREVO=$(git -C "$CKS" rev-parse HEAD); OLDMAN=$(sha256sum < "$CKS/$PK/scripts/SHA256SUMS" | cut -c1-64)
+cp -a "$S"/. "$CKS/$PK/scripts"/; ckg "$CKS" 'FIXTURE the staged scripts'; SREVS=$(git -C "$CKS" rev-parse HEAD); MANS=$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)
+rd_shipped() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q "^READY packet PASS staged scripts verify; manifest $MANS = SHA256SUMS at SREV4 ${SREVS:0:12}" <<< "$RDO" \
+  && grep -q '^READY next-morning PASS ' <<< "$RDO" && grep -q '^PENDING sitting-date: SITTING_DATE is PENDING' <<< "$RDO" && grep -q '^PENDING window: ' <<< "$RDO" \
   && grep -qx "READY type-check PASS TC_EVIDENCE names CAND $CAND" <<< "$RDO" && grep -q '^PENDING approval: ' <<< "$RDO" && grep -q '^PENDING endpoint: ' <<< "$RDO" && grep -q '^PENDING g0-date: ' <<< "$RDO" \
   && grep -q '^READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)' <<< "$RDO" && nonet; }
-t "r1-ready.sh on the SHIPPED bytes: exit 1, five PENDING inputs (sitting date, window, approval, endpoint, G0 date), type-check PASS, READY RESULT STOP; no network" rd_shipped
-rd_args() { rdy "$S/r1-ready.sh" "$W/a2" abc "$MANX"; [ "$RDRC" = 2 ] && grep -q 'STOP usage' <<< "$RDO"; }
+t "r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes): packet and next-morning PASS, type-check PASS, five PENDING inputs, READY RESULT STOP, exit 1; no network" rd_shipped
+rd_args() { rdy "$S/r1-ready.sh" "$CKS" abc "$MANS"; [ "$RDRC" = 2 ] && grep -q 'STOP usage' <<< "$RDO"; }
 t "r1-ready.sh with a malformed SREV4: exit 2" rd_args
+rd_pk() { # SCRIPTDIR SREV MAN PATTERN: PENDING packet with PATTERN, six inputs pending, exit 1
+  rdy "$1/r1-ready.sh" "$CKS" "$2" "$3"; [ "$RDRC" = 1 ] && grep -q -- "^PENDING packet: $4" <<< "$RDO" && ! grep -q '^READY packet PASS' <<< "$RDO" \
+  && grep -q '^READY RESULT STOP: 6 input(s) pending (packet sitting-date window approval endpoint g0-date)' <<< "$RDO" && nonet; }
+t "R2-001: an older re-pin's SREV4 and digest (as copied from a stale approval) with the new bytes staged: PENDING packet, STOP" rd_pk "$S" "$SREVO" "$OLDMAN" "the staged SHA256SUMS is $MANS, not the manifest digest argument $OLDMAN"
+t "R2-001: the staged digest with an older re-pin's SREV4: PENDING packet (SREV4's manifest differs), STOP" rd_pk "$S" "$SREVO" "$MANS" "$SREVO:$PK/scripts/SHA256SUMS in $CKS is not the manifest $MANS"
+t "R2-001: an SREV4 that is not in the clone: PENDING packet, STOP" rd_pk "$S" "$(printf 'b%.0s' $(seq 1 40))" "$MANS" "bbbbbbbb"
+TP=$W/tampered; mkdir -p "$TP"; cp -a "$S"/. "$TP"/; echo '# tampered after staging' >> "$TP/r1-p2-ff.sh"
+t "R2-001: a staged member altered after the section 0 block: PENDING packet (does not verify), STOP" rd_pk "$TP" "$SREVS" "$MANS" "the staged scripts in $TP do not verify against their SHA256SUMS"
+mkdir -p "$RH/afldb-r9-accept"; printf 'sitting=2026-12-09\npreserved=x\nat=1\n' > "$RH/afldb-r9-accept/.r1-next-morning"
+rd_nm() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q '^PENDING next-morning: .*afldb-r9-accept/.r1-next-morning exists (2026-12-09): run that cycle.s row N step (6) close first' <<< "$RDO" \
+  && grep -q '^READY RESULT STOP: 6 input(s) pending (sitting-date window approval endpoint g0-date next-morning)' <<< "$RDO"; }
+t "R2-002: an unclosed next-morning marker from an earlier cycle under HOME: PENDING next-morning, STOP" rd_nm
+rm -r -- "$RH/afldb-r9-accept"
 SDX=$(TZ=Australia/Melbourne date +%F); NDX=$(date -u -d "$SDX + 1 day" +%F); FX=$W/readyfx; CKX=$W/ckfx
-PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 mkdir -p "$FX"; cp -a "$S"/. "$FX"/
 for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do sed -i "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/$f"; done
 sed -i -e "s|^CUTOFF_LOCAL='PENDING'.*\$|CUTOFF_LOCAL='$SDX 11:30'   # FIXTURE-NOT-APPROVED|" -e "s|^RESTART_BY_LOCAL='PENDING'.*\$|RESTART_BY_LOCAL='$SDX 11:35'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p4-gate-promote.sh"
 fx_diff() { local f n=0; for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-p4-gate-promote.sh; do n=$((n + $(diff "$S/$f" "$FX/$f" | grep -c '^>'))); done
   [ "$n" = 6 ] && [ "$(diff -r "$S" "$FX" | grep '^>' | grep -vc 'FIXTURE-NOT-APPROVED')" = 0 ]; }
 t "the fixture copy differs from the shipped scripts only by six FIXTURE-NOT-APPROVED literal lines (four SITTING_DATE, CUTOFF_LOCAL, RESTART_BY_LOCAL)" fx_diff
-git init -q "$CKX"; mkdir -p "$CKX/$PK" "$CKX/$R9X/offhost" "$CKX/$R7X/verify/bundle"
-printf '# FIXTURE-NOT-APPROVED (D4 rehearsal; no approval exists)\nProduction release only. CAND %s, SREV4 %s, manifest %s, cutoff %s, restart by %s.\n' "$CAND" "$SREVX" "$MANX" "$SDX 11:30" "$SDX 11:35" > "$CKX/$PK/APPROVAL-$SDX.md"
+git init -q "$CKX"; mkdir -p "$CKX/$PK/scripts" "$CKX/$R9X/offhost" "$CKX/$R7X/verify/bundle"
 echo 'FIXTURE-NOT-APPROVED qualified endpoint' > "$CKX/$R9X/offhost/QUALIFIED-ENDPOINT"
 printf '%s\n' '#!/usr/bin/env bash' 'DAY=${1:-}; [[ $DAY =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "STOP usage"; exit 2; }' > "$CKX/$R7X/verify/bundle/g0-core.sh"
 printf '%s\n' '#!/usr/bin/env bash' '  g0)' '    [ $# = 1 ] && [[ $1 =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || usage; D=$1' > "$CKX/$R7X/verify/afldb-verify-call.sh"
-ckc() { git -C "$CKX" add -A && git -C "$CKX" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q -m "$1"; }
-ckc 'FIXTURE-NOT-APPROVED readiness inputs'
+apprv() { printf '# FIXTURE-NOT-APPROVED (D4 rehearsal; no approval exists)\nProduction release only. CAND %s, SREV4 %s, manifest %s, cutoff %s, restart by %s.\n' "$CAND" "$SREVX" "${1:-$MANX}" "$SDX 11:30" "$SDX 11:35" > "$CKX/$PK/APPROVAL-$SDX.md"; ckg "$CKX" 'FIXTURE approval'; }
+fxsync() { # the fixture's own manifest regenerated, its bytes committed to CKX (SREVX), and an approval naming them
+  local f; for f in $(awk '{print $2}' "$FX/SHA256SUMS"); do printf '%s  %s\n' "$(sha256sum < "$FX/$f" | cut -c1-64)" "$f"; done > "$W/fx.sums" && mv "$W/fx.sums" "$FX/SHA256SUMS" \
+  && cp -a "$FX"/. "$CKX/$PK/scripts"/ && ckg "$CKX" 'FIXTURE scripts' && SREVX=$(git -C "$CKX" rev-parse HEAD) && MANX=$(sha256sum < "$FX/SHA256SUMS" | cut -c1-64) && apprv; }
+fxsync
 rd_fx() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; [ "$RDRC" = "$1" ] && grep -q -- "$2" <<< "$RDO" && nonet; }
-rd_fx_pass() { rd_fx 0 '^READY RESULT PASS' && [ "$(grep -c '^READY [a-z0-9-]* PASS ' <<< "$RDO")" = 6 ]; }
-t "fixture with every input filled (sitting date today, window 11:30/11:35, approval, endpoint, G0 accepting the sitting date and the next morning): READY RESULT PASS, exit 0, six READY ... PASS lines" rd_fx_pass
-sed -i "s|^RESTART_BY_LOCAL='$SDX 11:35'|RESTART_BY_LOCAL='$SDX 12:01'|" "$FX/r1-p4-gate-promote.sh"
+rd_fx_pass() { rd_fx 0 '^READY RESULT PASS' && [ "$(grep -c '^READY [a-z0-9-]* PASS ' <<< "$RDO")" = 8 ]; }
+t "fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, approval, endpoint, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, eight READY ... PASS lines" rd_fx_pass
+sed -i "s|^RESTART_BY_LOCAL='$SDX 11:35'|RESTART_BY_LOCAL='$SDX 12:01'|" "$FX/r1-p4-gate-promote.sh"; fxsync
 t "fixture with the restart deadline 31 minutes after the cutoff: PENDING window, STOP" rd_fx 1 '^PENDING window: '
 sed -i "s|^RESTART_BY_LOCAL='$SDX 12:01'|RESTART_BY_LOCAL='$SDX 11:35'|" "$FX/r1-p4-gate-promote.sh"
-sed -i "s|^SITTING_DATE='$SDX'|SITTING_DATE='$NDX'|" "$FX/r1-rawhead.sh"
+sed -i "s|^SITTING_DATE='$SDX'|SITTING_DATE='$NDX'|" "$FX/r1-rawhead.sh"; fxsync
 t "fixture with r1-rawhead.sh's SITTING_DATE different from the other three: PENDING sitting-date, STOP" rd_fx 1 '^PENDING sitting-date: the SITTING_DATE literals are not one real'
 sed -i "s|^SITTING_DATE='$NDX'|SITTING_DATE='$SDX'|" "$FX/r1-rawhead.sh"
-sed -i "s|^TC_EVIDENCE='[^']*'|TC_EVIDENCE='PENDING'|" "$FX/r1-p3-build.sh"
+sed -i "s|^TC_EVIDENCE='[^']*'|TC_EVIDENCE='PENDING'|" "$FX/r1-p3-build.sh"; fxsync
 t "fixture with TC_EVIDENCE PENDING: PENDING type-check, STOP" rd_fx 1 '^PENDING type-check: '
-cp "$S/r1-p3-build.sh" "$FX/r1-p3-build.sh"; sed -i "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p3-build.sh"
-sed -i "s|manifest $MANX|manifest (none)|" "$CKX/$PK/APPROVAL-$SDX.md"; ckc 'approval without the manifest'
+cp "$S/r1-p3-build.sh" "$FX/r1-p3-build.sh"; sed -i "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p3-build.sh"; fxsync
+t "fixture restored: READY RESULT PASS again" rd_fx_pass
+apprv '(none)'
 t "fixture with an approval that does not name the manifest digest: PENDING approval, STOP" rd_fx 1 "^PENDING approval: .*does not name: \[$MANX\]"
-sed -i "s|manifest (none)|manifest $MANX|" "$CKX/$PK/APPROVAL-$SDX.md"; sed -i "s|\^20\[0-9\]{2}-\[0-9\]{2}-\[0-9\]{2}\\$|^$SDX\$|" "$CKX/$R7X/verify/bundle/g0-core.sh"; ckc 'g0 accepts the sitting date only'
+apprv; sed -i "s|\^20\[0-9\]{2}-\[0-9\]{2}-\[0-9\]{2}\\$|^$SDX\$|" "$CKX/$R7X/verify/bundle/g0-core.sh"; ckg "$CKX" 'g0 accepts the sitting date only'
 t "fixture whose G0 core accepts the sitting date but not the next morning: PENDING g0-date, STOP" rd_fx 1 '^PENDING g0-date: the reviewed G0 core'
-git -C "$CKX" rm -q "$R9X/offhost/QUALIFIED-ENDPOINT"; ckc 'no endpoint'
+git -C "$CKX" rm -q "$R9X/offhost/QUALIFIED-ENDPOINT"; ckg "$CKX" 'no endpoint'
 t "fixture without QUALIFIED-ENDPOINT at CK HEAD: PENDING endpoint" rd_fx 1 '^PENDING endpoint: '
 t "no r1-ready.sh run called curl (the shim log is empty)" nonet
 
