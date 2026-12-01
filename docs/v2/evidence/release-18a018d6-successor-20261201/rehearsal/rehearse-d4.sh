@@ -129,7 +129,9 @@ br() { ( cd "$W" && "$NODE" "$S/r1-browser.cjs" "$@" ) 2>&1; }
 s9_refuses() { # EXPECTED-TEXT DIR-THAT-MUST-NOT-APPEAR ARGS...: exit 2, the text, no new directory, no curl call
   local want=$1 d=$2 o rc; shift 2; o=$(s9 "$@"); rc=$?; echo "  s9 $* -> rc=$rc: $(tail -n 1 <<< "$o")"
   [ "$rc" = 2 ] && grep -qF -- "$want" <<< "$o" && [ ! -e "$d" ] && nonet; }
-t "S9 refuses an inherited S9_BASE (set at all): exit 2, nothing created, no network" s9_refuses 'STOP S9_BASE is set in this shell' "$W/s9-a" https://beta.afldb.com "$W/s9-a" "$NEWB" "$SERVE_B"
+s9_base_empty() { local o rc; o=$( ( cd "$W" && env S9_BASE= PATH="$SHIM:$PATH" bash "$S/r1-s9-public-smoke.sh" https://beta.afldb.com "$W/s9-a" "$NEWB" "$SERVE_B" ) 2>&1 ); rc=$?
+  echo "  s9 with S9_BASE= (empty) -> rc=$rc: $(tail -n 1 <<< "$o")"; [ "$rc" = 2 ] && grep -qF 'STOP S9_BASE is set in this shell' <<< "$o" && [ ! -e "$W/s9-a" ] && nonet; }
+t "S9 refuses an inherited S9_BASE (set at all, here empty): exit 2, nothing created, no network" s9_base_empty
 t "  ... even when the inherited S9_BASE is a loopback stub" bash -c "o=\$(cd '$W' && env S9_BASE=http://127.0.0.1:$PORT PATH='$SHIM':\$PATH bash '$S/r1-s9-public-smoke.sh' https://beta.afldb.com '$W/s9-b' '$NEWB' '$SERVE_B' 2>&1); [ \$? = 2 ] && grep -q 'STOP S9_BASE is set' <<< \"\$o\" && [ ! -e '$W/s9-b' ] && [ ! -s '$NETLOG' ]"
 t "S9 refuses an origin that is neither https://beta.afldb.com nor loopback: exit 2, nothing created, no network" s9_refuses "is neither https://beta.afldb.com nor a loopback" "$W/s9-c" https://example.invalid "$W/s9-c" "$NEWB" "$SERVE_B"
 t "S9 refuses the old two-argument form (no origin, no evidence directory)" s9_refuses 'STOP usage' "$W/$NEWB" "$NEWB" "$SERVE_B"
@@ -513,6 +515,7 @@ t "rollback verify 4: the BOUND a21eeb05 CLI (cd \$TB, .env and node_modules lin
 nodrift_rv() { ! grep -q DRIFTED-TOOL-RAN <<< "$RV"; }
 t "  ... and the drifted stub never ran" nodrift_rv
 rm -rf -- "$TB"; git -C "$CHK" reset -q --hard "$CAND"; rm -f "$CHK/untracked-drift"
+echo "  after drift removal: HEAD $(git -C "$CHK" rev-parse HEAD) branch $(git -C "$CHK" rev-parse --abbrev-ref HEAD); status: [$(git -C "$CHK" status --porcelain --ignored=no 2>&1 | tr '\n' ' ')]"
 t "drift removed: the checkout is a clean CAND again" clean_and_at "$CAND"
 t "raw-head check after rollback (no ISSUE-367 controls)" rawhead_run "$CHK/.env" "$PORT" check "$W/bl.json" none "$W/sunday.json"
 tn "raw-head check after rollback WITH the 1897 control (the old build serves it: the control has teeth)" rawhead_run "$CHK/.env" "$PORT" check "$W/bl.json" 1897 ""
