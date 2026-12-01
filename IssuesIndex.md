@@ -3,8 +3,8 @@
 **1 December 2026, D4 successor packet** (branch `claude/successor-packet-d4-20261201` from `dbbfc524`; draft PR; unapproved).
 - **Open issues (10):** 332, 348, 350, 351, 352, 357, 362, 367, 376 and **378 (new)**.
 - **351:** the successor packet for CAND `18a018d6` is prepared and DEV-rehearsed (SUCC4 13/13, Phase 4 15/15, release 192/0); [evidence](docs/v2/evidence/release-18a018d6-successor-20261201/evidence/README.md). P3 STOPs on 378 and P4 on the PENDING window. Release and R6 stay **NO-GO**; production untouched; tag not moved.
-- **378 (Medium, release/tests):** `18a018d6` fails `npm run typecheck` (five TS2345 in `tests/deploy-release.test.ts`; vitest 64/64). **Next:** owner chooses a fixed candidate or an approved scoped evidence statement.
-- **Owner inputs needed:** 378; sitting date and window; verify-bundle re-dating and reinstall; off-host endpoint qualification; approval statement; Astra review; after a merge-commit merge, move `afldb-gate-reviewed`.
+- **378 (Medium, release/tests):** `18a018d6` fails `npm run typecheck` (five TS2345 in `tests/deploy-release.test.ts`; vitest 64/64). **2 Dec:** owner chose a fixed candidate. Proposed `a21eeb05` (test-only, `release.mjs` unchanged; [draft PR #8](https://github.com/stuv1983/afldb/pull/8)) passes on DEV: typecheck exit 0, vitest 64/64; contrast `18a018d6` still has 5 errors. **Next:** review, owner D4 amendment, merge-commit merge, packet re-pin.
+- **Owner inputs needed:** 378 (adopt `a21eeb05` by amending D4, then merge PR #8); sitting date and window; verify-bundle re-dating and reinstall; off-host endpoint qualification; approval statement; Astra review; after a merge-commit merge, move `afldb-gate-reviewed`.
 
 Earlier:
 

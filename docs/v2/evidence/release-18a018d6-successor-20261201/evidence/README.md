@@ -67,6 +67,26 @@ pass 64/64 at runtime. `release.mjs build --typecheck off-host` requires evidenc
 (`deploy/release.mjs:1017-1019`), and no truthful evidence exists, so P3 carries `TC_EVIDENCE='PENDING'` and STOPs. Owner
 decision: (a) a new candidate with the typings fixed, or (b) an approved, scoped evidence statement.
 
+### Owner chose (a), 2 December 2026: proposed candidate `a21eeb05` (draft PR #8), NOT adopted
+
+Commit `a21eeb05c18f9885bb7fc7605e056a92201f23de` (parent BASE `dbbfc524`; branch `claude/issue-378-typings-20261202`;
+[draft PR #8](https://github.com/stuv1983/afldb/pull/8)) changes only `tests/deploy-release.test.ts` (+4/−2; blob `082ef080`,
+sha256 `4b9fc7b3…`). It types the `restartInstruction` hold-id call and the injected access-path fixture `P` at their definitions.
+Correction to the cause above: :638 is `restartInstruction(holdId = null)` (inferred `null | undefined`), not `parseAccessHold`;
+:1245, :1296, :1299 and :1317 are the `access = ACCESS_PATHS` parameter of `cmdPromote`/`cmdHostGate`. `deploy/release.mjs` is
+unchanged (blob `7b192a9a`).
+
+| # | File (script `typecheck/tc-i378.sh <ws> <expected commit>`) | Export | Where | Caller exit | Result | What it established |
+|---|---|---|---|---|---|---|
+| 11 | `typecheck/i378tc-fix-run.txt` | `a21eeb05` (tar sha256 `e3ce879f…`) | DEV workspace, removed | **0** | `I378 TC RESULT PASS` | fresh `npm ci` exit 0 (lock `984b4422…`); `npm run typecheck` exit 0, 0 TS errors; vitest 64/64; `release.mjs` sha256 `9b810a01…` = CAND's |
+| 12 | `typecheck/i378tc-contrast-run.txt` | `18a018d6` | DEV workspace, removed | 1 | `I378 TC RESULT FAIL (typecheck 2, vitest 0)` | the same harness still finds exactly 5 TS errors in CAND, so it discriminates |
+
+This packet still pins CAND `18a018d6`, and P3 still STOPs on `TC_EVIDENCE='PENDING'`. Adopting `a21eeb05` needs an owner
+amendment of D4, a merge-commit merge of PR #8 (P2 requires CAND to be an ancestor of `origin/main`) and a re-pin. The re-pin
+covers the CAND/PREP constants, `DELTA` `46e62d7b…` (2460 paths), `DELTA_EXEC` `d25f6b26…` (40 lines), `D4_DELTA` `37bfa08a…`
+(6 lines), the PINS §2 test blob and P3's `TC_EVIDENCE`. `TREE_APP_D4` `70807dd4…` is unchanged. A new `SREV4` and manifest pin,
+harness reruns and a review follow. Neither Astra nor an independent reviewer has reviewed `a21eeb05`.
+
 ## Independent review (1 December 2026)
 
 **Reviewer:** a fresh Claude agent in the `afldb-reviewer` role (Fable model family; the same role as the plan review, but a new

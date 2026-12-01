@@ -1,0 +1,37 @@
+== I378 TC 2026-12-01T19:26:03Z host=streamanator user=arm ws=/mnt/ssd/afldb-i378tc.aAjR7Q node=v22.23.2 npm=10.9.8
+cand.tar sha256 e3ce879f87b0ed037afb27aad3b0da438535156923324e5acb63e9e592f6d489
+git get-tar-commit-id = a21eeb05c18f9885bb7fc7605e056a92201f23de
+package-lock.json sha256 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+deploy/release.mjs sha256 9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182; tests/deploy-release.test.ts sha256 4b9fc7b30a9e4df9e6257cc04e5aa87c68c8e6ee78e78be0c330dd5e2a449acd
+PASS no node_modules in the export before npm ci
+-- npm ci 19:26:06
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages in 14s
+NPM CI EXIT 0 19:26:20
+-- npm run typecheck 19:26:20
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+TYPECHECK EXIT 0 19:28:17
+TS errors: 0
+-- vitest run tests/deploy-release.test.ts 19:28:17
+     [33m[2m✓[22m[39m ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves [33m 623[2mms[22m[39m
+     [33m[2m✓[22m[39m ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it [33m 1396[2mms[22m[39m
+     [33m[2m✓[22m[39m review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline [33m 912[2mms[22m[39m
+     [33m[2m✓[22m[39m fails a public asset whose bytes are not the release's, and one that is missing [33m 392[2mms[22m[39m
+       [33m[2m✓[22m[39m forwards --confirm-restart-invocation, before or after the positionals, and says so [33m 616[2mms[22m[39m
+       [33m[2m✓[22m[39m without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID) [33m 385[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m64 passed[39m[22m[90m (64)[39m
+[2m   Start at [22m 06:28:18
+[2m   Duration [22m 28.28s[2m (transform 348ms, setup 228ms, import 300ms, tests 27.38s, environment 0ms)[22m
+
+VITEST EXIT 0 19:28:47
+git status of export: clean export, no .git: absent
+I378 TC RESULT PASS a21eeb05c18f9885bb7fc7605e056a92201f23de
+CLEANUP workspace /mnt/ssd/afldb-i378tc.aAjR7Q removed: yes
