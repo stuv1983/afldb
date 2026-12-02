@@ -15,9 +15,9 @@ Every value below was derived with read-only Git from Git objects (`git rev-pars
 exactly (`DELTA` `a5a86e97…`, `DELTA_EXEC` `519f54c5…`, `TREE_APP` `a8c3623f…`), which validates the method.
 
 Roles: **CAND** `a21eeb05c18f9885bb7fc7605e056a92201f23de` (the release candidate; was `18a018d6c0862f4bf4c24e3f352ece3607bfff65`); **BASE**
-`1175f212491f92d5bf81b080a00a683646839cbd` (`main` and the peeled `afldb-gate-reviewed`, tag object `a9cbdb93`, 2 Dec; PREP; was `dbbfc524`, tag object `bab01eb0`); **OLD** `17822b29e6de2b6248cd7ada4221800fd81e0003` (stale candidate);
+`1175f212491f92d5bf81b080a00a683646839cbd` (`main` and the peeled `afldb-gate-reviewed`, tag object `a9cbdb93`, 2 Dec; was `dbbfc524`, tag object `bab01eb0`; history only: in the dated packet PREP is class L, read on the day by RUNBOOK §0a, never a literal); **OLD** `17822b29e6de2b6248cd7ada4221800fd81e0003` (stale candidate);
 **SERVE** `7d92042fd11010eaa20966e2f49ae7a93e286568` (serving, rollback target); **TESTED** `6953898083f184e9624996dc97b74884e5262250`
-(Astra's reviewed application); **REV** `b83a71307e53f82ba92d1d113ea10cfb1c84df9d` (installed-bundle revision); **SREV4** = the tested
+(Astra's reviewed application); **REV** `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` (installed-bundle revision, dated packet; was `b83a71307e53f82ba92d1d113ea10cfb1c84df9d`, superseded); **SREV4** = the tested
 commit of this directory's `scripts/` (RUNBOOK §0). **Dated packet (2 Dec):** `REV` moved to `3ba4f3eac1373cfbc518ba3af644bb8da317d19f`, the same commit as
 `SREV4`, because the re-dated G0 verify packet changed with the dated scripts in one commit (F-007); the roles stay distinct.
 
