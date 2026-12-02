@@ -50,8 +50,9 @@
 #         OWNER VERDICT G0 PASS line with one date= equal to the derived date and g0a-at= equal to the GO's verdict-at= (WRONG-DATE,
 #         missing/ambiguous date=, two verdict lines, g0a-at mismatch and a non-PASS or non-production verdict are refused); close
 #         archives to ...-morning-<derived date>; a month-end cycle (2026-12-31 -> 2027-01-01).
-#      R (MED 3): r1-ready.sh input 4 requires the WHOLE normalised approval file to be ONE RUNBOOK section 6 statement (parser round
-#         on 576b0ba2: the surrounding-prose word list is gone). The fixture approval is the staged RUNBOOK's own section 6 template
+#      R (MED 3): r1-ready.sh input 4 requires the WHOLE normalised approval file to be ONE RUNBOOK section 6 statement (after the
+#         review of 576b0ba2: the surrounding-prose word list is gone; after the review of e284bb78: a regular plain-ASCII file, only
+#         whitespace normalised, case-sensitive whatever BASHOPTS says; CRLF passes; backticks, NUL, BOM, NBSP and a symlink STOP). The fixture approval is the staged RUNBOOK's own section 6 template
 #         block with its placeholders filled and nothing else (the canonical form), and the fixture clone holds the verify packet it
 #         names. Positive controls (canonical; one line; surrounding whitespace), the owner's NEGATIVE CONTROL (the old six-substring
 #         test passes a partially filled template; r1-ready.sh STOPs on it), the canonical statement followed by "Decision: declined."
@@ -875,7 +876,7 @@ t "month-end: close $ND3 (the derived date): the archive is exactly $MD3 (the th
 
 echo "-- R. r1-ready.sh (finding (f); Astra r1 MED 3): the shipped bytes STOP on every pending input; a FIXTURE-NOT-APPROVED copy with every input filled PASSes (input 4 = ONE complete RUNBOOK section 6 statement); no network"
 RH=$W/rhome; mkdir -p "$RH"   # a private HOME for r1-ready.sh: no next-morning marker unless a test makes one
-rdy() { RDO=$( ( cd "$W" && env HOME="$RH" PATH="$SHIM:$PATH" bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }
+rdy() { RDO=$( ( cd "$W" && env HOME="$RH" PATH="$SHIM:$PATH" ${RDENV:-} bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }   # RDENV: extra NAME=VALUE for the caller's environment
 ckg() { git -C "$1" add -A && git -C "$1" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q --allow-empty -m "$2"; }
 PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128; R8X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 # The bundle carries no packet commit, so a fixture owner clone CKS holds (1) an OLDER re-pin's manifest, SREVO, then (2) exactly the
@@ -926,8 +927,9 @@ printf '%s\n' '#!/usr/bin/env bash' '  g0)' '    [ $# = 1 ] && [[ $1 =~ ^20[0-9]
 TPL=$(tr -d '\r' < "$SUCC/RUNBOOK.md" | awk '/^## 6\. /{s=1} s && /^```text$/{f=1; next} f && /^```$/{exit} f')
 tpl_shape() { local p; [ "$(grep -c . <<< "$TPL")" = 4 ] && [ "$(head -n 1 <<< "$TPL" | cut -c1-30)" = 'I approve the attended release' ] && grep -qF "CAND $CAND on <date>" <<< "$TPL" \
   && for p in '<date>' '<start>' '<end>' '<CUTOFF_LOCAL>' '<RESTART_BY_LOCAL>' 'SREV4 <40-hex>' 'with manifest <64-hex>' '<P_VERIFY>'; do [ "$(grep -oF -- "$p" <<< "$TPL" | wc -l)" = 1 ] || return 1; done \
-  && [ "$(tail -n 1 <<< "$TPL")" = 'Production release only; R6 and the reboot are not approved.' ] && [ "$(grep -o '<[^>]*>' <<< "$TPL" | wc -l)" = 8 ]; }
-t "the staged RUNBOOK section 6 template block: four lines, from 'I approve the attended release' to 'Production release only; R6 and the reboot are not approved.', naming CAND, each of its eight placeholders once and no other <...>" tpl_shape
+  && [ "$(tail -n 1 <<< "$TPL")" = 'Production release only; R6 and the reboot are not approved.' ] && [ "$(grep -o '<[^>]*>' <<< "$TPL" | wc -l)" = 8 ] \
+  && ! LC_ALL=C grep -q '[^ -~]' <<< "$TPL" && ! grep -q '`' <<< "$TPL"; }
+t "the staged RUNBOOK section 6 template block: four lines of plain ASCII with no backtick, from 'I approve the attended release' to 'Production release only; R6 and the reboot are not approved.', naming CAND, each of its eight placeholders once and no other <...>" tpl_shape
 pvof() { git -C "$CKX" cat-file blob "HEAD:$R7X/verify/SHA256SUMS" | sha256sum | cut -c1-64; }   # the verify packet r1-ready.sh derives: sha256 of the raw blob at CK HEAD
 stmt() { local cand="${A_CAND:-$CAND}" sd="${A_SD:-$SDX}" st="${A_ST:-10:30}" en="${A_EN:-12:30}" cu="${A_CU:-$SDX 11:30}" rb="${A_RB:-$SDX 11:35}" srev="${A_SREV:-$SREVX}" man="${A_MAN:-$MANX}" pv="${A_PV:-$(pvof)}"
   printf '%s\n' "$TPL" | sed -e "s|CAND $CAND on|CAND $cand on|" -e "s|<date>|$sd|" -e "s|<start>|$st|" -e "s|<end>|$en|" -e "s|<CUTOFF_LOCAL>|$cu|" -e "s|<RESTART_BY_LOCAL>|$rb|" \
@@ -997,6 +999,39 @@ t "the canonical statement under a '# Owner statement' heading (RUNBOOK section 
 t "the canonical statement indented, with blank lines and trailing blanks and a tab around it (surrounding whitespace only): READY RESULT PASS, exit 0" rd_fx_pass
 stmt | tr '\n' ' ' | apraw 'one line'
 t "the canonical statement as one line with no final newline: READY RESULT PASS, exit 0" rd_fx_pass
+stmt | sed 's/$/\r/' | apraw 'CRLF line ends'
+crlf_in() { [ "$(git -C "$CKX" cat-file blob "HEAD:$PK/APPROVAL-$SDX.md" | tr -cd '\r' | wc -c)" = 4 ]; }
+t "  ... the committed blob really holds four CR bytes (CRLF line ends)" crlf_in
+t "the canonical statement with CRLF line ends: READY RESULT PASS, exit 0" rd_fx_pass
+# Review of e284bb78 (LOW-1..LOW-4, INFO-5): only whitespace is free. Backticks, NUL and non-ASCII bytes, a symlink and an inherited
+# nocasematch are refused.
+NB='byte(s) other than printable ASCII, tab, CR and LF'
+{ echo '```'; stmt; echo '```'; } | apraw 'backtick fence'
+t "the canonical statement inside a bare backtick fence: PENDING approval '$NW', STOP" rd_ap "$NW"
+stmt | sed "s|CAND $CAND on|CAND \`$CAND\` on|" | apraw 'backticks round a field'
+t "the canonical statement with backticks round CAND (the old printed form; backticks are no longer removed): PENDING approval '$NW', STOP" rd_ap "$NW"
+{ stmt; printf '\0\0\0'; } | apraw 'NUL bytes after'
+nul_in() { [ "$(git -C "$CKX" cat-file blob "HEAD:$PK/APPROVAL-$SDX.md" | tr -cd '\0' | wc -c)" = 3 ]; }
+t "  ... the committed blob really holds three NUL bytes" nul_in
+t "the canonical statement followed by three NUL bytes: PENDING approval '3 $NB', STOP" rd_ap "holds 3 $NB"
+{ printf '\357\273\277'; stmt; } | apraw 'UTF-8 byte-order mark'
+t "the canonical statement saved with a UTF-8 byte-order mark: PENDING approval '3 $NB' (its own message), STOP" rd_ap "holds 3 $NB"
+{ stmt | sed '$d'; printf 'Production release only;\302\240R6 and the reboot are not approved.\n'; } | apraw 'non-breaking space'
+t "the canonical statement with one non-breaking space: PENDING approval '2 $NB', STOP" rd_ap "holds 2 $NB"
+sl_commit() { local b; b=$(stmt | tr '\n' ' ' | git -C "$CKX" hash-object -w --stdin) && git -C "$CKX" rm -q --cached "$PK/APPROVAL-$SDX.md" && rm -f "$CKX/$PK/APPROVAL-$SDX.md" \
+  && git -C "$CKX" update-index --add --cacheinfo "120000,$b,$PK/APPROVAL-$SDX.md" && git -C "$CKX" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q -m 'FIXTURE approval as a symlink blob'; }
+apprv; sl_commit
+sl_mode() { git -C "$CKX" ls-tree --full-tree HEAD -- "$PK/APPROVAL-$SDX.md" | grep -q '^120000 blob '; }
+t "  ... the approval at CKX HEAD is a symlink (mode 120000) whose target text is the canonical statement" sl_mode
+t "the approval committed as a symlink whose target is the statement: PENDING approval 'is not a regular file', STOP" rd_ap "at CK HEAD is not a regular file (120000 blob"
+git -C "$CKX" reset -q --hard HEAD~1
+nocase_live() { env BASHOPTS=nocasematch bash -c '[[ A == a ]]'; }
+t "  ... BASHOPTS=nocasematch in a caller's environment does switch bash to case-insensitive matching on this host" nocase_live
+stmt | sed 's/^I approve the/i APPROVE the/' | apraw 'wrong case'
+nocase_rd() { RDENV=BASHOPTS=nocasematch rd_ap "$1"; }
+t "'i APPROVE the attended release ...' with BASHOPTS=nocasematch exported by the caller: PENDING approval '$NW', STOP (nocasematch is unset by r1-ready.sh)" nocase_rd "$NW"
+apprv
+RDENV=BASHOPTS=nocasematch; t "the canonical statement with BASHOPTS=nocasematch in the caller's environment: READY RESULT PASS, exit 0" rd_fx_pass; RDENV=
 { stmt; stmt; } | apraw 'two statements'
 t "approval holding TWO complete statements: PENDING approval '$NW' (2 times), STOP" rd_ap "$NW ('I approve the attended release' 2 times, 'Production release only' 2 times in the normalised file)"
 printf 'Production release only. CAND %s, SREV4 %s, manifest %s, cutoff %s, restart by %s.\n' "$CAND" "$SREVX" "$MANX" "$SDX 11:30" "$SDX 11:35" | apraw 'old scattered style'

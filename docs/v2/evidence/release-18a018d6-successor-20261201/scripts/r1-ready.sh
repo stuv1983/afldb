@@ -13,12 +13,15 @@
 #   2. the promotion window: CUTOFF_LOCAL and RESTART_BY_LOCAL of r1-p4-gate-promote.sh (on the sitting date; restart-by after the
 #      cutoff and at most 30 minutes after it);
 #   3. the type-check evidence: TC_EVIDENCE of r1-p3-build.sh names the full CAND;
-#   4. the owner approval (Astra r1 MED 3; the WHOLE file since the parser round on 576b0ba2):
-#      docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's HEAD, NORMALISED (CR and backticks
-#      removed, tabs and newlines made spaces, runs of spaces made one, leading and trailing whitespace dropped), must BE the one
-#      complete RUNBOOK section 6 statement and nothing else: the anchored template matches the entire normalised file. A heading, a
-#      label, a note, a decision or any other text before or after it, a second statement and a partial, reworded or split one are
-#      refused. RUNBOOK section 6 prints no heading, so none is permitted; explanatory notes belong in the sitting record. Every field
+#   4. the owner approval (Astra r1 MED 3; the WHOLE file, after the review of 576b0ba2):
+#      docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's HEAD must be a regular file (mode
+#      100644; not a symlink, submodule or directory) of plain ASCII: printable characters, tab, CR and LF only (a byte-order mark,
+#      UTF-16, NUL, a non-breaking space or any other byte is refused). NORMALISED (CR removed, tabs and newlines made spaces, runs of
+#      spaces made one, leading and trailing whitespace dropped; nothing else is removed), it must BE the one complete RUNBOOK section 6
+#      statement and nothing else: the anchored template matches the entire normalised file, case-sensitively (nocasematch is unset
+#      above, whatever BASHOPTS says). A heading, a label, a note, a decision, backticks or any other text before, after or inside it,
+#      a second statement and a partial, reworded or split one are refused. RUNBOOK section 6 prints no heading, so none is
+#      permitted; explanatory notes belong in the sitting record. Every field
 #      must equal its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet literal exists for
 #      them: they must be real times, start before end, start before the cutoff time and the restart deadline no later than the end);
 #      the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet = sha256 of
@@ -33,7 +36,7 @@
 #   7. no unclosed next-morning cycle (re-pin r2, R2-002): ~/afldb-r9-accept/.r1-next-morning must not exist (an earlier cycle's
 #      row N step (6) close was not run; this sitting's row 1 would otherwise write into that morning's directory).
 # Usage: bash "$SUCC4/r1-ready.sh" <CK> <SREV4 40 hex> <manifest digest 64 hex>
-set -uo pipefail; export LC_ALL=C
+set -uo pipefail; export LC_ALL=C; shopt -u nocasematch   # case-sensitive matching even if BASHOPTS exported nocasematch
 CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
 PKT=docs/v2/evidence/release-18a018d6-successor-20261201
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
@@ -84,13 +87,18 @@ apre='^I approve the attended release of CAND ([0-9a-f]{40}) on (20[0-9]{2}-[0-9
 hm() { [[ $1 =~ ^([01][0-9]|2[0-3]):([0-5][0-9])$ ]] && echo $((10#${BASH_REMATCH[1]} * 60 + 10#${BASH_REMATCH[2]})); }   # HH:MM -> minutes
 nocc() { grep -oF -- "$1" <<< "$2" | wc -l; }   # occurrences of the fixed string $1 in $2
 if [ "$SD_OK" != 1 ] || [ "$WIN_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date and window ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"
-elif ! A=$(git -C "$CK" show "HEAD:$PKT/APPROVAL-$SD.md" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
+elif ! AM=$(git -C "$CK" ls-tree --full-tree HEAD -- "$PKT/APPROVAL-$SD.md" 2> /dev/null) || [ -z "$AM" ]; then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
+elif are=$'^100644 blob ([0-9a-f]{40,64})\t'; [[ ! $AM =~ $are ]]; then
+  pend approval "$PKT/APPROVAL-$SD.md at CK HEAD is not a regular file (${AM%%$'\t'*}): a symlink, submodule, directory or executable file is refused"
+elif AB=${BASH_REMATCH[1]}; NB=$(git -C "$CK" cat-file blob "$AB" 2> /dev/null | tr -d '\t\n\r -~' | wc -c); NB=${NB//[!0-9]/}; [ "${NB:-x}" != 0 ]; then
+  pend approval "$PKT/APPROVAL-$SD.md holds ${NB:-unreadable} byte(s) other than printable ASCII, tab, CR and LF (a UTF-8 byte-order mark, UTF-16, NUL, a non-breaking space or another non-ASCII character): save it as plain ASCII text"
+elif ! A=$(git -C "$CK" cat-file blob "$AB" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md cannot be read at CK HEAD"
 elif ! git -C "$CK" cat-file -e "HEAD:$R7/verify/SHA256SUMS" 2> /dev/null || ! PV=$(git -C "$CK" cat-file blob "HEAD:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64) || [[ ! $PV =~ ^[0-9a-f]{64}$ ]]; then
   pend approval "$R7/verify/SHA256SUMS is absent at CK HEAD: the approval's verify packet cannot be checked"
 elif PVR=$(git -C "$CK" show "HEAD:$R8/OWNER-PROCEDURE.md" 2> /dev/null | grep -oE 'P_VERIFY=[0-9a-f]{64}' | sort -u); [ "$(grep -c . <<< "$PVR")" != 1 ] || [ "${PVR#P_VERIFY=}" != "$PV" ]; then
   pend approval "the reviewed verify-packet pin (P_VERIFY= in $R8/OWNER-PROCEDURE.md at CK HEAD: ${PVR//$'\n'/ }) is absent, not one value, or not ${PV:0:12} (the sha256 of $R7/verify/SHA256SUMS at CK HEAD): the approval's verify packet cannot be checked as the reviewed one"
 else
-  T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }   # the WHOLE file, normalised
+  T=$(printf '%s\n' "$A" | tr -d '\r' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }   # the WHOLE file, normalised (whitespace only)
   if [[ $T == *'<'*'>'* || $T == *PENDING* ]]; then pend approval "$PKT/APPROVAL-$SD.md still holds a <...> placeholder or PENDING (an unfilled template is not an approval)"
   elif [[ ! $T =~ $apre ]]; then   # anchored at both ends against the entire normalised file: nothing before or after the statement
     pend approval "$PKT/APPROVAL-$SD.md is not exactly one RUNBOOK section 6 statement and nothing else ('$APH' $(nocc "$APH" "$T") times, '$APS' $(nocc "$APS" "$T") times in the normalised file): a heading, note, decision or other text around it, or a second, partial, reworded or split statement, is refused"
