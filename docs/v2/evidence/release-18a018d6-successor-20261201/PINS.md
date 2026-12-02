@@ -108,9 +108,9 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 
 ## 5. The new packet's own pins
 
-`SREV4` = `b95e09405675816e1e3699cb0b92d88ebd08307e` and the `scripts/SHA256SUMS` digest `88a0eace19af216baa031ca887913c8633b9fa7fe5471f856c2c49b9a4382f9b`
-(13 members, 14 entries; Astra r1 with the fixes from the independent review of `ad281598`, answering Astra's review of `afe99c12`) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
-Superseded: `5a52f7cd…` / `02654dfd…` (2 Dec, Astra r1 before its independent review), `59a39c20…` / `9613bd23…` (2 Dec, re-pin r2), `13c176a0…` / `076612e5…` (2 Dec, first D4-amended pin) and the 1 Dec `f83c19cc…` / `fe9431c5…` (11 members).
+`SREV4` = `52ebccedc1113998a55fa22f657ca2a4185023ea` and the `scripts/SHA256SUMS` digest `6f36ea6a30b39f26f5f7173606b1df30e0c8d332ba34a6ee19701fbcaabfd9da`
+(13 members, 14 entries; Astra r1 parser round on `576b0ba2`: row 0 validates the whole approval file; only `r1-ready.sh` changed) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
+Superseded: `b95e0940…` / `88a0eace…` (2 Dec, Astra r1 with the fixes from the independent review of `ad281598`; head `576b0ba2`), `5a52f7cd…` / `02654dfd…` (2 Dec, Astra r1 before its independent review), `59a39c20…` / `9613bd23…` (2 Dec, re-pin r2), `13c176a0…` / `076612e5…` (2 Dec, first D4-amended pin) and the 1 Dec `f83c19cc…` / `fe9431c5…` (11 members).
 The approval's verify-packet field is not pinned here: row 0 requires it to equal both the sha256 of `review-fixes-r7-20261128/verify/SHA256SUMS`
 and the one `P_VERIFY=` value in `review-fixes-r8-20261128/OWNER-PROCEDURE.md`, both at the owner's clone HEAD (today `60650b37…` above, which
 accepts only 24–29 Nov; a re-dated packet changes both, RUNBOOK §5 item 2). `AMENDED.diff` shows every member at the new `SREV4` against the 1 Dec one.
