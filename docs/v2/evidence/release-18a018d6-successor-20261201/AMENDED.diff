@@ -1,7 +1,7 @@
-# AMENDED.diff (D4 amended, 2 Dec 2026; re-pin r2): every scripts/ member at SREV4 59a39c200f6e2f0909dc23ac2a845af12eecf8e9 against the 1 Dec SREV4
-# f83c19ccd9bf44e68f019fd0bbf36c5299acf83e (git diff --no-renames f83c19cc 59a39c20 -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts). Generated from Git objects; not a packet member.
+# AMENDED.diff (D4 amended, 2 Dec 2026; Astra r1): every scripts/ member at SREV4 5a52f7cdd0d8b18311db84c683b59199fdf25a27 against the 1 Dec SREV4
+# f83c19ccd9bf44e68f019fd0bbf36c5299acf83e (git diff --no-renames f83c19cc 5a52f7cd -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts). Generated from Git objects; not a packet member.
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
-index 254b0a9f..c082e8fb 100644
+index 254b0a9f..82e31fc4 100644
 --- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
 @@ -1,11 +1,13 @@
@@ -17,16 +17,16 @@ index 254b0a9f..c082e8fb 100644
 -0cc5d412952801213e3b61bf2888da439a15acd591d823d6ece6074891d55391  r1-rollback.sh
 -ea85c56a6ed2fc7f9628adc6828d3d352f4507e8d11b4735c5c51e03c4c61bba  r1-s9-public-smoke.sh
 +1f208a6c87fb9ffe0688043e0488cfabfa9931cf308c6a6db65e915703c5b1be  r1-browser.cjs
-+158f328bda90a3aa332ea90476635a8c809f8b12a05ad2c4b40a36cc6bfdf15f  r1-next-morning.sh
++dcef202c2ed51d101d9b01547e56295409667b236ca7ca55518db5da56919ac8  r1-next-morning.sh
 +ccdd365cda441fafd67e1ebd8e4beee836ea9041a34d1ccc784d39f17e8339f2  r1-p1-precheck.sh
-+43cabafa25b28b88c27a7ee7fe02517c8562796688b0aa68061ec68d5353d2b3  r1-p2-ff.sh
++7ae330766336099876ac1b7565a22257a1045db214017f08708a6a1ece9210e7  r1-p2-ff.sh
 +d2e81dbb8b3e897579ba7abff8a7d5e9e48c7d652b1a846c2b5e0a89e9468c89  r1-p3-build.sh
 +4b7ba8c828944c730d3653b720ab7e6c83b8004b3869540cfb5aecfb87f928bc  r1-p3b-build-check.sh
-+6a20ecafab18a1865c4f31e7adb2e2e664d80ae5214486975f0f57a23a665e51  r1-p4-gate-promote.sh
++fe30d04381f3f8dfc050332e8dd4ac9df4735387a0c87d4369e0f55db43535c2  r1-p4-gate-promote.sh
 +5daa9da01c9e671c5ed33c98dd9dce34b93a496f082c1e03037ba0f86b3eabba  r1-p5-accept.sh
 +977dbacc991f45169f5ecba0266f22a0bff1999f5b6f7a963e35df4155d6be1b  r1-p6-observe.sh
-+2c9efd8b55bfc0c13a22dabdecc3f704263f08cc4581bb548fc9891b77cf3ba3  r1-rawhead.sh
-+af69449b37e9eb6664301d1894b9be1bc836fa991e19835193e21eca6a4a7f2d  r1-ready.sh
++7a6c338e9b175f68db1ea44c218f9c4a3377dad5382e0d7b26c0ac82c3789cfb  r1-rawhead.sh
++1bf6dcc950c3c4d9250dd9acd7bc83b2cb5119078f6dd03e9087b8dc79382282  r1-ready.sh
 +e63ef2b604037583155606e6ac6bf1f4b1e3e72b85344faf2acbf95d4011723e  r1-rollback.sh
 +f8b6642cc3b9585584b7de689bdab5f04a15fa51a05df44962468c4530ba1cbc  r1-s9-public-smoke.sh
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs
@@ -95,17 +95,18 @@ index cb8e5cc5..51a2ee24 100644
  const T_404 = 'Page not found | AFLDB';
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-next-morning.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-next-morning.sh
 new file mode 100644
-index 00000000..a96bc7ac
+index 00000000..6aa0b9ea
 --- /dev/null
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-next-morning.sh
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,131 @@
 +#!/usr/bin/env bash
-+# r1-next-morning.sh (D4 amended, 2 Dec 2026, re-pin r2; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
++# r1-next-morning.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
 +# backup acceptance, required whenever P2 ran (P2 changes the checkout's tools/maintenance/scheduled-backup.sh, which the nightly
 +# backup units run). WORKSTATION (Git Bash), local files only: it contacts no host and changes nothing on production.
 +# It keeps the owner's G0 path byte-for-byte (OWNER-PROCEDURE section A blocks; no installed bundle is touched) and adds three
 +# workstation steps around it:
-+#   preserve <SITTING_DATE>  BEFORE the morning's 4.4: moves the sitting's evidence directory ~/afldb-r9-accept (AC, ws-vars) to
++#   preserve <SITTING_DATE>  BEFORE the morning's 4.4 (Astra r1: SITTING_DATE must be the SITTING_DATE literal of the staged
++#                            r1-p2-ff.sh beside this script, else STOP, exit 2, nothing moved): moves the sitting's evidence directory ~/afldb-r9-accept (AC, ws-vars) to
 +#                            ~/afldb-r9-accept-sitting-<SITTING_DATE> (refused if that exists: never overwritten, never merged), then
 +#                            makes a NEW empty AC holding only the marker .r1-next-morning (the move time). So the sitting's 4.4, 4.5,
 +#                            4.6, gate and acceptance files are kept as they were, and nothing from the sitting can be re-used.
@@ -113,10 +114,17 @@ index 00000000..a96bc7ac
 +#                            the new AC, newer than the marker, not byte-equal to the preserved sitting copies, 4.4 and 4.5 starting
 +#                            with BOOT-ID and ACCESS-EPOCH lines. Otherwise: EVIDENCE STOP (stale or missing OWNER evidence; repeat
 +#                            4.4-4.6; NOT a backup failure).
-+#   classify <NEXT_DATE>     AFTER ws-gate-g0 (G0DATE=<NEXT_DATE>) and ws-accept: one verdict line that separates
++#   classify <NEXT_DATE>     AFTER ws-gate-g0 (G0DATE=<NEXT_DATE>) and ws-accept. Astra r1 (MED 2): NEXT_DATE must be the next
++#                            calendar date after the marker's sitting= date (derived here, month and year ends included), else STOP,
++#                            exit 2, nothing classified. Then one verdict line that separates
 +#                              PASS            GATE ACCEPT RELEASE-G0 GO transport=production carrying checker-rev=,
-+#                                              authority-record= and wrapper-packet= (OWNER-PROCEDURE ws-accept), exit 0: the first
-+#                                              sealed backup under CAND's script is accepted;
++#                                              authority-record= and wrapper-packet= (OWNER-PROCEDURE ws-accept), exit 0, AND g0.txt
++#                                              has exactly one line beginning "OWNER VERDICT " (as the checker requires), an "OWNER
++#                                              VERDICT G0 PASS transport=production" line with exactly one date= field equal to
++#                                              NEXT_DATE and g0a-at= equal to the GO line's verdict-at=: the first sealed backup
++#                                              under CAND's script is accepted;
++#                              WRONG-DATE      that GO, but its verdict date= is another day: not an acceptance, not a failure (owner);
++#                              (a GO whose verdict line or date= is missing or ambiguous is EVIDENCE: repeat the gate);
 +#                              BACKUP FAILURE  the G0 core reports a failed backup check (a FAIL line of the sealed origin, PID 1's
 +#                                              Result=, the FAILED marker or arm's state; or G0 PROD RESULT FAIL) AND the wrapper's own
 +#                                              verdict is OWNER VERDICT G0 STOP "the production verifier answered STOP": an incident
@@ -128,7 +136,8 @@ index 00000000..a96bc7ac
 +#                                              the gate; NOT a backup failure;
 +#                              UNCLASSIFIED    anything else: the owner reads g0.txt and accept.txt (treated as a possible incident).
 +#   close <NEXT_DATE>        LAST, whatever classify said (re-pin r2, independent review R2-002): moves the morning's AC, marker
-+#                            included, to ~/afldb-r9-accept-morning-<NEXT_DATE> (refused if that exists), leaving NO AC. So a later
++#                            included, to ~/afldb-r9-accept-morning-<NEXT_DATE> (refused if that exists), leaving NO AC. Astra r1:
++#                            NEXT_DATE must be the same derived date as classify's (else STOP, exit 2, AC and marker left in place). So a later
 +#                            sitting starts a fresh AC, its row 1 cannot overwrite this morning's record, and its own next morning
 +#                            cannot be judged against this cycle's marker. r1-ready.sh (row 0) STOPs while an unclosed marker exists.
 +# Usage: bash "$SUCC4/r1-next-morning.sh" preserve <SITTING_DATE> | check | classify <NEXT_DATE> | close <NEXT_DATE>
@@ -136,10 +145,20 @@ index 00000000..a96bc7ac
 +AC=$HOME/afldb-r9-accept; MK=$AC/.r1-next-morning
 +isdate() { [[ $1 =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ]; }
 +mk() { sed -n "s/^$1=//p" "$MK" 2> /dev/null | head -n 1; }
++nextday() { date -u -d "$1 + 1 day" +%F 2> /dev/null; }   # the next calendar date (month and year ends included)
++morning() { # NEXT_DATE MODE: sets SDM (the marker's sitting date) and DND (its next calendar date); 0 only when NEXT_DATE is DND
++  SDM=$(mk sitting); DND=
++  isdate "$SDM" && DND=$(nextday "$SDM") && isdate "$DND" || { echo "STOP marker $MK names no valid sitting date (${SDM:-none}), so the next morning cannot be derived; nothing was $3"; return 1; }
++  [ "$1" = "$DND" ] || { echo "STOP $2 $1: the next morning of the preserved sitting $SDM (marker $MK) is $DND, and $2 takes exactly that date (the gate's G0DATE); nothing was $3"; return 1; }
++}
 +MODE=${1:-}
 +case $MODE in
 +preserve)
 +  SD=${2:-}; isdate "$SD" || { echo "STOP usage: preserve <SITTING_DATE YYYY-MM-DD>"; exit 2; }
++  # Astra r1 MED 2: the marker's sitting date is bound to the packet, not only typed: it must be the SITTING_DATE literal of the
++  # staged r1-p2-ff.sh beside this script (the P2 that ran), so the next morning derived from it is the first one after P2.
++  LS=$(sed -n "s/^SITTING_DATE='\([^']*\)'.*\$/\1/p" "$(dirname "$0")/r1-p2-ff.sh" 2> /dev/null)
++  [ "$(grep -c . <<< "$LS")" = 1 ] && [ "$LS" = "$SD" ] || { echo "STOP $SD is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '${LS:-unreadable}'): preserve takes exactly the sitting at which P2 ran; nothing was moved"; exit 2; }
 +  DEST=$HOME/afldb-r9-accept-sitting-$SD
 +  [ -d "$AC" ] && [ ! -L "$AC" ] || { echo "STOP $AC is not a directory: there is no sitting evidence to preserve (owner); nothing was moved"; exit 1; }
 +  [ ! -e "$MK" ] || { echo "STOP $AC already holds a next-morning marker (sitting $(mk sitting), preserved at $(mk at)): preserve runs once per morning; if that is an earlier cycle, its row N step (6) close was not run (owner); nothing was moved"; exit 1; }
@@ -169,11 +188,25 @@ index 00000000..a96bc7ac
 +classify)
 +  ND=${2:-}; isdate "$ND" || { echo "STOP usage: classify <NEXT_DATE YYYY-MM-DD> (the G0DATE used)"; exit 2; }
 +  [ -f "$MK" ] || { echo "NEXT-MORNING RESULT UNCLASSIFIED: no marker $MK: these files cannot be told from the sitting's"; exit 1; }
++  morning "$ND" classify classified || exit 2   # Astra r1 MED 2: the date is derived from the preserved sitting, never only typed
 +  for n in g0.txt accept.txt accept.exit; do [ -s "$AC/$n" ] && [ "$(stat -c %Y "$AC/$n")" -gt "$(mk at)" ] || { echo "NEXT-MORNING RESULT EVIDENCE: $AC/$n is missing or older than the marker: run ws-gate-g0 and ws-accept this morning; NOT a backup failure"; exit 1; }; done
 +  G=$(cat "$AC/g0.txt"); A=$(cat "$AC/accept.txt"); AX=$(tr -dc 0-9 < "$AC/accept.exit")
 +  LAST=$(grep -E '^GATE ACCEPT ' <<< "$A" | tail -n 1)
++  # Astra r1 MED 2: as the acceptance checker requires (afldb-gate-accept.sh (d)), g0.txt holds exactly one line that begins "OWNER
++  # VERDICT " (the wrapper's own; relayed host copies are prefixed "[relayed, neutralised] "). For a PASS it must be the G0 PASS of
++  # transport=production, with exactly one date= field (the date the gate judged) equal to ND, and its g0a-at= must equal the GO
++  # line's verdict-at= (so g0.txt is the transcript the checker accepted, not one regenerated after ws-accept).
++  VL=$(grep -E '^OWNER VERDICT ' <<< "$G"); VN=$(grep -c . <<< "$VL"); VD=$(grep -oE '(^| )date=[^ ]*' <<< "$VL" | sed 's/^ //'); GD=
++  VA=$(grep -oE ' g0a-at=[^ ]+' <<< "$VL" | sed 's/^ g0a-at=//'); LA=$(grep -oE ' verdict-at=[^ ]+' <<< "$LAST" | sed 's/^ verdict-at=//')
++  if [ "$VN" = 1 ] && [ "$(grep -c . <<< "$VD")" = 1 ] && [[ $VD =~ ^date=([0-9]{4}-[0-9]{2}-[0-9]{2})$ ]]; then GD=${BASH_REMATCH[1]}; fi
 +  if [ "$AX" = 0 ] && [[ $LAST == "GATE ACCEPT RELEASE-G0 GO transport=production "* && $LAST == *" checker-rev="* && $LAST == *" authority-record="* && $LAST == *" wrapper-packet="* ]]; then
-+    echo "NEXT-MORNING RESULT PASS: $LAST"; echo "  the first sealed backup and its off-host copy after P2, for $ND, are accepted"; exit 0; fi
++    if [ -z "$GD" ] || [[ $VL != "OWNER VERDICT G0 PASS transport=production "* ]]; then
++      echo "NEXT-MORNING RESULT EVIDENCE: the GO cannot be bound to $ND: g0.txt has $VN line(s) beginning 'OWNER VERDICT' with $(grep -c . <<< "$VD") date= field(s) (need exactly one, an OWNER VERDICT G0 PASS transport=production line with one date=); repeat ws-gate-g0 with G0DATE=$ND and ws-accept; NOT a backup failure, NOT an acceptance"; exit 1; fi
++    if [ "$(grep -c . <<< "$VA")" != 1 ] || [ "$(grep -c . <<< "$LA")" != 1 ] || [ "$VA" != "$LA" ]; then
++      echo "NEXT-MORNING RESULT EVIDENCE: g0.txt is not the verdict the checker accepted (g0a-at=${VA:-none}, the GO line's verdict-at=${LA:-none}); repeat ws-gate-g0 with G0DATE=$ND and ws-accept; NOT a backup failure, NOT an acceptance"; exit 1; fi
++    if [ "$GD" != "$ND" ]; then
++      echo "NEXT-MORNING RESULT WRONG-DATE: the gate accepted a G0 verdict for $GD, not $ND (the next morning of the sitting $SDM): NOT an acceptance of the first backup after P2 and NOT a backup failure; a G0 for $ND can run only on $ND: the owner decides"; exit 1; fi
++    echo "NEXT-MORNING RESULT PASS: $LAST"; echo "  the first sealed backup and its off-host copy after P2, for $ND (the next morning of the sitting $SDM; G0 verdict date=$GD), are accepted"; exit 0; fi
 +  # The core's FAIL lines are relayed host text (afldb-verify-call.sh show() prints them unprefixed); they count only beside the
 +  # wrapper's own authenticated verdict that the production verifier answered STOP.
 +  BF=$(grep -E '^(FAIL (scheduled origin|afldb-backup\.service|FAILED marker|arm.s backup state)|G0 PROD RESULT FAIL)' <<< "$G")
@@ -190,8 +223,8 @@ index 00000000..a96bc7ac
 +close)
 +  ND=${2:-}; isdate "$ND" || { echo "STOP usage: close <NEXT_DATE YYYY-MM-DD> (the G0DATE used)"; exit 2; }
 +  [ -d "$AC" ] && [ ! -L "$AC" ] && [ -f "$MK" ] || { echo "STOP $AC holds no next-morning marker: nothing to close (run preserve first); nothing was moved"; exit 1; }
-+  SDM=$(mk sitting); isdate "$SDM" && [[ $ND > $SDM ]] || { echo "STOP $ND is not after the marker's sitting date ${SDM:-none}; nothing was moved"; exit 2; }
-+  MD=$HOME/afldb-r9-accept-morning-$ND
++  morning "$ND" close moved || exit 2   # Astra r1 MED 2: the same derived date as classify; the archive is named by it
++  MD=$HOME/afldb-r9-accept-morning-$DND
 +  [ ! -e "$MD" ] && [ ! -L "$MD" ] || { echo "STOP $MD already exists: never overwritten or merged; nothing was moved"; exit 1; }
 +  mv -T -- "$AC" "$MD" || { echo "STOP cannot move $AC to $MD; check both by hand"; exit 1; }
 +  echo "NEXT-MORNING CLOSED $MD (sitting $SDM, $(find "$MD" -maxdepth 1 -type f | wc -l) files incl. the marker, kept unchanged); there is no $AC now";;
@@ -373,16 +406,17 @@ index bfa618b8..3ba36e49 100644
  echo "P1 RESULT PASS"
  }
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
-index db3eb379..de6d131f 100644
+index db3eb379..3eae1e56 100644
 --- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
-@@ -1,17 +1,18 @@
+@@ -1,20 +1,22 @@
  #!/usr/bin/env bash
  # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p2-ff.sh at 18a018d6, sha256 a54fbd952f55a5b91ddb4cab9e6d9a823f9bf660b31366a3f2ef137820c69b91.
 -# Roles: BASE/main = dbbfc524 (merge commit; never a release target; PREP is origin/main and must descend from CAND); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
 +# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target; PREP is origin/main and must descend from CAND); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
  # Executable changes (p2_checks only; the r12 use lease block and main are untouched): constants re-pinned (OLD added; DELTA 2460 paths, DELTA_EXEC 40 lines, D4_DELTA, TREE_APP, TREE_APP_D4); start HEAD in {SERVE, OLD, CAND}; new checks TESTED..OLD ancestry and records-only, OLD..CAND ancestry, TREE_APP of OLD = TESTED, D4_DELTA of OLD..CAND = the six D4 paths, TREE_APP_D4 of CAND = TESTED; the final file listing prints same/CHANGED against SERVE and against OLD (and adds deploy/release.mjs to it).
 +# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; the start and post-merge checkout checks require `git status` exit 0 with empty porcelain (r1_start_checkout, r1_at_cand); DELTA, DELTA_EXEC and D4_DELTA re-derived for a21eeb05 (TREE_APP and TREE_APP_D4 unchanged).
++# ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, MED 1; PREPARED, NOT RUN, NOT APPROVED): p2_checks STOPs when `git fetch origin` fails, before origin/main is read, so a cached origin/main equal to PREP can no longer pass for the remote's.
  # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p2-ff.sh of release-17822b29, the original
  # (sha256 d3dfe89318ae07ffc43aa0de6c8190c42e8d8a80815217932d1b1682ceb8ffc9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
  # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
@@ -398,8 +432,12 @@ index db3eb379..de6d131f 100644
 +# and the R6 helpers run checkout files, so from now on they run the a21eeb05 versions (printed at the end, same/CHANGED against
  # both SERVE and OLD). Two of the six D4 paths are maintenance scripts (tools/maintenance/scheduled-backup.sh and offhost-pull.sh);
  # this script does not assert that R6's pinned blobs are unchanged at CAND.
- # STOP before any change when: origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
-@@ -23,27 +24,24 @@
+-# STOP before any change when: origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
++# STOP before any change when: `git fetch origin` fails; origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
+ # TESTED 69538980 (Astra: READY FOR ATTENDED APPLICATION RELEASE) not an ancestor of OLD, or OLD not an ancestor of CAND; the
+ # 7d92042f..CAND raw delta (2460 paths, every blob) != the reviewed sha256; its non-records part (40 paths) != the reviewed
+ # sha256; any migration, dependency, Next config, unit or drop-in change SERVE..CAND; deploy/server-cluster.mjs at CAND != the
+@@ -23,28 +25,27 @@
  # deploy/post-install-check.sh, deploy/release.mjs, tests/deploy-release.test.ts, tests/deploy-web-unit.test.ts,
  # tools/maintenance/offhost-pull.sh, tools/maintenance/scheduled-backup.sh); the executable tree minus those six paths of CAND or
  # TESTED != the reviewed pin (so CAND's application tree is the reviewed 69538980 tree except the six D4 paths).
@@ -432,10 +470,14 @@ index db3eb379..de6d131f 100644
 -  [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || { echo "STOP not on main"; return 1; }
 -  [ -z "$(git status --porcelain)" ] || { echo "STOP checkout not clean"; return 1; }
 -  echo "PASS start state $HEAD0 on main, clean"
-   git fetch origin
+-  git fetch origin
++  # Astra r1 MED 1 (2 Dec): p2_checks runs as `p2_checks ... || exit 1`, where set -e is off, so a failed fetch must be caught here; a
++  # cached refs/remotes/origin/main left by an earlier fetch would otherwise be compared with PREP as if it were the remote's.
++  git fetch origin || { local rc=$?; echo "STOP git fetch origin failed (exit $rc): origin/main cannot be confirmed against the approved pin; HEAD and the working tree are unchanged"; return 1; }
    OM=$(git rev-parse refs/remotes/origin/main); echo "origin/main = $OM"
    [ "$OM" = "$PREP" ] || { echo "STOP unexpected remote drift: origin/main is $OM, the approved pin is $PREP"; return 1; }
-@@ -77,9 +75,8 @@ p2_checks() { # checkout prep
+   git cat-file -e "$CAND^{commit}" && git cat-file -e "$OLD^{commit}" && git cat-file -e "$TESTED^{commit}" || { echo "STOP CAND, OLD or TESTED missing"; return 1; }
+@@ -77,9 +78,8 @@ p2_checks() { # checkout prep
    echo "PASS application tree minus the six D4 paths: CAND = 69538980 = $TREE_APP_D4"
    if [ -n "$hook" ]; then $hook || return 1; fi   # r12: the hold is re-checked under the lease, the last act before the merge
    if [ "$HEAD0" != "$CAND" ]; then git merge --ff-only "$CAND"; else echo "NOTE start HEAD already CAND (re-run): no merge"; fi
@@ -447,7 +489,7 @@ index db3eb379..de6d131f 100644
    for f in tools/maintenance/scheduled-backup.sh tools/maintenance/backup.sh tools/maintenance/restore-test.sh tools/maintenance/revalidate-season.ts \
             src/lib/acquisition/season-revalidation.ts deploy/post-install-check.sh deploy/release.mjs deploy/afldb-settle-afl-api.sh deploy/afldb-settle-failure-status.sh \
             deploy/Caddyfile.production deploy/host-policy/needrestart-afldb-hold.conf deploy/host-policy/apt-52-afldb-unattended.conf; do
-@@ -127,6 +124,56 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
+@@ -127,6 +127,56 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
  }
  # --- end of the r12 use lease
  
@@ -504,7 +546,7 @@ index db3eb379..de6d131f 100644
  main() {
  set -euo pipefail; export LC_ALL=C
  trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
-@@ -135,8 +182,9 @@ CHK=/home/arm/projects/afldb
+@@ -135,8 +185,9 @@ CHK=/home/arm/projects/afldb
  PREP=${1:?PREP}; [[ $PREP =~ ^[0-9a-f]{40}$ ]]; HOLD_ID=${2:?HOLD_ID}
  echo "== R1 P2 $(date -u +%FT%TZ)"
  { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
@@ -738,16 +780,17 @@ index 9fd29bd2..76b211df 100644
  }
  if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
-index 88a76b00..d6524958 100644
+index 88a76b00..4cab5d88 100644
 --- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
-@@ -1,15 +1,16 @@
+@@ -1,15 +1,17 @@
  #!/usr/bin/env bash
  # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p4-gate-promote.sh at 18a018d6, sha256 1f07eb8fd9d0743c59b18665ac4d48041bf80a1fd37083ed46e6a3861180a822.
 -# Roles: BASE/main = dbbfc524 (merge commit; never a release target); CAND = 18a018d6c0862f4bf4c24e3f352ece3607bfff65 (release id prefix 18a018d6c086-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
 +# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
  # Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
 +# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain); RESTART_BY_LOCAL at most 30 minutes after CUTOFF_LOCAL.
++# ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, LOW R2-008; PREPARED, NOT RUN, NOT APPROVED): before the checkout check and the lease, P4 requires today's Australia/Melbourne date to be the date of CUTOFF_LOCAL (r1_sitting_date, real zone data), so a leftover unpromoted a21eeb05c18f-* build cannot be promoted on another day.
  # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p4-gate-promote.sh of release-17822b29, the original
  # (sha256 3a8a2f386ec7b52782a353d09d190556977401258f1a2ca4825c3335530c6fb9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
  # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
@@ -761,7 +804,7 @@ index 88a76b00..d6524958 100644
  # No .env change in this release (revalidation names already 1/1 since Sunday).
  # The cutoff rule, everywhere: promotion is permitted up to and including CUTOFF_LOCAL at :00.000 and refused from 1 ms after it. It is
  # enforced three times, the last one by the tool that moves the links:
-@@ -23,12 +24,12 @@
+@@ -23,12 +25,12 @@
  # Writes: the two links and one events.log line, by promote only. Everything before promote is read-only.
  # r12: the access hold, enforced the same way and by the same tool: P4 holds the use lease; host-gate --access-hold HOLD_ID must
  # print exactly "release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active" (a release.mjs that predates r12 prints no such line, so
@@ -778,7 +821,7 @@ index 88a76b00..d6524958 100644
  # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
  # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
  # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
-@@ -95,19 +96,65 @@ p4_before_cutoff() { # CUTOFF_S NOW_MS: 0 iff NOW_MS <= CUTOFF_S*1000 (permitted
+@@ -95,19 +97,66 @@ p4_before_cutoff() { # CUTOFF_S NOW_MS: 0 iff NOW_MS <= CUTOFF_S*1000 (permitted
    [ "$2" -le "${1}000" ]
  }
  
@@ -843,6 +886,7 @@ index 88a76b00..d6524958 100644
  [ "$RESTART_BY" -gt "$CUTOFF" ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is not after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
 -{ [ "$(git rev-parse HEAD)" = "$CAND" ] && [ -z "$(git status --porcelain)" ]; } || { echo "STOP checkout is not CAND 18a018d6 or not clean: do not promote; production unchanged"; exit 1; }
 +[ $((RESTART_BY - CUTOFF)) -le 1800 ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is more than 30 min after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
++r1_sitting_date "${CUTOFF_LOCAL%% *}" || { echo "STOP P4 runs only on the approved sitting date (the date of CUTOFF_LOCAL): do not promote; production unchanged"; exit 1; }   # Astra r1 (R2-008)
 +r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND a21eeb05 (or git status failed): do not promote; production unchanged"; exit 1; }
  afldb_lease "$HOLD_ID" || exit 1
  NOW_MS=$(date +%s%3N); [[ $NOW_MS =~ ^[0-9]{13}$ ]]
@@ -1040,23 +1084,24 @@ index 166d7670..958f6f72 100644
  { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
  P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
-index fd84fe4e..7ef2572e 100644
+index fd84fe4e..578d3d89 100644
 --- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
-@@ -1,8 +1,10 @@
+@@ -1,8 +1,11 @@
  #!/usr/bin/env bash
  # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rawhead.sh at 18a018d6, sha256 29cb4dfa4e85b1d48b3288675ef0eb2175e2b019fdebb7baff595153bc757576.
  # Executable change: the baseline file is /home/arm/r1-rawhead-baseline-18a018d6.json (the 24 Nov sitting already wrote /home/arm/r1-rawhead-baseline.json, and baseline mode refuses to overwrite). Nothing else changed.
 -# Release 17822b29, raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
 -#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-18a018d6.json (refuses to overwrite).
 +# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (baseline mode STOPs on PENDING before reading or writing anything); the baseline file is /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json; the shared D4 amended checks block.
++# ASTRA R1 FORM (2 Dec 2026, LOW R2-012b; PREPARED, NOT RUN, NOT APPROVED): baseline mode writes the baseline file only from a PASSING sample (never over an existing file); a FAILED sample goes to <baseline minus .json>.FAILED-<UTC time>.json as diagnostic evidence, leaving any existing baseline unchanged and the baseline path free for a same-day retry; check mode STOPs unless the baseline it reads has pass=true.
 +# Release a21eeb05 (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
 +#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json (refuses to
 +#             overwrite; D4 amended: named for the sitting date, so a deferred sitting's file never blocks the next one; reviewer F-006).
  #   check     (after the restart and the season refresh; and after a rollback): compares with that baseline.
  # Pages /brownlow/2026 and /seasons/2026, 8 samples each, EVERY request on a NEW connection (agent:false; the cluster primary
  # distributes connections round-robin across AFLDB_WORKERS=2): 200; exactly one document <title> (outside <script> and <svg>)
-@@ -16,11 +18,11 @@
+@@ -16,11 +19,11 @@
  # both must answer 404 in baseline and check; /robots.txt must answer 200 with a body equal to the baseline. The accepted-only
  # sitemap CONTENT is proven by tests (brownlow-pending-projection 17/17, Astra's matched 17/17), not live.
  # Check mode also compares titles/robots with Sunday's /home/arm/a1-rawhead-baseline.json when present (R6's post-reboot raw-head
@@ -1070,8 +1115,33 @@ index fd84fe4e..7ef2572e 100644
  # Test seam: R1_LIB_ONLY=1 when sourced; rawhead_run <env-file> <port> <mode> <baseline-file> <unaccepted> <sunday-file>.
  rawhead_run() {
  local envf=$1 port=$2 mode=$3 bl=$4 unacc=$5 sunday=$6 js rc=0
-@@ -108,13 +110,64 @@ out.bad = bad; out.pass = bad === 0;
- if (!bl) { if (existsSync(blFile)) { console.log(`STOP baseline file ${blFile} already exists`); process.exit(1); } writeFileSync(blFile, JSON.stringify(out, null, 1)); }
+@@ -57,6 +60,7 @@ const NOT_FOUND = 'Page not found | AFLDB', ROBOTS = 'noindex, nofollow';
+ const unaccepted = unaccArg === 'none' ? [] : unaccArg.split(',');
+ const out = { mode, at: new Date().toISOString(), pages: {}, controls: {}, unaccepted: {}, sitemap: {}, r6note: [] }; let bad = 0;
+ const bl = mode === 'check' ? JSON.parse(readFileSync(blFile, 'utf8')) : null;
++if (bl && bl.pass !== true) { console.log(`STOP baseline file ${blFile} is not a passing baseline (pass=${JSON.stringify(bl.pass ?? null)}): check compares only with a PASSING baseline`); process.exit(1); }
+ const fail = (where, why) => { bad += 1; (out.fails ??= []).push(`${where}: ${why}`); };
+ for (const p of Object.keys(EXPECT)) {
+   const samples = [];
+@@ -105,16 +109,80 @@ if (bl && sundayFile && existsSync(sundayFile)) {
+   }
+ }
+ out.bad = bad; out.pass = bad === 0;
+-if (!bl) { if (existsSync(blFile)) { console.log(`STOP baseline file ${blFile} already exists`); process.exit(1); } writeFileSync(blFile, JSON.stringify(out, null, 1)); }
++// Astra r1 (R2-012b): only a PASSING sample is published at the baseline path, and never over an existing file; a FAILED sample is kept
++// for diagnosis under its own new name (<baseline minus .json>.FAILED-<UTC time>.json), so an existing baseline is never touched and a
++// failed run never blocks a same-day retry.
++const wnew = (f, what) => { try { writeFileSync(f, JSON.stringify(out, null, 1), { flag: 'wx' }); return true; } catch (e) { console.log(`STOP cannot create ${what} ${f} (${e.code ?? e.message}); nothing was overwritten`); return false; } };
++if (!bl && out.pass) {
++  if (existsSync(blFile)) { console.log(`STOP baseline file ${blFile} already exists (kept unchanged; never overwritten)`); process.exit(1); }
++  if (!wnew(blFile, 'the baseline file')) process.exit(1);
++  console.log(`RAWHEAD BASELINE WRITTEN ${blFile} (a passing sample)`);
++}
++if (!bl && !out.pass) {
++  const diag = `${blFile.replace(/\.json$/, '')}.FAILED-${out.at.replace(/[-:.]/g, '')}.json`;
++  if (!wnew(diag, 'the diagnostic file')) process.exit(1);
++  console.log(`RAWHEAD DIAGNOSTIC ${diag} (the FAILED sample, kept for diagnosis; never a baseline); ${existsSync(blFile) ? `the existing baseline ${blFile} is unchanged` : `no baseline file was written`}`);
++}
  console.log(JSON.stringify({ mode, pages: Object.fromEntries(Object.entries(out.pages).map(([k, v]) => [k, { title: v.title, robots: v.robots, codes: v.samples.map((s) => s.code), cache: v.samples.map((s) => s.cache), workers: v.samples.map((s) => s.worker), badges: v.samples.map((s) => s.badges ?? null) }])), controls: out.controls, unaccepted: out.unaccepted, sitemap: out.sitemap, fails: out.fails ?? [], bad }, null, 1));
  for (const n of out.r6note) console.log(`R6-NOTE ${n}`);
 -if (bl && sundayFile && existsSync(sundayFile) && out.r6note.length === 0) console.log("R6-NOTE none: titles and robots equal Sunday's a1-rawhead baseline (Wednesday's raw-head check stays valid)");
@@ -1136,7 +1206,7 @@ index fd84fe4e..7ef2572e 100644
  main() {
  set -euo pipefail; export LC_ALL=C
  trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
-@@ -123,9 +176,11 @@ C=/home/arm/projects/afldb
+@@ -123,9 +191,11 @@ C=/home/arm/projects/afldb
  MODE=${1:?mode}; [[ $MODE =~ ^(baseline|check)$ ]]
  UNACC=${2:?UNACCEPTED_YEARS from P1 (none or a comma list)}; [[ $UNACC =~ ^(none|[0-9]{4}(,[0-9]{4})*)$ ]]
  { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
@@ -1151,12 +1221,12 @@ index fd84fe4e..7ef2572e 100644
  main "$@" < /dev/null
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
 new file mode 100644
-index 00000000..d9edf3ac
+index 00000000..4c2735c2
 --- /dev/null
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,137 @@
 +#!/usr/bin/env bash
-+# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
++# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
 +# WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
 +# against the manifest pin) and Git objects of the owner's clone CK. It contacts no host and writes nothing.
 +# It checks every mandatory packet input BEFORE the first row that contacts or changes production (row 1, the owner's G0 path, then
@@ -1170,9 +1240,17 @@ index 00000000..d9edf3ac
 +#   2. the promotion window: CUTOFF_LOCAL and RESTART_BY_LOCAL of r1-p4-gate-promote.sh (on the sitting date; restart-by after the
 +#      cutoff and at most 30 minutes after it);
 +#   3. the type-check evidence: TC_EVIDENCE of r1-p3-build.sh names the full CAND;
-+#   4. the owner approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's HEAD, naming CAND,
-+#      the scripts' tested commit SREV4, the manifest digest, the cutoff and the restart deadline;
-+#   5. the off-host endpoint qualification: review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD;
++#   4. the owner approval (Astra r1 MED 3): docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's
++#      HEAD must hold ONE complete RUNBOOK section 6 statement (CR and backticks removed, whitespace collapsed): exactly one
++#      "I approve the attended release" and one "Production release only", that one sentence matching the whole template, anchored,
++#      with every field equal to its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet
++#      literal exists for them: they must be real times, start before end, start before the cutoff time and the restart deadline
++#      no later than the end); the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet
++#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads; row 0 does not prove it was
++#      reviewed). Refused: any <...> placeholder or PENDING in the file, a second statement, and any field word, date, time or hex
++#      id in the text outside the one sentence (a conflicting or scattered statement);
++#   5. the off-host endpoint pin (Astra r1, R2-012a): review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD is PRESENT;
++#      whether the endpoint is qualified is G0's to judge (row 1), not row 0's;
 +#   6. the G0 gate date: the G0 core and the wrapper of the reviewed verify packet at CK's HEAD accept the sitting date and the next
 +#      day (row N). The INSTALLED bundle on production is the owner's reinstall (RUNBOOK section 5 item 2); G0 itself refuses an
 +#      un-reinstalled one, so this check is necessary, not sufficient.
@@ -1210,12 +1288,12 @@ index 00000000..d9edf3ac
 +else SD_OK=1; ok sitting-date "$SD in P1, P2, P3 and r1-rawhead.sh"; fi
 +
 +# 2. the promotion window
-+CU=$(lit r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(lit r1-p4-gate-promote.sh RESTART_BY_LOCAL)
++CU=$(lit r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(lit r1-p4-gate-promote.sh RESTART_BY_LOCAL); WIN_OK=0
 +re='^(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ([01][0-9]|2[0-3]):([0-5][0-9])$'
 +if [ "$CU" = PENDING ] || [ "$RB" = PENDING ]; then pend window "CUTOFF_LOCAL='$CU' RESTART_BY_LOCAL='$RB' in r1-p4-gate-promote.sh (owner input)"
 +elif [[ $CU =~ $re ]] && cd_=${BASH_REMATCH[1]} && cm=$((10#${BASH_REMATCH[2]} * 60 + 10#${BASH_REMATCH[3]})) && [[ $RB =~ $re ]] \
 +  && rd_=${BASH_REMATCH[1]} && rm_=$((10#${BASH_REMATCH[2]} * 60 + 10#${BASH_REMATCH[3]})) && [ "$SD_OK" = 1 ] && [ "$cd_" = "$SD" ] && [ "$rd_" = "$SD" ] \
-+  && [ "$rm_" -gt "$cm" ] && [ $((rm_ - cm)) -le 30 ]; then ok window "cutoff $CU, restart by $RB (Australia/Melbourne)"
++  && [ "$rm_" -gt "$cm" ] && [ $((rm_ - cm)) -le 30 ]; then WIN_OK=1; ok window "cutoff $CU, restart by $RB (Australia/Melbourne)"
 +else pend window "CUTOFF_LOCAL='$CU' RESTART_BY_LOCAL='$RB' are not both on the sitting date with the restart 1-30 minutes after the cutoff"; fi
 +
 +# 3. the type-check evidence
@@ -1223,15 +1301,49 @@ index 00000000..d9edf3ac
 +if [ "$TC" != PENDING ] && [[ $TC == *"$CAND"* ]]; then ok type-check "TC_EVIDENCE names CAND $CAND"
 +else pend type-check "TC_EVIDENCE in r1-p3-build.sh is PENDING or does not name CAND $CAND"; fi
 +
-+# 4. the owner approval statement, committed at CK's HEAD
-+if [ "$SD_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"
++# 4. the owner approval statement, committed at CK's HEAD: ONE complete RUNBOOK section 6 statement (Astra r1 MED 3)
++APH='I approve the attended release'; APS='Production release only'; APE='the reboot are not approved.'
++apre='^I approve the attended release of CAND ([0-9a-f]{40}) on (20[0-9]{2}-[0-9]{2}-[0-9]{2}) between ([0-9]{2}:[0-9]{2}) and ([0-9]{2}:[0-9]{2}) Australia/Melbourne, with promotion cutoff (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}) and restart deadline (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}), using the successor scripts at SREV4 ([0-9a-f]{40}) with manifest ([0-9a-f]{64}), G0 by my owner path with the reviewed verify packet ([0-9a-f]{64}), inside an access hold\. Production release only; R6 and the reboot are not approved\.$'
++hm() { [[ $1 =~ ^([01][0-9]|2[0-3]):([0-5][0-9])$ ]] && echo $((10#${BASH_REMATCH[1]} * 60 + 10#${BASH_REMATCH[2]})); }   # HH:MM -> minutes
++nocc() { grep -oF -- "$1" <<< "$2" | wc -l; }   # occurrences of the fixed string $1 in $2
++if [ "$SD_OK" != 1 ] || [ "$WIN_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date and window ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"
 +elif ! A=$(git -C "$CK" show "HEAD:$PKT/APPROVAL-$SD.md" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
-+else miss=; for w in "$CAND" "$SREV" "$MAN" "$CU" "$RB" "Production release only"; do grep -qF -- "$w" <<< "$A" || miss="$miss [$w]"; done
-+  if [ -z "$miss" ]; then ok approval "$PKT/APPROVAL-$SD.md names CAND, SREV4, the manifest digest, the cutoff and the restart deadline"
-+  else pend approval "$PKT/APPROVAL-$SD.md does not name:$miss"; fi; fi
++elif ! git -C "$CK" cat-file -e "HEAD:$R7/verify/SHA256SUMS" 2> /dev/null || ! PV=$(git -C "$CK" cat-file blob "HEAD:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64) || [[ ! $PV =~ ^[0-9a-f]{64}$ ]]; then
++  pend approval "$R7/verify/SHA256SUMS is absent at CK HEAD: the approval's verify packet cannot be checked"
++else
++  T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }
++  if [[ $T == *'<'*'>'* || $T == *PENDING* ]]; then pend approval "$PKT/APPROVAL-$SD.md still holds a <...> placeholder or PENDING (an unfilled template is not an approval)"
++  elif [ "$(nocc "$APH" "$T")" != 1 ] || [ "$(nocc "$APS" "$T")" != 1 ] || [ "$(nocc "$APE" "$T")" != 1 ]; then
++    pend approval "$PKT/APPROVAL-$SD.md must hold exactly one statement ('$APH' $(nocc "$APH" "$T") times, '$APS' $(nocc "$APS" "$T") times, its last words $(nocc "$APE" "$T") times): a second or partial statement is refused"
++  else
++    pre=${T%%"$APH"*}; rest=${T#"$pre"}; st=${rest%%"$APE"*}$APE; post=${rest#"$st"}; other="$pre $post"
++    if [[ ! $st =~ $apre ]]; then pend approval "$PKT/APPROVAL-$SD.md: the statement does not match the RUNBOOK section 6 template as one sentence (fields scattered, reworded or malformed)"
++    else
++      a_cand=${BASH_REMATCH[1]} a_sd=${BASH_REMATCH[2]} a_st=${BASH_REMATCH[3]} a_en=${BASH_REMATCH[4]} a_cu=${BASH_REMATCH[5]} a_rb=${BASH_REMATCH[6]} a_srev=${BASH_REMATCH[7]} a_man=${BASH_REMATCH[8]} a_pv=${BASH_REMATCH[9]}
++      sm=$(hm "$a_st"); em=$(hm "$a_en"); bad=
++      [ "$a_cand" = "$CAND" ] || bad="$bad CAND(${a_cand:0:12})"
++      [ "$a_sd" = "$SD" ] || bad="$bad date($a_sd, not the sitting date $SD)"
++      { [ -n "$sm" ] && [ -n "$em" ] && [ "$sm" -lt "$em" ]; } || bad="$bad start/end($a_st-$a_en: not real times with start before end)"
++      { [ -n "$sm" ] && [ "$sm" -lt "$cm" ]; } || bad="$bad start($a_st, not before the cutoff ${CU#* })"
++      { [ -n "$em" ] && [ "$rm_" -le "$em" ]; } || bad="$bad end($a_en, before the restart deadline ${RB#* })"
++      [ "$a_cu" = "$CU" ] || bad="$bad cutoff($a_cu, not CUTOFF_LOCAL $CU)"
++      [ "$a_rb" = "$RB" ] || bad="$bad restart-deadline($a_rb, not RESTART_BY_LOCAL $RB)"
++      [ "$a_srev" = "$SREV" ] || bad="$bad SREV4(${a_srev:0:12}, not ${SREV:0:12})"
++      [ "$a_man" = "$MAN" ] || bad="$bad manifest(${a_man:0:12}, not ${MAN:0:12})"
++      [ "$a_pv" = "$PV" ] || bad="$bad verify-packet(${a_pv:0:12}, not ${PV:0:12} = $R7/verify/SHA256SUMS at CK HEAD)"
++      ow=; shopt -s nocasematch
++      for w in 'i approve' cutoff restart deadline srev manifest 'verify packet' cand 'production release' window melbourne; do [[ $other == *"$w"* ]] && ow="$ow '$w'"; done
++      shopt -u nocasematch
++      [[ $other =~ [0-9a-f]{7,}|[0-9]{1,2}:[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2} ]] && ow="$ow (a hex id, time or date)"
++      [ -z "$ow" ] || bad="$bad outside-the-statement(${ow# }: a conflicting or scattered statement)"
++      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= $R7/verify/SHA256SUMS at CK HEAD; row 0 does not prove its review), production release only"
++      else pend approval "$PKT/APPROVAL-$SD.md does not match its packet inputs:$bad"; fi
++    fi
++  fi
++fi
 +
-+# 5. the off-host endpoint qualification
-+if git -C "$CK" cat-file -e "HEAD:$R9/offhost/QUALIFIED-ENDPOINT" 2> /dev/null; then ok endpoint "$R9/offhost/QUALIFIED-ENDPOINT is committed at CK HEAD"
++# 5. the off-host endpoint pin: present (qualification is G0's to judge at row 1)
++if git -C "$CK" cat-file -e "HEAD:$R9/offhost/QUALIFIED-ENDPOINT" 2> /dev/null; then ok endpoint "pin present: $R9/offhost/QUALIFIED-ENDPOINT is committed at CK HEAD (whether it is qualified is judged by G0 at row 1, not here)"
 +else pend endpoint "$R9/offhost/QUALIFIED-ENDPOINT is absent at CK HEAD: G0 answers qualification=none (owner qualification act, QUALIFY-OFFHOST.md)"; fi
 +
 +# 6. the G0 gate date (the reviewed verify packet at CK HEAD; the installed copy is the owner's reinstall)

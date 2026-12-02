@@ -108,8 +108,10 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 
 ## 5. The new packet's own pins
 
-`SREV4` = `59a39c200f6e2f0909dc23ac2a845af12eecf8e9` and the `scripts/SHA256SUMS` digest `9613bd23025c74ae2d9af8def21531472399c50421041c31854b717dccce725c`
-(13 members, 14 entries; re-pin r2, after the 2 Dec independent review) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
-Superseded: `13c176a0…` / `076612e5…` (2 Dec, first D4-amended pin) and the 1 Dec `f83c19cc…` / `fe9431c5…` (11 members). `AMENDED.diff` shows every member at the new `SREV4` against the 1 Dec one.
+`SREV4` = `5a52f7cdd0d8b18311db84c683b59199fdf25a27` and the `scripts/SHA256SUMS` digest `02654dfd2130616bdc696c6068a5759be5e1c0947f83b23183e2fa7162b5e8cc`
+(13 members, 14 entries; Astra r1, answering Astra's review of `afe99c12`) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
+Superseded: `59a39c20…` / `9613bd23…` (2 Dec, re-pin r2), `13c176a0…` / `076612e5…` (2 Dec, first D4-amended pin) and the 1 Dec `f83c19cc…` / `fe9431c5…` (11 members).
+The approval's verify-packet field is not pinned here: row 0 derives it as the sha256 of `review-fixes-r7-20261128/verify/SHA256SUMS` at the
+owner's clone HEAD (today that is `P_VERIFY` `60650b37…` above, which accepts only 24–29 Nov; a re-dated packet changes it, RUNBOOK §5 item 2). `AMENDED.diff` shows every member at the new `SREV4` against the 1 Dec one.
 `PREDECESSOR.diff` shows each member against its predecessor at CAND (`review-fixes-r12-20261129/successor/` for P2–P5,
 `release-17822b29-20261124/scripts/` for the rest).
