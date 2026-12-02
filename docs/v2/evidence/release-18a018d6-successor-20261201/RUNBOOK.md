@@ -60,14 +60,14 @@ every step succeeded, and otherwise prints `SUCC4 STOP`, leaves `SUCC4` unset an
 satisfy any row below (rehearsal n5d).
 
 ```bash
-SREV4=5a52f7cdd0d8b18311db84c683b59199fdf25a27
+SREV4=b95e09405675816e1e3699cb0b92d88ebd08307e
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 02654dfd2130616bdc696c6068a5759be5e1c0947f83b23183e2fa7162b5e8cc ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 88a0eace19af216baa031ca887913c8633b9fa7fe5471f856c2c49b9a4382f9b ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
 STOP before row 0 unless the thirteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
-`02654dfd2130616bdc696c6068a5759be5e1c0947f83b23183e2fa7162b5e8cc` at `SREV4` and the directory holds exactly the manifest and its thirteen members (fourteen entries). `SUCC4 STOP`, or any
+`88a0eace19af216baa031ca887913c8633b9fa7fe5471f856c2c49b9a4382f9b` at `SREV4` and the directory holds exactly the manifest and its thirteen members (fourteen entries). `SUCC4 STOP`, or any
 `git`, `mktemp`, `tar`, `sha256sum` or `find` error, means STOP. Every row in §4 uses only `"$SUCC4/<script>"` and starts with
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
@@ -127,7 +127,7 @@ each refusal: [evidence README](evidence/README.md).
 
 | Order | Step | Command | PASS line |
 |---|---|---|---|
-| 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the four `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD holding **one complete §6 statement** (Astra r1: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered or a conflicting sentence outside it is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. Today: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
+| 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the four `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD holding **one complete §6 statement** (Astra r1: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered, a conflicting, negating or widening sentence outside it, or a verify packet that is not `OWNER-PROCEDURE.md`'s one `P_VERIFY` is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. Today: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
 | 1 | **G0** (owner path) and acceptance | OWNER-PROCEDURE §A `ws-vars`, `ws-kh`, `ws-v7`, `ws-4.6`, `ws-gate-g0` with `G0DATE=<the sitting date>`, `ws-accept` | `GATE ACCEPT RELEASE-G0 GO transport=production` (historical §4.1). **Blocked today (§5 items 2, 3, 5)** |
 | 2 | **H** access hold | §A `adm-hold` with the GO's `access-epoch=` and `boot=` | `PHASE4 HOLD ACTIVE hold-id=<HOLD_ID>` |
 | 3 | **P1** serving release and route | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" \| $S bash -s -- <PREP>` | `P1 RESULT PASS`. Before any checkout tool runs it requires: the sitting date; `git status` to **succeed** with empty output; HEAD on `main` and one of 7d92042f, 17822b29 or CAND; the `afldb` service `ActiveState=active` and `NRestarts=0` (otherwise STOP, never PASS) |
@@ -164,7 +164,7 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
 | 9 | the restart: the new release is serving | as row 8 promoting |
 | 10 | two `events.log` `status-pass` lines, the email-intake POST and the season cache expiry (`r1-p5-accept.sh` header) | stay; a rollback re-expires the cache (row R2) |
 | 11 | nothing on production (it reads the dated baseline) | — |
-| 8 refusing (cutoff PENDING or passed, restart-by more than 30 min after the cutoff, host gate) | before it switches any link: `current`/`previous` unchanged | no rollback; rows 4–6's writes stay as above and row N applies |
+| 8 refusing (cutoff PENDING or passed, restart-by more than 30 min after the cutoff, not the sitting date, the checkout not a clean CAND, host gate) | before it switches any link: `current`/`previous` unchanged | no rollback; rows 4–6's writes stay as above and row N applies |
 | 8 promoting, then a rollback trigger | `current` = the new release | rollback (row R), then row N. Triggers: P5 checks 1, 2, 3 and 5 (P5 prints `NOT a rollback trigger` for check 4); a failed S9 or browser verdict, or a failed P6 or raw-head check, is decided with the owner |
 
 ## 5. Pending owner inputs and blocking dependencies (nothing here is chosen by this packet)
@@ -212,7 +212,11 @@ above once, without the surrounding quotation marks, on one line or wrapped (bac
 packet literal holds them: row 0 requires start before end, start before the cutoff time and the restart deadline no later than the
 end; the 24 Nov budget shape in §2 is not enforced); `<CUTOFF_LOCAL>` and `<RESTART_BY_LOCAL>` are P4's literals exactly
 (`YYYY-MM-DD HH:MM`); `SREV4` and the manifest are the §0 values; `<P_VERIFY>` is the sha256 of
-`review-fixes-r7-20261128/verify/SHA256SUMS` at the clone's HEAD (the packet row 0's G0-date check reads; row 0 does not prove it was
-reviewed, §5 item 2). Refused (`PENDING approval`): any `<…>` or `PENDING` left in the file, a second statement, a reworded or split
-sentence, and any other text that names a field word (cutoff, restart, deadline, SREV, manifest, verify packet, CAND, window,
-Melbourne, production release), a date, a time or a hex id. Other lines may be plain headings, for example `# Owner statement`.
+`review-fixes-r7-20261128/verify/SHA256SUMS` at the clone's HEAD (the packet row 0's G0-date check reads), and it must also be the
+one `P_VERIFY=` value in `review-fixes-r8-20261128/OWNER-PROCEDURE.md` at the clone's HEAD, the reviewed pin that `ws-gate-g0` and
+`ws-accept` pass (review A1-002; a re-dated verify packet updates both, §5 item 2). Refused (`PENDING approval`): any `<…>` or `PENDING`
+left in the file, a second statement, a reworded or split sentence, and any other text that names a field word (cutoff, restart,
+deadline, SREV, manifest, verify packet, CAND, window, Melbourne, production release), a date, a time or a hex id, or that negates,
+qualifies or widens the statement (not, no, never, n't, draft, fixture, template, example, sample, unsigned, unapproved, withheld,
+proposed, superseded, withdrawn, revoked, cancelled, if, unless, subject, conditional, provided, R6, reboot; review A1-001). Other lines
+may be plain headings, for example `# Owner statement`. Row 0 checks the text's form and fields; it cannot prove who wrote it.

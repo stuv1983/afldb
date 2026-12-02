@@ -1,7 +1,7 @@
-# AMENDED.diff (D4 amended, 2 Dec 2026; Astra r1): every scripts/ member at SREV4 5a52f7cdd0d8b18311db84c683b59199fdf25a27 against the 1 Dec SREV4
-# f83c19ccd9bf44e68f019fd0bbf36c5299acf83e (git diff --no-renames f83c19cc 5a52f7cd -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts). Generated from Git objects; not a packet member.
+# AMENDED.diff (D4 amended, 2 Dec 2026; Astra r1 with review fixes): every scripts/ member at SREV4 b95e09405675816e1e3699cb0b92d88ebd08307e against the 1 Dec SREV4
+# f83c19ccd9bf44e68f019fd0bbf36c5299acf83e (git diff --no-renames f83c19cc b95e0940 -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts). Generated from Git objects; not a packet member.
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
-index 254b0a9f..82e31fc4 100644
+index 254b0a9f..9a536a47 100644
 --- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
 @@ -1,11 +1,13 @@
@@ -25,8 +25,8 @@ index 254b0a9f..82e31fc4 100644
 +fe30d04381f3f8dfc050332e8dd4ac9df4735387a0c87d4369e0f55db43535c2  r1-p4-gate-promote.sh
 +5daa9da01c9e671c5ed33c98dd9dce34b93a496f082c1e03037ba0f86b3eabba  r1-p5-accept.sh
 +977dbacc991f45169f5ecba0266f22a0bff1999f5b6f7a963e35df4155d6be1b  r1-p6-observe.sh
-+7a6c338e9b175f68db1ea44c218f9c4a3377dad5382e0d7b26c0ac82c3789cfb  r1-rawhead.sh
-+1bf6dcc950c3c4d9250dd9acd7bc83b2cb5119078f6dd03e9087b8dc79382282  r1-ready.sh
++ca4ca0897cbd0337bd245aa4b1821c0639ec89166efe37243f8c55cea9aba8c4  r1-rawhead.sh
++94bd170e28903828d15befbd727e791be3ca2c773f12463c2f9da21f44756de6  r1-ready.sh
 +e63ef2b604037583155606e6ac6bf1f4b1e3e72b85344faf2acbf95d4011723e  r1-rollback.sh
 +f8b6642cc3b9585584b7de689bdab5f04a15fa51a05df44962468c4530ba1cbc  r1-s9-public-smoke.sh
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-browser.cjs
@@ -1084,7 +1084,7 @@ index 166d7670..958f6f72 100644
  { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
  P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
-index fd84fe4e..578d3d89 100644
+index fd84fe4e..6360e763 100644
 --- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
 @@ -1,8 +1,11 @@
@@ -1115,15 +1115,18 @@ index fd84fe4e..578d3d89 100644
  # Test seam: R1_LIB_ONLY=1 when sourced; rawhead_run <env-file> <port> <mode> <baseline-file> <unaccepted> <sunday-file>.
  rawhead_run() {
  local envf=$1 port=$2 mode=$3 bl=$4 unacc=$5 sunday=$6 js rc=0
-@@ -57,6 +60,7 @@ const NOT_FOUND = 'Page not found | AFLDB', ROBOTS = 'noindex, nofollow';
+@@ -56,7 +59,9 @@ const EXPECT = {
+ const NOT_FOUND = 'Page not found | AFLDB', ROBOTS = 'noindex, nofollow';
  const unaccepted = unaccArg === 'none' ? [] : unaccArg.split(',');
  const out = { mode, at: new Date().toISOString(), pages: {}, controls: {}, unaccepted: {}, sitemap: {}, r6note: [] }; let bad = 0;
- const bl = mode === 'check' ? JSON.parse(readFileSync(blFile, 'utf8')) : null;
+-const bl = mode === 'check' ? JSON.parse(readFileSync(blFile, 'utf8')) : null;
++let bl = null;   // review A1-006: a missing or unreadable baseline is a STOP line, not a stack trace
++if (mode === 'check') { try { bl = JSON.parse(readFileSync(blFile, 'utf8')); } catch (e) { console.log(`STOP baseline file ${blFile} cannot be read as JSON (${e.code ?? e.name}): row 4 never wrote a passing baseline there; check compares only with a PASSING baseline`); process.exit(1); } }
 +if (bl && bl.pass !== true) { console.log(`STOP baseline file ${blFile} is not a passing baseline (pass=${JSON.stringify(bl.pass ?? null)}): check compares only with a PASSING baseline`); process.exit(1); }
  const fail = (where, why) => { bad += 1; (out.fails ??= []).push(`${where}: ${why}`); };
  for (const p of Object.keys(EXPECT)) {
    const samples = [];
-@@ -105,16 +109,80 @@ if (bl && sundayFile && existsSync(sundayFile)) {
+@@ -105,16 +110,80 @@ if (bl && sundayFile && existsSync(sundayFile)) {
    }
  }
  out.bad = bad; out.pass = bad === 0;
@@ -1206,7 +1209,7 @@ index fd84fe4e..578d3d89 100644
  main() {
  set -euo pipefail; export LC_ALL=C
  trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
-@@ -123,9 +191,11 @@ C=/home/arm/projects/afldb
+@@ -123,9 +192,11 @@ C=/home/arm/projects/afldb
  MODE=${1:?mode}; [[ $MODE =~ ^(baseline|check)$ ]]
  UNACC=${2:?UNACCEPTED_YEARS from P1 (none or a comma list)}; [[ $UNACC =~ ^(none|[0-9]{4}(,[0-9]{4})*)$ ]]
  { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
@@ -1221,10 +1224,10 @@ index fd84fe4e..578d3d89 100644
  main "$@" < /dev/null
 diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
 new file mode 100644
-index 00000000..4c2735c2
+index 00000000..2049edd3
 --- /dev/null
 +++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,147 @@
 +#!/usr/bin/env bash
 +# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
 +# WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
@@ -1246,9 +1249,12 @@ index 00000000..4c2735c2
 +#      with every field equal to its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet
 +#      literal exists for them: they must be real times, start before end, start before the cutoff time and the restart deadline
 +#      no later than the end); the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet
-+#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads; row 0 does not prove it was
-+#      reviewed). Refused: any <...> placeholder or PENDING in the file, a second statement, and any field word, date, time or hex
-+#      id in the text outside the one sentence (a conflicting or scattered statement);
++#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads), which must also be the one
++#      P_VERIFY= value in review-fixes-r8-20261128/OWNER-PROCEDURE.md at CK's HEAD (the reviewed pin the owner's G0 and acceptance
++#      calls pass; review A1-002). Refused: any <...> placeholder or PENDING in the file, a second statement, and in the text outside
++#      the one sentence any field word, date, time or hex id (a conflicting or scattered statement) or any negating, qualifying or
++#      widening word (not, no, never, n't, draft, fixture, template, example, sample, unsigned, unapproved, withheld, proposed,
++#      superseded, withdrawn, revoked, cancelled, if, unless, subject, conditional, provided, r6, reboot; review A1-001/A1-007);
 +#   5. the off-host endpoint pin (Astra r1, R2-012a): review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD is PRESENT;
 +#      whether the endpoint is qualified is G0's to judge (row 1), not row 0's;
 +#   6. the G0 gate date: the G0 core and the wrapper of the reviewed verify packet at CK's HEAD accept the sitting date and the next
@@ -1262,6 +1268,7 @@ index 00000000..4c2735c2
 +PKT=docs/v2/evidence/release-18a018d6-successor-20261201
 +R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 +R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
++R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 +CK=${1:?CK (the owner clone)}; SREV=${2:?SREV4}; MAN=${3:?manifest digest}
 +[[ $SREV =~ ^[0-9a-f]{40}$ && $MAN =~ ^[0-9a-f]{64}$ ]] || { echo "STOP usage: r1-ready.sh <CK> <SREV4 40 hex> <manifest digest 64 hex>"; exit 2; }
 +D=$(cd "$(dirname "$0")" && pwd) || { echo "STOP cannot locate the staged scripts"; exit 2; }
@@ -1310,6 +1317,8 @@ index 00000000..4c2735c2
 +elif ! A=$(git -C "$CK" show "HEAD:$PKT/APPROVAL-$SD.md" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
 +elif ! git -C "$CK" cat-file -e "HEAD:$R7/verify/SHA256SUMS" 2> /dev/null || ! PV=$(git -C "$CK" cat-file blob "HEAD:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64) || [[ ! $PV =~ ^[0-9a-f]{64}$ ]]; then
 +  pend approval "$R7/verify/SHA256SUMS is absent at CK HEAD: the approval's verify packet cannot be checked"
++elif PVR=$(git -C "$CK" show "HEAD:$R8/OWNER-PROCEDURE.md" 2> /dev/null | grep -oE 'P_VERIFY=[0-9a-f]{64}' | sort -u); [ "$(grep -c . <<< "$PVR")" != 1 ] || [ "${PVR#P_VERIFY=}" != "$PV" ]; then
++  pend approval "the reviewed verify-packet pin (P_VERIFY= in $R8/OWNER-PROCEDURE.md at CK HEAD: ${PVR//$'\n'/ }) is absent, not one value, or not ${PV:0:12} (the sha256 of $R7/verify/SHA256SUMS at CK HEAD): the approval's verify packet cannot be checked as the reviewed one"
 +else
 +  T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }
 +  if [[ $T == *'<'*'>'* || $T == *PENDING* ]]; then pend approval "$PKT/APPROVAL-$SD.md still holds a <...> placeholder or PENDING (an unfilled template is not an approval)"
@@ -1335,8 +1344,12 @@ index 00000000..4c2735c2
 +      for w in 'i approve' cutoff restart deadline srev manifest 'verify packet' cand 'production release' window melbourne; do [[ $other == *"$w"* ]] && ow="$ow '$w'"; done
 +      shopt -u nocasematch
 +      [[ $other =~ [0-9a-f]{7,}|[0-9]{1,2}:[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2} ]] && ow="$ow (a hex id, time or date)"
++      lo=" ${other,,} "   # A1-001/A1-007: a negating, qualifying or widening word outside the sentence (a draft, a non-approval, R6/reboot)
++      for w in not no never draft fixture template example sample unsigned unapproved withheld proposed superseded withdrawn revoked cancelled if unless subject conditional provided r6 reboot; do
++        [[ $lo =~ [^a-z0-9]$w[^a-z0-9] ]] && ow="$ow '$w'"; done
++      [[ $lo == *"n't"* ]] && ow="$ow (a contraction with n't)"
 +      [ -z "$ow" ] || bad="$bad outside-the-statement(${ow# }: a conflicting or scattered statement)"
-+      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= $R7/verify/SHA256SUMS at CK HEAD; row 0 does not prove its review), production release only"
++      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= P_VERIFY in $R8/OWNER-PROCEDURE.md = sha256 of $R7/verify/SHA256SUMS, both at CK HEAD), production release only"
 +      else pend approval "$PKT/APPROVAL-$SD.md does not match its packet inputs:$bad"; fi
 +    fi
 +  fi
