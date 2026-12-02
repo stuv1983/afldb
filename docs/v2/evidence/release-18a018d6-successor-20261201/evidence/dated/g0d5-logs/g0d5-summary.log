@@ -1,0 +1,9 @@
+== r7v g0d5 day 2026-12-02 containers r7v-g0d5-prod r7v-g0d5-offhost; transport ProxyCommand docker exec; client C:/Windows/System32/OpenSSH/ssh.exe (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2)
+SCENARIO a PASS g0-success (FIXTURE qualification): exit 0, G0 SCOPE line (FIXTURE), five evidence fields, 4 ARM-PRODUCED label(s); dispatch-at=2026-12-02T10:13:01Z received-at=2026-12-02T10:13:02Z complete-at=2026-12-02T10:13:02Z qualification=FIXTURE
+G0 PROD RESULT and verdict lines in the wrapper output of scenario a:
+   G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+   -- G0b: qualified off-host endpoint r7v-offhost at r7v-offhost (qualification=FIXTURE), g0b 2026-12-02 afldb_prod-20261202-022000.dump dddc25d608b3097d78439305748007543e921ad3a83611efc5c3cf7171716b57 (values from the authenticated G0a RESULT line only)
+   OWNER VERDICT G0 PASS transport=rehearsal ssh=ssh.exe date=2026-12-02 invocation=4ee808dcb6e543bbaefe874ad1776659 dump=afldb_prod-20261202-022000.dump sha256=dddc25d608b3097d78439305748007543e921ad3a83611efc5c3cf7171716b57 dispatch=scheduled g0a-nonce=960947ff
+logs: g0d5-a-g0-success.log g0d5-inputs.log g0d5-setup.log g0d5-summary.log 
+R7V G0DATE RESULT PASS (fixture day 2026-12-02: scenario a PASS and 'G0 PROD RESULT PASS' seen in the production core's output)
+removed 2 container(s); left: containers 0, images 0, workspace removed

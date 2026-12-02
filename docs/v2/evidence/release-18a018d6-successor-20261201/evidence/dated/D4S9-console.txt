@@ -1,0 +1,26 @@
+== succ4-block-test D4S9 2026-12-02T10:06:50Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev f9a386c9aa7129331a0d92cb68ed760ecd729f8f; harness 5d6cbe31a74a10d6b10a437d6bdaa8bf53b98a916521b34959e3994ca9fcd351
+[DISCOVERED from the block at f9a386c9aa7129331a0d92cb68ed760ecd729f8f] SREV4=3ba4f3eac1373cfbc518ba3af644bb8da317d19f PIN=3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
+[BLOCK f9a386c9aa7129331a0d92cb68ed760ecd729f8f] sha256 ba4986efc768efa0e552c530abb3d5a2eceb69f1550d1e3c99dde241e6f984fe, 4 lines; [HISTORICAL BLOCK f9a386c9aa7129331a0d92cb68ed760ecd729f8f:docs/v2/evidence/release-17822b29-20261124/RUNBOOK.md] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[CROSS inputs] old SREV b83a71307e53f82ba92d1d113ea10cfb1c84df9d (no D4 directory there); old pin 55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383; old path docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor at SREV4: 5 entries, 4 manifest lines
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[EVIDENCE] D:/dev/afldb-succ-dated-20261202/docs/v2/evidence/release-18a018d6-successor-20261201/evidence/succ4/D4S9-run.txt created by this shell with noclobber on descriptor 11, kept open (identity 3157351680:2533274792114019 from the descriptor); every line is written through it
+SCENARIO v1-valid PASS last='SUCC4 VERIFIED' rc=0 succ4=set succ=unset ok-lines=13
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-d4-succ.VXE1kM (identity at creation 1421795873:4222124651017712)
+SCENARIO v2-missing-revision PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=0
+SCENARIO v3-same-shell-valid-then-failed-archive PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+SCENARIO v8-extra-entry PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+SCENARIO v9-missing-member PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=12
+SCENARIO n5a-cross-old-srev-no-d4-directory PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=0
+SCENARIO n5b-cross-old-manifest-pin PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+SCENARIO n5c-cross-old-r12-successor-path PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=4
+SCENARIO n5d-cross-historical-block-then-new-row-selector PASS last='SUCC VERIFIED' rc=0 succ4=unset succ=set ok-lines=4 line-present='ROW-STOP' line-absent='ROW-SELECTS'
+[RESIDUE] directories the recorder saw this run's blocks create: 13; removed (rm returned 0 after a matching identity sample): 13; missing: 0; left: 0; failing the type or identity checks: 0; HARNESS-SU reports without a creation record: 0
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-d4-succ.VXE1kM present after cleanup, identity unchanged since creation)
+[RESIDUE d1] stand-in removed by its reported path and identity (rm returned 0 after a matching sample): yes; recorded path cleared: yes
+[SECRET SCAN] credential-shaped matches in the evidence text written by this run (not a repository scan): 0
+[EVIDENCE] before the verdict: write errors: no; the name still has the creating descriptor's identity and holds exactly the bytes written through it: yes
+SUCC4 HARNESS RESULT PASS (13 of 13)
+caller exit 0

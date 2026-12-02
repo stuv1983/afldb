@@ -441,3 +441,119 @@ Packet commits:
 - Fresh at SREV4 `1ccc333f`: runs 36–39 and W.
 - By byte identity: the type-check result (runs 11 and 18) was not re-run. CAND's export and `tc-d4.sh` are unchanged.
 - Release and R6 stay **NO-GO**. Nothing was installed and production was not contacted.
+
+## Dated packet (2 December 2026): sitting date 2026-12-02, window 21:00 to 23:00
+
+The owner supplied a sitting date of 2026-12-02, a window of 21:00–23:00 Australia/Melbourne, a cutoff of 22:00 and a restart deadline of 22:05. **The 2 Dec sitting is NO-GO** (RUNBOOK §2, [SITTING-20261202.md](../SITTING-20261202.md)). The bytes below are committed and rehearsed on DEV. They are **NOT reviewed by Astra, NOT approved and NOT installed, and are usable for no sitting.**
+
+### Commits (branch `claude/successor-packet-dated-20261202`, from `main` `d28d7160`)
+
+| Commit | Content |
+|---|---|
+| `945e9fbf`, `fb3250f7`, `c02d3181` | RUNBOOK §0a (PREP is read and verified on the day), the printed-check fixture fix, the literal-agnostic harnesses and the `rehearsal/g0date/` driver. No script byte changed (SREV4 stayed `1ccc333f`). |
+| **B** `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` | Every script byte edit, in one commit (F-007). It holds the six literals, the role comments, the dated header lines and the in-place re-dated G0 verify packet. **SREV4 = REV = B.** |
+| **C** `f9a386c9aa7129331a0d92cb68ed760ecd729f8f` | RUNBOOK, PINS, OWNER-PROCEDURE, DATED.diff, SITTING-20261202.md, the trackers and the two harness fixes (D-001). **The tested revision of every run below.** |
+| `c82739162af8500f42a5cafe93a14d62dba59d62` | Closure's two LOW record fixes: the IssuesIndex 351 row and the PINS roles. Records only. |
+| D (this evidence commit) | This section and the run files. Records only. |
+
+**Pins at B:**
+- scripts manifest `3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c` (13 members, 14 entries);
+- `P_VERIFY` `1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7`;
+- `P_BUNDLE` `4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820` (equal to the wrapper's `BUNDLE_SHA`).
+
+`P_BACKUP`, `P_OWNERCHECKS`, `P_PHASE4` and `P_ACCEPT` are unchanged.
+
+**Byte relation.** From C to the pushed head, nothing changes under `scripts/` or `review-fixes-r7-20261128/verify/`, and nothing changes in the rehearsal harnesses. Only records and evidence files differ. What the runs tested at C are therefore the bytes under review.
+
+**How the bytes were made.**
+- The recipe `dated/redate-evening.js` made exact-count replacements and checked the budget shape before writing.
+- `verify/build-sums.sh` was run, then `--check`.
+- The scripts manifest was regenerated.
+- The log is `dated/redate-apply.txt`. Its first manifest attempt listed a temporary `SHA256SUMS.new` and was redone before commit B. Check (e) below verifies the committed manifest.
+- The DEV zone check (`dated/zone-check-dev.txt`) ran before the bytes were written (D-008): +11:00 AEDT on 2026-12-02 and 2026-12-03.
+
+### F-005 acceptance checks (reviewer MED F-005: CLOSED)
+
+`dated/f005-check.sh <worktree> <rev> <B|C>` reads only git objects. It checks:
+- (a) the verify diff against `b83a7130` is exactly `g0-core.sh`:18, the wrapper's :84/:91/:378 and the two `SHA256SUMS`;
+- (b) the `a2-core.sh` blob is unchanged (`97fcef5d`);
+- (c) every `ws-stage` and `ws-v7` pin at `REV`, with `backup.sh` hashing to `df609046…`; at C, also the single distinct `P_VERIFY=` value and no superseded value in an `=` form;
+- (d) row 0's two seds (`r1-ready.sh`:128-129) read `^(2026-12-02|2026-12-03)$`, the rule accepts D and N and refuses D−1, N+1 and 2026-11-25, and the core usage text keeps the classifier prefix (`r1-next-morning.sh`:114);
+- (e) the script non-comment diff against `1ccc333f` is exactly the six literals, `scripts/SHA256SUMS` verifies, and `build-sums.sh --check` passes on an export.
+
+Results:
+
+| Run | Revision | Result | Exit |
+|---|---|---|---|
+| `dated/f005-negative-control-c02d3181.txt` | `c02d3181` (undated) | `F005 RESULT FAIL (9)`, as expected: the checks have teeth | 1 |
+| `dated/f005-at-B-3ba4f3ea.txt` | B | `F005 RESULT PASS mode=B` | 0 |
+| `dated/f005-at-C-f9a386c9.txt` | C | `F005 RESULT PASS mode=C` | 0 |
+
+Closure independently re-derived the same facts from git objects at B and C. All seven checks PASS, with two LOW record items, both fixed in `c8273916`.
+
+### Runs at C (final; every byte from git objects of C)
+
+| # | Run (file) | Real time (Melbourne) | Where | Result | Caller exit |
+|---|---|---|---|---|---|
+| 40 | `printed/pc8-run.txt` (`printed-check.sh C pc8`) | 2 Dec 21:06 | workstation | `PRINTED CHECK RESULT PASS: 68 passed, 0 failed` | 0 |
+| 41 | `succ4/D4S9-run.txt` (`succ4-block-test.sh C D4S9`) | 2 Dec 21:06 | workstation | `SUCC4 HARNESS RESULT PASS (13 of 13)` | 0 |
+| 42 | `dated/g0d4-console.txt`, `g0d4-run.log` (`g0date-run.sh C g0d4`) | 2 Dec 21:07 | workstation, DEV containers, fake ssh | `G0DATE RESULT PASS … D=2026-12-02 N=2026-12-03 checks-pass=70 checks-fail=0` | 0 |
+| 43 | `dated/g0d5-console.txt`, `g0d5-logs/` (`r7v-run-g0date.sh C g0d5`, `R7V_IMAGE=r7v-sysd-t67c80882:1`) | 2 Dec 21:07 | DEV containers | `R7V G0DATE RESULT PASS`: scenario a PASS, `G0 PROD RESULT PASS`, `OWNER VERDICT G0 PASS transport=rehearsal … date=2026-12-02` | 0 |
+| 44 | `rehearsal/d4reh11-run.txt` (`rehearse-d4-run.sh C d4reh11`) | 3 Dec 00:05 | DEV workspace and systemd user units | `D4 REHEARSAL DRIVER RESULT PASS (472 passed, 0 skipped; residue none; ssh exit 0)` | 0 |
+| 45 | `phase4/d4p4r9-run.txt`, `-summary.txt` (`d4p4-run.sh C d4p4r9`; lowercase RID) | 3 Dec 00:08 | DEV docker, CAND's real `release.mjs` | `D4 PHASE4 HARNESS RESULT PASS (22 of 22 scenarios; residue 0 containers, 0 images, 0 workspaces)` | 0 |
+
+**What the runs cover:**
+- **Sitting and next-morning dates.**
+  - Runs 42 and 43 cover the G0 core and wrapper accepting 2026-12-02 and 2026-12-03 and refusing D−1, N+1, 2026-11-24, 2026-11-29 and an empty argument.
+  - Runs 44 and 45 (`op-clock`, `op-date-gate`) cover the shipped P1, P2, P3, raw-head baseline and P4 date gates. Under the fake clock they pass at 2026-12-02 00:00:00.000, 10:45 and 23:59:59.999 and STOP at D−1 and D+1, including both midnight edges. On the real clock (3 Dec) they STOP with `STOP today is 2026-12-03 (Australia/Melbourne), not the approved sitting date 2026-12-02`.
+  - In run 44, the shipped `r1-next-morning.sh` beside the shipped dated P2 refuses `preserve` of any other date.
+- **The 22:00 cutoff boundary** (runs 44 and 45 `op-p4-clock`, at library level and on the whole P4 script).
+  - Permitted: 21:59:59.999 and 22:00:00.000. These reach `== R1 P4 host-gate` with the links unchanged.
+  - Refused: 22:00:00.001 and 22:01:00.000, with `STOP past the promotion cutoff (2026-12-02 22:00 Australia/Melbourne)` before the host gate.
+- **The 22:05 restart deadline.** It is printed, not clock-enforced, so no boundary pass is claimed (D-002, D-005). What is tested:
+  - restart − cutoff = 300 s (runs 44 and 45);
+  - row 0's window check (runs 40 and 44);
+  - P4's printed result line naming `RESTART_BY_LOCAL` (run 45).
+- **Stale PREP.** Run 44's P2 with the previous `main` `1175f212` against `origin/main` `d28d7160` gives `STOP unexpected remote drift`. Run 45 (`op-clock`) gives a stale PREP STOP and a matching-PREP fast-forward to exactly CAND. Run 40 covers the §0a refusals (stale tag, unfetched clone, HEAD off main, lightweight tag and others).
+- **Missing endpoint and missing approval.** Run 40 shows row 0 as printed, at C, against a fixture clone of C: `READY RESULT STOP: 2 input(s) pending (approval endpoint)`, exit 1, no curl call. Run 44's next-morning classifier gives `RESULT BLOCKED` with no qualified endpoint.
+- **Mismatched approval.** In run 44, section R covers wrong date, start, end, cutoff and restart; a placeholder; a second statement; non-ASCII; and others.
+- **A valid fixture path.**
+  - Run 44, section R: a FIXTURE-NOT-APPROVED copy with every input filled gives `READY RESULT PASS`.
+  - Run 43: the full G0 PASS path on the shipped dated bytes in DEV containers with **FIXTURE** qualification. This is a rehearsal transport, not a production verdict.
+
+**Run caveats:**
+- **Run 42, `p-D`.** This case was SKIPPED and is **not** claimed as covered: `CASE p-D SKIPPED today (2026-12-02) equals the argument`. Past line 21 the core would read production state. Its `p-N` case did run: `STOP today (Melbourne) is 2026-12-02, not 2026-12-03`.
+- **Run 44, row 0 on the shipped bytes.** The fixture clone holds the scripts but not the verify packet, so that one case expects three pending inputs (`approval endpoint g0-date`). Row 0 against the real tree at C (run 40) gives the two expected inputs.
+- **D-002 sitting-day guards.** The guards in runs 44 and 45 were kept: both started after 00:05 AEDT on 3 Dec, so today was not the sitting date. Run 44's fixture-dated sections used their own fixture dates (`2026-12-09`/`-10`, `2026-12-03` in section R), each labelled FIXTURE.
+
+**Reuse.** No earlier result is reused as final evidence. The interim and fixture shakeouts (pcA2, dA1, dpa2, w1p1/w1q1, w1p2/w1q2, g0d2, g0d3) ran on other bytes: no dated literals, a fixture date of 2026-12-16, or the morning times in the harness. They remain run-folder records only.
+
+### Findings (this round)
+
+| ID | Grade | State |
+|---|---|---|
+| F-004 | MED | **CLOSED.** OWNER-PROCEDURE carries `REV`, `P_VERIFY` and `P_BUNDLE` at every pin site (`ws-vars`, `adm-vars`, the §0 table) and has a dated history note. It has one distinct `P_VERIFY=` value, and no superseded value in an `=` form (F-005 (c) at C; closure check 3). |
+| F-005 | MED | **CLOSED** (above) |
+| F-008 | LOW | **CLOSED.** DATED.diff, this section, the CHANGELOG entry and the IssuesIndex row. |
+| F-009 | LOW | **CLOSED** by RUNBOOK §2, which prints the :16–:18 exclusions (21:16–21:18, 22:16–22:18, and 23:16–23:18 past the window) and the rollback wait. |
+| W2-002 | LOW | **CLOSED.** The "24–29 Nov" prose is updated or annotated in RUNBOOK §5 item 2, PINS and this README. |
+| D-001 | MED | **CLOSED.** The harness DATED branches read the times from the literals; runs 44 and 45 show the 22:00 boundary. |
+| D-002 | MED | **CLOSED.** The guards were kept and runs 44 and 45 started after midnight. The run 42 SKIP is recorded. |
+| D-003 | MED | **CLOSED.** The stale PENDING statements in RUNBOOK and PINS are updated. |
+| D-004 | MED | **CLOSED.** The NO-GO wording says "NOT reviewed, NOT approved, NOT installed; usable for no sitting". |
+| D-005, D-006, D-008 | LOW | **CLOSED** (RUNBOOK §2; SITTING-20261202.md; the zone check before B) |
+| D-007, D-009 | INFO | noted |
+| closure F-001, F-002 | LOW | **CLOSED** in `c8273916` |
+| W1-001 | LOW | open, no work: raw-head check mode has no real-date gate (stated in RUNBOOK §2) |
+| F-012 (1 Dec review) | — | open: the P1 live pins can be read only on the day |
+
+### Still not rehearsed
+
+- Production state.
+- The owner's G0 against a real qualified endpoint: none exists.
+- The owner's reinstall of the re-dated bundle.
+- A real scheduled 03:10 transfer.
+- The real production P1–P6.
+- R6.
+
+Release and R6 stay **NO-GO**. Nothing was installed, and neither production nor any off-host machine was contacted.

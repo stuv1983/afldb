@@ -1,0 +1,17 @@
+REDATE APPLIED D=2026-12-02 N=2026-12-03 window 21:00-23:00 cutoff 22:00 restart 22:05 prepared 2026-12-02 (owner sitting date)
+bundle digest 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 (pinned in afldb-verify-call.sh); wrote bundle/SHA256SUMS and SHA256SUMS
+PASS bundle digest 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+r1-browser.cjs: OK
+r1-next-morning.sh: OK
+r1-p1-precheck.sh: OK
+r1-p2-ff.sh: OK
+r1-p3-build.sh: OK
+r1-p3b-build-check.sh: OK
+r1-p4-gate-promote.sh: OK
+r1-p5-accept.sh: OK
+r1-p6-observe.sh: OK
+r1-rawhead.sh: OK
+r1-ready.sh: OK
+r1-rollback.sh: OK
+r1-s9-public-smoke.sh: OK
+entries 14; manifest 3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c
