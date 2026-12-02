@@ -456,6 +456,8 @@ t "(c) check mode reading the pass:false file: exit 1, 'is not a passing baselin
 echo '{}' > "$RHD/nopass.json"
 rh_c2() { rhr "$RHD/rh.env" "$RHP" check "$RHD/nopass.json" none ""; [ "$RHRC" = 1 ] && grep -qF "is not a passing baseline (pass=null)" <<< "$RHO" && ! grep -q '^RAWHEAD RESULT' <<< "$RHO"; }
 t "(c2) check mode reading a baseline with no pass key: exit 1, 'is not a passing baseline (pass=null)'" rh_c2
+rh_c4() { rhr "$RHD/rh.env" "$RHP" check "$RHD/absent.json" none ""; [ "$RHRC" = 1 ] && grep -qF "STOP baseline file $RHD/absent.json cannot be read as JSON (ENOENT)" <<< "$RHO" && ! grep -q '^RAWHEAD RESULT' <<< "$RHO" && ! grep -qE '^ +at |Error:' <<< "$RHO" && [ ! -e "$RHD/absent.json" ]; }
+t "(c4) review A1-006: check mode with NO baseline file (row 4 failed, so none was written): exit 1, one STOP line naming ENOENT, no stack trace, nothing written" rh_c4
 rh_c3() { rhr "$CHK/.env" "$PORT" check "$W/bl.json" none ""; [ "$RHRC" = 0 ] && grep -q '^RAWHEAD RESULT check PASS' <<< "$RHO" && ! grep -q 'is not a passing baseline' <<< "$RHO"; }
 t "(c3) twin: check mode against the PASSING baseline $W/bl.json on the old build: exit 0, RAWHEAD RESULT check PASS" rh_c3
 rh_d() { local f=$RHD/a.json; rhr "$CHK/.env" "$PORT" baseline "$f" 1897 ""
@@ -485,7 +487,7 @@ rm -f "$UD/$UNIT-svc.service"; systemctl --user daemon-reload; systemctl --user 
 t "service state: a unit that does not exist (inactive) -> STOP, no PASS" ss_no "$UNIT-nonexistent" inactive 0
 
 echo "-- E. P2: the real fast-forward in the disposable checkout (start OLD 17822b29, PREP = BASE, target exactly CAND)"
-p2() { bash -c 'set -euo pipefail; export R1_LIB_ONLY=1; . "$1"; p2_checks "$2" "$3"' _ "$S/r1-p2-ff.sh" "$1" "$2"; }
+p2() { bash -c 'set -euo pipefail; export R1_LIB_ONLY=1; . "$1"; p2_checks "$2" "$3" || exit 1' _ "$S/r1-p2-ff.sh" "$1" "$2"; }   # review A1-003: called as the real caller calls it (errexit suspended inside)
 p2_to_cand() { p2 "$CHK" "$BASE" && head_is "$CHK" "$CAND" && ! head_is "$CHK" "$BASE" && [ -z "$(git -C "$CHK" status --porcelain)" ]; }
 p2_idem() { local o; o=$(p2 "$CHK" "$BASE"); echo "$o" | tail -n 3; grep -q 'NOTE start HEAD already CAND' <<< "$o" && head_is "$CHK" "$CAND"; }
 p2_second() { head_is "$W/chk2" "$SERVE" && p2 "$W/chk2" "$BASE" && head_is "$W/chk2" "$CAND"; }
@@ -872,7 +874,7 @@ echo "-- R. r1-ready.sh (finding (f); Astra r1 MED 3): the shipped bytes STOP on
 RH=$W/rhome; mkdir -p "$RH"   # a private HOME for r1-ready.sh: no next-morning marker unless a test makes one
 rdy() { RDO=$( ( cd "$W" && env HOME="$RH" PATH="$SHIM:$PATH" bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }
 ckg() { git -C "$1" add -A && git -C "$1" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q --allow-empty -m "$2"; }
-PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
+PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128; R8X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 # The bundle carries no packet commit, so a fixture owner clone CKS holds (1) an OLDER re-pin's manifest, SREVO, then (2) exactly the
 # staged bytes, SREVS. r1-ready.sh (re-pin r2, R2-001) must bind its SREV4 and digest arguments to the staged directory.
 CKS=$W/cks; git init -q "$CKS"; mkdir -p "$CKS/$PK/scripts"; sed 's/^[0-9a-f]/0/' "$S/SHA256SUMS" > "$CKS/$PK/scripts/SHA256SUMS"; ckg "$CKS" 'FIXTURE an older re-pin'
@@ -908,12 +910,16 @@ t "the fixture copy differs from the shipped scripts only by six FIXTURE-NOT-APP
 git init -q "$CKX"; mkdir -p "$CKX/$PK/scripts" "$CKX/$R9X/offhost" "$CKX/$R7X/verify/bundle"
 echo 'FIXTURE-NOT-APPROVED qualified endpoint' > "$CKX/$R9X/offhost/QUALIFIED-ENDPOINT"
 echo 'FIXTURE-NOT-APPROVED verify packet manifest (any content: the fixture statement names its sha256)' > "$CKX/$R7X/verify/SHA256SUMS"
+mkdir -p "$CKX/$R8X"; PVF=$(sha256sum < "$CKX/$R7X/verify/SHA256SUMS" | cut -c1-64)   # review A1-002: the reviewed pin, as OWNER-PROCEDURE carries it (twice)
+printf '%s\n' '# FIXTURE-NOT-APPROVED owner procedure (D4 rehearsal)' 'ws-gate-g0:' "P_VERIFY=$PVF" 'ws-accept:' "P_VERIFY=$PVF" > "$CKX/$R8X/OWNER-PROCEDURE.md"
 printf '%s\n' '#!/usr/bin/env bash' 'DAY=${1:-}; [[ $DAY =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "STOP usage"; exit 2; }' > "$CKX/$R7X/verify/bundle/g0-core.sh"
 printf '%s\n' '#!/usr/bin/env bash' '  g0)' '    [ $# = 1 ] && [[ $1 =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || usage; D=$1' > "$CKX/$R7X/verify/afldb-verify-call.sh"
-# Astra r1 MED 3: the fixture approval is ONE complete RUNBOOK section 6 statement (wrapped over five lines, with backticks), under a banner
-# line that holds none of the words the outside-the-statement rule refuses. Every field defaults to its packet input; a test overrides one
-# through A_* in the environment of the call (A_ST=11:30 apprv). No owner statement exists: this is DEV FIXTURE text in the private clone.
-APB='# FIXTURE-NOT-APPROVED (D4 rehearsal; no owner statement exists)'
+# Astra r1 MED 3: the fixture approval is ONE complete RUNBOOK section 6 statement (wrapped over five lines, with backticks), under a plain
+# heading. Every field defaults to its packet input; a test overrides one through A_* in the environment of the call (A_ST=11:30 apprv).
+# No owner statement exists: this is DEV FIXTURE text in the private clone $W/ckfx. Review A1-001: row 0 refuses an approval file that says
+# it is not one, so the fixture label is NOT in the file body; it is in every fixture commit message ('FIXTURE approval ...'), the clone's
+# path and the fixture scripts' FIXTURE-NOT-APPROVED literals. The old banner is kept below as a NEGATIVE test.
+APB='# Owner statement'
 pvof() { git -C "$CKX" cat-file blob "HEAD:$R7X/verify/SHA256SUMS" | sha256sum | cut -c1-64; }   # the verify packet r1-ready.sh derives: sha256 of the raw blob at CK HEAD
 stmt() { local cand="${A_CAND:-$CAND}" sd="${A_SD:-$SDX}" st="${A_ST:-10:30}" en="${A_EN:-12:30}" cu="${A_CU:-$SDX 11:30}" rb="${A_RB:-$SDX 11:35}" srev="${A_SREV:-$SREVX}" man="${A_MAN:-$MANX}" pv="${A_PV:-$(pvof)}"
   printf 'I approve the attended release of CAND `%s` on `%s` between `%s` and `%s` Australia/Melbourne,\nwith promotion cutoff `%s` and restart deadline `%s`, using the successor scripts\nat `SREV4 %s` with manifest `%s`, G0 by my\nowner path with the reviewed verify packet `%s`, inside an access hold.\nProduction release only; R6 and the reboot are not approved.\n' "$cand" "$sd" "$st" "$en" "$cu" "$rb" "$srev" "$man" "$pv"; }
@@ -981,6 +987,30 @@ stmt | sed 's/inside an access hold/inside the access hold/' | apraw 'reworded: 
 t "approval with a reworded sentence ('inside the access hold'): PENDING approval 'does not match the RUNBOOK section 6 template as one sentence', STOP" rd_ap "does not match the RUNBOOK section 6 template as one sentence"
 stmt | sed 's/G0 by my/G0 by the/' | apraw 'reworded: owner path'
 t "approval with a reworded sentence ('G0 by the owner path'): PENDING approval 'does not match the RUNBOOK section 6 template as one sentence', STOP" rd_ap "does not match the RUNBOOK section 6 template as one sentence"
+# Review A1-001/A1-007: text outside the one sentence that negates, qualifies or widens it is refused (the statement itself is right)
+{ echo '# DRAFT - NOT APPROVED'; stmt; } | apraw 'draft banner'
+t "approval under a 'DRAFT - NOT APPROVED' banner: PENDING approval outside-the-statement('not' 'draft'), STOP" rd_ap "outside-the-statement('not' 'draft': "
+{ echo '# FIXTURE-NOT-APPROVED (D4 rehearsal; no owner statement exists)'; stmt; } | apraw 'old fixture banner'
+t "approval under the run-24 fixture banner ('FIXTURE-NOT-APPROVED ... no owner statement exists'): PENDING approval outside-the-statement('not' 'no' 'fixture'), STOP" rd_ap "outside-the-statement('not' 'no' 'fixture': "
+{ stmt; echo 'R6 and the reboot may follow.'; } | apraw 'widening sentence after'
+t "approval plus a widening sentence ('R6 and the reboot may follow.'): PENDING approval outside-the-statement('r6' 'reboot'), STOP" rd_ap "outside-the-statement('r6' 'reboot': "
+{ stmt; echo 'Only if Astra passes the packet.'; } | apraw 'conditional sentence after'
+t "approval plus a condition ('Only if Astra passes the packet.'): PENDING approval outside-the-statement('if'), STOP" rd_ap "outside-the-statement('if': "
+{ echo "# Owner statement (I don't approve this yet)"; stmt; } | apraw 'contraction'
+t "approval under a heading with a negating contraction (don't): PENDING approval outside-the-statement(... n't), STOP" rd_ap "(a contraction with n't)"
+# Review A1-002: the verify packet must also be the reviewed pin P_VERIFY in review-fixes-r8 OWNER-PROCEDURE.md at CK HEAD
+apprv; cp "$CKX/$R8X/OWNER-PROCEDURE.md" "$W/op.keep"
+sed -i "0,/^P_VERIFY=/s/^P_VERIFY=.*/P_VERIFY=$MANX/" "$CKX/$R8X/OWNER-PROCEDURE.md"; ckg "$CKX" 'FIXTURE two P_VERIFY values'
+t "OWNER-PROCEDURE holding two different P_VERIFY values: PENDING approval 'the reviewed verify-packet pin ... is absent, not one value', STOP" rd_ap "the reviewed verify-packet pin (P_VERIFY= in $R8X/OWNER-PROCEDURE.md at CK HEAD: "
+git -C "$CKX" reset -q --hard HEAD~1
+sed -i "s/^P_VERIFY=.*/P_VERIFY=$MANX/" "$CKX/$R8X/OWNER-PROCEDURE.md"; ckg "$CKX" 'FIXTURE P_VERIFY not the verify packet'
+t "OWNER-PROCEDURE's one P_VERIFY is not the sha256 of the verify packet at CK HEAD (the approval names the packet's sha256): PENDING approval 'the reviewed verify-packet pin', STOP" rd_ap "P_VERIFY=$MANX) is absent, not one value, or not ${PVX:0:12}"
+git -C "$CKX" reset -q --hard HEAD~1
+git -C "$CKX" rm -q "$R8X/OWNER-PROCEDURE.md"; ckg "$CKX" 'FIXTURE no owner procedure'
+t "no OWNER-PROCEDURE.md at CK HEAD: PENDING approval 'the reviewed verify-packet pin (... CK HEAD: ) is absent', STOP" rd_ap "OWNER-PROCEDURE.md at CK HEAD: ) is absent, not one value"
+git -C "$CKX" reset -q --hard HEAD~1
+op_same() { cmp -s "$CKX/$R8X/OWNER-PROCEDURE.md" "$W/op.keep"; }
+t "  ... OWNER-PROCEDURE restored byte-identical after the three pin negatives" op_same
 git -C "$CKX" rm -q "$R7X/verify/SHA256SUMS"; ckg "$CKX" 'FIXTURE no verify packet'
 t "the verify packet absent at CK HEAD: PENDING approval '$R7X/verify/SHA256SUMS is absent at CK HEAD', STOP" rd_ap "$R7X/verify/SHA256SUMS is absent at CK HEAD: the approval's verify packet cannot be checked"
 git -C "$CKX" reset -q --hard HEAD~1

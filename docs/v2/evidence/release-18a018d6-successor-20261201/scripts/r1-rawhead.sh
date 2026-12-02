@@ -59,7 +59,8 @@ const EXPECT = {
 const NOT_FOUND = 'Page not found | AFLDB', ROBOTS = 'noindex, nofollow';
 const unaccepted = unaccArg === 'none' ? [] : unaccArg.split(',');
 const out = { mode, at: new Date().toISOString(), pages: {}, controls: {}, unaccepted: {}, sitemap: {}, r6note: [] }; let bad = 0;
-const bl = mode === 'check' ? JSON.parse(readFileSync(blFile, 'utf8')) : null;
+let bl = null;   // review A1-006: a missing or unreadable baseline is a STOP line, not a stack trace
+if (mode === 'check') { try { bl = JSON.parse(readFileSync(blFile, 'utf8')); } catch (e) { console.log(`STOP baseline file ${blFile} cannot be read as JSON (${e.code ?? e.name}): row 4 never wrote a passing baseline there; check compares only with a PASSING baseline`); process.exit(1); } }
 if (bl && bl.pass !== true) { console.log(`STOP baseline file ${blFile} is not a passing baseline (pass=${JSON.stringify(bl.pass ?? null)}): check compares only with a PASSING baseline`); process.exit(1); }
 const fail = (where, why) => { bad += 1; (out.fails ??= []).push(`${where}: ${why}`); };
 for (const p of Object.keys(EXPECT)) {

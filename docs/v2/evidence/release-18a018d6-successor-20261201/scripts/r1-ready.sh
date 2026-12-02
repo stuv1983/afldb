@@ -19,9 +19,12 @@
 #      with every field equal to its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet
 #      literal exists for them: they must be real times, start before end, start before the cutoff time and the restart deadline
 #      no later than the end); the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet
-#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads; row 0 does not prove it was
-#      reviewed). Refused: any <...> placeholder or PENDING in the file, a second statement, and any field word, date, time or hex
-#      id in the text outside the one sentence (a conflicting or scattered statement);
+#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads), which must also be the one
+#      P_VERIFY= value in review-fixes-r8-20261128/OWNER-PROCEDURE.md at CK's HEAD (the reviewed pin the owner's G0 and acceptance
+#      calls pass; review A1-002). Refused: any <...> placeholder or PENDING in the file, a second statement, and in the text outside
+#      the one sentence any field word, date, time or hex id (a conflicting or scattered statement) or any negating, qualifying or
+#      widening word (not, no, never, n't, draft, fixture, template, example, sample, unsigned, unapproved, withheld, proposed,
+#      superseded, withdrawn, revoked, cancelled, if, unless, subject, conditional, provided, r6, reboot; review A1-001/A1-007);
 #   5. the off-host endpoint pin (Astra r1, R2-012a): review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD is PRESENT;
 #      whether the endpoint is qualified is G0's to judge (row 1), not row 0's;
 #   6. the G0 gate date: the G0 core and the wrapper of the reviewed verify packet at CK's HEAD accept the sitting date and the next
@@ -35,6 +38,7 @@ CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
 PKT=docs/v2/evidence/release-18a018d6-successor-20261201
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
+R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 CK=${1:?CK (the owner clone)}; SREV=${2:?SREV4}; MAN=${3:?manifest digest}
 [[ $SREV =~ ^[0-9a-f]{40}$ && $MAN =~ ^[0-9a-f]{64}$ ]] || { echo "STOP usage: r1-ready.sh <CK> <SREV4 40 hex> <manifest digest 64 hex>"; exit 2; }
 D=$(cd "$(dirname "$0")" && pwd) || { echo "STOP cannot locate the staged scripts"; exit 2; }
@@ -83,6 +87,8 @@ if [ "$SD_OK" != 1 ] || [ "$WIN_OK" != 1 ]; then pend approval "no approval can 
 elif ! A=$(git -C "$CK" show "HEAD:$PKT/APPROVAL-$SD.md" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
 elif ! git -C "$CK" cat-file -e "HEAD:$R7/verify/SHA256SUMS" 2> /dev/null || ! PV=$(git -C "$CK" cat-file blob "HEAD:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64) || [[ ! $PV =~ ^[0-9a-f]{64}$ ]]; then
   pend approval "$R7/verify/SHA256SUMS is absent at CK HEAD: the approval's verify packet cannot be checked"
+elif PVR=$(git -C "$CK" show "HEAD:$R8/OWNER-PROCEDURE.md" 2> /dev/null | grep -oE 'P_VERIFY=[0-9a-f]{64}' | sort -u); [ "$(grep -c . <<< "$PVR")" != 1 ] || [ "${PVR#P_VERIFY=}" != "$PV" ]; then
+  pend approval "the reviewed verify-packet pin (P_VERIFY= in $R8/OWNER-PROCEDURE.md at CK HEAD: ${PVR//$'\n'/ }) is absent, not one value, or not ${PV:0:12} (the sha256 of $R7/verify/SHA256SUMS at CK HEAD): the approval's verify packet cannot be checked as the reviewed one"
 else
   T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }
   if [[ $T == *'<'*'>'* || $T == *PENDING* ]]; then pend approval "$PKT/APPROVAL-$SD.md still holds a <...> placeholder or PENDING (an unfilled template is not an approval)"
@@ -108,8 +114,12 @@ else
       for w in 'i approve' cutoff restart deadline srev manifest 'verify packet' cand 'production release' window melbourne; do [[ $other == *"$w"* ]] && ow="$ow '$w'"; done
       shopt -u nocasematch
       [[ $other =~ [0-9a-f]{7,}|[0-9]{1,2}:[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2} ]] && ow="$ow (a hex id, time or date)"
+      lo=" ${other,,} "   # A1-001/A1-007: a negating, qualifying or widening word outside the sentence (a draft, a non-approval, R6/reboot)
+      for w in not no never draft fixture template example sample unsigned unapproved withheld proposed superseded withdrawn revoked cancelled if unless subject conditional provided r6 reboot; do
+        [[ $lo =~ [^a-z0-9]$w[^a-z0-9] ]] && ow="$ow '$w'"; done
+      [[ $lo == *"n't"* ]] && ow="$ow (a contraction with n't)"
       [ -z "$ow" ] || bad="$bad outside-the-statement(${ow# }: a conflicting or scattered statement)"
-      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= $R7/verify/SHA256SUMS at CK HEAD; row 0 does not prove its review), production release only"
+      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= P_VERIFY in $R8/OWNER-PROCEDURE.md = sha256 of $R7/verify/SHA256SUMS, both at CK HEAD), production release only"
       else pend approval "$PKT/APPROVAL-$SD.md does not match its packet inputs:$bad"; fi
     fi
   fi
