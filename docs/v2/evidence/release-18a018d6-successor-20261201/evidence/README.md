@@ -2,8 +2,10 @@
 
 **Astra r1, 2 December 2026 (later).** Astra reviewed head `afe99c12` and raised three MED findings (P2 fetch failure, row N date
 binding, row 0 approval validation). They and LOW R2-008 and R2-012 are fixed in the scripts (first SREV4 `5a52f7cd`, runs 24–27; after
-an independent review of that head, final SREV4 `b95e0940`, manifest `88a0eace…`, runs 28–31): see
-[Astra r1](#astra-r1-2-december-2026-astras-review-of-afe99c12) at the end. Release and R6 stay **NO-GO**.
+an independent review of that head, SREV4 `b95e0940`, manifest `88a0eace…`, runs 28–31): see
+[Astra r1](#astra-r1-2-december-2026-astras-review-of-afe99c12) at the end. The one MED left after the review of `576b0ba2` (row 0's
+approval check) is closed in the [row 0 parser round](#astra-r1-parser-round-2-december-2026-row-0-validates-the-whole-approval-file):
+final SREV4 `1ccc333f`, manifest `834afaa9…`, tested `15d8c410`, runs 36–39. Release and R6 stay **NO-GO**.
 
 **D4 amended, 2 December 2026.** The owner amended D4: CAND is now `a21eeb05c18f9885bb7fc7605e056a92201f23de` (PR #8, merged by
 merge commit; PREP = `main` = `1175f212491f92d5bf81b080a00a683646839cbd`; `afldb-gate-reviewed` moved under a lease from object
@@ -348,3 +350,86 @@ Superseded: `5a52f7cd` / `02654dfd…` (runs 24–27 are superseded for the scri
   - runs 28 and 29: scripts exported from R5, whose `scripts/` equals `b95e0940`'s;
   - runs 30 and 31: the RUNBOOK at R5.
 - By byte identity: the type-check result (runs 11 and 18, CAND export tar sha256 `e3ce879f…`, `tc-d4.sh` unchanged) was not re-run.
+
+## Astra r1 parser round, 2 December 2026: row 0 validates the whole approval file
+
+After the review of head `576b0ba2`, one MED remained: row 0's approval check (input 4 of `r1-ready.sh`) matched one sentence
+inside the file and then screened the surrounding prose against a word list. Text the list did not name passed. Previous bytes
+(`b95e0940`), statement followed by `Decision: declined.`: `READY RESULT PASS` (run W, below). The P2 fetch and the row N date
+binding were already closed, and D4 is settled. Only `r1-ready.sh` changed in the scripts.
+
+**The fix (SREV4 `1ccc333fb156f4081b0a24d5129a9bde5a96ec9e`, manifest `834afaa91eb6c0fb2f85326065a09d73433fb3347537f80d75f8b54c3e859644`, 13 members):**
+- The approval must be a regular file (mode `100644`; not a symlink, submodule or directory), read with `git cat-file`, in plain
+  ASCII: printable characters, tab, CR and LF only. A byte-order mark, UTF-16, NUL or a non-breaking space gets its own message.
+- The **whole** file is normalised for whitespace only: CR removed, tabs and line breaks made spaces, runs collapsed, the ends
+  trimmed. Nothing else is removed (backticks no longer are).
+- The result must match the existing complete §6 statement, anchored at both ends and case-sensitive (`shopt -u nocasematch`,
+  whatever `BASHOPTS` says).
+- The surrounding-prose word list is removed: any heading, note, decision or other text before, after or inside the statement STOPs.
+- RUNBOOK §6 prints no heading, so none is permitted. Every field is still bound to its packet input, as before.
+- **RUNBOOK §6** now prints the statement as an exact four-line `text` block (the wording is unchanged; the backticks and quotation
+  marks are gone). The file is that block, filled, and nothing else; only wrapping and surrounding whitespace may differ.
+  Explanatory notes, context, conditions and instructions go in the sitting record `SITTING-<YYYYMMDD>.md`, never in the approval.
+  Row 0 and the history line are aligned.
+
+**Tests through the real row 0 caller** (`bash r1-ready.sh <CK> <SREV4> <manifest>`, as RUNBOOK row 0 runs it, on the
+`FIXTURE-NOT-APPROVED` fixture clone with every other input passing; rehearsal section R):
+- **The canonical completed DEV statement passes.** The approval file is the staged RUNBOOK's own §6 block with its eight
+  placeholders filled and nothing else; this is asserted byte for byte. Result: `READY RESULT PASS`, exit 0.
+- **The same statement followed by `Decision: declined.` STOPs**: `PENDING approval … is not exactly one RUNBOOK section 6 statement
+  and nothing else`, `READY RESULT STOP: 1 input(s) pending (approval)`.
+- **Unrelated prose before it** (`Prepared at home after reading the packet.`) **STOPs** the same way. Neither text holds a word of
+  the old list.
+- **Kept:**
+  - the partial-template NEGATIVE CONTROL: the old six-substring specimen passes it, and `r1-ready.sh` STOPs;
+  - the wrong-pin controls: verify packet ≠ the clone's; two `P_VERIFY` values; `P_VERIFY` ≠ the packet's sha256; no
+    `OWNER-PROCEDURE.md`; plus the SREV4, manifest and every field negative.
+- **The shipped undated packet still STOPs before row 1:** `READY RESULT STOP: 5 input(s) pending (sitting-date window approval
+  endpoint g0-date)`. This holds in the rehearsal and as printed (pc7).
+- **Also:**
+  - the surrounding-whitespace, one-line and CRLF forms pass;
+  - a heading, quotation marks, a missing last line, two statements, scattered or reworded text, and the old banners STOP;
+  - so do a backtick fence, backticks round a field, NUL, a UTF-8 byte-order mark, a non-breaking space, a symlink blob and an
+    inherited `BASHOPTS=nocasematch`. Each has a self-check that the fixture really holds those bytes or that mode.
+
+**Independent review** (a fresh Claude reviewer agent, not the author; **not Astra**), given the code and the owner's requirements,
+not the author's conclusions:
+- **First pass, on `e284bb78`** (the first form, SREV4 `52ebcced`):
+  - No CRIT, HIGH or MED.
+  - **LOW-1:** backticks anywhere were deleted.
+  - **LOW-2:** NUL bytes were dropped by command substitution, and UTF-16LE without a byte-order mark passed.
+  - **LOW-3:** a byte-order-mark file was refused with an unhelpful message.
+  - **LOW-4:** `nocasematch` could be inherited from `BASHOPTS`.
+  - **INFO-5:** a symlink blob passed.
+  - **INFO-6, INFO-8:** test gaps and wording.
+  - All were fixed in `1ccc333f`.
+- **Re-review of the final parser at `15d8c410`:**
+  - No CRIT, HIGH, MED or LOW; requirements 1–4 met.
+  - 26 probes, all as expected. Among them: a canonical PASS; CRLF and tabs PASS; decline, prose, a fence, NUL, a byte-order mark,
+    `\f`, `\v`, NBSP, UTF-16, case changes, a textconv driver, a symlink, `100755`, a directory and a gitlink each STOP.
+  - **INFO-A (not changed):** a CR inside a word is deleted rather than spaced. Every other byte must still be the statement, so the
+    meaning cannot change.
+  - **INFO-B (not changed):** the byte check relies on the next step to refuse an unreadable blob, and it does.
+- Returns: `.phaneslight/returns/succd4-parser-20261202/01-reviewer-e284bb78.md`, `02-reviewer-15d8c410.md` (local working memory).
+
+Packet commits:
+- `52ebcced` (first form) and `e284bb78` (its tested RUNBOOK/PINS) are superseded by:
+- SREV4 `1ccc333fb156f4081b0a24d5129a9bde5a96ec9e` (scripts and rehearsal), and
+- tested `15d8c41043d7530e1f73b8cf1f235630f0bb49e5` (RUNBOOK §0/§6/row 0/history, PINS §5, `AMENDED.diff` against `f83c19cc`).
+
+| # | Run (RID) | Commit | Where | Caller exit | Verdict | What it established |
+|---|---|---|---|---|---|---|
+| 32 | `rehearsal/d4reh9-run.txt` (`rehearse-d4-run.sh e284bb78 d4reh9`) | `e284bb78` | DEV workspace + systemd user units | 0 | `D4 REHEARSAL DRIVER RESULT PASS (424 passed, 0 skipped; residue none; ssh exit 0)` | First form: canonical PASS, decline and prose STOP. **Superseded** for the script bytes |
+| 33 | `phase4/d4p4r7-run.txt` (`d4p4-run.sh e284bb78 d4p4r7`) | `e284bb78` | DEV docker, CAND's real `release.mjs` | 0 | `D4 PHASE4 HARNESS RESULT PASS (20 of 20 scenarios; …)` | **Superseded** |
+| 34 | `succ4/D4S7-run.txt` (`succ4-block-test.sh e284bb78 D4S7`) | `e284bb78` | workstation | 0 | `SUCC4 HARNESS RESULT PASS (13 of 13)` | **Superseded** |
+| 35 | `printed/pc6-run.txt` (`printed-check.sh e284bb78 pc6`) | `e284bb78` | workstation | 0 | `PRINTED CHECK RESULT PASS: 50 passed, 0 failed` | **Superseded** |
+| 36 | `rehearsal/d4reh10-run.txt` (`rehearse-d4-run.sh 15d8c410 d4reh10`) | `15d8c410` | DEV workspace + systemd user units | 0 | `D4 REHEARSAL DRIVER RESULT PASS (437 passed, 0 skipped; residue none; ssh exit 0)` | Every check of run 28, with section R rewritten for the whole-file form and the review's cases |
+| 37 | `phase4/d4p4r8-run.txt` (`d4p4-run.sh 15d8c410 d4p4r8`) | `15d8c410` | DEV docker, CAND's real `release.mjs` | 0 | `D4 PHASE4 HARNESS RESULT PASS (20 of 20 scenarios; residue 0 containers, 0 images, 0 workspaces)` | Run 29's 20 scenarios against the final bytes |
+| 38 | `succ4/D4S8-run.txt` (`succ4-block-test.sh 15d8c410 D4S8`) | `15d8c410` | workstation | 0 | `SUCC4 HARNESS RESULT PASS (13 of 13)` | The §0 block as printed discovers SREV4 `1ccc333f` and pin `834afaa9…` |
+| 39 | `printed/pc7-run.txt` (`printed-check.sh 15d8c410 pc7`) | `15d8c410` | workstation | 0 | `PRINTED CHECK RESULT PASS: 50 passed, 0 failed` | Row 0 as printed STOPs with the five pending inputs (the shipped undated packet, before row 1) |
+| W | `ready/ws-teeth-run.txt` (`ready/ws-teeth-smoke.sh`) | `15d8c410` | workstation smoke (not a DEV run) | 0 | the table in the file | The same cases through the real caller for the **new** parser and the **previous** one (`b95e0940`). The previous one PASSes the decline, prose-before, heading, backtick-fence, NUL and byte-order-mark files, so the new STOPs have teeth; the canonical, whitespace, one-line and CRLF forms pass on both; the partial-template and wrong-pin controls STOP on both |
+
+**Fresh results and byte identity (final):**
+- Fresh at SREV4 `1ccc333f`: runs 36–39 and W.
+- By byte identity: the type-check result (runs 11 and 18) was not re-run. CAND's export and `tc-d4.sh` are unchanged.
+- Release and R6 stay **NO-GO**. Nothing was installed and production was not contacted.
