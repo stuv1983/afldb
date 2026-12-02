@@ -50,10 +50,13 @@
 #         OWNER VERDICT G0 PASS line with one date= equal to the derived date and g0a-at= equal to the GO's verdict-at= (WRONG-DATE,
 #         missing/ambiguous date=, two verdict lines, g0a-at mismatch and a non-PASS or non-production verdict are refused); close
 #         archives to ...-morning-<derived date>; a month-end cycle (2026-12-31 -> 2027-01-01).
-#      R (MED 3): r1-ready.sh input 4 reads ONE RUNBOOK section 6 statement; the fixture approval is that statement (wrapped, with
-#         backticks) and the fixture clone holds the verify packet it names. Positive control, the owner's NEGATIVE CONTROL (the old
-#         six-substring test passes a partially filled template; r1-ready.sh STOPs on it), one negative per field, two statements,
-#         scattered fields, conflicting text outside the statement, PENDING, a reworded sentence, no verify packet, no approval.
+#      R (MED 3): r1-ready.sh input 4 requires the WHOLE normalised approval file to be ONE RUNBOOK section 6 statement (parser round
+#         on 576b0ba2: the surrounding-prose word list is gone). The fixture approval is the staged RUNBOOK's own section 6 template
+#         block with its placeholders filled and nothing else (the canonical form), and the fixture clone holds the verify packet it
+#         names. Positive controls (canonical; one line; surrounding whitespace), the owner's NEGATIVE CONTROL (the old six-substring
+#         test passes a partially filled template; r1-ready.sh STOPs on it), the canonical statement followed by "Decision: declined."
+#         and preceded by unrelated prose (both STOP), a heading, one negative per field, two statements, scattered fields, conflicting
+#         or negating text around the statement, PENDING, a reworded sentence, the pin controls, no verify packet, no approval.
 #      RH (R2-012b): the shipped rawhead_run at library level against a dedicated loopback stub that fails one check: a failing baseline
 #         writes no baseline (only <path>.FAILED-<time>.json) and never touches an existing one; check mode refuses a pass:false
 #         baseline; a passing baseline after a failure is written (and is never overwritten).
@@ -914,16 +917,22 @@ mkdir -p "$CKX/$R8X"; PVF=$(sha256sum < "$CKX/$R7X/verify/SHA256SUMS" | cut -c1-
 printf '%s\n' '# FIXTURE-NOT-APPROVED owner procedure (D4 rehearsal)' 'ws-gate-g0:' "P_VERIFY=$PVF" 'ws-accept:' "P_VERIFY=$PVF" > "$CKX/$R8X/OWNER-PROCEDURE.md"
 printf '%s\n' '#!/usr/bin/env bash' 'DAY=${1:-}; [[ $DAY =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "STOP usage"; exit 2; }' > "$CKX/$R7X/verify/bundle/g0-core.sh"
 printf '%s\n' '#!/usr/bin/env bash' '  g0)' '    [ $# = 1 ] && [[ $1 =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || usage; D=$1' > "$CKX/$R7X/verify/afldb-verify-call.sh"
-# Astra r1 MED 3: the fixture approval is ONE complete RUNBOOK section 6 statement (wrapped over five lines, with backticks), under a plain
-# heading. Every field defaults to its packet input; a test overrides one through A_* in the environment of the call (A_ST=11:30 apprv).
-# No owner statement exists: this is DEV FIXTURE text in the private clone $W/ckfx. Review A1-001: row 0 refuses an approval file that says
-# it is not one, so the fixture label is NOT in the file body; it is in every fixture commit message ('FIXTURE approval ...'), the clone's
-# path and the fixture scripts' FIXTURE-NOT-APPROVED literals. The old banner is kept below as a NEGATIVE test.
-APB='# Owner statement'
+# Astra r1 MED 3 (whole-file form): the fixture approval is the CANONICAL completed statement: the staged RUNBOOK's own section 6
+# template block (```text ... ```, four lines) with its eight placeholders filled and NOTHING else in the file (RUNBOOK section 6 prints
+# no heading). Every field defaults to its packet input; a test overrides one through A_* in the environment of the call (A_ST=11:30
+# apprv). No owner statement exists: this is DEV FIXTURE text in the private clone $W/ckfx. Row 0 refuses any text around the statement,
+# so the fixture label is NOT in the file body; it is in every fixture commit message ('FIXTURE approval ...'), the clone's path and the
+# fixture scripts' FIXTURE-NOT-APPROVED literals. The old banner and heading are kept below as NEGATIVE tests.
+TPL=$(tr -d '\r' < "$SUCC/RUNBOOK.md" | awk '/^## 6\. /{s=1} s && /^```text$/{f=1; next} f && /^```$/{exit} f')
+tpl_shape() { local p; [ "$(grep -c . <<< "$TPL")" = 4 ] && [ "$(head -n 1 <<< "$TPL" | cut -c1-30)" = 'I approve the attended release' ] && grep -qF "CAND $CAND on <date>" <<< "$TPL" \
+  && for p in '<date>' '<start>' '<end>' '<CUTOFF_LOCAL>' '<RESTART_BY_LOCAL>' 'SREV4 <40-hex>' 'with manifest <64-hex>' '<P_VERIFY>'; do [ "$(grep -oF -- "$p" <<< "$TPL" | wc -l)" = 1 ] || return 1; done \
+  && [ "$(tail -n 1 <<< "$TPL")" = 'Production release only; R6 and the reboot are not approved.' ] && [ "$(grep -o '<[^>]*>' <<< "$TPL" | wc -l)" = 8 ]; }
+t "the staged RUNBOOK section 6 template block: four lines, from 'I approve the attended release' to 'Production release only; R6 and the reboot are not approved.', naming CAND, each of its eight placeholders once and no other <...>" tpl_shape
 pvof() { git -C "$CKX" cat-file blob "HEAD:$R7X/verify/SHA256SUMS" | sha256sum | cut -c1-64; }   # the verify packet r1-ready.sh derives: sha256 of the raw blob at CK HEAD
 stmt() { local cand="${A_CAND:-$CAND}" sd="${A_SD:-$SDX}" st="${A_ST:-10:30}" en="${A_EN:-12:30}" cu="${A_CU:-$SDX 11:30}" rb="${A_RB:-$SDX 11:35}" srev="${A_SREV:-$SREVX}" man="${A_MAN:-$MANX}" pv="${A_PV:-$(pvof)}"
-  printf 'I approve the attended release of CAND `%s` on `%s` between `%s` and `%s` Australia/Melbourne,\nwith promotion cutoff `%s` and restart deadline `%s`, using the successor scripts\nat `SREV4 %s` with manifest `%s`, G0 by my\nowner path with the reviewed verify packet `%s`, inside an access hold.\nProduction release only; R6 and the reboot are not approved.\n' "$cand" "$sd" "$st" "$en" "$cu" "$rb" "$srev" "$man" "$pv"; }
-apraw() { { printf '%s\n' "$APB"; cat; } > "$CKX/$PK/APPROVAL-$SDX.md"; ckg "$CKX" "FIXTURE approval ${1:-}"; }   # BODY on stdin, committed at CKX HEAD
+  printf '%s\n' "$TPL" | sed -e "s|CAND $CAND on|CAND $cand on|" -e "s|<date>|$sd|" -e "s|<start>|$st|" -e "s|<end>|$en|" -e "s|<CUTOFF_LOCAL>|$cu|" -e "s|<RESTART_BY_LOCAL>|$rb|" \
+    -e "s|SREV4 <40-hex>|SREV4 $srev|" -e "s|<64-hex>|$man|" -e "s|<P_VERIFY>|$pv|"; }   # the RUNBOOK template, filled: the canonical form
+apraw() { cat > "$CKX/$PK/APPROVAL-$SDX.md"; ckg "$CKX" "FIXTURE approval ${1:-}"; }   # BODY on stdin is the WHOLE file, committed at CKX HEAD
 apprv() { stmt | apraw; }
 fxsync() { # the fixture's own manifest regenerated, its bytes committed to CKX (SREVX), and an approval naming them
   local f; for f in $(awk '{print $2}' "$FX/SHA256SUMS"); do printf '%s  %s\n' "$(sha256sum < "$FX/$f" | cut -c1-64)" "$f"; done > "$W/fx.sums" && mv "$W/fx.sums" "$FX/SHA256SUMS" \
@@ -931,9 +940,13 @@ fxsync() { # the fixture's own manifest regenerated, its bytes committed to CKX 
 fxsync; PVX=$(pvof)
 rd_fx() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; [ "$RDRC" = "$1" ] && grep -q -- "$2" <<< "$RDO" && nonet; }
 rd_fx_pass() { rd_fx 0 '^READY RESULT PASS' && [ "$(grep -c '^READY [a-z0-9-]* PASS ' <<< "$RDO")" = 8 ] \
-  && grep -q "^READY approval PASS $PK/APPROVAL-$SDX.md is one complete statement: CAND, $SDX 10:30-12:30, cutoff $SDX 11:30, restart by $SDX 11:35, SREV4 ${SREVX:0:12}, manifest ${MANX:0:12}, verify packet ${PVX:0:12} " <<< "$RDO" \
+  && grep -q "^READY approval PASS $PK/APPROVAL-$SDX.md is exactly one complete statement and nothing else: CAND, $SDX 10:30-12:30, cutoff $SDX 11:30, restart by $SDX 11:35, SREV4 ${SREVX:0:12}, manifest ${MANX:0:12}, verify packet ${PVX:0:12} " <<< "$RDO" \
   && grep -q '^READY endpoint PASS pin present: ' <<< "$RDO"; }
-t "fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, ONE section 6 statement 10:30-12:30 naming the verify packet's sha256, endpoint pin, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, eight READY ... PASS lines, 'READY approval PASS ... is one complete statement', 'READY endpoint PASS pin present:'" rd_fx_pass
+canon_file() { # the committed approval is byte-for-byte the RUNBOOK template with only its eight placeholders filled: no other line or text
+  local f; f=$(git -C "$CKX" show "HEAD:$PK/APPROVAL-$SDX.md"); [ "$f" = "$(stmt)" ] && [ "$(grep -c . <<< "$f")" = 4 ] && ! grep -q '[<>`#"]' <<< "$f" \
+    && [ "$(diff <(printf '%s\n' "$TPL") <(printf '%s\n' "$f") | grep -c '^>')" = 3 ] && [ "$(tail -n 1 <<< "$f")" = "$(tail -n 1 <<< "$TPL")" ]; }   # lines 1-3 carry the placeholders
+t "the canonical completed DEV statement: APPROVAL-$SDX.md at CKX HEAD is exactly the staged RUNBOOK section 6 template block with its placeholders filled (four lines, no heading, quotation mark, backtick or placeholder)" canon_file
+t "fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, the CANONICAL section 6 statement 10:30-12:30 naming the verify packet's sha256 as the whole file, endpoint pin, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, eight READY ... PASS lines, 'READY approval PASS ... is exactly one complete statement and nothing else', 'READY endpoint PASS pin present:'" rd_fx_pass
 sed -i "s|^RESTART_BY_LOCAL='$SDX 11:35'|RESTART_BY_LOCAL='$SDX 12:01'|" "$FX/r1-p4-gate-promote.sh"; fxsync
 t "fixture with the restart deadline 31 minutes after the cutoff: PENDING window, STOP" rd_fx 1 '^PENDING window: '
 sed -i "s|^RESTART_BY_LOCAL='$SDX 12:01'|RESTART_BY_LOCAL='$SDX 11:35'|" "$FX/r1-p4-gate-promote.sh"
@@ -971,33 +984,50 @@ A_CAND=$SUPC apprv;        t "approval naming the superseded CAND 18a018d6: PEND
 A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP 1175f212): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
 A_MAN=$OLDMAN apprv;       t "approval naming an older re-pin's manifest digest (the old 'does not name the manifest digest' case): PENDING approval manifest(...), STOP" rd_ap "manifest(${OLDMAN:0:12}, not ${MANX:0:12})"
 A_PV=$MANX apprv;          t "approval naming another sha256 as the verify packet: PENDING approval verify-packet(...), STOP" rd_ap "verify-packet(${MANX:0:12}, not ${PVX:0:12} = "
+# Whole-file form (parser round on 576b0ba2): the entire normalised file must BE the statement. The surrounding-prose word list is gone,
+# so every case below that puts ANY text around a correct statement STOPs on the one whole-file refusal, whatever the text says.
+NW='is not exactly one RUNBOOK section 6 statement and nothing else'
+{ stmt; echo 'Decision: declined.'; } | apraw 'canonical statement then a decline'
+t "the canonical completed statement followed by 'Decision: declined.' (no word of the old surrounding-prose list): PENDING approval '$NW', STOP before row 1" rd_ap "$NW ('I approve the attended release' 1 times, 'Production release only' 1 times in the normalised file)"
+{ echo 'Prepared at home after reading the packet.'; stmt; } | apraw 'unrelated prose then the canonical statement'
+t "unrelated prose ('Prepared at home after reading the packet.', no word of the old list) before the canonical completed statement: PENDING approval '$NW', STOP before row 1" rd_ap "$NW ('I approve the attended release' 1 times, 'Production release only' 1 times in the normalised file)"
+{ echo '# Owner statement'; stmt; } | apraw 'heading'
+t "the canonical statement under a '# Owner statement' heading (RUNBOOK section 6 prints no heading, so none is permitted): PENDING approval '$NW', STOP" rd_ap "$NW"
+{ printf '\n\n'; stmt | sed 's/^/  /'; printf ' \t\n\n'; } | apraw 'surrounding whitespace'
+t "the canonical statement indented, with blank lines and trailing blanks and a tab around it (surrounding whitespace only): READY RESULT PASS, exit 0" rd_fx_pass
+stmt | tr '\n' ' ' | apraw 'one line'
+t "the canonical statement as one line with no final newline: READY RESULT PASS, exit 0" rd_fx_pass
 { stmt; stmt; } | apraw 'two statements'
-t "approval holding TWO complete statements: PENDING approval 'must hold exactly one statement' (2 times), STOP" rd_ap "must hold exactly one statement ('I approve the attended release' 2 times, 'Production release only' 2 times, its last words 2 times)"
+t "approval holding TWO complete statements: PENDING approval '$NW' (2 times), STOP" rd_ap "$NW ('I approve the attended release' 2 times, 'Production release only' 2 times in the normalised file)"
 printf 'Production release only. CAND %s, SREV4 %s, manifest %s, cutoff %s, restart by %s.\n' "$CAND" "$SREVX" "$MANX" "$SDX 11:30" "$SDX 11:35" | apraw 'old scattered style'
-t "approval in the OLD scattered style (fields as a list, no 'I approve the attended release'): PENDING approval 'must hold exactly one statement', STOP" rd_ap "must hold exactly one statement ('I approve the attended release' 0 times, 'Production release only' 1 times, its last words 0 times)"
+t "approval in the OLD scattered style (fields as a list, no 'I approve the attended release'): PENDING approval '$NW', STOP" rd_ap "$NW ('I approve the attended release' 0 times, 'Production release only' 1 times in the normalised file)"
 { echo 'I approve the attended release.'; echo "CAND $CAND"; echo "date $SDX"; echo "between 10:30 and 12:30"; echo "cutoff $SDX 11:30"; echo "restart deadline $SDX 11:35"; echo "SREV4 $SREVX"; echo "manifest $MANX"; echo "verify packet $PVX"; echo 'Production release only; R6 and the reboot are not approved.'; } | apraw 'one field per line'
-t "approval with every field on its own line (the three anchors present once each): PENDING approval 'does not match the RUNBOOK section 6 template as one sentence', STOP" rd_ap "does not match the RUNBOOK section 6 template as one sentence"
+t "approval with every field on its own line: PENDING approval '$NW', STOP" rd_ap "$NW"
 { stmt; echo 'Correction: the cutoff is 11:45.'; } | apraw 'conflicting sentence after'
-t "approval plus a conflicting sentence AFTER it ('Correction: the cutoff is 11:45.'): PENDING approval outside-the-statement('cutoff' ...), STOP" rd_ap "outside-the-statement('cutoff' (a hex id, time or date)"
+t "approval plus a conflicting sentence AFTER it ('Correction: the cutoff is 11:45.'): PENDING approval '$NW', STOP" rd_ap "$NW"
 { echo 'Earlier draft: the restart deadline is 11:50.'; stmt; } | apraw 'conflicting sentence before'
-t "approval preceded by a conflicting sentence ('Earlier draft: the restart deadline is 11:50.'): PENDING approval outside-the-statement('restart' 'deadline' ...), STOP" rd_ap "outside-the-statement('restart' 'deadline' (a hex id, time or date)"
+t "approval preceded by a conflicting sentence ('Earlier draft: the restart deadline is 11:50.'): PENDING approval '$NW', STOP" rd_ap "$NW"
 { stmt; echo '# PENDING owner sign-off'; } | apraw 'PENDING in the file'
 t "approval file with PENDING anywhere in it (the statement itself is right): PENDING approval '<...> placeholder or PENDING', STOP" rd_ap "still holds a <...> placeholder or PENDING"
 stmt | sed 's/inside an access hold/inside the access hold/' | apraw 'reworded: access hold'
-t "approval with a reworded sentence ('inside the access hold'): PENDING approval 'does not match the RUNBOOK section 6 template as one sentence', STOP" rd_ap "does not match the RUNBOOK section 6 template as one sentence"
+t "approval with a reworded sentence ('inside the access hold'): PENDING approval '$NW', STOP" rd_ap "$NW"
 stmt | sed 's/G0 by my/G0 by the/' | apraw 'reworded: owner path'
-t "approval with a reworded sentence ('G0 by the owner path'): PENDING approval 'does not match the RUNBOOK section 6 template as one sentence', STOP" rd_ap "does not match the RUNBOOK section 6 template as one sentence"
-# Review A1-001/A1-007: text outside the one sentence that negates, qualifies or widens it is refused (the statement itself is right)
+t "approval with a reworded sentence ('G0 by the owner path'): PENDING approval '$NW', STOP" rd_ap "$NW"
+stmt | sed '$d' | apraw 'partial: last line missing'
+t "approval missing its last line ('Production release only; R6 and the reboot are not approved.'): PENDING approval '$NW', STOP" rd_ap "$NW"
+{ printf '"'; stmt | sed '$s/$/"/'; } | apraw 'in quotation marks'
+t "the canonical statement wrapped in quotation marks (the old RUNBOOK printed form): PENDING approval '$NW', STOP" rd_ap "$NW"
+# The review A1-001/A1-007 cases (negating, qualifying or widening text around a correct statement) STOP on the same whole-file refusal
 { echo '# DRAFT - NOT APPROVED'; stmt; } | apraw 'draft banner'
-t "approval under a 'DRAFT - NOT APPROVED' banner: PENDING approval outside-the-statement('not' 'draft'), STOP" rd_ap "outside-the-statement('not' 'draft': "
+t "approval under a 'DRAFT - NOT APPROVED' banner: PENDING approval '$NW', STOP" rd_ap "$NW"
 { echo '# FIXTURE-NOT-APPROVED (D4 rehearsal; no owner statement exists)'; stmt; } | apraw 'old fixture banner'
-t "approval under the run-24 fixture banner ('FIXTURE-NOT-APPROVED ... no owner statement exists'): PENDING approval outside-the-statement('not' 'no' 'fixture'), STOP" rd_ap "outside-the-statement('not' 'no' 'fixture': "
+t "approval under the run-24 fixture banner ('FIXTURE-NOT-APPROVED ... no owner statement exists'): PENDING approval '$NW', STOP" rd_ap "$NW"
 { stmt; echo 'R6 and the reboot may follow.'; } | apraw 'widening sentence after'
-t "approval plus a widening sentence ('R6 and the reboot may follow.'): PENDING approval outside-the-statement('r6' 'reboot'), STOP" rd_ap "outside-the-statement('r6' 'reboot': "
+t "approval plus a widening sentence ('R6 and the reboot may follow.'): PENDING approval '$NW', STOP" rd_ap "$NW"
 { stmt; echo 'Only if Astra passes the packet.'; } | apraw 'conditional sentence after'
-t "approval plus a condition ('Only if Astra passes the packet.'): PENDING approval outside-the-statement('if'), STOP" rd_ap "outside-the-statement('if': "
+t "approval plus a condition ('Only if Astra passes the packet.'): PENDING approval '$NW', STOP" rd_ap "$NW"
 { echo "# Owner statement (I don't approve this yet)"; stmt; } | apraw 'contraction'
-t "approval under a heading with a negating contraction (don't): PENDING approval outside-the-statement(... n't), STOP" rd_ap "(a contraction with n't)"
+t "approval under a heading with a negating contraction (don't): PENDING approval '$NW', STOP" rd_ap "$NW"
 # Review A1-002: the verify packet must also be the reviewed pin P_VERIFY in review-fixes-r8 OWNER-PROCEDURE.md at CK HEAD
 apprv; cp "$CKX/$R8X/OWNER-PROCEDURE.md" "$W/op.keep"
 sed -i "0,/^P_VERIFY=/s/^P_VERIFY=.*/P_VERIFY=$MANX/" "$CKX/$R8X/OWNER-PROCEDURE.md"; ckg "$CKX" 'FIXTURE two P_VERIFY values'

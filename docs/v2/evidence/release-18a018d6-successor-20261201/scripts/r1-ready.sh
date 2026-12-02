@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
+# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1, whole-file approval; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
 # WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
 # against the manifest pin) and Git objects of the owner's clone CK. It contacts no host and writes nothing.
 # It checks every mandatory packet input BEFORE the first row that contacts or changes production (row 1, the owner's G0 path, then
@@ -13,18 +13,18 @@
 #   2. the promotion window: CUTOFF_LOCAL and RESTART_BY_LOCAL of r1-p4-gate-promote.sh (on the sitting date; restart-by after the
 #      cutoff and at most 30 minutes after it);
 #   3. the type-check evidence: TC_EVIDENCE of r1-p3-build.sh names the full CAND;
-#   4. the owner approval (Astra r1 MED 3): docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's
-#      HEAD must hold ONE complete RUNBOOK section 6 statement (CR and backticks removed, whitespace collapsed): exactly one
-#      "I approve the attended release" and one "Production release only", that one sentence matching the whole template, anchored,
-#      with every field equal to its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet
-#      literal exists for them: they must be real times, start before end, start before the cutoff time and the restart deadline
-#      no later than the end); the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet
-#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads), which must also be the one
-#      P_VERIFY= value in review-fixes-r8-20261128/OWNER-PROCEDURE.md at CK's HEAD (the reviewed pin the owner's G0 and acceptance
-#      calls pass; review A1-002). Refused: any <...> placeholder or PENDING in the file, a second statement, and in the text outside
-#      the one sentence any field word, date, time or hex id (a conflicting or scattered statement) or any negating, qualifying or
-#      widening word (not, no, never, n't, draft, fixture, template, example, sample, unsigned, unapproved, withheld, proposed,
-#      superseded, withdrawn, revoked, cancelled, if, unless, subject, conditional, provided, r6, reboot; review A1-001/A1-007);
+#   4. the owner approval (Astra r1 MED 3; the WHOLE file since the parser round on 576b0ba2):
+#      docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's HEAD, NORMALISED (CR and backticks
+#      removed, tabs and newlines made spaces, runs of spaces made one, leading and trailing whitespace dropped), must BE the one
+#      complete RUNBOOK section 6 statement and nothing else: the anchored template matches the entire normalised file. A heading, a
+#      label, a note, a decision or any other text before or after it, a second statement and a partial, reworded or split one are
+#      refused. RUNBOOK section 6 prints no heading, so none is permitted; explanatory notes belong in the sitting record. Every field
+#      must equal its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet literal exists for
+#      them: they must be real times, start before end, start before the cutoff time and the restart deadline no later than the end);
+#      the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet = sha256 of
+#      review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads), which must also be the one P_VERIFY= value
+#      in review-fixes-r8-20261128/OWNER-PROCEDURE.md at CK's HEAD (the reviewed pin the owner's G0 and acceptance calls pass; review
+#      A1-002). A <...> placeholder or PENDING anywhere in the file is reported as an unfilled template;
 #   5. the off-host endpoint pin (Astra r1, R2-012a): review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD is PRESENT;
 #      whether the endpoint is qualified is G0's to judge (row 1), not row 0's;
 #   6. the G0 gate date: the G0 core and the wrapper of the reviewed verify packet at CK's HEAD accept the sitting date and the next
@@ -78,8 +78,8 @@ TC=$(lit r1-p3-build.sh TC_EVIDENCE)
 if [ "$TC" != PENDING ] && [[ $TC == *"$CAND"* ]]; then ok type-check "TC_EVIDENCE names CAND $CAND"
 else pend type-check "TC_EVIDENCE in r1-p3-build.sh is PENDING or does not name CAND $CAND"; fi
 
-# 4. the owner approval statement, committed at CK's HEAD: ONE complete RUNBOOK section 6 statement (Astra r1 MED 3)
-APH='I approve the attended release'; APS='Production release only'; APE='the reboot are not approved.'
+# 4. the owner approval statement, committed at CK's HEAD: the whole file is ONE complete RUNBOOK section 6 statement (Astra r1 MED 3)
+APH='I approve the attended release'; APS='Production release only'   # diagnostics only; the gate is the anchored $apre
 apre='^I approve the attended release of CAND ([0-9a-f]{40}) on (20[0-9]{2}-[0-9]{2}-[0-9]{2}) between ([0-9]{2}:[0-9]{2}) and ([0-9]{2}:[0-9]{2}) Australia/Melbourne, with promotion cutoff (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}) and restart deadline (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}), using the successor scripts at SREV4 ([0-9a-f]{40}) with manifest ([0-9a-f]{64}), G0 by my owner path with the reviewed verify packet ([0-9a-f]{64}), inside an access hold\. Production release only; R6 and the reboot are not approved\.$'
 hm() { [[ $1 =~ ^([01][0-9]|2[0-3]):([0-5][0-9])$ ]] && echo $((10#${BASH_REMATCH[1]} * 60 + 10#${BASH_REMATCH[2]})); }   # HH:MM -> minutes
 nocc() { grep -oF -- "$1" <<< "$2" | wc -l; }   # occurrences of the fixed string $1 in $2
@@ -90,38 +90,25 @@ elif ! git -C "$CK" cat-file -e "HEAD:$R7/verify/SHA256SUMS" 2> /dev/null || ! P
 elif PVR=$(git -C "$CK" show "HEAD:$R8/OWNER-PROCEDURE.md" 2> /dev/null | grep -oE 'P_VERIFY=[0-9a-f]{64}' | sort -u); [ "$(grep -c . <<< "$PVR")" != 1 ] || [ "${PVR#P_VERIFY=}" != "$PV" ]; then
   pend approval "the reviewed verify-packet pin (P_VERIFY= in $R8/OWNER-PROCEDURE.md at CK HEAD: ${PVR//$'\n'/ }) is absent, not one value, or not ${PV:0:12} (the sha256 of $R7/verify/SHA256SUMS at CK HEAD): the approval's verify packet cannot be checked as the reviewed one"
 else
-  T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }
+  T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }   # the WHOLE file, normalised
   if [[ $T == *'<'*'>'* || $T == *PENDING* ]]; then pend approval "$PKT/APPROVAL-$SD.md still holds a <...> placeholder or PENDING (an unfilled template is not an approval)"
-  elif [ "$(nocc "$APH" "$T")" != 1 ] || [ "$(nocc "$APS" "$T")" != 1 ] || [ "$(nocc "$APE" "$T")" != 1 ]; then
-    pend approval "$PKT/APPROVAL-$SD.md must hold exactly one statement ('$APH' $(nocc "$APH" "$T") times, '$APS' $(nocc "$APS" "$T") times, its last words $(nocc "$APE" "$T") times): a second or partial statement is refused"
+  elif [[ ! $T =~ $apre ]]; then   # anchored at both ends against the entire normalised file: nothing before or after the statement
+    pend approval "$PKT/APPROVAL-$SD.md is not exactly one RUNBOOK section 6 statement and nothing else ('$APH' $(nocc "$APH" "$T") times, '$APS' $(nocc "$APS" "$T") times in the normalised file): a heading, note, decision or other text around it, or a second, partial, reworded or split statement, is refused"
   else
-    pre=${T%%"$APH"*}; rest=${T#"$pre"}; st=${rest%%"$APE"*}$APE; post=${rest#"$st"}; other="$pre $post"
-    if [[ ! $st =~ $apre ]]; then pend approval "$PKT/APPROVAL-$SD.md: the statement does not match the RUNBOOK section 6 template as one sentence (fields scattered, reworded or malformed)"
-    else
-      a_cand=${BASH_REMATCH[1]} a_sd=${BASH_REMATCH[2]} a_st=${BASH_REMATCH[3]} a_en=${BASH_REMATCH[4]} a_cu=${BASH_REMATCH[5]} a_rb=${BASH_REMATCH[6]} a_srev=${BASH_REMATCH[7]} a_man=${BASH_REMATCH[8]} a_pv=${BASH_REMATCH[9]}
-      sm=$(hm "$a_st"); em=$(hm "$a_en"); bad=
-      [ "$a_cand" = "$CAND" ] || bad="$bad CAND(${a_cand:0:12})"
-      [ "$a_sd" = "$SD" ] || bad="$bad date($a_sd, not the sitting date $SD)"
-      { [ -n "$sm" ] && [ -n "$em" ] && [ "$sm" -lt "$em" ]; } || bad="$bad start/end($a_st-$a_en: not real times with start before end)"
-      { [ -n "$sm" ] && [ "$sm" -lt "$cm" ]; } || bad="$bad start($a_st, not before the cutoff ${CU#* })"
-      { [ -n "$em" ] && [ "$rm_" -le "$em" ]; } || bad="$bad end($a_en, before the restart deadline ${RB#* })"
-      [ "$a_cu" = "$CU" ] || bad="$bad cutoff($a_cu, not CUTOFF_LOCAL $CU)"
-      [ "$a_rb" = "$RB" ] || bad="$bad restart-deadline($a_rb, not RESTART_BY_LOCAL $RB)"
-      [ "$a_srev" = "$SREV" ] || bad="$bad SREV4(${a_srev:0:12}, not ${SREV:0:12})"
-      [ "$a_man" = "$MAN" ] || bad="$bad manifest(${a_man:0:12}, not ${MAN:0:12})"
-      [ "$a_pv" = "$PV" ] || bad="$bad verify-packet(${a_pv:0:12}, not ${PV:0:12} = $R7/verify/SHA256SUMS at CK HEAD)"
-      ow=; shopt -s nocasematch
-      for w in 'i approve' cutoff restart deadline srev manifest 'verify packet' cand 'production release' window melbourne; do [[ $other == *"$w"* ]] && ow="$ow '$w'"; done
-      shopt -u nocasematch
-      [[ $other =~ [0-9a-f]{7,}|[0-9]{1,2}:[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2} ]] && ow="$ow (a hex id, time or date)"
-      lo=" ${other,,} "   # A1-001/A1-007: a negating, qualifying or widening word outside the sentence (a draft, a non-approval, R6/reboot)
-      for w in not no never draft fixture template example sample unsigned unapproved withheld proposed superseded withdrawn revoked cancelled if unless subject conditional provided r6 reboot; do
-        [[ $lo =~ [^a-z0-9]$w[^a-z0-9] ]] && ow="$ow '$w'"; done
-      [[ $lo == *"n't"* ]] && ow="$ow (a contraction with n't)"
-      [ -z "$ow" ] || bad="$bad outside-the-statement(${ow# }: a conflicting or scattered statement)"
-      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= P_VERIFY in $R8/OWNER-PROCEDURE.md = sha256 of $R7/verify/SHA256SUMS, both at CK HEAD), production release only"
-      else pend approval "$PKT/APPROVAL-$SD.md does not match its packet inputs:$bad"; fi
-    fi
+    a_cand=${BASH_REMATCH[1]} a_sd=${BASH_REMATCH[2]} a_st=${BASH_REMATCH[3]} a_en=${BASH_REMATCH[4]} a_cu=${BASH_REMATCH[5]} a_rb=${BASH_REMATCH[6]} a_srev=${BASH_REMATCH[7]} a_man=${BASH_REMATCH[8]} a_pv=${BASH_REMATCH[9]}
+    sm=$(hm "$a_st"); em=$(hm "$a_en"); bad=
+    [ "$a_cand" = "$CAND" ] || bad="$bad CAND(${a_cand:0:12})"
+    [ "$a_sd" = "$SD" ] || bad="$bad date($a_sd, not the sitting date $SD)"
+    { [ -n "$sm" ] && [ -n "$em" ] && [ "$sm" -lt "$em" ]; } || bad="$bad start/end($a_st-$a_en: not real times with start before end)"
+    { [ -n "$sm" ] && [ "$sm" -lt "$cm" ]; } || bad="$bad start($a_st, not before the cutoff ${CU#* })"
+    { [ -n "$em" ] && [ "$rm_" -le "$em" ]; } || bad="$bad end($a_en, before the restart deadline ${RB#* })"
+    [ "$a_cu" = "$CU" ] || bad="$bad cutoff($a_cu, not CUTOFF_LOCAL $CU)"
+    [ "$a_rb" = "$RB" ] || bad="$bad restart-deadline($a_rb, not RESTART_BY_LOCAL $RB)"
+    [ "$a_srev" = "$SREV" ] || bad="$bad SREV4(${a_srev:0:12}, not ${SREV:0:12})"
+    [ "$a_man" = "$MAN" ] || bad="$bad manifest(${a_man:0:12}, not ${MAN:0:12})"
+    [ "$a_pv" = "$PV" ] || bad="$bad verify-packet(${a_pv:0:12}, not ${PV:0:12} = $R7/verify/SHA256SUMS at CK HEAD)"
+    if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is exactly one complete statement and nothing else: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= P_VERIFY in $R8/OWNER-PROCEDURE.md = sha256 of $R7/verify/SHA256SUMS, both at CK HEAD), production release only"
+    else pend approval "$PKT/APPROVAL-$SD.md does not match its packet inputs:$bad"; fi
   fi
 fi
 
