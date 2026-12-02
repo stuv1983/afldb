@@ -1,0 +1,50 @@
+== I378 TC 2026-12-01T19:30:14Z host=streamanator user=arm ws=/mnt/ssd/afldb-i378tc.lq9bVF node=v22.23.2 npm=10.9.8
+cand.tar sha256 3bf05a5eb699d538e40f813570977b8ddfc1a95e1e819ce4f6bfb5155a65019c
+git get-tar-commit-id = 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+package-lock.json sha256 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+deploy/release.mjs sha256 9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182; tests/deploy-release.test.ts sha256 6e0ff8df8aacc6616143ff2d91d2152cb03a8c1f9cdb2d654c0874bb77966525
+PASS no node_modules in the export before npm ci
+-- npm ci 19:30:17
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages in 13s
+NPM CI EXIT 0 19:30:31
+-- npm run typecheck 19:30:31
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+tests/deploy-release.test.ts(638,37): error TS2345: Argument of type '"0123456789abcdef"' is not assignable to parameter of type 'null | undefined'.
+tests/deploy-release.test.ts(1245,56): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1296,120): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1299,120): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1317,107): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+TYPECHECK EXIT 2 19:32:41
+TS errors: 5
+-- vitest run tests/deploy-release.test.ts 19:32:41
+     [33m[2m✓[22m[39m ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves [33m 606[2mms[22m[39m
+     [33m[2m✓[22m[39m ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it [33m 1414[2mms[22m[39m
+     [33m[2m✓[22m[39m review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline [33m 905[2mms[22m[39m
+     [33m[2m✓[22m[39m fails a public asset whose bytes are not the release's, and one that is missing [33m 385[2mms[22m[39m
+       [33m[2m✓[22m[39m forwards --confirm-restart-invocation, before or after the positionals, and says so [33m 582[2mms[22m[39m
+       [33m[2m✓[22m[39m without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID) [33m 394[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m64 passed[39m[22m[90m (64)[39m
+[2m   Start at [22m 06:32:42
+[2m   Duration [22m 27.86s[2m (transform 281ms, setup 157ms, import 243ms, tests 27.07s, environment 0ms)[22m
+
+VITEST EXIT 0 19:33:10
+git status of export: clean export, no .git: absent
+I378 TC RESULT FAIL (typecheck 2, vitest 0) 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+CLEANUP workspace /mnt/ssd/afldb-i378tc.lq9bVF removed: yes

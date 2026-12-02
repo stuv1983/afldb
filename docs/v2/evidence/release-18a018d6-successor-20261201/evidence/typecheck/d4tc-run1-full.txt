@@ -1,0 +1,58 @@
+== D4 TC 2026-12-01T10:24:29Z host=streamanator user=arm ws=/mnt/ssd/afldb-d4tc.4Knv1s node=v22.23.2 npm=10.9.8
+cand.tar sha256 3bf05a5eb699d538e40f813570977b8ddfc1a95e1e819ce4f6bfb5155a65019c
+git get-tar-commit-id = 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+package-lock.json sha256 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+deploy/release.mjs sha256 9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182; tests/deploy-release.test.ts sha256 6e0ff8df8aacc6616143ff2d91d2152cb03a8c1f9cdb2d654c0874bb77966525
+PASS no node_modules in the export before npm ci
+-- npm ci 10:24:33
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages in 13s
+NPM CI EXIT 0 10:24:46
+-- npm run typecheck 10:24:46
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+tests/deploy-release.test.ts(638,37): error TS2345: Argument of type '"0123456789abcdef"' is not assignable to parameter of type 'null | undefined'.
+tests/deploy-release.test.ts(1245,56): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1296,120): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1299,120): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+tests/deploy-release.test.ts(1317,107): error TS2345: Argument of type '{ lease: string; record: string; epoch: string; bootId: string; proc: string; owner: number; flock: string; }' is not assignable to parameter of type 'Readonly<{ lease: "/run/afldb-access/use.lock"; record: "/run/afldb-access/hold"; epoch: "/var/lib/afldb-access/epoch"; bootId: "/proc/sys/kernel/random/boot_id"; proc: "/proc"; owner: 0; flock: "/usr/bin/flock"; }>'.
+  Types of property 'lease' are incompatible.
+    Type 'string' is not assignable to type '"/run/afldb-access/use.lock"'.
+TYPECHECK EXIT 2 10:26:54
+-- vitest run tests/deploy-release.test.ts 10:26:54
+     [33m[2m✓[22m[39m builds outside the checkout, validates, boots the candidate and promotes it [33m 2896[2mms[22m[39m
+     [33m[2m✓[22m[39m a failing build leaves the serving release, its assets and the links untouched [33m 1193[2mms[22m[39m
+     [33m[2m✓[22m[39m a type error fails the build; off-host type-checking needs recorded evidence; nothing changes [33m 1289[2mms[22m[39m
+     [33m[2m✓[22m[39m a build interrupted by SIGTERM is stopped with its whole process group; nothing changes [33m 1179[2mms[22m[39m
+     [33m[2m✓[22m[39m a build interrupted by SIGHUP is stopped with its whole process group; nothing changes [33m 1297[2mms[22m[39m
+     [33m[2m✓[22m[39m a SIGKILLed tool leaves an orphan only in its workspace; the next build reaps it [33m 2365[2mms[22m[39m
+     [33m[2m✓[22m[39m the memory guard kills a build that drives MemAvailable below the floor; nothing changes [33m 1938[2mms[22m[39m
+     [33m[2m✓[22m[39m promotes a second release, then rolls back to the retained one without building, even mid-build [33m 6696[2mms[22m[39m
+     [33m[2m✓[22m[39m ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves [33m 623[2mms[22m[39m
+     [33m[2m✓[22m[39m ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it [33m 1374[2mms[22m[39m
+     [33m[2m✓[22m[39m review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline [33m 911[2mms[22m[39m
+     [33m[2m✓[22m[39m fails a public asset whose bytes are not the release's, and one that is missing [33m 398[2mms[22m[39m
+       [33m[2m✓[22m[39m forwards --confirm-restart-invocation, before or after the positionals, and says so [33m 620[2mms[22m[39m
+       [33m[2m✓[22m[39m without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID) [33m 405[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m64 passed[39m[22m[90m (64)[39m
+[2m   Start at [22m 21:26:55
+[2m   Duration [22m 27.93s[2m (transform 359ms, setup 242ms, import 301ms, tests 27.01s, environment 0ms)[22m
+
+VITEST EXIT 0 10:27:23
+git status of export: not a repository (clean export, no .git): absent
+D4 TC RESULT FAIL (typecheck 2, vitest 0)
+CLEANUP workspace /mnt/ssd/afldb-d4tc.4Knv1s removed: yes
+ssh exit 1

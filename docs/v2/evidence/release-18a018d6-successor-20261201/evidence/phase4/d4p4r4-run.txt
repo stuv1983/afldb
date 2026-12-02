@@ -1,0 +1,1134 @@
+== d4p4-run d4p4r4 2026-12-01T21:09:12Z workstation Office; worktree D:/dev/afldb-succ-d4-20261201
+[REV] git rev-parse 59a39c200f6e2f0909dc23ac2a845af12eecf8e9^{commit} = 59a39c200f6e2f0909dc23ac2a845af12eecf8e9
+[CAND] a21eeb05c18f9885bb7fc7605e056a92201f23de deploy/release.mjs blob 7b192a9a362ffe0be467567d7e0b86bffc88f891   [OLD] 17822b29e6de2b6248cd7ada4221800fd81e0003 deploy/release.mjs blob a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed
+[SELF] the running d4p4-run.sh equals 59a39c200f6e2f0909dc23ac2a845af12eecf8e9:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/phase4/d4p4-run.sh: efb3fd9ad9d585f4c8e4598fa50a33bfc72bfa93766a727b7530a8f1ae68a660
+[TRANSPORT] bytes sent (all from git, none from the working tree), sha256  name  <- ref:path:
+   cbb44183f5732023b604aaef8557c81d5c784ebb70ac2b06954a31546980b414  afldb-phase4.sh  <- 59a39c20:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128/phase4/afldb-phase4.sh
+   d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80  SHA256SUMS  <- 59a39c20:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128/phase4/SHA256SUMS
+   383d415f5817643b91ad074b6f61cca0642ba047707073dd11d6ed83bd30005e  d4p4-scen.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/phase4/d4p4-scen.sh
+   6b798d1f69f1366ea486f7f9dec21515e8096b43bd50c5a315f618915d7c7c59  d4p4-host.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/phase4/d4p4-host.sh
+   5f2f9d8bc6572a8007517ac3beed62e63520469c04f5ddd60bfd0b69251c59aa  afldb-owner-checks.sh  <- 59a39c20:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/owner-checks/afldb-owner-checks.sh
+   9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  release.mjs  <- a21eeb05:deploy/release.mjs
+   a6b9ecca4df71914fdda4307a6c5d07a7ed867f68871605342076a588a7cdbf0  release-old.mjs  <- 17822b29:deploy/release.mjs
+   99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  env-in-standalone.mjs  <- a21eeb05:tools/build/env-in-standalone.mjs
+   c2dd2bfc3aaa0835a742389db67a0ebbd42e94666d32b639b318bee4fc643674  make-release.mjs  <- 59a39c20:docs/v2/evidence/release-17822b29-20261124/rehearsal/make-release.mjs
+   9ff0c8aa5967226d9d2ec192a4ba999351d0b5a5e232e86125304351271a49b2  r12-pause.cjs  <- 59a39c20:docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/phase4/r12-pause.cjs
+   43cabafa25b28b88c27a7ee7fe02517c8562796688b0aa68061ec68d5353d2b3  r1-p2-ff.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+   d2e81dbb8b3e897579ba7abff8a7d5e9e48c7d652b1a846c2b5e0a89e9468c89  r1-p3-build.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+   6a20ecafab18a1865c4f31e7adb2e2e664d80ae5214486975f0f57a23a665e51  r1-p4-gate-promote.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+   5daa9da01c9e671c5ed33c98dd9dce34b93a496f082c1e03037ba0f86b3eabba  r1-p5-accept.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
+   ccdd365cda441fafd67e1ebd8e4beee836ea9041a34d1ccc784d39f17e8339f2  r1-p1-precheck.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
+   2c9efd8b55bfc0c13a22dabdecc3f704263f08cc4581bb548fc9891b77cf3ba3  r1-rawhead.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
+   e63ef2b604037583155606e6ac6bf1f4b1e3e72b85344faf2acbf95d4011723e  r1-rollback.sh  <- 59a39c20:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
+   4aeaf2a37981bcbf8178dc8ea7c12d3c83013670ab98841769ba46fac6768d26  rehearse.bundle  <- scratch bare repo (alternates: D:/dev/afldb-succ-d4-20261201 object store); sent to op-* scenarios only
+[BUNDLE] refs: main=1175f212 d4-cand=a21eeb05 d4-supc=18a018d6 d4-old=17822b29 d4-serve=7d92042f : 279499872 bytes, sha256 4aeaf2a37981bcbf8178dc8ea7c12d3c83013670ab98841769ba46fac6768d26, verified
+[PIN] afldb-phase4.sh: OK d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80 is the sha256 of SHA256SUMS
+== d4p4-host d4p4r4 2026-12-01T21:10:30Z host=streamanator id=[uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),44(video),46(plugdev),101(lxd),111(docker)] docker 29.1.3 build-cache-before=[Cache entries, 0]
+node in the image: 3517c2df0b2f8cd7 v22.23.2 (from /home/arm/.nvm/versions/node/v22.23.2/bin/node)
+image d4p4-d4p4r4:1 id sha256:ed2a0bc9ac4e from sha256:d71c0b286c54a7cc48645aa8d4d9d0c57e4260128cb91a6fb18c29d7589205ba (tags [grafana/alloy:latest] entrypoint [/bin/alloy]: an Ubuntu 24.04 userland; the entrypoint is replaced by /bin/bash)
+files sent: d08e6ab0e5a3c012 SHA256SUMS; 5f2f9d8bc6572a80 afldb-owner-checks.sh; cbb44183f5732023 afldb-phase4.sh; 6b798d1f69f1366e d4p4-host.sh; 383d415f5817643b d4p4-scen.sh; 99ed47c6d673e6dd env-in-standalone.mjs; c2dd2bfc3aaa0835 make-release.mjs; ccdd365cda441faf r1-p1-precheck.sh; 43cabafa25b28b88 r1-p2-ff.sh; d2e81dbb8b3e8975 r1-p3-build.sh; 6a20ecafab18a186 r1-p4-gate-promote.sh; 5daa9da01c9e671c r1-p5-accept.sh; 2c9efd8b55bfc0c1 r1-rawhead.sh; e63ef2b604037583 r1-rollback.sh; 9ff0c8aa5967226d r12-pause.cjs; 4aeaf2a37981bcbf rehearse.bundle; a6b9ecca4df71914 release-old.mjs; 9b810a012cc6d591 release.mjs; 
+== scenario promote-checks 21:11:03
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 559a1ed35cfc9d63c42638c2e42f26d5 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 559a1ed35cfc9d63c42638c2e42f26d5
+[FIXTURE] release root /srv/r12rel (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB; release.mjs sha256 9b810a012cc6d591; node v22.23.2
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245864 --access-hold 0123456789abcdef (exit 1)
+    release: REFUSED: access hold 0123456789abcdef (taking the use lease): /run/afldb-access/use.lock does not exist: no hold has made the use lease on this boot. No link was switched and events.log was not written. Nothing was changed.
+[CHECK] ok   no use lease on this boot: REFUSED before validation, exit 1
+[CHECK] ok   nothing changed
+[RUN] background (pid 181): afldb-phase4.sh hold --epoch 559a1ed35cfc9d63c42638c2e42f26d5 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 181] PHASE4 HOLD ACTIVE hold-id=5b994c923e6cd1f3 epoch=559a1ed35cfc9d63c42638c2e42f26d5 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:04Z
+    [hold 181] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 559a1ed35cfc9d63c42638c2e42f26d5 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 5b994c923e6cd1f3 -- COMMAND; as arm, the r12 release steps with 5b994c923e6cd1f3 and release.mjs promote --access-hold 5b994c923e6cd1f3), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245864 --access-hold 0123456789abcdef (exit 1)
+    release: REFUSED: access hold 0123456789abcdef (before validation): the hold on record is 5b994c923e6cd1f3, not 0123456789abcdef. No link was switched and events.log was not written. Nothing was changed.
+[CHECK] ok   another hold-id: REFUSED before validation
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245864 --access-hold 5B994C923E6CD1F3 (exit 1)
+    release: REFUSED: --access-hold must be the 16-hex hold-id that afldb-phase4.sh hold printed ACTIVE, got "5B994C923E6CD1F3". Nothing was changed.
+[CHECK] ok   an upper-case hold-id: REFUSED as malformed
+[CHECK] ok   nothing changed
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245864 --access-hold 5b994c923e6cd1f3 (exit 0)
+    release: access hold 5b994c923e6cd1f3 ACTIVE (epoch 559a1ed35cfc9d63c42638c2e42f26d5); its use lease is held until this promotion ends
+    release: PROMOTED bbbbbbbbbbbb-r12FixtureB; previous aaaaaaaaaaaa-r12FixtureA. The running service is unchanged until it restarts.
+    release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold 5b994c923e6cd1f3: afldb-phase4.sh use --hold-id 5b994c923e6cd1f3 -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)
+    release: then: node deploy/release.mjs status --expect bbbbbbbbbbbb-r12FixtureB --root /srv/r12rel
+    release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+    release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[CHECK] ok   the ACTIVE hold: PROMOTED, exit 0
+[CHECK] ok   r13: only the leased restart is printed
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[HARNESS] the owner types: release
+    [hold 181] PHASE4 HOLD DRAINED hold-id=5b994c923e6cd1f3: no protected work holds the use lease (waited-s=0)
+    [hold 181] PHASE4 HOLD RELEASED hold-id=5b994c923e6cd1f3 epoch=559a1ed35cfc9d63c42638c2e42f26d5 from=2026-12-01T21:11:04Z to=2026-12-01T21:11:05Z refused-changes=0 command-exit=none
+[RUN] hold pid 181 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=5b994c923e6cd1f3 epoch=559a1ed35cfc9d63c42638c2e42f26d5 refused-changes=0 command-exit=none
+[CHECK] ok   nothing to wait for at release (waited-s=0)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-checks PASS expect=no-lease=REFUSED,other-id=REFUSED,malformed=REFUSED,active=PROMOTED,release waited-s=0 got=no-lease=REFUSED,other-id=REFUSED,malformed=REFUSED,active=PROMOTED,release waited-s=0
+== scenario promote-checks exit 0 containers-left=0
+== scenario promote-hold-eof 21:11:05
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 1a0f6e48d0c68617f9545582d2e93fd8 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 1a0f6e48d0c68617f9545582d2e93fd8
+[FIXTURE] release root /srv/r12rel (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB; release.mjs sha256 9b810a012cc6d591; node v22.23.2
+[RUN] background (pid 163): afldb-phase4.sh hold --epoch 1a0f6e48d0c68617f9545582d2e93fd8 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 163] PHASE4 HOLD ACTIVE hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:06Z
+    [hold 163] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 1a0f6e48d0c68617f9545582d2e93fd8 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 28e78a37b654e90f -- COMMAND; as arm, the r12 release steps with 28e78a37b654e90f and release.mjs promote --access-hold 28e78a37b654e90f), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   hold ACTIVE (28e78a37b654e90f)
+[CHECK] ok   the hold made the use lease root:arm 0640 (root:arm 640)
+[RUN] background (pid 226), as arm: release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245865 --access-hold 28e78a37b654e90f (r12-pause.cjs at final)
+[HARNESS] promotion says: AT-POINT final-hold-check pid 226
+[CHECK] ok   the real promotion paused at its final access-hold check, inside the links lock
+[CHECK] ok   root sees arm's lessee 226 in /proc/226/fd (CAP_SYS_PTRACE; leases=none checks are not blind)
+[CHECK] ok   promotion holds the links lock at the pause
+[HARNESS] the owner ends the hold by end of input (Astra's EOF case) while promotion is paused
+    [hold 163] PHASE4 HOLD RELEASING hold-id=28e78a37b654e90f: waiting for the protected work under this hold to end before the access lock is released (open in: 226(node,uid=1000); to end it now, as root: kill 226; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 226 as pid(comm,uid=N) and prints the root kill line
+[RUN] p4 hold-status --hold-id 28e78a37b654e90f (exit 1)
+    PHASE4 HOLD STATUS RELEASING hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:06Z live-epoch=1a0f6e48d0c68617f9545582d2e93fd8: it is waiting for the protected work under it to end (open in: 226(node,uid=1000)); it is not active
+    PHASE4 HOLD LEASES 226(node,uid=1000)
+[CHECK] ok   hold-status --hold-id: RELEASING (not active), exit 1; LEASES names the promotion 226(node,uid=1000)
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'Astra: during the paused promotion' (exit 1)
+    PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8): it waits for the protected work under it to end, and keeps the access lock until then; nothing was changed; this change can run once it prints RELEASED
+    PHASE4 INVALIDATE RESULT REFUSED an access hold is being released (hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8): nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8)
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   epoch unchanged and no RELEASED while promotion holds the lease
+[HARNESS] promotion resumes
+[RUN] promotion pid 226 ended (exit 1)
+    [promote] release: access hold 28e78a37b654e90f ACTIVE (epoch 1a0f6e48d0c68617f9545582d2e93fd8); its use lease is held until this promotion ends
+    [promote] release: REFUSED: access hold 28e78a37b654e90f (after validation, immediately before the link switch): the hold is releasing: it was ended (release, end of input or a signal), so the GO may no longer be used. No link was switched and events.log was not written. Nothing was changed.
+[CHECK] ok   the resumed promotion REFUSED at its final check (the hold is releasing), exit 1
+[CHECK] ok   the refusal says no link was switched
+[CHECK] ok   links and events.log unchanged (current=releases/aaaaaaaaaaaa-r12FixtureA previous=releases/cccccccccccc-r12FixtureP events=e3b0c44298fc1c14); links lock released
+    [hold 163] PHASE4 HOLD DRAINED hold-id=28e78a37b654e90f: no protected work holds the use lease (waited-s=0)
+    [hold 163] PHASE4 HOLD RELEASED hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8 from=2026-12-01T21:11:06Z to=2026-12-01T21:11:06Z refused-changes=1 command-exit=none
+[RUN] hold pid 163 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=28e78a37b654e90f epoch=1a0f6e48d0c68617f9545582d2e93fd8 refused-changes=1 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 invalidate --reason after the hold (exit 0)
+    PHASE4 INVALIDATE access epoch 1a0f6e48d0c68617f9545582d2e93fd8 -> d8f81ef3fdc6f60e827365cbef5ccd03 written to /var/lib/afldb-access/epoch (invalidate: after the hold)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the hold
+[CHECK] ok   invalidate PASS (after the hold): epoch now d8f81ef3fdc6f60e827365cbef5ccd03
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-hold-eof PASS expect=pause-at-final-check:EOF->RELEASING(names promote),status=RELEASING,invalidate=REFUSED,promote=REFUSED(exit 1,links unchanged),then DRAINED->RELEASED got=pause-at-final-check:EOF->RELEASING(names promote),status=RELEASING,invalidate=REFUSED,promote=REFUSED(exit 1,links unchanged),then DRAINED->RELEASED
+== scenario promote-hold-eof exit 0 containers-left=0
+== scenario promote-hold-term 21:11:06
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> ef6109ceaf997025fc90048bed1c1a3d written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now ef6109ceaf997025fc90048bed1c1a3d
+[FIXTURE] release root /srv/r12rel (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB; release.mjs sha256 9b810a012cc6d591; node v22.23.2
+[RUN] background (pid 163): afldb-phase4.sh hold --epoch ef6109ceaf997025fc90048bed1c1a3d --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 163] PHASE4 HOLD ACTIVE hold-id=95668a263bef2956 epoch=ef6109ceaf997025fc90048bed1c1a3d boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:07Z
+    [hold 163] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch ef6109ceaf997025fc90048bed1c1a3d stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 95668a263bef2956 -- COMMAND; as arm, the r12 release steps with 95668a263bef2956 and release.mjs promote --access-hold 95668a263bef2956), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] background (pid 224), as arm: release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245866 --access-hold 95668a263bef2956 (r12-pause.cjs at final)
+[HARNESS] promotion says: AT-POINT final-hold-check pid 224
+[CHECK] ok   the real promotion paused at its final access-hold check
+[HARNESS] kill -TERM 163 (Astra's TERM case) while promotion is paused
+    [hold 163] PHASE4 HOLD RELEASING hold-id=95668a263bef2956: waiting for the protected work under this hold to end before the access lock is released (open in: 224(node,uid=1000); to end it now, as root: kill 224; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 224 as pid(comm,uid=N) and prints the root kill line
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'Astra: TERM, during the paused promotion' (exit 1)
+    PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=95668a263bef2956 epoch=ef6109ceaf997025fc90048bed1c1a3d): it waits for the protected work under it to end, and keeps the access lock until then; nothing was changed; this change can run once it prints RELEASED
+    PHASE4 INVALIDATE RESULT REFUSED an access hold is being released (hold-id=95668a263bef2956 epoch=ef6109ceaf997025fc90048bed1c1a3d): nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=95668a263bef2956
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[HARNESS] promotion resumes
+[RUN] promotion pid 224 ended (exit 1)
+    [promote] release: access hold 95668a263bef2956 ACTIVE (epoch ef6109ceaf997025fc90048bed1c1a3d); its use lease is held until this promotion ends
+    [promote] release: REFUSED: access hold 95668a263bef2956 (after validation, immediately before the link switch): the hold is releasing: it was ended (release, end of input or a signal), so the GO may no longer be used. No link was switched and events.log was not written. Nothing was changed.
+[CHECK] ok   the resumed promotion REFUSED (the hold is releasing), exit 1
+[CHECK] ok   links and events.log unchanged
+    [hold 163] PHASE4 HOLD DRAINED hold-id=95668a263bef2956: no protected work holds the use lease (waited-s=0)
+    [hold 163] PHASE4 HOLD RELEASED hold-id=95668a263bef2956 epoch=ef6109ceaf997025fc90048bed1c1a3d from=2026-12-01T21:11:07Z to=2026-12-01T21:11:07Z refused-changes=1 command-exit=none interrupted=TERM
+[RUN] hold pid 163 ended (exit 143)
+[CHECK] ok   hold exit 143
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=95668a263bef2956 epoch=ef6109ceaf997025fc90048bed1c1a3d refused-changes=1 command-exit=none interrupted=TERM
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 invalidate --reason after the hold (exit 0)
+    PHASE4 INVALIDATE access epoch ef6109ceaf997025fc90048bed1c1a3d -> 2b2535710e477c6632f75b4d193f6dfe written to /var/lib/afldb-access/epoch (invalidate: after the hold)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the hold
+[CHECK] ok   invalidate PASS (after the hold): epoch now 2b2535710e477c6632f75b4d193f6dfe
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-hold-term PASS expect=pause-at-final-check:TERM->RELEASING,invalidate=REFUSED,promote=REFUSED(links unchanged),RELEASED(interrupted=TERM,exit 143) got=pause-at-final-check:TERM->RELEASING,invalidate=REFUSED,promote=REFUSED(links unchanged),RELEASED(interrupted=TERM,exit 143)
+== scenario promote-hold-term exit 0 containers-left=0
+== scenario promote-hold-kill9 21:11:07
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 958451ec15a57b9fc7adbe3b65f06744 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 958451ec15a57b9fc7adbe3b65f06744
+[FIXTURE] release root /srv/r12rel (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB; release.mjs sha256 9b810a012cc6d591; node v22.23.2
+[RUN] background (pid 163): afldb-phase4.sh hold --epoch 958451ec15a57b9fc7adbe3b65f06744 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 163] PHASE4 HOLD ACTIVE hold-id=107b36a8e196eaf9 epoch=958451ec15a57b9fc7adbe3b65f06744 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:08Z
+    [hold 163] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 958451ec15a57b9fc7adbe3b65f06744 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 107b36a8e196eaf9 -- COMMAND; as arm, the r12 release steps with 107b36a8e196eaf9 and release.mjs promote --access-hold 107b36a8e196eaf9), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] background (pid 224), as arm: release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245868 --access-hold 107b36a8e196eaf9 (r12-pause.cjs at final)
+[HARNESS] promotion says: AT-POINT final-hold-check pid 224
+[CHECK] ok   the real promotion paused at its final access-hold check
+[HARNESS] kill -9 163 while promotion is paused
+/root/p4/d4p4-scen.sh: line 134:   163 Killed                  "${HOLDPFX[@]}" "${P4CMD[@]}" hold "$@" < "$HD/in" > "$HD/out" 2>&1
+[RUN] hold pid 163 ended (exit 137)
+[CHECK] ok   the killed hold exited 137 without RELEASED
+[RUN] p4 hold-status (exit 1)
+    PHASE4 HOLD STATUS NONE (stale record hold-id=107b36a8e196eaf9: its process ended; the lock is free)
+    PHASE4 HOLD LEASES 224(node,uid=1000)
+[CHECK] ok   hold-status after kill -9: NONE (stale record), LEASES names the promotion, exit 1
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'after kill -9, during the paused promotion' (exit 1)
+    PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 224(node,uid=1000)): nothing was changed; this change can run once it has ended (to end it now, as root: kill 224; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again)
+    PHASE4 INVALIDATE RESULT REFUSED protected work still holds the use lease: nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 224(node,uid=1000))
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   the refusal prints the root kill line
+[HARNESS] promotion resumes
+[RUN] promotion pid 224 ended (exit 1)
+    [promote] release: access hold 107b36a8e196eaf9 ACTIVE (epoch 958451ec15a57b9fc7adbe3b65f06744); its use lease is held until this promotion ends
+    [promote] release: REFUSED: access hold 107b36a8e196eaf9 (after validation, immediately before the link switch): the hold's process 163 has ended (killed, or its session was lost). No link was switched and events.log was not written. Nothing was changed.
+[CHECK] ok   the resumed promotion REFUSED (the hold's process ended), exit 1
+[CHECK] ok   links and events.log unchanged
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 invalidate --reason after the promotion ended (exit 0)
+    PHASE4 INVALIDATE access epoch 958451ec15a57b9fc7adbe3b65f06744 -> 771332538338832196532b621c16b0b8 written to /var/lib/afldb-access/epoch (invalidate: after the promotion ended)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the promotion ended
+[CHECK] ok   invalidate PASS (after the promotion ended): epoch now 771332538338832196532b621c16b0b8
+[CHECK] ok   the change proceeds once no lessee is left
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-hold-kill9 PASS expect=pause-at-final-check:kill-9->status=NONE(LEASES names promote),invalidate=REFUSED(lease),promote=REFUSED(links unchanged),then invalidate=PASS got=pause-at-final-check:kill-9->status=NONE(LEASES names promote),invalidate=REFUSED(lease),promote=REFUSED(links unchanged),then invalidate=PASS
+== scenario promote-hold-kill9 exit 0 containers-left=0
+== scenario promote-after-check-eof 21:11:09
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 8eebe24104a03a0ad75daf4222fb2640 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 8eebe24104a03a0ad75daf4222fb2640
+[FIXTURE] release root /srv/r12rel (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB; release.mjs sha256 9b810a012cc6d591; node v22.23.2
+[RUN] background (pid 156): afldb-phase4.sh hold --epoch 8eebe24104a03a0ad75daf4222fb2640 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 156] PHASE4 HOLD ACTIVE hold-id=118eafbb5754bf95 epoch=8eebe24104a03a0ad75daf4222fb2640 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:10Z
+    [hold 156] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 8eebe24104a03a0ad75daf4222fb2640 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 118eafbb5754bf95 -- COMMAND; as arm, the r12 release steps with 118eafbb5754bf95 and release.mjs promote --access-hold 118eafbb5754bf95), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] background (pid 217), as arm: release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245869 --access-hold 118eafbb5754bf95 (r12-pause.cjs at rename)
+[HARNESS] promotion says: AT-POINT first-rename pid 217
+[CHECK] ok   the real promotion paused just before its first rename (after the final check)
+[HARNESS] the owner ends the hold by end of input
+    [hold 156] PHASE4 HOLD RELEASING hold-id=118eafbb5754bf95: waiting for the protected work under this hold to end before the access lock is released (open in: 217(node,uid=1000); to end it now, as root: kill 217; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 217 as pid(comm,uid=N) and prints the root kill line
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'during the switch' (exit 1)
+    PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=118eafbb5754bf95 epoch=8eebe24104a03a0ad75daf4222fb2640): it waits for the protected work under it to end, and keeps the access lock until then; nothing was changed; this change can run once it prints RELEASED
+    PHASE4 INVALIDATE RESULT REFUSED an access hold is being released (hold-id=118eafbb5754bf95 epoch=8eebe24104a03a0ad75daf4222fb2640): nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=118eafbb5754bf95
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   no DRAINED before the promotion has exited
+[HARNESS] promotion resumes
+[RUN] promotion pid 217 ended (exit 0)
+    [promote] release: access hold 118eafbb5754bf95 ACTIVE (epoch 8eebe24104a03a0ad75daf4222fb2640); its use lease is held until this promotion ends
+    [promote] release: PROMOTED bbbbbbbbbbbb-r12FixtureB; previous aaaaaaaaaaaa-r12FixtureA. The running service is unchanged until it restarts.
+    [promote] release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold 118eafbb5754bf95: afldb-phase4.sh use --hold-id 118eafbb5754bf95 -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)
+    [promote] release: then: node deploy/release.mjs status --expect bbbbbbbbbbbb-r12FixtureB --root /srv/r12rel
+    [promote] release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+    [promote] release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[CHECK] ok   the promotion completed (exit 0) and names the restart under the hold
+[CHECK] ok   r13: the held promotion prints only the leased restart (no bare systemctl restart afldb)
+[CHECK] ok   links current=bbbbbbbbbbbb-r12FixtureB previous=aaaaaaaaaaaa-r12FixtureA
+[CHECK] ok   the promote event records accessHold {holdId, epoch, boot}
+[CHECK] ok   the access epoch was unchanged through the switch
+    [hold 156] PHASE4 HOLD DRAINED hold-id=118eafbb5754bf95: no protected work holds the use lease (waited-s=0)
+    [hold 156] PHASE4 HOLD RELEASED hold-id=118eafbb5754bf95 epoch=8eebe24104a03a0ad75daf4222fb2640 from=2026-12-01T21:11:10Z to=2026-12-01T21:11:10Z refused-changes=1 command-exit=none
+[RUN] hold pid 156 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=118eafbb5754bf95 epoch=8eebe24104a03a0ad75daf4222fb2640 refused-changes=1 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs rollback --to aaaaaaaaaaaa-r12FixtureA --attended --root /srv/r12rel --no-live --access-hold 118eafbb5754bf95 (exit 0)
+    release: --access-hold ignored: a rollback (the emergency path) is never gated by an access hold
+    release: warning: aaaaaaaaaaaa-r12FixtureA has no recorded status PASS in events.log
+    release: ledger: database ledger head not supplied (--ledger-head): compatibility NOT checked
+    release: ROLLED BACK to aaaaaaaaaaaa-r12FixtureA (no rebuild); previous is now bbbbbbbbbbbb-r12FixtureB.
+    release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+    release: then: node deploy/release.mjs status --expect aaaaaaaaaaaa-r12FixtureA --root /srv/r12rel
+    release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+    release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[CHECK] ok   rollback with no hold at all: exit 0, --access-hold ignored
+[CHECK] ok   r13: rollback keeps the ordinary restart instruction
+[CHECK] ok   rolled back: current=aaaaaaaaaaaa-r12FixtureA previous=bbbbbbbbbbbb-r12FixtureB
+[RUN] p4 invalidate --reason after the hold (exit 0)
+    PHASE4 INVALIDATE access epoch 8eebe24104a03a0ad75daf4222fb2640 -> 78d475faf0ea8751f30e16871d7804a3 written to /var/lib/afldb-access/epoch (invalidate: after the hold)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the hold
+[CHECK] ok   invalidate PASS (after the hold): epoch now 78d475faf0ea8751f30e16871d7804a3
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-after-check-eof PASS expect=pause-after-check:EOF->RELEASING,invalidate=REFUSED,switch completes(exit 0,accessHold in event),epoch unchanged,RELEASED after promote,rollback ungated got=pause-after-check:EOF->RELEASING,invalidate=REFUSED,switch completes(exit 0,accessHold in event),epoch unchanged,RELEASED after promote,rollback ungated
+== scenario promote-after-check-eof exit 0 containers-left=0
+== scenario use-restart-eof 21:11:10
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 7f3d9b522b2eb4a40b4e5a57ab7a4e7c written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 7f3d9b522b2eb4a40b4e5a57ab7a4e7c
+[FIXTURE] release root /srv/r12rel (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB; release.mjs sha256 9b810a012cc6d591; node v22.23.2
+[RUN] background (pid 156): afldb-phase4.sh hold --epoch 7f3d9b522b2eb4a40b4e5a57ab7a4e7c --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 156] PHASE4 HOLD ACTIVE hold-id=9be35c2e78489966 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:11Z
+    [hold 156] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 7f3d9b522b2eb4a40b4e5a57ab7a4e7c stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 9be35c2e78489966 -- COMMAND; as arm, the r12 release steps with 9be35c2e78489966 and release.mjs promote --access-hold 9be35c2e78489966), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] background (pid 215): afldb-phase4.sh use --hold-id 9be35c2e78489966 -- <stand-in restart, exit 0>
+    [use 215] PHASE4 USE ACTIVE hold-id=9be35c2e78489966 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c boot=c3524e4759ab4e0f8050875471b56b12: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: /usr/bin/bash -c echo\ USE-STARTED\ pid\ \$\$\;\ read\ -r\ x\ \<\ /root/r12use.U9cz8l/go\;\ echo\ USE-DONE\ \$x\;\ exit\ 0 
+    [use 215] USE-STARTED pid 250
+[CHECK] ok   use ACTIVE: the stand-in restart runs under the lease
+[HARNESS] the owner ends the hold by end of input while the restart runs
+    [hold 156] PHASE4 HOLD RELEASING hold-id=9be35c2e78489966: waiting for the protected work under this hold to end before the access lock is released (open in: 215(bash,uid=0) 250(bash,uid=0); to end it now, as root: kill 215 250; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 250 as pid(comm,uid=N) and prints the root kill line
+[RUN] p4 use --hold-id 9be35c2e78489966 -- /usr/bin/true (exit 1)
+    PHASE4 USE REFUSED: hold 9be35c2e78489966 is being released (state=releasing): the GO may no longer be used; nothing was run
+[CHECK] ok   a late use is REFUSED (state=releasing), exit 1
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/r12rel --no-live --not-after 1796245870 --access-hold 9be35c2e78489966 (exit 1)
+    release: REFUSED: access hold 9be35c2e78489966 (before validation): the hold is releasing: it was ended (release, end of input or a signal), so the GO may no longer be used. No link was switched and events.log was not written. Nothing was changed.
+[CHECK] ok   a late promotion is REFUSED before validation
+[CHECK] ok   only the restart holds the lease (the hold and its drain wait excluded): the refused lessees left no lease
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'during the restart' (exit 1)
+    PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=9be35c2e78489966 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c): it waits for the protected work under it to end, and keeps the access lock until then; nothing was changed; this change can run once it prints RELEASED
+    PHASE4 INVALIDATE RESULT REFUSED an access hold is being released (hold-id=9be35c2e78489966 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c): nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=9be35c2e78489966
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[HARNESS] the stand-in restart is allowed to finish
+    [use 215] USE-DONE go
+    [use 215] PHASE4 USE DONE hold-id=9be35c2e78489966 command-exit=0
+[RUN] use pid 215 ended (exit 0)
+[CHECK] ok   use DONE command-exit=0, exit 0
+    [hold 156] PHASE4 HOLD DRAINED hold-id=9be35c2e78489966: no protected work holds the use lease (waited-s=1)
+    [hold 156] PHASE4 HOLD RELEASED hold-id=9be35c2e78489966 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c from=2026-12-01T21:11:11Z to=2026-12-01T21:11:12Z refused-changes=1 command-exit=none
+[RUN] hold pid 156 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=9be35c2e78489966 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c refused-changes=1 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 use --hold-id 9be35c2e78489966 -- /usr/bin/true (exit 1)
+    PHASE4 USE REFUSED: no access hold is active (use needs the ACTIVE hold 9be35c2e78489966); nothing was run
+[CHECK] ok   after release: use is REFUSED, nothing run (recovery: roll back, or a new hold then use)
+[RUN] background (pid 468): afldb-phase4.sh hold --epoch 7f3d9b522b2eb4a40b4e5a57ab7a4e7c --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 468] PHASE4 HOLD ACTIVE hold-id=94bc3d3c3305c967 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:12Z
+    [hold 468] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 7f3d9b522b2eb4a40b4e5a57ab7a4e7c stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 94bc3d3c3305c967 -- COMMAND; as arm, the r12 release steps with 94bc3d3c3305c967 and release.mjs promote --access-hold 94bc3d3c3305c967), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   recovery: a new hold on the same GO is ACTIVE (94bc3d3c3305c967)
+[RUN] p4 use --hold-id 94bc3d3c3305c967 -- /usr/bin/bash -c echo RESTARTED (exit 0)
+    PHASE4 USE ACTIVE hold-id=94bc3d3c3305c967 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c boot=c3524e4759ab4e0f8050875471b56b12: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: /usr/bin/bash -c echo\ RESTARTED 
+    RESTARTED
+    PHASE4 USE DONE hold-id=94bc3d3c3305c967 command-exit=0
+[CHECK] ok   recovery: use under the new hold runs the restart, exit 0
+[RUN] p4 use --hold-id 94bc3d3c3305c967 -- /usr/bin/bash -c exit 9 (exit 9)
+    PHASE4 USE ACTIVE hold-id=94bc3d3c3305c967 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c boot=c3524e4759ab4e0f8050875471b56b12: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: /usr/bin/bash -c exit\ 9 
+    PHASE4 USE DONE hold-id=94bc3d3c3305c967 command-exit=9
+[CHECK] ok   use passes the command's exit status (9)
+[HARNESS] the owner types: release
+    [hold 468] PHASE4 HOLD DRAINED hold-id=94bc3d3c3305c967: no protected work holds the use lease (waited-s=0)
+    [hold 468] PHASE4 HOLD RELEASED hold-id=94bc3d3c3305c967 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c from=2026-12-01T21:11:12Z to=2026-12-01T21:11:12Z refused-changes=0 command-exit=none
+[RUN] hold pid 468 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=94bc3d3c3305c967 epoch=7f3d9b522b2eb4a40b4e5a57ab7a4e7c refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 invalidate --reason after the holds (exit 0)
+    PHASE4 INVALIDATE access epoch 7f3d9b522b2eb4a40b4e5a57ab7a4e7c -> 725d968539308e89a9c1c3d2b5947040 written to /var/lib/afldb-access/epoch (invalidate: after the holds)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the holds
+[CHECK] ok   invalidate PASS (after the holds): epoch now 725d968539308e89a9c1c3d2b5947040
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO use-restart-eof PASS expect=use=ACTIVE,EOF->RELEASING(names restart),late use/promote=REFUSED(no extra lease),invalidate=REFUSED,DONE->RELEASED,after:use=REFUSED,new hold+use=PASS got=use=ACTIVE,EOF->RELEASING(names restart),late use/promote=REFUSED(no extra lease),invalidate=REFUSED,DONE->RELEASED,after:use=REFUSED,new hold+use=PASS
+== scenario use-restart-eof exit 0 containers-left=0
+== scenario hold-killed-during-use 21:11:12
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 22101e4d80e56aaf770718949741a1a6 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 22101e4d80e56aaf770718949741a1a6
+[RUN] background (pid 118): afldb-phase4.sh hold --epoch 22101e4d80e56aaf770718949741a1a6 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 118] PHASE4 HOLD ACTIVE hold-id=816bc3e7a137bed5 epoch=22101e4d80e56aaf770718949741a1a6 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:13Z
+    [hold 118] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 22101e4d80e56aaf770718949741a1a6 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 816bc3e7a137bed5 -- COMMAND; as arm, the r12 release steps with 816bc3e7a137bed5 and release.mjs promote --access-hold 816bc3e7a137bed5), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] background (pid 177): afldb-phase4.sh use --hold-id 816bc3e7a137bed5 -- <stand-in restart, exit 0>
+    [use 177] PHASE4 USE ACTIVE hold-id=816bc3e7a137bed5 epoch=22101e4d80e56aaf770718949741a1a6 boot=c3524e4759ab4e0f8050875471b56b12: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: /usr/bin/bash -c echo\ USE-STARTED\ pid\ \$\$\;\ read\ -r\ x\ \<\ /root/r12use.NCJb98/go\;\ echo\ USE-DONE\ \$x\;\ exit\ 0 
+    [use 177] USE-STARTED pid 212
+[CHECK] ok   use ACTIVE, the stand-in restart started (212)
+[HARNESS] kill -9 118 (the hold, not the restart)
+/root/p4/d4p4-scen.sh: line 134:   118 Killed                  "${HOLDPFX[@]}" "${P4CMD[@]}" hold "$@" < "$HD/in" > "$HD/out" 2>&1
+[RUN] hold pid 118 ended (exit 137)
+[CHECK] ok   the hold exited 137
+[RUN] p4 hold-status (exit 1)
+    PHASE4 HOLD STATUS NONE (stale record hold-id=816bc3e7a137bed5: its process ended; the lock is free)
+    PHASE4 HOLD LEASES 177(bash,uid=0) 212(bash,uid=0)
+[CHECK] ok   hold-status after kill -9: NONE (stale), LEASES names the restart
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'during the orphaned restart' (exit 1)
+    PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 177(bash,uid=0) 212(bash,uid=0)): nothing was changed; this change can run once it has ended (to end it now, as root: kill 177 212; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again)
+    PHASE4 INVALIDATE RESULT REFUSED protected work still holds the use lease: nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[RUN] p4 use --hold-id 816bc3e7a137bed5 -- /usr/bin/true (exit 1)
+    PHASE4 USE REFUSED: hold 816bc3e7a137bed5 is not active: its process ended (use needs the ACTIVE hold 816bc3e7a137bed5); nothing was run
+[CHECK] ok   a second use is REFUSED (the hold's process ended)
+[HARNESS] the stand-in restart is allowed to finish
+    [use 177] USE-DONE go
+    [use 177] PHASE4 USE DONE hold-id=816bc3e7a137bed5 command-exit=0
+[RUN] use pid 177 ended (exit 0)
+[CHECK] ok   the orphaned restart ran to its end (exit 0)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 invalidate --reason after the orphaned restart ended (exit 0)
+    PHASE4 INVALIDATE access epoch 22101e4d80e56aaf770718949741a1a6 -> 5292349a196c8cf15a99bbc56e06f0df written to /var/lib/afldb-access/epoch (invalidate: after the orphaned restart ended)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the orphaned restart ended
+[CHECK] ok   invalidate PASS (after the orphaned restart ended): epoch now 5292349a196c8cf15a99bbc56e06f0df
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO hold-killed-during-use PASS expect=kill-9-during-use:status=NONE(LEASES names restart),invalidate=REFUSED(lease),use=REFUSED,then invalidate=PASS got=kill-9-during-use:status=NONE(LEASES names restart),invalidate=REFUSED(lease),use=REFUSED,then invalidate=PASS
+== scenario hold-killed-during-use exit 0 containers-left=0
+== scenario hold-wrong-boot 21:11:13
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 426b5815c9c53525c8defe59f387d309 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 426b5815c9c53525c8defe59f387d309
+[RUN] p4 hold --epoch 426b5815c9c53525c8defe59f387d309 --boot d4635f586abc5f109161986582c67c23 (exit 1)
+    PHASE4 HOLD REFUSED: the live boot is c3524e4759ab4e0f8050875471b56b12, not the GO's d4635f586abc5f109161986582c67c23: that GO was confirmed on another boot, so it is void; repeat 4.4-4.6, the gate call and the confirm
+[CHECK] ok   hold REFUSED (another boot), exit 1
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   the epoch is unchanged
+SCENARIO hold-wrong-boot PASS expect=wrong-boot:REFUSED(exit 1),nothing-held got=wrong-boot:REFUSED(exit 1),nothing-held
+== scenario hold-wrong-boot exit 0 containers-left=0
+== scenario hold-epoch-none 21:11:14
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 hold --epoch 2c71ee88e663e91ce2e813e33bde27a2 --boot c3524e4759ab4e0f8050875471b56b12 (exit 1)
+    PHASE4 HOLD REFUSED: VOID: the live access epoch is none, not the GO's 2c71ee88e663e91ce2e813e33bde27a2: an access change was recorded after that GO was confirmed, so it is void; repeat 4.4-4.6, the gate call and the confirm
+[CHECK] ok   hold REFUSED VOID (live epoch none), exit 1
+[CHECK] ok   no epoch file was written
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+SCENARIO hold-epoch-none PASS expect=epoch-none:REFUSED-VOID(exit 1),nothing-written got=epoch-none:REFUSED-VOID(exit 1),nothing-written
+== scenario hold-epoch-none exit 0 containers-left=0
+== scenario lease-squatter 21:11:14
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 086098d29521a4fd0c5e593dc48f2c70 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 086098d29521a4fd0c5e593dc48f2c70
+[RUN] background (pid 125): afldb-phase4.sh hold --epoch 086098d29521a4fd0c5e593dc48f2c70 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 125] PHASE4 HOLD ACTIVE hold-id=20fe663a658c7bf9 epoch=086098d29521a4fd0c5e593dc48f2c70 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:15Z
+    [hold 125] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 086098d29521a4fd0c5e593dc48f2c70 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 20fe663a658c7bf9 -- COMMAND; as arm, the r12 release steps with 20fe663a658c7bf9 and release.mjs promote --access-hold 20fe663a658c7bf9), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   another account cannot open the use lease (exit 66: flock: cannot open lock file /run/afldb-access/use.lock: Permission denied)
+[CHECK] ok   the squatter 185 holds the lease
+[HARNESS] an arm process 185 squats on the lease SHARED
+[HARNESS] the owner types: release
+    [hold 125] PHASE4 HOLD RELEASING hold-id=20fe663a658c7bf9: waiting for the protected work under this hold to end before the access lock is released (open in: 185(flock,uid=1000); to end it now, as root: kill 185; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 185 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   the squatter is named 185(flock,uid=1000)
+[HARNESS] as root, as the kill line says: kill 185
+    [hold 125] PHASE4 HOLD DRAINED hold-id=20fe663a658c7bf9: no protected work holds the use lease (waited-s=0)
+    [hold 125] PHASE4 HOLD RELEASED hold-id=20fe663a658c7bf9 epoch=086098d29521a4fd0c5e593dc48f2c70 from=2026-12-01T21:11:15Z to=2026-12-01T21:11:15Z refused-changes=0 command-exit=none
+[RUN] hold pid 125 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=20fe663a658c7bf9 epoch=086098d29521a4fd0c5e593dc48f2c70 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   the squatter 247 holds the lease
+[HARNESS] an arm process 247 squats on the lease EXCLUSIVELY (no hold)
+[RUN] [fresh console] env -i PATH=/usr/sbin:/usr/bin LC_ALL=C /usr/bin/bash --noprofile --norc /root/afldb-r10-phase4/afldb-phase4.sh invalidate --reason 'squatter' (exit 1)
+    PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 247(flock,uid=1000)): nothing was changed; this change can run once it has ended (to end it now, as root: kill 247; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again)
+    PHASE4 INVALIDATE RESULT REFUSED protected work still holds the use lease: nothing was changed
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 247(flock,uid=1000))
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   the refusal prints the root kill line
+[RUN] background (pid 306): afldb-phase4.sh hold --epoch 086098d29521a4fd0c5e593dc48f2c70 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 306] PHASE4 HOLD NOTE: the use lease is still open in: 247(flock,uid=1000) (protected work of an ended hold: it refuses at its next check, because it names another hold-id; this hold waits for it at release)
+    [hold 306] PHASE4 HOLD ACTIVE hold-id=b0e7fae061d79335 epoch=086098d29521a4fd0c5e593dc48f2c70 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:15Z
+    [hold 306] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 086098d29521a4fd0c5e593dc48f2c70 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id b0e7fae061d79335 -- COMMAND; as arm, the r12 release steps with b0e7fae061d79335 and release.mjs promote --access-hold b0e7fae061d79335), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   a hold can still be taken (it does not need the lease until release)
+[RUN] p4 use --hold-id b0e7fae061d79335 -- /usr/bin/true (exit 1)
+    PHASE4 USE REFUSED: the use lease is held EXCLUSIVELY (an access change is running, or a hold has drained it; open in: 247(flock,uid=1000)); nothing was run
+[CHECK] ok   use is REFUSED while the lease is held exclusively
+[HARNESS] the owner types: release
+    [hold 306] PHASE4 HOLD DRAINED hold-id=b0e7fae061d79335: no protected work holds the use lease (waited-s=0)
+    [hold 306] PHASE4 HOLD RELEASED hold-id=b0e7fae061d79335 epoch=086098d29521a4fd0c5e593dc48f2c70 from=2026-12-01T21:11:15Z to=2026-12-01T21:11:16Z refused-changes=0 command-exit=none
+[RUN] hold pid 306 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=b0e7fae061d79335 epoch=086098d29521a4fd0c5e593dc48f2c70 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[RUN] p4 invalidate --reason after the squatters (exit 0)
+    PHASE4 INVALIDATE access epoch 086098d29521a4fd0c5e593dc48f2c70 -> 84064c311b34a9d35234d59070a4637b written to /var/lib/afldb-access/epoch (invalidate: after the squatters)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the squatters
+[CHECK] ok   invalidate PASS (after the squatters): epoch now 84064c311b34a9d35234d59070a4637b
+[HARNESS] two staggered arm loops 509 510 keep re-taking the lease SHARED
+[CHECK] ok   the respawning squatter holds the lease (found: 516 517 518 519 )
+[RUN] p4 invalidate --reason respawning squatter (exit 1)
+    PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 518(flock,uid=1000) 519(sleep,uid=1000) 526(flock,uid=1000) 528(sleep,uid=1000)): nothing was changed; this change can run once it has ended (to end it now, as root: kill 518 519 526 528; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again)
+    PHASE4 INVALIDATE RESULT REFUSED protected work still holds the use lease: nothing was changed
+[CHECK] ok   the refusal prints the durable remedy (chmod 0600, then kill)
+[HARNESS] as root, as the refusal says: chmod 0600 /run/afldb-access/use.lock, then kill the holders
+[CHECK] ok   after chmod 0600 and kill, no process holds the lease (the loops cannot re-open it)
+[RUN] p4 invalidate --reason after the remedy (exit 0)
+    PHASE4 INVALIDATE access epoch 84064c311b34a9d35234d59070a4637b -> 44a7338f0bbea720188b494c988d687b written to /var/lib/afldb-access/epoch (invalidate: after the remedy)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: after the remedy
+[CHECK] ok   invalidate PASSes after the remedy, exit 0, new epoch
+[RUN] background (pid 1196): afldb-phase4.sh hold --epoch 44a7338f0bbea720188b494c988d687b --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 1196] PHASE4 HOLD ACTIVE hold-id=89453c927cbab4d4 epoch=44a7338f0bbea720188b494c988d687b boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:19Z
+    [hold 1196] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 44a7338f0bbea720188b494c988d687b stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 89453c927cbab4d4 -- COMMAND; as arm, the r12 release steps with 89453c927cbab4d4 and release.mjs promote --access-hold 89453c927cbab4d4), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   the next hold restores the lease to root:arm 0640
+[HARNESS] the owner types: release
+    [hold 1196] PHASE4 HOLD DRAINED hold-id=89453c927cbab4d4: no protected work holds the use lease (waited-s=0)
+    [hold 1196] PHASE4 HOLD RELEASED hold-id=89453c927cbab4d4 epoch=44a7338f0bbea720188b494c988d687b from=2026-12-01T21:11:19Z to=2026-12-01T21:11:19Z refused-changes=0 command-exit=none
+[RUN] hold pid 1196 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO lease-squatter PASS expect=other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED,respawning squat->remedy(chmod 0600+kill)->invalidate PASS,next hold 0640 got=other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED,respawning squat->remedy(chmod 0600+kill)->invalidate PASS,next hold 0640
+== scenario lease-squatter exit 0 containers-left=0
+== scenario lease-preamble 21:11:19
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> c348417e5b39e0c27e57dd65f0abe94a written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now c348417e5b39e0c27e57dd65f0abe94a
+[CHECK] ok   the lease block is byte-identical in P2, P3, P4 and P5 (sha256 d954320b7a5754fa, 40 lines)
+[RUN] asarm /usr/bin/bash -c set -euo pipefail; . /srv/r12-lease.sh; afldb_lease 0123456789abcdef; echo HELD-BY $$ $(find /proc/$$/fd -maxdepth 1 -lname /run/afldb-access/use.lock | wc -l); afldb_lease_check 0123456789abcdef before-ff (exit 1)
+    LEASE STOP: no use lease /run/afldb-access/use.lock (root-owned, regular) on this boot: no r12 hold has made one; nothing was changed
+[CHECK] ok   no use lease: STOP
+[RUN] background (pid 137): afldb-phase4.sh hold --epoch c348417e5b39e0c27e57dd65f0abe94a --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 137] PHASE4 HOLD ACTIVE hold-id=514bceb2f9b255e3 epoch=c348417e5b39e0c27e57dd65f0abe94a boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:20Z
+    [hold 137] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch c348417e5b39e0c27e57dd65f0abe94a stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 514bceb2f9b255e3 -- COMMAND; as arm, the r12 release steps with 514bceb2f9b255e3 and release.mjs promote --access-hold 514bceb2f9b255e3), and this hold waits for it at release; when the work is finished, type release (or end input)
+[RUN] asarm /usr/bin/bash -c set -euo pipefail; . /srv/r12-lease.sh; afldb_lease 514bceb2f9b255e3; echo HELD-BY $$ $(find /proc/$$/fd -maxdepth 1 -lname /run/afldb-access/use.lock | wc -l); afldb_lease_check 514bceb2f9b255e3 before-ff (exit 0)
+    LEASE ACTIVE (start): hold-id=514bceb2f9b255e3 epoch=c348417e5b39e0c27e57dd65f0abe94a boot=c3524e4759ab4e0f8050875471b56b12; the use lease is held by pid 194 until this block exits
+    HELD-BY 194 1
+    LEASE ACTIVE (before-ff): hold-id=514bceb2f9b255e3 epoch=c348417e5b39e0c27e57dd65f0abe94a boot=c3524e4759ab4e0f8050875471b56b12; the use lease is held by pid 194 until this block exits
+[CHECK] ok   the ACTIVE hold: LEASE ACTIVE, the lease is held on fd 9, the re-check passes
+[RUN] asarm /usr/bin/bash -c set -euo pipefail; . /srv/r12-lease.sh; afldb_lease 0123456789abcdef; echo HELD-BY $$ $(find /proc/$$/fd -maxdepth 1 -lname /run/afldb-access/use.lock | wc -l); afldb_lease_check 0123456789abcdef before-ff (exit 1)
+    LEASE STOP (start): the hold on record is 514bceb2f9b255e3, not 0123456789abcdef; nothing was changed
+[CHECK] ok   another hold-id: STOP
+[RUN] asarm /usr/bin/bash -c set -euo pipefail; . /srv/r12-lease.sh; afldb_lease XYZ; echo HELD-BY $$ $(find /proc/$$/fd -maxdepth 1 -lname /run/afldb-access/use.lock | wc -l); afldb_lease_check XYZ before-ff (exit 1)
+    LEASE STOP: HOLD_ID must be the 16-hex hold-id that afldb-phase4.sh hold printed ACTIVE; nothing was changed
+[CHECK] ok   a malformed hold-id: STOP
+[RUN] background (pid 249): afldb-phase4.sh use --hold-id 514bceb2f9b255e3 -- <stand-in restart, exit 0>
+    [use 249] PHASE4 USE ACTIVE hold-id=514bceb2f9b255e3 epoch=c348417e5b39e0c27e57dd65f0abe94a boot=c3524e4759ab4e0f8050875471b56b12: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: /usr/bin/bash -c echo\ USE-STARTED\ pid\ \$\$\;\ read\ -r\ x\ \<\ /root/r12use.ulm9c5/go\;\ echo\ USE-DONE\ \$x\;\ exit\ 0 
+    [use 249] USE-STARTED pid 284
+    [hold 137] PHASE4 HOLD RELEASING hold-id=514bceb2f9b255e3: waiting for the protected work under this hold to end before the access lock is released (open in: 249(bash,uid=0) 284(bash,uid=0); to end it now, as root: kill 249 284; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 284 as pid(comm,uid=N) and prints the root kill line
+[RUN] asarm /usr/bin/bash -c set -euo pipefail; . /srv/r12-lease.sh; afldb_lease 514bceb2f9b255e3; echo HELD-BY $$ $(find /proc/$$/fd -maxdepth 1 -lname /run/afldb-access/use.lock | wc -l); afldb_lease_check 514bceb2f9b255e3 before-ff (exit 1)
+    LEASE STOP (start): hold 514bceb2f9b255e3 is releasing (it was ended: release, end of input or a signal), so the GO may no longer be used; nothing was changed
+[CHECK] ok   a releasing hold: STOP
+[HARNESS] the stand-in restart is allowed to finish
+    [use 249] USE-DONE go
+    [use 249] PHASE4 USE DONE hold-id=514bceb2f9b255e3 command-exit=0
+[RUN] use pid 249 ended (exit 0)
+    [hold 137] PHASE4 HOLD DRAINED hold-id=514bceb2f9b255e3: no protected work holds the use lease (waited-s=0)
+    [hold 137] PHASE4 HOLD RELEASED hold-id=514bceb2f9b255e3 epoch=c348417e5b39e0c27e57dd65f0abe94a from=2026-12-01T21:11:20Z to=2026-12-01T21:11:20Z refused-changes=0 command-exit=none
+[RUN] hold pid 137 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=514bceb2f9b255e3 epoch=c348417e5b39e0c27e57dd65f0abe94a refused-changes=0 command-exit=none
+[RUN] asarm /usr/bin/bash -c set -euo pipefail; . /srv/r12-lease.sh; afldb_lease 514bceb2f9b255e3; echo HELD-BY $$ $(find /proc/$$/fd -maxdepth 1 -lname /run/afldb-access/use.lock | wc -l); afldb_lease_check 514bceb2f9b255e3 before-ff (exit 1)
+    LEASE STOP (start): no access hold record /run/afldb-access/hold (root-owned, regular): no hold is active; nothing was changed
+[CHECK] ok   after release: STOP (no hold)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO lease-preamble PASS expect=block identical in P2-P5;no-lease=STOP,active=LEASE ACTIVE(held, re-check),other-id=STOP,malformed=STOP,releasing=STOP,released=STOP got=block identical in P2-P5;no-lease=STOP,active=LEASE ACTIVE(held, re-check),other-id=STOP,malformed=STOP,releasing=STOP,released=STOP
+== scenario lease-preamble exit 0 containers-left=0
+== scenario use-bad-args 21:11:20
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 use (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+    refused: use needs --hold-id ID: the 16-hex hold-id that hold printed ACTIVE
+[CHECK] ok   usage error, exit 2: use
+[RUN] p4 use --hold-id 0123456789abcdef (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+    refused: use needs -- COMMAND (the protected root action, e.g. systemctl restart afldb)
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789abcdef
+[RUN] p4 use --hold-id xyz -- /usr/bin/true (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+    refused: use needs --hold-id ID: the 16-hex hold-id that hold printed ACTIVE
+[CHECK] ok   usage error, exit 2: use --hold-id xyz -- /usr/bin/true
+[RUN] p4 use --hold-id 0123456789ABCDEF -- /usr/bin/true (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+    refused: use needs --hold-id ID: the 16-hex hold-id that hold printed ACTIVE
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789ABCDEF -- /usr/bin/true
+[RUN] p4 use -- /usr/bin/true (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+    refused: use needs --hold-id ID: the 16-hex hold-id that hold printed ACTIVE
+[CHECK] ok   usage error, exit 2: use -- /usr/bin/true
+[RUN] p4 use --hold-id 0123456789abcdef --epoch 00000000000000000000000000000000 -- /usr/bin/true (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789abcdef --epoch 00000000000000000000000000000000 -- /usr/bin/true
+[RUN] p4 use --hold-id 0123456789abcdef --state /root/x -- /usr/bin/true (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789abcdef --state /root/x -- /usr/bin/true
+[RUN] p4 hold-status --hold-id 0123456789abcdef -- /usr/bin/true (exit 2)
+    usage: afldb-phase4.sh entry [--remove-grant FILE:START-END:SPAN-SHA256:FILE-SHA256]... | apply|verify|backout --state DIR --seal SHA256 | invalidate --reason TEXT | hold --epoch EPOCH --boot BOOT [-- COMMAND [ARG]...] | hold-status [--hold-id ID] | use --hold-id ID -- COMMAND [ARG]...
+[CHECK] ok   usage error, exit 2: hold-status --hold-id 0123456789abcdef -- /usr/bin/true
+[CHECK] ok   nothing was created (/run/afldb-access, /var/lib/afldb-access absent)
+SCENARIO use-bad-args PASS expect=8-malformed-use-calls=usage(exit 2),nothing-created got=8-malformed-use-calls=usage(exit 2),nothing-created
+== scenario use-bad-args exit 0 containers-left=0
+== scenario hostgate-enforced 21:11:21
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> ea2e38d8a6746ef8a0767a908230046d written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now ea2e38d8a6746ef8a0767a908230046d
+[FIXTURE] CAND release.mjs sha256 9b810a012cc6d591 at /srv/r12chk; STALE release.mjs sha256 a6b9ecca4df71914 at /srv/d4chk-old; node v22.23.2
+[FIXTURE] host-state fixture /srv/d4-host-state.json: {"aptActive":[],"aptProcesses":[],"nextAptUpgradeMs":1796202681000,"rebootRequired":{"present":false,"pkgs":[]},"needrestartHold":{"afldb":true,"postgresql":true},"units":{}}
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json (exit 0)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.073Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: HOST GATE PASS
+[CHECK] ok   control, no option given: the fixture passes the gate by itself (exit 0, HOST GATE PASS, no ENFORCED line, no REFUSE)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 (exit 0)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.154Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: HOST GATE PASS
+[CHECK] ok   --not-after alone: exit 0, the DEADLINE line once, no hold line (--access-hold absent = no hold, as before)
+[CHECK] ok   no use lease exists on this boot
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 0123456789abcdef (exit 1)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.240Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: REFUSE access hold 0123456789abcdef (host-gate): no access hold record: /run/afldb-access/hold does not exist. No link was switched and events.log was not written. Nothing was changed.
+    release: HOST GATE REFUSED
+[CHECK] ok   (ii) no hold record, no use lease: exit 1, HOST GATE REFUSED, zero ACCESS HOLD ENFORCED lines, the refusal names the missing record
+[RUN] background (pid 183): afldb-phase4.sh hold --epoch ea2e38d8a6746ef8a0767a908230046d --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 183] PHASE4 HOLD ACTIVE hold-id=98bf48a51492fc5f epoch=ea2e38d8a6746ef8a0767a908230046d boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:22Z
+    [hold 183] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch ea2e38d8a6746ef8a0767a908230046d stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id 98bf48a51492fc5f -- COMMAND; as arm, the r12 release steps with 98bf48a51492fc5f and release.mjs promote --access-hold 98bf48a51492fc5f), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   hold ACTIVE (98bf48a51492fc5f)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 98bf48a51492fc5f (exit 0)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.415Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: ACCESS HOLD ENFORCED hold-id=98bf48a51492fc5f active
+    release: HOST GATE PASS
+[CHECK] ok   (i) the ACTIVE hold: exit 0, HOST GATE PASS, 'release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached' once and 'release: ACCESS HOLD ENFORCED hold-id=98bf48a51492fc5f active' once
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 0123456789abcdef (exit 1)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.509Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: REFUSE access hold 0123456789abcdef (host-gate): the hold on record is 98bf48a51492fc5f, not 0123456789abcdef. No link was switched and events.log was not written. Nothing was changed.
+    release: HOST GATE REFUSED
+[CHECK] ok   (iii) another hold id: exit 1, HOST GATE REFUSED, zero hold lines, the refusal names the hold on record
+[CHECK] ok   fixture: another 32-hex epoch (12d633b1270532df11b3ea2ba1ae1a69)
+[HARNESS] root rewrote /var/lib/afldb-access/epoch to 12d633b1270532df11b3ea2ba1ae1a69, a stand-in for a recorded access change (the hold's GO epoch is ea2e38d8a6746ef8a0767a908230046d)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 98bf48a51492fc5f (exit 1)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.603Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: REFUSE access hold 98bf48a51492fc5f (host-gate): the live access epoch is 12d633b1270532df11b3ea2ba1ae1a69, not the hold's ea2e38d8a6746ef8a0767a908230046d: an access change was recorded, the GO is VOID. No link was switched and events.log was not written. Nothing was changed.
+    release: HOST GATE REFUSED
+[CHECK] ok   (v) the live epoch changed under the ACTIVE hold: exit 1, HOST GATE REFUSED, the refusal names both epochs, zero hold lines
+[CHECK] ok   the epoch is restored in place (ea2e38d8a6746ef8a0767a908230046d)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 98bf48a51492fc5f (exit 0)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.694Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: ACCESS HOLD ENFORCED hold-id=98bf48a51492fc5f active
+    release: HOST GATE PASS
+[CHECK] ok   with the epoch restored the same call passes again (the refusal was the epoch, not the fixture)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796155882 --access-hold 98bf48a51492fc5f (exit 1)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.777Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: REFUSE promotion deadline passed: --not-after 1796155882 (2026-12-01T20:11:22.000Z), now 2026-12-01T21:11:22.779Z
+    release: ACCESS HOLD ENFORCED hold-id=98bf48a51492fc5f active
+    release: HOST GATE REFUSED
+[CHECK] ok   (vi) --not-after in the past (1796155882): exit 1, HOST GATE REFUSED, zero DEADLINE ENFORCED lines (the hold is still reported: the two refusals are independent)
+[RUN] background (pid 327): afldb-phase4.sh use --hold-id 98bf48a51492fc5f -- <stand-in restart, exit 0>
+    [use 327] PHASE4 USE ACTIVE hold-id=98bf48a51492fc5f epoch=ea2e38d8a6746ef8a0767a908230046d boot=c3524e4759ab4e0f8050875471b56b12: the use lease is held; the hold cannot release the access lock until this COMMAND has ended; running it now as a child: /usr/bin/bash -c echo\ USE-STARTED\ pid\ \$\$\;\ read\ -r\ x\ \<\ /root/r12use.ITjOD7/go\;\ echo\ USE-DONE\ \$x\;\ exit\ 0 
+    [use 327] USE-STARTED pid 362
+[CHECK] ok   a lessee (use) runs the stand-in restart (362)
+    [hold 183] PHASE4 HOLD RELEASING hold-id=98bf48a51492fc5f: waiting for the protected work under this hold to end before the access lock is released (open in: 327(bash,uid=0) 362(bash,uid=0); to end it now, as root: kill 327 362; if a holder comes back, first chmod 0600 /run/afldb-access/use.lock (no new non-root holder can open it; the next hold restores 0640), then kill again); access changes refuse until then
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 362 as pid(comm,uid=N) and prints the root kill line
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 98bf48a51492fc5f (exit 1)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:22.950Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: REFUSE access hold 98bf48a51492fc5f (host-gate): the hold is releasing: it was ended (release, end of input or a signal), so the GO may no longer be used. No link was switched and events.log was not written. Nothing was changed.
+    release: HOST GATE REFUSED
+[CHECK] ok   (iv) a RELEASING hold (the owner ended it while a lessee runs): exit 1, HOST GATE REFUSED, zero hold lines
+[HARNESS] the stand-in restart is allowed to finish
+    [use 327] USE-DONE go
+    [use 327] PHASE4 USE DONE hold-id=98bf48a51492fc5f command-exit=0
+[RUN] use pid 327 ended (exit 0)
+    [hold 183] PHASE4 HOLD DRAINED hold-id=98bf48a51492fc5f: no protected work holds the use lease (waited-s=0)
+    [hold 183] PHASE4 HOLD RELEASED hold-id=98bf48a51492fc5f epoch=ea2e38d8a6746ef8a0767a908230046d from=2026-12-01T21:11:22Z to=2026-12-01T21:11:22Z refused-changes=0 command-exit=none
+[RUN] hold pid 183 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=98bf48a51492fc5f epoch=ea2e38d8a6746ef8a0767a908230046d refused-changes=0 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245881 --access-hold 98bf48a51492fc5f (exit 1)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:23.076Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245881 not-reached
+    release: REFUSE access hold 98bf48a51492fc5f (host-gate): no access hold record: /run/afldb-access/hold does not exist. No link was switched and events.log was not written. Nothing was changed.
+    release: HOST GATE REFUSED
+[CHECK] ok   (ii) after the hold was released: exit 1, HOST GATE REFUSED, zero hold lines
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO hostgate-enforced PASS expect=control PASS(no options),hold optional,(ii) no record=REFUSED,(i) ACTIVE=PASS(DEADLINE once,HOLD once),(iii) other id=REFUSED,(v) epoch changed=REFUSED,(vi) past deadline=REFUSED(no DEADLINE line),(iv) releasing=REFUSED,after release=REFUSED,zero hold lines on every refusal got=control PASS(no options),hold optional,(ii) no record=REFUSED,(i) ACTIVE=PASS(DEADLINE once,HOLD once),(iii) other id=REFUSED,(v) epoch changed=REFUSED,(vi) past deadline=REFUSED(no DEADLINE line),(iv) releasing=REFUSED,after release=REFUSED,zero hold lines on every refusal
+== scenario hostgate-enforced exit 0 containers-left=0
+== scenario hostgate-old-tool 21:11:23
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[RUN] p4 invalidate --reason fixture: E1 (exit 0)
+    PHASE4 INVALIDATE access epoch none -> 527ac68d78d5982820a95a0a0fe877c3 written to /var/lib/afldb-access/epoch (invalidate: fixture: E1)
+    PHASE4 INVALIDATE VOID: STOP: every saved 4.4, 4.5 and 4.6 output and every gate verdict made before this moment is VOID, even on this boot and inside the freshness window. Before any gate: repeat 4.4, 4.5 and 4.6, then make a NEW gate call
+    PHASE4 INVALIDATE RESULT PASS a new access epoch is recorded for: fixture: E1
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 527ac68d78d5982820a95a0a0fe877c3
+[FIXTURE] CAND release.mjs sha256 9b810a012cc6d591 at /srv/r12chk; STALE release.mjs sha256 a6b9ecca4df71914 at /srv/d4chk-old; node v22.23.2
+[FIXTURE] host-state fixture /srv/d4-host-state.json: {"aptActive":[],"aptProcesses":[],"nextAptUpgradeMs":1796202683000,"rebootRequired":{"present":false,"pkgs":[]},"needrestartHold":{"afldb":true,"postgresql":true},"units":{}}
+[FIXTURE] release root /srv/d4rel-old (arm): current=aaaaaaaaaaaa-r12FixtureA previous=cccccccccccc-r12FixtureP, new bbbbbbbbbbbb-r12FixtureB, hashed by /srv/d4chk-old/deploy/release.mjs
+[RUN] background (pid 164): afldb-phase4.sh hold --epoch 527ac68d78d5982820a95a0a0fe877c3 --boot c3524e4759ab4e0f8050875471b56b12
+    [hold 164] PHASE4 HOLD ACTIVE hold-id=c2fdfdd1e7406651 epoch=527ac68d78d5982820a95a0a0fe877c3 boot=c3524e4759ab4e0f8050875471b56b12 since=2026-12-01T21:11:24Z
+    [hold 164] PHASE4 HOLD PROTECTS: until RELEASED, apply, backout and invalidate refuse and change nothing, so access epoch 527ac68d78d5982820a95a0a0fe877c3 stays live: act on the GO now; protected work outside this session takes the use lease naming this hold (r12: as root, use --hold-id c2fdfdd1e7406651 -- COMMAND; as arm, the r12 release steps with c2fdfdd1e7406651 and release.mjs promote --access-hold c2fdfdd1e7406651), and this hold waits for it at release; when the work is finished, type release (or end input)
+[CHECK] ok   hold ACTIVE (c2fdfdd1e7406651)
+[RUN] both asarm /usr/local/bin/node /srv/r12chk/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245883 --access-hold c2fdfdd1e7406651 (exit 0)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:24.188Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: PROMOTION DEADLINE ENFORCED not-after=1796245883 not-reached
+    release: ACCESS HOLD ENFORCED hold-id=c2fdfdd1e7406651 active
+    release: HOST GATE PASS
+[CHECK] ok   control: CAND's host-gate on this same hold and fixture prints both exact lines once (the absence below is the tool, not the state)
+[RUN] both asarm /usr/local/bin/node /srv/d4chk-old/deploy/release.mjs host-gate --host-state /srv/d4-host-state.json --not-after 1796245883 --access-hold c2fdfdd1e7406651 (exit 0)
+    release: host gate (fixture, promote) at 2026-12-01T21:11:24.279Z
+    release:   next apt-daily-upgrade in 720 min
+    release:   needrestart holds afldb and postgresql
+    release: HOST GATE PASS
+[REAL] RECORD stale host-gate: exit 0; lines: 4; HOST GATE PASS=1; ACCESS HOLD ENFORCED=0; DEADLINE ENFORCED=0
+[CHECK] ok   the stale host-gate prints zero 'ACCESS HOLD ENFORCED' lines (P4's grep -Fxc for 'release: ACCESS HOLD ENFORCED hold-id=c2fdfdd1e7406651 active' = 0, not 1: P4 would STOP before promote)
+[CHECK] ok   the stale host-gate also prints no DEADLINE ENFORCED line (it predates --not-after)
+[RUN] both asarm /usr/local/bin/node /srv/d4chk-old/deploy/release.mjs promote bbbbbbbbbbbb-r12FixtureB --attended --root /srv/d4rel-old --no-live --not-after 1796245883 --access-hold c2fdfdd1e7406651 (exit 0)
+    release: PROMOTED bbbbbbbbbbbb-r12FixtureB; previous aaaaaaaaaaaa-r12FixtureA. The running service is unchanged until it restarts.
+    release: next, NOW and attended: sudo systemctl restart afldb
+    release: then: node deploy/release.mjs status --expect bbbbbbbbbbbb-r12FixtureB --root /srv/d4rel-old
+    release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+    release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[REAL] RECORD stale promote: exit 0; links before releases/aaaaaaaaaaaa-r12FixtureA+releases/cccccccccccc-r12FixtureP, after releases/bbbbbbbbbbbb-r12FixtureB+releases/aaaaaaaaaaaa-r12FixtureA; switched=YES; events.log lines=1; events naming accessHold=0; output lines naming the hold=0; ACCESS HOLD ENFORCED=0
+[CHECK] ok   the stale promote prints no 'ACCESS HOLD ENFORCED' line either
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[HARNESS] the owner types: release
+    [hold 164] PHASE4 HOLD DRAINED hold-id=c2fdfdd1e7406651: no protected work holds the use lease (waited-s=0)
+    [hold 164] PHASE4 HOLD RELEASED hold-id=c2fdfdd1e7406651 epoch=527ac68d78d5982820a95a0a0fe877c3 from=2026-12-01T21:11:24Z to=2026-12-01T21:11:24Z refused-changes=0 command-exit=none
+[RUN] hold pid 164 ended (exit 0)
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=c2fdfdd1e7406651 epoch=527ac68d78d5982820a95a0a0fe877c3 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO hostgate-old-tool PASS expect=control(CAND prints both lines),stale host-gate exit 0 with zero ACCESS HOLD ENFORCED and zero DEADLINE ENFORCED lines (P4 STOPs),stale promote recorded: exit 0 switched=YES got=control(CAND prints both lines),stale host-gate exit 0 with zero ACCESS HOLD ENFORCED and zero DEADLINE ENFORCED lines (P4 STOPs),stale promote recorded: exit 0 switched=YES
+== scenario hostgate-old-tool exit 0 containers-left=0
+== scenario p4-script-negatives 21:11:24
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[FIXTURE] P4 script staged at /srv/d4-r1-p4-gate-promote.sh (sha256 6a20ecafab18a186, 185 lines)
+[CHECK] ok   sourced with R1_LIB_ONLY=1, the script defines p4_cutoff and p4_before_cutoff and returns (main did not run)
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; declare -f p4_cutoff p4_before_cutoff (exit 0)
+    p4_cutoff () 
+    { 
+        local lit=$1 label=${2:-promotion cutoff} s back z;
+        local re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]) ([01][0-9]|2[0-3]):[0-5][0-9]$';
+        [ "$lit" != PENDING ] || { 
+            echo "STOP $label PENDING: no sitting date or window is approved (owner input); do not promote; production unchanged";
+            return 1
+        };
+        [[ $lit =~ $re ]] || { 
+            echo "STOP $label '$lit' is not YYYY-MM-DD HH:MM (Australia/Melbourne wall time); do not promote; production unchanged";
+            return 1
+        };
+        s=$(TZ=Australia/Melbourne date -d "$lit" +%s 2> /dev/null) || s=;
+        [[ $s =~ ^[0-9]{10}$ ]] || { 
+            echo "STOP $label '$lit' cannot be read as an Australia/Melbourne time; do not promote; production unchanged";
+            return 1
+        };
+        back=$(TZ=Australia/Melbourne date -d "@$s" '+%Y-%m-%d %H:%M' 2> /dev/null) || back=;
+        [ "$back" = "$lit" ] || { 
+            echo "STOP $label '$lit' is not a real Australia/Melbourne time (it reads back as '$back'); do not promote; production unchanged";
+            return 1
+        };
+        z=$(TZ=Australia/Melbourne date -d "@$s" +%Z 2> /dev/null) || z=;
+        [ "$z" = AEDT ] || [ "$z" = AEST ] || { 
+            echo "STOP $label '$lit': this host has no Australia/Melbourne zone data (zone reads '$z'); do not promote; production unchanged";
+            return 1
+        };
+        echo "$s"
+    }
+    p4_before_cutoff () 
+    { 
+        [[ $1 =~ ^[0-9]{10}$ && $2 =~ ^[0-9]{13}$ ]] || return 2;
+        [ "$2" -le "${1}000" ]
+    }
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_cutoff PENDING (exit 1)
+    STOP promotion cutoff PENDING: no sitting date or window is approved (owner input); do not promote; production unchanged
+[CHECK] ok   p4_cutoff PENDING: rc 1 and the PENDING STOP line
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_cutoff  (exit 1)
+    STOP promotion cutoff '' is not YYYY-MM-DD HH:MM (Australia/Melbourne wall time); do not promote; production unchanged
+[CHECK] ok   p4_cutoff '': rc 1 and a STOP line
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_cutoff tomorrow (exit 1)
+    STOP promotion cutoff 'tomorrow' is not YYYY-MM-DD HH:MM (Australia/Melbourne wall time); do not promote; production unchanged
+[CHECK] ok   p4_cutoff 'tomorrow': rc 1 and a STOP line
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_cutoff 2026-12-08 (exit 1)
+    STOP promotion cutoff '2026-12-08' is not YYYY-MM-DD HH:MM (Australia/Melbourne wall time); do not promote; production unchanged
+[CHECK] ok   p4_cutoff '2026-12-08': rc 1 and a STOP line
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_cutoff 2026-12-08 11:30:00 (exit 1)
+    STOP promotion cutoff '2026-12-08 11:30:00' is not YYYY-MM-DD HH:MM (Australia/Melbourne wall time); do not promote; production unchanged
+[CHECK] ok   p4_cutoff '2026-12-08 11:30:00': rc 1 and a STOP line
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_cutoff 2026-02-30 11:30 (exit 1)
+    STOP promotion cutoff '2026-02-30 11:30' cannot be read as an Australia/Melbourne time; do not promote; production unchanged
+[CHECK] ok   p4_cutoff '2026-02-30 11:30': rc 1 and a STOP line
+[RUN] p4_cutoff '2026-12-08 11:30' (stdout; exit 0): 1796689800
+[CHECK] ok   p4_cutoff '2026-12-08 11:30' (tz database present): rc 0 and the AEDT epoch 1796689800
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_before_cutoff 1796689800 1796689800000 (exit 0)
+    
+[CHECK] ok   p4_before_cutoff at exactly CUTOFF*1000 ms: rc 0 (permitted)
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_before_cutoff 1796689800 1796689800001 (exit 1)
+    
+[CHECK] ok   p4_before_cutoff at CUTOFF*1000 + 1 ms: rc 1 (refused)
+[RUN] both asarm /usr/bin/bash -c export R1_LIB_ONLY=1; . /srv/d4-r1-p4-gate-promote.sh; "$@" d4-lib p4_before_cutoff 1796689800 1796689799999 (exit 0)
+    
+[CHECK] ok   p4_before_cutoff at CUTOFF*1000 - 1 ms: rc 0 (permitted)
+[CHECK] ok   before: no /run/afldb-access (no hold, no use lease) on this boot
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < /srv/d4-r1-p4-gate-promote.sh (exit 1)
+    STOP promotion cutoff PENDING: no sitting date or window is approved (owner input); do not promote; production unchanged
+[CHECK] ok   the NEW P4 script, literal unchanged, exits 1
+[CHECK] ok   it STOPs on the PENDING cutoff
+[CHECK] ok   no use lease was taken: no LEASE line, no /run/afldb-access, no lessee
+[CHECK] ok   neither the host-gate nor the promote step was reached
+[CHECK] ok   links unchanged and no events.log written (releases/d4-cur releases/d4-prev)
+SCENARIO p4-script-negatives PASS expect=p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,whole script STOPs on PENDING exit 1 before the lease and any link got=p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,whole script STOPs on PENDING exit 1 before the lease and any link
+== scenario p4-script-negatives exit 0 containers-left=0
+== scenario op-pending 21:11:25
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[FIXTURE] node shim /home/arm/.nvm/versions/node/v22.23.2/bin/node (arm:arm 755) logs to /srv/op-node.log (666); checkout dir /home/arm/projects/afldb (arm); hostname afldb-prod
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   before: no /run/afldb-access (no hold, no use lease) on this boot
+[CHECK] ok   p1: the shipped r1-p1-precheck.sh carries the top-level literal SITTING_DATE='PENDING' once
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:27Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed
+[CHECK] ok   p1: exit 1
+[CHECK] ok   p1: the output has 'STOP sitting date PENDING'
+[CHECK] ok   p1: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   p1: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   p1: no PASS line past the date gate
+[CHECK] ok   p2: the shipped r1-p2-ff.sh carries the top-level literal SITTING_DATE='PENDING' once
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd 0123456789abcdef < /srv/op-p2.sh (exit 1)
+    == R1 P2 2026-12-01T21:11:27Z
+    STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed
+[CHECK] ok   p2: exit 1
+[CHECK] ok   p2: the output has 'STOP sitting date PENDING'
+[CHECK] ok   p2: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   p2: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   p2: no PASS line past the date gate
+[CHECK] ok   p3: the shipped r1-p3-build.sh carries the top-level literal SITTING_DATE='PENDING' once
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 0123456789abcdef < /srv/op-p3.sh (exit 1)
+    == R1 P3 2026-12-01T21:11:27Z
+    STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed
+[CHECK] ok   p3: exit 1
+[CHECK] ok   p3: the output has 'STOP sitting date PENDING'
+[CHECK] ok   p3: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   p3: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   p3: no PASS line past the date gate
+[CHECK] ok   rawhead-baseline: the shipped r1-rawhead.sh carries the top-level literal SITTING_DATE='PENDING' once
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- baseline none < /srv/op-rawhead-baseline.sh (exit 1)
+    STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed
+[CHECK] ok   rawhead-baseline: exit 1
+[CHECK] ok   rawhead-baseline: the output has 'STOP sitting date PENDING'
+[CHECK] ok   rawhead-baseline: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   rawhead-baseline: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   rawhead-baseline: no PASS line past the date gate
+[CHECK] ok   rawhead-check: the shipped r1-rawhead.sh carries the top-level literal SITTING_DATE='PENDING' once
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- check none < /srv/op-rawhead-check.sh (exit 1)
+    STOP sitting date PENDING: check mode needs the dated baseline file
+[CHECK] ok   rawhead-check: exit 1
+[CHECK] ok   rawhead-check: the output has 'STOP sitting date PENDING: check mode needs the dated baseline file'
+[CHECK] ok   rawhead-check: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   rawhead-check: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   rawhead-check: no PASS line past the date gate
+[CHECK] paths under /home/arm newer than the marker:  
+[CHECK] ok   no file under /home/arm was created or changed by any of the five runs (found: )
+SCENARIO op-pending PASS expect=P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm got=P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm
+== scenario op-pending exit 0 containers-left=0
+== scenario op-p1-gate 21:11:28
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[FIXTURE] node shim /home/arm/.nvm/versions/node/v22.23.2/bin/node (arm:arm 755) logs to /srv/op-node.log (666); checkout dir /home/arm/projects/afldb (arm); hostname afldb-prod
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[RUN] both asarm git clone -q -b main /srv/rehearse.bundle /home/arm/projects/afldb (exit 0)
+    
+[CHECK] ok   the bundle cloned as arm: main = PREP 1175f212, .git owned by arm
+[CHECK] ok   the clone holds commit a21eeb05
+[CHECK] ok   the clone holds commit 18a018d6
+[CHECK] ok   the clone holds commit 17822b29
+[CHECK] ok   the clone holds commit 7d92042f
+[FIXTURE] TZ=Australia/Melbourne reads 'AEDT', today there is 2026-12-02; /usr/share/zoneinfo/Australia/Melbourne is present
+[CHECK] ok   tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads 'AEDT'; without tzdata r1_sitting_date admits no date at all)
+[CHECK] ok   today's Australia/Melbourne date '2026-12-02' is a YYYY-MM-DD the P1 date check accepts
+[CHECK] ok   the shipped P1 has exactly one top-level SITTING_DATE='PENDING' line
+[FIXTURE] diff shipped P1 -> /srv/op-p1-fixture.sh (sha256 0c66cc1bfab232f3): 1a2|> # FIXTURE-NOT-APPROVED: a fixture-dated copy made by the d4p4 harness; never ship it|130c131|< SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)|---|> SITTING_DATE='2026-12-02'   # FIXTURE-NOT-APPROVED|
+[CHECK] ok   the fixture copy differs from the shipped P1 by exactly two added lines (banner at line 2, dated literal) and one removed line (the PENDING literal)
+[CHECK] ok   (a) setup: main is at the superseded 18a018d6
+[CASE] a: before: HEAD 18a018d6c0862f4bf4c24e3f352ece3607bfff65, status hash e3b0c44298fc1c14
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1-fixture.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:46Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    PASS sitting date 2026-12-02 = today (Australia/Melbourne, AEDT)
+    -- checkout (before any checkout tool)
+    STOP checkout HEAD 18a018d6c0862f4bf4c24e3f352ece3607bfff65 is none of SERVE 7d92042f, OLD 17822b29, CAND a21eeb05; nothing was changed
+[CASE] a: after: exit 1, node calls 0, HEAD 18a018d6c0862f4bf4c24e3f352ece3607bfff65, status hash e3b0c44298fc1c14
+[CHECK] ok   (a) HEAD at 18a018d6: exit 1, 'STOP checkout HEAD 18a018d6c0862f4bf4c24e3f352ece3607bfff65 is none of SERVE', zero node calls, HEAD and git status unchanged
+[CHECK] ok   (b) setup: main is at PREP
+[CASE] b: before: HEAD 1175f212491f92d5bf81b080a00a683646839cbd, status hash e3b0c44298fc1c14
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1-fixture.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:46Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    PASS sitting date 2026-12-02 = today (Australia/Melbourne, AEDT)
+    -- checkout (before any checkout tool)
+    STOP checkout HEAD 1175f212491f92d5bf81b080a00a683646839cbd is none of SERVE 7d92042f, OLD 17822b29, CAND a21eeb05; nothing was changed
+[CASE] b: after: exit 1, node calls 0, HEAD 1175f212491f92d5bf81b080a00a683646839cbd, status hash e3b0c44298fc1c14
+[CHECK] ok   (b) HEAD at PREP: exit 1, 'STOP checkout HEAD 1175f212491f92d5bf81b080a00a683646839cbd is none of SERVE', zero node calls, HEAD and git status unchanged
+[CHECK] ok   (c) setup: clean OLD, detached HEAD
+[CASE] c: before: HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash e3b0c44298fc1c14
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1-fixture.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:47Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    PASS sitting date 2026-12-02 = today (Australia/Melbourne, AEDT)
+    -- checkout (before any checkout tool)
+    STOP checkout /home/arm/projects/afldb is on 'HEAD', not main; nothing was changed
+[CASE] c: after: exit 1, node calls 0, HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash e3b0c44298fc1c14
+[CHECK] ok   (c) detached HEAD at OLD: exit 1, "is on 'HEAD', not main", zero node calls, HEAD and git status unchanged
+[CHECK] ok   (d) setup: OLD on main with one untracked file
+[CASE] d: before: HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash d7c2fd9c16255e94
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1-fixture.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:49Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    PASS sitting date 2026-12-02 = today (Australia/Melbourne, AEDT)
+    -- checkout (before any checkout tool)
+    STOP checkout /home/arm/projects/afldb is not clean (git status --porcelain --untracked-files=all); nothing was changed:
+      ?? op-untracked.txt
+[CASE] d: after: exit 1, node calls 0, HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash d7c2fd9c16255e94
+[CHECK] ok   (d) untracked file: exit 1, 'is not clean', zero node calls, HEAD unchanged, the untracked file is still there
+[CHECK] ok   (d) cleanup: the checkout is clean again
+[CHECK] ok   (e) setup: .git/index replaced by 16 garbage bytes (the original saved)
+[CHECK] (e) git status --porcelain as arm: exit 128, stdout []
+[CHECK] ok   (e) the defect: git status --porcelain exits non-zero (128) with EMPTY stdout
+[CHECK] ok   (e) the old test [ -z "$(git status --porcelain)" ] wrongly PASSES on the corrupt index (OLD-STYLE-PASSES)
+[CASE] e: before: HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash 9c4682a16e67fe11
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1-fixture.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:49Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    PASS sitting date 2026-12-02 = today (Australia/Melbourne, AEDT)
+    -- checkout (before any checkout tool)
+    STOP git status failed in /home/arm/projects/afldb (exit 128), so the checkout's state is unknown; nothing was changed
+[CASE] e: after: exit 1, node calls 0, HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash 9c4682a16e67fe11
+[CHECK] ok   (e) corrupt index: exit 1, 'STOP git status failed', no 'PASS start checkout' line, zero node calls, HEAD unchanged
+[CHECK] ok   (e) cleanup: the original index is restored and the checkout is clean
+[CHECK] ok   (f) setup: clean OLD on main
+[CASE] f: before: HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash e3b0c44298fc1c14
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- 1175f212491f92d5bf81b080a00a683646839cbd < /srv/op-p1-fixture.sh (exit 1)
+    == R1 P1 2026-12-01T21:11:49Z host=afldb-prod user=arm
+    PASS host afldb-prod, user arm
+    PASS sitting date 2026-12-02 = today (Australia/Melbourne, AEDT)
+    -- checkout (before any checkout tool)
+    PASS start checkout 17822b29e6de2b6248cd7ada4221800fd81e0003 on main, git status exit 0, porcelain empty
+    checkout HEAD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the service does not run from it; see the route below)
+    -- serving release (rollback target)
+    PASS current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+    PASS previous -> c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+    node:fs:440
+        return binding.readFileUtf8(path, stringToFlags(options.flag));
+                       ^
+    
+    Error: ENOENT: no such file or directory, open '/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/release.json'
+        at Object.readFileSync (node:fs:440:20)
+        at [eval]:1:34
+        at runScriptInThisContext (node:internal/vm:209:10)
+        at node:internal/process/execution:446:12
+        at [eval]-wrapper:6:24
+        at runScriptInContext (node:internal/process/execution:444:60)
+        at evalFunction (node:internal/process/execution:279:30)
+        at evalTypeScript (node:internal/process/execution:291:3)
+        at node:internal/main/eval_string:74:3 {
+      errno: -2,
+      code: 'ENOENT',
+      syscall: 'open',
+      path: '/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/release.json'
+    }
+    
+    Node.js v22.23.2
+    STOP line 158: RJ=$("$N" -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(`${j.id} ${j.revision} ${j.buildId}`)' "$REL/release.json")
+[CASE] f: after: exit 1, node calls 1, HEAD 17822b29e6de2b6248cd7ada4221800fd81e0003, status hash e3b0c44298fc1c14
+[REAL] RECORD (f): P1 exit 1 after the gate (expected to fail later: the fixture has no release; any exit is acceptable); node calls 1
+[CHECK] ok   (f) PASS sitting date
+[CHECK] ok   (f) PASS start checkout 17822b29 on main
+[CHECK] ok   (f) P1 reached a node call (1) after the gate: /srv/op-node.log is non-empty
+[CHECK] ok   (f) no start-checkout STOP line
+[CHECK] ok   (f) order: 'PASS start checkout' (output line 5) comes before any line naming release.json or verify (output line 14)
+[CHECK] ok   (f) P1 is read-only here: HEAD and git status unchanged
+SCENARIO op-p1-gate PASS expect=tz AEDT/AEST,fixture copy = shipped P1 +2/-1 lines,(a) 18a018d6=STOP none of SERVE,(b) PREP=STOP none of SERVE,(c) detached=STOP on 'HEAD',(d) untracked=STOP not clean,(e) corrupt index=STOP git status failed (old test passed),each with zero node calls,(f) clean OLD=PASS start checkout then a node call got=tz AEDT/AEST,fixture copy = shipped P1 +2/-1 lines,(a) 18a018d6=STOP none of SERVE,(b) PREP=STOP none of SERVE,(c) detached=STOP on 'HEAD',(d) untracked=STOP not clean,(e) corrupt index=STOP git status failed (old test passed),each with zero node calls,(f) clean OLD=PASS start checkout then a node call
+== scenario op-p1-gate exit 0 containers-left=0
+== scenario op-rollback-drift 21:11:52
+[HARNESS] staged /root/afldb-r10-phase4: afldb-phase4.sh: OK 
+[FIXTURE] uid=1000(arm) gid=1000(arm) groups=1000(arm),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev); sudo 1.9.15p5-3ubuntu5.24.04.4; /etc/sudoers rules: 47:root	ALL=(ALL:ALL) ALL;50:%admin ALL=(ALL) ALL;53:%sudo	ALL=(ALL:ALL) ALL;57:@includedir /etc/sudoers.d;
+[FIXTURE] node shim /home/arm/.nvm/versions/node/v22.23.2/bin/node (arm:arm 755) logs to /srv/op-node.log (666); checkout dir /home/arm/projects/afldb (arm); hostname afldb-prod
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[RUN] both asarm git clone -q -b main /srv/rehearse.bundle /home/arm/projects/afldb (exit 0)
+    
+[CHECK] ok   the bundle cloned as arm: main = PREP 1175f212, .git owned by arm
+[CHECK] ok   the clone holds commit a21eeb05
+[CHECK] ok   the clone holds commit 18a018d6
+[CHECK] ok   the clone holds commit 17822b29
+[CHECK] ok   the clone holds commit 7d92042f
+[FIXTURE] CAND release.mjs sha256 9b810a012cc6d591 at /srv/r12chk; STALE release.mjs sha256 a6b9ecca4df71914 at /srv/d4chk-old; node v22.23.2
+[FIXTURE] release root /home/arm/afldb-releases (arm): current=releases/a21eeb05c18f-d4RbFixture previous=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU; also releases/c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC; hashed by /srv/r12chk/deploy/release.mjs
+[CHECK] ok   setup: main is at CAND and its deploy/release.mjs is blob 7b192a9a
+[CHECK] ok   setup: .env (PORT=3100) and an empty node_modules in the checkout, both arm's
+[CHECK] ok   setup: the working tree is drifted (deploy/release.mjs is the stub, one untracked file) while the object database still holds blob 7b192a9a
+[CHECK] ok   before: no /tmp/r1-tools.* directory
+[RUN] drift-1: r1-rollback.sh links
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- links < /srv/op-rollback.sh (exit 0)
+    == R1 rollback links 2026-12-01T21:12:10Z
+    current before: releases/a21eeb05c18f-d4RbFixture
+    TOOLS BOUND /tmp/r1-tools.MejeTi: 7 files of CAND a21eeb05 from the object database, each equal to its pin (deploy/release.mjs 9b810a012cc6d591...); the checkout's working tree is not executed
+    release: VERIFY PASS 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (revision 0000000000000000000000000000000000000000, BUILD_ID XWruOm_9nLCSMY8nGPqYU, 3 files)
+    release: warning: 7d92042fd110-XWruOm_9nLCSMY8nGPqYU has no recorded status PASS in events.log
+    release: ledger: target migration head 118_fixtures_unconfirmed_participants.sql equals the ledger head
+    release: host gate (host, rollback):
+    release:   afldb ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-
+    release:   postgresql@16-main.service ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-
+    release:   WARNING the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)
+    release:   WARNING needrestart configuration unreadable
+    release: ROLLED BACK to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (no rebuild); previous is now a21eeb05c18f-d4RbFixture.
+    release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+    release: then: node deploy/release.mjs status --expect 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+    release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+    release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+    PASS current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU, previous -> a21eeb05c18f-d4RbFixture
+    {"ts":"2026-12-01T21:12:10.984Z","op":"rollback","id":"7d92042fd110-XWruOm_9nLCSMY8nGPqYU","from":"a21eeb05c18f-d4RbFixture","attended":true,"ledger":"match","targetMigrationHead":"118_fixtures_unconfirmed_participants.sql","ledgerHead":"118_fixtures_unconfirmed_participants.sql","hostGateSkipped":null,"window":{"at":"2026-12-01T21:12:10.957Z","afldb":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"postgres":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"warnings":["the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)","needrestart configuration unreadable"]}}
+    ROLLBACK RESULT LINKS SWITCHED 2026-12-01T21:12:10Z: OWNER NOW: RESTART block (runbook section 4.2)
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): the output has TOOLS BOUND
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): DRIFTED-TOOL-RAN appears nowhere (script output, node log)
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): no node call names the checkout's own deploy/release.mjs
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): no /tmp/r1-tools.* directory remains after exit (the EXIT trap removed it)
+[REAL] RECORD run 1 (drifted tree, HEAD at CAND): the links SWITCHED (current=releases/a21eeb05c18f-d4RbFixture previous=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU -> current=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU previous=releases/a21eeb05c18f-d4RbFixture): the host gate admitted the rollback in this container
+[REAL] RECORD run 1 (drifted tree, HEAD at CAND): exit 0; node calls 2; last 15 lines: release: warning: 7d92042fd110-XWruOm_9nLCSMY8nGPqYU has no recorded status PASS in events.log|release: ledger: target migration head 118_fixtures_unconfirmed_participants.sql equals the ledger head|release: host gate (host, rollback):|release:   afldb ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-|release:   postgresql@16-main.service ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-|release:   WARNING the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)|release:   WARNING needrestart configuration unreadable|release: ROLLED BACK to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (no rebuild); previous is now a21eeb05c18f-d4RbFixture.|release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb|release: then: node deploy/release.mjs status --expect 7d92042fd110-XWruOm_9nLCSMY8nGPqYU|release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)|release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart|PASS current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU, previous -> a21eeb05c18f-d4RbFixture|{"ts":"2026-12-01T21:12:10.984Z","op":"rollback","id":"7d92042fd110-XWruOm_9nLCSMY8nGPqYU","from":"a21eeb05c18f-d4RbFixture","attended":true,"ledger":"match","targetMigrationHead":"118_fixtures_unconfirmed_participants.sql","ledgerHead":"118_fixtures_unconfirmed_participants.sql","hostGateSkipped":null,"window":{"at":"2026-12-01T21:12:10.957Z","afldb":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"postgres":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"warnings":["the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)","needrestart configuration unreadable"]}}|ROLLBACK RESULT LINKS SWITCHED 2026-12-01T21:12:10Z: OWNER NOW: RESTART block (runbook section 4.2)|
+[CHECK] ok   setup: HEAD moved to OLD with git reset --soft (the drifted tree is kept)
+[RUN] drift-2: r1-rollback.sh links
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- links < /srv/op-rollback.sh (exit 0)
+    == R1 rollback links 2026-12-01T21:12:11Z
+    current before: releases/a21eeb05c18f-d4RbFixture
+    TOOLS BOUND /tmp/r1-tools.HqVmLx: 7 files of CAND a21eeb05 from the object database, each equal to its pin (deploy/release.mjs 9b810a012cc6d591...); the checkout's working tree is not executed
+    release: VERIFY PASS 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (revision 0000000000000000000000000000000000000000, BUILD_ID XWruOm_9nLCSMY8nGPqYU, 3 files)
+    release: warning: 7d92042fd110-XWruOm_9nLCSMY8nGPqYU has no recorded status PASS in events.log
+    release: ledger: target migration head 118_fixtures_unconfirmed_participants.sql equals the ledger head
+    release: host gate (host, rollback):
+    release:   afldb ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-
+    release:   postgresql@16-main.service ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-
+    release:   WARNING the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)
+    release:   WARNING needrestart configuration unreadable
+    release: ROLLED BACK to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (no rebuild); previous is now a21eeb05c18f-d4RbFixture.
+    release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+    release: then: node deploy/release.mjs status --expect 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+    release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+    release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+    PASS current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU, previous -> a21eeb05c18f-d4RbFixture
+    {"ts":"2026-12-01T21:12:11.310Z","op":"rollback","id":"7d92042fd110-XWruOm_9nLCSMY8nGPqYU","from":"a21eeb05c18f-d4RbFixture","attended":true,"ledger":"match","targetMigrationHead":"118_fixtures_unconfirmed_participants.sql","ledgerHead":"118_fixtures_unconfirmed_participants.sql","hostGateSkipped":null,"window":{"at":"2026-12-01T21:12:11.282Z","afldb":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"postgres":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"warnings":["the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)","needrestart configuration unreadable"]}}
+    ROLLBACK RESULT LINKS SWITCHED 2026-12-01T21:12:11Z: OWNER NOW: RESTART block (runbook section 4.2)
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): the output has TOOLS BOUND
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): DRIFTED-TOOL-RAN appears nowhere (script output, node log)
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): no node call names the checkout's own deploy/release.mjs
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): no /tmp/r1-tools.* directory remains after exit (the EXIT trap removed it)
+[REAL] RECORD run 2 (drifted tree, HEAD at OLD): the links SWITCHED (current=releases/a21eeb05c18f-d4RbFixture previous=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU -> current=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU previous=releases/a21eeb05c18f-d4RbFixture): the host gate admitted the rollback in this container
+[REAL] RECORD run 2 (drifted tree, HEAD at OLD): exit 0; node calls 2; last 15 lines: release: warning: 7d92042fd110-XWruOm_9nLCSMY8nGPqYU has no recorded status PASS in events.log|release: ledger: target migration head 118_fixtures_unconfirmed_participants.sql equals the ledger head|release: host gate (host, rollback):|release:   afldb ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-|release:   postgresql@16-main.service ? MainPID=- InvocationID=- NRestarts=- ActiveEnter=-|release:   WARNING the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)|release:   WARNING needrestart configuration unreadable|release: ROLLED BACK to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (no rebuild); previous is now a21eeb05c18f-d4RbFixture.|release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb|release: then: node deploy/release.mjs status --expect 7d92042fd110-XWruOm_9nLCSMY8nGPqYU|release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)|release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart|PASS current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU, previous -> a21eeb05c18f-d4RbFixture|{"ts":"2026-12-01T21:12:11.310Z","op":"rollback","id":"7d92042fd110-XWruOm_9nLCSMY8nGPqYU","from":"a21eeb05c18f-d4RbFixture","attended":true,"ledger":"match","targetMigrationHead":"118_fixtures_unconfirmed_participants.sql","ledgerHead":"118_fixtures_unconfirmed_participants.sql","hostGateSkipped":null,"window":{"at":"2026-12-01T21:12:11.282Z","afldb":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"postgres":{"activeState":null,"mainPid":null,"invocationId":null,"nRestarts":null,"activeEnterMs":null},"warnings":["the next apt-daily-upgrade time could not be read (timer absent or systemctl unavailable)","needrestart configuration unreadable"]}}|ROLLBACK RESULT LINKS SWITCHED 2026-12-01T21:12:11Z: OWNER NOW: RESTART block (runbook section 4.2)|
+[RUN] missing-target: r1-rollback.sh links
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- links < /srv/op-rollback.sh (exit 1)
+    == R1 rollback links 2026-12-01T21:12:11Z
+    current before: releases/a21eeb05c18f-d4RbFixture
+    STOP the retained rollback target releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU is missing (owner)
+[CHECK] ok   missing target: exit 1, 'STOP the retained rollback target releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU is missing', no TOOLS BOUND, zero node calls, links unchanged (current=releases/a21eeb05c18f-d4RbFixture previous=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU), no /tmp/r1-tools.*
+[CHECK] ok   the retained release is restored
+[RUN] verify-wrong-current: r1-rollback.sh verify 0123456789abcdef0123456789abcdef d4RbFixture
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- verify 0123456789abcdef0123456789abcdef d4RbFixture < /srv/op-rollback.sh (exit 1)
+    == R1 rollback verify 2026-12-01T21:12:11Z
+    STOP current is releases/a21eeb05c18f-d4RbFixture, not the rollback target releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU: run links first (owner)
+[CHECK] ok   verify with current -> a21eeb05c18f-d4RbFixture: exit 1, 'STOP current is releases/a21eeb05c18f-d4RbFixture, not the rollback target', zero node calls, links unchanged
+[RUN] verify-wrong-build: r1-rollback.sh verify 0123456789abcdef0123456789abcdef WrongBuild
+[RUN] both asarm /usr/bin/bash -c exec /usr/bin/bash -s -- verify 0123456789abcdef0123456789abcdef WrongBuild < /srv/op-rollback.sh (exit 1)
+    == R1 rollback verify 2026-12-01T21:12:11Z
+    STOP WrongBuild is not the BUILD_ID of the rolled-back-from release (previous -> releases/a21eeb05c18f-d4RbFixture, BUILD_ID d4RbFixture): pass that one (reviewer F-008)
+[CHECK] ok   verify with current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU previous -> a21eeb05c18f-d4RbFixture and BUILD_ID WrongBuild: exit 1, 'is not the BUILD_ID of the rolled-back-from release' (previous's is d4RbFixture), zero node calls
+[CHECK] ok   at the end: no /tmp/r1-tools.* directory
+SCENARIO op-rollback-drift PASS expect=links on a drifted checkout (HEAD at CAND, then at OLD): TOOLS BOUND,node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU,never DRIFTED-TOOL-RAN,never the checkout's release.mjs,/tmp/r1-tools.* removed,links unchanged unless the gate admitted; missing target=STOP exit 1 no node call; verify wrong current=STOP; verify wrong BUILD_ID=STOP got=links on a drifted checkout (HEAD at CAND, then at OLD): TOOLS BOUND,node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU,never DRIFTED-TOOL-RAN,never the checkout's release.mjs,/tmp/r1-tools.* removed,links unchanged unless the gate admitted; missing target=STOP exit 1 no node call; verify wrong current=STOP; verify wrong BUILD_ID=STOP
+== scenario op-rollback-drift exit 0 containers-left=0
+D4P4 RESIDUE containers=0 images=0 workspace=removed d4p4-workspaces=0 base-image=sha256:d71c0b286c54 build-cache=[Cache entries, 0]
+== ssh 1 exit 0
+D4P4 RESIDUE-CHECK 2026-12-01T21:12:24Z containers-this-run=0 containers-any-d4p4=0 images-any-d4p4=0 workspaces=0
+secret scan of d4p4r4-run.txt: 0 match(es) for private key blocks, DSNs, password= assignments or crypt hashes
+D4 PHASE4 HARNESS RESULT PASS (18 of 18 scenarios; residue 0 containers, 0 images, 0 workspaces)

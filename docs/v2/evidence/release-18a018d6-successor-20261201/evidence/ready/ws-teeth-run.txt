@@ -1,0 +1,29 @@
+== ws-teeth-smoke 2026-12-02T03:03:57Z Office; worktree HEAD 15d8c41043d7530e1f73b8cf1f235630f0bb49e5 (tracked files unchanged from HEAD: yes); smoke script sha256 1a16e391fe8f93daca1f78379ec8603130d6429f60c4135755c20ec980a4f345; new = staged scripts (SREV4 1ccc333f, manifest 834afaa91eb6c0fb2f85326065a09d73433fb3347537f80d75f8b54c3e859644); old = b95e09405675816e1e3699cb0b92d88ebd08307e
+new  backtick-fence                     exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md is not exactly one RUNBOOK section 6 statement and nothi
+new  nul-after                          exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md holds 3 byte(s) other than printable ASCII, tab, CR and 
+new  utf8-bom                           exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md holds 3 byte(s) other than printable ASCII, tab, CR and 
+new  crlf                               exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+new  nocase-inherited                   exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md is not exactly one RUNBOOK section 6 statement and nothi
+new  canonical                          exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+new  decline-after                      exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md is not exactly one RUNBOOK section 6 statement and nothi
+new  prose-before                       exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md is not exactly one RUNBOOK section 6 statement and nothi
+new  heading                            exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md is not exactly one RUNBOOK section 6 statement and nothi
+new  whitespace                         exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+new  one-line                           exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+new  partial-template                   exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md still holds a <...> placeholder or PENDING (an unfilled 
+new  wrong-verify-pin                   exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md does not match its packet inputs: verify-packet(dcfa685a
+old  backtick-fence                     exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  nul-after                          exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  utf8-bom                           exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  crlf                               exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  nocase-inherited                   exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md must hold exactly one statement ('I approve the attended
+old  canonical                          exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  decline-after                      exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  prose-before                       exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  heading                            exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  whitespace                         exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  one-line                           exit 0 | READY RESULT PASS: every mandatory packet input is present;  | 
+old  partial-template                   exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md still holds a <...> placeholder or PENDING (an unfilled 
+old  wrong-verify-pin                   exit 1 | READY RESULT STOP: 1 input(s) pending (approval): do not run | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md does not match its packet inputs: verify-packet(73561f43
+shipped exit 1 | READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date): do not run row 1 or any later row; nothing was contacted or changed
+SMOKE EXIT 0

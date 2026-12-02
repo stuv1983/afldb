@@ -1,0 +1,4 @@
+D4P4 RESIDUE containers=0 images=0 workspace=removed d4p4-workspaces=0 base-image=sha256:d71c0b286c54 build-cache=[Cache entries, 0]
+D4P4 RESIDUE-CHECK 2026-12-01T10:56:10Z containers-this-run=0 containers-any-d4p4=0 images-any-d4p4=0 workspaces=0
+secret scan of D4P4R1-run.txt: 0 match(es) for private key blocks, DSNs, password= assignments or crypt hashes
+D4 PHASE4 HARNESS RESULT FAIL (pass=0 fail=0 of 15; residue lines 1/1; secret matches 0)

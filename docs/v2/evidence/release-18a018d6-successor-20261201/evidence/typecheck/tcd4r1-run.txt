@@ -1,0 +1,94 @@
+== tc-d4-run tcd4r1 2026-12-01T20:40:39Z workstation Office; T 5643f0552f46162a44192d0b96a91915c6a23b0a
+[SHIP] tc-d4.sh sha256 f843ac245448643ad564513d5898183eb0fed13110eb7c6d3e982c81ae20f7a6; tc-d4-host.sh sha256 ffbfc9e716f6fdc7aef02ebef09c8b2a1fc7f8c9eaef7e4e1f2df145737eb3e0
+[EXPORT] git archive a21eeb05c18f9885bb7fc7605e056a92201f23de: 468940800 bytes, sha256 e3ce879f87b0ed037afb27aad3b0da438535156923324e5acb63e9e592f6d489, tar commit id a21eeb05c18f9885bb7fc7605e056a92201f23de
+== tc-d4-host 2026-12-01T20:42:13Z streamanator user arm; stage /mnt/ssd/afldb-tcd4run.il5QQC; pre-existing afldb-tcd4.* (not ours): []
+SENTINEL /mnt/ssd/afldb-tcd4.38ByLy (inode 44957697) holds sentinel.bin sha256 2eb8f0d9e2ca5be732cae5603b5120cfd331df93fe008a23b85fa783bc5c04a7; tar sha256 e3ce879f87b0ed037afb27aad3b0da438535156923324e5acb63e9e592f6d489
+-- case C1-usage: tc-d4.sh '/mnt/ssd/afldb-tcd4run.il5QQC/cand.tar' abc
+    | STOP usage: tc-d4.sh <tar> <expected commit 40 hex>
+TCH PASS C1-usage: exit 2
+TCH PASS C1-usage: output has 'STOP usage'
+TCH PASS C1-usage: refused before making any workspace
+TCH PASS C1-usage: SENTINEL intact (same inode, same file, nothing added)
+TCH PASS C1-usage: no other afldb-tcd4.* directory left
+TCH PASS C1-usage: the export tar is unchanged
+-- case C2-symlink-tar: tc-d4.sh '/mnt/ssd/afldb-tcd4run.il5QQC/link.tar' a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | STOP /mnt/ssd/afldb-tcd4run.il5QQC/link.tar is not a regular file
+TCH PASS C2-symlink-tar: exit 2
+TCH PASS C2-symlink-tar: output has 'is not a regular file'
+TCH PASS C2-symlink-tar: refused before making any workspace
+TCH PASS C2-symlink-tar: SENTINEL intact (same inode, same file, nothing added)
+TCH PASS C2-symlink-tar: no other afldb-tcd4.* directory left
+TCH PASS C2-symlink-tar: the export tar is unchanged
+-- case C3-traversal-wrong-commit: tc-d4.sh '/mnt/ssd/afldb-tcd4.38ByLy/../afldb-tcd4run.il5QQC/cand.tar' 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+    | == D4 TC 2026-12-01T20:42:19Z host=streamanator user=arm ws=/mnt/ssd/afldb-tcd4.zLXhTl (fresh, mktemp) node=v22.23.2 npm=10.9.8
+    | cand.tar sha256 e3ce879f87b0ed037afb27aad3b0da438535156923324e5acb63e9e592f6d489
+    | git get-tar-commit-id = a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | STOP the export is not 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+    | CLEANUP this invocation's workspace /mnt/ssd/afldb-tcd4.zLXhTl removed: yes
+TCH PASS C3-traversal-wrong-commit: exit 1
+TCH PASS C3-traversal-wrong-commit: output has 'STOP the export is not 18a018d6c0862f4bf4c24e3f352ece3607bfff65'
+TCH PASS C3-traversal-wrong-commit: its own workspace /mnt/ssd/afldb-tcd4.zLXhTl was made fresh and removed (CLEANUP yes)
+TCH PASS C3-traversal-wrong-commit: SENTINEL intact (same inode, same file, nothing added)
+TCH PASS C3-traversal-wrong-commit: no other afldb-tcd4.* directory left
+TCH PASS C3-traversal-wrong-commit: the export tar is unchanged
+-- case C4-retry-after-failure: tc-d4.sh '/mnt/ssd/afldb-tcd4.38ByLy/../afldb-tcd4run.il5QQC/cand.tar' 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+    | == D4 TC 2026-12-01T20:42:23Z host=streamanator user=arm ws=/mnt/ssd/afldb-tcd4.vMEO3r (fresh, mktemp) node=v22.23.2 npm=10.9.8
+    | cand.tar sha256 e3ce879f87b0ed037afb27aad3b0da438535156923324e5acb63e9e592f6d489
+    | git get-tar-commit-id = a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | STOP the export is not 18a018d6c0862f4bf4c24e3f352ece3607bfff65
+    | CLEANUP this invocation's workspace /mnt/ssd/afldb-tcd4.vMEO3r removed: yes
+TCH PASS C4-retry-after-failure: exit 1
+TCH PASS C4-retry-after-failure: output has 'STOP the export is not 18a018d6c0862f4bf4c24e3f352ece3607bfff65'
+TCH PASS C4-retry-after-failure: its own workspace /mnt/ssd/afldb-tcd4.vMEO3r was made fresh and removed (CLEANUP yes)
+TCH PASS C4-retry-after-failure: SENTINEL intact (same inode, same file, nothing added)
+TCH PASS C4-retry-after-failure: no other afldb-tcd4.* directory left
+TCH PASS C4-retry-after-failure: the export tar is unchanged
+-- case C5-positive: tc-d4.sh '/mnt/ssd/afldb-tcd4run.il5QQC/cand.tar' a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | == D4 TC 2026-12-01T20:42:28Z host=streamanator user=arm ws=/mnt/ssd/afldb-tcd4.bIxAQH (fresh, mktemp) node=v22.23.2 npm=10.9.8
+    | cand.tar sha256 e3ce879f87b0ed037afb27aad3b0da438535156923324e5acb63e9e592f6d489
+    | git get-tar-commit-id = a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | package-lock.json sha256 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+    | deploy/release.mjs sha256 9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182; tests/deploy-release.test.ts sha256 4b9fc7b30a9e4df9e6257cc04e5aa87c68c8e6ee78e78be0c330dd5e2a449acd
+    | PASS no node_modules in the export before npm ci
+    | -- npm ci 20:42:32
+    | npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+    | 
+    | added 427 packages in 13s
+    | NPM CI EXIT 0 20:42:46
+    | -- npm run typecheck 20:42:46
+    | 
+    | > afldb@0.1.0 typecheck
+    | > next typegen && tsc --noEmit
+    | 
+    | Generating route types...
+    | ✓ Types generated successfully
+    | TYPECHECK EXIT 0 20:44:58
+    | TS errors: 0
+    | -- vitest run tests/deploy-release.test.ts 20:44:58
+    |      [33m[2m✓[22m[39m ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves [33m 611[2mms[22m[39m
+    |      [33m[2m✓[22m[39m ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it [33m 1393[2mms[22m[39m
+    |      [33m[2m✓[22m[39m review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline [33m 910[2mms[22m[39m
+    |      [33m[2m✓[22m[39m fails a public asset whose bytes are not the release's, and one that is missing [33m 399[2mms[22m[39m
+    |        [33m[2m✓[22m[39m forwards --confirm-restart-invocation, before or after the positionals, and says so [33m 599[2mms[22m[39m
+    |        [33m[2m✓[22m[39m without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID) [33m 377[2mms[22m[39m
+    | 
+    | [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+    | [2m      Tests [22m [1m[32m64 passed[39m[22m[90m (64)[39m
+    | [2m   Start at [22m 07:44:59
+    | [2m   Duration [22m 28.10s[2m (transform 359ms, setup 234ms, import 303ms, tests 27.18s, environment 0ms)[22m
+    | 
+    | VITEST EXIT 0 20:45:27
+    | export has no .git: absent
+    | D4 TC RESULT PASS a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | CLEANUP this invocation's workspace /mnt/ssd/afldb-tcd4.bIxAQH removed: yes
+TCH PASS C5-positive: exit 0
+TCH PASS C5-positive: output has 'D4 TC RESULT PASS a21eeb05c18f9885bb7fc7605e056a92201f23de'
+TCH PASS C5-positive: its own workspace /mnt/ssd/afldb-tcd4.bIxAQH was made fresh and removed (CLEANUP yes)
+TCH PASS C5-positive: SENTINEL intact (same inode, same file, nothing added)
+TCH PASS C5-positive: no other afldb-tcd4.* directory left
+TCH PASS C5-positive: the export tar is unchanged
+TC-D4 HOST RESULT PASS: 30 passed, 0 failed
+CLEANUP sentinel /mnt/ssd/afldb-tcd4.38ByLy and stage /mnt/ssd/afldb-tcd4run.il5QQC removed: yes
+== ssh exit 0
+TCRUN RESIDUE-CHECK 2026-12-01T20:45:37Z tcd4=0 stage=0
+TC-D4 DRIVER RESULT PASS

@@ -1,0 +1,187 @@
+#!/usr/bin/env bash
+# D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p4-gate-promote.sh at 18a018d6, sha256 1f07eb8fd9d0743c59b18665ac4d48041bf80a1fd37083ed46e6a3861180a822.
+# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
+# Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
+# D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain); RESTART_BY_LOCAL at most 30 minutes after CUTOFF_LOCAL.
+# ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, LOW R2-008; PREPARED, NOT RUN, NOT APPROVED): before the checkout check and the lease, P4 requires today's Australia/Melbourne date to be the date of CUTOFF_LOCAL (r1_sitting_date, real zone data), so a leftover unpromoted a21eeb05c18f-* build cannot be promoted on another day.
+# R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p4-gate-promote.sh of release-17822b29, the original
+# (sha256 3a8a2f386ec7b52782a353d09d190556977401258f1a2ca4825c3335530c6fb9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+# b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+# Release a21eeb05 (D4 successor), block P4: host-gate (never --strict, never --skip-host-gate) then promote --attended. PRODUCTION, as arm.
+# Only with the owner present and ready to restart, and not after the PROMOTION CUTOFF: the literal CUTOFF_LOCAL below
+# (Australia/Melbourne wall time), PENDING until the owner approves a sitting date and window. Promote moves current/previous by rename(2) only; it does not restart. The running service keeps the release it
+# started in (systemd resolved WorkingDirectory=/home/arm/afldb-releases/current once, at start; P1), so nothing served changes until
+# the owner's RESTART, which then starts `node deploy/server-cluster.mjs` inside releases/<NEW_ID>, i.e. the a21eeb05 supervisor (the same deploy/server-cluster.mjs blob as 17822b29).
+# No .env change in this release (revalidation names already 1/1 since Sunday).
+# The cutoff rule, everywhere: promotion is permitted up to and including CUTOFF_LOCAL at :00.000 and refused from 1 ms after it. It is
+# enforced three times, the last one by the tool that moves the links:
+#   1. here, first (cheap refusal): now in milliseconds must be <= CUTOFF * 1000;
+#   2. `release.mjs host-gate --not-after CUTOFF` (read-only) must exit 0 AND print exactly one line
+#      "release: PROMOTION DEADLINE ENFORCED not-after=<CUTOFF> not-reached". A release.mjs that predates the option stores it
+#      and prints no such line (it would also ignore it on promote), so P4 STOPs before promote: fail closed on an old tool;
+#   3. `release.mjs promote <NEW_ID> --attended --not-after CUTOFF` re-reads the clock inside the links lock, after the release
+#      hashing, the live-service check and its own host gate, immediately before the two renames. Past the cutoff there it
+#      refuses: no link moves and events.log is not written. P4 then confirms both links are unchanged and STOPs.
+# Writes: the two links and one events.log line, by promote only. Everything before promote is read-only.
+# r12: the access hold, enforced the same way and by the same tool: P4 holds the use lease; host-gate --access-hold HOLD_ID must
+# print exactly "release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active" (a release.mjs that predates r12 prints no such line, so
+# P4 STOPs before promote; CAND a21eeb05's release.mjs carries it (owner decision D4: deploy/release.mjs is a D4 path), the stale 17822b29's predates it); promote --access-hold HOLD_ID takes the
+# lease itself and re-checks the hold inside the links lock after the deadline check, immediately before the two renames.
+# Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P4 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
+# sets only on SUCC4 VERIFIED; a bare r1-p4-gate-promote.sh in the staged scripts/ directory is the HISTORICAL P4, which reads only
+# its first argument and promotes without --access-hold (a HOLD_ID given to it protects nothing):
+#   tr -d '\r' < "$SUCC4/r1-p4-gate-promote.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <NEW_ID> <HOLD_ID>
+# --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
+# afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
+# inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
+# holds the lease, the hold cannot release the access lock (its release marks state=releasing and waits for the lease EXCLUSIVE)
+# and apply, backout and invalidate refuse, so the GO's access epoch stays live for the whole of this block. afldb_lease_check
+# repeats the checks (the lease still held) before a block's one write. A refusal changes nothing. Never used by rollback.
+AFLDB_LEASE=/run/afldb-access/use.lock; AFLDB_HOLD=/run/afldb-access/hold; AFLDB_EPOCH=/var/lib/afldb-access/epoch
+afldb_root_file() { # PATH: a regular, non-link file owned by root that group and others cannot write
+  [ ! -L "$1" ] && [ -f "$1" ] && [ "$(stat -c %u "$1")" = 0 ] && [ $((0$(stat -c %a "$1") & 022)) = 0 ]
+}
+afldb_lease_check() { # HOLD_ID STAGE: under the lease, HOLD_ID is the ACTIVE hold on the live epoch and boot
+  local id=$1 st=$2 line w rid= rep= rboot= rpid= rpst= rstate= s live boot
+  afldb_root_file "$AFLDB_HOLD" || { echo "LEASE STOP ($st): no access hold record $AFLDB_HOLD (root-owned, regular): no hold is active; nothing was changed"; return 1; }
+  line=$(head -n 1 -- "$AFLDB_HOLD" 2> /dev/null) || line=
+  for w in $line; do case $w in hold-id=*) rid=${w#*=};; epoch=*) rep=${w#*=};; boot=*) rboot=${w#*=};; pid=*) rpid=${w#*=};;
+    pstart=*) rpst=${w#*=};; state=*) rstate=${w#*=};; esac; done
+  [[ $rid =~ ^[0-9a-f]{16}$ && $rep =~ ^[0-9a-f]{32}$ && $rboot =~ ^[0-9a-f]{32}$ && $rpid =~ ^[1-9][0-9]*$ && $rpst =~ ^[0-9]+$ && $rstate =~ ^(active|releasing)$ ]] \
+    || { echo "LEASE STOP ($st): the hold record is malformed or older than r12 (no state=); nothing was changed"; return 1; }
+  [ "$rid" = "$id" ] || { echo "LEASE STOP ($st): the hold on record is $rid, not $id; nothing was changed"; return 1; }
+  [ "$rstate" = active ] || { echo "LEASE STOP ($st): hold $id is $rstate (it was ended: release, end of input or a signal), so the GO may no longer be used; nothing was changed"; return 1; }
+  s=$(cat "/proc/$rpid/stat" 2> /dev/null) || s=
+  s=${s##*) }; set -f; set -- $s; set +f
+  [ -n "$s" ] && [ "$1" != Z ] && [ "$1" != X ] && [ "${20:-}" = "$rpst" ] || { echo "LEASE STOP ($st): hold $id's process $rpid has ended (killed, or its session was lost); nothing was changed"; return 1; }
+  boot=$(tr -d '-' < /proc/sys/kernel/random/boot_id 2> /dev/null) || boot=unreadable
+  [ "$boot" = "$rboot" ] || { echo "LEASE STOP ($st): the live boot is $boot, not hold $id's $rboot; nothing was changed"; return 1; }
+  afldb_root_file "$AFLDB_EPOCH" || { echo "LEASE STOP ($st): the access epoch $AFLDB_EPOCH is not a root-owned regular file; nothing was changed"; return 1; }
+  live=$(head -c 40 "$AFLDB_EPOCH"); [[ $live =~ ^[0-9a-f]{32}$ ]] || live=malformed
+  [ "$live" = "$rep" ] || { echo "LEASE STOP ($st): the live access epoch is $live, not hold $id's $rep: the GO is VOID; nothing was changed"; return 1; }
+  echo "LEASE ACTIVE ($st): hold-id=$id epoch=$rep boot=$rboot; the use lease is held by pid $$ until this block exits"
+}
+afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), then afldb_lease_check
+  local id=$1
+  [[ $id =~ ^[0-9a-f]{16}$ ]] || { echo "LEASE STOP: HOLD_ID must be the 16-hex hold-id that afldb-phase4.sh hold printed ACTIVE; nothing was changed"; return 1; }
+  afldb_root_file "$AFLDB_LEASE" || { echo "LEASE STOP: no use lease $AFLDB_LEASE (root-owned, regular) on this boot: no r12 hold has made one; nothing was changed"; return 1; }
+  { exec 9< "$AFLDB_LEASE"; } 2> /dev/null || { echo "LEASE STOP: cannot open $AFLDB_LEASE (arm reads it through its group); nothing was changed"; return 1; }
+  flock -n -s 9 || { echo "LEASE STOP: the use lease is held EXCLUSIVELY (an access change is running, or the hold has drained it); nothing was changed"; return 1; }
+  [ "$(stat -Lc %d:%i "/proc/$$/fd/9")" = "$(stat -c %d:%i "$AFLDB_LEASE")" ] || { echo "LEASE STOP: $AFLDB_LEASE was replaced after it was opened; nothing was changed"; return 1; }
+  afldb_lease_check "$id" start
+}
+# --- end of the r12 use lease
+
+# The promotion window. BOTH literals are PENDING until the owner (Stu) approves a sitting date and window; P4 then STOPs before any
+# check or write ("production unchanged"). A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an
+# argument or an environment variable.
+CUTOFF_LOCAL='PENDING'      # promotion cutoff, Australia/Melbourne wall time YYYY-MM-DD HH:MM; PENDING until Stu approves a sitting date and window (owner input). A value means new bytes, a new tested commit, a new manifest pin and a new review. Never an argument or environment variable.
+RESTART_BY_LOCAL='PENDING'  # the restart deadline printed to the owner (cutoff + 5 min in the 24 Nov plan); PENDING likewise
+
+p4_cutoff() { # LITERAL [LABEL]: prints the epoch seconds of that Australia/Melbourne wall time; returns 1 and prints a STOP line otherwise
+  local lit=$1 label=${2:-promotion cutoff} s back z
+  local re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]) ([01][0-9]|2[0-3]):[0-5][0-9]$'
+  [ "$lit" != PENDING ] || { echo "STOP $label PENDING: no sitting date or window is approved (owner input); do not promote; production unchanged"; return 1; }
+  [[ $lit =~ $re ]] || { echo "STOP $label '$lit' is not YYYY-MM-DD HH:MM (Australia/Melbourne wall time); do not promote; production unchanged"; return 1; }
+  s=$(TZ=Australia/Melbourne date -d "$lit" +%s 2> /dev/null) || s=
+  [[ $s =~ ^[0-9]{10}$ ]] || { echo "STOP $label '$lit' cannot be read as an Australia/Melbourne time; do not promote; production unchanged"; return 1; }
+  back=$(TZ=Australia/Melbourne date -d "@$s" '+%Y-%m-%d %H:%M' 2> /dev/null) || back=
+  [ "$back" = "$lit" ] || { echo "STOP $label '$lit' is not a real Australia/Melbourne time (it reads back as '$back'); do not promote; production unchanged"; return 1; }
+  # without zoneinfo, TZ=Australia/Melbourne silently means UTC and the round trip above still agrees: require the real zone's abbreviation
+  z=$(TZ=Australia/Melbourne date -d "@$s" +%Z 2> /dev/null) || z=
+  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP $label '$lit': this host has no Australia/Melbourne zone data (zone reads '$z'); do not promote; production unchanged"; return 1; }
+  echo "$s"
+}
+p4_before_cutoff() { # CUTOFF_S NOW_MS: 0 iff NOW_MS <= CUTOFF_S*1000 (permitted at hh:mm:00.000, refused 1 ms later)
+  [[ $1 =~ ^[0-9]{10}$ && $2 =~ ^[0-9]{13}$ ]] || return 2
+  [ "$2" -le "${1}000" ]
+}
+
+# --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
+# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
+# returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
+# set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
+r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
+  local out rc
+  out=$(git -C "$1" status --porcelain --untracked-files=all 2> /dev/null) && rc=0 || rc=$?
+  [ "$rc" = 0 ] || { echo "STOP git status failed in $1 (exit $rc), so the checkout's state is unknown; nothing was changed"; return 1; }
+  [ -z "$out" ] || { echo "STOP checkout $1 is not clean (git status --porcelain --untracked-files=all); nothing was changed:"; printf '%s\n' "$out" | head -n 20 | sed 's/^/  /'; return 1; }
+  return 0
+}
+r1_at_cand() { # CHECKOUT CAND: 0 only when HEAD is exactly CAND and r1_clean passes
+  local h
+  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
+  [ "$h" = "$2" ] || { echo "STOP checkout HEAD $h is not CAND $2; nothing was changed"; return 1; }
+  r1_clean "$1" || return 1
+  echo "PASS checkout HEAD = CAND $2, git status exit 0, porcelain empty"
+}
+r1_start_checkout() { # CHECKOUT SERVE OLD CAND: the start state of P1 and P2: HEAD in {SERVE, OLD, CAND}, branch main, r1_clean
+  local h b
+  h=$(git -C "$1" rev-parse --verify --quiet HEAD) || { echo "STOP cannot read HEAD in $1; nothing was changed"; return 1; }
+  [ "$h" = "$2" ] || [ "$h" = "$3" ] || [ "$h" = "$4" ] || { echo "STOP checkout HEAD $h is none of SERVE ${2:0:8}, OLD ${3:0:8}, CAND ${4:0:8}; nothing was changed"; return 1; }
+  b=$(git -C "$1" rev-parse --abbrev-ref HEAD) || { echo "STOP cannot read the branch in $1; nothing was changed"; return 1; }
+  [ "$b" = main ] || { echo "STOP checkout $1 is on '$b', not main; nothing was changed"; return 1; }
+  r1_clean "$1" || return 1
+  echo "PASS start checkout $h on main, git status exit 0, porcelain empty"
+}
+r1_service_state() { # UNIT: 0 only when ActiveState=active and NRestarts=0; otherwise a STOP line, never a PASS line
+  local as nr
+  as=$(${SC:-systemctl} show "$1" -p ActiveState --value 2> /dev/null) || as=unreadable
+  nr=$(${SC:-systemctl} show "$1" -p NRestarts --value 2> /dev/null) || nr=unreadable
+  if [ "$as" = active ] && [ "$nr" = 0 ]; then echo "PASS $1 ActiveState active, NRestarts 0"; return 0; fi
+  echo "STOP $1 ActiveState=${as:-empty} NRestarts=${nr:-empty}: need active and 0 (a stopped or failed service, or an automatic restart nobody recorded): owner"
+  return 1
+}
+r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is today's Australia/Melbourne date (real zone data)
+  local lit=$1 today z re='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
+  [ "$lit" != PENDING ] || { echo "STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed"; return 1; }
+  [[ $lit =~ $re ]] || { echo "STOP sitting date '$lit' is not YYYY-MM-DD; nothing was read or changed"; return 1; }
+  today=$(TZ=Australia/Melbourne date +%F) && z=$(TZ=Australia/Melbourne date +%Z) || { echo "STOP cannot read the date; nothing was read or changed"; return 1; }
+  [ "$z" = AEDT ] || [ "$z" = AEST ] || { echo "STOP this host has no Australia/Melbourne zone data (zone reads '$z'); nothing was read or changed"; return 1; }
+  [ "$today" = "$lit" ] || { echo "STOP today is $today (Australia/Melbourne), not the approved sitting date $lit; nothing was read or changed"; return 1; }
+  echo "PASS sitting date $lit = today (Australia/Melbourne, $z)"
+}
+# --- end of the D4 amended checks
+main() {
+set -euo pipefail; export LC_ALL=C
+trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
+N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
+CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
+CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
+NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]]; HOLD_ID=${2:?HOLD_ID}
+{ [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
+CUTOFF=$(p4_cutoff "$CUTOFF_LOCAL") || { printf '%s\n' "$CUTOFF"; exit 1; }
+RESTART_BY=$(p4_cutoff "$RESTART_BY_LOCAL" "restart deadline") || { printf '%s\n' "$RESTART_BY"; exit 1; }
+[ "$RESTART_BY" -gt "$CUTOFF" ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is not after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
+[ $((RESTART_BY - CUTOFF)) -le 1800 ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is more than 30 min after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
+r1_sitting_date "${CUTOFF_LOCAL%% *}" || { echo "STOP P4 runs only on the approved sitting date (the date of CUTOFF_LOCAL): do not promote; production unchanged"; exit 1; }   # Astra r1 (R2-008)
+r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND a21eeb05 (or git status failed): do not promote; production unchanged"; exit 1; }
+afldb_lease "$HOLD_ID" || exit 1
+NOW_MS=$(date +%s%3N); [[ $NOW_MS =~ ^[0-9]{13}$ ]]
+p4_before_cutoff "$CUTOFF" "$NOW_MS" || { echo "STOP past the promotion cutoff ($CUTOFF_LOCAL Australia/Melbourne): do not promote; production unchanged; reschedule"; exit 1; }
+echo "== R1 P4 host-gate $(date -u +%FT%TZ)"
+[ "$(readlink "$ROOT/current")" = "releases/$CUR" ]; [ "$(readlink "$ROOT/previous")" = "releases/$PREV" ]
+ENF="release: PROMOTION DEADLINE ENFORCED not-after=$CUTOFF not-reached"
+ENFH="release: ACCESS HOLD ENFORCED hold-id=$HOLD_ID active"
+HG=$("$N" deploy/release.mjs host-gate --not-after "$CUTOFF" --access-hold "$HOLD_ID" 2>&1) \
+  || { printf '%s\n' "$HG"; echo "STOP host gate refused (host state, or the promotion cutoff has passed): do not promote; production unchanged"; exit 1; }
+printf '%s\n' "$HG"
+[ "$(grep -Fxc -- "$ENF" <<< "$HG")" = 1 ] \
+  || { echo "STOP this release.mjs does not enforce the promotion deadline (host-gate did not print '$ENF'): do not promote; production unchanged"; exit 1; }
+[ "$(grep -Fxc -- "$ENFH" <<< "$HG")" = 1 ] \
+  || { echo "STOP this release.mjs does not enforce the access hold (host-gate did not print '$ENFH'): do not promote; production unchanged"; exit 1; }
+echo "== R1 P4 promote $(date -u +%FT%TZ)"
+"$N" deploy/release.mjs promote "$NEW_ID" --attended --not-after "$CUTOFF" --access-hold "$HOLD_ID" || { rc=$?
+  if [ "$(readlink "$ROOT/current")" = "releases/$CUR" ] && [ "$(readlink "$ROOT/previous")" = "releases/$PREV" ]; then
+    echo "STOP promote refused (exit $rc): links unchanged (current=$CUR previous=$PREV); production unchanged; do not restart"
+  else echo "STOP promote failed (exit $rc) and the links are current=$(readlink "$ROOT/current") previous=$(readlink "$ROOT/previous"): do not restart; inspect"; fi
+  exit 1; }
+[ "$(readlink "$ROOT/current")" = "releases/$NEW_ID" ]; [ "$(readlink "$ROOT/previous")" = "releases/$CUR" ]; echo "PASS links current=$NEW_ID previous=$CUR"
+tail -n 1 "$ROOT/events.log"
+systemctl show afldb -p InvocationID -p ActiveEnterTimestamp -p MainPID
+echo "process cwd (still the old release until the restart): $(readlink /proc/"$(systemctl show afldb -p MainPID --value)"/cwd)"
+echo "P4 RESULT PROMOTED $(date -u +%FT%TZ): OWNER NOW: RESTART under the hold, as root in the admin session: afldb-phase4.sh use --hold-id $HOLD_ID -- systemctl restart afldb (r12 block adm-use-restart; runbook section 4.2), no later than $RESTART_BY_LOCAL (Australia/Melbourne)"
+}
+if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
+main "$@" < /dev/null
