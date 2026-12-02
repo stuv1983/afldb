@@ -3,6 +3,7 @@
 # Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
 # Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain); RESTART_BY_LOCAL at most 30 minutes after CUTOFF_LOCAL.
+# ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, LOW R2-008; PREPARED, NOT RUN, NOT APPROVED): before the checkout check and the lease, P4 requires today's Australia/Melbourne date to be the date of CUTOFF_LOCAL (r1_sitting_date, real zone data), so a leftover unpromoted a21eeb05c18f-* build cannot be promoted on another day.
 # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p4-gate-promote.sh of release-17822b29, the original
 # (sha256 3a8a2f386ec7b52782a353d09d190556977401258f1a2ca4825c3335530c6fb9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
 # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
@@ -154,6 +155,7 @@ CUTOFF=$(p4_cutoff "$CUTOFF_LOCAL") || { printf '%s\n' "$CUTOFF"; exit 1; }
 RESTART_BY=$(p4_cutoff "$RESTART_BY_LOCAL" "restart deadline") || { printf '%s\n' "$RESTART_BY"; exit 1; }
 [ "$RESTART_BY" -gt "$CUTOFF" ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is not after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
 [ $((RESTART_BY - CUTOFF)) -le 1800 ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is more than 30 min after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
+r1_sitting_date "${CUTOFF_LOCAL%% *}" || { echo "STOP P4 runs only on the approved sitting date (the date of CUTOFF_LOCAL): do not promote; production unchanged"; exit 1; }   # Astra r1 (R2-008)
 r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND a21eeb05 (or git status failed): do not promote; production unchanged"; exit 1; }
 afldb_lease "$HOLD_ID" || exit 1
 NOW_MS=$(date +%s%3N); [[ $NOW_MS =~ ^[0-9]{13}$ ]]

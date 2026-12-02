@@ -26,6 +26,11 @@
 #      d4-cand=CAND, d4-supc=SUPC, d4-old=OLD, d4-serve=SERVE); it is verified, its refs, size and sha256 are printed in [TRANSPORT], it is
 #      skipped by the CR scan (binary) and d4p4-host.sh sends it to op-* scenarios only. The scenario list gains op-pending, op-p1-gate
 #      and op-rollback-drift (after p4-script-negatives).
+#   6. ASTRA R1 (2 Dec 2026, Astra's review of afe99c12): the scenario list gains p4-sitting-date (after p4-script-negatives) and op-p2-fetch
+#      (after op-p1-gate; its name starts with op- so d4p4-host.sh ships it the bundle), now 20 scenarios. One more file is sent from git bytes:
+#      r1-p2-ff-r2.sh = `git show SREV4:<packet>/scripts/r1-p2-ff.sh`, SREV4 = 59a39c200f6e2f0909dc23ac2a845af12eecf8e9 (the re-pin r2 scripts
+#      commit; the PREVIOUS r1-p2-ff.sh, with a bare `git fetch origin`, git blob de6d131fba19a2f97a30df85e89a239645bbe855, checked below). It is
+#      the TEETH of op-p2-fetch only: it proves the failed-fetch defect on the old bytes; it is never run as a shipped script.
 # Writes: $WT/docs/v2/evidence/release-18a018d6-successor-20261201/evidence/phase4/<RID>-run.txt and <RID>-summary.txt (.txt: *.log and logs/ are git-ignored).
 set -uo pipefail; export LC_ALL=C
 REV=${1:?rev}; RID=${2:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
@@ -36,6 +41,7 @@ COMMIT=$(git -C "$WT" rev-parse "$REV^{commit}" 2> /dev/null) || COMMIT=
 CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; CAND_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891   # CAND's deploy/release.mjs (D4 amended 2 Dec: was 18a018d6, same blob)
 SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; PREP=1175f212491f92d5bf81b080a00a683646839cbd   # superseded CAND; serving release; origin/main
 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OLD_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed       # the stale candidate's deploy/release.mjs
+SREV4=59a39c200f6e2f0909dc23ac2a845af12eecf8e9; SREV4_P2_BLOB=de6d131fba19a2f97a30df85e89a239645bbe855   # Astra R1: the previous r1-p2-ff.sh (unguarded fetch), op-p2-fetch's TEETH
 R6=docs/v2/evidence/backlog-20261121/r6-20261125
 R8=$R6/review-fixes-r8-20261128
 R10=$R6/review-fixes-r10-20261128
@@ -48,7 +54,7 @@ RUN=$EV/$RID-run.txt; SUM=$EV/$RID-summary.txt; : > "$RUN"; : > "$SUM"
 DEVSSH=(ssh -o BatchMode=yes -i "$HOME/.ssh/afldb_dev" arm@10.0.40.100)
 SCEN=(promote-checks promote-hold-eof promote-hold-term promote-hold-kill9 promote-after-check-eof use-restart-eof hold-killed-during-use
       hold-wrong-boot hold-epoch-none lease-squatter lease-preamble use-bad-args hostgate-enforced hostgate-old-tool p4-script-negatives
-      op-pending op-p1-gate op-rollback-drift)
+      p4-sitting-date op-pending op-p1-gate op-p2-fetch op-rollback-drift)
 # ref|path in the repository|name inside the container's /root/p4 (and in the private workspace's fix directory)
 SENT=("$COMMIT|$R10/phase4/afldb-phase4.sh|afldb-phase4.sh" "$COMMIT|$R10/phase4/SHA256SUMS|SHA256SUMS"
       "$COMMIT|$H4/d4p4-scen.sh|d4p4-scen.sh" "$COMMIT|$H4/d4p4-host.sh|d4p4-host.sh"
@@ -58,11 +64,13 @@ SENT=("$COMMIT|$R10/phase4/afldb-phase4.sh|afldb-phase4.sh" "$COMMIT|$R10/phase4
       "$COMMIT|$SUCC/scripts/r1-p2-ff.sh|r1-p2-ff.sh" "$COMMIT|$SUCC/scripts/r1-p3-build.sh|r1-p3-build.sh"
       "$COMMIT|$SUCC/scripts/r1-p4-gate-promote.sh|r1-p4-gate-promote.sh" "$COMMIT|$SUCC/scripts/r1-p5-accept.sh|r1-p5-accept.sh"
       "$COMMIT|$SUCC/scripts/r1-p1-precheck.sh|r1-p1-precheck.sh" "$COMMIT|$SUCC/scripts/r1-rawhead.sh|r1-rawhead.sh"
-      "$COMMIT|$SUCC/scripts/r1-rollback.sh|r1-rollback.sh")
+      "$COMMIT|$SUCC/scripts/r1-rollback.sh|r1-rollback.sh" "$SREV4|$SUCC/scripts/r1-p2-ff.sh|r1-p2-ff-r2.sh")
 say() { printf '%s\n' "$*" | tee -a "$SUM" >> "$RUN"; printf '%s\n' "$*"; }
 [ "$(git -C "$WT" rev-parse "$CAND^{commit}")" = "$CAND" ] && [ "$(git -C "$WT" rev-parse "$OLD^{commit}")" = "$OLD" ] || { echo "STOP CAND or OLD is not in this repository"; exit 2; }
 [ "$(git -C "$WT" rev-parse "$CAND:deploy/release.mjs")" = "$CAND_BLOB" ] || { echo "STOP $CAND:deploy/release.mjs is not blob $CAND_BLOB"; exit 2; }
 [ "$(git -C "$WT" rev-parse "$OLD:deploy/release.mjs")" = "$OLD_BLOB" ] || { echo "STOP $OLD:deploy/release.mjs is not blob $OLD_BLOB"; exit 2; }
+[ "$(git -C "$WT" rev-parse "$SREV4^{commit}")" = "$SREV4" ] && [ "$(git -C "$WT" rev-parse "$SREV4:$SUCC/scripts/r1-p2-ff.sh")" = "$SREV4_P2_BLOB" ] \
+  || { echo "STOP $SREV4:$SUCC/scripts/r1-p2-ff.sh is not blob $SREV4_P2_BLOB (the previous P2 bytes op-p2-fetch needs)"; exit 2; }
 KD=$(mktemp -d); trap 'rm -rf "$KD"' EXIT; mkdir "$KD/fix" "$KD/harness"
 for e in "${SENT[@]}"; do
   IFS='|' read -r ref path name <<< "$e"

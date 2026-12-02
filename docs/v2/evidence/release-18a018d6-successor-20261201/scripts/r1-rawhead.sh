@@ -2,6 +2,7 @@
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rawhead.sh at 18a018d6, sha256 29cb4dfa4e85b1d48b3288675ef0eb2175e2b019fdebb7baff595153bc757576.
 # Executable change: the baseline file is /home/arm/r1-rawhead-baseline-18a018d6.json (the 24 Nov sitting already wrote /home/arm/r1-rawhead-baseline.json, and baseline mode refuses to overwrite). Nothing else changed.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (baseline mode STOPs on PENDING before reading or writing anything); the baseline file is /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json; the shared D4 amended checks block.
+# ASTRA R1 FORM (2 Dec 2026, LOW R2-012b; PREPARED, NOT RUN, NOT APPROVED): baseline mode writes the baseline file only from a PASSING sample (never over an existing file); a FAILED sample goes to <baseline minus .json>.FAILED-<UTC time>.json as diagnostic evidence, leaving any existing baseline unchanged and the baseline path free for a same-day retry; check mode STOPs unless the baseline it reads has pass=true.
 # Release a21eeb05 (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
 #   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json (refuses to
 #             overwrite; D4 amended: named for the sitting date, so a deferred sitting's file never blocks the next one; reviewer F-006).
@@ -59,6 +60,7 @@ const NOT_FOUND = 'Page not found | AFLDB', ROBOTS = 'noindex, nofollow';
 const unaccepted = unaccArg === 'none' ? [] : unaccArg.split(',');
 const out = { mode, at: new Date().toISOString(), pages: {}, controls: {}, unaccepted: {}, sitemap: {}, r6note: [] }; let bad = 0;
 const bl = mode === 'check' ? JSON.parse(readFileSync(blFile, 'utf8')) : null;
+if (bl && bl.pass !== true) { console.log(`STOP baseline file ${blFile} is not a passing baseline (pass=${JSON.stringify(bl.pass ?? null)}): check compares only with a PASSING baseline`); process.exit(1); }
 const fail = (where, why) => { bad += 1; (out.fails ??= []).push(`${where}: ${why}`); };
 for (const p of Object.keys(EXPECT)) {
   const samples = [];
@@ -107,7 +109,20 @@ if (bl && sundayFile && existsSync(sundayFile)) {
   }
 }
 out.bad = bad; out.pass = bad === 0;
-if (!bl) { if (existsSync(blFile)) { console.log(`STOP baseline file ${blFile} already exists`); process.exit(1); } writeFileSync(blFile, JSON.stringify(out, null, 1)); }
+// Astra r1 (R2-012b): only a PASSING sample is published at the baseline path, and never over an existing file; a FAILED sample is kept
+// for diagnosis under its own new name (<baseline minus .json>.FAILED-<UTC time>.json), so an existing baseline is never touched and a
+// failed run never blocks a same-day retry.
+const wnew = (f, what) => { try { writeFileSync(f, JSON.stringify(out, null, 1), { flag: 'wx' }); return true; } catch (e) { console.log(`STOP cannot create ${what} ${f} (${e.code ?? e.message}); nothing was overwritten`); return false; } };
+if (!bl && out.pass) {
+  if (existsSync(blFile)) { console.log(`STOP baseline file ${blFile} already exists (kept unchanged; never overwritten)`); process.exit(1); }
+  if (!wnew(blFile, 'the baseline file')) process.exit(1);
+  console.log(`RAWHEAD BASELINE WRITTEN ${blFile} (a passing sample)`);
+}
+if (!bl && !out.pass) {
+  const diag = `${blFile.replace(/\.json$/, '')}.FAILED-${out.at.replace(/[-:.]/g, '')}.json`;
+  if (!wnew(diag, 'the diagnostic file')) process.exit(1);
+  console.log(`RAWHEAD DIAGNOSTIC ${diag} (the FAILED sample, kept for diagnosis; never a baseline); ${existsSync(blFile) ? `the existing baseline ${blFile} is unchanged` : `no baseline file was written`}`);
+}
 console.log(JSON.stringify({ mode, pages: Object.fromEntries(Object.entries(out.pages).map(([k, v]) => [k, { title: v.title, robots: v.robots, codes: v.samples.map((s) => s.code), cache: v.samples.map((s) => s.cache), workers: v.samples.map((s) => s.worker), badges: v.samples.map((s) => s.badges ?? null) }])), controls: out.controls, unaccepted: out.unaccepted, sitemap: out.sitemap, fails: out.fails ?? [], bad }, null, 1));
 for (const n of out.r6note) console.log(`R6-NOTE ${n}`);
 if (bl && sundayFile && existsSync(sundayFile) && out.r6note.length === 0) console.log("R6-NOTE none: titles and robots equal Sunday's a1-rawhead baseline (R6's raw-head check stays valid)");

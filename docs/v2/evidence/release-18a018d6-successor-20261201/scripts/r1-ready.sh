@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
+# r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
 # WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
 # against the manifest pin) and Git objects of the owner's clone CK. It contacts no host and writes nothing.
 # It checks every mandatory packet input BEFORE the first row that contacts or changes production (row 1, the owner's G0 path, then
@@ -13,9 +13,17 @@
 #   2. the promotion window: CUTOFF_LOCAL and RESTART_BY_LOCAL of r1-p4-gate-promote.sh (on the sitting date; restart-by after the
 #      cutoff and at most 30 minutes after it);
 #   3. the type-check evidence: TC_EVIDENCE of r1-p3-build.sh names the full CAND;
-#   4. the owner approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's HEAD, naming CAND,
-#      the scripts' tested commit SREV4, the manifest digest, the cutoff and the restart deadline;
-#   5. the off-host endpoint qualification: review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD;
+#   4. the owner approval (Astra r1 MED 3): docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK's
+#      HEAD must hold ONE complete RUNBOOK section 6 statement (CR and backticks removed, whitespace collapsed): exactly one
+#      "I approve the attended release" and one "Production release only", that one sentence matching the whole template, anchored,
+#      with every field equal to its packet input: CAND; the sitting date (input 1); the Melbourne start and end HH:MM (no packet
+#      literal exists for them: they must be real times, start before end, start before the cutoff time and the restart deadline
+#      no later than the end); the cutoff and restart deadline (input 2); SREV4 and the manifest digest (input 0); the verify packet
+#      = sha256 of review-fixes-r7-20261128/verify/SHA256SUMS at CK's HEAD (the packet input 6 reads; row 0 does not prove it was
+#      reviewed). Refused: any <...> placeholder or PENDING in the file, a second statement, and any field word, date, time or hex
+#      id in the text outside the one sentence (a conflicting or scattered statement);
+#   5. the off-host endpoint pin (Astra r1, R2-012a): review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT at CK's HEAD is PRESENT;
+#      whether the endpoint is qualified is G0's to judge (row 1), not row 0's;
 #   6. the G0 gate date: the G0 core and the wrapper of the reviewed verify packet at CK's HEAD accept the sitting date and the next
 #      day (row N). The INSTALLED bundle on production is the owner's reinstall (RUNBOOK section 5 item 2); G0 itself refuses an
 #      un-reinstalled one, so this check is necessary, not sufficient.
@@ -53,12 +61,12 @@ elif [ "$SD" = DIFFERS ] || ! isdate "$SD"; then pend sitting-date "the SITTING_
 else SD_OK=1; ok sitting-date "$SD in P1, P2, P3 and r1-rawhead.sh"; fi
 
 # 2. the promotion window
-CU=$(lit r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(lit r1-p4-gate-promote.sh RESTART_BY_LOCAL)
+CU=$(lit r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(lit r1-p4-gate-promote.sh RESTART_BY_LOCAL); WIN_OK=0
 re='^(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ([01][0-9]|2[0-3]):([0-5][0-9])$'
 if [ "$CU" = PENDING ] || [ "$RB" = PENDING ]; then pend window "CUTOFF_LOCAL='$CU' RESTART_BY_LOCAL='$RB' in r1-p4-gate-promote.sh (owner input)"
 elif [[ $CU =~ $re ]] && cd_=${BASH_REMATCH[1]} && cm=$((10#${BASH_REMATCH[2]} * 60 + 10#${BASH_REMATCH[3]})) && [[ $RB =~ $re ]] \
   && rd_=${BASH_REMATCH[1]} && rm_=$((10#${BASH_REMATCH[2]} * 60 + 10#${BASH_REMATCH[3]})) && [ "$SD_OK" = 1 ] && [ "$cd_" = "$SD" ] && [ "$rd_" = "$SD" ] \
-  && [ "$rm_" -gt "$cm" ] && [ $((rm_ - cm)) -le 30 ]; then ok window "cutoff $CU, restart by $RB (Australia/Melbourne)"
+  && [ "$rm_" -gt "$cm" ] && [ $((rm_ - cm)) -le 30 ]; then WIN_OK=1; ok window "cutoff $CU, restart by $RB (Australia/Melbourne)"
 else pend window "CUTOFF_LOCAL='$CU' RESTART_BY_LOCAL='$RB' are not both on the sitting date with the restart 1-30 minutes after the cutoff"; fi
 
 # 3. the type-check evidence
@@ -66,15 +74,49 @@ TC=$(lit r1-p3-build.sh TC_EVIDENCE)
 if [ "$TC" != PENDING ] && [[ $TC == *"$CAND"* ]]; then ok type-check "TC_EVIDENCE names CAND $CAND"
 else pend type-check "TC_EVIDENCE in r1-p3-build.sh is PENDING or does not name CAND $CAND"; fi
 
-# 4. the owner approval statement, committed at CK's HEAD
-if [ "$SD_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"
+# 4. the owner approval statement, committed at CK's HEAD: ONE complete RUNBOOK section 6 statement (Astra r1 MED 3)
+APH='I approve the attended release'; APS='Production release only'; APE='the reboot are not approved.'
+apre='^I approve the attended release of CAND ([0-9a-f]{40}) on (20[0-9]{2}-[0-9]{2}-[0-9]{2}) between ([0-9]{2}:[0-9]{2}) and ([0-9]{2}:[0-9]{2}) Australia/Melbourne, with promotion cutoff (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}) and restart deadline (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}), using the successor scripts at SREV4 ([0-9a-f]{40}) with manifest ([0-9a-f]{64}), G0 by my owner path with the reviewed verify packet ([0-9a-f]{64}), inside an access hold\. Production release only; R6 and the reboot are not approved\.$'
+hm() { [[ $1 =~ ^([01][0-9]|2[0-3]):([0-5][0-9])$ ]] && echo $((10#${BASH_REMATCH[1]} * 60 + 10#${BASH_REMATCH[2]})); }   # HH:MM -> minutes
+nocc() { grep -oF -- "$1" <<< "$2" | wc -l; }   # occurrences of the fixed string $1 in $2
+if [ "$SD_OK" != 1 ] || [ "$WIN_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date and window ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"
 elif ! A=$(git -C "$CK" show "HEAD:$PKT/APPROVAL-$SD.md" 2> /dev/null); then pend approval "$PKT/APPROVAL-$SD.md is not committed at CK HEAD ${H:0:12} (owner)"
-else miss=; for w in "$CAND" "$SREV" "$MAN" "$CU" "$RB" "Production release only"; do grep -qF -- "$w" <<< "$A" || miss="$miss [$w]"; done
-  if [ -z "$miss" ]; then ok approval "$PKT/APPROVAL-$SD.md names CAND, SREV4, the manifest digest, the cutoff and the restart deadline"
-  else pend approval "$PKT/APPROVAL-$SD.md does not name:$miss"; fi; fi
+elif ! git -C "$CK" cat-file -e "HEAD:$R7/verify/SHA256SUMS" 2> /dev/null || ! PV=$(git -C "$CK" cat-file blob "HEAD:$R7/verify/SHA256SUMS" | sha256sum | cut -c1-64) || [[ ! $PV =~ ^[0-9a-f]{64}$ ]]; then
+  pend approval "$R7/verify/SHA256SUMS is absent at CK HEAD: the approval's verify packet cannot be checked"
+else
+  T=$(printf '%s\n' "$A" | tr -d '\r`' | tr '\t\n' '  ' | tr -s ' '); T=${T# }; T=${T% }
+  if [[ $T == *'<'*'>'* || $T == *PENDING* ]]; then pend approval "$PKT/APPROVAL-$SD.md still holds a <...> placeholder or PENDING (an unfilled template is not an approval)"
+  elif [ "$(nocc "$APH" "$T")" != 1 ] || [ "$(nocc "$APS" "$T")" != 1 ] || [ "$(nocc "$APE" "$T")" != 1 ]; then
+    pend approval "$PKT/APPROVAL-$SD.md must hold exactly one statement ('$APH' $(nocc "$APH" "$T") times, '$APS' $(nocc "$APS" "$T") times, its last words $(nocc "$APE" "$T") times): a second or partial statement is refused"
+  else
+    pre=${T%%"$APH"*}; rest=${T#"$pre"}; st=${rest%%"$APE"*}$APE; post=${rest#"$st"}; other="$pre $post"
+    if [[ ! $st =~ $apre ]]; then pend approval "$PKT/APPROVAL-$SD.md: the statement does not match the RUNBOOK section 6 template as one sentence (fields scattered, reworded or malformed)"
+    else
+      a_cand=${BASH_REMATCH[1]} a_sd=${BASH_REMATCH[2]} a_st=${BASH_REMATCH[3]} a_en=${BASH_REMATCH[4]} a_cu=${BASH_REMATCH[5]} a_rb=${BASH_REMATCH[6]} a_srev=${BASH_REMATCH[7]} a_man=${BASH_REMATCH[8]} a_pv=${BASH_REMATCH[9]}
+      sm=$(hm "$a_st"); em=$(hm "$a_en"); bad=
+      [ "$a_cand" = "$CAND" ] || bad="$bad CAND(${a_cand:0:12})"
+      [ "$a_sd" = "$SD" ] || bad="$bad date($a_sd, not the sitting date $SD)"
+      { [ -n "$sm" ] && [ -n "$em" ] && [ "$sm" -lt "$em" ]; } || bad="$bad start/end($a_st-$a_en: not real times with start before end)"
+      { [ -n "$sm" ] && [ "$sm" -lt "$cm" ]; } || bad="$bad start($a_st, not before the cutoff ${CU#* })"
+      { [ -n "$em" ] && [ "$rm_" -le "$em" ]; } || bad="$bad end($a_en, before the restart deadline ${RB#* })"
+      [ "$a_cu" = "$CU" ] || bad="$bad cutoff($a_cu, not CUTOFF_LOCAL $CU)"
+      [ "$a_rb" = "$RB" ] || bad="$bad restart-deadline($a_rb, not RESTART_BY_LOCAL $RB)"
+      [ "$a_srev" = "$SREV" ] || bad="$bad SREV4(${a_srev:0:12}, not ${SREV:0:12})"
+      [ "$a_man" = "$MAN" ] || bad="$bad manifest(${a_man:0:12}, not ${MAN:0:12})"
+      [ "$a_pv" = "$PV" ] || bad="$bad verify-packet(${a_pv:0:12}, not ${PV:0:12} = $R7/verify/SHA256SUMS at CK HEAD)"
+      ow=; shopt -s nocasematch
+      for w in 'i approve' cutoff restart deadline srev manifest 'verify packet' cand 'production release' window melbourne; do [[ $other == *"$w"* ]] && ow="$ow '$w'"; done
+      shopt -u nocasematch
+      [[ $other =~ [0-9a-f]{7,}|[0-9]{1,2}:[0-9]{2}|[0-9]{4}-[0-9]{2}-[0-9]{2} ]] && ow="$ow (a hex id, time or date)"
+      [ -z "$ow" ] || bad="$bad outside-the-statement(${ow# }: a conflicting or scattered statement)"
+      if [ -z "$bad" ]; then ok approval "$PKT/APPROVAL-$SD.md is one complete statement: CAND, $SD $a_st-$a_en, cutoff $CU, restart by $RB, SREV4 ${SREV:0:12}, manifest ${MAN:0:12}, verify packet ${PV:0:12} (= $R7/verify/SHA256SUMS at CK HEAD; row 0 does not prove its review), production release only"
+      else pend approval "$PKT/APPROVAL-$SD.md does not match its packet inputs:$bad"; fi
+    fi
+  fi
+fi
 
-# 5. the off-host endpoint qualification
-if git -C "$CK" cat-file -e "HEAD:$R9/offhost/QUALIFIED-ENDPOINT" 2> /dev/null; then ok endpoint "$R9/offhost/QUALIFIED-ENDPOINT is committed at CK HEAD"
+# 5. the off-host endpoint pin: present (qualification is G0's to judge at row 1)
+if git -C "$CK" cat-file -e "HEAD:$R9/offhost/QUALIFIED-ENDPOINT" 2> /dev/null; then ok endpoint "pin present: $R9/offhost/QUALIFIED-ENDPOINT is committed at CK HEAD (whether it is qualified is judged by G0 at row 1, not here)"
 else pend endpoint "$R9/offhost/QUALIFIED-ENDPOINT is absent at CK HEAD: G0 answers qualification=none (owner qualification act, QUALIFY-OFFHOST.md)"; fi
 
 # 6. the G0 gate date (the reviewed verify packet at CK HEAD; the installed copy is the owner's reinstall)

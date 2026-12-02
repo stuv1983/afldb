@@ -25,6 +25,13 @@
 #      /home/arm/projects/afldb and a NODE LOGGING SHIM at arm's real node path that appends `NODE-CALL <argv>` to /srv/op-node.log and
 #      execs /usr/local/bin/node, so every node call a script makes is recorded; op_clone: a clone AS arm of the git bundle
 #      /root/p4/rehearse.bundle, shipped by d4p4-host.sh to op-* scenarios only).
+#   6. ASTRA R1 (2 Dec 2026, Astra's review of afe99c12): two NEW scenarios and a small helper block (fx_check, p2case, p2_clean_old; constants
+#      OPP2, OPP2R2, OPNR, P4F, OPBAN) after p1case. op-p2-fetch (MED 1: the whole shipped r1-p2-ff.sh, fixture-dated, inside an ACTIVE r12
+#      hold: an unavailable remote STOPs with `STOP git fetch origin failed` and changes nothing; TEETH: the previous bytes r1-p2-ff-r2.sh
+#      (59a39c200f6e2f0909dc23ac2a845af12eecf8e9, sent by d4p4-run.sh) ignore the failed fetch and print `origin/main = PREP` from the cached
+#      ref; success control with origin = the bundle). p4-sitting-date (R2-008: the whole shipped r1-p4-gate-promote.sh with only its two
+#      literals dated: cutoff tomorrow and yesterday STOP on the sitting date before the checkout check and the lease; cutoff today passes
+#      the date gate). p4-script-negatives and every earlier scenario are unchanged.
 # Usage: bash d4p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -318,6 +325,29 @@ p1case() { # LABEL: the fixture-dated P1 in operator form with PREP; sets OUT RC
   run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- $OPPREP < $OPFIX"
   NC=$(grep -c '' $OPLOG); H1=$(asarm git -C $OPCHK rev-parse HEAD 2>&1); S1=$(asarm git -C $OPCHK status --porcelain 2>&1 | sha256sum | cut -c1-16)
   L CASE "$1: after: exit $RC, node calls $NC, HEAD $H1, status hash $S1"
+}
+# ------------------------------------------------------------------ Astra R1 (2 Dec 2026): fixture-dated copies, P2's fetch guard, P4's sitting date
+OPP2=/srv/op-p2-fixture.sh; OPP2R2=/srv/op-p2-r2-fixture.sh; OPNR=/srv/no-such-remote.bundle; P4F=/srv/op-p4-fixture
+OPBAN='# FIXTURE-NOT-APPROVED: a fixture-dated copy made by the d4p4 harness; never ship it'
+fx_check() { # LABEL SHIPPED COPY NREPL: COPY differs from SHIPPED by the banner added at line 2 and NREPL dated literals replacing NREPL PENDING literals
+  local DF a r; DF=$(diff "$2" "$3"); a=$(grep -c '^> ' <<< "$DF"); r=$(grep -c '^< ' <<< "$DF")
+  L FIXTURE "$1: diff shipped -> $3 (sha256 $(sha256sum < "$3" | cut -c1-16)): $(tr '\n' '|' <<< "$DF" | cut -c1-500)"
+  [ "$r" = "$4" ] && [ "$a" = $(( $4 + 1 )) ] && [ "$(grep -c '^[<>] ' <<< "$DF")" = $(( 2 * $4 + 1 )) ] \
+    && [ "$(grep -c "^< [A-Z_]*='PENDING'" <<< "$DF")" = "$4" ] && [ "$(grep -c "^> .*   # FIXTURE-NOT-APPROVED\$" <<< "$DF")" = "$4" ] \
+    && grep -qxF "> $OPBAN" <<< "$DF" && [ "$(sed -n 2p "$3")" = "$OPBAN" ]
+  need "$1: the copy differs from the shipped bytes by exactly $(( $4 + 1 )) added lines (banner at line 2, $4 dated literal(s) marked FIXTURE-NOT-APPROVED) and $4 removed PENDING literal(s)" $?
+}
+p2case() { # LABEL SCRIPT: a fixture-dated P2 in operator form with PREP and the ACTIVE hold $H; sets OUT RC NC H0 H1 O0 O1 S0 S1
+  : > $OPLOG      # (node calls; HEAD, refs/remotes/origin/main and a hash of git status, before and after)
+  H0=$(gc rev-parse HEAD 2>&1); O0=$(gc rev-parse refs/remotes/origin/main 2>&1); S0=$(gc status --porcelain --untracked-files=all 2>&1 | sha256sum | cut -c1-16)
+  L CASE "$1: before: HEAD $H0, origin/main $O0, status hash $S0"
+  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- $OPPREP $H < $2"
+  NC=$(grep -c '' $OPLOG); H1=$(gc rev-parse HEAD 2>&1); O1=$(gc rev-parse refs/remotes/origin/main 2>&1); S1=$(gc status --porcelain --untracked-files=all 2>&1 | sha256sum | cut -c1-16)
+  L CASE "$1: after: exit $RC, node calls $NC, HEAD $H1, origin/main $O1, status hash $S1"
+}
+p2_clean_old() { # LABEL: the checkout is clean OLD on main and refs/remotes/origin/main is PREP
+  [ "$(gc rev-parse HEAD)" = $OPOLD ] && [ "$(gc rev-parse --abbrev-ref HEAD)" = main ] && [ -z "$(gc status --porcelain --untracked-files=all)" ] && [ "$(gc rev-parse refs/remotes/origin/main)" = $OPPREP ]
+  need "$1: clean OLD ${OPOLD:0:8} on main, refs/remotes/origin/main = PREP ${OPPREP:0:8}" $?
 }
 
 fixture
@@ -755,6 +785,134 @@ op-rollback-drift)     # D4 amended (c): the shipped r1-rollback.sh reads CAND's
   need "verify with current -> $OLDR previous -> $NEWR and BUILD_ID WrongBuild: exit 1, 'is not the BUILD_ID of the rolled-back-from release' (previous's is d4RbFixture), zero node calls" $?
   [ -z "$(ls -d /tmp/r1-tools.* 2> /dev/null)" ]; need "at the end: no /tmp/r1-tools.* directory" $?
   X="links on a drifted checkout (HEAD at CAND, then at OLD): TOOLS BOUND,node ran /tmp/r1-tools.*/deploy/release.mjs verify $OLDR,never DRIFTED-TOOL-RAN,never the checkout's release.mjs,/tmp/r1-tools.* removed,links unchanged unless the gate admitted; missing target=STOP exit 1 no node call; verify wrong current=STOP; verify wrong BUILD_ID=STOP";;
+op-p2-fetch)           # ASTRA R1 (2 Dec 2026), MED 1: P2's `git fetch origin` failure. main calls `p2_checks ... || exit 1`, where errexit is OFF, so before the
+                       # fix a failed fetch was ignored and a CACHED refs/remotes/origin/main equal to PREP passed the drift check. Driven through the real
+                       # caller (the whole script, operator form `bash -s -- PREP HOLD_ID < script`, as arm, hostname afldb-prod) on FIXTURE-dated copies
+                       # (only the SITTING_DATE literal and a line-2 banner differ; asserted with diff), inside an ACTIVE r12 hold (afldb_lease runs before
+                       # the fetch, so without a hold the run would stop before the point under test). The checkout is a bundle clone reset to OLD on main
+                       # (a valid P2 start state; never CAND, which would make "HEAD unchanged" vacuous). Cases: (u) the SHIPPED bytes with an unavailable
+                       # remote (origin -> a path that does not exist; refs/remotes/origin/main still = PREP): STOP, exit 1, nothing changed, zero node
+                       # calls; (t) TEETH: the PREVIOUS bytes (r1-p2-ff-r2.sh = git show 59a39c200f6e2f0909dc23ac2a845af12eecf8e9 of the packet's
+                       # r1-p2-ff.sh, the SREV4 re-pin r2 bytes before the guard) on the same setup: the defect is real (fetch ignored, `origin/main =
+                       # PREP` and `PASS CAND is an ancestor of origin/main` printed, fast-forward attempted), exit, `P2 RESULT PASS` and HEAD are RECORDED;
+                       # (s) the SHIPPED bytes with origin = the bundle (the success control): p2_checks passes and the checkout reaches CAND.
+                       # `P2 RESULT PASS` is RECORDED, not required, in (t) and (s): main ends with `release.mjs status` WITHOUT --no-live. CAND's
+                       # cmdStatus (deploy/release.mjs:1638) then reads the service through `systemctl show -p MainPID` (serviceRelease, :1192) and
+                       # probes /api/health, and this container has no systemd, no afldb service and no listener, so that status cannot exit 0 here
+                       # (systemctl absent: spawnSync ENOENT is thrown by runQuiet, :644; or no MainPID: `has no MainPID` is a problem, :1724 prints
+                       # STATUS FAIL and returns 1). errexit then ends the script before `P2 RESULT PASS`. Not run, so not confirmed: the exit code of
+                       # status in this image is an assumption read from the code. The release root is still built (op_root) so status gets as far as it can.
+  inval "fixture: E1"; E1=$(epoch)
+  op_fixture; op_clone; d4_tool; op_root
+  ZA=$(TZ=Australia/Melbourne date +%Z); SD=$(TZ=Australia/Melbourne date +%F)
+  [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads '$ZA'; without tzdata r1_sitting_date admits no date at all)" $?
+  RE='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'; [[ $SD =~ $RE ]]; need "today's Australia/Melbourne date '$SD' is a YYYY-MM-DD the P2 date check accepts" $?
+  [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p2-ff.sh)" = 1 ] && [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p2-ff-r2.sh)" = 1 ]
+  need "the shipped P2 and the previous (SREV4) P2 each carry exactly one top-level SITTING_DATE='PENDING' line" $?
+  [ "$(grep -cF 'git fetch origin || {' $IN/r1-p2-ff.sh)" = 1 ] && [ "$(grep -c '^  git fetch origin$' $IN/r1-p2-ff.sh)" = 0 ] \
+    && [ "$(grep -c '^  git fetch origin$' $IN/r1-p2-ff-r2.sh)" = 1 ] && [ "$(grep -cF 'git fetch origin ||' $IN/r1-p2-ff-r2.sh)" = 0 ]
+  need "the shipped P2 guards its git fetch origin (|| { ...; return 1; }) and the previous bytes run a bare, unguarded git fetch origin" $?
+  for pr in "$IN/r1-p2-ff.sh|$OPP2" "$IN/r1-p2-ff-r2.sh|$OPP2R2"; do
+    IFS='|' read -r src dst <<< "$pr"
+    sed -e "s/^SITTING_DATE='PENDING'.*\$/SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED/" -e "1a $OPBAN" $src > $dst && chmod 0644 $dst || { echo "STOP fixture P2 $src"; exit 1; }
+    fx_check "P2 fixture of ${src##*/}" $src $dst 1
+  done
+  gc checkout -q main && gc reset -q --hard $OPOLD; p2_clean_old "setup"
+  hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "hold ACTIVE ($H): the lease P2 takes before its fetch exists" $?
+  # (u) the unavailable remote, SHIPPED bytes
+  gc remote set-url origin $OPNR
+  [ "$(gc remote get-url origin)" = $OPNR ] && [ ! -e $OPNR ]; need "(u) setup: origin is $OPNR, which does not exist" $?
+  o=$(gc fetch origin 2>&1); rc=$?; L CHECK "(u) setup: git fetch origin as arm: exit $rc, output [$(tr '\n' '|' <<< "$o")]"
+  [ $rc != 0 ] && [ "$(gc rev-parse refs/remotes/origin/main)" = $OPPREP ] && [ "$(gc rev-parse HEAD)" = $OPOLD ]
+  need "(u) setup: git fetch origin FAILS (exit $rc) and the cached refs/remotes/origin/main still equals PREP ${OPPREP:0:8} (the stale value the old code compared)" $?
+  p2case u $OPP2
+  [ $RC = 1 ]; need "(u) fixed bytes: exit 1" $?
+  has "$OUT" "STOP git fetch origin failed (exit"; need "(u) the output has 'STOP git fetch origin failed (exit'" $?
+  ! has "$OUT" "P2 RESULT PASS"; need "(u) no 'P2 RESULT PASS'" $?
+  ! has "$OUT" "PASS CAND is an ancestor of origin/main" && ! grep -qF 'origin/main = ' <<< "$OUT"; need "(u) no 'PASS CAND is an ancestor of origin/main' line and no 'origin/main = ' line (the cached ref was never read)" $?
+  has "$OUT" "LEASE ACTIVE (start): hold-id=$H" && has "$OUT" "PASS sitting date $SD = today (Australia/Melbourne, $ZA)" && has "$OUT" "PASS start checkout $OPOLD on main"
+  need "(u) the run reached the fetch inside the lease: 'PASS sitting date', 'LEASE ACTIVE (start): hold-id=$H' and 'PASS start checkout $OPOLD on main' are printed" $?
+  [ "$H1" = "$H0" ] && [ "$H0" = $OPOLD ]; need "(u) HEAD is unchanged (OLD ${OPOLD:0:8})" $?
+  [ "$O1" = "$O0" ] && [ "$O0" = $OPPREP ]; need "(u) refs/remotes/origin/main is unchanged (PREP ${OPPREP:0:8})" $?
+  [ "$S1" = "$S0" ]; need "(u) git status --porcelain --untracked-files=all hash is unchanged ($S1)" $?
+  [ "$NC" = 0 ]; need "(u) zero node calls (/srv/op-node.log is empty)" $?
+  # (t) TEETH: the PREVIOUS bytes on the same setup
+  p2_clean_old "(t) setup"; [ "$(gc remote get-url origin)" = $OPNR ]; need "(t) setup: origin is still $OPNR" $?
+  p2case t $OPP2R2; TRC=$RC; TH1=$H1; TNC=$NC
+  ! has "$OUT" "STOP git fetch origin failed"; need "(t) previous bytes: no 'STOP git fetch origin failed' (the guard is absent)" $?
+  has "$OUT" "fatal:"; need "(t) the fetch really failed in this run (git printed a 'fatal:' line)" $?
+  has "$OUT" "origin/main = $OPPREP"; need "(t) the defect: the previous bytes print 'origin/main = $OPPREP' although the fetch failed (the CACHED ref was read)" $?
+  has "$OUT" "PASS CAND is an ancestor of origin/main"; need "(t) the defect: the previous bytes print 'PASS CAND is an ancestor of origin/main' on the cached ref" $?
+  TP=$(has "$OUT" "P2 RESULT PASS" && echo YES || echo no)
+  L REAL "RECORD (t): previous bytes, unavailable remote: exit $TRC; printed P2 RESULT PASS: $TP; HEAD after ${TH1:0:8} (CAND is ${OPCAND:0:8}, OLD is ${OPOLD:0:8}); node calls $TNC; last 6 lines: $(tail -n 6 <<< "$OUT" | tr '\n' '|')"
+  gc reset -q --hard $OPOLD; p2_clean_old "(t) restore"
+  # (s) the success control: SHIPPED bytes, origin = the bundle
+  gc remote set-url origin $OPBUN; [ "$(gc remote get-url origin)" = $OPBUN ] && [ -s $OPBUN ]; need "(s) setup: origin is the bundle $OPBUN" $?
+  p2case s $OPP2; SRC=$RC; SH1=$H1; SNC=$NC
+  ! has "$OUT" "STOP git fetch origin failed"; need "(s) no 'STOP git fetch origin failed' (the guard does not trip on a good remote)" $?
+  has "$OUT" "origin/main = $OPPREP"; need "(s) the output has 'origin/main = $OPPREP'" $?
+  has "$OUT" "PASS CAND is an ancestor of origin/main"; need "(s) the output has 'PASS CAND is an ancestor of origin/main'" $?
+  has "$OUT" "PASS checkout HEAD = CAND $OPCAND"; need "(s) the output has 'PASS checkout HEAD = CAND $OPCAND'" $?
+  has "$OUT" "LEASE ACTIVE (before-ff): hold-id=$H"; need "(s) the pre-fast-forward lease re-check passed ('LEASE ACTIVE (before-ff)')" $?
+  [ "$H1" = $OPCAND ] && [ "$O1" = $OPPREP ]; need "(s) HEAD is CAND ${OPCAND:0:8} afterwards (was OLD) and refs/remotes/origin/main = PREP" $?
+  SP=$(has "$OUT" "P2 RESULT PASS" && echo YES || echo no)
+  L REAL "RECORD (s): shipped bytes, bundle remote: exit $SRC; printed P2 RESULT PASS: $SP (release.mjs status has no systemd here, see the scenario comment); node calls $SNC; last 6 lines: $(tail -n 6 <<< "$OUT" | tr '\n' '|')"
+  ln_none
+  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none; no_record; lock_free
+  X="tz AEDT/AEST,fixture copies = shipped/previous P2 +2/-1 lines,(u) fixed bytes+unavailable remote=exit 1 'STOP git fetch origin failed',no 'origin/main = ',no P2 RESULT PASS,HEAD OLD/origin-main PREP/status unchanged,zero node calls,LEASE ACTIVE reached;(t) previous bytes=guard absent, 'origin/main = PREP' and 'PASS CAND is an ancestor' printed (exit $TRC,P2 RESULT PASS=$TP,HEAD after ${TH1:0:8}),restored to clean OLD;(s) bundle remote=origin/main = PREP,PASS CAND ancestor,PASS checkout HEAD = CAND,HEAD CAND (exit $SRC,P2 RESULT PASS=$SP)";;
+p4-sitting-date)       # ASTRA R1 (2 Dec 2026), R2-008: the NEW r1-p4-gate-promote.sh refuses to run on any day but the date of CUTOFF_LOCAL, BEFORE the checkout check
+                       # and the use lease. The shipped literals are CUTOFF_LOCAL='PENDING' and RESTART_BY_LOCAL='PENDING' (p4-script-negatives proves the PENDING
+                       # STOP and is unchanged); here FIXTURE-dated copies change ONLY those two literals (plus a line-2 banner; asserted with diff). (i) cutoff
+                       # TOMORROW and (ii) cutoff YESTERDAY (Australia/Melbourne): exit 1 on the sitting-date STOP, before any lease, checkout or link read;
+                       # (iii) the positive control, cutoff TODAY: `PASS sitting date` is printed, then the run stops later (/home/arm/projects/afldb is not a git
+                       # repository, so r1_at_cand STOPs) with still no lease and no node call. The dates come from TZ=Australia/Melbourne GNU date once, at the
+                       # start; a run that straddles Melbourne midnight can therefore fail (iii) or (i)/(ii): rerun it. Fixture copies live only in /srv.
+  op_fixture
+  ZA=$(TZ=Australia/Melbourne date +%Z); SD=$(TZ=Australia/Melbourne date +%F)
+  [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads '$ZA'; without tzdata every date check STOPs and these cases prove nothing)" $?
+  NOON=$(TZ=Australia/Melbourne date -d "$SD 12:00" +%s); TM=$(TZ=Australia/Melbourne date -d "@$((NOON + 86400))" +%F); YD=$(TZ=Australia/Melbourne date -d "@$((NOON - 86400))" +%F)
+  L FIXTURE "Australia/Melbourne: yesterday $YD, today $SD ($ZA), tomorrow $TM"
+  DRE='^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'
+  [[ $SD =~ $DRE && $TM =~ $DRE && $YD =~ $DRE && $TM != "$SD" && $YD != "$SD" && $TM != "$YD" ]]
+  need "yesterday, today and tomorrow are three distinct YYYY-MM-DD dates" $?
+  [ "$(grep -c "^CUTOFF_LOCAL='PENDING'" $IN/r1-p4-gate-promote.sh)" = 1 ] && [ "$(grep -c "^RESTART_BY_LOCAL='PENDING'" $IN/r1-p4-gate-promote.sh)" = 1 ] \
+    && [ "$(grep -cF 'r1_sitting_date "${CUTOFF_LOCAL%% *}" ||' $IN/r1-p4-gate-promote.sh)" = 1 ]
+  need "the shipped P4 has one top-level CUTOFF_LOCAL='PENDING', one RESTART_BY_LOCAL='PENDING' and the r1_sitting_date \"\${CUTOFF_LOCAL%% *}\" gate" $?
+  p4mk() { # LABEL CUTOFF RESTART: /srv/op-p4-fixture-LABEL.sh
+    sed -e "s/^CUTOFF_LOCAL='PENDING'.*\$/CUTOFF_LOCAL='$2'   # FIXTURE-NOT-APPROVED/" -e "s/^RESTART_BY_LOCAL='PENDING'.*\$/RESTART_BY_LOCAL='$3'   # FIXTURE-NOT-APPROVED/" -e "1a $OPBAN" \
+      $IN/r1-p4-gate-promote.sh > $P4F-$1.sh && chmod 0644 $P4F-$1.sh || { echo "STOP fixture P4 $1"; exit 1; }
+    fx_check "P4 fixture $1 (cutoff '$2', restart '$3')" $IN/r1-p4-gate-promote.sh $P4F-$1.sh 2
+  }
+  p4run() { : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < $P4F-$1.sh"; NC=$(grep -c '' $OPLOG); }   # LABEL; sets OUT RC NC
+  p4untouched() { # LABEL: no lease, no host-gate or promote step, links and events.log unchanged, zero node calls
+    ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ -z "$(lessees)" ]; need "$1: no use lease was taken: no LEASE line, no /run/afldb-access, no lessee" $?
+    ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote"; need "$1: neither the host-gate nor the promote step was reached" $?
+    [ "$(readlink $OPROOT/current) $(readlink $OPROOT/previous)" = "$LK0" ] && [ ! -e $OPROOT/events.log ]; need "$1: links unchanged and no events.log written ($LK0)" $?
+    [ "$NC" = 0 ]; need "$1: zero node calls (/srv/op-node.log is empty)" $?
+  }
+  asarm /usr/bin/bash -c "mkdir -p $OPROOT/releases && ln -s releases/d4-cur $OPROOT/current && ln -s releases/d4-prev $OPROOT/previous" || { echo "STOP fixture links"; exit 1; }
+  LK0="$(readlink $OPROOT/current) $(readlink $OPROOT/previous)"; [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
+  # (i) tomorrow, (ii) yesterday: refused on the date
+  for c in "i-tomorrow|$TM|tomorrow" "ii-yesterday|$YD|yesterday"; do
+    IFS='|' read -r lbl dt nm <<< "$c"
+    p4mk $lbl "$dt 23:50" "$dt 23:55"; p4run $lbl
+    [ $RC = 1 ]; need "($lbl) cutoff $nm ($dt 23:50): exit 1" $?
+    has "$OUT" "STOP today is $SD (Australia/Melbourne), not the approved sitting date $dt"; need "($lbl) the output has 'STOP today is $SD (Australia/Melbourne), not the approved sitting date $dt'" $?
+    has "$OUT" "STOP P4 runs only on the approved sitting date"; need "($lbl) the output has 'STOP P4 runs only on the approved sitting date'" $?
+    ! has "$OUT" "PASS sitting date" && ! has "$OUT" "PASS checkout" && ! grep -qE '^STOP (cannot read HEAD|checkout)' <<< "$OUT"
+    need "($lbl) no 'PASS sitting date' and no 'PASS checkout' line, and the checkout check was never reached (no 'STOP cannot read HEAD' / 'STOP checkout' line)" $?
+    p4untouched "($lbl)"
+  done
+  # (iii) positive control: cutoff today
+  p4mk iii-today "$SD 23:50" "$SD 23:55"; p4run iii-today
+  [ $RC = 1 ]; need "(iii-today) cutoff today ($SD 23:50): exit 1 (the run stops later: the checkout is not a git repository)" $?
+  has "$OUT" "PASS sitting date $SD = today (Australia/Melbourne, $ZA)"; need "(iii-today) the output has 'PASS sitting date $SD = today (Australia/Melbourne, $ZA)'" $?
+  LD=$(grep -n '^PASS sitting date' <<< "$OUT" | head -n 1 | cut -d: -f1); LS=$(grep -nE '^STOP (cannot read HEAD|checkout)' <<< "$OUT" | head -n 1 | cut -d: -f1)
+  [ -n "$LD" ] && [ -n "$LS" ] && [ "$LD" -lt "$LS" ]; need "(iii-today) order: 'PASS sitting date' (output line ${LD:-none}) comes before the first 'STOP cannot read HEAD' / 'STOP checkout' line (output line ${LS:-none})" $?
+  ! has "$OUT" "STOP today is" && ! has "$OUT" "STOP P4 runs only on the approved sitting date" && ! has "$OUT" "PASS checkout"; need "(iii-today) no sitting-date STOP line and no 'PASS checkout' line" $?
+  L REAL "RECORD (iii-today): exit $RC; last 4 lines: $(tail -n 4 <<< "$OUT" | tr '\n' '|')"
+  p4untouched "(iii-today)"
+  X="tz AEDT/AEST,fixture copies = shipped P4 +3/-2 lines (only the two literals),(i) cutoff tomorrow=exit 1 STOP today is X not the approved sitting date,(ii) cutoff yesterday=same,both before the checkout check/lease/links/node,(iii) cutoff today=PASS sitting date then STOP at the checkout (exit 1),still no lease,no node call,links and events.log unchanged";;
 *) echo "STOP unknown scenario $N"; exit 2;;
 esac
 [ -e "$ULK" ] && ln_none   # r12: no process holds the use lease at the end of any scenario

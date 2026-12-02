@@ -3,6 +3,7 @@
 # Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target; PREP is origin/main and must descend from CAND); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
 # Executable changes (p2_checks only; the r12 use lease block and main are untouched): constants re-pinned (OLD added; DELTA 2460 paths, DELTA_EXEC 40 lines, D4_DELTA, TREE_APP, TREE_APP_D4); start HEAD in {SERVE, OLD, CAND}; new checks TESTED..OLD ancestry and records-only, OLD..CAND ancestry, TREE_APP of OLD = TESTED, D4_DELTA of OLD..CAND = the six D4 paths, TREE_APP_D4 of CAND = TESTED; the final file listing prints same/CHANGED against SERVE and against OLD (and adds deploy/release.mjs to it).
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; the start and post-merge checkout checks require `git status` exit 0 with empty porcelain (r1_start_checkout, r1_at_cand); DELTA, DELTA_EXEC and D4_DELTA re-derived for a21eeb05 (TREE_APP and TREE_APP_D4 unchanged).
+# ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, MED 1; PREPARED, NOT RUN, NOT APPROVED): p2_checks STOPs when `git fetch origin` fails, before origin/main is read, so a cached origin/main equal to PREP can no longer pass for the remote's.
 # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p2-ff.sh of release-17822b29, the original
 # (sha256 d3dfe89318ae07ffc43aa0de6c8190c42e8d8a80815217932d1b1682ceb8ffc9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
 # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
@@ -15,7 +16,7 @@
 # and the R6 helpers run checkout files, so from now on they run the a21eeb05 versions (printed at the end, same/CHANGED against
 # both SERVE and OLD). Two of the six D4 paths are maintenance scripts (tools/maintenance/scheduled-backup.sh and offhost-pull.sh);
 # this script does not assert that R6's pinned blobs are unchanged at CAND.
-# STOP before any change when: origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
+# STOP before any change when: `git fetch origin` fails; origin/main != PREP; CAND not an ancestor of PREP; start HEAD not SERVE, OLD or CAND; not clean;
 # TESTED 69538980 (Astra: READY FOR ATTENDED APPLICATION RELEASE) not an ancestor of OLD, or OLD not an ancestor of CAND; the
 # 7d92042f..CAND raw delta (2460 paths, every blob) != the reviewed sha256; its non-records part (40 paths) != the reviewed
 # sha256; any migration, dependency, Next config, unit or drop-in change SERVE..CAND; deploy/server-cluster.mjs at CAND != the
@@ -42,7 +43,9 @@ p2_checks() { # checkout prep
   cd "$chk"
   r1_start_checkout "$chk" "$SERVE" "$OLD" "$CAND" || return 1   # D4 amended: git status must exit 0 AND print nothing
   HEAD0=$(git rev-parse HEAD)
-  git fetch origin
+  # Astra r1 MED 1 (2 Dec): p2_checks runs as `p2_checks ... || exit 1`, where set -e is off, so a failed fetch must be caught here; a
+  # cached refs/remotes/origin/main left by an earlier fetch would otherwise be compared with PREP as if it were the remote's.
+  git fetch origin || { local rc=$?; echo "STOP git fetch origin failed (exit $rc): origin/main cannot be confirmed against the approved pin; HEAD and the working tree are unchanged"; return 1; }
   OM=$(git rev-parse refs/remotes/origin/main); echo "origin/main = $OM"
   [ "$OM" = "$PREP" ] || { echo "STOP unexpected remote drift: origin/main is $OM, the approved pin is $PREP"; return 1; }
   git cat-file -e "$CAND^{commit}" && git cat-file -e "$OLD^{commit}" && git cat-file -e "$TESTED^{commit}" || { echo "STOP CAND, OLD or TESTED missing"; return 1; }

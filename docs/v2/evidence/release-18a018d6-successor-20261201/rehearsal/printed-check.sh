@@ -13,6 +13,12 @@
 #   * re-pin r2: row 0 must print READY packet PASS (its SREV4 and digest come from the section 0 block) and READY next-morning PASS;
 #     rows 13 and 14 in a shell without SIT must be refused by `: "${SIT:?}"` and create nothing; every r1-next-morning.sh command of
 #     row N and row R's S9 command carry the SUCC4 (and, for S9, SIT) prefix.
+#   * Astra r1 (MED 2), section N-ws: the STAGED r1-next-morning.sh and r1-p2-ff.sh are copied out of the verified SUCC4 and run on this
+#     workstation (Git Bash is their real runtime) with a private HOME: the staged bytes' preserve refuses (SITTING_DATE 'PENDING'); with p2
+#     dated by a FIXTURE-NOT-APPROVED literal (the one changed line) a month-and-year-end cycle (2026-12-31 -> 2027-01-01) classifies,
+#     refuses a wrong classify date, reports WRONG-DATE for a valid GO of the wrong day, refuses a wrong close date (nothing moved, no
+#     archive) and archives to exactly afldb-r9-accept-morning-2027-01-01; the derived next day is also checked against LITERAL strings
+#     (2027-02-28 -> 2027-03-01, 2028-02-28 -> 2028-02-29, 2028-02-29 -> 2028-03-01, 2026-11-30 -> 2026-12-01). Private directories are removed.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/printed/<RID>-run.txt
 set -uo pipefail; export LC_ALL=C
 T=${1:?commit}; RID=${2:?rid}
@@ -108,6 +114,92 @@ CN=$(row N); nb=$(grep -o 'bash "$SUCC4/r1-next-morning.sh" [a-z]*' <<< "$CN" | 
 [ "$nb" = 4 ] && [ "$np" = 4 ] && grep -qF '(6), whatever (5) said' <<< "$CN" && grep -qF ': "${SUCC4:?}" && bash "$SUCC4/r1-next-morning.sh" close <the next day' <<< "$CN" \
   && ok "row N: preserve, check, classify and close all carry the SUCC4 prefix ($np of $nb); close is step (6)" || no "row N: $nb commands, $np prefixed"
 grep -qF 'then `: "${SUCC4:?}" && : "${SIT:?}" && bash "$SUCC4/r1-s9-public-smoke.sh" https://beta.afldb.com "$SIT/s9-rollback"' <<< "$RC" && ok "row R: the S9-after-rollback command carries the SUCC4 and SIT prefixes" || no "row R: S9 command unguarded"
+
+# N-ws (Astra r1 MED 2): Git Bash is the real runtime of r1-next-morning.sh, so the STAGED r1-next-morning.sh and r1-p2-ff.sh (copied out of the
+# SUCC4 directory the section 0 block verified, in that shell) run HERE, with HOME a private directory, from a private directory whose p2
+# SITTING_DATE is a dated FIXTURE-NOT-APPROVED literal (the only changed line; re-dated per cycle). preserve takes only that literal; classify and
+# close take exactly the derived next calendar date. Nothing dated or approved is written into the repository; the private directories are removed.
+CPL='cp "$SUCC4/r1-next-morning.sh" "$SUCC4/r1-p2-ff.sh"'
+NWD=$(mktemp -d) && mkdir "$NWD/stg" "$NWD/home" && NWH=$NWD/home || { no "N-ws: cannot make a private directory"; NWD=; }
+if [ -n "$NWD" ]; then
+  onws=$(printf '%s\n' "$BLOCK" "$CPL '$NWD/stg/'" 'echo NWS-COPY=$?' | run_shell 2>&1); unstage "$onws"
+  cp "$NWD/stg/r1-p2-ff.sh" "$NWD/p2.orig" 2> /dev/null
+  nwsha() { tr -d '\r' < "$1" | sha256sum | cut -c1-64; }
+  if grep -q '^SUCC4 VERIFIED ' <<< "$onws" && grep -qx 'NWS-COPY=0' <<< "$onws" && [ "$(nwsha "$NWD/stg/r1-next-morning.sh")" = "$(git -C "$WT" show "$SREV4:$P/scripts/r1-next-morning.sh" | tr -d '\r' | sha256sum | cut -c1-64)" ] \
+    && [ "$(nwsha "$NWD/stg/r1-p2-ff.sh")" = "$(git -C "$WT" show "$SREV4:$P/scripts/r1-p2-ff.sh" | tr -d '\r' | sha256sum | cut -c1-64)" ]
+  then ok "N-ws: after SUCC4 VERIFIED the staged r1-next-morning.sh and r1-p2-ff.sh were copied to a private directory; both are exactly the SREV4 bytes (CRs removed)"
+  else no "N-ws: staging copy: $(tr '\n' '|' <<< "$onws" | tail -c 300)"; fi
+  NWV=2026-12-10T02:31:07Z   # DEV FIXTURE: the GO line's verdict-at= and the wrapper PASS line's g0a-at=
+  nwr() { NWO=$(env -i HOME="$NWH" PATH="$W/shim:/usr/bin:/bin:/mingw64/bin:$PATH" bash "$NWD/stg/r1-next-morning.sh" "$@" 2>&1); NWRC=$?; }
+  nwsum() { (cd "$1" && find . -mindepth 1 | sort; find . -type f -exec sha256sum {} + | sort); }
+  nwh32() { printf "$1%.0s" $(seq 1 32); }
+  nwout() { tr '\n' '|' <<< "$NWO" | cut -c1-260; }
+  nws_date() { sed "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$NWD/p2.orig" > "$NWD/stg/r1-p2-ff.sh.new" && mv "$NWD/stg/r1-p2-ff.sh.new" "$NWD/stg/r1-p2-ff.sh"; }
+  nws_onediff() { local d; d=$(diff "$NWD/p2.orig" "$NWD/stg/r1-p2-ff.sh"); [ "$(grep -c '^>' <<< "$d")" = 1 ] && [ "$(grep -c '^<' <<< "$d")" = 1 ] && grep -qx "> SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED" <<< "$d"; }
+  nws_sit() { local d=$NWH/afldb-r9-accept; mkdir -p "$d" && printf 'BOOT-ID %s\nACCESS-EPOCH %s\nOWNER CHECKS RESULT PASS (sitting)\n' "$(nwh32 a)" "$(nwh32 b)" > "$d/afldb-r9-4.4.txt" \
+    && cp "$d/afldb-r9-4.4.txt" "$d/afldb-r9-4.5.txt" && echo 'sitting 4.6' > "$d/afldb-r9-4.6.txt" && echo 'sitting g0' > "$d/g0.txt" && echo 'sitting accept' > "$d/accept.txt" && echo 0 > "$d/accept.exit" && touch -d '2 hours ago' "$d"/*; }
+  nws_gate() { # VERDICT-DATE: this morning's gate files (a real-shaped G0 PASS line dated $1 whose g0a-at= is the GO's verdict-at=), newer than the marker
+    local d=$NWH/afldb-r9-accept
+    { echo 'G0 PROD RESULT PASS'; printf 'OWNER VERDICT G0 PASS transport=production ssh=ssh.exe date=%s invocation=%s dump=%s sha256=%s dispatch=ok g0a-nonce=%s g0a-at=%s g0a-boot=%s g0a-access-epoch=%s offhost=ok g0b-nonce=%s g0b-at=%s\n' \
+      "$1" "$(nwh32 1)" "$(nwh32 2)" "$(nwh32 3)" "$(nwh32 4)" "$NWV" "$(nwh32 5)" "$(nwh32 6)" "$(nwh32 7)" "$NWV"; } > "$d/g0.txt"
+    printf 'ACCEPT owner-checks PASS\nGATE ACCEPT RELEASE-G0 GO transport=production boot=%s access-epoch=%s pin-rev=X checker-rev=Y authority-record=Y wrapper-packet=Z owner-checks-at=1 reverify-at=2 version-at=3 verdict-at=%s confirm-at=5 checked-at=6 clock=c\n' "$(nwh32 c)" "$(nwh32 d)" "$NWV" > "$d/accept.txt"
+    echo 0 > "$d/accept.exit"; touch -d 'now + 1 minute' "$d/g0.txt" "$d/accept.txt" "$d/accept.exit"; }
+  # (1) the STAGED shipped bytes: SITTING_DATE is PENDING in the staged p2, so preserve refuses and moves nothing
+  nws_sit; B0=$(nwsum "$NWH")
+  nwr preserve 2026-12-09
+  if [ "$(grep -c "^SITTING_DATE='PENDING' " "$NWD/stg/r1-p2-ff.sh")" = 1 ] && [ "$NWRC" = 2 ] && grep -qF "STOP 2026-12-09 is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE 'PENDING')" <<< "$NWO" \
+    && grep -qF 'nothing was moved' <<< "$NWO" && [ "$(nwsum "$NWH")" = "$B0" ] && [ "$(ls -A "$NWH")" = afldb-r9-accept ]
+  then ok "N-ws: the STAGED r1-next-morning.sh preserve 2026-12-09 beside the staged p2 (SITTING_DATE 'PENDING'): exit 2, 'nothing was moved', the evidence directory byte-identical, nothing created"
+  else no "N-ws staged preserve (PENDING): rc=$NWRC $(nwout)"; fi
+  rm -r -- "$NWH/afldb-r9-accept"
+  # (2) preserve of a date other than the (re-dated) literal; (3) a full cycle across a month and year end, with a wrong classify date,
+  #     a valid GO for the wrong day, a wrong close date and the exact archive path; (4) the derived next day against LITERAL strings
+  nws_date 2026-12-30; nws_sit; B0=$(nwsum "$NWH"); nwr preserve 2026-12-31
+  if nws_onediff 2026-12-30 && [ "$NWRC" = 2 ] && grep -qF "STOP 2026-12-31 is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '2026-12-30')" <<< "$NWO" && [ "$(nwsum "$NWH")" = "$B0" ]
+  then ok "N-ws: preserve 2026-12-31 beside a p2 dated 2026-12-30 (one-line FIXTURE-NOT-APPROVED diff): exit 2, nothing moved"
+  else no "N-ws preserve of another date: rc=$NWRC $(nwout)"; fi
+  rm -r -- "$NWH/afldb-r9-accept"
+  nws_cycle() { # SITTING-DATE NEXT-DATE(literal) WRONG-DATE WRONG-VERDICT-DATE
+    local sd=$1 nd=$2 bad=$3 wd=$4 b m ac=$NWH/afldb-r9-accept md=$NWH/afldb-r9-accept-morning-$2
+    nws_date "$sd"; nws_sit
+    if nws_onediff "$sd"; then ok "N-ws $sd: the staged p2 re-dated; exactly one line differs (SITTING_DATE='$sd' # FIXTURE-NOT-APPROVED)"; else no "N-ws $sd: the p2 diff is not exactly one line"; fi
+    nwr preserve "$sd"
+    if [ "$NWRC" = 0 ] && [ -f "$NWH/afldb-r9-accept-sitting-$sd/g0.txt" ] && grep -qx "sitting=$sd" "$ac/.r1-next-morning"; then ok "N-ws $sd: preserve on the staged script: exit 0, the sitting's evidence kept at afldb-r9-accept-sitting-$sd, the marker names $sd"
+    else no "N-ws $sd: preserve rc=$NWRC $(nwout)"; fi
+    nws_gate "$nd"; b=$(nwsum "$ac"); nwr classify "$bad"
+    if [ "$NWRC" = 2 ] && grep -qF "is $nd, and classify takes exactly that date (the gate's G0DATE); nothing was classified" <<< "$NWO" && ! grep -q 'NEXT-MORNING RESULT' <<< "$NWO" && [ "$(nwsum "$ac")" = "$b" ]
+    then ok "N-ws $sd: classify $bad (not the derived $nd) over a complete PASS set: exit 2, 'nothing was classified', no RESULT line, files untouched"; else no "N-ws $sd: classify $bad: rc=$NWRC $(nwout)"; fi
+    nwr classify "$nd"
+    if [ "$NWRC" = 0 ] && grep -q '^NEXT-MORNING RESULT PASS: GATE ACCEPT RELEASE-G0 GO' <<< "$NWO" && grep -qF "for $nd (the next morning of the sitting $sd; G0 verdict date=$nd), are accepted" <<< "$NWO"
+    then ok "N-ws $sd: classify $nd (derived) with a real-shaped OWNER VERDICT G0 PASS date=$nd and a matching GO: RESULT PASS, exit 0"; else no "N-ws $sd: classify $nd: rc=$NWRC $(nwout)"; fi
+    nws_gate "$wd"; nwr classify "$nd"
+    if [ "$NWRC" = 1 ] && grep -qF "NEXT-MORNING RESULT WRONG-DATE: the gate accepted a G0 verdict for $wd, not $nd (the next morning of the sitting $sd)" <<< "$NWO" && ! grep -q 'NEXT-MORNING RESULT PASS' <<< "$NWO"
+    then ok "N-ws $sd: a valid GO whose verdict date= is $wd: RESULT WRONG-DATE for $nd, exit 1, never a PASS"; else no "N-ws $sd: wrong-day GO: rc=$NWRC $(nwout)"; fi
+    b=$(nwsum "$ac"); m=$(ls "$NWH" | grep '^afldb-r9-accept-morning-' | tr '\n' ' '); nwr close "$bad"
+    if [ "$NWRC" = 2 ] && grep -qF "is $nd, and close takes exactly that date (the gate's G0DATE); nothing was moved" <<< "$NWO" && [ "$(nwsum "$ac")" = "$b" ] && [ -f "$ac/.r1-next-morning" ] \
+      && [ "$(ls "$NWH" | grep '^afldb-r9-accept-morning-' | tr '\n' ' ')" = "$m" ] && [ ! -e "$NWH/afldb-r9-accept-morning-$bad" ]
+    then ok "N-ws $sd: close $bad (not the derived $nd): exit 2, 'nothing was moved', the morning directory (marker included) byte-identical, no archive created"; else no "N-ws $sd: close $bad: rc=$NWRC $(nwout)"; fi
+    nwr close "$nd"
+    if [ "$NWRC" = 0 ] && grep -qF "NEXT-MORNING CLOSED $md (sitting $sd, " <<< "$NWO" && [ -f "$md/g0.txt" ] && [ -f "$md/.r1-next-morning" ] && [ ! -e "$ac" ] && [ -f "$NWH/afldb-r9-accept-sitting-$sd/g0.txt" ]
+    then ok "N-ws $sd: close $nd: the archive is exactly $(basename "$md") (marker and gate files inside), no afldb-r9-accept left, the sitting copy kept"; else no "N-ws $sd: close $nd: rc=$NWRC $(nwout)"; fi
+  }
+  nws_cycle 2026-12-31 2027-01-01 2027-01-02 2026-12-31   # the month AND year end
+  nws_lit() { # SITTING-DATE EXPECTED-NEXT-DATE (a LITERAL): the derived next day, read from the STOP message of a wrong classify, then closed via exactly that date
+    local sd=$1 want=$2 got ac=$NWH/afldb-r9-accept
+    nws_date "$sd"; nws_sit; nwr preserve "$sd"
+    if [ "$NWRC" != 0 ]; then no "N-ws literal $sd: preserve rc=$NWRC $(nwout)"; rm -rf -- "$ac"; return; fi
+    nwr classify "$sd"; got=$(sed -n 's/^STOP classify [0-9-]*: the next morning of the preserved sitting [0-9-]* (marker [^)]*) is \([0-9-]*\), and classify takes exactly that date.*$/\1/p' <<< "$NWO")
+    if [ "$NWRC" = 2 ] && [ "$got" = "$want" ]; then ok "N-ws literal: the next morning of the sitting $sd is $want (the staged script's STOP message names $got)"; else no "N-ws literal $sd: wanted $want, got '${got:-none}': rc=$NWRC $(nwout)"; fi
+    nwr close "$want"
+    if [ "$NWRC" = 0 ] && [ -f "$NWH/afldb-r9-accept-morning-$want/.r1-next-morning" ] && [ ! -e "$ac" ]; then ok "N-ws literal: close $want archived the morning to exactly afldb-r9-accept-morning-$want"; else no "N-ws literal $sd: close $want: rc=$NWRC $(nwout)"; fi
+  }
+  nws_lit 2027-02-28 2027-03-01   # a non-leap February end
+  nws_lit 2028-02-28 2028-02-29   # a leap year: the 29th exists
+  nws_lit 2028-02-29 2028-03-01   # the leap day itself
+  nws_lit 2026-11-30 2026-12-01   # a 30-day month end
+  rm -rf -- "$NWD"; if [ -e "$NWD" ]; then no "N-ws: the private directory $NWD was not removed"; else ok "N-ws: the private HOME and staging directory were removed"; fi
+  [ ! -s "$W/net.log" ] && ok "N-ws: no curl call (the shim log is empty)" || no "N-ws: the curl shim was called"
+fi
 
 echo "[RESIDUE] staging directories made by the section 0 block in this run and removed: $NSTG"
 echo "PRINTED CHECK RESULT $([ $NF = 0 ] && echo PASS || echo FAIL): $NP passed, $NF failed"
