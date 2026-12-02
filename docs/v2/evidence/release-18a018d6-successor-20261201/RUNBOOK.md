@@ -23,8 +23,8 @@ below**, and OWNER-PROCEDURE §A is still the only active form of every owner bl
 `1175f212`, the six PR #7 review findings (a)–(f) fixed in the scripts, `SREV4` and manifest re-pinned (§0). The 1 Dec values are
 superseded for every future use and are kept only in the commits that carried them. 2 Dec, later (Astra r1, her review of `afe99c12`):
 P2 STOPs on a failed `git fetch origin`; row N binds its dates to the preserved sitting and the authenticated G0 verdict; row 0 validates
-one complete §6 approval statement (since the parser round on `576b0ba2`: the whole approval file must be that statement and nothing
-else); P4 checks the sitting date; row 0's endpoint check is "pin present"; a failed raw-head baseline is
+one complete §6 approval statement (after the review of `576b0ba2`: the whole approval file, plain ASCII, must be that statement and
+nothing else); P4 checks the sitting date; row 0's endpoint check is "pin present"; a failed raw-head baseline is
 kept only as a diagnostic; `SREV4` and the manifest re-pinned again (§0; evidence README, "Astra r1"). [AMENDED.diff](AMENDED.diff) shows every member at
 the new `SREV4` against the 1 Dec one; [PREDECESSOR.diff](PREDECESSOR.diff) (1 Dec) still shows the 1 Dec members against their predecessors.
 
@@ -61,14 +61,14 @@ every step succeeded, and otherwise prints `SUCC4 STOP`, leaves `SUCC4` unset an
 satisfy any row below (rehearsal n5d).
 
 ```bash
-SREV4=52ebccedc1113998a55fa22f657ca2a4185023ea
+SREV4=1ccc333fb156f4081b0a24d5129a9bde5a96ec9e
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 6f36ea6a30b39f26f5f7173606b1df30e0c8d332ba34a6ee19701fbcaabfd9da ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 834afaa91eb6c0fb2f85326065a09d73433fb3347537f80d75f8b54c3e859644 ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
 STOP before row 0 unless the thirteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
-`6f36ea6a30b39f26f5f7173606b1df30e0c8d332ba34a6ee19701fbcaabfd9da` at `SREV4` and the directory holds exactly the manifest and its thirteen members (fourteen entries). `SUCC4 STOP`, or any
+`834afaa91eb6c0fb2f85326065a09d73433fb3347537f80d75f8b54c3e859644` at `SREV4` and the directory holds exactly the manifest and its thirteen members (fourteen entries). `SUCC4 STOP`, or any
 `git`, `mktemp`, `tar`, `sha256sum` or `find` error, means STOP. Every row in §4 uses only `"$SUCC4/<script>"` and starts with
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
@@ -128,7 +128,7 @@ each refusal: [evidence README](evidence/README.md).
 
 | Order | Step | Command | PASS line |
 |---|---|---|---|
-| 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the four `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD **being exactly one complete §6 statement and nothing else** (Astra r1, whole file: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered, any heading or other text before or after the statement, or a verify packet that is not `OWNER-PROCEDURE.md`'s one `P_VERIFY` is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. Today: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
+| 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the four `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD **being exactly one complete §6 statement and nothing else** (Astra r1, whole file: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered, any heading or other text before or after the statement, a file that is not plain ASCII or not a regular file, or a verify packet that is not `OWNER-PROCEDURE.md`'s one `P_VERIFY` is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. Today: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
 | 1 | **G0** (owner path) and acceptance | OWNER-PROCEDURE §A `ws-vars`, `ws-kh`, `ws-v7`, `ws-4.6`, `ws-gate-g0` with `G0DATE=<the sitting date>`, `ws-accept` | `GATE ACCEPT RELEASE-G0 GO transport=production` (historical §4.1). **Blocked today (§5 items 2, 3, 5)** |
 | 2 | **H** access hold | §A `adm-hold` with the GO's `access-epoch=` and `boot=` | `PHASE4 HOLD ACTIVE hold-id=<HOLD_ID>` |
 | 3 | **P1** serving release and route | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" \| $S bash -s -- <PREP>` | `P1 RESULT PASS`. Before any checkout tool runs it requires: the sitting date; `git status` to **succeed** with empty output; HEAD on `main` and one of 7d92042f, 17822b29 or CAND; the `afldb` service `ActiveState=active` and `NRestarts=0` (otherwise STOP, never PASS) |
@@ -200,7 +200,7 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
 ## 6. Owner approval statement (template only; not approved)
 
 Recorded, when given, as `APPROVAL-<SITTING_DATE>.md` in this directory (row 0 reads it at the clone's HEAD). **The file is exactly
-the four lines below, with every `<…>` filled, and nothing else**: no heading, no quotation marks, no label, no note and no decision
+the four lines below, with every `<…>` filled, and nothing else** (only line wrapping and surrounding whitespace may differ): no heading, no quotation marks, no label, no note and no decision
 line before or after it.
 
 ```text
@@ -214,11 +214,14 @@ Until every `<…>` is filled by Stu and §5 items 1–5 are met, the release is
 instructions for the sitting (the kind `APPROVAL-20261124.md` carried) go in the sitting record `SITTING-<YYYYMMDD>.md` (§7
 substitution above), never in the approval file.
 
-How row 0 reads it (Astra r1 MED 3, whole-file form; engineering form, for the owner to confirm, wording unchanged). Row 0 normalises
-the **whole file** (CR and backticks removed, tabs and line breaks made spaces, runs of spaces made one, leading and trailing
-whitespace dropped) and requires the result to **be** the statement above, anchored at both ends. Line wrapping and surrounding blank
-lines or indentation are therefore free; any other text in the file, before or after the statement, is `PENDING approval`, whatever
-it says. The template prints no heading, so a heading is refused too. `<date>` is the sitting date `YYYY-MM-DD` and must equal the
+How row 0 reads it (Astra r1 MED 3, whole-file form; engineering form, for the owner to confirm, wording unchanged). The file must be
+committed as a regular file (not a symlink) in **plain ASCII**: printable characters, tabs and line breaks only (CRLF is fine; a
+UTF-8 byte-order mark, UTF-16, a non-breaking space or any other byte is `PENDING approval`, with its own message; Windows
+PowerShell 5.1 `Out-File -Encoding utf8` writes a byte-order mark, so use an editor that saves plain text). Row 0 then normalises the
+**whole file** (CR removed, tabs and line breaks made spaces, runs of spaces made one, leading and trailing whitespace dropped; nothing
+else is removed) and requires the result to **be** the statement above, case for case, anchored at both ends. Line wrapping and
+surrounding blank lines or indentation are therefore free; any other text in the file, before, after or inside the statement
+(backticks included), is `PENDING approval`, whatever it says. The template prints no heading, so a heading is refused too. `<date>` is the sitting date `YYYY-MM-DD` and must equal the
 four `SITTING_DATE` literals; `<start>` and `<end>` are Australia/Melbourne `HH:MM` on that date (no packet literal holds them: row 0
 requires start before end, start before the cutoff time and the restart deadline no later than the end; the 24 Nov budget shape in
 §2 is not enforced); `<CUTOFF_LOCAL>` and `<RESTART_BY_LOCAL>` are P4's literals exactly (`YYYY-MM-DD HH:MM`); `SREV4` and the
