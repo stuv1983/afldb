@@ -81,14 +81,14 @@
 #   root on both hosts is independent of arm (F1, an owner action); authentic is not the same as "every input is true".
 # Exit: 0 PASS, 1 STOP, 2 usage. version: 0 only when BOTH lines are PASS (r8; r7 exited 0 even when a host answered STOP).
 set -uo pipefail; export LC_ALL=C
-BUNDLE_SHA=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
+BUNDLE_SHA=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
 PROD_NAME=afldb-prod; PROD_ALIAS=afldb
 # r9: the legacy off-host endpoint, asked for INFORMATION ONLY when no endpoint is qualified; it can never give a G0 PASS (DENY_RE).
 INFO_NAME=streamanator; INFO_ADDR=10.0.40.100
 DENY_RE='^(streamanator(\..*)?|10\.0\.40\.100)$'
 DENY_WHY="streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change"
 QPIN_REL=../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
-AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-11-24..29 are AEDT); Git Bash has no zoneinfo
+AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-12-02 and 2026-12-03 are AEDT, checked against zoneinfo when re-dated); Git Bash has no zoneinfo
 SSHBIN=${AFLDB_VERIFY_SSH:-C:/Windows/System32/OpenSSH/ssh.exe}
 KEYGEN=ssh-keygen
 KEY=$HOME/.ssh/afldb_verify; TRANSPORT=production; CFG=; QFIX=
@@ -375,7 +375,7 @@ case $MODE in
     fi
     verdict VERSION STOP "host=$Q_HOST role=offhost nonce=${V[nonce]:-} reason=\"$V_WHY\"";;
   g0)
-    [ $# = 1 ] && [[ $1 =~ ^2026-11-2[4-9]$ ]] || usage; D=$1
+    [ $# = 1 ] && [[ $1 =~ ^(2026-12-02|2026-12-03)$ ]] || usage; D=$1
     if [ "$Q_RC" != 0 ]; then echo "-- qualification REFUSED ($Q_WHY)"; verdict G0 STOP "date=$D step=qualification reason=\"qualification refused: $Q_WHY\""; fi
     case $Q_KIND in
       none) echo "-- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)";;
