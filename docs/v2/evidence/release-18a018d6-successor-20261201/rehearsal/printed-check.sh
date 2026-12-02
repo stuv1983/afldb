@@ -69,8 +69,9 @@ PREV_MERGE=d28d716007e681a3d13329fa27672fd068416b9c; PRE7=1175f212491f92d5bf81b0
 FX=$W/fx; FXB=$FX/origin.git; FXC=$FX/clone; mkdir "$FX"
 OBJ=$(git -C "$WT" rev-parse --path-format=absolute --git-common-dir)/objects
 fxg() { git -C "$FXB" -c user.name=FIXTURE -c user.email=fixture@invalid "$@"; }
-git init -q --bare "$FXB" && echo "$OBJ" > "$FXB/objects/info/alternates" && fxg update-ref refs/heads/main "$T" && fxg tag -a -m 'FIXTURE tag (printed-check; never pushed)' afldb-gate-reviewed "$T" \
-  && git clone -q --shared --no-checkout "$FXB" "$FXC" 2> /dev/null && FXU=$(git -C "$FXC" remote get-url origin) || { echo "STOP section P fixture"; exit 2; }
+git init -q --bare "$FXB" && git -C "$FXB" symbolic-ref HEAD refs/heads/main && echo "$OBJ" > "$FXB/objects/info/alternates" && fxg update-ref refs/heads/main "$T" && fxg tag -a -m 'FIXTURE tag (printed-check; never pushed)' afldb-gate-reviewed "$T" \
+  && git clone -q --shared --no-checkout "$FXB" "$FXC" 2> /dev/null && git -C "$FXC" symbolic-ref HEAD refs/heads/main && [ "$(git -C "$FXC" rev-parse --verify --quiet HEAD)" = "$T" ] \
+  && FXU=$(git -C "$FXC" remote get-url origin) || { echo "STOP section P fixture"; exit 2; }
 echo "[PREP FIXTURE] origin $FXU main $T; clone HEAD $(git -C "$FXC" rev-parse HEAD)"
 pblock() { printf '%s\n' "$PB0" | sed -e "s|/d/dev/afldb|$FXC|g" -e "s|https://github.com/stuv1983/afldb.git|$FXU|g"; }
 fxset() { # MAIN TAG(annotated; 'light:<sha>' for a lightweight tag) CLONE-ORIGIN-MAIN CLONE-HEAD
