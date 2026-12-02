@@ -64,6 +64,16 @@
 #      O: P4 main calls r1_sitting_date "${CUTOFF_LOCAL%% *}" after the 30-minute check and before r1_at_cand and the lease.
 #  16. DATED PACKET (2 Dec 2026): BASE = origin main = d28d7160 (the merge of PR #7, standing in for the reviewed main); P2 given the previous
 #      main 1175f212 as PREP STOPs on its unchanged drift check (section E). PREP is read on the day by RUNBOOK section 0a (printed-check.sh).
+#  17. DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026): section 0 reads the shipped SITTING_DATE (P1, P2, P3, rawhead), CUTOFF_LOCAL and RESTART_BY_LOCAL
+#      from the staged bytes and the run takes one of two branches. PENDING (all six literals PENDING): every earlier assertion, unchanged. DATED
+#      (SITTING_DATE one real date SL, CUTOFF_LOCAL 'SL 11:30', RESTART_BY_LOCAL 'SL 11:35', RB - CU = 5 minutes; the rehearsal day must not be SL):
+#      the PENDING-literal assertions are replaced by the dated ones (A3: the shipped sitting date on the real clock STOPs, and under the fake clock
+#      passes at SL 00:00:00.000 / 10:45 / 23:59:59.999 and STOPs at SL-1 and SL+1 including the midnight edges; P4: the shipped literals read as real
+#      epochs 300 s apart and the cutoff check PERMITS 11:29:59.999 and 11:30:00.000, REFUSES 11:30:00.001 and 11:31:00; N: the SHIPPED r1-next-morning.sh
+#      beside the SHIPPED dated p2 preserves SL only and classifies/closes only the derived SL+1; R: r1-ready.sh on the dated shipped bytes). Fixture
+#      dates (FIXD, SDT2, ND2, SDX) are moved off SL when they would collide. The FAKE CLOCK is a PATH-first `date` SHIM written by section 0 and used
+#      only through atclock (no libfaketime on DEV): called without -d/--date/-r/-f/-s it runs `/usr/bin/date -d "@<FAKE_NOW_MS>" <same args>`, else it
+#      execs the real date. A control call proves it effective and proves the same call reads the real clock without it. No shipped script is modified.
 set -uo pipefail; export LC_ALL=C
 STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}
 [ "$(hostname)" != afldb-prod ] || { echo "REFUSED: rehearsal never runs on production"; exit 2; }
@@ -124,6 +134,48 @@ LOCKF=$(dirname "$NM")/package-lock.json; LK=$(sha256sum < "$LOCKF" 2>/dev/null 
 echo "node_modules package-lock: ${LK:-unreadable} ($LOCKF)"
 t "the node_modules package-lock sha256 is a21eeb05's $LOCK_SHA (unchanged since 18a018d6)" bash -c "[ '$LK' = '$LOCK_SHA' ]"
 [ "$F" = 0 ] || { echo "STOP node_modules does not match CAND's package-lock.json (or its lock file is not at $LOCKF)"; exit 1; }
+
+# DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026; header item 17): read the shipped literals from the staged bytes and branch. DATED=0: every literal is PENDING
+# (the earlier assertions, unchanged). DATED=1: SITTING_DATE is one real YYYY-MM-DD in P1, P2, P3 and rawhead, CUTOFF_LOCAL = "<SL> 11:30" and
+# RESTART_BY_LOCAL = "<SL> 11:35" (the 30-minute rule: 5 minutes). The FAKE CLOCK is a PATH-first `date` SHIM used only by the harness (no libfaketime on DEV):
+# called without -d/--date/-r/-f/-s it runs `/usr/bin/date -d "@<FAKE_NOW_MS as seconds.millis>" <same args>`, else it execs the real date unchanged. The
+# shipped scripts are never modified to obtain it.
+nextday_awk() { # YYYY-MM-DD: the next calendar date by plain arithmetic, independent of GNU date (a cross-check, month and year ends included)
+  awk -v d="$1" 'BEGIN { split(d, a, "-"); y = a[1] + 0; m = a[2] + 0; n = a[3] + 0; split("31 28 31 30 31 30 31 31 30 31 30 31", ml, " ")
+    ml[2] = 28 + ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0); n++; if (n > ml[m]) { n = 1; m++; if (m > 12) { m = 1; y++ } } printf "%04d-%02d-%02d\n", y, m, n }'; }
+dshift() { date -u -d "@$(( $(date -u -d "$1 12:00:00 UTC" +%s) + $2 * 86400 ))" +%F; }   # DATE DAYS: the calendar date DAYS away (UTC-noon arithmetic; never `date -d "D 12:00 - 1 day"`, which GNU date reads as a -01:00 zone offset)
+litof() { local v; v=$(sed -n "s/^$2='\([^']*\)'.*\$/\1/p" "$S/$1" 2> /dev/null); case $(grep -c . <<< "$v") in 1) printf '%s' "$v";; 0) printf MISSING;; *) printf MULTIPLE;; esac; }
+SL=$(litof r1-p1-precheck.sh SITTING_DATE); CU=$(litof r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(litof r1-p4-gate-promote.sh RESTART_BY_LOCAL)
+for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do [ "$(litof "$f" SITTING_DATE)" = "$SL" ] || SL=DIFFERS; done
+TODAY=$(TZ=Australia/Melbourne date +%F)
+if [ "$SL" = PENDING ]; then DATED=0
+  t "shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING" bash -c "[ '$CU' = PENDING ] && [ '$RB' = PENDING ]"
+else DATED=1
+  dated_shape() { [[ $SL =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SL" +%F 2> /dev/null)" = "$SL" ] && [ "$CU" = "$SL 11:30" ] && [ "$RB" = "$SL 11:35" ]; }
+  t "shipped literals (DATED branch): one real date '$SL' in P1, P2, P3 and rawhead; CUTOFF_LOCAL '$SL 11:30' and RESTART_BY_LOCAL '$SL 11:35' (got '$CU' '$RB')" dated_shape
+  t "today in Australia/Melbourne ($TODAY) is not the sitting date $SL (the real-clock STOP checks and the fixture-dated copies need a different day; never rehearse on the sitting day itself)" bash -c "[ '$TODAY' != '$SL' ]"
+fi
+echo "  shipped literals: SITTING_DATE '$SL', CUTOFF_LOCAL '$CU', RESTART_BY_LOCAL '$RB' -> the $([ $DATED = 1 ] && echo DATED || echo PENDING) branch"
+CLK=$W/clock; mkdir -p "$CLK"
+cat > "$CLK/date" << 'SHIM'
+#!/bin/bash
+# rehearse-d4 FAKE-CLOCK SHIM (harness only). With -d/--date/-r/--reference/-f/--file/-s/--set among the arguments it execs the real date unchanged;
+# otherwise it reads the clock as the instant FAKE_NOW_MS (epoch milliseconds, 13 digits) and prints it through the real date with the same arguments.
+for a in "$@"; do
+  case $a in -d*|--date|--date=*|-r*|--reference|--reference=*|-f*|--file|--file=*|-s*|--set|--set=*) exec /usr/bin/date "$@";; esac
+done
+[[ ${FAKE_NOW_MS:-} =~ ^[0-9]{13}$ ]] || { echo "date shim: FAKE_NOW_MS is unset or not 13 digits" >&2; exit 99; }
+exec /usr/bin/date -d "@${FAKE_NOW_MS%???}.${FAKE_NOW_MS: -3}" "$@"
+SHIM
+chmod 0755 "$CLK/date"
+fkms() { local s; s=$(TZ=Australia/Melbourne date -d "$1" +%s) || return 1; printf '%s' $(( s * 1000 + ${2:-0} )); }   # "YYYY-MM-DD HH:MM:SS" [MS] (Melbourne) -> epoch ms
+atclock() { local ms=$1; shift; ( export PATH="$CLK:$PATH" FAKE_NOW_MS=$ms; hash -r; "$@" ); }                     # EPOCH_MS CMD...: CMD with the shim first on PATH
+clk_ctl() { local F0 CT R0 W0 W1; F0=$(fkms "2026-12-16 10:45:00" 123)
+  CT=$(atclock "$F0" bash -c 'TZ=Australia/Melbourne date "+%F %T %Z"; date +%s%3N; date -u +%FT%TZ; date -u -d "2026-01-02 03:04:05" +%s'); echo "  shim control at $F0: $(tr '\n' '|' <<< "$CT")"
+  [ "$(sed -n 1p <<< "$CT")" = "2026-12-16 10:45:00 AEDT" ] && [ "$(sed -n 2p <<< "$CT")" = "$F0" ] && [ "$(sed -n 3p <<< "$CT")" = "2026-12-15T23:45:00Z" ] \
+    && [ "$(sed -n 4p <<< "$CT")" = "$(date -u -d '2026-01-02 03:04:05' +%s)" ] || return 1
+  W0=$(date +%s); R0=$(bash -c 'date +%s'); W1=$(date +%s); [ "$R0" -ge "$W0" ] && [ "$R0" -le "$W1" ] && [ "$R0" != "$(( F0 / 1000 ))" ]; }
+t "the fake clock (date shim, PATH-first for the harness's own calls only): FAKE_NOW_MS=<2026-12-16 10:45:00.123 AEDT> reads 2026-12-16 10:45:00 AEDT, +%s%3N = the instant, -u +%FT%TZ = 2026-12-15T23:45:00Z, -d is passed through unchanged; WITHOUT the shim the same call reads the real clock" clk_ctl
 
 echo "-- A. static checks and the production host guard (each production script refuses off afldb-prod)"
 for f in "$S"/*.sh; do t "bash -n $(basename "$f")" bash -n "$f"; done
@@ -306,9 +358,9 @@ p5_trig() { grep -q 'FAIL 5 service state (rollback trigger)' "$S/r1-p5-accept.s
 t "P5: the service-state check is a rollback trigger (check 5)"                      p5_trig
 rh_sd() { mainof "$S/r1-rawhead.sh" | grep -q 'r1_sitting_date "$SITTING_DATE" || exit 1' && grep -qF '"/home/arm/r1-rawhead-baseline-a21eeb05-$SITTING_DATE.json"' "$S/r1-rawhead.sh"; }
 t "rawhead: baseline mode checks the sitting date, and the baseline file is named for it" rh_sd
-sd_lit() { [ "$(grep -c "^SITTING_DATE='PENDING' " "$1")" = 1 ] && [ "$(grep -c '^SITTING_DATE=' "$1")" = 1 ]; }
+sd_lit() { [ "$(grep -c "^SITTING_DATE='$SL'" "$1")" = 1 ] && [ "$(grep -c '^SITTING_DATE=' "$1")" = 1 ]; }   # DATED PACKET: $SL is the shipped literal (PENDING, or the date)
 for f in r1-p1-precheck r1-p2-ff r1-p3-build r1-rawhead; do
-  t "$f.sh ships SITTING_DATE='PENDING' (exactly one top-level literal)" sd_lit "$S/$f.sh"
+  t "$f.sh ships SITTING_DATE='$SL' (exactly one top-level literal)" sd_lit "$S/$f.sh"
 done
 # The functions themselves (sourced above with R1_LIB_ONLY=1 from the shipped bytes), on the a2 clone of the disposable origin.
 A=$W/a2
@@ -358,6 +410,25 @@ if [ "$ZN" = AEDT ] || [ "$ZN" = AEST ]; then
 else sk "sitting date today -> PASS: this host has no Australia/Melbourne zone data (zone '$ZN')"; fi
 sd_nozone() { local o rc; mkdir -p "$W/nozone"; o=$( ( export TZDIR=$W/nozone; r1_sitting_date "$TODAY" ) 2>&1 ); rc=$?; echo "  r1_sitting_date with TZDIR empty -> rc=$rc: $o"; [ "$rc" = 1 ] && grep -q 'no Australia/Melbourne zone data' <<< "$o"; }
 t "sitting date today with NO zone data (TZDIR empty) -> STOP, never a silent UTC reading" sd_nozone
+# DATED PACKET: the SHIPPED sitting date SL through r1_sitting_date, on the real clock and under the fake clock (library level; the whole-script runs are d4p4's op-clock).
+if [ $DATED = 1 ]; then
+  t "DATED: the shipped sitting date $SL on the REAL clock (today $TODAY) -> STOP 'STOP today is $TODAY (Australia/Melbourne), not the approved sitting date $SL'" sd_no "$SL" "STOP today is $TODAY (Australia/Melbourne), not the approved sitting date $SL; nothing was read or changed"
+  if [ "$ZN" = AEDT ] || [ "$ZN" = AEST ]; then
+    SLZ=$(TZ=Australia/Melbourne date -d "$SL 12:00" +%Z); SLM=$(dshift "$SL" -1); SLP=$(dshift "$SL" 1)
+    t "DATED: the day before ($SLM) and the day after ($SLP) the sitting date $SL are the neighbouring calendar dates (plain arithmetic agrees; neither is $SL)" bash -c "[ '$SLP' = '$(nextday_awk "$SL")' ] && [ '$(nextday_awk "$SLM")' = '$SL' ] && [ '$SLM' != '$SL' ] && [ '$SLP' != '$SL' ] && [ '$SLM' != '$SLP' ]"
+    sd_fpass() { local o rc; o=$(atclock "$1" sdt "$SL"); rc=$?; echo "  [clock $1] r1_sitting_date '$SL' -> rc=$rc: $o"; [ "$rc" = 0 ] && grep -qx "PASS sitting date $SL = today (Australia/Melbourne, $SLZ)" <<< "$o"; }
+    sd_fstop() { local o rc d; d=$(TZ=Australia/Melbourne date -d "@$(( $1 / 1000 ))" +%F); o=$(atclock "$1" sdt "$SL"); rc=$?; echo "  [clock $1] r1_sitting_date '$SL' -> rc=$rc: $o"
+      [ "$rc" = 1 ] && grep -qF "STOP today is $d (Australia/Melbourne), not the approved sitting date $SL; nothing was read or changed" <<< "$o" && ! grep -q '^PASS' <<< "$o"; }
+    t "DATED: fake clock $SL 10:45:00 -> PASS sitting date $SL = today (Australia/Melbourne, $SLZ)"     sd_fpass "$(fkms "$SL 10:45:00" 0)"
+    t "DATED: fake clock $SL 00:00:00.000 (the first instant of the day) -> PASS"                       sd_fpass "$(fkms "$SL 00:00:00" 0)"
+    t "DATED: fake clock $SL 23:59:59.999 (the last instant of the day) -> PASS"                        sd_fpass "$(fkms "$SL 23:59:59" 999)"
+    t "DATED: fake clock $SLM 23:59:59.000 (the second before the day starts) -> STOP"                  sd_fstop "$(fkms "$SLM 23:59:59" 0)"
+    t "DATED: fake clock $SLM 23:59:59.999 (the millisecond before the day starts) -> STOP"             sd_fstop "$(fkms "$SLM 23:59:59" 999)"
+    t "DATED: fake clock $SLM 10:45:00 (the day before) -> STOP"                                        sd_fstop "$(fkms "$SLM 10:45:00" 0)"
+    t "DATED: fake clock $SLP 00:00:00.000 (the first instant of the day after) -> STOP"                sd_fstop "$(fkms "$SLP 00:00:00" 0)"
+    t "DATED: fake clock $SLP 10:45:00 (the day after) -> STOP"                                         sd_fstop "$(fkms "$SLP 10:45:00" 0)"
+  else sk "DATED: fake-clock sitting-date checks: this host has no Australia/Melbourne zone data (zone '$ZN')"; fi
+fi
 # r1_bind_tools (finding (b)): CAND's bytes from the object database, whatever the working tree holds. TMPDIR is private here.
 mkdir -p "$W/tt"
 git -C "$A" reset -q --hard "$OLD"; printf 'console.log("DRIFTED-TOOL-RAN"); process.exit(97);\n' > "$A/deploy/release.mjs"; : > "$A/untracked-drift"; ln -s "$NM" "$A/node_modules"; : > "$A/.env"
@@ -641,18 +712,20 @@ t  "revalidate: 2/2 (2,1)"        revalidate_ordinals "REVALIDATED season 2026: 
 echo "-- P4. the promotion window: p4_cutoff, p4_before_cutoff, the fixture mutation, and the enforcement lines of CAND's release.mjs"
 P4=$S/r1-p4-gate-promote.sh
 p4c() { ( R1_LIB_ONLY=1; . "$1"; shift; p4_cutoff "$@" ) 2>&1; }
-p4_pending_literals() { [ "$(grep -c "^CUTOFF_LOCAL='PENDING'" "$P4")" = 1 ] && [ "$(grep -c "^RESTART_BY_LOCAL='PENDING'" "$P4")" = 1 ] \
-  && ( R1_LIB_ONLY=1; . "$P4"; [ "$CUTOFF_LOCAL" = PENDING ] && [ "$RESTART_BY_LOCAL" = PENDING ] ); }
+p4_pending_literals() { [ "$(grep -c "^CUTOFF_LOCAL='$CU'" "$P4")" = 1 ] && [ "$(grep -c "^RESTART_BY_LOCAL='$RB'" "$P4")" = 1 ] \
+  && [ "$(grep -c '^CUTOFF_LOCAL=' "$P4")" = 1 ] && [ "$(grep -c '^RESTART_BY_LOCAL=' "$P4")" = 1 ] \
+  && ( R1_LIB_ONLY=1; . "$P4"; [ "$CUTOFF_LOCAL" = "$CU" ] && [ "$RESTART_BY_LOCAL" = "$RB" ] ); }   # DATED PACKET: $CU/$RB are the shipped literals (PENDING, or '<SL> 11:30' / '<SL> 11:35')
 p4_stops() { local out rc; out=$(p4c "$P4" "$1" "${2:-}"); rc=$?; echo "  p4_cutoff '$1'${2:+ ($2)} -> rc=$rc: $out"
   [ "$rc" = 1 ] && [[ $out == STOP* ]] && { [ -z "${3:-}" ] || grep -q -- "$3" <<< "$out"; }; }
-t "the shipped P4 has CUTOFF_LOCAL and RESTART_BY_LOCAL both 'PENDING' (one line each; read back by sourcing)" p4_pending_literals
+t "the shipped P4 has CUTOFF_LOCAL '$CU' and RESTART_BY_LOCAL '$RB' (one line each; read back by sourcing)" p4_pending_literals
 t "p4_cutoff PENDING -> rc 1 and the PENDING STOP line" p4_stops PENDING "" '^STOP promotion cutoff PENDING: no sitting date or window is approved'
 t "p4_cutoff PENDING with the restart label -> rc 1, 'STOP restart deadline PENDING'" p4_stops PENDING 'restart deadline' '^STOP restart deadline PENDING'
 for bad in '' 'tomorrow' '2026-12-08' '2026-12-08 11:30:00' '2026-02-30 11:30' '2026-10-04 02:30'; do
   t "p4_cutoff '$bad' -> rc 1, STOP" p4_stops "$bad"
 done
-FIXV='2026-12-08 11:30'   # FIXTURE value, not an approved window
-CEXP=$(TZ=Australia/Melbourne date -d "$FIXV" +%s); CUTC=$(date -u -d '2026-12-08T00:30:00Z' +%s)
+FIXD=2026-12-08; [ "$SL" != "$FIXD" ] || FIXD=2026-12-10   # DATED PACKET: the FIXTURE day must never be the shipped sitting date (both are AEDT days: 11:30 = 00:30Z)
+FIXV="$FIXD 11:30"   # FIXTURE value, not an approved window
+CEXP=$(TZ=Australia/Melbourne date -d "$FIXV" +%s); CUTC=$(date -u -d "${FIXD}T00:30:00Z" +%s)
 p4_fixture_ok() { local out rc; out=$(p4c "$P4" "$FIXV" ""); rc=$?; echo "  p4_cutoff 'FIXTURE value' '$FIXV' -> rc=$rc $out (date -d: $CEXP; 00:30Z: $CUTC)"
   [ "$rc" = 0 ] && [[ $out =~ ^[0-9]{10}$ ]] && [ "$out" = "$CEXP" ] && [ "$out" = "$CUTC" ]; }
 t "p4_cutoff 'FIXTURE value' '$FIXV' -> rc 0, ten digits, equal to TZ=Australia/Melbourne date -d and to 00:30Z (AEDT = UTC+11)" p4_fixture_ok
@@ -662,10 +735,22 @@ t "p4_before_cutoff at exactly CUTOFF*1000 -> 0 (hh:mm:00.000 is permitted)"    
 t "p4_before_cutoff 1 ms before the cutoff -> 0"                                     p4bc "$CEXP" "$(( CEXP * 1000 - 1 ))"
 tn "p4_before_cutoff 1 ms after the cutoff -> non-zero (refused from 1 ms later)"    p4bc "$CEXP" "$(( CEXP * 1000 + 1 ))"
 t "p4_before_cutoff rejects a malformed epoch or ms value with exit 2"               p4bc_malformed
+if [ $DATED = 1 ]; then   # DATED PACKET: the SHIPPED literals through p4_cutoff / p4_before_cutoff, the clock being the fake clock at the sitting date
+  CUE=$(TZ=Australia/Melbourne date -d "$CU" +%s); RBE=$(TZ=Australia/Melbourne date -d "$RB" +%s)
+  CUI=$(date -u -d "$SL 11:30 $(TZ=Australia/Melbourne date -d "$SL 12:00" +%z)" +%s)   # an independent route: the zone's numeric offset on that day
+  p4_shipped() { local c r; c=$(p4c "$P4" "$CU" ""); r=$(p4c "$P4" "$RB" "restart deadline"); echo "  p4_cutoff '$CU' -> $c; '$RB' -> $r (date -d: $CUE, $RBE; offset route: $CUI)"
+    [[ $c =~ ^[0-9]{10}$ && $r =~ ^[0-9]{10}$ ]] && [ "$c" = "$CUE" ] && [ "$c" = "$CUI" ] && [ "$r" = "$RBE" ] && [ $(( r - c )) = 300 ] && [ $(( r - c )) -le 1800 ]; }
+  t "DATED: p4_cutoff of the shipped literals '$CU' and '$RB' read as ten-digit epochs equal to GNU date -d and to the zone-offset route, and RB - CU = 300 s (5 minutes; the 30-minute rule allows 1800 s)" p4_shipped
+  p4_clk() { local ms=$1 want=$2 o; o=$(atclock "$ms" bash -c 'R1_LIB_ONLY=1; . "$1"; N=$(date +%s%3N); if p4_before_cutoff "$2" "$N"; then echo "$N PERMITTED"; else echo "$N REFUSED"; fi' _ "$P4" "$CUE" 2>&1); echo "  [clock $ms] -> $o"; [ "$o" = "$ms $want" ]; }
+  t "DATED: fake clock $SL 11:29:59.999 -> the cutoff check PERMITS"                p4_clk "$(fkms "$SL 11:29:59" 999)" PERMITTED
+  t "DATED: fake clock $SL 11:30:00.000 (exactly the cutoff) -> PERMITS"            p4_clk "$(fkms "$SL 11:30:00" 0)" PERMITTED
+  t "DATED: fake clock $SL 11:30:00.001 (1 ms past the cutoff) -> REFUSES"           p4_clk "$(fkms "$SL 11:30:00" 1)" REFUSED
+  t "DATED: fake clock $SL 11:31:00.000 -> REFUSES"                                 p4_clk "$(fkms "$SL 11:31:00" 0)" REFUSED
+fi
 # The FIXTURE mutation: a copy of P4 in the private workspace whose two literals hold a FIXTURE value, every changed line labelled.
 MUT=$W/mutated; MCTL=$W/control; mkdir -p "$MUT" "$MCTL"; cp -a "$S"/. "$MUT"/; cp -a "$S"/. "$MCTL"/
-sed -e "s|^CUTOFF_LOCAL='PENDING'.*\$|CUTOFF_LOCAL='2026-12-08 11:30'   # FIXTURE-NOT-APPROVED|" \
-    -e "s|^RESTART_BY_LOCAL='PENDING'.*\$|RESTART_BY_LOCAL='2026-12-08 11:35'   # FIXTURE-NOT-APPROVED|" \
+sed -e "s|^CUTOFF_LOCAL='[^']*'.*\$|CUTOFF_LOCAL='$FIXD 11:30'   # FIXTURE-NOT-APPROVED|" \
+    -e "s|^RESTART_BY_LOCAL='[^']*'.*\$|RESTART_BY_LOCAL='$FIXD 11:35'   # FIXTURE-NOT-APPROVED|" \
     -e "2i # FIXTURE-NOT-APPROVED: a fixture-dated copy of r1-p4-gate-promote.sh made by the D4 rehearsal; no sitting date or window is approved; never ship it" \
     "$P4" > "$MUT/r1-p4-gate-promote.sh.new" && mv "$MUT/r1-p4-gate-promote.sh.new" "$MUT/r1-p4-gate-promote.sh"
 MP4=$MUT/r1-p4-gate-promote.sh
@@ -730,9 +815,9 @@ echo "-- N. r1-next-morning.sh (finding (d); Astra r1 MED 2): preserve, check, c
 # (run beside the SHIPPED r1-p2-ff.sh, whose SITTING_DATE is PENDING); NMS is the byte-identical copy run beside the fixture-dated p2.
 NMSHIP=$S/r1-next-morning.sh; NFX=$W/nmfx; NMS=$NFX/r1-next-morning.sh; NH=$W/nmhome; mkdir -p "$NH" "$NFX"; AC=$NH/afldb-r9-accept; SDT=2026-12-09; ND1=2026-12-10; DEST=$NH/afldb-r9-accept-sitting-$SDT
 cp "$NMSHIP" "$NMS"; cp "$S/r1-p2-ff.sh" "$NFX/r1-p2-ff.sh"
-nm_date() { sed "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$S/r1-p2-ff.sh" > "$NFX/r1-p2-ff.sh.new" && mv "$NFX/r1-p2-ff.sh.new" "$NFX/r1-p2-ff.sh"; }   # re-date the fixture p2 (from the shipped bytes each time)
+nm_date() { sed "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$S/r1-p2-ff.sh" > "$NFX/r1-p2-ff.sh.new" && mv "$NFX/r1-p2-ff.sh.new" "$NFX/r1-p2-ff.sh"; }   # re-date the fixture p2 (from the shipped bytes each time)
 nm_diff() { local d; d=$(diff "$S/r1-p2-ff.sh" "$NFX/r1-p2-ff.sh"); [ "$(grep -c '^>' <<< "$d")" = 1 ] && [ "$(grep -c '^<' <<< "$d")" = 1 ] \
-  && grep -qx "> SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED" <<< "$d" && grep -q "^< SITTING_DATE='PENDING' " <<< "$d" && cmp -s "$NMSHIP" "$NMS"; }
+  && grep -qx "> SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED" <<< "$d" && grep -q "^< SITTING_DATE='$SL'" <<< "$d" && cmp -s "$NMSHIP" "$NMS"; }
 nmr() { NMO=$( ( cd "$W" && HOME=$1 bash "$NMS" "${@:2}" ) 2>&1 ); NMRC=$?; printf '%s\n' "$NMO" | sed 's/^/    | /'; }    # the fixture-dated copy
 nmrs() { NMO=$( ( cd "$W" && HOME=$1 bash "$NMSHIP" "${@:2}" ) 2>&1 ); NMRC=$?; printf '%s\n' "$NMO" | sed 's/^/    | /'; }  # the shipped bytes
 H32() { printf "$1%.0s" $(seq 1 32); }
@@ -750,7 +835,11 @@ touch -d '2 hours ago' "$AC"/*; SH0=$(cd "$AC" && sha256sum -- * | sort)
 nm_untouched() { [ "$(ls -A "$NH")" = afldb-r9-accept ] && [ "$(cd "$AC" && sha256sum -- * | sort)" = "$SH0" ] && [ ! -e "$AC/.r1-next-morning" ]; }
 nm_ship() { nmrs "$NH" preserve "$SDT"; [ "$NMRC" = 2 ] && grep -qF "STOP $SDT is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE 'PENDING')" <<< "$NMO" \
   && grep -qF 'nothing was moved' <<< "$NMO" && ! grep -q '^NEXT-MORNING PRESERVED' <<< "$NMO" && nm_untouched; }
-t "the SHIPPED r1-next-morning.sh preserve $SDT (beside the shipped p2, SITTING_DATE 'PENDING'): exit 2, 'nothing was moved', the evidence directory untouched, no marker, nothing else created" nm_ship
+if [ $DATED = 0 ]; then t "the SHIPPED r1-next-morning.sh preserve $SDT (beside the shipped p2, SITTING_DATE 'PENDING'): exit 2, 'nothing was moved', the evidence directory untouched, no marker, nothing else created" nm_ship
+else nm_ship_dated() { nmrs "$NH" preserve "$SDT"; [ "$NMRC" = 2 ] && grep -qF "STOP $SDT is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '$SL')" <<< "$NMO" && grep -qF 'nothing was moved' <<< "$NMO" && ! grep -q '^NEXT-MORNING PRESERVED' <<< "$NMO" && nm_untouched; }
+  t "DATED: the SHIPPED r1-next-morning.sh preserve $SDT (a fixture date, beside the shipped p2, SITTING_DATE '$SL'): exit 2, 'nothing was moved', the evidence directory untouched, no marker, nothing else created" nm_ship_dated
+  t "DATED: the fixture dates of the cycle-1 and month-end sections (2026-12-08..11, 2026-12-31, 2027-01-01) are none of them the shipped sitting date $SL" bash -c "case '$SL' in 2026-12-08|2026-12-09|2026-12-10|2026-12-11|2026-12-31|2027-01-01) exit 1;; esac"
+fi
 nm_wsd() { nmr "$NH" preserve "$1"; [ "$NMRC" = 2 ] && grep -qF "STOP $1 is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '$SDT')" <<< "$NMO" && grep -qF 'nothing was moved' <<< "$NMO" && nm_untouched; }
 for d in 2026-12-08 2026-12-10; do t "preserve $d (a real date, but not the fixture p2's $SDT): exit 2, nothing moved, no marker" nm_wsd "$d"; done
 nm_nop2() { mkdir -p "$W/nmfx-nop2" && cp "$NMSHIP" "$W/nmfx-nop2/" && NMO=$( ( cd "$W" && HOME=$NH bash "$W/nmfx-nop2/r1-next-morning.sh" preserve "$SDT" ) 2>&1 ); NMRC=$?; printf '%s\n' "$NMO" | sed 's/^/    | /'
@@ -843,7 +932,8 @@ nm_close() { nmr "$NH" close 2026-12-10; [ "$NMRC" = 0 ] && grep -q "^NEXT-MORNI
 t "close 2026-12-10 (the derived date): the morning's directory, marker included, moved byte-identical to EXACTLY $MD1 (the only archive); no afldb-r9-accept is left; the sitting copy unchanged" nm_close
 nm_close2() { nmr "$NH" close 2026-12-10; [ "$NMRC" = 1 ] && grep -q 'holds no next-morning marker: nothing to close' <<< "$NMO" && [ "$(nmsum "$MD1")" = "$SHM" ]; }
 t "close again: exit 1 (there is no afldb-r9-accept), the closed copy unchanged" nm_close2
-SDT2=2026-12-16; ND2=2026-12-17; nm_date "$SDT2"   # cycle 2: the fixture p2 is re-dated (it is the P2 that ran at THIS sitting)
+SDT2=2026-12-16; { [ "$SL" != "$SDT2" ] && [ "$SL" != 2026-12-17 ]; } || SDT2=2026-12-22   # DATED PACKET: the cycle-2 fixture day is never the shipped sitting date
+ND2=$(date -u -d "$SDT2 + 1 day" +%F); nm_date "$SDT2"   # cycle 2: the fixture p2 is re-dated (it is the P2 that ran at THIS sitting)
 t "fixture re-dated for cycle 2: still exactly one line differs from the shipped r1-p2-ff.sh, SITTING_DATE='$SDT2' # FIXTURE-NOT-APPROVED" nm_diff "$SDT2"
 mkdir -p "$AC"; ev44 e f sitting2 "$AC/afldb-r9-4.4.txt"; ev44 e f sitting2 "$AC/afldb-r9-4.5.txt"; echo '== afldb-verify-call (sitting 2 4.6)' > "$AC/afldb-r9-4.6.txt"
 nm_oldsd() { local b; b=$(nmsum "$AC"); nmr "$NH" preserve "$SDT"; [ "$NMRC" = 2 ] && grep -qF "STOP $SDT is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '$SDT2')" <<< "$NMO" \
@@ -860,6 +950,38 @@ t "close $ND2 (the derived date) when the morning destination already exists: ex
 rmdir "$NH/afldb-r9-accept-morning-$ND2"
 nm_close2ok() { nmr "$NH" close "$ND2"; [ "$NMRC" = 0 ] && grep -q "^NEXT-MORNING CLOSED $NH/afldb-r9-accept-morning-$ND2 (sitting $SDT2, " <<< "$NMO" && [ -f "$NH/afldb-r9-accept-morning-$ND2/.r1-next-morning" ] && [ ! -e "$AC" ]; }
 t "close $ND2 once the decoy is removed: the archive is exactly $NH/afldb-r9-accept-morning-$ND2, no afldb-r9-accept left (cycle 2 closed)" nm_close2ok
+
+if [ $DATED = 1 ]; then   # DATED PACKET: the SHIPPED r1-next-morning.sh beside the SHIPPED dated r1-p2-ff.sh (SITTING_DATE '$SL'), no fixture copy
+  NHD=$W/nmhome-shipped; ACD=$NHD/afldb-r9-accept; mkdir -p "$ACD"; VATD=$(dshift "$SL" 1)T02:31:07Z
+  SLN=$(dshift "$SL" 1); SLNA=$(nextday_awk "$SL"); SLO=$(dshift "$SL" -1); SLN2=$(dshift "$SL" 2)
+  nmrd() { NMO=$( ( cd "$W" && HOME=$NHD bash "$NMSHIP" "$@" ) 2>&1 ); NMRC=$?; printf '%s\n' "$NMO" | sed 's/^/    | /'; }
+  echo "  shipped dated p2: SITTING_DATE $SL; derived next morning $SLN (GNU date) = $SLNA (plain arithmetic); neighbours $SLO, $SLN2"
+  t "DATED: the derived next morning of $SL is $SLN by GNU date and $SLNA by plain arithmetic (month and year ends included), the day before is $SLO (its next day is $SL), $SLN2 is two days on, and none is $SL" bash -c "[ '$SLN' = '$SLNA' ] && [ '$SLN' != '$SL' ] && [ '$SLO' != '$SL' ] && [ '$(nextday_awk "$SLO")' = '$SL' ] && [ '$(nextday_awk "$SLN")' = '$SLN2' ]"
+  ev44 a b sittingD "$ACD/afldb-r9-4.4.txt"; ev44 a b sittingD "$ACD/afldb-r9-4.5.txt"; echo '== afldb-verify-call (sitting D 4.6)' > "$ACD/afldb-r9-4.6.txt"
+  echo 'sitting D g0' > "$ACD/g0.txt"; echo 'GATE ACCEPT RELEASE-G0 GO transport=production (the sitting)' > "$ACD/accept.txt"; echo 0 > "$ACD/accept.exit"
+  touch -d '2 hours ago' "$ACD"/*; SHD=$(cd "$ACD" && sha256sum -- * | sort)
+  nmd_untouched() { [ "$(ls -A "$NHD")" = afldb-r9-accept ] && [ "$(cd "$ACD" && sha256sum -- * | sort)" = "$SHD" ] && [ ! -e "$ACD/.r1-next-morning" ]; }
+  nmd_pwrong() { nmrd preserve "$1"; [ "$NMRC" = 2 ] && grep -qF "STOP $1 is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '$SL')" <<< "$NMO" && grep -qF 'nothing was moved' <<< "$NMO" && nmd_untouched; }
+  for d in "$SLO" "$SLN" "$SLN2" 2026-12-08; do [ "$d" = "$SL" ] || t "DATED shipped: preserve $d (a real date, not the shipped p2's $SL): exit 2, nothing moved, no marker" nmd_pwrong "$d"; done
+  nmd_pok() { nmrd preserve "$SL"; [ "$NMRC" = 0 ] && grep -q "^NEXT-MORNING PRESERVED $NHD/afldb-r9-accept-sitting-$SL (6 files" <<< "$NMO" && grep -qx "sitting=$SL" "$ACD/.r1-next-morning" \
+    && [ "$(cd "$NHD/afldb-r9-accept-sitting-$SL" && sha256sum -- * | sort)" = "$SHD" ]; }
+  t "DATED shipped: preserve $SL (the shipped p2's own literal): exit 0, the six files moved byte-identical to afldb-r9-accept-sitting-$SL, the marker names $SL" nmd_pok
+  sleep 1.2   # the gate files below must be strictly newer than the marker
+  GOLD=$(gol "$VATD"); GOKD=$(gpass "$SLN" "$VATD")
+  nmd_clsx() { # CLASSIFY-DATE: the gate files are written first, so the date check alone decides
+    printf '%s\n' "$GOKD" > "$ACD/g0.txt"; printf 'ACCEPT owner-checks PASS\n%s\n' "$GOLD" > "$ACD/accept.txt"; echo 0 > "$ACD/accept.exit"; nmrd classify "$1"; }
+  nmd_cwrong() { local b; b=$(cd "$ACD" && find . -mindepth 1 | sort; cd "$ACD" && find . -type f -exec sha256sum {} + | sort); nmd_clsx "$1"
+    [ "$NMRC" = 2 ] && grep -qF "STOP classify $1: the next morning of the preserved sitting $SL (marker $ACD/.r1-next-morning) is $SLN, and classify takes exactly that date (the gate's G0DATE); nothing was classified" <<< "$NMO" && ! grep -q 'NEXT-MORNING RESULT' <<< "$NMO"; }
+  for d in "$SL" "$SLO" "$SLN2"; do t "DATED shipped: classify $d (a real date, not the derived $SLN) over a complete PASS set: exit 2, 'nothing was classified', no RESULT line" nmd_cwrong "$d"; done
+  nmd_cok() { nmd_clsx "$SLN"; [ "$NMRC" = 0 ] && grep -q '^NEXT-MORNING RESULT PASS: GATE ACCEPT RELEASE-G0 GO' <<< "$NMO" && grep -qF "for $SLN (the next morning of the sitting $SL; G0 verdict date=$SLN), are accepted" <<< "$NMO"; }
+  t "DATED shipped: classify $SLN (the derived next morning) over a GO and ONE OWNER VERDICT G0 PASS (date=$SLN): RESULT PASS, exit 0, names $SLN and the sitting $SL" nmd_cok
+  nmd_xwrong() { local b; b=$(ls "$NHD" | tr '\n' ' '); nmrd close "$1"; [ "$NMRC" = 2 ] && grep -qF "STOP close $1: the next morning of the preserved sitting $SL (marker $ACD/.r1-next-morning) is $SLN, and close takes exactly that date (the gate's G0DATE); nothing was moved" <<< "$NMO" \
+    && [ -f "$ACD/.r1-next-morning" ] && [ "$(ls "$NHD" | tr '\n' ' ')" = "$b" ] && ! grep -q '^NEXT-MORNING CLOSED' <<< "$NMO"; }
+  for d in "$SL" "$SLO" "$SLN2"; do t "DATED shipped: close $d (a real date, not the derived $SLN): exit 2, 'nothing was moved', the morning directory (marker included) in place, no archive created" nmd_xwrong "$d"; done
+  nmd_xok() { nmrd close "$SLN"; [ "$NMRC" = 0 ] && grep -q "^NEXT-MORNING CLOSED $NHD/afldb-r9-accept-morning-$SLN (sitting $SL, " <<< "$NMO" && [ ! -e "$ACD" ] && [ -f "$NHD/afldb-r9-accept-morning-$SLN/.r1-next-morning" ] \
+    && [ "$(ls "$NHD" | tr '\n' ' ')" = "afldb-r9-accept-morning-$SLN afldb-r9-accept-sitting-$SL " ]; }
+  t "DATED shipped: close $SLN (the derived date): the morning's directory moved to EXACTLY afldb-r9-accept-morning-$SLN, no afldb-r9-accept left, the sitting copy kept" nmd_xok
+fi
 
 # Month-end cycle (DEV FIXTURE sitting 2026-12-31): the next morning is 2027-01-01 (month and year roll over), derived, never typed.
 echo "  month-end cycle: fixture p2 SITTING_DATE 2026-12-31, its derived next morning 2027-01-01"
@@ -880,7 +1002,7 @@ for d in 2026-12-32 2027-00-01; do t "month-end: classify $d (not a date; the na
 t "month-end: a GO whose verdict date= is 2026-12-31 (the sitting day) is WRONG-DATE for $ND3, exit 1" nm_clsx "$ND3" 1 "^NEXT-MORNING RESULT WRONG-DATE: the gate accepted a G0 verdict for 2026-12-31, not 2027-01-01 (the next morning of the sitting 2026-12-31)" "$(gpass 2026-12-31 "$VAT3")" "$GOL3" 0
 for d in 2027-01-02 2026-12-31 2027-02-01; do t "month-end: close $d: exit 2 naming the derived 2027-01-01, nothing moved, no archive created" nm_closewrong "$d" "$ND3" "$SDT3"; done
 nm_close3() { nmr "$NH" close "$ND3"; [ "$NMRC" = 0 ] && grep -q "^NEXT-MORNING CLOSED $MD3 (sitting $SDT3, [0-9]* files incl. the marker" <<< "$NMO" && [ -d "$MD3" ] && [ -f "$MD3/.r1-next-morning" ] && [ -f "$MD3/g0.txt" ] && [ ! -e "$AC" ] && [ -f "$DEST3/afldb-r9-4.4.txt" ] \
-  && [ "$(lsm)" = "afldb-r9-accept-morning-2026-12-10 afldb-r9-accept-morning-2026-12-17 afldb-r9-accept-morning-2027-01-01 " ]; }
+  && [ "$(lsm)" = "afldb-r9-accept-morning-2026-12-10 afldb-r9-accept-morning-$ND2 afldb-r9-accept-morning-2027-01-01 " ]; }
 t "month-end: close $ND3 (the derived date): the archive is exactly $MD3 (the third and only new archive), the marker and gate files inside, no afldb-r9-accept left, the sitting copy kept" nm_close3
 
 echo "-- R. r1-ready.sh (finding (f); Astra r1 MED 3): the shipped bytes STOP on every pending input; a FIXTURE-NOT-APPROVED copy with every input filled PASSes (input 4 = ONE complete RUNBOOK section 6 statement); no network"
@@ -893,16 +1015,26 @@ PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/ba
 CKS=$W/cks; git init -q "$CKS"; mkdir -p "$CKS/$PK/scripts"; sed 's/^[0-9a-f]/0/' "$S/SHA256SUMS" > "$CKS/$PK/scripts/SHA256SUMS"; ckg "$CKS" 'FIXTURE an older re-pin'
 SREVO=$(git -C "$CKS" rev-parse HEAD); OLDMAN=$(sha256sum < "$CKS/$PK/scripts/SHA256SUMS" | cut -c1-64)
 cp -a "$S"/. "$CKS/$PK/scripts"/; ckg "$CKS" 'FIXTURE the staged scripts'; SREVS=$(git -C "$CKS" rev-parse HEAD); MANS=$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)
+# DATED PACKET: what r1-ready.sh reports on the SHIPPED bytes depends on the shipped literals. PENDING: sitting-date and window are PENDING inputs (five pending).
+# DATED: sitting-date, window and type-check PASS from the bytes alone, and the STOP names approval, endpoint and g0-date (three pending).
+if [ $DATED = 0 ]; then
+  RDSD_RE='^PENDING sitting-date: SITTING_DATE is PENDING'; RDWIN_RE='^PENDING window: '
+  RD5='5 input(s) pending (sitting-date window approval endpoint g0-date)'; RDPK='6 input(s) pending (packet sitting-date window approval endpoint g0-date)'; RDNM='6 input(s) pending (sitting-date window approval endpoint g0-date next-morning)'
+else
+  RDSD_RE="^READY sitting-date PASS $SL in P1, P2, P3 and r1-rawhead.sh"; RDWIN_RE="^READY window PASS cutoff $CU, restart by $RB (Australia/Melbourne)"
+  RD5='3 input(s) pending (approval endpoint g0-date)'; RDPK='4 input(s) pending (packet approval endpoint g0-date)'; RDNM='4 input(s) pending (approval endpoint g0-date next-morning)'
+fi
 rd_shipped() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q "^READY packet PASS staged scripts verify; manifest $MANS = SHA256SUMS at SREV4 ${SREVS:0:12}" <<< "$RDO" \
-  && grep -q '^READY next-morning PASS ' <<< "$RDO" && grep -q '^PENDING sitting-date: SITTING_DATE is PENDING' <<< "$RDO" && grep -q '^PENDING window: ' <<< "$RDO" \
+  && grep -q '^READY next-morning PASS ' <<< "$RDO" && grep -q "$RDSD_RE" <<< "$RDO" && grep -q "$RDWIN_RE" <<< "$RDO" \
+  && { [ $DATED = 0 ] || { ! grep -q '^PENDING sitting-date' <<< "$RDO" && ! grep -q '^PENDING window' <<< "$RDO"; }; } \
   && grep -qx "READY type-check PASS TC_EVIDENCE names CAND $CAND" <<< "$RDO" && grep -q '^PENDING approval: ' <<< "$RDO" && grep -q '^PENDING endpoint: ' <<< "$RDO" && grep -q '^PENDING g0-date: ' <<< "$RDO" \
-  && grep -q '^READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)' <<< "$RDO" && nonet; }
-t "r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes): packet and next-morning PASS, type-check PASS, five PENDING inputs, READY RESULT STOP, exit 1; no network" rd_shipped
+  && grep -qF "READY RESULT STOP: $RD5" <<< "$RDO" && nonet; }
+t "r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes; $([ $DATED = 1 ] && echo "DATED $SL: sitting-date, window and type-check PASS, three PENDING inputs approval endpoint g0-date" || echo 'PENDING literals: five PENDING inputs')): packet and next-morning PASS, type-check PASS, READY RESULT STOP, exit 1; no network" rd_shipped
 rd_args() { rdy "$S/r1-ready.sh" "$CKS" abc "$MANS"; [ "$RDRC" = 2 ] && grep -q 'STOP usage' <<< "$RDO"; }
 t "r1-ready.sh with a malformed SREV4: exit 2" rd_args
 rd_pk() { # SCRIPTDIR SREV MAN PATTERN: PENDING packet with PATTERN, six inputs pending, exit 1
   rdy "$1/r1-ready.sh" "$CKS" "$2" "$3"; [ "$RDRC" = 1 ] && grep -q -- "^PENDING packet: $4" <<< "$RDO" && ! grep -q '^READY packet PASS' <<< "$RDO" \
-  && grep -q '^READY RESULT STOP: 6 input(s) pending (packet sitting-date window approval endpoint g0-date)' <<< "$RDO" && nonet; }
+  && grep -qF "READY RESULT STOP: $RDPK" <<< "$RDO" && nonet; }
 t "R2-001: an older re-pin's SREV4 and digest (as copied from a stale approval) with the new bytes staged: PENDING packet, STOP" rd_pk "$S" "$SREVO" "$OLDMAN" "the staged SHA256SUMS is $MANS, not the manifest digest argument $OLDMAN"
 t "R2-001: the staged digest with an older re-pin's SREV4: PENDING packet (SREV4's manifest differs), STOP" rd_pk "$S" "$SREVO" "$MANS" "$SREVO:$PK/scripts/SHA256SUMS in $CKS is not the manifest $MANS"
 t "R2-001: an SREV4 that is not in the clone: PENDING packet, STOP" rd_pk "$S" "$(printf 'b%.0s' $(seq 1 40))" "$MANS" "bbbbbbbb"
@@ -910,13 +1042,13 @@ TP=$W/tampered; mkdir -p "$TP"; cp -a "$S"/. "$TP"/; echo '# tampered after stag
 t "R2-001: a staged member altered after the section 0 block: PENDING packet (does not verify), STOP" rd_pk "$TP" "$SREVS" "$MANS" "the staged scripts in $TP do not verify against their SHA256SUMS"
 mkdir -p "$RH/afldb-r9-accept"; printf 'sitting=2026-12-09\npreserved=x\nat=1\n' > "$RH/afldb-r9-accept/.r1-next-morning"
 rd_nm() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q '^PENDING next-morning: .*afldb-r9-accept/.r1-next-morning exists (2026-12-09): run that cycle.s row N step (6) close first' <<< "$RDO" \
-  && grep -q '^READY RESULT STOP: 6 input(s) pending (sitting-date window approval endpoint g0-date next-morning)' <<< "$RDO"; }
+  && grep -qF "READY RESULT STOP: $RDNM" <<< "$RDO"; }
 t "R2-002: an unclosed next-morning marker from an earlier cycle under HOME: PENDING next-morning, STOP" rd_nm
 rm -r -- "$RH/afldb-r9-accept"
 SDX=$(TZ=Australia/Melbourne date +%F); NDX=$(date -u -d "$SDX + 1 day" +%F); FX=$W/readyfx; CKX=$W/ckfx
 mkdir -p "$FX"; cp -a "$S"/. "$FX"/
-for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do sed -i "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/$f"; done
-sed -i -e "s|^CUTOFF_LOCAL='PENDING'.*\$|CUTOFF_LOCAL='$SDX 11:30'   # FIXTURE-NOT-APPROVED|" -e "s|^RESTART_BY_LOCAL='PENDING'.*\$|RESTART_BY_LOCAL='$SDX 11:35'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p4-gate-promote.sh"
+for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do sed -i "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/$f"; done   # any shipped literal (PENDING or the date) -> today (the FIXTURE)
+sed -i -e "s|^CUTOFF_LOCAL='[^']*'.*\$|CUTOFF_LOCAL='$SDX 11:30'   # FIXTURE-NOT-APPROVED|" -e "s|^RESTART_BY_LOCAL='[^']*'.*\$|RESTART_BY_LOCAL='$SDX 11:35'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p4-gate-promote.sh"
 fx_diff() { local f n=0; for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-p4-gate-promote.sh; do n=$((n + $(diff "$S/$f" "$FX/$f" | grep -c '^>'))); done
   [ "$n" = 6 ] && [ "$(diff -r "$S" "$FX" | grep '^>' | grep -vc 'FIXTURE-NOT-APPROVED')" = 0 ]; }
 t "the fixture copy differs from the shipped scripts only by six FIXTURE-NOT-APPROVED literal lines (four SITTING_DATE, CUTOFF_LOCAL, RESTART_BY_LOCAL)" fx_diff
@@ -966,7 +1098,7 @@ t "fixture with r1-rawhead.sh's SITTING_DATE different from the other three: PEN
 sed -i "s|^SITTING_DATE='$NDX'|SITTING_DATE='$SDX'|" "$FX/r1-rawhead.sh"
 sed -i "s|^TC_EVIDENCE='[^']*'|TC_EVIDENCE='PENDING'|" "$FX/r1-p3-build.sh"; fxsync
 t "fixture with TC_EVIDENCE PENDING: PENDING type-check, STOP" rd_fx 1 '^PENDING type-check: '
-cp "$S/r1-p3-build.sh" "$FX/r1-p3-build.sh"; sed -i "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p3-build.sh"; fxsync
+cp "$S/r1-p3-build.sh" "$FX/r1-p3-build.sh"; sed -i "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p3-build.sh"; fxsync
 t "fixture restored: READY RESULT PASS again" rd_fx_pass
 # Astra r1 MED 3: the approval row. Every negative leaves every OTHER input passing, so exactly one input (approval) is pending.
 rd_ap() { # FRAGMENT: exit 1; READY RESULT STOP names approval alone; its one PENDING line carries FRAGMENT; no READY approval PASS; no network
