@@ -1,5 +1,9 @@
 # D4 successor packet: rehearsal and type-check evidence (1 December 2026; D4 amended 2 December 2026)
 
+**Astra r1, 2 December 2026 (later).** Astra reviewed head `afe99c12` and raised three MED findings (P2 fetch failure, row N date
+binding, row 0 approval validation). They and LOW R2-008 and R2-012 are fixed in the scripts (SREV4 `5a52f7cd`, manifest `02654dfd…`;
+runs 24–27): see [Astra r1](#astra-r1-2-december-2026-astras-review-of-afe99c12) at the end. Release and R6 stay **NO-GO**.
+
 **D4 amended, 2 December 2026.** The owner amended D4: CAND is now `a21eeb05c18f9885bb7fc7605e056a92201f23de` (PR #8, merged by
 merge commit; PREP = `main` = `1175f212491f92d5bf81b080a00a683646839cbd`; `afldb-gate-reviewed` moved under a lease from object
 `bab01eb0…` to `a9cbdb93ab90478ad4e919e80026863ecddbe228`, which peels to PREP). The six PR #7 review findings (a)–(f) are fixed
@@ -252,3 +256,50 @@ Superseded: SREV4 `13c176a0` / `076612e5…`.
   `59a39c20`). The scripts are byte-identical from `59a39c20` to the head of this branch.
 - **By byte identity:** the type-check result (runs 11 and 18) is about CAND's export (tar sha256 `e3ce879f…`), which the re-pin does
   not touch, and `tc-d4.sh` is unchanged; it was not re-run. Runs 13–19 are superseded by runs 20–23 for the script bytes.
+
+## Astra r1 (2 December 2026): Astra's review of `afe99c12`
+
+Astra reviewed the pushed head `afe99c12` (SREV4 `59a39c20`, manifest `9613bd23…`) and raised three MED findings. The owner asked
+for these and the related LOW items R2-008 and R2-012 to be fixed together; re-pin r2 above had recorded the LOWs but not changed them.
+Nothing was installed, production was not contacted and the tag was not moved. Release and R6 stay **NO-GO**. The following stay
+**PENDING**: the sitting date and window, the off-host endpoint, the verify-bundle re-dating, the owner approval and Astra's re-review.
+The run records are in `.phaneslight/returns/succd4-astra1-20261202/` (local working memory, not committed).
+
+### Packet commits (Astra r1)
+
+| Name | Commit | Contents |
+|---|---|---|
+| SREV4 (Astra r1) | `5a52f7cdd0d8b18311db84c683b59199fdf25a27` | Scripts: five members changed (`r1-p2-ff.sh`, `r1-next-morning.sh`, `r1-ready.sh`, `r1-p4-gate-promote.sh`, `r1-rawhead.sh`), 13 members in all. `scripts/SHA256SUMS` sha256 `02654dfd2130616bdc696c6068a5759be5e1c0947f83b23183e2fa7162b5e8cc`. Rehearsal sections N, R and RH and the P4 ordering tests. Phase 4 scenarios `op-p2-fetch` and `p4-sitting-date`. `printed-check.sh` section N-ws |
+| R3 (tested) | `695835867f68058b6349527ecba737d6abe0d453` | RUNBOOK: §0 is SREV4 Astra r1 with the pin above; rows 0, 4, 5, 8 and N; §4a rows 4 and 5; §6 reading rules. PINS §5. `AMENDED.diff` regenerated against the 1 Dec SREV4 `f83c19cc` |
+
+Superseded: SREV4 `59a39c20` / `9613bd23…` (re-pin r2) and `13c176a0` / `076612e5…`.
+
+### Disposition (Astra r1)
+
+| Id | Grade | Finding (short) | Disposition |
+|---|---|---|---|
+| Astra MED 1 | MED | P2 ignored a failed `git fetch origin` inside `p2_checks` (called as `p2_checks \|\| exit 1`, so errexit is off), so a cached `origin/main` = PREP could pass | **Fixed.** `git fetch origin \|\| { local rc=$?; echo "STOP git fetch origin failed (exit $rc): …"; return 1; }`.<br>**Proof, run 25 `op-p2-fetch`:** the real caller runs with a cached `origin/main` = PREP and an unavailable remote. Result: exit 1 and `STOP git fetch origin failed`. There is no `origin/main = ` line and no `P2 RESULT PASS`. HEAD, `origin/main` and status are unchanged, and node is never called.<br>**Teeth:** the previous bytes print `origin/main = PREP` and move HEAD.<br>**Successful-fetch control:** with a reachable remote, the same caller reaches `origin/main = PREP`, `PASS CAND is an ancestor` and `PASS checkout HEAD = CAND`. The container has no systemd, so `release.mjs status` cannot run there and `P2 RESULT PASS` is never printed. Run 24's `P2 checks, every pin and --ff-only from OLD` is the full successful path on DEV systemd |
+| Astra MED 2 | MED | Row N: `classify` and `close` took any date after the sitting, so a GO for a different morning could PASS | **Fixed.**<br>- The next date is derived from the marker's sitting date (`date -u -d "<sitting> + 1 day"`).<br>- `classify` and `close` STOP unless the requested date equals the derived date. They exit 2 and nothing is classified or moved.<br>- `classify` PASS requires the checker's GO line and exit 0, plus all of the following in `g0.txt`: exactly one `OWNER VERDICT ` line; that line is a `G0 PASS transport=production` verdict with exactly one `date=`; its `g0a-at=` equals the GO's `verdict-at=`; its `date=` equals the derived date. Otherwise the result is `RESULT EVIDENCE` or `RESULT WRONG-DATE`.<br>- `close` archives only to `~/afldb-r9-accept-morning-<derived date>`.<br>- `preserve` accepts only the staged P2's `SITTING_DATE` literal.<br>**Proof, run 24 section N:** a GO for the wrong day; a missing date and two dates; two verdicts; a `g0a-at` mismatch; wrong close dates, with the evidence checksum unchanged; the 2026-12-31 → 2027-01-01 rollover, with the exact archive path.<br>**Proof, run 27 N-ws:** the staged bytes in Git Bash, the same rollover, and three more literal next-day checks |
+| Astra MED 3 | MED | Row 0: six independent substring checks accepted a partially filled or scattered approval | **Fixed.** Row 0 input 4 accepts only one complete §6 statement, after normalising whitespace and backticks. Its fields must equal their packet inputs:<br>- date = the staged `SITTING_DATE`;<br>- cutoff and restart = P4's literals;<br>- start < cutoff, and restart ≤ end;<br>- CAND as pinned;<br>- SREV4 and manifest = the §0 values;<br>- verify pin = sha256 of `review-fixes-r7-20261128/verify/SHA256SUMS` at the clone's HEAD.<br>The statement must also include "Production release only" and the reboot exclusion. The file may contain no placeholder or `PENDING`, and no second statement or stray field anywhere else.<br>**Proof, run 24 section R:**<br>- Positive control: a fixture labelled `FIXTURE-NOT-APPROVED`.<br>- Negative control: the inline OLD six-substring test passes a partially filled template, and `r1-ready.sh` STOPs on the same template before row 1 (`READY RESULT STOP: 1 input(s) pending (approval)`).<br>- Further negatives: one per field; two statements; scattered fields; conflicting text before and after; a reworded sentence; no verify packet; no APPROVAL.<br>The shipped packet still STOPs with five pending inputs (runs 24 and 27) |
+| R2-008 | LOW | P4 had no sitting-date check | **Fixed.** `r1_sitting_date "${CUTOFF_LOCAL%% *}"` runs after the 30-minute check and before the checkout check and the lease.<br>**Proof:** run 24 ordering tests. Run 25 `p4-sitting-date`: with the cutoff tomorrow or yesterday, P4 exits 1 before the checkout check, the lease, the links or node; with the cutoff today, it passes the date check |
+| R2-012a | LOW | Row 0's endpoint input read as a qualification | **Fixed (wording).** Input 5 reports `pin present: … (whether it is qualified is judged by G0 at row 1, not here)`, and RUNBOOK row 0 says so |
+| R2-012b | LOW | Raw-head wrote its baseline even on a FAIL | **Fixed.**<br>- Only a passing sample is written to the baseline path. The write is create-exclusive, so an existing file is never replaced.<br>- A failing sample goes to `<baseline>.FAILED-<UTC>.json`, and the existing baseline is reported unchanged.<br>- `check` refuses a baseline whose `pass` is not true.<br>**Proof:** run 24 section RH (a)–(e), against a stub serving a wrong title; the existing baseline's sha256 is unchanged |
+
+### Runs (Astra r1)
+
+| # | Run (RID) | Commit | Where | Caller exit | Verdict | What it established |
+|---|---|---|---|---|---|---|
+| 24 | `rehearsal/d4reh7-run.txt` (`rehearse-d4-run.sh R3 d4reh7`) | R3 | DEV workspace + systemd user units | 0 | `D4 REHEARSAL DRIVER RESULT PASS (405 passed, 0 skipped; residue none; ssh exit 0)` | Every check of run 20, plus: section N (rewritten); section R (statement form, negative control and battery); section RH (raw-head baseline and diagnostic); the P4 sitting-date ordering tests |
+| 25 | `phase4/d4p4r5-run.txt` (`d4p4-run.sh R3 d4p4r5`) | R3 | DEV docker, CAND's real `release.mjs` | 0 | `D4 PHASE4 HARNESS RESULT PASS (20 of 20 scenarios; residue 0 containers, 0 images, 0 workspaces)` | Run 21's 18 scenarios, plus `p4-sitting-date` and `op-p2-fetch`. `op-p2-fetch` covers an unavailable remote, teeth from the previous bytes (the SREV4 r2 blob) and a successful-fetch control |
+| 26 | `succ4/D4S5-run.txt` (`succ4-block-test.sh R3 D4S5`) | R3 | workstation | 0 | `SUCC4 HARNESS RESULT PASS (13 of 13)` | The §0 block as printed at R3 discovers SREV4 `5a52f7cd` and pin `02654dfd…` |
+| 27 | `printed/pc4-run.txt` (`printed-check.sh R3 pc4`) | R3 | workstation | 0 | `PRINTED CHECK RESULT PASS: 50 passed, 0 failed` | Run 23's checks against the R3 RUNBOOK, plus section N-ws: the staged `r1-next-morning.sh` beside the staged P2 in Git Bash. N-ws covers the shipped `PENDING` refusal, a wrong literal, and month-end and leap-year next days with exact archive paths. Row 0 as printed still STOPs with five pending inputs |
+
+### Fresh results and byte identity (Astra r1)
+
+- **Fresh at SREV4 Astra r1:**
+  - runs 24 and 25: scripts exported from R3, whose `scripts/` equals `5a52f7cd`'s;
+  - runs 26 and 27: the RUNBOOK at R3, whose §0 block stages `5a52f7cd`.
+
+  Runs 20–23 are superseded for the script bytes.
+- **By byte identity:** the type-check result (runs 11 and 18) was not re-run. It is about the export of CAND `a21eeb05` (tar sha256
+  `e3ce879f…`), which this round does not touch, and `tc-d4.sh` is unchanged since run 18.
