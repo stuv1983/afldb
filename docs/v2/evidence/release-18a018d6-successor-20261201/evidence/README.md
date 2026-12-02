@@ -1,4 +1,11 @@
-# D4 successor packet: rehearsal and type-check evidence (1 December 2026; D4 amended 2 December 2026)
+# D4 successor packet: rehearsal and type-check evidence (1 December 2026; D4 amended 2 December 2026; dated 2 December 2026)
+
+**Dated packet, 2 December 2026 (evening).** The owner supplied the sitting date 2026-12-02, window 21:00–23:00, cutoff 22:00 and restart
+deadline 22:05. The six literals and the G0 verify packet were re-dated in one commit (SREV4 and REV `3ba4f3ea`, manifest `3549d933…`,
+`P_VERIFY` `1064e016…`, `P_BUNDLE` `4f80528e…`); the 2 Dec sitting is **NO-GO** (no qualified off-host endpoint, among other unmet inputs;
+RUNBOOK §2, [SITTING-20261202.md](../SITTING-20261202.md)). The F-005 acceptance checks and the final DEV rehearsals are recorded in
+[Dated packet](#dated-packet-2-december-2026-sitting-date-2026-12-02-window-2100-to-2300) at the end. The dated bytes are NOT reviewed by Astra, NOT
+approved and NOT installed, and are usable for no sitting.
 
 **Astra r1, 2 December 2026 (later).** Astra reviewed head `afe99c12` and raised three MED findings (P2 fetch failure, row N date
 binding, row 0 approval validation). They and LOW R2-008 and R2-012 are fixed in the scripts (first SREV4 `5a52f7cd`, runs 24–27; after
@@ -73,7 +80,8 @@ Every run file carries its own secret scan; each "match" in the `phase4` and `re
 
 - Production state (checkout HEAD, the unpromoted `17822b29e6de-dbJRijbyEKVd4WDNTmOju`, `/run/afldb-access`) is not observed.
 - G0 / verify-bundle gates: they still accept only 24–29 Nov (`g0-core.sh:18`, `afldb-verify-call.sh:91,:378`); re-dating needs a
-  new pin, review and owner reinstall (RUNBOOK §5).
+  new pin, review and owner reinstall (RUNBOOK §5). *(2 Dec, dated packet: re-dated in place to accept 2026-12-02 and 2026-12-03
+  only; not reviewed, not reinstalled; RUNBOOK §5 item 2.)*
 - The off-host endpoint: `review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT` is absent (fail-closed).
 - R6 (section K of the 17822b29 rehearsal): NO-GO and not amended.
 
@@ -203,7 +211,7 @@ is empty); nothing under `release-17822b29-20261124/` or `backlog-20261121/` cha
 
 ### Still not rehearsed (2 Dec)
 
-Unchanged from the 1 Dec list: production state, the G0 / verify-bundle gates (24–29 Nov only), the off-host endpoint, R6. The
+Unchanged from the 1 Dec list: production state, the G0 / verify-bundle gates (24–29 Nov only; 2 Dec, dated packet: 2026-12-02 and 2026-12-03 only, not reinstalled), the off-host endpoint, R6. The
 owner's G0 path in row N is not run (its classification is proved on fixtures); real production P1–P6 never ran.
 
 ## Re-pin r2 (2 December 2026): the independent review of the delivered packet

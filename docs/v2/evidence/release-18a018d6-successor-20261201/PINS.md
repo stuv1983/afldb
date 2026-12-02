@@ -18,9 +18,10 @@ Roles: **CAND** `a21eeb05c18f9885bb7fc7605e056a92201f23de` (the release candidat
 `1175f212491f92d5bf81b080a00a683646839cbd` (`main` and the peeled `afldb-gate-reviewed`, tag object `a9cbdb93`, 2 Dec; PREP; was `dbbfc524`, tag object `bab01eb0`); **OLD** `17822b29e6de2b6248cd7ada4221800fd81e0003` (stale candidate);
 **SERVE** `7d92042fd11010eaa20966e2f49ae7a93e286568` (serving, rollback target); **TESTED** `6953898083f184e9624996dc97b74884e5262250`
 (Astra's reviewed application); **REV** `b83a71307e53f82ba92d1d113ea10cfb1c84df9d` (installed-bundle revision); **SREV4** = the tested
-commit of this directory's `scripts/` (RUNBOOK §0).
+commit of this directory's `scripts/` (RUNBOOK §0). **Dated packet (2 Dec):** `REV` moved to `3ba4f3eac1373cfbc518ba3af644bb8da317d19f`, the same commit as
+`SREV4`, because the re-dated G0 verify packet changed with the dated scripts in one commit (F-007); the roles stay distinct.
 
-Pin classes: **C** candidate-dependent (re-derived here); **W** date/window (PENDING owner input); **L** live production state
+Pin classes: **C** candidate-dependent (re-derived here); **W** date/window (owner input; dated 2 Dec: 2026-12-02, 21:00–23:00, cutoff 22:00, restart 22:05; the 2 Dec sitting is NO-GO, RUNBOOK §2); **L** live production state
 (cannot be verified without production; checked by P1/P2 on the day); **I** invariant (byte-identical at REV, CAND and BASE).
 
 ## 1. Commands the operator actually runs, and what each selects
@@ -32,7 +33,7 @@ Pin classes: **C** candidate-dependent (re-derived here); **W** date/window (PEN
 | 3 | WS | OP §A `ws-stage`, `ws-send` | `git archive REV` of `$R7/backup`, `$R7/verify`, `$R8/owner-checks`, `$R10/phase4`, `tools/maintenance/backup.sh` | I |
 | 4 | ADM-ROOT | OP §A `adm-vars`, `adm-stage`, `adm-backup-stage`, `adm-verify-stage`, `ws-sendkey` | the staged bytes vs the pin table | I |
 | 5 | WS | OP §A `ws-v7` with `PINREV=<qualification pin commit>` | `git archive PINREV` of `$R7/verify` and `$R9/offhost` (QUALIFIED-ENDPOINT: **absent**) | I + **W** (endpoint PENDING) |
-| 6 | WS | OP §A `ws-4.6`, `ws-gate-g0` with `G0DATE=<date>` | `$V7/afldb-verify-call.sh g0 <date>` → installed `g0-core.sh` (accepts 2026-11-24..29 only, :18; wrapper :378, `AEDT` :91) | **W** (expired) |
+| 6 | WS | OP §A `ws-4.6`, `ws-gate-g0` with `G0DATE=<date>` | `$V7/afldb-verify-call.sh g0 <date>` → installed `g0-core.sh` (accepts 2026-12-02 and 2026-12-03 only, :18; wrapper :378, `AEDT` :91; re-dated in place 2 Dec, not yet reinstalled) | **W** (dated) |
 | 7 | WS | OP §A `ws-accept` | `$CK/$R9/accept/afldb-gate-accept.sh` (D2 limits :163-166); authority: `main` = tag = `CK` | I + L (authority) |
 | 8 | ADM-ROOT | OP §A `adm-hold`, later `adm-use-restart` | `$P4/afldb-phase4.sh` (`P_PHASE4`) | I |
 | 0 | WS | RUNBOOK §4 row 0 `r1-ready.sh` | the staged scripts and Git objects of the owner's clone; no network | C, W |
@@ -87,13 +88,18 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 | `tsconfig.json` | `5aba1478ee44dd0c6e48585777ebf0066cf2a97c529b0e4445c7c7d3e9958d6d` |
 | `package.json` | `f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f` |
 
-## 3. Invariant pins (class I): byte-identical at REV `b83a7130`, CAND and BASE
+## 3. Owner-path pins at REV `3ba4f3ea` (dated packet, 2 Dec)
+
+Class I (byte-identical at the old REV `b83a7130`, CAND, BASE and the dated `REV`): `P_ACCEPT`, `P_PHASE4`, `P_BACKUP`, `P_OWNERCHECKS`. Re-pinned
+by the re-dated verify packet (RUNBOOK §5 item 2): `P_VERIFY` and `P_BUNDLE`, derived with `git show 3ba4f3ea:<path> | sha256sum` and
+checked by the F-005 acceptance checks (evidence README, "Dated packet"). Superseded, never to be used: `REV` `b83a71307e53f82ba92d1d113ea10cfb1c84df9d`,
+`P_VERIFY` `60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f`, `P_BUNDLE` `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` (they accept only 24–29 Nov).
 
 | Pin | sha256 of the manifest | Path |
 |---|---|---|
 | `P_ACCEPT` | `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5` (checker blob `44394298`) | `review-fixes-r9-20261128/accept/SHA256SUMS` |
-| `P_VERIFY` | `60650b37cd07427d0850003cf3db6577ef9a771f9ea3f2dcda2b8ece0ab8dd5f` | `review-fixes-r7-20261128/verify/SHA256SUMS` |
-| `P_BUNDLE` | `059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba` | `review-fixes-r7-20261128/verify/bundle/SHA256SUMS` |
+| `P_VERIFY` | `1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7` (re-dated 2 Dec) | `review-fixes-r7-20261128/verify/SHA256SUMS` |
+| `P_BUNDLE` | `4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820` (re-dated 2 Dec; = the wrapper's `BUNDLE_SHA`) | `review-fixes-r7-20261128/verify/bundle/SHA256SUMS` |
 | `P_PHASE4` | `d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80` | `review-fixes-r10-20261128/phase4/SHA256SUMS` |
 | `P_BACKUP` | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` | `review-fixes-r7-20261128/backup/SHA256SUMS` |
 | `P_OWNERCHECKS` | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` | `review-fixes-r8-20261128/owner-checks/SHA256SUMS` |
@@ -103,10 +109,10 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 
 | Where | What | Disposition |
 |---|---|---|
-| `scripts/r1-p1-precheck.sh`, `r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-rawhead.sh` `SITTING_DATE` | the sitting date | `PENDING` literals; STOP before any lease, node call or checkout change (RUNBOOK §2) |
-| `scripts/r1-p4-gate-promote.sh` `CUTOFF_LOCAL`, `RESTART_BY_LOCAL` | sitting cutoff and restart deadline (at most 30 min apart) | `PENDING` literals; STOP (RUNBOOK §2) |
+| `scripts/r1-p1-precheck.sh`, `r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-rawhead.sh` `SITTING_DATE` | the sitting date | `'2026-12-02'` (dated 2 Dec); STOP on any other Melbourne day before any lease, node call or checkout change (RUNBOOK §2) |
+| `scripts/r1-p4-gate-promote.sh` `CUTOFF_LOCAL`, `RESTART_BY_LOCAL` | sitting cutoff and restart deadline (at most 30 min apart) | `'2026-12-02 22:00'` and `'2026-12-02 22:05'` (dated 2 Dec; RUNBOOK §2) |
 | `scripts/r1-p3-build.sh` `TC_EVIDENCE` | the type-check evidence | names CAND `a21eeb05` and evidence README run 11 (was `PENDING`) |
-| `verify/bundle/g0-core.sh`:18, `verify/afldb-verify-call.sh`:91, :378 | G0 accepts 2026-11-24..29; fixed AEDT offset | expired; needs a re-dated verify packet (RUNBOOK §5.2) |
+| `verify/bundle/g0-core.sh`:18, `verify/afldb-verify-call.sh`:91, :378 | G0 accepts 2026-12-02 and 2026-12-03; fixed AEDT offset (both +11:00, DEV zoneinfo) | re-dated in place 2 Dec (RUNBOOK §5.2); Astra's review and the owner's reinstall pending |
 | `verify/bundle/a2-core.sh`:174, `r6-pre-verify.sh` | R6 A-2 on 2026-11-25 | R6 NO-GO |
 | `review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT` | qualified off-host endpoint | absent = fail closed (RUNBOOK §5.3) |
 | OP §A `ws-gate-g0` `G0DATE=` | the gate date | owner input on the day |
@@ -115,11 +121,13 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 
 ## 5. The new packet's own pins
 
-`SREV4` = `1ccc333fb156f4081b0a24d5129a9bde5a96ec9e` and the `scripts/SHA256SUMS` digest `834afaa91eb6c0fb2f85326065a09d73433fb3347537f80d75f8b54c3e859644`
-(13 members, 14 entries; Astra r1 parser round after the review of `576b0ba2`: row 0 validates the whole approval file as a regular plain-ASCII file, with the fixes from the independent review of `e284bb78`; only `r1-ready.sh` changed) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
+`SREV4` = `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` and the `scripts/SHA256SUMS` digest `3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c`
+(13 members, 14 entries; the dated packet, 2 Dec: the six literals and the role comments, [DATED.diff](DATED.diff)) are in RUNBOOK §0; each member's sha256 is
+in `scripts/SHA256SUMS`. Superseded: `1ccc333f…` / `834afaa9…` (Astra r1 parser round after the review of `576b0ba2`: row 0 validates the whole approval file as a regular plain-ASCII file, with the fixes from the independent review of `e284bb78`; only `r1-ready.sh` changed) are in RUNBOOK §0; each member's sha256 is in `scripts/SHA256SUMS`.
 Superseded: `52ebcced…` / `6f36ea6a…` (2 Dec, the first form of the parser round, tested at `e284bb78`), `b95e0940…` / `88a0eace…` (2 Dec, Astra r1 with the fixes from the independent review of `ad281598`; head `576b0ba2`), `5a52f7cd…` / `02654dfd…` (2 Dec, Astra r1 before its independent review), `59a39c20…` / `9613bd23…` (2 Dec, re-pin r2), `13c176a0…` / `076612e5…` (2 Dec, first D4-amended pin) and the 1 Dec `f83c19cc…` / `fe9431c5…` (11 members).
 The approval's verify-packet field is not pinned here: row 0 requires it to equal both the sha256 of `review-fixes-r7-20261128/verify/SHA256SUMS`
-and the one `P_VERIFY=` value in `review-fixes-r8-20261128/OWNER-PROCEDURE.md`, both at the owner's clone HEAD (today `60650b37…` above, which
-accepts only 24–29 Nov; a re-dated packet changes both, RUNBOOK §5 item 2). `AMENDED.diff` shows every member at the new `SREV4` against the 1 Dec one.
+and the one `P_VERIFY=` value in `review-fixes-r8-20261128/OWNER-PROCEDURE.md`, both at the owner's clone HEAD (after the dated packet `1064e016…` above,
+which accepts only 2026-12-02 and 2026-12-03; any later re-dating changes both, RUNBOOK §5 item 2). `DATED.diff` shows every member at the dated `SREV4`
+against `1ccc333f` and the verify packet against `b83a7130`; `AMENDED.diff` shows every member at the Astra r1 `SREV4` against the 1 Dec one.
 `PREDECESSOR.diff` shows each member against its predecessor at CAND (`review-fixes-r12-20261129/successor/` for P2–P5,
 `release-17822b29-20261124/scripts/` for the rest).

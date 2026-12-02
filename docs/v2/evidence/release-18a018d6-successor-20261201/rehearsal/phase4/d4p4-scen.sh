@@ -34,8 +34,8 @@
 #      the date gate). p4-script-negatives and every earlier scenario are unchanged.
 #   7. DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026): every scenario that depends on the shipped literals (SITTING_DATE in P1, P2, P3 and r1-rawhead.sh;
 #      CUTOFF_LOCAL and RESTART_BY_LOCAL in P4) now READS them from the sent bytes (lit_state) and takes one of two branches. The PENDING branch is the
-#      earlier behaviour, assertion for assertion. The DATED branch (SITTING_DATE a YYYY-MM-DD, CUTOFF_LOCAL = "<date> 11:30", RESTART_BY_LOCAL =
-#      "<date> 11:35"; shape asserted) asserts, on the REAL clock (today is never the sitting date; asserted), that the SHIPPED scripts STOP with
+#      earlier behaviour, assertion for assertion. The DATED branch (SITTING_DATE a YYYY-MM-DD, CUTOFF_LOCAL = "<date> HH:MM", RESTART_BY_LOCAL =
+#      "<date> HH:MM" 300 s later; shape asserted, times read from the literals: delta review D-001) asserts, on the REAL clock (today is never the sitting date; asserted), that the SHIPPED scripts STOP with
 #      `STOP today is <today> (Australia/Melbourne), not the approved sitting date <SL>` before any lease, node call or git call, and writes nothing
 #      under /home/arm. op-pending is renamed op-date-gate (both branches). Every fixture-dated copy (op-p1-gate, op-p2-fetch, p4-sitting-date) is now
 #      made by a sed that re-dates ANY literal (='[^']*'), so the copies work whatever the shipped literal is.
@@ -45,8 +45,8 @@
 #      The shim is proved effective (a control call reads the fake instant) and, without it on PATH, the same call reads the real clock. With the clock
 #      at the sitting date the SHIPPED P1, P2, P3 and rawhead (baseline) pass the date gate and reach their next gate; one day earlier and one day later
 #      they STOP; the midnight edges are tested to the millisecond; P2 fast-forwards to exactly CAND with the matching PREP and STOPs `unexpected remote
-#      drift` with the stale one; the SHIPPED P4 is run at 11:29:59.999 and 11:30:00.000 (permitted: reaches its host-gate step) and at 11:30:00.001 and
-#      11:31 (STOP past the promotion cutoff, links unchanged). In the PENDING branch the two scenarios only prove the shim and that a fake clock
+#      drift` with the stale one; the SHIPPED P4 is run at CU - 1 ms and CU (permitted: reaches its host-gate step) and at CU + 1 ms and
+#      CU + 60 s (STOP past the promotion cutoff, links unchanged). In the PENDING branch the two scenarios only prove the shim and that a fake clock
 #      cannot open the PENDING gate. Rawhead CHECK mode has no real-date gate (it reads the literal only for the baseline file name): the dated branch
 #      records that instead of expecting a date STOP (finding W1-001).
 # Usage: bash d4p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
@@ -382,8 +382,9 @@ lit_state() { # reads the shipped literals from the sent bytes; sets SLV CUV RBV
     need "shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING" $?
   else
     DATED=1
-    [[ $SLV =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SLV" +%F 2> /dev/null)" = "$SLV" ] && [ "$CUV" = "$SLV 11:30" ] && [ "$RBV" = "$SLV 11:35" ]
-    need "shipped literals (DATED branch): one real date '$SLV' in P1, P2, P3 and rawhead, CUTOFF_LOCAL '$SLV 11:30', RESTART_BY_LOCAL '$SLV 11:35' (got '$SLV' '$CUV' '$RBV')" $?
+    [[ $SLV =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SLV" +%F 2> /dev/null)" = "$SLV" ] && HMRE='^([01][0-9]|2[0-3]):[0-5][0-9]$' \
+      && [[ $CUV == "$SLV "* && ${CUV#"$SLV "} =~ $HMRE && $RBV == "$SLV "* && ${RBV#"$SLV "} =~ $HMRE ]] && [ $(( $(TZ=Australia/Melbourne date -d "$RBV" +%s) - $(TZ=Australia/Melbourne date -d "$CUV" +%s) )) = 300 ]
+    need "shipped literals (DATED branch): one real date '$SLV' in P1, P2, P3 and rawhead, CUTOFF_LOCAL and RESTART_BY_LOCAL '$SLV HH:MM', restart = cutoff + 300 s (got '$SLV' '$CUV' '$RBV')" $?
     [ "$TD" != "$SLV" ]; need "today in Australia/Melbourne ($TD) is not the sitting date $SLV (the real-clock STOP checks, and the fixture-dated copies, need a different day; never rehearse on the sitting day itself)" $?
   fi
   L FIXTURE "shipped literals: SITTING_DATE '$SLV', CUTOFF_LOCAL '$CUV', RESTART_BY_LOCAL '$RBV': the $([ $DATED = 1 ] && echo DATED || echo PENDING) branch; today in Australia/Melbourne is $TD"
@@ -771,10 +772,10 @@ p4-script-negatives)   # d4 (c): the NEW r1-p4-gate-promote.sh. Sourced with R1_
     has "$OUT" "STOP P4 runs only on the approved sitting date"; need "and prints 'STOP P4 runs only on the approved sitting date'" $?
     ! has "$OUT" PENDING && ! has "$OUT" "PASS sitting date" && ! has "$OUT" "PASS checkout" && ! grep -qE '^STOP (cannot read HEAD|checkout)' <<< "$OUT"; need "no PENDING text, no PASS line, and the checkout check was never reached" $?
     CE=$(asarm /usr/bin/bash -c "export R1_LIB_ONLY=1; . $P4S; p4_cutoff \"\$CUTOFF_LOCAL\"" 2> /dev/null < /dev/null); RE2=$(asarm /usr/bin/bash -c "export R1_LIB_ONLY=1; . $P4S; p4_cutoff \"\$RESTART_BY_LOCAL\" 'restart deadline'" 2> /dev/null < /dev/null)
-    [ "$CE" = "$(TZ=Australia/Melbourne date -d "$SLV 11:30" +%s)" ] && [ "$RE2" = "$(TZ=Australia/Melbourne date -d "$SLV 11:35" +%s)" ] && [ $(( RE2 - CE )) = 300 ]
-    need "the shipped literals read as real Australia/Melbourne times: cutoff $CE = $SLV 11:30, restart $RE2 = $SLV 11:35, restart - cutoff = 300 s (5 minutes, within the 30-minute rule)" $?
+    [ "$CE" = "$(TZ=Australia/Melbourne date -d "$CUV" +%s)" ] && [ "$RE2" = "$(TZ=Australia/Melbourne date -d "$RBV" +%s)" ] && [ $(( RE2 - CE )) = 300 ]
+    need "the shipped literals read as real Australia/Melbourne times: cutoff $CE = $CUV, restart $RE2 = $RBV, restart - cutoff = 300 s (5 minutes, within the 30-minute rule)" $?
     [ "$(grep -cF 'no later than $RESTART_BY_LOCAL (Australia/Melbourne)' $P4S)" = 1 ]; need "the printed 'P4 RESULT PROMOTED ... no later than <RESTART_BY_LOCAL> (Australia/Melbourne)' line names the restart deadline literal" $?
-    XW="whole script STOPs on the sitting date (real clock) exit 1 before the lease and any link; shipped literals $SLV 11:30/11:35 read back, restart-cutoff=300 s"
+    XW="whole script STOPs on the sitting date (real clock) exit 1 before the lease and any link; shipped literals $CUV/$RBV read back, restart-cutoff=300 s"
   fi
   ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ -z "$(lessees)" ]; need "no use lease was taken: no LEASE line, no /run/afldb-access, no lessee" $?
   ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote"; need "neither the host-gate nor the promote step was reached" $?
@@ -1119,10 +1120,10 @@ op-clock)              # DATED PACKET (2 Dec 2026): the SHIPPED P1, P2, P3 and r
     hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none; no_record; lock_free
     X="DATED $SLV: fake clock effective; P1/P2/P3/rawhead-baseline pass the date gate at SL (00:00:00.000, 10:45, 23:59:59.999; own timestamp reads the fake instant) and reach their next gate,STOP at SL-1 (23:59:59.000, 23:59:59.999, 10:45) and SL+1 (00:00:00.000, 10:45) before any lease/node/git call,P2 matching PREP=HEAD CAND,stale PREP=STOP unexpected remote drift (HEAD OLD),P3=lease then STOP not CAND,P1 clean OLD=PASS start checkout"
   fi;;
-op-p4-clock)           # DATED PACKET (2 Dec 2026): the SHIPPED r1-p4-gate-promote.sh under the fake clock at the sitting date SL (cutoff SL 11:30, restart SL 11:35). Whole script in
-                       # operator form as arm inside an ACTIVE r12 hold, the checkout clean at CAND, the links at current=7d92042f previous=c8d4202a: at 11:29:59.999 and 11:30:00.000
+op-p4-clock)           # DATED PACKET (2 Dec 2026): the SHIPPED r1-p4-gate-promote.sh under the fake clock at the sitting date SL (cutoff and restart read from the shipped literals; 2 Dec: SL 22:00, SL 22:05). Whole script in
+                       # operator form as arm inside an ACTIVE r12 hold, the checkout clean at CAND, the links at current=7d92042f previous=c8d4202a: at CU - 1 ms and CU
                        # the cutoff check PERMITS (the run reaches `== R1 P4 host-gate`; what the container's host gate then does is recorded, never required, and the links must be
-                       # unchanged); at 11:30:00.001 and 11:31:00.000 it STOPs `past the promotion cutoff` before the host gate, links unchanged; at SL-1 and SL+1 the sitting-date gate
+                       # unchanged); at CU + 1 ms and CU + 60 s it STOPs `past the promotion cutoff` before the host gate, links unchanged; at SL-1 and SL+1 the sitting-date gate
                        # STOPs before the lease. The same four instants are run at library level (R1_LIB_ONLY=1: p4_cutoff of both literals, NOW_MS = the shimmed `date +%s%3N`,
                        # p4_before_cutoff), and restart - cutoff is 300 s. PENDING branch: the shim control and the PENDING STOP under a fake clock only.
   op_fixture; clk_setup; lit_state; clk_control; clk_stage
@@ -1135,9 +1136,10 @@ op-p4-clock)           # DATED PACKET (2 Dec 2026): the SHIPPED r1-p4-gate-promo
   else
     ZA=$(TZ=Australia/Melbourne date -d "$SLV 12:00" +%Z); SLm=$(dshift "$SLV" -1); SLp=$(dshift "$SLV" 1)
     [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST on $SLV (it reads '$ZA')" $?
-    CUE=$(TZ=Australia/Melbourne date -d "$SLV 11:30" +%s); RBE=$(TZ=Australia/Melbourne date -d "$SLV 11:35" +%s)
-    [ $(( RBE - CUE )) = 300 ]; need "the restart deadline ($SLV 11:35) is 300 s (5 minutes) after the cutoff ($SLV 11:30); the P4 30-minute rule allows up to 1800 s" $?
-    BD=("11:29:59.999|$(fk "$SLV 11:29:59" 999)|PERMITTED" "11:30:00.000|$(fk "$SLV 11:30:00" 0)|PERMITTED" "11:30:00.001|$(fk "$SLV 11:30:00" 1)|REFUSED" "11:31:00.000|$(fk "$SLV 11:31:00" 0)|REFUSED")
+    CUE=$(TZ=Australia/Melbourne date -d "$CUV" +%s); RBE=$(TZ=Australia/Melbourne date -d "$RBV" +%s)   # the shipped literals (D-001: never assumed)
+    [ $(( RBE - CUE )) = 300 ]; need "the restart deadline ($RBV) is 300 s (5 minutes) after the cutoff ($CUV); the P4 30-minute rule allows up to 1800 s" $?
+    hms() { TZ=Australia/Melbourne date -d "@$1" +%T; }   # labels only
+    BD=("$(hms $(( CUE - 1 ))).999|$(( CUE * 1000 - 1 ))|PERMITTED" "$(hms $CUE).000|$(( CUE * 1000 ))|PERMITTED" "$(hms $CUE).001|$(( CUE * 1000 + 1 ))|REFUSED" "$(hms $(( CUE + 60 ))).000|$(( (CUE + 60) * 1000 ))|REFUSED")
     cat > /srv/op-p4-lib.sh << 'LIB'
 export R1_LIB_ONLY=1; . "$1"
 c=$(p4_cutoff "$CUTOFF_LOCAL") || { echo "LIB CUTOFF-STOP $c"; exit 1; }
@@ -1177,7 +1179,7 @@ LIB
     done
     ln_none
     hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none; no_record; lock_free
-    X="DATED $SLV 11:30/11:35 (restart-cutoff=300 s): library+whole script: 11:29:59.999 and 11:30:00.000 PERMITTED (reach '== R1 P4 host-gate', links unchanged),11:30:00.001 and 11:31:00.000 REFUSED 'STOP past the promotion cutoff' (host-gate never reached, links unchanged),SL-1/SL+1 STOP the sitting date before the lease"
+    X="DATED $CUV/$RBV (restart-cutoff=300 s): library+whole script: $(hms $(( CUE - 1 ))).999 and $(hms $CUE).000 PERMITTED (reach '== R1 P4 host-gate', links unchanged),$(hms $CUE).001 and $(hms $(( CUE + 60 ))).000 REFUSED 'STOP past the promotion cutoff' (host-gate never reached, links unchanged),SL-1/SL+1 STOP the sitting date before the lease"
   fi;;
 *) echo "STOP unknown scenario $N"; exit 2;;
 esac

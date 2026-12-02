@@ -66,10 +66,11 @@
 #      main 1175f212 as PREP STOPs on its unchanged drift check (section E). PREP is read on the day by RUNBOOK section 0a (printed-check.sh).
 #  17. DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026): section 0 reads the shipped SITTING_DATE (P1, P2, P3, rawhead), CUTOFF_LOCAL and RESTART_BY_LOCAL
 #      from the staged bytes and the run takes one of two branches. PENDING (all six literals PENDING): every earlier assertion, unchanged. DATED
-#      (SITTING_DATE one real date SL, CUTOFF_LOCAL 'SL 11:30', RESTART_BY_LOCAL 'SL 11:35', RB - CU = 5 minutes; the rehearsal day must not be SL):
+#      (SITTING_DATE one real date SL, CUTOFF_LOCAL 'SL HH:MM', RESTART_BY_LOCAL 'SL HH:MM', RB - CU = 5 minutes; the rehearsal day must not be SL;
+#      the times are read from the shipped literals, never assumed: delta review D-001, 2 Dec evening window 22:00/22:05):
 #      the PENDING-literal assertions are replaced by the dated ones (A3: the shipped sitting date on the real clock STOPs, and under the fake clock
 #      passes at SL 00:00:00.000 / 10:45 / 23:59:59.999 and STOPs at SL-1 and SL+1 including the midnight edges; P4: the shipped literals read as real
-#      epochs 300 s apart and the cutoff check PERMITS 11:29:59.999 and 11:30:00.000, REFUSES 11:30:00.001 and 11:31:00; N: the SHIPPED r1-next-morning.sh
+#      epochs 300 s apart and the cutoff check PERMITS CU - 1 ms and CU, REFUSES CU + 1 ms and CU + 60 s; N: the SHIPPED r1-next-morning.sh
 #      beside the SHIPPED dated p2 preserves SL only and classifies/closes only the derived SL+1; R: r1-ready.sh on the dated shipped bytes). Fixture
 #      dates (FIXD, SDT2, ND2, SDX) are moved off SL when they would collide. The FAKE CLOCK is a PATH-first `date` SHIM written by section 0 and used
 #      only through atclock (no libfaketime on DEV): called without -d/--date/-r/-f/-s it runs `/usr/bin/date -d "@<FAKE_NOW_MS>" <same args>`, else it
@@ -136,8 +137,8 @@ t "the node_modules package-lock sha256 is a21eeb05's $LOCK_SHA (unchanged since
 [ "$F" = 0 ] || { echo "STOP node_modules does not match CAND's package-lock.json (or its lock file is not at $LOCKF)"; exit 1; }
 
 # DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026; header item 17): read the shipped literals from the staged bytes and branch. DATED=0: every literal is PENDING
-# (the earlier assertions, unchanged). DATED=1: SITTING_DATE is one real YYYY-MM-DD in P1, P2, P3 and rawhead, CUTOFF_LOCAL = "<SL> 11:30" and
-# RESTART_BY_LOCAL = "<SL> 11:35" (the 30-minute rule: 5 minutes). The FAKE CLOCK is a PATH-first `date` SHIM used only by the harness (no libfaketime on DEV):
+# (the earlier assertions, unchanged). DATED=1: SITTING_DATE is one real YYYY-MM-DD in P1, P2, P3 and rawhead, CUTOFF_LOCAL = "<SL> HH:MM" and
+# RESTART_BY_LOCAL = "<SL> HH:MM" exactly 300 s later (the 30-minute rule: 5 minutes; times read from the literals, D-001). The FAKE CLOCK is a PATH-first `date` SHIM used only by the harness (no libfaketime on DEV):
 # called without -d/--date/-r/-f/-s it runs `/usr/bin/date -d "@<FAKE_NOW_MS as seconds.millis>" <same args>`, else it execs the real date unchanged. The
 # shipped scripts are never modified to obtain it.
 nextday_awk() { # YYYY-MM-DD: the next calendar date by plain arithmetic, independent of GNU date (a cross-check, month and year ends included)
@@ -151,8 +152,9 @@ TODAY=$(TZ=Australia/Melbourne date +%F)
 if [ "$SL" = PENDING ]; then DATED=0
   t "shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING" bash -c "[ '$CU' = PENDING ] && [ '$RB' = PENDING ]"
 else DATED=1
-  dated_shape() { [[ $SL =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SL" +%F 2> /dev/null)" = "$SL" ] && [ "$CU" = "$SL 11:30" ] && [ "$RB" = "$SL 11:35" ]; }
-  t "shipped literals (DATED branch): one real date '$SL' in P1, P2, P3 and rawhead; CUTOFF_LOCAL '$SL 11:30' and RESTART_BY_LOCAL '$SL 11:35' (got '$CU' '$RB')" dated_shape
+  dated_shape() { local hm='([01][0-9]|2[0-3]):[0-5][0-9]' c r; [[ $SL =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SL" +%F 2> /dev/null)" = "$SL" ] \
+    && [[ $CU =~ ^$SL\ $hm$ ]] && [[ $RB =~ ^$SL\ $hm$ ]] && c=$(TZ=Australia/Melbourne date -d "$CU" +%s) && r=$(TZ=Australia/Melbourne date -d "$RB" +%s) && [ $(( r - c )) = 300 ]; }
+  t "shipped literals (DATED branch): one real date '$SL' in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL '$SL HH:MM', restart = cutoff + 300 s (got '$CU' '$RB')" dated_shape
   t "today in Australia/Melbourne ($TODAY) is not the sitting date $SL (the real-clock STOP checks and the fixture-dated copies need a different day; never rehearse on the sitting day itself)" bash -c "[ '$TODAY' != '$SL' ]"
 fi
 echo "  shipped literals: SITTING_DATE '$SL', CUTOFF_LOCAL '$CU', RESTART_BY_LOCAL '$RB' -> the $([ $DATED = 1 ] && echo DATED || echo PENDING) branch"
@@ -714,7 +716,7 @@ P4=$S/r1-p4-gate-promote.sh
 p4c() { ( R1_LIB_ONLY=1; . "$1"; shift; p4_cutoff "$@" ) 2>&1; }
 p4_pending_literals() { [ "$(grep -c "^CUTOFF_LOCAL='$CU'" "$P4")" = 1 ] && [ "$(grep -c "^RESTART_BY_LOCAL='$RB'" "$P4")" = 1 ] \
   && [ "$(grep -c '^CUTOFF_LOCAL=' "$P4")" = 1 ] && [ "$(grep -c '^RESTART_BY_LOCAL=' "$P4")" = 1 ] \
-  && ( R1_LIB_ONLY=1; . "$P4"; [ "$CUTOFF_LOCAL" = "$CU" ] && [ "$RESTART_BY_LOCAL" = "$RB" ] ); }   # DATED PACKET: $CU/$RB are the shipped literals (PENDING, or '<SL> 11:30' / '<SL> 11:35')
+  && ( R1_LIB_ONLY=1; . "$P4"; [ "$CUTOFF_LOCAL" = "$CU" ] && [ "$RESTART_BY_LOCAL" = "$RB" ] ); }   # DATED PACKET: $CU/$RB are the shipped literals (PENDING, or '<SL> HH:MM' / '<SL> HH:MM' read from the shipped bytes)
 p4_stops() { local out rc; out=$(p4c "$P4" "$1" "${2:-}"); rc=$?; echo "  p4_cutoff '$1'${2:+ ($2)} -> rc=$rc: $out"
   [ "$rc" = 1 ] && [[ $out == STOP* ]] && { [ -z "${3:-}" ] || grep -q -- "$3" <<< "$out"; }; }
 t "the shipped P4 has CUTOFF_LOCAL '$CU' and RESTART_BY_LOCAL '$RB' (one line each; read back by sourcing)" p4_pending_literals
@@ -737,15 +739,16 @@ tn "p4_before_cutoff 1 ms after the cutoff -> non-zero (refused from 1 ms later)
 t "p4_before_cutoff rejects a malformed epoch or ms value with exit 2"               p4bc_malformed
 if [ $DATED = 1 ]; then   # DATED PACKET: the SHIPPED literals through p4_cutoff / p4_before_cutoff, the clock being the fake clock at the sitting date
   CUE=$(TZ=Australia/Melbourne date -d "$CU" +%s); RBE=$(TZ=Australia/Melbourne date -d "$RB" +%s)
-  CUI=$(date -u -d "$SL 11:30 $(TZ=Australia/Melbourne date -d "$SL 12:00" +%z)" +%s)   # an independent route: the zone's numeric offset on that day
+  CUI=$(date -u -d "$CU $(TZ=Australia/Melbourne date -d "$SL 12:00" +%z)" +%s)   # an independent route: the zone's numeric offset on that day
   p4_shipped() { local c r; c=$(p4c "$P4" "$CU" ""); r=$(p4c "$P4" "$RB" "restart deadline"); echo "  p4_cutoff '$CU' -> $c; '$RB' -> $r (date -d: $CUE, $RBE; offset route: $CUI)"
     [[ $c =~ ^[0-9]{10}$ && $r =~ ^[0-9]{10}$ ]] && [ "$c" = "$CUE" ] && [ "$c" = "$CUI" ] && [ "$r" = "$RBE" ] && [ $(( r - c )) = 300 ] && [ $(( r - c )) -le 1800 ]; }
   t "DATED: p4_cutoff of the shipped literals '$CU' and '$RB' read as ten-digit epochs equal to GNU date -d and to the zone-offset route, and RB - CU = 300 s (5 minutes; the 30-minute rule allows 1800 s)" p4_shipped
   p4_clk() { local ms=$1 want=$2 o; o=$(atclock "$ms" bash -c 'R1_LIB_ONLY=1; . "$1"; N=$(date +%s%3N); if p4_before_cutoff "$2" "$N"; then echo "$N PERMITTED"; else echo "$N REFUSED"; fi' _ "$P4" "$CUE" 2>&1); echo "  [clock $ms] -> $o"; [ "$o" = "$ms $want" ]; }
-  t "DATED: fake clock $SL 11:29:59.999 -> the cutoff check PERMITS"                p4_clk "$(fkms "$SL 11:29:59" 999)" PERMITTED
-  t "DATED: fake clock $SL 11:30:00.000 (exactly the cutoff) -> PERMITS"            p4_clk "$(fkms "$SL 11:30:00" 0)" PERMITTED
-  t "DATED: fake clock $SL 11:30:00.001 (1 ms past the cutoff) -> REFUSES"           p4_clk "$(fkms "$SL 11:30:00" 1)" REFUSED
-  t "DATED: fake clock $SL 11:31:00.000 -> REFUSES"                                 p4_clk "$(fkms "$SL 11:31:00" 0)" REFUSED
+  mel() { TZ=Australia/Melbourne date -d "@$1" '+%F %T'; }   # EPOCH -> Melbourne wall time (labels only; the instants come from CUE, D-001)
+  t "DATED: fake clock $(mel $(( CUE - 1 ))).999 (1 ms before the cutoff) -> the cutoff check PERMITS" p4_clk "$(( CUE * 1000 - 1 ))" PERMITTED
+  t "DATED: fake clock $(mel "$CUE").000 (exactly the cutoff) -> PERMITS"                p4_clk "$(( CUE * 1000 ))" PERMITTED
+  t "DATED: fake clock $(mel "$CUE").001 (1 ms past the cutoff) -> REFUSES"              p4_clk "$(( CUE * 1000 + 1 ))" REFUSED
+  t "DATED: fake clock $(mel $(( CUE + 60 ))).000 (60 s past the cutoff) -> REFUSES"     p4_clk "$(( (CUE + 60) * 1000 ))" REFUSED
 fi
 # The FIXTURE mutation: a copy of P4 in the private workspace whose two literals hold a FIXTURE value, every changed line labelled.
 MUT=$W/mutated; MCTL=$W/control; mkdir -p "$MUT" "$MCTL"; cp -a "$S"/. "$MUT"/; cp -a "$S"/. "$MCTL"/
