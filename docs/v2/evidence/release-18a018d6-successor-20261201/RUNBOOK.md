@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Release candidate (CAND, the build target) | `a21eeb05c18f9885bb7fc7605e056a92201f23de`, release ids `a21eeb05c18f-<BUILD_ID>`. D4 amended (owner, 2 Dec): it replaces `18a018d6` (D4, 1 Dec), which replaced `17822b29` ([decision record](../../../../issues.md), ISSUE-351). CAND = `18a018d6` plus the typings fix to `tests/deploy-release.test.ts` (+4/−2, PR #8, AFLDB-ISSUE-378); every other path is byte-identical (`deploy/release.mjs` blob `7b192a9a`, `package-lock.json` `984b4422…`). |
-| Reviewed base (BASE = PREP) | `origin/main` = `1175f212491f92d5bf81b080a00a683646839cbd` on 2 Dec, the merge of PR #8 (parents `dbbfc524`, `a21eeb05`; tree = CAND's tree `fe67e5d1`). The tag `afldb-gate-reviewed` (object `a9cbdb93ab90478ad4e919e80026863ecddbe228`, previously `bab01eb041917bf70c43b7fb7c1726b69a251e52`) peels to it. BASE is the PREP that P1/P2 compare with `origin/main`; it is never built. P2 builds CAND exactly. |
+| Reviewed base (PREP) | **Not a packet literal (dated packet, 2 Dec).** PREP is the commit that `main` and the peeled tag `afldb-gate-reviewed` both name **on the day**, read from the authority remote and verified by the printed §0a block (`PREP VERIFIED <40-hex>`), which rows 0, 3 and 5 require. Merging this packet moves `main` (and the owner must move the tag to it, §5 item 5); a later owner commit (the approval file) moves both again; §0a always yields the current one, so no commit has to carry the previous merge SHA. PREP is never built: P1/P2 compare it with `origin/main` (P2's drift refusal is unchanged) and P2 builds CAND exactly. History: `1175f212` (2 Dec, the merge of PR #8; tag object `a9cbdb93`), then `d28d716007e681a3d13329fa27672fd068416b9c` (2 Dec, the merge of PR #7, M^1 `1175f212`, M^2 `585a606d`, tree `b8e29f54`; tag object `bf763ae87861812313c79da2473729a9e510f45a` peels to it), the base this dated revision was prepared from. |
 | Stale candidates | OLD `17822b29e6de2b6248cd7ada4221800fd81e0003`: its `deploy/release.mjs` (blob `a0c82aa2`) has neither `--access-hold` nor `--not-after`, so every path that would release it STOPs (§4; Phase 4 scenario `hostgate-old-tool`). The production checkout was left at OLD by the 24 Nov P2 ([sitting record](../release-17822b29-20261124/SITTING-20261124.md):198). The superseded CAND `18a018d6` is not a start state either (P1/P2 refuse it). |
 | Serving now, rollback target (live state, re-checked by P1 on the day) | `7d92042fd110-XWruOm_9nLCSMY8nGPqYU` (revision `7d92042f`), previous `c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC`, as recorded on 24 Nov. |
 | Scripts | `scripts/` in this directory, thirteen members plus `SHA256SUMS` (fourteen entries), staged only from `SREV4` (§0). Nothing is staged from the historical `release-17822b29-20261124/scripts/`. |
@@ -73,6 +73,32 @@ STOP before row 0 unless the thirteen member lines say `OK` and the last line is
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
 
+### 0a. PREP: obtain and verify the reviewed `main` (same shell, directly after §0, before row 0)
+
+PREP is **never a packet literal**. Merging this packet moves `main`, and so does any later owner commit (the approval file, an
+endpoint pin), so no committed file can name the commit that will be `main` on the day without needing yet another commit. PREP is
+therefore read from the authority remote on the day and verified before any row uses it. The block is one checked chain: it sets
+`PREP` only when every check passed and prints `PREP VERIFIED <40-hex>`; otherwise it prints `PREP STOP`, leaves `PREP` unset and
+returns 1.
+
+```bash
+unset PREP PU4 PL4 PM4 PD4 PT4 PS4
+if : "${SUCC4:?}" && PU4=https://github.com/stuv1983/afldb.git && [ "$(git -C /d/dev/afldb remote get-url origin)" = "$PU4" ] && PL4=$(git -C /d/dev/afldb ls-remote -- "$PU4" refs/heads/main refs/tags/afldb-gate-reviewed 'refs/tags/afldb-gate-reviewed^{}') && PM4=$(awk -F'\t' '$2 == "refs/heads/main" { print $1 }' <<< "$PL4") && PD4=$(awk -F'\t' '$2 == "refs/tags/afldb-gate-reviewed" { print $1 }' <<< "$PL4") && PT4=$(awk -F'\t' '$2 == "refs/tags/afldb-gate-reviewed^{}" { print $1 }' <<< "$PL4") && PT4=${PT4:-$PD4} && echo "PREP READ origin=$PU4 main=$PM4 afldb-gate-reviewed=$PT4" && [[ $PM4 =~ ^[0-9a-f]{40}$ ]] && [ "$PT4" = "$PM4" ] && [ "$(git -C /d/dev/afldb rev-parse --verify --quiet refs/remotes/origin/main)" = "$PM4" ] && [ "$(git -C /d/dev/afldb rev-parse --verify --quiet HEAD)" = "$PM4" ] && git -C /d/dev/afldb merge-base --is-ancestor "$SREV4" "$PM4" && git -C /d/dev/afldb merge-base --is-ancestor a21eeb05c18f9885bb7fc7605e056a92201f23de "$PM4" && PS4=$(git -C /d/dev/afldb cat-file blob "$PM4:$SD4/SHA256SUMS" | sha256sum) && [ "${PS4:0:64}" = "${SM4:0:64}" ]; then PREP=$PM4; echo "PREP VERIFIED $PREP"; else unset PREP; echo "PREP STOP"; false; fi
+```
+
+STOP before row 0 unless the last line is `PREP VERIFIED <40-hex>`. The block requires, from **one** `git ls-remote` snapshot of the
+authority remote (the constant URL the `ws-accept` checker uses; the clone's `origin` must be that URL), read by exact ref name (a
+pattern matches by tail, so an exact-name parse is required), with its exit status checked: `refs/heads/main` is one 40-hex commit;
+`afldb-gate-reviewed` names the same commit (peeled `^{}` for the annotated tag; a lightweight tag is read directly, as the checker
+reads it); the clone's `origin/main` (the §0 `fetch`) and the clone's `HEAD` are that commit (row 0 reads the approval, the endpoint
+pin and the verify packet at the clone's `HEAD`, and `ws-accept` requires the checker checkout to be `main` = tag); `SREV4` and CAND
+are ancestors of it (a squash merge, which would orphan `SREV4`, STOPs); and the `scripts/SHA256SUMS` committed at it is the manifest
+§0 verified (so the `main` being released ships exactly the staged scripts). Rows 0, 3 and 5 start with `: "${PREP:?}"`, so a shell
+in which this block did not pass cannot run them. `PREP` is consumed by P1 (which checks `git ls-remote origin refs/heads/main` =
+PREP on the host) and P2 (which STOPs on a failed `git fetch origin` and on `origin/main` ≠ PREP, "unexpected remote drift", and
+requires CAND to be an ancestor of PREP); both checks are unchanged, so `main` moving between this block and P2 still STOPs. If
+`main` or the tag moves after this block, repeat §0a (and row 0) in a new shell; never type a SHA in its place.
+
 ## 1. What CAND changes, and the tested basis
 
 * `17822b29..CAND` changes six non-record files (pinned as one raw-delta digest in P2, `D4_DELTA` `37bfa08a…`): `deploy/release.mjs`
@@ -116,7 +142,7 @@ Unchanged from the historical RUNBOOK §3. CAND's supervisor blob equals OLD's, 
 ## 4. Procedure (rows that select a script)
 
 Claude runs each arm row with `S='C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb'`, only after §0 printed `SUCC4 VERIFIED`,
-only after row 0 printed `READY RESULT PASS`, and only under a new owner approval statement (§6). The owner rows are OWNER-PROCEDURE §A
+only after §0a printed `PREP VERIFIED` in the same shell, only after row 0 printed `READY RESULT PASS`, and only under a new owner approval statement (§6). The owner rows are OWNER-PROCEDURE §A
 blocks, as printed there. **Directly after row 0 prints `READY RESULT PASS`**, in the same shell, make the sitting's evidence
 directory once: `SIT=~/afldb-d4-sitting-<SITTING_DATE> && mkdir -- "$SIT"` (STOP if it already exists; never reuse an earlier
 sitting's directory). So `$SIT` exists before any production row, including a rollback entered from rows 8–12. Rows 13, 14 and R
@@ -128,12 +154,12 @@ each refusal: [evidence README](evidence/README.md).
 
 | Order | Step | Command | PASS line |
 |---|---|---|---|
-| 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the four `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD **being exactly one complete §6 statement and nothing else** (Astra r1, whole file: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered, any heading or other text before or after the statement, a file that is not plain ASCII or not a regular file, or a verify packet that is not `OWNER-PROCEDURE.md`'s one `P_VERIFY` is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. Today: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
+| 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && : "${PREP:?}" && [ "$(git -C /d/dev/afldb rev-parse HEAD)" = "$PREP" ] && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). In a shell where §0a did not print `PREP VERIFIED`, or with the clone's `HEAD` no longer PREP, the prefix fails and nothing runs. Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the four `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD **being exactly one complete §6 statement and nothing else** (Astra r1, whole file: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered, any heading or other text before or after the statement, a file that is not plain ASCII or not a regular file, or a verify packet that is not `OWNER-PROCEDURE.md`'s one `P_VERIFY` is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. Today: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
 | 1 | **G0** (owner path) and acceptance | OWNER-PROCEDURE §A `ws-vars`, `ws-kh`, `ws-v7`, `ws-4.6`, `ws-gate-g0` with `G0DATE=<the sitting date>`, `ws-accept` | `GATE ACCEPT RELEASE-G0 GO transport=production` (historical §4.1). **Blocked today (§5 items 2, 3, 5)** |
 | 2 | **H** access hold | §A `adm-hold` with the GO's `access-epoch=` and `boot=` | `PHASE4 HOLD ACTIVE hold-id=<HOLD_ID>` |
-| 3 | **P1** serving release and route | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" \| $S bash -s -- <PREP>` | `P1 RESULT PASS`. Before any checkout tool runs it requires: the sitting date; `git status` to **succeed** with empty output; HEAD on `main` and one of 7d92042f, 17822b29 or CAND; the `afldb` service `ActiveState=active` and `NRestarts=0` (otherwise STOP, never PASS) |
+| 3 | **P1** serving release and route | `: "${SUCC4:?}" && : "${PREP:?}" && tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" \| $S bash -s -- "$PREP"` | `P1 RESULT PASS`. Before any checkout tool runs it requires: the sitting date; `git status` to **succeed** with empty output; HEAD on `main` and one of 7d92042f, 17822b29 or CAND; the `afldb` service `ActiveState=active` and `NRestarts=0` (otherwise STOP, never PASS) |
 | 4 | **Baseline** raw head | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-rawhead.sh" \| $S bash -s -- baseline <UNACCEPTED_YEARS>` | `RAWHEAD RESULT baseline PASS` and `RAWHEAD BASELINE WRITTEN …`; it writes `/home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json` (dated, F-006; never overwritten) **only from a passing sample** (Astra r1, R2-012b). A failing sample prints `RAWHEAD RESULT baseline FAIL` and `RAWHEAD DIAGNOSTIC …` and is kept only as `…-<SITTING_DATE>.FAILED-<UTC time>.json`; the baseline path stays free, so the row may be repeated the same day (owner decides). A connection error leaves no file at all |
-| 5 | **P2** fast-forward to CAND exactly | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p2-ff.sh" \| $S bash -s -- <PREP> <HOLD_ID>` | `LEASE ACTIVE …`, `origin/main = <PREP>`, `P2 RESULT PASS`, HEAD = CAND. If `git fetch origin` fails, P2 prints `STOP git fetch origin failed (exit …)` and exits 1 before reading `origin/main` (Astra r1 MED 1: a cached `origin/main` is never taken for the remote's); HEAD and the working tree are unchanged |
+| 5 | **P2** fast-forward to CAND exactly | `: "${SUCC4:?}" && : "${PREP:?}" && tr -d '\r' < "$SUCC4/r1-p2-ff.sh" \| $S bash -s -- "$PREP" <HOLD_ID>` | `LEASE ACTIVE …`, `origin/main = <PREP>` (the §0a value), `P2 RESULT PASS`, HEAD = CAND. If `git fetch origin` fails, P2 prints `STOP git fetch origin failed (exit …)` and exits 1 before reading `origin/main` (Astra r1 MED 1: a cached `origin/main` is never taken for the remote's); HEAD and the working tree are unchanged |
 | 6 | **P3** build CAND | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p3-build.sh" \| $S bash -s -- <HOLD_ID>` | `LEASE ACTIVE …`, `P3 build finished`, `LOG …` (it checks HEAD = CAND and a clean checkout under the lease, then builds with the type-check evidence above) |
 | 7 | **P3b** | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p3b-build-check.sh" \| MSYS_NO_PATHCONV=1 $S bash -s -- <LOG>` | `P3b RESULT BUILD PASS a21eeb05c18f-…` |
 | 8 | **P4** host gate + promote (owner present) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p4-gate-promote.sh" \| $S bash -s -- <NEW_ID> <HOLD_ID>` | `PASS sitting date …`, `LEASE ACTIVE …`, both `… ENFORCED …` lines exactly once, `P4 RESULT PROMOTED`. Before the checkout check and the lease it requires today's Australia/Melbourne date to be the date of `CUTOFF_LOCAL` (Astra r1, R2-008), so a leftover unpromoted build is never promoted on another day. Today it STOPs: `STOP promotion cutoff PENDING` |
@@ -190,12 +216,17 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
    G0 answers `qualification=none` and STOPs, and row 0 STOPs. Creating it is Stu's qualification act (QUALIFY-OFFHOST.md).
 4. **Owner installs and Phases 0–4** of OWNER-PROCEDURE, unchanged.
 5. **Authority after merge.** `ws-accept`'s checker requires `refs/heads/main` and `afldb-gate-reviewed` to name one commit and the
-   checker checkout to be it. Merging this branch moves `main`; the owner must then move the tag to the new `main` (or `failed=authority`).
-   Merge with a merge commit only: a squash makes `SREV4` unreachable from `main` and voids §0.
+   checker checkout to be it. Merging this branch moves `main`; the owner must then move the tag to the new `main` (or `failed=authority`),
+   and again after every later commit to `main` (the approval file included), and check out that commit in the clone `/d/dev/afldb`
+   (§0a requires the clone's `HEAD` = `main` = the tag). Merge with a merge commit only: a squash makes `SREV4` unreachable from `main`
+   and voids §0 (§0a STOPs on it).
 6. **R6 scripts** still bind 17822b29 release ids and 25 Nov: R6 stays NO-GO and needs its own amendment.
 7. **Live production state** assumed from the 24 Nov record and re-checked only on the day by P1/P2: checkout at OLD (or 7d92042f/CAND),
    `current`/`previous` links, the leftover unpromoted `17822b29e6de-dbJRijbyEKVd4WDNTmOju` (obsolete; P1 records it).
-8. **Astra's review** of this packet, and a new owner approval statement naming `SREV4`, the manifest pin and the window.
+8. **Astra's review** of this packet, and a new owner approval statement naming `SREV4`, the manifest pin and the window. Recorded
+   2 Dec (owner, via the main session): Astra gave **OVERALL: PASS** for the prepared, unapproved packet at `585a606d` (PR #7 head,
+   merged as `d28d7160`) and confirmed CAND `a21eeb05`. That verdict covers the undated packet only; the dated revision prepared from
+   `d28d7160` (§0a and the dated literals) is new bytes and **needs Astra's review** before the owner's §6 approval.
 
 ## 6. Owner approval statement (template only; not approved)
 

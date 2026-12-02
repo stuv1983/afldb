@@ -4,6 +4,12 @@
 Every class C value below was re-derived on 2 Dec from Git objects with the commands shown; the 1 Dec values that changed are kept
 in brackets as history. `18a018d6` (the 1 Dec CAND) is superseded and is not a start state.
 
+**Dated packet (2 Dec, prepared from `main` = `d28d716007e681a3d13329fa27672fd068416b9c`, the merge of PR #7).** BASE/PREP is **no
+longer a pinned value**: it is class **L** (live), read on the day by RUNBOOK §0a from one `git ls-remote` of the authority remote
+(`refs/heads/main` = peeled `afldb-gate-reviewed` = the owner's clone `origin/main` and `HEAD`, with `SREV4` and CAND ancestors and the
+scripts manifest at it equal to the §0 pin). `1175f212` and then `d28d7160` were `main` on 2 Dec; neither is a literal in any member.
+The candidate-dependent pins below do not depend on PREP (P2 derives them from SERVE, OLD and CAND), so they are unchanged.
+
 Every value below was derived with read-only Git from Git objects (`git rev-parse <rev>:<path>` for the blob id,
 `git show <rev>:<path> | sha256sum` for the bytes), never from a working tree. The same commands reproduce the old 17822b29 pins
 exactly (`DELTA` `a5a86e97…`, `DELTA_EXEC` `519f54c5…`, `TREE_APP` `a8c3623f…`), which validates the method.
@@ -31,6 +37,7 @@ Pin classes: **C** candidate-dependent (re-derived here); **W** date/window (PEN
 | 8 | ADM-ROOT | OP §A `adm-hold`, later `adm-use-restart` | `$P4/afldb-phase4.sh` (`P_PHASE4`) | I |
 | 0 | WS | RUNBOOK §4 row 0 `r1-ready.sh` | the staged scripts and Git objects of the owner's clone; no network | C, W |
 | 9 | WS | RUNBOOK §0 `SREV4` block | `git archive SREV4 SD4`, manifest pin, 14 entries (was 12) | C (new) |
+| 9a | WS | RUNBOOK §0a PREP block (dated packet) | one `git ls-remote` of the authority remote; the clone's `origin/main`, `HEAD`, ancestry and `PREP:SD4/SHA256SUMS`; sets `PREP` for rows 0, 3 and 5 | L |
 | 10–21 | arm via `$S` / WS | RUNBOOK §4 rows P1, rawhead, P2, P3, P3b, P4, P5, rawhead, P6, S9, browser, N, rollback | `"$SUCC4/<script>"`; on the host P1, P2–P4 and P6 run `deploy/release.mjs` of the checkout (P1 after its start-checkout gate; P2–P4 = CAND after P2, checked by `r1_at_cand`, P3b before its first `verify` since re-pin r2; P6 reads `status` only and has no checkout check, R2-006 LOW, recorded); P5 and rollback run the **bound** tools (§2a) | C, W (P1, P2, P3, rawhead, P4), L |
 | — | arm | inside P3/P4: `node deploy/release.mjs build/host-gate/promote` from the checkout (= CAND after P2) | CAND `deploy/release.mjs` blob `7b192a9a` | C |
 | — | arm | inside P5/rollback: `deploy/release.mjs`, `tools/maintenance/revalidate-season.ts`, `deploy/post-install-check.sh` from a private `git archive` of CAND out of the checkout's object database, never its working tree (D4 amended, finding (b)) | the seven pins of §2a | C |

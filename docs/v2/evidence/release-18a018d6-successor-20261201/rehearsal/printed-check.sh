@@ -19,6 +19,17 @@
 #     refuses a wrong classify date, reports WRONG-DATE for a valid GO of the wrong day, refuses a wrong close date (nothing moved, no
 #     archive) and archives to exactly afldb-r9-accept-morning-2027-01-01; the derived next day is also checked against LITERAL strings
 #     (2027-02-28 -> 2027-03-01, 2028-02-28 -> 2028-02-29, 2028-02-29 -> 2028-03-01, 2026-11-30 -> 2026-12-01). Private directories are removed.
+#   * Dated packet (2 Dec 2026), section P: the RUNBOOK section 0a PREP block AS PRINTED, with only two strings substituted: the owner's
+#     clone /d/dev/afldb -> a FIXTURE clone and the authority URL -> a FIXTURE bare origin (alternates onto this worktree's object store;
+#     every fixture ref, tag and synthetic commit lives only in the private directory; nothing is pushed or contacted). Matching: main =
+#     the peeled tag = the clone's origin/main and HEAD = T (the commit under test, standing in for the reviewed merge) -> PREP VERIFIED T.
+#     Stale and broken: the tag still at the PREVIOUS merge d28d7160 after main moved; main and tag moved but the clone not fetched; the
+#     clone HEAD not main; a synthetic main whose scripts manifest is not the section 0 pin; a squash-like main without SREV4 (1175f212);
+#     ls-remote failing; another origin URL; no SUCC4 -> PREP STOP or refused, PREP unset. A lightweight tag is read as the checker reads
+#     it. A later commit on main (an approval commit) verifies after a fetch with no new literal. Rows 0, 3 and 5 carry ": ${PREP:?}"
+#     and are refused, with nothing run, in a shell where section 0a did not pass; rows 3 and 5 send the verified PREP; row 0 is refused
+#     when the clone HEAD is no longer PREP. Row 0's expected pending list follows the staged SITTING_DATE literal (PENDING: five inputs;
+#     dated: approval and endpoint only), and N-ws re-dates whatever literal the staged p2 carries.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/printed/<RID>-run.txt
 set -uo pipefail; export LC_ALL=C
 T=${1:?commit}; RID=${2:?rid}
@@ -50,8 +61,23 @@ unstage() { # OUTPUT: remove the staging directory the section 0 block made in t
 SUBS() { sed -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
   -e "s|<LOG>|/home/arm/afldb-build-a21eeb05.log|g" -e "s|<NEW_ID>|a21eeb05c18f-PrintedCheckBuild0000|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
   -e "s|<NEW_BUILD>|PrintedCheckBuild0000|g" -e "s|<SREV4>|$SREV4|g" -e "s|<manifest digest>|$MAN|g" -e 's|`||g' -e 's|^ *R[12]: ||'; }
-# the arm rows: order, script, expected args after `bash -s --`
-ARM=("3|r1-p1-precheck.sh|1175f212491f92d5bf81b080a00a683646839cbd" "4|r1-rawhead.sh|baseline 1897" "5|r1-p2-ff.sh|1175f212491f92d5bf81b080a00a683646839cbd 0123456789abcdef0123456789abcdef"
+# Dated packet, section P fixture: a bare origin and a no-checkout clone (alternates onto this worktree's object store); main = the peeled
+# annotated tag = T. PB0 is the printed section 0a block; pblock prints it with the clone and the authority URL replaced by the fixture's.
+PB0=$(awk '/^unset PREP /{f=1} f&&/^```$/{exit} f{print}' <<< "$RB")
+echo "[PREP BLOCK] $(wc -l <<< "$PB0") lines, sha256 $(printf '%s\n' "$PB0" | sha256sum | cut -c1-16)"
+PREV_MERGE=d28d716007e681a3d13329fa27672fd068416b9c; PRE7=1175f212491f92d5bf81b080a00a683646839cbd; CANDX=a21eeb05c18f9885bb7fc7605e056a92201f23de
+FX=$W/fx; FXB=$FX/origin.git; FXC=$FX/clone; mkdir "$FX"
+OBJ=$(git -C "$WT" rev-parse --path-format=absolute --git-common-dir)/objects
+fxg() { git -C "$FXB" -c user.name=FIXTURE -c user.email=fixture@invalid "$@"; }
+git init -q --bare "$FXB" && echo "$OBJ" > "$FXB/objects/info/alternates" && fxg update-ref refs/heads/main "$T" && fxg tag -a -m 'FIXTURE tag (printed-check; never pushed)' afldb-gate-reviewed "$T" \
+  && git clone -q --shared --no-checkout "$FXB" "$FXC" 2> /dev/null && FXU=$(git -C "$FXC" remote get-url origin) || { echo "STOP section P fixture"; exit 2; }
+echo "[PREP FIXTURE] origin $FXU main $T; clone HEAD $(git -C "$FXC" rev-parse HEAD)"
+pblock() { printf '%s\n' "$PB0" | sed -e "s|/d/dev/afldb|$FXC|g" -e "s|https://github.com/stuv1983/afldb.git|$FXU|g"; }
+fxset() { # MAIN TAG(annotated; 'light:<sha>' for a lightweight tag) CLONE-ORIGIN-MAIN CLONE-HEAD
+  fxg update-ref refs/heads/main "$1" && case $2 in light:*) fxg tag -d afldb-gate-reviewed > /dev/null && fxg tag afldb-gate-reviewed "${2#light:}";; *) fxg tag -f -a -m 'FIXTURE tag (printed-check; never pushed)' afldb-gate-reviewed "$2" > /dev/null;; esac \
+    && git -C "$FXC" update-ref refs/remotes/origin/main "$3" && git -C "$FXC" update-ref refs/heads/main "$4"; }
+# the arm rows: order, script, expected args after `bash -s --` (rows 3 and 5 send the section 0a PREP, here T)
+ARM=("3|r1-p1-precheck.sh|$T" "4|r1-rawhead.sh|baseline 1897" "5|r1-p2-ff.sh|$T 0123456789abcdef0123456789abcdef"
      "6|r1-p3-build.sh|0123456789abcdef0123456789abcdef" "7|r1-p3b-build-check.sh|/home/arm/afldb-build-a21eeb05.log" "8|r1-p4-gate-promote.sh|a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef"
      "10|r1-p5-accept.sh|a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef" "11|r1-rawhead.sh|check 1897"
      "12|r1-p6-observe.sh|a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef")
@@ -59,11 +85,16 @@ for e in "${ARM[@]}"; do
   IFS='|' read -r o scr args <<< "$e"; c=$(row "$o" | SUBS)
   [ -n "$c" ] && grep -qF ': "${SUCC4:?}" && ' <<< "$c" && grep -qF "\"\$SUCC4/$scr\"" <<< "$c" || { no "row $o: the printed command lacks the SUCC4 prefix or does not select \"\$SUCC4/$scr\": [$c]"; continue; }
   : > "$W/ssh.log"
-  o1=$(printf '%s\n' "$BLOCK" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o1"
+  o1=$(printf '%s\n' "$BLOCK" "$(pblock)" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o1"
   want=$(git -C "$WT" show "$SREV4:$P/scripts/$scr" | tr -d '\r' | sha256sum | cut -c1-64)
-  if grep -q '^SUCC4 VERIFIED ' <<< "$o1" && grep -qx 'ROW-EXIT=0' <<< "$o1" && grep -qx "SSH-ARGS bash -s -- $args" "$W/ssh.log" && grep -qx "SSH-STDIN $want" "$W/ssh.log" && [ "$(grep -c '^SSH-ARGS' "$W/ssh.log")" = 1 ]
-  then ok "row $o as printed: after SUCC4 VERIFIED it sends exactly $scr at SREV4 (sha256 ${want:0:16}, CRs removed) with 'bash -s -- $args'"
+  if grep -q '^SUCC4 VERIFIED ' <<< "$o1" && grep -qx "PREP VERIFIED $T" <<< "$o1" && grep -qx 'ROW-EXIT=0' <<< "$o1" && grep -qx "SSH-ARGS bash -s -- $args" "$W/ssh.log" && grep -qx "SSH-STDIN $want" "$W/ssh.log" && [ "$(grep -c '^SSH-ARGS' "$W/ssh.log")" = 1 ]
+  then ok "row $o as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly $scr at SREV4 (sha256 ${want:0:16}, CRs removed) with 'bash -s -- $args'"
   else no "row $o: $(tr '\n' '|' <<< "$o1" | tail -c 300) ssh.log: $(tr '\n' '|' < "$W/ssh.log")"; fi
+  if [ "$o" = 3 ] || [ "$o" = 5 ]; then : > "$W/ssh.log"   # dated packet: PREP-gated rows, in a shell where section 0 passed but section 0a did not run
+    o4=$(printf '%s\n' "$BLOCK" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o4"
+    if grep -qF ': "${PREP:?}" && ' <<< "$c" && grep -q '^SUCC4 VERIFIED ' <<< "$o4" && grep -q 'PREP' <<< "$o4" && ! grep -qx 'ROW-EXIT=0' <<< "$o4" && [ ! -s "$W/ssh.log" ]
+    then ok "row $o in a shell with SUCC4 but WITHOUT section 0a: refused by the PREP prefix, the fake ssh was never called"
+    else no "row $o without PREP: $(tr '\n' '|' <<< "$o4" | tail -c 200) ssh.log: $(tr '\n' '|' < "$W/ssh.log")"; fi; fi
   : > "$W/ssh.log"
   o2=$(printf '%s\n' "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1)
   if grep -q 'SUCC4' <<< "$o2" && ! grep -qx 'ROW-EXIT=0' <<< "$o2" && [ ! -s "$W/ssh.log" ]; then ok "row $o in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called"
@@ -81,12 +112,50 @@ for i in 0 1; do
   then ok "row R$((i+1)) as printed: sends exactly r1-rollback.sh at SREV4 with 'bash -s -- ${RARG[$i]}'"
   else no "row R$((i+1)): [$c] $(tr '\n' '|' <<< "$o1" | tail -c 200) $(tr '\n' '|' < "$W/ssh.log")"; fi
 done
-# row 0 for real: r1-ready.sh on the staged bytes against the owner's clone; no network
-C0=$(row 0 | SUBS); : > "$W/net.log"
-o0=$(printf '%s\n' "$BLOCK" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0"; printf '%s\n' "$o0" | grep -E '^(READY|PENDING|ROW-EXIT)' | sed 's/^/    | /'
-grep -qx 'ROW-EXIT=1' <<< "$o0" && grep -q '^READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)' <<< "$o0" && grep -q '^READY type-check PASS' <<< "$o0" && [ ! -s "$W/net.log" ] \
+# row 0 for real: r1-ready.sh on the staged bytes against the FIXTURE clone (HEAD = T, the packet under test; section P); no network.
+# The expected pending list follows the staged SITTING_DATE literal: PENDING -> five inputs; dated -> approval and endpoint only.
+C0=$(row 0 | SUBS | sed -e "s|/d/dev/afldb|$FXC|g"); : > "$W/net.log"
+SLIT=$(git -C "$WT" show "$SREV4:$P/scripts/r1-p1-precheck.sh" | sed -n "s/^SITTING_DATE='\([^']*\)'.*\$/\1/p")
+if [ "$SLIT" = PENDING ]; then R0WANT='^READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)'; else R0WANT='^READY RESULT STOP: 2 input(s) pending (approval endpoint)'; fi
+o0=$(printf '%s\n' "$BLOCK" "$(pblock)" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0"; printf '%s\n' "$o0" | grep -E '^(READY|PENDING|ROW-EXIT|PREP)' | sed 's/^/    | /'
+grep -qx 'ROW-EXIT=1' <<< "$o0" && grep -q "$R0WANT" <<< "$o0" && grep -q '^READY type-check PASS' <<< "$o0" && [ ! -s "$W/net.log" ] && grep -qx "PREP VERIFIED $T" <<< "$o0" \
   && grep -q "^READY packet PASS staged scripts verify; manifest $MAN = SHA256SUMS at SREV4 ${SREV4:0:12}" <<< "$o0" && grep -q '^READY next-morning PASS ' <<< "$o0" \
-  && ok "row 0 as printed: READY packet PASS (the section 0 block's SREV4 and manifest), next-morning PASS, type-check PASS, READY RESULT STOP with the five pending inputs (exit 1), no curl call" || no "row 0: $(tr '\n' '|' <<< "$o0" | tail -c 300)"
+  && ok "row 0 as printed (staged SITTING_DATE '$SLIT'): PREP VERIFIED, READY packet PASS (the section 0 block's SREV4 and manifest), next-morning PASS, type-check PASS, '${R0WANT#^}' (exit 1), no curl call" || no "row 0: $(tr '\n' '|' <<< "$o0" | tail -c 300)"
+# dated packet: row 0 in a shell where section 0a did not run, and with the clone HEAD moved off PREP after section 0a: r1-ready.sh never runs
+o0b=$(printf '%s\n' "$BLOCK" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0b"
+grep -qF ': "${PREP:?}" && [ "$(git -C' <<< "$C0" && grep -q 'PREP' <<< "$o0b" && ! grep -qx 'ROW-EXIT=0' <<< "$o0b" && ! grep -q '^== R1 READY' <<< "$o0b" \
+  && ok "row 0 in a shell WITHOUT section 0a: refused by the PREP prefix; r1-ready.sh never ran" || no "row 0 without PREP: $(tr '\n' '|' <<< "$o0b" | tail -c 300)"
+o0c=$(printf '%s\n' "$BLOCK" "$(pblock)" "git -C '$FXC' update-ref refs/heads/main $PREV_MERGE" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0c"; git -C "$FXC" update-ref refs/heads/main "$T"
+grep -qx "PREP VERIFIED $T" <<< "$o0c" && ! grep -qx 'ROW-EXIT=0' <<< "$o0c" && ! grep -q '^== R1 READY' <<< "$o0c" \
+  && ok "row 0 after PREP VERIFIED but with the clone HEAD then moved to the previous merge ${PREV_MERGE:0:12}: refused by the HEAD = PREP test; r1-ready.sh never ran" || no "row 0 HEAD moved: $(tr '\n' '|' <<< "$o0c" | tail -c 300)"
+# section P: the section 0a block as printed against fixture states; each in a fresh shell after section 0
+pcase() { # LABEL EXPECT(VERIFIED:<sha>|STOP) [SHELL-PREFIX-LINES...]
+  local lab=$1 exp=$2 out; shift 2
+  out=$(printf '%s\n' "$BLOCK" "$@" "$(pblock)" 'echo "P-EXIT=$? PREP=${PREP:-unset}"' | run_shell 2>&1); unstage "$out"
+  case $exp in
+    VERIFIED:*) if grep -qx "PREP VERIFIED ${exp#VERIFIED:}" <<< "$out" && grep -qx "P-EXIT=0 PREP=${exp#VERIFIED:}" <<< "$out"; then ok "P $lab: PREP VERIFIED ${exp#VERIFIED:}"; else no "P $lab: $(tr '\n' '|' <<< "$out" | tail -c 300)"; fi;;
+    STOP) if grep -qx 'PREP STOP' <<< "$out" && grep -q '^P-EXIT=1 PREP=unset$' <<< "$out" && ! grep -q '^PREP VERIFIED' <<< "$out"; then ok "P $lab: PREP STOP, exit 1, PREP unset"; else no "P $lab: $(tr '\n' '|' <<< "$out" | tail -c 300)"; fi;;
+  esac; }
+M2=$(fxg commit-tree "$T^{tree}" -p "$T" -m 'FIXTURE: a later commit on main (stands in for an owner approval commit; never pushed)')
+XT=$(GIT_INDEX_FILE=$FX/idx fxg read-tree "$T" && echo 'FIXTURE: not the pinned manifest' | fxg hash-object -w --stdin | { read -r xb; GIT_INDEX_FILE=$FX/idx fxg update-index --cacheinfo "100644,$xb,$P/scripts/SHA256SUMS"; } && GIT_INDEX_FILE=$FX/idx fxg write-tree)
+XM=$(fxg commit-tree "$XT" -p "$T" -m 'FIXTURE: main whose scripts manifest is not the section 0 pin (never pushed)')
+echo "[PREP FIXTURE] later commit M2 $M2; bad-manifest commit $XM; previous merge $PREV_MERGE; pre-PR7 main $PRE7"
+fxset "$T" "$T" "$T" "$T";                     pcase "matching: main = peeled annotated tag = clone origin/main = clone HEAD = T" "VERIFIED:$T"
+fxset "$T" "$PREV_MERGE" "$T" "$T";            pcase "stale tag: main = T but afldb-gate-reviewed still peels to the previous merge ${PREV_MERGE:0:12}" STOP
+fxset "$M2" "$PREV_MERGE" "$M2" "$M2";         pcase "stale tag after a later main commit: main = M2, tag at the previous merge" STOP
+fxset "$M2" "$M2" "$T" "$T";                   pcase "main and tag moved to M2, the clone not fetched (origin/main and HEAD still T)" STOP
+fxset "$M2" "$M2" "$M2" "$T";                  pcase "clone fetched (origin/main = M2) but HEAD still T" STOP
+fxset "$M2" "$M2" "$M2" "$M2";                 pcase "later commit M2 on main (an approval commit): fetched and checked out -> verified with no new literal" "VERIFIED:$M2"
+fxset "$XM" "$XM" "$XM" "$XM";                 pcase "main whose committed scripts manifest is not the section 0 pin" STOP
+fxset "$PRE7" "$PRE7" "$PRE7" "$PRE7";         pcase "squash-like main without SREV4 (${PRE7:0:12})" STOP
+fxset "$T" "light:$T" "$T" "$T";               pcase "lightweight tag naming T (read directly, as the ws-accept checker reads it)" "VERIFIED:$T"
+fxset "$T" "light:$PREV_MERGE" "$T" "$T";      pcase "lightweight tag naming the previous merge" STOP
+fxset "$T" "$T" "$T" "$T"; mv "$FXB" "$FXB.away"; pcase "authority remote unreadable (ls-remote fails)" STOP; mv "$FXB.away" "$FXB"
+git -C "$FXC" remote set-url origin "$FXU.other"; pcase "the clone's origin is not the authority URL" STOP; git -C "$FXC" remote set-url origin "$FXU"
+pcase "a stale PREP left in the shell is unset before the checks (tag at the previous merge)" STOP "PREP=$PREV_MERGE" "git -C '$FXB' -c user.name=FIXTURE -c user.email=fixture@invalid tag -f -a -m FIXTURE afldb-gate-reviewed $PREV_MERGE > /dev/null"
+fxset "$T" "$T" "$T" "$T"
+onp=$(printf '%s\n' "$(pblock)" 'echo "P-EXIT=$? PREP=${PREP:-unset}"' | run_shell 2>&1)
+grep -q 'SUCC4' <<< "$onp" && ! grep -q '^PREP VERIFIED' <<< "$onp" && ! grep -q "PREP=$T" <<< "$onp" && ok "P without section 0 (no SUCC4): the block refuses at its SUCC4 prefix; PREP is never set" || no "P without SUCC4: $(tr '\n' '|' <<< "$onp" | tail -c 200)"
 # rows 13 and 14 with --print-config: live configuration printed; nothing created, nothing contacted
 C13=$(row 13 | SUBS); C14=$(row 14 | SUBS); SITL='SIT=$HOME/afldb-d4-sitting-PRINTED && mkdir -- "$SIT"'
 o13=$(printf '%s\n' "$BLOCK" "$SITL" "$C13 --print-config" 'echo ROW-EXIT=$?' 'ls -A "$SIT" | wc -l | sed "s/^/SIT-ENTRIES=/"' | run_shell 2>&1); unstage "$o13"
@@ -134,7 +203,8 @@ if [ -n "$NWD" ]; then
   nwsum() { (cd "$1" && find . -mindepth 1 | sort; find . -type f -exec sha256sum {} + | sort); }
   nwh32() { printf "$1%.0s" $(seq 1 32); }
   nwout() { tr '\n' '|' <<< "$NWO" | cut -c1-260; }
-  nws_date() { sed "s|^SITTING_DATE='PENDING' .*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$NWD/p2.orig" > "$NWD/stg/r1-p2-ff.sh.new" && mv "$NWD/stg/r1-p2-ff.sh.new" "$NWD/stg/r1-p2-ff.sh"; }
+  nws_date() { sed "s|^SITTING_DATE='[^']*' .*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$NWD/p2.orig" > "$NWD/stg/r1-p2-ff.sh.new" && mv "$NWD/stg/r1-p2-ff.sh.new" "$NWD/stg/r1-p2-ff.sh"; }
+  NSL=$(sed -n "s/^SITTING_DATE='\([^']*\)' .*\$/\1/p" "$NWD/p2.orig"); NOTSL=2026-12-09; [ "$NSL" != "$NOTSL" ] || NOTSL=2026-12-08   # the staged literal, and a date that is not it
   nws_onediff() { local d; d=$(diff "$NWD/p2.orig" "$NWD/stg/r1-p2-ff.sh"); [ "$(grep -c '^>' <<< "$d")" = 1 ] && [ "$(grep -c '^<' <<< "$d")" = 1 ] && grep -qx "> SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED" <<< "$d"; }
   nws_sit() { local d=$NWH/afldb-r9-accept; mkdir -p "$d" && printf 'BOOT-ID %s\nACCESS-EPOCH %s\nOWNER CHECKS RESULT PASS (sitting)\n' "$(nwh32 a)" "$(nwh32 b)" > "$d/afldb-r9-4.4.txt" \
     && cp "$d/afldb-r9-4.4.txt" "$d/afldb-r9-4.5.txt" && echo 'sitting 4.6' > "$d/afldb-r9-4.6.txt" && echo 'sitting g0' > "$d/g0.txt" && echo 'sitting accept' > "$d/accept.txt" && echo 0 > "$d/accept.exit" && touch -d '2 hours ago' "$d"/*; }
@@ -144,13 +214,13 @@ if [ -n "$NWD" ]; then
       "$1" "$(nwh32 1)" "$(nwh32 2)" "$(nwh32 3)" "$(nwh32 4)" "$NWV" "$(nwh32 5)" "$(nwh32 6)" "$(nwh32 7)" "$NWV"; } > "$d/g0.txt"
     printf 'ACCEPT owner-checks PASS\nGATE ACCEPT RELEASE-G0 GO transport=production boot=%s access-epoch=%s pin-rev=X checker-rev=Y authority-record=Y wrapper-packet=Z owner-checks-at=1 reverify-at=2 version-at=3 verdict-at=%s confirm-at=5 checked-at=6 clock=c\n' "$(nwh32 c)" "$(nwh32 d)" "$NWV" > "$d/accept.txt"
     echo 0 > "$d/accept.exit"; touch -d 'now + 1 minute' "$d/g0.txt" "$d/accept.txt" "$d/accept.exit"; }
-  # (1) the STAGED shipped bytes: SITTING_DATE is PENDING in the staged p2, so preserve refuses and moves nothing
+  # (1) the STAGED shipped bytes: preserve of a date that is not the staged p2's SITTING_DATE literal (PENDING, or the dated packet's date) refuses and moves nothing
   nws_sit; B0=$(nwsum "$NWH")
-  nwr preserve 2026-12-09
-  if [ "$(grep -c "^SITTING_DATE='PENDING' " "$NWD/stg/r1-p2-ff.sh")" = 1 ] && [ "$NWRC" = 2 ] && grep -qF "STOP 2026-12-09 is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE 'PENDING')" <<< "$NWO" \
+  nwr preserve "$NOTSL"
+  if [ "$(grep -c "^SITTING_DATE='$NSL' " "$NWD/stg/r1-p2-ff.sh")" = 1 ] && [ "$NWRC" = 2 ] && grep -qF "STOP $NOTSL is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '$NSL')" <<< "$NWO" \
     && grep -qF 'nothing was moved' <<< "$NWO" && [ "$(nwsum "$NWH")" = "$B0" ] && [ "$(ls -A "$NWH")" = afldb-r9-accept ]
-  then ok "N-ws: the STAGED r1-next-morning.sh preserve 2026-12-09 beside the staged p2 (SITTING_DATE 'PENDING'): exit 2, 'nothing was moved', the evidence directory byte-identical, nothing created"
-  else no "N-ws staged preserve (PENDING): rc=$NWRC $(nwout)"; fi
+  then ok "N-ws: the STAGED r1-next-morning.sh preserve $NOTSL beside the staged p2 (SITTING_DATE '$NSL'): exit 2, 'nothing was moved', the evidence directory byte-identical, nothing created"
+  else no "N-ws staged preserve (SITTING_DATE '$NSL'): rc=$NWRC $(nwout)"; fi
   rm -r -- "$NWH/afldb-r9-accept"
   # (2) preserve of a date other than the (re-dated) literal; (3) a full cycle across a month and year end, with a wrong classify date,
   #     a valid GO for the wrong day, a wrong close date and the exact archive path; (4) the derived next day against LITERAL strings

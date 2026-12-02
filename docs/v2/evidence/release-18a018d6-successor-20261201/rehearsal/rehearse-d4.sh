@@ -62,6 +62,8 @@
 #         writes no baseline (only <path>.FAILED-<time>.json) and never touches an existing one; check mode refuses a pass:false
 #         baseline; a passing baseline after a failure is written (and is never overwritten).
 #      O: P4 main calls r1_sitting_date "${CUTOFF_LOCAL%% *}" after the 30-minute check and before r1_at_cand and the lease.
+#  16. DATED PACKET (2 Dec 2026): BASE = origin main = d28d7160 (the merge of PR #7, standing in for the reviewed main); P2 given the previous
+#      main 1175f212 as PREP STOPs on its unchanged drift check (section E). PREP is read on the day by RUNBOOK section 0a (printed-check.sh).
 set -uo pipefail; export LC_ALL=C
 STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}
 [ "$(hostname)" != afldb-prod ] || { echo "REFUSED: rehearsal never runs on production"; exit 2; }
@@ -69,7 +71,7 @@ STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}
 export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; NODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node
 SUCC=$STAGE/docs/v2/evidence/release-18a018d6-successor-20261201; S=$SUCC/scripts
 H=$STAGE/docs/v2/evidence/release-17822b29-20261124/rehearsal   # stub-server.cjs and make-release.mjs (unchanged helper bytes)
-BASE=1175f212491f92d5bf81b080a00a683646839cbd; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003   # BASE = PREP (origin main)
+BASE=d28d716007e681a3d13329fa27672fd068416b9c; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003   # BASE = PREP (origin main)
 SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; MERGE1=dbbfc524f1c6436d58d902229042a0b72a977972   # the superseded CAND and the 1 Dec main
 SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; TESTED=6953898083f184e9624996dc97b74884e5262250; PREVC=c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76
 CAND_RELEASE_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891; OLD_RELEASE_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed
@@ -192,18 +194,18 @@ for g in afldb_root_file afldb_lease_check afldb_lease; do
 done
 for f in r1-p1-precheck r1-p2-ff r1-p3b-build-check r1-p5-accept r1-rawhead r1-p6-observe r1-rollback; do R1_LIB_ONLY=1 . "$S/$f.sh"; done
 
-echo "-- B. disposable Git: bare origin (main = BASE = PREP 1175f212) and a checkout on main at OLD 17822b29"
+echo "-- B. disposable Git: bare origin (main = BASE = PREP d28d7160) and a checkout on main at OLD 17822b29"
 git clone -q --bare "$BUNDLE" "$W/origin.git" && git -C "$W/origin.git" symbolic-ref HEAD refs/heads/main
 origin_main_is_base() { [ "$(git ls-remote "$W/origin.git" refs/heads/main | cut -f1)" = "$BASE" ]; }
 origin_history() { local c; for c in $BASE $CAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREVC; do [ "$(git -C "$W/origin.git" cat-file -t "$c")" = commit ] || return 1; done
   git -C "$W/origin.git" merge-base --is-ancestor "$CAND" "$BASE" && git -C "$W/origin.git" merge-base --is-ancestor "$MERGE1" "$CAND" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$SUPC" "$MERGE1" && git -C "$W/origin.git" merge-base --is-ancestor "$OLD" "$SUPC" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$TESTED" "$OLD" && git -C "$W/origin.git" merge-base --is-ancestor "$SERVE" "$OLD"; }
-t "origin refs/heads/main = BASE = PREP 1175f212 (ls-remote)" origin_main_is_base
+t "origin refs/heads/main = BASE = PREP d28d7160 (ls-remote)" origin_main_is_base
 t "origin holds PREP, CAND, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP descends from CAND, CAND from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
 git clone -q -b main "$W/origin.git" "$CHK" && git -C "$CHK" reset -q --hard "$OLD"
 chk_start_state() { [ "$(git -C "$CHK" rev-parse --abbrev-ref HEAD) $(git -C "$CHK" rev-parse HEAD) $(git -C "$CHK" rev-parse origin/main)" = "main $OLD $BASE" ] && [ -z "$(git -C "$CHK" status --porcelain)" ]; }
-t "checkout on main at OLD 17822b29, clean, origin/main = PREP 1175f212" chk_start_state
+t "checkout on main at OLD 17822b29, clean, origin/main = PREP d28d7160" chk_start_state
 t "c8d4202a4cb3 resolves to the full PREV revision" bash -c "[ \"\$(git -C '$CHK' rev-parse 'c8d4202a4cb3^{commit}')\" = $PREVC ]"
 SEC1=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'); SEC2=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
 umask 077; printf '%s\n' "PORT=$PORT" AFLDB_WORKERS=2 AFLDB_BETA_GATE=on AFLDB_BETA_EPOCH=1 "AFLDB_SESSION_SECRET=$SEC1" \
@@ -320,7 +322,7 @@ git -C "$A" checkout -q -B main "$OLD"
 t "start checkout: OLD 17822b29 on main, clean -> PASS"             cs_ok "$OLD"
 git -C "$A" reset -q --hard "$SERVE";  t "start checkout: SERVE 7d92042f -> PASS" cs_ok "$SERVE"
 git -C "$A" reset -q --hard "$CAND";   t "start checkout: CAND a21eeb05 -> PASS"  cs_ok "$CAND"
-for c in "$SUPC superseded-CAND-18a018d6" "$BASE PREP-1175f212" "$MERGE1 1-Dec-main-dbbfc524" "$TESTED TESTED-69538980"; do
+for c in "$SUPC superseded-CAND-18a018d6" "$BASE PREP-d28d7160" "$MERGE1 1-Dec-main-dbbfc524" "$TESTED TESTED-69538980"; do
   read -r cc cn <<< "$c"; git -C "$A" reset -q --hard "$cc"
   t "start checkout: $cn on main -> STOP (not an allowed HEAD), no PASS" cs_no "is none of SERVE"
 done
@@ -499,8 +501,15 @@ clean_and_at() { head_is "$CHK" "$1" && [ -z "$(git -C "$CHK" status --porcelain
 dirty_and_at() { head_is "$CHK" "$1" && [ -n "$(git -C "$CHK" status --porcelain)" ]; }
 tn "P2 with an unexpected origin/main pin (remote drift stop)" p2 "$CHK" 0123456789abcdef0123456789abcdef01234567
 t "after the refusal the checkout is still OLD 17822b29" head_is "$CHK" "$OLD"
+# Dated packet (2 Dec 2026): a STALE PREP is the previous main. origin main is now d28d7160 (the merge of PR #7); the PREP of the 2 Dec
+# D4-amended packet, 1175f212, is a real ancestor of it, so only P2's drift refusal (unchanged) can stop it. The matching PREP is p2_to_cand below.
+PRE7=1175f212491f92d5bf81b080a00a683646839cbd
+p2_stale() { local o rc; o=$(p2 "$CHK" "$PRE7" 2>&1); rc=$?; printf '%s\n' "$o" | tail -n 2 | sed 's/^/    | /'
+  [ "$rc" != 0 ] && grep -qF "STOP unexpected remote drift: origin/main is $BASE, the approved pin is $PRE7" <<< "$o" && ! grep -q '^PASS CAND is an ancestor' <<< "$o"; }
+t "P2 given a STALE PREP (the previous main 1175f212, a real ancestor of origin main d28d7160): STOP unexpected remote drift, before the ancestry check" p2_stale
+t "after the stale-PREP refusal the checkout is still OLD 17822b29 and clean" clean_and_at "$OLD"
 git -C "$CHK" reset -q --hard "$BASE"
-tn "P2 from a checkout at BASE = PREP 1175f212 (N6: BASE is never a start state)" p2 "$CHK" "$BASE"
+tn "P2 from a checkout at BASE = PREP d28d7160 (N6: BASE is never a start state)" p2 "$CHK" "$BASE"
 t "after the N6 refusal HEAD is unchanged (still BASE) and the tree is clean" clean_and_at "$BASE"
 git -C "$CHK" reset -q --hard "$SUPC"
 tn "P2 from a checkout at the superseded CAND 18a018d6 (not in {SERVE, OLD, CAND})" p2 "$CHK" "$BASE"
@@ -983,7 +992,7 @@ A_EN=24:61 apprv;          t "approval whose end (24:61) is not a real time: PEN
 A_CU="$SDX 11:45" apprv;   t "approval whose cutoff (11:45) is not CUTOFF_LOCAL: PENDING approval cutoff(...), STOP" rd_ap "cutoff($SDX 11:45, not CUTOFF_LOCAL $SDX 11:30)"
 A_RB="$SDX 11:36" apprv;   t "approval whose restart deadline (11:36) is not RESTART_BY_LOCAL: PENDING approval restart-deadline(...), STOP" rd_ap "restart-deadline($SDX 11:36, not RESTART_BY_LOCAL $SDX 11:35)"
 A_CAND=$SUPC apprv;        t "approval naming the superseded CAND 18a018d6: PENDING approval CAND(...), STOP" rd_ap "CAND(${SUPC:0:12})"
-A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP 1175f212): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
+A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP d28d7160): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
 A_MAN=$OLDMAN apprv;       t "approval naming an older re-pin's manifest digest (the old 'does not name the manifest digest' case): PENDING approval manifest(...), STOP" rd_ap "manifest(${OLDMAN:0:12}, not ${MANX:0:12})"
 A_PV=$MANX apprv;          t "approval naming another sha256 as the verify packet: PENDING approval verify-packet(...), STOP" rd_ap "verify-packet(${MANX:0:12}, not ${PVX:0:12} = "
 # Whole-file form (parser round on 576b0ba2): the entire normalised file must BE the statement. The surrounding-prose word list is gone,

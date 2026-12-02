@@ -263,7 +263,7 @@ cnt_in() { if [ -e "$1" ]; then grep -c -- "$2" "$1"; else echo 0; fi; }   # FIL
 # the shim logs, then truncates the log). The release fixtures below are built with /usr/local/bin/node directly, never through the shim.
 OPLOG=/srv/op-node.log; OPNODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; OPCHK=/home/arm/projects/afldb; OPROOT=/home/arm/afldb-releases
 OPBUN=/srv/rehearse.bundle; OPFIX=/srv/op-p1-fixture.sh; OPRB=/srv/op-rollback.sh
-OPPREP=1175f212491f92d5bf81b080a00a683646839cbd; OPCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
+OPPREP=d28d716007e681a3d13329fa27672fd068416b9c; OPCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
 OPOLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OPSERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OPBLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891
 OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=a21eeb05c18f-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
 gc() { asarm git -C $OPCHK "$@"; }   # git in the operator's checkout, as arm

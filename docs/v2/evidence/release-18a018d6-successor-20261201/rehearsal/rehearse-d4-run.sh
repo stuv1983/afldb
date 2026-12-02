@@ -14,6 +14,7 @@
 # d4-serve = 7d92042f, d4-tested = 69538980, d4-prev = c8d4202a.
 # D4 AMENDED (2 Dec 2026): main = BASE = PREP 1175f212, d4-cand = CAND a21eeb05, plus d4-supc = the superseded 18a018d6 and
 # d4-merge1 = the 1 Dec main dbbfc524 (both are ancestors of CAND; the refs only name them).
+# DATED PACKET (2 Dec 2026): main = BASE = PREP d28d7160 (the merge of PR #7); 1175f212 stays in the history as the stale PREP.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/rehearsal/<RID>-run.txt (.txt: *.log is git-ignored), then,
 # after `sleep 6` (the owner's home firewall IPS blocks bursts of ssh connections), a SECOND ssh residue check, a secret scan and the
 # host's final verdict line. Exit 0 only when the host verdict is PASS, ssh exited 0, no REH FAIL line, the cleanup and residue lines
@@ -24,7 +25,7 @@ T=${1:?commit (40 hex)}; RID=${2:?run label}
 [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID (1-24 of A-Za-z0-9-)"; exit 2; }
 WT=${D4REH_WT:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)} || { echo "STOP no worktree"; exit 2; }
 [ "$(git -C "$WT" cat-file -t "$T" 2> /dev/null)" = commit ] || { echo "STOP $T is not a commit in $WT"; exit 2; }
-BASE=1175f212491f92d5bf81b080a00a683646839cbd; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003
+BASE=d28d716007e681a3d13329fa27672fd068416b9c; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003
 SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; MERGE1=dbbfc524f1c6436d58d902229042a0b72a977972
 SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; TESTED=6953898083f184e9624996dc97b74884e5262250; PREV=c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76
 for c in $BASE $CAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREV; do

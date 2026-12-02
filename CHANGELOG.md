@@ -15,6 +15,11 @@ commit.
 
 ## [Unreleased]
 
+### Dated successor packet: PREP read and verified on the day (2 December 2026; branch `claude/successor-packet-dated-20261202`; in preparation; unapproved; release and R6 NO-GO)
+
+- **PREP is no longer a packet literal.** The successor RUNBOOK's new printed §0a block reads `refs/heads/main` and the peeled `afldb-gate-reviewed` from one `git ls-remote` of the authority remote (exact ref names, exit status checked), requires them equal and equal to the owner's clone `origin/main` and `HEAD`, requires `SREV4` and CAND to be ancestors and the scripts manifest committed there to be the §0 pin, and only then sets `PREP`. Rows 0, 3 and 5 require it; P1's `ls-remote` check and P2's fetch and drift refusals are unchanged. Merging the dated packet, or a later approval commit, needs no further commit to insert its own SHA.
+- **Recorded:** Astra's OVERALL: PASS for the prepared, unapproved packet at `585a606d` (merged as `d28d7160`), with CAND `a21eeb05` confirmed (ISSUE-351; RUNBOOK §5 item 8). The dated revision needs her review.
+
 ### D4 amended: successor packet re-pinned to candidate a21eeb05 and the six PR #7 findings fixed (2 December 2026; branch `claude/successor-packet-d4-20261201`, draft PR #7; unapproved; release and R6 NO-GO)
 
 - **AFLDB-ISSUE-378 resolved.** The owner adopted `a21eeb05` (test typings only; `deploy/release.mjs` unchanged) as CAND; PR #8 merged by merge commit (`main` = `1175f212`) and `afldb-gate-reviewed` moved under a lease (object `a9cbdb93`). `npm run typecheck` passes on DEV from a clean export; P3's type-check evidence names it.
