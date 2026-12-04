@@ -1,0 +1,188 @@
+== g0date-run 2026-12-02T10:07:02Z rev=f9a386c9aa7129331a0d92cb68ed760ecd729f8f rid=g0d4 bash=5.3.15(2)-release git=2.56.0.windows.4 host=Office user=stuar
+self: the running driver equals f9a386c9aa7129331a0d92cb68ed760ecd729f8f:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/g0date/g0date-run.sh (sha256 2a561fc6dd22ba7b...)
+dates: D=2026-12-02 N=2026-12-03 (D-1=2026-12-01, N+1=2026-12-04); g0-core.sh:18 at REV:
+   DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
+PASS sitting-date r1-p1-precheck.sh: SITTING_DATE='2026-12-02' equals D
+PASS sitting-date r1-p2-ff.sh: SITTING_DATE='2026-12-02' equals D
+PASS sitting-date r1-p3-build.sh: SITTING_DATE='2026-12-02' equals D
+PASS sitting-date r1-rawhead.sh: SITTING_DATE='2026-12-02' equals D
+export: 23 files; carriage returns in bundle/* and the wrapper: 0
+bundle digest (sha256 of bundle/SHA256SUMS at REV): 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820
+== 1 SHAPE
+PASS wrapper :378:     [ $# = 1 ] && [[ $1 =~ ^(2026-12-02|2026-12-03)$ ]] || usage; D=$1
+PASS wrapper :91: AEDT=39600 comment names 2026-12-02 and 2026-12-03: AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-12-02 and 2026-12-03 are AEDT, checked against zoneinfo when re-dated); Git Bash has no zoneinfo
+PASS wrapper :84: BUNDLE_SHA=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 equals the digest of bundle/SHA256SUMS
+r1-ready.sh at REV: g0re= on line 128, wre= on line 129 (the brief names 128-129); decision block 7 lines, run verbatim:
+   g0re=$(git -C "$CK" show "HEAD:$R7/verify/bundle/g0-core.sh" 2> /dev/null | sed -n 's/^DAY=\${1:-}; \[\[ \$DAY =~ \(\^[^ ]*\$\) \]\].*$/\1/p' | head -n 1)
+   wre=$(git -C "$CK" show "HEAD:$R7/verify/afldb-verify-call.sh" 2> /dev/null | sed -n 's/^ *\[ \$# = 1 \] && \[\[ \$1 =~ \(\^[^ ]*\$\) \]\] || usage; D=\$1$/\1/p' | head -n 1)
+PASS r1-ready seds: g0re=^(2026-12-02|2026-12-03)$ (g0-core.sh) wre=^(2026-12-02|2026-12-03)$ (wrapper): both read, no space
+PASS r1-ready block, SD=2026-12-02: ok g0-date: the reviewed G0 core and wrapper accept 2026-12-02 and the next-morning 2026-12-03 (the installed copy must be the reinstalled one)
+PASS r1-ready block, SD=2026-12-01 (D-1): refused: pend g0-date: the reviewed G0 core (^(2026-12-02|2026-12-03)$) and wrapper (^(2026-12-02|2026-12-03)$) do not accept both 2026-12-01 and 2026-12-02: r
+PASS r1-ready block, SD=2026-12-03 (N as sitting date: N+1 is not accepted): refused, as designed: pend g0-date: the reviewed G0 core (^(2026-12-02|2026-12-03)$) and wrapper (^(2026-12-02|2026-12-03)$) do not accept both 2026-12-03 and 2026-12-04: r
+PASS regex core accepts 2026-12-02: rc=0
+PASS regex core accepts 2026-12-03: rc=0
+PASS regex core refuses [2026-12-01]: rc=1
+PASS regex core refuses [2026-12-04]: rc=1
+PASS regex core refuses [2026-11-24]: rc=1
+PASS regex core refuses [2026-11-29]: rc=1
+PASS regex core refuses [2026-12-020]: rc=1
+PASS regex core refuses [x2026-12-03]: rc=1
+PASS regex core refuses []: rc=1
+PASS regex wrapper accepts 2026-12-02: rc=0
+PASS regex wrapper accepts 2026-12-03: rc=0
+PASS regex wrapper refuses [2026-12-01]: rc=1
+PASS regex wrapper refuses [2026-12-04]: rc=1
+PASS regex wrapper refuses [2026-11-24]: rc=1
+PASS regex wrapper refuses [2026-11-29]: rc=1
+PASS regex wrapper refuses [2026-12-020]: rc=1
+PASS regex wrapper refuses [x2026-12-03]: rc=1
+PASS regex wrapper refuses []: rc=1
+r1-next-morning.sh:114 prefix pattern: ^(STOP usage: <YYYY-MM-DD Melbourne date|usage: afldb-verify-call\.sh )|^OWNER VERDICT G0 STOP .*reason="no qualified off-host endpoint
+PASS usage prefix (core): STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+info usage text names D and N: yes
+PASS build-sums.sh --check (export of REV): exit 0: PASS bundle digest 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+diff of docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify, b83a71307e53f82ba92d1d113ea10cfb1c84df9d..f9a386c9: changed files: SHA256SUMS afldb-verify-call.sh bundle/SHA256SUMS bundle/g0-core.sh 
+PASS diff vs b83a71307e53f82ba92d1d113ea10cfb1c84df9d touches only the allowed lines: g0-core.sh:18, wrapper :84 :91 :378 (one line each, same line count), README.md, the two SHA256SUMS
+PASS diff covers the four code lines: g0-core.sh:18, wrapper :84 :91 :378 all changed
+changed code lines (git diff -U0):
+   -BUNDLE_SHA=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
+   +BUNDLE_SHA=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
+   -AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-11-24..29 are AEDT); Git Bash has no zoneinfo
+   +AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-12-02 and 2026-12-03 are AEDT, checked against zoneinfo when re-dated); Git Bash has no zoneinfo
+   -    [ $# = 1 ] && [[ $1 =~ ^2026-11-2[4-9]$ ]] || usage; D=$1
+   +    [ $# = 1 ] && [[ $1 =~ ^(2026-12-02|2026-12-03)$ ]] || usage; D=$1
+   -DAY=${1:-}; [[ $DAY =~ ^2026-11-2[4-9]$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-11-24..29>"; exit 2; }
+   +DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
+PASS bundle/a2-core.sh blob unchanged: blob 97fcef5d8d80adc163bab4c325b02880123947cf
+== 3 REAL WRAPPER (workstation Git Bash; recording fake ssh; PATH traps for ssh, ssh-keygen, scp, sftp)
+   [wrapper rehearsal g0 2026-12-02] exit=1; fake ssh log: -G x0, call x1; real-ssh traps hit: 0
+      | == afldb-verify-call 2026-12-02T10:07:06Z mode=g0 transport=rehearsal pinned-bundle=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 wrapper-packet=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7 key=/tmp/tmp.Q3e1DHWpao/home/.s
+      | -- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)
+      | -- G0a: production, g0 2026-12-02
+      | OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh date=2026-12-02 step=G0a nonce=3cba0b471affc3b0676dbce673de7165 reason="0 RESULT lines (need exactly 1; ssh exit 255)" qualification=none qual-sha256=none
+      | FAKE-CALL [-F] [/tmp/tmp.Q3e1DHWpao/rcfg] [-o] [BatchMode=yes] [-o] [IdentitiesOnly=yes] [-o] [IdentityFile=/tmp/tmp.Q3e1DHWpao/home/.ssh/afldb_verify] [-o] [IdentityAgent=none] [-o] [StrictHostKeyChecking=yes] [-o] [PasswordAuthentication=
+PASS wrapper rehearsal g0 2026-12-02: past :378 (the line '-- G0a: production, g0 2026-12-02' is printed), the one verifier call reached the fake ssh (255) and the wrapper answered OWNER VERDICT G0 STOP step=G0a, exit 1
+   [wrapper rehearsal g0 2026-12-03] exit=1; fake ssh log: -G x0, call x1; real-ssh traps hit: 0
+      | == afldb-verify-call 2026-12-02T10:07:06Z mode=g0 transport=rehearsal pinned-bundle=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 wrapper-packet=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7 key=/tmp/tmp.Q3e1DHWpao/home/.s
+      | -- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)
+      | -- G0a: production, g0 2026-12-03
+      | OWNER VERDICT G0 STOP transport=rehearsal ssh=ssh date=2026-12-03 step=G0a nonce=b47d33757f8524adb7b9360e653d9896 reason="0 RESULT lines (need exactly 1; ssh exit 255)" qualification=none qual-sha256=none
+      | FAKE-CALL [-F] [/tmp/tmp.Q3e1DHWpao/rcfg] [-o] [BatchMode=yes] [-o] [IdentitiesOnly=yes] [-o] [IdentityFile=/tmp/tmp.Q3e1DHWpao/home/.ssh/afldb_verify] [-o] [IdentityAgent=none] [-o] [StrictHostKeyChecking=yes] [-o] [PasswordAuthentication=
+PASS wrapper rehearsal g0 2026-12-03: past :378 (the line '-- G0a: production, g0 2026-12-03' is printed), the one verifier call reached the fake ssh (255) and the wrapper answered OWNER VERDICT G0 STOP step=G0a, exit 1
+   [wrapper rehearsal g0 2026-12-01] exit=2; fake ssh log: -G x0, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper rehearsal g0 2026-12-01: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper rehearsal g0 2026-12-04] exit=2; fake ssh log: -G x0, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper rehearsal g0 2026-12-04: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper rehearsal g0 2026-11-24] exit=2; fake ssh log: -G x0, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper rehearsal g0 2026-11-24: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper rehearsal g0 2026-11-29] exit=2; fake ssh log: -G x0, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper rehearsal g0 2026-11-29: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper production-stub g0 2026-12-02] exit=1; fake ssh log: -G x1, call x1; real-ssh traps hit: 0
+      | == afldb-verify-call 2026-12-02T10:07:09Z mode=g0 transport=production-stub pinned-bundle=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 wrapper-packet=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7 key=/tmp/tmp.Q3e1DHWpao/h
+      | -- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)
+      | -- G0a: production, g0 2026-12-02
+      | OWNER VERDICT G0 STOP transport=production-stub ssh=ssh date=2026-12-02 step=G0a nonce=ef2bd46d09236f387b4e312ab7cfb48b reason="0 RESULT lines (need exactly 1; ssh exit 255)" qualification=none qual-sha256=none
+      | FAKE-CALL [-F] [none] [-o] [BatchMode=yes] [-o] [IdentitiesOnly=yes] [-o] [IdentityFile=/tmp/tmp.Q3e1DHWpao/home/.ssh/afldb_verify] [-o] [IdentityAgent=none] [-o] [StrictHostKeyChecking=yes] [-o] [PasswordAuthentication=no] [-o] [KbdInterac
+PASS wrapper production-stub g0 2026-12-02: past :378 (the line '-- G0a: production, g0 2026-12-02' is printed), the one verifier call reached the fake ssh (255) and the wrapper answered OWNER VERDICT G0 STOP step=G0a, exit 1
+   [wrapper production-stub g0 2026-12-03] exit=1; fake ssh log: -G x1, call x1; real-ssh traps hit: 0
+      | == afldb-verify-call 2026-12-02T10:07:09Z mode=g0 transport=production-stub pinned-bundle=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 wrapper-packet=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7 key=/tmp/tmp.Q3e1DHWpao/h
+      | -- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)
+      | -- G0a: production, g0 2026-12-03
+      | OWNER VERDICT G0 STOP transport=production-stub ssh=ssh date=2026-12-03 step=G0a nonce=8ed24e5d98681506078cd8abb31f70e2 reason="0 RESULT lines (need exactly 1; ssh exit 255)" qualification=none qual-sha256=none
+      | FAKE-CALL [-F] [none] [-o] [BatchMode=yes] [-o] [IdentitiesOnly=yes] [-o] [IdentityFile=/tmp/tmp.Q3e1DHWpao/home/.ssh/afldb_verify] [-o] [IdentityAgent=none] [-o] [StrictHostKeyChecking=yes] [-o] [PasswordAuthentication=no] [-o] [KbdInterac
+PASS wrapper production-stub g0 2026-12-03: past :378 (the line '-- G0a: production, g0 2026-12-03' is printed), the one verifier call reached the fake ssh (255) and the wrapper answered OWNER VERDICT G0 STOP step=G0a, exit 1
+   [wrapper production-stub g0 2026-12-01] exit=2; fake ssh log: -G x1, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper production-stub g0 2026-12-01: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper production-stub g0 2026-12-04] exit=2; fake ssh log: -G x1, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper production-stub g0 2026-12-04: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper production-stub g0 2026-11-24] exit=2; fake ssh log: -G x1, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper production-stub g0 2026-11-24: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+   [wrapper production-stub g0 2026-11-29] exit=2; fake ssh log: -G x1, call x0; real-ssh traps hit: 0
+      | usage: afldb-verify-call.sh [--known-hosts <file>] [--rehearsal <ssh-config> --key <key> [--qualification-fixture <file>]] g0 <date> | a2 ac
+PASS wrapper production-stub g0 2026-11-29: usage printed (matches r1-next-morning.sh:114), exit 2, no verifier call, no G0a line, no verdict
+PASS no real ssh: no ssh, ssh-keygen, scp or sftp was started through PATH; the fake ssh was the only ssh called (its own log lines above)
+== 2 REAL CORE, shipped bytes (DEV container; --network none)
+   dev| DEV workspace /mnt/ssd/g0date-g0d4.Wow0yZ
+   dev| HOST streamanator user=arm docker=29.1.3 image=r7v-sysd-t67c80882:1 id=sha256:a35abd152c0a7794206720028d08ef43f02ff8f812089f99068a8ad48ed8f561
+   dev| HOST == container mode=notprod hostname=g0date-notprod (--network none, no --privileged, no added capabilities; bundle read-only at /in)
+   dev| CT mode=notprod hostname=g0date-notprod uid=root os=Ubuntu 24.04.4 LTS utc=2026-12-02T10:07:32Z
+   dev| CT TZ=Australia/Melbourne date: Wed 2026-12-02 21:07:32 AEDT (+1100) TODAY=2026-12-02
+   dev| CT zoneinfo: 2190 Nov 3 15:32 /usr/share/zoneinfo/Australia/Melbourne
+   dev| CT installed 14 shipped bundle files in /usr/local/lib/afldb-verify; bundle digest (sha256 of SHA256SUMS) 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820
+   dev| CT installed files verify against the shipped SHA256SUMS
+   dev| CT g0-core.sh line 18: DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
+   dev| CASE n-D user=nobody args=[2026-12-02] exit=2
+   dev| CASE-OUT n-D STOP not afldb-prod as afldb-verify
+   dev| CASE n-N user=nobody args=[2026-12-03] exit=2
+   dev| CASE-OUT n-N STOP not afldb-prod as afldb-verify
+   dev| CASE n-DM user=nobody args=[2026-12-01] exit=2
+   dev| CASE-OUT n-DM STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE n-NP user=nobody args=[2026-12-04] exit=2
+   dev| CASE-OUT n-NP STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE n-1124 user=nobody args=[2026-11-24] exit=2
+   dev| CASE-OUT n-1124 STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE n-1129 user=nobody args=[2026-11-29] exit=2
+   dev| CASE-OUT n-1129 STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE n-empty user=nobody args=[] exit=2
+   dev| CASE-OUT n-empty STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE n-noarg user=nobody args=[] exit=2
+   dev| CASE-OUT n-noarg STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE n-verify-D user=afldb-verify args=[2026-12-02] exit=2
+   dev| CASE-OUT n-verify-D STOP not afldb-prod as afldb-verify
+   dev| HOST container notprod exit=0
+   dev| HOST == container mode=prod hostname=afldb-prod (--network none, no --privileged, no added capabilities; bundle read-only at /in)
+   dev| CT mode=prod hostname=afldb-prod uid=root os=Ubuntu 24.04.4 LTS utc=2026-12-02T10:07:32Z
+   dev| CT TZ=Australia/Melbourne date: Wed 2026-12-02 21:07:32 AEDT (+1100) TODAY=2026-12-02
+   dev| CT zoneinfo: 2190 Nov 3 15:32 /usr/share/zoneinfo/Australia/Melbourne
+   dev| CT installed 14 shipped bundle files in /usr/local/lib/afldb-verify; bundle digest (sha256 of SHA256SUMS) 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820
+   dev| CT installed files verify against the shipped SHA256SUMS
+   dev| CT g0-core.sh line 18: DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
+   dev| CASE p-D SKIPPED today (2026-12-02) equals the argument: past line 21 the core would read production state; nothing to prove here
+   dev| CASE p-N user=afldb-verify args=[2026-12-03] exit=2
+   dev| CASE-OUT p-N STOP today (Melbourne) is 2026-12-02, not 2026-12-03
+   dev| CASE p-DM user=afldb-verify args=[2026-12-01] exit=2
+   dev| CASE-OUT p-DM STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE p-NP user=afldb-verify args=[2026-12-04] exit=2
+   dev| CASE-OUT p-NP STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE p-1124 user=afldb-verify args=[2026-11-24] exit=2
+   dev| CASE-OUT p-1124 STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE p-empty user=afldb-verify args=[] exit=2
+   dev| CASE-OUT p-empty STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>
+   dev| CASE p-nobody-D user=nobody args=[2026-12-02] exit=2
+   dev| CASE-OUT p-nobody-D STOP not afldb-prod as afldb-verify
+   dev| HOST container prod exit=0
+   dev| HOST containers still present with label g0date.run=g0d4: 0
+   dev| DEV workspace removed: yes; host-exit=0
+PASS DEV run: ssh to arm@10.0.40.100, host script exit 0
+PASS container notprod: ran and exited 0
+PASS container prod: ran and exited 0
+PASS installed bundle verifies: both containers: the files laid out under /usr/local/lib/afldb-verify verify against the shipped SHA256SUMS
+PASS bundle digest on DEV: both containers: 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 = REV's digest = the wrapper's BUNDLE_SHA
+PASS line 18 on DEV: the installed g0-core.sh:18 is REV's line 18, byte for byte
+PASS container Melbourne zone: TZ=Australia/Melbourne date prints AEDT and TODAY=2026-12-02 (= UTC+11 h date)
+PASS core n-D: exit 2, 'STOP not afldb-prod as afldb-verify' (the date regex accepted the argument)
+PASS core n-N: exit 2, 'STOP not afldb-prod as afldb-verify' (the date regex accepted the argument)
+PASS core n-verify-D: exit 2, 'STOP not afldb-prod as afldb-verify' (the date regex accepted the argument)
+PASS core n-DM: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core n-NP: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core n-1124: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core n-1129: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core n-empty: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core n-noarg: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core p-DM: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core p-NP: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core p-1124: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+PASS core p-empty: exit 2, 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>...'
+SKIP p-D: CASE p-D SKIPPED today (2026-12-02) equals the argument: past line 21 the core would read production state; nothing to prove here
+PASS core p-N: exit 2, 'STOP today (Melbourne) is 2026-12-02, not 2026-12-03'
+PASS core p-nobody-D: exit 2, 'STOP not afldb-prod as afldb-verify' (the date regex accepted the argument)
+PASS DEV cleanup: no /mnt/ssd/g0date-g0d4.* workspace and no container labelled g0date.run=g0d4 remain
+G0DATE RESULT PASS rev=f9a386c9aa7129331a0d92cb68ed760ecd729f8f D=2026-12-02 N=2026-12-03 checks-pass=70 checks-fail=0
+caller exit 0

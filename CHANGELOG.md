@@ -15,6 +15,18 @@ commit.
 
 ## [Unreleased]
 
+### Dated successor packet and re-dated G0 verify packet; the 2 Dec sitting NO-GO (2 December 2026; branch `claude/successor-packet-dated-20261202`, draft PR; not reviewed, not approved, not installed; release and R6 NO-GO)
+
+- **Dated scripts.** The successor packet carries the owner's sitting date 2026-12-02, cutoff 22:00 and restart deadline 22:05 (window 21:00–23:00) in P1, P2, P3, `r1-rawhead.sh` and P4: SREV4 `3ba4f3eac1373cfbc518ba3af644bb8da317d19f`, manifest `3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c`.
+- **Re-dated G0 verify packet (in place).** `review-fixes-r7-20261128/verify` accepts exactly 2026-12-02 and 2026-12-03; OWNER-PROCEDURE's `REV` (`3ba4f3ea`), `P_VERIFY` (`1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7`) and `P_BUNDLE` (`4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820`) are re-pinned; the old pins (`b83a7130`, `60650b37…`, `059f2ad4…`) are superseded. Not installed.
+- **The 2 Dec sitting is NO-GO** (no qualified off-host endpoint, among other unmet inputs; AFLDB-ISSUE-351, `docs/v2/evidence/release-18a018d6-successor-20261201/SITTING-20261202.md`). A replacement date is the owner's and means re-dating.
+- **Rehearsal harnesses** read the cutoff and restart times from the shipped literals instead of assuming 11:30/11:35.
+
+### Dated successor packet: PREP read and verified on the day (2 December 2026; branch `claude/successor-packet-dated-20261202`; in preparation; unapproved; release and R6 NO-GO)
+
+- **PREP is no longer a packet literal.** The successor RUNBOOK's new printed §0a block reads `refs/heads/main` and the peeled `afldb-gate-reviewed` from one `git ls-remote` of the authority remote (exact ref names, exit status checked), requires them equal and equal to the owner's clone `origin/main` and `HEAD`, requires `SREV4` and CAND to be ancestors and the scripts manifest committed there to be the §0 pin, and only then sets `PREP`. Rows 0, 3 and 5 require it; P1's `ls-remote` check and P2's fetch and drift refusals are unchanged. Merging the dated packet, or a later approval commit, needs no further commit to insert its own SHA.
+- **Recorded:** Astra's OVERALL: PASS for the prepared, unapproved packet at `585a606d` (merged as `d28d7160`), with CAND `a21eeb05` confirmed (ISSUE-351; RUNBOOK §5 item 8). The dated revision needs her review.
+
 ### D4 amended: successor packet re-pinned to candidate a21eeb05 and the six PR #7 findings fixed (2 December 2026; branch `claude/successor-packet-d4-20261201`, draft PR #7; unapproved; release and R6 NO-GO)
 
 - **AFLDB-ISSUE-378 resolved.** The owner adopted `a21eeb05` (test typings only; `deploy/release.mjs` unchanged) as CAND; PR #8 merged by merge commit (`main` = `1175f212`) and `afldb-gate-reviewed` moved under a lease (object `a9cbdb93`). `npm run typecheck` passes on DEV from a clean export; P3's type-check evidence names it.

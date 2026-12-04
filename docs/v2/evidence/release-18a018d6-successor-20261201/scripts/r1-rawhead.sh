@@ -182,7 +182,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; baseline mode then STOPs before it reads or
 # writes anything, and check mode STOPs too (it names the baseline file). A value is new bytes: a new tested commit, a new manifest pin
 # and a new review. Never an argument or an environment variable.
-SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
+SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
 
 main() {
 set -euo pipefail; export LC_ALL=C

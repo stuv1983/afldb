@@ -32,6 +32,23 @@
 #      ref; success control with origin = the bundle). p4-sitting-date (R2-008: the whole shipped r1-p4-gate-promote.sh with only its two
 #      literals dated: cutoff tomorrow and yesterday STOP on the sitting date before the checkout check and the lease; cutoff today passes
 #      the date gate). p4-script-negatives and every earlier scenario are unchanged.
+#   7. DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026): every scenario that depends on the shipped literals (SITTING_DATE in P1, P2, P3 and r1-rawhead.sh;
+#      CUTOFF_LOCAL and RESTART_BY_LOCAL in P4) now READS them from the sent bytes (lit_state) and takes one of two branches. The PENDING branch is the
+#      earlier behaviour, assertion for assertion. The DATED branch (SITTING_DATE a YYYY-MM-DD, CUTOFF_LOCAL = "<date> HH:MM", RESTART_BY_LOCAL =
+#      "<date> HH:MM" 300 s later; shape asserted, times read from the literals: delta review D-001) asserts, on the REAL clock (today is never the sitting date; asserted), that the SHIPPED scripts STOP with
+#      `STOP today is <today> (Australia/Melbourne), not the approved sitting date <SL>` before any lease, node call or git call, and writes nothing
+#      under /home/arm. op-pending is renamed op-date-gate (both branches). Every fixture-dated copy (op-p1-gate, op-p2-fetch, p4-sitting-date) is now
+#      made by a sed that re-dates ANY literal (='[^']*'), so the copies work whatever the shipped literal is.
+#      Two NEW scenarios, op-clock and op-p4-clock (their names start with op-, so d4p4-host.sh ships them the bundle), use a FAKE CLOCK: a date SHIM
+#      (/srv/clock/date, written here, PATH-first for the script under test only, never part of the packet): called without -d/--date/-r/-f/-s it
+#      runs `/usr/bin/date -d "@<FAKE_NOW_MS as seconds.millis>" <same args>`, otherwise it execs the real date unchanged (no libfaketime on DEV).
+#      The shim is proved effective (a control call reads the fake instant) and, without it on PATH, the same call reads the real clock. With the clock
+#      at the sitting date the SHIPPED P1, P2, P3 and rawhead (baseline) pass the date gate and reach their next gate; one day earlier and one day later
+#      they STOP; the midnight edges are tested to the millisecond; P2 fast-forwards to exactly CAND with the matching PREP and STOPs `unexpected remote
+#      drift` with the stale one; the SHIPPED P4 is run at CU - 1 ms and CU (permitted: reaches its host-gate step) and at CU + 1 ms and
+#      CU + 60 s (STOP past the promotion cutoff, links unchanged). In the PENDING branch the two scenarios only prove the shim and that a fake clock
+#      cannot open the PENDING gate. Rawhead CHECK mode has no real-date gate (it reads the literal only for the baseline file name): the dated branch
+#      records that instead of expecting a date STOP (finding W1-001).
 # Usage: bash d4p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -263,7 +280,7 @@ cnt_in() { if [ -e "$1" ]; then grep -c -- "$2" "$1"; else echo 0; fi; }   # FIL
 # the shim logs, then truncates the log). The release fixtures below are built with /usr/local/bin/node directly, never through the shim.
 OPLOG=/srv/op-node.log; OPNODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; OPCHK=/home/arm/projects/afldb; OPROOT=/home/arm/afldb-releases
 OPBUN=/srv/rehearse.bundle; OPFIX=/srv/op-p1-fixture.sh; OPRB=/srv/op-rollback.sh
-OPPREP=1175f212491f92d5bf81b080a00a683646839cbd; OPCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
+OPPREP=d28d716007e681a3d13329fa27672fd068416b9c; OPCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
 OPOLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OPSERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OPBLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891
 OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=a21eeb05c18f-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
 gc() { asarm git -C $OPCHK "$@"; }   # git in the operator's checkout, as arm
@@ -333,9 +350,9 @@ fx_check() { # LABEL SHIPPED COPY NREPL: COPY differs from SHIPPED by the banner
   local DF a r; DF=$(diff "$2" "$3"); a=$(grep -c '^> ' <<< "$DF"); r=$(grep -c '^< ' <<< "$DF")
   L FIXTURE "$1: diff shipped -> $3 (sha256 $(sha256sum < "$3" | cut -c1-16)): $(tr '\n' '|' <<< "$DF" | cut -c1-500)"
   [ "$r" = "$4" ] && [ "$a" = $(( $4 + 1 )) ] && [ "$(grep -c '^[<>] ' <<< "$DF")" = $(( 2 * $4 + 1 )) ] \
-    && [ "$(grep -c "^< [A-Z_]*='PENDING'" <<< "$DF")" = "$4" ] && [ "$(grep -c "^> .*   # FIXTURE-NOT-APPROVED\$" <<< "$DF")" = "$4" ] \
+    && [ "$(grep -c "^< [A-Z_]*='[^']*'" <<< "$DF")" = "$4" ] && [ "$(grep -c "^> .*   # FIXTURE-NOT-APPROVED\$" <<< "$DF")" = "$4" ] \
     && grep -qxF "> $OPBAN" <<< "$DF" && [ "$(sed -n 2p "$3")" = "$OPBAN" ]
-  need "$1: the copy differs from the shipped bytes by exactly $(( $4 + 1 )) added lines (banner at line 2, $4 dated literal(s) marked FIXTURE-NOT-APPROVED) and $4 removed PENDING literal(s)" $?
+  need "$1: the copy differs from the shipped bytes by exactly $(( $4 + 1 )) added lines (banner at line 2, $4 dated literal(s) marked FIXTURE-NOT-APPROVED) and $4 removed shipped literal(s) (PENDING, or the dated one)" $?
 }
 p2case() { # LABEL SCRIPT: a fixture-dated P2 in operator form with PREP and the ACTIVE hold $H; sets OUT RC NC H0 H1 O0 O1 S0 S1
   : > $OPLOG      # (node calls; HEAD, refs/remotes/origin/main and a hash of git status, before and after)
@@ -348,6 +365,91 @@ p2case() { # LABEL SCRIPT: a fixture-dated P2 in operator form with PREP and the
 p2_clean_old() { # LABEL: the checkout is clean OLD on main and refs/remotes/origin/main is PREP
   [ "$(gc rev-parse HEAD)" = $OPOLD ] && [ "$(gc rev-parse --abbrev-ref HEAD)" = main ] && [ -z "$(gc status --porcelain --untracked-files=all)" ] && [ "$(gc rev-parse refs/remotes/origin/main)" = $OPPREP ]
   need "$1: clean OLD ${OPOLD:0:8} on main, refs/remotes/origin/main = PREP ${OPPREP:0:8}" $?
+}
+# ------------------------------------------------------------------ DATED PACKET (2 Dec 2026): literal-agnostic helpers and the fake clock (header item 7)
+hasre() { grep -qE -- "$2" <<< "$1"; }   # OUTPUT ERE
+lit1() { # FILE NAME: the value of the one top-level NAME='...' line of $IN/FILE; MISSING or MULTIPLE otherwise
+  local v; v=$(sed -n "s/^$2='\([^']*\)'.*\$/\1/p" "$IN/$1" 2> /dev/null)
+  case $(grep -c . <<< "$v") in 1) printf '%s' "$v";; 0) printf MISSING;; *) printf MULTIPLE;; esac; }
+DATED=0; SLV=PENDING; CUV=PENDING; RBV=PENDING; TD=
+lit_state() { # reads the shipped literals from the sent bytes; sets SLV CUV RBV DATED TD; asserts their shape and, when dated, that today is not the sitting date
+  local f
+  SLV=$(lit1 r1-p1-precheck.sh SITTING_DATE); CUV=$(lit1 r1-p4-gate-promote.sh CUTOFF_LOCAL); RBV=$(lit1 r1-p4-gate-promote.sh RESTART_BY_LOCAL)
+  for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do [ "$(lit1 $f SITTING_DATE)" = "$SLV" ] || SLV=DIFFERS; done
+  TD=$(TZ=Australia/Melbourne date +%F)
+  if [ "$SLV" = PENDING ]; then
+    DATED=0; [ "$CUV" = PENDING ] && [ "$RBV" = PENDING ]
+    need "shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING" $?
+  else
+    DATED=1
+    [[ $SLV =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SLV" +%F 2> /dev/null)" = "$SLV" ] && HMRE='^([01][0-9]|2[0-3]):[0-5][0-9]$' \
+      && [[ $CUV == "$SLV "* && ${CUV#"$SLV "} =~ $HMRE && $RBV == "$SLV "* && ${RBV#"$SLV "} =~ $HMRE ]] && [ $(( $(TZ=Australia/Melbourne date -d "$RBV" +%s) - $(TZ=Australia/Melbourne date -d "$CUV" +%s) )) = 300 ]
+    need "shipped literals (DATED branch): one real date '$SLV' in P1, P2, P3 and rawhead, CUTOFF_LOCAL and RESTART_BY_LOCAL '$SLV HH:MM', restart = cutoff + 300 s (got '$SLV' '$CUV' '$RBV')" $?
+    [ "$TD" != "$SLV" ]; need "today in Australia/Melbourne ($TD) is not the sitting date $SLV (the real-clock STOP checks, and the fixture-dated copies, need a different day; never rehearse on the sitting day itself)" $?
+  fi
+  L FIXTURE "shipped literals: SITTING_DATE '$SLV', CUTOFF_LOCAL '$CUV', RESTART_BY_LOCAL '$RBV': the $([ $DATED = 1 ] && echo DATED || echo PENDING) branch; today in Australia/Melbourne is $TD"
+}
+dshift() { date -u -d "@$(( $(date -u -d "$1 12:00:00 UTC" +%s) + $2 * 86400 ))" +%F; }   # DATE DAYS: the calendar date DAYS away (UTC-noon arithmetic; never `date -d "D 12:00 - 1 day"`, which GNU date reads as a -01:00 zone offset)
+nextday_awk() { # YYYY-MM-DD: the next calendar date by plain arithmetic, independent of GNU date (a cross-check, month and year ends included)
+  awk -v d="$1" 'BEGIN { split(d, a, "-"); y = a[1] + 0; m = a[2] + 0; n = a[3] + 0; split("31 28 31 30 31 30 31 31 30 31 30 31", ml, " ")
+    ml[2] = 28 + ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0); n++; if (n > ml[m]) { n = 1; m++; if (m > 12) { m = 1; y++ } } printf "%04d-%02d-%02d\n", y, m, n }'; }
+CLK=/srv/clock
+clk_setup() { # the fake-clock date SHIM, harness only; never part of the packet
+  install -d -m 0755 $CLK || { echo "STOP clock dir"; exit 1; }
+  cat > $CLK/date << 'SHIM'
+#!/bin/bash
+# d4p4 FAKE-CLOCK SHIM (harness only). With -d/--date/-r/--reference/-f/--file/-s/--set among the arguments it execs the real date unchanged;
+# otherwise it reads the clock as the instant FAKE_NOW_MS (epoch milliseconds, 13 digits) and prints it through the real date with the same arguments.
+for a in "$@"; do
+  case $a in -d*|--date|--date=*|-r*|--reference|--reference=*|-f*|--file|--file=*|-s*|--set|--set=*) exec /usr/bin/date "$@";; esac
+done
+[[ ${FAKE_NOW_MS:-} =~ ^[0-9]{13}$ ]] || { echo "date shim: FAKE_NOW_MS is unset or not 13 digits" >&2; exit 99; }
+exec /usr/bin/date -d "@${FAKE_NOW_MS%???}.${FAKE_NOW_MS: -3}" "$@"
+SHIM
+  chmod 0755 $CLK/date && [ -x $CLK/date ] || { echo "STOP clock shim"; exit 1; }
+}
+fk() { # "YYYY-MM-DD HH:MM:SS" [MS]: that Australia/Melbourne wall time as epoch milliseconds (the harness's own real date)
+  local s; s=$(TZ=Australia/Melbourne date -d "$1" +%s) || return 1; printf '%s' $(( s * 1000 + ${2:-0} )); }
+asclk() { # EPOCH_MS CMD...: as arm, with the date shim first on PATH and the fake clock at EPOCH_MS
+  local ms=$1; shift; asarm env PATH=$CLK:/usr/local/bin:/usr/bin:/bin FAKE_NOW_MS=$ms "$@"; }
+clk_control() { # the shim is effective, passes -d through unchanged, and without it on PATH the same call reads the real clock
+  local F0 CT R0 R1 W0 W1
+  F0=$(fk "2026-12-16 10:45:00" 123)
+  CT=$(asclk $F0 /usr/bin/bash -c 'TZ=Australia/Melbourne date "+%F %T %Z"; date +%s%3N; date -u +%FT%TZ; date -u -d "2026-01-02 03:04:05" +%s' 2>&1)
+  L CHECK "shim control at the fake instant $F0: $(tr '\n' '|' <<< "$CT")"
+  [ "$(sed -n 1p <<< "$CT")" = "2026-12-16 10:45:00 AEDT" ] && [ "$(sed -n 2p <<< "$CT")" = "$F0" ] && [ "$(sed -n 3p <<< "$CT")" = "2026-12-15T23:45:00Z" ]
+  need "clock shim: with FAKE_NOW_MS=$F0 and the shim first on PATH, date reads 2026-12-16 10:45:00 AEDT, +%s%3N = $F0, -u +%FT%TZ = 2026-12-15T23:45:00Z" $?
+  [ "$(sed -n 4p <<< "$CT")" = "$(date -u -d '2026-01-02 03:04:05' +%s)" ]; need "clock shim: a call with -d is passed to the real date unchanged" $?
+  W0=$(date +%s); R0=$(asarm /usr/bin/bash -c 'date +%s'); W1=$(date +%s)
+  [ "$R0" -ge "$W0" ] && [ "$R0" -le "$W1" ] && [ "$R0" != "$(( F0 / 1000 ))" ]
+  need "without the shim on PATH the same call reads the REAL clock ($R0, between $W0 and $W1; the fake instant is $(( F0 / 1000 )))" $?
+}
+clk_stage() { # stages the shipped scripts the fake-clock scenarios run, mode 0644 in /srv (the operator's `bash -s -- ARGS < script` form)
+  local sc lbl scr
+  for sc in "p1|r1-p1-precheck.sh" "p2|r1-p2-ff.sh" "p3|r1-p3-build.sh" "rh|r1-rawhead.sh" "p4|r1-p4-gate-promote.sh"; do
+    IFS='|' read -r lbl scr <<< "$sc"; install -m 0644 $IN/$scr /srv/op-clk-$lbl.sh || { echo "STOP staging $scr"; exit 1; }
+  done
+}
+clrun() { # LABEL CLOCK-MS SCRIPT ARGS...: the SHIPPED script in operator form as arm under the fake clock; sets OUT RC NC (node calls)
+  local lbl=$1 ms=$2 scr=$3; shift 3
+  : > $OPLOG; L CASE "$lbl: fake clock $ms = $(TZ=Australia/Melbourne date -d "@$(( ms / 1000 ))" '+%F %T %Z') + $(( ms % 1000 )) ms; ${scr##*/} $*"
+  run both asclk "$ms" timeout 180 /usr/bin/bash -c "exec /usr/bin/bash -s -- $* < $scr"
+  NC=$(grep -c '' $OPLOG)
+}
+ISO() { date -u -d "@$(( $1 / 1000 ))" +%FT%TZ; }               # the UTC second of a fake instant (the harness's real date)
+mdate() { TZ=Australia/Melbourne date -d "@$(( $1 / 1000 ))" +%F; }   # the Melbourne date of a fake instant
+gstate() { echo "$(gc rev-parse HEAD 2>&1) $(gc status --porcelain --untracked-files=all 2>&1 | sha256sum | cut -c1-16)"; }
+g_pass() { # LABEL CLOCK-MS BANNER: the date gate admitted the run; BANNER (may be empty) is the script's own timestamp line, which must read the fake instant
+  has "$OUT" "PASS sitting date $SLV = today (Australia/Melbourne, $ZA)"; need "$1: PASS sitting date $SLV = today (Australia/Melbourne, $ZA)" $?
+  ! has "$OUT" "STOP today is"; need "$1: no sitting-date STOP" $?
+  [ -z "${3:-}" ] || { has "$OUT" "== R1 $3 $(ISO $2)"; need "$1: the script's own timestamp reads the fake instant ('== R1 $3 $(ISO $2)')" $?; }
+}
+g_stop() { # LABEL CLOCK-MS: the date gate refused: that instant's Melbourne date is not the sitting date; nothing read, leased or changed
+  local t; t=$(mdate $2)
+  [ $RC = 1 ]; need "$1: exit 1" $?
+  has "$OUT" "STOP today is $t (Australia/Melbourne), not the approved sitting date $SLV; nothing was read or changed"; need "$1: 'STOP today is $t (Australia/Melbourne), not the approved sitting date $SLV; nothing was read or changed'" $?
+  ! has "$OUT" "PASS sitting date" && ! has "$OUT" LEASE && ! has "$OUT" "PASS checkout" && ! has "$OUT" "PASS start checkout"; need "$1: no PASS line and no LEASE line" $?
+  [ "$NC" = 0 ]; need "$1: zero node calls (/srv/op-node.log is empty)" $?
 }
 
 fixture
@@ -632,6 +734,7 @@ p4-script-negatives)   # d4 (c): the NEW r1-p4-gate-promote.sh. Sourced with R1_
                        # cutoff, exit 1, BEFORE taking the use lease and before any link changes (the container's hostname is afldb-prod, so
                        # its host guard admits it; no hold and no use lease exist). main() does `cd /home/arm/projects/afldb` before the cutoff
                        # check, so that directory is created empty here (a stand-in; it is not a git checkout and is never reached beyond the cd).
+  lit_state   # DATED PACKET: the shipped literals decide the branch of the whole-script run below (the p4_cutoff PENDING/boundary checks take their own arguments)
   install -m 0644 $IN/r1-p4-gate-promote.sh $P4S || { echo "STOP staging P4"; exit 1; }
   L FIXTURE "P4 script staged at $P4S (sha256 $(sha256sum < $P4S | cut -c1-16), $(grep -c '' $P4S) lines)"
   p4lib() { run both asarm /usr/bin/bash -c "export R1_LIB_ONLY=1; . $P4S; \"\$@\"" d4-lib "$@"; }
@@ -661,52 +764,81 @@ p4-script-negatives)   # d4 (c): the NEW r1-p4-gate-promote.sh. Sourced with R1_
   LK0="$(readlink $AR/current) $(readlink $AR/previous)"; [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
   run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < $P4S"
   [ $RC = 1 ]; need "the NEW P4 script, literal unchanged, exits 1" $?
-  has "$OUT" STOP && has "$OUT" PENDING; need "it STOPs on the PENDING cutoff" $?
+  if [ $DATED = 0 ]; then
+    has "$OUT" STOP && has "$OUT" PENDING; need "it STOPs on the PENDING cutoff" $?
+    XW="whole script STOPs on PENDING exit 1 before the lease and any link"
+  else   # DATED PACKET: the shipped literals are dated; the real clock is another day, so P4 STOPs on the sitting date (R2-008) before the checkout check and the lease
+    hasre "$OUT" "STOP today is [0-9]{4}-[0-9]{2}-[0-9]{2} \(Australia/Melbourne\), not the approved sitting date $SLV; nothing was read or changed"; need "it STOPs on the real clock: 'STOP today is <today> (Australia/Melbourne), not the approved sitting date $SLV'" $?
+    has "$OUT" "STOP P4 runs only on the approved sitting date"; need "and prints 'STOP P4 runs only on the approved sitting date'" $?
+    ! has "$OUT" PENDING && ! has "$OUT" "PASS sitting date" && ! has "$OUT" "PASS checkout" && ! grep -qE '^STOP (cannot read HEAD|checkout)' <<< "$OUT"; need "no PENDING text, no PASS line, and the checkout check was never reached" $?
+    CE=$(asarm /usr/bin/bash -c "export R1_LIB_ONLY=1; . $P4S; p4_cutoff \"\$CUTOFF_LOCAL\"" 2> /dev/null < /dev/null); RE2=$(asarm /usr/bin/bash -c "export R1_LIB_ONLY=1; . $P4S; p4_cutoff \"\$RESTART_BY_LOCAL\" 'restart deadline'" 2> /dev/null < /dev/null)
+    [ "$CE" = "$(TZ=Australia/Melbourne date -d "$CUV" +%s)" ] && [ "$RE2" = "$(TZ=Australia/Melbourne date -d "$RBV" +%s)" ] && [ $(( RE2 - CE )) = 300 ]
+    need "the shipped literals read as real Australia/Melbourne times: cutoff $CE = $CUV, restart $RE2 = $RBV, restart - cutoff = 300 s (5 minutes, within the 30-minute rule)" $?
+    [ "$(grep -cF 'no later than $RESTART_BY_LOCAL (Australia/Melbourne)' $P4S)" = 1 ]; need "the printed 'P4 RESULT PROMOTED ... no later than <RESTART_BY_LOCAL> (Australia/Melbourne)' line names the restart deadline literal" $?
+    XW="whole script STOPs on the sitting date (real clock) exit 1 before the lease and any link; shipped literals $CUV/$RBV read back, restart-cutoff=300 s"
+  fi
   ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ -z "$(lessees)" ]; need "no use lease was taken: no LEASE line, no /run/afldb-access, no lessee" $?
   ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote"; need "neither the host-gate nor the promote step was reached" $?
   [ "$(readlink $AR/current) $(readlink $AR/previous)" = "$LK0" ] && [ ! -e $AR/events.log ]; need "links unchanged and no events.log written ($LK0)" $?
-  X="p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,whole script STOPs on PENDING exit 1 before the lease and any link";;
-op-pending)            # D4 amended (a): the five shipped scripts whose literal is `SITTING_DATE='PENDING'` (P1, P2, P3, r1-rawhead.sh baseline and check),
-                       # as arm in operator form on a host named afldb-prod: each must STOP on the PENDING date right after the host guard, exit 1,
-                       # before any lease, node call or git call. The checkout directory exists but is not a git repository, and no hold or
-                       # use lease exists, so only the date gate can stop them. Nothing under /home/arm may be written.
-  op_fixture
+  X="p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,$XW";;
+op-date-gate)          # D4 amended (a), literal-agnostic (was op-pending): the five shipped scripts whose literal is SITTING_DATE (P1, P2, P3, r1-rawhead.sh baseline and check),
+                       # as arm in operator form on a host named afldb-prod, on the REAL clock: each must STOP at the date gate right after the host guard, exit 1,
+                       # before any lease, node call or git call. PENDING branch: `STOP sitting date PENDING` (unchanged). DATED branch: `STOP today is <today>
+                       # (Australia/Melbourne), not the approved sitting date <SL>; nothing was read or changed` (today is never SL: asserted by lit_state). Rawhead CHECK
+                       # mode has no real-date gate: dated, it is recorded as running past the format check (W1-001). The checkout directory exists but is not a git
+                       # repository, and no hold or use lease exists, so only the date gate can stop them. Nothing under /home/arm may be written.
+  op_fixture; lit_state
   [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
   mark; PENDLN='STOP sitting date PENDING'
+  if [ $DATED = 1 ]; then PENDLN="STOP today is [0-9]{4}-[0-9]{2}-[0-9]{2} \(Australia/Melbourne\), not the approved sitting date $SLV; nothing was read or changed"; fi
   for e in "p1|r1-p1-precheck.sh|$OPPREP|$PENDLN" "p2|r1-p2-ff.sh|$OPPREP 0123456789abcdef|$PENDLN" "p3|r1-p3-build.sh|0123456789abcdef|$PENDLN" \
            "rawhead-baseline|r1-rawhead.sh|baseline none|$PENDLN" "rawhead-check|r1-rawhead.sh|check none|$PENDLN: check mode needs the dated baseline file"; do
     IFS='|' read -r lbl scr args want <<< "$e"
     install -m 0644 $IN/$scr /srv/op-$lbl.sh || { echo "STOP staging $scr"; exit 1; }
-    [ "$(grep -c "^SITTING_DATE='PENDING'" /srv/op-$lbl.sh)" = 1 ]; need "$lbl: the shipped $scr carries the top-level literal SITTING_DATE='PENDING' once" $?
+    [ "$(grep -c "^SITTING_DATE='$SLV'" /srv/op-$lbl.sh)" = 1 ] && [ "$(grep -c '^SITTING_DATE=' /srv/op-$lbl.sh)" = 1 ]; need "$lbl: the shipped $scr carries the top-level literal SITTING_DATE='$SLV' once" $?
     : > $OPLOG
     run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- $args < /srv/op-$lbl.sh"
-    [ $RC = 1 ]; need "$lbl: exit 1" $?
-    has "$OUT" "$want"; need "$lbl: the output has '$want'" $?
+    if [ $DATED = 1 ] && [ "$lbl" = rawhead-check ]; then   # W1-001: no date gate in check mode; it passes the format check and fails later (no .env in this fixture)
+      [ $RC != 0 ]; need "$lbl: exit non-zero (check mode passes its format check, then stops: this fixture checkout has no .env)" $?
+      has "$OUT" "== R1 rawhead check" && ! has "$OUT" "STOP today is" && ! has "$OUT" "STOP sitting date"; need "$lbl: the run got past the format check ('== R1 rawhead check') and printed no sitting-date STOP (rawhead CHECK mode has no real-date gate, W1-001)" $?
+    else
+      [ $RC = 1 ]; need "$lbl: exit 1" $?
+      if [ $DATED = 1 ]; then hasre "$OUT" "$want"; else has "$OUT" "$want"; fi; need "$lbl: the output has '$want'" $?
+    fi
     ! has "$OUT" LEASE && [ ! -e /run/afldb-access ]; need "$lbl: no LEASE line and no /run/afldb-access was created" $?
     [ "$(grep -c '' $OPLOG)" = 0 ]; need "$lbl: zero node calls (/srv/op-node.log is empty)" $?
     ! has "$OUT" "PASS sitting date" && ! has "$OUT" "PASS checkout" && ! has "$OUT" "PASS start checkout"; need "$lbl: no PASS line past the date gate" $?
   done
+  # P4 on the real clock (operator form, both branches): PENDING STOPs on the PENDING cutoff, dated STOPs on the sitting date (R2-008); no lease, no link read
+  install -m 0644 $IN/r1-p4-gate-promote.sh /srv/op-p4.sh || { echo "STOP staging P4"; exit 1; }
+  : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < /srv/op-p4.sh"
+  [ $RC = 1 ]; need "p4: exit 1" $?
+  if [ $DATED = 0 ]; then has "$OUT" "STOP promotion cutoff PENDING"; need "p4: the output has 'STOP promotion cutoff PENDING'" $?
+  else hasre "$OUT" "STOP today is [0-9]{4}-[0-9]{2}-[0-9]{2} \(Australia/Melbourne\), not the approved sitting date $SLV; nothing was read or changed" && has "$OUT" "STOP P4 runs only on the approved sitting date"
+    need "p4: the output has 'STOP today is <today> (Australia/Melbourne), not the approved sitting date $SLV' and 'STOP P4 runs only on the approved sitting date'" $?; fi
+  ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && ! has "$OUT" "PASS" && [ "$(grep -c '' $OPLOG)" = 0 ]; need "p4: no LEASE line, no /run/afldb-access, no PASS line, zero node calls" $?
   W=$(find /home/arm -newer $IN/marker 2> /dev/null); L CHECK "paths under /home/arm newer than the marker: $(tr '\n' ' ' <<< "$W")"
-  [ -z "$W" ]; need "no file under /home/arm was created or changed by any of the five runs (found: ${W//$'\n'/ })" $?
-  X="P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm";;
+  [ -z "$W" ]; need "no file under /home/arm was created or changed by any of the six runs (found: ${W//$'\n'/ })" $?
+  if [ $DATED = 0 ]; then X="P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',P4=exit 1 'STOP promotion cutoff PENDING',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm"
+  else X="DATED $SLV: P1/P2/P3/rawhead-baseline/P4=exit 1 'STOP today is <today> (Australia/Melbourne), not the approved sitting date $SLV' on the real clock,rawhead-check=no date gate (W1-001),no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm"; fi;;
 op-p1-gate)            # D4 amended (b): P1's start-checkout gate, on a FIXTURE-dated copy of the shipped r1-p1-precheck.sh (only the SITTING_DATE line
                        # and a line-2 banner differ; asserted with diff) in a bundle clone of the repository at /home/arm/projects/afldb. Cases (a)-(e)
                        # must STOP at the gate with zero node calls; (e) is the corrupt .git/index whose `git status` exits 128 with EMPTY stdout, which
                        # the old `[ -z "$(git status --porcelain)" ]` test passed. (f) is the positive control: P1 passes the gate, then reaches its
                        # first node call. The fixture copy lives only in /srv, is marked FIXTURE-NOT-APPROVED and is never shipped.
-  op_fixture; op_clone
+  op_fixture; op_clone; lit_state
   ZA=$(TZ=Australia/Melbourne date +%Z); SD=$(TZ=Australia/Melbourne date +%F); RE='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
   L FIXTURE "TZ=Australia/Melbourne reads '$ZA', today there is $SD; /usr/share/zoneinfo/Australia/Melbourne is $([ -e /usr/share/zoneinfo/Australia/Melbourne ] && echo present || echo ABSENT)"
   [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads '$ZA'; without tzdata r1_sitting_date admits no date at all)" $?
   [[ $SD =~ $RE ]]; need "today's Australia/Melbourne date '$SD' is a YYYY-MM-DD the P1 date check accepts" $?
-  [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p1-precheck.sh)" = 1 ]; need "the shipped P1 has exactly one top-level SITTING_DATE='PENDING' line" $?
-  sed -e "s/^SITTING_DATE='PENDING'.*\$/SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED/" \
+  [ "$(grep -c "^SITTING_DATE='$SLV'" $IN/r1-p1-precheck.sh)" = 1 ] && [ "$(grep -c '^SITTING_DATE=' $IN/r1-p1-precheck.sh)" = 1 ]; need "the shipped P1 has exactly one top-level SITTING_DATE='$SLV' line" $?
+  sed -e "s/^SITTING_DATE='[^']*'.*\$/SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED/" \
       -e '1a # FIXTURE-NOT-APPROVED: a fixture-dated copy made by the d4p4 harness; never ship it' $IN/r1-p1-precheck.sh > $OPFIX && chmod 0644 $OPFIX || { echo "STOP fixture P1"; exit 1; }
   DF=$(diff $IN/r1-p1-precheck.sh $OPFIX); L FIXTURE "diff shipped P1 -> $OPFIX (sha256 $(sha256sum < $OPFIX | cut -c1-16)): $(tr '\n' '|' <<< "$DF" | cut -c1-400)"
   [ "$(grep -c '^> ' <<< "$DF")" = 2 ] && [ "$(grep -c '^< ' <<< "$DF")" = 1 ] && [ "$(grep -c '^[<>] ' <<< "$DF")" = 3 ] \
-    && grep -q "^< SITTING_DATE='PENDING'" <<< "$DF" && grep -qxF "> SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED" <<< "$DF" \
+    && grep -q "^< SITTING_DATE='$SLV'" <<< "$DF" && grep -qxF "> SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED" <<< "$DF" \
     && [ "$(sed -n 2p $OPFIX)" = '# FIXTURE-NOT-APPROVED: a fixture-dated copy made by the d4p4 harness; never ship it' ]
-  need "the fixture copy differs from the shipped P1 by exactly two added lines (banner at line 2, dated literal) and one removed line (the PENDING literal)" $?
+  need "the fixture copy differs from the shipped P1 by exactly two added lines (banner at line 2, dated literal) and one removed line (the shipped literal, PENDING or dated)" $?
   asarm /usr/bin/bash -c "mkdir -p $OPROOT/releases && ln -s releases/$OLDR $OPROOT/current && ln -s releases/$PREVR $OPROOT/previous" || { echo "STOP op root links"; exit 1; }
   # (a) the superseded candidate 18a018d6
   gc checkout -q main && gc reset -q --hard $OPSUPC; [ "$(gc rev-parse HEAD)" = $OPSUPC ]; need "(a) setup: main is at the superseded 18a018d6" $?
@@ -803,18 +935,18 @@ op-p2-fetch)           # ASTRA R1 (2 Dec 2026), MED 1: P2's `git fetch origin` f
                        # STATUS FAIL and returns 1). errexit then ends the script before `P2 RESULT PASS`. Not run, so not confirmed: the exit code of
                        # status in this image is an assumption read from the code. The release root is still built (op_root) so status gets as far as it can.
   inval "fixture: E1"; E1=$(epoch)
-  op_fixture; op_clone; d4_tool; op_root
+  op_fixture; op_clone; d4_tool; op_root; lit_state
   ZA=$(TZ=Australia/Melbourne date +%Z); SD=$(TZ=Australia/Melbourne date +%F)
   [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads '$ZA'; without tzdata r1_sitting_date admits no date at all)" $?
   RE='^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'; [[ $SD =~ $RE ]]; need "today's Australia/Melbourne date '$SD' is a YYYY-MM-DD the P2 date check accepts" $?
-  [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p2-ff.sh)" = 1 ] && [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p2-ff-r2.sh)" = 1 ]
-  need "the shipped P2 and the previous (SREV4) P2 each carry exactly one top-level SITTING_DATE='PENDING' line" $?
+  [ "$(grep -c "^SITTING_DATE='$SLV'" $IN/r1-p2-ff.sh)" = 1 ] && [ "$(grep -c '^SITTING_DATE=' $IN/r1-p2-ff.sh)" = 1 ] && [ "$(grep -c "^SITTING_DATE='PENDING'" $IN/r1-p2-ff-r2.sh)" = 1 ]
+  need "the shipped P2 ('$SLV') and the previous (SREV4) P2 (PENDING) each carry exactly one top-level SITTING_DATE line" $?
   [ "$(grep -cF 'git fetch origin || {' $IN/r1-p2-ff.sh)" = 1 ] && [ "$(grep -c '^  git fetch origin$' $IN/r1-p2-ff.sh)" = 0 ] \
     && [ "$(grep -c '^  git fetch origin$' $IN/r1-p2-ff-r2.sh)" = 1 ] && [ "$(grep -cF 'git fetch origin ||' $IN/r1-p2-ff-r2.sh)" = 0 ]
   need "the shipped P2 guards its git fetch origin (|| { ...; return 1; }) and the previous bytes run a bare, unguarded git fetch origin" $?
   for pr in "$IN/r1-p2-ff.sh|$OPP2" "$IN/r1-p2-ff-r2.sh|$OPP2R2"; do
     IFS='|' read -r src dst <<< "$pr"
-    sed -e "s/^SITTING_DATE='PENDING'.*\$/SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED/" -e "1a $OPBAN" $src > $dst && chmod 0644 $dst || { echo "STOP fixture P2 $src"; exit 1; }
+    sed -e "s/^SITTING_DATE='[^']*'.*\$/SITTING_DATE='$SD'   # FIXTURE-NOT-APPROVED/" -e "1a $OPBAN" $src > $dst && chmod 0644 $dst || { echo "STOP fixture P2 $src"; exit 1; }
     fx_check "P2 fixture of ${src##*/}" $src $dst 1
   done
   gc checkout -q main && gc reset -q --hard $OPOLD; p2_clean_old "setup"
@@ -867,7 +999,7 @@ p4-sitting-date)       # ASTRA R1 (2 Dec 2026), R2-008: the NEW r1-p4-gate-promo
                        # (iii) the positive control, cutoff TODAY: `PASS sitting date` is printed, then the run stops later (/home/arm/projects/afldb is not a git
                        # repository, so r1_at_cand STOPs) with still no lease and no node call. The dates come from TZ=Australia/Melbourne GNU date once, at the
                        # start; a run that straddles Melbourne midnight can therefore fail (iii) or (i)/(ii): rerun it. Fixture copies live only in /srv.
-  op_fixture
+  op_fixture; lit_state
   ZA=$(TZ=Australia/Melbourne date +%Z); SD=$(TZ=Australia/Melbourne date +%F)
   [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads '$ZA'; without tzdata every date check STOPs and these cases prove nothing)" $?
   NOON=$(TZ=Australia/Melbourne date -d "$SD 12:00" +%s); TM=$(TZ=Australia/Melbourne date -d "@$((NOON + 86400))" +%F); YD=$(TZ=Australia/Melbourne date -d "@$((NOON - 86400))" +%F)
@@ -875,11 +1007,12 @@ p4-sitting-date)       # ASTRA R1 (2 Dec 2026), R2-008: the NEW r1-p4-gate-promo
   DRE='^20[0-9]{2}-[0-9]{2}-[0-9]{2}$'
   [[ $SD =~ $DRE && $TM =~ $DRE && $YD =~ $DRE && $TM != "$SD" && $YD != "$SD" && $TM != "$YD" ]]
   need "yesterday, today and tomorrow are three distinct YYYY-MM-DD dates" $?
-  [ "$(grep -c "^CUTOFF_LOCAL='PENDING'" $IN/r1-p4-gate-promote.sh)" = 1 ] && [ "$(grep -c "^RESTART_BY_LOCAL='PENDING'" $IN/r1-p4-gate-promote.sh)" = 1 ] \
+  [ "$(grep -c "^CUTOFF_LOCAL='$CUV'" $IN/r1-p4-gate-promote.sh)" = 1 ] && [ "$(grep -c "^RESTART_BY_LOCAL='$RBV'" $IN/r1-p4-gate-promote.sh)" = 1 ] \
+    && [ "$(grep -c '^CUTOFF_LOCAL=' $IN/r1-p4-gate-promote.sh)" = 1 ] && [ "$(grep -c '^RESTART_BY_LOCAL=' $IN/r1-p4-gate-promote.sh)" = 1 ] \
     && [ "$(grep -cF 'r1_sitting_date "${CUTOFF_LOCAL%% *}" ||' $IN/r1-p4-gate-promote.sh)" = 1 ]
-  need "the shipped P4 has one top-level CUTOFF_LOCAL='PENDING', one RESTART_BY_LOCAL='PENDING' and the r1_sitting_date \"\${CUTOFF_LOCAL%% *}\" gate" $?
+  need "the shipped P4 has one top-level CUTOFF_LOCAL='$CUV', one RESTART_BY_LOCAL='$RBV' and the r1_sitting_date \"\${CUTOFF_LOCAL%% *}\" gate" $?
   p4mk() { # LABEL CUTOFF RESTART: /srv/op-p4-fixture-LABEL.sh
-    sed -e "s/^CUTOFF_LOCAL='PENDING'.*\$/CUTOFF_LOCAL='$2'   # FIXTURE-NOT-APPROVED/" -e "s/^RESTART_BY_LOCAL='PENDING'.*\$/RESTART_BY_LOCAL='$3'   # FIXTURE-NOT-APPROVED/" -e "1a $OPBAN" \
+    sed -e "s/^CUTOFF_LOCAL='[^']*'.*\$/CUTOFF_LOCAL='$2'   # FIXTURE-NOT-APPROVED/" -e "s/^RESTART_BY_LOCAL='[^']*'.*\$/RESTART_BY_LOCAL='$3'   # FIXTURE-NOT-APPROVED/" -e "1a $OPBAN" \
       $IN/r1-p4-gate-promote.sh > $P4F-$1.sh && chmod 0644 $P4F-$1.sh || { echo "STOP fixture P4 $1"; exit 1; }
     fx_check "P4 fixture $1 (cutoff '$2', restart '$3')" $IN/r1-p4-gate-promote.sh $P4F-$1.sh 2
   }
@@ -913,6 +1046,141 @@ p4-sitting-date)       # ASTRA R1 (2 Dec 2026), R2-008: the NEW r1-p4-gate-promo
   L REAL "RECORD (iii-today): exit $RC; last 4 lines: $(tail -n 4 <<< "$OUT" | tr '\n' '|')"
   p4untouched "(iii-today)"
   X="tz AEDT/AEST,fixture copies = shipped P4 +3/-2 lines (only the two literals),(i) cutoff tomorrow=exit 1 STOP today is X not the approved sitting date,(ii) cutoff yesterday=same,both before the checkout check/lease/links/node,(iii) cutoff today=PASS sitting date then STOP at the checkout (exit 1),still no lease,no node call,links and events.log unchanged";;
+op-clock)              # DATED PACKET (2 Dec 2026): the SHIPPED P1, P2, P3 and r1-rawhead.sh (nothing copied, nothing re-dated) run in operator form under a FAKE CLOCK (the date
+                       # shim, header item 7). PENDING branch: the shim is proved effective, and a fake clock at an ordinary date cannot open the PENDING gate (every script
+                       # STOPs on `STOP sitting date PENDING`, no lease, no node call). DATED branch: with the clock at the sitting date SL the four scripts pass the date gate
+                       # (their own `== R1 ... <time>` banner reads the fake instant) and reach their next gate: P1 the start-checkout gate (no git repository: STOP cannot read
+                       # HEAD; then, on a clean OLD checkout, PASS start checkout and a node call); P2 the lease, then p2_checks (the MATCHING PREP d28d7160 passes every check and
+                       # fast-forwards to exactly CAND; the STALE PREP 1175f212 STOPs `unexpected remote drift`, HEAD unchanged); P3 the lease, then r1_at_cand (OLD: STOP not CAND, no
+                       # build, no tmux); rawhead baseline its first read. At SL-1 day and SL+1 day (and the midnight edges to the millisecond: SL 00:00:00.000 and SL 23:59:59.999
+                       # pass, SL-1 23:59:59.000 and .999 and SL+1 00:00:00.000 STOP) the gate refuses before any lease, node call or git call.
+  op_fixture; clk_setup; lit_state; clk_control; clk_stage
+  if [ $DATED = 0 ]; then
+    FM=$(fk "2026-12-16 10:45:00" 0)
+    for c in "p1 $OPPREP" "p2 $OPPREP 0123456789abcdef" "p3 0123456789abcdef" "rh baseline none"; do
+      read -r lbl args <<< "$c"; clrun "pending-$lbl" $FM /srv/op-clk-$lbl.sh $args
+      [ $RC = 1 ] && has "$OUT" "STOP sitting date PENDING"; need "pending-$lbl: under the fake clock (2026-12-16 10:45) the PENDING literal still STOPs: exit 1, 'STOP sitting date PENDING'" $?
+      ! has "$OUT" "PASS sitting date" && ! has "$OUT" LEASE && [ "$NC" = 0 ]; need "pending-$lbl: no PASS line, no LEASE line, zero node calls" $?
+    done
+    X="fake-clock shim effective (reads the fake instant; passes -d through; real clock without it),PENDING branch: P1/P2/P3/rawhead-baseline STOP 'STOP sitting date PENDING' under a fake clock too,no lease,zero node calls"
+  else
+    ZA=$(TZ=Australia/Melbourne date -d "$SLV 12:00" +%Z); SLm=$(dshift "$SLV" -1); SLp=$(dshift "$SLV" 1)
+    [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST on $SLV (it reads '$ZA')" $?
+    [ "$SLp" = "$(nextday_awk "$SLV")" ] && [ "$(nextday_awk "$SLm")" = "$SLV" ] && [ "$SLm" != "$SLV" ] && [ "$SLp" != "$SLV" ]; need "the day before ($SLm) and the day after ($SLp) the sitting date $SLV: GNU date agrees with plain arithmetic" $?
+    CA=$(fk "$SLV 00:00:00" 0); CB=$(fk "$SLV 10:45:00" 0); CC=$(fk "$SLV 23:59:59" 999)
+    STOPS=("S1-eve-23:59:59.000|$(fk "$SLm 23:59:59" 0)" "S2-eve-23:59:59.999|$(fk "$SLm 23:59:59" 999)" "S3-day-before-10:45|$(fk "$SLm 10:45:00" 0)" "S4-next-00:00:00.000|$(fk "$SLp 00:00:00" 0)" "S5-next-morning-10:45|$(fk "$SLp 10:45:00" 0)")
+    # (1) P1 at the sitting date: SL 00:00:00.000, 10:45, 23:59:59.999 pass the date gate and stop at the start-checkout gate (the checkout directory is not a git repository)
+    for c in "A-00:00:00.000|$CA" "B-10:45:00|$CB" "C-23:59:59.999|$CC"; do IFS='|' read -r k ms <<< "$c"
+      clrun "p1-$k" $ms /srv/op-clk-p1.sh $OPPREP; g_pass "p1-$k" $ms P1
+      [ $RC = 1 ] && has "$OUT" "STOP cannot read HEAD in $OPCHK" && ! has "$OUT" "PASS start checkout" && [ "$NC" = 0 ]
+      need "p1-$k: the next gate: the start-checkout gate STOPs (exit 1, 'STOP cannot read HEAD in $OPCHK'), no PASS start checkout, zero node calls" $?
+    done
+    # (2) every script at SL-1 (23:59:59.000, 23:59:59.999, 10:45) and SL+1 (00:00:00.000, 10:45): the date gate refuses before any lease, node call or git call
+    for c in "p1|$OPPREP" "p2|$OPPREP 0123456789abcdef" "p3|0123456789abcdef" "rh|baseline none"; do IFS='|' read -r lbl args <<< "$c"
+      for s in "${STOPS[@]}"; do IFS='|' read -r k ms <<< "$s"; clrun "$lbl-$k" $ms /srv/op-clk-$lbl.sh $args; g_stop "$lbl-$k" $ms; done
+    done
+    [ ! -e /run/afldb-access ]; need "no /run/afldb-access exists after the refused runs (no lease was taken)" $?
+    # (3) the checkout, the hold and the release root for P2, P3 and the P1 positive control
+    op_clone; d4_tool; op_root; inval "fixture: E1"; E1=$(epoch)
+    gc checkout -q main && gc reset -q --hard $OPOLD; p2_clean_old "setup"
+    hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "hold ACTIVE ($H): the lease P2 and P3 take after the date gate" $?
+    G0=$(gstate)
+    for s in "${STOPS[@]}"; do IFS='|' read -r k ms <<< "$s"; clrun "p2-$k" $ms /srv/op-clk-p2.sh $OPPREP $H; g_stop "p2-$k" $ms; done
+    for s in "${STOPS[@]}"; do IFS='|' read -r k ms <<< "$s"; clrun "p3-$k" $ms /srv/op-clk-p3.sh $H; g_stop "p3-$k" $ms; done
+    [ "$(gstate)" = "$G0" ] && [ "$(gc rev-parse HEAD)" = $OPOLD ]; need "after every refused P2 and P3 run (a live hold present) HEAD is still OLD ${OPOLD:0:8} and git status is unchanged" $?
+    # (4) P2 with the STALE PREP 1175f212 at the sitting date: through the date gate and the lease, then the unchanged drift refusal
+    PRE7=1175f212491f92d5bf81b080a00a683646839cbd
+    clrun p2-stale-B $CB /srv/op-clk-p2.sh $PRE7 $H; g_pass p2-stale-B $CB P2
+    [ $RC = 1 ]; need "p2-stale-B: exit 1" $?
+    has "$OUT" "LEASE ACTIVE (start): hold-id=$H" && has "$OUT" "PASS start checkout $OPOLD on main" && has "$OUT" "origin/main = $OPPREP"; need "p2-stale-B: past the date gate it took the lease, passed the start checkout and read origin/main = $OPPREP" $?
+    has "$OUT" "STOP unexpected remote drift: origin/main is $OPPREP, the approved pin is $PRE7"; need "p2-stale-B: STOP unexpected remote drift: origin/main is $OPPREP, the approved pin is $PRE7" $?
+    ! has "$OUT" "PASS CAND is an ancestor" && ! has "$OUT" "P2 RESULT PASS"; need "p2-stale-B: no ancestry PASS and no P2 RESULT PASS" $?
+    [ "$(gstate)" = "$G0" ] && [ "$NC" = 0 ]; need "p2-stale-B: HEAD (OLD) and git status unchanged, zero node calls" $?
+    # (5) P3 at the sitting date, checkout at OLD: the date gate, the TC guard, the lease, then r1_at_cand STOPs (never a build)
+    clrun p3-B $CB /srv/op-clk-p3.sh $H; g_pass p3-B $CB P3
+    [ $RC = 1 ] && has "$OUT" "LEASE ACTIVE (start): hold-id=$H" && has "$OUT" "STOP checkout HEAD $OPOLD is not CAND $OPCAND"; need "p3-B: the lease is taken, then 'STOP checkout HEAD $OPOLD is not CAND $OPCAND' (exit 1)" $?
+    ! has "$OUT" "tmux" && [ -z "$(ls /home/arm/r1-build-* 2> /dev/null)" ] && [ "$NC" = 0 ] && [ "$(gstate)" = "$G0" ]; need "p3-B: no tmux, no build log or file under /home/arm, zero node calls, HEAD and git status unchanged" $?
+    # (6) rawhead baseline at the sitting date: the gate, then its first read (this checkout has no .env): non-zero, no baseline file
+    clrun rh-B $CB /srv/op-clk-rh.sh baseline none; g_pass rh-B $CB "rawhead baseline"
+    [ $RC != 0 ] && [ -z "$(ls /home/arm/r1-rawhead-baseline-* 2> /dev/null)" ] && [ "$NC" = 0 ]; need "rh-B: past the gate it stops on the missing .env (exit $RC), writes no baseline file, zero node calls" $?
+    # (7) P1 positive control: clean OLD on main, links as P1 expects: the start-checkout gate PASSES and the first node call is made
+    rb_links $OLDR $PREVR; [ -z "$(gc status --porcelain --untracked-files=all)" ]; need "setup: clean OLD, links current=$OLDR previous=$PREVR" $?
+    clrun p1-clean-OLD $CB /srv/op-clk-p1.sh $OPPREP; g_pass p1-clean-OLD $CB P1
+    has "$OUT" "PASS start checkout $OPOLD on main"; need "p1-clean-OLD: PASS start checkout $OPOLD on main (the gate after the date gate)" $?
+    [ "$NC" -gt 0 ] && [ "$(gstate)" = "$G0" ]; need "p1-clean-OLD: P1 reached a node call ($NC) and is read-only here (HEAD and git status unchanged)" $?
+    L REAL "RECORD p1-clean-OLD: exit $RC; node calls $NC; last 3 lines: $(tail -n 3 <<< "$OUT" | tr '\n' '|')"
+    # (8) P2 with the MATCHING PREP d28d7160 at the sitting date: every check, then the fast-forward to exactly CAND
+    clrun p2-match-B $CB /srv/op-clk-p2.sh $OPPREP $H; g_pass p2-match-B $CB P2
+    has "$OUT" "LEASE ACTIVE (start): hold-id=$H" && has "$OUT" "origin/main = $OPPREP" && has "$OUT" "PASS CAND is an ancestor of origin/main"; need "p2-match-B: lease taken, origin/main = $OPPREP, PASS CAND is an ancestor of origin/main" $?
+    has "$OUT" "LEASE ACTIVE (before-ff): hold-id=$H" && has "$OUT" "PASS checkout HEAD = CAND $OPCAND"; need "p2-match-B: the pre-fast-forward lease re-check passed and 'PASS checkout HEAD = CAND $OPCAND' is printed" $?
+    ! has "$OUT" "STOP unexpected remote drift"; need "p2-match-B: no drift STOP with the matching PREP" $?
+    [ "$(gc rev-parse HEAD)" = $OPCAND ] && [ -z "$(gc status --porcelain --untracked-files=all)" ]; need "p2-match-B: HEAD is exactly CAND ${OPCAND:0:8} (was OLD, never PREP ${OPPREP:0:8}) and the checkout is clean" $?
+    L REAL "RECORD p2-match-B: exit $RC; printed P2 RESULT PASS: $(has "$OUT" "P2 RESULT PASS" && echo YES || echo no) (release.mjs status has no systemd here); node calls $NC; last 4 lines: $(tail -n 4 <<< "$OUT" | tr '\n' '|')"
+    ln_none
+    hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none; no_record; lock_free
+    X="DATED $SLV: fake clock effective; P1/P2/P3/rawhead-baseline pass the date gate at SL (00:00:00.000, 10:45, 23:59:59.999; own timestamp reads the fake instant) and reach their next gate,STOP at SL-1 (23:59:59.000, 23:59:59.999, 10:45) and SL+1 (00:00:00.000, 10:45) before any lease/node/git call,P2 matching PREP=HEAD CAND,stale PREP=STOP unexpected remote drift (HEAD OLD),P3=lease then STOP not CAND,P1 clean OLD=PASS start checkout"
+  fi;;
+op-p4-clock)           # DATED PACKET (2 Dec 2026): the SHIPPED r1-p4-gate-promote.sh under the fake clock at the sitting date SL (cutoff and restart read from the shipped literals; 2 Dec: SL 22:00, SL 22:05). Whole script in
+                       # operator form as arm inside an ACTIVE r12 hold, the checkout clean at CAND, the links at current=7d92042f previous=c8d4202a: at CU - 1 ms and CU
+                       # the cutoff check PERMITS (the run reaches `== R1 P4 host-gate`; what the container's host gate then does is recorded, never required, and the links must be
+                       # unchanged); at CU + 1 ms and CU + 60 s it STOPs `past the promotion cutoff` before the host gate, links unchanged; at SL-1 and SL+1 the sitting-date gate
+                       # STOPs before the lease. The same four instants are run at library level (R1_LIB_ONLY=1: p4_cutoff of both literals, NOW_MS = the shimmed `date +%s%3N`,
+                       # p4_before_cutoff), and restart - cutoff is 300 s. PENDING branch: the shim control and the PENDING STOP under a fake clock only.
+  op_fixture; clk_setup; lit_state; clk_control; clk_stage
+  install -m 0644 $IN/r1-p4-gate-promote.sh $P4S || { echo "STOP staging P4"; exit 1; }
+  if [ $DATED = 0 ]; then
+    clrun pending-p4 $(fk "2026-12-16 11:30:00" 0) /srv/op-clk-p4.sh a21eeb05c18f-d4P4Fixture 0123456789abcdef
+    [ $RC = 1 ] && has "$OUT" "STOP promotion cutoff PENDING"; need "pending-p4: under the fake clock the PENDING cutoff still STOPs: exit 1, 'STOP promotion cutoff PENDING'" $?
+    ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ "$NC" = 0 ]; need "pending-p4: no lease, no /run/afldb-access, zero node calls" $?
+    X="fake-clock shim effective,PENDING branch: P4 STOPs on the PENDING cutoff under a fake clock too (no lease, no node call)"
+  else
+    ZA=$(TZ=Australia/Melbourne date -d "$SLV 12:00" +%Z); SLm=$(dshift "$SLV" -1); SLp=$(dshift "$SLV" 1)
+    [ "$ZA" = AEDT ] || [ "$ZA" = AEST ]; need "tz data: TZ=Australia/Melbourne reads AEDT or AEST on $SLV (it reads '$ZA')" $?
+    CUE=$(TZ=Australia/Melbourne date -d "$CUV" +%s); RBE=$(TZ=Australia/Melbourne date -d "$RBV" +%s)   # the shipped literals (D-001: never assumed)
+    [ $(( RBE - CUE )) = 300 ]; need "the restart deadline ($RBV) is 300 s (5 minutes) after the cutoff ($CUV); the P4 30-minute rule allows up to 1800 s" $?
+    hms() { TZ=Australia/Melbourne date -d "@$1" +%T; }   # labels only
+    BD=("$(hms $(( CUE - 1 ))).999|$(( CUE * 1000 - 1 ))|PERMITTED" "$(hms $CUE).000|$(( CUE * 1000 ))|PERMITTED" "$(hms $CUE).001|$(( CUE * 1000 + 1 ))|REFUSED" "$(hms $(( CUE + 60 ))).000|$(( (CUE + 60) * 1000 ))|REFUSED")
+    cat > /srv/op-p4-lib.sh << 'LIB'
+export R1_LIB_ONLY=1; . "$1"
+c=$(p4_cutoff "$CUTOFF_LOCAL") || { echo "LIB CUTOFF-STOP $c"; exit 1; }
+r=$(p4_cutoff "$RESTART_BY_LOCAL" "restart deadline") || { echo "LIB RESTART-STOP $r"; exit 1; }
+NOW_MS=$(date +%s%3N)
+if p4_before_cutoff "$c" "$NOW_MS"; then v=PERMITTED; else v=REFUSED; fi
+echo "LIB cutoff=$c restart=$r diff=$((r - c)) now_ms=$NOW_MS verdict=$v"
+LIB
+    chmod 0644 /srv/op-p4-lib.sh
+    for b in "${BD[@]}"; do IFS='|' read -r k ms v <<< "$b"
+      run both asclk $ms /usr/bin/bash /srv/op-p4-lib.sh $P4S
+      [ $RC = 0 ] && has "$OUT" "LIB cutoff=$CUE restart=$RBE diff=300 now_ms=$ms verdict=$v"; need "library level at $SLV $k: p4_cutoff of the shipped literals = $CUE and $RBE (diff 300), NOW_MS = the shimmed date +%s%3N = $ms, p4_before_cutoff -> $v" $?
+    done
+    op_clone; d4_tool; op_root; inval "fixture: E1"; E1=$(epoch)
+    gc checkout -q main && gc reset -q --hard $OPCAND; [ "$(gc rev-parse HEAD)" = $OPCAND ] && [ -z "$(gc status --porcelain --untracked-files=all)" ]; need "setup: the checkout is clean CAND ${OPCAND:0:8}" $?
+    rb_links $OLDR $PREVR; LK0=$(rbl); L FIXTURE "links before: $LK0"
+    hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "hold ACTIVE ($H): the lease P4 takes after the date, checkout and cutoff-shape checks" $?
+    G0=$(gstate)
+    for s in "11:00|$(fk "$SLm 11:00:00" 0)" "23:59:59.999|$(fk "$SLm 23:59:59" 999)" "00:00:00.000|$(fk "$SLp 00:00:00" 0)" "11:00|$(fk "$SLp 11:00:00" 0)"; do IFS='|' read -r k ms <<< "$s"
+      clrun "p4-date-$(mdate $ms)-$k" $ms /srv/op-clk-p4.sh a21eeb05c18f-d4P4Fixture $H; g_stop "p4-date-$(mdate $ms)-$k" $ms
+      has "$OUT" "STOP P4 runs only on the approved sitting date"; need "p4-date-$(mdate $ms)-$k: 'STOP P4 runs only on the approved sitting date'" $?
+      [ "$(rbl)" = "$LK0" ] && [ "$(gstate)" = "$G0" ]; need "p4-date-$(mdate $ms)-$k: links and checkout unchanged" $?
+    done
+    for b in "${BD[@]}"; do IFS='|' read -r k ms v <<< "$b"
+      clrun "p4-$k" $ms /srv/op-clk-p4.sh a21eeb05c18f-d4P4Fixture $H; g_pass "p4-$k" $ms ""
+      has "$OUT" "PASS checkout HEAD = CAND $OPCAND" && has "$OUT" "LEASE ACTIVE (start): hold-id=$H"; need "p4-$k: past the date gate: PASS checkout HEAD = CAND, the lease is taken" $?
+      if [ $v = PERMITTED ]; then
+        has "$OUT" "== R1 P4 host-gate $(ISO $ms)" && ! has "$OUT" "STOP past the promotion cutoff"; need "p4-$k: the cutoff check PERMITS: '== R1 P4 host-gate $(ISO $ms)' is printed (the script's own timestamp reads the fake instant), no 'past the promotion cutoff' STOP" $?
+        ! has "$OUT" "P4 RESULT PROMOTED" && [ "$(rbl)" = "$LK0" ]; need "p4-$k: nothing was promoted and the links are unchanged ($LK0)" $?
+        L REAL "RECORD p4-$k: exit $RC (the host gate in this container decides); node calls $NC; last 3 lines: $(tail -n 3 <<< "$OUT" | tr '\n' '|')"
+      else
+        [ $RC = 1 ] && has "$OUT" "STOP past the promotion cutoff ($CUV Australia/Melbourne): do not promote; production unchanged; reschedule"; need "p4-$k: the cutoff check REFUSES: exit 1, 'STOP past the promotion cutoff ($CUV Australia/Melbourne): do not promote; production unchanged; reschedule'" $?
+        ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote" && [ "$NC" = 0 ]; need "p4-$k: the host-gate and promote steps were never reached, zero node calls" $?
+        [ "$(rbl)" = "$LK0" ] && [ ! -e $OPROOT/events.log ]; need "p4-$k: links unchanged ($LK0) and no events.log written" $?
+      fi
+      [ "$(gstate)" = "$G0" ]; need "p4-$k: HEAD and git status unchanged" $?
+    done
+    ln_none
+    hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none; no_record; lock_free
+    X="DATED $CUV/$RBV (restart-cutoff=300 s): library+whole script: $(hms $(( CUE - 1 ))).999 and $(hms $CUE).000 PERMITTED (reach '== R1 P4 host-gate', links unchanged),$(hms $CUE).001 and $(hms $(( CUE + 60 ))).000 REFUSED 'STOP past the promotion cutoff' (host-gate never reached, links unchanged),SL-1/SL+1 STOP the sitting date before the lease"
+  fi;;
 *) echo "STOP unknown scenario $N"; exit 2;;
 esac
 [ -e "$ULK" ] && ln_none   # r12: no process holds the use lease at the end of any scenario

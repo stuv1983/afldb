@@ -1,0 +1,88 @@
+== printed-check pc8 2026-12-02T10:06:07Z Office; T f9a386c9aa7129331a0d92cb68ed760ecd729f8f; RUNBOOK sha256 4c9e2b0200a39caa13d8c345698fb9cead1f62f9378c5e0e73f789fbbe7a17be
+[BLOCK] SREV4=3ba4f3eac1373cfbc518ba3af644bb8da317d19f manifest=3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c, 4 lines
+[PREP BLOCK] 2 lines, sha256 6da23def9dd90f67
+[PREP FIXTURE] origin C:/Users/stuar/AppData/Local/Temp/tmp.wZ8b0hurT4/fx/origin.git main f9a386c9aa7129331a0d92cb68ed760ecd729f8f; clone HEAD f9a386c9aa7129331a0d92cb68ed760ecd729f8f
+PRINTED PASS row 3 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p1-precheck.sh at SREV4 (sha256 d6ab5c2e2077d649, CRs removed) with 'bash -s -- f9a386c9aa7129331a0d92cb68ed760ecd729f8f'
+PRINTED PASS row 3 in a shell with SUCC4 but WITHOUT section 0a: refused by the PREP prefix, the fake ssh was never called
+PRINTED PASS row 3 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 4 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-rawhead.sh at SREV4 (sha256 dc0bafb275766954, CRs removed) with 'bash -s -- baseline 1897'
+PRINTED PASS row 4 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 5 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p2-ff.sh at SREV4 (sha256 e356ed3be8327d66, CRs removed) with 'bash -s -- f9a386c9aa7129331a0d92cb68ed760ecd729f8f 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 5 in a shell with SUCC4 but WITHOUT section 0a: refused by the PREP prefix, the fake ssh was never called
+PRINTED PASS row 5 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 6 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p3-build.sh at SREV4 (sha256 ee9f4567be0eaec9, CRs removed) with 'bash -s -- 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 6 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 7 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p3b-build-check.sh at SREV4 (sha256 d80d41846889a598, CRs removed) with 'bash -s -- /home/arm/afldb-build-a21eeb05.log'
+PRINTED PASS row 7 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 8 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p4-gate-promote.sh at SREV4 (sha256 9c9fe8e4af8d4592, CRs removed) with 'bash -s -- a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 8 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 10 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p5-accept.sh at SREV4 (sha256 89fdc46a05d8fcd5, CRs removed) with 'bash -s -- a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 10 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 11 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-rawhead.sh at SREV4 (sha256 dc0bafb275766954, CRs removed) with 'bash -s -- check 1897'
+PRINTED PASS row 11 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row 12 as printed: after SUCC4 VERIFIED and PREP VERIFIED it sends exactly r1-p6-observe.sh at SREV4 (sha256 2f9534bd04c18f3d, CRs removed) with 'bash -s -- a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef'
+PRINTED PASS row 12 in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called
+PRINTED PASS row R prints R2 as '… -- verify <INV> <NEW_BUILD>' (R1 with its arguments replaced)
+PRINTED PASS row R1 as printed: sends exactly r1-rollback.sh at SREV4 with 'bash -s -- links'
+PRINTED PASS row R2 as printed: sends exactly r1-rollback.sh at SREV4 with 'bash -s -- verify 0123456789abcdef0123456789abcdef PrintedCheckBuild0000'
+    | PREP READ origin=C:/Users/stuar/AppData/Local/Temp/tmp.wZ8b0hurT4/fx/origin.git main=f9a386c9aa7129331a0d92cb68ed760ecd729f8f afldb-gate-reviewed=f9a386c9aa7129331a0d92cb68ed760ecd729f8f
+    | PREP VERIFIED f9a386c9aa7129331a0d92cb68ed760ecd729f8f
+    | READY packet PASS staged scripts verify; manifest 3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c = SHA256SUMS at SREV4 3ba4f3eac137
+    | READY sitting-date PASS 2026-12-02 in P1, P2, P3 and r1-rawhead.sh
+    | READY window PASS cutoff 2026-12-02 22:00, restart by 2026-12-02 22:05 (Australia/Melbourne)
+    | READY type-check PASS TC_EVIDENCE names CAND a21eeb05c18f9885bb7fc7605e056a92201f23de
+    | PENDING approval: docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-2026-12-02.md is not committed at CK HEAD f9a386c9aa71 (owner)
+    | PENDING endpoint: docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT is absent at CK HEAD: G0 answers qualification=none (owner qualification act, QUALIFY-OFFHOST.md)
+    | READY g0-date PASS the reviewed G0 core and wrapper accept 2026-12-02 and the next-morning 2026-12-03 (the installed copy must be the reinstalled one)
+    | READY next-morning PASS no unclosed next-morning marker under /tmp/tmp.wZ8b0hurT4/home
+    | READY RESULT STOP: 2 input(s) pending (approval endpoint): do not run row 1 or any later row; nothing was contacted or changed
+    | ROW-EXIT=1
+PRINTED PASS row 0 as printed (staged SITTING_DATE '2026-12-02'): PREP VERIFIED, READY packet PASS (the section 0 block's SREV4 and manifest), next-morning PASS, type-check PASS, 'READY RESULT STOP: 2 input(s) pending (approval endpoint)' (exit 1), no curl call
+PRINTED PASS row 0 in a shell WITHOUT section 0a: refused by the PREP prefix; r1-ready.sh never ran
+PRINTED PASS row 0 after PREP VERIFIED but with the clone HEAD then moved to the previous merge d28d716007e6: refused by the HEAD = PREP test; r1-ready.sh never ran
+[PREP FIXTURE] later commit M2 cc14905449b3eb3e5921604b89224629cb191b03; bad-manifest commit a9d4bc68bc9b0c2db4a20e997445330c3e617d3d; previous merge d28d716007e681a3d13329fa27672fd068416b9c; pre-PR7 main 1175f212491f92d5bf81b080a00a683646839cbd
+PRINTED PASS P matching: main = peeled annotated tag = clone origin/main = clone HEAD = T: PREP VERIFIED f9a386c9aa7129331a0d92cb68ed760ecd729f8f
+PRINTED PASS P stale tag: main = T but afldb-gate-reviewed still peels to the previous merge d28d716007e6: PREP STOP, exit 1, PREP unset
+PRINTED PASS P stale tag after a later main commit: main = M2, tag at the previous merge: PREP STOP, exit 1, PREP unset
+PRINTED PASS P main and tag moved to M2, the clone not fetched (origin/main and HEAD still T): PREP STOP, exit 1, PREP unset
+PRINTED PASS P clone fetched (origin/main = M2) but HEAD still T: PREP STOP, exit 1, PREP unset
+PRINTED PASS P later commit M2 on main (an approval commit): fetched and checked out -> verified with no new literal: PREP VERIFIED cc14905449b3eb3e5921604b89224629cb191b03
+PRINTED PASS P main whose committed scripts manifest is not the section 0 pin: PREP STOP, exit 1, PREP unset
+PRINTED PASS P squash-like main without SREV4 (1175f212491f): PREP STOP, exit 1, PREP unset
+PRINTED PASS P lightweight tag naming T (read directly, as the ws-accept checker reads it): PREP VERIFIED f9a386c9aa7129331a0d92cb68ed760ecd729f8f
+PRINTED PASS P lightweight tag naming the previous merge: PREP STOP, exit 1, PREP unset
+PRINTED PASS P authority remote unreadable (ls-remote fails): PREP STOP, exit 1, PREP unset
+PRINTED PASS P the clone's origin is not the authority URL: PREP STOP, exit 1, PREP unset
+PRINTED PASS P a stale PREP left in the shell is unset before the checks (tag at the previous merge): PREP STOP, exit 1, PREP unset
+PRINTED PASS P without section 0 (no SUCC4): the block refuses at its SUCC4 prefix; PREP is never set
+PRINTED PASS row 13 as printed + --print-config: live origin https://beta.afldb.com, evidence dir $SIT/s9-promote, nothing created, no curl call
+PRINTED PASS row 13 with an inherited S9_BASE: refused (exit 2), no curl call
+PRINTED PASS row 14 as printed + --print-config: live origin, output dir $SIT/browser, headless=no cookie-seam=no, nothing created
+PRINTED PASS row 14 with an inherited R1_HEADLESS: refused, nothing created
+PRINTED PASS row 13 in a shell WITHOUT SIT: refused by the prefix before the script ran; nothing created
+PRINTED PASS row 14 in a shell WITHOUT SIT: refused by the prefix before the script ran; nothing created
+PRINTED PASS row N: preserve, check, classify and close all carry the SUCC4 prefix (4 of 4); close is step (6)
+PRINTED PASS row R: the S9-after-rollback command carries the SUCC4 and SIT prefixes
+PRINTED PASS N-ws: after SUCC4 VERIFIED the staged r1-next-morning.sh and r1-p2-ff.sh were copied to a private directory; both are exactly the SREV4 bytes (CRs removed)
+PRINTED PASS N-ws: the STAGED r1-next-morning.sh preserve 2026-12-09 beside the staged p2 (SITTING_DATE '2026-12-02'): exit 2, 'nothing was moved', the evidence directory byte-identical, nothing created
+PRINTED PASS N-ws: preserve 2026-12-31 beside a p2 dated 2026-12-30 (one-line FIXTURE-NOT-APPROVED diff): exit 2, nothing moved
+PRINTED PASS N-ws 2026-12-31: the staged p2 re-dated; exactly one line differs (SITTING_DATE='2026-12-31' # FIXTURE-NOT-APPROVED)
+PRINTED PASS N-ws 2026-12-31: preserve on the staged script: exit 0, the sitting's evidence kept at afldb-r9-accept-sitting-2026-12-31, the marker names 2026-12-31
+PRINTED PASS N-ws 2026-12-31: classify 2027-01-02 (not the derived 2027-01-01) over a complete PASS set: exit 2, 'nothing was classified', no RESULT line, files untouched
+PRINTED PASS N-ws 2026-12-31: classify 2027-01-01 (derived) with a real-shaped OWNER VERDICT G0 PASS date=2027-01-01 and a matching GO: RESULT PASS, exit 0
+PRINTED PASS N-ws 2026-12-31: a valid GO whose verdict date= is 2026-12-31: RESULT WRONG-DATE for 2027-01-01, exit 1, never a PASS
+PRINTED PASS N-ws 2026-12-31: close 2027-01-02 (not the derived 2027-01-01): exit 2, 'nothing was moved', the morning directory (marker included) byte-identical, no archive created
+PRINTED PASS N-ws 2026-12-31: close 2027-01-01: the archive is exactly afldb-r9-accept-morning-2027-01-01 (marker and gate files inside), no afldb-r9-accept left, the sitting copy kept
+PRINTED PASS N-ws literal: the next morning of the sitting 2027-02-28 is 2027-03-01 (the staged script's STOP message names 2027-03-01)
+PRINTED PASS N-ws literal: close 2027-03-01 archived the morning to exactly afldb-r9-accept-morning-2027-03-01
+PRINTED PASS N-ws literal: the next morning of the sitting 2028-02-28 is 2028-02-29 (the staged script's STOP message names 2028-02-29)
+PRINTED PASS N-ws literal: close 2028-02-29 archived the morning to exactly afldb-r9-accept-morning-2028-02-29
+PRINTED PASS N-ws literal: the next morning of the sitting 2028-02-29 is 2028-03-01 (the staged script's STOP message names 2028-03-01)
+PRINTED PASS N-ws literal: close 2028-03-01 archived the morning to exactly afldb-r9-accept-morning-2028-03-01
+PRINTED PASS N-ws literal: the next morning of the sitting 2026-11-30 is 2026-12-01 (the staged script's STOP message names 2026-12-01)
+PRINTED PASS N-ws literal: close 2026-12-01 archived the morning to exactly afldb-r9-accept-morning-2026-12-01
+PRINTED PASS N-ws: the private HOME and staging directory were removed
+PRINTED PASS N-ws: no curl call (the shim log is empty)
+[RESIDUE] staging directories made by the section 0 block in this run and removed: 36
+PRINTED CHECK RESULT PASS: 68 passed, 0 failed
+caller exit 0

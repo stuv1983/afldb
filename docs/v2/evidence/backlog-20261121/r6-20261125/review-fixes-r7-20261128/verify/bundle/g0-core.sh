@@ -15,7 +15,7 @@
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin
 VB=/usr/local/lib/afldb-verify
 . "$VB/lib.sh"; . "$VB/sealed-origin.sh"
-DAY=${1:-}; [[ $DAY =~ ^2026-11-2[4-9]$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-11-24..29>"; exit 2; }
+DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
 [ "$(host_name)" = afldb-prod ] && [ "$(id -un)" = afldb-verify ] || { echo "STOP not afldb-prod as afldb-verify"; exit 2; }
 mel() { TZ=Australia/Melbourne date -d "@$1" '+%a %F %H:%M:%S %Z'; }
 [ "$(TZ=Australia/Melbourne date +%F)" = "$DAY" ] || { echo "STOP today (Melbourne) is $(TZ=Australia/Melbourne date +%F), not $DAY"; exit 2; }

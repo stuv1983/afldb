@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p3-build.sh at 18a018d6, sha256 4afa90ccc7b1018726815ff22fa4497371b1b147c21baa15dfd3cb073cf7e120.
-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-; the only revision built); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate); SERVE = 7d92042f (serving, rollback target); TESTED = 69538980.
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-; the only revision built); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate); SERVE = 7d92042f (serving, rollback target); TESTED = 69538980.
 # Executable changes: the CAND constant is 18a018d6; the --typecheck-evidence argument is the literal TC_EVIDENCE, which is PENDING, and P3 STOPs on it before the lease and before any build (no passing `npm run typecheck` of 18a018d6 exists: 1 Dec DEV run, 5 TS2345 errors in tests/deploy-release.test.ts; see the D4 evidence README); the rest (lease, tmux, build file) is unchanged.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; TC_EVIDENCE names the passing `npm run typecheck` of a clean a21eeb05 export (evidence README run 11); HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain).
+# DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: SITTING_DATE='2026-12-02'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
 # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p3-build.sh of release-17822b29, the original
 # (sha256 14e1c25fa0ff7ce5daaafc57518e101829c689c4bd94ed75c6bb01d29f7cb0ae, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
 # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
@@ -111,7 +112,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 
 # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P3 then STOPs before the lease and before any
 # build. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
-SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
+SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
 
 main() {
 set -euo pipefail; export LC_ALL=C

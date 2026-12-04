@@ -1,0 +1,26 @@
+F005 CHECK mode=B rev=3ba4f3eac1373cfbc518ba3af644bb8da317d19f
+F005 PASS (a) verify paths changed: verify/SHA256SUMS verify/afldb-verify-call.sh verify/bundle/SHA256SUMS verify/bundle/g0-core.sh 
+F005 PASS (a) wrapper hunks 84>84 91>91 378>378 
+F005 PASS (a) g0-core hunks 18>18 
+F005 PASS (b) a2-core.sh blob 97fcef5d8d80 unchanged
+F005 COMPUTED at 3ba4f3eac1373cfbc518ba3af644bb8da317d19f: P_BACKUP e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d P_VERIFY 1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7 P_BUNDLE 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 wrapper-BUNDLE_SHA 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820 P_OWNERCHECKS 70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f P_PHASE4 d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80 P_ACCEPT 9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5 backup.sh df609046a6a322db3f651d9d2c9cf1820fdb9ca0d0d4d9ae9f67c3dede1be3be
+F005 PASS (c) wrapper BUNDLE_SHA = P_BUNDLE
+F005 PASS (c) backup.sh at REV df609046
+F005 PASS (c) P_BACKUP unchanged e3a68821c6f9
+F005 PASS (c) P_OWNERCHECKS unchanged 70d05b10b4b1
+F005 PASS (c) P_PHASE4 unchanged d08e6ab0e5a3
+F005 PASS (c) P_ACCEPT unchanged 9e57adfef973
+F005 INFO row-0 seds read g0re='^(2026-12-02|2026-12-03)$' wre='^(2026-12-02|2026-12-03)$'
+F005 PASS (d) row 0 seds parse both rules
+F005 PASS (d) accepts 2026-12-02
+F005 PASS (d) accepts 2026-12-03
+F005 PASS (d) refuses 2026-12-01
+F005 PASS (d) refuses 2026-12-04
+F005 PASS (d) refuses 2026-11-25
+F005 PASS (d) core usage text keeps the classifier prefix
+F005 PASS (d) classifier prefix present at REV
+F005 PASS (e) script non-comment diff = the six literals
+F005 PASS (e) scripts/SHA256SUMS verifies at REV (3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c)
+PASS bundle digest 4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+F005 PASS (e) build-sums --check at REV
+F005 RESULT PASS mode=B rev=3ba4f3eac1373cfbc518ba3af644bb8da317d19f

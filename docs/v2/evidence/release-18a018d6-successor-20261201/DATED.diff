@@ -1,0 +1,300 @@
+DATED.diff (2 Dec 2026, run succdated-20261202): the dated packet's byte changes, all in SREV4 = REV = 3ba4f3eac1373cfbc518ba3af644bb8da317d19f.
+Part 1: git diff 1ccc333fb156f4081b0a24d5129a9bde5a96ec9e 3ba4f3eac1373cfbc518ba3af644bb8da317d19f -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts
+Part 2: git diff b83a71307e53f82ba92d1d113ea10cfb1c84df9d 3ba4f3eac1373cfbc518ba3af644bb8da317d19f -- docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify
+
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+index 25c317cb..c7f93e04 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+@@ -1,13 +1,13 @@
+ 1f208a6c87fb9ffe0688043e0488cfabfa9931cf308c6a6db65e915703c5b1be  r1-browser.cjs
+ dcef202c2ed51d101d9b01547e56295409667b236ca7ca55518db5da56919ac8  r1-next-morning.sh
+-ccdd365cda441fafd67e1ebd8e4beee836ea9041a34d1ccc784d39f17e8339f2  r1-p1-precheck.sh
+-7ae330766336099876ac1b7565a22257a1045db214017f08708a6a1ece9210e7  r1-p2-ff.sh
+-d2e81dbb8b3e897579ba7abff8a7d5e9e48c7d652b1a846c2b5e0a89e9468c89  r1-p3-build.sh
+-4b7ba8c828944c730d3653b720ab7e6c83b8004b3869540cfb5aecfb87f928bc  r1-p3b-build-check.sh
+-fe30d04381f3f8dfc050332e8dd4ac9df4735387a0c87d4369e0f55db43535c2  r1-p4-gate-promote.sh
+-5daa9da01c9e671c5ed33c98dd9dce34b93a496f082c1e03037ba0f86b3eabba  r1-p5-accept.sh
+-977dbacc991f45169f5ecba0266f22a0bff1999f5b6f7a963e35df4155d6be1b  r1-p6-observe.sh
+-ca4ca0897cbd0337bd245aa4b1821c0639ec89166efe37243f8c55cea9aba8c4  r1-rawhead.sh
++d6ab5c2e2077d649c8835f327e4474961821bdc1f199b3b0905d2526c7ec2646  r1-p1-precheck.sh
++e356ed3be8327d66a5920f8453f69fbdc54f4ec4168986b4b6ac3131e4de0f32  r1-p2-ff.sh
++ee9f4567be0eaec9b43881e206682f65916e681cb737b07c754ad94edaaad7e7  r1-p3-build.sh
++d80d41846889a5980b194697578017517964b6ada8daf04a8ad9c9de72fbcdff  r1-p3b-build-check.sh
++9c9fe8e4af8d45927171c8f1fbb74c3d428674fed634a92c42dda1e5f6bc87f1  r1-p4-gate-promote.sh
++89fdc46a05d8fcd53b3cbd0e3ef8250dd171c22912f65a9ebdfbe5e6779dd0db  r1-p5-accept.sh
++2f9534bd04c18f3df303a1301d0e437cf63c678fea27d0f58485111a4f39ef50  r1-p6-observe.sh
++dc0bafb275766954637051d6d5c2650241a69d349957875cb9a438d6284c7caf  r1-rawhead.sh
+ a3ff4003c1a7240091d386ac1cc13a98caffc3acb60302ea3cdadd1320d7ba53  r1-ready.sh
+-e63ef2b604037583155606e6ac6bf1f4b1e3e72b85344faf2acbf95d4011723e  r1-rollback.sh
++7179bfc261b9e5b005b3632e2ef0696efde00562b7605cb56ad575d775f9b0e0  r1-rollback.sh
+ f8b6642cc3b9585584b7de689bdab5f04a15fa51a05df44962468c4530ba1cbc  r1-s9-public-smoke.sh
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
+index 3ba36e49..3d42e70b 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p1-precheck.sh at 18a018d6, sha256 95adf6290446275b41b721a319b082e9fdcf4feb61ba8788c4bbc33c367d89b9.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate, prefix 17822b29e6de-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target).
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate, prefix 17822b29e6de-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target).
+ # Executable changes: CAND constant is 18a018d6, new OLD constant (17822b29); the start-HEAD allowed set is {SERVE, OLD, CAND} (STOP otherwise); RECORD lines for any existing releases/17822b29e6de-* and releases/18a018d6c086-* (never promoted); message wording only elsewhere.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (PENDING: STOP before anything is read); the shared D4 amended checks block; the start checkout (HEAD in {SERVE, OLD, CAND}, branch main, `git status` exit 0 with empty porcelain) is established BEFORE any checkout tool runs and re-checked at the end (HEAD unchanged); an inactive service or NRestarts other than 0 STOPs before any PASS (r1_service_state); RECORD prefixes include a21eeb05c18f- and 18a018d6c086-.
++# DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: SITTING_DATE='2026-12-02'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
+ # Release a21eeb05 (attended, D4 successor sitting; date and window PENDING owner approval), block P1: verify the ACTUAL serving release before any change. PRODUCTION, as arm,
+ # READ-ONLY (one read-only transaction through the backup role; nothing written; no sudo).
+ # Expected state = Sunday's accepted A1 (SITTING-A1-A2-20261122.md) plus nothing since:
+@@ -15,7 +16,7 @@
+ #   two workers with AFLDB_WORKER_ID 1 and 2; revalidation names present and non-empty in the primary and both workers.
+ #   checkout /home/arm/projects/afldb on main, clean, HEAD 7d92042f (SERVE), or 17822b29 (OLD: the 24 Nov P2 left the checkout there),
+ #   or a21eeb05 (CAND: an earlier attempt of this release already fast-forwarded it); STOP for any other HEAD;
+-#   origin/main (ls-remote) = PREP, the tip the owner confirms at the start (PREP 1175f212 since 2 Dec 2026); PREP must descend from
++#   origin/main (ls-remote) = PREP, the tip the owner confirms at the start (read and verified on the day by RUNBOOK section 0a); PREP must descend from
+ #   CAND a21eeb05 (checked in P2). The release builds CAND exactly, never PREP.
+ #   .env: beta gate on, AFLDB_WORKERS=2, PORT absent or 3100, both revalidation names once and non-empty (Sunday's E2), tracing off.
+ #   The backup DSN password contains neither "%" nor "\" (count-only): the a21eeb05 backup.sh percent-decodes it, so this proves
+@@ -127,7 +128,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is
+ 
+ # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P1 then STOPs before it reads anything. A value
+ # is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
+-SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
+ 
+ main() {
+ set -euo pipefail; export LC_ALL=C
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+index 3eae1e56..1f78a0c8 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+@@ -1,14 +1,15 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p2-ff.sh at 18a018d6, sha256 a54fbd952f55a5b91ddb4cab9e6d9a823f9bf660b31366a3f2ef137820c69b91.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target; PREP is origin/main and must descend from CAND); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target; PREP is origin/main and must descend from CAND); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate; the 24 Nov P2 left the production checkout there); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target); TESTED = 6953898083f184e9624996dc97b74884e5262250.
+ # Executable changes (p2_checks only; the r12 use lease block and main are untouched): constants re-pinned (OLD added; DELTA 2460 paths, DELTA_EXEC 40 lines, D4_DELTA, TREE_APP, TREE_APP_D4); start HEAD in {SERVE, OLD, CAND}; new checks TESTED..OLD ancestry and records-only, OLD..CAND ancestry, TREE_APP of OLD = TESTED, D4_DELTA of OLD..CAND = the six D4 paths, TREE_APP_D4 of CAND = TESTED; the final file listing prints same/CHANGED against SERVE and against OLD (and adds deploy/release.mjs to it).
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; the start and post-merge checkout checks require `git status` exit 0 with empty porcelain (r1_start_checkout, r1_at_cand); DELTA, DELTA_EXEC and D4_DELTA re-derived for a21eeb05 (TREE_APP and TREE_APP_D4 unchanged).
+ # ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, MED 1; PREPARED, NOT RUN, NOT APPROVED): p2_checks STOPs when `git fetch origin` fails, before origin/main is read, so a cached origin/main equal to PREP can no longer pass for the remote's.
++# DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: SITTING_DATE='2026-12-02'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p2-ff.sh of release-17822b29, the original
+ # (sha256 d3dfe89318ae07ffc43aa0de6c8190c42e8d8a80815217932d1b1682ceb8ffc9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+ # Release a21eeb05 (D4 successor), block P2: fast-forward the production checkout to CAND = a21eeb05 EXACTLY (never to a later
+-# origin/main = PREP 1175f212). The start HEAD is SERVE 7d92042f, or OLD 17822b29 (the 24 Nov P2 left the checkout there), or
++# origin/main = PREP, read on the day by RUNBOOK section 0a). The start HEAD is SERVE 7d92042f, or OLD 17822b29 (the 24 Nov P2 left the checkout there), or
+ # CAND on a re-run. PRODUCTION, as arm. Writes: the checkout only (git fetch + ff). The running site, the release links and the
+ # database are untouched; the service does not run from the checkout (P1 route check).
+ # Why the fast-forward: acceptance runs tools/maintenance/revalidate-season.ts and deploy/post-install-check.sh (a D4 path) FROM THE
+@@ -175,7 +176,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is
+ 
+ # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P2 then STOPs before the lease and before any
+ # fetch or merge. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
+-SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
+ 
+ main() {
+ set -euo pipefail; export LC_ALL=C
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+index 45655f61..eed000d6 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p3-build.sh at 18a018d6, sha256 4afa90ccc7b1018726815ff22fa4497371b1b147c21baa15dfd3cb073cf7e120.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-; the only revision built); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate); SERVE = 7d92042f (serving, rollback target); TESTED = 69538980.
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-; the only revision built); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate); SERVE = 7d92042f (serving, rollback target); TESTED = 69538980.
+ # Executable changes: the CAND constant is 18a018d6; the --typecheck-evidence argument is the literal TC_EVIDENCE, which is PENDING, and P3 STOPs on it before the lease and before any build (no passing `npm run typecheck` of 18a018d6 exists: 1 Dec DEV run, 5 TS2345 errors in tests/deploy-release.test.ts; see the D4 evidence README); the rest (lease, tmux, build file) is unchanged.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal, checked before the lease; the shared D4 amended checks block; TC_EVIDENCE names the passing `npm run typecheck` of a clean a21eeb05 export (evidence README run 11); HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain).
++# DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: SITTING_DATE='2026-12-02'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p3-build.sh of release-17822b29, the original
+ # (sha256 14e1c25fa0ff7ce5daaafc57518e101829c689c4bd94ed75c6bb01d29f7cb0ae, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+@@ -111,7 +112,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is
+ 
+ # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P3 then STOPs before the lease and before any
+ # build. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
+-SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
+ 
+ main() {
+ set -euo pipefail; export LC_ALL=C
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh
+index 76b211df..307d6e60 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3b-build-check.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p3b-build-check.sh at 18a018d6, sha256 5e51be60dbae2cc2e64a78315e5b312ad6038e9cbe5443751212ab93d9ac8e0c.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR = 7d92042f (serving, rollback target).
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR = 7d92042f (serving, rollback target).
+ # Executable changes: the CAND constant and the release-id pattern (^18a018d6c086-...) with its STOP message; nothing else.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain).
++# DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
+ # Release a21eeb05, block P3b: post-build checks (read-only) BEFORE any promotion. PRODUCTION, as arm.
+ # Waits up to 9 min for BUILD_EXIT, then requires: BUILD_EXIT=0; the release id starts a21eeb05c18f-; release.json revision is the
+ # full CAND; the release's deploy/server-cluster.mjs is byte-equal to Git blob CAND:deploy/server-cluster.mjs (sha256 4e8ea9b5...)
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+index 4cab5d88..1c50f8ab 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p4-gate-promote.sh at 18a018d6, sha256 1f07eb8fd9d0743c59b18665ac4d48041bf80a1fd37083ed46e6a3861180a822.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
+ # Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain); RESTART_BY_LOCAL at most 30 minutes after CUTOFF_LOCAL.
+ # ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, LOW R2-008; PREPARED, NOT RUN, NOT APPROVED): before the checkout check and the lease, P4 requires today's Australia/Melbourne date to be the date of CUTOFF_LOCAL (r1_sitting_date, real zone data), so a leftover unpromoted a21eeb05c18f-* build cannot be promoted on another day.
++# DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: CUTOFF_LOCAL='2026-12-02 22:00', RESTART_BY_LOCAL='2026-12-02 22:05'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p4-gate-promote.sh of release-17822b29, the original
+ # (sha256 3a8a2f386ec7b52782a353d09d190556977401258f1a2ca4825c3335530c6fb9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+@@ -75,8 +76,8 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
+ # The promotion window. BOTH literals are PENDING until the owner (Stu) approves a sitting date and window; P4 then STOPs before any
+ # check or write ("production unchanged"). A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an
+ # argument or an environment variable.
+-CUTOFF_LOCAL='PENDING'      # promotion cutoff, Australia/Melbourne wall time YYYY-MM-DD HH:MM; PENDING until Stu approves a sitting date and window (owner input). A value means new bytes, a new tested commit, a new manifest pin and a new review. Never an argument or environment variable.
+-RESTART_BY_LOCAL='PENDING'  # the restart deadline printed to the owner (cutoff + 5 min in the 24 Nov plan); PENDING likewise
++CUTOFF_LOCAL='2026-12-02 22:00'      # promotion cutoff, Australia/Melbourne wall time YYYY-MM-DD HH:MM (owner sitting date; window 21:00-23:00). A change means new bytes, a new tested commit, a new manifest pin, a new review and a new approval. Never an argument or environment variable.
++RESTART_BY_LOCAL='2026-12-02 22:05'  # the restart deadline printed to the owner (cutoff + 5 min); likewise
+ 
+ p4_cutoff() { # LITERAL [LABEL]: prints the epoch seconds of that Australia/Melbourne wall time; returns 1 and prints a STOP line otherwise
+   local lit=$1 label=${2:-promotion cutoff} s back z
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
+index 591705f2..28b389f0 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p5-accept.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p5-accept.sh at 18a018d6, sha256 1b713f535a6fc619a96a12c261e3c623d30b19b01cf3ce84b4ee4e7bd3c39772.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR_OLD = 7d92042f (serving before the restart, rollback target; CUR_OLD/OLD_BUILD below name that release).
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR_OLD = 7d92042f (serving before the restart, rollback target; CUR_OLD/OLD_BUILD below name that release).
+ # Executable changes: the NEW_ID pattern (^18a018d6c086-...) and the PASS 3 message naming the candidate; SUP_NEW unchanged (deploy/server-cluster.mjs is one blob at 17822b29 and 18a018d6). The r12 use lease block is byte-identical to the predecessor.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block and the bound-tools block: release.mjs status, post-install-check.sh and revalidate-season.ts run from a fresh copy of a21eeb05 verified against seven sha256 pins at the point of use (r1_bind_tools), never from the checkout working tree; new check 5, service active with NRestarts 0 (a rollback trigger).
++# DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
+ # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p5-accept.sh of release-17822b29, the original
+ # (sha256 13a7a8a61d4b8c77b19c5ea5133f0fd7ef505ac1a263222494356ed86ede8523, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
+ # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh
+index 958f6f72..8d5bb394 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p6-observe.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p6-observe.sh at 18a018d6, sha256 7288411cc13c37da2767114fe32f626ccff22bd6555304034d61bbdc1a1cfe1f.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (accepted after a rollback).
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (accepted after a rollback).
+ # Executable changes: the NEW_ID pattern is ^(18a018d6c086-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$; nothing else.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the NEW_ID pattern names a21eeb05c18f-; nothing else.
++# DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
+ # Release a21eeb05, block P6: the full observation, about 31 minutes, READ-ONLY, in ONE connection: four ticks 10 minutes apart
+ # (t+0, +10, +20, +30) then release.mjs status (plain form, no events.log write). Each tick requires: ActiveState active, NRestarts 0,
+ # InvocationID = the owner's restart, the primary still running in releases/<NEW_ID>, loopback /api/health "status":"ok",
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
+index 6360e763..254d0f3b 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
+@@ -182,7 +182,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is
+ # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; baseline mode then STOPs before it reads or
+ # writes anything, and check mode STOPs too (it names the baseline file). A value is new bytes: a new tested commit, a new manifest pin
+ # and a new review. Never an argument or an environment variable.
+-SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
++SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
+ 
+ main() {
+ set -euo pipefail; export LC_ALL=C
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
+index a3b1dcdc..dfe93cce 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env bash
+ # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rollback.sh at 18a018d6, sha256 d9e2e32a25d3adc3aa58a040c764ad2e7d19da64f0ff65d502e5494da70ba1b7.
+-# Roles: PREP/main = 1175f212 (the 2 Dec merge of PR #8 = afldb-gate-reviewed^{}; never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
++# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
+ # Executable changes: `current` must match releases/18a018d6c086-*; STOP, usage and PASS messages name 18a018d6 and its BUILD_ID; nothing else.
+ # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block and the bound-tools block: links and verify run release.mjs, post-install-check.sh and revalidate-season.ts from a fresh copy of a21eeb05 verified at the point of use, so a drifted checkout cannot change what runs; links STOPs if the retained target is missing; verify STOPs unless current is the rollback target and <a21eeb05 BUILD_ID> is the BUILD_ID of `previous` (reviewer F-008), and adds the service-state check.
++# DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
+ # Release a21eeb05, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
+ # Two modes, the owner's restart between them:
+ #   links   release.mjs rollback --attended --to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --ledger-head 118_fixtures_unconfirmed_participants.sql
+diff --git a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS
+index a52b4cc3..779ec453 100644
+--- a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS
++++ b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS
+@@ -1,9 +1,9 @@
+ 3037a8eb8b9fc26e8f0af511344e218f9b5ec3d803f7e90f8f79ed569f4c5858  README.md
+-f2063361637349f60026b1a7399a0a10d39e5f88accf8c175db50ed3aceb0b10  afldb-verify-call.sh
++9ca77582ed90e70a3876b79696838bd5544ceb94dda0063b77b3637c83ed679b  afldb-verify-call.sh
+ ca739de772b31b466bdbb9c6295c8c4646f7b1746c71d7b618d92b606aee9bfb  authorized_keys.template
+ 15fdd32cb7bb960d569358eb0306cf7b5aec03a9289c5167929156b2b3c9215a  build-sums.sh
+ 8dff9dfb65f9978cc1fb980f290ef62ff1692f1e8d6cf799d8e5eccab66bbb43  bundle/60-afldb-verify.conf
+-059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba  bundle/SHA256SUMS
++4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820  bundle/SHA256SUMS
+ 175c4a85240ce554bf3bdbbc4677b7306186cf0d7bd590d8181ef4b973ea4b4c  bundle/a2-core.sh
+ d80838cbb7162c3877ab9bf0c87d70a575b55fbc7f902bcc74d4bc6f9e65abd8  bundle/afldb-settle-failure-status.sh
+ dc7a9e86c6fa4984385eea22050cb2e50a85b9d1898dc9da7387e63894f0dd13  bundle/afldb-verify-dispatch
+@@ -12,7 +12,7 @@ dc7a9e86c6fa4984385eea22050cb2e50a85b9d1898dc9da7387e63894f0dd13  bundle/afldb-v
+ a030bf040818706250aecc87700c1df4b010c7707fe9d9422822c9309d8920da  bundle/afldb-verify-rootfacts
+ d6ea0e0c9cc454e124de0af2860792d38e5ee0038589c7edc83c94a71276c093  bundle/afldb-verify-rootfacts.socket
+ f97c946d3e90c6deedc820c9dacdfb0c4661f8722e2d79d2ff22403777fb3bcc  bundle/afldb-verify-rootfacts@.service
+-d2afbe6177c4fc9b27a6d7609cf803175d2e99568142e52a3d0506d50ba8bb6f  bundle/g0-core.sh
++0ddf7e4755b5305a9026f15f9cde9598e8d6e22071094227d95f54b788e4c57d  bundle/g0-core.sh
+ 66c2f0376d25422cff6467aaba6e98fe8922596c8252157a704959e114a83d34  bundle/g0b-core.sh
+ e8a0b13111d5564318ef5e5738386f3adb0262a081cd0d4a5f54b80683f2b369  bundle/lib.sh
+ a733e67b898879d03e76b7d446d0f8bfbe0dd13923a586c19b42cdffd828887e  bundle/sealed-origin.sh
+diff --git a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh
+index f3e5620e..cf7dfbad 100644
+--- a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh
++++ b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh
+@@ -81,14 +81,14 @@
+ #   root on both hosts is independent of arm (F1, an owner action); authentic is not the same as "every input is true".
+ # Exit: 0 PASS, 1 STOP, 2 usage. version: 0 only when BOTH lines are PASS (r8; r7 exited 0 even when a host answered STOP).
+ set -uo pipefail; export LC_ALL=C
+-BUNDLE_SHA=059f2ad445825757873d77b8329fd6be668d2da6bf5e816d599b55b396f20cba     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
++BUNDLE_SHA=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
+ PROD_NAME=afldb-prod; PROD_ALIAS=afldb
+ # r9: the legacy off-host endpoint, asked for INFORMATION ONLY when no endpoint is qualified; it can never give a G0 PASS (DENY_RE).
+ INFO_NAME=streamanator; INFO_ADDR=10.0.40.100
+ DENY_RE='^(streamanator(\..*)?|10\.0\.40\.100)$'
+ DENY_WHY="streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change"
+ QPIN_REL=../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
+-AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-11-24..29 are AEDT); Git Bash has no zoneinfo
++AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-12-02 and 2026-12-03 are AEDT, checked against zoneinfo when re-dated); Git Bash has no zoneinfo
+ SSHBIN=${AFLDB_VERIFY_SSH:-C:/Windows/System32/OpenSSH/ssh.exe}
+ KEYGEN=ssh-keygen
+ KEY=$HOME/.ssh/afldb_verify; TRANSPORT=production; CFG=; QFIX=
+@@ -375,7 +375,7 @@ case $MODE in
+     fi
+     verdict VERSION STOP "host=$Q_HOST role=offhost nonce=${V[nonce]:-} reason=\"$V_WHY\"";;
+   g0)
+-    [ $# = 1 ] && [[ $1 =~ ^2026-11-2[4-9]$ ]] || usage; D=$1
++    [ $# = 1 ] && [[ $1 =~ ^(2026-12-02|2026-12-03)$ ]] || usage; D=$1
+     if [ "$Q_RC" != 0 ]; then echo "-- qualification REFUSED ($Q_WHY)"; verdict G0 STOP "date=$D step=qualification reason=\"qualification refused: $Q_WHY\""; fi
+     case $Q_KIND in
+       none) echo "-- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)";;
+diff --git a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/SHA256SUMS b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/SHA256SUMS
+index e79cc670..60451a5a 100644
+--- a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/SHA256SUMS
++++ b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/SHA256SUMS
+@@ -7,7 +7,7 @@ dc7a9e86c6fa4984385eea22050cb2e50a85b9d1898dc9da7387e63894f0dd13  afldb-verify-d
+ a030bf040818706250aecc87700c1df4b010c7707fe9d9422822c9309d8920da  afldb-verify-rootfacts
+ d6ea0e0c9cc454e124de0af2860792d38e5ee0038589c7edc83c94a71276c093  afldb-verify-rootfacts.socket
+ f97c946d3e90c6deedc820c9dacdfb0c4661f8722e2d79d2ff22403777fb3bcc  afldb-verify-rootfacts@.service
+-d2afbe6177c4fc9b27a6d7609cf803175d2e99568142e52a3d0506d50ba8bb6f  g0-core.sh
++0ddf7e4755b5305a9026f15f9cde9598e8d6e22071094227d95f54b788e4c57d  g0-core.sh
+ 66c2f0376d25422cff6467aaba6e98fe8922596c8252157a704959e114a83d34  g0b-core.sh
+ e8a0b13111d5564318ef5e5738386f3adb0262a081cd0d4a5f54b80683f2b369  lib.sh
+ a733e67b898879d03e76b7d446d0f8bfbe0dd13923a586c19b42cdffd828887e  sealed-origin.sh
+diff --git a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh
+index 2967abff..74302c75 100644
+--- a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh
++++ b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh
+@@ -15,7 +15,7 @@
+ set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin
+ VB=/usr/local/lib/afldb-verify
+ . "$VB/lib.sh"; . "$VB/sealed-origin.sh"
+-DAY=${1:-}; [[ $DAY =~ ^2026-11-2[4-9]$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-11-24..29>"; exit 2; }
++DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
+ [ "$(host_name)" = afldb-prod ] && [ "$(id -un)" = afldb-verify ] || { echo "STOP not afldb-prod as afldb-verify"; exit 2; }
+ mel() { TZ=Australia/Melbourne date -d "@$1" '+%a %F %H:%M:%S %Z'; }
+ [ "$(TZ=Australia/Melbourne date +%F)" = "$DAY" ] || { echo "STOP today (Melbourne) is $(TZ=Australia/Melbourne date +%F), not $DAY"; exit 2; }
