@@ -1,0 +1,6 @@
+== row 0 (SUCC/scripts/r1-ready.sh:128-133) g0-date decision, its two seds run verbatim on the bytes of c911a53e, 2026-12-04T01:39:13Z
+core rule: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+wrapper release rule: ^(2026-12-02|2026-12-03)$
+SD=2026-12-02: ok g0-date (row 0 as at the base for the dated sitting)
+SD=2026-12-04: pend g0-date (the release rule must be re-dated for this sitting)
+SD=2027-06-15: pend g0-date (the release rule must be re-dated for this sitting)

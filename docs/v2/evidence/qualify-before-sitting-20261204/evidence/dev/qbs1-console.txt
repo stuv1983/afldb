@@ -1,0 +1,18 @@
+== qbs-run qbs1 2026-12-04T01:30:23Z workstation Office user stuar; REV c911a53e9856e2650a1bffa6126a8ccf94e62c7a; FIXTURE day (today, Melbourne) 2026-12-04
+[HARNESS] regexes at REV: core ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ wrapper ^(2026-12-02|2026-12-03)$; bundle digest (the wrapper's BUNDLE_SHA) a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
+[HARNESS] inputs sent (sha256, git archive of REV):
+PASS bundle digest a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+workspace /mnt/ssd/qbs-r7v-qbs1.wSzVu6
+== r7v qbs1 day 2026-12-04 containers r7v-qbs1-prod r7v-qbs1-offhost; transport ProxyCommand docker exec; client C:/Windows/System32/OpenSSH/ssh.exe (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2)
+SCENARIO c1 FAIL candidate-version: exit 2; 
+SCENARIO c2 FAIL candidate-g0 2026-12-04: exit 3; CANDIDATE EVIDENCE G0 COMPLETE transport=rehearsal ssh=ssh.exe date=2026-12-04 invocation=8b06108b2da349eba0f5776fd9b9c029 dump=afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 dispatch=scheduled g0a-nonce=40ac3480a2660a350589d1610452d471 g0a-at
+SCENARIO c3 PASS candidate-g0 2026-12-03: exit 1, the production core refuses a date that is not today
+SCENARIO c4 PASS candidate named streamanator: exit 1, refused before any call
+SCENARIO r1 PASS release g0 2026-12-04: exit 2 usage, no call (the release rule stays dated: ^(2026-12-02|2026-12-03)$)
+SCENARIO r2 PASS release g0 2026-12-02: exit 1, G0a STOP (the core's today check)
+SCENARIO r3 FAIL FIXTURE re-dated wrapper: exit 0; bundle a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 vs a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6; changed: Files verify/SHA256SUMS and verify/SHA256SUMS differ;Files verify/afldb-verify-call.sh and verify/afldb-verify-call.sh differ;; OWNER VERDICT G0 PASS transport=rehearsal ssh=ssh.exe date=2026-12-04 invocation=8b06108b2da349eba0f5776fd9b9c029 dump=afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 dispatch=scheduled g0a-nonce=c7fb5fe5e49e7c95b6c0d569035ff667 g0a-at=2026-12-
+G0 PROD RESULT lines: c2 1 r3 1
+logs: qbs1-candidate.log qbs1-inputs.log qbs1-release.log qbs1-setup.log qbs1-summary.log 
+QBS DEV RESULT FAIL (3 scenario(s); REV c911a53e9856e2650a1bffa6126a8ccf94e62c7a)
+removed 2 container(s); left: containers 0, images 0, workspace removed
+caller exit 1
