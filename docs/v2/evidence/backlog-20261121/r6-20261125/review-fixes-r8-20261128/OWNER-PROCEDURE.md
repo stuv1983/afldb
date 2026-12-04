@@ -228,7 +228,7 @@ echo "PASS adm-verify-stage (the fingerprint above must equal the paper value of
 
 ```bash
 # BLOCK ws-v7 [WS] (r11): the ONE export every wrapper call runs from (3.13, 4.6, the gate call, the confirm call)
-PINREV=<the reviewed qualification pin commit (QUALIFY-OFFHOST section 4 step 4); while no endpoint is qualified, the tested revision REV>
+PINREV=<the current reviewed head (the commit afldb-gate-reviewed peels to, checked out in CK), holding the qualification pin and the current reviewed verify packet; the pin commit QREV is provenance only (QUALIFY-OFFHOST section 4 steps 4 and 6, 4 Dec 2026); while no endpoint is qualified, the tested revision REV>
 unset V7; P7=$(git -C "$CK" rev-parse --verify --quiet "$PINREV^{commit}") && V7X=$(mktemp -d ~/afldb-v7.XXXXXX) &&
 git -C "$CK" archive --format=tar "$P7" $R7/verify $R9/offhost | tar -x -C "$V7X" &&
 chk "$(sha256sum < "$V7X/$R7/verify/SHA256SUMS" | cut -c1-64)" "$P_VERIFY" "ws-v7 verify packet pin" && (cd "$V7X/$R7/verify" && sha256sum -c --strict --quiet SHA256SUMS) &&
@@ -342,7 +342,7 @@ the recovery is in the release RUNBOOK §6 (rollback) or a new hold on a GO that
    `END rc=0`. A copy that was already there, a different dump moved by the same job, and a failed run are possession only.
 2. **Qualification without a loop (§8, `$R9/offhost/QUALIFY-OFFHOST.md` §3).** Candidate evidence is collected before any pin with
    `afldb-verify-call.sh candidate-g0|candidate-version`, which never print an `OWNER VERDICT` and never exit 0. The owner reviews it,
-   commits the pin, exports that commit, and runs the gate from that export. The gate checker takes the reviewed commit as `--pin-rev`
+   commits the pin, exports the reviewed head that carries it (4 Dec 2026: after a re-dating that is a later commit than the pin commit, which stays its provenance), and runs the gate from that export. The gate checker takes that reviewed head as `--pin-rev`
    and requires the pin in it to be the one the 4.6 and G0 calls used, so an old export and a fixture pin both stay NO-GO.
 3. **An access change voids saved evidence (Phase 4).** A permission change or a Phase 4 back-out voids 4.4, 4.5, 4.6 and every gate
    verdict made before it, **even on the same boot and inside the freshness window**: repeat 4.4, 4.5 and 4.6 and make a new gate
@@ -850,9 +850,10 @@ What the checker requires (each part prints `ACCEPT <part> PASS|FAIL`):
   (`[FIXTURE r9]`) are refused.
 * **(f) access epoch** (r10): one 32-hex epoch across 4.4, 4.5, 4.6, the verdict and the confirm call; any access change after 4.4
   (a new epoch), on the same boot and inside the window too, is `failed=access`: repeat 4.4, 4.5, 4.6 and the gate call.
-* **(g) pin** (release-g0, r10): `--pin-rev "$PINREV"` is the reviewed commit that added the qualification pin
-  (`$R9/offhost/QUALIFIED-ENDPOINT`, QUALIFY-OFFHOST.md §4), and `V7` is the `git archive` export of exactly that commit
-  (`ws-v7`). The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
+* **(g) pin** (release-g0, r10): `--pin-rev "$PINREV"` is the current reviewed head, which holds the qualification pin
+  (`$R9/offhost/QUALIFIED-ENDPOINT`, unchanged since the commit `QREV` that added it, QUALIFY-OFFHOST.md §4) and the current reviewed
+  verify packet, and `V7` is the `git archive` export of exactly that commit (`ws-v7`). 4 Dec 2026 (Astra at `eca6fd06`): after a
+  re-dating, `QREV` itself fails both `ws-v7` (`P_VERIFY`) and this check (its `$R7/verify` tree is not HEAD's), so it is provenance only. The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
   checkout's HEAD, and (r11) `PINREV` must be an ancestor of, or equal to, the reviewed commit. `ng-pre` does not take it. (F4) The
   checker binds the pin's bytes, not the wrapper's: that 4.6 and the G0 call ran from an unedited export is `ws-v7`'s check of
   `P_VERIFY` and `P_BUNDLE`.
