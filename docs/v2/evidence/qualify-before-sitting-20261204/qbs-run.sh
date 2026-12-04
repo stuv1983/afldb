@@ -143,11 +143,11 @@ nov() { ! grep -q '^OWNER VERDICT' <<< "$1"; }
 CAND=(--host r7v-offhost --address r7v-offhost --hostkey "$OFP")
 LC=$LOGS/$RID-candidate.log; hdr candidate "$LC"
 # c1
-wcall "$LC" candidate-version "${CAND[@]}"
+wcall "$LC" candidate-version "${CAND[@]}" --utc-offset "$OFFOFF"   # a rehearsal candidate takes the fixture offset (cand_load), as r12q T61
 if [ "$WRC" = 3 ] && nov "$WOUT" && grep -q '^CANDIDATE EVIDENCE VERSION COMPLETE transport=rehearsal .*host=r7v-offhost role=offhost .*qualification=candidate qual-sha256=none' <<< "$WOUT"; then
   res c1 "PASS candidate-version: exit 3, $(lastv "$WOUT" | cut -c1-120)"; else res c1 "FAIL candidate-version: exit $WRC; $(lastv "$WOUT")"; fi
 # c2: the point of the run
-wcall "$LC" candidate-g0 "$DAY" "${CAND[@]}" --utc-offset "$OFFOFF"; C2=$WOUT; C2V=$(lastv "$WOUT")
+wcall "$LC" candidate-g0 "$DAY" "${CAND[@]}" --utc-offset "$OFFOFF"; C2=$WOUT; C2V=$(grep -E "^CANDIDATE EVIDENCE" <<< "$WOUT" | tail -1)   # the whole line (lastv cuts at 300)
 if [ "$WRC" = 3 ] && nov "$WOUT" && grep -q '^G0 PROD RESULT PASS' <<< "$WOUT" && grep -q '^AFLDB-VERIFY RESULT G0B PASS' <<< "$WOUT" \
    && grep -q '^PASS scheduled pull .*\[ARM-PRODUCED' <<< "$WOUT" && grep -q '^CANDIDATE SCOPE: the unpinned candidate r7v-offhost' <<< "$WOUT" \
    && [[ $C2V == "CANDIDATE EVIDENCE G0 COMPLETE transport=rehearsal "*" date=$DAY "*" dispatch-at=20"*"Z received-at=20"*"Z complete-at=20"*"Z received-sha256="[0-9a-f]*" rehash-sha256="[0-9a-f]*" qualification=candidate qual-sha256=none candidate-hostkey=$OFP"* ]]; then
@@ -182,7 +182,7 @@ CHG=$(cd "$W0" && diff -rq "wt/$R7/verify" "wf/$R7/verify" | sed "s#wt/$R7/##;s#
   echo "[HARNESS] r3 BUNDLE_SHA REV $RB fixture $FB ($([ "$FB" = "$RB" ] && echo SAME: the installed bundle is unchanged || echo DIFFERS)); packet P_VERIFY REV $RP fixture $FP"; } | tee -a "$LR" >> "$HDR"
 WOUT=$(bash "$WF/$R7/verify/afldb-verify-call.sh" --rehearsal "$CFG" --key "$KV" "${QF[@]}" g0 "$DAY" 2>&1); WRC=$?
 { echo "\$ bash <FIXTURE re-dated copy>/afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> ${QF[*]} g0 $DAY"; printf '%s\n' "$WOUT"; echo "[HARNESS] wrapper exit $WRC"; } >> "$LR"
-R3V=$(lastv "$WOUT")
+R3V=$(grep -E "^OWNER VERDICT" <<< "$WOUT" | tail -1)   # the whole line (lastv cuts at 300)
 if [ "$WRC" = 0 ] && [ "$FB" = "$RB" ] && [ "$FP" != "$RP" ] && [ "$CHG" = "Files verify/SHA256SUMS and verify/SHA256SUMS differ;Files verify/afldb-verify-call.sh and verify/afldb-verify-call.sh differ;" ] \
    && [[ $R3V == "OWNER VERDICT G0 PASS transport=rehearsal "*" date=$DAY "*" qualification=FIXTURE qual-sha256="* ]] && grep -q '^G0 PROD RESULT PASS' <<< "$WOUT"; then
   res r3 "PASS FIXTURE re-dated wrapper g0 $DAY: exit 0 with the unchanged installed bundle $RB (only the wrapper and its packet SHA256SUMS changed)"
