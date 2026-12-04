@@ -155,18 +155,30 @@ Each of the nine was checked against its recorded closure criterion. **None is m
 | 332 | G0 (the 2027 season opened on production, through 350), then G0c (the first nightly after it with no `season_row_missing` HALT), then the G1–G7 seasonal reviews | The 350 opening; G0 is due by 2027-03-10, before Opening Round 2027-03-17 (existing milestones) |
 | 348 | The refreshed, re-sealed January rehearsal, then the production write decision, each under its own approval | Owner approval of the rehearsal, then the attended load already reserved for Tue 12 Jan 2027 11:00 |
 | 350 | Capture and plan, execution approval, G0 and G0c for the 2027 opening | The proposed opening, Tue 23 Feb 2027 11:00, inside D-350-1's window (2027-02-15 to 03-03) |
-| 351 | Off-host endpoint qualified with a genuine scheduled 03:10 transfer; then a dated release packet, its review and approval; R6 | **Owner nominates an independently administered AFLDB machine as the off-host endpoint.** It stays unassigned until then. HomePi is outside this project, and the USB drive does not qualify streamanator. PR #12 (qualification before a date is chosen) also needs Astra's verdict |
+| 351 | Off-host endpoint qualified with a genuine scheduled 03:10 transfer; then a dated release packet, its review and approval; R6 | **Owner nominates an independently administered AFLDB machine as the off-host endpoint.** It stays unassigned until then. HomePi is outside this project, and the USB drive does not qualify streamanator. PR #12 (qualification before a date is chosen) is merged, after Astra's PASS at `7918ef7b` (see below); it is not installed |
 | 352 | D-HO-7 at R7 | R7, on or after 7 Jan 2027 (owner) |
 | 357 | Before the beta gate is turned off: an installed bound on persisted 404/redirect entries, and a disk alert. F-09 (promote the prune script with a test) is done: PR #11 merged (§7) | Owner decision on running the prune job (schedule, account, the serving tree `.next/standalone/.next/server/app`) and on a disk alert, when the gate is to be turned off. Until then the owner's Q6 acceptance holds only while the gate stays on |
 | 362 | The R5 earliest disposal review, then its separate disposal decision; the masking ships with the next application release (inert on production) | R5 on or after Thu 7 Jan 2027 (owner) |
 | 367 | Production release acceptance (release runbook §5) | The successor release of CAND `a21eeb05`, which waits on 351 |
 | 376 | Production release acceptance | The same successor release |
 
-Production release and the R6 reboot stay **NO-GO**: no off-host endpoint is qualified, no sitting date is chosen (none is asked for in this closeout), and Astra has not reviewed PR #12.
+Production release and the R6 reboot stay **NO-GO**: no off-host endpoint is qualified, and no sitting date is chosen (none is asked for in this closeout). The USB copy (§1) remains manual recovery evidence only; it is neither a scheduled receipt nor endpoint qualification.
+
+**PR #12 merged (4 Dec 2026, after the table above was first written; recorded 5 Dec).** This changes no row's criterion, so all nine issues stay open.
+
+| Item | Value |
+|---|---|
+| Astra's verdicts | **FAIL** at `eca6fd06405a12bfef93670ca01228d2a4af1fa2`; **FAIL** at `19dea05739c81bb27bc88a71c24d2c78665ffa55`; **PASS** at `7918ef7b7befd2a86ff80a665dc01943d648544c` (S1 PASS; S2 the QBS-7 deferral accepted; S3 PASS). Sources: the merge commit message and the tag annotation; the two FAILs and their corrections are in the PR #12 record (`docs/v2/evidence/qualify-before-sitting-20261204/README.md` §8–§10) |
+| Merge | **`0ace82f682795985b17542363b7c396896c4af7b`** (merged 2026-12-04 03:32:50 UTC): exactly two parents, `449c6faf27f73b9741cb273133908e1bbe3e92aa` (PR #10's merge) and the reviewed head `7918ef7b`; tree `f1ed4f6c3478f9c8d360e0b4224665838871a2a3` |
+| Tag, at closeout | annotated `afldb-gate-reviewed` was object **`96f19c3f42e6d8ea99ab188d75f7b214e2f1d8d8`**, peeling to `0ace82f6`, which was then `main`. It was moved with a lease on `3160fd7d6f4c7c252f8eb954c44f9f7c3e2b5776` (which peeled to `449c6faf`, after PR #10). This is a dated fact: later merges to `main` leave the tag behind until the next reviewed move. Remote state read back 2026-12-05: `main`, the tag object and its peeled commit unchanged |
+| Deferred findings | **QBS-7** (the checker's missing `--pin-rev` message): reworded at the next re-pin. **QBS-2** (row 0's `g0-date` pend text): folded into the next re-dating |
+| What it approves | No installation, endpoint, date or release. The one-time bundle install on production and on the endpoint is still owner work |
+
+For 351 the next owner action is unchanged: **nominate an independently administered AFLDB machine as the off-host endpoint.**
 
 ## 7. PRs #11 and #12 (4 Dec, after the USB copy)
 
-**Review attribution.** Every "independent review" in this closeout was by a Claude reviewer (model Fable), **not Astra**: PR #9's historical-record verdict at `c3823de1`, and PR #11's two rounds below. Astra's verdicts apply only to the revisions she reviewed, for example OVERALL: PASS for PR #7 at `585a606d` and the PR 5 closures at `378a9c65` and `45e75c83`. She has not reviewed PR #9, PR #11 or PR #12.
+**Review attribution.** Every "independent review" of PRs #9 and #11 in this closeout was by a Claude reviewer (model Fable), **not Astra**: PR #9's historical-record verdict at `c3823de1`, and PR #11's two rounds below. Astra's verdicts apply only to the revisions she reviewed, for example OVERALL: PASS for PR #7 at `585a606d` and the PR 5 closures at `378a9c65` and `45e75c83`. She has not reviewed PR #9 or PR #11. She did review PR #12, after this section was first written: FAIL at `eca6fd06`, FAIL at `19dea057`, PASS at `7918ef7b` (§6).
 
 ### PR #11, ISSUE-357 F-09: MERGED
 
@@ -179,11 +191,13 @@ Production release and the R6 reboot stay **NO-GO**: no off-host endpoint is qua
 | Review round 2 at `b0019349` | **PASS**. INFO N-001 to N-003 only (not changed, so the reviewed bytes stand) |
 | Merge | live head and base read back immediately before (head `b0019349`, `main` `37aeb72a`); GitHub merge commit pinned to the head SHA |
 | Result | **`02f9b85d04a1800a2d53cbc83097b3339b5531ec`**: exactly two parents, `37aeb72a` and `b0019349`; tree `cfcc3a58fd7ac9c72b52b92ef1edabeebc9711d1`, equal to `git merge-tree --write-tree 37aeb72a b0019349`; no trailers |
-| Tag | not moved by this merge: `afldb-gate-reviewed` is still object `1bc59481`, peeling to `37aeb72a`, so it trails `main` and the authority check reports `failed=authority` until it moves. The move is planned for after PR #10 merges, with a lease on `1bc59481`, and is recorded in the new tag annotation |
+| Tag | not moved by this merge: `afldb-gate-reviewed` is still object `1bc59481`, peeling to `37aeb72a`, so it trails `main` and the authority check reports `failed=authority` until it moves. The move is planned for after PR #10 merges, with a lease on `1bc59481`, and is recorded in the new tag annotation. (Later on 4 Dec: object `3160fd7d` → `449c6faf` after PR #10, then `96f19c3f` → `0ace82f6` after PR #12; §6) |
 
 ISSUE-357 stays open (§6).
 
-### PR #12, qualification before a sitting is chosen: NOT MERGED, waiting for Astra
+### PR #12, qualification before a sitting is chosen: MERGED as `0ace82f6` after Astra's PASS at `7918ef7b` (§6)
+
+The text below is the pre-review record as written before Astra's verdicts; it is kept unchanged.
 
 The head `eca6fd06405a12bfef93670ca01228d2a4af1fa2` is unchanged. Its tested revision is `d2515d58`. The pre-review check below is by the main session; it is not a review verdict.
 - The commits after `d2515d58` change records only. The verify tree is `c6a60b9e` at `c911a53e`, `d2515d58` and `eca6fd06`. `offhost-pull.sh`, `scheduled-backup.sh`, `afldb-backup.timer` and the successor `scripts/` tree are byte-identical at `d2515d58`, `eca6fd06` and `main`.
