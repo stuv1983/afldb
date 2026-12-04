@@ -1,5 +1,14 @@
 # OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, r12 and r13, 29 Nov 2026)
 
+**Qualify-before-sitting amendment (4 Dec 2026; PREPARED, NOT REVIEWED BY ASTRA, NOT INSTALLED).** Record:
+`docs/v2/evidence/qualify-before-sitting-20261204/README.md`. The G0 core `bundle/g0-core.sh` no longer carries the sitting date: it
+accepts any real calendar date and still only on that Melbourne day. The wrapper's `candidate-g0` accepts any real date in 2026–2030, so
+an endpoint's first scheduled 03:10 night can be collected as candidate evidence before any sitting is chosen; the release `g0` mode keeps
+its dated rule (2026-12-02/03). After the owner installs this bundle once (Phase 3 on production, QUALIFY-OFFHOST §2 on the endpoint), a
+re-dating for a sitting changes only the workstation wrapper and `P_VERIFY`, never `P_BUNDLE`, and needs no reinstall. `REV`, `P_VERIFY`
+and `P_BUNDLE` change at every pin site (`ws-vars`, `adm-vars`, the §0 table); `P_BACKUP`, `P_OWNERCHECKS`, `P_PHASE4`, `P_ACCEPT` and every
+block are unchanged. The dated values (`REV 3ba4f3ea…`, `P_VERIFY 1064e016…`, `P_BUNDLE 4f80528e…`) are superseded and must not be used.
+
 **Dated-packet amendment (2 Dec 2026; successor packet `docs/v2/evidence/release-18a018d6-successor-20261201/`; PREPARED, NOT RUN, NOT
 REVIEWED BY ASTRA, NOT INSTALLED).** Record: that packet's RUNBOOK §2 and §5 item 2. The G0 verify packet `$R7/verify` was re-dated in place for
 the owner sitting date 2026-12-02 (`bundle/g0-core.sh`:18 and `afldb-verify-call.sh`:378 accept exactly 2026-12-02 and 2026-12-03; :91 comment;
@@ -100,10 +109,10 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-REV=3ba4f3eac1373cfbc518ba3af644bb8da317d19f
+REV=c911a53e9856e2650a1bffa6126a8ccf94e62c7a
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7
-P_BUNDLE=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820
+P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2
+P_BUNDLE=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
 P_ACCEPT=9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5
@@ -175,7 +184,7 @@ R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7
+P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
 TAR_SHA=<the TAR_SHA value ws-stage printed on the workstation>
@@ -431,10 +440,10 @@ Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` (`REV`) | the revision whose bytes are installed (dated packet, 2 Dec; was r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
+| `c911a53e9856e2650a1bffa6126a8ccf94e62c7a` (`REV`) | the revision whose bytes are installed (qualify-before-sitting, 4 Dec: date-independent G0 core; was the dated packet `3ba4f3ea`, before it r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
-| `1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (dated packet, 2 Dec: G0 accepts 2026-12-02 and 2026-12-03; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
-| `4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (dated packet, 2 Dec) (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
+| `f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (4 Dec: the release `g0` accepts 2026-12-02 and 2026-12-03, `candidate-g0` any real date in 2026–2030; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
+| `a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (4 Dec: the G0 core accepts any real date that is today in Melbourne) (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
 | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
 | `d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`; r12: the use lease and `use`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
 | `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check; r12: part (j), the wrapper packet; r13: (j) reads the packet only from the validated header) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |

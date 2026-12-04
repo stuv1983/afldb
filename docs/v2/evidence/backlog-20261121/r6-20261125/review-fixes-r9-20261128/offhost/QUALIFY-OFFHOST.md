@@ -66,6 +66,16 @@ review and acceptance (§3a, §4) can only be completed for a night in 2026-11-2
 sequence is rehearsed (r7v scenario n) but **cannot be completed in production with these bytes**: a reviewed change that re-dates
 the window (with the offset handling, the bundle's `g0-core.sh` check and the packet digests) must come first, then this sequence.
 
+**4 Dec 2026 (qualify-before-sitting; supersedes the two paragraphs above for candidate evidence; PREPARED, NOT REVIEWED BY ASTRA,
+NOT INSTALLED).** The dated window became a scheduling loop: Q7 needed a night inside the sitting window, the window needed a sitting
+date, and a sitting needs a qualified endpoint first; every re-dating also changed the installed bundle. Now `bundle/g0-core.sh`
+accepts any real calendar date (still only on that Melbourne day), and `candidate-g0` accepts any real date in 2026–2030, with the
+03:10 offset computed per date (checked against zoneinfo on DEV for every day of those years). **Q7 can therefore be met on M's first
+scheduled night, whatever its date, before any sitting is chosen.** The release `g0` mode keeps its dated rule, and a re-dating for a
+sitting changes only the wrapper, not the bundle installed on production and on M. Every evidence requirement of §3 and §3a is unchanged.
+Record and DEV runs: `docs/v2/evidence/qualify-before-sitting-20261204/README.md`. Run §3a's `candidate-g0` on the night's own date,
+after the 03:10 pull has ended and before Melbourne midnight (production's G0 core refuses any other day).
+
 Q1 to Q5 are what makes M independent of streamanator's `arm`. The wrapper cannot check them. It checks only that the pin exists,
 is well formed, is not streamanator, carries a host key the owner's `known_hosts` holds, and points at a record whose sha256 it
 re-computes. **The record is what establishes independence**, so it needs a second reader (§4.4).
