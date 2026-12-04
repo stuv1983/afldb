@@ -76,8 +76,9 @@ commands it covers; a table row that names a block runs that block, as printed.
    GO prints `checker-rev=` beside `pin-rev=`. A checkout left at an older commit can no longer authorise itself.
 3. **Qualification from a fresh workstation (§A `ws-kh`, `ws-v7`; QUALIFY-OFFHOST §3a).** Every wrapper call uses one dedicated
    known_hosts file (`--known-hosts "$KH"`), created empty. Each exact address is enrolled only after the key it offers matches the
-   fingerprint read at that host's independent console. `V7` is defined once, as the `git archive` export of the reviewed pin
-   commit, and 3.13, 4.6, the gate call and the confirm call all run from it. The checker always runs from the checkout `CK`.
+   fingerprint read at that host's independent console. `V7` is defined once, as the `git archive` export of the current reviewed
+   head that carries the qualification pin (`PINREV`; the commit that added the pin, `QREV`, is provenance only: 4 Dec 2026,
+   QUALIFY-OFFHOST §4 steps 4–6), and 3.13, 4.6, the gate call and the confirm call all run from it. The checker always runs from the checkout `CK`.
 4. **An access change after confirmation stops the use of GO (§A `adm-hold`, Phase 4 'Consuming a GO').** GO is used only inside an
    access hold: `afldb-phase4.sh hold` takes the lock that `apply`, `backout` and `invalidate` need, and only after it has checked,
    under that lock, that the live access epoch and boot equal the GO line's. A change recorded first makes the hold refuse (VOID). A
@@ -853,7 +854,8 @@ What the checker requires (each part prints `ACCEPT <part> PASS|FAIL`):
 * **(g) pin** (release-g0, r10): `--pin-rev "$PINREV"` is the current reviewed head, which holds the qualification pin
   (`$R9/offhost/QUALIFIED-ENDPOINT`, unchanged since the commit `QREV` that added it, QUALIFY-OFFHOST.md §4) and the current reviewed
   verify packet, and `V7` is the `git archive` export of exactly that commit (`ws-v7`). 4 Dec 2026 (Astra at `eca6fd06`): after a
-  re-dating, `QREV` itself fails both `ws-v7` (`P_VERIFY`) and this check (its `$R7/verify` tree is not HEAD's), so it is provenance only. The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
+  re-dating, `QREV` itself fails both `ws-v7` (`P_VERIFY`) and this check (its `$R7/verify` tree is not HEAD's), so it is provenance only. The checker's message for a missing `--pin-rev` ("the reviewed commit that adds the qualification pin")
+  predates this and means `PINREV`; its bytes are pinned by `P_ACCEPT` at `REV`, so it is reworded at the next re-pin (QBS-7). The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
   checkout's HEAD, and (r11) `PINREV` must be an ancestor of, or equal to, the reviewed commit. `ng-pre` does not take it. (F4) The
   checker binds the pin's bytes, not the wrapper's: that 4.6 and the G0 call ran from an unedited export is `ws-v7`'s check of
   `P_VERIFY` and `P_BUNDLE`.
@@ -1018,4 +1020,4 @@ The rehearsal does **not** exercise:
 | G | blocks `ws-gate-g0` (or its NG-PRE form: the gate call saved with its exit status, then **immediately** the confirm call), then `ws-accept` at once (from `CK`; release-g0 with `--pin-rev "$PINREV"`) | [WS] | `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …`, exit 0, with `checker-rev=` and `authority-record=` | any other final line (`failed=authority` included): **NO-GO** (no release, no reboot) |
 | H | block `adm-hold` with the GO line's `access-epoch=` and `boot=`; a root action as its child (`… hold … -- systemctl reboot`); r12: every other protected step takes the hold's use lease (release P2–P5 of `$R12/successor/` with `HOLD_ID`, `promote --access-hold`, block `adm-use-restart`); then `release`, which waits for those steps *(r11 bracket of `hold-status` before and after: withdrawn)* | [ADM-ROOT] | `PHASE4 HOLD ACTIVE …` before the action; no supported access change can run until `PHASE4 HOLD RELEASED …` | `PHASE4 HOLD REFUSED: VOID …`: the GO is void; repeat 4.4–4.6, G and H. r12: any `LEASE STOP`, `USE REFUSED` or `release: REFUSED: access hold …`: that step changed nothing; stop (Phase 4 'Consuming a GO') |
 | 4.7 | close [CON] | [CON] | — | only after 4.3–4.6 |
-| S | Qualify an independent off-host endpoint by `$R9/offhost/QUALIFY-OFFHOST.md` (r10 §3: candidate evidence by `candidate-g0`/`candidate-version`, owner review, pin commit, then the gate from an export of that commit; Q1–Q7, record, second reader). streamanator is refused | the endpoint's console / its [ADM-ROOT] / [WS] | G0B independent of streamanator's arm | no committed pin, or the off-host `version` line is not PASS with `qualification=pinned`: G0 STOPs and the release stops before P2. There is no arm-attested alternative |
+| S | Qualify an independent off-host endpoint by `$R9/offhost/QUALIFY-OFFHOST.md` (r10 §3: candidate evidence by `candidate-g0`/`candidate-version`, owner review, pin commit `QREV` (provenance only), then the gate from an export of the current reviewed head that carries that pin, `PINREV` (4 Dec 2026; QUALIFY-OFFHOST §4 steps 4–6, never `QREV` after a re-dating); Q1–Q7, record, second reader). streamanator is refused | the endpoint's console / its [ADM-ROOT] / [WS] | G0B independent of streamanator's arm | no committed pin, or the off-host `version` line is not PASS with `qualification=pinned`: G0 STOPs and the release stops before P2. There is no arm-attested alternative |

@@ -244,8 +244,13 @@ bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-g0 "$C_
    `qualification=none`. Every G0 and VERSION verdict prints `qualification=` and `qual-sha256=`; the release record copies both.
    r10: the acceptance step names the commit: `afldb-gate-accept.sh --gate release-g0 … --pin-rev "$PINREV"` (OWNER-PROCEDURE
    'Saved evidence'), the same reviewed head `ws-v7` exported (4 Dec 2026: not `QREV` after a re-dating). Provenance, before `ws-v7`:
-   `[ "$(git -C "$CK" show "$QREV:$R9/offhost/QUALIFIED-ENDPOINT" | sha256sum)" = "$(git -C "$CK" show "$PINREV:$R9/offhost/QUALIFIED-ENDPOINT" | sha256sum)" ] && git -C "$CK" merge-base --is-ancestor "$QREV" "$PINREV" && echo "PASS pin provenance" || echo "STOP pin provenance: the pin at PINREV is not the one QREV added on this history; re-qualify"`
-   (the pin at the reviewed head is the one the qualification commit added, on the same history). The checker runs in the owner's clone, reads `QUALIFIED-ENDPOINT` from that commit with `git cat-file`, and
+   `PP=$R9/offhost/QUALIFIED-ENDPOINT; [ -n "$QREV" ] && [ -n "$PINREV" ] && QB=$(git -C "$CK" rev-parse --verify -q "$QREV:$PP") && PB=$(git -C "$CK" rev-parse --verify -q "$PINREV:$PP") && [ "$(git -C "$CK" cat-file -t "$PB")" = blob ] && [ "$QB" = "$PB" ] && git -C "$CK" merge-base --is-ancestor "$QREV" "$PINREV" && echo "PASS pin provenance blob $PB" || echo "STOP pin provenance: the pin at PINREV is not the one QREV added on this history; re-qualify"`
+   (4 Dec 2026, Astra R2 at `19dea057`: both pin blobs must exist and be the same Git object, and `QREV` must be an ancestor of
+   `PINREV`. A missing pin on either side, an empty or unknown revision, unrelated history or changed bytes STOPs. The earlier form
+   hashed `git show` output and printed PASS when both commits lacked the pin.)
+   The checker's own message when `--pin-rev` is omitted still reads "the reviewed commit that adds the qualification pin". Read it
+   as `PINREV`, the reviewed head above: the checker's bytes are pinned by `P_ACCEPT` at `REV`, so the wording changes at the next
+   re-pin (QBS-7). A `QREV` given there after a re-dating is refused (`failed=pin`), as `qbs-redate-export-test.sh` case a-Q shows. The checker runs in the owner's clone, reads `QUALIFIED-ENDPOINT` from that commit with `git cat-file`, and
    requires: the commit exists in the clone; it holds the pin (an export of an older commit stays blocked: `failed=pin`); the pin's
    format is `afldb-offhost-qualification-v1` for production (a fixture never satisfies production acceptance); and its sha256
    equals the `qual-sha256=` of the 4.6 version check and of the G0 PASS.

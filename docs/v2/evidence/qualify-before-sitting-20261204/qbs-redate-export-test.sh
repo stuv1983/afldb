@@ -12,7 +12,10 @@
 #   a-Q   checker, inputs made by D's wrapper (wrapper-packet=WPD, qual-sha256=pin), --pin-rev Q -> NO-GO failed=pin (stale tree)
 #   a-D   the same inputs, --pin-rev D                                                       -> GO, pin-rev=D, wrapper-packet=WPD
 #   a-Qs  inputs made by Q's stale wrapper (WPQ), --pin-rev Q                                 -> NO-GO failed=pin,wrapper
-#   prov  the corrected provenance line of QUALIFY-OFFHOST section 4 step 6 with QREV=Q, PINREV=D -> PASS pin provenance
+#   prov  the corrected provenance line of QUALIFY-OFFHOST section 4 step 6 with QREV=Q, PINREV=D -> PASS pin provenance blob <oid>
+#   prov-* (Astra R2 at 19dea057): a changed pin; two related commits that both lack the pin (the old 68698e10 line PASSes that
+#         case, which is her finding; the printed line STOPs); one side without the pin; an unknown or empty revision; unrelated
+#         history with the same blob; reversed ancestry -> each STOP
 # Inputs: the r13 suite's committed rehearsal fixtures (review-fixes-r13-20261129/accept/evidence/inputs), unmarked, restamped with
 # the fixture's packet digest and pin sha256, and the r13 rehearsal clock --now 2026-11-28T05:40:00Z. Local only: no host, no GitHub.
 #   TMPDIR=<scratch> bash qbs-redate-export-test.sh [<log file>]
@@ -115,17 +118,38 @@ acc a-D byD "$D" 0 "^GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal .* 
 acc a-Qs byQ "$Q" 1 "^GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin,wrapper "
 
 # ---- the corrected provenance line, as printed in QUALIFY-OFFHOST section 4 step 6
-PROV=$(grep -oE '`\[ "\$\(git -C "\$CK" show "\$QREV:.*echo "PASS pin provenance" \|\| echo "STOP pin provenance: [^"]*"`' "$QODOC" | sed 's/^`//; s/`$//')
+PROV=$(grep -oE '`PP=\$R9/offhost/QUALIFIED-ENDPOINT; .*echo "PASS pin provenance blob \$PB" \|\| echo "STOP pin provenance: [^"]*"`' "$QODOC" | sed 's/^`//; s/`$//')
+# the 68698e10 form Astra failed (R2 at 19dea057), kept verbatim only to show that the regression case below reproduces her finding
+OLDPROV='[ "$(git -C "$CK" show "$QREV:$R9/offhost/QUALIFIED-ENDPOINT" | sha256sum)" = "$(git -C "$CK" show "$PINREV:$R9/offhost/QUALIFIED-ENDPOINT" | sha256sum)" ] && git -C "$CK" merge-base --is-ancestor "$QREV" "$PINREV" && echo "PASS pin provenance" || echo "STOP pin provenance: the pin at PINREV is not the one QREV added on this history; re-qualify"'
 [ "$(grep -c . <<< "$PROV")" = 1 ] || { echo "STOP the provenance line was not found once in QUALIFY-OFFHOST.md"; exit 2; }
-pv() { local out ok=0; out=$(CK=$CK R9=$R9 QREV=$2 PINREV=$3 bash -c "$PROV" 2>&1)
-  printf '%s\n' "== provenance QREV=$2 PINREV=$3" "${out:-<no output>}" | scrub | sed 's/^/   /'
-  if [ "$4" = PASS ]; then [ "$out" = "PASS pin provenance" ] && ok=1; else grep -q "^STOP pin provenance: " <<< "$out" && ok=1; fi
-  rec "$1" "$ok" "provenance QREV=${2:0:12} PINREV=${3:0:12} expected $4"; }
+pv() { # id QREV PINREV expected(PASS|FAIL) [OLD: run the 68698e10 line instead of the printed one]
+  local out ok=0 line=$PROV tag=; [ "${5:-}" = OLD ] && { line=$OLDPROV; tag=' (OLD 68698e10 line)'; }
+  out=$(CK=$CK R9=$R9 QREV=$2 PINREV=$3 bash -c "$line" 2>&1)
+  printf '%s\n' "== provenance QREV=${2:-<empty>} PINREV=${3:-<empty>}$tag" "${out:-<no output>}" | scrub | sed 's/^/   /'
+  if [ "$4" = PASS ]; then
+    if [ -n "$tag" ]; then [ "$(tail -n 1 <<< "$out")" = "PASS pin provenance" ] && ok=1 # after git's two "does not exist" lines
+    else [ "$out" = "PASS pin provenance blob $(git -C "$CK" rev-parse "$Q:$R9/offhost/QUALIFIED-ENDPOINT")" ] && ok=1; fi
+  else grep -q '^STOP pin provenance: ' <<< "$out" && ! grep -q '^PASS' <<< "$out" && ok=1; fi
+  rec "$1" "$ok" "provenance$tag QREV=${2:0:12} PINREV=${3:0:12} expected $4"; }
 pv prov "$Q" "$D" PASS
 # negative: a pin replaced at a later commit E (on D, not reviewed) is not the one Q added
 printf 'address=203.0.113.31\n' >> "$CK/$R9/offhost/QUALIFIED-ENDPOINT"
 git -C "$CK" -c user.name=qbs-fixture -c user.email=qbs-fixture@invalid -c commit.gpgsign=false commit -q -a -m 'E: pin changed' > /dev/null; E=$(git -C "$CK" rev-parse HEAD)
 pv prov-neg "$Q" "$E" FAIL
+# Astra R2 (19dea057): two related commits that both lack the pin (N1 removes it from D, N2 follows), then her inspection cases
+gk() { git -C "$CK" -c user.name=qbs-fixture -c user.email=qbs-fixture@invalid -c commit.gpgsign=false "$@"; }
+gk checkout -q --detach "$D" && gk rm -q "$R9/offhost/QUALIFIED-ENDPOINT" && gk commit -q -m 'N1: pin removed' > /dev/null && N1=$(git -C "$CK" rev-parse HEAD) &&
+gk commit -q --allow-empty -m 'N2: no pin' > /dev/null && N2=$(git -C "$CK" rev-parse HEAD) &&
+O=$(gk commit-tree "$(git -C "$CK" rev-parse "$D^{tree}")" -m 'O: unrelated root with the same pin bytes') || { echo "STOP fixture N1/N2/O"; exit 2; }
+echo "   N1 $N1 and N2 $N2 (no pin; N1 is N2's parent); O $O (parentless, D's tree: the same pin blob, unrelated history)"
+pv prov-absent-old "$N1" "$N2" PASS OLD
+pv prov-absent "$N1" "$N2" FAIL
+pv prov-pinrev-absent "$Q" "$N1" FAIL
+pv prov-qrev-absent "$N1" "$D" FAIL
+pv prov-badrev 0000000000000000000000000000000000000000 "$D" FAIL
+pv prov-empty "" "" FAIL
+pv prov-unrelated "$O" "$D" FAIL
+pv prov-reversed "$D" "$Q" FAIL
 
 RES=FAIL; [ "$NOK" = "$NR" ] && RES=PASS
 echo "QBS REDATE EXPORT RESULT $RES runs=$NR as-expected=$NOK"
