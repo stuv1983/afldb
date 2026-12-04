@@ -135,7 +135,7 @@ records. They parse the old core line 18 or use 24–29 Nov dates, and they do n
   30,024,641 B, sha256 `951e6e828989fc0d5c7437d6e93459efe2b1570d8a58bc0e3b639d90cff01b80`, made by `backup.sh --dir … --keep 1000` as `afldb_backup`.
 - Staged on streamanator at `/mnt/ssd/afldb-usb-staging-20261204T011012Z/`.
 - An isolated restore test passed, with 12 of 12 parity values equal to live.
-- Publication to `streamanator:/mnt/backup/afldbBackup(4-12)/` is pending. The owner must create that directory.
+- The owner published the copy to `streamanator:/mnt/backup/afldbBackup(4-12)/` on 4 Dec 2026 (`PUBLISH_OK`, 12:47:54 AEDT).
 
 **It is valuable recovery evidence** (a restorable, parity-checked copy). **It is not** a scheduled-transfer receipt, and **it is not**
 endpoint qualification:
