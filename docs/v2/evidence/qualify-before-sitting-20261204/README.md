@@ -16,7 +16,7 @@ Citations of the form `file:line` are to the base `c3823de1` (draft PR #9 head) 
 | **A** `c911a53e9856e2650a1bffa6126a8ccf94e62c7a` | The correction (four verify-packet files) and the three test drivers. **`REV` of OWNER-PROCEDURE.** |
 | `d2515d5861de9a547f3fa4601a4554388bcc750a` | Two harness check fixes found by the DEV shakeout `qbs1`. The verify tree equals A's (`c6a60b9e`). **The tested revision of every final run.** |
 | `e80ec47ba591937e2af689cfd6c10461450eadc3` | The re-pinned OWNER-PROCEDURE and the QUALIFY-OFFHOST and RUNBOOK notes. Records only. |
-| next (evidence) | This README and `evidence/`. Records only. |
+| `bdb503d9` and the next commit | This README and `evidence/` (the `.log` files are force-added past `.gitignore` in the second). Records only. |
 
 ## 1. The loop, from the records
 
