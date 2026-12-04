@@ -1,7 +1,7 @@
 # Qualify an off-host endpoint before a sitting is chosen (4 Dec 2026)
 
 This record traces the scheduling loop and the correction for it. It covers off-host qualification, the first scheduled receipt,
-verifier installation, pinning, review and release. **PREPARED, NOT INSTALLED. Astra: FAIL at `eca6fd06` (one blocking procedure finding), corrected in `68698e10` (§8); her re-review is pending.** It proposes no sitting
+verifier installation, pinning, review and release. **PREPARED, NOT INSTALLED. Astra: FAIL at `eca6fd06`, corrected in `68698e10` (§8); FAIL at `19dea057`, corrected in `0d94ab4d` (§9); her re-review is pending.** It proposes no sitting
 date. It is not a release packet, and nothing in it expires on a date.
 
 It does not create a `QUALIFIED-ENDPOINT` or `APPROVAL-*` file. Production was not contacted. Streamanator (denylisted: its `arm` is
@@ -18,7 +18,9 @@ Citations of the form `file:line` are to the base `c3823de1` (draft PR #9 head) 
 | `e80ec47ba591937e2af689cfd6c10461450eadc3` | The re-pinned OWNER-PROCEDURE and the QUALIFY-OFFHOST and RUNBOOK notes. Records only. |
 | `bdb503d9` and the next commit | This README and `evidence/` (the `.log` files are force-added past `.gitignore` in the second). Records only. **`eca6fd06` is the head Astra reviewed: FAIL.** |
 | `68698e106c4a664f4274c676837b131cc354eca6` | The correction for Astra's finding (§8): QUALIFY-OFFHOST and OWNER-PROCEDURE procedure text only, plus the new `qbs-redate-export-test.sh`. No executable, pin or verify byte changed. |
-| the next commit | This README §8 and `evidence/local-qbs-redate-export-68698e10.log`. Records only. |
+| `19dea05739c81bb27bc88a71c24d2c78665ffa55` | This README §8 and `evidence/local-qbs-redate-export-68698e10.log`. Records only. **The head Astra re-reviewed: FAIL (§9).** |
+| `0d94ab4ddf37416856fbca973c189d26f9af45cb` | The correction for her second verdict (§9): QUALIFY-OFFHOST and OWNER-PROCEDURE text, and the extended `qbs-redate-export-test.sh`. No executable, pin or verify byte changed. |
+| the next commit | This README §9 and `evidence/local-qbs-redate-export-0d94ab4d.log`. Records only. |
 
 ## 1. The loop, from the records
 
@@ -165,6 +167,9 @@ Do not place it in any endpoint's copy directory `/mnt/ssd/afldb-offhost-prod`. 
 | QBS-1 | HIGH | The scheduling loop (§1). Candidate qualification required the sitting window, and each re-dating forced a reinstall on production and on the endpoint. | **Corrected** in A, pending Astra's review and the owner's one-time install |
 | QBS-2 | LOW | When the release rule does not cover a new sitting, row 0's `g0-date` pend text (`SUCC/scripts/r1-ready.sh`:134) still says "owner reinstall". After A, only the wrapper needs re-dating. Changing the text would change `SREV4` and the manifest. | Open: fold it into the next re-dating, which changes the scripts anyway |
 | QBS-3 | LOW | The `c3823de1` `QUALIFY-OFFHOST.md`:169 comment ("only 2026-11-24..29") and the r9–r12 wrapper tests and `g0date` harnesses are dated records. They do not run against these bytes. | **Reopened by Astra at `eca6fd06`:** the active `q-candidate` input line still said only 24–29 Nov. **Fixed in `68698e10`** (§8). The dated harnesses stay superseded by `qbs-wrapper-test.sh` and `qbs-run.sh` |
+| QBS-6 | blocking (Astra) | The printed procedure exported the qualification commit after a re-dating (Astra at `eca6fd06`; residual sites at `19dea057`: OWNER-PROCEDURE row S and §8 summary item 3). | **Corrected** in `68698e10` and `0d94ab4d` (§8, §9) |
+| QBS-7 | LOW | The checker's message for a missing `--pin-rev` still says "the reviewed commit that adds the qualification pin". Its bytes are pinned by `P_ACCEPT` at `REV`, so changing it re-pins `REV` and drops the DEV coverage of the executable bytes. A `QREV` given there after a re-dating is refused (`failed=pin`). | Open: the procedure says to read it as `PINREV` (QUALIFY-OFFHOST §4 step 6, OWNER-PROCEDURE (g)); reword it at the next re-pin. **Needs Astra's acceptance** |
+| QBS-8 | blocking (Astra) | The provenance line printed PASS when both commits lacked the pin (empty `git show` output hashed equal). Astra at `19dea057`, R2. | **Corrected** in `0d94ab4d` (§9) |
 | QBS-4 | INFO | `MEL_YEARS` bounds `candidate-g0` to 2026–2030. A reviewed extension and a new zoneinfo check are due before 2031. | Noted |
 | QBS-5 | INFO | Avoid the first Sunday of October as the qualification night (§2). | Noted |
 
@@ -225,3 +230,47 @@ The retained DEV `qbs2` results still cover every executable byte: the verify tr
 the successor `scripts/` `78026082` and `offhost-pull.sh` `64294960`, all equal at `eca6fd06` and `68698e10`. The pins are
 unchanged (`P_VERIFY` `f0b2da80…`, `P_BUNDLE` `a3682630…`, `P_ACCEPT` `9e57adfe…`). QBS-2 stays deferred to the next
 re-dating, as she accepted.
+
+## 9. Astra's verdict at `19dea057` and the second correction (4 Dec 2026)
+
+**Verdict: FAIL.** She confirmed the live head. GitHub reports the PR's base as `37aeb72a`, the main at the PR's creation; the merge
+is against the current main `449c6faf`, and `git merge-tree` of the two is clean.
+
+- **R1:** the executable steps are correct: `ws-v7` and `ws-accept` take the reviewed head D. Three sites still named the pin commit:
+  1. OWNER-PROCEDURE row S ("the gate from an export of that commit");
+  2. OWNER-PROCEDURE §8 summary item 3 ("export of the reviewed pin commit");
+  3. the checker's message for a missing `--pin-rev`.
+- **R2: FAIL.** If both revisions resolve, `QREV` is an ancestor and neither holds the pin, both `git show` calls fail, both hashes
+  are of empty input, and the line printed `PASS pin provenance`. (The checker separately rejects an absent release pin.)
+- **R3:** QBS-3 **closed**.
+- **R4: PASS** for the re-dating regression.
+
+Q1–Q6 remain accepted.
+
+**Correction in `0d94ab4ddf37416856fbca973c189d26f9af45cb`** (documents and the test; no executable, pin or verify byte changed):
+- **R1, sites 1 and 2:** row S and summary item 3 now name the current reviewed head that carries the pin (`PINREV`), and `QREV` as
+  provenance only.
+- **R1, site 3 (QBS-7, deferred):** `ws-vars` checks `P_ACCEPT` against `$R9/accept/SHA256SUMS` **at `REV`**, the tested
+  revision. Rewording the checker would therefore move `REV` and leave the DEV `qbs2` results no longer covering the executable bytes.
+  The procedure (QUALIFY-OFFHOST §4 step 6 and OWNER-PROCEDURE (g)) now says to read that message as `PINREV`; the wording changes at
+  the next re-pin. This needs Astra's acceptance; the alternative is re-pinning `REV` now, with a DEV re-run.
+- **R2:** the printed line now requires both revisions to be non-empty and both pin lookups (`git rev-parse --verify -q
+  "<rev>:$PP"`) to succeed. The pin at `PINREV` must be a blob, the two Git object IDs must be equal, and `QREV` must be an ancestor
+  of `PINREV`. It prints `PASS pin provenance blob <oid>`, otherwise STOP.
+
+**Test:** `qbs-redate-export-test.sh` from a `git archive` of `0d94ab4d` gave `QBS REDATE EXPORT RESULT PASS runs=15 as-expected=15`
+(`evidence/local-qbs-redate-export-0d94ab4d.log`). Its seven earlier cases are unchanged; `prov` now checks the blob ID. The new cases:
+
+| Case | `QREV` → `PINREV` | Result |
+|---|---|---|
+| prov-absent-old | N1 → N2, two related commits that both lack the pin, run with the **old `68698e10` line** | PASS: reproduces her R2 |
+| prov-absent | the same, with the printed line | STOP |
+| prov-pinrev-absent | Q → N1 | STOP |
+| prov-qrev-absent | N1 → D | STOP |
+| prov-badrev | an unknown revision → D | STOP |
+| prov-empty | both empty | STOP |
+| prov-unrelated | O → D: a parentless commit with D's tree, so the same pin blob on unrelated history | STOP |
+| prov-reversed | D → Q | STOP |
+
+The verify tree `c6a60b9e`, the checker directory `59935b5b`, the successor `scripts/` `78026082` and `offhost-pull.sh` `64294960`
+are equal at `eca6fd06` and `0d94ab4d`, so the DEV `qbs2` results still cover the executable bytes.
