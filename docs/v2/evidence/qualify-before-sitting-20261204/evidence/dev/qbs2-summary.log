@@ -1,0 +1,12 @@
+== r7v qbs2 day 2026-12-04 containers r7v-qbs2-prod r7v-qbs2-offhost; transport ProxyCommand docker exec; client C:/Windows/System32/OpenSSH/ssh.exe (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2)
+SCENARIO c1 PASS candidate-version: exit 3, CANDIDATE EVIDENCE VERSION COMPLETE transport=rehearsal ssh=ssh.exe host=r7v-offhost role=offhost nonce=f8a8bb2c183aa76e
+SCENARIO c2 PASS candidate-g0 2026-12-04 (not a sitting date): exit 3; dispatch-at=2026-12-04T01:43:01Z received-at=2026-12-04T01:43:02Z complete-at=2026-12-04T01:43:02Z
+SCENARIO c3 PASS candidate-g0 2026-12-03: exit 1, the production core refuses a date that is not today
+SCENARIO c4 PASS candidate named streamanator: exit 1, refused before any call
+SCENARIO r1 PASS release g0 2026-12-04: exit 2 usage, no call (the release rule stays dated: ^(2026-12-02|2026-12-03)$)
+SCENARIO r2 PASS release g0 2026-12-02: exit 1, G0a STOP (the core's today check)
+SCENARIO r3 PASS FIXTURE re-dated wrapper g0 2026-12-04: exit 0 with the unchanged installed bundle a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 (only the wrapper and its packet SHA256SUMS changed)
+G0 PROD RESULT lines: c2 1 r3 1
+logs: qbs2-candidate.log qbs2-inputs.log qbs2-release.log qbs2-setup.log qbs2-summary.log 
+QBS DEV RESULT PASS (non-sitting day 2026-12-04: c1 c2 c3 c4 r1 r2 r3 PASS; REV d2515d5861de9a547f3fa4601a4554388bcc750a)
+removed 2 container(s); left: containers 0, images 0, workspace removed

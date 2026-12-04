@@ -1,0 +1,12 @@
+== OWNER-PROCEDURE ws-stage pin checks (:155-161 at the base) evaluated at the working-tree OWNER-PROCEDURE's REV, 2026-12-04T01:39:04Z
+REV=c911a53e9856e2650a1bffa6126a8ccf94e62c7a P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2 P_BUNDLE=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
+PASS pin backup
+PASS pin verify packet
+PASS pin verify bundle
+PASS pin wrapper BUNDLE_SHA
+PASS pin owner checks
+PASS pin phase4
+PASS pin acceptance checker
+distinct P_VERIFY= values: P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2 
+superseded dated values left in = form: 0
+verify tree at A c6a60b9e479253952cb687ba4b0ee6ede3f92c22 and at d2515d58 c6a60b9e479253952cb687ba4b0ee6ede3f92c22

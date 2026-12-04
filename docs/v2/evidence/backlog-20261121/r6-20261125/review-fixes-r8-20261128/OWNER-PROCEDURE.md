@@ -1,5 +1,14 @@
 # OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, r12 and r13, 29 Nov 2026)
 
+**Qualify-before-sitting amendment (4 Dec 2026; PREPARED, NOT REVIEWED BY ASTRA, NOT INSTALLED).** Record:
+`docs/v2/evidence/qualify-before-sitting-20261204/README.md`. The G0 core `bundle/g0-core.sh` no longer carries the sitting date: it
+accepts any real calendar date and still only on that Melbourne day. The wrapper's `candidate-g0` accepts any real date in 2026–2030, so
+an endpoint's first scheduled 03:10 night can be collected as candidate evidence before any sitting is chosen; the release `g0` mode keeps
+its dated rule (2026-12-02/03). After the owner installs this bundle once (Phase 3 on production, QUALIFY-OFFHOST §2 on the endpoint), a
+re-dating for a sitting changes only the workstation wrapper and `P_VERIFY`, never `P_BUNDLE`, and needs no reinstall. `REV`, `P_VERIFY`
+and `P_BUNDLE` change at every pin site (`ws-vars`, `adm-vars`, the §0 table); `P_BACKUP`, `P_OWNERCHECKS`, `P_PHASE4`, `P_ACCEPT` and every
+block are unchanged. The dated values (`REV 3ba4f3ea…`, `P_VERIFY 1064e016…`, `P_BUNDLE 4f80528e…`) are superseded and must not be used.
+
 **Dated-packet amendment (2 Dec 2026; successor packet `docs/v2/evidence/release-18a018d6-successor-20261201/`; PREPARED, NOT RUN, NOT
 REVIEWED BY ASTRA, NOT INSTALLED).** Record: that packet's RUNBOOK §2 and §5 item 2. The G0 verify packet `$R7/verify` was re-dated in place for
 the owner sitting date 2026-12-02 (`bundle/g0-core.sh`:18 and `afldb-verify-call.sh`:378 accept exactly 2026-12-02 and 2026-12-03; :91 comment;
@@ -67,8 +76,9 @@ commands it covers; a table row that names a block runs that block, as printed.
    GO prints `checker-rev=` beside `pin-rev=`. A checkout left at an older commit can no longer authorise itself.
 3. **Qualification from a fresh workstation (§A `ws-kh`, `ws-v7`; QUALIFY-OFFHOST §3a).** Every wrapper call uses one dedicated
    known_hosts file (`--known-hosts "$KH"`), created empty. Each exact address is enrolled only after the key it offers matches the
-   fingerprint read at that host's independent console. `V7` is defined once, as the `git archive` export of the reviewed pin
-   commit, and 3.13, 4.6, the gate call and the confirm call all run from it. The checker always runs from the checkout `CK`.
+   fingerprint read at that host's independent console. `V7` is defined once, as the `git archive` export of the current reviewed
+   head that carries the qualification pin (`PINREV`; the commit that added the pin, `QREV`, is provenance only: 4 Dec 2026,
+   QUALIFY-OFFHOST §4 steps 4–6), and 3.13, 4.6, the gate call and the confirm call all run from it. The checker always runs from the checkout `CK`.
 4. **An access change after confirmation stops the use of GO (§A `adm-hold`, Phase 4 'Consuming a GO').** GO is used only inside an
    access hold: `afldb-phase4.sh hold` takes the lock that `apply`, `backout` and `invalidate` need, and only after it has checked,
    under that lock, that the live access epoch and boot equal the GO line's. A change recorded first makes the hold refuse (VOID). A
@@ -100,10 +110,10 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-REV=3ba4f3eac1373cfbc518ba3af644bb8da317d19f
+REV=c911a53e9856e2650a1bffa6126a8ccf94e62c7a
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7
-P_BUNDLE=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820
+P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2
+P_BUNDLE=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
 P_ACCEPT=9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5
@@ -175,7 +185,7 @@ R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7
+P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
 TAR_SHA=<the TAR_SHA value ws-stage printed on the workstation>
@@ -219,7 +229,7 @@ echo "PASS adm-verify-stage (the fingerprint above must equal the paper value of
 
 ```bash
 # BLOCK ws-v7 [WS] (r11): the ONE export every wrapper call runs from (3.13, 4.6, the gate call, the confirm call)
-PINREV=<the reviewed qualification pin commit (QUALIFY-OFFHOST section 4 step 4); while no endpoint is qualified, the tested revision REV>
+PINREV=<the current reviewed head (the commit afldb-gate-reviewed peels to, checked out in CK), holding the qualification pin and the current reviewed verify packet; the pin commit QREV is provenance only (QUALIFY-OFFHOST section 4 steps 4 and 6, 4 Dec 2026); while no endpoint is qualified, the tested revision REV>
 unset V7; P7=$(git -C "$CK" rev-parse --verify --quiet "$PINREV^{commit}") && V7X=$(mktemp -d ~/afldb-v7.XXXXXX) &&
 git -C "$CK" archive --format=tar "$P7" $R7/verify $R9/offhost | tar -x -C "$V7X" &&
 chk "$(sha256sum < "$V7X/$R7/verify/SHA256SUMS" | cut -c1-64)" "$P_VERIFY" "ws-v7 verify packet pin" && (cd "$V7X/$R7/verify" && sha256sum -c --strict --quiet SHA256SUMS) &&
@@ -333,7 +343,7 @@ the recovery is in the release RUNBOOK §6 (rollback) or a new hold on a GO that
    `END rc=0`. A copy that was already there, a different dump moved by the same job, and a failed run are possession only.
 2. **Qualification without a loop (§8, `$R9/offhost/QUALIFY-OFFHOST.md` §3).** Candidate evidence is collected before any pin with
    `afldb-verify-call.sh candidate-g0|candidate-version`, which never print an `OWNER VERDICT` and never exit 0. The owner reviews it,
-   commits the pin, exports that commit, and runs the gate from that export. The gate checker takes the reviewed commit as `--pin-rev`
+   commits the pin, exports the reviewed head that carries it (4 Dec 2026: after a re-dating that is a later commit than the pin commit, which stays its provenance), and runs the gate from that export. The gate checker takes that reviewed head as `--pin-rev`
    and requires the pin in it to be the one the 4.6 and G0 calls used, so an old export and a fixture pin both stay NO-GO.
 3. **An access change voids saved evidence (Phase 4).** A permission change or a Phase 4 back-out voids 4.4, 4.5, 4.6 and every gate
    verdict made before it, **even on the same boot and inside the freshness window**: repeat 4.4, 4.5 and 4.6 and make a new gate
@@ -431,10 +441,10 @@ Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` (`REV`) | the revision whose bytes are installed (dated packet, 2 Dec; was r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
+| `c911a53e9856e2650a1bffa6126a8ccf94e62c7a` (`REV`) | the revision whose bytes are installed (qualify-before-sitting, 4 Dec: date-independent G0 core; was the dated packet `3ba4f3ea`, before it r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
-| `1064e0166e3abc38f952ee37449b8ba04c47665984d789a93f0b68fa3b0d5be7` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (dated packet, 2 Dec: G0 accepts 2026-12-02 and 2026-12-03; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
-| `4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (dated packet, 2 Dec) (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
+| `f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (4 Dec: the release `g0` accepts 2026-12-02 and 2026-12-03, `candidate-g0` any real date in 2026–2030; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
+| `a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (4 Dec: the G0 core accepts any real date that is today in Melbourne) (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
 | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
 | `d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`; r12: the use lease and `use`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
 | `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check; r12: part (j), the wrapper packet; r13: (j) reads the packet only from the validated header) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
@@ -841,9 +851,11 @@ What the checker requires (each part prints `ACCEPT <part> PASS|FAIL`):
   (`[FIXTURE r9]`) are refused.
 * **(f) access epoch** (r10): one 32-hex epoch across 4.4, 4.5, 4.6, the verdict and the confirm call; any access change after 4.4
   (a new epoch), on the same boot and inside the window too, is `failed=access`: repeat 4.4, 4.5, 4.6 and the gate call.
-* **(g) pin** (release-g0, r10): `--pin-rev "$PINREV"` is the reviewed commit that added the qualification pin
-  (`$R9/offhost/QUALIFIED-ENDPOINT`, QUALIFY-OFFHOST.md §4), and `V7` is the `git archive` export of exactly that commit
-  (`ws-v7`). The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
+* **(g) pin** (release-g0, r10): `--pin-rev "$PINREV"` is the current reviewed head, which holds the qualification pin
+  (`$R9/offhost/QUALIFIED-ENDPOINT`, unchanged since the commit `QREV` that added it, QUALIFY-OFFHOST.md §4) and the current reviewed
+  verify packet, and `V7` is the `git archive` export of exactly that commit (`ws-v7`). 4 Dec 2026 (Astra at `eca6fd06`): after a
+  re-dating, `QREV` itself fails both `ws-v7` (`P_VERIFY`) and this check (its `$R7/verify` tree is not HEAD's), so it is provenance only. The checker's message for a missing `--pin-rev` ("the reviewed commit that adds the qualification pin")
+  predates this and means `PINREV`; its bytes are pinned by `P_ACCEPT` at `REV`, so it is reworded at the next re-pin (QBS-7). The pin's sha256 must equal the `qual-sha256=` of 4.6 and of the G0 PASS, the pin at `PINREV` must equal the pin at the
   checkout's HEAD, and (r11) `PINREV` must be an ancestor of, or equal to, the reviewed commit. `ng-pre` does not take it. (F4) The
   checker binds the pin's bytes, not the wrapper's: that 4.6 and the G0 call ran from an unedited export is `ws-v7`'s check of
   `P_VERIFY` and `P_BUNDLE`.
@@ -1008,4 +1020,4 @@ The rehearsal does **not** exercise:
 | G | blocks `ws-gate-g0` (or its NG-PRE form: the gate call saved with its exit status, then **immediately** the confirm call), then `ws-accept` at once (from `CK`; release-g0 with `--pin-rev "$PINREV"`) | [WS] | `GATE ACCEPT RELEASE-G0 GO transport=production …` or `GATE ACCEPT NG-PRE GO transport=production …`, exit 0, with `checker-rev=` and `authority-record=` | any other final line (`failed=authority` included): **NO-GO** (no release, no reboot) |
 | H | block `adm-hold` with the GO line's `access-epoch=` and `boot=`; a root action as its child (`… hold … -- systemctl reboot`); r12: every other protected step takes the hold's use lease (release P2–P5 of `$R12/successor/` with `HOLD_ID`, `promote --access-hold`, block `adm-use-restart`); then `release`, which waits for those steps *(r11 bracket of `hold-status` before and after: withdrawn)* | [ADM-ROOT] | `PHASE4 HOLD ACTIVE …` before the action; no supported access change can run until `PHASE4 HOLD RELEASED …` | `PHASE4 HOLD REFUSED: VOID …`: the GO is void; repeat 4.4–4.6, G and H. r12: any `LEASE STOP`, `USE REFUSED` or `release: REFUSED: access hold …`: that step changed nothing; stop (Phase 4 'Consuming a GO') |
 | 4.7 | close [CON] | [CON] | — | only after 4.3–4.6 |
-| S | Qualify an independent off-host endpoint by `$R9/offhost/QUALIFY-OFFHOST.md` (r10 §3: candidate evidence by `candidate-g0`/`candidate-version`, owner review, pin commit, then the gate from an export of that commit; Q1–Q7, record, second reader). streamanator is refused | the endpoint's console / its [ADM-ROOT] / [WS] | G0B independent of streamanator's arm | no committed pin, or the off-host `version` line is not PASS with `qualification=pinned`: G0 STOPs and the release stops before P2. There is no arm-attested alternative |
+| S | Qualify an independent off-host endpoint by `$R9/offhost/QUALIFY-OFFHOST.md` (r10 §3: candidate evidence by `candidate-g0`/`candidate-version`, owner review, pin commit `QREV` (provenance only), then the gate from an export of the current reviewed head that carries that pin, `PINREV` (4 Dec 2026; QUALIFY-OFFHOST §4 steps 4–6, never `QREV` after a re-dating); Q1–Q7, record, second reader). streamanator is refused | the endpoint's console / its [ADM-ROOT] / [WS] | G0B independent of streamanator's arm | no committed pin, or the off-host `version` line is not PASS with `qualification=pinned`: G0 STOPs and the release stops before P2. There is no arm-attested alternative |

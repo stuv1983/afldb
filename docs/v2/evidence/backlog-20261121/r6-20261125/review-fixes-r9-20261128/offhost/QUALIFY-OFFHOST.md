@@ -3,7 +3,7 @@
 **r11 (Astra case 2, 29 Nov 2026): runnable from a fresh workstation, and revocable at acceptance.** §3a now starts from an empty
 dedicated known_hosts file and enrols each exact address only after its key matches the fingerprint read at that host's independent
 console; every candidate call runs from an explicit export of the reviewed revision (`VC`), every later call from the one export of the
-pin commit (`V7`, R8 OWNER-PROCEDURE §A `ws-v7`), and the checker from the checker checkout (`CK`). Revocation is a reviewed commit
+current reviewed head that carries the pin (`V7`, R8 OWNER-PROCEDURE §A `ws-v7`; 4 Dec 2026, see the note below), and the checker from the checker checkout (`CK`). Revocation is a reviewed commit
 plus moving the review record `refs/tags/afldb-gate-reviewed`; the checker asks the authoritative remote at every acceptance, so a
 checkout left at the revoked commit STOPs. The variables used below (`CK`, `R7`, `R9`, `REV`, `P_VERIFY`, `P_BUNDLE`, `KH`, `chk`)
 are set by R8 OWNER-PROCEDURE §A `ws-vars`, which runs first.
@@ -11,8 +11,15 @@ are set by R8 OWNER-PROCEDURE §A `ws-vars`, which runs first.
 **r10 (Astra case 2): no bootstrap loop.** r9's record (§4 step 1) asked for "the `g0` output of the first scheduled night", but `g0`
 STOPs until a pin exists, and the pin needs the record. r10 adds candidate modes to the wrapper (§3a) that collect the same
 evidence for an unpinned machine and can never give a gate verdict, and fixes the order: **candidate evidence → owner review → pin
-commit → acceptance from an export of that commit**. The gate checker takes that commit as `--pin-rev` and refuses an export that
-lacks the pin, a fixture-format pin, or a pin other than the one the calls ran with. r10 also replaces "VERIFIED" by RECEIVED and
+commit → acceptance from an export of the reviewed head that carries that pin**. The gate checker takes that revision as `--pin-rev` and refuses an export that
+lacks the pin, a fixture-format pin, a pin other than the one the calls ran with, or (r11) a wrapper packet other than the reviewed one.
+
+**4 Dec 2026 (Astra, FAIL at `eca6fd06`): the pin commit is provenance, not the export.** Since a sitting date is now chosen after
+qualification, the wrapper is re-dated in a LATER reviewed commit than the one that added the pin. The pin commit's own `$R7/verify` is
+then stale: `ws-v7` of it STOPs on `P_VERIFY`, and the checker refuses it as `--pin-rev` (`failed=pin`: its wrapper packet tree is not
+the one at HEAD). So `ws-v7` and `ws-accept` always use **`PINREV` = the current reviewed head** (the commit `afldb-gate-reviewed` peels
+to, checked out in `CK`), which holds both the still-current pin and the current reviewed verify packet. The commit that added the
+pin is recorded as its provenance (§4 step 4), and step 6 checks that the pin bytes at `PINREV` are the ones it added. r10 also replaces "VERIFIED" by RECEIVED and
 RECEIPT records in §3 (Astra case 1).
 
 **Status: PREPARED, NOT RUN. No machine is qualified today.** The qualification pin `QUALIFIED-ENDPOINT` does not exist in this
@@ -65,6 +72,16 @@ window. This procedure does not widen the window.
 review and acceptance (§3a, §4) can only be completed for a night in 2026-11-24..29. No candidate is installed today (28 Nov), so the
 sequence is rehearsed (r7v scenario n) but **cannot be completed in production with these bytes**: a reviewed change that re-dates
 the window (with the offset handling, the bundle's `g0-core.sh` check and the packet digests) must come first, then this sequence.
+
+**4 Dec 2026 (qualify-before-sitting; supersedes the two paragraphs above for candidate evidence; PREPARED, NOT REVIEWED BY ASTRA,
+NOT INSTALLED).** The dated window became a scheduling loop: Q7 needed a night inside the sitting window, the window needed a sitting
+date, and a sitting needs a qualified endpoint first; every re-dating also changed the installed bundle. Now `bundle/g0-core.sh`
+accepts any real calendar date (still only on that Melbourne day), and `candidate-g0` accepts any real date in 2026–2030, with the
+03:10 offset computed per date (checked against zoneinfo on DEV for every day of those years). **Q7 can therefore be met on M's first
+scheduled night, whatever its date, before any sitting is chosen.** The release `g0` mode keeps its dated rule, and a re-dating for a
+sitting changes only the wrapper, not the bundle installed on production and on M. Every evidence requirement of §3 and §3a is unchanged.
+Record and DEV runs: `docs/v2/evidence/qualify-before-sitting-20261204/README.md`. Run §3a's `candidate-g0` on the night's own date,
+after the 03:10 pull has ended and before Melbourne midnight (production's G0 core refuses any other day).
 
 Q1 to Q5 are what makes M independent of streamanator's `arm`. The wrapper cannot check them. It checks only that the pin exists,
 is well formed, is not streamanator, carries a host key the owner's `known_hosts` holds, and points at a record whose sha256 it
@@ -166,7 +183,7 @@ streamanator key).
 
 ```bash
 # BLOCK q-candidate [WS] (r10; r11: export VC, dedicated KH; contacts production and the candidate)
-C_DATE=<the night to collect, YYYY-MM-DD; with these bytes only 2026-11-24..29 (section 1, dated gate)>
+C_DATE=<the Melbourne date of the night whose 03:10 pull to collect, YYYY-MM-DD: any real date in 2026-2030 (4 Dec 2026), run on that same Melbourne day after the pull ended; not the first Sunday of October>
 bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-version --host "$M_HOST" --address "$M_ADDR" --hostkey "$M_FP" > ~/afldb-candidate-version.txt 2>&1; echo "candidate-version exit $?"; cat ~/afldb-candidate-version.txt
 bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-g0 "$C_DATE" --host "$M_HOST" --address "$M_ADDR" --hostkey "$M_FP" > ~/afldb-candidate-g0.txt 2>&1; echo "candidate-g0 exit $?"; cat ~/afldb-candidate-g0.txt
 ```
@@ -212,9 +229,12 @@ bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-g0 "$C_
    production itself.
 4. **Review and commit.** A second reader (the independent reviewer) checks the record against Q1–Q7, and checks the diff, which
    adds the record and the pin and nothing else. The owner commits it. The pin is a deliberate owner act: no script writes it.
-   Write down that commit's full SHA: it is the `--pin-rev` of every later release G0 acceptance (r10).
+   Write down that commit's full SHA as `QREV`, the **qualification commit**: it is the pin's provenance, and the release record names it.
+   It is NOT the `--pin-rev` of later acceptances once anything under `$R7/verify` changed after it (a re-dating always does): those use
+   the current reviewed head (step 6; 4 Dec 2026, Astra at `eca6fd06`).
 5. **Check.** r11: once the pin commit is reviewed and recorded (step 4, and 'Revocation' for the record tag), run R8
-   OWNER-PROCEDURE §A `ws-v7` with `PINREV=<that commit>`, then `ws-3.13`. Both lines must be PASS, and the off-host line must be
+   OWNER-PROCEDURE §A `ws-v7` with `PINREV=<the reviewed head: the commit afldb-gate-reviewed peels to, which holds the pin>` (4 Dec
+   2026; right after the pin's review this may be `QREV` itself), then `ws-3.13`. Both lines must be PASS, and the off-host line must be
    `host=<M> role=offhost … qualification=pinned qual-sha256=<sha256 of the pin>`. Compare that `qual-sha256` with the COMMITTED pin,
    `git -C "$CK" show "$PINREV:$R9/offhost/QUALIFIED-ENDPOINT" | sha256sum` (`ws-v7` prints it too), not with any working-tree file.
 6. **Release use.** The wrapper finds the pin at `../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT` relative to its own
@@ -222,8 +242,15 @@ bash "$VC/$R7/verify/afldb-verify-call.sh" --known-hosts "$KH" candidate-g0 "$C_
    made once by `ws-v7` (`git archive --format=tar "$PINREV" $R7/verify $R9/offhost`), and it is the only one 4.6, the gate call and
    the confirm call run from. An export of `$R7/verify` alone has no pin, and G0 STOPs with
    `qualification=none`. Every G0 and VERSION verdict prints `qualification=` and `qual-sha256=`; the release record copies both.
-   r10: the acceptance step names the commit: `afldb-gate-accept.sh --gate release-g0 … --pin-rev <the pin commit>` (OWNER-PROCEDURE
-   'Saved evidence'). The checker runs in the owner's clone, reads `QUALIFIED-ENDPOINT` from that commit with `git cat-file`, and
+   r10: the acceptance step names the commit: `afldb-gate-accept.sh --gate release-g0 … --pin-rev "$PINREV"` (OWNER-PROCEDURE
+   'Saved evidence'), the same reviewed head `ws-v7` exported (4 Dec 2026: not `QREV` after a re-dating). Provenance, before `ws-v7`:
+   `PP=$R9/offhost/QUALIFIED-ENDPOINT; [ -n "$QREV" ] && [ -n "$PINREV" ] && QB=$(git -C "$CK" rev-parse --verify -q "$QREV:$PP") && PB=$(git -C "$CK" rev-parse --verify -q "$PINREV:$PP") && [ "$(git -C "$CK" cat-file -t "$PB")" = blob ] && [ "$QB" = "$PB" ] && git -C "$CK" merge-base --is-ancestor "$QREV" "$PINREV" && echo "PASS pin provenance blob $PB" || echo "STOP pin provenance: the pin at PINREV is not the one QREV added on this history; re-qualify"`
+   (4 Dec 2026, Astra R2 at `19dea057`: both pin blobs must exist and be the same Git object, and `QREV` must be an ancestor of
+   `PINREV`. A missing pin on either side, an empty or unknown revision, unrelated history or changed bytes STOPs. The earlier form
+   hashed `git show` output and printed PASS when both commits lacked the pin.)
+   The checker's own message when `--pin-rev` is omitted still reads "the reviewed commit that adds the qualification pin". Read it
+   as `PINREV`, the reviewed head above: the checker's bytes are pinned by `P_ACCEPT` at `REV`, so the wording changes at the next
+   re-pin (QBS-7). A `QREV` given there after a re-dating is refused (`failed=pin`), as `qbs-redate-export-test.sh` case a-Q shows. The checker runs in the owner's clone, reads `QUALIFIED-ENDPOINT` from that commit with `git cat-file`, and
    requires: the commit exists in the clone; it holds the pin (an export of an older commit stays blocked: `failed=pin`); the pin's
    format is `afldb-offhost-qualification-v1` for production (a fixture never satisfies production acceptance); and its sha256
    equals the `qual-sha256=` of the 4.6 version check and of the G0 PASS.

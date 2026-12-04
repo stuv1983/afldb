@@ -12,10 +12,13 @@
 #   * printed: PASS/FAIL/INFO lines, "DISPATCH <kind> <delay> s after timer activation", "BACKUP-EVIDENCE r7 ...", and
 #     "OFFHOST-COMPARE <dump> <sha256>" only when sealed_origin holds; the dispatcher builds the RESULT line from the FIELD lines.
 # Exit: 0 PASS, 1 STOP (a check failed), 2 usage/host/date.
+# 4 Dec 2026 (qualify-before-sitting): the date rule is date-independent: any real calendar date, and it must be today in Melbourne
+# (the next check). The sitting date binds only the workstation wrapper's release `g0` mode, so re-dating for a sitting never changes
+# this bundle and never needs a reinstall; candidate qualification (`candidate-g0`) can collect a G0a for any night.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin
 VB=/usr/local/lib/afldb-verify
 . "$VB/lib.sh"; . "$VB/sealed-origin.sh"
-DAY=${1:-}; [[ $DAY =~ ^(2026-12-02|2026-12-03)$ ]] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-12-02 or 2026-12-03>"; exit 2; }
+DAY=${1:-}; [[ $DAY =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && [ "$(TZ=Australia/Melbourne date -d "$DAY" +%F 2> /dev/null)" = "$DAY" ] || { echo "STOP usage: <YYYY-MM-DD Melbourne date of the run, a real calendar date; it must be today (Melbourne)>"; exit 2; }
 [ "$(host_name)" = afldb-prod ] && [ "$(id -un)" = afldb-verify ] || { echo "STOP not afldb-prod as afldb-verify"; exit 2; }
 mel() { TZ=Australia/Melbourne date -d "@$1" '+%a %F %H:%M:%S %Z'; }
 [ "$(TZ=Australia/Melbourne date +%F)" = "$DAY" ] || { echo "STOP today (Melbourne) is $(TZ=Australia/Melbourne date +%F), not $DAY"; exit 2; }

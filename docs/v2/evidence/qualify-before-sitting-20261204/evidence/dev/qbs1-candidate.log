@@ -1,0 +1,124 @@
+== qbs-run qbs1 2026-12-04T01:30:23Z workstation Office user stuar; REV c911a53e9856e2650a1bffa6126a8ccf94e62c7a; FIXTURE day (today, Melbourne) 2026-12-04
+[HARNESS] regexes at REV: core ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ wrapper ^(2026-12-02|2026-12-03)$; bundle digest (the wrapper's BUNDLE_SHA) a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
+[HARNESS] inputs sent (sha256, git archive of REV):
+   4d2437d34a5991a506228ad47410096ff7fd689ca63e07f2f58f0e08cc82d2a7  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-container.sh
+   8a60b07463ad05f6f58b37ca9cddc34fc2b41cf6fd7324b8d147fa758752d026  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-host.sh
+   b19c0ff898854d8b95770d2139b60c2b13eb92a8901109c2a075c811ebfa0cb1  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-run.sh
+   3037a8eb8b9fc26e8f0af511344e218f9b5ec3d803f7e90f8f79ed569f4c5858  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/README.md
+   f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS
+   7e412281a9db859baa12c6d76bd1ec4d76f2c41d184c16e9759231405d3b604d  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh
+   ca739de772b31b466bdbb9c6295c8c4646f7b1746c71d7b618d92b606aee9bfb  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/authorized_keys.template
+   15fdd32cb7bb960d569358eb0306cf7b5aec03a9289c5167929156b2b3c9215a  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/build-sums.sh
+   8dff9dfb65f9978cc1fb980f290ef62ff1692f1e8d6cf799d8e5eccab66bbb43  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/60-afldb-verify.conf
+   a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/SHA256SUMS
+   175c4a85240ce554bf3bdbbc4677b7306186cf0d7bd590d8181ef4b973ea4b4c  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/a2-core.sh
+   d80838cbb7162c3877ab9bf0c87d70a575b55fbc7f902bcc74d4bc6f9e65abd8  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-settle-failure-status.sh
+   dc7a9e86c6fa4984385eea22050cb2e50a85b9d1898dc9da7387e63894f0dd13  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-dispatch
+   048485260d5f16c3567c22f89548f5e87184584d4a069e46d876669e98145359  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-entry
+   300827fe5e89a61ecd217ef1398ad944b90916e39406ccec17c3fe62a1157d7a  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-py
+   a030bf040818706250aecc87700c1df4b010c7707fe9d9422822c9309d8920da  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-rootfacts
+   d6ea0e0c9cc454e124de0af2860792d38e5ee0038589c7edc83c94a71276c093  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-rootfacts.socket
+   f97c946d3e90c6deedc820c9dacdfb0c4661f8722e2d79d2ff22403777fb3bcc  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/afldb-verify-rootfacts@.service
+   e1e30626c2573450b3e6a417a5560c5216693ed3b22977142de174be108683e0  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh
+   66c2f0376d25422cff6467aaba6e98fe8922596c8252157a704959e114a83d34  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0b-core.sh
+   e8a0b13111d5564318ef5e5738386f3adb0262a081cd0d4a5f54b80683f2b369  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/lib.sh
+   a733e67b898879d03e76b7d446d0f8bfbe0dd13923a586c19b42cdffd828887e  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/sealed-origin.sh
+   f8c95fb103e7c394adcd837de6c7a55060361a38b45f9b829097dd79ce862417  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/install-verify.sh
+   062f2dd3ed1791f92059cc38438942406ba80c98dc46b069375d3ac0c07bdd3f  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/pg-auth-lines.txt
+   d7e71ed7bf8756d0b3d4d1bea38be7354f4c5cc22c79f6daa6fca0b9d7b99cd7  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/verifier-db.sql
+   4b3d5ed11cf9cb833f5ad6cb20acd885e2d640a4cd18e1663f0c441fd29ce9ff  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/verify-verify-install.sh
+   f8a18580e8638f0a0923519b4280c24c3e94f4eba5c82f23a03a65b7fb7fbdeb  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/70-afldb-backup-sealed.conf
+   e1dec9c218d9a25991a2e2e56ced05f49cbd1fbe8fcc6fa9f695ad2b21713d0f  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/README.md
+   e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/SHA256SUMS
+   2c62ff919908cddadd4ccf57bd6f0344d3aba4be2ae49a413ab13a58e8658085  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/afldb-backup-run
+   793e94bef7e9797815709da530beab09652e4cce200f7a769fdd5fb092a2ece5  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/afldb-backup-seal
+   21c33fa42acbd083ac9368907d4fb243598fb33e264058d9cf64d40b52d68fff  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/install-backup.sh
+   a733e67b898879d03e76b7d446d0f8bfbe0dd13923a586c19b42cdffd828887e  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/sealed-origin.sh
+   66b5be10f7d6a94e24e0d9c2e44c7673a777bf9dbcce774e54435625f3e3d73a  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/verify-backup-install.sh
+   edf002913282e7b1b0fe39970f652ab0120d9963a52b1696768cf928893bbdc8  deploy/afldb-backup.service
+   76a7ab3ad73377a543434f4174f7948859ac4f28978013a3fa98215fff0e9d84  deploy/afldb-backup.timer
+   c6a5b5fe573c000a908ef6dd0d7c28fc16878e1eada8fdaf3bed034c823f8b61  deploy/afldb-backup-failed.service
+   df609046a6a322db3f651d9d2c9cf1820fdb9ca0d0d4d9ae9f67c3dede1be3be  tools/maintenance/backup.sh
+   9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  deploy/release.mjs
+   d80838cbb7162c3877ab9bf0c87d70a575b55fbc7f902bcc74d4bc6f9e65abd8  deploy/afldb-settle-failure-status.sh
+   183691d90ff3777ce199b8d3d154c812532aad6be4c195f324cc3141b506350e  deploy/host-policy/needrestart-afldb-hold.conf
+   4a277b8b6e7c7c8b8d2cb347f8949260941327cd24dbd5f3664b317611648810  deploy/host-policy/apt-52-afldb-unattended.conf
+   7e2b470aed441208b990204115f892b3c0c4e9c402800a4c038aadc386105903  tools/maintenance/scheduled-backup.sh
+   fd81ca851561b977f0d580ba1a2bfdc75a1cb7612958e215f32fec5e1e746792  docs/v2/evidence/backlog-20261121/kits/afldb-offhost-pull-daily.sh
+   d9544e2638865e2acc8b1e5cc2effc2d08413395fc1e1eff4769b2c3229649f8  tools/maintenance/offhost-pull.sh
+   483242a58017ce4eab8f48328fda88468e9c576d3f4e041ad13f12c23f4925f6  docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/accept/afldb-gate-accept.sh
+   81f638dc03fd58039ae48527c6880c4679aaa8698a88dc9d5fe6b7e3bd3cb621  docs/v2/evidence/release-17822b29-20261124/scripts/r1-g0-dump.sh
+   97b85721690ea31e2ddb5b73a6f2f4e88444363ed542c0923d1cfb49c2abe218  docs/v2/evidence/backlog-20261121/r6-20261125/r6-pre-verify.sh
+PASS bundle digest a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+[HARNESS] fresh keys: verify AAAAC3NzaC1lZDI1NTE5AAAA... other AAAAC3NzaC1lZDI1NTE5AAAA... arm AAAAC3NzaC1lZDI1NTE5AAAA...
+workspace /mnt/ssd/qbs-r7v-qbs1.wSzVu6
+50
+[HARNESS] r9 FIXTURE qualification Q-ok (sha256 23e42aa335741d4bfeeff50e64535bae0b9c54a35772ce7871736cf5c62ea05a), record sha256 6fa4ded5387e1303ce50ed4410678c058ec19cdb96cab7a5afc7d6936b22611c:
+   # FIXTURE qualification (r7v-run.sh qbs1): rehearsal transport only
+   format=afldb-offhost-qualification-fixture-v1
+   host=r7v-offhost
+   address=r7v-offhost
+   hostkey=SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo
+   record-file=records/r7v-fixture.txt
+   record-sha256=6fa4ded5387e1303ce50ed4410678c058ec19cdb96cab7a5afc7d6936b22611c
+   qualified-on=2026-12-04
+   rehearsal-utc-offset=5640
+[HARNESS] r9 also: Q-streamanator (host=streamanator), Q-wrongkey (a host key not in the rehearsal known_hosts)
+
+== scenario candidate (2026-12-04T01:36:03Z)
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> candidate-version --host r7v-offhost --address r7v-offhost --hostkey SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo
+STOP a rehearsal candidate needs --utc-offset <s>
+[HARNESS] wrapper exit 2
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> candidate-g0 2026-12-04 --host r7v-offhost --address r7v-offhost --hostkey SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo --utc-offset 5640
+== afldb-verify-call 2026-12-04T01:36:04Z mode=candidate-g0 transport=rehearsal pinned-bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 wrapper-packet=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2 key=C:/Users/stuar/AppData/Local/Temp/tmp.1eRXRyh8yA/verify qualification=candidate qual-sha256=none
+CANDIDATE MODE: the endpoint below is NOT qualified; this call collects evidence for the owner's qualification record only and can never give a gate verdict (QUALIFY-OFFHOST.md section 3)
+-- qualification: candidate host=r7v-offhost address=r7v-offhost hostkey=SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo record-sha256=none pin-sha256=none
+-- G0a: production, g0 2026-12-04
+== afldb-verify G0 host=afldb-prod role=prod boot=1c917ba0a33144e99d57867afa745499 bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-12-04T01:36:18Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0 (verifier) 2026-12-04T01:36:18Z local Fri 2026-12-04 02:23:18 AEDT day 2026-12-04
+  sealed-origin: seal /var/lib/afldb-backup/seals/8b06108b2da349eba0f5776fd9b9c029.seal: invocation 8b06108b2da349eba0f5776fd9b9c029, job 394 created by afldb-backup.timer at 1796347980770183 us (2026-12-04 02:20:00 AEDT), dispatch=scheduled 113.9 s after timer activation, dump afldb_prod-20261204-022000.dump 3994 bytes sha256 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216
+PASS afldb-backup.service scheduled run SEALED: timer dispatch Fri 2026-12-04 02:20:00 AEDT (1796347980770183 us), invocation 8b06108b2da349eba0f5776fd9b9c029, root seal /var/lib/afldb-backup/seals/8b06108b2da349eba0f5776fd9b9c029.seal; published dump afldb_prod-20261204-022000.dump 3994 B, full re-hash = seal = root sidecar
+DISPATCH scheduled 113.9 s after timer activation
+BACKUP-EVIDENCE r7 8b06108b2da349eba0f5776fd9b9c029 1796347980770183 afldb_prod-20261204-022000.dump 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 scheduled /var/lib/afldb-backup/seals/8b06108b2da349eba0f5776fd9b9c029.seal
+OFFHOST-COMPARE afldb_prod-20261204-022000.dump 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216
+PASS afldb-backup.service Result=success (PID 1: the last run did not fail)
+PASS no FAILED marker in /home/arm/backups/afldb-scheduled/.state (arm-produced evidence)
+INFO afldb-backup-verify.service last: success  0 (record; not a G0 criterion)
+G0 PROD RESULT PASS: the wrapper now runs g0b on the qualified off-host endpoint (if one is pinned) with the dump and sha256 of this RESULT line
+AFLDB-VERIFY RESULT G0 PASS nonce=40ac3480a2660a350589d1610452d471 host=afldb-prod boot=1c917ba0a33144e99d57867afa745499 bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 at=2026-12-04T01:36:21Z exit=0 date=2026-12-04 invocation=8b06108b2da349eba0f5776fd9b9c029 dump=afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 dispatch=scheduled access-epoch=none
+-- host key: the owner's known_hosts holds the pinned SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo for r7v-offhost (1 line(s)); ssh accepts only that key for this call
+-- G0b: UNPINNED CANDIDATE endpoint r7v-offhost at r7v-offhost (qualification=candidate), g0b 2026-12-04 afldb_prod-20261204-022000.dump 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 (values from the authenticated G0a RESULT line only)
+== afldb-verify G0B host=r7v-offhost role=offhost boot=1c917ba0a33144e99d57867afa745499 bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 identity: uid=999(afldb-verify) gid=996(afldb-verify) groups=996(afldb-verify),999(systemd-journal) at 2026-12-04T01:36:28Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+== R7 G0B (verifier) 2026-12-04T01:36:28Z host=r7v-offhost day 2026-12-04 dump afldb_prod-20261204-022000.dump sha256 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216
+COPY VERIFIED afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 (bytes re-hashed by the root facts reader, named sidecar, verified marker, no hold) [the bytes: root re-hash; sidecar, marker and hold: ARM-PRODUCED]
+SCHEDULE crontab pair present: 10 3 * * * [ARM-PRODUCED: read from the root-only spool, but arm edits its crontab]
+DISPATCH journal: pid=1057 at 2026-12-04 03:10:01 AEDT (a root syslog entry: _UID=0, SYSLOG_PID=_PID)
+INVOCATION linked to dispatch: run=2026-12-04T01:36:01Z-1058 (lineage contains pid 1057, started within 5 s of the journal record) [ARM-PRODUCED: the pull log is arm's; the dispatch is root cron's journald record]
+RECEIPT dump=afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 bytes=4034 invocation=run=2026-12-04T01:36:01Z-1058 dispatch-at=2026-12-04T01:36:01Z received-at=2026-12-04T01:36:02Z complete-at=2026-12-04T01:36:02Z rc=0 [ARM-PRODUCED: the RECEIVED and RECEIPT lines are arm's pull log; the dispatch is root cron's journald record; the re-hash is root's]
+PASS scheduled pull date=2026-12-04 dispatch_pid=1057 run=2026-12-04T01:36:01Z-1058 completion=2026-12-04T01:36:02Z rc=0 [ARM-PRODUCED: invocation, completion, RECEIVED and RECEIPT lines are arm's pull log]
+OFFHOST-COMPARE afldb_prod-20261204-022000.dump 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216
+RESULT SCHEDULED-COPY-VERIFIED
+R6 OFFHOST RESULT PASS
+AFLDB-VERIFY RESULT G0B PASS nonce=a130b9a425ca34fc2ce1333fc3720e10 host=r7v-offhost boot=1c917ba0a33144e99d57867afa745499 bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 at=2026-12-04T01:36:28Z exit=0 date=2026-12-04 dump=afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 dispatch-at=2026-12-04T01:36:01Z received-at=2026-12-04T01:36:02Z complete-at=2026-12-04T01:36:02Z received-sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 rehash-sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 access-epoch=none
+CANDIDATE SCOPE: the unpinned candidate r7v-offhost at r7v-offhost (host key SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo) reports through its root-owned verifier a 03:10 root cron dispatch at 2026-12-04T01:36:01Z, an invocation of it that RECEIVED afldb_prod-20261204-022000.dump (sha256 272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216) at 2026-12-04T01:36:02Z and completed at 2026-12-04T01:36:02Z with a per-dump RECEIPT, and a root re-hash at check time. This is evidence for the qualification record (Q7) and nothing else: independence (Q1-Q5) is not established by it, and no gate accepts it
+CANDIDATE EVIDENCE G0 COMPLETE transport=rehearsal ssh=ssh.exe date=2026-12-04 invocation=8b06108b2da349eba0f5776fd9b9c029 dump=afldb_prod-20261204-022000.dump sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 dispatch=scheduled g0a-nonce=40ac3480a2660a350589d1610452d471 g0a-at=2026-12-04T01:36:21Z g0a-boot=1c917ba0a33144e99d57867afa745499 g0a-access-epoch=none offhost=r7v-offhost g0b-nonce=a130b9a425ca34fc2ce1333fc3720e10 g0b-at=2026-12-04T01:36:28Z dispatch-at=2026-12-04T01:36:01Z received-at=2026-12-04T01:36:02Z complete-at=2026-12-04T01:36:02Z received-sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 rehash-sha256=272da6c96529fd80d5e8d852b7bb1b9b530c362bb9d96692d82effc716e22216 qualification=candidate qual-sha256=none candidate-hostkey=SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo (NOT a gate verdict: evidence for the owner's qualification record of an UNPINNED candidate; no runbook step and no acceptance check accepts this line)
+[HARNESS] wrapper exit 3
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> candidate-g0 2026-12-03 --host r7v-offhost --address r7v-offhost --hostkey SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo --utc-offset 5640
+== afldb-verify-call 2026-12-04T01:36:28Z mode=candidate-g0 transport=rehearsal pinned-bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 wrapper-packet=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2 key=C:/Users/stuar/AppData/Local/Temp/tmp.1eRXRyh8yA/verify qualification=candidate qual-sha256=none
+CANDIDATE MODE: the endpoint below is NOT qualified; this call collects evidence for the owner's qualification record only and can never give a gate verdict (QUALIFY-OFFHOST.md section 3)
+-- qualification: candidate host=r7v-offhost address=r7v-offhost hostkey=SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo record-sha256=none pin-sha256=none
+-- G0a: production, g0 2026-12-03
+== afldb-verify G0 host=afldb-prod role=prod boot=1c917ba0a33144e99d57867afa745499 bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 identity: uid=997(afldb-verify) gid=994(afldb-verify) groups=994(afldb-verify),996(afldb-backup-read),999(systemd-journal) at 2026-12-04T01:36:37Z
+== the verifier ran its self-check: every bundle file matches SHA256SUMS, the installed unit, socket and sshd drop-in equal the bundle copies, every helper and PATH directory is root-owned and protected
+STOP today (Melbourne) is 2026-12-04, not 2026-12-03
+AFLDB-VERIFY RESULT G0 STOP nonce=d0940d16b8378de10be0f8ca09ff382b host=afldb-prod boot=1c917ba0a33144e99d57867afa745499 bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 at=2026-12-04T01:36:38Z exit=2 date=2026-12-03 invocation=none dump=none sha256=none dispatch=none access-epoch=none
+CANDIDATE EVIDENCE G0 INCOMPLETE transport=rehearsal ssh=ssh.exe date=2026-12-03 step=G0a nonce=d0940d16b8378de10be0f8ca09ff382b at=2026-12-04T01:36:38Z exit=2 reason="the production verifier answered STOP" qualification=candidate qual-sha256=none candidate-hostkey=SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo (NOT a gate verdict: evidence for the owner's qualification record of an UNPINNED candidate; no runbook step and no acceptance check accepts this line)
+[HARNESS] wrapper exit 1
+$ bash afldb-verify-call.sh --rehearsal <cfg> --key <fresh verify key> candidate-g0 2026-12-04 --host streamanator --address r7v-offhost --hostkey SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo --utc-offset 5640
+== afldb-verify-call 2026-12-04T01:36:38Z mode=candidate-g0 transport=rehearsal pinned-bundle=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 wrapper-packet=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2 key=C:/Users/stuar/AppData/Local/Temp/tmp.1eRXRyh8yA/verify qualification=refused qual-sha256=none
+CANDIDATE MODE: the endpoint below is NOT qualified; this call collects evidence for the owner's qualification record only and can never give a gate verdict (QUALIFY-OFFHOST.md section 3)
+-- qualification REFUSED (refused: streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change)
+CANDIDATE EVIDENCE G0 INCOMPLETE transport=rehearsal ssh=ssh.exe date=2026-12-04 step=qualification reason="qualification refused: refused: streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change" qualification=refused qual-sha256=none candidate-hostkey=SHA256:l+qXZO0aiv9m9iEvlJN+cwkbiN5d/JseJFeBPyi8pbo (NOT a gate verdict: evidence for the owner's qualification record of an UNPINNED candidate; no runbook step and no acceptance check accepts this line)
+[HARNESS] wrapper exit 1

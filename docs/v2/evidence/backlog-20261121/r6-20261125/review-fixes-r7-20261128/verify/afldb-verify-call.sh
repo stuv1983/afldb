@@ -68,6 +68,12 @@
 #   the file too. An endpoint call (candidate or pin) still gets only the lines for the pinned key, now taken ONLY from the snapshot;
 #   the streamanator refusal checks the snapshot AND ssh -G's default UserKnownHostsFile list, so a dedicated file cannot hide a
 #   streamanator key. Enrolment (writing the file) is not a wrapper feature: QUALIFY-OFFHOST.md. Without the option nothing changes.
+# 4 Dec 2026 (qualify-before-sitting-20261204, no scheduling loop): candidate-g0 accepts any real date in MEL_YEARS, not only the
+#   sitting window, so the first scheduled 03:10 receipt of a candidate can be collected on its own night before any sitting is chosen.
+#   Every evidence check is unchanged (production's G0a for that date, which the core accepts only on that Melbourne day; the five
+#   scheduled-transfer fields; the endpoint refusals; never an OWNER VERDICT, never exit 0). The release `g0` mode keeps its dated
+#   rule. Production transport takes the 03:10 offset from mel_off <date> instead of the fixed AEDT (equal on every date g0 accepts).
+#   The G0 core (bundle/g0-core.sh) is date-independent, so a re-dating changes only this wrapper and never the installed bundle.
 # What a verdict establishes (r8, R8 DEPENDENCIES.md; printed as one SCOPE line before each A2/G0 verdict):
 #   OWNER VERDICT A2 PASS: the pinned root-owned verifier on the authenticated production host, at at=, found every A-2 check passing
 #     for THESE seven arguments (the live host matched them). It does NOT establish that the arguments are right: they come from the
@@ -81,14 +87,21 @@
 #   root on both hosts is independent of arm (F1, an owner action); authentic is not the same as "every input is true".
 # Exit: 0 PASS, 1 STOP, 2 usage. version: 0 only when BOTH lines are PASS (r8; r7 exited 0 even when a host answered STOP).
 set -uo pipefail; export LC_ALL=C
-BUNDLE_SHA=4f80528ebd6087b18ab4f29f47a40b8d8c6776a4b27f82015ea09f35b9b5c820     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
+BUNDLE_SHA=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6     # sha256 of verify/bundle/SHA256SUMS (= the installed /usr/local/lib/afldb-verify/SHA256SUMS); build-sums.sh sets it
 PROD_NAME=afldb-prod; PROD_ALIAS=afldb
 # r9: the legacy off-host endpoint, asked for INFORMATION ONLY when no endpoint is qualified; it can never give a G0 PASS (DENY_RE).
 INFO_NAME=streamanator; INFO_ADDR=10.0.40.100
 DENY_RE='^(streamanator(\..*)?|10\.0\.40\.100)$'
 DENY_WHY="streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change"
 QPIN_REL=../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
-AEDT=39600   # Australia/Melbourne's UTC offset (s) on every date g0 accepts (2026-12-02 and 2026-12-03 are AEDT, checked against zoneinfo when re-dated); Git Bash has no zoneinfo
+AEDT=39600   # Australia/Melbourne's daylight-time UTC offset (s), the default before a date is known; g0/candidate-g0 replace it by mel_off <date> (4 Dec 2026)
+# mel_off <YYYY-MM-DD>: Australia/Melbourne's UTC offset (s) at 03:10 local on that date, by the Victorian rule (AEDT +11:00 from the
+# first Sunday of October, AEST +10:00 from the first Sunday of April; at 03:10 both change days are already on the new offset). Git
+# Bash has no zoneinfo, so the rule is computed with UTC calendar arithmetic only. It was compared with real zoneinfo on DEV for every
+# day 2026-01-01..2030-12-31 (qualify-before-sitting-20261204/evidence/zone-rule-dev.txt); MEL_YEARS bounds candidate-g0 to those years.
+MEL_YEARS='^(2026|2027|2028|2029|2030)-'
+fsun() { local w; w=$(date -u -d "$1-$2-01" +%w 2> /dev/null) && [[ $w =~ ^[0-6]$ ]] || return 1; printf '%s-%s-%02d' "$1" "$2" $(( 1 + (7 - w) % 7 )); }
+mel_off() { local a o; a=$(fsun "${1:0:4}" 04) && o=$(fsun "${1:0:4}" 10) || return 1; if [[ $1 < $a || ! $1 < $o ]]; then echo 39600; else echo 36000; fi; }
 SSHBIN=${AFLDB_VERIFY_SSH:-C:/Windows/System32/OpenSSH/ssh.exe}
 KEYGEN=ssh-keygen
 KEY=$HOME/.ssh/afldb_verify; TRANSPORT=production; CFG=; QFIX=
@@ -375,7 +388,12 @@ case $MODE in
     fi
     verdict VERSION STOP "host=$Q_HOST role=offhost nonce=${V[nonce]:-} reason=\"$V_WHY\"";;
   g0)
+    if [ -n "$CAND" ]; then   # 4 Dec 2026: candidate-g0 takes any real date in MEL_YEARS (qualification before a sitting is chosen)
+      [ $# = 1 ] && [[ $1 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $1 =~ $MEL_YEARS ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ] || usage; D=$1
+    else   # the RELEASE gate stays dated: only the reviewed sitting date and its next morning (re-dated with the sitting)
     [ $# = 1 ] && [[ $1 =~ ^(2026-12-02|2026-12-03)$ ]] || usage; D=$1
+    fi
+    if [ "$TRANSPORT" != rehearsal ]; then Q_OFF=$(mel_off "$D") && [[ $Q_OFF =~ ^(36000|39600)$ ]] || { echo "STOP cannot compute the Melbourne UTC offset of $D"; exit 2; }; fi
     if [ "$Q_RC" != 0 ]; then echo "-- qualification REFUSED ($Q_WHY)"; verdict G0 STOP "date=$D step=qualification reason=\"qualification refused: $Q_WHY\""; fi
     case $Q_KIND in
       none) echo "-- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)";;
