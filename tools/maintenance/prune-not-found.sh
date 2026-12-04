@@ -9,6 +9,9 @@
 # loses nothing: Next renders it again on the next request and the answer is the same 404/307/308.
 #
 # usage: prune-not-found.sh <path to .next/server/app> [--delete] [--min-age-minutes N]
+#   Target the tree the server WRITES to. deploy/server-cluster.mjs runs .next/standalone/server.js, so on a
+#   deployed host that is <checkout>/.next/standalone/.next/server/app, not <checkout>/.next/server/app (the
+#   build output, which the running server never writes 404 entries into).
 #   default is a DRY RUN: it lists every entry it would delete and the disk it would free, deleting nothing.
 #   --delete            list first, then delete (each entry is printed as it is removed).
 #   --min-age-minutes N only entries whose .meta is older than N minutes (default 30), so a file Next is
