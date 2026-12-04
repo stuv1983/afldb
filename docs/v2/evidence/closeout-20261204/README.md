@@ -179,6 +179,7 @@ Production release and the R6 reboot stay **NO-GO**: no off-host endpoint is qua
 | Review round 2 at `b0019349` | **PASS**. INFO N-001 to N-003 only (not changed, so the reviewed bytes stand) |
 | Merge | live head and base read back immediately before (head `b0019349`, `main` `37aeb72a`); GitHub merge commit pinned to the head SHA |
 | Result | **`02f9b85d04a1800a2d53cbc83097b3339b5531ec`**: exactly two parents, `37aeb72a` and `b0019349`; tree `cfcc3a58fd7ac9c72b52b92ef1edabeebc9711d1`, equal to `git merge-tree --write-tree 37aeb72a b0019349`; no trailers |
+| Tag | not moved by this merge: `afldb-gate-reviewed` is still object `1bc59481`, peeling to `37aeb72a`, so it trails `main` and the authority check reports `failed=authority` until it moves. The move is planned for after PR #10 merges, with a lease on `1bc59481`, and is recorded in the new tag annotation |
 
 ISSUE-357 stays open (§6).
 
