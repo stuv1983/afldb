@@ -1,7 +1,7 @@
 # Qualify an off-host endpoint before a sitting is chosen (4 Dec 2026)
 
 This record traces the scheduling loop and the correction for it. It covers off-host qualification, the first scheduled receipt,
-verifier installation, pinning, review and release. **PREPARED, NOT REVIEWED BY ASTRA, NOT INSTALLED.** It proposes no sitting
+verifier installation, pinning, review and release. **PREPARED, NOT INSTALLED. Astra: FAIL at `eca6fd06` (one blocking procedure finding), corrected in `68698e10` (§8); her re-review is pending.** It proposes no sitting
 date. It is not a release packet, and nothing in it expires on a date.
 
 It does not create a `QUALIFIED-ENDPOINT` or `APPROVAL-*` file. Production was not contacted. Streamanator (denylisted: its `arm` is
@@ -16,7 +16,9 @@ Citations of the form `file:line` are to the base `c3823de1` (draft PR #9 head) 
 | **A** `c911a53e9856e2650a1bffa6126a8ccf94e62c7a` | The correction (four verify-packet files) and the three test drivers. **`REV` of OWNER-PROCEDURE.** |
 | `d2515d5861de9a547f3fa4601a4554388bcc750a` | Two harness check fixes found by the DEV shakeout `qbs1`. The verify tree equals A's (`c6a60b9e`). **The tested revision of every final run.** |
 | `e80ec47ba591937e2af689cfd6c10461450eadc3` | The re-pinned OWNER-PROCEDURE and the QUALIFY-OFFHOST and RUNBOOK notes. Records only. |
-| `bdb503d9` and the next commit | This README and `evidence/` (the `.log` files are force-added past `.gitignore` in the second). Records only. |
+| `bdb503d9` and the next commit | This README and `evidence/` (the `.log` files are force-added past `.gitignore` in the second). Records only. **`eca6fd06` is the head Astra reviewed: FAIL.** |
+| `68698e106c4a664f4274c676837b131cc354eca6` | The correction for Astra's finding (§8): QUALIFY-OFFHOST and OWNER-PROCEDURE procedure text only, plus the new `qbs-redate-export-test.sh`. No executable, pin or verify byte changed. |
+| the next commit | This README §8 and `evidence/local-qbs-redate-export-68698e10.log`. Records only. |
 
 ## 1. The loop, from the records
 
@@ -162,6 +164,64 @@ Do not place it in any endpoint's copy directory `/mnt/ssd/afldb-offhost-prod`. 
 |---|---|---|---|
 | QBS-1 | HIGH | The scheduling loop (§1). Candidate qualification required the sitting window, and each re-dating forced a reinstall on production and on the endpoint. | **Corrected** in A, pending Astra's review and the owner's one-time install |
 | QBS-2 | LOW | When the release rule does not cover a new sitting, row 0's `g0-date` pend text (`SUCC/scripts/r1-ready.sh`:134) still says "owner reinstall". After A, only the wrapper needs re-dating. Changing the text would change `SREV4` and the manifest. | Open: fold it into the next re-dating, which changes the scripts anyway |
-| QBS-3 | LOW | The `c3823de1` `QUALIFY-OFFHOST.md`:169 comment ("only 2026-11-24..29") and the r9–r12 wrapper tests and `g0date` harnesses are dated records. They do not run against these bytes. | Superseded by the §1 note in QUALIFY-OFFHOST, `qbs-wrapper-test.sh` and `qbs-run.sh` |
+| QBS-3 | LOW | The `c3823de1` `QUALIFY-OFFHOST.md`:169 comment ("only 2026-11-24..29") and the r9–r12 wrapper tests and `g0date` harnesses are dated records. They do not run against these bytes. | **Reopened by Astra at `eca6fd06`:** the active `q-candidate` input line still said only 24–29 Nov. **Fixed in `68698e10`** (§8). The dated harnesses stay superseded by `qbs-wrapper-test.sh` and `qbs-run.sh` |
 | QBS-4 | INFO | `MEL_YEARS` bounds `candidate-g0` to 2026–2030. A reviewed extension and a new zoneinfo check are due before 2031. | Noted |
 | QBS-5 | INFO | Avoid the first Sunday of October as the qualification night (§2). | Noted |
+
+## 8. Astra's verdict at `eca6fd06` and the correction (4 Dec 2026)
+
+**Verdict: FAIL**, on one blocking finding. She reviewed it against closeout `main` `449c6faf`; no main-side change shares a path with this PR.
+
+**The finding.** The sequence commits the endpoint qualification first and re-dates the wrapper later. `QUALIFY-OFFHOST.md` §4 step 4
+told the operator to use the qualification commit as `--pin-rev` for every later release. After a re-dating:
+- `ws-v7` of that commit fails its `P_VERIFY` check and unsets `V7` and `PINREV`;
+- even if the operator obtained the re-dated wrapper some other way, the prescribed `--pin-rev` makes the checker refuse the old
+  `$R7/verify` tree.
+
+The design fails closed, but an operator following the printed procedure could not obtain release acceptance.
+
+**Her seven decisions at `eca6fd06`:**
+1. Release date binding: **accepted** under the stated owner-workstation trust model.
+2. Candidate output: no reviewed release or acceptance path can consume it as a pass.
+3. Scheduled receipt before a date is chosen: **yes, on DEV**.
+4. A date-only change needs no verify-bundle reinstall after the one-time install. The stale export instruction was the remaining
+   obstacle.
+5. `mel_off`: correct.
+6. The retained `d2515d58` results cover the executable bytes at the head. What was missing was the re-dated export through acceptance.
+7. Findings: QBS-2 deferral accepted (LOW); **QBS-3 reopened** (the active `q-candidate` date line, LOW); QBS-4 and QBS-5 accepted.
+
+**Correction in `68698e106c4a664f4274c676837b131cc354eca6`** (procedure text and a new test; no executable, pin or verify byte changed):
+- **QUALIFY-OFFHOST:**
+  - header and r10 note: the pin commit is provenance, not the export;
+  - §3a `q-candidate` `C_DATE`: any real date in 2026–2030, on that Melbourne day after the pull (QBS-3);
+  - §4 step 4: record the commit as `QREV`, the provenance;
+  - step 5: `ws-v7` with `PINREV` set to the reviewed head;
+  - step 6: `--pin-rev "$PINREV"`, plus a printed provenance line that checks that the pin at `PINREV` is byte-equal to the one `QREV` added and that `QREV` is an ancestor; otherwise it prints STOP.
+- **OWNER-PROCEDURE:**
+  - the `ws-v7` placeholder: `PINREV` is the current reviewed head, and `QREV` is provenance only;
+  - the §8 summary item 2;
+  - Saved evidence (g).
+
+The checker already implemented the rule: it takes a `--pin-rev` whose pin equals HEAD's and whose `$R7/verify` tree equals HEAD's.
+
+**The check Astra asked for:** `qbs-redate-export-test.sh`, from a `git archive` of `68698e10` on the workstation, gave
+`QBS REDATE EXPORT RESULT PASS runs=7 as-expected=7` (`evidence/local-qbs-redate-export-68698e10.log`).
+- **Fixture:** a disposable authority holds Q (adds a rehearsal-format pin, packet `f0b2da80…` = this head's) and D (re-dates the
+  release rule to a fixture date and regenerates the packet with `build-sums.sh`: packet `624a05c3…`; pin and `BUNDLE_SHA`
+  `a3682630…` unchanged). The tag is at D and the owner's clone is at D.
+- **The printed `ws-v7` block** (extracted from OWNER-PROCEDURE, only the placeholder line replaced) and the **real checker**, run
+  through its entry point with `--rehearsal --authority-remote` and the r13 suite inputs restamped:
+
+| Run | What | Result |
+|---|---|---|
+| v7-Q | `ws-v7` with `PINREV` = Q (the old instruction) | STOP `ws-v7 verify packet pin`; `V7` and `PINREV` unset |
+| v7-D | `ws-v7` with `PINREV` = D (the corrected instruction) | PASS; the pin sha256 equals Q's pin |
+| a-Q | checker, inputs from D's wrapper, `--pin-rev` Q | NO-GO `failed=pin` (the wrapper packet tree at Q is not HEAD's) |
+| a-D | the same inputs, `--pin-rev` D | **GO**, `pin-rev`=D, `wrapper-packet`=D's packet |
+| a-Qs | inputs from Q's stale wrapper, `--pin-rev` Q | NO-GO `failed=pin,wrapper` |
+| prov / prov-neg | the printed provenance line, `QREV`=Q with `PINREV`=D, then a later commit with a changed pin | PASS / STOP |
+
+The retained DEV `qbs2` results still cover every executable byte: the verify tree is `c6a60b9e`, the checker directory `59935b5b`,
+the successor `scripts/` `78026082` and `offhost-pull.sh` `64294960`, all equal at `eca6fd06` and `68698e10`. The pins are
+unchanged (`P_VERIFY` `f0b2da80…`, `P_BUNDLE` `a3682630…`, `P_ACCEPT` `9e57adfe…`). QBS-2 stays deferred to the next
+re-dating, as she accepted.
