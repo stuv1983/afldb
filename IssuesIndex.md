@@ -4,6 +4,12 @@
 - **Open issues (9):** 332, 348, 350, 351, 352, 357, 362, 367 and 376. None closed today.
 - **351:** PR #9 is merged as a historical NO-GO record, `main` = `37aeb72a`. Verdict: PASS from an independent Claude reviewer (Fable), not Astra. Tag object `1bc59481` peels to `main`, moved under a lease on `bf763ae8`. CAND `a21eeb05` is unchanged. Release and R6 **NO-GO**.
 - **352:** weekly verification captured for 25 Nov and 2 Dec, with backups and linked pulls (`SCHEDULED-COPY-VERIFIED`). Only D-HO-7 at R7 remains (on or after 7 Jan).
+- **351, the scheduling loop is removed (draft [PR #12](https://github.com/stuv1983/afldb/pull/12), head `eca6fd06`, tested `d2515d58`; not reviewed by Astra, not installed).**
+  - **The loop:** candidate qualification (`candidate-g0`) went through the release gate's dated rule, so evidence could only be collected on a sitting date, and a sitting needs a qualified endpoint first. Finding HIGH QBS-1.
+  - **The fix:** the G0 core accepts any real date that is today in Melbourne, and `candidate-g0` any real date in 2026–2030. The release `g0` rule still accepts only the dated sitting. Re-dating for a sitting then needs no bundle reinstall.
+  - **DEV:** wrapper 89/89; negative control at `c3823de1` 12/89 fail as expected; zone check over 1,826 days; container run `qbs2` PASS.
+  - **Trace:** `docs/v2/evidence/qualify-before-sitting-20261204/README.md`.
+- **357, F-09 done in a draft PR, not installed:** `tools/maintenance/prune-not-found.sh` with `tests/prune-not-found.test.ts`, 5/5 on Linux at `2263b53d` ([PR #11](https://github.com/stuv1983/afldb/pull/11)). Still needed before the beta gate is turned off: an installed bound and a disk alert. 357 closes on the owner's acceptance.
 - **USB backup:** a one-off `afldb_prod` dump, verified and restore-tested, is staged on streamanator. Publishing to `/mnt/backup/afldbBackup(4-12)` waits for the owner to create that folder. It is recovery evidence only.
 
 Earlier, **2 December 2026 (evening), dated packet; the 2 Dec sitting is NO-GO** (branch `claude/successor-packet-dated-20261202`, draft PR; not reviewed, not approved, not installed).
