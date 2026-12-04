@@ -1,6 +1,15 @@
 # AFLDB Waiting and Blocker Register
 
-> **2026-12-01 D4 successor packet (current for the release; supersedes the release items of the 27 Nov banner).** Branch `claude/successor-packet-d4-20261201` from `dbbfc524`, draft PR, unapproved. CAND = `18a018d6`; production serves `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`; release and R6 **NO-GO**. Packet and DEV evidence: `docs/v2/evidence/release-18a018d6-successor-20261201/`.
+> **2026-12-04 closeout (current; supersedes the 2026-12-01 banner's release items).** PR #9 was merged as a historical NO-GO record (`37aeb72a`); tag object `1bc59481` peels to that commit. As of this record's commit, `main` is `02f9b85d` (PR #11 merged on top of PR #9's merge `37aeb72a`). Tag object `1bc59481` still peels to `37aeb72a` and trails `main`, so until the tag is moved the gate's authority check (GitHub `main` = peeled tag = checker HEAD) reports `failed=authority`. The tag is moved under a lease once PR #10 is merged and reviewed; that move is recorded in its annotation, not here. CAND `a21eeb05` (owner's D4 amendment; PR #8 merged; ISSUE-378 resolved 2 Dec). Production serves `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`. Release and R6 are **NO-GO**. Record: `docs/v2/evidence/closeout-20261204/README.md`.
+> - **The successor release is waiting on:**
+>   - an off-host endpoint qualified with a genuine scheduled 03:10 transfer (`QUALIFIED-ENDPOINT` absent; streamanator and the USB drive cannot qualify). PR #12 lets that qualification run on any night before a date is chosen. It still needs Astra's verdict on `eca6fd06`, a merge and tag move, and a one-time bundle install on production and on the endpoint;
+>   - then a date the owner chooses. The 2 Dec dated packet is spent, so a new date means re-dating (new SREV4, manifest, `P_VERIFY`, `P_BUNDLE`), DEV reruns, Astra's review, the verify-bundle reinstall, merge and tag, and the §6 approval.
+> - **ISSUE-352:** weekly verification captured (25 Nov, 2 Dec). Waiting only on D-HO-7 at R7 (owner, on or after 7 Jan 2027).
+> - **USB backup:** DONE. The owner published it at 12:47:54 AEDT (`PUBLISH_OK`). The USB readback has the same SHA-256 as the restore-tested staged dump. It is recovery evidence only and is not endpoint qualification.
+> - **Off-host endpoint:** unassigned until the owner nominates an independently administered AFLDB machine. HomePi is outside this project, and the streamanator USB does not qualify that host.
+> - Open issues: 9 (332, 348, 350, 351, 352, 357, 362, 367, 376).
+
+> **2026-12-01 D4 successor packet (superseded 2026-12-04; supersedes the release items of the 27 Nov banner).** Branch `claude/successor-packet-d4-20261201` from `dbbfc524`, draft PR, unapproved. CAND = `18a018d6`; production serves `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`; release and R6 **NO-GO**. Packet and DEV evidence: `docs/v2/evidence/release-18a018d6-successor-20261201/`.
 > - **Release 18a018d6 is waiting on:**
 >   - ISSUE-378: CAND fails `npm run typecheck`, so P3 STOPs (`TC_EVIDENCE='PENDING'`); owner chooses a fixed candidate or a scoped evidence statement;
 >   - a sitting date and window (P4 `CUTOFF_LOCAL`/`RESTART_BY_LOCAL` are `PENDING` and STOP), filled by a reviewed re-pin;

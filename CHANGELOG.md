@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Closeout: PR #9 merged as history, weekly backup verification captured, one-off USB backup (4 December 2026; release and R6 NO-GO)
+
+- **PR #9 merged as a historical NO-GO record.** Merge commit `37aeb72a`, with `afldb-gate-reviewed` moved to it under a lease. The verdict came from an independent Claude reviewer, not Astra. The 2 Dec dated packet is usable for no sitting.
+- **ISSUE-352:** the scheduled weekly restore verification is captured for 25 Nov and 2 Dec, together with the same nights' backups and linked 03:10 off-host pulls. Only D-HO-7 remains.
+- **One-off `afldb_prod` backup for the USB drive**, verified and restore-tested (12/12 parity). Published to the drive by the owner (`PUBLISH_OK` 12:47:54 AEDT; the USB readback SHA-256 matches). This copy is recovery evidence, not a scheduled receipt or endpoint qualification. Record: `docs/v2/evidence/closeout-20261204/README.md`.
+- **ISSUE-357 F-09: `tools/maintenance/prune-not-found.sh`** (PR #11, merged `02f9b85d`; not installed as a job). This maintained, tested tool prunes persisted ISR 404/307/308 entries; it runs as a dry run unless `--delete` is given. It also matches Next 16's pretty-printed route-handler metas (sitemap), which the evidence copy missed, and it stops with exit 4 on a listing error before any deletion.
+
 ### Dated successor packet and re-dated G0 verify packet; the 2 Dec sitting NO-GO (2 December 2026; branch `claude/successor-packet-dated-20261202`, draft PR; not reviewed, not approved, not installed; release and R6 NO-GO)
 
 - **Dated scripts.** The successor packet carries the owner's sitting date 2026-12-02, cutoff 22:00 and restart deadline 22:05 (window 21:00–23:00) in P1, P2, P3, `r1-rawhead.sh` and P4: SREV4 `3ba4f3eac1373cfbc518ba3af644bb8da317d19f`, manifest `3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c`.

@@ -1,0 +1,39 @@
+afldb-gate-reviewed: PR #9 merged to main as a historical NO-GO record (2026-12-04)
+
+Merge commit M = 37aeb72af91e677282cca81545241a4a9158063e
+  (GitHub merge-commit method on https://github.com/stuv1983/afldb/pull/9,
+   pinned to reviewed head c3823de1d1d8173502a68e80ea60e9f3266a1b6b)
+
+Supersedes tag object bf763ae87861812313c79da2473729a9e510f45a, which peeled to
+d28d716007e681a3d13329fa27672fd068416b9c (PR #7 merge, Astra OVERALL: PASS at
+585a606d). Moved with an explicit lease against that object.
+
+Three separate facts:
+
+1. Review scope. An independent Claude reviewer (model Fable, NOT Astra) gave
+   VERDICT: PASS for merging PR #9 at c3823de1 as a historical NO-GO record
+   (2026-12-04). It was read-only on git objects and relied on the retained
+   evidence, because the tested bytes (f9a386c9) equal the head bytes under
+   scripts/, verify/ and rehearsal/. Two items are disclosed:
+   - g0d4 p-D was skipped (run day = 2 Dec), so the refusal of 2026-12-02 on
+     another day is unproven;
+   - LOW W1-001 (raw-head check mode has no real-date gate) stays open, with no
+     work planned.
+   This tag does NOT record an Astra review of the dated packet. The dated
+   bytes accept only 2026-12-02/03 and are usable for no sitting. Any future
+   sitting still needs a re-dated revision, Astra's review and the owner's §6
+   approval (RUNBOOK §5 item 8).
+
+2. Owner decisions are unchanged. D4 CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de.
+   The owner authorised the merge, conditional on the verdict, on 2026-12-04.
+
+3. Merge verification at M (from the remote, after the merge):
+   - remote refs/heads/main = M
+   - M^1 = d28d716007e681a3d13329fa27672fd068416b9c (prior main and PR base)
+   - M^2 = c3823de1d1d8173502a68e80ea60e9f3266a1b6b (reviewed head); exactly 2 parents
+   - tree(M) = 51dd5949804542a4b732c6e6803a305c32f3ed56 (equal to the head tree)
+   - CAND a21eeb05 and SREV4 3ba4f3ea are ancestors of M
+
+This tag records the repository gate review only. It does not authorise any
+production release, promotion, restart, install, endpoint qualification or
+reboot. ISSUE-351 stays open. R6 and the production release remain NO-GO.
