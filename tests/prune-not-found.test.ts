@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import {
+  chmodSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -26,6 +27,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 const SCRIPT = 'tools/maintenance/prune-not-found.sh';
 const OLD = '{"headers":{"x-next-cache-tags":"_N_T_/x"},"status":404}';
 const NEW200 = '{"headers":{"x-next-cache-tags":"_N_T_/x"}}';
+// Next 16.3.1 file-system-cache.js writes ROUTE-handler metas (the sitemap's .xml.meta beside its .body) with
+// JSON.stringify(meta, null, 2), so the status reads `"status": 404` with a space; page metas are compact.
+const ROUTE = (status: number) => JSON.stringify({ headers: { 'content-type': 'application/xml' }, status }, null, 2);
 const HOUR = 3600;
 
 let root: string; // disposable workspace
@@ -81,7 +85,7 @@ beforeEach(() => {
   put('players/prunetest1-91.segments/_tree.segment.rsc', 'segment');
   entry('players', 'prunetestwrong-11724', '{"headers":{},"status":308,"postponed":null}', ['html']);
   entry('players', 'moved-5', '{"headers":{},"status":307}', ['html']);
-  for (const n of [971, 972, 973]) { put(`sitemap/${n}.xml.meta`, OLD); put(`sitemap/${n}.xml.body`, '<urlset/>'); }
+  for (const n of [971, 972, 973]) { put(`sitemap/${n}.xml.meta`, ROUTE(404)); put(`sitemap/${n}.xml.body`, '<urlset/>'); }
   entry('seasons', '1899', OLD, ['html', 'rsc']);
   // entries that must survive: prebuilt 200s, an explicit 200, a status-free meta, an unlisted route prefix, a young 404
   entry('players', 'aaron-sandilands-19', NEW200, ['html', 'rsc']);
@@ -89,6 +93,11 @@ beforeEach(() => {
   entry('seasons', '2024', NEW200, ['html', 'rsc']);
   entry('awards', 'zzz', OLD, ['html']);
   entry('players', 'fresh404-1', OLD, ['html'], 120);
+  // a valid sitemap route entry (pretty-printed "status": 200), a status that only starts with 404, and a
+  // "status":404 that is text inside a header value (JSON-escaped), all of which must survive
+  put('sitemap/0.xml.meta', ROUTE(200)); put('sitemap/0.xml.body', '<urlset/>');
+  entry('players', 'status4040-1', '{"headers":{},"status":4040}', ['html']);
+  entry('players', 'escaped-2', JSON.stringify({ headers: { 'x-a': '"status":404' } }), ['html']);
 });
 
 afterEach(() => rmSync(root, { recursive: true, force: true }));
@@ -125,7 +134,11 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
       'seasons/2024.html', 'seasons/2024.meta', 'seasons/2024.rsc',
       'awards/zzz.meta', 'awards/zzz.html', // a route prefix the tool does not manage
       'players/fresh404-1.meta', 'players/fresh404-1.html', // younger than the default 30 minutes
+      'sitemap/0.xml.meta', 'sitemap/0.xml.body', // a valid route entry, "status": 200
+      'players/status4040-1.meta', 'players/escaped-2.meta', // not a 404/307/308 status
     ]) expect(existsSync(join(app, keep)), keep).toBe(true);
+    // the real (pretty-printed) sitemap 404 metas were matched and removed
+    for (const n of [971, 972, 973]) expect(existsSync(join(app, `sitemap/${n}.xml.body`)), `${n}`).toBe(false);
 
     const again = run(app);
     expect(again.stdout).toMatch(/^would delete \(dry run\): entries=0 disk_KiB=0$/m);
@@ -172,6 +185,21 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
       expect(r.status, `${JSON.stringify(args)}: ${r.stdout}${r.stderr}`).toBe(2);
       expect(r.stdout, JSON.stringify(args)).not.toMatch(/deleted|would delete/);
       expect(snapshot(root), JSON.stringify(args)).toEqual(before);
+    }
+  });
+
+  it.skipIf(process.getuid?.() === 0)('an unreadable .meta stops the run with exit 4 before anything is deleted', () => {
+    chmodSync(join(app, 'players', 'prunetest2-92.meta'), 0o000);
+    try {
+      const before = snapshot(join(app, 'seasons'));
+      const r = run(app, '--delete');
+      expect(r.status, r.stdout + r.stderr).toBe(4);
+      expect(r.stderr).toMatch(/^STOP cannot read the \.meta files under .*nothing deleted$/m);
+      expect(r.stdout).not.toMatch(/deleted/);
+      expect(existsSync(join(app, 'players', 'prunetest1-91.html'))).toBe(true);
+      expect(snapshot(join(app, 'seasons'))).toEqual(before);
+    } finally {
+      chmodSync(join(app, 'players', 'prunetest2-92.meta'), 0o644);
     }
   });
 
