@@ -6,7 +6,9 @@ production. **The beta gate stays on** throughout; retiring it needs the proposa
 
 Take every file from one checkout of the merge commit of the implementation PR, and record its sha256 at install time.
 
-**Do not install until the owner has accepted the prune script's hash in writing.** The owner's P3 row approved the
+**The owner accepted the prune script's hash `f4ebfb73…` in writing on 6 Dec 2026** (`README.md` §8; "Authorised all
+5", item 5). That acceptance covers exactly those bytes and is **not** approval to install, which stays a separate
+owner decision. History: the owner's P3 row approved the
 "tested, unchanged" script of the proposal's §2 pin. This PR replaces those bytes twice: the batched rewrite
 (`04e0c6a0…`, the bytes the 136 s DEV trial timed) and the Astra review fixes (`f4ebfb73…`, held-directory deletion,
 tests 30/30 and a 106 s timed trial on DEV, outside a systemd unit; see `README.md` §6). A review PASS is not that acceptance.
@@ -15,7 +17,7 @@ script, the tests and this kit. Those revisions **were** run on Linux: the non-r
 `f19c4fc5` passed 35/35 (`raw/rereview-vitest.log`), and the wrapper, run directly with a stub `systemctl`, deleted
 138,000 eligible entries in 105.93 s, exit 0, with zero eligible on the immediate repeat (`README.md` §7). The third
 review round (`README.md` §8) again leaves the prune-script bytes unchanged; its wrapper, status-script and test
-changes have **not** been run on Linux yet. **Still unproven on any host, by design of the DEV trial:** the systemd
+changes (`be777fd4`) passed 37/37 non-root on DEV (`raw/thirdreview-vitest.log`). **Still unproven on any host, by design of the DEV trial:** the systemd
 sandbox of the unit (`ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=`; the DEV trial could not apply
 it under a user manager), which §3's first manual run and Phase B's first `mode=delete` run test; and delivery of the
 alarm email, which §4's delivery test proves.

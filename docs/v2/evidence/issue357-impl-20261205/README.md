@@ -142,7 +142,7 @@ in both logs); the wrapper is now `f8fc2f1f…` and the status script `b6c50240�
 | HIGH 2: reinstall and rollback can overlap a deleting run | The kit stops the timer **and** the service and requires proof that no prune process remains before any file is replaced (§2), again before the first start (§3), on the return from Phase B (§5) and in the rollback (§6). | `INSTALL-KIT.md` §2, §3, §5, §6 |
 | MED 3: status OK after a refusal or an interruption | The status script itself now reports a start marker with no run in progress (`prune-interrupted`) and a state directory that is missing or not writable (`prune-state-unwritable`); neither waits for a later wrapper run. An event that cannot be written is said on the journal line. Residual, unchanged: a wrapper refusal on a state directory that is unwritable only inside the unit sandbox shows as the unit's failed result while it lasts; one alarm per sampling pull. | `deploy/afldb-disk-status.sh`, `deploy/afldb-isr-prune.sh`; three new tests |
 | MED 4: the 30/30 Vitest result has no transcript | The 30/30 figure in §6 remains the author's report of a run whose output was not kept. The suite at `ef3d2a01` (35 cases, 5 added here) was run non-root on DEV and its full output is committed: 35 passed. | `raw/rereview-vitest.log`, `scripts/rereview-vitest.sh` |
-| MED 5: written acceptance of the P3 hash | **Open, owner.** Unchanged by this round because the bytes are unchanged. | `INSTALL-KIT.md` |
+| MED 5: written acceptance of the P3 hash | **Open, owner.** Unchanged by this round because the bytes are unchanged. *(Accepted 6 Dec 2026, see §8.)* | `INSTALL-KIT.md` |
 | LOW 6: the hash-copy test would miss a return of the original race | New test: a `sha256sum` stub replaces the installed file as soon as the hash is taken; the run must still execute the hashed bytes. | `tests/prune-not-found.test.ts` |
 
 What §6's trial did and did not check, for the record: its survivor checks are **counts** (files remaining, metas per
@@ -156,11 +156,18 @@ finding 1 was accepted on 5 Dec 2026); and the installation acceptance steps (un
 Astra accepted the §7 timing result (the five file hashes in `raw/rereview-vitest.log` match the reviewed revision;
 35/35 non-root; 138,000 entries deleted in 105.93 s, exit 0, zero eligible on the repeat, 54,220 files left).
 
-**Status of these changes: file edits only, NOT run on Linux and not committed.** `tools/maintenance/prune-not-found.sh`
-is again **unchanged** (`f4ebfb73…540eb`), so the P3 hash to accept and the §7 timing stay valid. The wrapper and the
-status script change, so their hashes change from those recorded in §7; the suite grows from 35 to 37 cases. Required
-before this round can pass: a non-root DEV run of `tests/prune-not-found.test.ts` at the new commit with its transcript
-committed under `raw/`.
+**Status of these changes (commit `be777fd4`): run on DEV Linux (streamanator, as `arm`, uid 1000, disposable workspace
+`/mnt/ssd/afldb-i357-r3-20261206` holding a `git archive` of that commit; removed afterwards).** Vitest: **37 of 37
+passed**, exit 0, transcript `raw/thirdreview-vitest.log` (driver `scripts/thirdreview-vitest.sh`; Node v22.23.2,
+Vitest 4.1.10; `node_modules` a symlink to an existing DEV workspace's install). `tools/maintenance/prune-not-found.sh`
+is again **unchanged** (`f4ebfb73…540eb`), so the §7 timing stays valid; the timed trial was not repeated. The wrapper
+is now `d8f9bedabe90993f…`, the status script `94fa63ae…`, the test file `fea70407…` (full hashes in the
+transcript). Not done: any systemd unit, the unit sandbox, alarm delivery, production.
+
+**Owner decision, 6 Dec 2026: P3 hash accepted.** Asked for five items, item 5 being "Give written acceptance of the P3
+hash `f4ebfb73…`", the owner replied (verbatim): "Authorised all 5". The prune script to install is
+`f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb`. This is not approval to install: installation,
+Phase B and retiring the beta gate remain separate owner decisions, and Astra's review of this round is still due.
 
 | Finding | Disposition | Where |
 |---|---|---|
