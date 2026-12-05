@@ -20,7 +20,10 @@ review round (`README.md` §8) again leaves the prune-script bytes unchanged; it
 changes (`be777fd4`) passed 37/37 non-root on DEV (`raw/thirdreview-vitest.log`). The fourth review round
 (`README.md` §9) again leaves the prune-script bytes unchanged (so the timed trial was not repeated); it corrects the
 directory-identity wording below, makes the status script fail closed on a serving tree it cannot enter, and adds
-tests; its run is recorded in `README.md` §9 (`raw/fourthreview-vitest.log`). **Still unproven on any host, by design of the DEV trial:** the systemd
+tests; `3f3b8da0` passed 39/39 non-root on DEV (`raw/fourthreview-vitest.log`) with the wrapper at
+`b86b185bae3c6ed20ec7d7ea5899d744fb41386b59a227460b7b4dd875882618`, the status script at
+`c8b4a0213d8e32895d64f3d84f43264046396882848a32dfcbc0a0375d2cdae0` and the test file at
+`55487b67021a4a5159d3bc2cabf63036930a96edec852b6f213a001b9398ddfc` (`README.md` §9). **Still unproven on any host, by design of the DEV trial:** the systemd
 sandbox of the unit (`ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=`; the DEV trial could not apply
 it under a user manager), which §3's first manual run and Phase B's first `mode=delete` run test; and delivery of the
 alarm email, which §4's delivery test proves.

@@ -175,3 +175,54 @@ Phase B and retiring the beta gate remain separate owner decisions, and Astra's 
 | MED: the disk monitor can count and size a serving-path symlink alone | The status script resolves the serving tree to its physical path exactly as the wrapper does and measures that; a tree that resolves outside the running release is not measured and is LOW (`app-tree-outside-release`). | `deploy/afldb-disk-status.sh`; new test "measures the physical serving tree when the serving path is a symlink…" |
 | MED: a reboot during reinstall can restart deletion under the old Phase B configuration | The kit now **disables** the timer (`disable --now`) at §2 and on the return from Phase B, requires `is-enabled` = `disabled`, and enables it only after §3's Phase A mode proof (`enable --now`, unchanged). | `INSTALL-KIT.md` §2, §3, §5 |
 | LOW: the kit still said the revised scripts await Linux testing | The kit now cites the §7 DEV run (35/35, 105.93 s) and names what is still unproven on any host: the unit sandbox and alarm delivery. (This row first also said this round's changes were not yet run; they were, 37/37 above. Corrected in §9.) | `INSTALL-KIT.md` (opening paragraphs) |
+
+## 9. Fourth review round: Astra's review of `db6f19ff` (6 Dec 2026; FAIL, 1 MED, 2 LOW on this PR)
+
+The FAIL rests on the MED: the wrapper and the records claimed a stronger directory-identity guarantee than the pinned
+prune script gives. **`tools/maintenance/prune-not-found.sh` is unchanged** (`f4ebfb73…540eb`, verified before and
+after this round), so the §7 timing stays valid and **the timed trial was not repeated**.
+
+**What the job guarantees (corrected).** Every pruned route-prefix directory was, when the prune opened it, physically
+at `<ROOT>/<prefix>`, where `ROOT` is the physical path of the validated directory when the prune started. After that
+open the prefix is held and deleted inside. **Residual (not closed):** the prune turns the wrapper's `/proc/self/fd/7`
+into a pathname string (`prune-not-found.sh:84`) and opens each prefix by `$ROOT/<prefix>` (`:85`, `:99-102`), listing
+each before opening the next. If a component of that path is replaced by a **real directory** during that window
+(seconds on a large tree), the remaining prefixes are opened in the replacement, pass the `here == dir` check and are
+pruned. A **symlink** swap is refused (exit 3, nothing deleted). The job does **not** guarantee that every pruned
+prefix belongs to the directory object the wrapper validated. Closing that needs a change to the pinned bytes (enter
+the root by descriptor and open `./<prefix>` relative to it), hence a new hash, a new owner acceptance and a repeat of
+the timed trial.
+
+**Status of these changes (commit `3f3b8da0`): run on DEV Linux (streamanator, as `arm`, uid 1000, disposable workspace
+`/mnt/ssd/afldb-i357-r4-20261206` holding a `git archive` of that commit; removed afterwards).** Vitest: **39 of 39
+passed**, exit 0, transcript `raw/fourthreview-vitest.log` (driver `scripts/fourthreview-vitest.sh`; Node v22.23.2,
+Vitest 4.1.10; `node_modules` a symlink to an existing DEV workspace's install). The two residual tests observed
+exactly the behaviour stated above. File hashes (as in the transcript):
+
+| File | sha256 |
+|---|---|
+| `tools/maintenance/prune-not-found.sh` | `f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb` (unchanged) |
+| `deploy/afldb-isr-prune.sh` | `b86b185bae3c6ed20ec7d7ea5899d744fb41386b59a227460b7b4dd875882618` |
+| `deploy/afldb-disk-status.sh` | `c8b4a0213d8e32895d64f3d84f43264046396882848a32dfcbc0a0375d2cdae0` |
+| `deploy/afldb-disk-check.sh` | `e6aa676ae64ecae5948a96d635325914b7939172d54427918bb42da634958971` (unchanged) |
+| `tests/prune-not-found.test.ts` | `55487b67021a4a5159d3bc2cabf63036930a96edec852b6f213a001b9398ddfc` |
+
+Not done: any systemd unit, the unit sandbox, alarm delivery, production.
+
+| Finding | Disposition | Where |
+|---|---|---|
+| MED: the directory-identity guarantee is overstated (the prune opens each prefix by pathname under a ROOT string, so a real directory put at a component of ROOT during listing receives the remaining prefixes) | Not fixed in code (the prune bytes are pinned and accepted). Every overstating statement corrected to the guarantee above, with the residual stated plainly; two tests pin it as a **documented limit, not a guarantee**: a `find` stub swaps the release's `.next` on the prune's first listing call (after ROOT was derived, `players` held) for a real decoy: `players` is pruned in the validated tree, `seasons` in the decoy, the validated tree's `seasons` entry survives; the symlink variant exits 3 with nothing deleted in either tree. The §8 swap test is renamed to say it covers a swap **before the prune starts**. | `deploy/afldb-isr-prune.sh` header step 1 and the descriptor-7 comment; `INSTALL-KIT.md` "What the prune script protects" and "Residual"; §8 HIGH row; `tests/prune-not-found.test.ts` "DOCUMENTED LIMIT…" (two) |
+| LOW: the status script measured an unresolvable serving symlink (a link to a directory the user can stat but not enter) as the link alone, and could report OK | Fail closed: the `''` case now clears the target, so `files-unknown,size-unknown` are raised. | `deploy/afldb-disk-status.sh`; the §8 symlink status test extended with this case (skipped as root) |
+| LOW: stale wording (§8 LOW row said this round's changes were not yet run; the kit said the hash was still required; the wrapper said installing needs the owner's acceptance of the hash) | Corrected: the hash was accepted on 6 Dec 2026; "acceptance of the hash is not approval to install" kept wherever it appears. | §8 LOW row; `INSTALL-KIT.md` boundary paragraph; `deploy/afldb-isr-prune.sh` AFLDB_ISR_PRUNE_SHA256 note |
+
+**Owner decision needed (PENDING; not given).** One of:
+
+1. **Accept the residual**, with this text:
+   "I accept that the scheduled prune opens each route-prefix directory by its physical pathname after the serving
+   directory was validated, so a real directory put at that pathname during a run can be pruned in its place; symlink
+   replacements are refused. Hash f4ebfb73… unchanged."
+2. **Code fix instead:** change the prune script to enter the root by descriptor and open `./<prefix>` relative to it;
+   that is a new hash, a new written acceptance of it, and a repeat of the timed trial.
+
+Either way, installation, Phase B and retiring the beta gate remain separate owner decisions, and Astra's re-review of
+this round is due first.
