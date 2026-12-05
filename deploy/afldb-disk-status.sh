@@ -16,15 +16,16 @@
 # `unknown` and makes the verdict LOW (an alarm), never OK. `reasons=` is printed only for LOW.
 #
 # What it reads, all unprivileged and read-only: `systemctl show` of afldb.service (to find the running release, as
-# afldb-isr-prune.sh does) and of afldb-isr-prune.service, /proc/<MainPID>/cwd, `df` of the release, and a file count
+# afldb-isr-prune.sh does) and of afldb-isr-prune.service and .timer, /proc/<MainPID>/cwd, `df` of the release, and a file count
 # and `du` of the serving tree. No database, credential, journal or log.
 #
 # Environment (tests and the DEV trial only): AFLDB_DISK_SYSTEMCTL (stub systemctl), AFLDB_DISK_APP_UNIT,
-# AFLDB_DISK_PRUNE_UNIT, AFLDB_DISK_NOW (epoch seconds), and the thresholds above.
+# AFLDB_DISK_PRUNE_UNIT, AFLDB_DISK_PRUNE_TIMER, AFLDB_DISK_NOW (epoch seconds), and the thresholds above.
 set -u
 systemctl_bin="${AFLDB_DISK_SYSTEMCTL:-systemctl}"
 app_unit="${AFLDB_DISK_APP_UNIT:-afldb.service}"
 prune_unit="${AFLDB_DISK_PRUNE_UNIT:-afldb-isr-prune.service}"
+prune_timer="${AFLDB_DISK_PRUNE_TIMER:-afldb-isr-prune.timer}"
 now="${AFLDB_DISK_NOW:-$(date -u +%s)}"
 num() { case "$1" in '' | *[!0-9]*) echo "$2" ;; *) echo "$1" ;; esac; }
 min_free_gib=$(num "${AFLDB_DISK_MIN_FREE_GIB:-}" 20)
@@ -78,6 +79,9 @@ else
   presult="$(prop "$prune_unit" Result)"
   pstatus="$(prop "$prune_unit" ExecMainStatus)"
   started="$(epoch "$(prop "$prune_unit" ExecMainStartTimestamp)")" || started=""
+  # An inactive, non-failed service that nothing references is unloaded by systemd and loses ExecMain* (seen in the DEV
+  # trial with the timer stopped); the timer's last trigger is then the start of the last run.
+  if [ -z "$started" ]; then started="$(epoch "$(prop "$prune_timer" LastTriggerUSec)")" || started=""; fi
   if [ -n "$started" ]; then prune_age_min=$(( (now - started) / 60 )); fi
   case "$pactive" in
     activating | active | deactivating | reloading)

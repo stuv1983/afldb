@@ -467,6 +467,10 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
       expect(st().stdout).toMatch(/prune_age_min=121 reasons=prune-age>120min\n$/);
       setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', '');
       expect(st().stdout).toMatch(/prune_age_min=unknown reasons=prune-never-ran\n$/);
+      // an unloaded (garbage-collected) service has no ExecMain* timestamp: the timer's last trigger stands in
+      setProp('afldb-isr-prune.timer', 'LastTriggerUSec', sdTime(NOW - 7 * 60));
+      expect(st().stdout).toMatch(/^AFLDB_DISK_STATUS OK .* prune_age_min=7\n$/);
+      setProp('afldb-isr-prune.timer', 'LastTriggerUSec', '');
       setProp('afldb-isr-prune.service', 'LoadState', 'not-found');
       expect(st().stdout).toMatch(/reasons=prune-unit-not-loaded\n$/);
     });
