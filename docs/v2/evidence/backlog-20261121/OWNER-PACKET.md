@@ -181,7 +181,7 @@ Nothing runs on production.
 > Q2 guard enforced yes, re-baseline at acquisition yes, 5961/6784/6626 accept_incoming if unchanged;
 > Q3 (b), I350 window ________ (2027-02-15..03-03);
 > Q4 D-HO-1 yes, weekly window ________ (day/time AEDT), D-HO-4 accepted, D-HO-6 yes after console check;
-> Q5 D-HO-2 yes, D-HO-3 A to ________, D-HO-5 not yet, D-HO-7 drop after the first verified off-host copy;
+> Q5 D-HO-2 yes, D-HO-3 A to ________, D-HO-5 not yet, D-HO-7 retain all five databases; disposal only by a fresh written decision at the attended R7 sitting [template corrected 6 Dec 2026: the 22 Nov wording authorised dropping after the first verified off-host copy and is SUPERSEDED, see §R7];
 > Q6 accept residual with beta gate on; prune job and disk alert before launch;
 > Q7 O-3 yes, O-1 option b;
 > Q8 accept the merge-time ratchet.
