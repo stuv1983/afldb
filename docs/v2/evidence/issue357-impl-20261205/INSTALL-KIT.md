@@ -9,7 +9,7 @@ Take every file from one checkout of the merge commit of the implementation PR, 
 **Do not install until the owner has accepted the prune script's hash in writing.** The owner's P3 row approved the
 "tested, unchanged" script of the proposal's §2 pin. This PR replaces those bytes twice: the batched rewrite
 (`04e0c6a0…`, the bytes the 136 s DEV trial timed) and the Astra review fixes (`f4ebfb73…`, held-directory deletion,
-**not yet timed or run on Linux**; see `README.md`, "Review fixes"). A review PASS is not that acceptance.
+tests 30/30 and a 106 s timed trial on DEV, outside a systemd unit; see `README.md` §6). A review PASS is not that acceptance.
 
 | File (repository) | Installed as | Host |
 |---|---|---|

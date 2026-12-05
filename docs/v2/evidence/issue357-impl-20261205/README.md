@@ -85,8 +85,23 @@ repeated it with a FIFO-blocked wrapper and a 150 s timeout.
 
 ## 6. Review fixes after Astra's review of `d2efbcf1` (5 Dec 2026; FAIL, 3 HIGH, 5 MED, 2 LOW on this PR)
 
-**Status of these fixes: written on Windows, parse-checked only (`bash -n`, `sh -n`). No test, no Linux run and no timed
-trial has been run against them.** Nothing in §3 measures the bytes below: the 136 s result is for `04e0c6a0…`.
+**Status of these fixes (commit `d4c33509`):** the test file passes on DEV Linux, 30 of 30 (vitest 4.1.10, Node 22.23.2,
+as `arm`), and the timed trial below passes. Not done: any run through a systemd unit, the unit sandbox, production.
+
+| Run | Script | Seeded eligible | Pass | Elapsed (wrapper / wall) | Exit | Removed | Remaining files | Re-run eligible |
+|---|---|---|---|---|---|---|---|---|
+| A2 | held-directory `f4ebfb73…` | 138,000 | dry run | 52 s / 52.0 s | 0 | 0 | 1,015,220 | — |
+| T3 | held-directory `f4ebfb73…` | 138,000 | `--delete` | **106 s / 106.2 s** | 0 | 138,000 (11,516,000 KiB) | 54,220 | **0** (re-run 0.27 s, exit 0) |
+
+Same seed (`scripts/seed.py`: 1,015,220 files, 138,000 eligible, 7,760 survivors) and the same independent checks as §3:
+eligible after = 0; survivors intact (player metas 7,010, clubs 100, seasons 130, sitemap 20, awards 500); 0 `.html`
+without a `.meta`. Threshold 300 s: PASS. Driver `scripts/review-fix-trial.sh`, output `raw/review-fix-trial.log`.
+
+**How this trial differs from §3, so the two times are not a like-for-like comparison:** it ran the real wrapper
+directly with a file-backed `systemctl` stub and a real process as the "web service" (the test suite's arrangement), not
+through a systemd user unit, so `Nice=10` and `IOSchedulingClass=idle` did not apply; the workspace was on `/mnt/ssd`
+(ext4), not the home volume; and the tree had just been seeded (warm cache), as in §3. The trial's closing status line is
+`LOW … reasons=files>30000` because the seed's 54,220 surviving files exceed the default threshold, as they did in §3.
 
 | Finding | Change | Where |
 |---|---|---|
@@ -104,10 +119,5 @@ New prune script sha256 `f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d
 test. Behaviour changes a reviewer should check: deletion now runs per prefix (chunks of 500 within a prefix), a failed
 chunk stops later prefixes, and the script needs Linux `/proc/self/fd`.
 
-**Still required before this PR can be offered as PASS-ready:**
-
-1. The test file on Linux (`npx vitest run tests/prune-not-found.test.ts`).
-2. The timed 138,000-entry `--delete` trial repeated on DEV with `f4ebfb73…` (threshold 300 s, exit 0, immediate re-run
-   0 eligible). The per-prefix structure adds one `du` and one `xargs` per prefix, which should be negligible, but that is
-   an expectation, not a measurement.
-3. The owner's written acceptance of the P3 hash (finding 11).
+**Still required:** the owner's written acceptance of the P3 hash `f4ebfb73…` (finding 11) before any installation. The
+unit sandbox and delivery of a real alarm email remain installation acceptance steps (`INSTALL-KIT.md` §3, §4).
