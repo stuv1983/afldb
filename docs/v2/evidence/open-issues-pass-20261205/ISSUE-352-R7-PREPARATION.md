@@ -112,6 +112,11 @@ criterion, so this acceptance allows the issue to be resolved.
 
 ## 5. Ambiguities for the owner (D-HO-7 stays pending)
 
+**Item 1 decided 5 Dec 2026 (owner):** Q5 is **not** the D-HO-7 disposal decision; a fresh written disposal decision is
+required. All five databases are retained until the attended R7 sitting, where the §2 evidence is reviewed, and any database
+whose activity remains unexplained is retained. Items 2 and 3 (R7 after R6; archive first) are not decided, and D-HO-7 stays
+pending. Record: `README.md`, "Owner decisions, 5 Dec 2026".
+
 1. **Is Q5 the written disposal decision?**
    - Q5 (22 Nov) said to drop the five databases after the first verified off-host copy, and that condition has been met.
    - The same day's round-2 decision 5 (`DECISIONS-20261122c.md:62-72`) postponed R7 and retained the five "meanwhile".
