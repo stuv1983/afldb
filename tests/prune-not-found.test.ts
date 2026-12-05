@@ -146,6 +146,22 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
     expect(again.stdout).toMatch(/^would delete \(dry run\): entries=0 disk_KiB=0$/m);
   });
 
+  it('--delete across several 500-entry chunks removes every listed entry, every file kind, and keeps the rest', () => {
+    for (let i = 0; i < 1203; i++) {
+      entry('clubs', `bulk${i}`, OLD, ['html', 'rsc']);
+      put(`clubs/bulk${i}.segments/clubs/$d$slug/__PAGE__.segment.rsc`, 'seg');
+    }
+    const dry = run(app);
+    expect(dry.stdout).toMatch(/^would delete \(dry run\): entries=1249 disk_KiB=\d+$/m);
+    const r = run(app, '--delete');
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/^deleted: entries=1249 disk_KiB=\d+$/m);
+    expect(deleted(r.stdout)).toHaveLength(1249);
+    expect(readdirSync(join(app, 'clubs'))).toEqual([]);
+    expect(existsSync(join(app, 'players/aaron-sandilands-19.meta'))).toBe(true);
+    expect(run(app).stdout).toMatch(/^would delete \(dry run\): entries=0 disk_KiB=0$/m);
+  });
+
   it('--min-age-minutes N gates on the .meta age', () => {
     const young = run(app, '--min-age-minutes', '1');
     expect(wouldDelete(young.stdout)).toEqual([...NOT_FOUND, 'players/fresh404-1'].sort());
@@ -249,7 +265,7 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
 const WRAPPER = 'deploy/afldb-isr-prune.sh';
 const STATUS = 'deploy/afldb-disk-status.sh';
 const CHECK = 'deploy/afldb-disk-check.sh';
-const PINNED_SHA = '15a97b6a5fdf4413c434169dfecd0de74abc31beea1023976658153b7aa10ce6';
+const PINNED_SHA = '04e0c6a07e0aef2a8fd8c0098e07b458554da08bb47c88756e267de502d99fe2';
 const sha256 = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex');
 /** systemd's `systemctl show` timestamp form under TZ=UTC, e.g. `Sat 2026-12-05 01:02:03 UTC`. */
 const sdTime = (epochS: number) => {
@@ -311,7 +327,7 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     rmSync(ws, { recursive: true, force: true });
   });
 
-  it('pins the reviewed prune script: the repository copy is the sha256 the wrapper and the proposal name', () => {
+  it('pins the prune script: the repository copy is the sha256 the wrapper refuses any other copy against', () => {
     expect(sha256(SCRIPT)).toBe(PINNED_SHA);
     expect(readFileSync(WRAPPER, 'utf8')).toContain(`AFLDB_ISR_PRUNE_SHA256:-${PINNED_SHA}`);
   });
@@ -406,7 +422,7 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     writeFileSync(join(ws, 'ops', 'prune-not-found.sh'), `${readFileSync(SCRIPT, 'utf8')}\n# tampered\n`);
     const bad = wrap({ AFLDB_ISR_PRUNE_MODE: 'delete' });
     expect(bad.status, bad.stdout).toBe(5);
-    expect(bad.stdout).toMatch(/REFUSED .* sha256 \w+ is not the pinned 15a97b6a/);
+    expect(bad.stdout).toMatch(/REFUSED .* sha256 \w+ is not the pinned 04e0c6a0/);
     writeFileSync(join(ws, 'ops', 'prune-not-found.sh'), readFileSync(SCRIPT));
 
     expect(wrap({ AFLDB_ISR_PRUNE_MODE: 'deleet' }).status).toBe(7);

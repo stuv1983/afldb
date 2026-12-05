@@ -25,7 +25,7 @@
 #
 # Environment (defaults are the production install; tests and the DEV trial override them):
 #   AFLDB_ISR_PRUNE_SCRIPT  /home/arm/afldb-ops-prod/prune-not-found.sh
-#   AFLDB_ISR_PRUNE_SHA256  15a97b6a5fdf4413c434169dfecd0de74abc31beea1023976658153b7aa10ce6 (main since PR #11)
+#   AFLDB_ISR_PRUNE_SHA256  04e0c6a07e0aef2a8fd8c0098e07b458554da08bb47c88756e267de502d99fe2 (the batched script of the ISSUE-357 implementation PR; was 15a97b6a... at PR #11)
 #   AFLDB_ISR_PRUNE_MODE    dry-run | delete            (default dry-run)
 #   AFLDB_ISR_PRUNE_MIN_AGE minutes, passed as --min-age-minutes (default 30)
 #   AFLDB_ISR_PRUNE_LOCK    /home/arm/afldb-ops-prod/state/isr-prune.lock
@@ -35,7 +35,7 @@ set -u
 set -o pipefail
 
 script="${AFLDB_ISR_PRUNE_SCRIPT:-/home/arm/afldb-ops-prod/prune-not-found.sh}"
-want_sha="${AFLDB_ISR_PRUNE_SHA256:-15a97b6a5fdf4413c434169dfecd0de74abc31beea1023976658153b7aa10ce6}"
+want_sha="${AFLDB_ISR_PRUNE_SHA256:-04e0c6a07e0aef2a8fd8c0098e07b458554da08bb47c88756e267de502d99fe2}"
 mode="${AFLDB_ISR_PRUNE_MODE:-dry-run}"
 min_age="${AFLDB_ISR_PRUNE_MIN_AGE:-30}"
 lock="${AFLDB_ISR_PRUNE_LOCK:-/home/arm/afldb-ops-prod/state/isr-prune.lock}"
