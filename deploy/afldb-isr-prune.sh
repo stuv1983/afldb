@@ -9,7 +9,13 @@
 #      release dir is that process's working directory (/proc/<MainPID>/cwd). systemd resolves WorkingDirectory=
 #      (`/home/arm/afldb-releases/current` on production) once, at start, so after a promote-before-restart `current`
 #      can name a release the server is not writing to; the process cwd cannot. Not active / no PID / unreadable cwd:
-#      refuse (exit 6), never guess.
+#      refuse (exit 6), never guess. The serving tree <release>/.next/standalone/.next/server/app is then resolved to
+#      its physical path, which must lie inside that release directory (a link that leaves the release: exit 6), and
+#      the physical path is what the prune script is given. This is checked ONCE, at this point. What the prune script
+#      enforces afterwards is directory IDENTITY, not pathname containment: it holds each prefix directory open and
+#      deletes inside that directory object, so a prefix directory renamed or moved (same filesystem) after its check
+#      is still pruned where it now is, even outside the release, and whatever replaced it at the old pathname is not
+#      touched (Astra re-review of PR #17, finding 1).
 #   2. Copy the pinned prune script ONCE into a private temp file, check THAT COPY against its sha256
 #      (AFLDB_ISR_PRUNE_SHA256) and later execute the same copy: the bytes that run are the bytes that were hashed, even
 #      if the installed file is replaced in between (a concurrent reinstall is enough). Missing, unreadable or
@@ -32,7 +38,10 @@
 #                           problem. The status script reports LOW while it is younger than its window (75 min, longer
 #                           than the hourly pull), so each problem is sampled by at least one pull even if a later run
 #                           succeeded. `slow` is a completed run that took longer than AFLDB_ISR_PRUNE_MAX_RUN_S.
-#      Each file is written to a temp name and renamed, so a reader never sees a partial line.
+#      Each file is written to a temp name and renamed, so a reader never sees a partial line. An event that cannot be
+#      written is reported on the journal line `WARNING could not record ...`; the status script independently reports
+#      LOW for a state directory that is missing or not writable and for a start marker with no run in progress, so
+#      neither depends on a later wrapper run (Astra re-review of PR #17, finding 3).
 #
 # Exit codes: the prune script's own (0 ok; 2/3/4 refusals; any other non-zero), or the wrapper's own refusals:
 #   5 pinned script missing or sha256 mismatch; 6 the web service is not active or its release cannot be resolved;
@@ -66,9 +75,11 @@ tag=afldb-isr-prune
 say() { printf '%s: %s\n' "$tag" "$*"; }
 # put <file> <line>: replace a state file atomically (temp name, then rename). Returns non-zero if it could not.
 put() { printf '%s\n' "$2" > "$1.tmp.$$" 2>/dev/null && mv -f -- "$1.tmp.$$" "$1" 2>/dev/null; }
-# event <kind> <rc>: record the most recent problem for the status script. Best effort: a state directory that cannot
-# be written also cannot receive isr-prune.last, and the status script then alarms on the missing or ageing completion.
-event() { put "$state_dir/isr-prune.event" "at=$(date +%s) kind=$1 rc=$2" || true; }
+# event <kind> <rc>: record the most recent problem for the status script. A write that fails is said out loud (the
+# journal keeps it) and never changes the exit status; the status script reports an unwritable state directory itself.
+event() {
+  put "$state_dir/isr-prune.event" "at=$(date +%s) kind=$1 rc=$2"     || say "WARNING could not record the $1 event (rc=$2) in $state_dir/isr-prune.event"
+}
 
 case "$mode" in
   dry-run) mode_args=() ;;
@@ -79,7 +90,7 @@ case "$min_age" in ''|*[!0-9]*) say "REFUSED bad AFLDB_ISR_PRUNE_MIN_AGE=$min_ag
 case "$max_run_s" in ''|*[!0-9]*) say "REFUSED bad AFLDB_ISR_PRUNE_MAX_RUN_S=$max_run_s"; event refused 7; exit 7 ;; esac
 command -v flock >/dev/null 2>&1 || { say "REFUSED flock not found"; event refused 7; exit 7; }
 if [ ! -d "$state_dir" ] || [ ! -w "$state_dir" ]; then
-  say "REFUSED the state directory $state_dir is missing or not writable"; exit 7
+  say "REFUSED the state directory $state_dir is missing or not writable"; event refused 7; exit 7
 fi
 
 # --- 1. the running release (P2) ------------------------------------------------------------------------------------
@@ -101,6 +112,12 @@ target="$release/.next/standalone/.next/server/app"
 if [ ! -d "$target" ]; then
   say "REFUSED $target (from $app_unit MainPID $pid) is not a directory"; event refused 6; exit 6
 fi
+# The physical serving tree must lie inside the running release: a link in that path may not lead out of it.
+real="$(cd -- "$target" 2>/dev/null && pwd -P)" || real=""
+case "$real" in
+  "$release"/?*) target=$real ;;
+  *) say "REFUSED $target resolves to ${real:-nothing readable}, outside the running release $release"; event refused 6; exit 6 ;;
+esac
 
 # --- 2. the pinned script (P3): one copy, hashed and later executed --------------------------------------------------
 pinned=""; out=""

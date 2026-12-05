@@ -25,6 +25,11 @@
 #   - the wrapper recorded a problem (isr-prune.event: failed, refused, terminated, interrupted, slow) within the last
 #     AFLDB_DISK_EVENT_WINDOW_MIN (75) min. The window is longer than the hourly pull, so a failure that a later
 #     successful run has already replaced, or a stall that resolved between pulls, is still sampled by a pull.
+#   - the wrapper's start marker (isr-prune.started) is present, no run is in progress and the marker is older than
+#     60 s or unreadable (prune-interrupted): a run that was killed outright (SIGKILL, power loss) and never completed.
+#     This is read here, so it does not wait for a later wrapper run to reach its lock and record the event;
+#   - the state directory is missing or not writable by this user (prune-state-unwritable): the wrapper refuses there
+#     (exit 7) and cannot record the refusal, so the status reports the cause directly.
 # `reasons=` is printed only for LOW.
 # Limits: a problem is delivered once per pull that samples it, not once per event; two problems inside one window
 # show as the most recent one; a pull that itself fails raises the streamanator alarm but may miss an event that ages
@@ -32,8 +37,9 @@
 #
 # What it reads, all unprivileged and read-only: `systemctl show` of afldb.service (to find the running release, as
 # afldb-isr-prune.sh does) and of afldb-isr-prune.service, /proc/<MainPID>/cwd, `df` of the release, a file count and
-# `du` of the serving tree, and the wrapper's two state files (isr-prune.last, isr-prune.event) in
-# AFLDB_DISK_PRUNE_STATE_DIR (/home/arm/afldb-ops-prod/state). No database, credential, journal or log.
+# `du` of the serving tree, and the wrapper's three state files (isr-prune.last, isr-prune.event, isr-prune.started)
+# in AFLDB_DISK_PRUNE_STATE_DIR (/home/arm/afldb-ops-prod/state), whose writability is tested but never used. No
+# database, credential, journal or log.
 #
 # Environment (tests and the DEV trial only): AFLDB_DISK_SYSTEMCTL (stub systemctl), AFLDB_DISK_APP_UNIT,
 # AFLDB_DISK_PRUNE_UNIT, AFLDB_DISK_PRUNE_STATE_DIR, AFLDB_DISK_NOW (epoch seconds), and the thresholds above.
@@ -134,6 +140,13 @@ else
   if [ -n "$event_at" ] && [ $((now - event_at)) -le $((event_window_min * 60)) ]; then
     low "prune-$(field kind "$event_line")-recent"
   fi
+  # A start marker with no run in progress belongs to a run that never completed. The 60 s allowance covers a run that
+  # started after ActiveState was read above; a marker that cannot be read as a number counts as stale.
+  if [ -e "$state_dir/isr-prune.started" ] && [ "$prune_result" != running ]; then
+    marker="$(num "$(head -n 1 "$state_dir/isr-prune.started" 2>/dev/null | tr -cd '0-9')" "")"
+    if [ -z "$marker" ] || [ $((now - marker)) -gt 60 ]; then low prune-interrupted; fi
+  fi
+  if [ ! -d "$state_dir" ] || [ ! -w "$state_dir" ]; then low prune-state-unwritable; fi
 fi
 
 if [ -n "$reasons" ]; then

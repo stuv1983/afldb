@@ -560,6 +560,68 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     expect(r.stdout).not.toContain(`ran-from=${installed}`);
   });
 
+  // Astra re-review of PR #17, finding 6: the pathname check above would also pass for "hash the installed file, copy
+  // it afterwards". Here a `sha256sum` stub replaces the installed file the moment the hash has been taken: the run
+  // must still execute the bytes that were hashed.
+  it('a replacement of the installed file after the hash was taken does not change what runs', () => {
+    release('r1');
+    startApp(join(ws, 'releases', 'r1'));
+    const installed = join(ws, 'ops', 'prune-not-found.sh');
+    writeFileSync(installed, '#!/usr/bin/env bash\necho "ran=original"\n');
+    const realSha = spawnSync('sh', ['-c', 'command -v sha256sum'], { encoding: 'utf8' }).stdout.trim();
+    writeFileSync(join(ws, 'bin', 'sha256sum'), [
+      '#!/bin/sh',
+      `"${realSha}" "$@"; rc=$?`,
+      `printf '#!/usr/bin/env bash\\necho "ran=swapped"\\n' > "$SWAP_FILE"`,
+      'exit $rc',
+      '',
+    ].join('\n'));
+    chmodSync(join(ws, 'bin', 'sha256sum'), 0o755);
+    const r = wrap({ AFLDB_ISR_PRUNE_SHA256: sha256(installed), SWAP_FILE: installed });
+    expect(readFileSync(installed, 'utf8'), 'the swap happened').toContain('ran=swapped');
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.stdout).toMatch(/\| ran=original\n$/);
+  });
+
+  // Astra re-review of PR #17, finding 1: the scheduled path gives the prune the PHYSICAL serving tree and refuses one
+  // that a link takes out of the running release.
+  it('refuses (6) a serving tree that a link takes outside the running release, and prunes nothing there', () => {
+    const other = release('r2');
+    mkdirSync(join(ws, 'releases', 'r1', '.next', 'standalone', '.next', 'server'), { recursive: true });
+    symlinkSync(other, join(ws, 'releases', 'r1', '.next', 'standalone', '.next', 'server', 'app'));
+    startApp(join(ws, 'releases', 'r1'));
+    const r = wrap({ AFLDB_ISR_PRUNE_MODE: 'delete' });
+    expect(r.status, r.stdout).toBe(6);
+    expect(r.stdout).toMatch(/REFUSED .* outside the running release /);
+    expect(existsSync(join(other, 'players', 'gone-r2-1.meta'))).toBe(true);
+    expect(readFileSync(join(ws, 'ops', 'isr-prune.event'), 'utf8')).toMatch(/^at=\d+ kind=refused rc=6\n$/);
+    // a link that stays inside the release is followed, and the summary names the physical tree
+    const inner = join(ws, 'releases', 'r3', 'real-app');
+    mkdirSync(join(inner, 'players'), { recursive: true });
+    mkdirSync(join(ws, 'releases', 'r3', '.next', 'standalone', '.next', 'server'), { recursive: true });
+    symlinkSync(inner, join(ws, 'releases', 'r3', '.next', 'standalone', '.next', 'server', 'app'));
+    startApp(join(ws, 'releases', 'r3'));
+    const ok = wrap();
+    expect(ok.status, ok.stdout).toBe(0);
+    expect(ok.stdout).toContain(`target=${realpathSync(inner)} |`);
+  });
+
+  // Astra re-review of PR #17, finding 3: a refusal that cannot be recorded is still said on the journal line.
+  it.skipIf(process.getuid?.() === 0)('a state directory that cannot be written refuses (7) and says the event was not recorded', () => {
+    release('r1');
+    startApp(join(ws, 'releases', 'r1'));
+    chmodSync(join(ws, 'ops'), 0o555);
+    try {
+      const r = wrap();
+      expect(r.status, r.stdout).toBe(7);
+      expect(r.stdout).toMatch(/REFUSED the state directory .* is missing or not writable/);
+      expect(r.stdout).toMatch(/WARNING could not record the refused event \(rc=7\)/);
+    } finally {
+      chmodSync(join(ws, 'ops'), 0o755);
+    }
+    expect(existsSync(join(ws, 'ops', 'isr-prune.event'))).toBe(false);
+  });
+
   describe('afldb-disk-status.sh (P9/P10)', () => {
     const NOW = 1_796_000_000;
     const lastFile = () => join(ws, 'ops', 'isr-prune.last');
@@ -653,6 +715,37 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
       expect(st().stdout).toMatch(/reasons=prune-slow-recent\n$/);
       writeFileSync(eventFile(), `at=${NOW - 76 * 60} kind=failed rc=4\n`);
       expect(st().status).toBe(0); // older than the 75 minute window: already sampled by an earlier pull
+    });
+
+    // Astra re-review of PR #17, finding 3: failure evidence the wrapper could not, or did not yet, record.
+    it('LOW for a start marker with no run in progress, without waiting for a later wrapper run', () => {
+      const started = join(ws, 'ops', 'isr-prune.started');
+      completed(8 * 60); // a recent genuine success, unit Result=success, no event: this used to read OK
+      writeFileSync(started, `${NOW - 5 * 60}\n`); // the :22 run was killed outright
+      const r = st();
+      expect(r.status).toBe(1);
+      expect(r.stdout).toMatch(/prune_result=success\/0 prune_age_min=8 reasons=prune-interrupted\n$/);
+      writeFileSync(started, 'garbage\n');
+      expect(st().stdout).toMatch(/reasons=prune-interrupted\n$/);
+      // a run that started after the unit state was read (marker younger than 60 s) is not an interruption
+      writeFileSync(started, `${NOW - 5}\n`);
+      expect(st().status).toBe(0);
+      // a run in progress owns its marker; a stalled one is reported by the stall rule
+      writeFileSync(started, `${NOW - 5 * 60}\n`);
+      setProp('afldb-isr-prune.service', 'ActiveState', 'activating');
+      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - 5 * 60));
+      expect(st().status).toBe(0);
+    });
+
+    it.skipIf(process.getuid?.() === 0)('LOW when the state directory cannot be written, even with a recent success on record', () => {
+      chmodSync(join(ws, 'ops'), 0o555);
+      try {
+        const r = st();
+        expect(r.status).toBe(1);
+        expect(r.stdout).toMatch(/prune_result=success\/0 prune_age_min=10 reasons=prune-state-unwritable\n$/);
+      } finally {
+        chmodSync(join(ws, 'ops'), 0o755);
+      }
     });
 
     // Astra review of PR #17, finding 7: a partial traversal is not a measurement.
