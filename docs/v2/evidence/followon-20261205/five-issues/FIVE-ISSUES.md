@@ -31,7 +31,7 @@ It is an **owner-availability date**, not an elapsed-time, observation or retent
   (`docs/v2/evidence/backlog-20261121/r6-kernel-check-20261122/README.md:3-5`, owner decision 4 of 22 Nov; `issues.md` ISSUE-351
   2026-11-22 entry).
 - **352 (R7):** "Earliest: **an attended owner sitting on or after Thu 7 Jan 2027**" (`r6-kernel-check-20261122/README.md:128-130`;
-  `DECISIONS-20261122d.md:65`; `issues.md:55332` at `f66286c3`). Both R7 actions are owner `sudo` steps on production
+  `DECISIONS-20261122d.md:65`; `issues.md:55327` at `f66286c3`). Both R7 actions are owner `sudo` steps on production
   (`OWNER-PACKET.md:482-490`), so the date is simply the first day the owner said they could attend.
 - **362 (R5):** "Thu 7 Jan 2027 is the EARLIEST DISPOSAL REVIEW DATE, not a disposal date" (`R5-RETENTION-PROPOSAL.md:11-13`,
   owner decision 3, round 4). Option 1's rationale is again the leave: "the six weeks of leave are covered for incident review"
@@ -81,10 +81,15 @@ same single string), against a disposable PostgreSQL 16.15 cluster with the seve
 
 - **F-1 (MED).** On PostgreSQL 16, `pg_stat_database.stats_reset` is NULL for any database never explicitly reset (S1), and an
   unclean restart wipes `sessions`/`xact_commit` back to 0 while leaving `stats_reset` NULL (S7). So at the sitting (a) the HOLD rule
-  "`stats_reset` is NULL" (`ISSUE-352-R7-PREPARATION.md` §2, "Proceed only if") will very probably fire for all five, and (b) a
-  NULL `stats_reset` with `sessions` 0 cannot show that a database was unused since the 21 Nov probe. The rule is fail-closed, so
-  nothing unsafe follows, but the resolution menu has no option that fits a NULL (its "shorter evidence window after a
-  `stats_reset`" presumes a timestamp). Proposed amendment (not applied; the prep record is not this folder's): add
+  "`stats_reset` is NULL" (`ISSUE-352-R7-PREPARATION.md` §2, "Proceed only if") fires for every database whose value is actually NULL. **Production's values are unknown** (the fixture is a fresh PG16 cluster:
+  fresh databases NULL, an explicit reset sets a timestamp for that database, a clean restart keeps it, crash recovery clears
+  it), so "all five will HOLD" is conditional on all five returning NULL, not a prediction. (b) A NULL `stats_reset` with
+  `sessions` 0 cannot show that a database was unused since the 21 Nov probe. The rule is fail-closed and **needs no amendment
+  to reach the safe outcome**: the preparation record already lets the owner give a written per-database explanation or
+  simply retain the database (`ISSUE-352-R7-PREPARATION.md:95-97`). What a NULL leaves short is only the evidence that would
+  justify a **drop**; retaining is always available under the existing rule. (An earlier version of this finding said the
+  resolution menu "has no option that fits a NULL"; that overstated it and is withdrawn.) Optional improvement to the evidence
+  for a drop, not a required rule change (not applied; the prep record is not this folder's): add
   `pg_postmaster_start_time()` to the record and state that, with `stats_reset` NULL, counters cover at most the period since the
   last unclean server start, which the owner must establish from the PostgreSQL log (lines "database system was not properly shut
   down" / "redo starts") or accept in writing. Owner decision needed (D-1 below).

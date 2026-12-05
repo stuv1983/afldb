@@ -56,7 +56,13 @@ git checkout `gcand` detached at `f66286c3` (content equal except `__pycache__`)
 
 **F-1 (MED).** `sealed/i348-load.sh:29-32` pins `import_draftguru.py` `fd7b0abb…` and `draftguru-contract.json` `cc5e0858…`;
 at `f66286c3` they are `fa56694e…` and `9cb11d67…` (changed by `1d3b3f19` and `2bec8060`). The other three pins are equal. The sealed plan
-**cannot run as sealed** against any published revision (SP §3 precondition 2 requires a published checkout). The
+**cannot run as sealed** against a published revision that carries the changed blobs, which is what was tested: rc 3 is established
+at `f66286c3` only (SP §3 precondition 2 requires a published checkout). It is **not** true of every published revision: at the
+published commit `731a5025` all five `TOOLS` files hash to the original runner's pins (Astra's review of 5 Dec, independently
+hashed), so the tool-pin check does not fail there. The reason to re-seal is therefore not that no published checkout can run
+the sealed plan; it is that loading from `f66286c3` or later adopts the additional parsed-row refusal added by `1d3b3f19`
+(a changed sidecar stops the load before any write). Whether to adopt that protection or load from the older revision is the
+owner's choice. An earlier version of this paragraph said "any published revision"; that is withdrawn. The
 behaviour at `f66286c3` reproduces the sealed effect, after-state and post-load check exactly, so the re-seal is limited to the two
 `TOOLS` lines, the runner sha256 and the approval text (LWP:290-297). The ledger's "refresh and re-seal" (`issues.md:54955`) covers
 this, but the cause is first shown here.
@@ -79,7 +85,7 @@ check's sha256 `5ebd2ef8…` equals the R8 pin (R8:45).
 | G0c failure mode, before the opening (plain copy, nightly-shaped 2027 settle) | `halt.reason season_row_missing`, nothing written, 0 batches retained | `greena.out` |
 | G0c shape, after the opening (reh1, off-season nightly) | applied, no halt, completeness `complete`, one committed no-op batch (108 -> 109) | `offseason.out` |
 | `c7-observe.ts --season 2027` on reh1 | exit 10 `NO_CONCLUDED_MATCHES` (the expected pre-season verdict) | `run-c7.log` |
-| G0b liveness (local files on streamanator only; the check was not run) | crontab line `17 * * * *` present; `settle-check.log`: 311 scheduled runs 2026-11-22T04:17Z to 2026-12-05T02:17Z, **0 gaps over 1 h, 0 non-zero** | `run-g0b.log` |
+| G0b liveness (local files on streamanator only; the check was not run) | crontab line `17 * * * *` present; `settle-check.log`: 313 lines in `settle-check.log` (which starts before the 22 Nov install), the last six all `rc=0 … OK` (2026-12-04T21:17Z to 2026-12-05T02:17Z), and one non-zero line, the 2026-11-21T18:19Z `afldb-alarm-test.invalid` test (rc 255). **Continuity was not checked:** the driver took a line count, the last six lines and a non-zero filter (`logs/seq.sh:156`); it never compared successive timestamps or counted distinct scheduled hours, so a missed hour or a duplicate run would leave this evidence unchanged. An earlier version of this record said "311 scheduled runs, no gap over an hour, no non-zero result"; that is withdrawn as unsupported by the committed log | `run-g0b.log` |
 
 So the sequence 348 load -> I350 opening -> first nightly composes on one copy of today's production state with every expected
 outcome. What the rehearsal does not show: a real concluded-match nightly (G0c on production), and anything production-side

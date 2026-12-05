@@ -26,9 +26,9 @@ NO-GO.** Nothing in this run contacted production, the running DEV app or the DE
 
 | Issue | Done 5 Dec | Next event or decision |
 |---|---|---|
-| 348 | F-1 (MED): sealed runner pins stale, `verify` rc 3 on any published checkout. Re-seal candidate PR #16 (runner `2a702f55…`) rehearsed end to end PASS on the 5 Dec backup | Owner approves the re-seal and names an attended load date before the 2026 draft is entered |
+| 348 | F-1 (MED): sealed runner pins stale for revisions carrying `1d3b3f19`/`2bec8060`: `verify` rc 3 at `f66286c3` (not at every published revision: `731a5025` still matches the original pins). Re-seal candidate PR #16 (runner `2a702f55…`): one rehearsal through the runner itself on a copy of the 5 Dec backup reported PASS; its five evidence files were not in the commit Astra reviewed (`9f8d2f49`, the `logs/` directory is gitignored) and are added to PR #16 after that review, so until that addition is reviewed this is the candidate author's report, not a verified end-to-end PASS. The earlier 5 Dec loads (reh1, reh2) bypassed the runner's `verify` | Owner approves the re-seal and names an attended load date before the 2026 draft is entered |
 | 350 | I350 opening rehearsed after the 348 load: G0 10 → `COMMITTED_VERIFIED` → G0 0, idempotent | Owner decides whether to amend D-350-1; otherwise capture on Mon 15 Feb 2027 at the earliest |
-| 332 | G0, G0c and G2 instruments rehearsed; G0b liveness 311 hourly runs, no gap or failure | Owner's written G0b record |
+| 332 | G0, G0c and G2 instruments rehearsed; G0b liveness reading: last six hourly runs OK and no non-zero result since the 22 Nov install in the lines sampled; continuity over the 13 days was not checked (`SEQUENCE.md`) | Owner's written G0b record |
 | 351 | Wrapper 89/89; DEV rehearsal all seven scenarios PASS | Nomination (deferred); first host-dependent action `QUALIFY-OFFHOST.md:92-95` |
 | 352 | R7 query rehearsed on a disposable PG16 fixture; F-1 (MED): NULL `stats_reset` likely holds back all five | Owner decides the F-1 amendment; then D-HO-7 at R7 |
 | 357 | PR #17; timed trial PASS with the batched script (136 s, exit 0, re-run 0 eligible); the PR #11 script failed (1,139 s) | Astra review of #17, then owner-approved installation |
@@ -41,8 +41,8 @@ NO-GO.** Nothing in this run contacted production, the running DEV app or the DE
 | Date | Why it is dated | Can it move? |
 |---|---|---|
 | 348 load, Tue 12 Jan 2027 (proposed) | Owner window chosen around the owner's leave (26 Nov–6 Jan) plus a production write approval | Yes: to the first attended window after PR #16's review and the owner's approvals |
-| 350 capture, Fri 19 Feb 2027 | Scheduling choice tied to the opening (every nightly drifts the plan); D-350-R (b) removed the release wait | To Mon 15 Feb within D-350-1; earlier only by amending D-350-1 |
-| 350 opening, Tue 23 Feb 2027 (proposed) | Owner window D-350-1 (15 Feb–3 Mar) plus the product reason that an early opening shows an empty 2027 season publicly | Only by amending D-350-1; technically safe |
+| 350 capture, Fri 19 Feb 2027 | Scheduling choice tied to the opening (every nightly drifts the plan); D-350-R (b) removed the release wait | Yes. D-350-1 dates the **opening**, not the capture: the capture is read-only and the owner packet permits capture and planning a few days before the opening (`OWNER-PACKET.md:118`), so an earlier capture does not by itself need D-350-1 amended. What binds it is the owner's plan (planned 19 Feb capture), the 348 load as prerequisite and re-deriving every pin at the serving revision; a capture much earlier than the opening drifts with every nightly |
+| 350 opening, Tue 23 Feb 2027 (proposed) | Owner window D-350-1 (15 Feb–3 Mar) plus the product reason that an early opening shows an empty 2027 season publicly | Within 15 Feb–3 Mar without amending D-350-1 (the owner confirms the exact date); outside that window only by amending D-350-1 |
 | 332 G0c | First nightly after the opening (05:00) | Moves with the opening |
 | 332 G1–G3, G7 | Real rounds or the completed season | No |
 | 352 R7, on or after Thu 7 Jan 2027 | Owner availability after leave | Yes, to any attended sitting the owner names in writing; D-HO-7 still needed |
