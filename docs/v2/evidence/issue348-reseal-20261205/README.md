@@ -26,7 +26,7 @@ The sealed runner `../backlog-20261121/issue348-acquisition/sealed/i348-load.sh`
 - `expected-pre.txt` `97a3230e…` and `expected-post.txt` `454b67e5…`.
 
 They stay unchanged because the rehearsal below reproduced them from the 5 Dec 2026 02:25 AEDT production backup
-`afldb_prod-20261205-022542.dump` (sha256 `50f22abb8fb465b40066c13f22b37c8d165fe73929af11181ed4a375b85fdb50`, the newest verified off-host copy).
+`afldb_prod-20261205-022542.dump` (sha256 `50f22abb8fb465b40066c13f22b37c8d165fe73929af11181ed4a375b85fdb50`, a verified off-host copy: verification marker, matching sidecar, computed sha256 and a successful restore are retained; the driver selects this fixed filename, so the evidence does not show that no newer verified copy existed).
 
 The documents now carry the new values, marked as candidate, with the old values kept as superseded:
 - `SEALED-PLAN.md` §1;
