@@ -4,11 +4,11 @@ Written 5 Dec 2026 (Sat, AEDT) by the follow-on orchestrator session. Records on
 `IssuesIndex.md`, `blockers.md` and `CHANGELOG.md` are not edited. Nothing contacted production, the DEV app service or the DEV
 database. Every database write went to the disposable isolated cluster `127.0.0.1:61655` in `/mnt/ssd/afldb-followon-20261205-seq-pg`.
 
-Citations are to `origin/main` = `f66286c3f1f061a2c5230ad9fe9a9c68614f562f` unless a log under `logs/` is named. Exception (6 Dec 2026 review of PR #18): `issues.md` line numbers are re-derived by content at the head of PR #18 after the 6 Dec fixes (the merged PR #15 records and this PR's tracker updates shifted them); each names the same text as at `f66286c3`.
+Citations are to `origin/main` = `f66286c3f1f061a2c5230ad9fe9a9c68614f562f` unless a log under `logs/` is named. Exception (6 Dec 2026 review of PR #18): `issues.md` line numbers are re-derived by content at the head of PR #18 after the 6 Dec fixes (the merged PR #15 records and this PR's tracker updates shifted them); each names the same text as at `f66286c3` (`:54966` has since gained a 6 Dec current-action prefix; the cited 22 Nov wording follows it on the same line). Second exception: the **PASS5** line numbers are for the README as it stands at the head of PR #15 and of this PR (PR #15 added its "Owner decisions" section above them); they do not resolve at `f66286c3`.
 Abbreviations: **LWP** = `docs/v2/evidence/backlog-20261121/issue348-acquisition/LOAD-WINDOW-PROPOSAL.md`;
 **SP** = `.../issue348-acquisition/SEALED-PLAN.md`; **R8** = `docs/v2/evidence/backlog-20261121/R8-OPENING-PLAN-2027-DRAFT.md`;
 **OPS** = `docs/v2/afl-api-2027-season-operations-successor-2026-11-02.md`; **ROLL** = `docs/v2/evidence/remediation-20261114/rollover/README.md`;
-**PASS5** = `D:/dev/afldb-pass-records-20261205/docs/v2/evidence/open-issues-pass-20261205/README.md`.
+**PASS5** = `docs/v2/evidence/open-issues-pass-20261205/README.md` (cited from the workstation worktree `D:/dev/afldb-pass-records-20261205`, the PR #15 branch).
 
 Reason classes: (i) reserved owner window only; (ii) fresh upstream data; (iii) a real fixture or round must exist or be played;
 (iv) a first clean nightly; (v) production approval; (vi) other (named).

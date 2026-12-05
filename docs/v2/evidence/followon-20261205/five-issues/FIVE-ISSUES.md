@@ -59,7 +59,7 @@ written decisions on 5 Dec, so is evidently reachable. Consequences:
 backup and pull, **met** 4 Dec for 25 Nov and 2 Dec (closeout §3); (2) **D-HO-7 at R7**, open. R7 acceptance: the probe lists only
 `afldb_prod` and `afldb_restore_test` (`ISSUE-352-R7-PREPARATION.md` §4).
 
-**Work done today:** the R7 per-database record query, previously "inspected, never executed" (`ISSUE-352-R7-PREPARATION.md:39-41`),
+**Work done today:** the R7 per-database record query, previously "inspected, never executed" (`ISSUE-352-R7-PREPARATION.md:42-44`; `:39-41` at `f66286c3`, before PR #15),
 was executed for the first time, **verbatim** (lines 45-62 at `f66286c3`, block sha256 `59218a1b…51e2`, passed to `psql -c` as the
 same single string), against a disposable PostgreSQL 16.15 cluster with the seven production names recreated empty plus a decoy
 `afldbXprod_decoy`. Log: `352/r7-fixture-run.log` (overall rc 0; 0 FATAL/PANIC lines).
@@ -86,7 +86,7 @@ same single string), against a disposable PostgreSQL 16.15 cluster with the seve
   it), so "all five will HOLD" is conditional on all five returning NULL, not a prediction. (b) A NULL `stats_reset` with
   `sessions` 0 cannot show that a database was unused since the 21 Nov probe. The rule is fail-closed and **needs no amendment
   to reach the safe outcome**: the preparation record already lets the owner give a written per-database explanation or
-  simply retain the database (`ISSUE-352-R7-PREPARATION.md:95-97`). What a NULL leaves short is only the evidence that would
+  simply retain the database (`ISSUE-352-R7-PREPARATION.md:98-100`; `:95-97` at `f66286c3`). What a NULL leaves short is only the evidence that would
   justify a **drop**; retaining is always available under the existing rule. (An earlier version of this finding said the
   resolution menu "has no option that fits a NULL"; that overstated it and is withdrawn.) Optional improvement to the evidence
   for a drop, not a required rule change (not applied; the prep record is not this folder's): add
