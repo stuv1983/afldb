@@ -1,0 +1,103 @@
+[2026-12-05T03:12:20Z] stage1 host=streamanator systemd=systemd 255 (255.4-1ubuntu8.19)
+e6aa676ae64ecae5948a96d635325914b7939172d54427918bb42da634958971  /home/arm/afldb-i357-trial-20261205/ops/afldb-disk-check.sh
+b41894761980b646f1b6d0f06fdd545ab4fcdd576de94b1317151b878b202283  /home/arm/afldb-i357-trial-20261205/ops/afldb-disk-status.sh
+b7943cec991e93d49fd37493f3c4f3484c1a261de499cd816f208be685a072c3  /home/arm/afldb-i357-trial-20261205/ops/afldb-isr-prune.sh
+15a97b6a5fdf4413c434169dfecd0de74abc31beea1023976658153b7aa10ce6  /home/arm/afldb-i357-trial-20261205/ops/prune-not-found.sh
+12c12
+< #   and refuses if the service is not active. P3 the prune script is the pinned copy in /home/arm/afldb-ops-prod, checked
+---
+> #   and refuses if the service is not active. P3 the prune script is the pinned copy in /home/arm/afldb-i357-trial-20261205/ops, checked
+17a18
+> Environment=AFLDB_ISR_SYSTEMCTL=/home/arm/afldb-i357-trial-20261205/bin/sdctl AFLDB_ISR_APP_UNIT=i357-app.service AFLDB_ISR_PRUNE_SCRIPT=/home/arm/afldb-i357-trial-20261205/ops/prune-not-found.sh AFLDB_ISR_PRUNE_LOCK=/home/arm/afldb-i357-trial-20261205/ops/state/isr-prune.lock
+19,21c20
+< User=arm
+< Group=arm
+< WorkingDirectory=/home/arm/afldb-ops-prod
+---
+> WorkingDirectory=/home/arm/afldb-i357-trial-20261205/ops
+23c22
+< ExecStart=/bin/bash /home/arm/afldb-ops-prod/afldb-isr-prune.sh
+---
+> ExecStart=/bin/bash /home/arm/afldb-i357-trial-20261205/ops/afldb-isr-prune.sh
+41,42c40,41
+< ReadWritePaths=/home/arm/afldb-releases/releases
+< ReadWritePaths=/home/arm/afldb-ops-prod/state
+---
+> ReadWritePaths=/home/arm/afldb-i357-trial-20261205/fx/releases
+> ReadWritePaths=/home/arm/afldb-i357-trial-20261205/ops/state
+[2026-12-05T03:12:21Z] verify:
+verify rc=0
+[2026-12-05T03:12:21Z] calendar:
+  Original form: *:07/15
+Normalized form: *-*-* *:07/15:00
+    Next elapse: Sat 2026-12-05 14:22:00 AEDT
+       (in UTC): Sat 2026-12-05 03:22:00 UTC
+       From now: 9min left
+   Iteration #2: Sat 2026-12-05 14:37:00 AEDT
+       (in UTC): Sat 2026-12-05 03:37:00 UTC
+       From now: 24min left
+   Iteration #3: Sat 2026-12-05 14:52:00 AEDT
+       (in UTC): Sat 2026-12-05 03:52:00 UTC
+       From now: 39min left
+   Iteration #4: Sat 2026-12-05 15:07:00 AEDT
+
+[2026-12-05T03:12:21Z] === E1 release switch (promote before restart) ===
+[2026-12-05T03:12:21Z] app started MainPID=2246714 cwd=/home/arm/afldb-i357-trial-20261205/fx/releases/r1
+[2026-12-05T03:12:21Z] mode=delete
+[2026-12-05T03:12:21Z] current -> /home/arm/afldb-i357-trial-20261205/fx/releases/r2; app still runs in /home/arm/afldb-i357-trial-20261205/fx/releases/r1
+Job for i357-isr-prune.service failed because the control process exited with error code.
+See "systemctl --user status i357-isr-prune.service" and "journalctl --user -xeu i357-isr-prune.service" for details.
+[2026-12-05T03:12:21Z] systemctl start rc=1 wall_s=0.03
+[2026-12-05T03:12:21Z] unit: Result=exit-code ExecMainStatus=218 ActiveState=failed 
+[2026-12-05T03:12:22Z] journal: 
+[2026-12-05T03:12:22Z] eligible r1=3 r2=3
+[2026-12-05T03:12:22Z] app started MainPID=2246790 cwd=/home/arm/afldb-i357-trial-20261205/fx/releases/r2
+Job for i357-isr-prune.service failed because the control process exited with error code.
+See "systemctl --user status i357-isr-prune.service" and "journalctl --user -xeu i357-isr-prune.service" for details.
+[2026-12-05T03:12:22Z] systemctl start rc=1 wall_s=0.02
+[2026-12-05T03:12:22Z] unit: Result=exit-code ExecMainStatus=218 ActiveState=failed 
+[2026-12-05T03:12:22Z] journal: 
+[2026-12-05T03:12:22Z] eligible r1=3 r2=3
+
+[2026-12-05T03:12:22Z] === E2a prune exit 4 (unreadable .meta) -> failed unit -> status LOW -> pull alarm ===
+Job for i357-isr-prune.service failed because the control process exited with error code.
+See "systemctl --user status i357-isr-prune.service" and "journalctl --user -xeu i357-isr-prune.service" for details.
+[2026-12-05T03:12:22Z] systemctl start rc=1 wall_s=0.03
+[2026-12-05T03:12:22Z] unit: Result=exit-code ExecMainStatus=218 ActiveState=failed 
+[2026-12-05T03:12:22Z] journal: 
+[2026-12-05T03:12:22Z] is-failed: failed
+[2026-12-05T03:12:22Z] status: AFLDB_DISK_STATUS LOW free_gib=76.1 app_files=9 app_mib=1 prune_result=exit-code/218 prune_age_min=0 reasons=prune-failed
+ rc=1
+[2026-12-05T03:12:22Z] pull rc=1
+[2026-12-05T03:12:22Z] alarm delivered to the stub sink:
+AFLDB disk check alarm rc=1 at 2026-12-05T03:12:22Z (from streamanator)
+AFLDB_DISK_STATUS LOW free_gib=76.1 app_files=9 app_mib=1 prune_result=exit-code/218 prune_age_min=0 reasons=prune-failed
+
+[2026-12-05T03:12:22Z] === E2b recovery: next run succeeds, status OK, pull exit 0 ===
+Job for i357-isr-prune.service failed because the control process exited with error code.
+See "systemctl --user status i357-isr-prune.service" and "journalctl --user -xeu i357-isr-prune.service" for details.
+[2026-12-05T03:12:22Z] systemctl start rc=1 wall_s=0.03
+[2026-12-05T03:12:22Z] unit: Result=exit-code ExecMainStatus=218 ActiveState=failed 
+[2026-12-05T03:12:22Z] journal: 
+[2026-12-05T03:12:22Z] status: AFLDB_DISK_STATUS LOW free_gib=76.1 app_files=9 app_mib=1 prune_result=exit-code/218 prune_age_min=0 reasons=prune-failed
+ rc=1
+[2026-12-05T03:12:22Z] pull rc=1
+2026-12-05T03:12:22Z rc=1 AFLDB_DISK_STATUS LOW free_gib=76.1 app_files=9 app_mib=1 prune_result=exit-code/218 prune_age_min=0 reasons=prune-failed
+2026-12-05T03:12:22Z rc=1 AFLDB_DISK_STATUS LOW free_gib=76.1 app_files=9 app_mib=1 prune_result=exit-code/218 prune_age_min=0 reasons=prune-failed
+
+[2026-12-05T03:12:22Z] === E2c pinned script tampered -> exit 5 ===
+Job for i357-isr-prune.service failed because the control process exited with error code.
+See "systemctl --user status i357-isr-prune.service" and "journalctl --user -xeu i357-isr-prune.service" for details.
+[2026-12-05T03:12:22Z] systemctl start rc=1 wall_s=0.03
+[2026-12-05T03:12:22Z] unit: Result=exit-code ExecMainStatus=218 ActiveState=failed 
+[2026-12-05T03:12:22Z] journal: 
+
+[2026-12-05T03:12:22Z] === E2d web service not active -> exit 6 ===
+Job for i357-isr-prune.service failed because the control process exited with error code.
+See "systemctl --user status i357-isr-prune.service" and "journalctl --user -xeu i357-isr-prune.service" for details.
+[2026-12-05T03:12:22Z] systemctl start rc=1 wall_s=0.03
+[2026-12-05T03:12:22Z] unit: Result=exit-code ExecMainStatus=218 ActiveState=failed 
+[2026-12-05T03:12:22Z] journal: 
+[2026-12-05T03:12:22Z] status: AFLDB_DISK_STATUS LOW free_gib=unknown app_files=unknown app_mib=unknown prune_result=exit-code/218 prune_age_min=0 reasons=app-not-active,prune-failed
+ rc=1
+[2026-12-05T03:12:22Z] stage1 done
