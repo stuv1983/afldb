@@ -1,0 +1,25 @@
+create-db: afldb_v2_seq5_tpl_test created and marked
+pg_restore exit=0 seconds=18 stderrLines=0
+  118 migration file(s), 118 already applied
+
+Nothing to apply — schema is up to date.
+isolated-pg: afldb_v2_seq5_tpl_test verified (cluster afldb_v2_isolated, 127.0.0.1:61655); running bash
+WARNING:  permission denied to analyze "pg_authid", skipping it
+WARNING:  permission denied to analyze "pg_subscription", skipping it
+WARNING:  permission denied to analyze "pg_database", skipping it
+WARNING:  permission denied to analyze "pg_db_role_setting", skipping it
+WARNING:  permission denied to analyze "pg_tablespace", skipping it
+WARNING:  permission denied to analyze "pg_auth_members", skipping it
+WARNING:  permission denied to analyze "pg_shdepend", skipping it
+WARNING:  permission denied to analyze "pg_shdescription", skipping it
+WARNING:  permission denied to analyze "pg_replication_origin", skipping it
+WARNING:  permission denied to analyze "pg_shseclabel", skipping it
+WARNING:  permission denied to analyze "pg_parameter_acl", skipping it
+ERROR:  column "filename" does not exist
+LINE 1: SELECT 'ledger=' || count(*) || ' head=' || max(filename) FR...
+                                                        ^
+ERROR:  relation "import_batches2" does not exist
+LINE 1: ...unt(*) || ' max_started=' || max(started_at) FROM import_bat...
+                                                             ^
+max_season=2026
+draft_picks_total=6853

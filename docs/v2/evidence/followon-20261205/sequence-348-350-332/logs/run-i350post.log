@@ -1,0 +1,229 @@
+== check-before rc=10
+{
+  "verdict": "NOT_OPEN",
+  "exitCode": 10,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 18,
+  "orgsToChange": 18,
+  "problems": [],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "importBatches": {
+    "n": 107,
+    "maxId": 114
+  }
+== describe rc=0
+Target identity written (read-only)
+== baseline rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== plan rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== apply rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== verify rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== state-after rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== check-after rc=10
+{
+  "verdict": "NOT_OPEN",
+  "exitCode": 10,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 18,
+  "orgsToChange": 18,
+  "problems": [],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "importBatches": {
+    "n": 107,
+    "maxId": 114
+  }
+== public diff
+== plan2 rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== apply2 rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== check-after2 rc=10
+{
+  "verdict": "NOT_OPEN",
+  "exitCode": 10,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 18,
+  "orgsToChange": 18,
+  "problems": [],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "importBatches": {
+    "n": 107,
+    "maxId": 114
+  }
+== check-before rc=10
+{
+  "verdict": "NOT_OPEN",
+  "exitCode": 10,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 18,
+  "orgsToChange": 18,
+  "problems": [],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "importBatches": {
+    "n": 107,
+    "maxId": 114
+  }
+== describe rc=0
+Target identity written (read-only)
+== baseline rc=1
+ISSUE-350 season opening refused: an isolated clone is rehearsed with --rehearsal
+== plan rc=0
+Review plan a9501e81e217e2eb02f69478e0d08eac8cf253db7d20b5ad856644a5ebb90f72; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+== apply rc=0
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+== verify rc=0
+Read-only verification: state OPEN; 0 problems; audit batch present: true
+== state-after rc=0
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+== check-after rc=0
+{
+  "verdict": "OPEN",
+  "exitCode": 0,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "present",
+  "openIdentities": 18,
+  "clubsToChange": 0,
+  "orgsToChange": 0,
+  "problems": [],
+  "maxYear": 2027,
+  "identityResolvedForYear": 18,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb",
+  "importBatches": {
+    "n": 108,
+    "maxId": 115
+  }
+== public diff
+1,4c1,4
+< home_totals|130|1897|2026
+< season_bounds|1897|2026
+< admin_ceiling|2026
+< db_health|1897|2026|130
+---
+> home_totals|131|1897|2027
+> season_bounds|1897|2027
+> admin_ceiling|2027
+> db_health|1897|2027|131
+7c7,8
+< seasons_in_progress|0
+---
+> season_row|2027|VFL/AFL|AFL|in_progress|false|true||||||
+> seasons_in_progress|1
+11,13c12,14
+< identity_2027_resolved|0
+< clubs_current|18|0|18
+< orgs_active|18|0|18
+---
+> identity_2027_resolved|18
+> clubs_current|18|18|0
+> orgs_active|18|18|0
+== plan2 rc=0
+Review plan be4f2c453352daa3cd2df7cc8a164bcebbdabe71aded828de2352cfa4ca560ae; no writes (OPEN: season row present, 0 clubs and 0 organisations to update)
+== apply2 rc=0
+OUTCOME NOTHING_WRITTEN (exit 0)
+NOTHING WRITTEN: every reviewed row was already present; the transaction made no change.
+== check-after2 rc=0
+{
+  "verdict": "OPEN",
+  "exitCode": 0,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "present",
+  "openIdentities": 18,
+  "clubsToChange": 0,
+  "orgsToChange": 0,
+  "problems": [],
+  "maxYear": 2027,
+  "identityResolvedForYear": 18,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb",
+  "importBatches": {
+    "n": 108,
+    "maxId": 115
+  }

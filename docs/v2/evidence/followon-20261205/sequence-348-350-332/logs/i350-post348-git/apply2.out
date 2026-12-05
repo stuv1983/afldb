@@ -1,0 +1,2 @@
+OUTCOME NOTHING_WRITTEN (exit 0)
+NOTHING WRITTEN: every reviewed row was already present; the transaction made no change.

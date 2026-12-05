@@ -1,0 +1,17 @@
+home_totals|131|1897|2027
+season_bounds|1897|2027
+admin_ceiling|2027
+db_health|1897|2027|131
+season_row|2025|VFL/AFL|AFL|complete|true|false|2025-09-27T00:00:00.000Z|2025-09-27T00:00:00.000Z||||
+season_row|2026|VFL/AFL|AFL|complete|true|false|2026-09-26T00:00:00.000Z|2026-09-26T00:00:00.000Z|2026-03-05T00:00:00.000Z|2026-09-26T00:00:00.000Z|218|18
+season_row|2027|VFL/AFL|AFL|in_progress|false|true||||||
+seasons_in_progress|1
+season_list_2026|18|9344e8d6d46f287ca2199dfc907d3739
+season_list_2027|18|9344e8d6d46f287ca2199dfc907d3739
+identity_history_2026|336d099c7db71d790502016a65ace6fe
+identity_2027_resolved|18
+clubs_current|18|18|0
+orgs_active|18|18|0
+fixtures_2027|218
+matches_2027|0
+club_seasons_2027|0

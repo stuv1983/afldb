@@ -1,0 +1,18 @@
+revision: 8e454ad1a462b23306aeda2102d22d7dc2fad1cb9b5c0e70ff85f369dac468ce cand-f66286c3.tar (git archive of f66286c3f1f061a2c5230ad9fe9a9c68614f562f)
+sidecar: 50f22abb8fb465b40066c13f22b37c8d165fe73929af11181ed4a375b85fdb50
+computed: 50f22abb8fb465b40066c13f22b37c8d165fe73929af11181ed4a375b85fdb50
+child OK
+tar OK
+transfer 92 sums OK (92 files)
+pages in cand OK
+reconciliation OK (= transfer copy)
+python 3.12.3 psycopg 3.3.4
+AFLDB DraftGuru import (Stage B2-4/5)
+  snapshot   : annual-html-20261122 (42 year pages, sha256 verified)
+  persons    : 5088
+  picks      : 6845
+  ledger     : 6 explicit decisions
+  bridge     : 0 entries (no bridge dataset supplied)
+
+validate-only: every input check passed. No database was contacted.
+validate-only rc=0

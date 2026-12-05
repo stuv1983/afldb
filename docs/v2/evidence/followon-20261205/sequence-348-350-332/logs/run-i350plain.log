@@ -1,0 +1,70 @@
+create-db: afldb_v2_seq5_plain_test created from afldb_v2_seq5_tpl_test and marked
+== check-before rc=10
+{
+  "verdict": "NOT_OPEN",
+  "exitCode": 10,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_plain_test",
+    "oid": "20200",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 18,
+  "orgsToChange": 18,
+  "problems": [],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "importBatches": {
+    "n": 106,
+    "maxId": 113
+  }
+== describe rc=0
+Target identity written (read-only)
+== baseline rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+== plan rc=1
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+refused: afldb_v2_seq5_plain_test already exists
+== check-before rc=10
+{
+  "verdict": "NOT_OPEN",
+  "exitCode": 10,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_plain_test",
+    "oid": "20200",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 18,
+  "orgsToChange": 18,
+  "problems": [],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "importBatches": {
+    "n": 106,
+    "maxId": 113
+  }
+== describe rc=0
+Target identity written (read-only)
+== baseline rc=1
+ISSUE-350 season opening refused: an isolated clone is rehearsed with --rehearsal
+== plan rc=0
+Review plan d865f985b4f128a51dc9c5ee0de1d1ecd1e08ab3795b7e063c442da9951da5f2; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)

@@ -1,0 +1,13 @@
+isolated-pg: afldb_v2_fo5_main_test verified (cluster afldb_v2_isolated, 127.0.0.1:61605); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-followon-20261205-five/cand
+
+ ✓ tests/integration/brownlow-pending-projection.test.ts (17 tests) 3133ms
+     ✓ no availability row and no authority row: nothing authoritative is exposed  757ms
+     ✓ CONTROL: availability 'complete' accepts the same rows, and every projection now returns them  321ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  14:08:28
+   Duration  4.88s (transform 922ms, setup 247ms, import 1.13s, tests 3.13s, environment 0ms)
+
