@@ -9,6 +9,7 @@ import {
   readdirSync,
   readFileSync,
   readlinkSync,
+  realpathSync,
   renameSync,
   rmSync,
   symlinkSync,
@@ -252,6 +253,83 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
     expect(lstatSync(join(app, 'players', 'linked.meta')).isSymbolicLink()).toBe(true);
     for (const gone of ['trap.meta', 'trap.html', 'trap.segments']) expect(existsSync(join(app, 'players', gone)), gone).toBe(false);
   });
+
+  // Astra review of PR #17, finding 1. The symlink test above covers links present BEFORE listing; this one changes a
+  // prefix's parent route AFTER it was validated and listed: a `find` stub on PATH runs the real find and then moves
+  // <app>/clubs away and puts a symlink to an outside directory, holding same-named 404 entries, in its place. A
+  // script that deletes through the pathname again would remove the outside files.
+  it.skipIf(process.platform !== 'linux')('a prefix swapped for a symlink after listing cannot redirect the deletion', () => {
+    const realApp = realpathSync(app);
+    const outside = join(realpathSync(root), 'other-release', 'clubs');
+    mkdirSync(outside, { recursive: true });
+    const old = Date.now() / 1000 - 2 * HOUR;
+    for (const [f, body] of [['victim.meta', OLD], ['victim.html', 'other release html'], ['victim.rsc', 'other release rsc']]) {
+      writeFileSync(join(outside, f), body);
+      utimesSync(join(outside, f), old, old);
+    }
+    mkdirSync(join(outside, 'victim.segments'));
+    writeFileSync(join(outside, 'victim.segments', 'a'), 'other release segment');
+    entry('clubs', 'victim', OLD, ['html', 'rsc']);
+    put('clubs/victim.segments/a', 'seg');
+
+    const bin = join(root, 'stub-bin');
+    mkdirSync(bin);
+    const realFind = spawnSync('sh', ['-c', 'command -v find'], { encoding: 'utf8' }).stdout.trim();
+    writeFileSync(join(bin, 'find'), [
+      '#!/bin/sh',
+      `"${realFind}" "$@"; rc=$?`,
+      'if [ "$(pwd -P)" = "$SWAP_DIR" ] && [ ! -L "$SWAP_DIR" ]; then',
+      '  mv "$SWAP_DIR" "$SWAP_DIR.moved" && ln -s "$SWAP_TARGET" "$SWAP_DIR"',
+      'fi',
+      'exit $rc',
+      '',
+    ].join('\n'));
+    chmodSync(join(bin, 'find'), 0o755);
+
+    const outsideBefore = snapshot(outside);
+    const r = spawnSync('bash', [SCRIPT, realApp, '--delete'], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, SWAP_DIR: join(realApp, 'clubs'), SWAP_TARGET: outside },
+    });
+    expect(r.status, r.stderr).toBe(0);
+    expect(lstatSync(join(realApp, 'clubs')).isSymbolicLink(), 'the swap happened').toBe(true);
+    expect(snapshot(outside), 'the other release is untouched').toEqual(outsideBefore);
+    // the entry that WAS validated and listed is deleted, in the directory that was listed (now clubs.moved)
+    expect(deleted(r.stdout)).toEqual([...NOT_FOUND, 'clubs/victim'].sort());
+    expect(readdirSync(join(realApp, 'clubs.moved'))).toEqual([]);
+  });
+
+  // Astra review of PR #17, finding 10: a delete chunk that FAILS (the exit-4 test above fails in listing, before any
+  // deletion), and an order check a .meta-first regression cannot pass.
+  it.skipIf(process.getuid?.() === 0)('a failed delete chunk exits non-zero, keeps that chunk\'s .meta files and prints no deleted: line', () => {
+    for (const name of ['stuck-1', 'free-2', 'free-3']) entry('clubs', name, OLD, ['html', 'rsc']);
+    put('clubs/stuck-1.segments/locked/file', 'seg');
+    const locked = join(app, 'clubs', 'stuck-1.segments', 'locked');
+    chmodSync(locked, 0o555); // rm -rf cannot unlink the file inside
+    try {
+      const r = run(app, '--delete');
+      expect(r.status, r.stdout + r.stderr).toBe(123);
+      expect(r.stderr).toMatch(/^STOP delete failed under .*\/clubs \(xargs exit 123\); some entries were removed and are NOT listed/m);
+      expect(r.stdout).not.toMatch(/deleted/);
+      // inside the failed chunk: siblings went first, every .meta is still there (so a .meta-first order fails here)
+      for (const name of ['stuck-1', 'free-2', 'free-3']) {
+        expect(existsSync(join(app, 'clubs', `${name}.html`)), `${name}.html`).toBe(false);
+        expect(existsSync(join(app, 'clubs', `${name}.rsc`)), `${name}.rsc`).toBe(false);
+        expect(existsSync(join(app, 'clubs', `${name}.meta`)), `${name}.meta`).toBe(true);
+      }
+      // prefixes before the failure were completed; prefixes after it were not attempted
+      expect(existsSync(join(app, 'players', 'prunetest1-91.meta'))).toBe(false);
+      expect(existsSync(join(app, 'sitemap', '971.xml.meta'))).toBe(true);
+      expect(existsSync(join(app, 'sitemap', '971.xml.body'))).toBe(true);
+    } finally {
+      chmodSync(locked, 0o755);
+    }
+    // the next run lists exactly what still has a .meta, and finishes it
+    const again = run(app, '--delete');
+    expect(again.status, again.stderr).toBe(0);
+    expect(deleted(again.stdout)).toEqual(['clubs/free-2', 'clubs/free-3', 'clubs/stuck-1', 'sitemap/971.xml', 'sitemap/972.xml', 'sitemap/973.xml']);
+    expect(readdirSync(join(app, 'clubs'))).toEqual([]);
+  });
 });
 
 /**
@@ -265,7 +343,7 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
 const WRAPPER = 'deploy/afldb-isr-prune.sh';
 const STATUS = 'deploy/afldb-disk-status.sh';
 const CHECK = 'deploy/afldb-disk-check.sh';
-const PINNED_SHA = '04e0c6a07e0aef2a8fd8c0098e07b458554da08bb47c88756e267de502d99fe2';
+const PINNED_SHA = 'f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb';
 const sha256 = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex');
 /** systemd's `systemctl show` timestamp form under TZ=UTC, e.g. `Sat 2026-12-05 01:02:03 UTC`. */
 const sdTime = (epochS: number) => {
@@ -305,6 +383,8 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     STUB_SD: stub,
     AFLDB_ISR_PRUNE_SCRIPT: join(ws, 'ops', 'prune-not-found.sh'),
     AFLDB_ISR_PRUNE_LOCK: join(ws, 'ops', 'isr-prune.lock'),
+    AFLDB_ISR_PRUNE_STATE_DIR: join(ws, 'ops'),
+    AFLDB_DISK_PRUNE_STATE_DIR: join(ws, 'ops'),
     AFLDB_ISR_SYSTEMCTL: join(ws, 'bin', 'systemctl'),
     AFLDB_DISK_SYSTEMCTL: join(ws, 'bin', 'systemctl'),
     ...extra,
@@ -422,7 +502,7 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     writeFileSync(join(ws, 'ops', 'prune-not-found.sh'), `${readFileSync(SCRIPT, 'utf8')}\n# tampered\n`);
     const bad = wrap({ AFLDB_ISR_PRUNE_MODE: 'delete' });
     expect(bad.status, bad.stdout).toBe(5);
-    expect(bad.stdout).toMatch(/REFUSED .* sha256 \w+ is not the pinned 04e0c6a0/);
+    expect(bad.stdout).toContain(`is not the pinned ${PINNED_SHA}`);
     writeFileSync(join(ws, 'ops', 'prune-not-found.sh'), readFileSync(SCRIPT));
 
     expect(wrap({ AFLDB_ISR_PRUNE_MODE: 'deleet' }).status).toBe(7);
@@ -431,16 +511,67 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     expect(held.status, held.stdout).toBe(75);
     expect(held.stdout).toMatch(/SKIPPED another run holds/);
     expect(existsSync(keep)).toBe(true);
+    // none of these is a completed prune: no completion record; the refusals left an event, the skip did not add one
+    expect(existsSync(join(ws, 'ops', 'isr-prune.last'))).toBe(false);
+    expect(readFileSync(join(ws, 'ops', 'isr-prune.event'), 'utf8')).toMatch(/^at=\d+ kind=refused rc=7\n$/);
+  });
+
+  // Astra review of PR #17, findings 3, 8 and 9.
+  it('records a completion only when the prune script returned, and an event for a failure or an interrupted run', () => {
+    const a = release('r1');
+    startApp(join(ws, 'releases', 'r1'));
+    const last = join(ws, 'ops', 'isr-prune.last');
+    const ok = wrap({ AFLDB_ISR_PRUNE_MODE: 'delete' });
+    expect(ok.status, ok.stdout).toBe(0);
+    expect(readFileSync(last, 'utf8')).toMatch(/^completed=\d+ rc=0 mode=delete elapsed_s=\d+\n$/);
+    expect(existsSync(join(ws, 'ops', 'isr-prune.event'))).toBe(false);
+    expect(existsSync(join(ws, 'ops', 'isr-prune.started'))).toBe(false);
+
+    // a skipped run (lock held) does not refresh the completion record
+    writeFileSync(last, 'completed=1 rc=0 mode=delete elapsed_s=0\n');
+    const held = spawnSync('bash', ['-c', 'exec 8>>"$AFLDB_ISR_PRUNE_LOCK"; flock 8 && bash "$0"', WRAPPER], { encoding: 'utf8', env: env() });
+    expect(held.status).toBe(75);
+    expect(readFileSync(last, 'utf8')).toBe('completed=1 rc=0 mode=delete elapsed_s=0\n');
+
+    // a start marker left by a killed run is recorded as an interrupted event by the next run, which then completes
+    writeFileSync(join(ws, 'ops', 'isr-prune.started'), '1\n');
+    const next = wrap();
+    expect(next.status, next.stdout).toBe(0);
+    expect(next.stdout).toMatch(/NOTE the previous run never completed/);
+    expect(readFileSync(join(ws, 'ops', 'isr-prune.event'), 'utf8')).toMatch(/^at=\d+ kind=interrupted rc=0\n$/);
+    expect(existsSync(join(ws, 'ops', 'isr-prune.started'))).toBe(false);
+
+    // a failed prune (exit 2: not a cache root) is a completion with rc=2 and a failed event
+    rmSync(join(a, 'players'), { recursive: true });
+    const failed = wrap();
+    expect(failed.status, failed.stdout).toBe(2);
+    expect(readFileSync(last, 'utf8')).toMatch(/^completed=\d+ rc=2 mode=dry-run elapsed_s=\d+\n$/);
+    expect(readFileSync(join(ws, 'ops', 'isr-prune.event'), 'utf8')).toMatch(/^at=\d+ kind=failed rc=2\n$/);
+  });
+
+  it('executes the copy it hashed, never a second open of the installed file', () => {
+    release('r1');
+    startApp(join(ws, 'releases', 'r1'));
+    const installed = join(ws, 'ops', 'prune-not-found.sh');
+    writeFileSync(installed, '#!/usr/bin/env bash\necho "ran-from=$0"\n');
+    const r = wrap({ AFLDB_ISR_PRUNE_SHA256: sha256(installed) });
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.stdout).toMatch(/\| ran-from=\S+\n$/);
+    expect(r.stdout).not.toContain(`ran-from=${installed}`);
   });
 
   describe('afldb-disk-status.sh (P9/P10)', () => {
     const NOW = 1_796_000_000;
+    const lastFile = () => join(ws, 'ops', 'isr-prune.last');
+    const eventFile = () => join(ws, 'ops', 'isr-prune.event');
+    const completed = (agoS: number, rc = 0) => writeFileSync(lastFile(), `completed=${NOW - agoS} rc=${rc} mode=delete elapsed_s=3\n`);
     const okProps = () => {
       setProp('afldb-isr-prune.service', 'LoadState', 'loaded');
       setProp('afldb-isr-prune.service', 'ActiveState', 'inactive');
       setProp('afldb-isr-prune.service', 'Result', 'success');
       setProp('afldb-isr-prune.service', 'ExecMainStatus', '0');
       setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - 10 * 60));
+      completed(10 * 60);
     };
     const st = (extra: Record<string, string> = {}) => status({ AFLDB_DISK_NOW: String(NOW), AFLDB_DISK_MIN_FREE_GIB: '0', ...extra });
 
@@ -459,36 +590,84 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     it('LOW when the last prune run failed (the wrapper passed on a prune exit 4)', () => {
       setProp('afldb-isr-prune.service', 'ActiveState', 'failed');
       setProp('afldb-isr-prune.service', 'Result', 'exit-code');
-      setProp('afldb-isr-prune.service', 'ExecMainStatus', '4');
+      completed(10 * 60, 4);
       const r = st();
       expect(r.status).toBe(1);
-      expect(r.stdout).toMatch(/^AFLDB_DISK_STATUS LOW .* prune_result=exit-code\/4 prune_age_min=10 reasons=prune-failed\n$/);
+      expect(r.stdout).toMatch(/^AFLDB_DISK_STATUS LOW .* prune_result=exit-code\/4 prune_age_min=10 reasons=prune-failed,prune-rc=4\n$/);
     });
 
-    it('LOW when a run is stalled past the next tick, or timed out', () => {
+    it('LOW when a run is stalled past the next tick (compared in seconds), or timed out', () => {
       setProp('afldb-isr-prune.service', 'ActiveState', 'activating');
       setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - 20 * 60));
       const r = st();
       expect(r.status).toBe(1);
-      expect(r.stdout).toMatch(/prune_result=running prune_age_min=20 reasons=prune-stalled>15min\n$/);
+      expect(r.stdout).toMatch(/prune_result=running prune_age_min=10 reasons=prune-stalled>15min\n$/);
+      // 15 min 59 s is past the 15 minute bound; it is not rounded down to 15
+      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - (15 * 60 + 59)));
+      expect(st().stdout).toMatch(/reasons=prune-stalled>15min\n$/);
       setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - 5 * 60));
       expect(st().status).toBe(0); // a run that is still inside its interval is fine
+      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', '');
+      expect(st().stdout).toMatch(/reasons=prune-run-unknown\n$/);
       setProp('afldb-isr-prune.service', 'ActiveState', 'failed');
       setProp('afldb-isr-prune.service', 'Result', 'timeout');
-      expect(st().stdout).toMatch(/prune_result=timeout\/\w+ .*reasons=prune-failed/);
+      expect(st().stdout).toMatch(/prune_result=timeout\/0 .*reasons=prune-failed/);
     });
 
-    it('LOW when the prune last ran more than 2 h ago, or never, or the unit is not installed', () => {
-      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - 121 * 60));
+    it('LOW when the last COMPLETED prune is older than 2 h, or none is recorded, or the unit is not installed', () => {
+      completed(121 * 60);
       expect(st().stdout).toMatch(/prune_age_min=121 reasons=prune-age>120min\n$/);
-      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', '');
-      expect(st().stdout).toMatch(/prune_age_min=unknown reasons=prune-never-ran\n$/);
-      // an unloaded (garbage-collected) service has no ExecMain* timestamp: the timer's last trigger stands in
-      setProp('afldb-isr-prune.timer', 'LastTriggerUSec', sdTime(NOW - 7 * 60));
-      expect(st().stdout).toMatch(/^AFLDB_DISK_STATUS OK .* prune_age_min=7\n$/);
-      setProp('afldb-isr-prune.timer', 'LastTriggerUSec', '');
+      rmSync(lastFile());
+      expect(st().stdout).toMatch(/prune_result=success\/unknown prune_age_min=unknown reasons=prune-never-completed\n$/);
+      writeFileSync(lastFile(), 'garbage\n');
+      expect(st().stdout).toMatch(/reasons=prune-never-completed\n$/);
+      completed(10 * 60);
       setProp('afldb-isr-prune.service', 'LoadState', 'not-found');
       expect(st().stdout).toMatch(/reasons=prune-unit-not-loaded\n$/);
+    });
+
+    // Astra review of PR #17, finding 3: a start or a timer trigger is an attempt, not a completed prune.
+    it('repeated lock skips and timer triggers do not keep the status OK', () => {
+      completed(121 * 60);
+      setProp('afldb-isr-prune.service', 'ExecMainStatus', '75'); // SuccessExitStatus=75: Result stays success
+      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', sdTime(NOW - 60));
+      setProp('afldb-isr-prune.timer', 'LastTriggerUSec', sdTime(NOW - 60));
+      const r = st();
+      expect(r.status).toBe(1);
+      expect(r.stdout).toMatch(/prune_result=success\/0 prune_age_min=121 reasons=prune-age>120min\n$/);
+      // and the reverse error: systemd lost the service timestamps, but a completed prune is recorded
+      completed(60);
+      setProp('afldb-isr-prune.service', 'ExecMainStartTimestamp', '');
+      setProp('afldb-isr-prune.timer', 'LastTriggerUSec', '');
+      expect(st().stdout).toMatch(/^AFLDB_DISK_STATUS OK .* prune_age_min=1\n$/);
+    });
+
+    // Astra review of PR #17, finding 8: a failure replaced by a later successful run is still sampled by one pull.
+    it('LOW while a recorded problem is inside its window, even after a later successful run', () => {
+      completed(8 * 60); // the :22 run succeeded
+      writeFileSync(eventFile(), `at=${NOW - 40 * 60} kind=failed rc=4\n`); // the :07 run failed
+      const r = st();
+      expect(r.status).toBe(1);
+      expect(r.stdout).toMatch(/prune_result=success\/0 prune_age_min=8 reasons=prune-failed-recent\n$/);
+      writeFileSync(eventFile(), `at=${NOW - 40 * 60} kind=slow rc=0\n`); // a stall that resolved between pulls
+      expect(st().stdout).toMatch(/reasons=prune-slow-recent\n$/);
+      writeFileSync(eventFile(), `at=${NOW - 76 * 60} kind=failed rc=4\n`);
+      expect(st().status).toBe(0); // older than the 75 minute window: already sampled by an earlier pull
+    });
+
+    // Astra review of PR #17, finding 7: a partial traversal is not a measurement.
+    it.skipIf(process.getuid?.() === 0)('LOW when the serving tree cannot be fully read (no partial count or size)', () => {
+      const hidden = join(ws, 'releases', 'r1', '.next', 'standalone', '.next', 'server', 'app', 'hidden');
+      mkdirSync(hidden);
+      writeFileSync(join(hidden, 'f'), 'x');
+      chmodSync(hidden, 0o000);
+      try {
+        const r = st();
+        expect(r.status).toBe(1);
+        expect(r.stdout).toMatch(/app_files=unknown app_mib=unknown .*reasons=files-unknown,size-unknown\n$/);
+      } finally {
+        chmodSync(hidden, 0o755);
+      }
     });
 
     it('LOW on the disk thresholds and when the web service is down', () => {

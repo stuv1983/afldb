@@ -12,7 +12,11 @@ After=afldb.service
 #   and refuses if the service is not active. P3 the prune script is the pinned copy in /home/arm/afldb-ops-prod, checked
 #   against its sha256 on every run. P6 Phase A is a dry run (this unit as shipped); P7 Phase B is the drop-in
 #   afldb-isr-prune.service.d/phase-b-delete.conf. P8 the journal gets one summary line per run, and the unit fails with
-#   the prune script's own exit status. P11 rollback: `systemctl disable --now afldb-isr-prune.timer`.
+#   the prune script's own exit status. P11 rollback: `systemctl disable --now afldb-isr-prune.timer` AND removal of
+#   any Phase B drop-in (INSTALL-KIT.md section 6).
+#
+# A drop-in overrides Environment= below. Before the FIRST start after any install or reinstall, prove the effective
+# mode (INSTALL-KIT.md section 3: no afldb-isr-prune.service.d directory, DropInPaths empty, MODE=dry-run).
 
 [Service]
 Type=oneshot
@@ -21,7 +25,8 @@ Group=arm
 WorkingDirectory=/home/arm/afldb-ops-prod
 Environment=AFLDB_ISR_PRUNE_MODE=dry-run
 ExecStart=/bin/bash /home/arm/afldb-ops-prod/afldb-isr-prune.sh
-# 75: another run holds the lock (a manual run overlapping a timer run). Not a failure.
+# 75: another run holds the lock (a manual run overlapping a timer run). Not a failure, and not a completed prune:
+# the wrapper writes state/isr-prune.last only when the prune script returned, and the alarm reads that file.
 SuccessExitStatus=75
 # The cleanup interval is 15 min (P5). A run still going at the next tick is not restarted by systemd and is reported
 # as stalled by afldb-disk-status.sh; this bound only stops a hung run from holding the unit for ever. Interrupting a

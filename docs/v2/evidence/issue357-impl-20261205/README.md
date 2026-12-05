@@ -82,3 +82,32 @@ pinned in the wrapper. The PR #11 review covered the old loop; the new deletion 
 `raw/stage1-batched.log` (E1/E2 with the final files). Scripts: `scripts/`. In stage 3's E3 the 20 s trial timeout fired
 while the status script was still counting 1M files (~20 s), so it recorded the timeout, not the running state; stage 4
 repeated it with a FIFO-blocked wrapper and a 150 s timeout.
+
+## 6. Review fixes after Astra's review of `d2efbcf1` (5 Dec 2026; FAIL, 3 HIGH, 5 MED, 2 LOW on this PR)
+
+**Status of these fixes: written on Windows, parse-checked only (`bash -n`, `sh -n`). No test, no Linux run and no timed
+trial has been run against them.** Nothing in §3 measures the bytes below: the 136 s result is for `04e0c6a0…`.
+
+| Finding | Change | Where |
+|---|---|---|
+| HIGH 1: a parent directory changed after the check could redirect deletion | Each prefix directory is opened once and held; the script enters it by descriptor, checks its physical path, and lists, sizes and deletes `./name` operands relative to it. No pathname through the prefix is resolved again. | `tools/maintenance/prune-not-found.sh`; test "a prefix swapped for a symlink after listing…" |
+| HIGH 2: a retained Phase B drop-in made the first Phase A run destructive | The kit proves the effective mode before the first start on every install and reinstall; rollback and "back to Phase A" remove the drop-in. | `INSTALL-KIT.md` §3, §5, §6; unit and drop-in comments |
+| HIGH 3: OK after skipped work; LOW after a successful run | The wrapper records each **completed** prune (`isr-prune.last`); the status script ages and grades that record and no longer uses the service start time or the timer trigger for it. | `deploy/afldb-isr-prune.sh`, `deploy/afldb-disk-status.sh` |
+| MED 7: partial `find`/`du` accepted | A measurement is accepted only when `find`/`du` exited 0; otherwise `unknown`, which is LOW. | `deploy/afldb-disk-status.sh` |
+| MED 8: hourly poll misses replaced failures; 15 min 59 s rounded to 15 | The wrapper records the last problem (`isr-prune.event`: failed, refused, terminated, interrupted, slow); the status is LOW for 75 min after it. The stall bound is compared in seconds. One alarm per sampling pull, not per event (limits in the status script header and kit §4). | same two scripts |
+| MED 9: hashed one open, executed another | The wrapper copies the pinned script once to a private temp file, hashes the copy and executes the copy. | `deploy/afldb-isr-prune.sh` |
+| MED 10: tests could not detect `.meta`-first or a failed delete chunk | New test fails a chunk's `.segments` removal and checks the chunk's `.meta` files remain, its siblings are gone, the exit is 123 and no `deleted:` line is printed. | `tests/prune-not-found.test.ts` |
+| MED 11: P3 names different bytes | Not something this PR can settle. The kit now refuses installation until the owner accepts the hash in writing. **Owner decision required.** | `INSTALL-KIT.md` |
+| LOW: `deleted:` lines printed only after all chunks; render window "milliseconds" | Header corrected to say what the script does; a failed chunk now prints a STOP line saying entries were removed and are not listed. | prune script header |
+
+New prune script sha256 `f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb`, pinned in the wrapper and the
+test. Behaviour changes a reviewer should check: deletion now runs per prefix (chunks of 500 within a prefix), a failed
+chunk stops later prefixes, and the script needs Linux `/proc/self/fd`.
+
+**Still required before this PR can be offered as PASS-ready:**
+
+1. The test file on Linux (`npx vitest run tests/prune-not-found.test.ts`).
+2. The timed 138,000-entry `--delete` trial repeated on DEV with `f4ebfb73…` (threshold 300 s, exit 0, immediate re-run
+   0 eligible). The per-prefix structure adds one `du` and one `xargs` per prefix, which should be negligible, but that is
+   an expectation, not a measurement.
+3. The owner's written acceptance of the P3 hash (finding 11).

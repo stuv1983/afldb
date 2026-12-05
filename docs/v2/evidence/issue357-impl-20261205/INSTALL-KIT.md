@@ -6,9 +6,14 @@ production. **The beta gate stays on** throughout; retiring it needs the proposa
 
 Take every file from one checkout of the merge commit of the implementation PR, and record its sha256 at install time.
 
+**Do not install until the owner has accepted the prune script's hash in writing.** The owner's P3 row approved the
+"tested, unchanged" script of the proposal's §2 pin. This PR replaces those bytes twice: the batched rewrite
+(`04e0c6a0…`, the bytes the 136 s DEV trial timed) and the Astra review fixes (`f4ebfb73…`, held-directory deletion,
+**not yet timed or run on Linux**; see `README.md`, "Review fixes"). A review PASS is not that acceptance.
+
 | File (repository) | Installed as | Host |
 |---|---|---|
-| `tools/maintenance/prune-not-found.sh` (batched in this PR, sha256 `04e0c6a0…99fe2`) | `/home/arm/afldb-ops-prod/prune-not-found.sh` | production |
+| `tools/maintenance/prune-not-found.sh` (batched, held-directory deletion; sha256 `f4ebfb73…540eb`) | `/home/arm/afldb-ops-prod/prune-not-found.sh` | production |
 | `deploy/afldb-isr-prune.sh` | `/home/arm/afldb-ops-prod/afldb-isr-prune.sh` | production |
 | `deploy/afldb-disk-status.sh` | `/home/arm/afldb-ops-prod/afldb-disk-status.sh` (forced command) | production |
 | `deploy/afldb-isr-prune.service`, `deploy/afldb-isr-prune.timer` | `/etc/systemd/system/` | production (sudo) |
@@ -32,24 +37,47 @@ in the forced command (step 4) to the owner's amended values instead of shipping
 ```
 install -d -m 700 /home/arm/afldb-ops-prod /home/arm/afldb-ops-prod/state
 install -m 644 tools/maintenance/prune-not-found.sh deploy/afldb-isr-prune.sh deploy/afldb-disk-status.sh /home/arm/afldb-ops-prod/
-sha256sum /home/arm/afldb-ops-prod/*.sh   # prune-not-found.sh MUST be 04e0c6a07e0aef2a8fd8c0098e07b458554da08bb47c88756e267de502d99fe2
+sha256sum /home/arm/afldb-ops-prod/*.sh   # prune-not-found.sh MUST be f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb
 ```
 
 ## 3. Units, Phase A (owner, sudo)
+
+Install and reload, **without starting anything**:
 
 ```
 sudo install -m 644 -o root -g root deploy/afldb-isr-prune.service deploy/afldb-isr-prune.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemd-analyze verify /etc/systemd/system/afldb-isr-prune.service /etc/systemd/system/afldb-isr-prune.timer
-sudo systemctl start afldb-isr-prune.service; systemctl show afldb-isr-prune.service -p Result -p ExecMainStatus
-journalctl -u afldb-isr-prune -n 3 --no-pager
 ```
 
-Expect `Result=success ExecMainStatus=0` and one line
+**Then prove the effective mode BEFORE the first start.** A drop-in overrides the base unit, and a Phase B drop-in left
+behind by an earlier install (the rollback in §6 used to leave it) would make this "dry run" delete. On every install
+and every reinstall:
+
+```
+ls -la /etc/systemd/system/afldb-isr-prune.service.d/ 2>&1      # must be: No such file or directory
+systemctl show afldb-isr-prune.service -p DropInPaths -p Environment
+systemctl cat afldb-isr-prune.service | grep -n AFLDB_ISR_PRUNE_MODE
+```
+
+Required, all three: the directory does not exist; `DropInPaths=` is empty and `Environment=` contains
+`AFLDB_ISR_PRUNE_MODE=dry-run` and no `AFLDB_ISR_PRUNE_MODE=delete`; `systemctl cat` shows exactly one
+`AFLDB_ISR_PRUNE_MODE` line, the base unit's `dry-run`. **Anything else: stop. Do not start the service.** Remove the
+drop-in (§6), `daemon-reload`, and repeat this check from the top. Only then:
+
+```
+sudo systemctl start afldb-isr-prune.service; systemctl show afldb-isr-prune.service -p Result -p ExecMainStatus
+journalctl -u afldb-isr-prune -n 3 --no-pager
+cat /home/arm/afldb-ops-prod/state/isr-prune.last
+```
+
+Expect `Result=success ExecMainStatus=0`, `isr-prune.last` reading `completed=<epoch> rc=0 mode=dry-run elapsed_s=N`, and one line
 `afldb-isr-prune: mode=dry-run rc=0 elapsed_s=N target=/home/arm/afldb-releases/releases/<running id>/.next/standalone/.next/server/app | would delete (dry run): entries=N disk_KiB=K`.
 The `<running id>` must be the release `afldb.service` runs (`readlink /proc/<MainPID>/cwd`). **This first manual run is the
 first test of the unit's sandbox** (`ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=`): the DEV trial ran
-under a user manager, which cannot apply it (218/CAPABILITIES). Any other result: stop, do not enable the timer.
+under a user manager, which cannot apply it (218/CAPABILITIES). A dry run proves the sandbox lets the job READ the
+tree and write its state directory; it does **not** prove that Phase B may delete there. Any other result: stop, do not
+enable the timer.
 Then: `sudo systemctl enable --now afldb-isr-prune.timer; systemctl list-timers afldb-isr-prune.timer`.
 
 ## 4. Pulled disk alarm (P9)
@@ -70,6 +98,14 @@ existing lines; minute 47, away from the settle check's 17):
 47 * * * * AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
 ```
 
+What the hourly pull can and cannot deliver: it samples the state once an hour. A condition present at the sample
+(low disk, app down, unit failed, a run stalled past 15 min, no completed prune for 2 h) alarms. A prune failure,
+refusal, interrupted run or over-long run that a later run has replaced is still reported for 75 minutes
+(`isr-prune.event`), so one pull sees it. It is one alarm per pull, not one per event: two problems inside one window
+show as the most recent, and an event can be missed if the pull that would have sampled it fails (that failure raises
+its own alarm). If the owner needs every event delivered individually, that is a different mechanism (push from
+production, which has no mail transport) and a new decision.
+
 **Delivery test (§5 item 5; a log line is not delivery):**
 `AFLDB_PROD_SSH=arm@afldb-disk-test.invalid AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' sh /home/arm/afldb-ops/afldb-disk-check.sh`
 (no production contact) and the owner confirms the email **arrives**.
@@ -80,11 +116,25 @@ existing lines; minute 47, away from the settle check's 17):
   `journalctl -u afldb-isr-prune --since -14d -o cat | grep '^afldb-isr-prune:'`.
 - **Phase B (P7), separate owner decision:**
   `sudo install -D -m 644 deploy/afldb-isr-prune.service.d/phase-b-delete.conf /etc/systemd/system/afldb-isr-prune.service.d/phase-b-delete.conf && sudo systemctl daemon-reload`;
-  at least 7 consecutive days of `rc=0` lines with `mode=delete`. Back to Phase A: remove the drop-in, daemon-reload.
+  then confirm the mode before the next tick: `systemctl show afldb-isr-prune.service -p DropInPaths -p Environment`
+  shows the drop-in and `AFLDB_ISR_PRUNE_MODE=delete`. The first `mode=delete` run is the first test that the sandbox
+  permits deletion in the running release. At least 7 consecutive days of `rc=0` lines with `mode=delete`.
+  Back to Phase A: `sudo rm /etc/systemd/system/afldb-isr-prune.service.d/phase-b-delete.conf`,
+  `sudo rmdir /etc/systemd/system/afldb-isr-prune.service.d`, `sudo systemctl daemon-reload`, then the §3 mode check.
 - §5 items 3 (seeded beta-cookie 404s removed and still 404) and 4 (`release.mjs` VERIFY PASS after a prune) are run on
   production during Phase B. Item 2 (timed cleanup) is the DEV trial in `README.md` here.
 
 ## 6. Rollback (P11)
 
-`sudo systemctl disable --now afldb-isr-prune.timer`; remove the streamanator cron line and the `afldb-disk-status`
-`authorized_keys` line; keep or restore the beta gate. Deleted entries regenerate on the next request; nothing to restore.
+```
+sudo systemctl disable --now afldb-isr-prune.timer
+sudo rm -f /etc/systemd/system/afldb-isr-prune.service.d/phase-b-delete.conf
+sudo rmdir /etc/systemd/system/afldb-isr-prune.service.d 2>/dev/null
+sudo systemctl daemon-reload
+systemctl show afldb-isr-prune.service -p DropInPaths -p Environment   # DropInPaths= empty; MODE=dry-run only
+```
+
+The rollback removes the Phase B drop-in as well as stopping the timer: a drop-in left in place would make the first
+manual run of a later reinstall a deleting run. §3's mode check is still mandatory on any reinstall; do not rely on
+this step having been done. Then remove the streamanator cron line and the `afldb-disk-status` `authorized_keys` line;
+keep or restore the beta gate. Deleted entries regenerate on the next request; nothing to restore.
