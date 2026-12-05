@@ -1,0 +1,84 @@
+# ISSUE-357 implementation evidence, 5 Dec 2026 (DEV only; nothing installed; the beta gate stays on)
+
+Scope: the repository work of the owner-approved operating proposal P1–P11
+(`docs/v2/evidence/open-issues-pass-20261205/ISSUE-357-OPERATING-PROPOSAL.md` §4, records PR #15) and its §5 item 2 timed
+cleanup trial. No production contact. DEV contact was limited to a disposable workspace
+`/home/arm/afldb-i357-trial-20261205` on streamanator (as `arm`, no sudo) and three trial user units named `i357-*`; the
+running DEV app, its `.next` and its database were not touched. The workspace and units were removed afterwards.
+Install steps for the owner: `INSTALL-KIT.md`.
+
+## 1. P1–P11 to files
+
+| Item | Where |
+|---|---|
+| P1 account `arm` | `deploy/afldb-isr-prune.service` `User=arm`/`Group=arm` |
+| P2 running release, refuse if inactive | `deploy/afldb-isr-prune.sh` §1: `systemctl show afldb.service` ActiveState/MainPID, release = `/proc/<MainPID>/cwd`; exit 6 otherwise |
+| P3 pinned copy + sha256 check every run | wrapper §2 (exit 5); default path `/home/arm/afldb-ops-prod/prune-not-found.sh`. **Pin changed**, see §3 |
+| P4 oneshot, Nice, idle I/O, identifier, `flock -n`, timer | unit (`Type=oneshot`, `Nice=10`, `IOSchedulingClass=idle`, `SyslogIdentifier=afldb-isr-prune`); wrapper §3 (exit 75, `SuccessExitStatus=75`); `deploy/afldb-isr-prune.timer` |
+| P5 `OnCalendar=*:07/15`, `Persistent=false`, 30-min gate | timer; wrapper passes `--min-age-minutes 30` |
+| P6/P7 Phase A dry run / Phase B delete | unit ships `AFLDB_ISR_PRUNE_MODE=dry-run`; Phase B = drop-in `deploy/afldb-isr-prune.service.d/phase-b-delete.conf` |
+| P8 last line only, prune's own exit status | wrapper §4–5: output captured to a file, status captured directly (no pipe), one journal line `mode= rc= elapsed_s= target= \| <last line>` |
+| P9 read-only forced-command status, hourly :47 pull, R2 alarm | `deploy/afldb-disk-status.sh` (one `AFLDB_DISK_STATUS OK\|LOW …` line); `deploy/afldb-disk-check.sh` (streamanator, one SSH, `AFLDB_ALARM_CMD`) |
+| P10 thresholds 20 GiB / 30,000 files / 2 GiB / failed / > 2 h | status script defaults (env-overridable); plus a stalled run (> 15 min active) |
+| P11 rollback | `INSTALL-KIT.md` §6 |
+
+Tests: `tests/prune-not-found.test.ts` (the proposal's named suite), 23 cases, 23 passed on DEV Linux (vitest 4.1.10, Node
+22.23.2) with the final files.
+
+## 2. Real entry points (trial user units; `raw/stage1-batched.log`, `raw/stage5.log`)
+
+The shipped unit was run as a **user** unit with only `User=`/`Group=`, the workspace paths and the hardening block
+changed (a user manager cannot apply the sandbox: first attempt `218/CAPABILITIES`, `raw/stage1-attempt1-218.log`). The
+"web service" was a transient user unit `sleep infinity` started with `--working-directory=<fx>/current`.
+
+| Check | Result |
+|---|---|
+| (b) promote before restart: `current` → r2 while the app runs in r1 | run targeted r1 (r1 eligible 3→0, r2 stays 3); after the app restart, r2 (3→0) |
+| (a) prune exit 4 (unreadable `.meta`) | `systemctl start` rc 1, unit `Result=exit-code ExecMainStatus=4`, journal `rc=4 … STOP cannot read …` |
+| (a) tampered pin / app inactive | `ExecMainStatus=5` / `6`, unit failed |
+| (c) failed run → status → pull | `AFLDB_DISK_STATUS LOW … prune_result=exit-code/4 … reasons=prune-failed`, pull rc 1, alarm in the stub sink |
+| (c) stalled run (wrapper blocked on a FIFO lock, still `activating`) | at real time OK `prune_result=running`; at now+16 min `LOW … reasons=prune-stalled>15min`, pull rc 1, alarm |
+| (c) timeout (`TimeoutStartSec` trial drop-in 150 s) | `Result=timeout ExecMainStatus=15`, status `LOW … prune_result=timeout/15 … reasons=prune-failed` |
+| recovery with the timer active | status OK, pull rc 0 (file cap raised to 100,000 for the 54,220 survivor files; with P10's 30,000 it reads `LOW reasons=files>30000`, as it should) |
+
+The pull's `ssh` was a stub running the status script locally (a forced-command stand-in); no email was sent. Real
+delivery is §5 item 5, at installation.
+
+## 3. Timed cleanup trial (§5 item 2), streamanator, 24 cores, ext4 on LVM, warm page cache (no sudo to drop it)
+
+Seed (`scripts/seed.py`): 138,000 eligible entries aged 2 h, each the 7 files of a real persisted 404/308
+(`.html .meta .rsc` + three `.segments/*.segment.rsc` + `__PAGE__.segment.rsc`, ~50 KB, compact page metas) — players
+95,000×404 + 10,000×308, clubs 10,000, venues 10,000, honour-teams 8,000, matches 2,000, seasons 1,500, brownlow 500 — plus
+1,000 sitemap route entries with pretty-printed `"status": 404` metas. Survivors that must stay: 5,000 + 100 + 130 prebuilt
+200s, 2,000 young 404s (< 30 min), 500 aged 404s under the unmanaged `awards/`, 20 sitemap `"status": 200`, 10
+`"status":4040`. Total 1,015,220 files, 12 GB. Each pass ran through the real unit (`systemctl --user start`).
+
+| Run | Script | Seeded eligible | Pass | Elapsed (wrapper / wall) | Exit | Removed | Remaining files | Re-run eligible |
+|---|---|---|---|---|---|---|---|---|
+| A0 | PR #11 `15a97b6a…` | 138,000 | dry run | 514 s / 514.4 s | 0 | 0 | 1,015,220 | — |
+| T1 | PR #11 `15a97b6a…` | 138,000 | `--delete` | **1,139 s / 1,139.0 s** | 0 | 138,000 (11,516,000 KiB) | 54,220 | 0 (re-run 0 s, exit 0) |
+| A1 | batched `04e0c6a0…` | 138,000 | dry run | 70 s / 72.6 s | 0 | 0 | 1,015,220 | — |
+| T2 | batched `04e0c6a0…` | 138,000 | `--delete` | **136 s / 136.3 s** | 0 | 138,000 (11,516,000 KiB) | 54,220 | **0** (re-run 0 s, exit 0) |
+
+After each `--delete`: an independent `find`+`grep` count of aged 404/307/308 metas = 0; survivors intact (7,010 player
+metas = 5,000 + 2,000 + 10; clubs 100; seasons 130; sitemap 20; awards 500); 0 `.html` without a `.meta`.
+
+**Verdict:** the PR #11 script FAILS the owner's threshold (1,139 s > 300 s; one `du` and three `rm` processes per entry).
+The batched script PASSES: exit 0 in 136 s (45% of the 300 s threshold), immediate re-run 0 eligible. Output format and
+totals are identical (same `disk_KiB`).
+
+## 4. Deviation from the proposal
+
+`tools/maintenance/prune-not-found.sh` is **changed** (the proposal said it would be unchanged and pinned `15a97b6a…`).
+The listing phase and every refusal (exit 2/3/4) are as before; per-entry work is builtins only; sizing is one
+`du --files0-from`; deletion runs in chunks of 500 entries (siblings, `.segments`, then `.meta` last); a path outside the
+root now refuses before the first deletion. New sha256 `04e0c6a07e0aef2a8fd8c0098e07b458554da08bb47c88756e267de502d99fe2`,
+pinned in the wrapper. The PR #11 review covered the old loop; the new deletion phase needs its own review before install.
+
+## 5. Raw
+
+`raw/stage1-attempt1-218.log` (sandbox refused under a user manager), `raw/stage1.log` (E1/E2, PR #11 script),
+`raw/stage3-original-script.log` (E3 first attempt + A0/T1), `raw/stage5.log` (reseed, A1/T2, stall E3b),
+`raw/stage1-batched.log` (E1/E2 with the final files). Scripts: `scripts/`. In stage 3's E3 the 20 s trial timeout fired
+while the status script was still counting 1M files (~20 s), so it recorded the timeout, not the running state; stage 4
+repeated it with a FIFO-blocked wrapper and a 150 s timeout.
