@@ -215,14 +215,12 @@ Not done: any systemd unit, the unit sandbox, alarm delivery, production.
 | LOW: the status script measured an unresolvable serving symlink (a link to a directory the user can stat but not enter) as the link alone, and could report OK | Fail closed: the `''` case now clears the target, so `files-unknown,size-unknown` are raised. | `deploy/afldb-disk-status.sh`; the §8 symlink status test extended with this case (skipped as root) |
 | LOW: stale wording (§8 LOW row said this round's changes were not yet run; the kit said the hash was still required; the wrapper said installing needs the owner's acceptance of the hash) | Corrected: the hash was accepted on 6 Dec 2026; "acceptance of the hash is not approval to install" kept wherever it appears. | §8 LOW row; `INSTALL-KIT.md` boundary paragraph; `deploy/afldb-isr-prune.sh` AFLDB_ISR_PRUNE_SHA256 note |
 
-**Owner decision needed (PENDING; not given).** One of:
-
-1. **Accept the residual**, with this text:
-   "I accept that the scheduled prune opens each route-prefix directory by its physical pathname after the serving
-   directory was validated, so a real directory put at that pathname during a run can be pruned in its place; symlink
-   replacements are refused. Hash f4ebfb73… unchanged."
-2. **Code fix instead:** change the prune script to enter the root by descriptor and open `./<prefix>` relative to it;
-   that is a new hash, a new written acceptance of it, and a repeat of the timed trial.
-
-Either way, installation, Phase B and retiring the beta gate remain separate owner decisions, and Astra's re-review of
-this round is due first.
+**Owner decision, 6 Dec 2026: the residual is ACCEPTED.** Offered two options, (1) accept the residual with the drafted
+text or (2) a code fix (enter the root by descriptor and open `./<prefix>` relative to it, with a new hash, a new
+written acceptance and a repeat of the timed trial), the owner chose (1) and wrote (verbatim):
+"I accept that the scheduled prune opens each route-prefix directory by its physical pathname after the serving directory was validated, so a real directory put at that pathname during a run can be pruned in its place; symlink replacements are refused. Hash f4ebfb73… unchanged."
+The prune script to install stays `f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb`; the code fix is
+not taken. This acceptance covers exactly the residual stated above (a real directory at a component of ROOT during a run
+can be pruned in its place; a symlink is refused) and nothing wider. It is **not** approval to install: installation,
+Phase B and retiring the beta gate remain separate owner decisions, and the independent re-review of this round is
+still due first.

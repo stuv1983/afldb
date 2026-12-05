@@ -48,12 +48,12 @@ window, the remaining prefixes are opened in the replacement, pass the script's 
 pruned. A **symlink** put there instead is refused (exit 3, nothing deleted). So the job does **not** guarantee that
 every pruned prefix belongs to the directory object the wrapper validated. The tests pin both cases as a documented
 limit. Closing it needs a change to the pinned bytes (enter the root by descriptor and open `./<prefix>` relative to
-it), hence a new hash, a new owner acceptance and a repeat of the timed trial. Whether to accept the residual or take
-that fix is an owner decision, **PENDING** (`README.md` §9).
+it), hence a new hash, a new owner acceptance and a repeat of the timed trial. **The owner accepted this residual in
+writing on 6 Dec 2026** (`README.md` §9, verbatim) instead of that fix, so the pinned script stays `f4ebfb73…`.
 
 Nothing in the job re-checks containment during the delete phase. **The owner accepted the identity boundary on
-5 Dec 2026 ("accept the identity boundary") and the hash `f4ebfb73…` on 6 Dec 2026; neither decision accepts the
-residual above, and acceptance of the hash is not approval to install.**
+5 Dec 2026 ("accept the identity boundary"), the hash `f4ebfb73…` on 6 Dec 2026 and the residual above on 6 Dec 2026;
+none of these decisions is approval to install, which stays a separate owner decision.**
 
 | File (repository) | Installed as | Host |
 |---|---|---|
