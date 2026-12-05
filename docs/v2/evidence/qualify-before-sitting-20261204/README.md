@@ -1,7 +1,7 @@
 # Qualify an off-host endpoint before a sitting is chosen (4 Dec 2026)
 
 This record traces the scheduling loop and the correction for it. It covers off-host qualification, the first scheduled receipt,
-verifier installation, pinning, review and release. **PREPARED, NOT INSTALLED. Astra: FAIL at `eca6fd06`, corrected in `68698e10` (§8); FAIL at `19dea057`, corrected in `0d94ab4d` (§9); her re-review is pending.** It proposes no sitting
+verifier installation, pinning, review and release. **PREPARED, NOT INSTALLED. Astra: FAIL at `eca6fd06`, corrected in `68698e10` (§8); FAIL at `19dea057`, corrected in `0d94ab4d` (§9); PASS at `7918ef7b` (§10). Merged on 4 Dec as `0ace82f6`.** It proposes no sitting
 date. It is not a release packet, and nothing in it expires on a date.
 
 It does not create a `QUALIFIED-ENDPOINT` or `APPROVAL-*` file. Production was not contacted. Streamanator (denylisted: its `arm` is
@@ -20,7 +20,8 @@ Citations of the form `file:line` are to the base `c3823de1` (draft PR #9 head) 
 | `68698e106c4a664f4274c676837b131cc354eca6` | The correction for Astra's finding (§8): QUALIFY-OFFHOST and OWNER-PROCEDURE procedure text only, plus the new `qbs-redate-export-test.sh`. No executable, pin or verify byte changed. |
 | `19dea05739c81bb27bc88a71c24d2c78665ffa55` | This README §8 and `evidence/local-qbs-redate-export-68698e10.log`. Records only. **The head Astra re-reviewed: FAIL (§9).** |
 | `0d94ab4ddf37416856fbca973c189d26f9af45cb` | The correction for her second verdict (§9): QUALIFY-OFFHOST and OWNER-PROCEDURE text, and the extended `qbs-redate-export-test.sh`. No executable, pin or verify byte changed. |
-| the next commit | This README §9 and `evidence/local-qbs-redate-export-0d94ab4d.log`. Records only. |
+| `7918ef7b7befd2a86ff80a665dc01943d648544c` | This README §9 and `evidence/local-qbs-redate-export-0d94ab4d.log`. Records only. **The head Astra reviewed a third time: PASS (§10).** |
+| `0ace82f682795985b17542363b7c396896c4af7b` | The merge into `main` (parents `449c6faf` and `7918ef7b`), 4 Dec (§10). |
 
 ## 1. The loop, from the records
 
@@ -134,7 +135,7 @@ records. They parse the old core line 18 or use 24–29 Nov dates, and they do n
   30,024,641 B, sha256 `951e6e828989fc0d5c7437d6e93459efe2b1570d8a58bc0e3b639d90cff01b80`, made by `backup.sh --dir … --keep 1000` as `afldb_backup`.
 - Staged on streamanator at `/mnt/ssd/afldb-usb-staging-20261204T011012Z/`.
 - An isolated restore test passed, with 12 of 12 parity values equal to live.
-- Publication to `streamanator:/mnt/backup/afldbBackup(4-12)/` is pending. The owner must create that directory.
+- The owner published the copy to `streamanator:/mnt/backup/afldbBackup(4-12)/` on 4 Dec 2026 (`PUBLISH_OK`, 12:47:54 AEDT).
 
 **It is valuable recovery evidence** (a restorable, parity-checked copy). **It is not** a scheduled-transfer receipt, and **it is not**
 endpoint qualification:
@@ -164,11 +165,11 @@ Do not place it in any endpoint's copy directory `/mnt/ssd/afldb-offhost-prod`. 
 
 | ID | Grade | Finding | State |
 |---|---|---|---|
-| QBS-1 | HIGH | The scheduling loop (§1). Candidate qualification required the sitting window, and each re-dating forced a reinstall on production and on the endpoint. | **Corrected** in A, pending Astra's review and the owner's one-time install |
+| QBS-1 | HIGH | The scheduling loop (§1). Candidate qualification required the sitting window, and each re-dating forced a reinstall on production and on the endpoint. | **Corrected** in A; Astra PASS at `7918ef7b` (§10). The owner's one-time install is still pending |
 | QBS-2 | LOW | When the release rule does not cover a new sitting, row 0's `g0-date` pend text (`SUCC/scripts/r1-ready.sh`:134) still says "owner reinstall". After A, only the wrapper needs re-dating. Changing the text would change `SREV4` and the manifest. | Open: fold it into the next re-dating, which changes the scripts anyway |
 | QBS-3 | LOW | The `c3823de1` `QUALIFY-OFFHOST.md`:169 comment ("only 2026-11-24..29") and the r9–r12 wrapper tests and `g0date` harnesses are dated records. They do not run against these bytes. | **Reopened by Astra at `eca6fd06`:** the active `q-candidate` input line still said only 24–29 Nov. **Fixed in `68698e10`** (§8). The dated harnesses stay superseded by `qbs-wrapper-test.sh` and `qbs-run.sh` |
 | QBS-6 | blocking (Astra) | The printed procedure exported the qualification commit after a re-dating (Astra at `eca6fd06`; residual sites at `19dea057`: OWNER-PROCEDURE row S and §8 summary item 3). | **Corrected** in `68698e10` and `0d94ab4d` (§8, §9) |
-| QBS-7 | LOW | The checker's message for a missing `--pin-rev` still says "the reviewed commit that adds the qualification pin". Its bytes are pinned by `P_ACCEPT` at `REV`, so changing it re-pins `REV` and drops the DEV coverage of the executable bytes. A `QREV` given there after a re-dating is refused (`failed=pin`). | Open: the procedure says to read it as `PINREV` (QUALIFY-OFFHOST §4 step 6, OWNER-PROCEDURE (g)); reword it at the next re-pin. **Needs Astra's acceptance** |
+| QBS-7 | LOW | The checker's message for a missing `--pin-rev` still says "the reviewed commit that adds the qualification pin". Its bytes are pinned by `P_ACCEPT` at `REV`, so changing it re-pins `REV` and drops the DEV coverage of the executable bytes. A `QREV` given there after a re-dating is refused (`failed=pin`). | Open: the procedure says to read it as `PINREV` (QUALIFY-OFFHOST §4 step 6, OWNER-PROCEDURE (g)); reword it at the next re-pin. **Deferral accepted by Astra at `7918ef7b`** (§10) |
 | QBS-8 | blocking (Astra) | The provenance line printed PASS when both commits lacked the pin (empty `git show` output hashed equal). Astra at `19dea057`, R2. | **Corrected** in `0d94ab4d` (§9) |
 | QBS-4 | INFO | `MEL_YEARS` bounds `candidate-g0` to 2026–2030. A reviewed extension and a new zoneinfo check are due before 2031. | Noted |
 | QBS-5 | INFO | Avoid the first Sunday of October as the qualification night (§2). | Noted |
@@ -250,8 +251,9 @@ Q1–Q6 remain accepted.
 **Correction in `0d94ab4ddf37416856fbca973c189d26f9af45cb`** (documents and the test; no executable, pin or verify byte changed):
 - **R1, sites 1 and 2:** row S and summary item 3 now name the current reviewed head that carries the pin (`PINREV`), and `QREV` as
   provenance only.
-- **R1, site 3 (QBS-7, deferred):** `ws-vars` checks `P_ACCEPT` against `$R9/accept/SHA256SUMS` **at `REV`**, the tested
-  revision. Rewording the checker would therefore move `REV` and leave the DEV `qbs2` results no longer covering the executable bytes.
+- **R1, site 3 (QBS-7, deferred):** `ws-stage` compares the sha256 of `$R9/accept/SHA256SUMS` **at `REV`**, the tested
+  revision, with `P_ACCEPT` (OWNER-PROCEDURE `ws-stage`; `ws-vars` only sets the pin value). *(Attribution corrected 5 Dec: this
+  line first named `ws-vars`.)* Rewording the checker would therefore move `REV` and leave the DEV `qbs2` results no longer covering the executable bytes.
   The procedure (QUALIFY-OFFHOST §4 step 6 and OWNER-PROCEDURE (g)) now says to read that message as `PINREV`; the wording changes at
   the next re-pin. This needs Astra's acceptance; the alternative is re-pinning `REV` now, with a DEV re-run.
 - **R2:** the printed line now requires both revisions to be non-empty and both pin lookups (`git rev-parse --verify -q
@@ -274,3 +276,20 @@ Q1–Q6 remain accepted.
 
 The verify tree `c6a60b9e`, the checker directory `59935b5b`, the successor `scripts/` `78026082` and `offhost-pull.sh` `64294960`
 are equal at `eca6fd06` and `0d94ab4d`, so the DEV `qbs2` results still cover the executable bytes.
+
+## 10. Astra's verdict at `7918ef7b` and the merge (4 Dec 2026; recorded 5 Dec)
+
+**Verdict: PASS** at `7918ef7b7befd2a86ff80a665dc01943d648544c`: S1 PASS; S2 the QBS-7 deferral accepted (the checker's message
+for a missing `--pin-rev` is reworded at the next re-pin, and QBS-2 is folded into the next re-dating); S3 PASS. Sources: the
+merge commit message and the `afldb-gate-reviewed` annotation (object `96f19c3f`).
+
+- **Merge:** `0ace82f682795985b17542363b7c396896c4af7b`, GitHub merge commit, 2026-12-04 03:32:50 UTC. Parents `449c6faf`
+  (`main` after PR #10) and `7918ef7b`; tree `f1ed4f6c3478f9c8d360e0b4224665838871a2a3`.
+- **Tag, at the closeout:** the annotated `afldb-gate-reviewed` was object `96f19c3f42e6d8ea99ab188d75f7b214e2f1d8d8`, peeling
+  to `0ace82f6`, then `main`; moved with a lease on `3160fd7d` (which peeled to `449c6faf`). A dated fact: when `main` advances,
+  the tag stays at `0ace82f6` until the next reviewed move.
+- **Bytes:** the verify tree `c6a60b9e`, checker tree `59935b5b`, successor `scripts/` tree `78026082` and `offhost-pull.sh`
+  `64294960` are identical at `d2515d58`, `7918ef7b` and `0ace82f6`, so the DEV `qbs2` results cover the merged executable bytes.
+- **Still owed:** nothing here is installed. The PASS approves no installation, endpoint, date or release. The owner's one-time
+  bundle install (production Phase 3 and the endpoint) and the endpoint nomination remain. QBS-7 stays deferred to the next
+  re-pin and QBS-2 to the next re-dating. Production release and the R6 reboot stay **NO-GO**.
