@@ -8,12 +8,12 @@ NO-GO.** Nothing in this run contacted production, the running DEV app or the DE
 
 ## Pull requests
 
-| PR | Kind | Head | Content |
-|---|---|---|---|
-| #15 | records | `d687d19a` | The owner's four decisions of 5 Dec, as given (base `main` `f66286c3`) |
-| #16 | sealed-plan candidate | `9f8d2f49` | ISSUE-348 runner re-seal candidate, **not approved** |
-| #17 | implementation | `d2efbcf1` | ISSUE-357 P1–P11, install kit and trial evidence |
-| this PR | records | — | Trackers and this evidence, stacked on #15 |
+| PR | Kind | Head as opened, 5 Dec | Current head, 6 Dec | Content |
+|---|---|---|---|---|
+| #15 | records | `d687d19a` | `5e341f9a` (6 Dec review: PASS; its LOWs fixed) | The owner's four decisions of 5 Dec, as given (base `main` `f66286c3`) |
+| #16 | sealed-plan candidate | `9f8d2f49` | `c2dc18b9` (Astra PASS) | ISSUE-348 runner re-seal candidate, **not approved** |
+| #17 | implementation | `d2efbcf1` | `95eec11f` (code `3f3b8da0`; fourth review round, re-review due) | ISSUE-357 P1–P11, install kit and trial evidence |
+| this PR | records | — | the head carrying this line (6 Dec review: PASS; its LOWs fixed) | Trackers and this evidence, stacked on #15 |
 
 ## Records
 
@@ -31,7 +31,7 @@ NO-GO.** Nothing in this run contacted production, the running DEV app or the DE
 | 332 | G0, G0c and G2 instruments rehearsed; G0b liveness reading: last six hourly runs OK and no non-zero result since the 22 Nov install in the lines sampled; continuity over the 13 days was not checked (`SEQUENCE.md`) | Owner's written G0b record |
 | 351 | Wrapper 89/89; DEV rehearsal all seven scenarios PASS | Nomination (deferred); first host-dependent action `QUALIFY-OFFHOST.md:92-95` |
 | 352 | R7 query rehearsed on a disposable PG16 fixture; F-1 (MED): a database whose `stats_reset` is NULL is held under the existing rule; production's values are unknown (the fixture shows PostgreSQL 16 behaviour on a disposable cluster only), so how many are held is not predicted | D-HO-7 at R7 under the existing rule, which already allows retention or a written per-database explanation; no amendment is required (optional evidence improvement: D-1) |
-| 357 | PR #17. Current timing (accepted by Astra, 6 Dec): the review-fixed script `f4ebfb73…` at `f19c4fc5`, non-root DEV Vitest 35/35, wrapper run directly (not through a systemd unit) deleted 138,000 eligible entries in **105.93 s**, exit 0, 0 eligible on the repeat, 54,220 files left. Superseded history: the 136 s trial timed the earlier script `04e0c6a0…` (not the bytes to install); the PR #11 script failed (1,139 s) | Astra's third review of `f19c4fc5` was FAIL (1 HIGH, 2 MED, 1 LOW); fixes `be777fd4` passed 37/37 non-root on DEV (transcript committed); the owner accepted the **P3 hash `f4ebfb73…`** in writing on 6 Dec. Next: Astra review of the new head, then owner-approved installation per the PR's current `INSTALL-KIT.md` |
+| 357 | PR #17. Current timing (accepted by Astra, 6 Dec): the review-fixed script `f4ebfb73…` at `f19c4fc5`, non-root DEV Vitest 35/35, wrapper run directly (not through a systemd unit) deleted 138,000 eligible entries in **105.93 s**, exit 0, 0 eligible on the repeat, 54,220 files left. Superseded history: the 136 s trial timed the earlier script `04e0c6a0…` (not the bytes to install); the PR #11 script failed (1,139 s) | Astra's third review of `f19c4fc5` was FAIL (1 HIGH, 2 MED, 1 LOW); fixes `be777fd4` passed 37/37 non-root on DEV (transcript committed); the owner accepted the **P3 hash `f4ebfb73…`** in writing on 6 Dec. **Fourth review (6 Dec):** the independent review of `db6f19ff` was FAIL (1 MED: the directory-identity guarantee was overstated; the pinned prune opens each prefix by pathname under a root string, so a real directory put at a component of that path during a run receives the remaining prefixes, while a symlink is refused; 2 LOW); PR #15 PASS; PR #18 PASS (LOWs fixed). Fixes at `95eec11f` (code `3f3b8da0`; prune script unchanged; DEV 39/39 non-root, transcript committed; timed trial not repeated). **Next:** independent re-review of `95eec11f`; the owner's decision on the residual (accept, or code fix with a new hash); then installation approval. The residual is not accepted |
 | 362 | deploy-release 64/64; R5 helper pin intact | R5 review (Option 1 or 2) |
 | 367 | 17/17, negative control 6/17 | Production acceptance through the successor release (waits on 351) |
 | 376 | 156/156, negative control 12 ISSUE-376 cases fail | As 367 |
@@ -55,7 +55,7 @@ NO-GO.** Nothing in this run contacted production, the running DEV app or the DE
 
 ## ISSUE-357
 
-PR #17, head `d2efbcf18933f4290068a68032ac49b074d837ad`. Each pass ran once through the real unit on an isolated fixture of
+PR #17, head as opened, 5 Dec: `d2efbcf18933f4290068a68032ac49b074d837ad`; current head, 6 Dec: `95eec11f` (code `3f3b8da0`), after four review rounds (see the 357 row above and the PR's `docs/v2/evidence/issue357-impl-20261205/README.md` §6-§9). The table below is the 5 Dec trial at the opened head. Each pass ran once through the real unit on an isolated fixture of
 1,015,220 files (12 GB) on streamanator:
 
 | Script | Pass | Seeded / eligible | Elapsed | Exit | Files remaining | Re-run eligible |
