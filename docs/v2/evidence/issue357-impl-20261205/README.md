@@ -125,23 +125,28 @@ unit sandbox and delivery of a real alarm email remain installation acceptance s
 
 ## 7. Second review round: Astra's re-review of `cf460e92` (5 Dec 2026; FAIL, 2 HIGH, 3 MED, 1 LOW on this PR)
 
-**Status of these changes: edited on the workstation only. NOT run: no Vitest run, no DEV trial, no systemd unit.**
-Only `bash -n` / `sh -n` syntax checks were made. `tools/maintenance/prune-not-found.sh` is **unchanged**, so the P3
-hash is still `f4ebfb73…540eb` and §6's 106 s timing still describes the bytes that would be installed. The wrapper
-and the status script changed, so the three-script hashes in `raw/review-fix-trial.log` no longer match two of them.
+**Status of these changes (commit `ef3d2a01`): run on DEV Linux (streamanator, as `arm`, uid 1000, disposable workspace
+`/mnt/ssd/afldb-i357-r2-20261205` holding a `git archive` of that commit; removed afterwards).** Vitest: 35 of 35
+passed, exit 0, transcript `raw/rereview-vitest.log` (Node v22.23.2, Vitest 4.1.10, the command, the file hashes and
+every case line; `node_modules` was a symlink to an existing DEV workspace's install). Timed trial repeated with the
+changed wrapper and status script, driver `scripts/rereview-trial.sh`, output `raw/rereview-trial.log`: 138,000
+eligible; dry run 51.22 s; `--delete` 105.93 s, exit 0, 11,516,000 KiB; re-run 0.27 s, 0 eligible; 54,220 files left;
+survivor counts as in §6; closing status `LOW reasons=files>30000`, as expected for that seed. As in §6 the wrapper was
+run directly with a stub `systemctl`, not through a systemd unit, on `/mnt/ssd` with a warm cache. Not done: any
+systemd unit, the unit sandbox, production. `tools/maintenance/prune-not-found.sh` is **unchanged** (`f4ebfb73…540eb`
+in both logs); the wrapper is now `f8fc2f1f…` and the status script `b6c50240…`.
 
 | Finding | Disposition | Where |
 |---|---|---|
 | HIGH 1: deletion follows the validated directory object, not the pathname | **Stated, not changed, in the prune script.** The boundary is directory identity: see the paragraph in `INSTALL-KIT.md` before the file table, repeated in the wrapper header. A pathname-containment guarantee during deletion is not offered: re-checking the path before each chunk would narrow the window, not close it, and would change the P3 bytes. Added in the wrapper (not the pinned script): the serving tree is resolved once and refused (exit 6) unless its physical path lies inside the running release. **Owner decision, 5 Dec 2026 (verbatim): "accept the identity boundary".** No per-chunk re-check is added and the prune script bytes stay as they are. This is the boundary decision only; it is not the written acceptance of the P3 hash (MED 5), which stays open. | `INSTALL-KIT.md`; `deploy/afldb-isr-prune.sh` §1; test "refuses (6) a serving tree that a link takes outside…" |
 | HIGH 2: reinstall and rollback can overlap a deleting run | The kit stops the timer **and** the service and requires proof that no prune process remains before any file is replaced (§2), again before the first start (§3), on the return from Phase B (§5) and in the rollback (§6). | `INSTALL-KIT.md` §2, §3, §5, §6 |
 | MED 3: status OK after a refusal or an interruption | The status script itself now reports a start marker with no run in progress (`prune-interrupted`) and a state directory that is missing or not writable (`prune-state-unwritable`); neither waits for a later wrapper run. An event that cannot be written is said on the journal line. Residual, unchanged: a wrapper refusal on a state directory that is unwritable only inside the unit sandbox shows as the unit's failed result while it lasts; one alarm per sampling pull. | `deploy/afldb-disk-status.sh`, `deploy/afldb-isr-prune.sh`; three new tests |
-| MED 4: the 30/30 Vitest result has no transcript | **Open.** No transcript exists in this evidence; the 30/30 figure in §6 is the author's report of a run whose output was not kept. The suite now has 35 cases (5 added here) and has not been run in this state. Closing this needs a non-root DEV Linux run with the output committed under `raw/` (Node and Vitest versions, the command, the summary). | — |
+| MED 4: the 30/30 Vitest result has no transcript | The 30/30 figure in §6 remains the author's report of a run whose output was not kept. The suite at `ef3d2a01` (35 cases, 5 added here) was run non-root on DEV and its full output is committed: 35 passed. | `raw/rereview-vitest.log`, `scripts/rereview-vitest.sh` |
 | MED 5: written acceptance of the P3 hash | **Open, owner.** Unchanged by this round because the bytes are unchanged. | `INSTALL-KIT.md` |
 | LOW 6: the hash-copy test would miss a return of the original race | New test: a `sha256sum` stub replaces the installed file as soon as the hash is taken; the run must still execute the hashed bytes. | `tests/prune-not-found.test.ts` |
 
 What §6's trial did and did not check, for the record: its survivor checks are **counts** (files remaining, metas per
 prefix, `.html` without `.meta`), not a byte-for-byte comparison of the surviving files.
 
-**Still required before any installation:** a Linux run of the 35-case suite with a kept transcript; a repeat of the
-wrapper/status entry-point checks with the changed scripts; the owner's written acceptance of `f4ebfb73…` (the boundary in
+**Still required before any installation:** the owner's written acceptance of `f4ebfb73…` (the boundary in
 finding 1 was accepted on 5 Dec 2026); and the installation acceptance steps (unit sandbox, alarm email).
