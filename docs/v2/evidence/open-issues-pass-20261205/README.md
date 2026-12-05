@@ -40,7 +40,9 @@ No other machine is named. QUALIFY-OFFHOST deliberately names no candidate.
 **Decision for the owner.** Nominate one machine M, by host name and address, as ISSUE-351's off-host endpoint, attesting that M:
 
 - **Q1:** is physical, or a VM on a hypervisor whose admin accounts and API credentials streamanator never held;
-- **Q2:** has only local storage for `/mnt/ssd/afldb-offhost-prod`, with no NFS, SMB, iSCSI or Ceph;
+- **Q2:** uses no storage that streamanator mounts, exports or administers: `findmnt` and `lsblk` on M show only local devices
+  (no NFS, SMB, iSCSI, Ceph or other network block or file storage, for any mount, not just the copy directory), and
+  `/mnt/ssd/afldb-offhost-prod` is on one of those local devices (QUALIFY-OFFHOST §1 Q2);
 - **Q3:** is administered only with keys and passwords created on the owner's workstation or on M, none ever held by streamanator's `arm`;
 - **Q4:** gives streamanator no administrative route in and no account;
 - **Q5:** can host a non-privileged local pull account `arm` that passes the R8 owner checks (group D accepted as not applicable);
@@ -55,7 +57,8 @@ Missing evidence after nomination, in the order QBS §2 sets:
 4. the pull install on M, under the forced `rrsync -ro` key;
 5. the first genuine scheduled 03:10 receipt (not the first Sunday of October);
 6. `candidate-version` and `candidate-g0`, each exit 3 COMPLETE;
-7. the record (template here), a second reader, and the owner's pin commit `QREV`;
+7. the record (template here), hashed for the pin; then a second reader, and the owner's pin commit `QREV` (both recorded outside
+   the hashed record, see the template's preamble);
 8. merge, tag, then `ws-v7` and `ws-3.13`;
 9. Astra's review.
 
@@ -64,8 +67,10 @@ Only after these do re-dating, review, approval and a sitting follow.
 ## 332: G0b against its exact criterion
 
 **Criterion.** `docs/v2/afl-api-2027-season-operations-successor-2026-11-02.md`, row G0b. It was adopted 22 Nov (Q1), and its
-trigger is "before Opening Round". The row closes on: "The forced-command pull check runs hourly from the owner host (streamanator)
-and one deliberate test alarm has arrived (procedure 04 §4)".
+trigger is "before Opening Round". The row closes on either of two routes: "The forced-command pull check runs hourly from the owner
+host (streamanator) and one deliberate test alarm has arrived (procedure 04 §4); or a written owner record that the per-round manual
+check (section 3) stands in for it". This pass assesses only the first (automated) route. The second, an owner substitution, is
+untaken and remains open to the owner.
 
 **22 Nov evidence** (`docs/v2/evidence/backlog-20261121/SITTING-A1-A2-20261122.md:15`, `:88-90`):
 
@@ -76,7 +81,7 @@ and one deliberate test alarm has arrived (procedure 04 §4)".
 
 An earlier channel-only test, at 2026-11-21T18:19:05Z, also arrived.
 
-**What it proves.** On 22 Nov both clauses held. The hourly forced-command check was installed and ran on schedule with an OK
+**What it proves.** On 22 Nov both clauses of the automated route held. The hourly forced-command check was installed and ran on schedule with an OK
 read, and an alarm raised from the cron environment reached the owner through the chosen channel.
 
 **What it does not prove:**
@@ -84,8 +89,8 @@ read, and an alarm raised from the cron environment reached the owner through th
 - that the job still runs hourly at Opening Round. This pass took no later reading.
 - that a real FAILED or UNKNOWN settle status raises an alarm. The test used the unreachable path, although every non-zero exit
   takes the same alarm branch (`kits/afldb-settle-check.sh:5`).
-- anything in the recorded blind spots: a reboot resets `Result`, `AMBIGUOUS:0` reads OK, and a non-persistent timer reads UNKNOWN
-  (procedure 04 §8).
+- anything in the recorded blind spots: a reboot resets `Result`, `AMBIGUOUS:0` reads OK, and, if the installed nightly timer is
+  not persistent, the check reads UNKNOWN only after a reboot and until that timer next fires (procedure 04 §8, lines 136-138).
 
 **Status.** The closing evidence is present. No record marks G0b closed: `OPEN-ITEMS-AFTER-SITTINGS.md:101` lists 332 as "the
 2027 reviews only" without naming the gate. Recording it closed is left to the owner, ideally with a liveness reading of the

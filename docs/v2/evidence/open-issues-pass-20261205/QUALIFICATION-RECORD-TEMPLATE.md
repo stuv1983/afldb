@@ -8,6 +8,16 @@ Use: the owner copies this file to `review-fixes-r9-20261128/offhost/records/QUA
 slot from M's console or admin path, deletes this preamble, and computes `sha256sum` of the final file for the pin's
 `record-sha256` (Q §4 steps 1 and 3). Leave out secrets: no passwords, no private keys, only fingerprints (Q §4 step 1).
 
+**The hashed record holds only evidence that exists before hashing.** Three items come later and must NOT be written into it,
+because any edit after hashing breaks `record-sha256` and so the pin:
+
+1. the second reader's verdict on the record and on the diff (Q §4 step 4), which reviews the final, hashed bytes;
+2. `QREV`, the full SHA of the commit that adds the record and the pin (Q §4 step 4);
+3. the `ws-v7` (with `PINREV`) and `ws-3.13` lines, run after the pin commit is reviewed (Q §4 step 5).
+
+Record those in the separate sitting or release record that names `QREV` (Q §4 step 4: "the release record names it"), with the
+record's file name and its `record-sha256`, so the qualification record itself is never touched after hashing.
+
 ---
 
 # Qualification record: `<host>`, `<YYYY-MM-DD>`
@@ -18,7 +28,7 @@ slot from M's console or admin path, deletes this preamble, and computes `sha256
 | Address the wrapper connects to (IP literal preferred, Q §4 step 2) | `<address>` |
 | Who administers M (and its hypervisor, if any) | `<name/role>` |
 | Owner | Stu |
-| Second reader (independent reviewer) | `<name>`, `<date>` |
+| Second reader nominated (independent reviewer; the verdict goes in the separate record, see the preamble) | `<name>` |
 
 ## Host key
 
@@ -37,7 +47,7 @@ slot from M's console or admin path, deletes this preamble, and computes `sha256
 
 Statement naming who administers the hypervisor (or "physical machine"): `<sentence>`
 
-## Q2 — local storage only; `/mnt/ssd/afldb-offhost-prod` on a local device
+## Q2 — no storage streamanator mounts, exports or administers; only local devices; `/mnt/ssd/afldb-offhost-prod` on one of them
 
 ```text
 <findmnt -o SOURCE,TARGET,FSTYPE,OPTIONS; lsblk -o NAME,TYPE,SIZE,MODEL,SERIAL>
@@ -94,10 +104,7 @@ Night of `<YYYY-MM-DD>` (not the first Sunday of October, Q §3).
 <candidate-g0 <date> output, with its exit line (exit 3 COMPLETE)>
 ```
 
-## Sign-off
+## End of record
 
-| Item | Value |
-|---|---|
-| Second reader verdict against Q1–Q7, and the diff adds only this record and the pin | `<PASS/FAIL, name, date>` |
-| `QREV` (the qualification commit, Q §4 step 4) | `<full SHA>` |
-| `ws-v7` with `PINREV`, then `ws-3.13` (Q §4 step 5): both PASS, off-host line `qualification=pinned qual-sha256=…` matching the committed pin | `<paste lines>` |
+This line is the last line of the record. Hash the file now (Q §4 step 1). The second reader's verdict, `QREV` and the `ws-v7` /
+`ws-3.13` lines go in the separate sitting or release record (see the preamble), never here.
