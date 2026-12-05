@@ -479,7 +479,7 @@ returns at every future promote, until R1.
 - **Approval text:** "I approve one attended reboot on ________ per procedure 03 (not hostops §6a), console access confirmed on
   ________, fallback ________."
 
-### R7. ISSUE-352 D-HO-7: drop the stale databases (after R3's first verified off-host copy)
+### R7. ISSUE-352 D-HO-7: drop the stale databases (after R3's first verified off-host copy) (SUPERSEDED 5 Dec 2026 (owner decision): not disposal authority; all five databases are retained until a fresh written disposal decision at the attended R7 sitting, earliest Thu 7 Jan 2027; current gate `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3)
 - **SUPERSEDED 5 Dec 2026 (owner decision): this is not disposal authority and must not be run as written. Q5 / D-HO-7 of 22 Nov is not the disposal decision; all five databases are retained until a fresh written disposal decision given at the attended R7 sitting (earliest Thu 7 Jan 2027), and a database whose activity is unexplained is retained. Current gate: `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3. The wording that follows is kept as dated history.** **Pre-check.** The `pg_stat_database` query in the common probe lists the exact names, sizes and `numbackends`, which must
   be 0. Never touch `afldb_prod` or `afldb_restore_test`.
 - **Commands (owner):** `sudo -u postgres dropdb --if-exists afldb_prod_auth_recovery`, then the same for each exact
@@ -529,7 +529,7 @@ One approval per row group in §4, using that row's command. No deletion runs be
 |---|---|---|---|
 | **S1 "no-outage installs"**, about 90 min, daytime | R0, then R1, R2 (test alarm), R3 (attended first runs), R4 (probes), R5 | none expected (R4 is a graceful reload) | after the Q1/Q4/Q5/Q7 answers |
 | **S2 "attended reboot"** | R6 alone | the reboot | after S1 and the first R3 nightly plus pull verified (24–48 h later); console confirmed |
-| **S3 "housekeeping"** | R7 and the production rows of R9 | none | after the first Wednesday verification plus an off-host copy (≤ 8 days after S1) |
+| **S3 "housekeeping"** | R7 and the production rows of R9 | none | after the first Wednesday verification plus an off-host copy (≤ 8 days after S1). **R7: SUPERSEDED 5 Dec 2026 (owner decision): this is not disposal authority and must not be run as written. Q5 / D-HO-7 of 22 Nov is not the disposal decision; all five databases are retained until a fresh written disposal decision given at the attended R7 sitting (earliest Thu 7 Jan 2027), and a database whose activity is unexplained is retained. Current gate: `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3. The R7 timing in this row is kept as dated history.** |
 | **S4 "season opening"** | R8 | none | the window chosen in Q3; by 2027-03-10 |
 
 Caddy, host policy and reboot can share **one** window only if console access is confirmed in advance and R0's off-host copy
