@@ -39,6 +39,8 @@ The documents now carry the new values, marked as candidate, with the old values
 
 The rehearsal ran on streamanator from a clean checkout of `daba3fe9302b3a93ecddfa30765d679b5345cfe9` (the pushed branch head; `git status` was clean). It used the **unmodified** re-sealed runner on a fresh isolated copy (`afldb_v2_r348_reh_test`, cluster `127.0.0.1:61655`), made from a template restored from that backup. The rehearsal overrides are the runner's own `I348_*` variables for root, env file, database, host and python. Driver: `logs/reseal.sh`; output: `logs/reseal-run.log`.
 
+**Evidence files (added after Astra's review of `9f8d2f49`, which found them absent).** `logs/` and `*.log` are gitignored, so the commit that added this README did not carry `logs/reseal.sh`, `logs/reseal-run.log`, `logs/load.log`, `logs/digest-pre.txt`, `logs/digest-post.txt` or `logs/compare.out`. They are force-added in a later commit of this PR, unchanged from the files copied off streamanator on 5 Dec. Until that commit is reviewed, the table below is the candidate author's report. `reseal-run.log` line 1 records `checkout HEAD daba3fe9… status-lines=0`. Byte identity between these copies and the original host files is not independently provable from the repository.
+
 | Step | Result |
 |---|---|
 | `verify` | `VERIFY OK`, rc 0 (tar, 92 sums, 5 tool blobs, pages, reconciliation, child, psycopg, offline `--validate-only` with the parsed-row pin) |

@@ -1,0 +1,40 @@
+checkout HEAD daba3fe9302b3a93ecddfa30765d679b5345cfe9 status-lines=0
+runner sha256 2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61
+postload-check sha256 d75def8c673664e1194b04fd2204a6ad7e44374d2272aa1250f3926feb3323bc
+create-db: afldb_v2_r348_reh_test created from afldb_v2_seq5_tpl_test and marked
+### T1 verify
+AFLDB DraftGuru import (Stage B2-4/5)
+
+validate-only: every input check passed. No database was contacted.
+VERIFY OK
+rc=0
+### T2 digest pre
+DIGEST pre MATCHES
+rc=0
+### T3 postload snap pre
+SNAP pre OK
+rc=0
+### T4 load
+  snapshot   : annual-html-20261122 (42 year pages, sha256 verified)
+    reload guard                          REVIEW  0 pick deletion(s) (0 audited); 0 person deletion(s) (0 audited); 35 audited pick rewrite(s); 35 audited person rewrite(s); 191 original_club_raw change(s) {'INSERT_CLUB': 11, 'INSERT_SCHOOL': 174, 'RENAME_EXPAND': 3, 'REPLACE_CLUB': 3}
+    reload guard effect digest         ff8ef1b8ef900d9ab5b17c89b2f0f85d5b3091e9493456a45b2a5f67cf766452
+import rc=0
+rc=0
+### T5 digest post
+DIGEST post MATCHES
+rc=0
+### T6 postload snap post
+SNAP post OK
+rc=0
+### T7 postload compare
+rc=0
+146
+0
+POSTLOAD RESULT PASS
+### T8 second load (expect STOP 5)
+STOP: load already ran in this sitting (2026-12-05T03:21:16Z); never re-run
+rc=5
+/mnt/ssd/afldb-issue348-reseal-20261205/ev/load.log:0
+/mnt/ssd/afldb-issue348-reseal-20261205/ev/digest-pre.txt:0
+/mnt/ssd/afldb-issue348-reseal-20261205/ev/digest-post.txt:0
+server stopped
