@@ -26,10 +26,12 @@ RECON_SHA=cf49f6a5671155c174d60497372fbf9c1fd15fce01bd9f0d3f3dab8619e0de4e
 CHILD_SHA=d6251609b12f48ad1c48a8bd33482820e606e123f9b12fa16a3769e6b7f15d6e
 LABEL=annual-html-20261122
 # The reviewed tool, by content (the commit id may change on publication; these blobs may not).
-TOOLS="fd7b0abba14bba5de2f2436e60c5ddc6cc52a703204905075fe9750a980e19a2  tools/rebuild/draftguru/import_draftguru.py
+# RE-SEAL CANDIDATE 5 Dec 2026, not approved: import_draftguru.py and draftguru-contract.json re-pinned to the blobs published
+# at f66286c3 (superseded pins fd7b0abb... and cc5e0858..., sealed 22 Nov). Every other value in this file is unchanged.
+TOOLS="fa56694ea677c456917e889532a7dd3a4afe635fb8c4a07c5a45fb4bfe699248  tools/rebuild/draftguru/import_draftguru.py
 af3874e77b9e0c7ebb0ee2fc6a9905c53df217aa802c9a194788b60b8968b21e  tools/rebuild/draftguru/reload_guard.py
 6f2faa37ad44e0b8d548d71672ec33da49ba1df7f5c9e4cc1af5f7080621a046  tools/rebuild/draftguru/parse_draft_snapshot.py
-cc5e0858c60499c61330363c82996b48ad52034b9e0b0177d638d99e1ee44296  tools/rebuild/draftguru/draftguru-contract.json
+9cb11d67a60b106524ca4900acf19eb4fd29acd4d36976ce0d604fac78e044f0  tools/rebuild/draftguru/draftguru-contract.json
 26ca190b3f0f9c7120c506289319b75118a79305c55767f9db7540d6ef22a27c  docs/rebuild-manifests/draftguru/annual-html-20261122.json"
 
 step() { echo "== $* $(date -u +%FT%TZ)"; }
