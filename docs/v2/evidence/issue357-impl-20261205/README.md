@@ -150,3 +150,21 @@ prefix, `.html` without `.meta`), not a byte-for-byte comparison of the survivin
 
 **Still required before any installation:** the owner's written acceptance of `f4ebfb73…` (the boundary in
 finding 1 was accepted on 5 Dec 2026); and the installation acceptance steps (unit sandbox, alarm email).
+
+## 8. Third review round: Astra's review of `f19c4fc5` (6 Dec 2026; FAIL, 1 HIGH, 2 MED, 1 LOW on this PR)
+
+Astra accepted the §7 timing result (the five file hashes in `raw/rereview-vitest.log` match the reviewed revision;
+35/35 non-root; 138,000 entries deleted in 105.93 s, exit 0, zero eligible on the repeat, 54,220 files left).
+
+**Status of these changes: file edits only, NOT run on Linux and not committed.** `tools/maintenance/prune-not-found.sh`
+is again **unchanged** (`f4ebfb73…540eb`), so the P3 hash to accept and the §7 timing stay valid. The wrapper and the
+status script change, so their hashes change from those recorded in §7; the suite grows from 35 to 37 cases. Required
+before this round can pass: a non-root DEV run of `tests/prune-not-found.test.ts` at the new commit with its transcript
+committed under `raw/`.
+
+| Finding | Disposition | Where |
+|---|---|---|
+| HIGH: the wrapper validates one serving directory and hands the prune a pathname that may resolve to another | The wrapper now opens the serving tree once (descriptor 7), checks the physical path **of that open directory** against the running release, and passes the prune `/proc/self/fd/7`; the prune script derives its root from that descriptor (`cd` + `pwd -P`), so a prefix of the serving path moved between the check and the prune cannot redirect it. The prune script is unchanged. The identity boundary the owner accepted is unchanged: the validated directory, moved after the check, is pruned where it now is. | `deploy/afldb-isr-prune.sh` §1; new test "hands the prune the validated serving directory, not its pathname…" (a `sha256sum` stub swaps the release's `.next` for a decoy after the check: the moved original is pruned, the decoy is untouched) |
+| MED: the disk monitor can count and size a serving-path symlink alone | The status script resolves the serving tree to its physical path exactly as the wrapper does and measures that; a tree that resolves outside the running release is not measured and is LOW (`app-tree-outside-release`). | `deploy/afldb-disk-status.sh`; new test "measures the physical serving tree when the serving path is a symlink…" |
+| MED: a reboot during reinstall can restart deletion under the old Phase B configuration | The kit now **disables** the timer (`disable --now`) at §2 and on the return from Phase B, requires `is-enabled` = `disabled`, and enables it only after §3's Phase A mode proof (`enable --now`, unchanged). | `INSTALL-KIT.md` §2, §3, §5 |
+| LOW: the kit still said the revised scripts await Linux testing | The kit now cites the §7 DEV run (35/35, 105.93 s) and names what is still unproven on any host: the unit sandbox and alarm delivery; and that this round's changes are not yet run. | `INSTALL-KIT.md` (opening paragraphs) |

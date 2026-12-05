@@ -10,8 +10,15 @@ Take every file from one checkout of the merge commit of the implementation PR, 
 "tested, unchanged" script of the proposal's §2 pin. This PR replaces those bytes twice: the batched rewrite
 (`04e0c6a0…`, the bytes the 136 s DEV trial timed) and the Astra review fixes (`f4ebfb73…`, held-directory deletion,
 tests 30/30 and a 106 s timed trial on DEV, outside a systemd unit; see `README.md` §6). A review PASS is not that acceptance.
-The second review round (`README.md` §7) left those prune-script bytes unchanged; it changed the wrapper, the status
-script, the tests and this kit, and those changes have **not** been run on Linux yet.
+The second review round (`README.md` §7) left those prune-script bytes unchanged and changed the wrapper, the status
+script, the tests and this kit. Those revisions **were** run on Linux: the non-root DEV run of the reviewed revision
+`f19c4fc5` passed 35/35 (`raw/rereview-vitest.log`), and the wrapper, run directly with a stub `systemctl`, deleted
+138,000 eligible entries in 105.93 s, exit 0, with zero eligible on the immediate repeat (`README.md` §7). The third
+review round (`README.md` §8) again leaves the prune-script bytes unchanged; its wrapper, status-script and test
+changes have **not** been run on Linux yet. **Still unproven on any host, by design of the DEV trial:** the systemd
+sandbox of the unit (`ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=`; the DEV trial could not apply
+it under a user manager), which §3's first manual run and Phase B's first `mode=delete` run test; and delivery of the
+alarm email, which §4's delivery test proves.
 
 **What the prune script protects, exactly (re-review finding 1), so the acceptance is of the right thing.** It
 enforces directory *identity*, not pathname containment. Each route-prefix directory is checked once (physical path
@@ -19,8 +26,12 @@ exactly `<root>/<prefix>`), held open, and every deletion happens inside that he
 the prefix's pathname afterwards (a symlink to another release, a new directory) is never touched; but a prefix
 directory that is itself renamed or moved on the same filesystem after its check is still pruned where it now is, even
 if that is outside the release. The script also resolves the path it is given before checking it, so run by hand on a
-path that passes through a link it prunes the resolved tree. The scheduled wrapper narrows that: it resolves the
-serving tree once and refuses (exit 6) unless the physical path lies inside the running release. Nothing in the job
+path that passes through a link it prunes the resolved tree. The scheduled wrapper narrows that: it opens the
+serving tree once, refuses (exit 6) unless the physical path of that open directory lies inside the running release,
+and hands the prune script that same open directory (`/proc/self/fd/7`), never the pathname again, so a prefix of the
+serving path moved between the check and the prune cannot make the prune start elsewhere (third review, HIGH). The
+identity boundary is unchanged: the validated directory, if itself moved after the check, is pruned where it now is.
+Nothing in the job
 re-checks containment during the delete phase. **The owner accepted this boundary on 5 Dec 2026 ("accept the identity
 boundary"); that decision does not accept the hash, which is still required above.**
 
@@ -47,23 +58,28 @@ in the forced command (step 4) to the owner's amended values instead of shipping
 
 ## 2. Production files (as `arm`, no sudo, after the stop below)
 
-**On every reinstall or update, first stop the job and prove it has stopped (owner, sudo).** Replacing the scripts
-under an enabled timer, or under a run that is still deleting, is not covered by the mode proof in §3: that proof is
-about the *next* start. On a first install the units do not exist yet; the `stop` then reports that and the checks
-below still apply.
+**On every reinstall or update, first DISABLE and stop the job and prove it has stopped (owner, sudo).** Replacing
+the scripts under an enabled timer, or under a run that is still deleting, is not covered by the mode proof in §3:
+that proof is about the *next* start. Stopping alone is not enough: a timer that is stopped but still enabled is
+started again by a reboot, and during a reinstall from Phase B the previous delete drop-in may still be in force
+(third review, MED). So the timer is **disabled** here and stays disabled until §3 has verified the Phase A
+configuration and enables it. On a first install the units do not exist yet; `disable`/`stop` then report that and
+the checks below still apply.
 
 ```
-sudo systemctl stop afldb-isr-prune.timer afldb-isr-prune.service
+sudo systemctl disable --now afldb-isr-prune.timer
+sudo systemctl stop afldb-isr-prune.service
+systemctl is-enabled afldb-isr-prune.timer
 systemctl show afldb-isr-prune.timer afldb-isr-prune.service -p Id -p ActiveState -p SubState
 pgrep -u arm -fa 'afldb-isr-prune\.sh|prune-not-found\.sh' || echo no-prune-process
 ```
 
-Required before any file is replaced: the timer is `inactive` (or not loaded); the service is `inactive` or `failed`,
-never `activating` or `deactivating`; and the last line is `no-prune-process`. `systemctl stop` returns only when the
-stop job has finished (the run receives SIGTERM, the wrapper records a `terminated` event, and the next status pull
-reports it: expected). **If a process is still listed, stop here**: wait and repeat the two checks; do not replace
-files. The timer stays stopped until §3 starts it again; a reboot before then would start an enabled timer, so if the
-host restarts mid-install begin again from this step.
+Required before any file is replaced: `is-enabled` prints `disabled` (or the unit is not found, on a first install);
+the timer is `inactive` (or not loaded); the service is `inactive` or `failed`, never `activating` or
+`deactivating`; and the last line is `no-prune-process`. `systemctl stop` returns only when the stop job has finished
+(the run receives SIGTERM, the wrapper records a `terminated` event, and the next status pull reports it: expected).
+**If a process is still listed, stop here**: wait and repeat the checks; do not replace files. A reboot mid-install
+no longer restarts deletion (the timer is disabled), but if the host restarts, repeat these checks before going on.
 
 ```
 install -d -m 700 /home/arm/afldb-ops-prod /home/arm/afldb-ops-prod/state
@@ -94,8 +110,9 @@ systemctl cat afldb-isr-prune.service | grep -n AFLDB_ISR_PRUNE_MODE
 Required, all three: the directory does not exist; `DropInPaths=` is empty and `Environment=` contains
 `AFLDB_ISR_PRUNE_MODE=dry-run` and no `AFLDB_ISR_PRUNE_MODE=delete`; `systemctl cat` shows exactly one
 `AFLDB_ISR_PRUNE_MODE` line, the base unit's `dry-run`. **Anything else: stop. Do not start the service.** Remove the
-drop-in (§6), `daemon-reload`, and repeat this check from the top. On a reinstall also repeat §2's two stop checks
-here (timer `inactive`, `no-prune-process`): the mode proof is only worth something if nothing started in between.
+drop-in (§6), `daemon-reload`, and repeat this check from the top. On a reinstall also repeat §2's stop checks here
+(timer `disabled` and `inactive`, `no-prune-process`): the mode proof is only worth something if nothing started in
+between.
 Only then:
 
 ```
@@ -152,10 +169,11 @@ production, which has no mail transport) and a new decision.
   then confirm the mode before the next tick: `systemctl show afldb-isr-prune.service -p DropInPaths -p Environment`
   shows the drop-in and `AFLDB_ISR_PRUNE_MODE=delete`. The first `mode=delete` run is the first test that the sandbox
   permits deletion in the running release. At least 7 consecutive days of `rc=0` lines with `mode=delete`.
-  Back to Phase A: first §2's stop and its two checks (a run started in delete mode keeps deleting after the drop-in
-  is gone), then `sudo rm /etc/systemd/system/afldb-isr-prune.service.d/phase-b-delete.conf`,
+  Back to Phase A: first §2's disable, stop and checks (a run started in delete mode keeps deleting after the drop-in
+  is gone, and an enabled timer would restart on a reboot before the drop-in is removed), then
+  `sudo rm /etc/systemd/system/afldb-isr-prune.service.d/phase-b-delete.conf`,
   `sudo rmdir /etc/systemd/system/afldb-isr-prune.service.d`, `sudo systemctl daemon-reload`, then the §3 mode check,
-  and only then `sudo systemctl start afldb-isr-prune.timer`.
+  and only then `sudo systemctl enable --now afldb-isr-prune.timer`.
 - §5 items 3 (seeded beta-cookie 404s removed and still 404) and 4 (`release.mjs` VERIFY PASS after a prune) are run on
   production during Phase B. Item 2 (timed cleanup) is the DEV trial in `README.md` here.
 

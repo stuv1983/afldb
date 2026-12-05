@@ -15,7 +15,9 @@
 #   - free space on the release filesystem < AFLDB_DISK_MIN_FREE_GIB (20);
 #   - the serving server/app tree holds > AFLDB_DISK_MAX_APP_FILES (30000) files or > AFLDB_DISK_MAX_APP_MIB (2048) MiB,
 #     or either measurement did not complete (find or du reported an error, for example an unreadable subtree: a
-#     partial count is never accepted);
+#     partial count is never accepted). The tree is measured at its PHYSICAL path, resolved as afldb-isr-prune.sh
+#     resolves it, so a serving path that is a symlink is followed; one that resolves outside the running release is
+#     not measured (app-tree-outside-release);
 #   - no completed prune is recorded, the last completed prune exited non-zero, or it completed more than
 #     AFLDB_DISK_MAX_PRUNE_AGE_MIN (120) min ago. Completion is what the wrapper writes to isr-prune.last AFTER the prune
 #     script returned: a lock skip (exit 75, which the unit counts as success) and a timer trigger do not refresh it;
@@ -89,7 +91,17 @@ if [ -n "$release" ]; then
       ;;
   esac
   target="$release/.next/standalone/.next/server/app"
-  if [ -d "$target" ]; then
+  # Measure the directory the prune works on, not a link to it (Astra third review of PR #17, MED): find and du do not
+  # follow a symlink given as their operand, so a serving path that is a link would count and size the link alone and
+  # an oversized tree could report OK. Resolve it to its physical path exactly as afldb-isr-prune.sh does, with the same
+  # rule: a tree that resolves outside the running release is not measured and is LOW (app-tree-outside-release).
+  real="$(cd -P -- "$target" 2>/dev/null && pwd -P)" || real=""
+  case "$real" in
+    "$release"/?*) target=$real ;;
+    '') ;;
+    *) low app-tree-outside-release; target="" ;;
+  esac
+  if [ -n "$target" ] && [ -d "$target" ]; then
     # Accept a measurement only when the traversal itself succeeded: find and du exit non-zero when a subtree cannot
     # be read, and their partial output would understate the tree (no pipe here, so the status is find's and du's own).
     if dots="$(find "$target" -type f -printf . 2>/dev/null)"; then app_files=${#dots}; fi

@@ -9,9 +9,12 @@
 #      release dir is that process's working directory (/proc/<MainPID>/cwd). systemd resolves WorkingDirectory=
 #      (`/home/arm/afldb-releases/current` on production) once, at start, so after a promote-before-restart `current`
 #      can name a release the server is not writing to; the process cwd cannot. Not active / no PID / unreadable cwd:
-#      refuse (exit 6), never guess. The serving tree <release>/.next/standalone/.next/server/app is then resolved to
-#      its physical path, which must lie inside that release directory (a link that leaves the release: exit 6), and
-#      the physical path is what the prune script is given. This is checked ONCE, at this point. What the prune script
+#      refuse (exit 6), never guess. The serving tree <release>/.next/standalone/.next/server/app is then OPENED once
+#      (descriptor 7) and its physical path, read through that descriptor, must lie inside that release directory (a
+#      link that leaves the release: exit 6). The prune script is given /proc/self/fd/7, the directory that was
+#      checked, never the pathname again (Astra third review of PR #17, HIGH: a pathname handed over after the check
+#      could resolve to a different directory if a prefix of it was moved in between). The summary line names the
+#      physical path. Containment is checked ONCE, at this point. What the prune script
 #      enforces afterwards is directory IDENTITY, not pathname containment: it holds each prefix directory open and
 #      deletes inside that directory object, so a prefix directory renamed or moved (same filesystem) after its check
 #      is still pruned where it now is, even outside the release, and whatever replaced it at the old pathname is not
@@ -112,8 +115,17 @@ target="$release/.next/standalone/.next/server/app"
 if [ ! -d "$target" ]; then
   say "REFUSED $target (from $app_unit MainPID $pid) is not a directory"; event refused 6; exit 6
 fi
+# Open the serving tree ONCE, on descriptor 7, and from here on refer to it only through that descriptor (Astra
+# third review of PR #17, HIGH): the containment check below and the prune script both see the directory object that
+# was opened, never a second resolution of the pathname. 7 is inherited by the prune script, which is given
+# /proc/self/fd/7 and derives its root from it (`cd` + `pwd -P`), so a prefix directory of the serving path renamed
+# or replaced after this point cannot make the prune start from a different directory.
+if ! { exec 7< "$target"; } 2>/dev/null; then
+  say "REFUSED cannot open $target (from $app_unit MainPID $pid)"; event refused 6; exit 6
+fi
+held=/proc/self/fd/7
 # The physical serving tree must lie inside the running release: a link in that path may not lead out of it.
-real="$(cd -- "$target" 2>/dev/null && pwd -P)" || real=""
+real="$(cd -P -- "$held" 2>/dev/null && pwd -P)" || real=""
 case "$real" in
   "$release"/?*) target=$real ;;
   *) say "REFUSED $target resolves to ${real:-nothing readable}, outside the running release $release"; event refused 6; exit 6 ;;
@@ -148,7 +160,7 @@ put "$state_dir/isr-prune.started" "$start" \
 # systemd stops a run past TimeoutStartSec with SIGTERM to the whole control group: the prune dies, then this runs.
 trap 'event terminated 143; rm -f "$state_dir/isr-prune.started"; exit 143' TERM INT HUP
 rc=0
-bash "$pinned" "$target" "${mode_args[@]}" --min-age-minutes "$min_age" >"$out" 2>&1 || rc=$?
+bash "$pinned" "$held" "${mode_args[@]}" --min-age-minutes "$min_age" >"$out" 2>&1 || rc=$?
 end=$(date +%s)
 elapsed=$(( end - start ))
 last="$(tail -n 1 "$out")"

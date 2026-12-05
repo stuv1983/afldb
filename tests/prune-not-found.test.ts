@@ -606,6 +606,37 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     expect(ok.stdout).toContain(`target=${realpathSync(inner)} |`);
   });
 
+  // Astra third review of PR #17, HIGH: the wrapper must hand the prune the directory it validated, not a pathname that
+  // may resolve elsewhere by then. A `sha256sum` stub (run after the containment check, before the prune) moves the
+  // validated release's .next away and puts a decoy tree with its own aged 404 entry at the same pathname. The prune
+  // must work in the validated (moved) directory and leave the decoy untouched.
+  it('hands the prune the validated serving directory, not its pathname: a swap after the check does not redirect it', () => {
+    const a = release('r1');
+    release('decoy');
+    startApp(join(ws, 'releases', 'r1'));
+    const r1Next = join(ws, 'releases', 'r1', '.next');
+    const movedNext = join(ws, 'releases', 'r1-moved-next');
+    const decoyNext = join(ws, 'releases', 'decoy', '.next');
+    const realSha = spawnSync('sh', ['-c', 'command -v sha256sum'], { encoding: 'utf8' }).stdout.trim();
+    writeFileSync(join(ws, 'bin', 'sha256sum'), [
+      '#!/bin/sh',
+      `"${realSha}" "$@"; rc=$?`,
+      `mv "${r1Next}" "${movedNext}" && mv "${decoyNext}" "${r1Next}"`,
+      'exit $rc',
+      '',
+    ].join('\n'));
+    chmodSync(join(ws, 'bin', 'sha256sum'), 0o755);
+    const r = wrap({ AFLDB_ISR_PRUNE_MODE: 'delete' });
+    expect(existsSync(join(movedNext, 'standalone', '.next', 'server', 'app', 'players', 'ok-2.meta')), 'the swap happened').toBe(true);
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.stdout).toContain(`target=${a} |`);
+    expect(r.stdout).toMatch(/\| deleted: entries=1 disk_KiB=\d+\n$/);
+    // the validated directory (now moved) was pruned; the decoy now at the old pathname was not
+    expect(existsSync(join(movedNext, 'standalone', '.next', 'server', 'app', 'players', 'gone-r1-1.meta'))).toBe(false);
+    expect(existsSync(join(a, 'players', 'gone-decoy-1.meta'))).toBe(true);
+    expect(existsSync(join(a, 'players', 'gone-decoy-1.html'))).toBe(true);
+  });
+
   // Astra re-review of PR #17, finding 3: a refusal that cannot be recorded is still said on the journal line.
   it.skipIf(process.getuid?.() === 0)('a state directory that cannot be written refuses (7) and says the event was not recorded', () => {
     release('r1');
@@ -761,6 +792,28 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
       } finally {
         chmodSync(hidden, 0o755);
       }
+    });
+
+    // Astra third review of PR #17, MED: the status measures the directory the wrapper prunes, not a link to it.
+    it('measures the physical serving tree when the serving path is a symlink, and is LOW when it leaves the release', () => {
+      const inner = join(ws, 'releases', 'r2', 'real-app');
+      mkdirSync(join(inner, 'players'), { recursive: true });
+      for (let i = 0; i < 6; i++) writeFileSync(join(inner, 'players', `p${i}.html`), 'x'.repeat(4096));
+      mkdirSync(join(ws, 'releases', 'r2', '.next', 'standalone', '.next', 'server'), { recursive: true });
+      symlinkSync(inner, join(ws, 'releases', 'r2', '.next', 'standalone', '.next', 'server', 'app'));
+      startApp(join(ws, 'releases', 'r2'));
+      const r = st();
+      expect(r.status, r.stdout).toBe(0);
+      expect(r.stdout).toMatch(/ app_files=6 /);
+      expect(st({ AFLDB_DISK_MAX_APP_FILES: '5' }).stdout).toMatch(/app_files=6 .*reasons=files>5\n$/);
+      // a serving path that a link takes out of the running release is not measured and raises the alarm
+      const outside = release('elsewhere');
+      mkdirSync(join(ws, 'releases', 'r3', '.next', 'standalone', '.next', 'server'), { recursive: true });
+      symlinkSync(outside, join(ws, 'releases', 'r3', '.next', 'standalone', '.next', 'server', 'app'));
+      startApp(join(ws, 'releases', 'r3'));
+      const out = st();
+      expect(out.status).toBe(1);
+      expect(out.stdout).toMatch(/app_files=unknown app_mib=unknown .*reasons=app-tree-outside-release,files-unknown,size-unknown\n$/);
     });
 
     it('LOW on the disk thresholds and when the web service is down', () => {
