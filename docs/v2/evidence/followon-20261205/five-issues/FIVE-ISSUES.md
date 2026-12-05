@@ -186,8 +186,8 @@ left for Claude to do on DEV.
 
 ## Owner decisions needed
 
-- **D-1 (352):** accept the F-1 amendment (record `pg_postmaster_start_time()`; resolve a NULL `stats_reset` by establishing the last
-  unclean start from the PostgreSQL log or by written acceptance), or keep the rule as written knowing all five will likely HOLD.
+- **D-1 (352), optional, not a gate:** add the F-1 evidence improvement (record `pg_postmaster_start_time()`; support a drop despite a NULL `stats_reset` by establishing the last
+  unclean start from the PostgreSQL log or by written acceptance), or keep the rule as written: it holds each database whose production value is NULL (values unknown) and already allows retention or a written explanation.
 - **D-HO-7 (352):** the fresh written disposal decision, archive-first, and whether R7 waits for R6 (unchanged, pending).
 - **R5 (362):** Option 1 or 2 at the review; whether to hold the review before 7 Jan (only if the leave constraint is lifted in writing).
 - **351:** nomination (deferred) and production Phases 0–2.
