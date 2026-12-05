@@ -36,9 +36,10 @@ Reason classes: (i) reserved owner window only; (ii) fresh upstream data; (iii) 
 ## 2. ISSUE-348 rehearsal (5 Dec 2026, streamanator, revision `f66286c3`)
 
 Workspace `/mnt/ssd/afldb-followon-20261205-seq` (0700); checkout = `git archive` of `f66286c3` (tar sha256 `8e454ad1…68ce`), plus a
-git checkout `gcand` detached at `f66286c3` (content equal except `__pycache__`). Input: the newest verified off-host copy
+git checkout `gcand` detached at `f66286c3` (content equal except `__pycache__`). Input: a verified off-host copy
 `afldb_prod-20261205-022542.dump` (sha256 `50f22abb8fb465b40066c13f22b37c8d165fe73929af11181ed4a375b85fdb50`, sidecar equal,
-`.verified-` marker present), restored with exit 0 and 0 stderr lines; ledger 118, nothing to migrate; `seasons` max 2026;
+`.verified-` marker present), restored with exit 0 and 0 stderr lines (the driver selects this fixed filename, so the
+evidence does not show that no newer verified copy existed; corrected 6 Dec 2026 as in PR #16, earlier wording "the newest"); ledger 118, nothing to migrate; `seasons` max 2026;
 6,853 draft picks; 106 `import_batches`. Driver `logs/seq.sh` (sha256 `d79c185a…fb0d`). Logs: `logs/run-*.log`.
 
 | Run | Outcome | Log |
