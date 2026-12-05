@@ -25,16 +25,16 @@ Recomputed in run d from the committed Git blobs (LF; reviewer F-012) on the wor
 | Guard report `sealed/guard-report-annual-html-20261122.json` | `91d1da0e9f394f26df513df8e8f03835b93623867bc1cd995fa0a719754150a4` | equal (tracked) |
 | Transfer archive `i348-transfer.tar` | `478d4f809204f329251e9f58d03f1ab8a7491cb51f710c90a5b27f51aea77afb` | **not tracked**: on streamanator `/mnt/ssd/afldb-backlog-20261122b-348/seal/i348-transfer.tar` (preserved workspace); recomputed there read-only in run d (§1a) |
 | `sealed/i348-transfer.SHA256SUMS` (92 lines) | `632aefe9024253acd86e967d9285f3f81656788cc20bdbc5a893d3d3de951326` | equal (tracked) |
-| Runner `sealed/i348-load.sh` | `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d` | equal (tracked) |
+| Runner `sealed/i348-load.sh` | **RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61` (superseded: `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d`) | re-seal: only the two tool pins below changed (`../../issue348-reseal-20261205/README.md`) |
 | Digest SQL `sealed/draftguru-surface-digest.sql` | `ae742dcc1cae5f5429e1e8c6a022b27c960ab1f89761f2d90b7456d9746e1dd0` | equal (tracked) |
 | Contract pin parsed rows (`parsed/rows.jsonl`) | `7f73f2cc3fa7fdfb14345868891ef09f9ae58d3e448e231afc0fec1174fd6f40` | inside the transfer tar (checked by the runner's `verify` against `SHA256SUMS`) |
 | Pin robots.txt | `d3bdd06996b60f3806e7ebe732d8c12951b9a4b640706bbbfb77d258a695413b` | inside the transfer tar |
 | Bridge child (GAP-029 S2) | `d6251609b12f48ad1c48a8bd33482820e606e123f9b12fa16a3769e6b7f15d6e` | inside the transfer tar; the runner checks it |
 | R0 dump (rehearsal base) `afldb_prod-20261122-025248.dump` | `26db476126b8a2e5474a452d5bfdb9b790031a11e797481065e37041c1761d8b` | from the R0 record; not recomputed |
-| Tool blobs (the runner checks these, not the commit id): `import_draftguru.py` | `fd7b0abba14bba5de2f2436e60c5ddc6cc52a703204905075fe9750a980e19a2` | equal at HEAD (published in `731a5025`) |
+| Tool blobs (the runner checks these, not the commit id): `import_draftguru.py` | **RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `fa56694ea677c456917e889532a7dd3a4afe635fb8c4a07c5a45fb4bfe699248` (published at `f66286c3`; superseded: `fd7b0abba14bba5de2f2436e60c5ddc6cc52a703204905075fe9750a980e19a2`, published in `731a5025`, changed by `1d3b3f19`/`2bec8060`) | re-seal |
 | `reload_guard.py` | `af3874e77b9e0c7ebb0ee2fc6a9905c53df217aa802c9a194788b60b8968b21e` | equal |
 | `parse_draft_snapshot.py` | `6f2faa37ad44e0b8d548d71672ec33da49ba1df7f5c9e4cc1af5f7080621a046` | equal |
-| `draftguru-contract.json` | `cc5e0858c60499c61330363c82996b48ad52034b9e0b0177d638d99e1ee44296` | equal |
+| `draftguru-contract.json` | **RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `9cb11d67a60b106524ca4900acf19eb4fd29acd4d36976ce0d604fac78e044f0` (superseded: `cc5e0858c60499c61330363c82996b48ad52034b9e0b0177d638d99e1ee44296`) | re-seal |
 | `sealed/expected-pre.txt` / `expected-post.txt` (not in SEALED-PLAN §1; the runner diffs against them) | `97a3230ea2791f85b610dfbec381f7e91c904afaebc077cd7fba4ebeef6daeec` / `454b67e564532387c105bdd5cde882b9205558c30b81ab174e276839d1151ef0` | computed in run d |
 
 ### 1a. Transfer tar on streamanator
@@ -292,6 +292,6 @@ bridge child and the owner's three club rulings. A fresh acquisition would be a 
 > `LOAD-WINDOW-PROPOSAL.md` §1 (manifest `26ca190b3f0f9c7120c506289319b75118a79305c55767f9db7540d6ef22a27c`, effect
 > `ff8ef1b8ef900d9ab5b17c89b2f0f85d5b3091e9493456a45b2a5f67cf766452`, reconciliation `cf49f6a5671155c174d60497372fbf9c1fd15fce01bd9f0d3f3dab8619e0de4e`,
 > tar `478d4f809204f329251e9f58d03f1ab8a7491cb51f710c90a5b27f51aea77afb`, SHA256SUMS `632aefe9024253acd86e967d9285f3f81656788cc20bdbc5a893d3d3de951326`,
-> runner `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d`, digest SQL `ae742dcc1cae5f5429e1e8c6a022b27c960ab1f89761f2d90b7456d9746e1dd0`)
+> runner `2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61` [RE-SEAL CANDIDATE 5 Dec 2026, not approved; superseded `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d`], digest SQL `ae742dcc1cae5f5429e1e8c6a022b27c960ab1f89761f2d90b7456d9746e1dd0`)
 > (or the re-sealed values if §3a's refresh was needed), in an attended window on ____________, after a fresh verified backup.
 > Groups (f)-(k) are included as declared in R-5 and rehearsed: I confirm them / I do not (strike one).
