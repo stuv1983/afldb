@@ -11,14 +11,23 @@
 #      can name a release the server is not writing to; the process cwd cannot. Not active / no PID / unreadable cwd:
 #      refuse (exit 6), never guess. The serving tree <release>/.next/standalone/.next/server/app is then OPENED once
 #      (descriptor 7) and its physical path, read through that descriptor, must lie inside that release directory (a
-#      link that leaves the release: exit 6). The prune script is given /proc/self/fd/7, the directory that was
-#      checked, never the pathname again (Astra third review of PR #17, HIGH: a pathname handed over after the check
-#      could resolve to a different directory if a prefix of it was moved in between). The summary line names the
-#      physical path. Containment is checked ONCE, at this point. What the prune script
-#      enforces afterwards is directory IDENTITY, not pathname containment: it holds each prefix directory open and
-#      deletes inside that directory object, so a prefix directory renamed or moved (same filesystem) after its check
-#      is still pruned where it now is, even outside the release, and whatever replaced it at the old pathname is not
-#      touched (Astra re-review of PR #17, finding 1).
+#      link that leaves the release: exit 6). The prune script is given /proc/self/fd/7 (Astra third review of PR #17,
+#      HIGH), so the root it STARTS from is the physical path of the directory that was checked, read when the prune
+#      starts. It is not held as a directory object beyond that point: the pinned prune script (prune-not-found.sh:84)
+#      turns the descriptor into a pathname string ROOT (`cd` + `pwd -P`) and opens each route prefix BY PATHNAME,
+#      `$ROOT/<prefix>` (:99-102), one after another, listing each before opening the next. The summary line names
+#      the physical path. Containment is checked ONCE, at this point.
+#      What is guaranteed (Astra fourth review of PR #17, MED): every pruned prefix directory was, when the prune
+#      opened it, physically at <ROOT>/<prefix>, where ROOT is the physical path of the validated directory when the
+#      prune started; after that open the prefix is held, and deletion happens inside that directory object, so a
+#      prefix directory renamed or moved (same filesystem) after its open is still pruned where it now is, even
+#      outside the release, and whatever replaced it at the old pathname is not touched (Astra re-review of PR #17,
+#      finding 1). What is NOT guaranteed: that every pruned prefix belongs to the directory object this wrapper
+#      validated. If a component of ROOT is replaced by a REAL directory (not a symlink) while earlier prefixes are
+#      being listed (seconds on a large tree), the remaining prefixes are opened in the replacement, pass the
+#      prune's own physical-path check, and are pruned. A symlink put there instead is refused (the prune exits 3,
+#      nothing deleted). Closing that residual needs a change to the pinned bytes (enter the root by descriptor and
+#      open ./<prefix> relative to it), hence a new hash and a new acceptance; the tests pin it as a documented limit.
 #   2. Copy the pinned prune script ONCE into a private temp file, check THAT COPY against its sha256
 #      (AFLDB_ISR_PRUNE_SHA256) and later execute the same copy: the bytes that run are the bytes that were hashed, even
 #      if the installed file is replaced in between (a concurrent reinstall is enough). Missing, unreadable or
@@ -53,7 +62,7 @@
 #
 # Environment (defaults are the production install; tests and the DEV trial override them):
 #   AFLDB_ISR_PRUNE_SCRIPT  /home/arm/afldb-ops-prod/prune-not-found.sh
-#   AFLDB_ISR_PRUNE_SHA256  f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb (the batched, held-directory script of the ISSUE-357 implementation PR after the Astra review fixes; was 04e0c6a0... at the reviewed head d2efbcf1 and 15a97b6a... at PR #11. NOT the bytes the owner's P3 row names: installing needs the owner's acceptance of this hash)
+#   AFLDB_ISR_PRUNE_SHA256  f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb (the batched, held-directory script of the ISSUE-357 implementation PR after the Astra review fixes; was 04e0c6a0... at the reviewed head d2efbcf1 and 15a97b6a... at PR #11. NOT the bytes the owner's P3 row names; the owner accepted this hash in writing on 6 Dec 2026, and acceptance of the hash is not approval to install)
 #   AFLDB_ISR_PRUNE_MODE    dry-run | delete            (default dry-run)
 #   AFLDB_ISR_PRUNE_MIN_AGE minutes, passed as --min-age-minutes (default 30)
 #   AFLDB_ISR_PRUNE_LOCK    /home/arm/afldb-ops-prod/state/isr-prune.lock
@@ -116,10 +125,13 @@ if [ ! -d "$target" ]; then
   say "REFUSED $target (from $app_unit MainPID $pid) is not a directory"; event refused 6; exit 6
 fi
 # Open the serving tree ONCE, on descriptor 7, and from here on refer to it only through that descriptor (Astra
-# third review of PR #17, HIGH): the containment check below and the prune script both see the directory object that
-# was opened, never a second resolution of the pathname. 7 is inherited by the prune script, which is given
-# /proc/self/fd/7 and derives its root from it (`cd` + `pwd -P`), so a prefix directory of the serving path renamed
-# or replaced after this point cannot make the prune start from a different directory.
+# third review of PR #17, HIGH): the containment check below and the prune script's START both see the directory
+# object that was opened, not a second resolution of the serving pathname. 7 is inherited by the prune script, which
+# is given /proc/self/fd/7 and derives its root from it (`cd` + `pwd -P`), so a component of the serving path renamed
+# or replaced between this check and the prune's start does not change where the prune starts. The prune then holds
+# ROOT as a pathname string and opens each prefix by `$ROOT/<prefix>`: a real directory put at a component of that
+# path while the prune is listing earlier prefixes receives the remaining prefixes (a symlink is refused, exit 3).
+# That residual is in the pinned bytes, not here; see the header, step 1.
 if ! { exec 7< "$target"; } 2>/dev/null; then
   say "REFUSED cannot open $target (from $app_unit MainPID $pid)"; event refused 6; exit 6
 fi

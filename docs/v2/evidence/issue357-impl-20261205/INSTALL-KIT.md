@@ -17,25 +17,40 @@ script, the tests and this kit. Those revisions **were** run on Linux: the non-r
 `f19c4fc5` passed 35/35 (`raw/rereview-vitest.log`), and the wrapper, run directly with a stub `systemctl`, deleted
 138,000 eligible entries in 105.93 s, exit 0, with zero eligible on the immediate repeat (`README.md` §7). The third
 review round (`README.md` §8) again leaves the prune-script bytes unchanged; its wrapper, status-script and test
-changes (`be777fd4`) passed 37/37 non-root on DEV (`raw/thirdreview-vitest.log`). **Still unproven on any host, by design of the DEV trial:** the systemd
+changes (`be777fd4`) passed 37/37 non-root on DEV (`raw/thirdreview-vitest.log`). The fourth review round
+(`README.md` §9) again leaves the prune-script bytes unchanged (so the timed trial was not repeated); it corrects the
+directory-identity wording below, makes the status script fail closed on a serving tree it cannot enter, and adds
+tests; its run is recorded in `README.md` §9 (`raw/fourthreview-vitest.log`). **Still unproven on any host, by design of the DEV trial:** the systemd
 sandbox of the unit (`ProtectSystem=strict`, `ProtectHome=read-only`, `ReadWritePaths=`; the DEV trial could not apply
 it under a user manager), which §3's first manual run and Phase B's first `mode=delete` run test; and delivery of the
 alarm email, which §4's delivery test proves.
 
-**What the prune script protects, exactly (re-review finding 1), so the acceptance is of the right thing.** It
-enforces directory *identity*, not pathname containment. Each route-prefix directory is checked once (physical path
-exactly `<root>/<prefix>`), held open, and every deletion happens inside that held directory. So: whatever is put at
-the prefix's pathname afterwards (a symlink to another release, a new directory) is never touched; but a prefix
-directory that is itself renamed or moved on the same filesystem after its check is still pruned where it now is, even
+**What the prune script protects, exactly (re-review finding 1, corrected in the fourth review), so the acceptance is
+of the right thing.** The guarantee is this, and no more: every pruned route-prefix directory was, when the prune
+opened it, physically at `<ROOT>/<prefix>`, where `ROOT` is the physical path of the validated directory when the
+prune started. After that open the prefix is held, and every deletion happens inside that held directory: whatever is
+put at the prefix's pathname afterwards (a symlink to another release, a new directory) is never touched, and a prefix
+directory that is itself renamed or moved on the same filesystem after its open is still pruned where it now is, even
 if that is outside the release. The script also resolves the path it is given before checking it, so run by hand on a
-path that passes through a link it prunes the resolved tree. The scheduled wrapper narrows that: it opens the
+path that passes through a link it prunes the resolved tree. The scheduled wrapper narrows the START: it opens the
 serving tree once, refuses (exit 6) unless the physical path of that open directory lies inside the running release,
-and hands the prune script that same open directory (`/proc/self/fd/7`), never the pathname again, so a prefix of the
-serving path moved between the check and the prune cannot make the prune start elsewhere (third review, HIGH). The
-identity boundary is unchanged: the validated directory, if itself moved after the check, is pruned where it now is.
-Nothing in the job
-re-checks containment during the delete phase. **The owner accepted this boundary on 5 Dec 2026 ("accept the identity
-boundary"); that decision does not accept the hash, which is still required above.**
+and hands the prune script that open directory (`/proc/self/fd/7`), so a component of the serving path moved between
+the check and the prune's start does not change where the prune starts (third review, HIGH).
+
+**Residual (fourth review, MED; not closed).** The wrapper's descriptor does not carry through the run. The pinned
+script turns it into a pathname string (`prune-not-found.sh:84`, `ROOT=$(cd -- "$TARGET" && pwd -P)`) and opens each
+prefix BY PATHNAME, `$ROOT/<prefix>` (`:85`, `:99-102`), listing each before opening the next, so the window lasts as
+long as the listing (seconds on a large tree). If a component of that path is replaced by a **real directory** in that
+window, the remaining prefixes are opened in the replacement, pass the script's own physical-path check, and are
+pruned. A **symlink** put there instead is refused (exit 3, nothing deleted). So the job does **not** guarantee that
+every pruned prefix belongs to the directory object the wrapper validated. The tests pin both cases as a documented
+limit. Closing it needs a change to the pinned bytes (enter the root by descriptor and open `./<prefix>` relative to
+it), hence a new hash, a new owner acceptance and a repeat of the timed trial. Whether to accept the residual or take
+that fix is an owner decision, **PENDING** (`README.md` §9).
+
+Nothing in the job re-checks containment during the delete phase. **The owner accepted the identity boundary on
+5 Dec 2026 ("accept the identity boundary") and the hash `f4ebfb73…` on 6 Dec 2026; neither decision accepts the
+residual above, and acceptance of the hash is not approval to install.**
 
 | File (repository) | Installed as | Host |
 |---|---|---|

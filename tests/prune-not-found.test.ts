@@ -609,8 +609,9 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
   // Astra third review of PR #17, HIGH: the wrapper must hand the prune the directory it validated, not a pathname that
   // may resolve elsewhere by then. A `sha256sum` stub (run after the containment check, before the prune) moves the
   // validated release's .next away and puts a decoy tree with its own aged 404 entry at the same pathname. The prune
-  // must work in the validated (moved) directory and leave the decoy untouched.
-  it('hands the prune the validated serving directory, not its pathname: a swap after the check does not redirect it', () => {
+  // must work in the validated (moved) directory and leave the decoy untouched. This covers a swap BEFORE the prune
+  // starts only; a swap while the prune is listing is the documented limit pinned by the next two tests.
+  it('hands the prune the validated serving directory, not its pathname: a swap after the check, before the prune starts, does not redirect it', () => {
     const a = release('r1');
     release('decoy');
     startApp(join(ws, 'releases', 'r1'));
@@ -635,6 +636,71 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     expect(existsSync(join(movedNext, 'standalone', '.next', 'server', 'app', 'players', 'gone-r1-1.meta'))).toBe(false);
     expect(existsSync(join(a, 'players', 'gone-decoy-1.meta'))).toBe(true);
     expect(existsSync(join(a, 'players', 'gone-decoy-1.html'))).toBe(true);
+  });
+
+  // Astra fourth review of PR #17, MED. The pinned prune script (f4ebfb73…, unchanged) turns /proc/self/fd/7 into a
+  // pathname string ROOT (prune-not-found.sh:84) and opens each route prefix BY PATHNAME, $ROOT/<prefix> (:99-102),
+  // listing each before opening the next. These two tests PIN the resulting residual as documented behaviour: they are
+  // NOT a guarantee. A `find` stub swaps a component of ROOT (the release's .next) on the prune's FIRST listing call,
+  // which is after ROOT was derived and the `players` prefix was opened and held, before `seasons` is opened.
+  const residualSwap = (link: boolean) => {
+    const a = release('r1');
+    release('decoy');
+    const old = Date.now() / 1000 - 2 * HOUR;
+    for (const name of ['r1', 'decoy']) {
+      const s = join(ws, 'releases', name, '.next', 'standalone', '.next', 'server', 'app', 'seasons');
+      mkdirSync(s, { recursive: true });
+      for (const [f, body] of [[`gone-${name}-s.meta`, OLD], [`gone-${name}-s.html`, 's']]) {
+        writeFileSync(join(s, f), body);
+        utimesSync(join(s, f), old, old);
+      }
+    }
+    startApp(join(ws, 'releases', 'r1'));
+    const r1Next = join(ws, 'releases', 'r1', '.next');
+    const movedNext = join(ws, 'releases', 'r1-moved-next');
+    const decoyNext = join(ws, 'releases', 'decoy', '.next');
+    const realFind = spawnSync('sh', ['-c', 'command -v find'], { encoding: 'utf8' }).stdout.trim();
+    const mark = join(ws, 'find-swapped');
+    const replace = link ? `ln -s "${decoyNext}" "${r1Next}"` : `mv "${decoyNext}" "${r1Next}"`;
+    writeFileSync(join(ws, 'bin', 'find'), [
+      '#!/bin/sh',
+      `if [ ! -e "${mark}" ]; then : > "${mark}"; mv "${r1Next}" "${movedNext}" && ${replace}; fi`,
+      `exec "${realFind}" "$@"`,
+      '',
+    ].join('\n'));
+    chmodSync(join(ws, 'bin', 'find'), 0o755);
+    const r = wrap({ AFLDB_ISR_PRUNE_MODE: 'delete' });
+    const moved = join(movedNext, 'standalone', '.next', 'server', 'app');
+    expect(existsSync(join(moved, 'players', 'ok-2.meta')), 'the swap happened').toBe(true);
+    return { r, a, moved };
+  };
+
+  it('DOCUMENTED LIMIT, not a guarantee: a real directory put at a component of the prune root while it lists earlier prefixes receives the remaining prefixes, which are pruned in its place', () => {
+    const { r, a, moved } = residualSwap(false);
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.stdout).toContain(`target=${a} |`);
+    expect(r.stdout).toMatch(/\| deleted: entries=2 disk_KiB=\d+\n$/);
+    // players was opened and held before the swap: pruned in the validated (moved) tree, untouched in the replacement
+    expect(existsSync(join(moved, 'players', 'gone-r1-1.meta'))).toBe(false);
+    expect(existsSync(join(a, 'players', 'gone-decoy-1.meta'))).toBe(true);
+    // seasons was opened by pathname after the swap: the replacement's entry is pruned, the validated tree's is not
+    expect(existsSync(join(a, 'seasons', 'gone-decoy-s.meta'))).toBe(false);
+    expect(existsSync(join(a, 'seasons', 'gone-decoy-s.html'))).toBe(false);
+    expect(existsSync(join(moved, 'seasons', 'gone-r1-s.meta'))).toBe(true);
+    expect(existsSync(join(moved, 'seasons', 'gone-r1-s.html'))).toBe(true);
+  });
+
+  it('DOCUMENTED LIMIT, symlink variant: a symlink put at a component of the prune root while it lists is refused (exit 3) and nothing is deleted', () => {
+    const { r, moved } = residualSwap(true);
+    const decoy = join(ws, 'releases', 'decoy', '.next', 'standalone', '.next', 'server', 'app');
+    expect(r.status, r.stdout).toBe(3);
+    expect(r.stdout).toMatch(/rc=3 .* \| refusing: .*\/seasons resolved to .*, which is outside .*; nothing deleted\n$/);
+    for (const f of ['players/gone-r1-1.meta', 'players/gone-r1-1.html', 'seasons/gone-r1-s.meta', 'seasons/gone-r1-s.html']) {
+      expect(existsSync(join(moved, f)), f).toBe(true);
+    }
+    for (const f of ['players/gone-decoy-1.meta', 'players/gone-decoy-1.html', 'seasons/gone-decoy-s.meta', 'seasons/gone-decoy-s.html']) {
+      expect(existsSync(join(decoy, f)), f).toBe(true);
+    }
   });
 
   // Astra re-review of PR #17, finding 3: a refusal that cannot be recorded is still said on the journal line.
@@ -795,7 +861,7 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
     });
 
     // Astra third review of PR #17, MED: the status measures the directory the wrapper prunes, not a link to it.
-    it('measures the physical serving tree when the serving path is a symlink, and is LOW when it leaves the release', () => {
+    it('measures the physical serving tree when the serving path is a symlink, and is LOW when it leaves the release or cannot be entered', () => {
       const inner = join(ws, 'releases', 'r2', 'real-app');
       mkdirSync(join(inner, 'players'), { recursive: true });
       for (let i = 0; i < 6; i++) writeFileSync(join(inner, 'players', `p${i}.html`), 'x'.repeat(4096));
@@ -814,6 +880,24 @@ describe.skipIf(process.platform !== 'linux')('AFLDB-ISSUE-357 scheduled prune j
       const out = st();
       expect(out.status).toBe(1);
       expect(out.stdout).toMatch(/app_files=unknown app_mib=unknown .*reasons=app-tree-outside-release,files-unknown,size-unknown\n$/);
+      // Astra fourth review of PR #17, LOW: a link to a directory this user can stat but not enter cannot be resolved;
+      // it is not measured as the link alone (which read OK) but fails closed. Root enters any directory: skipped as root.
+      if (process.getuid?.() !== 0) {
+        const shut = join(ws, 'releases', 'r4', 'real-app');
+        mkdirSync(join(shut, 'players'), { recursive: true });
+        for (let i = 0; i < 6; i++) writeFileSync(join(shut, 'players', `p${i}.html`), 'x'.repeat(4096));
+        mkdirSync(join(ws, 'releases', 'r4', '.next', 'standalone', '.next', 'server'), { recursive: true });
+        symlinkSync(shut, join(ws, 'releases', 'r4', '.next', 'standalone', '.next', 'server', 'app'));
+        startApp(join(ws, 'releases', 'r4'));
+        chmodSync(shut, 0o600);
+        try {
+          const closed = st();
+          expect(closed.status, closed.stdout).toBe(1);
+          expect(closed.stdout).toMatch(/app_files=unknown app_mib=unknown .*reasons=files-unknown,size-unknown\n$/);
+        } finally {
+          chmodSync(shut, 0o755);
+        }
+      }
     });
 
     it('LOW on the disk thresholds and when the web service is down', () => {

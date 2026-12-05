@@ -95,10 +95,13 @@ if [ -n "$release" ]; then
   # follow a symlink given as their operand, so a serving path that is a link would count and size the link alone and
   # an oversized tree could report OK. Resolve it to its physical path exactly as afldb-isr-prune.sh does, with the same
   # rule: a tree that resolves outside the running release is not measured and is LOW (app-tree-outside-release).
+  # A tree that cannot be resolved at all (missing, or a link to a directory this user can stat but not enter) is not
+  # measured either: keeping the unresolved pathname would size a link alone and could report OK (Astra fourth review
+  # of PR #17, LOW), so the target is cleared and files-unknown/size-unknown are raised below.
   real="$(cd -P -- "$target" 2>/dev/null && pwd -P)" || real=""
   case "$real" in
     "$release"/?*) target=$real ;;
-    '') ;;
+    '') target="" ;;
     *) low app-tree-outside-release; target="" ;;
   esac
   if [ -n "$target" ] && [ -d "$target" ]; then
