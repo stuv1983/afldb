@@ -1,0 +1,79 @@
+# Follow-on run, 5 December 2026
+
+**Authority (owner, 5 Dec 2026):** publish the four decisions; implement ISSUE-357; find the earliest valid sequence for
+348 → 350 → 332; advance 352, 362, 351, 367 and 376. Scoped Git/GitHub (branches, worktrees, commits, pushes, PRs) and
+focused tests on streamanator in isolated disposable workspaces without sudo are authorised. Production installation, database
+disposal, endpoint nomination, release, reboot, merges and tag moves stay separate decisions. **Production release and R6 stay
+NO-GO.** Nothing in this run contacted production, the running DEV app or the DEV database.
+
+## Pull requests
+
+| PR | Kind | Head | Content |
+|---|---|---|---|
+| #15 | records | `d687d19a` | The owner's four decisions of 5 Dec, as given (base `main` `f66286c3`) |
+| #16 | sealed-plan candidate | `9f8d2f49` | ISSUE-348 runner re-seal candidate, **not approved** |
+| #17 | implementation | `d2efbcf1` | ISSUE-357 P1–P11, install kit and trial evidence |
+| this PR | records | — | Trackers and this evidence, stacked on #15 |
+
+## Records
+
+- `sequence-348-350-332/SEQUENCE.md`: why each 348, 350 and 332 step is dated, the earliest feasible dates, owner wording,
+  and the DEV rehearsals (logs in `logs/`).
+- `five-issues/FIVE-ISSUES.md`: 351, 352, 362, 367 and 376 (logs in `351/`, `352/`, `dev-tests/`; scripts in `host-scripts/`).
+- PR #16's own evidence: `docs/v2/evidence/issue348-reseal-20261205/` on that branch.
+
+## Results by issue (none closed; no recorded closure criterion is met)
+
+| Issue | Done 5 Dec | Next event or decision |
+|---|---|---|
+| 348 | F-1 (MED): sealed runner pins stale, `verify` rc 3 on any published checkout. Re-seal candidate PR #16 (runner `2a702f55…`) rehearsed end to end PASS on the 5 Dec backup | Owner approves the re-seal and names an attended load date before the 2026 draft is entered |
+| 350 | I350 opening rehearsed after the 348 load: G0 10 → `COMMITTED_VERIFIED` → G0 0, idempotent | Owner decides whether to amend D-350-1; otherwise capture on Mon 15 Feb 2027 at the earliest |
+| 332 | G0, G0c and G2 instruments rehearsed; G0b liveness 311 hourly runs, no gap or failure | Owner's written G0b record |
+| 351 | Wrapper 89/89; DEV rehearsal all seven scenarios PASS | Nomination (deferred); first host-dependent action `QUALIFY-OFFHOST.md:92-95` |
+| 352 | R7 query rehearsed on a disposable PG16 fixture; F-1 (MED): NULL `stats_reset` likely holds back all five | Owner decides the F-1 amendment; then D-HO-7 at R7 |
+| 357 | PR #17; timed trial PASS with the batched script (136 s, exit 0, re-run 0 eligible); the PR #11 script failed (1,139 s) | Astra review of #17, then owner-approved installation |
+| 362 | deploy-release 64/64; R5 helper pin intact | R5 review (Option 1 or 2) |
+| 367 | 17/17, negative control 6/17 | Production acceptance through the successor release (waits on 351) |
+| 376 | 156/156, negative control 12 ISSUE-376 cases fail | As 367 |
+
+## Date bases
+
+| Date | Why it is dated | Can it move? |
+|---|---|---|
+| 348 load, Tue 12 Jan 2027 (proposed) | Owner window chosen around the owner's leave (26 Nov–6 Jan) plus a production write approval | Yes: to the first attended window after PR #16's review and the owner's approvals |
+| 350 capture, Fri 19 Feb 2027 | Scheduling choice tied to the opening (every nightly drifts the plan); D-350-R (b) removed the release wait | To Mon 15 Feb within D-350-1; earlier only by amending D-350-1 |
+| 350 opening, Tue 23 Feb 2027 (proposed) | Owner window D-350-1 (15 Feb–3 Mar) plus the product reason that an early opening shows an empty 2027 season publicly | Only by amending D-350-1; technically safe |
+| 332 G0c | First nightly after the opening (05:00) | Moves with the opening |
+| 332 G1–G3, G7 | Real rounds or the completed season | No |
+| 352 R7, on or after Thu 7 Jan 2027 | Owner availability after leave | Yes, to any attended sitting the owner names in writing; D-HO-7 still needed |
+| 362 R5 review, Thu 7 Jan 2027 | Earliest review date, chosen for leave cover; tokens dead since about 1 Dec | Yes, with production contact and an owner waiver |
+
+## Left for owner disposal on streamanator
+
+`/mnt/ssd/afldb-followon-20261205-seq` (1.8 GB; holds a copy of the production backup),
+`/mnt/ssd/afldb-followon-20261205-seq-pg` (3.5 GB; cluster stopped), `/mnt/ssd/afldb-issue348-reseal-20261205` (545 MB).
+
+## ISSUE-357
+
+PR #17, head `d2efbcf18933f4290068a68032ac49b074d837ad`. Each pass ran once through the real unit on an isolated fixture of
+1,015,220 files (12 GB) on streamanator:
+
+| Script | Pass | Seeded / eligible | Elapsed | Exit | Files remaining | Re-run eligible |
+|---|---|---|---|---|---|---|
+| PR #11 `15a97b6a` | dry run | 138,000 / 138,000 | 514 s | 0 | 1,015,220 | — |
+| PR #11 `15a97b6a` | `--delete` | 138,000 / 138,000 | **1,139 s (FAIL)** | 0 | 54,220 | 0 |
+| batched `04e0c6a0` | dry run | 138,000 / 138,000 | 70 s | 0 | 1,015,220 | — |
+| batched `04e0c6a0` | `--delete` | 138,000 / 138,000 | **136 s (PASS)** | 0 | 54,220 | **0** |
+
+The raw journal lines are in PR #17: `docs/v2/evidence/issue357-impl-20261205/raw/stage3-original-script.log` and `stage5.log`.
+Caveat: each timed pass followed a dry run, so the page cache was warm; a cold production run may be slower. The 300 s
+threshold is met on DEV with about 2.2x headroom. The PR lists its departures from P1–P11:
+- the batched script, with a new pinned sha256;
+- a `reasons=` field and a stalled condition in the status line;
+- `TimeoutStartSec=30min`;
+- a timer-trigger fallback in the status script.
+
+Three findings gate the installation, not this PR:
+- F-1 (MED): the batched delete needs Astra review. The main session read it and found no defect.
+- F-2 (MED): the production unit's sandbox has never run.
+- F-3 (LOW): production's file count is unmeasured.

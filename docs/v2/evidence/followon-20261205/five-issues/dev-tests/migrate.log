@@ -1,0 +1,5 @@
+isolated-pg: afldb_v2_fo5_main_test verified (cluster afldb_v2_isolated, 127.0.0.1:61605); running node
+AFLDB migrations -> test (afldb_owner@127.0.0.1:61605/afldb_v2_fo5_main_test)
+  118 migration file(s), 118 already applied
+
+Nothing to apply — schema is up to date.

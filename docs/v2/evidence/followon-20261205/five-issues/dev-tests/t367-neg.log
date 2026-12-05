@@ -1,0 +1,1956 @@
+isolated-pg: afldb_v2_fo5_main_test verified (cluster afldb_v2_isolated, 127.0.0.1:61605); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-followon-20261205-five/cand
+
+stderr | tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+tr: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+
+ ❯ tests/integration/brownlow-pending-projection.test.ts (17 tests | 6 failed) 2875ms
+     ✓ plants three unaccepted source votes, one a winner (the data the projections must not expose) 10ms
+     ✓ no availability row and no authority row: nothing authoritative is exposed  383ms
+     ✓ availability 'partial' and an UNPUBLISHED authority row: still nothing authoritative 286ms
+     ✓ availability 'pending': still nothing authoritative 290ms
+     ✓ availability 'not_applicable' excludes the season outright, even with a PUBLISHED authority row 291ms
+     ✓ CONTROL: availability 'complete' accepts the same rows, and every projection now returns them  314ms
+     ✓ CONTROL: a PUBLISHED authority revision accepts the rows without any availability row  308ms
+     ✓ withdrawing acceptance returns every projection to nothing (no stale authoritative total survives) 273ms
+       × no availability row and no authority row: 404, no winner in metadata, in neither enumeration 114ms
+       × availability 'partial' and an UNPUBLISHED authority row: 404 68ms
+       × availability 'pending': 404 55ms
+       × availability 'not_applicable' is 404 even with a PUBLISHED authority row 45ms
+       ✓ CONTROL (historical shape): complete coverage and no authority row renders and is enumerated 40ms
+       ✓ accepted by publication (2026 shape): coverage 'pending' with a PUBLISHED authority row renders 42ms
+       ✓ a corrected count shows the corrected winner total, equal to the season page (rewritten in place) 53ms
+       × an accepted season with no player who polled a vote is 404 and in neither enumeration 37ms
+       × withdrawing acceptance hides the page again 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' not to contain 'Won by'
+
+Expected: "Won by"
+Received: "The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:328:53
+    326|       // Soft assertions so one failing run names every leak (metadata…
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+       |                                                     ^
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+ ❯ tests/integration/brownlow-pending-projection.test.ts:351:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:329:43
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+       |                                           ^
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+ ❯ tests/integration/brownlow-pending-projection.test.ts:351:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+AssertionError: expected '2066 Brownlow Medal — Winner, Votes &…' to contain 'not found'
+
+Expected: "not found"
+Received: "2066 Brownlow Medal — Winner, Votes & Leaderboard"
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:330:45
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+       |                                             ^
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:351:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+AssertionError: expected [ '1924', '1925', '1926', …(96) ] to not include '2066'
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:331:38
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+       |                                      ^
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:351:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "http://localhost:3100/brownlow/2066",
++ ]
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:333:35
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+       |                                   ^
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+ ❯ tests/integration/brownlow-pending-projection.test.ts:351:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > no availability row and no authority row: 404, no winner in metadata, in neither enumeration
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ <React.Fragment>
++   <Breadcrumbs
++     items={
++       [
++         {
++           "href": "/awards",
++           "label": "Awards",
++         },
++         {
++           "href": "/brownlow",
++           "label": "Brownlow Medal",
++         },
++         {
++           "label": "2066",
++         },
++       ]
++     }
++   />
++   <JsonLd
++     data={
++       {
++         "@context": "https://schema.org",
++         "@type": "ItemList",
++         "description": "Every player to poll a Brownlow Medal vote in 2066, by vote total.",
++         "itemListElement": [
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 1 (ISSUE-316 fixture)",
++             "position": 1,
++             "url": "http://localhost:3100/players/issue316-bpend-player-1-13369",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 2 (ISSUE-316 fixture)",
++             "position": 2,
++             "url": "http://localhost:3100/players/issue316-bpend-player-2-13370",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 3 (ISSUE-316 fixture)",
++             "position": 3,
++             "url": "http://localhost:3100/players/issue316-bpend-player-3-13371",
++           },
++         ],
++         "itemListOrder": "https://schema.org/ItemListOrderDescending",
++         "name": "2066 Brownlow Medal vote count",
++         "numberOfItems": 3,
++         "url": "http://localhost:3100/brownlow/2066",
++       }
++     }
++   />
++   <div
++     className="page-header"
++   >
++     <h1>
++       2066
++        Brownlow Medal
++     </h1>
++     <p
++       className="subtitle"
++     >
++       <React.Fragment>
++         Won by 
++         <span>
++           <ForwardRef(LinkComponent)
++             href="/players/issue316-bpend-player-1-13369"
++           >
++             Synthetic Pending 1 (ISSUE-316 fixture)
++           </ForwardRef(LinkComponent)>
++         </span>
++          
++         with 
++         20
++          votes ·
++          
++       </React.Fragment>
++       <ForwardRef(LinkComponent)
++         href="/seasons/2066"
++       >
++         2066
++          season
++       </ForwardRef(LinkComponent)>
++     </p>
++   </div>
++   <CollapsibleTable
++     title="Full vote count"
++   >
++     <p
++       className="muted"
++       data-brownlow-recorded-eligibility="true"
++     >
++       Vote ranks include every player, regardless of eligibility. Eligibility labels show recorded flags, which may be preserved while conflicting or missing evidence awaits review; they do not represent a new eligibility determination.
++     </p>
++     <div
++       className="table-wrap"
++     >
++       <SortableTable
++         caption="3 players polled votes"
++         columns={
++           [
++             {
++               "className": "num",
++               "key": "rank",
++               "label": "Vote rank",
++               "sortType": "number",
++             },
++             {
++               "key": "player",
++               "label": "Player",
++               "sortType": "text",
++             },
++             {
++               "className": "num",
++               "key": "votes",
++               "label": "Votes",
++               "sortType": "number",
++             },
++             {
++               "className": "num",
++               "key": "games",
++               "label": "Games",
++               "sortType": "number",
++             },
++             {
++               "key": "status",
++               "label": "",
++               "sortType": "text",
++             },
++           ]
++         }
++         defaultDir="asc"
++         defaultSort="rank"
++         items={
++           [
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   1
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-1-13369"
++                   >
++                     Synthetic Pending 1 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     20
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td>
++                   <strong>
++                     Winner
++                   </strong>
++                 </td>
++               </tr>,
++               "id": "13369",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 1 (ISSUE-316 fixture)",
++                 "rank": 1,
++                 "status": "Winner",
++                 "votes": 20,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   2
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-2-13370"
++                   >
++                     Synthetic Pending 2 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     18
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13370",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 2 (ISSUE-316 fixture)",
++                 "rank": 2,
++                 "status": "",
++                 "votes": 18,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   3
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-3-13371"
++                   >
++                     Synthetic Pending 3 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     12
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13371",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 3 (ISSUE-316 fixture)",
++                 "rank": 3,
++                 "status": "",
++                 "votes": 12,
++               },
++             },
++           ]
+          }
++       />
++     </div>
++   </CollapsibleTable>
++ </React.Fragment>
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:335:52
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+       |                                                    ^
+    336|     }
+    337|
+ ❯ tests/integration/brownlow-pending-projection.test.ts:351:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'partial' and an UNPUBLISHED authority row: 404
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' not to contain 'Won by'
+
+Expected: "Won by"
+Received: "The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:328:53
+    326|       // Soft assertions so one failing run names every leak (metadata…
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+       |                                                     ^
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+ ❯ tests/integration/brownlow-pending-projection.test.ts:357:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'partial' and an UNPUBLISHED authority row: 404
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:329:43
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+       |                                           ^
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+ ❯ tests/integration/brownlow-pending-projection.test.ts:357:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'partial' and an UNPUBLISHED authority row: 404
+AssertionError: expected '2066 Brownlow Medal — Winner, Votes &…' to contain 'not found'
+
+Expected: "not found"
+Received: "2066 Brownlow Medal — Winner, Votes & Leaderboard"
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:330:45
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+       |                                             ^
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:357:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'partial' and an UNPUBLISHED authority row: 404
+AssertionError: expected [ '1924', '1925', '1926', …(96) ] to not include '2066'
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:331:38
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+       |                                      ^
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:357:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'partial' and an UNPUBLISHED authority row: 404
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "http://localhost:3100/brownlow/2066",
++ ]
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:333:35
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+       |                                   ^
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+ ❯ tests/integration/brownlow-pending-projection.test.ts:357:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'partial' and an UNPUBLISHED authority row: 404
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ <React.Fragment>
++   <Breadcrumbs
++     items={
++       [
++         {
++           "href": "/awards",
++           "label": "Awards",
++         },
++         {
++           "href": "/brownlow",
++           "label": "Brownlow Medal",
++         },
++         {
++           "label": "2066",
++         },
++       ]
++     }
++   />
++   <JsonLd
++     data={
++       {
++         "@context": "https://schema.org",
++         "@type": "ItemList",
++         "description": "Every player to poll a Brownlow Medal vote in 2066, by vote total.",
++         "itemListElement": [
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 1 (ISSUE-316 fixture)",
++             "position": 1,
++             "url": "http://localhost:3100/players/issue316-bpend-player-1-13369",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 2 (ISSUE-316 fixture)",
++             "position": 2,
++             "url": "http://localhost:3100/players/issue316-bpend-player-2-13370",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 3 (ISSUE-316 fixture)",
++             "position": 3,
++             "url": "http://localhost:3100/players/issue316-bpend-player-3-13371",
++           },
++         ],
++         "itemListOrder": "https://schema.org/ItemListOrderDescending",
++         "name": "2066 Brownlow Medal vote count",
++         "numberOfItems": 3,
++         "url": "http://localhost:3100/brownlow/2066",
++       }
++     }
++   />
++   <div
++     className="page-header"
++   >
++     <h1>
++       2066
++        Brownlow Medal
++     </h1>
++     <p
++       className="subtitle"
++     >
++       <React.Fragment>
++         Won by 
++         <span>
++           <ForwardRef(LinkComponent)
++             href="/players/issue316-bpend-player-1-13369"
++           >
++             Synthetic Pending 1 (ISSUE-316 fixture)
++           </ForwardRef(LinkComponent)>
++         </span>
++          
++         with 
++         20
++          votes ·
++          
++       </React.Fragment>
++       <ForwardRef(LinkComponent)
++         href="/seasons/2066"
++       >
++         2066
++          season
++       </ForwardRef(LinkComponent)>
++     </p>
++   </div>
++   <CollapsibleTable
++     title="Full vote count"
++   >
++     <p
++       className="muted"
++       data-brownlow-recorded-eligibility="true"
++     >
++       Vote ranks include every player, regardless of eligibility. Eligibility labels show recorded flags, which may be preserved while conflicting or missing evidence awaits review; they do not represent a new eligibility determination.
++     </p>
++     <div
++       className="table-wrap"
++     >
++       <SortableTable
++         caption="3 players polled votes"
++         columns={
++           [
++             {
++               "className": "num",
++               "key": "rank",
++               "label": "Vote rank",
++               "sortType": "number",
++             },
++             {
++               "key": "player",
++               "label": "Player",
++               "sortType": "text",
++             },
++             {
++               "className": "num",
++               "key": "votes",
++               "label": "Votes",
++               "sortType": "number",
++             },
++             {
++               "className": "num",
++               "key": "games",
++               "label": "Games",
++               "sortType": "number",
++             },
++             {
++               "key": "status",
++               "label": "",
++               "sortType": "text",
++             },
++           ]
++         }
++         defaultDir="asc"
++         defaultSort="rank"
++         items={
++           [
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   1
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-1-13369"
++                   >
++                     Synthetic Pending 1 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     20
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td>
++                   <strong>
++                     Winner
++                   </strong>
++                 </td>
++               </tr>,
++               "id": "13369",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 1 (ISSUE-316 fixture)",
++                 "rank": 1,
++                 "status": "Winner",
++                 "votes": 20,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   2
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-2-13370"
++                   >
++                     Synthetic Pending 2 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     18
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13370",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 2 (ISSUE-316 fixture)",
++                 "rank": 2,
++                 "status": "",
++                 "votes": 18,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   3
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-3-13371"
++                   >
++                     Synthetic Pending 3 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     12
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13371",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 3 (ISSUE-316 fixture)",
++                 "rank": 3,
++                 "status": "",
++                 "votes": 12,
++               },
++             },
++           ]
+          }
++       />
++     </div>
++   </CollapsibleTable>
++ </React.Fragment>
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:335:52
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+       |                                                    ^
+    336|     }
+    337|
+ ❯ tests/integration/brownlow-pending-projection.test.ts:357:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'pending': 404
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' not to contain 'Won by'
+
+Expected: "Won by"
+Received: "The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:328:53
+    326|       // Soft assertions so one failing run names every leak (metadata…
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+       |                                                     ^
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+ ❯ tests/integration/brownlow-pending-projection.test.ts:363:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'pending': 404
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:329:43
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+       |                                           ^
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+ ❯ tests/integration/brownlow-pending-projection.test.ts:363:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'pending': 404
+AssertionError: expected '2066 Brownlow Medal — Winner, Votes &…' to contain 'not found'
+
+Expected: "not found"
+Received: "2066 Brownlow Medal — Winner, Votes & Leaderboard"
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:330:45
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+       |                                             ^
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:363:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'pending': 404
+AssertionError: expected [ '1924', '1925', '1926', …(96) ] to not include '2066'
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:331:38
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+       |                                      ^
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:363:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'pending': 404
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "http://localhost:3100/brownlow/2066",
++ ]
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:333:35
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+       |                                   ^
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+ ❯ tests/integration/brownlow-pending-projection.test.ts:363:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'pending': 404
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ <React.Fragment>
++   <Breadcrumbs
++     items={
++       [
++         {
++           "href": "/awards",
++           "label": "Awards",
++         },
++         {
++           "href": "/brownlow",
++           "label": "Brownlow Medal",
++         },
++         {
++           "label": "2066",
++         },
++       ]
++     }
++   />
++   <JsonLd
++     data={
++       {
++         "@context": "https://schema.org",
++         "@type": "ItemList",
++         "description": "Every player to poll a Brownlow Medal vote in 2066, by vote total.",
++         "itemListElement": [
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 1 (ISSUE-316 fixture)",
++             "position": 1,
++             "url": "http://localhost:3100/players/issue316-bpend-player-1-13369",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 2 (ISSUE-316 fixture)",
++             "position": 2,
++             "url": "http://localhost:3100/players/issue316-bpend-player-2-13370",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 3 (ISSUE-316 fixture)",
++             "position": 3,
++             "url": "http://localhost:3100/players/issue316-bpend-player-3-13371",
++           },
++         ],
++         "itemListOrder": "https://schema.org/ItemListOrderDescending",
++         "name": "2066 Brownlow Medal vote count",
++         "numberOfItems": 3,
++         "url": "http://localhost:3100/brownlow/2066",
++       }
++     }
++   />
++   <div
++     className="page-header"
++   >
++     <h1>
++       2066
++        Brownlow Medal
++     </h1>
++     <p
++       className="subtitle"
++     >
++       <React.Fragment>
++         Won by 
++         <span>
++           <ForwardRef(LinkComponent)
++             href="/players/issue316-bpend-player-1-13369"
++           >
++             Synthetic Pending 1 (ISSUE-316 fixture)
++           </ForwardRef(LinkComponent)>
++         </span>
++          
++         with 
++         20
++          votes ·
++          
++       </React.Fragment>
++       <ForwardRef(LinkComponent)
++         href="/seasons/2066"
++       >
++         2066
++          season
++       </ForwardRef(LinkComponent)>
++     </p>
++   </div>
++   <CollapsibleTable
++     title="Full vote count"
++   >
++     <p
++       className="muted"
++       data-brownlow-recorded-eligibility="true"
++     >
++       Vote ranks include every player, regardless of eligibility. Eligibility labels show recorded flags, which may be preserved while conflicting or missing evidence awaits review; they do not represent a new eligibility determination.
++     </p>
++     <div
++       className="table-wrap"
++     >
++       <SortableTable
++         caption="3 players polled votes"
++         columns={
++           [
++             {
++               "className": "num",
++               "key": "rank",
++               "label": "Vote rank",
++               "sortType": "number",
++             },
++             {
++               "key": "player",
++               "label": "Player",
++               "sortType": "text",
++             },
++             {
++               "className": "num",
++               "key": "votes",
++               "label": "Votes",
++               "sortType": "number",
++             },
++             {
++               "className": "num",
++               "key": "games",
++               "label": "Games",
++               "sortType": "number",
++             },
++             {
++               "key": "status",
++               "label": "",
++               "sortType": "text",
++             },
++           ]
++         }
++         defaultDir="asc"
++         defaultSort="rank"
++         items={
++           [
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   1
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-1-13369"
++                   >
++                     Synthetic Pending 1 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     20
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td>
++                   <strong>
++                     Winner
++                   </strong>
++                 </td>
++               </tr>,
++               "id": "13369",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 1 (ISSUE-316 fixture)",
++                 "rank": 1,
++                 "status": "Winner",
++                 "votes": 20,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   2
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-2-13370"
++                   >
++                     Synthetic Pending 2 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     18
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13370",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 2 (ISSUE-316 fixture)",
++                 "rank": 2,
++                 "status": "",
++                 "votes": 18,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   3
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-3-13371"
++                   >
++                     Synthetic Pending 3 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     12
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13371",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 3 (ISSUE-316 fixture)",
++                 "rank": 3,
++                 "status": "",
++                 "votes": 12,
++               },
++             },
++           ]
+          }
++       />
++     </div>
++   </CollapsibleTable>
++ </React.Fragment>
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:335:52
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+       |                                                    ^
+    336|     }
+    337|
+ ❯ tests/integration/brownlow-pending-projection.test.ts:363:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'not_applicable' is 404 even with a PUBLISHED authority row
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' not to contain 'Won by'
+
+Expected: "Won by"
+Received: "The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:328:53
+    326|       // Soft assertions so one failing run names every leak (metadata…
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+       |                                                     ^
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+ ❯ tests/integration/brownlow-pending-projection.test.ts:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'not_applicable' is 404 even with a PUBLISHED authority row
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:329:43
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+       |                                           ^
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+ ❯ tests/integration/brownlow-pending-projection.test.ts:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'not_applicable' is 404 even with a PUBLISHED authority row
+AssertionError: expected '2066 Brownlow Medal — Winner, Votes &…' to contain 'not found'
+
+Expected: "not found"
+Received: "2066 Brownlow Medal — Winner, Votes & Leaderboard"
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:330:45
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+       |                                             ^
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'not_applicable' is 404 even with a PUBLISHED authority row
+AssertionError: expected [ '1924', '1925', '1926', …(96) ] to not include '2066'
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:331:38
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+       |                                      ^
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'not_applicable' is 404 even with a PUBLISHED authority row
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "http://localhost:3100/brownlow/2066",
++ ]
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:333:35
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+       |                                   ^
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+ ❯ tests/integration/brownlow-pending-projection.test.ts:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > availability 'not_applicable' is 404 even with a PUBLISHED authority row
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ <React.Fragment>
++   <Breadcrumbs
++     items={
++       [
++         {
++           "href": "/awards",
++           "label": "Awards",
++         },
++         {
++           "href": "/brownlow",
++           "label": "Brownlow Medal",
++         },
++         {
++           "label": "2066",
++         },
++       ]
++     }
++   />
++   <JsonLd
++     data={
++       {
++         "@context": "https://schema.org",
++         "@type": "ItemList",
++         "description": "Every player to poll a Brownlow Medal vote in 2066, by vote total.",
++         "itemListElement": [
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 1 (ISSUE-316 fixture)",
++             "position": 1,
++             "url": "http://localhost:3100/players/issue316-bpend-player-1-13369",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 2 (ISSUE-316 fixture)",
++             "position": 2,
++             "url": "http://localhost:3100/players/issue316-bpend-player-2-13370",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 3 (ISSUE-316 fixture)",
++             "position": 3,
++             "url": "http://localhost:3100/players/issue316-bpend-player-3-13371",
++           },
++         ],
++         "itemListOrder": "https://schema.org/ItemListOrderDescending",
++         "name": "2066 Brownlow Medal vote count",
++         "numberOfItems": 3,
++         "url": "http://localhost:3100/brownlow/2066",
++       }
++     }
++   />
++   <div
++     className="page-header"
++   >
++     <h1>
++       2066
++        Brownlow Medal
++     </h1>
++     <p
++       className="subtitle"
++     >
++       <React.Fragment>
++         Won by 
++         <span>
++           <ForwardRef(LinkComponent)
++             href="/players/issue316-bpend-player-1-13369"
++           >
++             Synthetic Pending 1 (ISSUE-316 fixture)
++           </ForwardRef(LinkComponent)>
++         </span>
++          
++         with 
++         20
++          votes ·
++          
++       </React.Fragment>
++       <ForwardRef(LinkComponent)
++         href="/seasons/2066"
++       >
++         2066
++          season
++       </ForwardRef(LinkComponent)>
++     </p>
++   </div>
++   <CollapsibleTable
++     title="Full vote count"
++   >
++     <p
++       className="muted"
++       data-brownlow-recorded-eligibility="true"
++     >
++       Vote ranks include every player, regardless of eligibility. Eligibility labels show recorded flags, which may be preserved while conflicting or missing evidence awaits review; they do not represent a new eligibility determination.
++     </p>
++     <div
++       className="table-wrap"
++     >
++       <SortableTable
++         caption="3 players polled votes"
++         columns={
++           [
++             {
++               "className": "num",
++               "key": "rank",
++               "label": "Vote rank",
++               "sortType": "number",
++             },
++             {
++               "key": "player",
++               "label": "Player",
++               "sortType": "text",
++             },
++             {
++               "className": "num",
++               "key": "votes",
++               "label": "Votes",
++               "sortType": "number",
++             },
++             {
++               "className": "num",
++               "key": "games",
++               "label": "Games",
++               "sortType": "number",
++             },
++             {
++               "key": "status",
++               "label": "",
++               "sortType": "text",
++             },
++           ]
++         }
++         defaultDir="asc"
++         defaultSort="rank"
++         items={
++           [
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   1
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-1-13369"
++                   >
++                     Synthetic Pending 1 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     20
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td>
++                   <strong>
++                     Winner
++                   </strong>
++                 </td>
++               </tr>,
++               "id": "13369",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 1 (ISSUE-316 fixture)",
++                 "rank": 1,
++                 "status": "Winner",
++                 "votes": 20,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   2
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-2-13370"
++                   >
++                     Synthetic Pending 2 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     18
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13370",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 2 (ISSUE-316 fixture)",
++                 "rank": 2,
++                 "status": "",
++                 "votes": 18,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   3
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-3-13371"
++                   >
++                     Synthetic Pending 3 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     12
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13371",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 3 (ISSUE-316 fixture)",
++                 "rank": 3,
++                 "status": "",
++                 "votes": 12,
++               },
++             },
++           ]
+          }
++       />
++     </div>
++   </CollapsibleTable>
++ </React.Fragment>
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:335:52
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+       |                                                    ^
+    336|     }
+    337|
+ ❯ tests/integration/brownlow-pending-projection.test.ts:369:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > an accepted season with no player who polled a vote is 404 and in neither enumeration
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:329:43
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+       |                                           ^
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+ ❯ tests/integration/brownlow-pending-projection.test.ts:406:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > an accepted season with no player who polled a vote is 404 and in neither enumeration
+AssertionError: expected '2066 Brownlow Medal — Winner, Votes &…' to contain 'not found'
+
+Expected: "not found"
+Received: "2066 Brownlow Medal — Winner, Votes & Leaderboard"
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:330:45
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+       |                                             ^
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:406:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > an accepted season with no player who polled a vote is 404 and in neither enumeration
+AssertionError: expected [ '1924', '1925', '1926', …(96) ] to not include '2066'
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:331:38
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+       |                                      ^
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:406:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > an accepted season with no player who polled a vote is 404 and in neither enumeration
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "http://localhost:3100/brownlow/2066",
++ ]
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:333:35
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+       |                                   ^
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+ ❯ tests/integration/brownlow-pending-projection.test.ts:406:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > withdrawing acceptance hides the page again
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' not to contain 'Won by'
+
+Expected: "Won by"
+Received: "The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:328:53
+    326|       // Soft assertions so one failing run names every leak (metadata…
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+       |                                                     ^
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+ ❯ tests/integration/brownlow-pending-projection.test.ts:418:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > withdrawing acceptance hides the page again
+AssertionError: expected 'The full 2066 Brownlow Medal vote cou…' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"The full 2066 Brownlow Medal vote count: every player to poll, their vote total and finishing position. Won by Synthetic Pending 1 (ISSUE-316 fixture) with 20 votes."
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:329:43
+    327|       expect.soft(v.yearRows).toEqual([]);
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+       |                                           ^
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+ ❯ tests/integration/brownlow-pending-projection.test.ts:418:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > withdrawing acceptance hides the page again
+AssertionError: expected '2066 Brownlow Medal — Winner, Votes &…' to contain 'not found'
+
+Expected: "not found"
+Received: "2066 Brownlow Medal — Winner, Votes & Leaderboard"
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:330:45
+    328|       expect.soft(v.yearMeta.description ?? '').not.toContain('Won by'…
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+       |                                             ^
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:418:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > withdrawing acceptance hides the page again
+AssertionError: expected [ '1924', '1925', '1926', …(96) ] to not include '2066'
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:331:38
+    329|       expect.soft(v.yearMeta.description).toBeUndefined();
+    330|       expect.soft(String(v.yearMeta.title)).toContain('not found');
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+       |                                      ^
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+ ❯ tests/integration/brownlow-pending-projection.test.ts:418:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > withdrawing acceptance hides the page again
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "http://localhost:3100/brownlow/2066",
++ ]
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:333:35
+    331|       expect.soft(v.staticYears).not.toContain(String(SEASON));
+    332|       expect.soft(v.publishedSeasons).not.toContain(SEASON);
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+       |                                   ^
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+ ❯ tests/integration/brownlow-pending-projection.test.ts:418:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/34]⎯
+
+ FAIL  tests/integration/brownlow-pending-projection.test.ts > AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection > AFLDB-ISSUE-367: /brownlow/[year] publishes accepted votes only > withdrawing acceptance hides the page again
+AssertionError: promise resolved "{ …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ <React.Fragment>
++   <Breadcrumbs
++     items={
++       [
++         {
++           "href": "/awards",
++           "label": "Awards",
++         },
++         {
++           "href": "/brownlow",
++           "label": "Brownlow Medal",
++         },
++         {
++           "label": "2066",
++         },
++       ]
++     }
++   />
++   <JsonLd
++     data={
++       {
++         "@context": "https://schema.org",
++         "@type": "ItemList",
++         "description": "Every player to poll a Brownlow Medal vote in 2066, by vote total.",
++         "itemListElement": [
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 1 (ISSUE-316 fixture)",
++             "position": 1,
++             "url": "http://localhost:3100/players/issue316-bpend-player-1-13369",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 2 (ISSUE-316 fixture)",
++             "position": 2,
++             "url": "http://localhost:3100/players/issue316-bpend-player-2-13370",
++           },
++           {
++             "@type": "ListItem",
++             "name": "Synthetic Pending 3 (ISSUE-316 fixture)",
++             "position": 3,
++             "url": "http://localhost:3100/players/issue316-bpend-player-3-13371",
++           },
++         ],
++         "itemListOrder": "https://schema.org/ItemListOrderDescending",
++         "name": "2066 Brownlow Medal vote count",
++         "numberOfItems": 3,
++         "url": "http://localhost:3100/brownlow/2066",
++       }
++     }
++   />
++   <div
++     className="page-header"
++   >
++     <h1>
++       2066
++        Brownlow Medal
++     </h1>
++     <p
++       className="subtitle"
++     >
++       <React.Fragment>
++         Won by 
++         <span>
++           <ForwardRef(LinkComponent)
++             href="/players/issue316-bpend-player-1-13369"
++           >
++             Synthetic Pending 1 (ISSUE-316 fixture)
++           </ForwardRef(LinkComponent)>
++         </span>
++          
++         with 
++         20
++          votes ·
++          
++       </React.Fragment>
++       <ForwardRef(LinkComponent)
++         href="/seasons/2066"
++       >
++         2066
++          season
++       </ForwardRef(LinkComponent)>
++     </p>
++   </div>
++   <CollapsibleTable
++     title="Full vote count"
++   >
++     <p
++       className="muted"
++       data-brownlow-recorded-eligibility="true"
++     >
++       Vote ranks include every player, regardless of eligibility. Eligibility labels show recorded flags, which may be preserved while conflicting or missing evidence awaits review; they do not represent a new eligibility determination.
++     </p>
++     <div
++       className="table-wrap"
++     >
++       <SortableTable
++         caption="3 players polled votes"
++         columns={
++           [
++             {
++               "className": "num",
++               "key": "rank",
++               "label": "Vote rank",
++               "sortType": "number",
++             },
++             {
++               "key": "player",
++               "label": "Player",
++               "sortType": "text",
++             },
++             {
++               "className": "num",
++               "key": "votes",
++               "label": "Votes",
++               "sortType": "number",
++             },
++             {
++               "className": "num",
++               "key": "games",
++               "label": "Games",
++               "sortType": "number",
++             },
++             {
++               "key": "status",
++               "label": "",
++               "sortType": "text",
++             },
++           ]
++         }
++         defaultDir="asc"
++         defaultSort="rank"
++         items={
++           [
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   1
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-1-13369"
++                   >
++                     Synthetic Pending 1 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     20
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td>
++                   <strong>
++                     Winner
++                   </strong>
++                 </td>
++               </tr>,
++               "id": "13369",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 1 (ISSUE-316 fixture)",
++                 "rank": 1,
++                 "status": "Winner",
++                 "votes": 20,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   2
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-2-13370"
++                   >
++                     Synthetic Pending 2 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     18
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13370",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 2 (ISSUE-316 fixture)",
++                 "rank": 2,
++                 "status": "",
++                 "votes": 18,
++               },
++             },
++             {
++               "element": <tr>
++                 <td
++                   className="num"
++                 >
++                   3
++                 </td>
++                 <td
++                   className="wide"
++                 >
++                   <ForwardRef(LinkComponent)
++                     href="/players/issue316-bpend-player-3-13371"
++                   >
++                     Synthetic Pending 3 (ISSUE-316 fixture)
++                   </ForwardRef(LinkComponent)>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   <strong>
++                     12
++                   </strong>
++                 </td>
++                 <td
++                   className="num"
++                 >
++                   —
++                 </td>
++                 <td />
++               </tr>,
++               "id": "13371",
++               "values": {
++                 "games": 0,
++                 "player": "Synthetic Pending 3 (ISSUE-316 fixture)",
++                 "rank": 3,
++                 "status": "",
++                 "votes": 12,
++               },
++             },
++           ]
+          }
++       />
++     </div>
++   </CollapsibleTable>
++ </React.Fragment>
+
+ ❯ expectHidden tests/integration/brownlow-pending-projection.test.ts:335:52
+    333|       expect.soft(v.sitemapYears).toEqual([]);
+    334|       // The real notFound() (not the unit-test mock) throws the Next …
+    335|       await expect.soft(BrownlowYearPage(params())).rejects.toThrow('N…
+       |                                                    ^
+    336|     }
+    337|
+ ❯ tests/integration/brownlow-pending-projection.test.ts:418:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/34]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 11 passed (17)
+   Start at  14:08:38
+   Duration  4.45s (transform 792ms, setup 226ms, import 978ms, tests 2.88s, environment 0ms)
+

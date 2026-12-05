@@ -1,0 +1,30 @@
+{
+  "verdict": "NO_CONCLUDED_MATCHES",
+  "reasons": [
+    "batch 116 completed and the retained season feed shows 0 CONCLUDED match(es); no canonical afl_api match exists. Expected before the first round concludes; nothing to accept yet"
+  ],
+  "figures": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "season": 2027,
+    "since": "2026-12-04T00:00:00.000Z",
+    "round": null,
+    "settleBatchesSinceCutover": 1,
+    "completedBatches": 1,
+    "notCompletedBatches": 0,
+    "newestCompletedBatch": "116",
+    "canonicalAflApiMatches": 0,
+    "canonicalOtherSourceMatches": 0,
+    "afltablesBatchesSince": 0,
+    "seasonFeedMatches": 0,
+    "seasonFeedComplete": 0,
+    "concludedInFeed": 0,
+    "expectedConcluded": 0
+  },
+  "notMeasured": [
+    "criterion 1: the scheduled unit ended Result=success, ExecMainStatus=0 on each night of the round week (pass --systemd on the host, and read each night)",
+    "criterion 8: public season pages show the round within the ISR window the owner chose (D-316-10); a database read cannot measure it",
+    "criterion 7, host-side part: no new AFL Tables snapshot label, timer disabled, register retired (c5-accept covers the timers and register; the snapshot-label listing is host-side)"
+  ],
+  "exitCode": 10
+}
+c7 rc=10

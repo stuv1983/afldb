@@ -1,0 +1,9 @@
+### sealed runner (unmodified, sha 61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d) verify against cand f66286c3
+tools/rebuild/draftguru/draftguru-contract.json: FAILED
+sha256sum: WARNING: 2 computed checksums did NOT match
+STOP: candidate tool files are not the reviewed blobs
+rc=3
+### sealed runner digest pre against the 5 Dec restore (read-only)
+players|13365|90a2ca1f64ec1fa872bd50fd84796ae2
+DIGEST pre MATCHES
+rc=0

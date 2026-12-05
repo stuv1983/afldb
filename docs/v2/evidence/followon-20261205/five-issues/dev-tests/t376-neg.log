@@ -1,0 +1,549 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-followon-20261205-five/cand
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > invalidates exactly the season page and its Brownlow page, as concrete paths
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > reports the worker identity the caller needs to prove coverage
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker 3 (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > reports a single-process server truthfully rather than guessing
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > takes the worker identity from process state, never from the request
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker 2 (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves a loopback caller carrying the forwarding headers Next synthesises
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > ignores x-forwarded-host, which is client input on every path
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves a request with no forwarding identity at all
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > charges only failed secret checks against the limiter
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > invalidates the old and the new winner's profile on this worker, deduplicated, after the season pages
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > stays season-only when playerPaths is absent or empty
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > accepts exactly the bound and refuses one more, invalidating nothing
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > accepts exactly the bound and refuses one more, invalidating nothing
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > refuses any unvalidated entry whole: no pattern, tag, other route, traversal, query or wrong type
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > refuses a playerPaths value that is not an array
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2233389)
+
+ ❯ tests/settle-season-revalidation.test.ts (108 tests | 9 failed) 751ms
+     ✓ publishes when an applied run wrote canonical rows 7ms
+     ✓ publishes when an applied run only UPDATED canonical rows 1ms
+     ✓ does nothing for the idempotent 0 canonical / 0 ledger rerun 1ms
+     ✓ does nothing for a rolled-back run, however much it would have written 1ms
+     ✓ does nothing when there is no run at all 1ms
+     ✓ invalidates the bundle's own season after an applied run that changed data 24ms
+     ✓ makes no request at all on an identical 0/0 rerun 10ms
+     ✓ makes no request on a dry run, whatever the run would have written 10ms
+     ✓ makes no request when the settle transaction itself failed 11ms
+     ✓ reports a failed invalidation without disturbing the committed run 7ms
+     ✓ turns a bad host configuration into a reported invalidation failure, not a lost settle 6ms
+     ✓ stays inert on a host that has configured nothing 6ms
+     ✓ leaves the existing counters and outcome shape untouched 10ms
+     ✓ is inert when neither name is set 0ms
+     ✓ refuses a half configuration rather than silently doing nothing 1ms
+     ✓ refuses to send the shared secret anywhere but this host 1ms
+     ✓ accepts the three loopback spellings 1ms
+     ✓ refuses a non-HTTP scheme and unparseable rubbish 1ms
+     ✓ keeps posting until every worker of a 4-worker cluster has answered 1ms
+     ✓ covers the 2-worker production cluster 0ms
+     ✓ tolerates a rotation disturbed by ordinary reader traffic 1ms
+     ✓ accepts a single answer from a single-process server 0ms
+     ✓ FAILS rather than reporting success when a worker never answers 1ms
+     × does not count a reply missing its clustered worker identity as worker 1 16ms
+     ✓ fails observably when the route refuses, and never throws 1ms
+     ✓ fails observably when the socket does, and never throws 1ms
+     ✓ bounds an unbounded error message rather than logging a blob 1ms
+       ✓ counts DISTINCT ordinals: repeats never accumulate towards coverage 0ms
+       ✓ is not satisfied by 3 of 4 workers 0ms
+       ✓ takes the LARGEST cluster size reported, so a restart cannot shrink coverage 0ms
+       ✓ opens a FRESH connection per attempt, which is what makes the rotation work 1ms
+       × AFLDB-ISSUE-376: carries player paths only when given, and the season-only body is unchanged 6ms
+       × AFLDB-ISSUE-376: hands the player paths to EVERY attempt of the coverage loop 3ms
+       ✓ AFLDB-ISSUE-376: a season-only call still posts exactly (config, season) to the transport 0ms
+     ✓ invalidates exactly the season page and its Brownlow page, as concrete paths 14ms
+     ✓ AFLDB-ISSUE-372: the award-season route stays uncached, so the fan-out need not name it 1ms
+     ✓ reports the worker identity the caller needs to prove coverage 2ms
+     ✓ reports a single-process server truthfully rather than guessing 2ms
+     ✓ takes the worker identity from process state, never from the request 2ms
+     ✓ refuses to believe a nonsensical worker count rather than reporting it 8ms
+     ✓ is 503 and inert on a host that has configured no secret 1ms
+     ✓ refuses a wrong, empty or absent secret 2ms
+     ✓ serves a loopback caller carrying the forwarding headers Next synthesises 1ms
+     ✓ serves every loopback form the deployment can emit 4ms
+     ✓ ignores x-forwarded-host, which is client input on every path 1ms
+     ✓ refuses a non-loopback forwarded client even with the correct secret 9ms
+     ✓ refuses a forwarded chain rather than trusting either end of it 1ms
+     ✓ refuses a malformed forwarded client 2ms
+     ✓ serves a request with no forwarding identity at all 1ms
+     ✓ checks the caller BEFORE the secret, so a public probe learns nothing 1ms
+     ✓ charges only failed secret checks against the limiter 1ms
+     ✓ refuses once the failure limiter has tripped 1ms
+     ✓ admits no arbitrary path, pattern or tag 6ms
+       × invalidates the old and the new winner's profile on this worker, deduplicated, after the season pages 4ms
+       × stays season-only when playerPaths is absent or empty 2ms
+       × accepts exactly the bound and refuses one more, invalidating nothing 2ms
+       × refuses any unvalidated entry whole: no pattern, tag, other route, traversal, query or wrong type 1ms
+       × refuses a playerPaths value that is not an array 1ms
+       ✓ still requires a valid season and the secret when player paths are present 1ms
+       × the shape predicate matches the canonical playerPath() output 1ms
+     ✓ refuses a body that is not JSON at all 1ms
+     ✓ bounds the season a caller may name 0ms
+     ✓ still declares the ISR window and prerenders every season 1ms
+     ✓ is reachable without a session, like the other machine-to-machine route 0ms
+     ✓ is told the cluster size by the supervisor, since a worker cannot derive it 0ms
+     ✓ decides the exit code AFTER the run returns, so a cache failure costs no data 1ms
+     ✓ reaches the boundary only after runSettleAfltables has returned 1ms
+     ✓ accepts only the loopback forms this deployment can emit 1ms
+     ✓ calls a real non-loopback address remote, whatever family it is in 1ms
+     ✓ refuses anything that is not an address, including octal-looking octets 1ms
+     ✓ refuses a chain rather than picking a hop out of it 0ms
+     ✓ reports an absent header as absent rather than as an address 0ms
+     ✓ serves loopback and absent, and nothing else 0ms
+     ✓ deploy/Caddyfile overwrites X-Forwarded-For on every proxy block 1ms
+     ✓ deploy/Caddyfile.production overwrites X-Forwarded-For on every proxy block 0ms
+     ✓ deploy/Caddyfile never appends or forwards a client-supplied hop 1ms
+     ✓ deploy/Caddyfile.production never appends or forwards a client-supplied hop 0ms
+     ✓ deploy/Caddyfile drops the other client-supplied address headers 1ms
+     ✓ deploy/Caddyfile.production drops the other client-supplied address headers 0ms
+       ✓ deploy/Caddyfile defines the redacting log format with the invite, query and Referer rules 1ms
+       ✓ deploy/Caddyfile.production defines the redacting log format with the invite, query and Referer rules 1ms
+       ✓ deploy/Caddyfile imports it in every log block and in the global default log 1ms
+       ✓ deploy/Caddyfile.production imports it in every log block and in the global default log 1ms
+       ✓ deploy/Caddyfile no longer claims query strings are absent without removing them 0ms
+       ✓ deploy/Caddyfile.production no longer claims query strings are absent without removing them 0ms
+     ✓ deploy/Caddyfile redacts the invite token in any spelling of the raw target 0ms
+     ✓ deploy/Caddyfile.production redacts the invite token in any spelling of the raw target 0ms
+     ✓ deploy/Caddyfile redacts the token and query in the logged Location and Refresh response headers 1ms
+     ✓ deploy/Caddyfile.production redacts the token and query in the logged Location and Refresh response headers 0ms
+       ✓ deploy/Caddyfile defines the four layers on the raw request target 1ms
+       ✓ deploy/Caddyfile.production defines the four layers on the raw request target 1ms
+       ✓ deploy/Caddyfile matches the raw target, never the decoded or cleaned path 1ms
+       ✓ deploy/Caddyfile.production matches the raw target, never the decoded or cleaned path 0ms
+       ✓ deploy/Caddyfile imports the snippet before the proxy in the application block 0ms
+       ✓ deploy/Caddyfile.production imports the snippet before the proxy in the application block 0ms
+       ✓ keeps the two Caddyfiles on the same snippet body 1ms
+     ✓ binds the application to loopback, so the proxy is the only way in 0ms
+     ✓ relies on Next filling x-forwarded-for only when the proxy did not 1ms
+     ✓ finds the calls it is guarding (the scan is not vacuous, and parses every call) 255ms
+     ✓ pairs a type only with a route pattern or an existing static route, never a concrete dynamic path 131ms
+     ✓ never passes a route pattern without a type 118ms
+     ✓ relies on Next appending the type to the path, read off the installed package 1ms
+     ✓ exits 0 only when every worker answered, and says how many 1ms
+     ✓ exits 1 on an incomplete cluster 1ms
+     ✓ exits 2, posting nothing, when unconfigured or half-configured 1ms
+     ✓ takes only the two revalidation names from .env, and never overrides the environment 1ms
+     ✓ refuses bad usage and refuses to run under systemd (D-232-3) 1ms
+     ✓ D-232-3 stays: no deploy file runs the CLI, and both AFL API units still unset the secret 6ms
+ ❯ tests/v2-coleman-projection.test.ts (48 tests | 4 failed) 121ms
+     ✓ pins the note literal to the f-string template in tools/migration/import_awards.py 5ms
+     ✓ pins the rest of the loader tuple: born linked, no candidates, no club spelling, no votes, no position, no flags 7ms
+     ✓ the loader reloads on the same key columns and the same ownership scope the projection uses 1ms
+     ✓ the multi-club rule is the loader's: no single club -> NULL club 2ms
+     ✓ no stored row -> inserted, in the loader format, with no id yet 4ms
+     ✓ a stored row equal on the FULL tuple -> retained, whatever its id 2ms
+     ✓ a goals-only change moves the note, so the row is UPDATED, not retained (review F-002) 1ms
+     ✓ every other column of the tuple also forces an update 9ms
+     ✓ an ACTIVE derived-owner row the derivation no longer supports is voided (with its previous values kept for the audit) 2ms
+     ✓ a void row that is not derived is history: ignored, never judged 1ms
+     ✓ is deterministic: the order of the stored rows does not change the plan 2ms
+     ✓ the preview is the same plan as plain data (what the compare step shows) 2ms
+     ✓ a manual (or any other-owner) active Coleman row of the season -> foreign_winner_rows, listing it 1ms
+     ✓ a legacy (draftguru) row and a row with no source are foreign too 1ms
+     ✓ an afltables row under a key that is NOT coleman:<season>: is foreign (another season's or family's key) 1ms
+     ✓ a row of ANOTHER award (or season) that holds a derived key is foreign, never silently adopted 3ms
+     ✓ a derived key stored as a VOID row -> derived_row_voided (an administrator's decision is not overridden) 1ms
+     ✓ a row publication would CHANGE that carries a data_overrides row -> admin_override_present 1ms
+     ✓ an override on a row publication would leave ALONE is not a conflict (retained) 1ms
+     ✓ a derived winner with no canonical player name -> player_missing (never a source spelling, never blank) 1ms
+     ✓ several kinds at once: player_missing, then foreign, then voided, then override (fix one, run again) 2ms
+     ✓ caps the listed subjects 2ms
+     ✓ lists the refusal codes (publication codes are unchanged; projection codes are separate) 1ms
+     ✓ a four-way tie yields four keys, all inserted; retained ones stay, a missing one is inserted 2ms
+     ✓ without a port the outcome carries no projection (the Stage 4 ledger-only behaviour) 3ms
+     ✓ calls the port INSIDE the transaction, AFTER the ledger insert, with the new row id and the audit record 2ms
+     ✓ calls the port for an UNCHANGED ledger outcome too, with the EXISTING row id and no ledger insert 2ms
+     ✓ a port refusal rolls the transaction back and is returned as a typed refusal with its rows 2ms
+     ✓ any other port error propagates (the transaction rolled back), it is never swallowed as a refusal 3ms
+     ✓ a request refused before SQL never reaches the port 1ms
+     ✓ the award, award-season, season, player, club, awards index and sitemap paths 1ms
+     ✓ still refuses anything outside the allowlist (the route is not widened) 1ms
+     ✓ takes only plausible years named by season or award-season paths, deduplicated, in order, capped 1ms
+     ✓ fans out each named season through the existing season fan-out when configured 1ms
+     ✓ does nothing for paths that name no season, and nothing on an unconfigured host 1ms
+     ✓ never throws: half-configuration, a rejected post and an incomplete cluster are logged only 1ms
+       × derives the old and the new winner's canonical player paths, deduplicated, in order, bounded, shape-checked 10ms
+       × posts the player paths with the first season's fan-out only, and the season alone after it 11ms
+       ✓ keeps season-only calls to exactly (config, season) when no player is named 1ms
+       ✓ documents the limit: a correction naming players but no season keeps the acting-worker refresh 0ms
+       × retries the player paths with the next season when the first post throws, and never throws 3ms
+       × retries the player paths with the next season when the first fan-out reaches only some workers 2ms
+     ✓ reads the revalidated list without consuming the response 11ms
+     ✓ the route keeps the capability check first, then local revalidation, then the fan-out 2ms
+     ✓ is server-only and writes through the publisher's native transaction only 1ms
+     ✓ writes exactly award_winners and derived_award_projections (plus data_edits and the span via the existing helpers) 1ms
+     ✓ never deletes, never writes a data_overrides row, never builds SQL from interpolated values 1ms
+     ✓ casts ids and counts in SQL (postgres.js returns int8 as a string) and leaves votes as text 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > AFLDB-ISSUE-134 — every worker, or a reported failure > does not count a reply missing its clustered worker identity as worker 1
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/settle-season-revalidation.test.ts:539:24
+    537|       status: 200, workerId: calls++ === 0 ? '2' : null, workerCount: …
+    538|     }));
+    539|     expect(outcome.ok).toBe(false);
+       |                        ^
+    540|     expect(outcome.workersReached).toEqual(['2']);
+    541|     expect(outcome.failures).toContain('Missing clustered worker ident…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > AFLDB-ISSUE-134 — every worker, or a reported failure > the coverage contract > AFLDB-ISSUE-376: carries player paths only when given, and the season-only body is unchanged
+AssertionError: expected { season: 2026 } to deeply equal { season: 2026, playerPaths: [ …(2) ] }
+
+- Expected
++ Received
+
+  {
+-   "playerPaths": [
+-     "/players/old-winner-11",
+-     "/players/new-winner-12",
+-   ],
+    "season": 2026,
+  }
+
+ ❯ tests/settle-season-revalidation.test.ts:633:10
+    631|       const players = ['/players/old-winner-11', '/players/new-winner-…
+    632|       expect(JSON.parse(buildRevalidateRequest(config, 2026, players).…
+    633|         .toEqual({ season: 2026, playerPaths: players });
+       |          ^
+    634|       expect(buildRevalidateRequest(config, 2026, []).body).toBe(build…
+    635|       expect(buildRevalidateRequest(config, 2026).body).toBe('{"season…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > AFLDB-ISSUE-134 — every worker, or a reported failure > the coverage contract > AFLDB-ISSUE-376: hands the player paths to EVERY attempt of the coverage loop
+AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "/players/old-winner-11",
+-     "/players/new-winner-12",
+-   ],
+-   [
+-     "/players/old-winner-11",
+-     "/players/new-winner-12",
+-   ],
+-   [
+-     "/players/old-winner-11",
+-     "/players/new-winner-12",
+-   ],
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ tests/settle-season-revalidation.test.ts:649:21
+    647|       expect(outcome.ok).toBe(true);
+    648|       expect(outcome.workersReached).toEqual(['1', '2', '3']);
+    649|       expect(calls).toEqual([players, players, players]);
+       |                     ^
+    650|     });
+    651|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > invalidates the old and the new winner's profile on this worker, deduplicated, after the season pages
+AssertionError: expected { ok: true, …(4) } to match object { ok: true, paths: [ …(2) ], …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -2,10 +2,6 @@
+    "ok": true,
+    "paths": [
+      "/seasons/2026",
+      "/brownlow/2026",
+    ],
+-   "playerPaths": [
+-     "/players/old-winner-11",
+-     "/players/new-winner-12",
+-   ],
+  }
+
+ ❯ tests/settle-season-revalidation.test.ts:931:37
+    929|       }));
+    930|       expect(response.status).toBe(200);
+    931|       expect(await response.json()).toMatchObject({
+       |                                     ^
+    932|         ok: true,
+    933|         paths: ['/seasons/2026', '/brownlow/2026'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > stays season-only when playerPaths is absent or empty
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ tests/settle-season-revalidation.test.ts:943:34
+    941|     it('stays season-only when playerPaths is absent or empty', async …
+    942|       const absent = await (await POST(post({ season: 2026 }))).json();
+    943|       expect(absent.playerPaths).toEqual([]);
+       |                                  ^
+    944|       expect((await POST(post({ season: 2026, playerPaths: [] }))).sta…
+    945|       expect(mocks.revalidatePath.mock.calls).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > accepts exactly the bound and refuses one more, invalidating nothing
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ tests/settle-season-revalidation.test.ts:956:31
+    954|       const over = [...at, '/players/p-99'];
+    955|       const response = await POST(post({ season: 2026, playerPaths: ov…
+    956|       expect(response.status).toBe(400);
+       |                               ^
+    957|       expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    958|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > refuses any unvalidated entry whole: no pattern, tag, other route, traversal, query or wrong type
+AssertionError: "/players/[slug]": expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ tests/settle-season-revalidation.test.ts:971:56
+    969|         mocks.revalidatePath.mockClear();
+    970|         const response = await POST(post({ season: 2026, playerPaths: …
+    971|         expect(response.status, JSON.stringify(entry)).toBe(400);
+       |                                                        ^
+    972|         expect(mocks.revalidatePath, JSON.stringify(entry)).not.toHave…
+    973|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > refuses a playerPaths value that is not an array
+AssertionError: "/players/x-5": expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ tests/settle-season-revalidation.test.ts:979:62
+    977|       for (const playerPaths of ['/players/x-5', null, 5, { 0: '/playe…
+    978|         const response = await POST(post({ season: 2026, playerPaths }…
+    979|         expect(response.status, JSON.stringify(playerPaths)).toBe(400);
+       |                                                              ^
+    980|       }
+    981|       expect(mocks.revalidatePath).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > the shape predicate matches the canonical playerPath() output
+TypeError: isRevalidatablePlayerPath is not a function
+ ❯ tests/settle-season-revalidation.test.ts:991:14
+    989|
+    990|     it('the shape predicate matches the canonical playerPath() output'…
+    991|       expect(isRevalidatablePlayerPath('/players/jack-riewoldt-1234'))…
+       |              ^
+    992|       expect(isRevalidatablePlayerPath('/players/a-1')).toBe(true);
+    993|       expect(isRevalidatablePlayerPath('/players/x-5/')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  tests/v2-coleman-projection.test.ts > AFLDB-ISSUE-372 option B: the season fan-out after /admin/awards/revalidate (SYNTHETIC) > AFLDB-ISSUE-376: the removed and the added winner's profiles reach every worker > derives the old and the new winner's canonical player paths, deduplicated, in order, bounded, shape-checked
+TypeError: awardPlayerPathsToFanOut is not a function
+ ❯ tests/v2-coleman-projection.test.ts:604:14
+    602|
+    603|     it('derives the old and the new winner\'s canonical player paths, …
+    604|       expect(awardPlayerPathsToFanOut(admitted)).toEqual([OLD, NEW]);
+       |              ^
+    605|       expect(awardPlayerPathsToFanOut([NEW, OLD, NEW, OLD])).toEqual([…
+    606|       const many = [1, 2, 3, 4, 5, 6, 7, 8].map((id) => playerPath('p'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  tests/v2-coleman-projection.test.ts > AFLDB-ISSUE-372 option B: the season fan-out after /admin/awards/revalidate (SYNTHETIC) > AFLDB-ISSUE-376: the removed and the added winner's profiles reach every worker > posts the player paths with the first season's fan-out only, and the season alone after it
+AssertionError: expected [ [ 2027, undefined ], …(1) ] to deeply equal [ [ 2027, [ …(2) ] ], …(1) ]
+
+- Expected
++ Received
+
+@@ -1,12 +1,9 @@
+  [
+    [
+      2027,
+-     [
+-       "/players/synthetic-old-winner-11",
+-       "/players/synthetic-new-winner-12",
+-     ],
++     undefined,
+    ],
+    [
+      2026,
+      undefined,
+    ],
+
+ ❯ tests/v2-coleman-projection.test.ts:623:21
+    621|       });
+    622|       expect(seasons).toEqual([2027, 2026]);
+    623|       expect(calls).toEqual([[2027, [OLD, NEW]], [2026, undefined]]);
+       |                     ^
+    624|     });
+    625|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  tests/v2-coleman-projection.test.ts > AFLDB-ISSUE-372 option B: the season fan-out after /admin/awards/revalidate (SYNTHETIC) > AFLDB-ISSUE-376: the removed and the added winner's profiles reach every worker > retries the player paths with the next season when the first post throws, and never throws
+AssertionError: expected [ [ 2027, undefined ], …(1) ] to deeply equal [ [ 2027, [ …(2) ] ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      2027,
+-     [
+-       "/players/synthetic-old-winner-11",
+-       "/players/synthetic-new-winner-12",
+-     ],
++     undefined,
+    ],
+    [
+      2026,
+-     [
+-       "/players/synthetic-old-winner-11",
+-       "/players/synthetic-new-winner-12",
+-     ],
++     undefined,
+    ],
+  ]
+
+ ❯ tests/v2-coleman-projection.test.ts:654:21
+    652|         },
+    653|       });
+    654|       expect(calls).toEqual([[2027, [OLD, NEW]], [2026, [OLD, NEW]]]);
+       |                     ^
+    655|     });
+    656|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  tests/v2-coleman-projection.test.ts > AFLDB-ISSUE-372 option B: the season fan-out after /admin/awards/revalidate (SYNTHETIC) > AFLDB-ISSUE-376: the removed and the added winner's profiles reach every worker > retries the player paths with the next season when the first fan-out reaches only some workers
+AssertionError: expected [ [ 2027, undefined ], …(1) ] to deeply equal [ [ 2027, [ …(2) ] ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      2027,
+-     [
+-       "/players/synthetic-old-winner-11",
+-       "/players/synthetic-new-winner-12",
+-     ],
++     undefined,
+    ],
+    [
+      2026,
+-     [
+-       "/players/synthetic-old-winner-11",
+-       "/players/synthetic-new-winner-12",
+-     ],
++     undefined,
+    ],
+  ]
+
+ ❯ tests/v2-coleman-projection.test.ts:669:21
+    667|         },
+    668|       });
+    669|       expect(calls).toEqual([[2027, [OLD, NEW]], [2026, [OLD, NEW]]]);
+       |                     ^
+    670|     });
+    671|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 143 passed (156)
+   Start at  14:08:33
+   Duration  3.18s (transform 1.15s, setup 302ms, import 1.41s, tests 871ms, environment 1ms)
+

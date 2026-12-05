@@ -1,0 +1,29 @@
+{
+  "operation": "issue350-season-open",
+  "revision": "f66286c3f1f061a2c5230ad9fe9a9c68614f562f",
+  "target": {
+    "host": "127.0.0.1",
+    "port": 61655,
+    "database": "afldb_v2_seq5_reh1_test",
+    "user": "afldb_backup",
+    "systemIdentifier": "7715651835500641514",
+    "databaseOid": "20154",
+    "clusterName": "afldb_v2_isolated",
+    "databaseComment": "afldb-v2-isolated-test"
+  },
+  "rehearsal": true,
+  "year": 2027,
+  "seasonsSha256": "1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0",
+  "clubsSha256": "9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32",
+  "baselineDigest": "803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb",
+  "changes": {
+    "insertSeason": false,
+    "clubIds": [],
+    "orgIds": []
+  },
+  "state": "OPEN",
+  "backup": null,
+  "createdAt": "2026-12-05T03:15:38.932Z",
+  "expiresAt": "2026-12-06T03:15:38.932Z",
+  "digest": "be4f2c453352daa3cd2df7cc8a164bcebbdabe71aded828de2352cfa4ca560ae"
+}

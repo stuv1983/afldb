@@ -1,0 +1,12 @@
+26:17 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-settle-check.sh
+lines=313
+2026-12-04T21:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+2026-12-04T22:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+2026-12-04T23:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+2026-12-05T00:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+2026-12-05T01:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+2026-12-05T02:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+non-zero since 2026-11-22:
+2026-11-21T18:19:05Z rc=255 ssh: Could not resolve hostname afldb-alarm-test.invalid: Name or service not known
+alarms.log lines=9
+1

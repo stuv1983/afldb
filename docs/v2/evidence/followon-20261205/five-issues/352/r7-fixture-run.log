@@ -1,0 +1,187 @@
+sql sha256 3086716dfd23f6346619de055d9d76c4d3482ae72d29328fed3653e5f0f3a469
+server: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+client: psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+=== S1 fresh databases (no stats reset, no sessions)
+--- record: S1
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+ oid  |  spcname   | location 
+------+------------+----------
+ 1663 | pg_default | 
+ 1664 | pg_global  | 
+(2 rows)
+
+record rc=0
+=== S2 one read-only session to afldb_prod_auth_recovery (SELECT 1), then the record
+--- record: S2
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7683095 |           0 |        1 |           2 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:43+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+ oid  |  spcname   | location 
+------+------------+----------
+ 1663 | pg_default | 
+ 1664 | pg_global  | 
+(2 rows)
+
+record rc=0
+=== S3 a write to afldb_prod_candidate_20260926-213225 (CREATE TABLE + INSERT), checkpoint, then the record
+--- record: S3
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7683095 |           0 |        1 |           2 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7691287 |           0 |        1 |           2 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+ oid  |  spcname   | location 
+------+------------+----------
+ 1663 | pg_default | 
+ 1664 | pg_global  | 
+(2 rows)
+
+record rc=0
+=== S4 a non-default tablespace holding a relation of afldb_prod_candidate_20260927-142540
+--- record: S4
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7683095 |           0 |        1 |           2 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7691287 |           0 |        1 |           2 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7683095 |           0 |        1 |           2 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+  oid  |  spcname   |                 location                 
+-------+------------+------------------------------------------
+  1663 | pg_default | 
+  1664 | pg_global  | 
+ 16395 | fo5_ts     | /mnt/ssd/afldb-followon-20261205-r7pg/ts
+(3 rows)
+
+record rc=0
+=== S5 pg_stat_reset() inside afldb_prod_pre_rebuild_20260907-234124
+--- record: S5
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit |          stats_reset          | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------------------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7683095 |           0 |        1 |           2 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7691287 |           0 |        1 |           2 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7683095 |           0 |        1 |           2 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7683095 |           0 |        0 |           1 | 2026-12-05 14:08:44.695163+11 |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+  oid  |  spcname   |                 location                 
+-------+------------+------------------------------------------
+  1663 | pg_default | 
+  1664 | pg_global  | 
+ 16395 | fo5_ts     | /mnt/ssd/afldb-followon-20261205-r7pg/ts
+(3 rows)
+
+record rc=0
+=== S6 clean restart (fast shutdown), then the record
+--- record: S6
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit |          stats_reset          | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------------------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7520783 |           0 |        1 |           2 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7528975 |           0 |        1 |           2 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7520783 |           0 |        1 |           2 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           1 | 2026-12-05 14:08:44.695163+11 |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |                               |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+  oid  |  spcname   |                 location                 
+-------+------------+------------------------------------------
+  1663 | pg_default | 
+  1664 | pg_global  | 
+ 16395 | fo5_ts     | /mnt/ssd/afldb-followon-20261205-r7pg/ts
+(3 rows)
+
+record rc=0
+=== S7 crash-style restart (immediate shutdown), then the record
+--- record: S7
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7528975 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+  oid  |  spcname   |                 location                 
+-------+------------+------------------------------------------
+  1663 | pg_default | 
+  1664 | pg_global  | 
+ 16395 | fo5_ts     | /mnt/ssd/afldb-followon-20261205-r7pg/ts
+(3 rows)
+
+record rc=0
+=== S8 connection held open to afldb_prod_pre_rebuild_20260928-101642 while the record runs
+--- record: S8
+                datname                 |  oid  | owner |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+-------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16384 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_auth_recovery               | 16385 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260926-213225   | 16386 | arm   | 7528975 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_candidate_20260927-142540   | 16387 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16388 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16389 | arm   | 7683095 |           1 |        1 |           1 |             |          1663 | 2026-12-05 14:08:45+11 | t
+ afldb_restore_test                     | 16390 | arm   | 7520783 |           0 |        0 |           0 |             |          1663 | 2026-12-05 14:08:44+11 | t
+(7 rows)
+
+  oid  |  spcname   |                 location                 
+-------+------------+------------------------------------------
+  1663 | pg_default | 
+  1664 | pg_global  | 
+ 16395 | fo5_ts     | /mnt/ssd/afldb-followon-20261205-r7pg/ts
+(3 rows)
+
+record rc=0
+=== S9 the packet probe filter vs the literal-prefix filter (decoy afldbXprod_decoy)
+LIKE: afldbXprod_decoy,afldb_prod,afldb_prod_auth_recovery,afldb_prod_candidate_20260926-213225,afldb_prod_candidate_20260927-142540,afldb_prod_pre_rebuild_20260907-234124,afldb_prod_pre_rebuild_20260928-101642
+left: afldb_prod,afldb_prod_auth_recovery,afldb_prod_candidate_20260926-213225,afldb_prod_candidate_20260927-142540,afldb_prod_pre_rebuild_20260907-234124,afldb_prod_pre_rebuild_20260928-101642,afldb_restore_test
+=== S10 the R7 drop form (dropdb --if-exists <exact name>) for the five, then the §4 acceptance query
+dropdb afldb_prod_auth_recovery rc=0
+dropdb afldb_prod_candidate_20260926-213225 rc=0
+dropdb afldb_prod_candidate_20260927-142540 rc=0
+dropdb afldb_prod_pre_rebuild_20260907-234124 rc=0
+dropdb afldb_prod_pre_rebuild_20260928-101642 rc=0
+      datname       
+--------------------
+ afldb_prod
+ afldb_restore_test
+(2 rows)
+
+=== teardown
+stopped
+pg.log FATAL|PANIC lines: 0
+R7 FIXTURE DONE
