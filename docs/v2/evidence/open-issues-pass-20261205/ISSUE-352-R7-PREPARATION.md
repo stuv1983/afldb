@@ -1,6 +1,6 @@
 # ISSUE-352 D-HO-7 (R7): preparation for the stale-database drop (PREPARED 5 Dec 2026; nothing run; earliest Thu 7 Jan 2027)
 
-This adds only the two pieces the records require and do not yet hold. The steps themselves are unchanged and come from two
+This adds only the two pieces the records require and do not yet hold. **Neither source below is disposal authority: both were written under Q5, which the owner set aside on 5 Dec 2026, and each now carries a SUPERSEDED notice at the disposal step. They supply names, sizes and command form only; the gate is §1 item 2 and §3 of this file.** The steps themselves are unchanged and come from two
 places:
 
 - OWNER-PACKET §R7 (`docs/v2/evidence/backlog-20261121/OWNER-PACKET.md:482-490`), the only R7 section the records have ever held.
