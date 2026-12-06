@@ -113,3 +113,35 @@ After `git fetch`, `origin/main` = `320a6ae8`. Its tree equals `git merge-tree -
 This section and the CHANGELOG fix are a follow-up records change on a new branch from `320a6ae8`. Nothing else changes:
 ISSUE-357 still waits on the owner's installation approval (`docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md`),
 and ISSUE-348 on the owner's re-seal and load approval and an attended date. Production release and R6 stay NO-GO.
+
+## 6. Merge of PR #20 and branch cleanup (6 Dec, 12:19 AEDT onwards)
+
+**PR #20** carried the §5 follow-up (branch `claude/pr19-review-low-20261206`, one commit
+`8da42f8b81b689b03438f3916ffd49173ad2cd1d`). It had no independent review; the owner instructed the merge.
+
+**Pre-merge check.** `git ls-remote` gave `main` = `320a6ae84f4d600165bf4e4510252e992ce5ba6f` and `refs/pull/20/head` =
+`8da42f8b81b689b03438f3916ffd49173ad2cd1d`. The PR page showed no conflicts, Checks (0) and an enabled merge button.
+
+**Merge.** Claude used **Create a merge commit** in the GitHub web UI with GitHub's default message. After a reload,
+GitHub shows PR #20 as merged.
+
+| PR | Merge commit | Parents | Tree |
+|---|---|---|---|
+| #20 | `c7a78330e83cbb292d8ed47a1c76c9969f4472e6` | `320a6ae8` + `8da42f8b` | `382cf096919d0bb0bcd972f374e78afa77dc6bb9` |
+
+After `git fetch`, `origin/main` = `c7a78330`. Its tree equals `git merge-tree --write-tree 320a6ae8 8da42f8b` and equals
+`8da42f8b`'s own tree.
+
+**Branch cleanup (owner's instruction).** Before anything was deleted, both branch heads were confirmed to be ancestors of
+`origin/main` `c7a78330`, and both worktrees had no changes, no untracked files and no ignored files. Then:
+
+| Branch | Head | Worktree removed | Local branch | Branch on `origin` |
+|---|---|---|---|---|
+| `claude/postmerge-records-20261206` (#19) | `382821b5` | `D:\dev\afldb-postmerge-20261206` | deleted | deleted |
+| `claude/pr19-review-low-20261206` (#20) | `8da42f8b` | `D:\dev\afldb-pr19-low-20261206` | deleted | deleted |
+
+Afterwards `git ls-remote` showed neither branch on `origin`. The branches of PRs #15–#18 and the tag
+`afldb-gate-reviewed` were not touched (§3); they remain the owner's decisions.
+
+Records only, like §5. No issue changes state: ISSUE-357 still waits on the owner's installation approval and ISSUE-348
+on the owner's re-seal and load approval and an attended date. Production release and R6 stay NO-GO.
