@@ -415,8 +415,51 @@ def load_event_mapping() -> tuple[dict[str | None, tuple[str, str]], set[str]]:
     return mapping, set(signing["vocabulary"])
 
 
-def load_club_rules(contract: dict) -> tuple[set[str], dict[str, None]]:
-    """(valid clubs.json slugs, reviewed deliberate-NULL slugs)."""
+def _load_era_resolution(slug: str, era: dict | None, club_slugs: set[str]) -> dict | None:
+    """Validate one deliberate_null entry's ``era_resolution`` (AFLDB-ISSUE-379 D-379-1).
+
+    Returns None when the entry has no rule (every row of the slug stays NULL), else
+    ``{"bands": [(lo, hi, slug)], "keys": {(url, year, kind): slug_or_None}}``. Fails closed on
+    any shape it does not recognise: a band outside clubs.json, overlapping bands, a duplicate
+    key, or a key that a band would also cover (the boundary year is resolved by key only)."""
+    if era is None:
+        return None
+    if era.get("otherwise") != "HALT":
+        raise ImportFailure(f"club slug {slug!r}: era_resolution no longer halts on an uncovered row")
+    bands: list[tuple[int | None, int | None, str]] = []
+    for band in era["by_draft_year"]:
+        lo, hi, target = band.get("from"), band.get("through"), band["club_slug"]
+        if target not in club_slugs:
+            raise ImportFailure(f"club slug {slug!r}: band target {target!r} is not a clubs.json slug")
+        if lo is None and hi is None:
+            raise ImportFailure(f"club slug {slug!r}: an unbounded band would cover every year")
+        bands.append((lo, hi, target))
+
+    def band_of(year: int) -> list[str]:
+        return [t for lo, hi, t in bands
+                if (lo is None or year >= lo) and (hi is None or year <= hi)]
+
+    for year in range(1900, 2101):
+        if len(band_of(year)) > 1:
+            raise ImportFailure(f"club slug {slug!r}: draft-year bands overlap at {year}")
+    keys: dict[tuple[str, int, str], str | None] = {}
+    for entry in era["by_reload_key"]:
+        key = (entry["player_url"], entry["draft_year"], entry["draft_kind"])
+        target = entry["club_slug"]
+        if target is not None and target not in club_slugs:
+            raise ImportFailure(f"club slug {slug!r}: key target {target!r} is not a clubs.json slug")
+        if key in keys:
+            raise ImportFailure(f"club slug {slug!r}: reload key {key} is listed twice")
+        if band_of(entry["draft_year"]):
+            raise ImportFailure(
+                f"club slug {slug!r}: reload key {key} lies inside a draft-year band; the "
+                "boundary year must be resolved by key alone")
+        keys[key] = target
+    return {"bands": bands, "keys": keys}
+
+
+def load_club_rules(contract: dict) -> tuple[set[str], dict[str, dict | None]]:
+    """(valid clubs.json slugs, reviewed deliberate-NULL slugs -> their era rule or None)."""
     clubs = load_json(CLUBS_PATH, "clubs reference")
     slugs = {identity["slug"] for identity in clubs["identities"]}
     resolution = contract.get("club_resolution")
@@ -424,13 +467,57 @@ def load_club_rules(contract: dict) -> tuple[set[str], dict[str, None]]:
         raise ImportFailure("the DraftGuru contract carries no club_resolution block")
     if resolution["on_unknown_club_slug"] != "HALT":
         raise ImportFailure("the club contract no longer fails closed on an unknown slug")
-    deliberate = {entry["club_slug"]: None for entry in resolution["deliberate_null"]}
+    deliberate = {entry["club_slug"]: _load_era_resolution(
+                      entry["club_slug"], entry.get("era_resolution"), slugs)
+                  for entry in resolution["deliberate_null"]}
     for slug in deliberate:
         if slug in slugs:
             raise ImportFailure(
                 f"club slug {slug!r} is declared a deliberate NULL but clubs.json resolves "
                 "it; the exception and the mapping disagree")
     return slugs, deliberate
+
+
+def resolve_club_slug(slug: str, *, draft_year: int, player_url: str, draft_kind: str,
+                      club_slugs: set[str], deliberate_null: dict, where: str) -> str | None:
+    """The clubs.slug a DraftGuru row's club resolves to, or None for a reviewed NULL.
+
+    The single implementation of the club rule: build_picks (every reload) and
+    repair_brisbane_clubs.py (the AFLDB-ISSUE-379 S4 stored-row repair) both call it, so the
+    two cannot disagree. Exact slug first; a deliberate-NULL slug with an era rule resolves by
+    exact reload key, then by draft-year band, and HALTS when neither covers the row."""
+    if slug in club_slugs:
+        return slug
+    if slug not in deliberate_null:
+        raise ImportFailure(
+            f"{where}: club slug {slug!r} is neither an "
+            "exact clubs.slug nor a reviewed exception. Refusing to resolve it by "
+            "alias, name, similarity or year.")
+    era = deliberate_null[slug]
+    if era is None:
+        return None                           # reviewed exception with no rule: NULL
+    key = (player_url, draft_year, draft_kind)
+    if key in era["keys"]:
+        return era["keys"][key]               # exact key: a club, or a deferred NULL
+    for lo, hi, target in era["bands"]:
+        if (lo is None or draft_year >= lo) and (hi is None or draft_year <= hi):
+            return target
+    raise ImportFailure(
+        f"{where}: club slug {slug!r} draft_year {draft_year} is covered by neither a "
+        "draft-year band nor an exact reload key of its era_resolution. Refusing to guess.")
+
+
+def check_era_keys_matched(deliberate_null: dict, matched: dict) -> None:
+    """Every era_resolution reload key must match exactly one row (the stored-row repair's check)."""
+    for slug, era in deliberate_null.items():
+        if era is None:
+            continue
+        for key in era["keys"]:
+            n = matched.get(key, 0)
+            if n != 1:
+                raise ImportFailure(
+                    f"club slug {slug!r}: era_resolution key {key} matched {n} rows, not "
+                    "exactly one; the population no longer matches the reviewed rule")
 
 
 def load_ledger() -> dict[str, dict]:
@@ -562,6 +649,7 @@ def build_picks(parse_result: dict, persons: dict[str, dict], event_map: dict,
                 competition_of, label: str | None = None) -> list[dict]:
     """6,810 picks (the label's pinned population) with every column derived from the frozen contracts."""
     picks: list[dict] = []
+    era_matched: dict[tuple[str, int, str], int] = {}
     for year in sorted(parse_result["rows_by_year"]):
         for row in parse_result["rows_by_year"][year]:
             url = row["player_url"]
@@ -575,15 +663,13 @@ def build_picks(parse_result: dict, persons: dict[str, dict], event_map: dict,
             draft_type, draft_kind = event_map[event_raw]
 
             slug = row["club_slug"]
-            if slug in club_slugs:
-                club_slug = slug
-            elif slug in deliberate_null:
-                club_slug = None                  # reviewed exception: brisbane -> NULL
-            else:
-                raise ImportFailure(
-                    f"year={year} row={row['row_index']}: club slug {slug!r} is neither an "
-                    "exact clubs.slug nor a reviewed exception. Refusing to resolve it by "
-                    "alias, name, similarity or year.")
+            club_slug = resolve_club_slug(
+                slug, draft_year=year, player_url=url, draft_kind=draft_kind,
+                club_slugs=club_slugs, deliberate_null=deliberate_null,
+                where=f"year={year} row={row['row_index']}")
+            if slug in deliberate_null:
+                key = (url, year, draft_kind)
+                era_matched[key] = era_matched.get(key, 0) + 1
 
             signing_raw = row["signing_raw"]
             kind = signing_kind_of(signing_raw)
@@ -620,6 +706,12 @@ def build_picks(parse_result: dict, persons: dict[str, dict], event_map: dict,
                 "detail": row["detail_raw"],
                 "source_record_id": f"{row['source_url']}#{row['row_index']}",
             })
+
+    # A reload key is unique (checked below), so an era key can match at most one row here. It
+    # may match none: synthetic fixtures carry no 1996 'brisbane' row. The exactly-one check
+    # (check_era_keys_matched) binds the stored-row repair, which always sees the real population.
+    if any(n > 1 for n in era_matched.values()):
+        raise ImportFailure("an era_resolution reload key matched more than one row")
 
     expected_rows, expected_persons = expected_population(label)
     if len(picks) != expected_rows:

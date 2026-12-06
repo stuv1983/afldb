@@ -326,8 +326,36 @@
         "first_draft_year": 1986,
         "last_draft_year": 2025,
         "reason": "One DraftGuru label spans Brisbane Bears (1987-1996) and Brisbane Lions (1997-), which clubs.json models as SEPARATE organizations joined by merger, not rename ('a merger is not a rename', migration 017). No tracked source distinguishes them, and Grid Solver resolves club_id at organization grain, so a wrong choice would silently attribute Bears draftees to the Lions. Measured: 'brisbane' matches no clubs.json slug, name, short_name or hist value.",
-        "policy": "NULL",
-        "not_a_defect": "Intentional fail-closed behaviour, and identical to what afldb_dev already stores. It stands until a tracked rule or source can distinguish the organization safely."
+        "policy": "ERA_RESOLUTION_ELSE_NULL",
+        "not_a_defect": "Until AFLDB-ISSUE-379 D-379-1 every row stayed NULL. The owner's D-379-1 ruling (6 Dec 2026) is the tracked rule: era_resolution below resolves 420 of the 422 rows. A row the rule names as unresolved stays NULL; a row it does not cover is a HALT.",
+        "era_resolution": {
+          "$comment": "AFLDB-ISSUE-379 D-379-1 (owner, 2026-12-06): 'map the Brisbane draft rows through 1995 to Brisbane Bears, the rows from 1997 onward to Brisbane Lions, and the eight named 1996 Foundation rows to Brisbane Lions. Leave the 1996 Hilton and Notting National Draft rows unresolved until we have stronger evidence.' The ONE owner-decided, year-conditional mapping in this contract. It applies to the slug 'brisbane' only; forbidden_mechanisms still bind every other slug. It is not a draft_year + 1 inference: the boundary year 1996 is resolved only by exact reload key. Shared by import_draftguru.resolve_club_slug and the one-off stored-row repair repair_brisbane_clubs.py, so a reload and the repair write the same club_id. Precedence: an exact by_reload_key entry first, then a by_draft_year band; a row matched by neither is a HALT. The repair halts unless every by_reload_key entry matches exactly one stored row; the importer halts if one matches more than one row (a synthetic fixture may match none). Evidence for the 1996 rows: issues/open/AFLDB-ISSUE-379.md section 1e.",
+          "decision": "AFLDB-ISSUE-379 D-379-1",
+          "by_draft_year": [
+            { "through": 1995, "club_slug": "brisbane-bears" },
+            { "from": 1997, "club_slug": "brisbane-lions" }
+          ],
+          "by_reload_key": [
+            { "player_url": "https://www.draftguru.com.au/players/scott_bamford/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/john_barker/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/brad_boyd/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/nick_carter/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/shane_clayton/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/simon_hawking/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/chris_johnson/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/jarrod_molloy/1", "draft_year": 1996, "draft_kind": "pre_draft", "club_slug": "brisbane-lions", "basis": "Foundation (Brisbane): Fitzroy player taken by the merged club" },
+            { "player_url": "https://www.draftguru.com.au/players/rory_hilton/1", "draft_year": 1996, "draft_kind": "national", "club_slug": null, "basis": "DEFERRED by D-379-1: 1996 National Draft pick 3; selecting club not settled by the evidence read" },
+            { "player_url": "https://www.draftguru.com.au/players/tim_notting/1", "draft_year": 1996, "draft_kind": "national", "club_slug": null, "basis": "DEFERRED by D-379-1: 1996 National Draft pick 26; selecting club not settled by the evidence read" }
+          ],
+          "otherwise": "HALT",
+          "measured": {
+            "$comment": "annual-html-20260826 and afldb_dev, 6 Dec 2026 (read-only).",
+            "brisbane-bears": 146,
+            "brisbane-lions": 274,
+            "unresolved_null": 2,
+            "total": 422
+          }
+        }
       }
     ],
     "modernised_labels_not_era_rewritten": {
@@ -347,7 +375,9 @@
       "total_rows": 6810,
       "rows_with_null_club_field": 0,
       "alias_or_fuzzy_mappings": 0,
-      "year_conditional_mappings": 0
+      "year_conditional_mappings": 0,
+      "year_conditional_mappings_after_d379_1": 1,
+      "deliberate_null_rows_after_d379_1": 2
     }
   },
   "http_policy": {
