@@ -1,6 +1,6 @@
 # AFLDB Current Issues Index
 
-**7 December 2026, ISSUE-380 resolved (test-verified):** the Player Links queue search now treats U+00A0 (and other Unicode spaces) as an ordinary space in both the query and the stored name or context; `npx vitest run tests/player-links-page.test.ts` 14/14, exit 0, on streamanator (negative control on the unfixed page: 3 failed). The live DEV check of pick 5989 is pending deployment. Open issues: 332, 348, 350, 351, 352, 357, 362, 367, 376, 379 and 381–384.
+**7 December 2026, ISSUE-380 resolved (test-verified):** the Player Links queue search now treats U+00A0 (and other Unicode spaces) as an ordinary space in both the query and the stored name or context; `npx vitest run tests/player-links-page.test.ts` 14/14, exit 0, on streamanator (negative control on the unfixed page: 3 failed). Live DEV check PASS on build `_02u69aLZLFEr4y5XK4B6` (`c9db9853`, deployed 7 Dec): both `q=nick stevens` and the U+00A0 form list draft pick 5989. Open issues: 332, 348, 350, 351, 352, 357, 362, 367, 376, 379 and 381–384.
 
 **7 December 2026, Player Links review (DEV):** ISSUE-380 to 384 opened as follow-ups of the owner-approved DEV review (queue search and non-breaking spaces; stale import verdicts; zero-game draft backlog; Merrett-Murray label for 1990; first-kick-goal round offset). 52 links were approved on `afldb_dev` through the admin workflow; nothing on production. Open issues: 332, 348, 350, 351, 352, 357, 362, 367, 376, 379 and 380–384.
 
