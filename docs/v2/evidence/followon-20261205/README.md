@@ -55,7 +55,7 @@ NO-GO.** Nothing in this run contacted production, the running DEV app or the DE
 
 ## ISSUE-357
 
-PR #17, head as opened, 5 Dec: `d2efbcf18933f4290068a68032ac49b074d837ad`; current head, 6 Dec: `95eec11f` (code `3f3b8da0`), after four review rounds (see the 357 row above and the PR's `docs/v2/evidence/issue357-impl-20261205/README.md` §6-§9). The table below is the 5 Dec trial at the opened head. Each pass ran once through the real unit on an isolated fixture of
+PR #17, head as opened, 5 Dec: `d2efbcf18933f4290068a68032ac49b074d837ad`; current head, 6 Dec: `7b0f7e92` (code `3f3b8da0`), after four review rounds (see the 357 row above and the PR's `docs/v2/evidence/issue357-impl-20261205/README.md` §6-§9). The table below is the 5 Dec trial at the opened head. Each pass ran once through the real unit on an isolated fixture of
 1,015,220 files (12 GB) on streamanator:
 
 | Script | Pass | Seeded / eligible | Elapsed | Exit | Files remaining | Re-run eligible |
