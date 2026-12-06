@@ -1,4 +1,4 @@
-# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; C2, D-379-1/S4, F-002 pending)
+# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`), verified, and awaiting execution approval (§1f, §1g); C2, F-002 pending)
 
 **Status:** proposed 6 December 2026. **6 December 2026:** the owner decided D-379-2 and directed
 S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 are not approved.
@@ -15,7 +15,7 @@ findings are in the `issues.md` entry; this file carries the stages and the impl
 
 | ID | Decision | Recommendation |
 |---|---|---|
-| D-379-1 | Resolve `Brisbane` draft rows by draft year. 146 rows are 1995 or earlier, 10 are 1996, 266 are 1997 or later. | Bears to 1995, Lions from 1997. The 10 rows of 1996 need an explicit ruling. |
+| D-379-1 | Resolve `Brisbane` draft rows by draft year. 146 rows are 1995 or earlier, 10 are 1996, 266 are 1997 or later. | Bears to 1995, Lions from 1997. The 10 rows of 1996 need an explicit ruling. **DECIDED 6 Dec 2026 (owner): Bears to 1995, Lions from 1997, the 8 named 1996 Foundation rows Lions; Hilton (pick 3) and Notting (pick 26) stay unresolved. S4 packet prepared and rehearsed, see §1f; S4 execution not approved.** |
 | D-379-2 | Does "drafted" include `pre_draft`, `post_draft` and `training_squad_selection` rows? | No. Count national, rookie, preseason, midseason and mini_draft only. **DECIDED 6 Dec 2026 (owner), see §1a.** |
 | D-379-3 | Do Mini-Draft picks count in "National top N"? | Leave excluded (AFLDB-ISSUE-222 D1 stands). |
 | D-379-4 | Do the 1981 and 1982 drafts count as "National Draft"? | Leave included (matches Gridley's wording). |
@@ -416,6 +416,271 @@ selecting club and the Primus compensation, or the AFL's own 1996 draft register
 supports a Bears attribution. The open question is the mechanism, not the club. **Nothing was changed.** The S4 repair stays
 read-only until D-379-1 is decided and S4 is separately approved.
 
+## 1f. D-379-1 decided; the S4 repair packet (prepared and rehearsed 6 Dec 2026; execution NOT approved)
+
+**Decision (owner, 6 December 2026, verbatim):** "My D-379-1 decision is to map the Brisbane draft rows through 1995 to
+Brisbane Bears, the rows from 1997 onward to Brisbane Lions, and the eight named 1996 Foundation rows to Brisbane Lions.
+Leave the 1996 Hilton and Notting National Draft rows unresolved until we have stronger evidence. Record this as the mapping
+decision for the repair plan. This is not approval to write to afldb_test or afldb_dev." The same message authorised the
+scoped implementation and a rehearsal on a disposable DEV copy. It held persistent test/DEV writes, changes to the serving
+DEV deployment, commits, pushes, merges, credential changes and cleanup, and kept C2 and F-002 open. D-379-3 to D-379-5 keep
+their recorded defaults (§1 table: no change).
+
+**Reconciliation against current data (read-only, 6 Dec, 17:19 AEDT).** `afldb_dev` was read as `afldb_app`. `afldb_test`
+and `afldb_dev` were then read through the repair's own read-only `plan`. **No difference from the previous inventory.**
+
+| Band | Rows | Draft years | Target | Kinds |
+|---|---|---|---|---|
+| A | 146 | 1986–1995 | Brisbane Bears (`clubs.id` 2) | national 53, preseason 32, pre_draft 23, trade 23, midseason 15 |
+| B, by key | 8 | 1996 | Brisbane Lions (`clubs.id` 3) | pre_draft "Foundation (Brisbane)": ids 1933–1940 (Bamford, Barker, Boyd, Carter, Clayton, Hawking, Johnson, Molloy) |
+| B, deferred | 2 | 1996 | stays NULL | national: 1978 Rory Hilton (pick 3), 2001 Tim Notting (pick 26) |
+| C | 266 | 1997–2025 | Brisbane Lions (`clubs.id` 3) | national 128, rookie 68, trade 38, free_agency 10, post_draft 7, pre_draft 6, preseason 5, midseason 4 |
+
+Totals: 422 rows (all DraftGuru-owned, all `club_name_raw = 'Brisbane'`, all `club_id` NULL), 420 to update (146 Bears,
+274 Lions), 2 unresolved. Neither database has a manual or D-336-2 row; 0 `data_edits` rows touch the population; the one
+active `draft_picks` override sets no club. The exact id lists are in each plan file (below), and the ids match on both
+databases.
+
+**One rule, two writers (code; committed 6 Dec as `076f63a1bfc59c5e8143a1031ae3fc4146904ce1` on PR #23, see §1g):**
+- `tools/rebuild/draftguru/draftguru-contract.json`: the `brisbane` `deliberate_null` entry now carries `era_resolution`
+  (policy `ERA_RESOLUTION_ELSE_NULL`). The rule is two draft-year bands (to 1995 → `brisbane-bears`, from 1997 →
+  `brisbane-lions`) and ten exact reload keys for 1996 (8 → `brisbane-lions`, Hilton and Notting → `null`), with
+  `otherwise: HALT`. The key stays in `deliberate_null`, so `tools/v2/issue336-predraft-insert-production.ts` is unchanged
+  (that one-off tool predates D-379-1 and still writes NULL).
+- `tools/rebuild/draftguru/import_draftguru.py`: `resolve_club_slug()` is the only implementation of the club rule.
+  `build_picks()` calls it on every reload, which means the reload guard (`reload_guard.incoming_pick_values`) and the
+  `bridge_import_gate.py` expectations follow it too. `load_club_rules()` validates the rule (bands inside clubs.json, no
+  overlap, no duplicate key, no key inside a band). An uncovered 1996 row HALTs.
+- `tools/rebuild/draftguru/repair_brisbane_clubs.py` (new): `plan` / `apply` / `verify` / `rollback`. It calls the same
+  `load_club_rules` and `resolve_club_slug` and holds no mapping of its own. It writes only `draft_picks.club_id` on
+  DraftGuru rows labelled 'Brisbane' whose `club_id` IS NULL and whose rule target is a club, plus one `import_batches`
+  row (the plan digest goes in `notes`). It never overwrites a non-NULL club and never touches a row the rule leaves NULL.
+  It refuses: on the wrong database, on a plan digest other than the reviewed one, when an active override sets a row's
+  club, and when any of the ten keys does not match exactly one row. Run against a database that is already repaired,
+  `apply` prints NOTHING TO APPLY and writes nothing.
+- Tests (no new file): `tests/draftguru-import.test.ts` +1 (the resolver: the bands, the 1996 keys, the deferred rows,
+  HALT on an uncovered 1996 row or a wrong kind, overlap refused; the repair calls the same functions);
+  `tests/integration/draftguru-import.test.ts` (a full import now gives 146 Bears / 274 Lions / 2 NULL, the two NULL keys
+  named, no Bears after 1995 and no Lions before 1996; run in §1g, 30/30); `tests/gap029-rookie-selections.test.ts`
+  (a comment, and in §1g the gate pin); `tests/v2-season-seal.test.ts` (the same gate pin, §1g);
+  `tests/draftguru-acquisition.test.ts` (B2-2b contract test: pins the decided rule instead of policy `NULL`, §1g).
+- Bytes as rehearsed (LF): contract `1d3e38ffe45ee4c648d548f94d837710525843234348c51232a0dbd990269bca`, importer
+  `261e75e89f3551e324b29a7b690568afba11e3b25ac45bb9d1ad6c5c02d5b764`, repair
+  `b63571ddd2626ebe8e25dd439fb7bee226d11c0f1fe643c0208626333a852c74`. The digest of the D-379-1 rule entry is
+  `b44d9fa04874ce0c5b330fb35a05358622a01003172b4e761b59840790f65446`.
+
+**Rehearsal (disposable copy; streamanator workspace `/mnt/ssd/afldb-i379-s4-20261206`, new isolated cluster
+127.0.0.1:55487, database `afldb_v2_i379s4_test`).** The copy is the verified `afldb_dev` backup of 05:42Z
+(`6f3869cd…`, taken after S3), restored with exit 0 and no stderr, at ledger 118. Its `draft_picks` digest
+`3f0bf6c3…` **equals live `afldb_dev`'s** (read as `afldb_app` at 17:19 AEDT). The code was the PR #23 tree `ff264649`
+with the files above overlaid. No DSN or password went into any argv.
+
+| Step | Result |
+|---|---|
+| Importer cross-check, before | the reload value (`incoming_pick_values`) differs from the stored value on exactly 420 rows (146 NULL→Bears, 274 NULL→Lions), and on 0 other keys of 6,810 |
+| `plan` | 422 rows, 420 to update (146 / 274), 2 left NULL (1978, 2001), 0 problems, **plan sha256 `0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c`** |
+| `apply`, wrong digest | refused, exit 2, nothing written |
+| `apply`, wrong database | refused, exit 1, nothing read or written |
+| `apply --dry-run` | 420 would change, after-state consistent, rolled back; 0 rows changed |
+| `apply` | COMMITTED 420 rows, `import_batches` 178 (`completed`, read 422, updated 420) |
+| `verify` | RULE-CONSISTENT: 420 already correct, 2 NULL by rule |
+| `apply` again | NOTHING TO APPLY, exit 0, no batch row |
+| Diff against a full pre-repair copy | 0 rows added or removed; **0 rows changed outside `club_id`**; `club_id` changed on exactly 420 rows (NULL→Bears 146, draft years 1986–1995; NULL→Lions 274, draft years 1996–2025, 'Brisbane' only); the changed-id set's md5 equals the plan's; 1978 and 2001 are byte-identical to the baseline; of 83 tables only `import_batches` changed in count |
+| Importer cross-check, after | stored = reload value on **all 6,810** keys (AGREE): a full reload would now write the same `club_id` |
+| `rollback --dry-run`, `rollback` | 420 back to NULL (batch 179); afterwards 0 rows differ from the baseline in any column |
+| `plan` again, `apply`, `verify` | same plan sha256 `0ca0561a…`; COMMITTED 420 (batch 180); RULE-CONSISTENT |
+
+**Normal solver path on the repaired copy** (`axisPlayerIds` / `solveCellSummary`, PR #23 code, as `afldb_app`): **all
+cases match.**
+- Martin Leslie (row 55, 1986 National 1 → Bears): "Drafted by Brisbane Bears" yes, "Brisbane Lions" no. Cell National
+  pick 1–3 × Drafted by Bears includes him (5 eligible). The × Lions cell excludes him.
+- Jared Brennan (row 3007, 2002 National 3 → Lions): "Drafted by Brisbane Lions" yes, "Bears" no, Gold Coast (2010
+  pre-draft) no. National pick 1–3 × Lions includes him (7 eligible), × Bears excludes him. He is also in Played for Lions
+  × Drafted by Lions (152).
+- Hilton and Notting: in neither Brisbane club. Hilton is still in National pick 1–3. Their rows are unchanged.
+- Jarrod Molloy (Foundation row 1940, now Lions): not "Drafted by Brisbane Lions", because a `pre_draft` signing is not a
+  draft selection under D-379-2.
+- Fraser, Scully, McCartin: the earlier answers are unchanged (National pick 1 yes; Collingwood, Melbourne and St Kilda
+  yes; Gold Coast, GWS and Sydney no; National pick 1 × Drafted by Sydney excludes McCartin).
+- Axis sizes: Drafted by Lions 154, by Bears 64 (never played there: 2 and 13), Fitzroy 79, National pick 1 42,
+  Collingwood 243.
+
+**Live plans (read-only, `plan` as `afldb_import` with `default_transaction_read_only=on`, 6 Dec).** `afldb_dev` and
+`afldb_test` each give population 422, 420 to update (146 / 274), 2 NULL (1978, 2001), 0 problems, and **the same plan
+sha256 `0ca0561a…`** as the rehearsal. The id lists are identical (md5 `8ba81d2e…` on both). Plan files:
+`evidence/40-plan-live-afldb_dev.json`, `…-afldb_test.json`.
+
+**Source pass for picks 3 and 26 (6 Dec 2026; one targeted pass): inconclusive, so both rows stay deferred.**
+- Neither of the two sources you prioritised was reached. The AFL's own 1996 draft register was not found online
+  (AFL.com.au's draft history gives no per-pick rows), and no contemporary report of the 25 October 1996 draft was found or
+  read (Trove was not reached).
+- What each source credits, quoted verbatim:
+  - DraftGuru `years/1996/national_draft`: pick 3 "Compensation (Matthew Primus)" | "Brisbane" | "Rory Hilton"; pick 26
+    "Compensation (Matthew Primus)" | "Brisbane" | "Tim Notting".
+  - Wikipedia `1996_AFL_draft`: both rows "Brisbane Lions" (uncited).
+  - Footywire `ft_drafts?year=1996`: "Brisbane" on both, linked to the Brisbane Lions team page.
+  - North Melbourne's "Drafted: 1996": "With the third pick, Brisbane took Rory Hilton"; "Tim Notting (pick 26 to
+    Brisbane)".
+  - Lions Hall of Fame (Notting, `lions.com.au/news/2008531`): "taken at pick #26 in November 1996", and "It was an
+    in-between time – the Brisbane Bears had been confined to the history books, and the Brisbane Lions had not yet
+    officially begun."
+  - Wikipedia, Matthew Primus: "No. 2, 1995 National Draft, Fitzroy"; "signed with the Port Adelaide Football Club as an
+    uncontracted zone player … in 1996".
+- What this shows: the picks were compensation for Fitzroy losing Primus, exercised by the merged entity. No source credits
+  the Bears. No primary source names the selecting club, and the club's own history says the new club "would not
+  participate in the 1996 National Draft" (§1e).
+
+**S4 execution packet (for the owner; nothing below has been run on `afldb_test` or `afldb_dev`).**
+
+*Prerequisites:* the three files above are committed and pushed at reviewed bytes (done 6 Dec: `076f63a1`, §1g). Execution
+runs from a disposable workspace checkout of that commit, as `afldb_import`, with `current_database()` asserted by the tool.
+
+*Proposed approval wording (superseded by the filled-in text in §1g):*
+
+> I approve S4 under D-379-1 on afldb_test first and then afldb_dev, using tools/rebuild/draftguru/repair_brisbane_clubs.py
+> at commit 076f63a1bfc59c5e8143a1031ae3fc4146904ce1 (repair sha256 b63571dd…, import_draftguru.py 261e75e8…, contract 1d3e38ff…, rule sha256 b44d9fa0…),
+> connected as afldb_import. On each database, run `plan` read-only first and proceed only if it reports population 422,
+> 420 to update (146 brisbane-bears, 274 brisbane-lions), 0 already correct, 2 left NULL (draft_picks 1978 and 2001), no
+> problems, and plan sha256 0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c; then `apply --dry-run`, then
+> `apply --expect-plan-sha256 0ca0561a…`, then `verify`. The approval covers only draft_picks.club_id on those 420 rows and
+> one import_batches row per database. It does not cover production, the 1996 Hilton and Notting rows, any other data write,
+> a deployment, a merge, or cleanup.
+
+*Expected update counts, per database:* `UPDATE` 146 rows to `club_id` 2 (Brisbane Bears) and 274 rows to `club_id` 3
+(Brisbane Lions), 420 in all. `import_batches` gains 1 row (`completed`, records_read 422, records_updated 420).
+Unchanged: rows 1978 and 2001 and every other table and column.
+
+*Rollback:* `repair_brisbane_clubs.py rollback --expect-database <db> --plan <that run's plan file> --expect-plan-sha256
+0ca0561a…` (try `--dry-run` first). It sets exactly the plan's 420 rows back to NULL, and only if each still holds the club
+the plan gave it; otherwise it refuses. One `import_batches` row records it. This was rehearsed: after a rollback, 0 rows
+differ from the baseline in any column. Fallback for `afldb_dev`: the verified 05:42Z backup holds the pre-repair
+`draft_picks`, byte-identical to live as of 17:19 AEDT.
+
+*Checks after applying (each database):*
+1. `verify` → `VERIFY: RULE-CONSISTENT` (420 already correct, 2 NULL by rule).
+2. `apply --expect-plan-sha256 0ca0561a…` again → `NOTHING TO APPLY`, no new batch row.
+3. Read-only SQL: 'Brisbane' rows by club = Bears 146, Lions 274, NULL 2. Rows 1978 and 2001 have `club_id` NULL. The
+   newest `repair_brisbane_clubs.py` batch is `completed` with records_updated 420.
+4. On `afldb_dev`, read-only as `afldb_app`: the solver-path script (`/mnt/ssd/afldb-i379-s4-20261206/s4-solver.mts`, `S5_EXPECT_DB=afldb_dev`)
+   → "all expected cases match".
+5. DEV Grid Solver UI (owner sign-in): rebuild board B4 (§1c). Expect National Draft pick 1–3 × Drafted by club (Brisbane
+   Lions) to include Brennan and × (Brisbane Bears) to include Leslie. Also open Martin Leslie's player page: the 1986 draft
+   row now shows Brisbane Bears (the repair also changes `src/db/queries/draft.ts` club names on player and draft pages;
+   `VISUAL: UNVERIFIED` until captured).
+
+*Production (not in this approval; a separate packet).* Production also holds the three audited D-336-2 'Brisbane' rows (2009
+pre_draft: Donald Barry, Brendan Beno, Ezra Kautu). The rule maps them to Lions, so production should show 425 rows: 146 /
+277 / 2. They are protected rows under the ISSUE-348 reload guard. With the new importer rule, a full reload would change
+their `club_id`, so **the production S4 repair must run before the ISSUE-348 sealed load**. Otherwise that load's reviewed
+reconciliation `effect_digest` will not match, and it must be re-reviewed. (§1g refines this: the 348 runner's tool pins
+also predate S4.)
+
+**Found during preparation (resolved in §1g):** `tests/gap029-rookie-selections.test.ts:117` pinned `bridge_import_gate.py`
+at `fbce43f7…`, but the gate holds the reviewed D-379-7 bytes `c61eb5fb…` (`411fa2ae`), so that test failed on the PR #23 tree:
+93/94 in the preparation run (`/mnt/ssd/afldb-i379-s4-20261206/evidence/`).
+
+## 1g. S4 committed and verified for final review (6 December 2026; execution NOT approved)
+
+The owner authorised scoped verification, commit and push to draft PR #23. Persistent database writes stay with a separate
+approval. Nothing was written to `afldb_test`, `afldb_dev`, production or the serving DEV deployment. PR #22 and the two deferred
+rows were not touched.
+
+**Commits.** Code and tests: `076f63a1bfc59c5e8143a1031ae3fc4146904ce1`, on top of `76c97323`. Its eight files are byte-identical
+to the tree that was tested (`0c25749e` plus the acquisition-test fix below; staged blobs compared to the workspace, 8/8 equal).
+The bytes the approval names are unchanged from the rehearsal (LF sha256): contract `1d3e38ff…`, `import_draftguru.py`
+`261e75e8…`, `repair_brisbane_clubs.py` `b63571dd…`. The records follow in a separate commit.
+
+**The bridge-gate fingerprint (two pins).** `tests/gap029-rookie-selections.test.ts:117` and `tests/v2-season-seal.test.ts:823`
+both pinned `bridge_import_gate.py` at `fbce43f7…558d` (blob `75ab7b9d`, = `main` and `411fa2ae^`). The only commit since then
+to touch the gate is `411fa2ae` (D-379-7): +19 lines, 0 removed, one added lineage, giving `c61eb5fb…bd85` (blob `688444ed`,
+= `76c97323` = the worktree). The owner authorised that change ("the narrow gate change needed to pin the new afldb_test
+lineage"), and it passed independent review (§1b). What the pin protects: that the gate changes only by a deliberate, reviewed
+act, and that it still refuses production. The production refusal is asserted separately and is unchanged (`TARGETS`
+= test/dev, no `prod` key, the refusal text). Both pins now name `c61eb5fb…` with a comment that records the
+history. Any further byte change still fails both tests. **No pending approval depends on `fbce43f7`.** It is bound in the
+sealed plans of GAP-029 (`gap029-draft-link-production.py` compares the live gate to the plan's `gateSha256` before apply),
+ISSUE-333 and O2 (`BOUND_FILES`). All three were applied and closed in November. A future production draft-link plan records
+the gate it runs against, so it will record `c61eb5fb`.
+
+**Also changed by S4 (found in this verification):** `tests/draftguru-acquisition.test.ts`, "declares exactly one deliberate
+NULL, and it is brisbane", asserted `policy` `NULL`. It now pins the decided rule exactly: policy `ERA_RESOLUTION_ELSE_NULL`,
+decision D-379-1, `otherwise: HALT`, the two bands, ten 1996 keys (8 Lions; Hilton and Notting `null`), the measured
+146/274/2/422, and `year_conditional_mappings_after_d379_1` = 1. The rest of the B2-2b block is unchanged and passes (the
+forbidden mechanisms, no `draft_year` on an exception, not resolvable through any clubs.json field).
+
+**Verification (streamanator; new workspace `/mnt/ssd/afldb-i379-s4verify-20261206`, new isolated cluster 127.0.0.1:55489,
+now stopped).** Evidence is in `…/evidence/` (not committed).
+
+| Check | Result |
+|---|---|
+| Repair cycle on a copy of the rehearsal database (`pg_dump` of 55487, read-only; = `afldb_dev` 05:42Z, digest `3f0bf6c3…`) | Rollback to baseline: 420 → NULL, 0 differing rows. Cross-check before: reload ≠ stored on exactly 420 (146 NULL→Bears, 274 NULL→Lions). `plan` **`0ca0561a…`** (= rehearsal = live). A wrong digest was refused (exit 2) and so was a wrong database (exit 1). Dry run: 420, nothing written. Apply: 420 (batch 182). Verify: RULE-CONSISTENT. **Re-apply: NOTHING TO APPLY, `import_batches` max id 182 → 182.** Diff against baseline: 420 rows, **0 other columns changed**, 0 rows added or removed, NULL→Bears 146 (1986–1995), NULL→Lions 274 (1996–2025), all 'Brisbane'. **1978 Hilton and 2001 Notting identical to baseline (NULL).** Changed-id md5 `88b2bd57…` = the plan's ids. Only `import_batches` changed in count. Cross-check after: AGREE. Solver path: "all expected cases match". |
+| Fail-closed (same copy) | Hilton's row made an unexpected 1996 row (kind changed): `plan` REFUSED, with 2 problems ("covered by neither a draft-year band nor an exact reload key"; "key … matched 0 rows, not exactly one"); `apply` REFUSED, nothing written; restored → RULE-CONSISTENT. Importer side: the unit test (an uncovered 1996 row and a wrong kind both HALT, overlapping bands refused). |
+| Normal importer vs repair (28 Sep `afldb_test` dump, migrated) | Before: repair `plan` 420 to update (`0ca0561a…`). Then a real full `import_draftguru.py` (6,810 picks, exit 0). Then the repair's `verify`: **0 to update, 420 already correct, 2 NULL by rule (1978, 2001), RULE-CONSISTENT**; cross-check AGREE on 6,810. The two writers give the same Brisbane assignments. |
+| `tests/integration/draftguru-import.test.ts` (disposable `afldb_v2_i379s4v_int_test`) | **30/30**, including the frozen-column test (146 Bears / 274 Lions / 2 NULL; Hilton and Notting the two NULL keys). |
+| Focused DB-free suites (`draftguru-import`, `gap029-rookie-selections`, `v2-season-seal`, `grid-solver-spec`, `draftguru-acquisition`, `reference-data`) | 391 passed, 1 skipped, **2 failed: both "frozen Stage B1 sample (local snapshot)"**. They need the gitignored `data/sources/draftguru/person-html-20260826/sample.json`, which no streamanator checkout has. The same two fail identically on the pre-S4 tree (S3 workspace); they are environmental and unrelated. Gate-pin tests alone: 2/2. |
+| DraftGuru Python contracts (14: atomicity, reviewed pin, link-only, import gate, child validation v1/v3, population scan, bridge v2, resolution, offline/operator/validation reviews, sample) | all pass |
+| `npm run typecheck` | exit 0 (before and after the acquisition-test fix) |
+
+**Live read-only plans (final bytes, `afldb_import`, `default_transaction_read_only=on`; the tool's `plan` only SELECTs).**
+
+| Target | Population | To update | Already correct | Left NULL | Problems | Plan sha256 | Plan file sha256 |
+|---|---|---|---|---|---|---|---|
+| `afldb_test` | 422 | 420 (146 Bears `clubs.id` 2, 274 Lions `clubs.id` 3) | 0 | 1978 Hilton, 2001 Notting | 0 | `0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c` | `35db3c92ed33a0ea341bb04e09ae04aa246bd11f6a568b07e8a0c061d96e4fe1` |
+| `afldb_dev` | 422 | 420 (146 / 274) | 0 | 1978, 2001 | 0 | `0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c` | `0ab1fadcdca3368f15682cb2fd1a87a89cba554db216d410a1e4a2b362176c84` |
+
+Both have rule sha256 `b44d9fa0…` and update-id md5 `88b2bd57…`, the same as the rehearsal. The plan files
+(`…/evidence/41-plan-live-afldb_{test,dev}.json`) differ only in their `target` block. The digest covers the plan core.
+
+**Rollback evidence.** `rollback --plan <that run's plan file> --expect-plan-sha256 0ca0561a…` was exercised with the final
+bytes on the `afldb_dev` copy: a dry run, a real run (420 → NULL, 0 rows differ from baseline), and a dry run on the repaired
+state. It refuses unless every planned row still holds its planned club. Fallback for `afldb_dev`: the verified 05:42Z
+backup `/mnt/ssd/afldb/workspaces/i379-dev-deploy-20261206/backup-20261206T054257Z/afldb_dev-20261206T054257Z.dump`
+(sha256 `6f3869cd3a39dc5d98dcfb53f855fe71d8eeeefeca7f1ef74b6a0ba5ccd0c090`), whose `draft_picks` equals live. No
+`afldb_test` backup was taken. Its rollback is the tool's rollback with that run's plan file. A fresh backup of either database
+before apply is not in the approval wording below; add it if wanted.
+
+**Rehearsal cluster 55487:** identity confirmed before the stop (PID 1722954, user `arm`, data
+`/mnt/ssd/afldb-i379-s4-20261206-pg/data`, 127.0.0.1:55487, system identifier `7716073393562271091`, not the shared cluster
+`7673872117032104869`), then stopped through `isolated-pg stop` (exit 0). The data dir and the workspace with its 37 evidence
+files are preserved.
+
+**ISSUE-348 sequencing dependency (for separate production planning; nothing decided here).**
+1. *Tool pins.* The ISSUE-348 sealed runner `docs/v2/evidence/backlog-20261121/issue348-acquisition/sealed/i348-load.sh`
+   (the RE-SEAL CANDIDATE of 5 Dec, not approved) checks file blobs. It pins `import_draftguru.py` `fa56694e…` and
+   `draftguru-contract.json` `9cb11d67…`, which are the bytes at `76c97323`. S4 changes both (`261e75e8…`, `1d3e38ff…`). Run
+   from any checkout that carries S4, the runner stops ("candidate tool files are not the reviewed blobs"). Loading from a
+   checkout that does not carry S4 writes `club_id` NULL for 'Brisbane' rows.
+2. *Data.* Production holds 425 'Brisbane' rows (the 422 plus three audited D-336-2 2009 pre_draft rows, which are protected
+   under the ISSUE-348 reload guard; the rule maps them to Lions, so the expected result is 146/277/2). The S4 importer rule
+   changes the reload value of those rows. Any ordering therefore needs re-derivation. (a) The production repair, then a 348
+   load with the S4 importer: needs a 348 re-seal (point 1) and a re-reviewed `effect_digest`. This is the order §1f
+   recommended. (b) A 348 load with the pre-S4 importer, then the production repair: needs the repair's production plan to be
+   derived after the load. (c) The repair, then a pre-S4 load: not viable, because the load would compute NULL against the
+   repaired rows.
+   Production planning must choose one order and re-derive the 348 pins and digests for it.
+
+**Approval text (filled in; execution only when the owner gives it):**
+
+> I approve S4 under D-379-1 on afldb_test first and then afldb_dev, using tools/rebuild/draftguru/repair_brisbane_clubs.py at
+> commit 076f63a1bfc59c5e8143a1031ae3fc4146904ce1 (repair sha256 b63571ddd2626ebe8e25dd439fb7bee226d11c0f1fe643c0208626333a852c74,
+> import_draftguru.py 261e75e89f3551e324b29a7b690568afba11e3b25ac45bb9d1ad6c5c02d5b764, contract
+> 1d3e38ffe45ee4c648d548f94d837710525843234348c51232a0dbd990269bca, rule sha256
+> b44d9fa04874ce0c5b330fb35a05358622a01003172b4e761b59840790f65446), run from a disposable workspace checkout of that commit and
+> connected as afldb_import. On each database in turn, afldb_test completing and verifying before afldb_dev starts: run `plan
+> --out` read-only and proceed only if it reports population 422, 420 to update (146 brisbane-bears, 274 brisbane-lions), 0
+> already correct, 2 left NULL (draft_picks 1978 and 2001), no problems, and plan sha256
+> 0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c; then `apply --dry-run`, then `apply --expect-plan-sha256
+> 0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c`, then `verify`, then `apply` once more, which must report
+> NOTHING TO APPLY. The approval covers only draft_picks.club_id on those 420 rows (146 to clubs.id 2, 274 to clubs.id 3, each
+> currently NULL) and one import_batches row per database. If a check fails, stop; rollback is `rollback --plan <that run's plan
+> file> --expect-plan-sha256 0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c` (dry run first), which returns
+> exactly those rows to NULL. After both databases: the read-only solver-path check on afldb_dev as afldb_app, and the DEV Grid
+> Solver UI check (National Draft pick 1–3 × Drafted by Brisbane Lions includes Brennan, × Brisbane Bears includes Leslie, Hilton
+> and Notting in neither; Martin Leslie's player page shows Brisbane Bears for 1986). It does not cover production, the 1996
+> Hilton and Notting rows, any other data write, a deployment, a merge, or cleanup.
+
+Execution order and checks follow §1f ("Expected update counts", "Rollback", "Checks after applying" 1–5).
+
 ## 2. Stages
 
 | Stage | Work | Needs |
@@ -423,7 +688,7 @@ read-only until D-379-1 is decided and S4 is separately approved.
 | S1 | Solver code: restrict the three "drafted" builders to draft kinds; make `draft_pick_between` honest about spanning kinds. Tests. **Done locally 6 Dec (see `issues.md`). Follow-up 6 Dec: C1 relabels the Pre-/Post-Draft options as signings; C3 limits `draft_pick_between` to eligible drafts. Not deployed.** | D-379-2, C1, C3 (decided); C2 pending |
 | S2 | Rebuild gate: a rebuild without `--draftguru-bridge` must say so loudly and must not read as a linked database. **Done locally 6 Dec: a warning in the stage line, the header and after "Rebuild complete."; default and counts unchanged.** | none |
 | S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`, label `annual-html-20260826`, the snapshot both databases now hold). **6 Dec: attempted on `afldb_test`; plan REFUSED (4.2, stale child) before any linkage write; `afldb_dev` plan (read-only) refused the same way. Nothing linked. Re-run under D-379-7 with fresh children: both linked (3,564 persons, 5,213 picks each), verified; see §1b.** | D-379-6, D-379-7 (approved) |
-| S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. | D-379-1 |
+| S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. **6 Dec: D-379-1 decided; contract rule, importer and `repair_brisbane_clubs.py` implemented; rehearsed on a disposable DEV copy; live read-only plans match (§1f). Committed and pushed to PR #23 as `076f63a1`, re-verified with the final bytes (§1g). Execution on `afldb_test`/`afldb_dev` awaits approval; production is a later, separate packet.** | D-379-1 (decided); S4 execution approval |
 | S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** **6 Dec, later: PR #23 (`ff264649`) deployed to DEV (BUILD_ID `V1cpEtZsF8z228qLDZLAg`) and verified through the Grid Solver UI: every Fraser, Scully, McCartin, signing and pick-range case passes; the Brisbane cases still fail pending S4 (§1c).** | S1, S3, S4 |
 
 S4 touches production data eventually and needs its own approval packet. AFLDB-ISSUE-348's sealed

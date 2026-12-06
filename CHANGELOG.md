@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-379 S4 (committed, not executed): DraftGuru 'Brisbane' draft rows resolve to Brisbane Bears or Brisbane Lions (6 December 2026; owner decision D-379-1; `076f63a1` on draft PR #23; no data changed; issue open)
+
+- **Importer rule.** The DraftGuru contract's `brisbane` entry now carries the D-379-1 `era_resolution`: draft years up to 1995 → Brisbane Bears, from 1997 → Brisbane Lions, and in 1996 eight named Foundation rows → Brisbane Lions. The 1996 National Draft picks 3 (Rory Hilton) and 26 (Tim Notting) stay NULL, deferred. Any other 1996 row halts the import. `import_draftguru.resolve_club_slug()` is the single implementation. A full load of `annual-html-20260826` now writes 146 Bears, 274 Lions and 2 NULL, where it wrote 422 NULL.
+- **Stored-row repair.** New `tools/rebuild/draftguru/repair_brisbane_clubs.py` (`plan`/`apply`/`verify`/`rollback`) brings already-loaded rows into line with the same function. It changes only a NULL `draft_picks.club_id`, binds the apply to a reviewed plan digest and database, and is idempotent. Rehearsed on a disposable copy of `afldb_dev`; not run on `afldb_test`, `afldb_dev` or production.
+- **Tests:** the `bridge_import_gate.py` byte pins (`tests/gap029-rookie-selections.test.ts`, `tests/v2-season-seal.test.ts`) now name the reviewed D-379-7 bytes `c61eb5fb…` instead of the GAP-029 `fbce43f7…`; the production-refusal assertions are unchanged. The DraftGuru B2-2b contract test pins the D-379-1 rule. Verified: integration 30/30, typecheck clean, live read-only plans on `afldb_test` and `afldb_dev` both `0ca0561a…`.
+- **Not changed:** the two deferred rows, `club_name_raw`, and the ISSUE-336 insert tool (it still writes NULL for its three 2009 production rows; the production repair covers them).
+
 ### ISSUE-379 S3: DraftGuru draft links re-applied on `afldb_test` and `afldb_dev` from fresh per-target bridge children (6 December 2026; owner decision D-379-7; draft PR; issue open)
 
 - **Data (DEV and test only).** `--link-only` re-link from the v3 parent through fresh per-target children: on each database 3,559 persons, 5,208 picks and 3,559 identities newly linked, so 3,564 of 5,057 persons and 5,213 of 6,810 picks are now linked (was 5 and 5). Import batches: `afldb_test` 3061 (dry run 3060), `afldb_dev` 177 (dry run 176). Production was not touched.
