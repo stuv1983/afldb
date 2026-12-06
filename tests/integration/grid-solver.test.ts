@@ -1320,8 +1320,8 @@ describe('draft builders on a committed draft fixture (AFLDB-ISSUE-221)', () => 
  */
 describe('"drafted" builders count only eligible draft selections (AFLDB-ISSUE-379)', () => {
   const SLUG_PREFIX = 'issue379-draft-fixture-';
-  const ids: Record<'fraser' | 'mccartin' | 'rookieOne' | 'preseasonOne' | 'signingOnly', number> = {
-    fraser: 0, mccartin: 0, rookieOne: 0, preseasonOne: 0, signingOnly: 0,
+  const ids: Record<'fraser' | 'mccartin' | 'rookieOne' | 'preseasonOne' | 'signingOnly' | 'trainingSquad', number> = {
+    fraser: 0, mccartin: 0, rookieOne: 0, preseasonOne: 0, signingOnly: 0, trainingSquad: 0,
   };
   let orgA = 0;
   let orgB = 0;
@@ -1375,6 +1375,8 @@ describe('"drafted" builders count only eligible draft selections (AFLDB-ISSUE-3
       await pick('preseasonOne', 2012, 'Mid-Season', 'midseason', 3, b.id, null);
       // Signing only: a Pre-Draft Zone selection and nothing else.
       await pick('signingOnly', 2001, 'Pre-Draft', 'pre_draft', null, d.id, 'Zone');
+      // C3: a numbered Training Squad Selection and nothing else -- not a draft.
+      await pick('trainingSquad', 2006, 'Training Squad Selection', 'training_squad_selection', 5, a.id, null);
     } catch (error) {
       await cleanup();
       throw error;
@@ -1443,5 +1445,24 @@ describe('"drafted" builders count only eligible draft selections (AFLDB-ISSUE-3
     // "Draft pick between (any draft)" is honest about spanning the drafts.
     expect(await has('rookieOne', anyPick(1, 1))).toBe(true);
     expect(await has('preseasonOne', anyPick(1, 1))).toBe(true);
+    expect(await has('preseasonOne', anyPick(2, 2))).toBe(true); // Mini-Draft
+    expect(await has('preseasonOne', anyPick(3, 3))).toBe(true); // Mid-Season
+  });
+
+  it('C1: Pre-draft and Post-draft signings answer when chosen explicitly, by value or legacy label', async () => {
+    expect(await has('fraser', { builder: 'draft_type_is', params: { draftType: 'pre_draft' } })).toBe(true);
+    expect(await has('fraser', { builder: 'draft_type_is', params: { draftType: 'Pre-Draft' } })).toBe(true);
+    expect(await has('mccartin', { builder: 'draft_type_is', params: { draftType: 'Post-Draft' } })).toBe(true);
+    expect(await has('fraser', { builder: 'draft_type_is', params: { draftType: 'post_draft' } })).toBe(false);
+  });
+
+  it('C3: a Training Squad Selection is not "any draft", not "drafted", but answers its own Draft type', async () => {
+    expect(await has('trainingSquad', anyPick(5, 5))).toBe(false);
+    expect(await has('trainingSquad', anyPick(1, 100))).toBe(false);
+    expect(await has('trainingSquad', national(5, 5))).toBe(false);
+    expect(await has('trainingSquad', byClub(orgA))).toBe(false);
+    expect(await has('trainingSquad', neverPlayed(orgA))).toBe(false);
+    expect(await has('trainingSquad', inYear(2006))).toBe(false);
+    expect(await has('trainingSquad', { builder: 'draft_type_is', params: { draftType: 'training_squad_selection' } })).toBe(true);
   });
 });

@@ -1364,14 +1364,16 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
                               AND dp.club_id IN (SELECT id FROM clubs WHERE organization_id = ${orgId}))`;
     }
     case 'draft_pick_between': {
-      // "Draft pick between (any draft)": a pick number in any numbered draft,
-      // deliberately with no kind filter (AFLDB-ISSUE-379 finding 4 keeps the
-      // behaviour and makes the label honest). Only numbered kinds carry a
-      // pick_number, so signings, trades and free agency never reach it.
+      // "Draft pick between (any draft)": a pick number in any eligible draft
+      // (DRAFTED_KINDS). AFLDB-ISSUE-379 C3 (owner, 6 Dec 2026): the Training
+      // Squad Selection is not one, although the source numbers it; this
+      // supersedes S1's "keep the behaviour" for that kind. Signings, trades
+      // and free agency carry no pick_number and were never reached.
       const [lo, hi] = orderedRange(axis, 'from', 'From pick', 'to', 'To pick');
-      return sql`p.id IN (SELECT player_id FROM draft_picks
-                            WHERE link_status_value IN ('unique', 'resolved')
-                              AND pick_number BETWEEN ${lo} AND ${hi})`;
+      return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
+                            WHERE dp.link_status_value IN ('unique', 'resolved')
+                              AND ${isDraftSelection('dp')}
+                              AND dp.pick_number BETWEEN ${lo} AND ${hi})`;
     }
     case 'draft_year_between': {
       const [lo, hi] = orderedRange(axis, 'from', 'From year', 'to', 'To year');

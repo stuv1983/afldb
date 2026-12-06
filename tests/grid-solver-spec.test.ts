@@ -216,6 +216,17 @@ describe('"drafted" means a selection in an eligible draft (AFLDB-ISSUE-379 D-37
     expect(GRID_DRAFT_TYPES.map((o) => o.value).sort()).toEqual(DRAFT_CATEGORIES.map((c) => c.kind).sort());
   });
 
+  it('names the Pre-Draft and Post-Draft options as signings, keeping their values and legacy labels (C1)', () => {
+    expect(draftTypeLabel('pre_draft')).toBe('Pre-draft signing');
+    expect(draftTypeLabel('post_draft')).toBe('Post-draft signing');
+    // A share link or Gridley rule written against the old labels or raw source labels still resolves.
+    expect(resolveDraftKind('pre_draft')).toBe('pre_draft');
+    expect(resolveDraftKind('Pre-Draft')).toBe('pre_draft');
+    expect(resolveDraftKind('Post-Draft')).toBe('post_draft');
+    expect(draftTypeLabel('Pre-Draft')).toBe('Pre-draft signing');
+    expect(GRID_DRAFT_TYPES.filter((o) => /selection/i.test(o.label)).map((o) => o.value)).toEqual(['training_squad_selection']);
+  });
+
   it('labels draft_pick_between as spanning every draft, unlike the National Draft builder', () => {
     expect(GRID_BUILDERS.draft_pick_between.label).toBe('Draft pick between (any draft)');
     expect(GRID_BUILDERS.national_draft_pick_between.label).toBe('National Draft pick between');

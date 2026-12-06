@@ -32,7 +32,8 @@ export type DraftCategory = {
    * True when a row of this kind is a selection in a draft, which is what a "drafted" Grid
    * Solver clue counts (AFLDB-ISSUE-379 D-379-2). Pre-Draft and Post-Draft signings, trades,
    * free agency and the Training Squad Selection are acquisitions, not draft selections; they
-   * answer only clues that name them (Draft type, Recruited from…, Traded).
+   * answer only clues that name them (Draft type, Recruited from…, Traded). "Draft pick between
+   * (any draft)" also counts only these kinds (AFLDB-ISSUE-379 C3).
    */
   drafted: boolean;
 };
