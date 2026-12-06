@@ -1,4 +1,4 @@
-# AFLDB-ISSUE-379 — Runbook (S1 and S2 implemented; C1 and C3 decided and implemented; C2 and S3 to S5 pending)
+# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 blocked on stale children, D-379-7; C2, S4, S5 pending)
 
 **Status:** proposed 6 December 2026. **6 December 2026:** the owner decided D-379-2 and directed
 S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 are not approved.
@@ -18,7 +18,8 @@ findings are in the `issues.md` entry; this file carries the stages and the impl
 | D-379-3 | Do Mini-Draft picks count in "National top N"? | Leave excluded (AFLDB-ISSUE-222 D1 stands). |
 | D-379-4 | Do the 1981 and 1982 drafts count as "National Draft"? | Leave included (matches Gridley's wording). |
 | D-379-5 | Must two draft axes in one cell be satisfied by the same selection? | No. Keep axes independent. |
-| D-379-6 | Re-apply the reviewed bridge to `afldb_test`, then `afldb_dev`, with the existing `--link-only` path. | Approve; it is a data write on both databases. |
+| D-379-6 | Re-apply the reviewed bridge to `afldb_test`, then `afldb_dev`, with the existing `--link-only` path. | Approve; it is a data write on both databases. **APPROVED 6 Dec 2026 (owner); S3 then blocked, see D-379-7.** |
+| D-379-7 | S3 found both deployment children stale: the gate's check 4.2 refuses because people the children withheld as `target_not_registered` are registered now (92 of 92 on `afldb_test`, 92 of 94 on `afldb_dev`). Approve exporting fresh per-target children from the v3 parent (`export_person_bridge.py --resolve-against`, read-only) against each database, validating and reviewing them, and pinning the `afldb_test` child as a new gate lineage (code change), then re-running S3? | Approve; without it about 92 linkable people stay unlinked, and the gate has no override. |
 
 ## 1a. D-379-2: the owner's decision and how S1 applies it
 
@@ -100,7 +101,7 @@ untouched.
 |---|---|---|
 | S1 | Solver code: restrict the three "drafted" builders to draft kinds; make `draft_pick_between` honest about spanning kinds. Tests. **Done locally 6 Dec (see `issues.md`). Follow-up 6 Dec: C1 relabels the Pre-/Post-Draft options as signings; C3 limits `draft_pick_between` to eligible drafts. Not deployed.** | D-379-2, C1, C3 (decided); C2 pending |
 | S2 | Rebuild gate: a rebuild without `--draftguru-bridge` must say so loudly and must not read as a linked database. **Done locally 6 Dec: a warning in the stage line, the header and after "Rebuild complete."; default and counts unchanged.** | none |
-| S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`). Operator-run. | D-379-6 |
+| S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`, label `annual-html-20260826`, the snapshot both databases now hold). **6 Dec: attempted on `afldb_test`; plan REFUSED (4.2, stale child) before any linkage write; `afldb_dev` plan (read-only) refused the same way. Nothing linked.** | D-379-6 (approved), D-379-7 |
 | S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. | D-379-1 |
 | S5 | DEV verification of the named reproductions on really linked data, then closure. | S1, S3 |
 
