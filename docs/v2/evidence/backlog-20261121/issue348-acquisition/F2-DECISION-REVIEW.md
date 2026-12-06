@@ -210,7 +210,7 @@ This review changes nothing in the plan. Recomputed locally and equal: manifest,
 | Guard report | `91d1da0e9f394f26df513df8e8f03835b93623867bc1cd995fa0a719754150a4` |
 | Transfer archive `i348-transfer.tar` | `478d4f809204f329251e9f58d03f1ab8a7491cb51f710c90a5b27f51aea77afb` |
 | `i348-transfer.SHA256SUMS` | `632aefe9024253acd86e967d9285f3f81656788cc20bdbc5a893d3d3de951326` |
-| Runner `i348-load.sh` | `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d` |
+| Runner `i348-load.sh` | `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d` (superseded for the load by the **RE-SEAL CANDIDATE 5 Dec 2026, not approved** `2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61`; see `LOAD-WINDOW-PROPOSAL.md` §1) |
 | Digest SQL `draftguru-surface-digest.sql` | `ae742dcc1cae5f5429e1e8c6a022b27c960ab1f89761f2d90b7456d9746e1dd0` |
 
 Status: **unchanged.** No column needs to be excluded from the write set on the evidence above; no PROPOSAL to change the plan.

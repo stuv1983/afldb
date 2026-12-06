@@ -22,10 +22,10 @@ byte for byte, reference = the CSV hash in `SHA256SUMS.owner-csv` (Q2(c)); prese
 | Bridge (the production GAP-029 S2 child, byte-equal off-production copy) | `d6251609b12f48ad1c48a8bd33482820e606e123f9b12fa16a3769e6b7f15d6e` |
 | Transfer archive `i348-transfer.tar` (90 snapshot files + child + reconciliation; deterministic, rebuilt twice) | `478d4f809204f329251e9f58d03f1ab8a7491cb51f710c90a5b27f51aea77afb` |
 | `sealed/i348-transfer.SHA256SUMS` (92 lines) | `632aefe9024253acd86e967d9285f3f81656788cc20bdbc5a893d3d3de951326` |
-| Runner `sealed/i348-load.sh` | `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d` |
+| Runner `sealed/i348-load.sh` | **RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61` (superseded, sealed 22 Nov: `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d`) |
 | Digest SQL `sealed/draftguru-surface-digest.sql` | `ae742dcc1cae5f5429e1e8c6a022b27c960ab1f89761f2d90b7456d9746e1dd0` |
 | R0 dump (rehearsal base) `afldb_prod-20261122-025248.dump` | `26db476126b8a2e5474a452d5bfdb9b790031a11e797481065e37041c1761d8b` |
-| Tool commit (local, unpublished) | `7b52c46c`; `git archive` of it `b03eaf6f…f1e012`. The runner checks **file blobs**, not the commit id: `import_draftguru.py fd7b0abb…`, `reload_guard.py af3874e7…`, `parse_draft_snapshot.py 6f2faa37…`, `draftguru-contract.json cc5e0858…`, manifest `26ca190b…` |
+| Tool commit (local, unpublished) | `7b52c46c`; `git archive` of it `b03eaf6f…f1e012`. The runner checks **file blobs**, not the commit id (**RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `import_draftguru.py` `fa56694ea677c456917e889532a7dd3a4afe635fb8c4a07c5a45fb4bfe699248`, `draftguru-contract.json` `9cb11d67a60b106524ca4900acf19eb4fd29acd4d36976ce0d604fac78e044f0`, the blobs published at `f66286c3`; superseded below): `import_draftguru.py fd7b0abb…`, `reload_guard.py af3874e7…`, `parse_draft_snapshot.py 6f2faa37…`, `draftguru-contract.json cc5e0858…`, manifest `26ca190b…` |
 
 ## 2. Effect (rehearsed on the R0 state; identical across three fresh restores)
 
