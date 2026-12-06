@@ -1,0 +1,30 @@
+﻿--- before repair
+ls: cannot access '/etc/systemd/system/afldb-isr-prune*': No such file or directory
+total 52
+drwx------ 3 arm  arm   4096 Dec  6 13:19 .
+drwx------ 4 arm  arm   4096 Dec  6 13:16 ..
+-rw------- 1 arm  arm   1945 Dec  6 12:35 afldb-disk-check.sh
+-rw------- 1 arm  arm  11045 Dec  6 12:35 afldb-disk-status.sh
+-rw------- 1 arm  arm   2804 Dec  6 12:35 afldb-isr-prune.service
+drwx------ 2 arm  arm   4096 Dec  6 12:35 afldb-isr-prune.service.d
+-rw------- 1 arm  arm  14081 Dec  6 12:35 afldb-isr-prune.sh
+-rw-r--r-- 1 root root  2804 Dec  6 13:19 afldb-isr-prune.timer
+41a83b9d8b9eb8087cdc0e73972bb2b24e1ba41113949fd9d8d8e39fe2dd019d  deploy/afldb-isr-prune.service
+41a83b9d8b9eb8087cdc0e73972bb2b24e1ba41113949fd9d8d8e39fe2dd019d  deploy/afldb-isr-prune.timer
+TIMER_WAS_OVERWRITTEN_WITH_SERVICE
+--- after repair
+-rw------- 1 arm arm 3376 Dec  6 13:20 s3a.sh
+
+deploy:
+total 52
+drwxrwxr-x 3 arm arm  4096 Dec  6 12:35 .
+drwx------ 4 arm arm  4096 Dec  6 13:20 ..
+-rw------- 1 arm arm  1945 Dec  6 12:35 afldb-disk-check.sh
+-rw------- 1 arm arm 11045 Dec  6 12:35 afldb-disk-status.sh
+-rw------- 1 arm arm  2804 Dec  6 12:35 afldb-isr-prune.service
+drwx------ 2 arm arm  4096 Dec  6 12:35 afldb-isr-prune.service.d
+-rw------- 1 arm arm 14081 Dec  6 12:35 afldb-isr-prune.sh
+-rw-rw-r-- 1 arm arm   707 Dec  6 12:35 afldb-isr-prune.timer
+41a83b9d8b9eb8087cdc0e73972bb2b24e1ba41113949fd9d8d8e39fe2dd019d  deploy/afldb-isr-prune.service
+bc363d79bb2dfd94b747bad7b85833befdebd90b0764aade8831e90010dd6372  deploy/afldb-isr-prune.timer
+65e172f2ef0ee6bf8d3b2f36a3a2eec8189133af448b955304ecb43368b03737  s3a.sh
