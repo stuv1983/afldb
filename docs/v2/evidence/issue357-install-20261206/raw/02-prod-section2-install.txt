@@ -1,0 +1,42 @@
+﻿date_utc=2026-12-06T02:16:13Z host=afldb-prod user=arm
+--- section 2 stop checks (first install: units absent)
+is-enabled: not-found
+Id=afldb-isr-prune.timer
+ActiveState=inactive
+SubState=dead
+
+Id=afldb-isr-prune.service
+ActiveState=inactive
+SubState=dead
+no-prune-process
+--- staged files (from main f4e6c909)
+f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb  tools/maintenance/prune-not-found.sh
+b86b185bae3c6ed20ec7d7ea5899d744fb41386b59a227460b7b4dd875882618  deploy/afldb-isr-prune.sh
+c8b4a0213d8e32895d64f3d84f43264046396882848a32dfcbc0a0375d2cdae0  deploy/afldb-disk-status.sh
+41a83b9d8b9eb8087cdc0e73972bb2b24e1ba41113949fd9d8d8e39fe2dd019d  deploy/afldb-isr-prune.service
+bc363d79bb2dfd94b747bad7b85833befdebd90b0764aade8831e90010dd6372  deploy/afldb-isr-prune.timer
+7be5bd1c388519d3c4aa19f6028031078902926b40a1e703c363f00745d8466e  deploy/afldb-isr-prune.service.d/phase-b-delete.conf
+e6aa676ae64ecae5948a96d635325914b7939172d54427918bb42da634958971  deploy/afldb-disk-check.sh
+tools/maintenance/prune-not-found.sh: OK
+deploy/afldb-isr-prune.sh: OK
+deploy/afldb-disk-status.sh: OK
+deploy/afldb-isr-prune.service: OK
+deploy/afldb-isr-prune.timer: OK
+--- install (kit section 2, verbatim)
+c8b4a0213d8e32895d64f3d84f43264046396882848a32dfcbc0a0375d2cdae0  /home/arm/afldb-ops-prod/afldb-disk-status.sh
+b86b185bae3c6ed20ec7d7ea5899d744fb41386b59a227460b7b4dd875882618  /home/arm/afldb-ops-prod/afldb-isr-prune.sh
+f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb  /home/arm/afldb-ops-prod/prune-not-found.sh
+/home/arm/afldb-ops-prod:
+total 60
+drwx------  3 arm arm  4096 Dec  6 13:16 .
+drwxr-x--- 48 arm arm 12288 Dec  6 13:16 ..
+-rw-r--r--  1 arm arm 11045 Dec  6 13:16 afldb-disk-status.sh
+-rw-r--r--  1 arm arm 14081 Dec  6 13:16 afldb-isr-prune.sh
+-rw-r--r--  1 arm arm 10359 Dec  6 13:16 prune-not-found.sh
+drwx------  2 arm arm  4096 Dec  6 13:16 state
+
+/home/arm/afldb-ops-prod/state:
+total 8
+drwx------ 2 arm arm 4096 Dec  6 13:16 .
+drwx------ 3 arm arm 4096 Dec  6 13:16 ..
+SECTION2_OK

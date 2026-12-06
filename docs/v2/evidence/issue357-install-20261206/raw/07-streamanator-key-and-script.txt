@@ -1,0 +1,72 @@
+﻿date_utc=2026-12-06T02:22:43Z host=streamanator user=arm
+--- existing state
+total 80
+drwx------   3 arm arm  4096 Nov 23 11:20 .
+drwxr-x--- 130 arm arm 28672 Dec  6 13:18 ..
+-rwx------   1 arm arm  3902 Nov 23 11:20 afldb-offhost-pull-daily.sh
+-rwx------   1 arm arm  1601 Nov 22 03:05 afldb-offhost-pull-daily.sh.pre-352-20261123T002029Z
+-rwx------   1 arm arm  1576 Nov 22 05:11 afldb-settle-check.sh
+-rwx------   1 arm arm  1709 Nov 22 05:06 alarm-email.sh
+-rw-------   1 arm arm   701 Nov 22 05:18 alarm-smtp.env
+-rwx------   1 arm arm  8342 Nov 22 15:13 offhost-pull.sh
+-rwx------   1 arm arm  6885 Nov 23 11:20 scheduled-pull-evidence.sh
+drwx------   3 arm arm  4096 Nov 24 03:10 state
+78bcdb3494e60e4e604ba1492d5b8bf0a0ab7245d6f237eb5ba78d04179b2f3e  /home/arm/afldb-ops/alarm-email.sh
+ls: cannot access '/home/arm/.ssh/afldb_disk_status*': No such file or directory
+crontab (current):
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+# DISABLED 2026-10-25: 0 23 * * 0,3 /usr/local/sbin/sports-data-backup.sh
+# AFLDB-A2-r2: ISSUE-332 hourly settle-status pull check (owner decision 3, 2026-11-22); installed by a2-cron-install.sh
+17 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-settle-check.sh
+# AFLDB-A2-r3: ISSUE-352 daily off-host pull (owner decision 3, 2026-11-22); installed by a2-cron-install.sh
+10 3 * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-offhost-pull-daily.sh
+prod host key known: yes
+--- staged check script
+/tmp/tmp.tmWFnEdMxA/deploy/afldb-disk-check.sh: OK
+--- kit section 4 (verbatim)
+Generating public/private ed25519 key pair.
+Your identification has been saved in /home/arm/.ssh/afldb_disk_status
+Your public key has been saved in /home/arm/.ssh/afldb_disk_status.pub
+The key fingerprint is:
+SHA256:bm+Kc49yiD1CQODnhwjA+fthE2xP77E7BoREXIujgKw afldb-disk-status
+The key's randomart image is:
++--[ED25519 256]--+
+|+.. o...         |
+|=o.  o. .        |
+|o=..oo..         |
+|o *.o=.o         |
+|E. =o.= S        |
+|   .o+ + o       |
+|   .ooo.= o      |
+|    o.*ooB.      |
+|     ..*+==      |
++----[SHA256]-----+
+e6aa676ae64ecae5948a96d635325914b7939172d54427918bb42da634958971  /home/arm/afldb-ops/afldb-disk-check.sh
+-rwx------ 1 arm arm 1945 Dec  6 13:22 /home/arm/afldb-ops/afldb-disk-check.sh
+-rw------- 1 arm arm  411 Dec  6 13:22 /home/arm/.ssh/afldb_disk_status
+-rw-r--r-- 1 arm arm   99 Dec  6 13:22 /home/arm/.ssh/afldb_disk_status.pub
+PUBKEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGO5DnsLOfaCtQPSKvaZhoOnNIcwLrwX22FNEFXI+THG afldb-disk-status
+S4A_OK
+s4a_rc=0

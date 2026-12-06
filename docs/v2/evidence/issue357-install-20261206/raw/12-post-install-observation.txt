@@ -1,0 +1,21 @@
+# production
+Sun Dec  6 13:48:26 AEDT 2026
+NEXT                             LEFT LAST                            PASSED UNIT                  ACTIVATES
+Sun 2026-12-06 13:52:00 AEDT 3min 33s Sun 2026-12-06 13:37:01 AEDT 11min ago afldb-isr-prune.timer afldb-isr-prune.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+enabled
+Result=success
+ActiveState=inactive
+completed=1796524621 rc=0 mode=dry-run elapsed_s=0
+isr-prune.last
+isr-prune.lock
+afldb-isr-prune: mode=dry-run rc=0 elapsed_s=1 target=/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app | would delete (dry run): entries=3 disk_KiB=160
+afldb-isr-prune: mode=dry-run rc=0 elapsed_s=0 target=/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app | would delete (dry run): entries=3 disk_KiB=160
+# streamanator
+Sun Dec  6 01:48:27 PM AEDT 2026
+2026-12-06T02:23:27Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+2026-12-06T02:24:33Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+2026-12-06T02:47:01Z rc=0 AFLDB_DISK_STATUS OK free_gib=39.0 app_files=14106 app_mib=903 prune_result=success/0 prune_age_min=10
+alarms_log_lines=15

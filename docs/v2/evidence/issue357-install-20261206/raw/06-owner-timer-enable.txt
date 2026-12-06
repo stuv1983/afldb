@@ -1,0 +1,12 @@
+# Owner terminal output, production, pasted verbatim into the session on 2026-12-06 (kit section 3, last step).
+arm@afldb-prod:~/i357-install-20261206$ sudo systemctl enable --now afldb-isr-prune.timer
+Created symlink /etc/systemd/system/timers.target.wants/afldb-isr-prune.timer → /etc/systemd/system/afldb-isr-prune.timer.
+arm@afldb-prod:~/i357-install-20261206$ systemctl list-timers afldb-isr-prune.timer; systemctl is-enabled afldb-isr-prune.timer; date
+NEXT                          LEFT LAST PASSED UNIT                  ACTIVATES
+Sun 2026-12-06 13:37:00 AEDT 14min -         - afldb-isr-prune.timer afldb-isr-prune.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+enabled
+Sun Dec  6 13:22:12 AEDT 2026
+arm@afldb-prod:~/i357-install-20261206$

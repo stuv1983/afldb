@@ -1,0 +1,3 @@
+﻿date_utc=2026-12-06T02:23:13Z date_aedt=2026-12-06T13:23:13+1100 host=streamanator user=arm
+--- first manual run (kit verbatim)
+rc=0
