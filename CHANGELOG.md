@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-379 S3: DraftGuru draft links re-applied on `afldb_test` and `afldb_dev` from fresh per-target bridge children (6 December 2026; owner decision D-379-7; draft PR; issue open)
+
+- **Data (DEV and test only).** `--link-only` re-link from the v3 parent through fresh per-target children: on each database 3,559 persons, 5,208 picks and 3,559 identities newly linked, so 3,564 of 5,057 persons and 5,213 of 6,810 picks are now linked (was 5 and 5). Import batches: `afldb_test` 3061 (dry run 3060), `afldb_dev` 177 (dry run 176). Production was not touched.
+- **Bridge artefacts.** New `data/reference/draftguru-person-bridge-20260918-v3-r20261206.afldb_test.json` (`94231b40…`) and `….afldb_dev.json` (`fda204ff…`): every one of the v3 parent's 3,562 mappings, including the 92 players registered after the v3 child was exported (and, on DEV, the two v3 parent corrections). The stale children are kept.
+- **Gate (`tools/rebuild/draftguru/bridge_import_gate.py`).** New lineage `v3-r20261206` pins the fresh `afldb_test` child with the unchanged v3 parent. `v2` stays the default, `v2` and `v3` are unchanged, and the staleness check 4.2 is unchanged. Contract section 10c added.
+- **Not changed:** the 422 `Brisbane` draft rows still have no club (S4, D-379-1).
+
 ### ISSUE-379 C1 and C3: Grid Solver signing options renamed; "any draft" excludes the Training Squad Selection (6 December 2026; draft PR, not deployed; issue open)
 
 - **Grid Solver "Draft type" options (owner decision C1).** "Pre-Draft selection" and "Post-Draft selection" now read "Pre-draft signing" and "Post-draft signing". Chosen explicitly, they answer exactly as before (same values; the legacy `Pre-Draft` / `Post-Draft` labels in saved links still resolve), and they stay excluded from the generic "drafted" clues. The draft pages' own category labels are unchanged.
