@@ -15,6 +15,11 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-380: Player Links queue search finds names stored with a non-breaking space (7 December 2026; not deployed)
+
+- `/admin/player-links?q=…` now compares the query and each queue row's player name and context after `canonicalSpaces()` (`src/lib/like.ts`, the ISSUE-337 normaliser), so U+00A0 and the other Unicode space separators match an ordinary space. DraftGuru draft names such as `Nick<U+00A0>Stevens` (pick 5989) are now found by `nick stevens`. The search stays a case-insensitive substring test; stored names, matcher scoring, the vetted, band and bulk filters, and approval are unchanged.
+- **Tests:** `tests/player-links-page.test.ts` covers both spellings, mixed case, partial names (`stev`, `ck st`) and a non-match. `npx vitest run tests/player-links-page.test.ts` passed 14/14 (exit 0) on streamanator; against the unfixed page, 3 of the new cases fail. The live DEV check is pending deployment.
+
 ### ISSUE-379 S4: DraftGuru 'Brisbane' draft rows resolve to Brisbane Bears or Brisbane Lions (6 December 2026; owner decision D-379-1; `076f63a1` on draft PR #23; executed on `afldb_test` and `afldb_dev`, not production; issue open)
 
 - **Executed (6 December 2026, owner-approved):** `repair_brisbane_clubs.py` at `076f63a1` set `club_id` on 420 rows (146 Brisbane Bears, 274 Brisbane Lions) on `afldb_test` (import batch 3062) and `afldb_dev` (batch 178). Hilton and Notting (1996) stay NULL. Plan `0ca0561a…`, verify RULE-CONSISTENT, the re-apply was a no-op, and no other data changed. On DEV (build `V1cpEtZsF8z228qLDZLAg` at `ff264649`, the PR #23 deploy, reading the repaired data), "Drafted by club (Brisbane Bears/Lions)" Grid Solver cells now answer, and player and draft pages show the club; the DEV solver path matched 30/30 expected cases. Production is not changed.

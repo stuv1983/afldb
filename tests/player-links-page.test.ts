@@ -92,8 +92,11 @@ const MATCH = {
   computedAt: new Date('2026-09-01T00:00:00Z'),
 };
 
-async function renderPage() {
-  mocks.listUnresolvedLinks.mockResolvedValue([QUEUE_ROW]);
+async function renderPage(
+  searchParams: Record<string, string> = {},
+  rows: Array<Record<string, unknown>> = [QUEUE_ROW],
+) {
+  mocks.listUnresolvedLinks.mockResolvedValue(rows);
   mocks.listConfirmedUnlinked.mockResolvedValue(new Set());
   mocks.listSuggestions.mockResolvedValue([]);
   mocks.readBestSuggestions.mockResolvedValue(new Map([['award_winners:1', MATCH]]));
@@ -110,7 +113,7 @@ async function renderPage() {
     clubs: ['Richmond'],
   }]]));
 
-  const element = await PlayerLinksPage({ searchParams: Promise.resolve({}) });
+  const element = await PlayerLinksPage({ searchParams: Promise.resolve(searchParams) });
   return renderToStaticMarkup(element);
 }
 
@@ -119,6 +122,52 @@ describe('PlayerLinksPage suggestion link', () => {
     const html = await renderPage();
     expect(html).toContain('href="/players/jonathan-smith-42"');
     expect(html).not.toContain('href="/players/jonathan-smith"');
+  });
+});
+
+/**
+ * AFLDB-ISSUE-380: DraftGuru stores draft names with U+00A0 between given
+ * name and surname, so `q=nick stevens` (ordinary space) listed nothing while
+ * the same query typed with U+00A0 found pick 5989. Both spellings must find
+ * the pick, and the filter stays a case-insensitive substring test.
+ */
+describe('AFLDB-ISSUE-380: queue search treats U+00A0 as a space', () => {
+  const DRAFT_ROW = {
+    targetTable: 'draft_picks' as const,
+    targetId: 5989,
+    playerName: 'Nick Stevens',
+    linkStatus: 'unresolved',
+    context: null,
+    resolutionEntityType: 'draft_persons',
+    resolutionEntityId: 9001,
+  };
+  const OTHER_ROW = { ...QUEUE_ROW, targetId: 7001, resolutionEntityId: 7001 };
+  const PICK = 'data-target-id="5989"';
+  const OTHER = 'data-target-id="7001"';
+
+  it.each([
+    ['ordinary space', 'nick stevens'],
+    ['non-breaking space', 'nick stevens'],
+    ['mixed case', 'Nick Stevens'],
+  ])('finds the pick when the query uses an %s', async (_label, q) => {
+    const html = await renderPage({ q }, [DRAFT_ROW, OTHER_ROW]);
+    expect(html).toContain(PICK);
+    expect(html).not.toContain(OTHER);
+  });
+
+  it.each([
+    ['surname fragment', 'stev'],
+    ['fragment spanning the space', 'ck st'],
+  ])('keeps substring matching: %s', async (_label, q) => {
+    const html = await renderPage({ q }, [DRAFT_ROW, OTHER_ROW]);
+    expect(html).toContain(PICK);
+    expect(html).not.toContain(OTHER);
+  });
+
+  it('still excludes rows that do not contain the query', async () => {
+    const html = await renderPage({ q: 'nick smith' }, [DRAFT_ROW, OTHER_ROW]);
+    expect(html).not.toContain(PICK);
+    expect(html).not.toContain(OTHER);
   });
 });
 

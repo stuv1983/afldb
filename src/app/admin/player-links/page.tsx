@@ -41,6 +41,7 @@ import {
 } from '@/lib/player-matching/explain-limits';
 import type { ConfidenceBand } from '@/lib/player-matching/types';
 import { formatDate, formatNumber, playerPath } from '@/lib/format';
+import { canonicalSpaces } from '@/lib/like';
 import { firstValue } from '@/lib/params';
 
 export const metadata: Metadata = { title: 'Player links', robots: { index: false, follow: false } };
@@ -163,11 +164,15 @@ export default async function PlayerLinksPage(
   });
 
   // Search by player name or record context (see changeLog.md).
-  const searched = queryLower
+  // AFLDB-ISSUE-380: Unicode space separators (DraftGuru names carry U+00A0)
+  // compare as an ordinary space on both sides; still a case-insensitive
+  // substring test.
+  const searchKey = canonicalSpaces(queryLower);
+  const searched = searchKey
     ? queue.filter(
         (r) =>
-          r.playerName.toLowerCase().includes(queryLower) ||
-          (r.context && r.context.toLowerCase().includes(queryLower)),
+          canonicalSpaces(r.playerName).toLowerCase().includes(searchKey) ||
+          (r.context && canonicalSpaces(r.context).toLowerCase().includes(searchKey)),
       )
     : queue;
 
