@@ -1,0 +1,15 @@
+# deploy | Fifteen minute timer firing the ISR prune service
+[Unit]
+Description=AFLDB — ISR 404/redirect prune every 15 minutes (ISSUE-357)
+
+[Timer]
+# PREPARED, NOT INSTALLED. P5: every 15 min at :07, :22, :37, :52 (avoids :00, :17, :20 and the 02:20, 03:30 and 05:00
+# jobs only by phase; the run is file-only and idle-I/O, so a collision is harmless). With the 30-min age gate the
+# un-pruned backlog is capped at about 45 min of growth ONLY if each run finishes before the next tick: if a run is
+# still active at a tick, systemd does not start another one. Persistent=false: a missed tick is simply the next tick.
+OnCalendar=*:07/15
+AccuracySec=1min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

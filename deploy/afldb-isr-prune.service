@@ -1,0 +1,54 @@
+# deploy | Oneshot systemd unit running the ISR prune wrapper as arm
+[Unit]
+Description=AFLDB — prune persisted 404/redirect ISR entries from the running release (ISSUE-357)
+Documentation=https://github.com/afldb
+After=afldb.service
+
+# PREPARED, NOT INSTALLED. PRODUCTION ONLY. Install as /etc/systemd/system/afldb-isr-prune.service together with
+# afldb-isr-prune.timer, per docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md (owner, separate approval).
+#
+# Operating proposal P1-P11 (docs/v2/evidence/open-issues-pass-20261205/ISSUE-357-OPERATING-PROPOSAL.md):
+#   P1 runs as arm, which owns the release tree. P2 the wrapper resolves the RUNNING release from afldb.service's MainPID
+#   and refuses if the service is not active. P3 the prune script is the pinned copy in /home/arm/afldb-ops-prod, checked
+#   against its sha256 on every run. P6 Phase A is a dry run (this unit as shipped); P7 Phase B is the drop-in
+#   afldb-isr-prune.service.d/phase-b-delete.conf. P8 the journal gets one summary line per run, and the unit fails with
+#   the prune script's own exit status. P11 rollback: `systemctl disable --now afldb-isr-prune.timer` AND removal of
+#   any Phase B drop-in (INSTALL-KIT.md section 6).
+#
+# A drop-in overrides Environment= below. Before the FIRST start after any install or reinstall, prove the effective
+# mode (INSTALL-KIT.md section 3: no afldb-isr-prune.service.d directory, DropInPaths empty, MODE=dry-run).
+
+[Service]
+Type=oneshot
+User=arm
+Group=arm
+WorkingDirectory=/home/arm/afldb-ops-prod
+Environment=AFLDB_ISR_PRUNE_MODE=dry-run
+ExecStart=/bin/bash /home/arm/afldb-ops-prod/afldb-isr-prune.sh
+# 75: another run holds the lock (a manual run overlapping a timer run). Not a failure, and not a completed prune:
+# the wrapper writes state/isr-prune.last only when the prune script returned, and the alarm reads that file.
+SuccessExitStatus=75
+# The cleanup interval is 15 min (P5). A run still going at the next tick is not restarted by systemd and is reported
+# as stalled by afldb-disk-status.sh; this bound only stops a hung run from holding the unit for ever. Interrupting a
+# prune is safe: the script deletes each entry's .meta last, so an interrupted entry is listed again next run.
+TimeoutStartSec=30min
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=afldb-isr-prune
+
+# Hardening: it reads /proc of the web service (same user) and deletes files inside the release tree only.
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/arm/afldb-releases/releases
+ReadWritePaths=/home/arm/afldb-ops-prod/state
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+LockPersonality=true

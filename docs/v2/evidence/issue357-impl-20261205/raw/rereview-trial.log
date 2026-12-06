@@ -1,0 +1,21 @@
+[2026-12-05T08:42:30Z] host streamanator kernel 6.8.0-151-generic bash 5.2.21(1)-release fs ext4
+[2026-12-05T08:42:30Z] seed start
+{"eligible_seeded": 138000, "survivors_seeded": 7760, "entries": 145760, "files": 1015220, "seconds": 100.2}
+[2026-12-05T08:44:10Z] seed done
+b6c502409570e4871ade07cdb49098eb5cbd2aa50767b80d221b00bb37320420  /mnt/ssd/afldb-i357-r2-20261205/ops/afldb-disk-status.sh
+f8fc2f1fa335584ad951dc1eb74b89f55eb5b8a638dfbc7a472d04c129e1ae56  /mnt/ssd/afldb-i357-r2-20261205/ops/afldb-isr-prune.sh
+f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb  /mnt/ssd/afldb-i357-r2-20261205/ops/prune-not-found.sh
+[2026-12-05T08:44:32Z] files before=1015220 eligible before=138000
+afldb-isr-prune: mode=dry-run rc=0 elapsed_s=51 target=/mnt/ssd/afldb-i357-r2-20261205/fx/releases/r1/.next/standalone/.next/server/app | would delete (dry run): entries=138000 disk_KiB=11516000
+[2026-12-05T08:45:23Z] A2 mode=dry-run wrapper rc=0 wall_s=51.22 last=completed=1796460323 rc=0 mode=dry-run elapsed_s=51 event=none
+[2026-12-05T08:45:33Z] files after dry run=1015220
+afldb-isr-prune: mode=delete rc=0 elapsed_s=106 target=/mnt/ssd/afldb-i357-r2-20261205/fx/releases/r1/.next/standalone/.next/server/app | deleted: entries=138000 disk_KiB=11516000
+[2026-12-05T08:47:19Z] T3 mode=delete wrapper rc=0 wall_s=105.93 last=completed=1796460439 rc=0 mode=delete elapsed_s=106 event=none
+afldb-isr-prune: mode=delete rc=0 elapsed_s=0 target=/mnt/ssd/afldb-i357-r2-20261205/fx/releases/r1/.next/standalone/.next/server/app | deleted: entries=0 disk_KiB=0
+[2026-12-05T08:47:19Z] T3-rerun mode=delete wrapper rc=0 wall_s=0.27 last=completed=1796460439 rc=0 mode=delete elapsed_s=0 event=none
+[2026-12-05T08:47:20Z] files after=54220 eligible after=0
+[2026-12-05T08:47:21Z] html without meta=0
+[2026-12-05T08:47:21Z] survivor metas: players=7010 clubs=100 seasons=130 sitemap=20 awards=500
+[2026-12-05T08:47:22Z] status: AFLDB_DISK_STATUS LOW free_gib=452.2 app_files=54220 app_mib=662 prune_result=success/0 prune_age_min=0 reasons=files>30000
+ rc=1
+[2026-12-05T08:47:22Z] TRIAL END

@@ -1,0 +1,57 @@
+date_utc=2026-12-05T08:42:12Z host=streamanator kernel=6.8.0-151-generic
+user=arm uid=1000 (non-root: the root-skipped cases run)
+commit=ef3d2a01 (git archive; no .git in the workspace)
+node=v22.23.2 vitest=4.1.10 bash=5.2.21(1)-release
+node_modules -> /mnt/ssd/afldb-backlog-20261122b-closure/repo/node_modules
+f4ebfb73d553dcec93f9ab0d4951e3eb2ae8962159cb28b8258f35d2d31540eb  tools/maintenance/prune-not-found.sh
+f8fc2f1fa335584ad951dc1eb74b89f55eb5b8a638dfbc7a472d04c129e1ae56  deploy/afldb-isr-prune.sh
+b6c502409570e4871ade07cdb49098eb5cbd2aa50767b80d221b00bb37320420  deploy/afldb-disk-status.sh
+e6aa676ae64ecae5948a96d635325914b7939172d54427918bb42da634958971  deploy/afldb-disk-check.sh
+82fbde554ed606bbbcb380efa4eead046f05697a385f3a584137eeee8fbfb0fd  tests/prune-not-found.test.ts
+cases in file: 35
++ npx vitest run tests/prune-not-found.test.ts --reporter=verbose
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i357-r2-20261205/repo
+
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > a dry run (the default) deletes nothing and lists exactly the not-found and redirect entries 191ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > --delete removes exactly those entries (every file kind) and keeps valid, young and unlisted pages 167ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > --delete across several 500-entry chunks removes every listed entry, every file kind, and keeps the rest 1994ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > --min-age-minutes N gates on the .meta age 187ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > a missing, unknown or invalid argument exits 2 without touching anything 221ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > an unreadable .meta stops the run with exit 4 before anything is deleted 40ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > never follows or removes anything outside the cache root, even through symlinks 107ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > a prefix swapped for a symlink after listing cannot redirect the deletion 143ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > a failed delete chunk exits non-zero, keeps that chunk's .meta files and prints no deleted: line 192ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > pins the prune script: the repository copy is the sha256 the wrapper refuses any other copy against 39ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > the units: oneshot as arm every 15 min at :07, dry run by default, delete only through the Phase B drop-in 34ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > dry run (Phase A) against the running release prints one summary line and deletes nothing 92ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > delete (Phase B) removes the aged 404 entry of the running release only, and keeps the 200 entry 91ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > follows the release the service RUNS, not where `current` points: a switch takes effect only at the restart 166ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > a prune that exits 4 makes the wrapper exit 4 (never the status of a filter), with the STOP line 94ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > a prune refusal (exit 2: the target is not a cache root) propagates as exit 2 83ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > refuses before pruning: service not active or no PID (6), pinned sha256 mismatch (5), bad mode (7), lock held (75) 130ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > records a completion only when the prune script returned, and an event for a failure or an interrupted run 229ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > executes the copy it hashed, never a second open of the installed file 76ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > a replacement of the installed file after the hash was taken does not change what runs 74ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > refuses (6) a serving tree that a link takes outside the running release, and prunes nothing there 103ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > a state directory that cannot be written refuses (7) and says the event was not recorded 41ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > OK: one line with every fact, exit 0 72ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW when the last prune run failed (the wrapper passed on a prune exit 4) 72ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW when a run is stalled past the next tick (compared in seconds), or timed out 246ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW when the last COMPLETED prune is older than 2 h, or none is recorded, or the unit is not installed 174ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > repeated lock skips and timer triggers do not keep the status OK 112ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW while a recorded problem is inside its window, even after a later successful run 158ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW for a start marker with no run in progress, without waiting for a later wrapper run 207ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW when the state directory cannot be written, even with a recent success on record 72ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW when the serving tree cannot be fully read (no partial count or size) 76ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-status.sh (P9/P10) > LOW on the disk thresholds and when the web service is down 175ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-check.sh (the streamanator pull) > OK answer: exit 0, logged, no alarm 33ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-check.sh (the streamanator pull) > LOW, unreachable, or an unexpected rc 0 answer raise the alarm through AFLDB_ALARM_CMD 69ms
+ ✓ tests/prune-not-found.test.ts > AFLDB-ISSUE-357 scheduled prune job and disk status > afldb-disk-check.sh (the streamanator pull) > no destination: logged only, exit 3; a failing destination: exit 4 49ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  19:42:13
+   Duration  6.71s (transform 202ms, setup 223ms, import 81ms, tests 6.01s, environment 0ms)
+
+vitest_exit=0

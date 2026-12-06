@@ -1,0 +1,66 @@
+[2026-12-05T03:20:01Z] app started MainPID=2268622 cwd=/home/arm/afldb-i357-trial-20261205/fx/releases/big
+
+[2026-12-05T03:20:01Z] === E3 stalled run (SIGSTOP), then TimeoutStartSec kills it ===
+[2026-12-05T03:20:01Z] mode=dry-run
+[2026-12-05T03:20:03Z] unit before stop: Result=success ExecMainStatus=0 ActiveState=activating 
+[2026-12-05T03:20:23Z] status at now+16min: AFLDB_DISK_STATUS LOW free_gib=64.4 app_files=1015220 app_mib=11908 prune_result=timeout/15 prune_age_min=16 reasons=files>30000,size>2048MiB,prune-failed
+ rc=1
+[2026-12-05T03:20:42Z] pull rc=1
+[2026-12-05T03:20:42Z] unit after timeout: Result=timeout ExecMainStatus=15 ActiveState=failed 
+[2026-12-05T03:21:02Z] status now: AFLDB_DISK_STATUS LOW free_gib=64.4 app_files=1015220 app_mib=11908 prune_result=timeout/15 prune_age_min=0 reasons=files>30000,size>2048MiB,prune-failed
+ rc=1
+[2026-12-05T03:21:21Z] pull rc=1
+[2026-12-05T03:21:21Z] alarms delivered to the stub sink: 2
+AFLDB disk check alarm rc=1 at 2026-12-05T03:20:23Z (from streamanator)
+AFLDB_DISK_STATUS LOW free_gib=64.4 app_files=1015220 app_mib=11908 prune_result=timeout/15 prune_age_min=16 reasons=files>30000,size>2048MiB,prune-failed
+AFLDB disk check alarm rc=1 at 2026-12-05T03:21:02Z (from streamanator)
+AFLDB_DISK_STATUS LOW free_gib=64.4 app_files=1015220 app_mib=11908 prune_result=timeout/15 prune_age_min=1 reasons=files>30000,size>2048MiB,prune-failed
+[2026-12-05T03:21:26Z] eligible after the killed dry run: 138000
+
+[2026-12-05T03:21:26Z] === Phase A: dry run over the full backlog ===
+[2026-12-05T03:21:26Z] mode=dry-run
+[2026-12-05T03:30:01Z] systemctl start rc=0 wall_s=514.44
+[2026-12-05T03:30:01Z] unit: Result=success ExecMainStatus=0 ActiveState=inactive 
+[2026-12-05T03:30:01Z] journal: afldb-isr-prune: mode=dry-run rc=0 elapsed_s=514 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | would delete (dry run): entries=138000 disk_KiB=11516000
+
+[2026-12-05T03:30:01Z] === T1: timed --delete pass ===
+[2026-12-05T03:30:16Z] before: files=1015220 eligible=138000
+[2026-12-05T03:30:17Z] mode=delete
+[2026-12-05T03:49:16Z] systemctl start rc=0 wall_s=1139.00
+[2026-12-05T03:49:16Z] unit: Result=success ExecMainStatus=0 ActiveState=inactive 
+[2026-12-05T03:49:16Z] journal: afldb-isr-prune: mode=delete rc=0 elapsed_s=1139 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | deleted: entries=138000 disk_KiB=11516000
+[2026-12-05T03:49:16Z] unit timestamps: ExecMainStartTimestamp= ExecMainExitTimestamp= 
+
+[2026-12-05T03:49:16Z] === T2: immediate re-run ===
+[2026-12-05T03:49:16Z] systemctl start rc=0 wall_s=0.29
+[2026-12-05T03:49:16Z] unit: Result=success ExecMainStatus=0 ActiveState=inactive 
+[2026-12-05T03:49:17Z] journal: afldb-isr-prune: mode=delete rc=0 elapsed_s=0 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | deleted: entries=0 disk_KiB=0
+[2026-12-05T03:49:18Z] after: files=54220 eligible=0 du=662M
+  players       metas=7010
+  clubs         metas=100
+  venues        metas=0
+  honour-teams  metas=0
+  matches       metas=0
+  seasons       metas=130
+  brownlow      metas=0
+  sitemap       metas=20
+  awards        metas=500
+[2026-12-05T03:49:19Z] survivor kinds: real-player=5000 young=2000 status4040=10 real-club=100 awards=500 sitemap200=20
+[2026-12-05T03:49:19Z] orphans (html/rsc without meta) under managed prefixes: 4
+
+[2026-12-05T03:49:19Z] === status OK with the timer holding the unit ===
+[2026-12-05T03:49:21Z] status (P10 thresholds): AFLDB_DISK_STATUS LOW free_gib=75.1 app_files=54220 app_mib=662 prune_result=success/0 prune_age_min=0 reasons=files>30000
+ rc=1
+[2026-12-05T03:49:22Z] status (file cap raised to 100000 for the survivors): AFLDB_DISK_STATUS OK free_gib=75.1 app_files=54220 app_mib=662 prune_result=success/0 prune_age_min=0
+ rc=0
+[2026-12-05T03:49:23Z] pull rc=0
+[2026-12-05T03:49:23Z] journal (wrapper lines, this stage):
+2026-12-05T14:14:50+11:00 streamanator afldb-isr-prune[2257675]: afldb-isr-prune: mode=delete rc=4 elapsed_s=0 target=/home/arm/afldb-i357-trial-20261205/fx/releases/r2/.next/standalone/.next/server/app | STOP cannot read the .meta files under /home/arm/afldb-i357-trial-20261205/fx/releases/r2/.next/standalone/.next/server/app/players (xargs/grep exit 124); nothing deleted
+2026-12-05T14:14:50+11:00 streamanator afldb-isr-prune[2257879]: afldb-isr-prune: mode=delete rc=0 elapsed_s=0 target=/home/arm/afldb-i357-trial-20261205/fx/releases/r2/.next/standalone/.next/server/app | deleted: entries=1 disk_KiB=4
+2026-12-05T14:14:51+11:00 streamanator afldb-isr-prune[2258057]: afldb-isr-prune: REFUSED /home/arm/afldb-i357-trial-20261205/ops/prune-not-found.sh sha256 f9a63f66204d719752c62ac466befa1c09b3d28a9329aa8792b22cbd63b995c2 is not the pinned 15a97b6a5fdf4413c434169dfecd0de74abc31beea1023976658153b7aa10ce6
+2026-12-05T14:14:52+11:00 streamanator afldb-isr-prune[2258091]: afldb-isr-prune: REFUSED i357-app.service is not active (ActiveState=inactive)
+2026-12-05T14:30:01+11:00 streamanator afldb-isr-prune[2271262]: afldb-isr-prune: mode=dry-run rc=0 elapsed_s=514 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | would delete (dry run): entries=138000 disk_KiB=11516000
+2026-12-05T14:49:16+11:00 streamanator afldb-isr-prune[2977494]: afldb-isr-prune: mode=delete rc=0 elapsed_s=1139 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | deleted: entries=138000 disk_KiB=11516000
+2026-12-05T14:49:16+11:00 streamanator afldb-isr-prune[4111000]: afldb-isr-prune: mode=delete rc=0 elapsed_s=0 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | deleted: entries=0 disk_KiB=0
+2026-12-05T14:49:20+11:00 streamanator afldb-isr-prune[4111318]: afldb-isr-prune: mode=delete rc=0 elapsed_s=1 target=/home/arm/afldb-i357-trial-20261205/fx/releases/big/.next/standalone/.next/server/app | deleted: entries=0 disk_KiB=0
+[2026-12-05T03:49:23Z] stage3 done
