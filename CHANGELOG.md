@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-379 C1 and C3: Grid Solver signing options renamed; "any draft" excludes the Training Squad Selection (6 December 2026; draft PR, not deployed; issue open)
+
+- **Grid Solver "Draft type" options (owner decision C1).** "Pre-Draft selection" and "Post-Draft selection" now read "Pre-draft signing" and "Post-draft signing". Chosen explicitly, they answer exactly as before (same values; the legacy `Pre-Draft` / `Post-Draft` labels in saved links still resolve), and they stay excluded from the generic "drafted" clues. The draft pages' own category labels are unchanged.
+- **"Draft pick between (any draft)" (owner decision C3).** It now counts a pick only in an eligible draft (National, Rookie, Pre-Season, Mid-Season, Mini-Draft), the same row-level test as the "drafted" clues, so a Training Squad Selection pick no longer satisfies it (1 row on `afldb_dev`/`afldb_test`). "Draft type: Training Squad Selection" still answers it. This supersedes the S1 note below that the clue's results were unchanged.
+- **Not changed:** Gridley FATHER SON PICK and FATHER OF (C2 awaits an owner ruling), and the data.
+
 ### ISSUE-379 S1 and S2: Grid Solver "drafted" clues count only draft selections; a bridgeless rebuild warns (6 December 2026; local commits, not pushed or deployed; issue open)
 
 - **Grid Solver (owner decision D-379-2).** "Drafted by club", "Drafted between years" and "Drafted by club, never played there" now count only a verified selection in an eligible draft: National, Rookie, Pre-Season, Mid-Season or Mini-Draft (`DRAFTED_KINDS`, from the `drafted` flag on `DRAFT_CATEGORIES` in `src/lib/draft-categories.ts`). Pre-Draft and Post-Draft signings (Uncontracted, Zone, Academy, SSP …) and the Training Squad Selection no longer make a player "drafted" by a club or in a year; they still answer "Draft type" and "Recruited from…". With links emulated from the tracked bridge on `afldb_dev`, 383 player–club pairs (261 pre-draft, 121 post-draft, 1 training squad) and 426 player–year pairs drop out, and none is added. Example: Josh Fraser stays drafted by Collingwood and is no longer "drafted by Gold Coast".

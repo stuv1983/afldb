@@ -1,7 +1,9 @@
-# AFLDB-ISSUE-379 — Runbook (S1 and S2 owner-approved and implemented locally; S3 to S5 not approved)
+# AFLDB-ISSUE-379 — Runbook (S1 and S2 implemented; C1 and C3 decided and implemented; C2 and S3 to S5 pending)
 
 **Status:** proposed 6 December 2026. **6 December 2026:** the owner decided D-379-2 and directed
 S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 are not approved.
+**6 December 2026, later:** the owner decided C1 and C3 (§1a) and authorised local follow-up
+commits, a push and a draft PR; C2 is reported back for a decision (§1a).
 Nothing here authorises a data write, a deployment or a production action. The evidence and
 findings are in the `issues.md` entry; this file carries the stages and the implementation prompt.
 
@@ -41,13 +43,53 @@ clue by its wording; unchanged); "Traded X+ times" and the Gridley TRADED, FREE 
 PICK 1, TOP 5 and TOP 10 mappings (unchanged). "Draft pick between" is unaffected by the signing
 rule (signings carry no pick number) and is relabelled "Draft pick between (any draft)".
 
-**Conflicts shown to the owner and NOT implemented** (S1 leaves each exactly as it was):
+**Conflicts shown to the owner** (S1 left each exactly as it was; C1 and C3 were then decided
+and implemented in a follow-up commit, see below the table; C2 is pending):
 
 | # | Clue | Wording | What it counts today | Conflict with D-379-2 |
 |---|---|---|---|---|
 | C1 | `draft_type_is` options `pre_draft` and `post_draft` | "Draft type: Pre-Draft selection" / "Post-Draft selection" (`src/search/grid-solver-spec.ts` `GRID_DRAFT_TYPES`) | Pre-Draft and Post-Draft rows, by naming the kind | The clue names the kind explicitly but calls it a draft type and a "selection", not a signing. Owner to say whether the wording is explicit enough or should read, for example, "Pre-Draft signing". |
 | C2 | Gridley FATHER SON PICK (`fatherson` → `father_son_selection`, `src/search/gridley-compat.ts:494-504`) | "Selected under the Father-Son rule in the national draft (since 1986)" | Every row of the tracked father–son list: 96 national, 9 rookie and **22 pre-draft** (`data/players/father-son-selections.csv`, column `competition`) | The wording names the national draft; the 22 pre-draft selections (and arguably the 9 rookie) qualify under it. Already recorded in the mapping's comment as left to Gridley's answer keys. Out of S1 scope (the runbook leaves the father–son builders alone). |
 | C3 | Training Squad Selection | Not named by the decision | Excluded by S1 from the three "drafted" builders (1 row on `afldb_dev`/`afldb_test`, numbered); still counted by "Draft pick between (any draft)", whose behaviour S1 keeps | The decision does not say whether it is an eligible draft. S1 follows the §1 recommendation (not eligible). Owner to confirm; if it is not a draft, "Draft pick between (any draft)" also counts it today. |
+
+**C1, decided (owner, 6 December 2026, verbatim):** "Rename the explicit options to “Pre-draft
+signing” and “Post-draft signing”, preserve their eligibility when explicitly selected, and keep
+them excluded from generic drafted clues." Applied: the `GRID_DRAFT_TYPES` labels for `pre_draft`
+and `post_draft` read "Pre-draft signing" and "Post-draft signing". The values, the legacy labels
+`Pre-Draft` and `Post-Draft`, and the `draft_type_is` predicate are unchanged, so a saved board or
+share link answers exactly as before. Only the Grid Solver option changes; the draft pages'
+category labels (`DRAFT_CATEGORIES`, "Pre-Draft selection") are not a clue and are untouched.
+
+**C3, decided (owner, 6 December 2026, verbatim):** "Exclude Training Squad Selection from “Draft
+pick between (any draft)”." Applied: `draft_pick_between` now keeps only rows whose kind is in
+`DRAFTED_KINDS`, the same row-level test as the three "drafted" builders, so "any draft" means any
+eligible draft. **This supersedes** the S1 instruction to keep that clue's behaviour (§4 step 3,
+"keep the behaviour (any numbered draft)", and the "whose behaviour S1 keeps" wording in the C3
+row above) for the Training Squad Selection. `draft_type_is` with `training_squad_selection` still
+answers it. Effect: 1 row on `afldb_dev`/`afldb_test` (emulated-link count in `issues.md`).
+
+**C2, pending (owner to decide).** AFLDB's own clue does not say "national draft"; the wording
+belongs to Gridley's criterion, so the owner's conditional instruction ("If AFLDB says 'national
+draft', require … the National Draft category on the same qualifying selection") does not apply,
+and the clue also sits under a recorded decision. Facts:
+- AFLDB's own Grid Solver labels (`src/search/grid-solver-spec.ts`): "Father–son selection"
+  (`father_son_selection`), "Father of a father–son selection" (`father_son_father`),
+  "Father–son selection by club", "Father–son selection, draft years". None names a draft.
+- Gridley's wording, stored in `tests/fixtures/gridley/corpus.json` and quoted at
+  `src/search/gridley-compat.ts:494`: FATHER SON PICK, "Selected under the Father-Son rule in the
+  national draft (since 1986)."; FATHER OF, "Player has had a son selected under the Father-Son
+  rule in the national draft (since 1986)." These map to `father_son_selection` and
+  `father_son_father`.
+- Current behaviour: both builders read `father_son_selections` (not `draft_picks`) and count every
+  linked row of the tracked list, `data/players/father-son-selections.csv`: 127 selections, 96
+  `national`, 22 `pre-draft`, 9 `rookie` (column `competition`).
+- Recorded decisions: AFLDB-ISSUE-221 fix 4 remapped FATHER SON PICK from
+  `recruited_via('Father-Son')` to `father_son_selection`, and the mapping comments (ISSUE-118
+  §23.29) leave "whether that is wider" to Gridley's answer keys.
+- If the owner rules "national only" for the Gridley criterion, the change is a
+  `competition = 'national'` test on the same `father_son_selections` row, for `fatherson` and
+  presumably `fathersonfather`, and the owner should also say whether AFLDB's own
+  "Father–son selection" clues stay as broad as the list.
 
 D-379-3, D-379-4 and D-379-5 stay "no change" (§1); D-379-5 (two axes held to one selection) is
 untouched.
@@ -56,7 +98,7 @@ untouched.
 
 | Stage | Work | Needs |
 |---|---|---|
-| S1 | Solver code: restrict the three "drafted" builders to draft kinds; make `draft_pick_between` honest about spanning kinds. Tests. **Done locally 6 Dec (see `issues.md`); not pushed, not deployed.** | D-379-2 (decided) |
+| S1 | Solver code: restrict the three "drafted" builders to draft kinds; make `draft_pick_between` honest about spanning kinds. Tests. **Done locally 6 Dec (see `issues.md`). Follow-up 6 Dec: C1 relabels the Pre-/Post-Draft options as signings; C3 limits `draft_pick_between` to eligible drafts. Not deployed.** | D-379-2, C1, C3 (decided); C2 pending |
 | S2 | Rebuild gate: a rebuild without `--draftguru-bridge` must say so loudly and must not read as a linked database. **Done locally 6 Dec: a warning in the stage line, the header and after "Rebuild complete."; default and counts unchanged.** | none |
 | S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`). Operator-run. | D-379-6 |
 | S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. | D-379-1 |
@@ -104,7 +146,8 @@ S1, solver code (assuming D-379-2 = "drafted means a draft selection"):
    kept such rows). If one can, report it and ask before dropping it.
 2. Take the list of numbered draft kinds from one place. src/lib/draft-categories.ts already
    marks numbered, primary categories; reuse it or state why not. Do not add a second list.
-3. draft_pick_between: keep the behaviour (any numbered draft) but make the label say so, for
+3. [Superseded for the Training Squad Selection by C3, 6 Dec 2026: see §1a.]
+   draft_pick_between: keep the behaviour (any numbered draft) but make the label say so, for
    example "Draft pick between (any draft)", and update its comment. Do not change
    national_draft_pick_between or the Gridley mappings in src/search/gridley-compat.ts.
 4. Leave draft_type_is, recruited_via, traded_min_times and the father-son builders alone.
