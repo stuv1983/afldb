@@ -84,3 +84,32 @@ The merged branches were not deleted, and the tag `afldb-gate-reviewed` was not 
   and an attended date.
 - **Other open issues:** none of 332, 350, 351, 352, 362, 367 and 376 changes. Each still waits on an owner decision, a
   dated condition (on or after 7 Jan 2027) or the successor release.
+
+## 5. Merge of PR #19, this records change (6 Dec, 12:15 AEDT)
+
+**Review.** An independent Claude reviewer (Fable, read-only) reviewed PR #19 head
+`382821b5157c8547ffd26993916878616b59506c` against base `172925c3`. Verdict: **PASS, 1 LOW fixed here.** No MED or HIGH.
+
+- **LOW.** In `CHANGELOG.md`, the ISSUE-357 bullet of the 6 Dec entry put the timed `--delete` (105.93 s) straight after
+  the 39/39 run at `7b0f7e92`, so it read as if the timing was taken at that head. It was taken on 5 Dec at `f19c4fc5`,
+  with the wrapper run directly (stub `systemctl`), not through a systemd unit, and was not repeated
+  (`docs/v2/evidence/issue357-impl-20261205/README.md` §7). The prune script is byte-identical at both commits (sha256
+  `f4ebfb73…`). Fixed by an in-place edit to that line; no line was added or removed.
+
+**Pre-merge check.** `git ls-remote` gave `main` = `172925c3ff0f30ac067273d3e98c2b4f2ac072bc` and `refs/pull/19/head` =
+`382821b5157c8547ffd26993916878616b59506c`, the reviewed head. The PR page showed no conflicts, Checks (0), no GitHub
+reviews and an enabled merge button. As §1 records, `main` has no required checks or approvals.
+
+**Merge.** The owner authorised Claude to perform the merge. It used **Create a merge commit** in the GitHub web UI with
+GitHub's default message. After a reload, GitHub shows PR #19 as merged.
+
+| PR | Merge commit | Parents | Tree |
+|---|---|---|---|
+| #19 | `320a6ae84f4d600165bf4e4510252e992ce5ba6f` | `172925c3` + `382821b5` | `c91924b4598ccb6171f0b4e8235bc03382591cee` |
+
+After `git fetch`, `origin/main` = `320a6ae8`. Its tree equals `git merge-tree --write-tree 172925c3 382821b5` and equals
+`382821b5`'s own tree, because `172925c3` is an ancestor of the head.
+
+This section and the CHANGELOG fix are a follow-up records change on a new branch from `320a6ae8`. Nothing else changes:
+ISSUE-357 still waits on the owner's installation approval (`docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md`),
+and ISSUE-348 on the owner's re-seal and load approval and an attended date. Production release and R6 stay NO-GO.
