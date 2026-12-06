@@ -1,4 +1,4 @@
-# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`), verified, and awaiting execution approval (§1f, §1g); C2, F-002 pending)
+# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`) and EXECUTED on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified in the solver path and the DEV UI (§1f–§1h); C2, F-002 pending)
 
 **Status:** proposed 6 December 2026. **6 December 2026:** the owner decided D-379-2 and directed
 S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 are not approved.
@@ -681,6 +681,96 @@ files are preserved.
 
 Execution order and checks follow §1f ("Expected update counts", "Rollback", "Checks after applying" 1–5).
 
+## 1h. S4 executed on `afldb_test` and `afldb_dev` (6 December 2026, 20:2x AEDT; both PASS, no rollback)
+
+**Approval (owner, 6 December 2026, verbatim):** "I approve the exact S4 execution in AFLDB-ISSUE-379 runbook §1g under
+D-379-1. Use repair commit 076f63a1bfc59c5e8143a1031ae3fc4146904ce1 from a disposable checkout, verify the file hashes pinned
+in §1g, and connect as afldb_import. PR #23's last verified head is 25a310f0419d4254b4fbfcc6630d84cdeb33147c. Run afldb_test
+first. Verify the target and save its fresh plan file before applying. Proceed only if the plan reports 422 rows, exactly 420
+NULL club IDs to update (146 Bears and 274 Lions), zero already correct, zero problems, and rows 1978 and 2001 left NULL. The
+plan digest must be: 0ca0561addb01b7fc34deeff30729954c4983bbd3fdd52a4cadcf6e517c8b76c Follow §1g for dry run, apply with the
+pinned digest, verify and the no-op rerun. Start afldb_dev only after afldb_test passes every check. Save a separate fresh
+plan for afldb_dev and repeat the same checks. The approved forward writes are those 420 club assignments and one
+import_batches audit row per database. If a check fails, stop before proceeding and follow §1g's rollback procedure if
+needed, starting with a rollback dry run using that target's saved plan. After both databases pass, verify on DEV that Martin
+Leslie matches Brisbane Bears and Jared Brennan matches Brisbane Lions, with each excluded from the opposite club. Check that
+Hilton and Notting remain unresolved and that the Fraser, Scully and McCartin checks still pass. In the DEV UI, check the
+Brisbane grid cells and Leslie's 1986 draft club on his player page. If the browser needs my sign-in, pause at that step and
+tell me which checks are pending. Record the final counts, audit IDs, verification results and any rollback in ISSUE-379.
+Keep the issue open and PR #23 in draft. Leave commits and pushes, deployment, production, ISSUE-348, PR #22 and cleanup for
+separate approval."
+
+**Disposable checkout.** New streamanator workspace `/mnt/ssd/afldb-i379-s4exec-20261206`. The DEV checkout lacks the S4
+commits, so a thin bundle (`ff264649..claude/issue-379-grid-draft`, head `25a310f0`) was copied over. The workspace repo was
+cloned from the DEV checkout (`--no-hardlinks`, read only), fetched from the bundle and detached at
+`076f63a1bfc59c5e8143a1031ae3fc4146904ce1` with a clean tree. Every stage re-checked the HEAD, the clean tree and the three
+pinned LF sha256: repair `b63571dd…`, `import_draftguru.py` `261e75e8…`, contract `1d3e38ff…`. Every plan also confirmed
+rule sha256 `b44d9fa0…`. The DSN came only from the host `.env` through the environment, with the database name swapped. It
+was never placed in argv or printed. The drivers are `s4x.sh`, `s4x-state.py` and `s4x-solver.sh`, and the evidence is in
+`…/evidence/` (not committed). The first setup run broke the helper scripts while copying them: a CR-strip `sed` lost its
+backslash in PowerShell quoting and removed trailing `r` characters. The run failed on a syntax error before any database
+connection. The scripts were re-copied and their sha256 checked against the local files.
+
+**Per database: `prepare` (all read-only except the rolled-back dry run), then `apply`.**
+
+| Check | `afldb_test` | `afldb_dev` |
+|---|---|---|
+| Fresh plan (`plan --out`, `afldb_import`, session read-only) | `evidence/afldb_test-10-plan.json`, file sha256 `35db3c92…` (= §1g) | `evidence/afldb_dev-10-plan.json`, file sha256 `0ab1fadc…` (= §1g) |
+| Plan gate: target/user, plan `0ca0561a…`, rule `b44d9fa0…`, 422 rows, 420 to update (146 → `clubs.id` 2, 274 → `clubs.id` 3), 0 already correct, 1978 and 2001 left NULL, 0 problems, update list = the §1g read-only plan (id md5 `88b2bd57…`) | PASS | PASS |
+| Before (read-only snapshot) | 6,810 picks; 'Brisbane' 422 NULL; `import_batches` max 3061 | 6,810; 422 NULL; max 177 |
+| `apply --dry-run` | 420 would change, after-state 0 / 0, rolled back | same |
+| `apply --expect-plan-sha256 0ca0561a…` | **COMMITTED 420; `import_batches.id` 3062** (20:27:35 AEDT) | **COMMITTED 420; `import_batches.id` 178** (20:27:49 AEDT) |
+| `verify` | RULE-CONSISTENT: 420 already correct, 2 NULL by rule | same |
+| `apply` again | NOTHING TO APPLY, exit 0 | same |
+| 'Brisbane' rows by club | Bears 146, Lions 274, NULL 2 | same |
+| Rows 1978 (Hilton) and 2001 (Notting) | `club_id` NULL, every column unchanged | same |
+| Draft_picks columns other than `club_id` (md5 of all rows) | unchanged | unchanged |
+| `club_id` on the 6,390 non-plan rows | unchanged | unchanged |
+| `import_batches` | +1 exactly. The audit row is `completed`, read 422, updated 420, with the plan and rule sha256 in `notes` | same |
+| State after the re-run | identical to the state after apply (nothing written) | identical |
+
+**No check failed. No rollback was run or needed.** Rollback stays available: `rollback --plan <that database's
+evidence/…-10-plan.json> --expect-plan-sha256 0ca0561a…`, with `--dry-run` first.
+
+**Solver path on `afldb_dev`** (the rehearsal's `s4-solver.mts`, sha256 `eab96e94…`, unchanged; run from the 076f63a1 checkout
+with `node_modules` borrowed by a temporary symlink; connected as `afldb_app` through the serving app's `DATABASE_URL`; SELECT
+only): **"all expected cases match"**: 30/30 (22 axis and 8 cell cases).
+- Leslie (row 55, 1986 National 1): `club_id` 2. Drafted by Bears **yes**, by Lions **no**. In National pick 1–3 × Bears
+  (5 eligible), excluded from × Lions.
+- Brennan (row 3007, 2002 National 3): `club_id` 3. Drafted by Lions **yes**, by Bears **no**, by Gold Coast no. In National
+  pick 1–3 × Lions (7 eligible), excluded from × Bears. In Played for Lions × Drafted by Lions (152).
+- Hilton (1978) and Notting (2001): `club_id` NULL, in neither Brisbane club. Hilton is still in National pick 1–3.
+- Molloy (1940, Foundation pre_draft → Lions): not "Drafted by Brisbane Lions" (D-379-2).
+- Fraser, Scully, McCartin: unchanged and passing (National pick 1; Collingwood, Melbourne, St Kilda yes; Gold Coast, GWS,
+  Sydney no; National pick 1 × Sydney excludes McCartin).
+- Axis sizes: Lions 154, Bears 64, never played there 2 and 13, Fitzroy 79, National pick 1 42, Collingwood 243. These equal
+  the rehearsal.
+
+**DEV Grid Solver UI** (`http://10.0.40.100:8090`, build `V1cpEtZsF8z228qLDZLAg` at `ff264649`, the PR #23 DEV deploy of
+§1c, unchanged since and now reading the S4-repaired `afldb_dev` data; `076f63a1` changes only the importer, contract,
+repair tool and tests, none of which the app serves; the headed Playwright window was still
+signed in, so no sign-in pause was needed). The board was loaded from the solver's own URL state (`?g=`). The form showed the
+six axes as set (screenshot). Console: 0 errors, 0 warnings. Screenshots are in `D:\tmp\afldb-i379-s4exec-20261206\ui\`.
+
+| Board B4, cell (row × column) | Eligible | Result |
+|---|---|---|
+| National Draft pick between (1, 3) × Drafted by club (Brisbane Lions) | 7 (Schache, Ashcroft, Headland, Day, **Jared Brennan**, Rayner, McCluggage) | **PASS**: Brennan in; Leslie and Hilton absent (`s4-B4-cell-0-0-lions.png`) |
+| National Draft pick between (1, 3) × Drafted by club (Brisbane Bears) | 5 (Hutton, Chapman, **Martin Leslie**, McDermott, Lappin) | **PASS**: Leslie in; Brennan and Hilton absent (`s4-B4-cell-0-1-bears.png`) |
+| Played for club (Brisbane Lions) × Drafted by club (Brisbane Lions) | 152 | PASS (was "No data") |
+| Played for club (Brisbane Lions) × Drafted by club (Brisbane Bears) | 16 | answers now |
+| Played for club (Brisbane Bears) × Drafted by club (Brisbane Bears) | 51 | PASS (was "No data") |
+| Played for club (Brisbane Bears) × Drafted by club (Brisbane Lions) | 0 | consistent: the Bears' last season was 1996 |
+| National Draft pick between (1, 3) × Draft pick between (any draft) (1, 3) | 123 | unchanged from §1c |
+
+Martin Leslie's player page (`/players/martin-leslie-9175`), Draft & recruitment: **1986 | 1986 National Draft — Pick 1 |
+Drafted to Brisbane Bears** (linked to `/clubs/brisbane-bears`) (`s4-leslie-draft-1986.png`; the cookie banner was hidden in
+the DOM only for the capture, and no consent was given). Before S4 the club was NULL. The page was not stale.
+
+**Records:** committed and pushed to draft PR #23 under a separate owner approval (6 Dec). **Not done (separate
+approval):** deployment, production (its S4 packet must be
+sequenced with ISSUE-348, §1g), ISSUE-348, PR #22, and cleanup (workspaces, including the new `…-s4exec-20261206`, and the
+DEV branch `dev-issue-379`). The issue stays open and PR #23 stays draft.
+
 ## 2. Stages
 
 | Stage | Work | Needs |
@@ -688,8 +778,8 @@ Execution order and checks follow §1f ("Expected update counts", "Rollback", "C
 | S1 | Solver code: restrict the three "drafted" builders to draft kinds; make `draft_pick_between` honest about spanning kinds. Tests. **Done locally 6 Dec (see `issues.md`). Follow-up 6 Dec: C1 relabels the Pre-/Post-Draft options as signings; C3 limits `draft_pick_between` to eligible drafts. Not deployed.** | D-379-2, C1, C3 (decided); C2 pending |
 | S2 | Rebuild gate: a rebuild without `--draftguru-bridge` must say so loudly and must not read as a linked database. **Done locally 6 Dec: a warning in the stage line, the header and after "Rebuild complete."; default and counts unchanged.** | none |
 | S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`, label `annual-html-20260826`, the snapshot both databases now hold). **6 Dec: attempted on `afldb_test`; plan REFUSED (4.2, stale child) before any linkage write; `afldb_dev` plan (read-only) refused the same way. Nothing linked. Re-run under D-379-7 with fresh children: both linked (3,564 persons, 5,213 picks each), verified; see §1b.** | D-379-6, D-379-7 (approved) |
-| S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. **6 Dec: D-379-1 decided; contract rule, importer and `repair_brisbane_clubs.py` implemented; rehearsed on a disposable DEV copy; live read-only plans match (§1f). Committed and pushed to PR #23 as `076f63a1`, re-verified with the final bytes (§1g). Execution on `afldb_test`/`afldb_dev` awaits approval; production is a later, separate packet.** | D-379-1 (decided); S4 execution approval |
-| S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** **6 Dec, later: PR #23 (`ff264649`) deployed to DEV (BUILD_ID `V1cpEtZsF8z228qLDZLAg`) and verified through the Grid Solver UI: every Fraser, Scully, McCartin, signing and pick-range case passes; the Brisbane cases still fail pending S4 (§1c).** | S1, S3, S4 |
+| S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. **6 Dec: D-379-1 decided; contract rule, importer and `repair_brisbane_clubs.py` implemented; rehearsed on a disposable DEV copy; live read-only plans match (§1f). Committed and pushed to PR #23 as `076f63a1`, re-verified with the final bytes (§1g). Executed 6 Dec on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified, no rollback (§1h). Production is a later, separate packet sequenced with ISSUE-348 (§1g).** | D-379-1 (decided); S4 execution approved (§1h); production packet separate |
+| S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** **6 Dec, later: PR #23 (`ff264649`) deployed to DEV (BUILD_ID `V1cpEtZsF8z228qLDZLAg`) and verified through the Grid Solver UI: every Fraser, Scully, McCartin, signing and pick-range case passes; the Brisbane cases still fail pending S4 (§1c).** **6 Dec, after S4: the Brisbane cases pass in the solver path (30/30) and in the DEV UI on build `V1cpEtZs…` at `ff264649` with the repaired data (§1h). Of this row's closure conditions, C2 remains.** | S1, S3, S4 |
 
 S4 touches production data eventually and needs its own approval packet. AFLDB-ISSUE-348's sealed
 load is separate; before it runs, confirm that it preserves the bridge links.
