@@ -908,14 +908,14 @@ describe('grid solver correctness', () => {
       { builder: 'career_games_min', params: { games: '0' } },
       'games_asc',
     );
-    // The criterion counts people selected in a draft, not repeat picks or
-    // trade/free-agency list moves. The authentic bridge makes those distinct.
+    // The criterion counts people selected in an eligible draft (AFLDB-ISSUE-379
+    // D-379-2), not repeat picks, trade/free-agency list moves or Pre-Draft /
+    // Post-Draft signings. The authentic bridge makes those distinct.
     const [expected] = await sql<{ count: string }[]>`
       SELECT count(*) FROM (
         SELECT DISTINCT dp.player_id FROM draft_picks dp
          WHERE dp.link_status_value IN ('unique', 'resolved')
-           AND dp.draft_kind IS DISTINCT FROM 'trade'
-           AND dp.draft_kind IS DISTINCT FROM 'free_agency'
+           AND dp.draft_kind IN ('national', 'rookie', 'preseason', 'midseason', 'mini_draft')
            AND dp.club_id IN (SELECT id FROM clubs WHERE organization_id = ${org.id})
            AND NOT EXISTS (
              SELECT 1 FROM player_clubs pc WHERE pc.player_id = dp.player_id
@@ -1307,5 +1307,141 @@ describe('draft builders on a committed draft fixture (AFLDB-ISSUE-221)', () => 
     const populated = await solveCellSummary(anyone, anyone, 'games_asc');
     expect(populated.emptyAxis).toBeNull();
     expect(populated.eligible).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * AFLDB-ISSUE-379 D-379-2 -- "drafted" means a verified selection in an eligible draft
+ * (National, Rookie, Pre-Season, Mid-Season, Mini-Draft). Pre-Draft and Post-Draft signings
+ * answer only the clues that name them. Five committed, namespaced players shaped like the
+ * runbook's section 3 reproductions (the club and pick values are the fixture's, not the real
+ * players'), on four club organizations, removed afterwards. Linked rows are seeded here
+ * because afldb_test links 5 of 6,810 real picks (finding 1), so no live row can prove this.
+ */
+describe('"drafted" builders count only eligible draft selections (AFLDB-ISSUE-379)', () => {
+  const SLUG_PREFIX = 'issue379-draft-fixture-';
+  const ids: Record<'fraser' | 'mccartin' | 'rookieOne' | 'preseasonOne' | 'signingOnly', number> = {
+    fraser: 0, mccartin: 0, rookieOne: 0, preseasonOne: 0, signingOnly: 0,
+  };
+  let orgA = 0;
+  let orgB = 0;
+  let orgC = 0;
+  let orgD = 0;
+
+  const cleanup = async () => {
+    const found = (await sql<{ id: number }[]>`
+      SELECT id::int AS id FROM players WHERE slug LIKE ${SLUG_PREFIX + '%'}`).map((r) => r.id);
+    if (found.length === 0) return;
+    await sql`DELETE FROM draft_picks WHERE player_id = ANY(${found})`;
+    await sql`DELETE FROM player_career_stats WHERE player_id = ANY(${found})`;
+    await sql`DELETE FROM players WHERE id = ANY(${found})`;
+  };
+
+  beforeAll(async () => {
+    const existing = await sql`SELECT id FROM players WHERE slug LIKE ${SLUG_PREFIX + '%'}`;
+    if (existing.length > 0) throw new Error(`Refusing to run: players.slug ${SLUG_PREFIX}* already exists. Remove it deliberately.`);
+    const clubs = await sql<{ id: number; org: number }[]>`
+      SELECT DISTINCT ON (organization_id) id::int AS id, organization_id::int AS org
+        FROM clubs WHERE organization_id IS NOT NULL ORDER BY organization_id, id LIMIT 4`;
+    expect(clubs).toHaveLength(4);
+    const [a, b, c, d] = clubs;
+    [orgA, orgB, orgC, orgD] = [a.org, b.org, c.org, d.org];
+    try {
+      for (const key of Object.keys(ids) as (keyof typeof ids)[]) {
+        const name = `Issue379 ${key}`;
+        const [row] = await sql<{ id: number }[]>`
+          INSERT INTO players (display_name, sort_name, search_name, slug)
+          VALUES (${name}, ${name}, ${name.toLowerCase()}, ${SLUG_PREFIX + key.toLowerCase()}) RETURNING id::int AS id`;
+        ids[key] = row.id;
+        await sql`INSERT INTO player_career_stats (player_id, games, clubs_played, seasons_played) VALUES (${row.id}, 0, 0, 0)`;
+      }
+      const pick = (player: keyof typeof ids, year: number, type: string, kind: string, pickNumber: number | null,
+        clubId: number, signingKind: string | null) => sql`
+        INSERT INTO draft_picks (draft_year, draft_type, draft_kind, pick_number, player_id, player_name_raw, link_status_value, club_id, signing_kind)
+        VALUES (${year}, ${type}, ${kind}, ${pickNumber}, ${ids[player]}, ${'Issue379 ' + player}, 'resolved', ${clubId}, ${signingKind})`;
+      // Josh Fraser's shape: National pick 1 for one club, a later Pre-Draft Uncontracted signing for another.
+      await pick('fraser', 1999, 'National', 'national', 1, a.id, null);
+      await pick('fraser', 2010, 'Pre-Draft', 'pre_draft', null, b.id, 'Uncontracted');
+      // Paddy McCartin's shape: National pick 1, then a Post-Draft SSP signing elsewhere.
+      await pick('mccartin', 2014, 'National', 'national', 1, c.id, null);
+      await pick('mccartin', 2021, 'Post-Draft', 'post_draft', null, b.id, 'SSP');
+      // A Rookie Draft pick 1 whose only National selection is pick 40: the kind and the
+      // number come from two different rows and must not combine into "National pick 1".
+      await pick('rookieOne', 2003, 'National', 'national', 40, d.id, null);
+      await pick('rookieOne', 2005, 'Rookie', 'rookie', 1, d.id, null);
+      // A Pre-Season Draft pick 1, a Mini-Draft pick and a Mid-Season Draft pick: all drafts.
+      await pick('preseasonOne', 2008, 'Pre-Season', 'preseason', 1, a.id, null);
+      await pick('preseasonOne', 2011, 'Mini-Draft', 'mini_draft', 2, c.id, null);
+      await pick('preseasonOne', 2012, 'Mid-Season', 'midseason', 3, b.id, null);
+      // Signing only: a Pre-Draft Zone selection and nothing else.
+      await pick('signingOnly', 2001, 'Pre-Draft', 'pre_draft', null, d.id, 'Zone');
+    } catch (error) {
+      await cleanup();
+      throw error;
+    }
+  });
+
+  afterAll(cleanup);
+
+  /** Whether the fixture player satisfies the axis, through the production compiler on the solver's own base relation. */
+  const has = async (player: keyof typeof ids, axis: GridAxisState): Promise<boolean> => {
+    const rows = await sql<{ id: number }[]>`
+      SELECT p.id FROM players p JOIN player_career_stats c ON c.player_id = p.id
+       WHERE ${compileAxis(axis)} AND p.id = ${ids[player]}`;
+    return rows.length === 1;
+  };
+  const byClub = (org: number): GridAxisState => ({ builder: 'drafted_by_club', params: { club: String(org) } });
+  const neverPlayed = (org: number): GridAxisState => ({ builder: 'drafted_by_club_never_played', params: { club: String(org) } });
+  const inYear = (year: number): GridAxisState => ({ builder: 'draft_year_between', params: { from: String(year), to: String(year) } });
+  const national = (lo: number, hi: number): GridAxisState => ({ builder: 'national_draft_pick_between', params: { from: String(lo), to: String(hi) } });
+  const anyPick = (lo: number, hi: number): GridAxisState => ({ builder: 'draft_pick_between', params: { from: String(lo), to: String(hi) } });
+
+  it('Fraser shape: drafted by the National Draft club, not by the club of a later Pre-Draft signing', async () => {
+    expect(await has('fraser', national(1, 1))).toBe(true);
+    expect(await has('fraser', byClub(orgA))).toBe(true);
+    // The pre_draft row has the club; the national row has the draft. They must not combine.
+    expect(await has('fraser', byClub(orgB))).toBe(false);
+    expect(await has('fraser', neverPlayed(orgA))).toBe(true);
+    expect(await has('fraser', neverPlayed(orgB))).toBe(false);
+    expect(await has('fraser', inYear(1999))).toBe(true);
+    expect(await has('fraser', inYear(2010))).toBe(false);
+  });
+
+  it('McCartin shape: a Post-Draft SSP signing is not a draft by that club or in that year', async () => {
+    expect(await has('mccartin', byClub(orgC))).toBe(true);
+    expect(await has('mccartin', byClub(orgB))).toBe(false);
+    expect(await has('mccartin', neverPlayed(orgB))).toBe(false);
+    expect(await has('mccartin', inYear(2014))).toBe(true);
+    expect(await has('mccartin', inYear(2021))).toBe(false);
+  });
+
+  it('a signing-only player is never "drafted", but answers the clues that name the signing', async () => {
+    expect(await has('signingOnly', byClub(orgD))).toBe(false);
+    expect(await has('signingOnly', neverPlayed(orgD))).toBe(false);
+    expect(await has('signingOnly', inYear(2001))).toBe(false);
+    expect(await has('signingOnly', anyPick(1, 100))).toBe(false); // a signing carries no pick number
+    expect(await has('signingOnly', { builder: 'draft_type_is', params: { draftType: 'pre_draft' } })).toBe(true);
+    expect(await has('signingOnly', { builder: 'recruited_via', params: { signingKind: 'Zone' } })).toBe(true);
+    expect(await has('fraser', { builder: 'recruited_via', params: { signingKind: 'Uncontracted' } })).toBe(true);
+    expect(await has('mccartin', { builder: 'draft_type_is', params: { draftType: 'post_draft' } })).toBe(true);
+    expect(await has('mccartin', { builder: 'recruited_via', params: { signingKind: 'SSP' } })).toBe(true);
+  });
+
+  it('Rookie, Pre-Season, Mid-Season and Mini-Draft selections are drafts, but none is a National pick', async () => {
+    expect(await has('rookieOne', byClub(orgD))).toBe(true);
+    expect(await has('rookieOne', inYear(2005))).toBe(true);
+    expect(await has('preseasonOne', byClub(orgA))).toBe(true);
+    expect(await has('preseasonOne', byClub(orgB))).toBe(true); // Mid-Season
+    expect(await has('preseasonOne', byClub(orgC))).toBe(true); // Mini-Draft
+    expect(await has('preseasonOne', inYear(2011))).toBe(true);
+    expect(await has('preseasonOne', neverPlayed(orgA))).toBe(true);
+    expect(await has('rookieOne', national(1, 1))).toBe(false);
+    expect(await has('preseasonOne', national(1, 1))).toBe(false);
+    // The Rookie pick 1 and the National pick 40 are separate rows: no "National top 10".
+    expect(await has('rookieOne', national(1, 10))).toBe(false);
+    expect(await has('rookieOne', national(40, 40))).toBe(true);
+    // "Draft pick between (any draft)" is honest about spanning the drafts.
+    expect(await has('rookieOne', anyPick(1, 1))).toBe(true);
+    expect(await has('preseasonOne', anyPick(1, 1))).toBe(true);
   });
 });

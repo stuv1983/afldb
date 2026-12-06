@@ -2,6 +2,7 @@ import { acceptedBrownlowRowsSql } from './brownlow-readiness';
 import 'server-only';
 
 import { sql } from '@/db/client';
+import { DRAFTED_KINDS } from '@/lib/draft-categories';
 import {
   GRID_BUILDERS,
   GRID_LIMITS,
@@ -282,10 +283,15 @@ function ledSeasonRows(statKey: GridStatKey): SqlFragment {
                 WHERE t2.season = t.season AND t2.club_id = t.club_id AND t2.total > t.total)`;
 }
 
-/** A draft_picks row that is a draft selection rather than a trade or free-agency list move (AFLDB-ISSUE-221). */
-function notAListMove(alias: string): SqlFragment {
+/**
+ * A draft_picks row that is a selection in an eligible draft (AFLDB-ISSUE-379 D-379-2): its
+ * draft_kind is one of DRAFTED_KINDS. A positive test, so trades and free agency
+ * (AFLDB-ISSUE-221), Pre-Draft and Post-Draft signings, the Training Squad Selection and a row
+ * with no kind recorded are all outside it.
+ */
+function isDraftSelection(alias: string): SqlFragment {
   const kind = sql.unsafe(`${alias}.draft_kind`);
-  return sql`(${kind} IS DISTINCT FROM 'trade' AND ${kind} IS DISTINCT FROM 'free_agency')`;
+  return sql`${kind} = ANY(${[...DRAFTED_KINDS]})`;
 }
 
 /** Generic award criteria must use the same published Brownlow medal as its pages,
@@ -1342,18 +1348,26 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
     //
     // draft_picks is the whole recruitment history, trades and free-agency
     // signings included (draft_kind 'trade' / 'free_agency', 929 + 128 of
-    // which carry the RECEIVING club as club_id). A list move is not a draft
-    // selection, so the three builders that say "drafted" exclude those two
-    // kinds; the exclusion is IS DISTINCT FROM so a legacy row with no kind
-    // recorded still counts as the draft row its draft_type says it is. ----
+    // which carry the RECEIVING club as club_id), and Pre-Draft / Post-Draft
+    // signings too (Uncontracted, Zone, Academy, SSP ...). AFLDB-ISSUE-379
+    // D-379-2: "drafted" means a verified selection in an eligible draft, so
+    // the three builders that say "drafted" keep only rows whose kind is in
+    // DRAFTED_KINDS (src/lib/draft-categories.ts). A signing answers only a
+    // clue that names it: draft_type_is, recruited_via, traded_min_times.
+    // Each row is tested on its own, so a club and a kind are never taken
+    // from two different rows. -------------------------------------------
     case 'drafted_by_club': {
       const orgId = requireId(axis, 'club', 'Club');
       return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
                             WHERE dp.link_status_value IN ('unique', 'resolved')
-                              AND ${notAListMove('dp')}
+                              AND ${isDraftSelection('dp')}
                               AND dp.club_id IN (SELECT id FROM clubs WHERE organization_id = ${orgId}))`;
     }
     case 'draft_pick_between': {
+      // "Draft pick between (any draft)": a pick number in any numbered draft,
+      // deliberately with no kind filter (AFLDB-ISSUE-379 finding 4 keeps the
+      // behaviour and makes the label honest). Only numbered kinds carry a
+      // pick_number, so signings, trades and free agency never reach it.
       const [lo, hi] = orderedRange(axis, 'from', 'From pick', 'to', 'To pick');
       return sql`p.id IN (SELECT player_id FROM draft_picks
                             WHERE link_status_value IN ('unique', 'resolved')
@@ -1363,7 +1377,7 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
       const [lo, hi] = orderedRange(axis, 'from', 'From year', 'to', 'To year');
       return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
                             WHERE dp.link_status_value IN ('unique', 'resolved')
-                              AND ${notAListMove('dp')}
+                              AND ${isDraftSelection('dp')}
                               AND dp.draft_year BETWEEN ${lo} AND ${hi})`;
     }
     case 'draft_type_is': {
@@ -1376,7 +1390,7 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
       const orgId = requireId(axis, 'club', 'Club');
       return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
                             WHERE dp.link_status_value IN ('unique', 'resolved')
-                              AND ${notAListMove('dp')}
+                              AND ${isDraftSelection('dp')}
                               AND dp.club_id IN (SELECT id FROM clubs WHERE organization_id = ${orgId})
                               AND NOT EXISTS (
                                 SELECT 1 FROM player_clubs pc

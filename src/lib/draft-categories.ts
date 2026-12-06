@@ -28,24 +28,37 @@ export type DraftCategory = {
   numbered: boolean;
   /** Primary categories always have a tab; the others appear when the year has rows. */
   primary: boolean;
+  /**
+   * True when a row of this kind is a selection in a draft, which is what a "drafted" Grid
+   * Solver clue counts (AFLDB-ISSUE-379 D-379-2). Pre-Draft and Post-Draft signings, trades,
+   * free agency and the Training Squad Selection are acquisitions, not draft selections; they
+   * answer only clues that name them (Draft type, Recruited from…, Traded).
+   */
+  drafted: boolean;
 };
 
 /** Display and ordering sequence. Every kind of the enumeration appears exactly once. */
 export const DRAFT_CATEGORIES: readonly DraftCategory[] = [
-  { kind: 'national', slug: 'national', short: 'National', label: 'National Draft', numbered: true, primary: true },
-  { kind: 'rookie', slug: 'rookie', short: 'Rookie', label: 'Rookie Draft', numbered: true, primary: true },
-  { kind: 'preseason', slug: 'pre-season', short: 'Pre-Season', label: 'Pre-Season Draft', numbered: true, primary: true },
-  { kind: 'midseason', slug: 'mid-season', short: 'Mid-Season', label: 'Mid-Season Draft', numbered: true, primary: true },
-  { kind: 'trade', slug: 'trade', short: 'Trade', label: 'Trade', numbered: false, primary: true },
-  { kind: 'pre_draft', slug: 'pre-draft', short: 'Pre-Draft', label: 'Pre-Draft selection', numbered: false, primary: false },
-  { kind: 'post_draft', slug: 'post-draft', short: 'Post-Draft', label: 'Post-Draft selection', numbered: false, primary: false },
-  { kind: 'free_agency', slug: 'free-agency', short: 'Free Agency', label: 'Free Agency', numbered: false, primary: false },
-  { kind: 'mini_draft', slug: 'mini-draft', short: 'Mini-Draft', label: 'Mini-Draft', numbered: true, primary: false },
+  { kind: 'national', slug: 'national', short: 'National', label: 'National Draft', numbered: true, primary: true, drafted: true },
+  { kind: 'rookie', slug: 'rookie', short: 'Rookie', label: 'Rookie Draft', numbered: true, primary: true, drafted: true },
+  { kind: 'preseason', slug: 'pre-season', short: 'Pre-Season', label: 'Pre-Season Draft', numbered: true, primary: true, drafted: true },
+  { kind: 'midseason', slug: 'mid-season', short: 'Mid-Season', label: 'Mid-Season Draft', numbered: true, primary: true, drafted: true },
+  { kind: 'trade', slug: 'trade', short: 'Trade', label: 'Trade', numbered: false, primary: true, drafted: false },
+  { kind: 'pre_draft', slug: 'pre-draft', short: 'Pre-Draft', label: 'Pre-Draft selection', numbered: false, primary: false, drafted: false },
+  { kind: 'post_draft', slug: 'post-draft', short: 'Post-Draft', label: 'Post-Draft selection', numbered: false, primary: false, drafted: false },
+  { kind: 'free_agency', slug: 'free-agency', short: 'Free Agency', label: 'Free Agency', numbered: false, primary: false, drafted: false },
+  { kind: 'mini_draft', slug: 'mini-draft', short: 'Mini-Draft', label: 'Mini-Draft', numbered: true, primary: false, drafted: true },
   {
     kind: 'training_squad_selection', slug: 'training-squad', short: 'Training Squad',
-    label: 'Training Squad Selection', numbered: true, primary: false,
+    label: 'Training Squad Selection', numbered: true, primary: false, drafted: false,
   },
 ];
+
+/**
+ * The draft kinds a "drafted" clue counts (AFLDB-ISSUE-379 D-379-2): a verified selection in
+ * an eligible draft. Derived from DRAFT_CATEGORIES, never listed a second time.
+ */
+export const DRAFTED_KINDS: readonly string[] = DRAFT_CATEGORIES.filter((c) => c.drafted).map((c) => c.kind);
 
 /** The stored `signing_kind` that marks a Father–Son selection. */
 export const FATHER_SON_SIGNING_KIND = 'Father-Son';

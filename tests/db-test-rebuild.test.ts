@@ -27,6 +27,7 @@ import {
   DRAFTGURU_IMPORTER,
   draftguruImportArgv,
   draftguruValidateArgv,
+  draftguruNoBridgeWarning,
   FINAL_VALIDATION_MARKER,
   REBUILD_IDENTITY_MARKER,
   REBUILD_OWNER_ROLE,
@@ -8634,6 +8635,37 @@ describe('DraftGuru bridge wiring (AFLDB-ISSUE-222 Phase 1)', () => {
       expect(withBridge.argv![withBridge.argv!.indexOf('--bridge') + 1]).toBe(bridgePath);
       expect(withBridge.name).toContain(bridgePath);
     });
+  });
+
+  it('AFLDB-ISSUE-379 S2: a bridgeless draftguru stage says loudly that picks will be unlinked', () => {
+    const warning = draftguruNoBridgeWarning();
+    expect(warning).toMatch(/^WARNING: NO BRIDGE/);
+    expect(warning).toContain('--draftguru-bridge');
+    expect(warning).toMatch(/UNLINKED/);
+    expect(warning).toMatch(/Grid Solver draft builders/);
+
+    const stages = planStages(target(), fitzroy(), OPTS);
+    const withoutBridge = stages.find((s) => s.id === 'draftguru')!;
+    expect(withoutBridge.name).toContain(warning);
+    // Only the label changes: the default command and the FINAL VALIDATION stream are as before.
+    expect(withoutBridge.argv).toEqual(draftguruImportArgv(OPTS.draftguruLabel, withoutBridge.argv![0]));
+    expect(stages.filter((s) => s.name.includes('NO BRIDGE')).map((s) => s.id)).toEqual(['draftguru']);
+    const finalValidation = stages.find((s) => s.id === 'fingerprints')!;
+    expect(finalValidation.sql).toContain(FINAL_VALIDATION_MARKER);
+    expect(finalValidation.sql).not.toContain('NO BRIDGE');
+    expect(finalValidation.sql).not.toContain('draft_persons_bridged');
+
+    withTempBridgeFile(3, (bridgePath) => {
+      const withBridge = planStages(target(), fitzroy(),
+        { ...OPTS, draftguruBridge: bridgePath }).find((s) => s.id === 'draftguru')!;
+      expect(withBridge.name).not.toContain('NO BRIDGE');
+    });
+
+    // The header and the closing summary print the same warning (main(), source-level check).
+    const source = readFileSync(join(root, 'tools', 'db', 'rebuild-test.ts'), 'utf8');
+    const main = source.slice(source.indexOf('async function main('));
+    expect(main).toMatch(/if \(!opts\.draftguruBridge\) console\.log\(`  \$\{draftguruNoBridgeWarning\(\)\}`\);/);
+    expect(main).toMatch(/console\.log\('\\nRebuild complete\.'\);\r?\n\s*if \(!opts\.draftguruBridge\) console\.log\(draftguruNoBridgeWarning\(\)\);/);
   });
 
   it('runPreflight proves the bridge file exists before anything is destroyed', () => {

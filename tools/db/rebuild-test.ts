@@ -2171,7 +2171,7 @@ export function planStages(target: ResolvedTarget, fitzroy: FitzroySource,
       // identities and the importer HALTs rather than invent a replacement player.
       id: 'draftguru',
       name: `DRAFTGURU — ${opts.draftguruLabel}`
-        + (opts.draftguruBridge ? ` + bridge ${opts.draftguruBridge}` : ''),
+        + (opts.draftguruBridge ? ` + bridge ${opts.draftguruBridge}` : ` — ${draftguruNoBridgeWarning()}`),
       kind: 'data',
       run: 'command',
       argv: draftguruImportArgv(opts.draftguruLabel, python, opts.draftguruBridge),
@@ -2702,6 +2702,18 @@ export const DRAFTGURU_PREFLIGHT_FILES = [
   'data/reference/draftguru-event-kinds.json',
   'data/reference/draftguru-link-decisions.json',
 ];
+
+/**
+ * AFLDB-ISSUE-379 S2. Without `--draftguru-bridge` the importer makes no bridge-derived link,
+ * so almost every draft pick is left unlinked: afldb_dev and afldb_test held 5 of 6,810 linked
+ * picks after their 26 Sep / 3 Oct reloads, and every Grid Solver draft builder read near-empty.
+ * The default is unchanged; the run only says so, in the draftguru stage line, in the header and
+ * after "Rebuild complete.", so a bridgeless rebuild can never read as a linked database.
+ */
+export function draftguruNoBridgeWarning(): string {
+  return 'WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; '
+    + 'Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)';
+}
 
 /** The one DraftGuru importer entry point, named once. */
 export const DRAFTGURU_IMPORTER = 'tools/rebuild/draftguru/import_draftguru.py';
@@ -4849,6 +4861,7 @@ async function main(): Promise<number> {
       : ' (PARTIAL — explicitly acknowledged)'));
   console.log(`  draftguru     : ${opts.draftguruLabel}`
     + (opts.draftguruBridge ? ` + bridge ${opts.draftguruBridge}` : ' (no bridge dataset)'));
+  if (!opts.draftguruBridge) console.log(`  ${draftguruNoBridgeWarning()}`);
   console.log(`  afl_api owner : census of ${describeScope(aflApiOwnershipCensusScope())} before the capture; `
     + 'any afl_api-owned completed-season match refuses the rebuild (AFLDB-ISSUE-233 D-233-3)');
   console.log(`  afl_api ids   : captured to ${process.env[CAPTURE_ROOT_ENV] ?? '(unset — precheck will refuse)'}`
@@ -4906,6 +4919,7 @@ async function main(): Promise<number> {
     return 1;
   }
   console.log('\nRebuild complete.');
+  if (!opts.draftguruBridge) console.log(draftguruNoBridgeWarning());
   return 0;
 }
 
