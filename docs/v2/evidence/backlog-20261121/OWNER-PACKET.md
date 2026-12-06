@@ -148,7 +148,7 @@ approval request in §3. Answering a question authorises nothing on production.
   - Option B: object storage plus `gpg`. Option C: a mounted volume. C does not survive droplet loss.
 - **D-HO-5 (recommended: not yet).** An extra dump after each settle. The cost of waiting is up to about 29 h of nightly
   writes, all re-derivable.
-- **D-HO-7 (recommended: drop the five stale `afldb_prod_*` databases, but only after R3's first verified off-host copy).**
+- **D-HO-7 (recommended: drop the five stale `afldb_prod_*` databases, but only after R3's first verified off-host copy).** **SUPERSEDED 5 Dec 2026 (owner decision): this is not disposal authority and must not be run as written. Q5 / D-HO-7 of 22 Nov is not the disposal decision; all five databases are retained until a fresh written disposal decision given at the attended R7 sitting (earliest Thu 7 Jan 2027), and a database whose activity is unexplained is retained. Current gate: `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3. The wording that follows is kept as dated history.**
   `afldb_prod_auth_recovery`, two `afldb_prod_candidate_*` and two `afldb_prod_pre_rebuild_*` (`hostops/README.md:208-209`).
   If you want forensic copies, archive one `pg_dump` of each, encrypted, first.
 - **Runs next:** R0 now (independent of these answers), then R3, then R7.
@@ -181,7 +181,7 @@ Nothing runs on production.
 > Q2 guard enforced yes, re-baseline at acquisition yes, 5961/6784/6626 accept_incoming if unchanged;
 > Q3 (b), I350 window ________ (2027-02-15..03-03);
 > Q4 D-HO-1 yes, weekly window ________ (day/time AEDT), D-HO-4 accepted, D-HO-6 yes after console check;
-> Q5 D-HO-2 yes, D-HO-3 A to ________, D-HO-5 not yet, D-HO-7 drop after the first verified off-host copy;
+> Q5 D-HO-2 yes, D-HO-3 A to ________, D-HO-5 not yet, D-HO-7 retain all five databases; disposal only by a fresh written decision at the attended R7 sitting [template corrected 6 Dec 2026: the 22 Nov wording authorised dropping after the first verified off-host copy and is SUPERSEDED, see §R7];
 > Q6 accept residual with beta gate on; prune job and disk alert before launch;
 > Q7 O-3 yes, O-1 option b;
 > Q8 accept the merge-time ratchet.
@@ -479,8 +479,8 @@ returns at every future promote, until R1.
 - **Approval text:** "I approve one attended reboot on ________ per procedure 03 (not hostops §6a), console access confirmed on
   ________, fallback ________."
 
-### R7. ISSUE-352 D-HO-7: drop the stale databases (after R3's first verified off-host copy)
-- **Pre-check.** The `pg_stat_database` query in the common probe lists the exact names, sizes and `numbackends`, which must
+### R7. ISSUE-352 D-HO-7: drop the stale databases (after R3's first verified off-host copy) (SUPERSEDED 5 Dec 2026 (owner decision): not disposal authority; all five databases are retained until a fresh written disposal decision at the attended R7 sitting, earliest Thu 7 Jan 2027; current gate `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3)
+- **SUPERSEDED 5 Dec 2026 (owner decision): this is not disposal authority and must not be run as written. Q5 / D-HO-7 of 22 Nov is not the disposal decision; all five databases are retained until a fresh written disposal decision given at the attended R7 sitting (earliest Thu 7 Jan 2027), and a database whose activity is unexplained is retained. Current gate: `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3. The wording that follows is kept as dated history.** **Pre-check.** The `pg_stat_database` query in the common probe lists the exact names, sizes and `numbackends`, which must
   be 0. Never touch `afldb_prod` or `afldb_restore_test`.
 - **Commands (owner):** `sudo -u postgres dropdb --if-exists afldb_prod_auth_recovery`, then the same for each exact
   `afldb_prod_candidate_*` and `afldb_prod_pre_rebuild_*` name the probe printed. Optionally, first archive one encrypted
@@ -529,7 +529,7 @@ One approval per row group in §4, using that row's command. No deletion runs be
 |---|---|---|---|
 | **S1 "no-outage installs"**, about 90 min, daytime | R0, then R1, R2 (test alarm), R3 (attended first runs), R4 (probes), R5 | none expected (R4 is a graceful reload) | after the Q1/Q4/Q5/Q7 answers |
 | **S2 "attended reboot"** | R6 alone | the reboot | after S1 and the first R3 nightly plus pull verified (24–48 h later); console confirmed |
-| **S3 "housekeeping"** | R7 and the production rows of R9 | none | after the first Wednesday verification plus an off-host copy (≤ 8 days after S1) |
+| **S3 "housekeeping"** | R7 and the production rows of R9 | none | after the first Wednesday verification plus an off-host copy (≤ 8 days after S1). **R7: SUPERSEDED 5 Dec 2026 (owner decision): this is not disposal authority and must not be run as written. Q5 / D-HO-7 of 22 Nov is not the disposal decision; all five databases are retained until a fresh written disposal decision given at the attended R7 sitting (earliest Thu 7 Jan 2027), and a database whose activity is unexplained is retained. Current gate: `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3. The R7 timing in this row is kept as dated history.** |
 | **S4 "season opening"** | R8 | none | the window chosen in Q3; by 2027-03-10 |
 
 Caddy, host policy and reboot can share **one** window only if console access is confirmed in advance and R0's off-host copy
@@ -565,7 +565,7 @@ change. Re-run the legitimate-page probes after boot.
 | P11 | `/home/arm/backups/afldb/` (90 per-operation dumps, 880 MB at 2026-11-14, procedure 05 §1), including the `gap029-<S>-<STAMP>` capture directories | per-operation and ceremony dumps; packets bind them by hash (`run6/b1a/B1A-RUNBOOK.md:46-48`) | record-bound evidence | **RETAIN** for now. After R3 is verified, decide a rule (keep the record-bound ones plus the last N) from the probe's listing | **PROD-DATA.** None proposed until listed |
 | P12 | `/home/arm/ops/gap029-stages/` | ceremony runs (I336); R8 reuses this root | I350 | **RETAIN** | none |
 | P13 | `/home/arm/r7-build-20261121T020057Z.log`, `/home/arm/r7r3-build-20261121T060055Z.log`, `/home/arm/b1-build-*.log` | build logs (sitting `:50`) | low | optional delete in S3 | `rm -f -- /home/arm/r7-build-20261121T020057Z.log /home/arm/b1-build-*.log` (keep the 7R3 log with P7) |
-| P14 | stale databases `afldb_prod_auth_recovery`, `afldb_prod_candidate_*` ×2, `afldb_prod_pre_rebuild_*` ×2 | old recovery and rebuild copies (`hostops/README.md:208-209`) | nothing known | **DROP** per R7 (Q5 D-HO-7) | **PROD-DATA.** R7 |
+| P14 | stale databases `afldb_prod_auth_recovery`, `afldb_prod_candidate_*` ×2, `afldb_prod_pre_rebuild_*` ×2 | old recovery and rebuild copies (`hostops/README.md:208-209`) | nothing known | **RETAIN until a fresh written R7 disposal decision** (owner, 5 Dec 2026; `docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md` §1 and §3). *Superseded history, not an instruction: this cell read "DROP per R7 (Q5 D-HO-7)".* | **PROD-DATA.** R7 |
 | P15 | pre-fix Caddy logs | tokens, query text, IPs | none | R5 | R5 |
 
 ### 4.2 streamanator, named items (read-only, 2026-11-21 09:20Z; `du --apparent-size`)

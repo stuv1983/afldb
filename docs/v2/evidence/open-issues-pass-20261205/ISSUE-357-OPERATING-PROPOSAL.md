@@ -81,3 +81,8 @@ Phase A/B switch and turning off the gate each remain separate owner steps.
 
 Suggested approval text: "I approve the ISSUE-357 operating proposal P1–P11 [with amendments: ____] for implementation and review;
 installation is a separate approval."
+
+**Decided 5 Dec 2026 (owner):** P1–P11 approved for implementation and review only. (An earlier version of this line added "unamended"; the owner's recorded row does not say that, and the word is withdrawn. In particular it is not an approval of any change to the P3 pin: the implementation PR replaces the pinned script's bytes, and installing them needs the owner's own acceptance of the new hash.) The §5 item 2 threshold is
+adopted as written (exit 0 within 300 s on about 138,000 aged entries, then an immediate re-run finding zero eligible
+entries); the trial has not been run. Installation, the Phase A/B switch and retiring the beta gate remain separate owner
+decisions. Record: `README.md`, "Owner decisions, 5 Dec 2026".

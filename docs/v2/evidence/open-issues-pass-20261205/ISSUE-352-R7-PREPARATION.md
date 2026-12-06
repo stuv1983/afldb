@@ -1,6 +1,6 @@
 # ISSUE-352 D-HO-7 (R7): preparation for the stale-database drop (PREPARED 5 Dec 2026; nothing run; earliest Thu 7 Jan 2027)
 
-This adds only the two pieces the records require and do not yet hold. The steps themselves are unchanged and come from two
+This adds only the two pieces the records require and do not yet hold. **Neither source below is disposal authority: both were written under Q5, which the owner set aside on 5 Dec 2026, and each now carries a SUPERSEDED notice at the disposal step. They supply names, sizes and command form only; the gate is §1 item 2 and §3 of this file.** The steps themselves are unchanged and come from two
 places:
 
 - OWNER-PACKET §R7 (`docs/v2/evidence/backlog-20261121/OWNER-PACKET.md:482-490`), the only R7 section the records have ever held.
@@ -20,10 +20,13 @@ taken 2026-11-21T15:52:46Z. The kits sizes match it byte for byte.
 `r6-kernel-check-20261122/README.md:126-132` lists four prerequisites:
 
 1. **An attended owner sitting on or after Thu 7 Jan 2027.**
-2. **The owner's written disposal decision.** Q5 (22 Nov) approved "drop the five stale databases after the first verified
-   off-host copy" (`issues.md`, ISSUE-352 entry). Later records keep them "pending a separate disposal decision"
-   (`r6-kernel-check-20261122/README.md:128`; `DECISIONS-20261122d.md:65`). The owner must either confirm that Q5 is that written
-   decision or give a new one (§3).
+2. **A fresh written disposal decision from the owner, given for R7 (§3). Q5 is NOT that decision and cannot be
+   confirmed as it.** The owner decided this on 5 Dec 2026 (§5 item 1): all five databases are retained until the attended
+   R7 sitting, and nothing may be dropped on the strength of Q5. An operator who holds only Q5 holds no disposal authority.
+   *History, superseded, not an instruction:* Q5 (22 Nov) approved "drop the five stale databases after the first verified
+   off-host copy" (`issues.md`, ISSUE-352 entry); later records kept them "pending a separate disposal decision"
+   (`r6-kernel-check-20261122/README.md:128`; `DECISIONS-20261122d.md:65`); until 5 Dec this item offered the owner a choice
+   between confirming Q5 and giving a new decision. That choice is closed.
 3. **At least one verified off-host copy after A2.** Met: the scheduled copy was verified at G0 on 24 Nov, and the weekly
    verification restores of 25 Nov and 2 Dec were captured with their backups and 03:10 pulls (closeout
    `docs/v2/evidence/closeout-20261204/README.md` §6; `issues.md` ISSUE-352).
@@ -112,7 +115,12 @@ criterion, so this acceptance allows the issue to be resolved.
 
 ## 5. Ambiguities for the owner (D-HO-7 stays pending)
 
-1. **Is Q5 the written disposal decision?**
+**Item 1 decided 5 Dec 2026 (owner):** Q5 is **not** the D-HO-7 disposal decision; a fresh written disposal decision is
+required. All five databases are retained until the attended R7 sitting, where the §2 evidence is reviewed, and any database
+whose activity remains unexplained is retained. Items 2 and 3 (R7 after R6; archive first) are not decided, and D-HO-7 stays
+pending. Record: `README.md`, "Owner decisions, 5 Dec 2026".
+
+1. **Is Q5 the written disposal decision?** *Answered 5 Dec 2026: no (above). The points below are the dated history of the question, not an option.*
    - Q5 (22 Nov) said to drop the five databases after the first verified off-host copy, and that condition has been met.
    - The same day's round-2 decision 5 (`DECISIONS-20261122c.md:62-72`) postponed R7 and retained the five "meanwhile".
    - Round 3 (`DECISIONS-20261122d.md:65`; `r6-kernel-check-20261122/README.md:128-130`) made them "pending a separate disposal decision".

@@ -24,6 +24,27 @@ New artefacts in this directory:
 | 367 | Criteria re-checked; fully prepared except re-dating | successor `RUNBOOK.md:21-23` adopts the historical §5; rows 4, 11, 14 carry `<UNACCEPTED_YEARS>`; P1 printed `none` on 24 Nov | Successor release of CAND `a21eeb05` (waits on 351), then §5 | Owner: 351 nomination, then a date |
 | 376 | Criteria re-checked; fully prepared (no live check by design; §5.1 test evidence) | successor `RUNBOOK.md:21-23`; historical `RUNBOOK.md:520` | Same successor release, then §5 | As 367 |
 
+## Owner decisions, 5 Dec 2026
+
+Given by the owner (Stu) in the session on 5 Dec 2026 after PR #14 merged (`f66286c3`), as recommendations and then
+confirmed in the owner's words: "these are My decisions". The owner's table, verbatim:
+
+| Decision | Recommendation |
+|---|---|
+| 351 endpoint | Defer nomination. The record identifies no eligible machine. Nominate a specific host once you can attest to Q1–Q5, including independent administration and local storage for every mount. |
+| 357 P1–P11 | Approve implementation and review only. Keep the proposed 300-second threshold for the trial on roughly 138,000 aged entries. Require exit 0 and an immediate re-run finding zero eligible entries. Installation and retiring the beta gate remain separate owner decisions. |
+| 352 Q5/D-HO-7 | Require a fresh written disposal decision. Q5 predates the instruction to retain the five databases pending a separate decision. Keep all five until the attended R7 sitting, review the per-database evidence there, and retain any database whose activity remains unexplained. |
+| 350 D-350-R | Choose option B. Keep the 348 load as a prerequisite. At the planned 19 February capture, use the revision production actually serves and re-derive every pin. This lets the 2027 opening proceed independently of the undated 351 |
+
+What each decision settles and what stays open:
+
+- **350:** D-350-R is decided, option (b): the R8 capture on Fri 19 Feb 2027 uses the revision production actually serves then, with R and every pin re-derived; the ISSUE-348 load stays a prerequisite; the capture no longer waits for the 17822b29 promotion or its successor release, so the 2027 opening does not depend on the undated 351. The opening stays proposed for Tue 23 Feb 2027 11:00; execution approval, G0 and G0c remain.
+- **351:** endpoint nomination deferred. No host is nominated; the owner will nominate a specific host once Q1–Q5 can be attested for it, including independent administration and only local storage for every mount. Release and R6 stay NO-GO.
+- **352:** Q5 is not the D-HO-7 disposal decision; a fresh written disposal decision is required. All five databases are retained until the attended R7 sitting (on or after Thu 7 Jan 2027), where the per-database evidence is reviewed; any database whose activity remains unexplained is retained. D-HO-7 stays pending; archive-first and whether R7 waits for R6 are not decided.
+- **357:** P1–P11 approved for implementation and review only. The timed-cleanup threshold is adopted: one `--delete` pass over about 138,000 aged entries exits 0 within 300 s, and an immediate re-run finds zero eligible entries (the trial has not been run). Installation and retiring the beta gate remain separate owner decisions; the gate stays on.
+
+No issue closes on these decisions. Nothing was installed or run.
+
 ## 351: the nomination decision
 
 **None of the machines the records consider is eligible:**
@@ -109,3 +130,5 @@ As written, the 2027 opening (G0 due 2027-03-10, Opening Round 2027-03-17) there
 - **(b) Recommended.** The capture runs at whatever production serves on 19 Feb (`7d92042f` unless a successor release is promoted first), with every pin re-derived and the plan saying so. It still follows the 348 load.
 
 This pass records the conflict and changes neither condition.
+
+**Decided 5 Dec 2026 (owner): option (b).** See "Owner decisions, 5 Dec 2026" above.
