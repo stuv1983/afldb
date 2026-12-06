@@ -1,0 +1,16 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-followon-20261205-seq/gcand
+
+stdout | tests/integration/rem350-n.test.ts
+[ISSUE-275 state-b fixture] {"database":"afldb_v2_seq5_reh1_test","role":"afldb_owner","season":2027,"namespace":"CD_M2027REM350","providerMatchId":"CD_M2027REM350N","matchKey":"2027|PF|2027-06-03|Hawthorn|Brisbane Lions","keepaliveMatchId":0,"keepaliveMatchKey":"CD_M2027REM350-keepalive","bridgedPlayerId":13366,"syntheticLegacyPlayerId":-275009350,"providerPlayerId":"CD_I2027275001","afltablesIdentity":"players/Z/Rem350-bridged-test.html","adminUserId":5,"actorEmail":"CD_I4080-stateb-2027-actor@example.invalid","note":"rem350 nightly-shaped settle rehearsal","snapshotLabel":"rem350-nightly-shaped","aflApiSourceId":6,"afltablesSourceId":10}
+
+stdout | tests/integration/rem350-n.test.ts > rem350 N: the OFF-SEASON nightly (a complete season feed that lists no concluded match) after the opening > N
+[rem350] N: {"seasonRow":1,"feedComplete":false,"gaps":2,"applied":true,"rollbackReason":null,"halt":null,"completeness":"complete","batchesBefore":108,"batchesAfter":109}
+
+ ✓ tests/integration/rem350-n.test.ts (1 test) 474ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:15:52
+   Duration  10.02s (transform 8.52s, setup 4.49s, import 4.32s, tests 474ms, environment 0ms)
+

@@ -1,0 +1,48 @@
+postload-check sha256 d75def8c673664e1194b04fd2204a6ad7e44374d2272aa1250f3926feb3323bc
+== snap pre -> /mnt/ssd/afldb-followon-20261205-seq/ev-private/pc-pre (db afldb_v2_seq5_tpl_test) 2026-12-05T03:13:54Z
+rows: picks=6845 persons=5088 idents=5057 nondg_picks=8 batches=106
+SNAP pre OK
+== snap post -> /mnt/ssd/afldb-followon-20261205-seq/ev-private/pc-post (db afldb_v2_seq5_reh2_test) 2026-12-05T03:13:55Z
+rows: picks=6845 persons=5088 idents=5088 nondg_picks=8 batches=107
+SNAP post OK
+PASS new identities: all match_method NULL (expected=31)
+PASS identity notes pre: rows labelled annual-html-20260826 (expected=5057)
+PASS identity notes post: rows labelled annual-html-20261122 (expected=5088)
+PASS picks: one post import_batch_id for all picks (expected=1)
+PASS ruling pick 5961: pre original_club_raw bytes (expected=537572726579205061726b2fe2808b58617669657220436f6c6c6567652fe2808b4f616b6c6569676820553138)
+PASS ruling pick 5961: post original_club_raw bytes (expected=4b657720526f766572732fe2808b58617669657220436f6c6c6567652fe2808b4f616b6c6569676820553138)
+PASS ruling pick 6784: pre original_club_raw bytes (expected=537572726579205061726b2fe2808b58617669657220436f6c6c6567652fe2808b4f616b6c6569676820553138)
+PASS ruling pick 6784: post original_club_raw bytes (expected=4b657720526f766572732fe2808b58617669657220436f6c6c6567652fe2808b4f616b6c6569676820553138)
+PASS ruling pick 6626: pre original_club_raw bytes (expected=436f6c6c656769616e732fe2808b5765736c657920436f6c6c6567652fe2808b4f616b6c6569676820553138)
+PASS ruling pick 6626: post original_club_raw bytes (expected=537572726579205061726b2fe2808b5765736c657920436f6c6c6567652fe2808b4f616b6c6569676820553138)
+PASS picks residual (all other columns) changed rows (expected=0)
+PASS persons residual (all other columns) changed rows (expected=0)
+PASS identities residual (all columns but notes) changed rows (expected=0)
+PASS picks: whole-row-md5 changed rows minus union of group ids (expected=0)
+PASS picks: union of group ids minus whole-row-md5 changed rows (expected=0)
+PASS persons: whole-row-md5 changed rows minus union of group ids (expected=0)
+PASS persons: union of group ids minus whole-row-md5 changed rows (expected=0)
+PASS identities: whole-row-md5 changed rows differ from the notes relabel set (expected=0)
+PASS unchanged: plr_n (expected=0)
+PASS unchanged: plr_md5 (expected=-)
+PASS unchanged: players_n (expected=13365)
+PASS unchanged: players_md5 (expected=90a2ca1f64ec1fa872bd50fd84796ae2)
+PASS unchanged: data_edits_n (expected=206)
+PASS unchanged: data_edits_md5 (expected=097af20b7e0b8bfd0c28f4228711c94d)
+PASS unchanged: data_overrides_n (expected=165)
+PASS unchanged: data_overrides_md5 (expected=ffbcf7fa7c7a8b39726e250c671b2730)
+PASS player_link_resolutions rows (post) (expected=0)
+PASS import_batches count +1 (expected=107)
+PASS import_batches deleted (expected=0)
+PASS import_batches: pre rows changed (expected=0)
+PASS import_batches: newest post id is the inserted row (expected=114)
+PASS import_batches: new id above every pre id (expected=yes)
+PASS import_batches: newest source (expected=draftguru)
+PASS import_batches: newest status (expected=completed)
+PASS import_batches: newest completed_at set (expected=t)
+PASS import_batches: newest error is NULL (expected=t)
+PASS import_batches: newest records_rejected (expected=0)
+PASS picks import_batch_id equals the new batch id (expected=114)
+info: newest batch id=114 tool=import_draftguru.py read/ins/upd/rej=6845/0/11933/0
+POSTLOAD RESULT PASS
+compare rc=0

@@ -1,0 +1,9 @@
+{
+  "outcome": "NOTHING_WRITTEN",
+  "exitCode": 0,
+  "statement": "NOTHING WRITTEN: every reviewed row was already present; the transaction made no change.",
+  "problems": [],
+  "detail": null,
+  "at": "2026-12-05T03:15:39.548Z",
+  "planDigest": "be4f2c453352daa3cd2df7cc8a164bcebbdabe71aded828de2352cfa4ca560ae"
+}

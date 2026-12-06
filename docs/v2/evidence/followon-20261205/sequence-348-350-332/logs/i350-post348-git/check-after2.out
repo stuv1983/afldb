@@ -1,0 +1,26 @@
+{
+  "verdict": "OPEN",
+  "exitCode": 0,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_seq5_reh1_test",
+    "oid": "20154",
+    "sysid": "7715651835500641514",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "present",
+  "openIdentities": 18,
+  "clubsToChange": 0,
+  "orgsToChange": 0,
+  "problems": [],
+  "maxYear": 2027,
+  "identityResolvedForYear": 18,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb",
+  "importBatches": {
+    "n": 108,
+    "maxId": 115
+  }
+}

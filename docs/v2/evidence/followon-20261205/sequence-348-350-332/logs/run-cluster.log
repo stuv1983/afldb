@@ -1,0 +1,4 @@
+init: cluster initialised
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+pg_ctl: server is running (PID: 2235754)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-followon-20261205-seq-pg/data"
