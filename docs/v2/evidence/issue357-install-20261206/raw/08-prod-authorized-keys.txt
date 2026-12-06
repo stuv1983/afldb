@@ -1,0 +1,9 @@
+﻿date_utc=2026-12-06T02:22:56Z host=afldb-prod user=arm
+before: lines=4 disk_status_lines=0 sha256=d9269cfd6c9649418c0430d9d9ff63ebf44c39d402db95ef30a6b9d522646cf2
+after: lines=5 disk_status_lines=1 sha256=bfc9f2a59837753342c3e835e08d1ad84de5196ff2924bea2b737f35684f6e59
+5:command="/bin/sh /home/arm/afldb-ops-prod/afldb-disk-status.sh",restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGO5DnsLOfaCtQPSKvaZhoOnNIcwLrwX22FNEFXI+THG afldb-disk-status
+-rw------- 1 arm arm 728 Dec  6 13:22 /home/arm/.ssh/authorized_keys
+-rw------- 1 arm arm 556 Nov 22 15:06 /home/arm/.ssh/authorized_keys.bak-i357-20261206
+4a5
+> command="/bin/sh /home/arm/afldb-ops-prod/afldb-disk-status.sh",restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGO5DnsLOfaCtQPSKvaZhoOnNIcwLrwX22FNEFXI+THG afldb-disk-status
+S4B_OK

@@ -1,0 +1,26 @@
+﻿--- state after the interrupted run
+2026-12-06T02:23:13Z rc=0 AFLDB_DISK_STATUS OK free_gib=39.1 app_files=13406 app_mib=875 prune_result=success/0 prune_age_min=1
+0
+date_utc=2026-12-06T02:23:26Z date_aedt=2026-12-06T13:23:26+1100 host=streamanator user=arm
+--- first manual run (kit verbatim)
+rc=0
+disk-check.log last: 2026-12-06T02:23:26Z rc=0 AFLDB_DISK_STATUS OK free_gib=39.1 app_files=13406 app_mib=875 prune_result=success/0 prune_age_min=1
+--- hourly cron (kit line, existing lines kept)
+crontab lines before=28 after=30
+17 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-settle-check.sh
+10 3 * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-offhost-pull-daily.sh
+47 * * * * AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+29:# AFLDB-ISSUE-357 P9: hourly pulled disk/prune status check (owner approval 2026-12-06); INSTALL-KIT.md section 4
+30:47 * * * * AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+--- delivery test (kit verbatim; no production contact)
+delivery_test_utc=2026-12-06T02:23:27Z aedt=2026-12-06T13:23:27+1100
+/home/arm/afldb-ops/alarm-email.sh: 6: set: Illegal option -o pipefail
+delivery_test_rc=4 (1 = alarm raised and the email command succeeded; 4 = email command failed)
+2026-12-06T02:23:27Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+alarms.log tail:
+---
+AFLDB disk check alarm rc=255 at 2026-12-06T02:23:27Z (from streamanator)
+ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+---
+S4C_DONE
+s4c_rc=0

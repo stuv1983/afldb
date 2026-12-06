@@ -1,0 +1,34 @@
+# Owner terminal output, production, pasted verbatim into the session on 2026-12-06 (scripts/s3b.sh, sha256 ad06c0f4...).
+arm@afldb-prod:~/i357-install-20261206$ bash ~/i357-install-20261206/s3b.sh
+date_utc=2026-12-06T02:21:31Z date_aedt=2026-12-06T13:21:31+1100 host=afldb-prod user=arm
+--- mode re-check immediately before the first start
+Environment=AFLDB_ISR_PRUNE_MODE=dry-run
+DropInPaths=
+mode re-check OK (dry-run only, no drop-in, timer disabled, no prune process)
+--- first manual start
+start_issued_utc=2026-12-06T02:21:31Z aedt=2026-12-06T13:21:31+1100
+systemctl_start_rc=0
+end_utc=2026-12-06T02:21:32Z
+Result=success
+ExecMainStartTimestamp=
+ExecMainExitTimestamp=
+ExecMainStatus=0
+ActiveState=inactive
+--- journal
+Dec 06 13:21:32 afldb-prod afldb-isr-prune[508946]: afldb-isr-prune: mode=dry-run rc=0 elapsed_s=1 target=/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app | would delete (dry run): entries=3 disk_KiB=160
+Dec 06 13:21:32 afldb-prod systemd[1]: afldb-isr-prune.service: Deactivated successfully.
+Dec 06 13:21:32 afldb-prod systemd[1]: Finished afldb-isr-prune.service - AFLDB — prune persisted 404/redirect ISR entries from the running release (ISSUE-357).
+--- state
+total 12
+drwx------ 2 arm arm 4096 Dec  6 13:21 .
+drwx------ 3 arm arm 4096 Dec  6 13:16 ..
+-rw-r--r-- 1 arm arm   51 Dec  6 13:21 isr-prune.last
+-rw-r--r-- 1 arm arm    0 Dec  6 13:21 isr-prune.lock
+isr-prune.last: completed=1796523692 rc=0 mode=dry-run elapsed_s=1
+isr-prune.event: cat: /home/arm/afldb-ops-prod/state/isr-prune.event: No such file or directory
+--- running release
+afldb MainPID=4105253 release=/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+--- automatic verdict
+summary_line: afldb-isr-prune: mode=dry-run rc=0 elapsed_s=1 target=/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app | would delete (dry run): entries=3 disk_KiB=160
+FIRST_RUN_PASS (timer still disabled)
+arm@afldb-prod:~/i357-install-20261206$

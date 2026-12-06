@@ -1,0 +1,22 @@
+﻿date_utc=2026-12-06T02:24:33Z date_aedt=2026-12-06T13:24:33+1100 host=streamanator user=arm
+29,30c29,30
+< # AFLDB-ISSUE-357 P9: hourly pulled disk/prune status check (owner approval 2026-12-06); INSTALL-KIT.md section 4
+< 47 * * * * AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+---
+> # AFLDB-ISSUE-357 P9: hourly pulled disk/prune status check (owner approval 2026-12-06); INSTALL-KIT.md section 4; 2026-12-06 owner-authorised amendment: alarm-email.sh run by its bash shebang (kit's /bin/sh = dash fails on pipefail)
+> 47 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+lines before=30 after=30
+17 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-settle-check.sh
+10 3 * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-offhost-pull-daily.sh
+47 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+--- delivery test (kit form with the amended AFLDB_ALARM_CMD; no production contact)
+delivery_test_utc=2026-12-06T02:24:33Z aedt=2026-12-06T13:24:33+1100
+alarm-email: sent to MAIL_TO via smtp://smtp-relay.brevo.com
+delivery_test_rc=1 (1 = alarm raised and the email command succeeded; 4 = email command failed)
+2026-12-06T02:24:33Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+alarms.log tail:
+AFLDB disk check alarm rc=255 at 2026-12-06T02:24:33Z (from streamanator)
+ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+---
+S4D_DONE
+s4d_rc=0

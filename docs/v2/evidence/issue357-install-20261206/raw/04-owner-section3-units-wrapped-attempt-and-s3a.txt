@@ -1,0 +1,42 @@
+# Owner terminal output, production, pasted verbatim into the session on 2026-12-06.
+# (a) First attempt: the kit's install line wrapped, so /etc/systemd/system/ ran as its own command. `install` with two
+#     operands copied the staged service file ONTO the staged timer file (root:root 644); nothing reached
+#     /etc/systemd/system (proved in 03-prod-staging-repair.txt, where the staged timer was restored from main).
+arm@afldb-prod:~$ cd /home/arm/i357-install-20261206
+arm@afldb-prod:~/i357-install-20261206$  sudo install -m 644 -o root -g root deploy/afldb-isr-prune.service deploy/afldb-isr-prune.timer
+[sudo] password for arm:
+arm@afldb-prod:~/i357-install-20261206$ /etc/systemd/system/
+-bash: /etc/systemd/system/: Is a directory
+arm@afldb-prod:~/i357-install-20261206$ cd /home/arm/i357-install-20261206 /etc/systemd/system/
+-bash: cd: too many arguments
+arm@afldb-prod:~/i357-install-20261206$
+
+# (b) Kit section 3 part 1 as one script (scripts/s3a.sh, sha256 65e172f2..., `install -t` so the destination cannot be dropped).
+arm@afldb-prod:~/i357-install-20261206$ bash ~/i357-install-20261206/s3a.sh
+date_utc=2026-12-06T02:20:41Z host=afldb-prod user=arm
+deploy/afldb-isr-prune.service: OK
+deploy/afldb-isr-prune.timer: OK
+verify_rc=0
+--- installed unit hashes
+41a83b9d8b9eb8087cdc0e73972bb2b24e1ba41113949fd9d8d8e39fe2dd019d  /etc/systemd/system/afldb-isr-prune.service
+bc363d79bb2dfd94b747bad7b85833befdebd90b0764aade8831e90010dd6372  /etc/systemd/system/afldb-isr-prune.timer
+-rw-r--r-- 1 root root 2804 Dec  6 13:20 /etc/systemd/system/afldb-isr-prune.service
+-rw-r--r-- 1 root root  707 Dec  6 13:20 /etc/systemd/system/afldb-isr-prune.timer
+--- mode proof (kit section 3)
+ls: cannot access '/etc/systemd/system/afldb-isr-prune.service.d/': No such file or directory
+Environment=AFLDB_ISR_PRUNE_MODE=dry-run
+DropInPaths=
+27:Environment=AFLDB_ISR_PRUNE_MODE=dry-run
+--- stop checks
+disabled
+Id=afldb-isr-prune.timer
+ActiveState=inactive
+SubState=dead
+
+Id=afldb-isr-prune.service
+ActiveState=inactive
+SubState=dead
+no-prune-process
+--- automatic verdict
+MODE_GATE_PASS (nothing started)
+arm@afldb-prod:~/i357-install-20261206$

@@ -1,0 +1,32 @@
+﻿date_utc=2026-12-06T02:15:37Z date_aedt=2026-12-06T13:15:37+1100 host=afldb-prod user=arm uid=1000
+os=Ubuntu 24.04.4 LTS kernel=6.8.0-137-generic
+systemd 255 (255.4-1ubuntu8.18)
+--- kit section 1 (verbatim)
+/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app
+13406
+875	/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app
+/dev/vda1         80162804 39179660  40966760      49% /
+--- service and release
+MainPID=4105253
+ActiveState=active
+SubState=running
+running_cwd=/home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+current_link=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+--- first-install state (section 2 checks, no sudo)
+ls: cannot access '/home/arm/afldb-ops-prod': No such file or directory
+ls: cannot access '/etc/systemd/system/afldb-isr-prune*': No such file or directory
+ls: cannot access '/etc/systemd/system/afldb-isr-prune.service.d/': No such file or directory
+not-found
+Id=afldb-isr-prune.timer
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+
+Id=afldb-isr-prune.service
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+no-prune-process
+authorized_keys afldb-disk-status lines: 0
+sudo_noninteractive: no
+ls: cannot access '/home/arm/i357-install-20261206': No such file or directory
