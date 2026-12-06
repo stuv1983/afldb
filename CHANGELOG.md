@@ -35,7 +35,7 @@ commit.
 
 - **Grid Solver "Draft type" options (owner decision C1).** "Pre-Draft selection" and "Post-Draft selection" now read "Pre-draft signing" and "Post-draft signing". Chosen explicitly, they answer exactly as before (same values; the legacy `Pre-Draft` / `Post-Draft` labels in saved links still resolve), and they stay excluded from the generic "drafted" clues. The draft pages' own category labels are unchanged.
 - **"Draft pick between (any draft)" (owner decision C3).** It now counts a pick only in an eligible draft (National, Rookie, Pre-Season, Mid-Season, Mini-Draft), the same row-level test as the "drafted" clues, so a Training Squad Selection pick no longer satisfies it (1 row on `afldb_dev`/`afldb_test`). "Draft type: Training Squad Selection" still answers it. This supersedes the S1 note below that the clue's results were unchanged.
-- **Not changed:** Gridley FATHER SON PICK and FATHER OF (C2 awaits an owner ruling), and the data.
+- **Not changed:** Gridley FATHER SON PICK and FATHER OF, and the data. The owner ruled on C2 on 6 December 2026: keep the ISSUE-221 mapping, which counts National, pre-draft and Rookie father–son selections. Gridley's wording says "national draft"; keeping the wider mapping is a deliberate compatibility decision. No code changed.
 
 ### ISSUE-379 S1 and S2: Grid Solver "drafted" clues count only draft selections; a bridgeless rebuild warns (6 December 2026; local commits, not pushed or deployed; issue open)
 
