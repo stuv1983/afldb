@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### PRs #15–#18 merged: ISSUE-357 prune job and disk-status alarm, ISSUE-348 re-seal candidate, owner-decision and follow-on records (6 December 2026; nothing installed; release and R6 NO-GO)
+
+- **ISSUE-357 (PR #17, merged `c1d9a29c`; not installed).** Adds the scheduled ISR prune job (`deploy/afldb-isr-prune.sh`, service, timer and the Phase B delete drop-in) and the pulled disk-status alarm (`deploy/afldb-disk-status.sh`, `deploy/afldb-disk-check.sh`). `tools/maintenance/prune-not-found.sh` is now batched and holds each prefix directory open (sha256 `f4ebfb73…540eb`, accepted by the owner in writing; the prefix-pathname residual also accepted). DEV: 39/39 non-root at PR #17 head `7b0f7e92` (6 Dec); timed `--delete` over 138,000 entries 105.93 s. Installation needs the owner's approval per `docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md`; the beta gate stays on.
+- **ISSUE-348 (PR #16, merged `94d52dc6`).** The sealed runner's tool pins are re-sealed to `f66286c3` as a candidate (Astra PASS at `c2dc18b9`). The production re-seal and load still need the owner's approval and an attended date.
+- **Records (PRs #15 `015611f1` and #18 `172925c3`).** The owner's 5 Dec decisions (350, 351, 352, 357) and the 5 Dec follow-on run for the nine open issues; none closed. Record: `docs/v2/evidence/merges-20261206/README.md`.
+
 ### Closeout: PR #9 merged as history, PR #12 qualification merged, weekly backup verification captured, one-off USB backup (4 December 2026; release and R6 NO-GO)
 
 - **PR #9 merged as a historical NO-GO record.** Merge commit `37aeb72a`, with `afldb-gate-reviewed` moved to it under a lease. The verdict came from an independent Claude reviewer, not Astra. The 2 Dec dated packet is usable for no sitting.
