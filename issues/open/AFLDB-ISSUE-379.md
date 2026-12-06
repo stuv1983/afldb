@@ -1,4 +1,4 @@
-# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done on afldb_test and afldb_dev under D-379-7; S5 reproductions pass on DEV except Brisbane; C2, S4 pending)
+# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; C2, D-379-1/S4, F-002 pending)
 
 **Status:** proposed 6 December 2026. **6 December 2026:** the owner decided D-379-2 and directed
 S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 are not approved.
@@ -272,6 +272,150 @@ under `main`). Before the import the same script found 0 for every positive case
 No DSN or password appears in any argv, transcript or committed file (scan: only the contract's
 synthetic `u:pw@h` DSNs).
 
+## 1c. DEV deployment of PR #23 and Grid Solver UI verification (6 Dec 2026)
+
+**Approval (owner, verbatim):** "I authorise deploying draft PR #23 head ff264649 to DEV only, using the
+repository's documented DEV deployment process, and verifying it through the Grid Solver UI. This approval
+covers the normal DEV build, activation and service steps in that process. It does not approve merging the
+PR, production access, database migrations or further data writes." The gate deploys only a pin published
+on the target branch's upstream and needs any new branch approved separately; the owner then approved the
+ref-only DEV branch `dev-issue-379` (at the serving `7d92042f`, upstream `origin/claude/issue-379-grid-draft`)
+and, for the UI check, an owner sign-in in a headed Playwright MCP window (a one-off exception to §15's
+"no browser MCP" line).
+
+**Before (read-only, 16:3x AEDT):** `git ls-remote`: `refs/pull/23/head` = `refs/heads/claude/issue-379-grid-draft`
+= `ff2646497d0fc7b48380ee9427441dc73b2a5026`. Host `streamanator`, `~/projects/afldb` on `dev-v2-main`
+(upstream `origin/main`) at `7d92042fd11010eaa20966e2f49ae7a93e286568`, BUILD_ID `QLj8i5VnhcmZ7ZGCbLHMx`,
+MainPID 2072 (since 4 Dec 03:02 AEDT), `/api/health` ok. `7d92042f` is an ancestor of the pin; between them
+0 migration files and 0 package files change (ledger 118 → 118, no database change). The pin also carries
+`main`'s changes since `7d92042f` (to `f4e6c909`: 47 non-documentation files, including
+`deploy/server-cluster.mjs`).
+
+**Preparation** (workspace `/mnt/ssd/afldb/workspaces/i379-dev-deploy-20261206`, ISSUE-336 procedure):
+- Verified backup `backup-20261206T054257Z`: one read-only `pg_dump` of `afldb_dev` as `afldb_backup`
+  (live counts read 05:43:10Z; dump sha256 `6f3869cd…`), restored on a new isolated cluster (127.0.0.1:61579)
+  into `afldb_v2_devbk20261206054257_test`: 19/19 table counts and the ledger (118) identical, migrate
+  re-run "Nothing to apply", `BACKUP-VERIFIED`. The cluster is stopped. Two harness faults came first,
+  neither touching DEV: a cross-device `git clone --local` (fixed with `--no-hardlinks`) and a fresh
+  cluster without roles (fixed with `isolated-pg roles`).
+- Rollback artifact of the serving build: `dev-app-QLj8i5VnhcmZ7ZGCbLHMx.tar`, sha256 `fc83bc6d…`, 21,133
+  entries, 880 MB, 0 `.env` members, archived BUILD_ID `QLj8i5VnhcmZ7ZGCbLHMx`.
+- Ref-only branch `dev-issue-379` created at `7d92042f` with its upstream; HEAD stayed on `dev-v2-main`.
+
+**Deploy** (`deploy/sync-dev.ps1 -RemoteRef dev-issue-379 -ExpectedBranch dev-issue-379 -ExpectedUpstream
+origin/claude/issue-379-grid-draft -ExpectedRevision ff264649… -ExpectedLedgerBefore 118 -ExpectedLedgerAfter 118
+-BackupDir … -ArtifactArchive … -ApprovalWindowStart 2026-12-06T16:50+11:00 -ApprovalWindowEnd 2026-12-06T23:59+11:00`):
+- `-Phase assess`: exit 0, **READY**, every check PASS (record
+  `/mnt/ssd/afldb/records/deploy-preflight/20261206T055226Z-streamanator-7d92042fd110-assess-1674689.txt`).
+- `-Phase execute`: exit 0 (record `…/20261206T055247Z-streamanator-7d92042fd110-execute-1678060.txt`).
+  Fast-forward to the pin; `npm ci`; `db:migrate` "Nothing to apply", parity 118/118; build BUILD_ID
+  **`V1cpEtZsF8z228qLDZLAg`**; respawn through `Restart=always` (no sudo), MainPID 2072 → 1690199; health ready
+  after 3 s; preserved state PASS (local `main` `242fa276`, stashes, untracked files and `.env` digest unchanged).
+- **After:** `dev-issue-379` at `ff2646497d0fc7b48380ee9427441dc73b2a5026`; `x-afldb-build: V1cpEtZsF8z228qLDZLAg`
+  on workers 1–4; `/api/health` `{"status":"ok","database":"ok"}`. **No rollback was needed.**
+
+**Rollback (not used):** the database is unchanged, so rollback is application-only. Documented route: re-run
+`sync-dev.ps1 -Phase execute -RemoteRef dev-v2-main -ExpectedBranch dev-v2-main -ExpectedUpstream origin/main
+-ExpectedRevision 7d92042fd11010eaa20966e2f49ae7a93e286568 -ExpectedLedgerBefore 118 -ExpectedLedgerAfter 118`
+with a fresh verified backup, an artifact of the then-serving build and a new approval window (assess first). The
+gate switches back to `dev-v2-main` (still at `7d92042f`), rebuilds and respawns. The archived `QLj8i5Vn…` build
+above is the recovery copy of the replaced bundle. Delete `dev-issue-379` only with owner approval.
+
+**Grid Solver UI** (`http://10.0.40.100:8090`, owner signed in as super admin in a headed Playwright window;
+DEV's `grid_solver.audience` is `super_admin`, set 15 Sep, so a beta claim alone redirects to `/admin/login`).
+Every board was built through the form (Category, Question, parameters, **Solve**). Every drill-down page was
+read (25 rows a page) and the rows listed equalled the cell's eligible count in every cell. Each page carried
+`x-afldb-build: V1cpEtZsF8z228qLDZLAg`. Browser console: 0 errors, 0 warnings. Screenshots:
+`D:\tmp\afldb-i379-dev-deploy-20261206\ui\` (`B1-fraser.png` … `B4-brisbane.png`, `labels-draft-type.png`).
+- **Labels:** the Question list includes "Draft pick between (any draft)" and "National Draft pick between";
+  Draft type offers "Pre-draft signing" and "Post-draft signing". Axis headers read "Draft type (Pre-draft
+  signing)", "Draft type (Post-draft signing)", "National Draft pick between (1, 1)" and "Draft pick between (any
+  draft) (1, 3)".
+
+| Board, cell (row × column) | Eligible | Target found | Expected | Result |
+|---|---|---|---|---|
+| B1: National Draft pick between (1, 1) × Drafted by club (Collingwood) | 1 | Josh Fraser (`/players/josh-fraser-7868`) | in | PASS |
+| B1: National Draft pick between (1, 1) × Drafted by club (Gold Coast) | 2 | — | out | PASS |
+| B1: Played for club (Gold Coast) × Drafted by club (Gold Coast) | 88 | — | out | PASS |
+| B1: Played for club (Collingwood) × Drafted by club (Collingwood) | 215 | Josh Fraser | in | PASS |
+| B1: Played for club (Gold Coast) × Draft type (Pre-draft signing) — **explicit signing clue** | 38 | Josh Fraser | in | PASS |
+| B1: National Draft pick between (1, 1) × Draft type (Pre-draft signing) | 3 | Josh Fraser | in | PASS |
+| B2: National Draft pick between (1, 1) × Drafted by club (Melbourne) | 4 | Tom Scully (`/players/tom-scully-12659`) | in | PASS |
+| B2: National Draft pick between (1, 1) × Drafted by club (Greater Western Sydney) | 4 | — | out | PASS |
+| B2: Played for club (GWS) × Drafted by club (GWS) | 87 | — | out | PASS |
+| B2: Played for club (Melbourne) × Drafted by club (Melbourne) | 203 | Tom Scully | in | PASS |
+| B2: Played for club (GWS) × Draft type (Pre-draft signing) — **explicit signing clue** | 27 | Tom Scully | in | PASS |
+| B3: National Draft pick between (1, 1) × Drafted by club (St Kilda) | 3 | Paddy McCartin (`/players/paddy-mccartin-10175`) | in | PASS |
+| B3: National Draft pick between (1, 1) × Drafted by club (Sydney) | 2 | — | out | PASS |
+| B3: Played for club (Sydney) × Drafted by club (Sydney) | 188 | Paddy McCartin absent (Tom McCartin, 12604, present: a Sydney draftee) | Paddy out | PASS |
+| B3: Played for club (St Kilda) × Drafted by club (St Kilda) | 216 | Paddy McCartin | in | PASS |
+| B3: Played for club (Sydney) × Draft type (Post-draft signing) — **explicit signing clue** | 8 | Paddy McCartin | in | PASS |
+| B4: National Draft pick between (1, 3) × Drafted by club (Brisbane Lions) | No data ("the column question matches any player here") | — | Brennan in after S4 | **known failure (S4)** |
+| B4: National Draft pick between (1, 3) × Drafted by club (Brisbane Bears) | No data (same) | — | Leslie in after S4 | **known failure (S4)** |
+| B4: Played for club (Brisbane Lions) × Drafted by club (Brisbane Lions) | No data | — | after S4 | known failure (S4) |
+| B4: Played for club (Brisbane Bears) × Drafted by club (Brisbane Bears) | No data | — | after S4 | known failure (S4) |
+| B4: National Draft pick between (1, 3) × Draft pick between (any draft) (1, 3) | 123 | Jared Brennan (`/players/jared-brennan-6784`), Martin Leslie (`/players/martin-leslie-9175`) | in | PASS |
+
+The runner first scored the B3 Sydney cell a FAIL because its name pattern (`McCartin$`) also matched Tom
+McCartin; by player id, Paddy McCartin is absent, as expected. All other expectations matched. The Brisbane
+cases stay failing until S4 (D-379-1).
+
+## 1d. F-002 (open for owner review)
+
+During S3 (§1b) the read-only DEV **gate** steps (`bridge_import_gate.py plan` / `verify --target dev`) read
+`afldb_dev` through the **owner login** (`AFLDB_OWNER_DATABASE_URL`), because DEV's `.env` defines no
+`AFLDB_DEV_DATABASE_URL`. Each gate session ran `default_transaction_read_only=on` with a SELECT-only cursor and
+an unconditional rollback. The **import** itself used the import role (`afldb_import`, `AFLDB_IMPORT_DATABASE_URL`).
+- **Documented login for future DEV gate checks:** `AFLDB_DEV_DATABASE_URL`, logging in as **`afldb_app`**, path exactly
+  `/afldb_dev`, never the owner or import DSN (`.env.example:80-85`; `tools/rebuild/draftguru/README.md:999-1007`;
+  `tools/rebuild/draftguru/bridge_import_gate.py:150-161`; `docs/deployment.md:1675`). The operator adds it to DEV's
+  `.env` before the next `--target dev` gate run.
+- **Not verified:** whether `afldb_app` can SELECT every table the gate reads (app read is fail-closed). Prove that
+  on the next gate run before relying on it. **Do not repeat the owner-login workaround.**
+- Separate and by design: `sync-dev.ps1`'s own deploy gate checks database identity and the ledger through
+  `AFLDB_OWNER_DATABASE_URL` (its `-DsnName` default, read-only session). That is the documented deploy route, not F-002.
+
+## 1e. D-379-1: the 10 `Brisbane` rows of 1996 (read-only review for S4)
+
+**Rows (`afldb_dev`, read-only, 6 Dec):** all `club_name_raw = 'Brisbane'`, `club_id` NULL, linked `unique`.
+
+| `draft_picks.id` | Player | DraftGuru row | Kind / signing |
+|---|---|---|---|
+| 1978 | Rory Hilton | `years/1996#88` | national, pick 3 |
+| 2001 | Tim Notting | `years/1996#111` | national, pick 26 |
+| 1933–1940 | Scott Bamford, John Barker, Brad Boyd, Nick Carter, Shane Clayton, Simon Hawking, Chris Johnson, Jarrod Molloy | `years/1996#43`–`#50` | `pre_draft`, "Foundation (Brisbane)" |
+
+**Sources** (opened 6 Dec 2026; Trove was unreachable, so no 1996 newspaper text was read):
+- Lions club history, P. Blucher, "Moments of change: the merger" (https://www.lions.com.au/news/1085776/moments-of-change-the-merger),
+  quotes checked verbatim: "A company named 'Brisbane Bears-Fitzroy Football Club' was to be formed, trading as the
+  Brisbane Lions"; "The new club would take eight Fitzroy players from the 1996 list and would declare their playing list
+  on 18 October - seven days prior to the 1996 AFL National Draft on 25 October"; "The new club would not participate in
+  the 1996 National Draft or the 1997 Pre-Season Draft in February." No mention of Hilton, Notting or compensation picks.
+- https://www.lions.com.au/news/14635/merge-day-20-years-on (merger 4 July 1996; launched 1 November 1996; first season 1997);
+  https://www.afl.com.au/news/118403/the-brisbane-lions-an-overview (merger approved 4 July 1996).
+- https://en.wikipedia.org/wiki/1996_AFL_draft: picks 3 (Rory Hilton) and 26 (Tim Notting) listed under "Brisbane Lions"
+  (rows confirmed verbatim: "3 | Rory Hilton | Murray (U18) | Brisbane Lions", "26 | Tim Notting | Ballarat (U18) | Brisbane
+  Lions"); a section "Brisbane Lions pre-draft selections". The first research pass read the picks as Fitzroy's compensation
+  for Matthew Primus; the verbatim re-check did not reach that text. **Uncited.**
+- AFL Tables: https://afltables.com/afl/stats/players/R/Rory_Hilton.html (Lions 1998, then Richmond),
+  …/T/Tim_Notting.html (Lions 1998–2009), …/S/Scott_Bamford.html, …/J/John_Barker.html, …/B/Brad_Boyd.html,
+  …/N/Nick_Carter.html, …/S/Shane_Clayton.html, …/S/Simon_Hawking.html (Fitzroy 1993–96, no senior game after),
+  …/C/Chris_Johnson0.html, …/J/Jarrod_Molloy.html: all eight played for Fitzroy up to 1996 and **none for the Bears**.
+- DraftGuru https://www.draftguru.com.au/years/1996 (rows above; no merger note).
+
+**Recommendation (row by row; the owner decides):**
+
+| Row | Recommendation | Confidence | Why |
+|---|---|---|---|
+| 1933–1940 (8 Foundation rows) | **Brisbane Lions** | settled | Fitzroy players taken by the merged club under the merger terms ("take eight Fitzroy players", list declared 18 Oct 1996). None played for the Bears; each played for the Lions from 1997 except Hawking, who played no senior game after 1996. They are `pre_draft` signings, so under D-379-2 they affect only clues that include signings, never "Drafted by club". |
+| 1978 Hilton (pick 3) | **Brisbane Lions** | probable, **flagged** | Selected on 25 Oct 1996, after the merged company existed (4 July) and after its list was declared (18 Oct). No source has a Bears-only entity making the pick. But the club history says the new club "would not participate in the 1996 National Draft", and the explanation that reconciles the two (Fitzroy's Primus compensation) is uncited Wikipedia. |
+| 2001 Notting (pick 26) | **Brisbane Lions** | probable, **flagged** | Same as Hilton. |
+
+**What would settle rows 1978 and 2001:** a 26 October 1996 draft report (The Age, Herald Sun or Courier-Mail) naming the
+selecting club and the Primus compensation, or the AFL's own 1996 draft register. On the evidence read, neither row
+supports a Bears attribution. The open question is the mechanism, not the club. **Nothing was changed.** The S4 repair stays
+read-only until D-379-1 is decided and S4 is separately approved.
+
 ## 2. Stages
 
 | Stage | Work | Needs |
@@ -280,7 +424,7 @@ synthetic `u:pw@h` DSNs).
 | S2 | Rebuild gate: a rebuild without `--draftguru-bridge` must say so loudly and must not read as a linked database. **Done locally 6 Dec: a warning in the stage line, the header and after "Rebuild complete."; default and counts unchanged.** | none |
 | S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`, label `annual-html-20260826`, the snapshot both databases now hold). **6 Dec: attempted on `afldb_test`; plan REFUSED (4.2, stale child) before any linkage write; `afldb_dev` plan (read-only) refused the same way. Nothing linked. Re-run under D-379-7 with fresh children: both linked (3,564 persons, 5,213 picks each), verified; see §1b.** | D-379-6, D-379-7 (approved) |
 | S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. | D-379-1 |
-| S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** | S1, S3, S4 |
+| S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** **6 Dec, later: PR #23 (`ff264649`) deployed to DEV (BUILD_ID `V1cpEtZsF8z228qLDZLAg`) and verified through the Grid Solver UI: every Fraser, Scully, McCartin, signing and pick-range case passes; the Brisbane cases still fail pending S4 (§1c).** | S1, S3, S4 |
 
 S4 touches production data eventually and needs its own approval packet. AFLDB-ISSUE-348's sealed
 load is separate; before it runs, confirm that it preserves the bridge links.
