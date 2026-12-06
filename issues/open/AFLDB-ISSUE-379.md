@@ -1,7 +1,12 @@
-# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`) and EXECUTED on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified in the solver path and the DEV UI (§1f–§1h); C2, F-002 pending)
+# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`) and EXECUTED on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified in the solver path and the DEV UI (§1f–§1h); S5's functional checks pass; closure items in §1i)
+
+**Current state (6 December 2026, draft PR #23 head `17c98e79`):** S1, S2, C1, C3 and the S4 code are in draft PR #23
+(not merged); DEV serves it; S3 and S4 have been executed on `afldb_test` and `afldb_dev`; S5's functional checks pass.
+Closure needs the items in §1i. The dated history below records each approval as it was given.
 
 **Status:** proposed 6 December 2026. **6 December 2026:** the owner decided D-379-2 and directed
-S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 are not approved.
+S1 and S2 (code and tests only; local commits; no push, no PR). S3, S4 and S5 were not approved at that point (S3 and
+S4 were approved and executed later, §1b and §1h).
 **6 December 2026, later:** the owner decided C1 and C3 (§1a) and authorised local follow-up
 commits, a push and a draft PR; C2 is reported back for a decision (§1a).
 **6 December 2026, later still:** the owner approved D-379-6 and then D-379-7 (§1b); S3 ran on
@@ -11,7 +16,7 @@ findings are in the `issues.md` entry; this file carries the stages and the impl
 
 **Review pin:** `origin/main` `f4e6c90905895ba15ff25a55536a180bef0b4680`.
 
-## 1. Owner decisions (D-379-2 decided; the others pending)
+## 1. Owner decisions (D-379-1, D-379-2, D-379-6 and D-379-7 decided; D-379-3 to D-379-5 keep their defaults)
 
 | ID | Decision | Recommendation |
 |---|---|---|
@@ -771,6 +776,49 @@ approval):** deployment, production (its S4 packet must be
 sequenced with ISSUE-348, §1g), ISSUE-348, PR #22, and cleanup (workspaces, including the new `…-s4exec-20261206`, and the
 DEV branch `dev-issue-379`). The issue stays open and PR #23 stays draft.
 
+## 1i. Review of PR #23 head `17c98e79`, F10, and what closure needs (6 December 2026)
+
+**Review (read-only Git; the PR head stayed `17c98e79` throughout).**
+- *The S5 evidence covers the head.* From `ff264649`, the DEV build `V1cpEtZsF8z228qLDZLAg`, to `17c98e79`, no file under
+  `src/`, `deploy/`, `package*.json` or the migrations changed. `076f63a1` changed only `tools/rebuild/draftguru/` and
+  `tests/`; `76c97323`, `25a310f0` and `17c98e79` changed only records. The app reads `draftguru-contract.json` at run time
+  (`src/db/queries/admin-draft.ts:147-155`), but only `events`, `absent_column` and `known_coverage_gaps`. S4 changed only
+  the top-level `club_resolution` key. No browser check needs repeating unless C2 changes code.
+- *Open (LOW):* `tests/integration/grid-solver.test.ts:903` ("drafted_by_club_never_played matches a hand-written
+  equivalent for a real club") has run only on the 28 Sep dump (5 links) and has never passed. The DEV solver path covers
+  the same behaviour. A run on a disposable restore of the current `afldb_test`, migrated to ledger 118, would close it.
+
+**F10: the S4 importer against ISSUE-348's label (offline; no database, no DSN).** Workspace
+`/mnt/ssd/afldb-i379-f10-20261206` (driver `f10.sh`, summary `f10-summary.py` sha256 `0dd3c44b…`; log `ev/f10.log`, not
+committed). Two checkouts, each a `git archive`: the PR head `17c98e79` (tar `1fe8216c…`) and the pre-S4 control `f4e6c909`
+(tar `ab780939…`). The pages came from the ISSUE-348 rehearsal's transfer tar `478d4f80…` (= the runner's `TAR_SHA`), and
+every file matched the sealed `i348-transfer.SHA256SUMS` (`632aefe9…` = `SUMS_SHA`), in the stage and in each checkout.
+
+| Check | Head `17c98e79` | Control `f4e6c909` |
+|---|---|---|
+| Runner TOOLS pins (`i348-load.sh:31-35`) | FAIL on `import_draftguru.py` (`261e75e8…`) and `draftguru-contract.json` (`1d3e38ff…`); the other three OK | all five OK |
+| `import_draftguru.py --label annual-html-20261122 --validate-only` | **rc 0**: 42 year pages, 6,845 picks, 5,088 persons | rc 0, same counts |
+| 'Brisbane' rows through the importer's Phase A | **425: 146 Brisbane Bears / 277 Brisbane Lions / 2 NULL** | 425 NULL |
+| By band | ≤1995 → Bears 146; 1996 → Lions 8 (`1996#43`–`#50`), NULL 2 (`1996#88` Hilton, `1996#111` Notting); ≥1997 → Lions 269 | all NULL |
+| The three 2009 D-336-2 `pre_draft` rows | Lions | NULL |
+
+Every 1996 key matched exactly one row, and no row reached the HALT. The result equals the production expectation in §1f
+and §1g (146/277/2). Interpretation: the S4 importer can load ISSUE-348's label. The runner as re-sealed on 5 Dec still runs
+only from a checkout without S4.
+
+**What ISSUE-379 needs before closure** (nothing below is decided here):
+1. The owner's ruling on **C2** (§1a). If the ruling changes code, the change needs validation and a DEV check of the
+   father–son clues before merge.
+2. The owner's closure decisions:
+   - **F-002** (§1d): not a defect in the issue's behaviour. Proposed: accept the disclosure, and track the
+     `AFLDB_DEV_DATABASE_URL` setup as `afldb_app` (with proof of its read grants) as a separate operations item.
+   - **The deferred 1996 rows 1978 (Hilton) and 2001 (Notting)**: decided as unresolved. Proposed: track as a known data
+     limitation. A later ruling needs a contract change, a new repair plan digest and a new approval.
+   - **Production S4**: keep this issue open until it runs (§5: a part-fix stays open), or split it into a new issue with
+     the ISSUE-348 dependency.
+3. A **production order decision** for S4 and the ISSUE-348 load (§1g). Merging PR #23 before the ISSUE-348 load changes
+   which checkout that load can use.
+
 ## 2. Stages
 
 | Stage | Work | Needs |
@@ -779,7 +827,7 @@ DEV branch `dev-issue-379`). The issue stays open and PR #23 stays draft.
 | S2 | Rebuild gate: a rebuild without `--draftguru-bridge` must say so loudly and must not read as a linked database. **Done locally 6 Dec: a warning in the stage line, the header and after "Rebuild complete."; default and counts unchanged.** | none |
 | S3 | Re-link `afldb_test`, then `afldb_dev` (`--link-only`, label `annual-html-20260826`, the snapshot both databases now hold). **6 Dec: attempted on `afldb_test`; plan REFUSED (4.2, stale child) before any linkage write; `afldb_dev` plan (read-only) refused the same way. Nothing linked. Re-run under D-379-7 with fresh children: both linked (3,564 persons, 5,213 picks each), verified; see §1b.** | D-379-6, D-379-7 (approved) |
 | S4 | Brisbane club resolution: contract rule, importer, and a repair of stored rows. Operator-run data change. **6 Dec: D-379-1 decided; contract rule, importer and `repair_brisbane_clubs.py` implemented; rehearsed on a disposable DEV copy; live read-only plans match (§1f). Committed and pushed to PR #23 as `076f63a1`, re-verified with the final bytes (§1g). Executed 6 Dec on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified, no rollback (§1h). Production is a later, separate packet sequenced with ISSUE-348 (§1g).** | D-379-1 (decided); S4 execution approved (§1h); production packet separate |
-| S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** **6 Dec, later: PR #23 (`ff264649`) deployed to DEV (BUILD_ID `V1cpEtZsF8z228qLDZLAg`) and verified through the Grid Solver UI: every Fraser, Scully, McCartin, signing and pick-range case passes; the Brisbane cases still fail pending S4 (§1c).** **6 Dec, after S4: the Brisbane cases pass in the solver path (30/30) and in the DEV UI on build `V1cpEtZs…` at `ff264649` with the repaired data (§1h). Of this row's closure conditions, C2 remains.** | S1, S3, S4 |
+| S5 | DEV verification of the named reproductions on really linked data, then closure. **6 Dec: Fraser, Scully, McCartin and every National-pick case pass on DEV's stored links (PR #23 compiler); Brennan and Leslie still match no Brisbane club (S4). Closure waits for S4, C2 and the deployment of PR #23 to DEV.** **6 Dec, later: PR #23 (`ff264649`) deployed to DEV (BUILD_ID `V1cpEtZsF8z228qLDZLAg`) and verified through the Grid Solver UI: every Fraser, Scully, McCartin, signing and pick-range case passes; the Brisbane cases still fail pending S4 (§1c).** **6 Dec, after S4: the Brisbane cases pass in the solver path (30/30) and in the DEV UI on build `V1cpEtZs…` at `ff264649` with the repaired data (§1h). Of this row's closure conditions, C2 remains.** **6 Dec, review of head `17c98e79`: the UI evidence covers the head (no served file changed after `ff264649`); S5's functional checks pass. Closure also needs the owner's decisions on F-002, the deferred 1996 rows and production S4, and the production order decision (§1i).** | S1, S3, S4; C2 and the §1i decisions for closure |
 
 S4 touches production data eventually and needs its own approval packet. AFLDB-ISSUE-348's sealed
 load is separate; before it runs, confirm that it preserves the bridge links.
