@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-379 S1 and S2: Grid Solver "drafted" clues count only draft selections; a bridgeless rebuild warns (6 December 2026; local commits, not pushed or deployed; issue open)
+
+- **Grid Solver (owner decision D-379-2).** "Drafted by club", "Drafted between years" and "Drafted by club, never played there" now count only a verified selection in an eligible draft: National, Rookie, Pre-Season, Mid-Season or Mini-Draft (`DRAFTED_KINDS`, from the `drafted` flag on `DRAFT_CATEGORIES` in `src/lib/draft-categories.ts`). Pre-Draft and Post-Draft signings (Uncontracted, Zone, Academy, SSP …) and the Training Squad Selection no longer make a player "drafted" by a club or in a year; they still answer "Draft type" and "Recruited from…". With links emulated from the tracked bridge on `afldb_dev`, 383 player–club pairs (261 pre-draft, 121 post-draft, 1 training squad) and 426 player–year pairs drop out, and none is added. Example: Josh Fraser stays drafted by Collingwood and is no longer "drafted by Gold Coast".
+- **Grid Solver label.** "Draft pick between" is now "Draft pick between (any draft)". Its results are unchanged; "National Draft pick between" is the National Draft question.
+- **Rebuild (`tools/db/rebuild-test.ts`).** A rebuild without `--draftguru-bridge` now prints a WARNING in the draftguru stage line, in the header and after "Rebuild complete." that the draft picks will be unlinked and the Grid Solver draft builders near-empty. The default, the commands and the FINAL VALIDATION expectations are unchanged.
+- **Not changed:** the data. `afldb_dev` and `afldb_test` still hold 5 of 6,810 linked picks until S3 re-links them, and the `Brisbane` rows stay without a club until S4. Both need separate owner approval.
+
 ### PRs #15–#18 merged: ISSUE-357 prune job and disk-status alarm, ISSUE-348 re-seal candidate, owner-decision and follow-on records (6 December 2026; nothing installed; release and R6 NO-GO)
 
 - **ISSUE-357 (PR #17, merged `c1d9a29c`; not installed).** Adds the scheduled ISR prune job (`deploy/afldb-isr-prune.sh`, service, timer and the Phase B delete drop-in) and the pulled disk-status alarm (`deploy/afldb-disk-status.sh`, `deploy/afldb-disk-check.sh`). `tools/maintenance/prune-not-found.sh` is now batched and holds each prefix directory open (sha256 `f4ebfb73…540eb`, accepted by the owner in writing; the prefix-pathname residual also accepted). DEV: 39/39 non-root at PR #17 head `7b0f7e92` (6 Dec); timed `--delete` over 138,000 entries 105.93 s (at `f19c4fc5`, 5 Dec, same script `f4ebfb73…`; wrapper run directly, not a systemd unit; not repeated). Installation needs the owner's approval per `docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md`; the beta gate stays on.
