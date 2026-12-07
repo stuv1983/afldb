@@ -96,7 +96,7 @@ import {
 } from './afl-api-ownership-census';
 import {
   ACHIEVEMENT_TYPE as FIRST_KICK_GOAL_TYPE, FIRST_KICK_GOAL_MANIFEST, FIRST_KICK_GOAL_PROVENANCE,
-  SOURCE_KEY as FIRST_KICK_GOAL_SOURCE, trackedExpectedIds,
+  SOURCE_KEY as FIRST_KICK_GOAL_SOURCE, parseManifestText, trackedExpectedIds,
 } from '../records/first-kick-goal-source';
 import {
   LadderSuccessorRefused, assertSuccessorTransition, parseSuccessorLadderTuples,
@@ -2229,8 +2229,10 @@ export function planStages(target: ResolvedTarget, fitzroy: FitzroySource,
       name: 'AWARDS & HONOURS — tracked manifests, no legacy source',
       kind: 'data',
       run: 'command',
+      // AFLDB-ISSUE-381 D-381-2: 22 Under 22 rows for a season later than the loaded
+      // matches (the accepted baseline's last season) are held out, not loaded unresolvable.
       argv: [python, 'tools/migration/import_awards.py', '--groups',
-             ...AWARDS_HONOURS_GROUPS],
+             ...AWARDS_HONOURS_GROUPS, '--hold-out-unloaded-seasons'],
       envOverlay: dataEnv,
     },
     {
@@ -2357,10 +2359,39 @@ export const AWARDS_HONOURS_EXPECTED = {
   clubBestAndFairest: 752,
   /** 979 legacy-extracted rows + 328 AFLDB-ISSUE-118 §23.20 medal transcriptions. */
   namedMedals: 1307,
+  /**
+   * The whole manifest. A rebuild gates `under22RowsThrough(acceptedLastSeason)`, which
+   * equals this only when the accepted baseline covers the manifest's last season.
+   */
   under22: 330,
   /** bf-* (19) + named medals (24) + all-australian + rising-star + 22-under-22. */
   awardDefinitions: 46,
 };
+
+const UNDER_22_MANIFEST = 'data/awards/22-under-22.csv';
+const UNDER_22_HEADER = 'source_key,season,position,player,club,is_captain,is_vice_captain';
+
+/**
+ * AFLDB-ISSUE-381 D-381-2 — the 22 Under 22 rows a rebuild loads: the tracked manifest's
+ * rows whose season is not later than the accepted last season (the awards stage, run with
+ * --hold-out-unloaded-seasons, holds the rest out). The file has no quoted fields; one with
+ * a quote, a different header or a non-year season is refused rather than guessed at.
+ */
+export function under22RowsThrough(
+  acceptedLastSeason: number,
+  readText: () => string = () => readFileSync(join(REPO_ROOT, UNDER_22_MANIFEST), 'utf8'),
+): number {
+  const lines = readText().replace(/^﻿/, '').split(/\r?\n/).filter((line) => line.length > 0);
+  if (lines[0] !== UNDER_22_HEADER) throw new RebuildRefused(`${UNDER_22_MANIFEST}: unexpected header.`);
+  let count = 0;
+  for (const [i, line] of lines.slice(1).entries()) {
+    if (line.includes('"')) throw new RebuildRefused(`${UNDER_22_MANIFEST} line ${i + 2}: quoted fields are not expected.`);
+    const season = line.split(',')[1] ?? '';
+    if (!/^\d{4}$/.test(season)) throw new RebuildRefused(`${UNDER_22_MANIFEST} line ${i + 2}: season ${JSON.stringify(season)} is not a year.`);
+    if (Number(season) <= acceptedLastSeason) count += 1;
+  }
+  return count;
+}
 
 /**
  * Structural invariants for the manifest-loaded awards and honours families.
@@ -2406,8 +2437,9 @@ export function awardsHonoursChecks(acceptedLastSeason: number): FinalCheck[] {
                    + " AND a.slug NOT IN ('rising-star', 'coleman')"),
       expected: e.namedMedals },
 
+    // AFLDB-ISSUE-381 D-381-2: the stage holds out seasons later than the accepted one.
     { key: 'under_22_rows', sql: winners("a.slug = '22-under-22'"),
-      expected: e.under22 },
+      expected: under22RowsThrough(acceptedLastSeason) },
 
     // Every family's parent row exists. A missing definition is not a smaller
     // awards table — ON DELETE CASCADE means it is a silently emptied family.
@@ -2421,12 +2453,13 @@ export function awardsHonoursChecks(acceptedLastSeason: number): FinalCheck[] {
       sql: 'SELECT count(*) FROM award_winners WHERE source_id IS NULL',
       expected: 0 },
 
-    // 2026 belongs to the current-season pipeline. The Rising Star manifest
-    // deliberately carries 2026 nominations, so this is scoped to the winner
-    // and honour families the historical core owns.
+    // A season after the accepted baseline belongs to the current-season pipeline.
+    // The Rising Star manifest deliberately carries in-progress nominations, so
+    // this is scoped to the winner and honour families. AFLDB-ISSUE-381 D-381-2
+    // removed the 22 Under 22 exemption: its stage now holds those seasons out.
     { key: 'award_winners_after_accepted_last_season',
       sql: 'SELECT count(*) FROM award_winners w JOIN awards a ON a.id = w.award_id'
-         + ` WHERE a.slug <> '22-under-22' AND w.season > ${acceptedLastSeason}`,
+         + ` WHERE w.season > ${acceptedLastSeason}`,
       expected: 0 },
   ];
 }
@@ -2984,8 +3017,10 @@ export function finalValidationChecks(
   for (const check of afterSirenChecks()) checks.push(check);
 
   // AFLDB-ISSUE-249. Added together with the FIRST-KICK GOAL stage. The expected identity
-  // set is the tracked manifest's active ids — never a typed count.
-  for (const check of firstKickGoalChecks()) checks.push(check);
+  // set is the tracked manifest's active ids — never a typed count. AFLDB-ISSUE-381
+  // D-381-2: only those not later than the accepted last season; the stage holds the rest out.
+  const fkgThrough = Number(measured.seasons_last);
+  for (const check of firstKickGoalChecks(() => firstKickGoalIdsThrough(fkgThrough))) checks.push(check);
 
   return checks;
 }
@@ -4620,8 +4655,23 @@ export function afterSirenChecks(): FinalCheck[] {
  * resolves through the server-only ingest resolvers), bound to the tracked pin.
  */
 export function firstKickGoalArgv(): string[] {
+  // AFLDB-ISSUE-381 D-381-2: rows for a season later than the loaded matches are held out.
   return ['npx', 'tsx', '--conditions=react-server', FIRST_KICK_GOAL_IMPORTER,
-          '--apply', '--provenance', FIRST_KICK_GOAL_PROVENANCE];
+          '--apply', '--provenance', FIRST_KICK_GOAL_PROVENANCE, '--hold-out-unloaded-seasons'];
+}
+
+/**
+ * AFLDB-ISSUE-381 D-381-2 — the active manifest ids a rebuild loads: those whose `Year` is
+ * not later than the accepted last season (the stage holds the rest out).
+ */
+export function firstKickGoalIdsThrough(
+  acceptedLastSeason: number,
+  readText: () => string = () => readFileSync(join(REPO_ROOT, FIRST_KICK_GOAL_MANIFEST), 'utf8'),
+): string[] {
+  const rows = parseManifestText(readText(), FIRST_KICK_GOAL_MANIFEST).filter((row) => row.status === 'active');
+  const bad = rows.find((row) => !/^\d{4}$/.test(row.year));
+  if (bad) throw new RebuildRefused(`${FIRST_KICK_GOAL_MANIFEST}: ${bad.id} has no four-digit Year (${JSON.stringify(bad.year)}).`);
+  return rows.filter((row) => Number(row.year) <= acceptedLastSeason).map((row) => row.id);
 }
 
 /** The same pin, `--validate-only`: hashes, counts and the exact join; no database. */

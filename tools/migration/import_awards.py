@@ -1190,17 +1190,119 @@ def resolve_under_22_player(
 Under22Prepared = tuple[int, int | None, str, int]
 
 
+def load_confirmed_under_22_unlinked(
+    pg: psycopg.Connection,
+    source_id: int,
+) -> dict[str, tuple[str, str, int]]:
+    """Rows whose LATEST admin decision is ``confirmed_unlinked`` (AFLDB-ISSUE-381).
+
+    Same latest-decision order as ``common.reload_keyed()``. Read before any
+    group writes. Maps source key -> (name, unlinked status, candidate count)
+    for ``prepare_under_22``.
+    """
+    with pg.cursor() as cur:
+        cur.execute(
+            """SELECT d.source_record_id, d.player_name_raw,
+                      d.link_status_value, d.candidate_count
+                 FROM (SELECT DISTINCT ON (r.target_id)
+                              w.source_record_id, w.player_name_raw,
+                              w.link_status_value::text AS link_status_value,
+                              w.candidate_count, r.action
+                         FROM player_link_resolutions r
+                         JOIN award_winners w ON w.id = r.target_id
+                         JOIN awards a ON a.id = w.award_id
+                        WHERE r.target_table = 'award_winners'
+                          AND a.slug = %s
+                          AND w.source_id = %s
+                        ORDER BY r.target_id, r.created_at DESC, r.id DESC) d
+                WHERE d.action = 'confirmed_unlinked'""",
+            (UNDER_22_SLUG, source_id),
+        )
+        return {
+            row[0]: (
+                row[1],
+                row[2] if row[2] in ("ambiguous", "unmatched", "implausible")
+                else "unmatched",
+                row[3],
+            )
+            for row in cur.fetchall()
+        }
+
+
+def hold_out_unloaded_under_22(
+    pg: psycopg.Connection,
+    rows: list[Under22Selection],
+    source_id: int,
+) -> tuple[list[Under22Selection], list[Under22Selection], int]:
+    """Split the manifest at the last season with matches loaded (AFLDB-ISSUE-381 D-381-2).
+
+    ``--hold-out-unloaded-seasons``: a row for a later season is held out. Its
+    player has no ``player_match_stats`` row at that club yet, so it would
+    resolve ``implausible`` and nothing re-resolves it once the season loads.
+    In a rebuild the last loaded season IS the accepted baseline's last season
+    (FINAL VALIDATION pins ``max(matches.season)`` to it).
+
+    ``import_under_22`` deletes stored rows whose keys it was not given, so a
+    held-out row that is already stored refuses the run: the flag is for a
+    database that has never loaded one. Returns (kept, held out, last season).
+    """
+    with pg.cursor() as cur:
+        cur.execute("SELECT max(season) FROM matches")
+        last_loaded = cur.fetchone()[0]
+    if last_loaded is None:
+        raise RuntimeError(
+            "--hold-out-unloaded-seasons: no matches are loaded, so there is "
+            "no last loaded season to hold out after"
+        )
+    kept = [row for row in rows if row.season <= last_loaded]
+    held = [row for row in rows if row.season > last_loaded]
+    if not kept:
+        raise RuntimeError(
+            f"--hold-out-unloaded-seasons: every 22 Under 22 row is later than "
+            f"{last_loaded}; refusing to load an empty family"
+        )
+    if held:
+        with pg.cursor() as cur:
+            cur.execute(
+                """SELECT w.source_record_id
+                     FROM award_winners w
+                     JOIN awards a ON a.id = w.award_id
+                    WHERE a.slug = %s
+                      AND w.source_id = %s
+                      AND w.source_record_id = ANY(%s)
+                    ORDER BY w.source_record_id
+                    LIMIT 5""",
+                (UNDER_22_SLUG, source_id, [row.source_key for row in held]),
+            )
+            stored = [record[0] for record in cur.fetchall()]
+        if stored:
+            raise RuntimeError(
+                "--hold-out-unloaded-seasons: held-out 22 Under 22 row(s) are "
+                f"already stored ({', '.join(stored)}); holding them out would "
+                "delete them. Run without the flag"
+            )
+    return kept, held, last_loaded
+
+
 def prepare_under_22(
     pg: psycopg.Connection,
     rows: list[Under22Selection],
     clubs: ClubResolver,
     preserved_resolutions: dict[str, tuple[str, int, int]] | None = None,
+    confirmed_unlinked: dict[str, tuple[str, str, int]] | None = None,
 ) -> dict[str, Under22Prepared]:
     """Validate every database reference and resolve every player up front.
 
     A full awards run is destructive and commits by group. Doing all source,
     season, club and player resolution before that loop means an invalid
     prerequisite cannot erase the previous awards family and fail only later.
+
+    ``confirmed_unlinked`` (AFLDB-ISSUE-381) maps a source key to the row's
+    name, status and candidate count when an admin's LATEST
+    player_link_resolutions decision for it is ``confirmed_unlinked``. That row
+    stays unlinked with its recorded status, even if the season/club evidence
+    would now corroborate a candidate. Any re-run of this group (manual or a
+    rebuild's awards stage) must never overrule a human "not this player".
     """
     source_seasons = {row.season for row in rows}
     with pg.cursor() as cur:
@@ -1214,6 +1316,7 @@ def prepare_under_22(
         )
 
     preserved_resolutions = preserved_resolutions or {}
+    confirmed_unlinked = confirmed_unlinked or {}
     prepared: dict[str, Under22Prepared] = {}
     trusted_player_seasons: dict[tuple[int, int], str] = {}
     for row in rows:
@@ -1241,6 +1344,18 @@ def prepare_under_22(
             player_id = prior_player_id
             status = "resolved"
             candidate_count = prior_candidates
+        else:
+            vetted = confirmed_unlinked.get(row.source_key)
+            if vetted is not None:
+                vetted_name, vetted_status, vetted_candidates = vetted
+                if vetted_name != row.player:
+                    raise RuntimeError(
+                        f"{row.source_key}: source player changed from {vetted_name!r} to "
+                        f"{row.player!r}; review the confirmed-unlinked decision first"
+                    )
+                player_id = None
+                status = vetted_status
+                candidate_count = vetted_candidates
 
         if player_id is not None:
             identity_key = (row.season, player_id)
@@ -2642,8 +2757,17 @@ def main() -> int:
              "winner rows in place, preserving every award_winners.id. Runs a "
              "fail-closed 1:1 preflight and writes nothing unless it reconciles",
     )
+    parser.add_argument(
+        "--hold-out-unloaded-seasons", action="store_true",
+        help="AFLDB-ISSUE-381 D-381-2 (the rebuild's awards stage): leave out "
+             "22 Under 22 rows for seasons later than max(matches.season). "
+             "Refuses if any such row is already stored",
+    )
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
+    if args.hold_out_unloaded_seasons and (args.dry_run or args.rekey_coleman or args.list_groups):
+        sys.exit("ERROR: --hold-out-unloaded-seasons reads the loaded seasons from "
+                 "the database; it applies only to a writing run")
 
     if args.rekey_coleman:
         load_env()
@@ -2672,6 +2796,9 @@ def main() -> int:
 
     selected = [g for g in GROUP_ORDER if not args.groups or g in args.groups]
     selected, added = expand_groups(selected)
+    if args.hold_out_unloaded_seasons and "under_22" not in selected:
+        sys.exit("ERROR: --hold-out-unloaded-seasons applies to the under_22 group, "
+                 "which this run does not select")
 
     load_env()
     rep = Reporter(verbose=not args.quiet)
@@ -2804,6 +2931,16 @@ def main() -> int:
                     "award_winners.sort_order is missing; run database migration 061 first"
                 )
             under_22_rows = load_under_22()
+            if args.hold_out_unloaded_seasons:
+                under_22_rows, held_out, last_loaded = hold_out_unloaded_under_22(
+                    pg, under_22_rows, under_22_source_id
+                )
+                held_seasons = sorted({row.season for row in held_out})
+                rep.step(
+                    f"22 Under 22 hold-out: last loaded season {last_loaded}; "
+                    f"{len(held_out)} row(s) held out"
+                    + (f" (seasons {', '.join(map(str, held_seasons))})" if held_seasons else "")
+                )
 
             # Capture deliberate human links before any shared-family rebuild.
             # The legacy awards loader now preserves Under 22 rows and IDs, and
@@ -2824,8 +2961,12 @@ def main() -> int:
                 preserved_under_22_resolutions = {
                     row[0]: (row[1], row[2], row[3]) for row in cur.fetchall()
                 }
+            confirmed_under_22_unlinked = load_confirmed_under_22_unlinked(
+                pg, under_22_source_id
+            )
             under_22_prepared = prepare_under_22(
-                pg, under_22_rows, clubs, preserved_under_22_resolutions
+                pg, under_22_rows, clubs, preserved_under_22_resolutions,
+                confirmed_under_22_unlinked,
             )
 
         for key in selected:

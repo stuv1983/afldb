@@ -17,8 +17,17 @@
  *
  *   npm run records:first-kick-goal -- --validate-only --provenance data/records/first-kick-goal.source.json
  *                                                 pinned hashes, counts and the exact manifest join; no DB
- *   npm run records:first-kick-goal -- --apply --provenance data/records/first-kick-goal.source.json
+ *   npm run records:first-kick-goal -- --apply --provenance data/records/first-kick-goal.source.json --hold-out-unloaded-seasons
  *                                                 the rebuild's `first-kick-goal` stage
+ *
+ * AFLDB-ISSUE-381 D-381-2: --hold-out-unloaded-seasons leaves out every row whose
+ * season is later than the last season with matches loaded (max(matches.season)),
+ * so a rebuild never stores an in-progress season's record before its matches
+ * exist (those rows resolved `unmatched` and nothing re-resolved them). In a
+ * rebuild that season IS the accepted baseline's last season (FINAL VALIDATION
+ * pins max(matches.season) to it). The flag is for a database that has never
+ * stored a held-out id: it refuses otherwise, because the reconcile would read
+ * the absent id as a retirement and delete it.
  *
  * The parsing and manifest rules live in ./first-kick-goal-source.ts, shared
  * with the rebuild PRECHECK and the promotion checker. The resolve and write
@@ -75,7 +84,8 @@ import { join } from 'node:path';
 import postgres from 'postgres';
 
 import { asImportBatchId } from '../../src/lib/import-batch-id';
-import { resolveClub, resolvePlayer } from '../../src/lib/ingest/datasets';
+import { loadEnv } from '../current-season/load-env';
+import { resolveClub, resolvePlayer } from '../../src/lib/ingest/resolve-names';
 import { specialRecordEntityKey } from '../../src/lib/special-records/identity';
 import {
   ACHIEVEMENT_TYPE, ID_PATTERN, MANIFEST_HEADER, PROJECT_ROOT, SOURCE_KEY,
@@ -278,22 +288,6 @@ function collectRepeatable(args: string[], flag: string): string[] {
     }
   }
   return values;
-}
-
-function loadEnv(): void {
-  let contents: string;
-  try {
-    contents = readFileSync(join(PROJECT_ROOT, '.env'), 'utf8');
-  } catch {
-    return;
-  }
-  for (const line of contents.split('\n')) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) continue;
-    const [key, ...rest] = trimmed.split('=');
-    const name = key.trim();
-    if (!process.env[name]) process.env[name] = rest.join('=').trim();
-  }
 }
 
 /**
@@ -569,7 +563,38 @@ export type ReconcileFlags = {
   allowLinkLoss: boolean;
   acceptRenames: readonly string[];
   acceptRetirements: readonly string[];
+  /**
+   * AFLDB-ISSUE-381 D-381-2: stable ids --hold-out-unloaded-seasons left out of
+   * this run. Any of them already stored refuses the run before a write.
+   */
+  heldOutIds?: ReadonlySet<string>;
 };
+
+/**
+ * AFLDB-ISSUE-381 D-381-2 — split the source at the last season with matches
+ * loaded. A row for a later season is held out: its player and match cannot
+ * resolve yet, and nothing re-resolves the family after the season loads.
+ */
+export function holdOutUnloadedSeasons(
+  rows: readonly SourceRow[],
+  lastLoadedSeason: number | null,
+  idByName: ReadonlyMap<string, string>,
+): { kept: SourceRow[]; heldOutIds: Set<string>; heldOutRows: SourceRow[] } {
+  if (lastLoadedSeason === null) {
+    throw new Error('--hold-out-unloaded-seasons: no matches are loaded, so there is no last loaded season to hold out after.');
+  }
+  const kept = rows.filter((r) => r.season <= lastLoadedSeason);
+  const heldOutRows = rows.filter((r) => r.season > lastLoadedSeason);
+  const heldOutIds = new Set(heldOutRows.map((r) => {
+    const id = idByName.get(r.playerNameClean);
+    if (!id) throw new Error(`--hold-out-unloaded-seasons: ${JSON.stringify(r.playerNameClean)} has no stable id.`);
+    return id;
+  }));
+  if (kept.length === 0) {
+    throw new Error(`--hold-out-unloaded-seasons: every row is later than ${lastLoadedSeason}; refusing to load an empty family.`);
+  }
+  return { kept, heldOutIds, heldOutRows };
+}
 
 export type ReconcileResult = {
   batchId: string;
@@ -599,7 +624,7 @@ export async function reconcileFirstKickGoal(
   flags: ReconcileFlags,
 ): Promise<ReconcileResult> {
   const { rows, manifest, joined, resolutions, counts } = input;
-  const { allowLinkLoss, acceptRenames, acceptRetirements } = flags;
+  const { allowLinkLoss, acceptRenames, acceptRetirements, heldOutIds } = flags;
 
   const [source] = await tx<{ id: number }[]>`SELECT id FROM sources WHERE key = ${SOURCE_KEY}`;
   if (!source) throw new Error(`Source ${SOURCE_KEY} is missing; run migration 053 first.`);
@@ -654,6 +679,17 @@ export async function reconcileFirstKickGoal(
           + 'format. Run --rekey once before reloading. Nothing has been written.'
         : `Mixed identity state: ${legacyRows.length} of ${owned.length} stored row(s) `
           + 'do not carry a stable fkg id. This needs manual review; nothing has been written.',
+    );
+  }
+  // AFLDB-ISSUE-381 D-381-2: a held-out id that is already stored would read
+  // below as a retirement and be deleted. Holding out is for a database that
+  // has never stored one (a rebuild); anywhere else, refuse before a write.
+  const heldStored = heldOutIds ? owned.filter((row) => heldOutIds.has(row.key!)) : [];
+  if (heldStored.length > 0) {
+    throw new ReloadAbort(
+      `--hold-out-unloaded-seasons: ${heldStored.length} held-out record(s) are already stored: `
+      + heldStored.slice(0, 5).map((r) => r.key).join(', ')
+      + '. Holding them out would delete them. Run without the flag. Nothing has been written.',
     );
   }
   const manifestIds = new Set(manifest.map((m) => m.id));
@@ -1147,9 +1183,13 @@ async function main(): Promise<void> {
   const acceptRenames = collectRepeatable(argv, '--accept-rename');
   const acceptRetirements = collectRepeatable(argv, '--accept-retirement');
   const provenance = flagValue(argv, '--provenance');
+  const holdOut = argv.includes('--hold-out-unloaded-seasons');
 
   if (validateOnly && (apply || checkOnly)) {
     throw new Error('--validate-only touches no database; it cannot be combined with --apply or --check.');
+  }
+  if (holdOut && (validateOnly || checkOnly || assignIds || rekeyMode)) {
+    throw new Error('--hold-out-unloaded-seasons reads the loaded seasons from the database; it applies only to a dry run or --apply.');
   }
 
   // AFLDB-ISSUE-249. A pinned run reads exactly the accepted bytes, and every
@@ -1233,7 +1273,18 @@ async function main(): Promise<void> {
 
   const sql = postgres(dsn, { max: 1, onnotice: () => {} });
   try {
-    const { resolutions, openingRoundAdjusted } = await resolveFirstKickGoalRows(sql, rows);
+    let heldOutIds: Set<string> | undefined;
+    if (holdOut) {
+      const [last] = await sql<{ season: number | null }[]>`SELECT max(season)::int AS season FROM matches`;
+      const split = holdOutUnloadedSeasons(rows, last?.season ?? null, joined.idByName);
+      heldOutIds = split.heldOutIds;
+      rows = split.kept;
+      console.log(`--hold-out-unloaded-seasons: last loaded season ${last?.season}; `
+        + `${split.heldOutRows.length} row(s) held out`
+        + (split.heldOutIds.size > 0 ? ` (${[...split.heldOutIds].sort().join(', ')})` : '') + '.');
+    }
+    const loadRows = rows;
+    const { resolutions, openingRoundAdjusted } = await resolveFirstKickGoalRows(sql, loadRows);
     const counts = reportResolution(resolutions, openingRoundAdjusted);
 
     if (!apply) {
@@ -1242,8 +1293,8 @@ async function main(): Promise<void> {
     }
 
     await sql.begin((tx) => reconcileFirstKickGoal(
-      tx, { rows, manifest, joined, resolutions, counts },
-      { allowLinkLoss, acceptRenames, acceptRetirements },
+      tx, { rows: loadRows, manifest, joined, resolutions, counts },
+      { allowLinkLoss, acceptRenames, acceptRetirements, heldOutIds },
     ));
   } finally {
     await sql.end({ timeout: 5 });
@@ -1251,8 +1302,10 @@ async function main(): Promise<void> {
 }
 
 // Run only as a script: the rehearsal imports the exported phases above.
+// AFLDB-ISSUE-381: the shared loader, not a private copy, so this CLI honours
+// AFLDB_SKIP_DOTENV like every other (AFLDB-ISSUE-244 F029).
 if (process.argv[1] && /import-first-kick-goal\.ts$/.test(process.argv[1])) {
-  loadEnv();
+  loadEnv(PROJECT_ROOT);
   main().catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);

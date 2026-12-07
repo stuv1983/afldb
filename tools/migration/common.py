@@ -34,7 +34,16 @@ import psycopg
 
 
 def load_env(env_path: Path | None = None) -> None:
-    """Load KEY=VALUE pairs from .env into os.environ (no overwrite)."""
+    """Load KEY=VALUE pairs from .env into os.environ (no overwrite).
+
+    AFLDB-ISSUE-381: honours ``AFLDB_SKIP_DOTENV=1`` exactly as the Node
+    loader does (``tools/current-season/load-env.ts``, AFLDB-ISSUE-244 F029).
+    A systemd wrapper exports it after the unit's UnsetEnvironment= has
+    narrowed the environment, so the file is never opened and a stripped
+    credential cannot come back in-process. Manual runs are unchanged.
+    """
+    if os.environ.get("AFLDB_SKIP_DOTENV") == "1":
+        return
     path = env_path or Path(__file__).resolve().parents[2] / ".env"
     if not path.exists():
         return

@@ -41,6 +41,7 @@ import {
   AWARDS_HONOURS_EXPECTED,
   AWARDS_HONOURS_GROUPS,
   awardsHonoursChecks,
+  under22RowsThrough,
   AFL_API_HEIGHT_LOADER,
   BIRTH_DATE_LOADER,
   COACH_LOADER,
@@ -76,6 +77,7 @@ import {
   FIRST_KICK_GOAL_IMPORTER,
   firstKickGoalArgv,
   firstKickGoalChecks,
+  firstKickGoalIdsThrough,
   firstKickGoalValidateArgv,
   afterSirenArgv,
   afterSirenChecks,
@@ -5220,7 +5222,8 @@ describe('stage graph', () => {
 
     it('runs the ONE existing importer, --apply, bound to the tracked pin; the preflight is the same pin, --validate-only', () => {
       expect(stage.argv).toEqual(['npx', 'tsx', '--conditions=react-server', FIRST_KICK_GOAL_IMPORTER,
-                                  '--apply', '--provenance', FIRST_KICK_GOAL_PROVENANCE]);
+                                  '--apply', '--provenance', FIRST_KICK_GOAL_PROVENANCE,
+                                  '--hold-out-unloaded-seasons']);
       expect(firstKickGoalArgv()).toEqual(stage.argv);
       expect(firstKickGoalValidateArgv()).toEqual([
         'npx', 'tsx', '--conditions=react-server', FIRST_KICK_GOAL_IMPORTER,
@@ -5291,6 +5294,26 @@ describe('stage graph', () => {
       const all = finalValidationChecks(register).map((c) => c.key);
       expect(all).toEqual(expect.arrayContaining(checks.map((c) => c.key)));
       expect(all.indexOf('first_kick_goal_rows')).toBeGreaterThan(all.indexOf('after_siren_kicks'));
+    });
+
+    it('AFLDB-ISSUE-381 D-381-2: gates only the ids not later than the accepted last season', () => {
+      const late = ['fkg-331', 'fkg-332', 'fkg-333', 'fkg-334'];
+      const through2025 = firstKickGoalIdsThrough(2025);
+      expect(through2025).toHaveLength(manifestIds.length - late.length);
+      for (const id of late) expect(through2025).not.toContain(id);
+      expect([...firstKickGoalIdsThrough(2026)].sort()).toEqual([...manifestIds].sort());
+      // The accepted register drives the FINAL VALIDATION expectation: in the rollover
+      // predecessor (2026 in progress, 2025 accepted) the four 2026 records are held out.
+      const register = predecessorJson('data/reference/fitzroy-accepted-baselines.json');
+      const accepted = finalValidationChecks(register).find((c) => c.key === 'first_kick_goal_rows');
+      expect(accepted?.expected).toBe(manifestIds.length - late.length);
+      const inProgress = finalValidationChecks(register).find((c) => c.key === 'under_22_rows');
+      expect(inProgress?.expected).toBe(AWARDS_HONOURS_EXPECTED.under22 - 22);
+      const text = ['Id,Player,Club,Rd.,Year,Status', 'fkg-001,A,Geelong,1,2025,active',
+        'fkg-002,B,Carlton,2,2026,active', 'fkg-003,C,Sydney,3,2020,retired', ''].join('\n');
+      expect(firstKickGoalIdsThrough(2025, () => text)).toEqual(['fkg-001']);
+      expect(() => firstKickGoalIdsThrough(2025, () => text.replace(',2026,', ',2026a,')))
+        .toThrow(RebuildRefused);
     });
 
     it('derives expectations from the manifest, never a typed count, and refuses an unusable id set', () => {
@@ -5368,7 +5391,7 @@ describe('stage graph', () => {
     it('runs every legacy-free manifest group and nothing else', () => {
       expect(awards.argv).toEqual([
         resolvePython(), 'tools/migration/import_awards.py', '--groups',
-        ...AWARDS_HONOURS_GROUPS,
+        ...AWARDS_HONOURS_GROUPS, '--hold-out-unloaded-seasons',
       ]);
       // 'awards' is the legacy re-extract and is the one group that still needs
       // AFLDB_LEGACY_SQLITE; 'coleman' is derived and has its own stage after
@@ -5943,12 +5966,26 @@ describe('final validation', () => {
         all_australian_rows: e.allAustralian,
         club_best_and_fairest_rows: e.clubBestAndFairest,
         named_medal_rows: e.namedMedals,
-        under_22_rows: e.under22,
+        // AFLDB-ISSUE-381 D-381-2: the 2026 team is held out of a 2025 rebuild.
+        under_22_rows: e.under22 - 22,
         award_definitions_rows: e.awardDefinitions,
       };
       for (const [key, value] of Object.entries(expected)) {
         expect(gate(key)?.expected, key).toBe(value);
       }
+    });
+
+    it('AFLDB-ISSUE-381 D-381-2: expects the manifest rows not later than the accepted season', () => {
+      expect(under22RowsThrough(2026)).toBe(AWARDS_HONOURS_EXPECTED.under22);
+      expect(under22RowsThrough(2025)).toBe(AWARDS_HONOURS_EXPECTED.under22 - 22);
+      expect(awardsHonoursChecks(2026).find((c) => c.key === 'under_22_rows')?.expected)
+        .toBe(AWARDS_HONOURS_EXPECTED.under22);
+      const header = 'source_key,season,position,player,club,is_captain,is_vice_captain';
+      const text = [header, 'a,2025,FB,A,Geelong,0,0', 'b,2026,FB,B,Carlton,0,0', ''].join('\n');
+      expect(under22RowsThrough(2025, () => text)).toBe(1);
+      expect(() => under22RowsThrough(2025, () => text.replace('season', 'year'))).toThrow(RebuildRefused);
+      expect(() => under22RowsThrough(2025, () => text.replace(',2026,', ',"2026",'))).toThrow(RebuildRefused);
+      expect(() => under22RowsThrough(2025, () => text.replace(',2026,', ',26,'))).toThrow(RebuildRefused);
     });
 
     it('gates ROW counts, never link counts', () => {
@@ -5967,6 +6004,8 @@ describe('final validation', () => {
     it('excludes the current season by the accepted baseline, not a hard-coded year', () => {
       expect(gate('award_winners_after_accepted_last_season')?.sql)
         .toContain('season > 2025');
+      // AFLDB-ISSUE-381 D-381-2: no family is exempt any more, 22 Under 22 included.
+      expect(gate('award_winners_after_accepted_last_season')?.sql).not.toContain('22-under-22');
       expect(awardsHonoursChecks(2026)
         .find((c) => c.key === 'award_winners_after_accepted_last_season')?.sql)
         .toContain('season > 2026');
