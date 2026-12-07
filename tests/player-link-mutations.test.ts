@@ -507,6 +507,81 @@ describe('22Under22 award-winner resolution', () => {
       'manual', null, null,
     ]);
   });
+
+  /**
+   * A first-kick-goal link transaction. `games` maps an AFLDB round_code to the player's match id in
+   * that round; `openingRound` is the season's short-round-1 shape.
+   */
+  function firstKickLink(season: number, roundRaw: string, games: Record<string, number>, openingRound: boolean) {
+    return fakeTransaction((text, values) => {
+      if (text.startsWith('SELECT link_status_value::text')) return [{ status: 'unmatched' }];
+      if (text.startsWith('SELECT season, round_raw AS "roundRaw" FROM player_achievements')) {
+        return [{ season, roundRaw }];
+      }
+      if (text.startsWith('SELECT COALESCE(')) return [{ hasOpeningRound: openingRound }];
+      if (text.startsWith('SELECT pms.match_id')) {
+        const matchId = games[String(values[2])];
+        return matchId === undefined ? [] : [{ matchId }];
+      }
+      return [];
+    });
+  }
+
+  async function linkedMatchId(seen: SeenQuery[]): Promise<unknown> {
+    return seen.find((query) => query.text.startsWith('UPDATE player_achievements SET match_id'))?.values;
+  }
+
+  it('derives match_id when it links a first-kick-goal row, Opening Round offset included (AFLDB-ISSUE-384)', async () => {
+    // fkg-320's shape (Isaac Kako, 2025): the source's round 1 is AFLDB round 2 (his 14 Mar
+    // debut, 16626). He ALSO played AFLDB round 1, the postponed Opening Round game of 27 Aug
+    // (16829), which the old exact-round-first rule picked.
+    const { tx, seen } = firstKickLink(2025, '1', { 1: 16829, 2: 16626 }, true);
+    installImportClient(tx);
+
+    const result = await resolveLink({
+      targetTable: 'player_achievements',
+      targetId: 320,
+      playerId: 6105,
+      adminUserId: 5,
+      note: 'Same player as the debut match.',
+    });
+
+    expect(result).toEqual({ ok: true });
+    const link = seen.find((query) => query.text.startsWith('UPDATE ?'));
+    expect(link?.values).toEqual([{ identifier: 'player_achievements' }, 6105, 320]);
+    expect(await linkedMatchId(seen)).toEqual([16626, 320]);
+  });
+
+  it('keeps the exact round before 2024, even in a season with a short round 1 (AFLDB-ISSUE-384)', async () => {
+    // fkg-112's shape (1992, source round 2): 1992 has a 4-game round 1, but its source rounds
+    // are AFLDB's own. Exact 10306 is right; the offset would give 10312.
+    const { tx, seen } = firstKickLink(1992, '2', { 2: 10306, 3: 10312 }, true);
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 112, playerId: 584, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([10306, 112]);
+  });
+
+  it('sets match_id NULL when the linked player has no game in that round', async () => {
+    const { tx, seen } = firstKickLink(2026, '10', { 3: 1 }, true);
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 332, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([null, 332]);
+  });
+
+  it('leaves match_id alone when it links a row of another table', async () => {
+    const { tx, seen } = fakeTransaction((text) => (
+      text.startsWith('SELECT link_status_value::text') ? [{ status: 'unmatched' }] : []
+    ));
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'award_winners', targetId: 412, playerId: 77, adminUserId: 5, note: 'x' });
+
+    expect(seen.some((query) => query.text.includes('match_id'))).toBe(false);
+  });
 });
 
 describe('player creation facts (AFLDB-ISSUE-160 §5, gate 3)', () => {

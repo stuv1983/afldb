@@ -4,6 +4,7 @@ import postgres from 'postgres';
 
 import { authSql } from '@/db/authClient';
 import { sql } from '@/db/client';
+import { findMatchForRound } from '@/lib/ingest/resolve-names';
 import { enforceSealedEditorWrite, isSealedEditorRefusal, type SealScope } from '@/lib/seasons/sealed-editor-guard';
 import {
   assessOneSource,
@@ -408,6 +409,24 @@ async function applyLockedLink(
            link_status_value = 'resolved'
      WHERE id = ${targetId}
   `;
+
+  if (targetTable === 'player_achievements') {
+    // AFLDB-ISSUE-384: a first-kick-goal row's match_id is the linked player's
+    // game in the row's season and round (migration 054), derived here by the
+    // importer's own rule. Setting player_id alone left it NULL, or on another
+    // player's game, until the next reload.
+    const [row] = await tx<{ season: number; roundRaw: string }[]>`
+      SELECT season, round_raw AS "roundRaw" FROM player_achievements
+       WHERE id = ${targetId} AND achievement_type = 'first_kick_goal'
+    `;
+    if (row) {
+      const found = await findMatchForRound(tx, playerId, row.season, row.roundRaw);
+      await tx`
+        UPDATE player_achievements SET match_id = ${found?.matchId ?? null}
+         WHERE id = ${targetId}
+      `;
+    }
+  }
 }
 
 /**

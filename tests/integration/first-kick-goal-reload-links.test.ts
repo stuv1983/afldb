@@ -153,13 +153,14 @@ type AchievementRow = {
   season: number;
   roundRaw: string;
   clubRaw: string;
+  matchId: number | null;
 };
 
 const COLUMNS = sql`
   id, player_name_clean AS "nameClean", player_id AS "playerId",
   link_status_value::text AS status, source_id AS "sourceId",
   source_record_id AS "sourceRecordId", season, round_raw AS "roundRaw",
-  club_name_raw AS "clubRaw"
+  club_name_raw AS "clubRaw", match_id AS "matchId"
 `;
 
 /** The id set of the owned scope, as one value. */
@@ -222,6 +223,17 @@ async function takeSourceLinked(used: Set<number>): Promise<AchievementRow> {
   if (!row) throw new Error('no spare source-linked first_kick_goal row in afldb_test');
   used.add(row.id);
   return row;
+}
+
+/** NULL, or a match the player has a `player_match_stats` row in. */
+async function isGameOf(matchId: number | null, playerId: number): Promise<boolean> {
+  if (matchId === null) return true;
+  const [row] = await sql<{ ok: boolean }[]>`
+    SELECT EXISTS (
+      SELECT 1 FROM player_match_stats WHERE match_id = ${matchId} AND player_id = ${playerId}
+    ) AS ok
+  `;
+  return row.ok;
 }
 
 async function returnToQueue(id: number): Promise<void> {
@@ -473,6 +485,42 @@ describe.skipIf(!canRunImporter)(
       `;
     }, 120_000);
 
+    it('a Player Links link derives match_id by the importer\'s rule (AFLDB-ISSUE-384)', async () => {
+      // The DEV shape of fkg-331..334: imported `unmatched` (no player, no
+      // match), then linked through /admin/player-links. Before 384 the link
+      // wrote player_id only and match_id stayed NULL until the next reload.
+      const rows = await sql<AchievementRow[]>`
+        SELECT ${COLUMNS} FROM player_achievements
+         WHERE achievement_type = 'first_kick_goal' AND player_id IS NOT NULL
+           AND match_id IS NOT NULL
+         ORDER BY id
+         LIMIT 60
+      `;
+      const row = rows.find((candidate) => !used.has(candidate.id));
+      if (!row) throw new Error('no spare first_kick_goal row with a resolved match in afldb_test');
+      used.add(row.id);
+      await sql`
+        UPDATE player_achievements
+           SET player_id = NULL, match_id = NULL, link_status_value = 'unmatched'
+         WHERE id = ${row.id}
+      `;
+
+      const linked = await resolveLink({
+        targetTable: 'player_achievements',
+        targetId: row.id,
+        playerId: row.playerId!,
+        adminUserId,
+        note: NOTE,
+      });
+      expect(linked).toEqual({ ok: true });
+
+      const after = await readById(row.id);
+      expect(after!.playerId).toBe(row.playerId);
+      expect(after!.status).toBe('resolved');
+      // The same match the importer resolved for this player, season and round.
+      expect(after!.matchId).toBe(row.matchId);
+    });
+
     it('keeps a resolved link, and the row id, across a reload', async () => {
       const row = await takeSourceLinked(used);
       const admins = row.playerId === playerA ? playerB : playerA;
@@ -504,6 +552,9 @@ describe.skipIf(!canRunImporter)(
       // The source still names its own player; the admin's decision wins.
       expect(after!.playerId).toBe(admins);
       expect(after!.status).toBe('resolved');
+      // AFLDB-ISSUE-384: the match follows the decided player. The source
+      // player's game must not stay on a row now linked to someone else.
+      expect(await isGameOf(after!.matchId, admins), 'match_id is not the decided player\'s game').toBe(true);
       expect(run.stdout).toContain(`the source now links player ${row.playerId}`);
       expect(run.stdout).toContain(row.nameClean);
 
@@ -530,6 +581,8 @@ describe.skipIf(!canRunImporter)(
       // Vetted as genuinely not an AFLDB player: it must stay that way even
       // though the source supplies a link.
       expect(after!.playerId).toBeNull();
+      // AFLDB-ISSUE-384: no player, so no player's game.
+      expect(after!.matchId).toBeNull();
       expect(run.stdout).toContain('confirmed');
 
       const vetted = await listConfirmedUnlinked();

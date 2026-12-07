@@ -85,7 +85,7 @@ import postgres from 'postgres';
 
 import { asImportBatchId } from '../../src/lib/import-batch-id';
 import { loadEnv } from '../current-season/load-env';
-import { resolveClub, resolvePlayer } from '../../src/lib/ingest/resolve-names';
+import { findMatchForRound, resolveClub, resolvePlayer } from '../../src/lib/ingest/resolve-names';
 import { specialRecordEntityKey } from '../../src/lib/special-records/identity';
 import {
   ACHIEVEMENT_TYPE, ID_PATTERN, MANIFEST_HEADER, PROJECT_ROOT, SOURCE_KEY,
@@ -317,60 +317,6 @@ const MANUAL_NAME_OVERRIDES: Record<string, string> = {
 
 function hasEncodingCorruption(value: string): boolean {
   return /[ÃÂâ]|�/.test(value);
-}
-
-/**
- * The player's game in a given season and round.
- *
- * Rounds are numbered differently by the two sides for any season with an
- * Opening Round (2024 onward): AFLDB counts it as round 1, so the round
- * the source calls "R1" is AFLDB's round 2, and every later round is
- * likewise one higher. Rather than hardcode which seasons those are, the
- * offset is only tried when the exact round finds nothing AND the season
- * actually has an Opening-Round-shaped first round -- a round 1 with
- * markedly fewer games than round 2. A non-numeric round ("SF") is matched
- * exactly and never offset.
- */
-async function findMatchForRound(
-  sql: Db,
-  playerId: number,
-  season: number,
-  roundRaw: string,
-): Promise<{ matchId: number; viaOpeningRoundOffset: boolean } | null> {
-  const exact = await sql<{ matchId: number }[]>`
-    SELECT pms.match_id AS "matchId"
-      FROM player_match_stats pms JOIN matches m ON m.id = pms.match_id
-     WHERE pms.player_id = ${playerId} AND m.season = ${season}
-       AND upper(btrim(m.round_code)) = ${roundRaw.trim().toUpperCase()}
-     LIMIT 1
-  `;
-  if (exact[0]) return { matchId: exact[0].matchId, viaOpeningRoundOffset: false };
-
-  if (!/^\d+$/.test(roundRaw.trim())) return null;
-
-  // An Opening Round is a short round 1 -- four or five games against a
-  // full round 2 of nine. Strictly fewer, not "at most half": 2026's
-  // five-game Opening Round is not half of nine and was missed by the
-  // stricter test. This only runs when the exact round already found
-  // nothing, so a season that merely had a small round 1 for other
-  // reasons costs a lookup that then fails, not a wrong match.
-  const [shape] = await sql<{ hasOpeningRound: boolean }[]>`
-    SELECT COALESCE(
-             count(*) FILTER (WHERE round_code = '1') > 0
-             AND count(*) FILTER (WHERE round_code = '1')
-                 < count(*) FILTER (WHERE round_code = '2'), false) AS "hasOpeningRound"
-      FROM matches WHERE season = ${season} AND NOT is_final
-  `;
-  if (!shape?.hasOpeningRound) return null;
-
-  const shifted = await sql<{ matchId: number }[]>`
-    SELECT pms.match_id AS "matchId"
-      FROM player_match_stats pms JOIN matches m ON m.id = pms.match_id
-     WHERE pms.player_id = ${playerId} AND m.season = ${season}
-       AND m.round_code = ${String(Number(roundRaw.trim()) + 1)}
-     LIMIT 1
-  `;
-  return shifted[0] ? { matchId: shifted[0].matchId, viaOpeningRoundOffset: true } : null;
 }
 
 // --- Reporting ---------------------------------------------------------
@@ -1053,9 +999,17 @@ export async function reconcileFirstKickGoal(
           + "keeping the admin's decision -- review it",
         );
       }
+      // AFLDB-ISSUE-384: the match follows the decided player, by the same
+      // season-and-round rule the source resolution used. Keeping the
+      // source's match_id would leave another player's game on this row,
+      // or NULL where the source itself resolved nobody.
+      const found = decision.playerId === null
+        ? null
+        : await findMatchForRound(tx, decision.playerId, source_.row.season, source_.row.roundRaw);
       await tx`
         UPDATE player_achievements
-           SET player_id = ${decision.playerId}, link_status_value = 'resolved'
+           SET player_id = ${decision.playerId}, link_status_value = 'resolved',
+               match_id = ${found?.matchId ?? null}
          WHERE id = ${id}
       `;
     } else {
@@ -1074,9 +1028,10 @@ export async function reconcileFirstKickGoal(
       const status = unlinked.includes(source_.linkStatus)
         ? source_.linkStatus
         : (unlinked.includes(decision.previousStatus) ? decision.previousStatus : 'unmatched');
+      // AFLDB-ISSUE-384: no player, so no player's game.
       await tx`
         UPDATE player_achievements
-           SET player_id = NULL, link_status_value = ${status}
+           SET player_id = NULL, link_status_value = ${status}, match_id = NULL
          WHERE id = ${id}
       `;
     }

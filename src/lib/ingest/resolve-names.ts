@@ -88,3 +88,84 @@ export async function resolvePlayer(
   }
   return { status: 'ambiguous', playerId: null, count: candidates.length };
 }
+
+/**
+ * The player's game in a given season and round: the first-kick-goal
+ * `player_achievements.match_id` rule (migration 054's column comment).
+ *
+ * AFLDB-ISSUE-384: moved verbatim out of `tools/records/import-first-kick-goal.ts`
+ * so `/admin/player-links` derives `match_id` by the same rule when it links a
+ * first-kick-goal row. Before the move a link written there set `player_id`
+ * only, and the row kept `match_id` NULL (or another player's game) until the
+ * next reload.
+ *
+ * Rounds are numbered differently by the two sides for any season with an
+ * Opening Round (2024 onward): AFLDB counts it as round 1, so the round
+ * the source calls "R1" is AFLDB's round 2, and every later round is
+ * likewise one higher. A non-numeric round ("SF") is matched exactly and
+ * never offset.
+ *
+ * AFLDB-ISSUE-384: from {@link OPENING_ROUND_FIRST_SEASON}, in a season that
+ * has an Opening Round, a numeric source round N is AFLDB round N+1 ONLY.
+ * The rule used to try the exact round first, which matched the wrong game
+ * whenever the player also played AFLDB round N: fkg-320 (Isaac Kako, 2025,
+ * source round 1) landed on the postponed Gold Coast v Essendon Opening
+ * Round game of 27 Aug 2025 instead of his 14 Mar debut, AFLDB round 2.
+ * Before 2024 the rule is unchanged (exact first, then the shape-gated
+ * offset): 1991 and 1992 also have a short round 1, and their rows
+ * (fkg-111..114) are correct on the exact round.
+ */
+export const OPENING_ROUND_FIRST_SEASON = 2024;
+
+export async function findMatchForRound(
+  sql: ReadSql,
+  playerId: number,
+  season: number,
+  roundRaw: string,
+): Promise<{ matchId: number; viaOpeningRoundOffset: boolean } | null> {
+  const round = roundRaw.trim();
+  const numeric = /^\d+$/.test(round);
+
+  const gameInRound = async (roundCode: string): Promise<number | null> => {
+    const [row] = await sql<{ matchId: number }[]>`
+      SELECT pms.match_id AS "matchId"
+        FROM player_match_stats pms JOIN matches m ON m.id = pms.match_id
+       WHERE pms.player_id = ${playerId} AND m.season = ${season}
+         AND upper(btrim(m.round_code)) = ${roundCode}
+       LIMIT 1
+    `;
+    return row ? row.matchId : null;
+  };
+
+  // An Opening Round is a short round 1 -- four or five games against a
+  // full round 2 of nine. Strictly fewer, not "at most half": 2026's
+  // five-game Opening Round is not half of nine and was missed by the
+  // stricter test.
+  const hasOpeningRound = async (): Promise<boolean> => {
+    const [shape] = await sql<{ hasOpeningRound: boolean }[]>`
+      SELECT COALESCE(
+               count(*) FILTER (WHERE round_code = '1') > 0
+               AND count(*) FILTER (WHERE round_code = '1')
+                   < count(*) FILTER (WHERE round_code = '2'), false) AS "hasOpeningRound"
+        FROM matches WHERE season = ${season} AND NOT is_final
+    `;
+    return shape?.hasOpeningRound ?? false;
+  };
+
+  const shifted = async () => {
+    const matchId = await gameInRound(String(Number(round) + 1));
+    return matchId === null ? null : { matchId, viaOpeningRoundOffset: true };
+  };
+
+  if (numeric && season >= OPENING_ROUND_FIRST_SEASON && await hasOpeningRound()) {
+    return shifted();
+  }
+
+  const exact = await gameInRound(round.toUpperCase());
+  if (exact !== null) return { matchId: exact, viaOpeningRoundOffset: false };
+
+  // Before 2024 the offset is only a fallback, tried when the exact round
+  // finds nothing in a season with a short round 1.
+  if (!numeric || !(await hasOpeningRound())) return null;
+  return shifted();
+}
