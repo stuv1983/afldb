@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-387: catch-up alarm in the streamanator settle check (8 December 2026; not installed)
+
+- `deploy/afldb-settle-check.sh` (the hourly settle check run on streamanator) now also alarms when its previous run is more than 2 hours old or the last successful off-host pull is more than 26 hours old, so an outage of the monitoring host is reported once it is back. The settle check and its log are unchanged. Install is a separate owner step.
+
 ### ISSUE-379 resolved (8 December 2026)
 
 - Grid Solver draft clues are correct on production, DEV and test: eligible-draft "drafted" builders (PR #23), relinked draft picks on DEV and test, and Brisbane selections carrying the Bears or Lions club (production S4, 7 Dec). Closed after the owner's retention decision; the ISSUE-348 and S4 working directories were removed and the two pre-write production backups are kept until 6 Jan 2027.
