@@ -2260,8 +2260,10 @@ describe("Stage B2-2b club resolution contract", () => {
     ]);
     expect(era.by_reload_key).toHaveLength(10);
     for (const key of era.by_reload_key) expect(key.draft_year).toBe(1996);
-    expect(era.by_reload_key.filter((k: any) => k.club_slug === "brisbane-lions")).toHaveLength(8);
-    expect(era.by_reload_key.filter((k: any) => k.club_slug === null).map((k: any) => k.player_url).sort()).toEqual([
+    type EraKey = { draft_year: number; club_slug: string | null; player_url: string };
+    const eraKeys = era.by_reload_key as EraKey[];
+    expect(eraKeys.filter((k) => k.club_slug === "brisbane-lions")).toHaveLength(8);
+    expect(eraKeys.filter((k) => k.club_slug === null).map((k) => k.player_url).sort()).toEqual([
       "https://www.draftguru.com.au/players/rory_hilton/1",
       "https://www.draftguru.com.au/players/tim_notting/1",
     ]);
