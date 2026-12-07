@@ -561,8 +561,13 @@ export async function getPlayerHonours(playerId: number) {
       consecutiveGoalKicks: number; noFurtherCareerGoals: boolean; noFurtherCareerKicks: boolean;
       kicklessMatchesBeforeFirstKick: number;
       opponentName: string | null; opponentSlug: string | null;
+      matchRoundNumber: number | null;
     }[]>`
       SELECT a.season, a.round_raw AS "roundRaw",
+             -- AFLDB's round of the linked match (home-and-away only), shown
+             -- beside the source's verbatim round where they differ
+             -- (AFLDB-ISSUE-384).
+             CASE WHEN m.round_type = 'home_and_away' THEN m.round_number END AS "matchRoundNumber",
              c.name AS "clubName", c.slug AS "clubSlug",
              a.consecutive_goal_kicks AS "consecutiveGoalKicks",
              a.no_further_career_goals AS "noFurtherCareerGoals",

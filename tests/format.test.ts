@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  aflDbRoundAside,
   awardPath,
   awardSeasonPath,
   brownlowStatusNote,
@@ -179,6 +180,28 @@ describe('formatRound', () => {
   it('falls back when a home-and-away round has no number', () => {
     expect(formatRoundShort('home_and_away', null, 'Opening Round')).toBe('Opening Round');
     expect(formatRoundShort('home_and_away', null)).toBe(NOT_RECORDED);
+  });
+});
+
+describe('aflDbRoundAside (AFLDB-ISSUE-384 display decision, 7 Dec 2026)', () => {
+  it('adds the AFLDB round where the linked match differs from the source round (fkg-331: 1 vs 2)', () => {
+    expect(aflDbRoundAside('1', 2)).toBe('AFLDB Round 2');
+    expect(aflDbRoundAside(' 19 ', 20)).toBe('AFLDB Round 20');
+  });
+
+  it('keeps the source label alone when the rounds agree', () => {
+    expect(aflDbRoundAside('13', 13)).toBeNull();
+  });
+
+  it('keeps the source label alone when no home-and-away match is linked', () => {
+    expect(aflDbRoundAside('1', null)).toBeNull();
+    expect(aflDbRoundAside(null, 2)).toBeNull();
+  });
+
+  it('never compares a non-numeric source label (finals, blanks)', () => {
+    expect(aflDbRoundAside('GF', 26)).toBeNull();
+    expect(aflDbRoundAside('Opening Round', 1)).toBeNull();
+    expect(aflDbRoundAside('', 1)).toBeNull();
   });
 });
 

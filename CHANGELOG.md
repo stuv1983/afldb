@@ -15,6 +15,23 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-384: First-kick-goal pages show AFLDB's round beside the source's round where they differ (7 December 2026; owner display decision; uncommitted on `claude/issue-379-grid-draft`; not deployed; issue open)
+
+- The owner decided to keep the source round and add the AFLDB round where they differ. From 2024 the source numbers the Opening Round apart, so its round N is AFLDB round N+1.
+- `/records/first-kick-goal` (the table and the Earliest / Most recent tiles) now shows, for example, "1 (AFLDB Round 2)" for fkg-331, and the player page shows "Round 1 (AFLDB Round 2), 2026".
+- The AFLDB round comes from the linked match (`match_id` → `matches.round_number`, home-and-away matches only). It is shown only when a match is linked and its round differs numerically from `round_raw`. Rows without a linked match, finals and non-numeric labels keep the source label alone.
+- Presentation only: `round_raw` stays the source's verbatim label, and no data changed. The NL answer label (`src/db/queries/nl/achievement-summary.ts:154`) and the admin record editors are unchanged.
+- New helper `aflDbRoundAside` in `src/lib/format.ts`; queries `getFirstKickGoalList`, `getFirstKickGoalHighlights` (`src/db/queries/player-achievements.ts`) and `getPlayerHonours` (`src/db/queries/awards.ts`) now return `matchRoundNumber`.
+- Tests (streamanator): `tests/format.test.ts` new cases failed on the unfixed source (4 of 59) and pass after (59/59); `tsc --noEmit` exit 0. VISUAL: UNVERIFIED (no disposable database with the 2026 rows available).
+
+### ISSUE-382: Player Links hides zero-game draft rows with no name candidate by default (7 December 2026; owner decision D-382-1 (a); uncommitted on `claude/issue-379-grid-draft`; not deployed; issue open)
+
+- `/admin/player-links` now hides, by default, draft rows whose draft person reports 0 games and whose name has no canonical player or alias candidate, including after loosening punctuation. They are one filter away (`?zeroGame=show`), and a notice states how many are hidden.
+- The loosening is pinned: the normalised name with every non-alphanumeric character (spaces included) removed, applied to the draft person's name, `players.search_name` and `player_name_aliases.search_alias` alike. The rule is computed live in SQL, never from the candidate cache.
+- Every zero-game row with a candidate stays visible, including candidates already held by a same-name draft person. A NULL `reported_games` (not recorded) is never hidden. The admin dashboard count is unchanged, and nothing is linked, marked unlinked or written.
+- The `/admin/draft` link to a specific unresolved pick now opens the queue with `zeroGame=show`.
+- Tests (streamanator): the new unit cases failed on the unfixed source (10) and pass after (408/408 across seven suites); `tsc --noEmit` exit 0. The new integration cases in `tests/integration/admin-draft.test.ts` are not yet run. On a disposable copy of the R0 production dump, 1,470 of 1,524 zero-game draft persons are hidden and Gary Stevens (person 1685) stays visible. VISUAL: UNVERIFIED.
+
 ### ISSUE-384: First-kick-goal records link to the right match after an Opening Round and after a Player Links decision (7 December 2026; `6a580aa5` on draft PR #23; not deployed; nothing reloaded on DEV or production; issue open)
 
 - From 2024, in a season with an Opening Round, a numeric source round N now resolves to AFLDB round N+1 only. The rule used to try the exact round first, so fkg-320 (Isaac Kako, 2025, source round 1) was linked to the postponed Gold Coast v Essendon Opening Round game of 27 Aug 2025 instead of his 14 Mar debut. Seasons before 2024 are unchanged; 1991 and 1992 also have a short round 1, and their rows stay on the exact round.

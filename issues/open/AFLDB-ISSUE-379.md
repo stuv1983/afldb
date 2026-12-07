@@ -1,4 +1,4 @@
-# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`) and EXECUTED on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified in the solver path and the DEV UI (§1f–§1h); C2 decided (keep, no code change); S5 VERIFIED; F9 corrected (§1g); F11 production-shape repair rehearsal PASS (§1j); closure items in §1i)
+# AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`) and EXECUTED on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified in the solver path and the DEV UI (§1f–§1h); C2 decided (keep, no code change); S5 VERIFIED; F9 corrected (§1g); F11 production-shape repair rehearsal PASS (§1j); closure items in §1i; 7 Dec: order (b) chosen and the R2 post-load rehearsal of `c54dc198` PASS, plan `f3f120ef…` (§1k))
 
 **Current state (6 December 2026, draft PR #23, records after `b30ad662`):** S1, S2, C1, C3 and the S4 code are in draft
 PR #23 (not merged); DEV serves it; S3 and S4 have been executed on `afldb_test` and `afldb_dev`. C2 is decided (keep the
@@ -729,6 +729,8 @@ digest and no write. It proves only that the S4 importer reads `annual-html-2026
 
 Of these, **(b) needs no new 348 seal** beyond the 5 Dec candidate, which still awaits approval. The 348 load proceeds
 exactly as already proposed, and only the repair is re-derived afterwards. (a) and (d) each need a new 348 seal. Production planning chooses the order; this is not decided here.
+**7 Dec 2026: the owner chose order (b); (a) and (d) are not chosen (§1k, verbatim). The (b) rehearsal on a post-load copy
+ran the same day (R2, §1k): PASS, post-load plan sha256 `f3f120ef…`.**
 
 **Approval text (filled in; execution only when the owner gives it):**
 
@@ -891,6 +893,9 @@ runner as re-sealed on 5 Dec still runs only from a checkout without S4.
    348 re-seal and reconciliation re-review); (c) is not viable. F11 (§1j) rehearsed the repair on the R0 production state.
    Merging PR #23 before the 348 load does not block (b), because the runner checks blobs. The owner should still read SEALED-PLAN
    precondition 2 explicitly for that case (§1g).
+   **Decided 7 Dec 2026: order (b)**, with precondition 2 read as satisfied by history once PR #23 is merged (§1k). The (b)
+   rehearsal ran (R2, §1k: PASS, `f3f120ef…`). Left: the 348 re-seal and load approvals, then the production repair packet
+   (draft in §1k).
 4. A cleanup decision for the ISSUE-379 streamanator workspaces (including the new `…-f11-20261206` with its stopped cluster
    55493, which holds a restore of a production dump) and the DEV branch `dev-issue-379`.
    **7 Dec 2026: the workspaces are done.** the ten ISSUE-379 streamanator workspaces were deleted: `/mnt/ssd/afldb-i379-20261206`, `-c1c3-`, `-d3797-`, `-f10-`, `-f11-` (with its stopped cluster 55493 and the production-dump restore), `-s4-` and its `-s4-20261206-pg` cluster, `-s4exec-`, `-s4verify-`, and `/mnt/ssd/afldb/workspaces/i379-dev-deploy-20261206` (with the 6 Dec DEV backup and the `V1cpEtZs…` rollback artifact), plus `/home/arm/i379-s4-setup.sh`. Their evidence, scripts and logs (307 files, 2.9 MB; no checkouts, clusters, dumps or archives) are kept in `D:	mpafldb-i379-streamanator-evidence-20261207.tar` (sha256 `712350a7…`); a credential scan found only test placeholders. A production S4 run needs its own new rehearsal (§1g), so none was an input to a future step. Still open in item 4: the DEV branch `dev-issue-379`, which DEV serves.
@@ -963,6 +968,115 @@ database holds a restore of a production dump (auth and audit tables included), 
 - *Production plan digest.* `f3f120ef…` is valid only while production's 'Brisbane' rows equal R0's. If production has
   drifted since 22 Nov, or if order (b) puts the 348 load first, the packet must use a fresh read-only `plan` and its own
   digest. **No production repair is approved.**
+
+## 1k. Owner decision of 7 Dec 2026: order (b); R2 rehearsal of the post-load repair (7 Dec 2026, 03:41–03:42Z; PASS)
+
+**The owner's reply, verbatim (7 Dec 2026), item 1:** "ISSUE-379/348 order: (b), the ISSUE-348 load with the pre-S4
+importer first, then the S4 repair. [paste the order wording]. I also approve the rehearsal: [paste the rehearsal
+wording]." The owner left the two bracketed placeholders unfilled. They are recorded as the owner's reply, **with the
+placeholders referring to the wording below**, which was proposed in the same conversation:
+
+*Order wording (placeholder 1):*
+> I choose order (b) for ISSUE-379 S4 and ISSUE-348. First the ISSUE-348 load with the pre-S4 importer under the 5 Dec 2026
+> re-seal candidate (runner sha256 2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61), run from a git archive of
+> f4e6c90905895ba15ff25a55536a180bef0b4680. Then the S4 repair, on a plan derived from the post-load state. Once PR #23 is
+> merged, I accept that SEALED-PLAN precondition 2 is satisfied by history rather than by the tip. This chooses the order
+> only. It does not approve the 348 re-seal, the 348 load, a production repair, or any production access.
+
+*Rehearsal wording (placeholder 2):*
+> I authorise a rehearsal of tools/rebuild/draftguru/repair_brisbane_clubs.py from commit c54dc198 (LF sha256
+> 2d09dacd199f2d9cddc506741f93d5cd667af5c99ca6d84e1d2f64794426987c; import_draftguru.py
+> 261e75e89f3551e324b29a7b690568afba11e3b25ac45bb9d1ad6c5c02d5b764; contract
+> 1d3e38ffe45ee4c648d548f94d837710525843234348c51232a0dbd990269bca). Use a fresh disposable workspace and a new isolated
+> cluster on streamanator, connected as afldb_import.
+> - Restore the retained R0 dump afldb_prod-20261122-025248.dump after verifying sha256
+>   26db476126b8a2e5474a452d5bfdb9b790031a11e797481065e37041c1761d8b. Confirm that the ISSUE-348 surface digest equals the
+>   sealed expected-pre.txt and that rows 6823, 6824 and 6826 are present.
+> - In that copy only, run the 5 Dec ISSUE-348 candidate load as in its rehearsal, and confirm that the post-load digest
+>   equals expected-post.txt.
+> - Then run the repair: read-only `plan --out` (expect 425 rows: 423 to update, 146 Bears and 277 Lions; 2 left NULL,
+>   Hilton and Notting; 0 problems; report the new digest), `apply --dry-run`, `apply --expect-plan-sha256 <that digest>`,
+>   `verify`, a no-op re-apply, `rollback --dry-run`, `rollback`, and a final `plan` that must repeat the digest.
+> - Exercise the wrong-database guard on `rollback` and `apply`.
+> - If the dump, any count or any digest differs, report before applying.
+>
+> Production access, persistent writes to afldb_test, afldb_dev or production, and any 348 seal or load outside the
+> disposable copy are outside this approval.
+
+The proposed verification (rollback exactness, a refused second `rollback` with its designed `failed` batch row, the
+wrong-database guard with `max(import_batches.id)` unchanged, and the negative control with the old bytes `b63571dd…`)
+is treated as part of what was approved.
+
+**What is decided:** order **(b)** (§1g). Orders (a) and (d) are **not chosen**; (c) was never viable. **Not approved by
+this decision:** the ISSUE-348 re-seal (the 5 Dec candidate still awaits approval), the 348 load, a production repair,
+any production access.
+
+**R2 rehearsal (owner-authorised above).**
+- *Workspace:* new `/mnt/ssd/afldb-i379-r2-20261207` (0700; 3.4 GB). Three `git archive` trees made on the workstation and
+  checked on arrival: `fix/` = `c54dc198` (tar `e9b9a12f…`), `i348/cand/` = `f4e6c909` (tar `ab780939…`, the same tar as
+  F10's control), `old/` = `076f63a1` `tools/` (tar `124ebc98…`). The transfer tar was copied from
+  `/mnt/ssd/afldb-followon-20261205-seq/in/i348-transfer.tar`. Drivers `r2.sh` `8e3352e1…`, `r2-pre.sh` `7877301c…`,
+  `r2-cycle.sh` `212b226d…` (the F11 cycle adapted to the post-load baseline); log `r2.log` `70ba7df0…`.
+- *Pins checked before any connection (all OK):* repair `2d09dacd…`, importer `261e75e8…`, contract `1d3e38ff…`, digest SQL
+  `ae742dcc…`, `expected-pre.txt` `97a3230e…`, `expected-post.txt` `454b67e5…` (in both trees); old repair `b63571dd…`;
+  runner `2a702f55…`; `i348-postload-check.sh` `d75def8c…`; transfer sums `632aefe9…`; transfer tar `478d4f80…`; and the
+  `f4e6c909` importer/contract equal the runner's pre-S4 pins (`fa56694e…`, `9cb11d67…`).
+- *Target:* NEW isolated cluster `/mnt/ssd/afldb-i379-r2-20261207/pg`, 127.0.0.1:55497, system identifier
+  `7716402087617423562` (not the shared `7673872117032104869`); marked database `afldb_v2_i379r2_test`. R0 dump: sha256
+  `26db4761…5d8b` = sidecar, `pg_restore --list` rc 0 (`dbname: afldb_prod`, 1,655 TOC entries); restore with `--no-owner`
+  exit 0, 0 stderr lines. The repair connected as `afldb_import`; DSNs came from the isolated-pg environment only, and the
+  runner's env file was written 0600 and shredded after the load. Credential scan of the evidence: 0 hits. The copy
+  holds production auth and audit tables: no application was pointed at it.
+
+| Step | Result |
+|---|---|
+| Pre-load gates | digest = `expected-pre.txt` (R0); rows 6823 Donald Barry, 6824 Brendan Beno, 6826 Ezra Kautu present (2009 `pre_draft` 'Brisbane', `club_id` NULL, 1 `data_edits` row each); 'Brisbane' population 425, all NULL; `import_batches` max 100 |
+| 348 runner (unmodified, from `f4e6c909`), as in the 5 Dec rehearsal | `verify` VERIFY OK rc 0; `digest pre` MATCHES; `snap pre` OK; `load` import rc 0, effect digest `ff8ef1b8…6452`; `digest post` **MATCHES `expected-post.txt`**; `snap post` OK; `compare` POSTLOAD RESULT PASS (146 PASS, 0 FAIL); second `load` STOP rc 5. Load batch 101 |
+| Post-load baseline | digest = `expected-post.txt`; the three protected rows still NULL with their `data_edits` (md5 `f74d2648…`); 425 'Brisbane', all NULL; 6,853 `draft_picks` rows snapshotted |
+| `plan --out` (read-only) | population **425**; to update **423** = **146 Bears** (`clubs.id` 2; 1986–1995) + **277 Lions** (`clubs.id` 3; 1996–2025); already correct 0; **left NULL 2** = 1978 Rory Hilton, 2001 Tim Notting; problems 0; rule `b44d9fa0…`. **Post-load plan sha256 `f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0`**: the same as F11's R0 plan, because the load leaves every 'Brisbane' row's id, key and NULL club as they were (update-id md5 `5cc3f8c7…`, also F11's). Plan file `2516e0af…` (it embeds the target). The three protected rows are planned to Lions |
+| `apply --dry-run` | 423 would change; after-state 0 / 0; 0 rows differ; `import_batches` 101 → 101 |
+| `apply --expect-plan-sha256 f3f120ef…` | **COMMITTED 423; batch 102** |
+| `verify` | RULE-CONSISTENT (423 correct, 2 NULL by rule) |
+| `apply` again | NOTHING TO APPLY; `import_batches` 102 → 102 |
+| Diff after apply | 423 rows changed, **0 with any column other than `club_id`**; 0 added/removed; NULL → Bears 146, NULL → Lions 277; Hilton/Notting identical; table counts: only `import_batches` (94 → 95); `data_edits` unchanged (206, `097af20b…`); protected rows: only `club_id` NULL → 3; 348 digest: only `facts_picks` differs from `expected-post.txt` |
+| `rollback --dry-run`, `rollback` | 423 would return; **COMMITTED 423 back to NULL; batch 103** |
+| Rollback exactness | **0** `draft_picks` rows differ from the post-load snapshot in any column (0 added/removed); **425 of 425** 'Brisbane' NULL; the three protected rows **byte-identical** to before; 348 digest **= `expected-post.txt`** again; `import_batches` **+2** exactly (102, 103); table counts: only `import_batches` |
+| Final `plan` | **repeats `f3f120ef…`** |
+| Second `rollback` | **REFUSED, rc 1** ("423 planned rows no longer hold the planned club"); it left batch 104 `failed` (designed, `tools/migration/common.py:278`); 0 rows changed |
+| Wrong-database guard, new bytes `2d09dacd…` (`--expect-database afldb_v2_i379r2_other_test`) | `rollback` rc 1, `max(import_batches.id)` 104 → **104**; `apply` rc 1, 104 → **104**. Both "connected to 'afldb_v2_i379r2_test', expected …; nothing was read or written" |
+| Negative control, old bytes `b63571dd…` (`076f63a1`), same commands | `rollback` rc 1 but `max(import_batches.id)` 104 → **105** (`failed` audit row): the defect the fix removes is detected. `apply` rc 1, 105 → 105: `apply` was already guarded read-only before its batch (`repair_brisbane_clubs.py:231-233`) in both versions |
+| End state | 0 rows differ from the post-load snapshot; digest = `expected-post.txt`. Cluster stopped (`stop exit=0`) |
+
+**What R2 establishes.** Under order (b), the 5 Dec 348 candidate load (from `f4e6c909`) reproduces `expected-post.txt` on
+R0, and the `c54dc198` repair then plans, applies, verifies, re-applies as a no-op and rolls back exactly on the post-load
+state, with plan sha256 `f3f120ef…`. The `c54dc198` rollback refuses a wrong database without an audit row, and the old
+bytes do not. **This is a rehearsal on a production-dump copy, not production acceptance.** `f3f120ef…` holds for
+production only while production's 'Brisbane' rows equal R0's after the load; the production packet must take a fresh
+read-only `plan` after the production 348 load and proceed only on that digest.
+
+**Kept for a cleanup decision:** the workspace `/mnt/ssd/afldb-i379-r2-20261207` with the stopped cluster `pg/`
+(127.0.0.1:55497), which holds a restore of a production dump (auth and audit tables included); delete it with the R0
+copy's care. The log, drivers and 46 evidence files are copied to `D:\tmp\afldb-i379-r2-20261207-evidence.tar` (sha256
+`be636b11…`, 52 entries; not committed).
+
+**Production repair packet (DRAFT approval wording; not approved, not run):**
+> After the ISSUE-348 load has been completed and verified on production under its own approval, I approve the ISSUE-379
+> S4 repair on afldb_prod, using tools/rebuild/draftguru/repair_brisbane_clubs.py at commit c54dc198 (LF sha256
+> 2d09dacd199f2d9cddc506741f93d5cd667af5c99ca6d84e1d2f64794426987c, import_draftguru.py
+> 261e75e89f3551e324b29a7b690568afba11e3b25ac45bb9d1ad6c5c02d5b764, contract
+> 1d3e38ffe45ee4c648d548f94d837710525843234348c51232a0dbd990269bca, rule sha256
+> b44d9fa04874ce0c5b330fb35a05358622a01003172b4e761b59840790f65446), run from a git archive of that commit on the production
+> host, connected as afldb_import, with --expect-database afldb_prod, on [date, window], after a fresh verified backup.
+> Run `plan --out` read-only and proceed only if it reports population 425, 423 to update (146 brisbane-bears, 277
+> brisbane-lions), 0 already correct, 2 left NULL (1978 Rory Hilton and 2001 Tim Notting), no problems, the three 2009 rows
+> 6823, 6824 and 6826 planned to brisbane-lions, and plan sha256
+> f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0 (if the digest differs, stop and report); then
+> `apply --dry-run`, `apply --expect-plan-sha256 f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0`, `verify`,
+> and `apply` once more, which must report NOTHING TO APPLY. The approval covers only draft_picks.club_id on those 423 rows
+> (146 to clubs.id 2, 277 to clubs.id 3, each currently NULL) and one import_batches row. If a check fails, stop; rollback
+> is `rollback --plan <that run's plan file> --expect-database afldb_prod --expect-plan-sha256 <the digest>`, dry run first,
+> which returns exactly those rows to NULL. It does not cover the ISSUE-348 re-seal or load, the 1996 Hilton and Notting
+> rows, any other data write, a deployment, a merge or cleanup.
 
 ## 2. Stages
 

@@ -58,6 +58,7 @@ import {
   sourcePickEntityKey,
   supersedeManualPickBySourceRow,
 } from '@/db/queries/admin-draft';
+import { listUnresolvedLinks } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
 
@@ -1829,7 +1830,8 @@ describe('the /admin/draft list review states (§18)', () => {
     // matches its queue rows on.
     const unlinkedRow = rows.find((r) => r.id === unlinkedSourcePickId)!;
     expect(playerLinksHref(unlinkedRow)).toBe(
-      '/admin/player-links?table=draft_picks&q=' + encodeURIComponent(unlinkedRow.playerNameRaw),
+      '/admin/player-links?table=draft_picks&q=' + encodeURIComponent(unlinkedRow.playerNameRaw)
+        + '&zeroGame=show',
     );
 
     // Everything /admin/draft owns itself is excluded: manual rows (relinked by
@@ -1839,6 +1841,100 @@ describe('the /admin/draft list review states (§18)', () => {
         expect(needsPlayerLinkReview(row)).toBe(false);
       }
     }
+  });
+});
+
+/*
+ * AFLDB-ISSUE-382 D-382-1 (a) on a real database: `listUnresolvedLinks` flags
+ * `hiddenByDefault` on a draft row only when its person reports exactly 0 games
+ * AND no canonical player or alias shares the name, exactly or once punctuation
+ * and spaces are stripped. The flag is computed live (no candidate-cache read),
+ * so the fixture seeds no cache row at all: an absent cache row must not hide.
+ * Hosted here because this suite already owns the draft_persons/draft_picks
+ * fixtures and their teardown (createdPersonIds, createdPickIds, createdPlayerIds).
+ */
+describe('AFLDB-ISSUE-382: hiddenByDefault on the draft branch of the review queue', () => {
+  type Case = {
+    key: string; name: string; games: number | null;
+    player?: string; alias?: string; hidden: boolean;
+  };
+  const CASES: Case[] = [
+    // The only row the owner decision hides: 0 games, no candidate by any rule.
+    { key: 'hidden', name: 'Qzxy Nocandidate', games: 0, hidden: true },
+    // Gary Stevens shape: 0 games but a canonical player has the exact name.
+    { key: 'exact', name: 'Qzxy Exactmatch', games: 0, player: 'Qzxy Exactmatch', hidden: false },
+    // Exact alias: the player's own name differs, one of its aliases is the draft name.
+    {
+      key: 'alias', name: 'Qzxy Aliasseen', games: 0,
+      player: 'Qzxy Aliasreal', alias: 'Qzxy Aliasseen', hidden: false,
+    },
+    // Punctuation-loosened against a player name: the normaliser turns the hyphen
+    // into a space ("qzxy obrien smith") but the player has none ("qzxy obriensmith").
+    { key: 'loosened', name: 'Qzxy Obrien-Smith', games: 0, player: 'Qzxy Obriensmith', hidden: false },
+    // Punctuation-loosened against an alias.
+    {
+      key: 'aliasLoosened', name: 'Qzxy Aliasl-oose', games: 0,
+      player: 'Qzxy Aliasloosereal', alias: 'Qzxy Aliasloose', hidden: false,
+    },
+    // NULL reported_games is "not recorded", never zero.
+    { key: 'notRecorded', name: 'Qzxy Notrecorded', games: null, hidden: false },
+    // A person who reports games is outside the rule whatever their candidates.
+    { key: 'played', name: 'Qzxy Playedgames', games: 12, hidden: false },
+  ];
+  const pickIds = new Map<string, number>();
+
+  beforeAll(async () => {
+    let pickNumber = 801;
+    for (const c of CASES) {
+      if (c.player) {
+        const [p] = await admin<{ id: number }[]>`
+          INSERT INTO players (display_name, search_name, sort_name, slug)
+          VALUES (${c.player}, afldb_normalise_name(${c.player}), ${c.player},
+                  ${`afldb-issue-382-test-${c.key.toLowerCase()}`})
+          RETURNING id`;
+        createdPlayerIds.add(p.id);
+        if (c.alias) {
+          await admin`
+            INSERT INTO player_name_aliases (player_id, alias, search_alias)
+            VALUES (${p.id}, ${c.alias}, afldb_normalise_name(${c.alias}))`;
+        }
+      }
+      const url = `${SOURCE_URL}-i382-${c.key}`;
+      const [person] = await admin<{ id: number }[]>`
+        INSERT INTO draft_persons
+          (source_id, dg_person_id, player_url, display_name_raw, name_key, link_status,
+           reported_games)
+        VALUES (${draftguruSourceId}, ${990300 + pickNumber}, ${url}, ${c.name},
+                afldb_normalise_name(${c.name}), 'unmatched', ${c.games})
+        RETURNING id`;
+      createdPersonIds.add(person.id);
+      const [pick] = await admin<{ id: number }[]>`
+        INSERT INTO draft_picks
+          (draft_year, draft_type, draft_kind, pick_number, player_name_raw,
+           link_status_value, club_id, source_id, source_record_id, player_url, draft_person_id)
+        VALUES (${fixtureYear}, 'Rookie', 'rookie', ${pickNumber}, ${c.name},
+                'unmatched', ${clubId}, ${draftguruSourceId}, ${`${MARKER}#i382-${c.key}`},
+                ${url}, ${person.id})
+        RETURNING id`;
+      createdPickIds.add(pick.id);
+      pickIds.set(c.key, pick.id);
+      pickNumber += 1;
+    }
+  });
+
+  it('hides only the zero-game row with no exact, alias or loosened candidate', async () => {
+    const rows = await listUnresolvedLinks('draft_picks');
+    for (const c of CASES) {
+      const row = rows.find((r) => r.targetId === pickIds.get(c.key));
+      expect(row, `${c.key} is in the queue`).toBeDefined();
+      expect(row?.hiddenByDefault, c.key).toBe(c.hidden);
+    }
+  });
+
+  it('is false for every row of every other table', async () => {
+    const rows = await listUnresolvedLinks();
+    const others = rows.filter((r) => r.targetTable !== 'draft_picks');
+    expect(others.every((r) => r.hiddenByDefault === false)).toBe(true);
   });
 });
 

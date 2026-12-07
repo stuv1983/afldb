@@ -473,6 +473,61 @@ describe('22Under22 award-winner resolution', () => {
     expect(text).toContain('JOIN awards a ON a.id = w.award_id');
   });
 
+  it('AFLDB-ISSUE-382: every branch carries hiddenByDefault, and the draft rule is computed live from one pinned loosening', async () => {
+    mocks.sql.mockImplementation((strings: TemplateStringsArray, ...values: unknown[]) => {
+      const text = compact(strings);
+      if (text.startsWith('q."targetTable"')) return { text, values };
+      return Promise.resolve([]);
+    });
+
+    await listUnresolvedLinks();
+    const texts = mocks.sql.mock.calls.map(([strings]) => compact(strings as TemplateStringsArray));
+    const outer = texts.find((t) => t.includes('FROM award_winners w'));
+    expect(outer).toBeDefined();
+    const text = outer!;
+
+    // A boolean on EVERY UNION branch: the first names it, the other five are FALSE,
+    // and the draft branch computes it.
+    expect(text).toContain('FALSE AS "hiddenByDefault"');
+    for (const branch of [
+      "'award_nominations', n.id, FALSE",
+      "'hall_of_fame', h.id, FALSE",
+      "'honour_team_members', m.id, FALSE",
+      "'captaincies', cp.id, FALSE",
+      "'player_achievements', pa.id, FALSE",
+    ]) {
+      expect(text).toContain(branch);
+    }
+
+    // The draft rule: the person must exist and report exactly 0 games (NULL stays
+    // visible: COALESCE(..., FALSE)), and the loosened name must be absent from an
+    // uncorrelated set of player names and aliases (a hash probe, no correlated LIKE).
+    expect(text).toContain('LEFT JOIN draft_persons per ON per.id = dp.draft_person_id');
+    expect(text).toContain('per.reported_games = 0');
+    expect(text).toMatch(/COALESCE\( per\.reported_games = 0 AND .* <> '' AND NOT \(/);
+    expect(text).toContain('FROM players p');
+    expect(text).toContain('FROM player_name_aliases a');
+    expect(text).toContain("WHERE k.loose_key <> ''");
+    expect(text).not.toMatch(/\bLIKE\b/);
+    // Live: never the candidate cache (an absent cache row is not an absent player).
+    expect(text).not.toContain('player_link_match_candidates');
+    // The dashboard count and the queue still read the same, unfiltered list: the
+    // hiding is a page concern, so no WHERE on the flag exists in SQL.
+    expect(text).not.toContain('"hiddenByDefault" =');
+    expect(text).not.toContain('WHERE q."hiddenByDefault"');
+
+    // The loosening is defined ONCE and applied to all three operands (the draft
+    // person's name twice: the non-empty guard and the IN probe; players; aliases);
+    // the rule is the pinned one (strip every non-alphanumeric character, spaces included).
+    const loosen = texts.filter((t) => t.startsWith('regexp_replace('));
+    expect(loosen).toHaveLength(4);
+    expect(new Set(loosen).size).toBe(1);
+    expect(loosen[0]).toBe("regexp_replace(?, '[^[:alnum:]]', '', 'g')");
+    expect(texts).toContain('afldb_normalise_name(per.display_name_raw)');
+    expect(texts).toContain('p.search_name');
+    expect(texts).toContain('a.search_alias');
+  });
+
   it('locks and resolves an unmatched 22Under22 award_winners row by numeric id', async () => {
     const { tx, seen } = fakeTransaction((text) => {
       if (text.startsWith('SELECT link_status_value::text')) {

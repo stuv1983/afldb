@@ -134,6 +134,9 @@ export default async function PlayerLinksPage(
   const rawBand = firstValue(params.band) ?? '';
   const band = isConfidenceBand(rawBand) ? rawBand : undefined;
   const bulkOnly = firstValue(params.bulk) === '1';
+  // AFLDB-ISSUE-382 D-382-1 (a): zero-game draft rows with no name, alias or
+  // punctuation-loosened candidate are hidden unless this is exactly 'show'.
+  const showZeroGame = firstValue(params.zeroGame) === 'show';
 
   const [unresolved, vetted, suggestions, bestByEntity] = await Promise.all([
     listUnresolvedLinks(table),
@@ -163,18 +166,27 @@ export default async function PlayerLinksPage(
     return true;
   });
 
+  // AFLDB-ISSUE-382 D-382-1 (a): hide the zero-game, no-candidate draft rows
+  // by default. Done here, after the entity dedupe and before the search
+  // filter, so the band counts, the bulk count and pagination all describe
+  // the same set. A row from a caller that does not set the flag (undefined)
+  // is never hidden. Nothing is linked, vetted or written by hiding.
+  const isZeroGameNoCandidate = (r: (typeof queue)[number]) => r.hiddenByDefault === true;
+  const visibleQueue = showZeroGame ? queue : queue.filter((r) => !isZeroGameNoCandidate(r));
+
   // Search by player name or record context (see changeLog.md).
   // AFLDB-ISSUE-380: Unicode space separators (DraftGuru names carry U+00A0)
   // compare as an ordinary space on both sides; still a case-insensitive
   // substring test.
   const searchKey = canonicalSpaces(queryLower);
-  const searched = searchKey
-    ? queue.filter(
-        (r) =>
-          canonicalSpaces(r.playerName).toLowerCase().includes(searchKey) ||
-          (r.context && canonicalSpaces(r.context).toLowerCase().includes(searchKey)),
-      )
-    : queue;
+  const matchesSearch = (r: (typeof queue)[number]) =>
+    !searchKey
+    || canonicalSpaces(r.playerName).toLowerCase().includes(searchKey)
+    || (r.context && canonicalSpaces(r.context).toLowerCase().includes(searchKey));
+  const searched = visibleQueue.filter(matchesSearch);
+  // How many zero-game rows the current table/search scope holds, for the
+  // notice: hidden when collapsed, shown when expanded.
+  const zeroGameCount = queue.filter((r) => isZeroGameNoCandidate(r) && matchesSearch(r)).length;
 
   // Suggestions are keyed on the resolution entity, so every draft pick
   // belonging to one draft_person reads the same cached decision.
@@ -242,7 +254,8 @@ export default async function PlayerLinksPage(
   const hrefWith = (overrides: Record<string, string | undefined>) => {
     const qParams = new URLSearchParams();
     const merged: Record<string, string | undefined> = {
-      table, q: query || undefined, band, bulk: bulkOnly ? '1' : undefined, ...overrides,
+      table, q: query || undefined, band, bulk: bulkOnly ? '1' : undefined,
+      zeroGame: showZeroGame ? 'show' : undefined, ...overrides,
     };
     for (const [key, value] of Object.entries(merged)) {
       if (value) qParams.set(key, value);
@@ -252,6 +265,7 @@ export default async function PlayerLinksPage(
   };
 
   const pageHref = (p: number) => hrefWith({ page: String(p) });
+  const zeroGameNoun = `${formatNumber(zeroGameCount)} zero-game draft ${zeroGameCount === 1 ? 'row' : 'rows'}`;
 
   const suggestionsByTarget = new Map<string, typeof suggestions>();
   for (const s of suggestions) {
@@ -365,6 +379,7 @@ export default async function PlayerLinksPage(
         }}
       >
         {table && <input type="hidden" name="table" value={table} />}
+        {showZeroGame && <input type="hidden" name="zeroGame" value="show" />}
         <input
           type="search"
           name="q"
@@ -382,7 +397,7 @@ export default async function PlayerLinksPage(
         </button>
         {query && (
           <Link
-            href={table ? `/admin/player-links?table=${table}` : '/admin/player-links'}
+            href={hrefWith({ q: undefined, band: undefined, bulk: undefined })}
             style={{ fontSize: '0.9rem', color: 'var(--muted, #666)', marginLeft: '0.25rem' }}
           >
             Clear
@@ -394,13 +409,13 @@ export default async function PlayerLinksPage(
       <nav className="section" aria-label="Filter">
         {table === undefined
           ? <strong aria-current="true">All tables</strong>
-          : <Link href={query ? `/admin/player-links?q=${encodeURIComponent(query)}` : '/admin/player-links'}>All tables</Link>}
+          : <Link href={hrefWith({ table: undefined, band: undefined, bulk: undefined })}>All tables</Link>}
         {LINK_TARGET_TABLES.map((t) => (
           <span key={t}>
             {' · '}
             {table === t
               ? <strong aria-current="true">{TABLE_LABELS[t]}</strong>
-              : <Link href={`/admin/player-links?table=${t}${query ? `&q=${encodeURIComponent(query)}` : ''}`}>{TABLE_LABELS[t]}</Link>}
+              : <Link href={hrefWith({ table: t, band: undefined, bulk: undefined })}>{TABLE_LABELS[t]}</Link>}
           </span>
         ))}
         <span>
@@ -490,6 +505,19 @@ export default async function PlayerLinksPage(
             the link itself still happens below, against a player you have verified.
           </p>
         </section>
+      )}
+
+      {/* AFLDB-ISSUE-382 D-382-1 (a): the one control for the zero-game filter.
+          A real link; it keeps every other filter and resets to page 1. */}
+      {zeroGameCount > 0 && (
+        <p className="section-note" data-zero-game-notice={showZeroGame ? 'shown' : 'hidden'}>
+          {showZeroGame
+            ? `Showing ${zeroGameNoun} with no name or alias candidate. `
+            : `${zeroGameNoun} with no name or alias candidate ${zeroGameCount === 1 ? 'is' : 'are'} hidden. `}
+          {showZeroGame
+            ? <Link href={hrefWith({ zeroGame: undefined })}>Hide them</Link>
+            : <Link href={hrefWith({ zeroGame: 'show' })}>Show them</Link>}
+        </p>
       )}
 
       {pager}

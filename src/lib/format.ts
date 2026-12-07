@@ -136,6 +136,25 @@ export function formatRoundShort(
   return ROUND_SHORT[roundType] ?? fallback ?? roundType;
 }
 
+/**
+ * AFLDB-ISSUE-384 (owner decision, 7 Dec 2026): a cited record keeps the
+ * source's round label verbatim, and AFLDB's round is added beside it where
+ * the two differ. From 2024 the sources number the Opening Round apart, so
+ * their round N is AFLDB round N+1. Returns "AFLDB Round N" only when the row
+ * has a linked home-and-away match whose round number differs numerically
+ * from a numeric source label; a non-numeric label (a final) or a row with
+ * no linked match keeps the source label alone (null).
+ */
+export function aflDbRoundAside(
+  roundRaw: string | null,
+  matchRoundNumber: number | null,
+): string | null {
+  if (matchRoundNumber === null || roundRaw === null) return null;
+  const label = roundRaw.trim();
+  if (!/^\d+$/.test(label)) return null;
+  return Number(label) === matchRoundNumber ? null : `AFLDB Round ${matchRoundNumber}`;
+}
+
 export function formatDate(value: Date | string | null): string {
   if (!value) return NOT_RECORDED;
   const date = typeof value === 'string' ? new Date(value) : value;

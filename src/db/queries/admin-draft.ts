@@ -1830,7 +1830,9 @@ export function needsPlayerLinkReview(
  * is the person-grained contract, not a near miss.
  */
 export function playerLinksHref(row: { playerNameRaw: string }): string {
-  return `/admin/player-links?table=draft_picks&q=${encodeURIComponent(row.playerNameRaw)}`;
+  // `zeroGame=show` (AFLDB-ISSUE-382): this link names one specific pick, so it
+  // must reach it even when the queue hides zero-game rows with no candidate.
+  return `/admin/player-links?table=draft_picks&q=${encodeURIComponent(row.playerNameRaw)}&zeroGame=show`;
 }
 
 export type DraftAdminListFilters = {

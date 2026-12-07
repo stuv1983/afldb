@@ -19,7 +19,7 @@ import {
   getFirstKickGoalSummary,
   type FirstKickGoalHighlight,
 } from '@/db/queries/player-achievements';
-import { clubPath, formatNumber, isLinked, matchPath, playerPath, seasonPath } from '@/lib/format';
+import { aflDbRoundAside, clubPath, formatNumber, isLinked, matchPath, playerPath, seasonPath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
 import { clubOptions } from '@/search/list-filters';
 import { type FilterField, parseFilterValues } from '@/search/table-filters';
@@ -51,7 +51,19 @@ function HighlightNote({ highlight }: { highlight: FirstKickGoalHighlight }) {
       {highlight.matchId !== null
         ? <Link href={matchPath(highlight.matchId)}>{highlight.roundRaw}</Link>
         : highlight.roundRaw}
+      <RoundAside roundRaw={highlight.roundRaw} matchRoundNumber={highlight.matchRoundNumber} />
     </div>
+  );
+}
+
+/** " (AFLDB Round N)" beside the source's round where they differ (AFLDB-ISSUE-384). */
+function RoundAside({ roundRaw, matchRoundNumber }: { roundRaw: string; matchRoundNumber: number | null }) {
+  const aside = aflDbRoundAside(roundRaw, matchRoundNumber);
+  return aside === null ? null : (
+    <>
+      {' '}
+      <span className="muted">({aside})</span>
+    </>
   );
 }
 
@@ -163,6 +175,7 @@ export default async function FirstKickGoalPage({
                       {r.matchId !== null
                         ? <Link href={matchPath(r.matchId)}>{r.roundRaw}</Link>
                         : r.roundRaw}
+                      <RoundAside roundRaw={r.roundRaw} matchRoundNumber={r.matchRoundNumber} />
                     </td>
                     <td>
                       {r.opponentSlug && r.opponentName

@@ -543,9 +543,9 @@ describe('Stage 2: needsPlayerLinkReview / playerLinksHref (the §18 deep link)'
     expect(needsPlayerLinkReview({ provenance: 'draftguru', linkStatusValue: 'unique' })).toBe(false);
   });
 
-  it('builds only the two parameters /admin/player-links actually supports', () => {
+  it('builds only parameters /admin/player-links actually supports, and reveals zero-game rows (AFLDB-ISSUE-382)', () => {
     expect(playerLinksHref({ playerNameRaw: 'Chris Fagan' }))
-      .toBe('/admin/player-links?table=draft_picks&q=Chris%20Fagan');
+      .toBe('/admin/player-links?table=draft_picks&q=Chris%20Fagan&zeroGame=show');
   });
 
   it('encodes a name that would otherwise alter the query string', () => {
@@ -553,7 +553,7 @@ describe('Stage 2: needsPlayerLinkReview / playerLinksHref (the §18 deep link)'
     expect(href.startsWith('/admin/player-links?table=draft_picks&q=')).toBe(true);
     // One `q`, no injected parameter, and the name survives a round trip.
     const url = new URL(href, 'https://example.invalid');
-    expect([...url.searchParams.keys()]).toEqual(['table', 'q']);
+    expect([...url.searchParams.keys()]).toEqual(['table', 'q', 'zeroGame']);
     expect(url.searchParams.get('q')).toBe("O'Brien & Sons #1");
   });
 });
