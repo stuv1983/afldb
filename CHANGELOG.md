@@ -37,6 +37,7 @@ commit.
 - Each importer refuses before writing if a held-out row is already stored, because its reload would otherwise delete that row. It also refuses with no matches loaded, with nothing left to load, or in a mode without a database.
 - `tools/db/rebuild-test.ts` runs the awards and first-kick-goal stages with the flag. FINAL VALIDATION expects only the rows up to the accepted last season (`under22RowsThrough()`, `firstKickGoalIdsThrough()`), and `award_winners_after_accepted_last_season` no longer exempts 22 Under 22.
 - No change for 2026: the accepted baseline `c2-2026-final-core-v1` ends at 2026, so nothing is held out. `docs/deployment.md` documents the flag.
+- Review follow-up (7 December 2026; `c54dc198`): the promotion checker's first-kick-goal gate bounds the tracked manifest the same way. An id for a season later than the checked database's `max(matches.season)` is reported as held out, not `missing`. It is still a STOP when the target holds that record and the candidate does not.
 - **Tests:** on streamanator, 2,851 passed and 21 skipped across 15 focused files, including `tests/db-test-rebuild.test.ts`, `tests/under-22-importer.test.ts` and `tests/first-kick-goal-source.test.ts`. Throwaway PG16 fixtures exercised both importers' split and refusal paths. An isolated rebuild on streamanator (`--target isolated`, `c2-2026-final-core-v1`) passed all 91 FINAL VALIDATION checks with nothing held out. It linked the 2026 22 Under 22 team 22/22 and the 2026 first-kick-goal records 4/4.
 
 ### ISSUE-381: Import safety for re-running the awards and first-kick-goal stages (7 December 2026; `20f9137c`, not deployed; issue resolved)
@@ -68,6 +69,8 @@ commit.
 - **Stored-row repair.** New `tools/rebuild/draftguru/repair_brisbane_clubs.py` (`plan`/`apply`/`verify`/`rollback`) brings already-loaded rows into line with the same function. It changes only a NULL `draft_picks.club_id`, binds the apply to a reviewed plan digest and database, and is idempotent. Rehearsed on a disposable copy of `afldb_dev`, then executed on `afldb_test` and `afldb_dev` (above); not run on production.
 - **Tests:** the `bridge_import_gate.py` byte pins (`tests/gap029-rookie-selections.test.ts`, `tests/v2-season-seal.test.ts`) now name the reviewed D-379-7 bytes `c61eb5fb…` instead of the GAP-029 `fbce43f7…`; the production-refusal assertions are unchanged. The DraftGuru B2-2b contract test pins the D-379-1 rule. Verified: integration 30/30, typecheck clean, live read-only plans on `afldb_test` and `afldb_dev` both `0ca0561a…`.
 - **Not changed:** the two deferred rows, `club_name_raw`, and the ISSUE-336 insert tool (it still writes NULL for its three 2009 production rows; the production repair covers them).
+
+- Review follow-up (7 December 2026; `c54dc198`): `repair_brisbane_clubs.py rollback` asserts the database before it opens its audit batch, so a wrong DSN receives no `import_batches` row. The script's bytes changed; a production S4 packet must re-pin and re-rehearse them.
 
 ### ISSUE-379 S3: DraftGuru draft links re-applied on `afldb_test` and `afldb_dev` from fresh per-target bridge children (6 December 2026; owner decision D-379-7; draft PR; issue open)
 

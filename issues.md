@@ -56478,6 +56478,12 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
     - production pages may show the old unlinked rendering until their ISR entries expire;
     - the production backup `afldb-i381-20261207` was not restore-tested;
     - the 2025 22 Under 22 row "Dan Curtin" (`22under22:2025:ic:3`) is `unmatched` with 0 candidates on both DEV and production, and was not investigated.
+- **Review follow-up, 2026-12-07 (PR #23 review finding 1; `c54dc198`).** D-381-2 bounded FINAL VALIDATION but not the promotion checker: `gateFirstKickGoalIdentities` (`tools/db/promotion-check.ts`) still expected the whole tracked manifest, so the first held-out id (2027) would have failed the `source`, `candidate` and `production` phases with `STOP missing`.
+  - Fix: when the gate uses the tracked manifest and the subject has matches, it reads the subject's `max(matches.season)` and treats active ids for a later season (`trackedIdsAfterSeason`, `tools/records/first-kick-goal-source.ts`) as held out, not missing. They are reported in a `note` line.
+  - Unchanged on purpose: a held-out id the target holds and the candidate lacks is still `targetMissing` and a STOP, because the promotion would delete it. A subject with no matches, or no `matches` table, is still held to the full manifest.
+  - Effect today: none (the accepted baseline ends at 2026, so nothing is held out).
+  - Test: `tests/db-promotion-check.test.ts`, new case "AFLDB-ISSUE-381 D-381-2: an id for a season after the last loaded one is held out, not missing".
+  - Validation (streamanator, `git archive eff5a337` plus the five edited files, Node 22.23.2, workspace `/mnt/ssd/afldb-i379-review-20261207`, deleted afterwards): `npx vitest run` on `db-promotion-check`, `first-kick-goal-source` and `draftguru-import` passed 550 with 8 skipped; the new case ran and passed; `npx tsc --noEmit` exit 0. LF sha256: `promotion-check.ts` `d0b900b8…`, `first-kick-goal-source.ts` `03f9e1b3…`. Not run: the full suite, and the gate against a real database.
 
 ## AFLDB-ISSUE-382 — Player Links queue is dominated by zero-game draft persons with no canonical record
 

@@ -618,6 +618,15 @@ to the tree that was tested (`0c25749e` plus the acquisition-test fix below; sta
 The bytes the approval names are unchanged from the rehearsal (LF sha256): contract `1d3e38ff…`, `import_draftguru.py`
 `261e75e8…`, `repair_brisbane_clubs.py` `b63571dd…`. The records follow in a separate commit.
 
+**Amended 7 Dec 2026 (PR #23 review finding 2; `c54dc198`).** `repair_brisbane_clubs.py` no longer has the
+`b63571dd…` bytes; it is now `2d09dacd…` (LF sha256). `tests/draftguru-import.test.ts` pins the assert-before-batch order for
+`apply` and `rollback` and passed on streamanator (workspace `/mnt/ssd/afldb-i379-review-20261207`, deleted afterwards); the changed `rollback`
+path itself has not been run against a database. `rollback` opened `import_batch()`, which commits its audit row on entry, before `undo()` asserted the
+database, so a wrong DSN received a committed `import_batches` row before the refusal. `rollback` now asserts the database in
+a read-only transaction first, as `apply` already did. `plan`, `apply`, `verify` and the club rule are unchanged. The
+`afldb_test` and `afldb_dev` executions and the R0 rehearsal ran on the old bytes; a production S4 packet must name the new
+sha256 and re-run its rehearsal on them.
+
 **The bridge-gate fingerprint (two pins).** `tests/gap029-rookie-selections.test.ts:117` and `tests/v2-season-seal.test.ts:823`
 both pinned `bridge_import_gate.py` at `fbce43f7…558d` (blob `75ab7b9d`, = `main` and `411fa2ae^`). The only commit since then
 to touch the gate is `411fa2ae` (D-379-7): +19 lines, 0 removed, one added lineage, giving `c61eb5fb…bd85` (blob `688444ed`,
