@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-381: A rebuild holds out in-progress-season 22 Under 22 and first-kick-goal rows (7 December 2026; owner decision D-381-2; uncommitted, not deployed; issue open)
+### ISSUE-381: A rebuild holds out in-progress-season 22 Under 22 and first-kick-goal rows (7 December 2026; owner decision D-381-2; `20f9137c`, not deployed; issue resolved)
 
 - `import_awards.py` and `tools/records/import-first-kick-goal.ts` take a new `--hold-out-unloaded-seasons` flag. It leaves out every manifest row for a season later than `max(matches.season)`. Such rows used to load before their season's matches existed: 22 Under 22 rows stored `implausible`, first-kick-goal rows `unmatched`, and nothing re-resolved them.
 - Each importer refuses before writing if a held-out row is already stored, because its reload would otherwise delete that row. It also refuses with no matches loaded, with nothing left to load, or in a mode without a database.
@@ -23,7 +23,7 @@ commit.
 - No change for 2026: the accepted baseline `c2-2026-final-core-v1` ends at 2026, so nothing is held out. `docs/deployment.md` documents the flag.
 - **Tests:** on streamanator, 2,851 passed and 21 skipped across 15 focused files, including `tests/db-test-rebuild.test.ts`, `tests/under-22-importer.test.ts` and `tests/first-kick-goal-source.test.ts`. Throwaway PG16 fixtures exercised both importers' split and refusal paths. An isolated rebuild on streamanator (`--target isolated`, `c2-2026-final-core-v1`) passed all 91 FINAL VALIDATION checks with nothing held out. It linked the 2026 22 Under 22 team 22/22 and the 2026 first-kick-goal records 4/4.
 
-### ISSUE-381: Import safety for re-running the awards and first-kick-goal stages (7 December 2026; uncommitted, not deployed; issue open)
+### ISSUE-381: Import safety for re-running the awards and first-kick-goal stages (7 December 2026; `20f9137c`, not deployed; issue resolved)
 
 - `tools/migration/common.py` `load_env()` honours `AFLDB_SKIP_DOTENV=1` as the Node loader does (AFLDB-ISSUE-244 F029), so a Python importer run by a systemd wrapper cannot restore stripped credentials from `.env`.
 - `tools/records/import-first-kick-goal.ts` drops its private `.env` reader for the shared `tools/current-season/load-env.ts` loader, which honours the same flag.
@@ -32,7 +32,7 @@ commit.
 - **Not changed:** no settle wrapper or unit runs either importer. D-381-1 (a scheduled `under_22` re-run after the AFL API settle) was implemented, then withdrawn on 7 Dec because L10 keeps these importers unscheduled; `deploy/afldb-settle-afl-api.sh` and its unit are unchanged.
 - **Tests:** on streamanator, 797 passed and 19 skipped across 11 focused files, including `tests/under-22-importer.test.ts`, `tests/afl-api-ingestion-safety.test.ts`, `tests/first-kick-goal-source.test.ts` and `tests/v2-module-boundaries.test.ts`. The first-kick-goal CLI ran `--validate-only` with `AFLDB_SKIP_DOTENV=1` and no DSN (334 rows, exact manifest join). A throwaway PG16 fixture exercised the confirmed-unlinked SQL and guard.
 
-### ISSUE-381: Awards identity census links six more players (7 December 2026; uncommitted, not loaded anywhere; issue open)
+### ISSUE-381: Awards identity census links six more players (7 December 2026; `20f9137c`, not loaded anywhere; issue resolved)
 
 - `data/awards/player-identity.csv` now gives AFL Tables profiles to bootstrap ids 124 (Martin Leslie), 370 (Simon Hawking), 1172 (David Bain), 1357 (Scott Clayton) and 2219 (Ross Thornton). It also corrects 1830 (Stephen Icke) from `players/S/Steven_Icke.html`, a path no AFL Tables player holds, to `players/S/Stephen_Icke.html`. On the next awards reload or rebuild, their 11 manifest rows link through `PlayerResolver` instead of loading unlinked: three All-Australian, five club best-and-fairest, Gardiner and Sandover Medals, a 1986 National Draft pick 1 and a 1994 Rising Star nomination.
 - **Evidence:** the owner approved each of those 11 rows on DEV on 7 Dec 2026, in each case to the one player holding that profile with no namesake. Icke's path also matches the operator's 2026-09-04 Brownlow adjudication. On DEV these approvals already hold the same players, and a reload keeps them without a disagreement.
