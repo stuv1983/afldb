@@ -139,3 +139,15 @@ The evidence each supports is already recorded in `docs/v2/evidence/issue348-loa
 
 - **Item 3** ("I approve item 3: delete the workspaces"): deleted `/mnt/ssd/afldb/workspaces/closeout-rel-20261208`, `/mnt/ssd/afldb/workspaces/i385-dev-deploy-20261208` and `~/closeout-rel-stage` after checking that no cluster or process used them; DEV's checkout unchanged (`0fed73d1`, no tracked changes). The rehearsal's JSON snapshots are gone; their hashes remain in `release-rehearsal/ev/SNAPSHOTS.SHA256SUMS`.
 - **Item 2** ("I approve item 2: retention as recommended"): executed as recorded in the ISSUE-379 entry; ISSUE-379 resolved.
+
+## 9. ISSUE-387 option B: install procedure (prepared, NOT executed; needs owner approval)
+
+On streamanator as `arm`, after the 9 Dec 03:10 pull has an `END … rc=0` line (otherwise the first run alarms on the stale pull):
+
+1. Confirm the installed file is the old kit: `sha256sum ~/afldb-ops/afldb-settle-check.sh` = `c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896`; keep it as `~/afldb-ops/state/afldb-settle-check.sh.pre-387`.
+2. Copy `deploy/afldb-settle-check.sh` from the merged commit to `~/afldb-ops/afldb-settle-check.sh` (mode 644, as now); `sha256sum` = `8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56`. Not between :15 and :19 past the hour. The crontab line stays as is.
+3. Deliberate test (no production SSH): a temp state dir holding `settle-check.log` with one line three hours old and a copy of `offhost-pull.log`; a stub `ssh` first on `PATH` that prints `AFLDB_SETTLE_STATUS OK`; run the installed script with `AFLDB_OPS_STATE=<temp>` and the crontab's `AFLDB_ALARM_CMD`. Expect exit 1 and one email "AFLDB monitor gap detected …". The owner confirms receipt; then remove the temp dir.
+4. Watch the next :17 run: a new `rc=0` line in `settle-check.log`, nothing new in `settle-catchup.log`.
+
+Rollback: copy `state/afldb-settle-check.sh.pre-387` back (sha256 `c6467ff4…`). The new state files (`settle-catchup.log`, `settle-catchup-pull.alarmed`) are ignored by the old script.
+
