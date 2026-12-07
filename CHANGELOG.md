@@ -15,6 +15,22 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-384: First-kick-goal records link to the right match after an Opening Round and after a Player Links decision (7 December 2026; `6a580aa5` on draft PR #23; not deployed; nothing reloaded on DEV or production; issue open)
+
+- From 2024, in a season with an Opening Round, a numeric source round N now resolves to AFLDB round N+1 only. The rule used to try the exact round first, so fkg-320 (Isaac Kako, 2025, source round 1) was linked to the postponed Gold Coast v Essendon Opening Round game of 27 Aug 2025 instead of his 14 Mar debut. Seasons before 2024 are unchanged; 1991 and 1992 also have a short round 1, and their rows stay on the exact round.
+- The rule lives in `src/lib/ingest/resolve-names.ts` (`findMatchForRound`, `OPENING_ROUND_FIRST_SEASON`) and is shared by the importer and `/admin/player-links`.
+- Linking a first-kick-goal row in `/admin/player-links` now sets `match_id` to the linked player's game in that season and round. It used to write `player_id` only, leaving `match_id` NULL (fkg-331..334 on DEV) or on another player's game.
+- A reload that re-applies a human decision now sets `match_id` for the decided player, or NULL for a confirmed-unlinked row, instead of keeping the match resolved for the source's player.
+- `round_raw` is unchanged: it is still the source's own round label (migration 054).
+- **Tests (streamanator, workspace `/mnt/ssd/afldb-i384-20261207`):**
+  - Before the fix, the new cases failed: unit 3 of 179, and integration 3 of 23 against a copy of the ISSUE-381 isolated rebuild.
+  - After the fix, everything passed: unit `player-link-mutations` + `v2-module-boundaries` 233/233; integration `first-kick-goal-reload-links` 23/23; the 14 related unit files 2,100 passed and 19 skipped; `special-records-replay-parity` 19/19 against the isolated database; `tsc --noEmit` exit 0.
+  - After the importer's reload, exactly 1 of 334 rows changed match (fkg-320: 16829 to 16626).
+
+### ISSUE-357: Install kit alarm command matches the installed, delivery-tested form (7 December 2026; docs only; `872303a7` on draft PR #23; issue open)
+
+- The kit `docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md` §4 now gives `AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh`, in the :47 line and in the delivery test. The old `'/bin/sh …/alarm-email.sh'` ran a bash script under dash and was never delivered; the 6 Dec install amended it with the owner's authority, and the owner confirmed delivery.
+
 ### ISSUE-381: A rebuild holds out in-progress-season 22 Under 22 and first-kick-goal rows (7 December 2026; owner decision D-381-2; `20f9137c`, not deployed; issue resolved)
 
 - `import_awards.py` and `tools/records/import-first-kick-goal.ts` take a new `--hold-out-unloaded-seasons` flag. It leaves out every manifest row for a season later than `max(matches.season)`. Such rows used to load before their season's matches existed: 22 Under 22 rows stored `implausible`, first-kick-goal rows `unmatched`, and nothing re-resolved them.

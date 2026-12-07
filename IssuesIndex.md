@@ -332,8 +332,18 @@ Record: its `issues.md` entry and runbook `issues/closed/AFLDB-ISSUE-344.md`; th
 ### AFLDB-ISSUE-384 — 2026 first-kick-goal rows carry a round number one lower than AFLDB's `round_code`
 
 - **Severity / area:** Low; data, special records.
-- **State:** Open (7 Dec 2026). `player_achievements` 331–334: `round_raw` 1, 10, 18, 19 against debut `round_code` 2, 11, 19, 20; `match_id` NULL. Cause not established.
-- **Next action:** confirm the cause; decide on display and on setting `match_id`.
+- **State:** Open (7 Dec 2026). `player_achievements` 331–334: `round_raw` 1, 10, 18, 19 against debut `round_code` 2, 11, 19, 20; `match_id` NULL.
+  - **Cause established 7 Dec:** the offset is the source's own Opening Round numbering, and `round_raw` keeps it by design.
+  - `match_id` was NULL because `/admin/player-links` wrote `player_id` only.
+  - A second defect was found: the shared round rule tried the exact round first, which put fkg-320 (Kako, 2025) on the postponed 27 Aug Opening Round game instead of his debut.
+  - **Fixed in `6a580aa5` on draft PR #23 (not deployed):** a shared `findMatchForRound` (2024+ Opening Round seasons offset-only; 1991/1992 unchanged), used by Player Links and by the importer's decision re-apply.
+  - Streamanator: the new cases failed before (unit 3/179, integration 3/23) and pass after (233/233, 23/23); tsc exit 0. After the fixed importer's reload, only fkg-320 changed among 334 rows.
+- **Key files:** `src/lib/ingest/resolve-names.ts`, `src/db/queries/player-links.ts`, `tools/records/import-first-kick-goal.ts`.
+- **Next action:**
+  1. Review PR #23.
+  2. Deploy.
+  3. Re-run the first-kick-goal import on DEV, then production. Each is a data write needing its own approval.
+  4. Owner display decision (source label vs AFLDB round).
 
 ### AFLDB-ISSUE-332 — AFL API 2027 season operations (successor of ISSUE-316)
 
@@ -451,6 +461,7 @@ Historical investigation and dated instructions below are retained for provenanc
 
 ### AFLDB-ISSUE-357 — ISR persists a page per non-canonical id spelling and per 404 path
 
+- **7 Dec 2026 (pass):** the kit text is corrected. `docs/v2/evidence/issue357-impl-20261205/INSTALL-KIT.md` §4 now gives `AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh`, the installed and owner-verified form, in both the :47 line and the delivery test, with a dated amendment note; docs only, `872303a7`. The comment in `deploy/afldb-disk-check.sh:11` still names the old form and is left unchanged at its reviewed, installed bytes. Closure is unchanged: assess the 14-day dry-run window no earlier than **Sun 20 Dec 2026** (after the 13:37 AEDT run). Phase B deletion and any beta-gate change are separate owner decisions.
 - **5 Dec (pass):** operating proposal P1–P11 prepared for the owner to approve or amend ([record](docs/v2/evidence/open-issues-pass-20261205/ISSUE-357-OPERATING-PROPOSAL.md)): prune every 15 min as `arm` against the running release's serving tree, a 14-day dry-run phase then at least 7 days of deletes, and an hourly pulled disk-status alarm through the R2 alarm route. Retiring the gate also needs timed prune evidence on a representative backlog, since the 15-min bound assumes each run clears its backlog before the next tick (proposed pass: one timed `--delete` pass over about 138,000 seeded entries in at most 5 min; the trial has not been run). Approval authorises only the reviewed units/wrapper/disk-status PR; installation is separate. The beta gate stays on.
 - **5 Dec, owner decision:** P1–P11 approved for implementation and review only. The timed-cleanup threshold is adopted: one `--delete` pass over about 138,000 aged entries exits 0 within 300 s, and an immediate re-run finds zero eligible entries (the trial has not been run). Installation and retiring the beta gate remain separate owner decisions; the gate stays on ([record](docs/v2/evidence/open-issues-pass-20261205/README.md#owner-decisions-5-dec-2026)).
 
