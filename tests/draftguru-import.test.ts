@@ -456,6 +456,72 @@ describe("DraftGuru importer — fail-closed vocabulary", () => {
     expect(importerSource).toContain('on_unknown_club_slug"] != "HALT"');
   });
 
+  // AFLDB-ISSUE-379 D-379-1: the one owner-decided year-conditional rule, for 'brisbane' only.
+  (hasPython() ? it : it.skip)("resolves 'brisbane' by the D-379-1 era rule and halts outside it", () => {
+    const script = [
+      "import json, sys",
+      "sys.path.insert(0, 'tools/rebuild/draftguru'); sys.path.insert(0, 'tools/migration')",
+      "import import_draftguru as imp",
+      "contract = json.load(open('tools/rebuild/draftguru/draftguru-contract.json', encoding='utf-8'))",
+      "slugs, dn = imp.load_club_rules(contract)",
+      "U = 'https://www.draftguru.com.au/players/{}/1'.format",
+      "def r(slug, year, url='x', kind='national'):",
+      "    try:",
+      "        return imp.resolve_club_slug(slug, draft_year=year, player_url=url, draft_kind=kind,",
+      "                                     club_slugs=slugs, deliberate_null=dn, where='t')",
+      "    except imp.ImportFailure as e:",
+      "        return 'HALT'",
+      "out = {",
+      "  'b1986': r('brisbane', 1986), 'b1995': r('brisbane', 1995, kind='trade'),",
+      "  'b1997': r('brisbane', 1997, kind='rookie'), 'b2025': r('brisbane', 2025),",
+      "  'bamford': r('brisbane', 1996, U('scott_bamford'), 'pre_draft'),",
+      "  'molloy': r('brisbane', 1996, U('jarrod_molloy'), 'pre_draft'),",
+      "  'hilton': r('brisbane', 1996, U('rory_hilton'), 'national'),",
+      "  'notting': r('brisbane', 1996, U('tim_notting'), 'national'),",
+      "  'other1996': r('brisbane', 1996, U('someone_else'), 'national'),",
+      "  'hiltonWrongKind': r('brisbane', 1996, U('rory_hilton'), 'rookie'),",
+      "  'collingwood1996': r('collingwood', 1996), 'unknown': r('fitzroy-lions', 2000),",
+      "  'keys': len(dn['brisbane']['keys']),",
+      "}",
+      "try:",
+      "    imp.check_era_keys_matched(dn, {})",
+      "    out['unmatched'] = 'ok'",
+      "except imp.ImportFailure:",
+      "    out['unmatched'] = 'HALT'",
+      "bad = json.loads(json.dumps(contract))",
+      "era = bad['club_resolution']['deliberate_null'][0]['era_resolution']",
+      "era['by_draft_year'][1]['from'] = 1995",
+      "try:",
+      "    imp.load_club_rules(bad); out['overlap'] = 'ok'",
+      "except imp.ImportFailure:",
+      "    out['overlap'] = 'HALT'",
+      "print(json.dumps(out, sort_keys=True))",
+    ].join("\n");
+    const run = spawnSync(python, ["-c", script], { encoding: "utf8", cwd: root });
+    expect(run.stderr).toBe("");
+    expect(JSON.parse(run.stdout)).toEqual({
+      b1986: "brisbane-bears", b1995: "brisbane-bears", b1997: "brisbane-lions",
+      b2025: "brisbane-lions", bamford: "brisbane-lions", molloy: "brisbane-lions",
+      hilton: null, notting: null, other1996: "HALT", hiltonWrongKind: "HALT",
+      collingwood1996: "collingwood", unknown: "HALT", keys: 10, unmatched: "HALT",
+      overlap: "HALT",
+    });
+    // the importer and the stored-row repair call the same resolver
+    const repair = readFileSync(join(root, "tools", "rebuild", "draftguru",
+      "repair_brisbane_clubs.py"), "utf8");
+    expect(repair).toContain("imp.resolve_club_slug(");
+    expect(repair).toContain("imp.load_club_rules(");
+    // Every writing path asserts the database BEFORE import_batch(), which commits its audit
+    // row on entry: a wrong DSN must receive nothing, the batch row included.
+    for (const command of ["def cmd_apply(", "def cmd_rollback("]) {
+      const body = repair.slice(repair.indexOf(command));
+      const asserted = body.indexOf("assert_database(cur, args.expect_database)");
+      expect(asserted, command).toBeGreaterThan(-1);
+      expect(asserted, command).toBeLessThan(body.indexOf("with import_batch("));
+    }
+    expect(importerSource).toContain("club_slug = resolve_club_slug(");
+  });
+
   it("halts on a signing head outside the closed vocabulary", () => {
     expect(importerSource).toContain("the closed vocabulary");
     expect(importerSource).toContain("if kind is not None and kind not in signing_vocab:");

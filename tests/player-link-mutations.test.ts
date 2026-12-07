@@ -473,6 +473,61 @@ describe('22Under22 award-winner resolution', () => {
     expect(text).toContain('JOIN awards a ON a.id = w.award_id');
   });
 
+  it('AFLDB-ISSUE-382: every branch carries hiddenByDefault, and the draft rule is computed live from one pinned loosening', async () => {
+    mocks.sql.mockImplementation((strings: TemplateStringsArray, ...values: unknown[]) => {
+      const text = compact(strings);
+      if (text.startsWith('q."targetTable"')) return { text, values };
+      return Promise.resolve([]);
+    });
+
+    await listUnresolvedLinks();
+    const texts = mocks.sql.mock.calls.map(([strings]) => compact(strings as TemplateStringsArray));
+    const outer = texts.find((t) => t.includes('FROM award_winners w'));
+    expect(outer).toBeDefined();
+    const text = outer!;
+
+    // A boolean on EVERY UNION branch: the first names it, the other five are FALSE,
+    // and the draft branch computes it.
+    expect(text).toContain('FALSE AS "hiddenByDefault"');
+    for (const branch of [
+      "'award_nominations', n.id, FALSE",
+      "'hall_of_fame', h.id, FALSE",
+      "'honour_team_members', m.id, FALSE",
+      "'captaincies', cp.id, FALSE",
+      "'player_achievements', pa.id, FALSE",
+    ]) {
+      expect(text).toContain(branch);
+    }
+
+    // The draft rule: the person must exist and report exactly 0 games (NULL stays
+    // visible: COALESCE(..., FALSE)), and the loosened name must be absent from an
+    // uncorrelated set of player names and aliases (a hash probe, no correlated LIKE).
+    expect(text).toContain('LEFT JOIN draft_persons per ON per.id = dp.draft_person_id');
+    expect(text).toContain('per.reported_games = 0');
+    expect(text).toMatch(/COALESCE\( per\.reported_games = 0 AND .* <> '' AND NOT \(/);
+    expect(text).toContain('FROM players p');
+    expect(text).toContain('FROM player_name_aliases a');
+    expect(text).toContain("WHERE k.loose_key <> ''");
+    expect(text).not.toMatch(/\bLIKE\b/);
+    // Live: never the candidate cache (an absent cache row is not an absent player).
+    expect(text).not.toContain('player_link_match_candidates');
+    // The dashboard count and the queue still read the same, unfiltered list: the
+    // hiding is a page concern, so no WHERE on the flag exists in SQL.
+    expect(text).not.toContain('"hiddenByDefault" =');
+    expect(text).not.toContain('WHERE q."hiddenByDefault"');
+
+    // The loosening is defined ONCE and applied to all three operands (the draft
+    // person's name twice: the non-empty guard and the IN probe; players; aliases);
+    // the rule is the pinned one (strip every non-alphanumeric character, spaces included).
+    const loosen = texts.filter((t) => t.startsWith('regexp_replace('));
+    expect(loosen).toHaveLength(4);
+    expect(new Set(loosen).size).toBe(1);
+    expect(loosen[0]).toBe("regexp_replace(?, '[^[:alnum:]]', '', 'g')");
+    expect(texts).toContain('afldb_normalise_name(per.display_name_raw)');
+    expect(texts).toContain('p.search_name');
+    expect(texts).toContain('a.search_alias');
+  });
+
   it('locks and resolves an unmatched 22Under22 award_winners row by numeric id', async () => {
     const { tx, seen } = fakeTransaction((text) => {
       if (text.startsWith('SELECT link_status_value::text')) {
@@ -506,6 +561,81 @@ describe('22Under22 award-winner resolution', () => {
       'Verified against the annual team source.',
       'manual', null, null,
     ]);
+  });
+
+  /**
+   * A first-kick-goal link transaction. `games` maps an AFLDB round_code to the player's match id in
+   * that round; `openingRound` is the season's short-round-1 shape.
+   */
+  function firstKickLink(season: number, roundRaw: string, games: Record<string, number>, openingRound: boolean) {
+    return fakeTransaction((text, values) => {
+      if (text.startsWith('SELECT link_status_value::text')) return [{ status: 'unmatched' }];
+      if (text.startsWith('SELECT season, round_raw AS "roundRaw" FROM player_achievements')) {
+        return [{ season, roundRaw }];
+      }
+      if (text.startsWith('SELECT COALESCE(')) return [{ hasOpeningRound: openingRound }];
+      if (text.startsWith('SELECT pms.match_id')) {
+        const matchId = games[String(values[2])];
+        return matchId === undefined ? [] : [{ matchId }];
+      }
+      return [];
+    });
+  }
+
+  async function linkedMatchId(seen: SeenQuery[]): Promise<unknown> {
+    return seen.find((query) => query.text.startsWith('UPDATE player_achievements SET match_id'))?.values;
+  }
+
+  it('derives match_id when it links a first-kick-goal row, Opening Round offset included (AFLDB-ISSUE-384)', async () => {
+    // fkg-320's shape (Isaac Kako, 2025): the source's round 1 is AFLDB round 2 (his 14 Mar
+    // debut, 16626). He ALSO played AFLDB round 1, the postponed Opening Round game of 27 Aug
+    // (16829), which the old exact-round-first rule picked.
+    const { tx, seen } = firstKickLink(2025, '1', { 1: 16829, 2: 16626 }, true);
+    installImportClient(tx);
+
+    const result = await resolveLink({
+      targetTable: 'player_achievements',
+      targetId: 320,
+      playerId: 6105,
+      adminUserId: 5,
+      note: 'Same player as the debut match.',
+    });
+
+    expect(result).toEqual({ ok: true });
+    const link = seen.find((query) => query.text.startsWith('UPDATE ?'));
+    expect(link?.values).toEqual([{ identifier: 'player_achievements' }, 6105, 320]);
+    expect(await linkedMatchId(seen)).toEqual([16626, 320]);
+  });
+
+  it('keeps the exact round before 2024, even in a season with a short round 1 (AFLDB-ISSUE-384)', async () => {
+    // fkg-112's shape (1992, source round 2): 1992 has a 4-game round 1, but its source rounds
+    // are AFLDB's own. Exact 10306 is right; the offset would give 10312.
+    const { tx, seen } = firstKickLink(1992, '2', { 2: 10306, 3: 10312 }, true);
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 112, playerId: 584, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([10306, 112]);
+  });
+
+  it('sets match_id NULL when the linked player has no game in that round', async () => {
+    const { tx, seen } = firstKickLink(2026, '10', { 3: 1 }, true);
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 332, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([null, 332]);
+  });
+
+  it('leaves match_id alone when it links a row of another table', async () => {
+    const { tx, seen } = fakeTransaction((text) => (
+      text.startsWith('SELECT link_status_value::text') ? [{ status: 'unmatched' }] : []
+    ));
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'award_winners', targetId: 412, playerId: 77, adminUserId: 5, note: 'x' });
+
+    expect(seen.some((query) => query.text.includes('match_id'))).toBe(false);
   });
 });
 

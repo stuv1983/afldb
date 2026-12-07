@@ -28,6 +28,7 @@ import {
 } from '@/db/queries/players';
 import {
   NOT_RECORDED,
+  aflDbRoundAside,
   awardPath,
   awardSeasonPath,
   brownlowStatusNote,
@@ -406,7 +407,13 @@ export default async function PlayerPage({
                   </Link>
                 </strong>
                 {' — '}
-                {honours.firstKickGoal.roundRaw ? `Round ${honours.firstKickGoal.roundRaw}, ` : ''}
+                {honours.firstKickGoal.roundRaw
+                  ? (() => {
+                      // AFLDB-ISSUE-384: the source's round, plus AFLDB's where they differ.
+                      const aside = aflDbRoundAside(honours.firstKickGoal.roundRaw, honours.firstKickGoal.matchRoundNumber);
+                      return `Round ${honours.firstKickGoal.roundRaw}${aside ? ` (${aside})` : ''}, `;
+                    })()
+                  : ''}
                 {honours.firstKickGoal.season}
                 {honours.firstKickGoal.clubSlug && honours.firstKickGoal.clubName && (
                   <>

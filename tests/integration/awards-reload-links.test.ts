@@ -116,7 +116,7 @@ const canRunAllAustralianImporter = canSpawnPython
   && existsSync(ALL_AUSTRALIAN_CSV)
   && importRole.isConfigured;
 // AFLDB-ISSUE-112 phase 6: club best-and-fairest is legacy-free like the five
-// slices above, and additionally tracks its own 19 bf-* award definitions.
+// slices above, and additionally tracks its own 20 bf-* award definitions.
 const canRunClubBfImporter = canSpawnPython
   && existsSync(CLUB_BF_CSV)
   && existsSync(CLUB_BF_DEFS_CSV)
@@ -2315,9 +2315,9 @@ describe.skipIf(!canRunAllAustralianImporter)(
  * AFLDB-ISSUE-112 phase 6: the club best-and-fairest family, run with
  * AFLDB_LEGACY_SQLITE forced unset. It differs from the five earlier slices
  * in one structural way worth exercising: it is the first family that also
- * loads its own award *definitions* from a tracked manifest (19 bf-* rows),
+ * loads its own award *definitions* from a tracked manifest (20 bf-* rows),
  * rather than depending on a prior legacy 'awards' run to create them. It
- * targets award_winners (scoped by award_id IN (the 19 bf-*) AND
+ * targets award_winners (scoped by award_id IN (the 20 bf-*) AND
  * source_id = draftguru); it carries legitimately-tied seasons (>1 winner
  * row) that must survive as distinct rows; and the source's own club string
  * is re-resolved season-aware, so a pre-merger winner lands on the era
@@ -2334,7 +2334,8 @@ describe.skipIf(!canRunClubBfImporter)(
       { srid: 'bf-sydney:1980:1636', slug: 'south-melbourne' },
       { srid: 'bf-western-bulldogs:1980:1722', slug: 'footscray' },
       { srid: 'bf-western-bulldogs:1997:1740', slug: 'western-bulldogs' },
-      { srid: 'bf-brisbane:1990:1057', slug: 'brisbane-bears' },
+      // AFLDB-ISSUE-383: the Bears era is its own award, bf-brisbane-bears.
+      { srid: 'bf-brisbane-bears:1990:1057', slug: 'brisbane-bears' },
       { srid: 'bf-brisbane:1997:1065', slug: 'brisbane-lions' },
       { srid: 'bf-north-melbourne:1999:1482', slug: 'kangaroos' },
       { srid: 'bf-north-melbourne:2008:1491', slug: 'north-melbourne' },
@@ -2356,7 +2357,7 @@ describe.skipIf(!canRunClubBfImporter)(
     // staler/fresher players table is missing some — those load unlinked via
     // the preserved valid-player guard. Parity is stated against this number.
     let expectedLinked = 0;
-    // Whether this block created the 19 bf-* award definitions (a canonically
+    // Whether this block created the 20 bf-* award definitions (a canonically
     // rebuilt afldb_test has none). If so, afterAll removes them again and
     // ON DELETE CASCADE clears the winners this block loaded.
     let seededDefinitions = false;
@@ -2444,7 +2445,7 @@ describe.skipIf(!canRunClubBfImporter)(
       return { ...row, tiedSeasons: tied };
     }
 
-    it('reloads the full 752-row manifest plus 19 definitions with AFLDB_LEGACY_SQLITE unset', async () => {
+    it('reloads the full 752-row manifest plus 20 definitions with AFLDB_LEGACY_SQLITE unset', async () => {
       const [before] = await sql<{ id: string }[]>`
         SELECT coalesce(max(id), 0)::text AS id FROM import_batches
       `;
@@ -2455,7 +2456,7 @@ describe.skipIf(!canRunClubBfImporter)(
       expect(run.status, importRole.diagnostics(run)).toBe(0);
 
       bfAwardIds = await loadBfAwardIds();
-      expect(bfAwardIds).toHaveLength(19);
+      expect(bfAwardIds).toHaveLength(20);
 
       const [batch] = await sql<{
         status: string; recordsRejected: string;
@@ -2479,7 +2480,7 @@ describe.skipIf(!canRunClubBfImporter)(
         SELECT slug, first_season AS first, last_season AS last
           FROM awards WHERE category = 'club_best_and_fairest'
       `;
-      expect(defs).toHaveLength(19);
+      expect(defs).toHaveLength(20);
       for (const def of defs) {
         const [span] = await sql<{ mn: number; mx: number }[]>`
           SELECT min(season)::int AS mn, max(season)::int AS mx
@@ -2491,7 +2492,7 @@ describe.skipIf(!canRunClubBfImporter)(
 
       const counts = await scopedCount();
       expect(counts).toMatchObject({
-        total: 752, awards: 19, seasons: 46, tiedSeasons: 25,
+        total: 752, awards: 20, seasons: 46, tiedSeasons: 25,
       });
       expect(counts.linked).toBe(expectedLinked);
       expect(counts.unlinked).toBe(752 - expectedLinked);

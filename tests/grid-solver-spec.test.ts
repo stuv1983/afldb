@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { DRAFT_CATEGORIES, DRAFTED_KINDS } from '@/lib/draft-categories';
 import { encodeUrlState } from '@/lib/urlState';
 import {
   DEFAULT_BOARD_STATE,
@@ -193,5 +194,42 @@ describe('draft type vocabulary (AFLDB-ISSUE-221)', () => {
     expect(draftTypeLabel('National Draft')).toBe('National Draft');
     expect(draftTypeLabel('free_agency')).toBe('Free Agency');
     expect(draftTypeLabel('bogus')).toBe('bogus');
+  });
+});
+
+describe('"drafted" means a selection in an eligible draft (AFLDB-ISSUE-379 D-379-2)', () => {
+  it('counts the National, Rookie, Pre-Season, Mid-Season and Mini-Draft selections and nothing else', () => {
+    expect([...DRAFTED_KINDS].sort()).toEqual(['midseason', 'mini_draft', 'national', 'preseason', 'rookie']);
+  });
+
+  it('leaves out every signing and list move, which only the clues that name them answer', () => {
+    for (const kind of ['pre_draft', 'post_draft', 'trade', 'free_agency', 'training_squad_selection']) {
+      expect(DRAFTED_KINDS, kind).not.toContain(kind);
+    }
+  });
+
+  it('takes the list from DRAFT_CATEGORIES, every drafted kind being a numbered draft kind', () => {
+    for (const kind of DRAFTED_KINDS) {
+      expect(DRAFT_CATEGORIES.find((c) => c.kind === kind)?.numbered, kind).toBe(true);
+    }
+    // Every kind the Draft type clue offers is classified, so none can fall through unclassified.
+    expect(GRID_DRAFT_TYPES.map((o) => o.value).sort()).toEqual(DRAFT_CATEGORIES.map((c) => c.kind).sort());
+  });
+
+  it('names the Pre-Draft and Post-Draft options as signings, keeping their values and legacy labels (C1)', () => {
+    expect(draftTypeLabel('pre_draft')).toBe('Pre-draft signing');
+    expect(draftTypeLabel('post_draft')).toBe('Post-draft signing');
+    // A share link or Gridley rule written against the old labels or raw source labels still resolves.
+    expect(resolveDraftKind('pre_draft')).toBe('pre_draft');
+    expect(resolveDraftKind('Pre-Draft')).toBe('pre_draft');
+    expect(resolveDraftKind('Post-Draft')).toBe('post_draft');
+    expect(draftTypeLabel('Pre-Draft')).toBe('Pre-draft signing');
+    expect(GRID_DRAFT_TYPES.filter((o) => /selection/i.test(o.label)).map((o) => o.value)).toEqual(['training_squad_selection']);
+  });
+
+  it('labels draft_pick_between as spanning every draft, unlike the National Draft builder', () => {
+    expect(GRID_BUILDERS.draft_pick_between.label).toBe('Draft pick between (any draft)');
+    expect(GRID_BUILDERS.national_draft_pick_between.label).toBe('National Draft pick between');
+    expect(GRID_BUILDERS.drafted_by_club.label).toBe('Drafted by club');
   });
 });

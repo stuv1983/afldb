@@ -345,6 +345,49 @@ describe('the importer module', () => {
     expect(pinned).toBeLessThan(connect);
     expect(validated).toBeLessThan(connect);
     // The CLI runs only as a script.
-    expect(src).toMatch(/if \(process\.argv\[1\] && \/import-first-kick-goal\\\.ts\$\/\.test\(process\.argv\[1\]\)\) \{\n\s+loadEnv\(\);\n\s+main\(\)/);
+    expect(src).toMatch(/if \(process\.argv\[1\] && \/import-first-kick-goal\\\.ts\$\/\.test\(process\.argv\[1\]\)\) \{\n\s+loadEnv\(PROJECT_ROOT\);\n\s+main\(\)/);
+  });
+
+  it('AFLDB-ISSUE-381 D-381-2: --hold-out-unloaded-seasons splits at the last loaded season', async () => {
+    const { holdOutUnloadedSeasons } = await import('../tools/records/import-first-kick-goal');
+    const rows = parseCsv('Player,Club,Rd.,Year\nOld Hand,Geelong,3,2025\nNew Kid,Carlton,1,2026\nLate Kid,Sydney,9,2026\n');
+    const idByName = new Map([['Old Hand', 'fkg-001'], ['New Kid', 'fkg-002'], ['Late Kid', 'fkg-003']]);
+    const at2025 = holdOutUnloadedSeasons(rows, 2025, idByName);
+    expect(at2025.kept.map((r) => r.playerNameClean)).toEqual(['Old Hand']);
+    expect([...at2025.heldOutIds].sort()).toEqual(['fkg-002', 'fkg-003']);
+    const at2026 = holdOutUnloadedSeasons(rows, 2026, idByName);
+    expect(at2026.kept).toHaveLength(3);
+    expect(at2026.heldOutIds.size).toBe(0);
+    expect(() => holdOutUnloadedSeasons(rows, null, idByName)).toThrow(/no matches are loaded/);
+    expect(() => holdOutUnloadedSeasons(rows, 2024, idByName)).toThrow(/every row is later than 2024/);
+    expect(() => holdOutUnloadedSeasons(rows, 2025, new Map([['Old Hand', 'fkg-001']]))).toThrow(/no stable id/);
+  });
+
+  it('AFLDB-ISSUE-381 D-381-2: the reconcile refuses before a write if a held-out id is stored', () => {
+    const src = readFileSync(join(PROJECT_ROOT, 'tools', 'records', 'import-first-kick-goal.ts'), 'utf8').replace(/\r\n/g, '\n');
+    const reconcile = src.slice(src.indexOf('export async function reconcileFirstKickGoal('), src.indexOf('async function main('));
+    const guard = reconcile.indexOf('const heldStored = heldOutIds ? owned.filter((row) => heldOutIds.has(row.key!)) : [];');
+    expect(guard).toBeGreaterThan(reconcile.indexOf('const owned = await tx<OwnedRow[]>'));
+    // Before retirements are computed, so a held-out id is never read as a retirement and deleted.
+    expect(guard).toBeLessThan(reconcile.indexOf('const retirements = owned.filter('));
+    // Like every ReloadAbort here it throws inside the caller's transaction (only the
+    // import_batches row precedes it, and that rolls back), before any owned-row write.
+    expect(guard).toBeLessThan(reconcile.indexOf('DELETE FROM player_achievements'));
+    expect(guard).toBeLessThan(reconcile.indexOf('INSERT INTO player_achievements ('));
+    expect(reconcile).toContain('Holding them out would delete them. Run without the flag. Nothing has been written.');
+    const main = src.slice(src.indexOf('async function main('));
+    expect(main).toContain("const holdOut = argv.includes('--hold-out-unloaded-seasons');");
+    expect(main).toContain('SELECT max(season)::int AS season FROM matches');
+    // Split before resolution, and the held-out ids reach the reconcile.
+    expect(main.indexOf('holdOutUnloadedSeasons(rows')).toBeLessThan(main.indexOf('resolveFirstKickGoalRows(sql, loadRows)'));
+    expect(main).toContain('{ allowLinkLoss, acceptRenames, acceptRetirements, heldOutIds },');
+  });
+
+  it('AFLDB-ISSUE-381: the CLI uses the shared .env loader, which honours AFLDB_SKIP_DOTENV', () => {
+    const src = readFileSync(join(PROJECT_ROOT, 'tools', 'records', 'import-first-kick-goal.ts'), 'utf8').replace(/\r\n/g, '\n');
+    expect(src).toContain("import { loadEnv } from '../current-season/load-env';");
+    // No private copy that would reopen .env under systemd (AFLDB-ISSUE-244 F029).
+    expect(src).not.toMatch(/function loadEnv\(/);
+    expect(src).not.toContain("'.env'");
   });
 });

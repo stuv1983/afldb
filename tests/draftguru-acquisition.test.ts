@@ -2248,7 +2248,25 @@ describe("Stage B2-2b club resolution contract", () => {
     const [only] = clubResolution.deliberate_null;
     expect(only.club_slug).toBe("brisbane");
     expect(only.club_id).toBeNull();
-    expect(only.policy).toBe("NULL");
+    // AFLDB-ISSUE-379 D-379-1 (owner, 6 Dec 2026) is the one tracked rule that resolves it: Bears to 1995,
+    // Lions from 1997, ten exact 1996 keys (8 Lions, Hilton and Notting deferred NULL), anything else HALTs.
+    expect(only.policy).toBe("ERA_RESOLUTION_ELSE_NULL");
+    const era = only.era_resolution;
+    expect(era.decision).toBe("AFLDB-ISSUE-379 D-379-1");
+    expect(era.otherwise).toBe("HALT");
+    expect(era.by_draft_year).toEqual([
+      { through: 1995, club_slug: "brisbane-bears" },
+      { from: 1997, club_slug: "brisbane-lions" },
+    ]);
+    expect(era.by_reload_key).toHaveLength(10);
+    for (const key of era.by_reload_key) expect(key.draft_year).toBe(1996);
+    expect(era.by_reload_key.filter((k: any) => k.club_slug === "brisbane-lions")).toHaveLength(8);
+    expect(era.by_reload_key.filter((k: any) => k.club_slug === null).map((k: any) => k.player_url).sort()).toEqual([
+      "https://www.draftguru.com.au/players/rory_hilton/1",
+      "https://www.draftguru.com.au/players/tim_notting/1",
+    ]);
+    expect(era.measured).toMatchObject({ "brisbane-bears": 146, "brisbane-lions": 274, unresolved_null: 2, total: 422 });
+    expect(clubResolution.measured.year_conditional_mappings_after_d379_1).toBe(1);
     expect(only.stage_a_rows).toBe(422);
     // it is an exception precisely because nothing tracked can resolve it
     expect(clubSlugs).not.toContain("brisbane");

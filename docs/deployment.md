@@ -558,11 +558,11 @@ stage `id` is what `--plan` prints and what a failure names.
 | 20 | `draftguru` | **DraftGuru** | `AFLDB_TEST_IMPORT_DATABASE_URL` |
 | 21 | `afl-api-adjudications-reinstate` | **reinstate** the importer-created `afl_api` identities, the adjudication ledger and the human `resolved` identities, clear the marker — one transaction (AFLDB-ISSUE-235/237) | `AFLDB_TEST_DATABASE_URL` (owner) |
 | 22 | `afl-api-adjudications-bijection` | **validation** — the combined importer/human identity invariant, and no marker remains | `AFLDB_TEST_IMPORT_DATABASE_URL` |
-| 23 | `awards-honours` | **awards & honours** (tracked manifests) | `AFLDB_TEST_IMPORT_DATABASE_URL` |
+| 23 | `awards-honours` | **awards & honours** (tracked manifests); `--hold-out-unloaded-seasons` keeps 22 Under 22 rows for seasons after the loaded matches out (AFLDB-ISSUE-381 D-381-2) | `AFLDB_TEST_IMPORT_DATABASE_URL` |
 | 24 | `brownlow-season` | Brownlow season totals — tracked artefact, plus any season-scoped AFL API artefact `data/brownlow/season-votes-afl_api-<season>.csv` for a season `stat-availability.json` marks complete (AFLDB-ISSUE-233 D-233-2) | `AFLDB_TEST_IMPORT_DATABASE_URL` |
 | 25 | `derived` | derived summaries | `AFLDB_TEST_IMPORT_DATABASE_URL` |
 | 26 | `coleman` | Coleman (derived) | `AFLDB_TEST_IMPORT_DATABASE_URL` |
-| 27 | `first-kick-goal` | first-kick goal records — pinned curated extract + tracked manifest (`data/records/first-kick-goal.source.json`), via the unchanged importer under `--provenance` (AFLDB-ISSUE-249) | `AFLDB_TEST_IMPORT_DATABASE_URL` |
+| 27 | `first-kick-goal` | first-kick goal records — pinned curated extract + tracked manifest (`data/records/first-kick-goal.source.json`), via the unchanged importer under `--provenance` (AFLDB-ISSUE-249); `--hold-out-unloaded-seasons` keeps records for seasons after the loaded matches out (AFLDB-ISSUE-381 D-381-2) | `AFLDB_TEST_IMPORT_DATABASE_URL` |
 | 28 | `ladder-witness` | **validation** — cross-check `club_seasons` | `AFLDB_TEST_IMPORT_DATABASE_URL` |
 | 29 | `fingerprints` | **validation** — per-domain row counts vs the contracts | `AFLDB_TEST_DATABASE_URL` |
 
@@ -885,6 +885,19 @@ does not rewrite other awards; rebuild-derived is not required because award
 selections are sourced facts rather than match-derived summaries. Follow it
 with the normal build and service restart so the cached Awards index, award
 routes and sitemap are regenerated from the new rows.
+
+**In-progress seasons are held out of a rebuild (AFLDB-ISSUE-381 D-381-2).** The
+rebuild runs the awards stage and the first-kick-goal stage with
+`--hold-out-unloaded-seasons`. Each one leaves out every manifest row for a season
+later than `max(matches.season)`, which in a rebuild is the accepted baseline's last
+season. Before this, such rows loaded before their season's matches existed. They
+resolved `implausible` (22 Under 22) or `unmatched` (first-kick goal), and nothing
+re-resolved them. FINAL VALIDATION expects only the rows up to the accepted season, and
+`award_winners_after_accepted_last_season` no longer exempts 22 Under 22. A held-out
+season loads in the first rebuild after the end-of-season rollover accepts it. The flag
+refuses on a database that already stores a held-out row, because each importer deletes
+the stored rows it is not given. Run without it for a manual correction like the one
+above.
 
 Options: `--dry-run` on every script, plus `--groups <name>...` and `--list-groups` on the legacy and awards imports and `--targets` on the rebuild.
 

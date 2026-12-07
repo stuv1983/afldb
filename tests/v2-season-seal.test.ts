@@ -818,9 +818,10 @@ describe('V2-GAP-029 production writers are all classified as governed and carry
     for (const rel of NOT_WRITERS) expect(text(rel), rel).not.toMatch(/\b(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+(?:public\.)?\w+/i);
   });
 
-  it('the original bridge gate is byte-identical and the Python entry point reaches it only as a library', () => {
+  it('the bridge gate holds its reviewed bytes and the Python entry point reaches it only as a library', () => {
     const gate = readFileSync(join(ROOT, 'tools/rebuild/draftguru/bridge_import_gate.py'));
-    expect(createHash('sha256').update(gate).digest('hex')).toBe('fbce43f7f1e374b3dfac05968e627b8ad9f337279f233a49bc19ff57d02d558d');
+    // fbce43f7…558d (GAP-029) -> c61eb5fb…bd85: AFLDB-ISSUE-379 D-379-7 added one lineage only (411fa2ae, owner-authorised, reviewed).
+    expect(createHash('sha256').update(gate).digest('hex')).toBe('c61eb5fb2ad3f05742d0961b75ec406cbc3f324005a3f0c15327517a00c2bd85');
     const tool = text('tools/v2/gap029-draft-link-production.py');
     expect(tool).not.toMatch(/gate\.TARGETS\s*(\[|\.update|=)/);
   });

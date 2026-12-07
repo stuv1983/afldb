@@ -2052,6 +2052,49 @@ describe('AFLDB-ISSUE-244 F029 — the AFL API systemd wrappers set the skip fla
   }
 });
 
+describe('AFLDB-ISSUE-381 — the Python loader honours the same skip flag', () => {
+  // Any Python importer a systemd wrapper runs must not reopen .env and bring back what
+  // UnsetEnvironment= stripped. Same rule as tools/current-season/load-env.ts.
+  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const probe = (skip: string | undefined) => {
+    const dir = mkdtempSync(join(tmpdir(), 'afldb-381-env-'));
+    try {
+      const envFile = join(dir, '.env');
+      writeFileSync(envFile, 'AFLDB_381_PROBE=from-dotenv\n');
+      const program = [
+        'import os, sys, types',
+        'stub = types.ModuleType("psycopg")',
+        'stub.Connection = object',
+        'sys.modules["psycopg"] = stub',
+        'sys.path.insert(0, "tools/migration")',
+        'from pathlib import Path',
+        'import common',
+        'common.load_env(Path(sys.argv[1]))',
+        'print(os.environ.get("AFLDB_381_PROBE", "<unset>"))',
+      ].join('\n');
+      const env: NodeJS.ProcessEnv = { ...process.env };
+      delete env.AFLDB_381_PROBE;
+      delete env.AFLDB_SKIP_DOTENV;
+      if (skip !== undefined) env.AFLDB_SKIP_DOTENV = skip;
+      const run = spawnSync(python, ['-c', program, envFile], { cwd: ROOT, encoding: 'utf8', env });
+      if (run.error) throw run.error;
+      expect(run.status, run.stderr).toBe(0);
+      return run.stdout.trim();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  it('never applies .env when AFLDB_SKIP_DOTENV is 1', () => {
+    expect(probe('1')).toBe('<unset>');
+  });
+
+  it('keeps the manual convenience otherwise', () => {
+    expect(probe(undefined)).toBe('from-dotenv');
+    expect(probe('0')).toBe('from-dotenv');
+  });
+});
+
 describe('AFLDB-ISSUE-232 D-232-1 = B + O1 — the scheduled Brownlow wrapper refreshes fixture identity itself', () => {
   const shell = readSource('deploy/afldb-settle-afl-api-brownlow.sh').replace(/\r\n/g, '\n');
   const unit = readSource('deploy/afldb-settle-afl-api-brownlow.service').replace(/\r\n/g, '\n');

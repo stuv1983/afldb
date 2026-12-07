@@ -305,7 +305,8 @@ const KNOWN_LEGACY_RUNTIME_EDGES: readonly { from: string; to: string; dispositi
   { from: 'tools/db/afl-api-identity-correction-rehearsal.ts', to: 'src/lib/acquisition/settle-afltables.ts', disposition: 'offline rehearsal tooling (tools/db)' },
   { from: 'tools/db/prepare-promotion-source.ts', to: 'src/lib/acquisition/settle-afltables.ts', disposition: 'offline promotion tooling (tools/db)' },
   { from: 'tools/db/promotion-source-dependency-rehearsal.ts', to: 'src/lib/acquisition/settle-afltables.ts', disposition: 'offline rehearsal tooling (tools/db)' },
-  { from: 'tools/records/import-first-kick-goal.ts', to: 'src/lib/ingest/datasets.ts', disposition: 'offline records import (tools/records)' },
+  // AFLDB-ISSUE-381 retired tools/records/import-first-kick-goal.ts -> src/lib/ingest/datasets.ts:
+  // its two resolvers moved verbatim to src/lib/ingest/resolve-names.ts.
 ];
 
 describe('legacy quarantine: nothing scheduled or deployed runs legacy/ (plan D10)', () => {
@@ -431,6 +432,28 @@ describe('public runtime independence: the public web layer reaches no legacy ru
       'src/app/api/admin/email-intake/route.ts',
     ], diskReader);
     expect(retired.map((r) => r.chain.join(' > '))).toEqual([]);
+  });
+
+  it('AFLDB-ISSUE-381: the offline first-kick-goal import reaches no legacy runtime module', () => {
+    // Its datasets.ts edge was retired by moving the two resolvers to src/lib/ingest/resolve-names.ts.
+    // Its whole import closure (tools/ included; this is tooling) stays out of the V2 quarantine:
+    // no LEGACY_RUNTIME_MODULES file and nothing under legacy/. It remains offline and unscheduled (L10).
+    const entry = 'tools/records/import-first-kick-goal.ts';
+    const seen = new Set<string>([entry]);
+    const queue = [entry];
+    for (let i = 0; i < queue.length; i += 1) {
+      const source = diskReader(queue[i]);
+      if (source === null) continue;
+      for (const specifier of extractImportSpecifiers(source)) {
+        const to = resolveImportFile(queue[i], specifier, diskReader);
+        if (to && !seen.has(to)) { seen.add(to); queue.push(to); }
+      }
+    }
+    // Not vacuous: the walk really followed the importer into src/.
+    expect(seen.has('src/lib/ingest/resolve-names.ts')).toBe(true);
+    expect(seen.has('tools/current-season/load-env.ts')).toBe(true);
+    const forbidden = [...seen].filter((p) => LEGACY_RUNTIME_MODULES.includes(p) || p.startsWith('legacy/'));
+    expect(forbidden).toEqual([]);
   });
 
   it('negative control: an import chain into a legacy module, tools/ or legacy/ is reported', () => {

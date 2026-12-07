@@ -16,7 +16,7 @@ import { spawnSync } from 'node:child_process';
  * `import_rising_star` each reconcile only their own slug, through disjoint
  * slug-scoped reloads, so neither can delete or rewrite the other's row.
  *
- * `coleman`, `22-under-22`, the 19 `bf-*` and the 17 named medals are
+ * `coleman`, `22-under-22`, the 20 `bf-*` and the 17 named medals are
  * deliberately absent: each already has its own tracked owner, and a second
  * writer for any of them is the double-ownership hazard this file exists to
  * avoid.

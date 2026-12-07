@@ -4,6 +4,7 @@ import postgres from 'postgres';
 
 import { authSql } from '@/db/authClient';
 import { sql } from '@/db/client';
+import { findMatchForRound } from '@/lib/ingest/resolve-names';
 import { enforceSealedEditorWrite, isSealedEditorRefusal, type SealScope } from '@/lib/seasons/sealed-editor-guard';
 import {
   assessOneSource,
@@ -79,7 +80,34 @@ export type UnresolvedLinkRow = {
    */
   resolutionEntityType: string;
   resolutionEntityId: number;
+  /**
+   * AFLDB-ISSUE-382 D-382-1 (a). True only for a draft row whose draft
+   * person reports exactly 0 senior games AND has no canonical-player
+   * candidate by exact name, exact alias or punctuation-loosened name. The
+   * queue page hides these by default, one filter away. Always false for
+   * every other table; a NULL `reported_games` ("not recorded") is never
+   * hidden. This is a presentation flag only: nothing is linked, vetted or
+   * written because of it, and the row stays in this list.
+   */
+  hiddenByDefault: boolean;
 };
+
+/**
+ * AFLDB-ISSUE-382: the punctuation-loosened comparison key. PINNED rule: the
+ * already-normalised name (`afldb_normalise_name`, the matcher's own
+ * normalisation) with every non-alphanumeric character removed, spaces
+ * included. It is applied to the draft person's name, to `players.search_name`
+ * and to `player_name_aliases.search_alias` through this one function, so the
+ * two sides can never be loosened differently.
+ *
+ * `[^[:alnum:]]` rather than `[^a-z0-9]` so a non-ASCII letter is kept and
+ * cannot collapse a name to '' (an empty key is excluded from matching below).
+ * No backslash is used, so the postgres.js template-literal `\s` trap cannot
+ * apply.
+ */
+function looseNameKey(expr: ReturnType<typeof sql>): ReturnType<typeof sql> {
+  return sql`regexp_replace(${expr}, '[^[:alnum:]]', '', 'g')`;
+}
 
 /**
  * Every unresolved honours row, one UNION branch per table.
@@ -101,7 +129,8 @@ export async function listUnresolvedLinks(
              concat_ws(' · ', a.name, w.season::text,
                        COALESCE(c.name, w.club_name_raw)) AS context,
              'award_winners' AS "resolutionEntityType",
-             w.id AS "resolutionEntityId"
+             w.id AS "resolutionEntityId",
+             FALSE AS "hiddenByDefault"
         FROM award_winners w
         JOIN awards a ON a.id = w.award_id
         LEFT JOIN clubs c ON c.id = w.club_id
@@ -116,7 +145,7 @@ export async function listUnresolvedLinks(
              concat_ws(' · ', a.name, n.season::text,
                        CASE WHEN n.round_number IS NOT NULL
                             THEN 'Round ' || n.round_number END),
-             'award_nominations', n.id
+             'award_nominations', n.id, FALSE
         FROM award_nominations n
         JOIN awards a ON a.id = n.award_id
        WHERE n.link_status_value::text = ANY(${statusValues})
@@ -127,7 +156,7 @@ export async function listUnresolvedLinks(
                        CASE WHEN h.inducted_year IS NOT NULL
                             THEN 'inducted ' || h.inducted_year END,
                        h.club_name_raw),
-             'hall_of_fame', h.id
+             'hall_of_fame', h.id, FALSE
         FROM hall_of_fame h
         LEFT JOIN aflw.players ap ON lower(trim(ap.display_name)) = lower(trim(h.name))
        WHERE h.link_status_value::text = ANY(${statusValues})
@@ -138,7 +167,7 @@ export async function listUnresolvedLinks(
       SELECT 'honour_team_members', m.id, m.player_name_raw,
              m.link_status_value::text,
              concat_ws(' · ', m.team_name, m.position, m.club_name_raw),
-             'honour_team_members', m.id
+             'honour_team_members', m.id, FALSE
         FROM honour_team_members m
        WHERE m.link_status_value::text = ANY(${statusValues})
          AND m.status <> 'void'
@@ -146,7 +175,7 @@ export async function listUnresolvedLinks(
       SELECT 'captaincies', cp.id, cp.player_name_raw,
              cp.link_status_value::text,
              concat_ws(' · ', c.name, cp.season::text, cp.role),
-             'captaincies', cp.id
+             'captaincies', cp.id, FALSE
         FROM captaincies cp
         JOIN clubs c ON c.id = cp.club_id
        WHERE cp.link_status_value::text = ANY(${statusValues})
@@ -155,7 +184,7 @@ export async function listUnresolvedLinks(
              pa.link_status_value::text,
              concat_ws(' · ', replace(pa.achievement_type::text, '_', ' '),
                        pa.season::text),
-             'player_achievements', pa.id
+             'player_achievements', pa.id, FALSE
         FROM player_achievements pa
       -- AFLDB-ISSUE-167 sec 7 / D-2: a voided achievement leaves the queue
       -- (it is retracted, so there is nothing left to link), while
@@ -167,8 +196,36 @@ export async function listUnresolvedLinks(
       SELECT 'draft_picks', dp.id, dp.player_name_raw,
              dp.link_status_value::text,
              concat_ws(' · ', dp.draft_type, dp.draft_year::text),
-             'draft_person', dp.draft_person_id
+             'draft_person', dp.draft_person_id,
+             -- AFLDB-ISSUE-382 D-382-1 (a). Hidden by default only when the
+             -- person reports exactly 0 games (NULL means not recorded, so it
+             -- stays visible) AND no canonical player or alias shares the
+             -- name after the pinned loosening. Computed live here, never from
+             -- the candidate cache: an absent cache row is not an absent
+             -- player. A candidate counts even when another draft person
+             -- already holds that player, so the same-name twin class stays
+             -- visible. Exact name and exact alias are subsumed (equal names
+             -- have equal loosened keys). The subquery is uncorrelated, so
+             -- PostgreSQL builds it once as a hash and probes it per row.
+             COALESCE(
+               per.reported_games = 0
+               AND ${looseNameKey(sql`afldb_normalise_name(per.display_name_raw)`)} <> ''
+               AND NOT (
+                 ${looseNameKey(sql`afldb_normalise_name(per.display_name_raw)`)} IN (
+                   SELECT k.loose_key
+                     FROM (
+                       SELECT ${looseNameKey(sql`p.search_name`)} AS loose_key
+                         FROM players p
+                       UNION
+                       SELECT ${looseNameKey(sql`a.search_alias`)}
+                         FROM player_name_aliases a
+                     ) k
+                    WHERE k.loose_key <> ''
+                 )
+               ),
+               FALSE)
         FROM draft_picks dp
+        LEFT JOIN draft_persons per ON per.id = dp.draft_person_id
        WHERE dp.link_status_value::text = ANY(${statusValues})
     ) q
     WHERE ${table ? sql`q."targetTable" = ${table}` : sql`TRUE`}
@@ -408,6 +465,24 @@ async function applyLockedLink(
            link_status_value = 'resolved'
      WHERE id = ${targetId}
   `;
+
+  if (targetTable === 'player_achievements') {
+    // AFLDB-ISSUE-384: a first-kick-goal row's match_id is the linked player's
+    // game in the row's season and round (migration 054), derived here by the
+    // importer's own rule. Setting player_id alone left it NULL, or on another
+    // player's game, until the next reload.
+    const [row] = await tx<{ season: number; roundRaw: string }[]>`
+      SELECT season, round_raw AS "roundRaw" FROM player_achievements
+       WHERE id = ${targetId} AND achievement_type = 'first_kick_goal'
+    `;
+    if (row) {
+      const found = await findMatchForRound(tx, playerId, row.season, row.roundRaw);
+      await tx`
+        UPDATE player_achievements SET match_id = ${found?.matchId ?? null}
+         WHERE id = ${targetId}
+      `;
+    }
+  }
 }
 
 /**

@@ -374,21 +374,44 @@ describe.skipIf(!canRun)(
 
     it('enforces the frozen column contracts', async () => {
       const [row] = await sql<{ detail: number; weight: number; grade: number;
-        brisbane: number; brisbaneNull: number; vfl: number; afl: number }[]>`
+        brisbane: number; brisbaneNull: number; bears: number; lions: number;
+        bearsAfter1995: number; lionsBefore1996: number; nullKeys: string | null;
+        vfl: number; afl: number }[]>`
         SELECT count(*) FILTER (WHERE signing_detail IS NOT NULL)::int AS detail,
                count(*) FILTER (WHERE weight_kg IS NOT NULL)::int     AS weight,
                count(*) FILTER (WHERE grade IS NOT NULL)::int         AS grade,
                count(*) FILTER (WHERE club_name_raw = 'Brisbane')::int AS brisbane,
                count(*) FILTER (WHERE club_name_raw = 'Brisbane'
                                   AND club_id IS NULL)::int           AS "brisbaneNull",
+               count(*) FILTER (WHERE club_name_raw = 'Brisbane'
+                                  AND c.slug = 'brisbane-bears')::int AS bears,
+               count(*) FILTER (WHERE club_name_raw = 'Brisbane'
+                                  AND c.slug = 'brisbane-lions')::int AS lions,
+               count(*) FILTER (WHERE c.slug = 'brisbane-bears'
+                                  AND draft_year > 1995)::int         AS "bearsAfter1995",
+               count(*) FILTER (WHERE club_name_raw = 'Brisbane' AND c.slug = 'brisbane-lions'
+                                  AND draft_year < 1996)::int         AS "lionsBefore1996",
+               string_agg(player_url || '|' || draft_year || '|' || draft_kind, ',' ORDER BY player_url)
+                 FILTER (WHERE club_name_raw = 'Brisbane' AND club_id IS NULL) AS "nullKeys",
                count(*) FILTER (WHERE competition = 'VFL')::int       AS vfl,
                count(*) FILTER (WHERE competition = 'AFL')::int       AS afl
-          FROM draft_picks WHERE source_id = ${draftguruSourceId}`;
+          FROM draft_picks dp LEFT JOIN clubs c ON c.id = dp.club_id
+         WHERE dp.source_id = ${draftguruSourceId}`;
       expect(row.detail).toBe(0);
       expect(row.weight).toBe(0);
       expect(row.grade).toBe(0);
+      // AFLDB-ISSUE-379 D-379-1: the 'brisbane' label resolves by draft year (Bears to 1995,
+      // Lions from 1997) and, in 1996, by exact key (8 Foundation rows Lions); the 1996
+      // National Draft picks 3 (Hilton) and 26 (Notting) stay NULL (deferred).
       expect(row.brisbane).toBe(422);
-      expect(row.brisbaneNull).toBe(422);
+      expect(row.bears).toBe(146);
+      expect(row.lions).toBe(274);
+      expect(row.brisbaneNull).toBe(2);
+      expect(row.bearsAfter1995).toBe(0);
+      expect(row.lionsBefore1996).toBe(0);
+      expect(row.nullKeys).toBe(
+        'https://www.draftguru.com.au/players/rory_hilton/1|1996|national,'
+        + 'https://www.draftguru.com.au/players/tim_notting/1|1996|national');
       expect(row.vfl).toBe(604);
       expect(row.afl).toBe(6206);
     });

@@ -113,8 +113,10 @@ describe('GAP-029 rookie selections: execution approval binding', () => {
 describe('GAP-029 draft-link production procedure: the gate stays closed and every safeguard is carried', () => {
   const gate = read('tools/rebuild/draftguru/bridge_import_gate.py');
   const tool = read('tools/v2/gap029-draft-link-production.py');
-  it('bridge_import_gate.py is unmodified and still has no production target', () => {
-    expect(sha(readFileSync(join(root, 'tools/rebuild/draftguru/bridge_import_gate.py')))).toBe('fbce43f7f1e374b3dfac05968e627b8ad9f337279f233a49bc19ff57d02d558d');
+  it('bridge_import_gate.py holds its reviewed bytes and still has no production target', () => {
+    // GAP-029 sealed its plans against fbce43f7…558d (blob 75ab7b9d). AFLDB-ISSUE-379 D-379-7 (owner-authorised "narrow gate change",
+    // 411fa2ae, reviewed) only ADDED the v3-r20261206 lineage (+19 lines, 0 removed) -> c61eb5fb (blob 688444ed). Any other change fails here.
+    expect(sha(readFileSync(join(root, 'tools/rebuild/draftguru/bridge_import_gate.py')))).toBe('c61eb5fb2ad3f05742d0961b75ec406cbc3f324005a3f0c15327517a00c2bd85');
     expect(gate).toMatch(/TARGETS: dict\[str, dict\[str, Any\]\] = \{\s+"test": \{[\s\S]*?\},\s+"dev": \{[\s\S]*?\},\s+\}/);
     expect(gate).not.toMatch(/"prod(uction)?"\s*:/);
     expect(gate).toMatch(/no PROD target exists and none\s+can be added by a\s+command-line value/);
@@ -155,7 +157,9 @@ describe('ISSUE-336 Pre-Draft insert: reviewed content, resolution and approval 
       expect(e.correctionNote).toContain(e.sourceRecordId);
       expect(e.correctionNote).not.toContain(e.playerNameRaw); // the note names the source record, never the player
     }
-    expect(built.some((e) => e.clubSlug === null)).toBe(true); // 'brisbane' stays a reviewed deliberate NULL, as in the importer
+    // The tool predates AFLDB-ISSUE-379 D-379-1 and still writes 'brisbane' as NULL (its three 2009 rows); the
+    // importer now resolves 'brisbane' by era_resolution, and the S4 repair (repair_brisbane_clubs.py) aligns stored rows.
+    expect(built.some((e) => e.clubSlug === null)).toBe(true);
   });
 
   it('refuses changed evidence, and a head the closed vocabulary does not carry (D-336-1 is a contract edit, not a flag)', () => {

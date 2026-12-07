@@ -16,6 +16,7 @@
  *    record STALE; and the criterion-pair guard read from Gridley's own answer key.
  */
 import { resolveDraftKind, type GridAxisState } from '@/search/grid-solver-spec';
+import { DRAFTED_KINDS } from '@/lib/draft-categories';
 import { normalisePlayerName, type GridleyPlayerRef } from '@/search/gridley-compat';
 import { KNOWN_ANSWER_EVIDENCE_KIND, type GridleyKnownAnswerAdjudication } from './gridley-known-answer-adjudications';
 import board541Trade from '../data/reference/gridley-board-541-trade.json';
@@ -269,7 +270,9 @@ export function triageDraftFinding(rows: readonly LinkedDraftRow[], axis: GridAx
     }
     case 'draft_pick_between': {
       const [lo, hi] = range(axis);
-      const ok = rows.some((r) => r.pickNumber !== null && r.pickNumber >= lo && r.pickNumber <= hi);
+      // AFLDB-ISSUE-379 C3: any eligible draft (DRAFTED_KINDS), as the builder.
+      const ok = rows.some((r) => r.pickNumber !== null && r.pickNumber >= lo && r.pickNumber <= hi
+        && r.draftKind !== null && DRAFTED_KINDS.includes(r.draftKind));
       return ok ? { cause: 'satisfied', evidence: `a linked pick ${lo}-${hi} exists; ${listed}` }
         : { cause: 'no_linked_row_matches', evidence: `no linked pick ${lo}-${hi}; ${listed}` };
     }

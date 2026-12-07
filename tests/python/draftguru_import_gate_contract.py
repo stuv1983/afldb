@@ -1357,6 +1357,130 @@ check("10.19 main() CLI: --target dev --lineage v3 resolves the v3 parent by def
       and "lineage  : v3" in out11,
       str(out11.strip().splitlines()[-6:]))
 
+section("10c. --lineage v3-r20261206: the fresh afldb_test child (AFLDB-ISSUE-379 D-379-7)")
+
+# Literals again, never read from tool.LINEAGES/tool.V3R_*: the reviewed export's own values.
+V3R_LINEAGE = "v3-r20261206"
+V3R_CHILD_REL = "data/reference/draftguru-person-bridge-20260918-v3-r20261206.afldb_test.json"
+V3R_EXPECTED_CHILD_SHA256 = "94231b403ad2b9e539b361d6df0c16ee0aa6a8bfc99627e1679b022b00720b86"
+V3R_EXPECTED_CHILD_COUNTS = {
+    "bridges": 3562, "withheld": 1495,
+    "U-no-href": 1493, "target_not_registered": 0, "target_ambiguous": 0,
+    "different_person_wrong_href": 2,
+}
+V3R_DEV_CHILD_REL = "data/reference/draftguru-person-bridge-20260918-v3-r20261206.afldb_dev.json"
+V3R_DEV_CHILD_SHA256 = "fda204ffac74628542717968d7e45146114472dd930b7ed8bab08d6116217e92"
+
+check("10.20 the lineage set only grew: exactly {v2, v3, v3-r20261206}, v2 still the default, and "
+      "v2/v3 resolve exactly as sections 10/10b pin them",
+      sorted(tool.LINEAGES) == ["v2", "v3", V3R_LINEAGE] and tool.DEFAULT_LINEAGE == "v2"
+      and tool.effective_config("test", "v3")["child_rel"] == V3_CHILD_REL
+      and tool.effective_config("test", "v3")["expected_child_sha256"] == V3_EXPECTED_CHILD_SHA256
+      and tool.effective_config("test", "v2")["child_rel"] == tool.CHILD_REL)
+
+cfg_v3r_test = tool.effective_config("test", V3R_LINEAGE)
+cfg_v3r_dev = tool.effective_config("dev", V3R_LINEAGE)
+check("10.21 --lineage v3-r20261206 pairs the UNCHANGED v3 parent with the fresh child and its full "
+      "count set (0 target_not_registered, 0 target_ambiguous); under --target dev the three "
+      "child fields stay None",
+      cfg_v3r_test["parent_rel"] == V3_PARENT_REL
+      and cfg_v3r_test["expected_parent_sha256"] == V3_EXPECTED_PARENT_SHA256
+      and cfg_v3r_test["child_rel"] == V3R_CHILD_REL
+      and cfg_v3r_test["expected_child_sha256"] == V3R_EXPECTED_CHILD_SHA256
+      and cfg_v3r_test["expected_child_counts"] == V3R_EXPECTED_CHILD_COUNTS
+      and cfg_v3r_dev["child_rel"] is None and cfg_v3r_dev["expected_child_sha256"] is None
+      and cfg_v3r_dev["expected_child_counts"] is None
+      and cfg_v3r_dev["parent_rel"] == V3_PARENT_REL,
+      str(cfg_v3r_test))
+
+real_v3r_child = ROOT / V3R_CHILD_REL
+real_v3r_doc, real_v3r_sha = tool.load_child(
+    real_v3r_child, V3R_EXPECTED_CHILD_SHA256, V3R_EXPECTED_CHILD_COUNTS,
+    expect_child_target=TEST_CHILD_TARGET)
+v3r_parent_map = tool.load_parent_map(real_v3_parent, real_v3r_doc, V3_EXPECTED_PARENT_SHA256)
+check("10.22 the committed fresh test child hashes to its pin, passes load_child with the full "
+      "pinned counts, names the v3 parent, and every accepted mapping is the parent's own",
+      real_v3r_sha == V3R_EXPECTED_CHILD_SHA256 and real_v3r_doc["target"] == "afldb_test"
+      and all(v3r_parent_map.get(b["player_url"]) == b["afltables_external_id"]
+              for b in real_v3r_doc["bridges"])
+      and len(v3r_parent_map) == len(real_v3r_doc["bridges"]))
+
+try:
+    tool.load_child(real_v3_child, V3R_EXPECTED_CHILD_SHA256, V3R_EXPECTED_CHILD_COUNTS,
+                    expect_child_target=TEST_CHILD_TARGET)
+    stale_under_v3r_ok, stale_under_v3r_message = True, ""
+except tool.GateError as exc:
+    stale_under_v3r_ok, stale_under_v3r_message = False, str(exc)
+check("10.23 the stale v3 child cannot satisfy the v3-r20261206 pin (refused by sha256)",
+      not stale_under_v3r_ok and "sha256" in stale_under_v3r_message, stale_under_v3r_message)
+
+try:
+    tool.load_child(real_v3_child, None, V3R_EXPECTED_CHILD_COUNTS,
+                    expect_child_target=TEST_CHILD_TARGET)
+    stale_counts_ok, stale_counts_message = True, ""
+except tool.GateError as exc:
+    stale_counts_ok, stale_counts_message = False, str(exc)
+check("10.23b the v3-r20261206 COUNT pin alone (no sha256) refuses the stale v3 child",
+      not stale_counts_ok and "child count" in stale_counts_message, stale_counts_message)
+
+with tempfile.TemporaryDirectory() as tmp13:
+    v3r_renamed = Path(tmp13) / "a-third-neutral-name.json"
+    v3r_renamed.write_bytes(real_v3r_child.read_bytes())
+    try:
+        tool.refuse_test_child_under("dev", v3r_renamed)
+        v3r_deny_ok, v3r_deny_message = False, ""
+    except tool.GateError as exc:
+        v3r_deny_ok, v3r_deny_message = True, str(exc)
+check("10.24 the fresh afldb_test child is refused under --target dev by its BYTES under a neutral "
+      "filename (the new lineage joined the DENY set)",
+      v3r_deny_ok and "sha256" in v3r_deny_message and V3R_LINEAGE in v3r_deny_message,
+      v3r_deny_message)
+
+real_v3r_dev_child = ROOT / V3R_DEV_CHILD_REL
+tool.refuse_test_child_under("dev", real_v3r_dev_child)     # must not raise
+dev_v3r_doc, dev_v3r_sha = tool.load_child(real_v3r_dev_child, V3R_DEV_CHILD_SHA256, None,
+                                           expect_child_target=tool.TARGETS["dev"]["child_target"])
+check("10.25 the committed fresh DEV child is not denied under --target dev, loads under the 'dev' "
+      "label at its own sha256, names the v3 parent, and carries the same mappings as the test child",
+      dev_v3r_sha == V3R_DEV_CHILD_SHA256 and dev_v3r_doc["target"] == "dev"
+      and dev_v3r_doc["parent_sha256"] == V3_EXPECTED_PARENT_SHA256
+      and dev_v3r_doc["bridges"] == real_v3r_doc["bridges"]
+      and dev_v3r_doc["withheld"] == real_v3r_doc["withheld"])
+
+try:
+    tool.load_child(real_v3r_dev_child, V3R_DEV_CHILD_SHA256, None,
+                    expect_child_target=TEST_CHILD_TARGET)
+    dev_as_test_ok, dev_as_test_message = True, ""
+except tool.GateError as exc:
+    dev_as_test_ok, dev_as_test_message = False, str(exc)
+check("10.26 the fresh DEV child is refused as an afldb_test child (target label 'dev')",
+      not dev_as_test_ok and "'dev'" in dev_as_test_message and "'afldb_test'" in dev_as_test_message,
+      dev_as_test_message)
+
+rc12, out12 = run_main_capturing(
+    ["plan", "--target", "test", "--lineage", V3R_LINEAGE],
+    dsn_env="AFLDB_TEST_DATABASE_URL", dsn_value="postgresql://u:pw@h:5432/afldb_test",
+    connect_stub=reached_connection)
+check("10.27 main() CLI: --target test --lineage v3-r20261206 resolves the fresh child and the v3 "
+      "parent and stops only at the connection stub",
+      rc12 == tool.EXIT_ERROR and REACHED in out12
+      and V3R_CHILD_REL in out12 and V3R_EXPECTED_CHILD_SHA256[:16] in out12
+      and V3_PARENT_REL in out12 and "parent_sha256 chain verified" in out12
+      and f"lineage  : {V3R_LINEAGE}" in out12,
+      str(out12.strip().splitlines()[-6:]))
+
+rc13, out13 = run_main_capturing(
+    ["plan", "--target", "dev", "--lineage", V3R_LINEAGE, "--bridge", V3R_DEV_CHILD_REL,
+     "--expect-child-sha256", V3R_DEV_CHILD_SHA256],
+    dsn_env="AFLDB_DEV_DATABASE_URL", dsn_value="postgresql://u:pw@h:5432/afldb_dev",
+    connect_stub=reached_connection)
+check("10.28 main() CLI: --target dev --lineage v3-r20261206 with the fresh DEV child resolves the "
+      "v3 parent and stops only at the connection stub",
+      rc13 == tool.EXIT_ERROR and REACHED in out13
+      and V3R_DEV_CHILD_SHA256[:16] in out13 and V3_PARENT_REL in out13
+      and "parent_sha256 chain verified" in out13,
+      str(out13.strip().splitlines()[-6:]))
+
 # ---------------------------------------------------------------------------
 
 print()

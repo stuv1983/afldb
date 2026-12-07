@@ -33,6 +33,12 @@ const LINKED = sql`player_id IS NOT NULL AND link_status_value IN ('unique', 're
  * because their vocabulary is wider; this one deliberately does not.
  */
 const ACTIVE = sql`status = 'active'`;
+/**
+ * AFLDB's round number of the linked match `m`, for home-and-away matches only
+ * (AFLDB-ISSUE-384). From 2024 the source numbers the Opening Round apart, so
+ * its round N is AFLDB round N+1; the page shows both where they differ.
+ */
+const MATCH_ROUND_NUMBER = sql`CASE WHEN m.round_type = 'home_and_away' THEN m.round_number END`;
 
 export type FirstKickGoalRow = {
   id: number;
@@ -47,6 +53,12 @@ export type FirstKickGoalRow = {
   opponentName: string | null;
   opponentSlug: string | null;
   matchId: number | null;
+  /**
+   * The linked match's AFLDB round number, home-and-away only (null for a
+   * final or an unlinked row). Shown beside `roundRaw` where they differ
+   * (AFLDB-ISSUE-384); `roundRaw` itself stays the source's verbatim label.
+   */
+  matchRoundNumber: number | null;
   consecutiveGoalKicks: number;
   noFurtherCareerGoals: boolean;
   noFurtherCareerKicks: boolean;
@@ -100,6 +112,7 @@ export async function getFirstKickGoalList(filters: FirstKickGoalFilters = {}): 
            cl.name AS "clubName", cl.slug AS "clubSlug",
            opp.name AS "opponentName", opp.slug AS "opponentSlug",
            a.match_id AS "matchId",
+           ${MATCH_ROUND_NUMBER} AS "matchRoundNumber",
            a.consecutive_goal_kicks AS "consecutiveGoalKicks",
            a.no_further_career_goals AS "noFurtherCareerGoals",
            a.no_further_career_kicks AS "noFurtherCareerKicks",
@@ -173,6 +186,7 @@ export type FirstKickGoalHighlight = {
   season: number;
   roundRaw: string;
   matchId: number | null;
+  matchRoundNumber: number | null;
 };
 
 /**
@@ -189,18 +203,22 @@ export async function getFirstKickGoalHighlights(): Promise<{
   const rows = await sql<(FirstKickGoalHighlight & { which: 'earliest' | 'latest' })[]>`
     (SELECT 'earliest' AS which, a.player_id AS "playerId", p.slug AS "playerSlug",
             COALESCE(p.display_name, a.player_name_clean) AS "playerName",
-            a.season, a.round_raw AS "roundRaw", a.match_id AS "matchId"
+            a.season, a.round_raw AS "roundRaw", a.match_id AS "matchId",
+            ${MATCH_ROUND_NUMBER} AS "matchRoundNumber"
        FROM player_achievements a
        LEFT JOIN players p ON p.id = a.player_id
+       LEFT JOIN matches m ON m.id = a.match_id
       WHERE a.${FIRST_KICK_GOAL} AND a.${ACTIVE}
       ORDER BY a.season ASC, a.id ASC
       LIMIT 1)
     UNION ALL
     (SELECT 'latest' AS which, a.player_id AS "playerId", p.slug AS "playerSlug",
             COALESCE(p.display_name, a.player_name_clean) AS "playerName",
-            a.season, a.round_raw AS "roundRaw", a.match_id AS "matchId"
+            a.season, a.round_raw AS "roundRaw", a.match_id AS "matchId",
+            ${MATCH_ROUND_NUMBER} AS "matchRoundNumber"
        FROM player_achievements a
        LEFT JOIN players p ON p.id = a.player_id
+       LEFT JOIN matches m ON m.id = a.match_id
       WHERE a.${FIRST_KICK_GOAL} AND a.${ACTIVE}
       ORDER BY a.season DESC, a.id DESC
       LIMIT 1)

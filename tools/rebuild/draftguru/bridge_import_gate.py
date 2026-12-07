@@ -202,6 +202,20 @@ V3_EXPECTED_CHILD_COUNTS = {
     "U-no-href": 1493, "target_not_registered": 92, "different_person_wrong_href": 2,
 }
 
+# AFLDB-ISSUE-379 D-379-7 (owner-approved 6 Dec 2026): the SAME v3 parent re-resolved against
+# the current afldb_test. The v3 child above withheld 92 persons as target_not_registered; all 92
+# are registered now, so check 4.2 (correctly) refuses it as stale. This child accepts every one
+# of the parent's 3,562 mappings and withholds only the parent's own 1,495. "v3" stays pinned,
+# unchanged, for its recorded evidence; this lineage only ADDS a pair (and so only adds to the
+# refuse_test_child_under DENY set). Check 4.2 itself is unchanged.
+V3R_CHILD_REL = "data/reference/draftguru-person-bridge-20260918-v3-r20261206.afldb_test.json"
+V3R_EXPECTED_CHILD_SHA256 = "94231b403ad2b9e539b361d6df0c16ee0aa6a8bfc99627e1679b022b00720b86"
+V3R_EXPECTED_CHILD_COUNTS = {
+    "bridges": 3562, "withheld": 1495,
+    "U-no-href": 1493, "target_not_registered": 0, "target_ambiguous": 0,
+    "different_person_wrong_href": 2,
+}
+
 LINEAGES: dict[str, dict[str, Any]] = {
     "v2": {
         "parent_rel": PARENT_REL, "expected_parent_sha256": EXPECTED_PARENT_SHA256,
@@ -212,6 +226,11 @@ LINEAGES: dict[str, dict[str, Any]] = {
         "parent_rel": V3_PARENT_REL, "expected_parent_sha256": V3_EXPECTED_PARENT_SHA256,
         "test_child_rel": V3_CHILD_REL, "expected_test_child_sha256": V3_EXPECTED_CHILD_SHA256,
         "expected_test_child_counts": V3_EXPECTED_CHILD_COUNTS,
+    },
+    "v3-r20261206": {
+        "parent_rel": V3_PARENT_REL, "expected_parent_sha256": V3_EXPECTED_PARENT_SHA256,
+        "test_child_rel": V3R_CHILD_REL, "expected_test_child_sha256": V3R_EXPECTED_CHILD_SHA256,
+        "expected_test_child_counts": V3R_EXPECTED_CHILD_COUNTS,
     },
 }
 DEFAULT_LINEAGE = "v2"

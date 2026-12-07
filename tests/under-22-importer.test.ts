@@ -216,6 +216,98 @@ describe('22 Under 22 awards import contract', () => {
     );
   });
 
+  it('keeps an admin\'s latest confirmed-unlinked decision through every re-run (AFLDB-ISSUE-381)', () => {
+    // A re-run (manual, or a rebuild's awards stage) re-resolves every row, so a
+    // corroborated candidate must never overrule a human "not this player".
+    const preparer = between(importer, 'def prepare_under_22(', '\n\n\ndef import_under_22(');
+    expect(preparer).toContain('confirmed_unlinked: dict[str, tuple[str, str, int]] | None = None');
+    expect(preparer).toContain('vetted = confirmed_unlinked.get(row.source_key)');
+    expect(preparer).toContain('review the confirmed-unlinked decision first');
+    // The vetted branch forces the link off, after the resolver has run.
+    expect(preparer.indexOf('player_id = None\n                status = vetted_status'))
+      .toBeGreaterThan(preparer.indexOf('resolve_under_22_player(pg, row, club_id)'));
+    // Same "latest decision" order as common.reload_keyed(), read before any group writes.
+    const loader = between(importer, 'def load_confirmed_under_22_unlinked(', '\n\n\ndef prepare_under_22(');
+    expect(loader).toContain("WHERE r.target_table = 'award_winners'");
+    expect(loader).toContain('ORDER BY r.target_id, r.created_at DESC, r.id DESC) d');
+    expect(loader).toContain("WHERE d.action = 'confirmed_unlinked'");
+    expect(importer.indexOf('confirmed_under_22_unlinked = load_confirmed_under_22_unlinked(')).toBeLessThan(
+      importer.lastIndexOf('for key in selected:'),
+    );
+    expect(importer).toContain(
+      'pg, under_22_rows, clubs, preserved_under_22_resolutions,\n                confirmed_under_22_unlinked,',
+    );
+  });
+
+  describe('--hold-out-unloaded-seasons (AFLDB-ISSUE-381 D-381-2)', () => {
+    // hold_out_unloaded_under_22() against a fake connection: `last` is max(matches.season),
+    // `stored` the source keys award_winners already holds. Rows carry only what it reads.
+    function holdOut(last: number | null, seasons: Record<string, number>, stored: string[] = []) {
+      const program = [
+        'import json, sys, types',
+        'stub = types.ModuleType("psycopg")',
+        'stub.Connection = object',
+        'stub.connect = lambda *args, **kwargs: None',
+        'sys.modules["psycopg"] = stub',
+        'sys.path.insert(0, "tools/migration")',
+        'import import_awards',
+        'last, seasons, stored = json.loads(sys.argv[1])',
+        'class Cur:',
+        '    def __enter__(self): return self',
+        '    def __exit__(self, *a): return False',
+        '    def execute(self, sql, params=None): self.params = params',
+        '    def fetchone(self): return (last,)',
+        '    def fetchall(self): return [(k,) for k in stored if k in self.params[2]]',
+        'class PG:',
+        '    def cursor(self): return Cur()',
+        'rows = [types.SimpleNamespace(source_key=k, season=s) for k, s in seasons.items()]',
+        'try:',
+        '    kept, held, at = import_awards.hold_out_unloaded_under_22(PG(), rows, 7)',
+        '    print(json.dumps({"kept": [r.source_key for r in kept], "held": [r.source_key for r in held], "last": at}))',
+        'except RuntimeError as error:',
+        '    print(json.dumps({"error": str(error)}))',
+      ].join('\n');
+      const result = spawnSync(python, ['-c', program, JSON.stringify([last, seasons, stored])], {
+        cwd: root, encoding: 'utf8',
+      });
+      if (result.error) throw result.error;
+      expect(result.status, result.stderr).toBe(0);
+      return JSON.parse(result.stdout.trim()) as { kept?: string[]; held?: string[]; last?: number; error?: string };
+    }
+    const manifest = { 'u22-2025-01': 2025, 'u22-2026-01': 2026, 'u22-2026-02': 2026 };
+
+    it('holds out every row later than the last season with matches loaded', () => {
+      expect(holdOut(2025, manifest)).toEqual({
+        kept: ['u22-2025-01'], held: ['u22-2026-01', 'u22-2026-02'], last: 2025,
+      });
+      expect(holdOut(2026, manifest)).toEqual({
+        kept: ['u22-2025-01', 'u22-2026-01', 'u22-2026-02'], held: [], last: 2026,
+      });
+    });
+
+    it('refuses rather than delete a held-out row a database already stores', () => {
+      // import_under_22 deletes stored keys it was not given.
+      expect(holdOut(2025, manifest, ['u22-2026-02']).error)
+        .toMatch(/already stored \(u22-2026-02\); holding them out would delete them/);
+      expect(holdOut(2025, manifest, ['u22-2025-01']).kept).toEqual(['u22-2025-01']);
+    });
+
+    it('refuses with no matches loaded, or with nothing left to load', () => {
+      expect(holdOut(null, manifest).error).toMatch(/no matches are loaded/);
+      expect(holdOut(2024, manifest).error).toMatch(/every 22 Under 22 row is later than 2024/);
+    });
+
+    it('is an explicit writing-run flag, applied before any human decision is read', () => {
+      expect(importer).toContain('"--hold-out-unloaded-seasons", action="store_true"');
+      expect(importer).toContain('if args.hold_out_unloaded_seasons and (args.dry_run or args.rekey_coleman or args.list_groups):');
+      expect(importer).toContain('if args.hold_out_unloaded_seasons and "under_22" not in selected:');
+      const split = importer.indexOf('= hold_out_unloaded_under_22(');
+      expect(split).toBeGreaterThan(importer.indexOf('under_22_rows = load_under_22()\n            if args.hold_out_unloaded_seasons:'));
+      expect(split).toBeLessThan(importer.indexOf('preserved_under_22_resolutions = {\n'));
+      expect(split).toBeLessThan(importer.indexOf('under_22_prepared = prepare_under_22('));
+    });
+  });
+
   it('creates the existing seasonal honour-team shape consumed by Awards pages', () => {
     const loader = between(
       importer,

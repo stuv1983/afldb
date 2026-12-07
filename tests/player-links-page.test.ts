@@ -92,8 +92,11 @@ const MATCH = {
   computedAt: new Date('2026-09-01T00:00:00Z'),
 };
 
-async function renderPage() {
-  mocks.listUnresolvedLinks.mockResolvedValue([QUEUE_ROW]);
+async function renderPage(
+  searchParams: Record<string, string> = {},
+  rows: Array<Record<string, unknown>> = [QUEUE_ROW],
+) {
+  mocks.listUnresolvedLinks.mockResolvedValue(rows);
   mocks.listConfirmedUnlinked.mockResolvedValue(new Set());
   mocks.listSuggestions.mockResolvedValue([]);
   mocks.readBestSuggestions.mockResolvedValue(new Map([['award_winners:1', MATCH]]));
@@ -110,7 +113,7 @@ async function renderPage() {
     clubs: ['Richmond'],
   }]]));
 
-  const element = await PlayerLinksPage({ searchParams: Promise.resolve({}) });
+  const element = await PlayerLinksPage({ searchParams: Promise.resolve(searchParams) });
   return renderToStaticMarkup(element);
 }
 
@@ -119,6 +122,167 @@ describe('PlayerLinksPage suggestion link', () => {
     const html = await renderPage();
     expect(html).toContain('href="/players/jonathan-smith-42"');
     expect(html).not.toContain('href="/players/jonathan-smith"');
+  });
+});
+
+/**
+ * AFLDB-ISSUE-380: DraftGuru stores draft names with U+00A0 between given
+ * name and surname, so `q=nick stevens` (ordinary space) listed nothing while
+ * the same query typed with U+00A0 found pick 5989. Both spellings must find
+ * the pick, and the filter stays a case-insensitive substring test.
+ */
+describe('AFLDB-ISSUE-380: queue search treats U+00A0 as a space', () => {
+  const DRAFT_ROW = {
+    targetTable: 'draft_picks' as const,
+    targetId: 5989,
+    playerName: 'Nick Stevens',
+    linkStatus: 'unresolved',
+    context: null,
+    resolutionEntityType: 'draft_persons',
+    resolutionEntityId: 9001,
+  };
+  const OTHER_ROW = { ...QUEUE_ROW, targetId: 7001, resolutionEntityId: 7001 };
+  const PICK = 'data-target-id="5989"';
+  const OTHER = 'data-target-id="7001"';
+
+  it.each([
+    ['ordinary space', 'nick stevens'],
+    ['non-breaking space', 'nick stevens'],
+    ['mixed case', 'Nick Stevens'],
+  ])('finds the pick when the query uses an %s', async (_label, q) => {
+    const html = await renderPage({ q }, [DRAFT_ROW, OTHER_ROW]);
+    expect(html).toContain(PICK);
+    expect(html).not.toContain(OTHER);
+  });
+
+  it.each([
+    ['surname fragment', 'stev'],
+    ['fragment spanning the space', 'ck st'],
+  ])('keeps substring matching: %s', async (_label, q) => {
+    const html = await renderPage({ q }, [DRAFT_ROW, OTHER_ROW]);
+    expect(html).toContain(PICK);
+    expect(html).not.toContain(OTHER);
+  });
+
+  it('still excludes rows that do not contain the query', async () => {
+    const html = await renderPage({ q: 'nick smith' }, [DRAFT_ROW, OTHER_ROW]);
+    expect(html).not.toContain(PICK);
+    expect(html).not.toContain(OTHER);
+  });
+});
+
+/**
+ * AFLDB-ISSUE-382 D-382-1 (a): the queue hides, by default, the draft rows
+ * the query flagged `hiddenByDefault` (draft person reports 0 games and has no
+ * name, alias or punctuation-loosened candidate), one `zeroGame=show` filter
+ * away. The flag itself is decided in SQL (SQL shape: tests/player-link-mutations
+ * .test.ts; real database: tests/integration/admin-draft.test.ts); this block proves the
+ * page's handling of it: the default, the toggle, the count, the shared
+ * filtered set, and that nothing without the flag is ever hidden.
+ */
+describe('AFLDB-ISSUE-382: zero-game draft rows with no candidate are hidden by default', () => {
+  const draft = (id: number, name: string, hiddenByDefault?: boolean) => ({
+    targetTable: 'draft_picks' as const,
+    targetId: id,
+    playerName: name,
+    linkStatus: 'unmatched',
+    context: 'National · 1989',
+    resolutionEntityType: 'draft_person',
+    resolutionEntityId: id,
+    ...(hiddenByDefault === undefined ? {} : { hiddenByDefault }),
+  });
+  const HIDDEN_A = draft(8001, 'Zero Gamer', true);
+  const HIDDEN_B = draft(8002, 'Another Gamer', true);
+  // Gary Stevens shape: 0 games, but a canonical player shares the name, so
+  // the query leaves the flag false and the row must stay visible.
+  const WITH_CANDIDATE = draft(8003, 'Gary Stevens', false);
+  // A caller that does not set the flag at all is never hidden.
+  const UNFLAGGED = draft(8004, 'Unflagged Pick');
+  const ROWS = [QUEUE_ROW, HIDDEN_A, HIDDEN_B, WITH_CANDIDATE, UNFLAGGED];
+  /** The href of the anchor whose visible text is exactly `text`, as rendered. */
+  const hrefOf = (html: string, text: string) =>
+    html.match(new RegExp(`<a [^>]*href="([^"]*)"[^>]*>${text}</a>`))?.[1];
+  const checkboxes = (html: string) => (html.match(/bulk-resolve-cb/g) ?? []).length;
+
+  it('hides the flagged rows by default and keeps every other row', async () => {
+    const html = await renderPage({}, ROWS);
+    expect(html).not.toContain('data-target-id="8001"');
+    expect(html).not.toContain('data-target-id="8002"');
+    expect(html).toContain('data-target-id="8003"');
+    expect(html).toContain('data-target-id="8004"');
+    expect(html).toContain('data-target-id="1"');
+  });
+
+  it('states the hidden count and links to the shown view', async () => {
+    const html = await renderPage({}, ROWS);
+    expect(html).toContain(
+      '2 zero-game draft rows with no name or alias candidate are hidden. ',
+    );
+    expect(hrefOf(html, 'Show them')).toBe('/admin/player-links?zeroGame=show');
+  });
+
+  it('shows the flagged rows with zeroGame=show, says so, and links back', async () => {
+    const html = await renderPage({ zeroGame: 'show' }, ROWS);
+    for (const id of [8001, 8002, 8003, 8004, 1]) {
+      expect(html).toContain(`data-target-id="${id}"`);
+    }
+    expect(html).toContain('Showing 2 zero-game draft rows with no name or alias candidate. ');
+    expect(hrefOf(html, 'Hide them')).toBe('/admin/player-links');
+    expect(html).not.toContain('are hidden');
+  });
+
+  it('only the exact value "show" reveals them', async () => {
+    const html = await renderPage({ zeroGame: '1' }, ROWS);
+    expect(html).not.toContain('data-target-id="8001"');
+    expect(html).toContain('are hidden.');
+  });
+
+  it('keeps the other filters in the toggle link and in the filter links once shown', async () => {
+    const hidden = await renderPage({ table: 'draft_picks', q: 'er' }, ROWS);
+    expect(hrefOf(hidden, 'Show them'))
+      .toBe('/admin/player-links?table=draft_picks&amp;q=er&amp;zeroGame=show');
+    const shown = await renderPage({ table: 'draft_picks', q: 'er', zeroGame: 'show' }, ROWS);
+    expect(hrefOf(shown, 'Hide them')).toBe('/admin/player-links?table=draft_picks&amp;q=er');
+    // The table filter links and the search form must not silently collapse the rows again.
+    expect(hrefOf(shown, 'Award winners'))
+      .toBe('/admin/player-links?table=award_winners&amp;q=er&amp;zeroGame=show');
+    expect(shown).toContain('name="zeroGame" value="show"');
+    // And with the default view the form carries no zeroGame field.
+    expect(hidden).not.toContain('name="zeroGame"');
+  });
+
+  it('band counts, the bulk count and pagination describe the same filtered set', async () => {
+    // QUEUE_ROW is "High"; the draft rows have no cached suggestion.
+    const collapsed = await renderPage({}, ROWS);
+    expect(collapsed).toContain('High (1)');
+    expect(collapsed).toContain('No suggestion (2)');
+    expect(checkboxes(collapsed)).toBe(3);
+    const expanded = await renderPage({ zeroGame: 'show' }, ROWS);
+    expect(expanded).toContain('No suggestion (4)');
+    expect(checkboxes(expanded)).toBe(5);
+
+    // 60 hidden rows plus one visible row is ONE page by default and TWO
+    // pages (PAGE_SIZE 50) once shown: the pager reads the filtered set.
+    const many = [
+      WITH_CANDIDATE,
+      ...Array.from({ length: 60 }, (_, i) => draft(9000 + i, `Bulk Hidden ${i}`, true)),
+    ];
+    expect(await renderPage({}, many)).not.toContain('Page 1 of');
+    expect(await renderPage({ zeroGame: 'show' }, many)).toContain('Page 1 of 2');
+  });
+
+  it('counts only the hidden rows the current search matches, and shows no notice when none', async () => {
+    const searched = await renderPage({ q: 'another' }, ROWS);
+    expect(searched).toContain('1 zero-game draft row with no name or alias candidate is hidden.');
+    const none = await renderPage({ q: 'stevens' }, ROWS);
+    expect(none).toContain('data-target-id="8003"');
+    expect(none).not.toContain('zero-game draft');
+  });
+
+  it('prints no notice and hides nothing when no row is flagged', async () => {
+    const html = await renderPage({}, [QUEUE_ROW, WITH_CANDIDATE, UNFLAGGED]);
+    expect(html).not.toContain('zero-game draft');
+    expect(html).toContain('data-target-id="8003"');
   });
 });
 

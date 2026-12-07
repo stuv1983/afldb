@@ -609,6 +609,12 @@ describe('Gridley corpus support (AFLDB-ISSUE-222)', () => {
     expect(triageDraftFinding(crouch, { builder: 'draft_type_is', params: { draftType: 'Mini-Draft' } }).cause).toBe('satisfied');
   });
 
+  it('triage: a Training Squad Selection pick is not "any draft" (AFLDB-ISSUE-379 C3), but answers its own Draft type', () => {
+    const squad = [{ draftYear: 2006, draftKind: 'training_squad_selection', pickNumber: 5, club: 'Adelaide' }];
+    expect(triageDraftFinding(squad, { builder: 'draft_pick_between', params: { from: '1', to: '10' } }).cause).toBe('no_linked_row_matches');
+    expect(triageDraftFinding(squad, { builder: 'draft_type_is', params: { draftType: 'training_squad_selection' } }).cause).toBe('satisfied');
+  });
+
   it('triage: Lachie Henderson (afldb 8350) -- the linked DraftGuru page carries no Rookie event, so pickrookie has nothing to read', () => {
     expect(triageDraftFinding(henderson, rookie)).toEqual({
       cause: 'no_linked_row_matches',

@@ -511,3 +511,26 @@ export function trackedExpectedIds(path: string = join(PROJECT_ROOT, FIRST_KICK_
   }
   return activeManifestIds(parseManifest(path));
 }
+
+/**
+ * AFLDB-ISSUE-381 D-381-2 -- the active tracked ids whose `Year` is later than
+ * `lastLoadedSeason`: the ids a rebuild's first-kick-goal stage holds out
+ * (--hold-out-unloaded-seasons). The promotion checker uses it so a held-out id
+ * is not read as a missing one. A Year that is not four digits is refused, not
+ * guessed at.
+ */
+export function trackedIdsAfterSeason(
+  lastLoadedSeason: number,
+  path: string = join(PROJECT_ROOT, FIRST_KICK_GOAL_MANIFEST),
+): string[] {
+  if (!existsSync(path)) {
+    throw new FirstKickGoalSourceRefused(`The tracked first-kick-goal manifest ${path} is not in this checkout.`);
+  }
+  const active = parseManifest(path).filter((m) => m.status === 'active');
+  const bad = active.find((m) => !/^\d{4}$/.test(m.year));
+  if (bad) {
+    throw new FirstKickGoalSourceRefused(
+      `${path}: ${bad.id} has no four-digit Year (${JSON.stringify(bad.year)}).`);
+  }
+  return active.filter((m) => Number(m.year) > lastLoadedSeason).map((m) => m.id).sort();
+}

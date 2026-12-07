@@ -68,8 +68,14 @@ HEADER = ("player_id", "display_name", "afltables_profile_url")
 # AFLDB-ISSUE-118 §23.21 captaincy clubs (2026-09-05). A row count outside
 # this is a manifest change that has not been re-censused — refuse rather than
 # load a bridge that no longer spans the whole family.
+#
+# AFLDB-ISSUE-381 (2026-12-07) gave five no-identity players their profile
+# (Leslie 124, Hawking 370, Bain 1172, Clayton 1357, Thornton 2219) and
+# corrected Icke 1830 from the unused Steven_Icke path. Each rests on the
+# owner's 7 Dec Player Links approval of every manifest row the bootstrap id
+# carries, to the one DEV player holding that profile. 12 -> 7.
 EXPECTED_ROWS = 1863
-EXPECTED_WITHOUT_IDENTITY = 12
+EXPECTED_WITHOUT_IDENTITY = 7
 
 # The normalised AFL Tables profile path, exactly as external_identities
 # stores it (see AFLDB-ISSUE-111 G5). Raw, not hashed: every row key in this

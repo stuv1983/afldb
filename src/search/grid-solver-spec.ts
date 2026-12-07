@@ -103,13 +103,17 @@ export function isGridStatKey(value: string): value is GridStatKey {
 // ('National', 'national'). Offering the raw labels split one draft into two
 // dropdown entries and made "National" silently miss three drafts. The
 // values here are the ten kinds, verbatim; the labels are for the form.
+// AFLDB-ISSUE-379 C1 (owner, 6 Dec 2026): pre_draft and post_draft are
+// signings, not draft selections, so their options say "signing". Chosen
+// explicitly they still answer exactly as before; the generic "drafted"
+// clues leave them out (DRAFTED_KINDS, D-379-2).
 export const GRID_DRAFT_TYPES: { value: string; label: string }[] = [
   { value: 'national', label: 'National Draft' },
   { value: 'rookie', label: 'Rookie Draft' },
   { value: 'preseason', label: 'Pre-Season Draft' },
-  { value: 'pre_draft', label: 'Pre-Draft selection' },
+  { value: 'pre_draft', label: 'Pre-draft signing' },
   { value: 'midseason', label: 'Mid-Season Draft' },
-  { value: 'post_draft', label: 'Post-Draft selection' },
+  { value: 'post_draft', label: 'Post-draft signing' },
   { value: 'trade', label: 'Trade' },
   { value: 'free_agency', label: 'Free Agency' },
   { value: 'mini_draft', label: 'Mini-Draft' },
@@ -478,11 +482,18 @@ export const GRID_BUILDERS: Record<string, GridBuilderDef> = {
   // ('unique','resolved')), the same rule every other draft query follows.
   // draft_picks is the whole DraftGuru recruitment history, so the three
   // builders that say "drafted" (drafted_by_club, drafted_by_club_never_played,
-  // draft_year_between) exclude the trade and free-agency kinds -- a list move
-  // is not a draft selection (AFLDB-ISSUE-221). draft_pick_between never saw
-  // those rows anyway: the source records no pick number for them.
+  // draft_year_between) count only a selection in an eligible draft:
+  // DRAFTED_KINDS in src/lib/draft-categories.ts (AFLDB-ISSUE-379 D-379-2).
+  // Trades and free agency (AFLDB-ISSUE-221) and Pre-Draft / Post-Draft
+  // signings answer only the clues that name them (draft_type_is,
+  // recruited_via, traded_min_times). draft_pick_between asks for a pick
+  // number in ANY eligible draft (DRAFTED_KINDS: National, Rookie,
+  // Pre-Season, Mid-Season, Mini-Draft; the Training Squad Selection is
+  // excluded, AFLDB-ISSUE-379 C3), and says so; a pick number means something
+  // only within its draft (AFLDB-ISSUE-336), so national_draft_pick_between
+  // is the National Draft question. Signings carry no pick number.
   drafted_by_club: { key: 'drafted_by_club', label: 'Drafted by club', group: 'Draft & recruitment', params: [club()] },
-  draft_pick_between: { key: 'draft_pick_between', label: 'Draft pick between', group: 'Draft & recruitment', params: [int('from', 'From pick'), int('to', 'To pick')] },
+  draft_pick_between: { key: 'draft_pick_between', label: 'Draft pick between (any draft)', group: 'Draft & recruitment', params: [int('from', 'From pick'), int('to', 'To pick')] },
   draft_year_between: { key: 'draft_year_between', label: 'Drafted between years', group: 'Draft & recruitment', params: [season('from', 'From year'), season('to', 'To year')] },
   // Asked of draft_kind (GRID_DRAFT_TYPES); a legacy raw label still resolves.
   draft_type_is: { key: 'draft_type_is', label: 'Draft type', group: 'Draft & recruitment', params: [draftType()] },
@@ -505,7 +516,7 @@ export const GRID_BUILDERS: Record<string, GridBuilderDef> = {
   father_son_selection_for_club: { key: 'father_son_selection_for_club', label: 'Father–son selection by club', group: 'Draft & recruitment', params: [club()] },
   father_son_selection_between: { key: 'father_son_selection_between', label: 'Father–son selection, draft years', group: 'Draft & recruitment', params: [season('from', 'From draft year'), season('to', 'To draft year')] },
   // National draft only (draft_kind = 'national'), unlike draft_pick_between
-  // which spans every draft kind -- "pick 1 in the National Draft".
+  // which spans every numbered draft -- "pick 1 in the National Draft".
   national_draft_pick_between: { key: 'national_draft_pick_between', label: 'National Draft pick between', group: 'Draft & recruitment', params: [int('from', 'From pick'), int('to', 'To pick')] },
 
   // Names & numbers -- facts about the player record itself.

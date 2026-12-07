@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
  * no database, no import_awards.py run.
  *
  * The family has two tracked files — a 752-row winners manifest and a
- * 19-row award-definitions manifest — that must also agree with each other
+ * 20-row award-definitions manifest — that must also agree with each other
  * (each definition's declared span == its winners' min/max season). Unlike
  * the earlier slices it carries legitimately-tied seasons (25 of them), so
  * the parser must NOT enforce (award_slug, season) uniqueness while still
@@ -151,13 +151,13 @@ describe('canonical club best-and-fairest source (AFLDB-ISSUE-112 phase 6)', () 
     expect(result.payload).toMatchObject({
       ok: true,
       winner_count: 752,
-      definition_count: 19,
+      definition_count: 20,
       linked_count: 744,
       unlinked_count: 8,
       season_min: 1980,
       season_max: 2025,
       distinct_seasons: 46,
-      distinct_awards: 19,
+      distinct_awards: 20,
       note_present: 684,
       link_status: {
         implausible: 4, resolved: 590, unique: 154, unmatched: 4,
@@ -196,6 +196,43 @@ describe('canonical club best-and-fairest source (AFLDB-ISSUE-112 phase 6)', () 
     expect(brisbane2015).toHaveLength(4);
   });
 
+  it('splits the Brisbane Bears Club Champion (1987-1996) from the Merrett-Murray Medal (AFLDB-ISSUE-383, owner decision A, 7 Dec 2026)', () => {
+    const definitions = definitionLines.slice(1).map(parseCsvLine);
+    const bears = definitions.find((cells) => cells[D.slug] === 'bf-brisbane-bears');
+    const lions = definitions.find((cells) => cells[D.slug] === 'bf-brisbane');
+    expect(bears).toEqual([
+      'bf-brisbane-bears', 'Brisbane Bears Club Champion', 'club_best_and_fairest',
+      'Brisbane', '1987', '1996', 'draftguru',
+    ]);
+    expect(lions).toEqual([
+      'bf-brisbane', 'Merrett-Murray Medal', 'club_best_and_fairest',
+      'Brisbane', '1997', '2025', 'draftguru',
+    ]);
+    const rows = winnerLines.slice(1).map(parseCsvLine);
+    const bearsRows = rows.filter((cells) => cells[W.awardSlug] === 'bf-brisbane-bears');
+    // The 11 rows keep their DraftGuru row numbers (1054-1064) under the new
+    // key, which is what lets tools/migration/rekey_brisbane_bears_bf.py move
+    // stored rows in place with their ids.
+    expect(bearsRows.map((cells) => cells[W.sourceKey])).toEqual([
+      'bf-brisbane-bears:1987:1054', 'bf-brisbane-bears:1988:1055',
+      'bf-brisbane-bears:1989:1056', 'bf-brisbane-bears:1990:1057',
+      'bf-brisbane-bears:1990:1058', 'bf-brisbane-bears:1991:1059',
+      'bf-brisbane-bears:1992:1060', 'bf-brisbane-bears:1993:1061',
+      'bf-brisbane-bears:1994:1062', 'bf-brisbane-bears:1995:1063',
+      'bf-brisbane-bears:1996:1064',
+    ]);
+    const lionsSeasons = rows
+      .filter((cells) => cells[W.awardSlug] === 'bf-brisbane')
+      .map((cells) => Number(cells[W.season]));
+    expect(Math.min(...lionsSeasons)).toBe(1997);
+    // Michael Voss (102): Bears 1995-1996 and Lions 2000, 2001 and 2003, so
+    // two distinct club B&F awards (best_and_fairest_multi_club).
+    const voss = rows.filter((cells) => cells[W.playerId] === '102');
+    expect([...new Set(voss.map((cells) => cells[W.awardSlug]))].sort()).toEqual([
+      'bf-brisbane', 'bf-brisbane-bears',
+    ]);
+  });
+
   it('carries the source_record_id verbatim as source_key — namespaced per award, strictly ascending, unique', () => {
     const rows = winnerLines.slice(1).map(parseCsvLine);
     const keys = rows.map((cells) => cells[W.sourceKey]);
@@ -232,7 +269,7 @@ describe('canonical club best-and-fairest source (AFLDB-ISSUE-112 phase 6)', () 
       const [low, high] = spans.get(cells[W.awardSlug]) ?? [season, season];
       spans.set(cells[W.awardSlug], [Math.min(low, season), Math.max(high, season)]);
     }
-    expect(spans.size).toBe(19);
+    expect(spans.size).toBe(20);
     for (const [slug, [first, last]] of spans) {
       const def = defBySlug.get(slug);
       expect(def, `${slug} must have a definition`).toBeDefined();
@@ -391,7 +428,7 @@ describe('canonical club best-and-fairest source (AFLDB-ISSUE-112 phase 6)', () 
     expectDefinitionsRejected(lines, /duplicate slug 'bf-adelaide'|out of deterministic order/);
   });
 
-  it('rejects a definitions file missing one of the 19 bf-* awards', () => {
+  it('rejects a definitions file missing one of the 20 bf-* awards', () => {
     const lines = definitionLines.filter((line) => !line.startsWith('bf-fitzroy,'));
     expectDefinitionsRejected(lines, /missing \['bf-fitzroy'\]/);
   });
@@ -443,7 +480,7 @@ describe('club_bf group is legacy-SQLite-free (AFLDB-ISSUE-112 phase 6)', () => 
     );
   });
 
-  it('reloads the 19 definitions on slug (scoped to those slugs) and the winners on (source_id, source_record_id)', () => {
+  it('reloads the 20 definitions on slug (scoped to those slugs) and the winners on (source_id, source_record_id)', () => {
     const body = source.slice(
       source.indexOf('def import_club_best_and_fairest('),
       source.indexOf('# Group: AFLPA 22 Under 22'),
@@ -456,7 +493,7 @@ describe('club_bf group is legacy-SQLite-free (AFLDB-ISSUE-112 phase 6)', () => 
     expect(body).toContain('target_table="award_winners"');
   });
 
-  it('takes the 19 bf-* awards out of the legacy awards group\'s winner scope', () => {
+  it('takes the 20 bf-* awards out of the legacy awards group\'s winner scope', () => {
     const legacyAwardsLoader = source.slice(
       source.indexOf('def import_awards('),
       source.indexOf('# Group: club best-and-fairest'),
@@ -469,6 +506,12 @@ describe('club_bf group is legacy-SQLite-free (AFLDB-ISSUE-112 phase 6)', () => 
     // But the winner reload now also excludes the club_best_and_fairest awards.
     expect(legacyAwardsLoader).toContain(
       "entry[\"category\"] == \"club_best_and_fairest\"",
+    );
+    // AFLDB-ISSUE-383: the legacy SQLite predates the bf-brisbane-bears split,
+    // so the legacy group takes its bf-* definitions from the tracked manifest;
+    // otherwise its scope_exclude definition reload would DELETE the new award.
+    expect(legacyAwardsLoader).toContain(
+      'for d in load_club_best_and_fairest_definitions():',
     );
     expect(legacyAwardsLoader).toMatch(
       /reload_keyed\([\s\S]*?"award_winners", \["source_id", "source_record_id"\][\s\S]*?scope_column="award_id", scope_values=other_group_awards, scope_exclude=True/,

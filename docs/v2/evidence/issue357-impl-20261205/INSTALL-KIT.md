@@ -165,8 +165,16 @@ streamanator, first manual run: `sh /home/arm/afldb-ops/afldb-disk-check.sh; ech
 existing lines; minute 47, away from the settle check's 17):
 
 ```
-47 * * * * AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+47 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
 ```
+
+> **Amended 7 Dec 2026 (AFLDB-ISSUE-357).** This line and the delivery test below gave
+> `AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh'`. `alarm-email.sh` is a bash script, and `/bin/sh` is
+> `dash` on streamanator, so the alarm was logged but never sent. The 6 Dec install failed its delivery test on that
+> form. The owner authorised the bare executable path, the form the :17 settle check already uses, and confirmed delivery
+> ([install record](../issue357-install-20261206/README.md) §4 steps 5–6, §6 item 1). The kit now matches what is
+> installed. The comment in `deploy/afldb-disk-check.sh:11` still names the old form. It is left unchanged because the
+> script is installed at its reviewed bytes; correct it at the next reviewed change to that script.
 
 What the hourly pull can and cannot deliver: it samples the state once an hour. A condition present at the sample
 (low disk, app down, unit failed, a run stalled past 15 min, no completed prune for 2 h) alarms. A prune failure,
@@ -177,7 +185,7 @@ its own alarm). If the owner needs every event delivered individually, that is a
 production, which has no mail transport) and a new decision.
 
 **Delivery test (§5 item 5; a log line is not delivery):**
-`AFLDB_PROD_SSH=arm@afldb-disk-test.invalid AFLDB_ALARM_CMD='/bin/sh /home/arm/afldb-ops/alarm-email.sh' sh /home/arm/afldb-ops/afldb-disk-check.sh`
+`AFLDB_PROD_SSH=arm@afldb-disk-test.invalid AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh sh /home/arm/afldb-ops/afldb-disk-check.sh`
 (no production contact) and the owner confirms the email **arrives**.
 
 ## 5. Phases and acceptance

@@ -130,20 +130,43 @@ describe('awards player-identity census (AFLDB-ISSUE-112 §24.5)', () => {
     expect(result.stderr).toBe('');
     expect(result.payload.ok).toBe(true);
     expect(result.payload.player_count).toBe(1863);
-    expect(result.payload.with_identity).toBe(1851);
-    expect(result.payload.without_identity).toBe(12);
+    expect(result.payload.with_identity).toBe(1856);
+    expect(result.payload.without_identity).toBe(7);
   });
 
   it('enumerates the players with no rebuild-stable identity rather than hiding them', () => {
-    // 12 players (18 before AFLDB-ISSUE-118 §23.21 censused six Fitzroy captains).
-    // Their rows load UNLINKED and are reported
-    // by the loader; re-linking them is a curator decision, not a parser rule.
+    // 7 players (18 before AFLDB-ISSUE-118 §23.21 censused six Fitzroy captains,
+    // 12 before AFLDB-ISSUE-381 censused five more). Their rows load UNLINKED and
+    // are reported by the loader; re-linking them is a curator decision, not a parser rule.
     const listed = runChecker().payload.without_identity_players as
       Array<{ player_id: number; display_name: string }>;
-    expect(listed).toHaveLength(12);
-    expect(listed.map((p) => p.player_id)).toContain(124);
+    expect(listed.map((p) => p.player_id)).toEqual([1281, 1898, 2173, 2386, 3995, 6613, 9725]);
     expect(listed.map((p) => p.player_id)).not.toContain(2018); // Kevin Murray, censused with a profile in §23.21
     expect(listed.every((p) => p.display_name.length > 0)).toBe(true);
+  });
+
+  it('carries the six AFLDB-ISSUE-381 profiles the owner adjudicated on 7 Dec 2026', () => {
+    // Every manifest row these bootstrap ids carry (11 rows) was approved in
+    // /admin/player-links on DEV to the one player holding exactly this profile
+    // (player_link_resolutions 9, 10, 21, 33, 34, 37, 38, 39, 45, 46, 47).
+    // Icke's previous Steven_Icke path names no AFL Tables player; Stephen_Icke
+    // is also the operator's 2026-09-04 Brownlow adjudication for him.
+    const byId = new Map(canonicalLines.slice(1).map((line) => {
+      const cells = line.split(',');
+      return [cells[0], cells[2]] as [string, string];
+    }));
+    expect({
+      124: byId.get('124'), 370: byId.get('370'), 1172: byId.get('1172'),
+      1357: byId.get('1357'), 1830: byId.get('1830'), 2219: byId.get('2219'),
+    }).toEqual({
+      124: 'players/M/Martin_Leslie.html',
+      370: 'players/S/Simon_Hawking.html',
+      1172: 'players/D/David_Bain.html',
+      1357: 'players/S/Scott_Clayton.html',
+      1830: 'players/S/Stephen_Icke.html',
+      2219: 'players/R/Ross_Thornton.html',
+    });
+    expect([...byId.values()]).not.toContain('players/S/Steven_Icke.html');
   });
 
   it('stores the identity as a normalised AFL Tables profile path, raw not hashed', () => {
@@ -221,7 +244,7 @@ describe('awards player-identity census (AFLDB-ISSUE-112 §24.5)', () => {
     expect(withoutUrl).toBeGreaterThanOrEqual(0);
     expectRejected(withCell(withoutUrl, 'afltables_profile_url',
                             'players/Z/Invented_Person.html'),
-                   /expected 12 censused players with no rebuild-stable identity/);
+                   /expected 7 censused players with no rebuild-stable identity/);
   });
 });
 

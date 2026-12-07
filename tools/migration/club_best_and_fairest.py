@@ -12,8 +12,8 @@ AFLDB-ISSUE-112 phase 6 (§22). Two tracked files replace the
 * ``data/awards/club-best-and-fairest.csv`` — 752 winner rows, one per
   award-season-winner (a tied season carries one row per winner). The
   bootstrap was extracted read-only from ``afldb_dev.award_winners``
-  joined to the 19 ``bf-*`` awards.
-* ``data/awards/club-best-and-fairest-definitions.csv`` — the 19 ``bf-*``
+  joined to the 20 ``bf-*`` awards.
+* ``data/awards/club-best-and-fairest-definitions.csv`` — the 20 ``bf-*``
   award definitions themselves (``awards`` rows). These were previously
   derived by ``import_awards.import_awards`` from the same legacy table;
   tracking them here is what lets the family run with
@@ -97,18 +97,23 @@ DEFINITIONS_HEADER = (
 # distribution outside this is a source contract change, not a formatting
 # slip — bump these when a later season's winners are curated in.
 EXPECTED_WINNERS = 752
-EXPECTED_DEFINITIONS = 19
+EXPECTED_DEFINITIONS = 20
 MIN_SEASON = 1980
 MAX_SEASON = 2025
 EXPECTED_DISTINCT_SEASONS = 46
 EXPECTED_LINKED = 744
 EXPECTED_NOTE_PRESENT = 684
 
-# The 19 bf-* award slugs, exactly as import_awards.award_slug() namespaces
+# The 20 bf-* award slugs, exactly as import_awards.award_slug() namespaces
 # them. The winners file may reference only these; the definitions file must
 # supply exactly these, once each.
 AWARD_SLUGS = frozenset({
-    "bf-adelaide", "bf-brisbane", "bf-carlton", "bf-collingwood", "bf-essendon",
+    # bf-brisbane-bears (Brisbane Bears Club Champion, 1987-1996) is split from
+    # bf-brisbane (Merrett-Murray Medal, 1997-) by AFLDB-ISSUE-383 (owner
+    # decision A, 7 Dec 2026); its 11 rows keep their row numbers under the new
+    # key, and tools/migration/rekey_brisbane_bears_bf.py moves stored rows in
+    # place before a reload.
+    "bf-adelaide", "bf-brisbane", "bf-brisbane-bears", "bf-carlton", "bf-collingwood", "bf-essendon",
     "bf-fitzroy", "bf-fremantle", "bf-geelong", "bf-gold-coast",
     "bf-greater-western-sydney", "bf-hawthorn", "bf-melbourne",
     "bf-north-melbourne", "bf-port-adelaide", "bf-richmond", "bf-st-kilda",
@@ -268,7 +273,7 @@ def load_club_best_and_fairest(
                 if award_slug not in AWARD_SLUGS:
                     raise ClubBestAndFairestSourceError(
                         f"line {line}: unknown award_slug {award_slug!r} "
-                        f"(not one of the 19 measured bf-* awards)"
+                        f"(not one of the 20 measured bf-* awards)"
                     )
 
                 match = _SOURCE_KEY_RE.fullmatch(source_key)
@@ -412,7 +417,7 @@ def _validate_winners_complete(rows: Sequence[ClubBestAndFairestWinner]) -> None
         missing = sorted(set(AWARD_SLUGS) - slugs)
         extra = sorted(slugs - set(AWARD_SLUGS))
         raise ClubBestAndFairestSourceError(
-            f"winners cover {len(slugs)} of the 19 bf-* awards "
+            f"winners cover {len(slugs)} of the 20 bf-* awards "
             f"(missing {missing}, unexpected {extra})"
         )
 
@@ -443,7 +448,7 @@ def _validate_winners_complete(rows: Sequence[ClubBestAndFairestWinner]) -> None
 def load_club_best_and_fairest_definitions(
     path: str | Path = DEFAULT_DEFINITIONS_PATH,
 ) -> list[ClubBestAndFairestAward]:
-    """Load the 19 bf-* award definitions or fail without partial data."""
+    """Load the 20 bf-* award definitions or fail without partial data."""
 
     csv_path = Path(path)
     rows: list[ClubBestAndFairestAward] = []
@@ -481,7 +486,7 @@ def load_club_best_and_fairest_definitions(
                 if slug not in AWARD_SLUGS:
                     raise ClubBestAndFairestSourceError(
                         f"line {line}: unknown slug {slug!r} "
-                        f"(not one of the 19 measured bf-* awards)"
+                        f"(not one of the 20 measured bf-* awards)"
                     )
                 if category != DEFINITION_CATEGORY:
                     raise ClubBestAndFairestSourceError(
@@ -538,7 +543,7 @@ def load_club_best_and_fairest_definitions(
         missing = sorted(set(AWARD_SLUGS) - slugs)
         extra = sorted(slugs - set(AWARD_SLUGS))
         raise ClubBestAndFairestSourceError(
-            f"expected exactly the 19 bf-* award definitions "
+            f"expected exactly the 20 bf-* award definitions "
             f"(missing {missing}, unexpected {extra})"
         )
     return rows

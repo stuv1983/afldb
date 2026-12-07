@@ -2,6 +2,7 @@ import { acceptedBrownlowRowsSql } from './brownlow-readiness';
 import 'server-only';
 
 import { sql } from '@/db/client';
+import { DRAFTED_KINDS } from '@/lib/draft-categories';
 import {
   GRID_BUILDERS,
   GRID_LIMITS,
@@ -282,10 +283,15 @@ function ledSeasonRows(statKey: GridStatKey): SqlFragment {
                 WHERE t2.season = t.season AND t2.club_id = t.club_id AND t2.total > t.total)`;
 }
 
-/** A draft_picks row that is a draft selection rather than a trade or free-agency list move (AFLDB-ISSUE-221). */
-function notAListMove(alias: string): SqlFragment {
+/**
+ * A draft_picks row that is a selection in an eligible draft (AFLDB-ISSUE-379 D-379-2): its
+ * draft_kind is one of DRAFTED_KINDS. A positive test, so trades and free agency
+ * (AFLDB-ISSUE-221), Pre-Draft and Post-Draft signings, the Training Squad Selection and a row
+ * with no kind recorded are all outside it.
+ */
+function isDraftSelection(alias: string): SqlFragment {
   const kind = sql.unsafe(`${alias}.draft_kind`);
-  return sql`(${kind} IS DISTINCT FROM 'trade' AND ${kind} IS DISTINCT FROM 'free_agency')`;
+  return sql`${kind} = ANY(${[...DRAFTED_KINDS]})`;
 }
 
 /** Generic award criteria must use the same published Brownlow medal as its pages,
@@ -1190,11 +1196,14 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
                            GROUP BY w.player_id HAVING count(*) >= ${n})`;
     }
     case 'best_and_fairest_multi_club': {
-      // Each of the 18 club_best_and_fairest awards already IS one
-      // current club identity (its winner rows carry the historical club
-      // as it was at the time, but the award_id itself never changes
-      // across a rename) -- counting distinct award_id is exactly
-      // "distinct clubs' B&F won" with no separate lineage lookup needed.
+      // Each of the 20 club_best_and_fairest awards is one club's award
+      // (its winner rows carry the historical club as it was at the time)
+      // -- counting distinct award_id is "distinct clubs' B&F won" with no
+      // separate lineage lookup. Fitzroy (bf-fitzroy) and, since
+      // AFLDB-ISSUE-383 (owner decision A, 7 Dec 2026), the Brisbane Bears
+      // (bf-brisbane-bears, 1987-1996) have their own award apart from the
+      // Brisbane Lions' Merrett-Murray Medal (bf-brisbane, 1997-), so a
+      // Bears and a Lions B&F count as two clubs (Michael Voss).
       const n = requireInt(axis, 'clubs', 'Clubs');
       return sql`p.id IN (SELECT w.player_id FROM award_winners w
                             JOIN awards a ON a.id = w.award_id
@@ -1342,28 +1351,38 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
     //
     // draft_picks is the whole recruitment history, trades and free-agency
     // signings included (draft_kind 'trade' / 'free_agency', 929 + 128 of
-    // which carry the RECEIVING club as club_id). A list move is not a draft
-    // selection, so the three builders that say "drafted" exclude those two
-    // kinds; the exclusion is IS DISTINCT FROM so a legacy row with no kind
-    // recorded still counts as the draft row its draft_type says it is. ----
+    // which carry the RECEIVING club as club_id), and Pre-Draft / Post-Draft
+    // signings too (Uncontracted, Zone, Academy, SSP ...). AFLDB-ISSUE-379
+    // D-379-2: "drafted" means a verified selection in an eligible draft, so
+    // the three builders that say "drafted" keep only rows whose kind is in
+    // DRAFTED_KINDS (src/lib/draft-categories.ts). A signing answers only a
+    // clue that names it: draft_type_is, recruited_via, traded_min_times.
+    // Each row is tested on its own, so a club and a kind are never taken
+    // from two different rows. -------------------------------------------
     case 'drafted_by_club': {
       const orgId = requireId(axis, 'club', 'Club');
       return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
                             WHERE dp.link_status_value IN ('unique', 'resolved')
-                              AND ${notAListMove('dp')}
+                              AND ${isDraftSelection('dp')}
                               AND dp.club_id IN (SELECT id FROM clubs WHERE organization_id = ${orgId}))`;
     }
     case 'draft_pick_between': {
+      // "Draft pick between (any draft)": a pick number in any eligible draft
+      // (DRAFTED_KINDS). AFLDB-ISSUE-379 C3 (owner, 6 Dec 2026): the Training
+      // Squad Selection is not one, although the source numbers it; this
+      // supersedes S1's "keep the behaviour" for that kind. Signings, trades
+      // and free agency carry no pick_number and were never reached.
       const [lo, hi] = orderedRange(axis, 'from', 'From pick', 'to', 'To pick');
-      return sql`p.id IN (SELECT player_id FROM draft_picks
-                            WHERE link_status_value IN ('unique', 'resolved')
-                              AND pick_number BETWEEN ${lo} AND ${hi})`;
+      return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
+                            WHERE dp.link_status_value IN ('unique', 'resolved')
+                              AND ${isDraftSelection('dp')}
+                              AND dp.pick_number BETWEEN ${lo} AND ${hi})`;
     }
     case 'draft_year_between': {
       const [lo, hi] = orderedRange(axis, 'from', 'From year', 'to', 'To year');
       return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
                             WHERE dp.link_status_value IN ('unique', 'resolved')
-                              AND ${notAListMove('dp')}
+                              AND ${isDraftSelection('dp')}
                               AND dp.draft_year BETWEEN ${lo} AND ${hi})`;
     }
     case 'draft_type_is': {
@@ -1376,7 +1395,7 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
       const orgId = requireId(axis, 'club', 'Club');
       return sql`p.id IN (SELECT dp.player_id FROM draft_picks dp
                             WHERE dp.link_status_value IN ('unique', 'resolved')
-                              AND ${notAListMove('dp')}
+                              AND ${isDraftSelection('dp')}
                               AND dp.club_id IN (SELECT id FROM clubs WHERE organization_id = ${orgId})
                               AND NOT EXISTS (
                                 SELECT 1 FROM player_clubs pc
