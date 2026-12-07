@@ -386,7 +386,7 @@ The runner first scored the B3 Sydney cell a FAIL because its name pattern (`McC
 McCartin; by player id, Paddy McCartin is absent, as expected. All other expectations matched. The Brisbane
 cases stay failing until S4 (D-379-1).
 
-## 1d. F-002 (open for owner review)
+## 1d. F-002 (disclosure ACCEPTED by the owner 8 Dec 2026; the `AFLDB_DEV_DATABASE_URL` setup is tracked separately, §1i)
 
 During S3 (§1b) the read-only DEV **gate** steps (`bridge_import_gate.py plan` / `verify --target dev`) read
 `afldb_dev` through the **owner login** (`AFLDB_OWNER_DATABASE_URL`), because DEV's `.env` defines no
@@ -880,13 +880,16 @@ runner as re-sealed on 5 Dec still runs only from a checkout without S4.
 **What ISSUE-379 needs before closure** (S5 verification is complete and separate, §2; nothing below is decided here):
 1. ~~The owner's ruling on **C2**~~. **Decided 6 Dec: keep the ISSUE-221 mapping, no code change (§1a).** Nothing to
    validate or redeploy.
-2. The owner's closure decisions:
+2. The owner's closure decisions. **F-002 and Hilton/Notting DECIDED 8 Dec 2026 (owner, in chat): "accept the proposals for
+   F-002 and Hilton/Notting".** Both proposals below are therefore accepted as written. The two tracking entries they call
+   for were opened the same day: AFLDB-ISSUE-385 (operations item) and AFLDB-ISSUE-386 (known data limitation).
    - **F-002** (§1d): not a defect in the issue's behaviour. Proposed: accept the disclosure, and track the
      `AFLDB_DEV_DATABASE_URL` setup as `afldb_app` (with proof of its read grants) as a separate operations item.
+     **Accepted 8 Dec 2026.**
    - **The deferred 1996 rows 1978 (Hilton) and 2001 (Notting)**: decided as unresolved. Proposed: track as a known data
-     limitation. A later ruling needs a contract change, a new repair plan digest and a new approval.
+     limitation. A later ruling needs a contract change, a new repair plan digest and a new approval. **Accepted 8 Dec 2026.**
    - **Production S4**: keep this issue open until it runs (§5: a part-fix stays open), or split it into a new issue with
-     the ISSUE-348 dependency.
+     the ISSUE-348 dependency. **Kept open; S4 ran on production 7 Dec 2026, 22:00 AEDT (§1l).**
 3. A **production order decision** for S4 and the ISSUE-348 load, from the orders in §1g (corrected under F9): (a) repair →
    S4-importer load (new 348 seal; a guard rehearsal must still prove the effect digest unchanged); (b) pre-S4 load →
    repair (no new 348 seal; the repair plan is re-derived on a post-load copy); (d) S4-importer load with no repair (full

@@ -1,0 +1,34 @@
+-- =====================================================================
+-- AFLDB 119 -- afldb_app may read the two tables the DraftGuru DEV gate needs
+-- =====================================================================
+-- AFLDB-ISSUE-385 (split from ISSUE-379 F-002).
+--
+-- tools/rebuild/draftguru/bridge_import_gate.py --target dev connects
+-- through AFLDB_DEV_DATABASE_URL, documented as afldb_app on afldb_dev
+-- (.env.example, bridge_import_gate.py TARGETS). Every plan/verify run
+-- reads ten public tables. Eight were readable when 039 seeded the
+-- registry. The two created after 039 never registered:
+--
+--   player_link_resolutions (056)  read by import_draftguru.read_live_decisions,
+--                                  RESOLUTIONS_SQL and the baseline digest
+--   data_overrides          (073)  read by OVERRIDES_SQL and the baseline digest
+--
+-- so afldb_app gets "permission denied" before the gate can prove
+-- anything, and the 6 Dec 2026 DEV gate runs fell back to the owner
+-- login (F-002). That fallback must not be repeated.
+--
+-- This reverses one sentence of 056 ("neither table is app-readable")
+-- for player_link_resolutions, and 073's import-only read, on purpose
+-- and for SELECT only. Both tables hold curator decisions about which
+-- player a source row is (admin_user_id is an integer id, never a name
+-- or e-mail; note is a curator's free text). Neither is in the
+-- operational set that 039 and db-health.ts keep from afldb_app. No
+-- write privilege changes, and no other role changes.
+--
+-- grant_app_read() registers and grants together, so
+-- tools/maintenance/privileges.sql (which rebuilds afldb_app's SELECT
+-- from the registry) keeps the grant on a restore.
+-- =====================================================================
+
+SELECT afldb_meta.grant_app_read('player_link_resolutions');
+SELECT afldb_meta.grant_app_read('data_overrides');

@@ -228,6 +228,18 @@ Teams of the Century / similar honour teams, keyed (`team_name`, `name_key`).
 
 Draft/recruitment history 1981–2025 across 11 `draft_type` values, sourced from DraftGuru. Includes `pick`, `club`, `original_club`, `draft_age`, `height_cm`, `weight_kg`, `grade`, `competition`.
 
+### 4.1a DraftGuru "Brisbane" in AFLDB PostgreSQL: resolved by era (AFLDB-ISSUE-379 D-379-1, AFLDB-ISSUE-386)
+
+DraftGuru labels both Brisbane clubs "Brisbane". `draft_picks.club_name_raw` keeps that label, and `club_id` is set by one rule (`tools/rebuild/draftguru/draftguru-contract.json`, `era_resolution` on the `brisbane` entry; applied by `import_draftguru.resolve_club_slug()` on every reload and by `repair_brisbane_clubs.py` on stored rows):
+
+| Draft year | `club_id` |
+|---|---|
+| to 1995 | Brisbane Bears |
+| 1996 | by exact reload key: the eight "Foundation (Brisbane)" `pre_draft` rows (Fitzroy players taken under the merger) → Brisbane Lions; the two National Draft rows below → NULL. Any other 1996 row halts the import. |
+| from 1997 | Brisbane Lions |
+
+**Known limitation (permanent, owner decision 8 Dec 2026):** the 1996 National Draft picks of **Rory Hilton (pick 3)** and **Tim Notting (pick 26)** have no club (`club_id` NULL, `club_name_raw` 'Brisbane'). They were compensation picks for Fitzroy losing Matthew Primus, made on 25 Oct 1996 between the merger and the Lions' first season. Secondary sources (Wikipedia, DraftGuru, Footywire) credit "Brisbane" or "Brisbane Lions". No primary source naming the selecting club was found, and the Lions' own history says the new club "would not participate in the 1996 National Draft". So neither Brisbane club is asserted. On `/draft/1996` both rows show the source label "Brisbane" with no club link. Neither row matches "Drafted by" Brisbane Bears or Brisbane Lions (Grid Solver included). Their player links are unaffected. Changing this needs a new owner ruling and a contract change. Evidence: `issues/open/AFLDB-ISSUE-379.md` §1e–§1f and the AFLDB-ISSUE-386 entry in `issues.md`.
+
 ### 4.2 `draft_links` — 6,810 rows — **NORMALISED** ⚠️
 
 Resolution of draft rows to `player_id`:

@@ -263,6 +263,20 @@ describe(`${APP_ROLE} is read-only`, () => {
     `;
     expect(rows.every((r) => r.readable)).toBe(true);
   });
+
+  it('reads every table the DraftGuru DEV gate reads (AFLDB-ISSUE-385)', async () => {
+    // bridge_import_gate.py --target dev runs as afldb_app (AFLDB_DEV_DATABASE_URL).
+    // player_link_resolutions and data_overrides were registered by migration 119.
+    const rows = await sql<{ name: string; readable: boolean }[]>`
+      SELECT t.name, has_table_privilege(${APP_ROLE}, t.name, 'SELECT') AS readable
+        FROM unnest(ARRAY['sources', 'clubs', 'players', 'external_identities',
+                          'draft_persons', 'draft_picks', 'import_batches',
+                          'player_career_stats', 'player_link_resolutions',
+                          'data_overrides']) AS t(name)
+       ORDER BY 1
+    `;
+    expect(rows.filter((r) => !r.readable).map((r) => r.name)).toEqual([]);
+  });
 });
 
 describe('afldb_auth is confined to the operational tables', () => {
