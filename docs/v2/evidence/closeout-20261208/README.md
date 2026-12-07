@@ -134,3 +134,8 @@ The evidence each supports is already recorded in `docs/v2/evidence/issue348-loa
 - `/mnt/ssd/afldb/workspaces/i385-dev-deploy-20261208` (2.7 GB; DEV backup and rollback tar of `zTVWpf05…`, retained by
   the 8 Dec record).
 - `~/closeout-rel-stage` on streamanator (the uploaded scripts; 20 KB).
+
+## 8. Owner decisions executed after the pass (8 Dec 2026)
+
+- **Item 3** ("I approve item 3: delete the workspaces"): deleted `/mnt/ssd/afldb/workspaces/closeout-rel-20261208`, `/mnt/ssd/afldb/workspaces/i385-dev-deploy-20261208` and `~/closeout-rel-stage` after checking that no cluster or process used them; DEV's checkout unchanged (`0fed73d1`, no tracked changes). The rehearsal's JSON snapshots are gone; their hashes remain in `release-rehearsal/ev/SNAPSHOTS.SHA256SUMS`.
+- **Item 2** ("I approve item 2: retention as recommended"): executed as recorded in the ISSUE-379 entry; ISSUE-379 resolved.
