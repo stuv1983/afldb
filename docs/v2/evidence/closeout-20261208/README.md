@@ -151,3 +151,6 @@ On streamanator as `arm`, after the 9 Dec 03:10 pull has an `END … rc=0` line 
 
 Rollback: copy `state/afldb-settle-check.sh.pre-387` back (sha256 `c6467ff4…`). The new state files (`settle-catchup.log`, `settle-catchup-pull.alarmed`) are ignored by the old script.
 
+## 10. Item 5 executed: ISSUE-385 DEV setup (8 Dec 2026)
+
+Owner: "I approve item 5: the 385 DEV setup". `AFLDB_DEV_DATABASE_URL` added to DEV's `.env` from the existing `afldb_app` `DATABASE_URL` on the host (backup `.env.bak-pre385-20261207T232429Z`); read-only gate plan through it: [`i385/gate-plan-dev-20261207T232429Z.txt`](i385/gate-plan-dev-20261207T232429Z.txt). Details and the expected REFUSED verdict: the ISSUE-385 entry in `issues.md`. ISSUE-385 resolved.
