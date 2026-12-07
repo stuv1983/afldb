@@ -15,6 +15,15 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-385: `afldb_app` reads the DraftGuru gate tables (8 December 2026; on DEV, not production)
+
+- Migration `119_draftguru_gate_app_read.sql` registers `player_link_resolutions` and `data_overrides` through
+  `afldb_meta.grant_app_read()`. The grant is SELECT only, and the registry keeps it across a `privileges.sql` restore. The
+  DraftGuru DEV gate (`bridge_import_gate.py --target dev`) can then run as `afldb_app` instead of the owner login.
+  Merged in PR #29 (`0fed73d1`) and deployed to DEV (ledger 118 → 119). Production gets it with the next release.
+- ISSUE-386: the 1996 National Draft picks of Rory Hilton and Tim Notting stay without a club, documented in
+  `docs/data-dictionary.md` §4.1a (no data change).
+
 ### ISSUE-379: Brisbane draft selections carry their club on production (7 December 2026; owner-approved S4 repair; issue open for closure decisions)
 
 - The 423 DraftGuru selections labelled "Brisbane" now name their club under D-379-1: 146 Brisbane Bears (to 1995) and 277

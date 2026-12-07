@@ -1,5 +1,7 @@
 # AFLDB Current Issues Index
 
+**8 December 2026, 08:54 AEDT: PR #29 merged (`0fed73d1`) and deployed to DEV (`dev-v2-main`, build `7XGnYaTxKFx_34CKcRX_A`, ledger 118 → 119). ISSUE-385 grants proven on `afldb_dev`; it stays open until the operator adds `AFLDB_DEV_DATABASE_URL` and the read-only gate runs through it. ISSUE-386 data acceptance PASS on DEV (rendered page not checked: owner beta sign-in).**
+
 **8 December 2026, later: ISSUE-386 RESOLVED (owner chose (b): permanent known limitation, documented in `docs/data-dictionary.md` §4.1a, no data change); ISSUE-385 migration 119 owner-approved, not yet committed or deployed.**
 
 **8 December 2026, ISSUE-379 closure decisions; ISSUE-385 and ISSUE-386 opened (records only; nothing deployed, no data changed):** PR #28 merged (`641c8c32`). The owner accepted the runbook §1i proposals for F-002 and the 1996 Hilton/Notting rows; they are now tracked as ISSUE-385 (DEV `AFLDB_DEV_DATABASE_URL` as `afldb_app`, read grants unproven) and ISSUE-386 (known data limitation: `draft_picks` 1978 and 2001 without a club). ISSUE-379 stays open for the retention review and its close-out. Open issues: 332, 350, 351, 352, 357, 362, 367, 376, 379 and 383–386.
@@ -397,7 +399,8 @@ Record: its `issues.md` entry and runbook `issues/closed/AFLDB-ISSUE-344.md`; th
 - **State:** Open (8 Dec 2026). Split from ISSUE-379 F-002 on the owner's 8 Dec decision. The 6 Dec gate steps read `afldb_dev` through the owner login in read-only sessions. Not verified: whether `afldb_app` can SELECT every table the gate reads.
 - **Key files:** `.env.example:78-85`, `tools/rebuild/draftguru/bridge_import_gate.py:150-161`, `src/db/migrations/039_app_read_is_fail_closed.sql`; ISSUE-379 runbook §1d.
 - **Finding (8 Dec, code only):** of the ten tables the gate reads, `player_link_resolutions` (056) and `data_overrides` (073) are not readable by `afldb_app`; fix prepared as `src/db/migrations/119_draftguru_gate_app_read.sql` (+1 assertion in `tests/integration/privileges.test.ts`), not committed or deployed.
-- **Next action:** 119 approved by the owner 8 Dec ("Approve 119"); commit and push it; DEV deploy via `deploy/sync-dev.ps1` (own approval); the operator adds `AFLDB_DEV_DATABASE_URL` (`afldb_app`, `/afldb_dev`) to DEV's `.env`; one read-only `bridge_import_gate.py plan` / `verify --target dev` run proves the grants; record and close.
+- **8 Dec:** 119 merged (PR #29, `0fed73d1`) and deployed to DEV (build `7XGnYaTxKFx_34CKcRX_A`, ledger 118 → 119); `afldb_app` reads all ten gate tables (10/10 as `afldb_app`); `.env` still lacks `AFLDB_DEV_DATABASE_URL`.
+- **Next action:** the operator adds `AFLDB_DEV_DATABASE_URL` (`afldb_app`, `/afldb_dev`) to DEV's `.env`; one read-only `bridge_import_gate.py plan` / `verify --target dev` run proves the grants; record and close.
 
 ### AFLDB-ISSUE-332 — AFL API 2027 season operations (successor of ISSUE-316)
 
