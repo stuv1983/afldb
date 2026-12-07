@@ -884,6 +884,7 @@ runner as re-sealed on 5 Dec still runs only from a checkout without S4.
    precondition 2 explicitly for that case (§1g).
 4. A cleanup decision for the ISSUE-379 streamanator workspaces (including the new `…-f11-20261206` with its stopped cluster
    55493, which holds a restore of a production dump) and the DEV branch `dev-issue-379`.
+   **7 Dec 2026: the workspaces are done.** the ten ISSUE-379 streamanator workspaces were deleted: `/mnt/ssd/afldb-i379-20261206`, `-c1c3-`, `-d3797-`, `-f10-`, `-f11-` (with its stopped cluster 55493 and the production-dump restore), `-s4-` and its `-s4-20261206-pg` cluster, `-s4exec-`, `-s4verify-`, and `/mnt/ssd/afldb/workspaces/i379-dev-deploy-20261206` (with the 6 Dec DEV backup and the `V1cpEtZs…` rollback artifact), plus `/home/arm/i379-s4-setup.sh`. Their evidence, scripts and logs (307 files, 2.9 MB; no checkouts, clusters, dumps or archives) are kept in `D:	mpafldb-i379-streamanator-evidence-20261207.tar` (sha256 `712350a7…`); a credential scan found only test placeholders. A production S4 run needs its own new rehearsal (§1g), so none was an input to a future step. Still open in item 4: the DEV branch `dev-issue-379`, which DEV serves.
 
 ## 1j. F11: production-shape repair rehearsal on the R0 production state (6 December 2026, 10:24–10:33Z; PASS)
 
