@@ -1012,6 +1012,11 @@ this decision:** the ISSUE-348 re-seal (the 5 Dec candidate still awaits approva
 any production access.
 
 **R2 rehearsal (owner-authorised above).**
+- *Cleanup (7 Dec 2026, owner: "I approve deleting the two ISSUE-379 rehearsal workspaces"):* `/mnt/ssd/afldb-i379-r2-20261207`
+  (with its stopped cluster on 55497 and the production-dump restore) and the test workspace `/mnt/ssd/afldb-i379-owner-20261207`
+  were deleted after checking that no cluster was running and the rehearsal had ended (`R2-DONE`). A stale watcher loop
+  (`pgrep -f "bash r2.sh"` matched its own command line, so it never exited) was stopped first. The evidence copy
+  `D:\tmp\afldb-i379-r2-20261207-evidence.tar` remains. The paths below no longer exist.
 - *Workspace:* new `/mnt/ssd/afldb-i379-r2-20261207` (0700; 3.4 GB). Three `git archive` trees made on the workstation and
   checked on arrival: `fix/` = `c54dc198` (tar `e9b9a12f…`), `i348/cand/` = `f4e6c909` (tar `ab780939…`, the same tar as
   F10's control), `old/` = `076f63a1` `tools/` (tar `124ebc98…`). The transfer tar was copied from
