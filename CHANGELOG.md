@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-383: The Brisbane Bears club best-and-fairest (1987–1996) is its own award, re-keyed in place (7 December 2026; owner decisions A and option 1; uncommitted on `claude/issue-379-grid-draft`; not deployed; nothing changed on DEV or production; issue open)
+### ISSUE-383: The Brisbane Bears club best-and-fairest (1987–1996) is its own award, re-keyed in place (7 December 2026; owner decisions A and option 1; `a34e20df` on PR #23; applied on DEV 7 Dec; production pending; issue open)
 
 - New award `bf-brisbane-bears`, "Brisbane Bears Club Champion", 1987–1996, club Brisbane Bears (the `bf-fitzroy` shape). `bf-brisbane` (Merrett-Murray Medal) now covers 1997–2025, so the 11 Bears-era winners (1987–1996, 1990 tied) no longer carry the Lions' medal name.
 - The 11 manifest keys become `bf-brisbane-bears:<season>:<n>` with their DraftGuru row numbers kept; the family is 20 awards and still 752 winners.
@@ -23,23 +23,24 @@ commit.
 - The legacy-SQLite `awards` compatibility group now takes its club B&F definitions from the tracked manifest, so it can no longer delete the new award.
 - Grid Solver: "won a club best-and-fairest at N clubs" now counts the Bears and the Lions as two clubs (accepted by the owner): Michael Voss goes from 1 to 2; Craig Lambert stays at 2.
 - Tests (streamanator): seven focused suites 1,346/1,346, `tsc --noEmit` exit 0; the club_bf block of `tests/integration/awards-reload-links.test.ts` 9/9 on a disposable database. Disposable-database proof on the final tool bytes, with the 1990 link decisions made through the `/admin/player-links` code path: without the step the reload refuses with LinkDecisionLoss and writes no data; with it the 11 ids, link decisions and overrides survive, every rerun is a no-op, unexpected states refuse without writing data, and `rollback` restores the prior keys, award, overrides and spans (only `updated_at` and audit rows differ). The app's award queries show the 1990 Bears winners under "Brisbane Bears Club Champion" and the Lions' Merrett-Murray Medal from 1997.
+- DEV (7 Dec, build `wdhXupW57I0MuwXUMr8eq` at `9fa3cfb3`): the step and the club B&F reload ran on `afldb_dev` (import batches 181 and 182) after a restore-verified backup. All 11 winner ids, players, links and both link decisions (winners 1648 and 1649) are unchanged; the pages show the 1990 joint winners under "Brisbane Bears Club Champion" and the Lions' medal from 1997; the Grid Solver lists Voss and Lambert under "Best and fairest at 2+ clubs", with no player at 3+.
 
-### ISSUE-384: First-kick-goal pages show AFLDB's round beside the source's round where they differ (7 December 2026; owner display decision; uncommitted on `claude/issue-379-grid-draft`; not deployed; issue open)
+### ISSUE-384: First-kick-goal pages show AFLDB's round beside the source's round where they differ (7 December 2026; owner display decision; `d4ed3c6d` on PR #23; on DEV, visually checked 7 Dec; production reload pending; issue open)
 
 - The owner decided to keep the source round and add the AFLDB round where they differ. From 2024 the source numbers the Opening Round apart, so its round N is AFLDB round N+1.
 - `/records/first-kick-goal` (the table and the Earliest / Most recent tiles) now shows, for example, "1 (AFLDB Round 2)" for fkg-331, and the player page shows "Round 1 (AFLDB Round 2), 2026".
 - The AFLDB round comes from the linked match (`match_id` → `matches.round_number`, home-and-away matches only). It is shown only when a match is linked and its round differs numerically from `round_raw`. Rows without a linked match, finals and non-numeric labels keep the source label alone.
 - Presentation only: `round_raw` stays the source's verbatim label, and no data changed. The NL answer label (`src/db/queries/nl/achievement-summary.ts:154`) and the admin record editors are unchanged.
 - New helper `aflDbRoundAside` in `src/lib/format.ts`; queries `getFirstKickGoalList`, `getFirstKickGoalHighlights` (`src/db/queries/player-achievements.ts`) and `getPlayerHonours` (`src/db/queries/awards.ts`) now return `matchRoundNumber`.
-- Tests (streamanator): `tests/format.test.ts` new cases failed on the unfixed source (4 of 59) and pass after (59/59); `tsc --noEmit` exit 0. VISUAL: UNVERIFIED (no disposable database with the 2026 rows available).
+- Tests (streamanator): `tests/format.test.ts` new cases failed on the unfixed source (4 of 59) and pass after (59/59); `tsc --noEmit` exit 0. Visual check on DEV, 7 Dec (build `wdhXupW57I0MuwXUMr8eq`, 1440×900 and 390×844): Milan Murdock reads "1 (AFLDB Round 2)" in the records table and "Round 1 (AFLDB Round 2), 2026" on his player page; 2023 rows (Samson Ryan, round 2) carry no aside.
 
-### ISSUE-382: Player Links hides zero-game draft rows with no name candidate by default (7 December 2026; owner decision D-382-1 (a); uncommitted on `claude/issue-379-grid-draft`; not deployed; issue open)
+### ISSUE-382: Player Links hides zero-game draft rows with no name candidate by default (7 December 2026; owner decision D-382-1 (a); `d4ed3c6d` on PR #23; on DEV; resolved 7 December 2026)
 
 - `/admin/player-links` now hides, by default, draft rows whose draft person reports 0 games and whose name has no canonical player or alias candidate, including after loosening punctuation. They are one filter away (`?zeroGame=show`), and a notice states how many are hidden.
 - The loosening is pinned: the normalised name with every non-alphanumeric character (spaces included) removed, applied to the draft person's name, `players.search_name` and `player_name_aliases.search_alias` alike. The rule is computed live in SQL, never from the candidate cache.
 - Every zero-game row with a candidate stays visible, including candidates already held by a same-name draft person. A NULL `reported_games` (not recorded) is never hidden. The admin dashboard count is unchanged, and nothing is linked, marked unlinked or written.
 - The `/admin/draft` link to a specific unresolved pick now opens the queue with `zeroGame=show`.
-- Tests (streamanator): the new unit cases failed on the unfixed source (10) and pass after (408/408 across seven suites); `tsc --noEmit` exit 0. The new integration cases in `tests/integration/admin-draft.test.ts` are not yet run. On a disposable copy of the R0 production dump, 1,470 of 1,524 zero-game draft persons are hidden and Gary Stevens (person 1685) stays visible. VISUAL: UNVERIFIED.
+- Tests (streamanator): the new unit cases failed on the unfixed source (10) and pass after (408/408 across seven suites); `tsc --noEmit` exit 0. `tests/integration/admin-draft.test.ts` 55/55 on a disposable clone of the restored DEV backup (7 Dec). On a disposable copy of the R0 production dump, 1,470 of 1,524 zero-game draft persons are hidden and Gary Stevens (person 1685) stays visible. DEV visual check, 7 Dec (1440×900 and 390×844): the notice reads "1,440 zero-game draft rows with no name or alias candidate are hidden. Show them"; `?zeroGame=show` restores them (324 → 1,764 unresolved); zero-game rows with a candidate (for example Andrew Hill, 2001) stay visible.
 
 ### ISSUE-384: First-kick-goal records link to the right match after an Opening Round and after a Player Links decision (7 December 2026; `6a580aa5` on draft PR #23; not deployed; nothing reloaded on DEV or production; issue open)
 
