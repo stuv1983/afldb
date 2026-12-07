@@ -511,6 +511,14 @@ describe("DraftGuru importer — fail-closed vocabulary", () => {
       "repair_brisbane_clubs.py"), "utf8");
     expect(repair).toContain("imp.resolve_club_slug(");
     expect(repair).toContain("imp.load_club_rules(");
+    // Every writing path asserts the database BEFORE import_batch(), which commits its audit
+    // row on entry: a wrong DSN must receive nothing, the batch row included.
+    for (const command of ["def cmd_apply(", "def cmd_rollback("]) {
+      const body = repair.slice(repair.indexOf(command));
+      const asserted = body.indexOf("assert_database(cur, args.expect_database)");
+      expect(asserted, command).toBeGreaterThan(-1);
+      expect(asserted, command).toBeLessThan(body.indexOf("with import_batch("));
+    }
     expect(importerSource).toContain("club_slug = resolve_club_slug(");
   });
 

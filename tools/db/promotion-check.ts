@@ -181,7 +181,7 @@ import {
 import { aflApiIdentityStateRowsFromCensus } from '../migration/replay_afl_api_adjudications';
 import {
   ACHIEVEMENT_TYPE as FIRST_KICK_GOAL_TYPE, FIRST_KICK_GOAL_MANIFEST,
-  SOURCE_KEY as FIRST_KICK_GOAL_SOURCE, trackedExpectedIds,
+  SOURCE_KEY as FIRST_KICK_GOAL_SOURCE, trackedExpectedIds, trackedIdsAfterSeason,
 } from '../records/first-kick-goal-source';
 import {
   ACCEPTANCE_CHECKLIST,
@@ -1159,6 +1159,12 @@ export const FIRST_KICK_GOAL_IDENTITIES_SQL = `
    GROUP BY a.source_record_id
    ORDER BY 1`;
 
+/**
+ * AFLDB-ISSUE-381 D-381-2. The last season with matches loaded: the bound the rebuild's
+ * first-kick-goal stage holds records out after (--hold-out-unloaded-seasons). Read-only.
+ */
+export const FIRST_KICK_GOAL_LAST_SEASON_SQL = 'SELECT max(season)::int AS season FROM public.matches';
+
 export type FirstKickGoalObserved = { recordId: string | null; n: number };
 
 export async function readFirstKickGoalIdentities(q: Query): Promise<FirstKickGoalObserved[]> {
@@ -1180,6 +1186,8 @@ export type FirstKickGoalJudgement = {
   targetMissing: string[];
   /** Target ids the manifest has since retired and the subject lacks: reported, not refused. */
   targetRetired: string[];
+  /** Active ids for a season later than the subject's last loaded one, absent here: held out, not missing. */
+  heldOut: string[];
   lines: string[];
 };
 
@@ -1200,8 +1208,16 @@ export function judgeFirstKickGoalIdentities(input: {
   subject: { role: string; observed: readonly FirstKickGoalObserved[] };
   target?: { role: string; observed: readonly FirstKickGoalObserved[] };
   informational?: boolean;
+  /**
+   * AFLDB-ISSUE-381 D-381-2: expected ids whose season is later than the subject's last
+   * loaded season. A rebuild holds them out, so their absence is not `missing`. They stay
+   * expected: one the subject does hold is not `unknown`, and one the TARGET holds while
+   * the subject lacks it is still `targetMissing` (a promotion would delete it).
+   */
+  heldOut?: { ids: readonly string[]; lastLoadedSeason: number };
 }): FirstKickGoalJudgement {
   const expected = new Set(input.expected);
+  const mayBeHeldOut = new Set((input.heldOut?.ids ?? []).filter((id) => expected.has(id)));
   const held = new Set<string>();
   const unknown: string[] = [];
   const duplicated: string[] = [];
@@ -1213,7 +1229,8 @@ export function judgeFirstKickGoalIdentities(input: {
     if (o.recordId === null || !expected.has(o.recordId)) unknown.push(id);
     if (o.n > 1) duplicated.push(`${id} ×${o.n}`);
   }
-  const missing = [...expected].filter((id) => !held.has(id)).sort();
+  const missing = [...expected].filter((id) => !held.has(id) && !mayBeHeldOut.has(id)).sort();
+  const heldOut = [...mayBeHeldOut].filter((id) => !held.has(id)).sort();
   const targetIds = [...new Set((input.target?.observed ?? []).flatMap((o) => (o.recordId === null ? [] : [o.recordId])))].sort();
   const targetMissing = targetIds.filter((id) => expected.has(id) && !held.has(id));
   const targetRetired = targetIds.filter((id) => !expected.has(id) && !held.has(id));
@@ -1241,8 +1258,13 @@ export function judgeFirstKickGoalIdentities(input: {
     lines.push(`note ${targetRetired.length} id(s) held by ${input.target!.role} are retired in the manifest and `
       + `correctly absent here: ${sample(targetRetired)}`);
   }
+  if (heldOut.length > 0) {
+    lines.push(`note ${heldOut.length} id(s) are for a season later than ${input.subject.role}'s last loaded season `
+      + `(${input.heldOut!.lastLoadedSeason}) and are held out of a rebuild, not missing (AFLDB-ISSUE-381 D-381-2): `
+      + sample(heldOut));
+  }
   const verdict: Verdict = input.informational ? 'INFO' : (refused ? 'FAIL' : 'PASS');
-  return { verdict, missing, unknown, duplicated, targetMissing, targetRetired, lines };
+  return { verdict, missing, unknown, duplicated, targetMissing, targetRetired, heldOut, lines };
 }
 
 export async function gateFirstKickGoalIdentities(
@@ -1255,8 +1277,21 @@ export async function gateFirstKickGoalIdentities(
     return undefined;
   }
   const expected = options.expected ?? trackedExpectedIds();
+  // AFLDB-ISSUE-381 D-381-2: the rebuild's first-kick-goal stage holds out records for a
+  // season later than max(matches.season), so the tracked set is bounded the same way.
+  // Only for the tracked manifest (a caller's own `expected` is taken as given), and only
+  // when the subject has matches to bound by; otherwise the full set is expected, as before.
+  let heldOut: { ids: readonly string[]; lastLoadedSeason: number } | undefined;
+  if (options.expected === undefined && present.includes('matches')) {
+    const last = (await subject.q(FIRST_KICK_GOAL_LAST_SEASON_SQL))[0]?.season;
+    if (last !== null && last !== undefined) {
+      const lastLoadedSeason = asInt(last);
+      heldOut = { ids: trackedIdsAfterSeason(lastLoadedSeason), lastLoadedSeason };
+    }
+  }
   const judgement = judgeFirstKickGoalIdentities({
     expected,
+    heldOut,
     subject: { role: subject.role, observed: await readFirstKickGoalIdentities(subject.q) },
     target: options.target
       ? { role: options.target.role, observed: await readFirstKickGoalIdentities(options.target.q) }

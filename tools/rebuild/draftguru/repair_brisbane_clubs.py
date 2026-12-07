@@ -312,6 +312,13 @@ def cmd_rollback(args) -> int:
     try:
         from common import import_batch
 
+        # Identity first, read-only: import_batch() commits its audit row on entry, so the
+        # assertion inside undo() alone would let a wrong DSN receive that row before refusing.
+        with pg.cursor() as cur:
+            cur.execute("SET TRANSACTION READ ONLY")
+            assert_database(cur, args.expect_database)
+        pg.rollback()
+
         def undo(cur) -> int:
             assert_database(cur, args.expect_database)
             ids = [u[0] for u in plan["updates"]]

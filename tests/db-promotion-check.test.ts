@@ -128,7 +128,7 @@ import {
   publishRestoredAflApiFiles, readRebuildMarkerPresent, writeOperatorFileAtomically, type AflApiOverlapResult, type Query,
   DEFAULT_DSN_ENV, READ_ONLY_SQL, parseArgs, readAflApiForwardIdentities as readPromotionForwardIdentities,
   readAflApiReverseIdentities as readPromotionReverseIdentities, writePlan,
-  FIRST_KICK_GOAL_GATE, FIRST_KICK_GOAL_IDENTITIES_SQL, gateFirstKickGoalIdentities, judgeFirstKickGoalIdentities,
+  FIRST_KICK_GOAL_GATE, FIRST_KICK_GOAL_IDENTITIES_SQL, FIRST_KICK_GOAL_LAST_SEASON_SQL, gateFirstKickGoalIdentities, judgeFirstKickGoalIdentities,
   type FirstKickGoalObserved,
   FREEZE_BOUND_PHASES, freezeBindingFor, gateFrozenTarget, gatePromotedLiveUnfrozen, runFreezeDumpPhase, runFrozenPhase,
   writeFreezePlan, writeUnfreezeRecovery, type Options,
@@ -146,7 +146,7 @@ import {
   newFreezeManifest, newFreezeToken, parseFreezeComment, parseFreezeDumpProof, parseFreezeManifest, parseFreezeRecord,
   parseRestoreTestComment, readFreezeDigest, recoveryManifest, restoreTestComment, sha256File, tableDigestSql, unfreezeSql,
 } from '../tools/db/promotion-freeze';
-import { trackedExpectedIds } from '../tools/records/first-kick-goal-source';
+import { trackedExpectedIds, trackedIdsAfterSeason } from '../tools/records/first-kick-goal-source';
 import {
   AflApiReplayAbort, readAflApiForwardIdentities as readRebuildForwardIdentities, replayAflApiAdjudicationsFromSupersedeFile,
   resolveAflApiPlayerIdentity,
@@ -6726,6 +6726,62 @@ describe('AFLDB-ISSUE-249 first-kick-goal source identities', () => {
       ['player_achievements'], new Report());
     expect(short?.verdict).toBe('FAIL');
     expect(short?.missing).toEqual([tracked[0]]);
+  });
+
+  it('AFLDB-ISSUE-381 D-381-2: an id for a season after the last loaded one is held out, not missing', async () => {
+    const heldOut = { ids: ['fkg-003'], lastLoadedSeason: 2026 };
+    const absent = judgeFirstKickGoalIdentities({
+      expected: EXPECTED, subject: { role: 'c', observed: held('fkg-001', 'fkg-002') }, heldOut });
+    expect(absent.verdict).toBe('PASS');
+    expect([absent.missing, absent.unknown, absent.heldOut]).toEqual([[], [], ['fkg-003']]);
+    expect(absent.lines.join('\n')).toMatch(/last loaded season \(2026\) and are held out of a rebuild, not missing .*: fkg-003/);
+    // Loaded after all (the season's matches arrived and the importer ran without the flag): still a member.
+    const loaded = judgeFirstKickGoalIdentities({ expected: EXPECTED, subject: { role: 'c', observed: held(...EXPECTED) }, heldOut });
+    expect([loaded.verdict, loaded.unknown, loaded.heldOut]).toEqual(['PASS', [], []]);
+    // Only the held-out ids are excused: any other absent id is still missing.
+    const short = judgeFirstKickGoalIdentities({ expected: EXPECTED, subject: { role: 'c', observed: held('fkg-001') }, heldOut });
+    expect([short.verdict, short.missing]).toEqual(['FAIL', ['fkg-002']]);
+    // A target that HOLDS the held-out record would lose it in the promotion: still a STOP.
+    const loss = judgeFirstKickGoalIdentities({
+      expected: EXPECTED, subject: { role: 'c', observed: held('fkg-001', 'fkg-002') },
+      target: { role: 't', observed: held(...EXPECTED) }, heldOut });
+    expect([loss.verdict, loss.missing, loss.targetMissing]).toEqual(['FAIL', [], ['fkg-003']]);
+
+    // The gate bounds the TRACKED set by the subject's own max(matches.season), as the rebuild stage does.
+    const tracked = trackedExpectedIds();
+    const late = trackedIdsAfterSeason(2025);
+    expect(late.length).toBeGreaterThan(0);
+    expect(trackedIdsAfterSeason(9999)).toEqual([]);
+    const early = tracked.filter((id) => !late.includes(id));
+    const seasonDb = (ids: string[], season: number | null) => {
+      const texts: string[] = [];
+      const q: Query = async (text) => {
+        texts.push(text);
+        if (text === FIRST_KICK_GOAL_LAST_SEASON_SQL) return [{ season: season === null ? null : String(season) }];
+        if (text !== FIRST_KICK_GOAL_IDENTITIES_SQL) throw new Error(`unexpected SQL: ${text}`);
+        return ids.map((recordId) => ({ recordId, n: '1' }));
+      };
+      return { q, texts };
+    };
+    const tables = ['player_achievements', 'matches'];
+    const through2025 = await gateFirstKickGoalIdentities({ q: seasonDb(early, 2025).q, role: 'source x' }, tables, new Report());
+    expect([through2025?.verdict, through2025?.missing, through2025?.heldOut]).toEqual(['PASS', [], late]);
+    // The season's matches are loaded, so its records are owed.
+    const through2026 = await gateFirstKickGoalIdentities({ q: seasonDb(early, 9999).q, role: 'source x' }, tables, new Report());
+    expect([through2026?.verdict, through2026?.missing]).toEqual(['FAIL', late]);
+    // No matches at all, or no matches table: nothing bounds the set, so the full manifest is expected.
+    const noMatches = await gateFirstKickGoalIdentities({ q: seasonDb(early, null).q, role: 'source x' }, tables, new Report());
+    expect([noMatches?.verdict, noMatches?.missing]).toEqual(['FAIL', late]);
+    const noTable = seasonDb(early, 2025);
+    const unbounded = await gateFirstKickGoalIdentities({ q: noTable.q, role: 'source x' }, ['player_achievements'], new Report());
+    expect([unbounded?.verdict, unbounded?.missing]).toEqual(['FAIL', late]);
+    expect(noTable.texts).toEqual([FIRST_KICK_GOAL_IDENTITIES_SQL]);
+    // A caller's own expectation is taken as given: no season read.
+    const given = seasonDb(['fkg-001', 'fkg-002'], 2025);
+    const own = await gateFirstKickGoalIdentities({ q: given.q, role: 'c' }, tables, new Report(), { expected: EXPECTED });
+    expect([own?.verdict, own?.missing]).toEqual(['FAIL', ['fkg-003']]);
+    expect(given.texts).toEqual([FIRST_KICK_GOAL_IDENTITIES_SQL]);
+    expect(FIRST_KICK_GOAL_LAST_SEASON_SQL).not.toMatch(/\b(INSERT|UPDATE|DELETE|TRUNCATE|ALTER|CREATE|DROP)\b/i);
   });
 
   it('owns the manifest-backed fkg set only: a manual first-kick-goal row is not a member (the DEV 334 + 1 shape)', async () => {
