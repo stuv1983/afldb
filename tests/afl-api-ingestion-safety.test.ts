@@ -2455,4 +2455,120 @@ describe('AFLDB-ISSUE-332 — failure delivery: optional transport unit and read
       expect(readFileSync(marker, 'utf8')).toMatch(/^unit=afldb-settle-afl-api\.service$/m);
     });
   });
+
+  // AFLDB-ISSUE-387 option B: the streamanator wrapper alarms on runs that never happened (host, cron or job down), once
+  // the host is back. The settle check and its one-line-per-run log (the G0b record) are unchanged.
+  describe.skipIf(!linux)('AFLDB-ISSUE-387 settle-check wrapper: catch-up alarm for missed runs', () => {
+    let dir = '';
+    const NOW = Math.floor(Date.UTC(2026, 11, 8, 0, 17, 1) / 1000);
+    const iso = (s: number) => new Date(s * 1000).toISOString().replace(/\.000Z$/, 'Z');
+    const H = 3600;
+    beforeEach(() => {
+      dir = mkdtempSync(join(tmpdir(), 'afldb-387-'));
+      mkdirSync(join(dir, 'state'));
+      mkdirSync(join(dir, 'bin'));
+      writeFileSync(join(dir, 'bin', 'ssh'), '#!/bin/sh\nprintf "%s\\n" "$STUB_OUT"\nexit "$STUB_RC"\n');
+      chmodSync(join(dir, 'bin', 'ssh'), 0o755);
+    });
+    afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
+
+    const st = (f: string) => join(dir, 'state', f);
+    const read = (f: string) => { try { return readFileSync(st(f), 'utf8'); } catch { return ''; } };
+    const seed = (prevAgoS: number | null, pullAgoS: number | null, now = NOW) => {
+      if (prevAgoS !== null) writeFileSync(st('settle-check.log'), `${iso(now - prevAgoS)} rc=0 AFLDB_SETTLE_STATUS OK\n`);
+      if (pullAgoS !== null) {
+        const t = iso(now - pullAgoS);
+        writeFileSync(st('offhost-pull.log'), `${t} BEGIN run=${t}-1 cron_pid=1 lineage=x\n${t} VERIFIED run=${t}-1 dump=a.dump sha256=00\n${t} END run=${t}-1 rc=0\n`);
+      }
+    };
+    const run = (opts: { now?: number; out?: string; rc?: number; alarm?: string | null } = {}) => spawnSync('sh', [join(ROOT, 'deploy/afldb-settle-check.sh')], {
+      encoding: 'utf8',
+      env: {
+        PATH: `${join(dir, 'bin')}:${process.env.PATH ?? ''}`, HOME: dir, AFLDB_OPS_STATE: join(dir, 'state'),
+        AFLDB_PROD_SSH: 'arm@afldb-settle.invalid', AFLDB_SETTLE_NOW: String(opts.now ?? NOW),
+        STUB_OUT: opts.out ?? 'AFLDB_SETTLE_STATUS OK', STUB_RC: String(opts.rc ?? 0),
+        ...(opts.alarm === null ? {} : { AFLDB_ALARM_CMD: opts.alarm ?? `cat >> ${join(dir, 'sink')}` }),
+      } as unknown as NodeJS.ProcessEnv,
+    });
+    const sink = () => { try { return readFileSync(join(dir, 'sink'), 'utf8'); } catch { return ''; } };
+    const gaps = () => sink().match(/^AFLDB monitor gap detected/gm)?.length ?? 0;
+
+    it('hourly runs and a recent pull: exit 0, no alarm, exactly one settle line in the unchanged form', () => {
+      seed(H, 2 * H);
+      const r = run();
+      expect(r.status, r.stderr).toBe(0);
+      expect(sink()).toBe('');
+      expect(read('settle-check.log').split('\n').filter(Boolean)).toEqual([`${iso(NOW - H)} rc=0 AFLDB_SETTLE_STATUS OK`, `${iso(NOW)} rc=0 AFLDB_SETTLE_STATUS OK`]);
+      expect(read('settle-catchup.log')).toBe('');
+    });
+
+    it('missed hourly runs (the 8 Dec outage shape) alarm once, after the host is back; the next hourly run is quiet', () => {
+      seed(5 * H, 2 * H);
+      const r = run();
+      expect(r.status).toBe(1);
+      expect(sink()).toMatch(/^AFLDB monitor gap detected at 2026-12-08T00:17:01Z \(from .+\)\nprevious settle check ran at 2026-12-07T19:17:01Z, 300 min ago \(limit 120 min\): hourly runs were missed\n$/);
+      expect(read('settle-catchup.log')).toMatch(/^2026-12-08T00:17:01Z previous settle check ran at/);
+      expect(read('settle-check.log').trim().split('\n').pop()).toBe(`${iso(NOW)} rc=0 AFLDB_SETTLE_STATUS OK`);
+      expect(run({ now: NOW + H }).status).toBe(0);
+      expect(gaps()).toBe(1);
+    });
+
+    it('the default limit: a gap of exactly 7200 s is quiet, 7201 s alarms; a first run with no log is quiet', () => {
+      seed(7200, H);
+      expect(run().status).toBe(0);
+      seed(7201, H);
+      expect(run().status).toBe(1);
+      rmSync(st('settle-check.log'));
+      expect(run().status).toBe(0);
+      expect(gaps()).toBe(1);
+    });
+
+    it('an unreadable previous time alarms', () => {
+      seed(null, H);
+      writeFileSync(st('settle-check.log'), 'garbage rc=0 AFLDB_SETTLE_STATUS OK\n');
+      expect(run().status).toBe(1);
+      expect(sink()).toMatch(/previous settle check time is unreadable: 'garbage'/);
+    });
+
+    it('a stale off-host pull alarms once per stale pull, not hourly; a later good pull re-arms it', () => {
+      seed(H, 31 * H);
+      expect(run().status).toBe(1);
+      expect(sink()).toMatch(/last successful off-host pull ended 2026-12-06T17:17:01Z, 31 h ago \(limit 26 h\)/);
+      expect(run({ now: NOW + H }).status).toBe(0); // same stale pull: no repeat
+      expect(gaps()).toBe(1);
+      seed(null, 0, NOW + 2 * H); // a good pull lands
+      expect(run({ now: NOW + 2 * H }).status).toBe(0);
+      expect(run({ now: NOW + 30 * H }).status).toBe(1); // stale again: alarms again (gap and pull)
+      expect(gaps()).toBe(2);
+      expect(sink().match(/last successful off-host pull ended/g)).toHaveLength(2);
+    });
+
+    it('no successful pull recorded alarms once; a failed END line does not count as good', () => {
+      seed(H, null);
+      writeFileSync(st('offhost-pull.log'), '2026-12-07T16:10:08Z END run=2026-12-07T16:10:02Z-1 rc=1\n');
+      expect(run().status).toBe(1);
+      expect(sink()).toMatch(/no successful off-host pull is recorded in /);
+      expect(run({ now: NOW + H }).status).toBe(0);
+      expect(gaps()).toBe(1);
+    });
+
+    it('a settle failure still alarms as before, besides a catch-up alarm; no destination: exit 3, logged only', () => {
+      seed(5 * H, H);
+      const r = run({ out: 'AFLDB_SETTLE_STATUS FAILED', rc: 1 });
+      expect(r.status).toBe(1);
+      expect(sink()).toMatch(/^AFLDB monitor gap detected[\s\S]*\nAFLDB settle check failed rc=1 at 2026-12-08T00:17:01Z \(from .+\)\nAFLDB_SETTLE_STATUS FAILED\n$/);
+      seed(H, H);
+      expect(run({ out: 'AFLDB_SETTLE_STATUS FAILED', rc: 1, alarm: null }).status).toBe(3);
+      expect(read('alarms.log')).toMatch(/AFLDB settle check failed rc=1/);
+    });
+
+    it('a failing alarm command exits 4 and leaves a stale pull unrecorded, so the next run retries it', () => {
+      seed(H, 31 * H);
+      expect(run({ alarm: 'exit 9' }).status).toBe(4);
+      expect(read('settle-catchup-pull.alarmed')).toBe('');
+      expect(run({ now: NOW + H }).status).toBe(1);
+      expect(sink()).toMatch(/last successful off-host pull ended/);
+      expect(read('settle-catchup-pull.alarmed').trim()).toBe(iso(NOW - 31 * H));
+    });
+  });
 });
