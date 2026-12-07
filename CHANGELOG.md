@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-379 resolved (8 December 2026)
+
+- Grid Solver draft clues are correct on production, DEV and test: eligible-draft "drafted" builders (PR #23), relinked draft picks on DEV and test, and Brisbane selections carrying the Bears or Lions club (production S4, 7 Dec). Closed after the owner's retention decision; the ISSUE-348 and S4 working directories were removed and the two pre-write production backups are kept until 6 Jan 2027.
+
 ### Closeout pass: release data operations rehearsed on production data (8 December 2026; nothing deployed)
 
 - On a disposable restore of the 7 Dec 22:00 production dump at `0fed73d1`: migration 119 (registry +2 and the ledger row only), the ISSUE-383 re-key step and club_bf reload (11 rows re-keyed in place; the reload also links winners 1648 and 1649), and the ISSUE-384 first-kick-goal reload (one row, fkg-320 `match_id` 16829 → 16626), each with a no-op re-run and a proven rollback. ISSUE-379's LOW Grid Solver integration case passed there. Evidence in `docs/v2/evidence/closeout-20261208/`.

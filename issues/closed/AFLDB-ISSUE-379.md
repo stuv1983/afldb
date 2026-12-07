@@ -1,3 +1,5 @@
+> **Closed 8 December 2026.** ISSUE-379 is resolved; see its `issues.md` entry (Resolution). This runbook is kept as the execution record.
+
 # AFLDB-ISSUE-379 — Runbook (S1, S2, C1, C3 implemented; S3 done under D-379-7; PR #23 deployed to DEV and verified in the Grid Solver UI except Brisbane; D-379-1 decided, S4 code committed in PR #23 (`076f63a1`) and EXECUTED on `afldb_test` (batch 3062) and `afldb_dev` (batch 178), verified in the solver path and the DEV UI (§1f–§1h); C2 decided (keep, no code change); S5 VERIFIED; F9 corrected (§1g); F11 production-shape repair rehearsal PASS (§1j); closure items in §1i; 7 Dec: order (b) chosen and the R2 post-load rehearsal of `c54dc198` PASS, plan `f3f120ef…` (§1k))
 
 **Current state (6 December 2026, draft PR #23, records after `b30ad662`):** S1, S2, C1, C3 and the S4 code are in draft
