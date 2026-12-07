@@ -1085,6 +1085,8 @@ copy's care. The log, drivers and 46 evidence files are copied to `D:\tmp\afldb-
 
 ## 1l. Production read-only S4 plan after the ISSUE-348 load (7 Dec 2026, 20:38 AEDT; MATCHES) and the S4 execution packet
 
+**EXECUTED 7 Dec 2026, 22:00:15–22:00:57 AEDT under the approval below (given verbatim by the owner, then "go ahead at 22:00"):** fresh backup `/home/arm/backups/afldb-i379-s4-pre-20261207T110016Z/afldb_prod-20261207-220016.dump` (sha256 `8f2743d7…8548`), copied to streamanator and verified there (`sha256sum -c` OK, `pg_restore --list` rc 0); plan `f3f120ef…` with every expected count; dry run 423; **COMMITTED 423, `import_batches.id` 120**; `verify` RULE-CONSISTENT; second `apply` NOTHING TO APPLY; 146 → club 2, 277 → club 3, 1978/2001 NULL, `draft_picks` 6,853, 0 other columns changed; the ISSUE-348 digest differs from `expected-post.txt` in `facts_picks` only. No rollback. Record: `docs/v2/evidence/issue379-s4-plan-20261207/README.md` ("S4 sitting").
+
 **Precondition met:** the ISSUE-348 load ran on production at 20:03 AEDT (`digest post` MATCHES, compare 146/0) and ISSUE-348
 was closed the same evening after the page check. **Plan (owner-authorised, read-only):** `repair_brisbane_clubs.py plan
 --expect-database afldb_prod --out …` from a `git archive` of `c54dc198` (tar `bc236f28…`, staged in

@@ -1,0 +1,49 @@
+== post-S4 read-only check 2026-12-07T11:44:41Z local=22:44:41
+-- writer units (information)
+unit afldb-settle-afl-api.service inactive
+unit afldb-settle-afl-api-brownlow.service inactive
+unit afldb-backup.service inactive
+unit afldb-backup-verify.service inactive
+unit afldb-settle-afltables.service inactive
+unit afldb-email-intake.service inactive
+-- staged pins (hash only)
+c54dc198-tools2.tar: OK
+code2/tools/rebuild/draftguru/repair_brisbane_clubs.py: OK
+code2/tools/rebuild/draftguru/import_draftguru.py: OK
+code2/tools/rebuild/draftguru/draftguru-contract.json: OK
+-- s4x files changed after the 22:00 sitting (expect none)
+(end)
+-- batches and rows
+running_batches|0
+max_batch|120
+batch_since_119|119|import_draftguru.py|draft_picks|completed|2026-12-07 20:03:25.131157+11|2026-12-07 20:03:39.131328+11
+batch_since_119|120|repair_brisbane_clubs.py|draft_picks|completed|2026-12-07 22:00:54.965349+11|2026-12-07 22:00:54.970117+11
+repair_batches|1|120
+brisbane|2|146
+brisbane|3|277
+brisbane|NULL|2
+null_ids|1978,2001
+picks_total|6853
+protected|6823|3
+protected|6824|3
+protected|6826|3
+-- draft_picks snapshot vs the sitting's snap-post.txt
+snapshot now  4077eef7c1412fab5d3d43d9a66923e348abf1a5342e018682c5c66cafe09a97
+snap-post.txt 4077eef7c1412fab5d3d43d9a66923e348abf1a5342e018682c5c66cafe09a97
+SNAPSHOT: IDENTICAL
+-- ISSUE-348 surface digest vs the sitting's digest-after.txt
+DIGEST: IDENTICAL
+== repair verify (tool's own READ ONLY transaction, session default read-only) 2026-12-07T11:44:43Z local=22:44:43
+AFLDB-ISSUE-379 S4 Brisbane club repair: verify
+  target           : afldb_prod as afldb_import (port 5432, PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1))
+  rule sha256      : b44d9fa04874ce0c5b330fb35a05358622a01003172b4e761b59840790f65446
+  population       : 425 DraftGuru rows labelled 'Brisbane'
+  by rule target   : {'<NULL>': 2, 'brisbane-bears': 146, 'brisbane-lions': 277}
+  to update        : 0 {}
+  already correct  : 423
+  left NULL by rule: 2 [(1978, 'rory_hilton', 1996, 'national'), (2001, 'tim_notting', 1996, 'national')]
+  data_edits rows on the population: 3 (information)
+  plan sha256      : 3e11dc5e8d45c320e485496a150cf0abb7ab4eeab0e1a075cac6b53dcf50860e
+VERIFY: RULE-CONSISTENT
+verify rc=0
+== post-S4 check done 2026-12-07T11:44:43Z local=22:44:43

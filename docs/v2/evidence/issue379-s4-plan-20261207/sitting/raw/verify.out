@@ -1,0 +1,11 @@
+AFLDB-ISSUE-379 S4 Brisbane club repair: verify
+  target           : afldb_prod as afldb_import (port 5432, PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1))
+  rule sha256      : b44d9fa04874ce0c5b330fb35a05358622a01003172b4e761b59840790f65446
+  population       : 425 DraftGuru rows labelled 'Brisbane'
+  by rule target   : {'<NULL>': 2, 'brisbane-bears': 146, 'brisbane-lions': 277}
+  to update        : 0 {}
+  already correct  : 423
+  left NULL by rule: 2 [(1978, 'rory_hilton', 1996, 'national'), (2001, 'tim_notting', 1996, 'national')]
+  data_edits rows on the population: 3 (information)
+  plan sha256      : 3e11dc5e8d45c320e485496a150cf0abb7ab4eeab0e1a075cac6b53dcf50860e
+VERIFY: RULE-CONSISTENT

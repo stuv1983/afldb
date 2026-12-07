@@ -15,6 +15,15 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-379: Brisbane draft selections carry their club on production (7 December 2026; owner-approved S4 repair; issue open for closure decisions)
+
+- The 423 DraftGuru selections labelled "Brisbane" now name their club under D-379-1: 146 Brisbane Bears (to 1995) and 277
+  Brisbane Lions (from 1997, plus the eight 1996 Foundation rows). The 1996 National Draft picks of Rory Hilton and Tim Notting stay
+  without a club (deferred). Draft pages and "drafted by" lookups can now attribute these picks to the right Brisbane club.
+- Run at 22:00 AEDT with `repair_brisbane_clubs.py` (`c54dc198`) after a fresh backup was checked off-host (sha256 matched,
+  `pg_restore --list` succeeded; not restored). Plan `f3f120ef…` matched; import batch 120; only `draft_picks.club_id` changed.
+- Record: `docs/v2/evidence/issue379-s4-plan-20261207/README.md`.
+
 ### ISSUE-348: Production draft data reloaded from the reviewed DraftGuru acquisition `annual-html-20261122` (7 December 2026; owner-approved attended window; issue resolved)
 
 - Loaded on production at 20:03 AEDT with the re-sealed runner (`2a702f55…`), run from a `git archive` of `f4e6c909`, after a

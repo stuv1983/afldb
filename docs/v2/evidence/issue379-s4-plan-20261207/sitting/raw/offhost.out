@@ -1,0 +1,21 @@
+backup dir: /home/arm/backups/afldb-i379-s4-pre-20261207T110016Z
+total 29345
+drwxr-xr-x 1 stuar 197609        0 Dec  7 22:00 .
+drwxr-xr-x 1 stuar 197609        0 Dec  7 22:00 ..
+-rw-r--r-- 1 stuar 197609 30042781 Dec  7 22:00 afldb_prod-20261207-220016.dump
+-rw-r--r-- 1 stuar 197609       98 Dec  7 22:00 afldb_prod-20261207-220016.dump.sha256
+afldb_prod-20261207-220016.dump: OK
+total 29476
+drwx------   2 arm arm     4096 Dec  7 22:00 .
+drwxr-xr-x 164 arm arm   131072 Dec  7 22:00 ..
+-rw-------   1 arm arm 30042781 Dec  7 22:00 afldb_prod-20261207-220016.dump
+-rw-------   1 arm arm       98 Dec  7 22:00 afldb_prod-20261207-220016.dump.sha256
+afldb_prod-20261207-220016.dump: OK
+pg_restore_list_rc=0
+;     dbname: afldb_prod
+; Archive created at 2026-12-07 22:00:16 AEDT
+toc_entries=1651
+8f2743d769d94c903ec0ec5204d19312fe784b1de210d3907b23117e111f8548  ./afldb_prod-20261207-220016.dump
+8f2743d769d94c903ec0ec5204d19312fe784b1de210d3907b23117e111f8548  ./afldb_prod-20261207-220016.dump  verified-on-streamanator:/mnt/ssd/afldb-i379-s4-pre-20261207T110016Z 2026-12-07T11:00:42Z
+workstation staging copy deleted
+OFFHOST OK
