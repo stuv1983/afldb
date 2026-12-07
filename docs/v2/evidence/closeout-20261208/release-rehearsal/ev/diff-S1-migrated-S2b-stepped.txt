@@ -1,0 +1,18 @@
+== S1-migrated -> S2b-stepped
+table public.award_winners: 3712 -> 3712 rows (content differs)
+table public.awards: 47 -> 48 rows (content differs)
+table public.import_batches: 112 -> 113 rows (content differs)
+import_batches_max: 119 -> 120
+awards id 5: first_season 1987 -> 1997
+awards id 50: added {"category": "club_best_and_fairest", "club_id": 2, "competition": null, "description": null, "first_season": 1987, "id": 50, "last_season": 1996, "name": "Brisbane Bears Club Champion", "slug": "bf-brisbane-bears"}
+award_winners_brisbane id 1645: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1987:1054' -> 'bf-brisbane-bears:1987:1054'
+award_winners_brisbane id 1646: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1988:1055' -> 'bf-brisbane-bears:1988:1055'
+award_winners_brisbane id 1647: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1989:1056' -> 'bf-brisbane-bears:1989:1056'
+award_winners_brisbane id 1648: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1990:1057' -> 'bf-brisbane-bears:1990:1057'
+award_winners_brisbane id 1649: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1990:1058' -> 'bf-brisbane-bears:1990:1058'
+award_winners_brisbane id 1650: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1991:1059' -> 'bf-brisbane-bears:1991:1059'
+award_winners_brisbane id 1651: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1992:1060' -> 'bf-brisbane-bears:1992:1060'
+award_winners_brisbane id 1652: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1993:1061' -> 'bf-brisbane-bears:1993:1061'
+award_winners_brisbane id 1653: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1994:1062' -> 'bf-brisbane-bears:1994:1062'
+award_winners_brisbane id 1654: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1995:1063' -> 'bf-brisbane-bears:1995:1063'
+award_winners_brisbane id 1655: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1996:1064' -> 'bf-brisbane-bears:1996:1064'

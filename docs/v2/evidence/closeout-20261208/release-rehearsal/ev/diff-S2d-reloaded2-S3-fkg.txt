@@ -1,0 +1,6 @@
+== S2d-reloaded2 -> S3-fkg
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 115 -> 116 rows (content differs)
+table public.player_achievements: 334 -> 334 rows (content differs)
+import_batches_max: 122 -> 123
+player_achievements id 320: match_id 16829 -> 16626

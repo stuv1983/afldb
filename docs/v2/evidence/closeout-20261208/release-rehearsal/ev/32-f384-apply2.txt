@@ -1,0 +1,36 @@
+## apply again
+Pinned source data/records/first-kick-goal.source.json:
+  extract   /mnt/ssd/afldb/workspaces/closeout-rel-20261208/co/data/records/first-kick-goal.csv  sha256 8f234f3b76ce… OK, 334 rows
+  manifest  /mnt/ssd/afldb/workspaces/closeout-rel-20261208/co/data/records/first-kick-goal-ids.csv  sha256 72e348a24b53… OK, 334 active ids
+  join      exact: every extract row has an active id and every active id a row
+Parsed 334 rows from /mnt/ssd/afldb/workspaces/closeout-rel-20261208/co/data/records/first-kick-goal.csv
+  annotated rows:            74
+  goals with first n kicks:  n=2:33 n=3:8 n=4:2 n=6:1
+  no further career goals:   23
+  no further career kicks:   4
+  kickless matches before:   5
+  season range:              1911-2026
+  names with corrupt text:   1
+    line 189: "Setanta Ã hAilpÃ­n" -> override "Setanta OhAilpin"
+
+Resolution
+  imported           334
+  matched            334
+  ambiguous          0
+  unmatched          0
+  clubsResolved      334
+  clubsUnresolved    0
+  matchesResolved    332
+  matchesUnresolved  2
+
+  18 match(es) resolved one round later than the source's label:
+  the source numbers Opening Round separately, AFLDB counts it as round 1.
+
+Cross-check findings (4) -- recorded as data_issues:
+  career_kicks_contradicts_source: Gerald O'Loughlin -- Source marks "no further career kicks" (implying 1 career kick); AFLDB has 5.
+  first_kick_match_unresolved: Jason Heatley -- Source says round 4, 1995, but AFLDB records no game for this player in that round.
+  first_kick_match_unresolved: Jeff Farmer -- Source says round 6, 1995, but AFLDB records no game for this player in that round.
+  career_goals_contradicts_source: Archer Day-Wicks -- Source marks "no further career goals" (implying 1 career goal); AFLDB has 8.
+
+Reconciled 334 rows as import batch 124: 334 updated, 0 inserted, 0 deleted.
+rc=0

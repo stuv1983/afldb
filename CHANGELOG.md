@@ -15,6 +15,20 @@ commit.
 
 ## [Unreleased]
 
+### Closeout pass: release data operations rehearsed on production data (8 December 2026; nothing deployed)
+
+- On a disposable restore of the 7 Dec 22:00 production dump at `0fed73d1`: migration 119 (registry +2 and the ledger row only), the ISSUE-383 re-key step and club_bf reload (11 rows re-keyed in place; the reload also links winners 1648 and 1649), and the ISSUE-384 first-kick-goal reload (one row, fkg-320 `match_id` 16829 → 16626), each with a no-op re-run and a proven rollback. ISSUE-379's LOW Grid Solver integration case passed there. Evidence in `docs/v2/evidence/closeout-20261208/`.
+- ISSUE-387 opened: the owner-host monitors alarm only when they run, so streamanator's unclean stop on 8 Dec (02:38–06:48 AEDT) silenced four hourly checks of each kind and the 03:10 off-host pull.
+
+### ISSUE-385: `afldb_app` reads the DraftGuru gate tables (8 December 2026; on DEV, not production)
+
+- Migration `119_draftguru_gate_app_read.sql` registers `player_link_resolutions` and `data_overrides` through
+  `afldb_meta.grant_app_read()`. The grant is SELECT only, and the registry keeps it across a `privileges.sql` restore. The
+  DraftGuru DEV gate (`bridge_import_gate.py --target dev`) can then run as `afldb_app` instead of the owner login.
+  Merged in PR #29 (`0fed73d1`) and deployed to DEV (ledger 118 → 119). Production gets it with the next release.
+- ISSUE-386: the 1996 National Draft picks of Rory Hilton and Tim Notting stay without a club, documented in
+  `docs/data-dictionary.md` §4.1a (no data change).
+
 ### ISSUE-379: Brisbane draft selections carry their club on production (7 December 2026; owner-approved S4 repair; issue open for closure decisions)
 
 - The 423 DraftGuru selections labelled "Brisbane" now name their club under D-379-1: 146 Brisbane Bears (to 1995) and 277

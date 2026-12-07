@@ -1,0 +1,4 @@
+== S2d-reloaded2 -> R384
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 115 -> 117 rows (content differs)
+import_batches_max: 122 -> 124

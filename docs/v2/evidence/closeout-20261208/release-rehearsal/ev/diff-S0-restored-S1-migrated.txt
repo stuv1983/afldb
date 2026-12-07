@@ -1,0 +1,5 @@
+== S0-restored -> S1-migrated
+table afldb_meta.app_readable_tables: 55 -> 57 rows (content differs)
+table afldb_meta.schema_migrations: 118 -> 119 rows (content differs)
+ledger: [118, '118_fixtures_unconfirmed_participants.sql'] -> [119, '119_draftguru_gate_app_read.sql']
+app_select: {'data_overrides': False, 'draft_picks': True, 'player_link_resolutions': False, 'players': True} -> {'data_overrides': True, 'draft_picks': True, 'player_link_resolutions': True, 'players': True}

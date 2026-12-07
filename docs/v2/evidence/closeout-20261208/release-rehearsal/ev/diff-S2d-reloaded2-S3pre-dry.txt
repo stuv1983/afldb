@@ -1,0 +1,2 @@
+== S2d-reloaded2 -> S3pre-dry
+tables: none changed (stamps excluded)
