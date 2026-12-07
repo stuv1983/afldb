@@ -346,6 +346,7 @@ Record: its `issues.md` entry and runbook `issues/closed/AFLDB-ISSUE-344.md`; th
 
 ### AFLDB-ISSUE-384 — 2026 first-kick-goal rows carry a round number one lower than AFLDB's `round_code`
 
+- **7 Dec 2026, first-kick-goal import re-run on DEV (owner-authorised):** `npm run records:first-kick-goal -- --apply --provenance data/records/first-kick-goal.source.json` in the DEV checkout at `b0718390` (pinned extract `8f234f3b…` and manifest OK; dry run first, rc 0). Import batch 180: 334 updated, 0 inserted, 0 deleted; 4 manual identity decisions preserved. A read-only before/after snapshot of all 335 first-kick-goal rows changed exactly 5, `match_id` only: fkg-320 16829 (R1, 27 Aug 2025) → 16626 (R2, 14 Mar 2025); fkg-331 → 17202 (R2, 15 Mar 2026); fkg-332 → 17072 (R11, 17 May); fkg-333 → 17135 (R19, 12 Jul); fkg-334 → 17142 (R20, 16 Jul). Players, status, link state and the 4 link resolutions unchanged. Pre-write backup `backup-20261207T013851Z` (restore-verified); evidence under `/mnt/ssd/afldb/workspaces/i384-dev-deploy-20261207/fkg/` (SHA256SUMS). Remaining: production with the next release (its own approval), then the display decision.
 - **7 Dec 2026, deployed to DEV (owner-authorised):** `b0718390` (PR #23 head) via pinned `deploy/sync-dev.ps1` on `dev-issue-379`. Gate READY then execute exit 0: ledger 118 → 118 (nothing to apply), BUILD_ID `_02u69aLZLFEr4y5XK4B6` → `hI-r0zqC8ljha0ga0g9yX`, health ready after 3 s, preserved state PASS (evidence `/mnt/ssd/afldb/records/deploy-preflight/20261207T014030Z-streamanator-c9db985360c0-execute-665336.txt`). 40 `/api/health` probes all 200 on workers 1–4 with the new build; Caddy :8090 200. Backup `backup-20261207T013851Z` (dump sha256 `a23e9bb3…`) restore-verified BACKUP-VERIFIED (18 counts and ledger 118 equal) on an isolated cluster, now stopped; rollback artifact `dev-app-_02u69aLZLFEr4y5XK4B6.tar` (sha256 `6c2b8eb0…`, 0 `.env` members), both under `/mnt/ssd/afldb/workspaces/i384-dev-deploy-20261207/`. No DEV data changed: fkg-320 and fkg-331..334 keep their stored `match_id` until the approved first-kick-goal reload on DEV.
 - **Severity / area:** Low; data, special records.
 - **State:** Open (7 Dec 2026). `player_achievements` 331–334: `round_raw` 1, 10, 18, 19 against debut `round_code` 2, 11, 19, 20; `match_id` NULL.
@@ -358,7 +359,7 @@ Record: its `issues.md` entry and runbook `issues/closed/AFLDB-ISSUE-344.md`; th
 - **Next action:**
   1. Review PR #23.
   2. Deploy (DEV done 7 Dec, `b0718390`; production with the next release).
-  3. Re-run the first-kick-goal import on DEV, then production. Each is a data write needing its own approval.
+  3. Re-run the first-kick-goal import on production with the next release (DEV done 7 Dec, batch 180); a data write needing its own approval.
   4. Owner display decision (source label vs AFLDB round).
 
 ### AFLDB-ISSUE-332 — AFL API 2027 season operations (successor of ISSUE-316)
