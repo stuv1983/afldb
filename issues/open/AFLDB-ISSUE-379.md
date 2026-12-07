@@ -1097,7 +1097,7 @@ population 425; 423 to update (146 `brisbane-bears`, 277 `brisbane-lions`); 0 al
 before and after. A first attempt refused before planning (archive without `data/reference/`; no write). Record:
 `docs/v2/evidence/issue379-s4-plan-20261207/README.md`.
 
-**Earliest viable attended window (proposed):** **Mon 7 Dec 2026, 22:00–23:00 AEDT, `apply` to start by 22:40**, subject to the
+**Earliest viable attended window (as proposed before the sitting; the Mon 7 Dec window was approved and used):** **Mon 7 Dec 2026, 22:00–23:00 AEDT, `apply` to start by 22:40**, subject to the
 approval arriving in time; otherwise **Tue 8 Dec 2026, 20:00–22:00 AEDT, `apply` by 21:40**. Both avoid every scheduled
 production job that touches the database, as installed per the read-only probe of 7 Dec 19:18 AEDT
 (`docs/v2/evidence/issue348-load-20261207/raw/i348-probe-20261207.out`): `afldb-backup` about 02:23, `afldb-settle-afl-api` about
@@ -1122,7 +1122,8 @@ if any of the six writer units the ISSUE-348 sitting checked is active.
    --expect-plan-sha256 f3f120ef… --dry-run` (423), then without `--dry-run`; then `plan` must repeat `f3f120ef…` and the ISSUE-348
    digest must equal `expected-post.txt`. Restoring the backup is not part of this; it stays the owner's decision.
 
-**Copy-ready approval (not given; no S4 production write until it is):**
+**Approval text (given by the owner on 7 Dec 2026 and used for the 22:00 sitting; spent. Its rollback clause applied only to a
+failed post-apply check in that sitting; any later rollback needs a new approval):**
 > I approve the ISSUE-379 S4 repair on production, target afldb-prod / afldb_prod, connected as afldb_import with
 > --expect-database afldb_prod, in the attended window [Mon 7 Dec 2026 22:00–23:00 AEDT, apply to start by 22:40]. Script:
 > tools/rebuild/draftguru/repair_brisbane_clubs.py at commit c54dc198 (LF sha256

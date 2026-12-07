@@ -89,8 +89,9 @@ Bears" for National picks 10, 15, 23 and 25 (David Ogg, Andrew Harrison, Ben Tho
 
 **Left in place (owner disposal):** production `/home/arm/ops/i379-s4-plan-20261207/` (archives, `code/`, `code2/`, plan files,
 `s4x/` outputs and snapshots); the pre-repair backup `/home/arm/backups/afldb-i379-s4-pre-20261207T110016Z/`; its streamanator
-copy `/mnt/ssd/afldb-i379-s4-pre-20261207T110016Z/`. Recovery, if ever wanted, is the approved `rollback --plan
-s4x/plan-sitting.json --expect-database afldb_prod --expect-plan-sha256 f3f120ef…` (dry run first); restoring a backup is an owner
+copy `/mnt/ssd/afldb-i379-s4-pre-20261207T110016Z/`. Recovery, if ever wanted, is the rehearsed `rollback --plan
+s4x/plan-sitting.json --expect-database afldb_prod --expect-plan-sha256 f3f120ef…` (dry run first), under a new owner approval: the
+7 Dec approval covered rollback only if a post-apply check failed during that sitting, and none did. Restoring a backup is an owner
 decision and was not demonstrated for either dump.
 
 ## Post-S4 read-only check (7 Dec 2026, 22:44:41–22:44:43 AEDT)
