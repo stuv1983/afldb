@@ -15,6 +15,21 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-348: Production draft data reloaded from the reviewed DraftGuru acquisition `annual-html-20261122` (7 December 2026; owner-approved attended window; issue resolved)
+
+- Loaded on production at 20:03 AEDT with the re-sealed runner (`2a702f55…`), run from a `git archive` of `f4e6c909`, after a
+  fresh pre-load backup was checked off-host (sha256 matched, `pg_restore --list` succeeded; a full restore of that dump was not
+  demonstrated). Every check passed: the reload guard's effect digest `ff8ef1b8…`, `digest post` equal to the sealed after-state,
+  and the post-load compare at 146/0.
+- The public draft pages show the new values: a beta-authenticated check of `/draft/2020`, `/draft/2024` and `/draft/2025` found
+  changed picks 5961, 6626 and 6704 with their post-load origins. The sitting files and both backup copies are retained (owner),
+  to be revisited after the ISSUE-379 S4 repair is verified.
+- What changed for readers: 191 draft-pick origin paths now follow the current source, including 174 added schools and the three
+  owner-ruled club replacements for picks 5961, 6784 and 6626. Career games and goals on draft records, 101 draft ages and 8 heights
+  are re-baselined to the source. 31 previously unregistered draft persons gain DraftGuru identities, all unmatched. No pick or
+  person was deleted, and no player link changed.
+- Record: `docs/v2/evidence/issue348-load-20261207/README.md`.
+
 ### ISSUE-383: The Brisbane Bears club best-and-fairest (1987–1996) is its own award, re-keyed in place (7 December 2026; owner decisions A and option 1; `a34e20df` on PR #23; applied on DEV 7 Dec; production pending; issue open)
 
 - New award `bf-brisbane-bears`, "Brisbane Bears Club Champion", 1987–1996, club Brisbane Bears (the `bf-fitzroy` shape). `bf-brisbane` (Merrett-Murray Medal) now covers 1997–2025, so the 11 Bears-era winners (1987–1996, 1990 tied) no longer carry the Lions' medal name.

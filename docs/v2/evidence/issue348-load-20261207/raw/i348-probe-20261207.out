@@ -1,0 +1,116 @@
+== probe 2026-12-07T08:18:22Z local=2026-12-07T19:18:22+1100 host=afldb-prod
+checkout 17822b29e6de2b6248cd7ada4221800fd81e0003 dirty=0
+== release status
+bash: line 13: node: command not found
+== timers
+NEXT                             LEFT LAST                                PASSED UNIT                           ACTIVATES
+Mon 2026-12-07 19:20:00 AEDT 1min 37s Mon 2026-12-07 19:10:01 AEDT      8min ago sysstat-collect.timer          sysstat-collect.service
+Mon 2026-12-07 19:22:00 AEDT 3min 37s Mon 2026-12-07 19:07:01 AEDT     11min ago afldb-isr-prune.timer          afldb-isr-prune.service
+Mon 2026-12-07 19:49:54 AEDT    31min Mon 2026-12-07 18:26:01 AEDT     52min ago fwupd-refresh.timer            fwupd-refresh.service
+Mon 2026-12-07 20:02:09 AEDT    43min Mon 2026-12-07 19:12:45 AEDT      5min ago droplet-agent-update.timer     droplet-agent-update.service
+Tue 2026-12-08 00:00:00 AEDT 4h 41min Mon 2026-12-07 00:00:01 AEDT       19h ago dpkg-db-backup.timer           dpkg-db-backup.service
+Tue 2026-12-08 00:00:00 AEDT 4h 41min Mon 2026-12-07 00:00:01 AEDT       19h ago logrotate.timer                logrotate.service
+Tue 2026-12-08 00:07:00 AEDT 4h 48min Mon 2026-12-07 00:07:01 AEDT       19h ago sysstat-summary.timer          sysstat-summary.service
+Tue 2026-12-08 00:42:48 AEDT 5h 24min Mon 2026-12-07 08:51:01 AEDT       10h ago man-db.timer                   man-db.service
+Tue 2026-12-08 00:48:56 AEDT 5h 30min Mon 2026-12-07 12:05:45 AEDT        7h ago motd-news.timer                motd-news.service
+Tue 2026-12-08 02:23:22 AEDT       7h Mon 2026-12-07 02:21:45 AEDT       16h ago afldb-backup.timer             afldb-backup.service
+Tue 2026-12-08 04:32:48 AEDT       9h Tue 2026-12-01 09:25:01 AEDT    6 days ago update-notifier-motd.timer     update-notifier-motd.service
+Tue 2026-12-08 05:02:31 AEDT       9h Mon 2026-12-07 05:03:45 AEDT       14h ago afldb-settle-afl-api.timer     afldb-settle-afl-api.service
+Tue 2026-12-08 05:10:52 AEDT       9h Mon 2026-12-07 13:09:35 AEDT        6h ago apt-daily.timer                apt-daily.service
+Tue 2026-12-08 06:46:09 AEDT      11h Mon 2026-12-07 06:24:01 AEDT       12h ago apt-daily-upgrade.timer        apt-daily-upgrade.service
+Tue 2026-12-08 13:44:55 AEDT      18h Mon 2026-12-07 13:44:55 AEDT  5h 33min ago update-notifier-download.timer update-notifier-download.service
+Tue 2026-12-08 13:56:18 AEDT      18h Mon 2026-12-07 13:56:18 AEDT  5h 22min ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Wed 2026-12-09 03:32:26 AEDT 1 day 8h Wed 2026-12-02 03:30:15 AEDT    5 days ago afldb-backup-verify.timer      afldb-backup-verify.service
+Sun 2026-12-13 03:10:08 AEDT   5 days Sun 2026-12-06 03:10:25 AEDT 1 day 16h ago e2scrub_all.timer              e2scrub_all.service
+Mon 2026-12-14 00:12:58 AEDT   6 days Mon 2026-12-07 00:09:45 AEDT       19h ago fstrim.timer                   fstrim.service
+-                                   - -                                        - apport-autoreport.timer        apport-autoreport.service
+-                                   - -                                        - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                   - -                                        - ua-timer.timer                 ua-timer.service
+
+22 timers listed.
+== units
+UNIT                         LOAD   ACTIVE   SUB     DESCRIPTION
+afldb-backup-failed.service  loaded inactive dead    AFLDB — a scheduled backup or restore verification failed (ISSUE-352)
+afldb-backup-verify.service  loaded inactive dead    AFLDB — weekly backup + restore verification (ISSUE-352)
+afldb-backup.service         loaded inactive dead    AFLDB — scheduled database backup (ISSUE-352)
+afldb-isr-prune.service      loaded inactive dead    AFLDB — prune persisted 404/redirect ISR entries from the running release (ISSUE-357)
+afldb-settle-afl-api.service loaded inactive dead    AFLDB — in-season AFL.com.au (afl_api) canonical settle (one run)
+afldb.service                loaded active   running AFLDB — Australian Football statistics database
+afldb-backup-verify.timer    loaded active   waiting AFLDB — weekly backup restore verification (ISSUE-352)
+afldb-backup.timer           loaded active   waiting AFLDB — nightly scheduled database backup (ISSUE-352)
+afldb-isr-prune.timer        loaded active   waiting AFLDB — ISR 404/redirect prune every 15 minutes (ISSUE-357)
+afldb-settle-afl-api.timer   loaded active   waiting AFLDB — nightly in-season AFL.com.au (afl_api) settle pass
+
+Legend: LOAD   -> Reflects whether the unit definition was properly loaded.
+        ACTIVE -> The high-level unit activation state, i.e. generalization of SUB.
+        SUB    -> The low-level unit activation state, values depend on unit type.
+
+10 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.
+active active active 
+== settle status
+AFLDB_SETTLE_STATUS OK
+unit afldb-settle-afl-api.service: ActiveState=inactive Result=success ExecMainStatus=0
+unit afldb-settle-afl-api-brownlow.service: ActiveState=inactive Result=success ExecMainStatus=0
+timer afldb-settle-afl-api.timer: active, last fired Sun 2026-12-06 18:03:45 UTC (14 h ago; limit 36 h)
+status_rc=0
+== i348 staging
+total 32
+drwx------  6 arm arm  4096 Nov  4 13:08 .
+drwxr-x--- 48 arm arm 12288 Dec  6 21:42 ..
+drwx------ 12 arm arm  4096 Nov  2 14:31 blockb-ea98a35f2061
+drwxrwxr-x  5 arm arm  4096 Nov  2 07:47 gap029-labels-86da1a82
+drwx------  5 arm arm  4096 Nov 12 13:48 gap029-stages
+drwx------  6 arm arm  4096 Nov  4 16:34 issue333-o2-50ed6e4f
+ls: cannot access '/home/arm/ops/i348': No such file or directory
+== python
+python 3.12.3 psycopg 3.3.4
+== disk
+/dev/vda1        77G   38G   39G  49% /
+== backups
+drwx------  2 arm arm  4096 Nov 18 13:46 /home/arm/backups/afldb-b1a-20261118T021817Z/
+drwx------  2 arm arm  4096 Dec  7 11:46 /home/arm/backups/afldb-i381-20261207/
+drwx------  2 arm arm  4096 Nov 22 02:52 /home/arm/backups/afldb-post7r3-20261121T155248Z/
+drwx------  2 arm arm  4096 Nov 21 17:18 /home/arm/backups/afldb-r7r3-20261121T060018Z/
+drwx------  3 arm arm  4096 Dec  7 02:21 /home/arm/backups/afldb-scheduled/
+drwx------  2 arm arm  4096 Dec  4 12:10 /home/arm/backups/afldb-usb-20261204T011012Z/
+drwx------ 34 arm arm 12288 Nov 12 13:50 /home/arm/backups/afldb/
+total 248400
+drwx------ 2 arm arm     4096 Nov 12 13:50 gap029-I336-20261112T025001Z
+drwx------ 2 arm arm     4096 Nov 12 12:06 gap029-I336-20261112T010605Z
+drwx------ 2 arm arm     4096 Nov  4 13:10 issue333-o2-20261104T021037Z
+drwx------ 2 arm arm     4096 Nov  3 20:10 gap029-S4-20261103T091009Z
+drwx------ 2 arm arm     4096 Nov  3 20:01 gap029-S4-20261103T090149Z
+-rw-rw-r-- 1 arm arm 5462 Nov 24 10:31 /home/arm/projects/afldb/tools/maintenance/backup.sh
+== cron
+no crontab for arm
+== import DSN role check (no connection)
+import_dsn OK
+== sealed surface digest (draftguru-surface-digest.sql ae742dcc, verbatim)
+digest_rc=0
+link_persons|5088|785da2d6bbf20684f5463fa22913dbda
+link_picks|6845|eeb306710454813f8ee9a60276733dde
+link_idents|5057|e37caf46468416631615aab86581dc43
+facts_picks|6845|5144f31c1cb47e1d90744ffddd680835
+facts_persons|5088|dc9f0566a3f63c469204bfe8eca692a1
+facts_idents|5057|87edf71014242b1e02b21ce78dae45f1
+non_dg_picks|8|b4cefe0b3a325ebaa37d92494aebc620
+data_edits|206|097af20b7e0b8bfd0c28f4228711c94d
+data_overrides|165|ffbcf7fa7c7a8b39726e250c671b2730
+players|13365|90a2ca1f64ec1fa872bd50fd84796ae2
+PROBE DIGEST pre MATCHES expected-pre (97a3230e)
+== context queries
+who|afldb_backup|afldb_prod|on|16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+picks_by_year_source|2025|draftguru|free_agency|7
+picks_by_year_source|2025|draftguru|midseason|18
+picks_by_year_source|2025|draftguru|national|58
+picks_by_year_source|2025|draftguru|post_draft|24
+picks_by_year_source|2025|draftguru|pre_draft|4
+picks_by_year_source|2025|draftguru|preseason|1
+picks_by_year_source|2025|draftguru|rookie|6
+picks_by_year_source|2025|draftguru|trade|27
+ERROR:  column p.created_at does not exist
+LINE 1: ... 'non_dg_pick', p.id, p.draft_year, p.draft_kind, p.created_...
+                                                             ^
+context_rc=3
+== end 2026-12-07T08:18:23Z

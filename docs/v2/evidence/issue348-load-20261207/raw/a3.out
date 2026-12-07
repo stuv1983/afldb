@@ -1,0 +1,72 @@
+== A3 arrival checks and staging 2026-12-07T09:02:25Z local=20:02:25
+window OK (local 2002 < 2230)
+i348-transfer.tar: OK
+cand-f4e6c909.tar: OK
+seal-bundle.tar: OK
+seal/draftguru-surface-digest.sql: OK
+seal/expected-pre.txt: OK
+seal/expected-post.txt: OK
+seal/guard-report-annual-html-20261122.json: OK
+seal/i348-load.sh: OK
+seal/i348-transfer.SHA256SUMS: OK
+seal/reconciliation-annual-html-20261122.json: OK
+i348-postload-check.sh: OK
+tools/rebuild/draftguru/import_draftguru.py: OK
+tools/rebuild/draftguru/reload_guard.py: OK
+tools/rebuild/draftguru/parse_draft_snapshot.py: OK
+tools/rebuild/draftguru/draftguru-contract.json: OK
+docs/rebuild-manifests/draftguru/annual-html-20261122.json: OK
+/home/arm/ops/i348:
+total 56
+drwx------  6 arm arm  4096 Dec  7 20:02 .
+drwx------  7 arm arm  4096 Dec  7 20:00 ..
+drwx------ 17 arm arm  4096 Dec  7 20:02 cand
+-rw-------  1 arm arm 30740 Dec  7 19:04 i348-postload-check.sh
+drwx------  2 arm arm  4096 Dec  7 20:02 in
+drwx------  2 arm arm  4096 Dec  7 20:02 seal
+drwx------  2 arm arm  4096 Dec  7 20:02 upload
+
+/home/arm/ops/i348/in:
+total 14360
+drwx------ 2 arm arm     4096 Dec  7 20:02 .
+drwx------ 6 arm arm     4096 Dec  7 20:02 ..
+-rw-rw-r-- 1 arm arm 14694400 Dec  7 20:00 i348-transfer.tar
+
+/home/arm/ops/i348/seal:
+total 292
+drwx------ 2 arm arm   4096 Dec  7 20:02 .
+drwx------ 6 arm arm   4096 Dec  7 20:02 ..
+-rw------- 1 arm arm   2619 Dec  7 19:04 draftguru-surface-digest.sql
+-rw------- 1 arm arm    498 Dec  7 19:04 expected-post.txt
+-rw------- 1 arm arm    498 Dec  7 19:04 expected-pre.txt
+-rw------- 1 arm arm  74306 Dec  7 19:04 guard-report-annual-html-20261122.json
+-rw------- 1 arm arm   7530 Dec  7 19:04 i348-load.sh
+-rw------- 1 arm arm  12547 Dec  7 19:04 i348-transfer.SHA256SUMS
+-rw------- 1 arm arm 175601 Dec  7 19:04 reconciliation-annual-html-20261122.json
+== A3 fresh pre-load backup 2026-12-07T09:02:30Z local=20:02:30
+unit afldb-settle-afl-api.service inactive
+unit afldb-settle-afl-api-brownlow.service inactive
+unit afldb-backup.service inactive
+unit afldb-backup-verify.service inactive
+unit afldb-settle-afltables.service inactive
+unit afldb-email-intake.service inactive
+running_batches|0
+batch|118|tools/records/import-first-kick-goal.ts|player_achievements|completed|2026-12-07 11:46:28.688595+11|2026-12-07 11:46:28.688595+11
+batch|117|import_awards.py|under_22|completed|2026-12-07 11:45:39.472278+11|2026-12-07 11:46:27.176585+11
+batch|116|settle-afl-api.ts|staging.source_record_versions|completed|2026-12-07 05:03:48.08238+11|2026-12-07 05:03:48.107922+11
+session|afldb_app|postgres.js||2
+==> Backing up afldb_prod to /home/arm/backups/afldb-i348-preload-20261207T090230Z/afldb_prod-20261207-200230.dump
+    wrote 29M in 10s
+    archive readable, 1651 objects
+    a dump is not proven until restored: tools/maintenance/restore-test.sh
+==> Pruning backups older than the newest 1000
+==> Done. 1 backup(s) of afldb_prod retained in /home/arm/backups/afldb-i348-preload-20261207T090230Z
+backup_rc=0
+total 29336
+drwx------  2 arm arm     4096 Dec  7 20:02 .
+drwxrwxr-x 10 arm arm     4096 Dec  7 20:02 ..
+-rw-------  1 arm arm 30024881 Dec  7 20:02 afldb_prod-20261207-200230.dump
+-rw-------  1 arm arm       98 Dec  7 20:02 afldb_prod-20261207-200230.dump.sha256
+8d933520fb49d977795b1cb026d515e919b6b35a56cb95d54d59fe661c2ae5b0  afldb_prod-20261207-200230.dump
+BACKUP_DIR=/home/arm/backups/afldb-i348-preload-20261207T090230Z
+== A3 done 2026-12-07T09:02:40Z local=20:02:40

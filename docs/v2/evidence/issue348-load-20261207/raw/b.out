@@ -1,0 +1,100 @@
+== B pre-checks 2026-12-07T09:03:14Z local=20:03:14
+window OK (local 2003 < 2145)
+unit afldb-settle-afl-api.service inactive
+unit afldb-settle-afl-api-brownlow.service inactive
+unit afldb-backup.service inactive
+unit afldb-backup-verify.service inactive
+unit afldb-settle-afltables.service inactive
+unit afldb-email-intake.service inactive
+running_batches|0
+batch|118|tools/records/import-first-kick-goal.ts|player_achievements|completed|2026-12-07 11:46:28.688595+11|2026-12-07 11:46:28.688595+11
+batch|117|import_awards.py|under_22|completed|2026-12-07 11:45:39.472278+11|2026-12-07 11:46:27.176585+11
+batch|116|settle-afl-api.ts|staging.source_record_versions|completed|2026-12-07 05:03:48.08238+11|2026-12-07 05:03:48.107922+11
+session|afldb_app|postgres.js||2
+== verify sealed inputs 2026-12-07T09:03:14Z
+python 3.12.3 psycopg 3.3.4
+AFLDB DraftGuru import (Stage B2-4/5)
+  snapshot   : annual-html-20261122 (42 year pages, sha256 verified)
+  persons    : 5088
+  picks      : 6845
+  ledger     : 6 explicit decisions
+  bridge     : 0 entries (no bridge dataset supplied)
+
+validate-only: every input check passed. No database was contacted.
+VERIFY OK
+verify rc=0
+== digest pre 2026-12-07T09:03:19Z
+link_persons|5088|785da2d6bbf20684f5463fa22913dbda
+link_picks|6845|eeb306710454813f8ee9a60276733dde
+link_idents|5057|e37caf46468416631615aab86581dc43
+facts_picks|6845|5144f31c1cb47e1d90744ffddd680835
+facts_persons|5088|dc9f0566a3f63c469204bfe8eca692a1
+facts_idents|5057|87edf71014242b1e02b21ce78dae45f1
+non_dg_picks|8|b4cefe0b3a325ebaa37d92494aebc620
+data_edits|206|097af20b7e0b8bfd0c28f4228711c94d
+data_overrides|165|ffbcf7fa7c7a8b39726e250c671b2730
+players|13365|90a2ca1f64ec1fa872bd50fd84796ae2
+DIGEST pre MATCHES
+digest pre rc=0
+== snap pre -> /home/arm/ops/i348/postcheck/pre (db afldb_prod) 2026-12-07T09:03:20Z
+rows: picks=6845 persons=5088 idents=5057 nondg_picks=8 batches=111
+SNAP pre OK
+snap pre rc=0
+== B final gate before load 2026-12-07T09:03:21Z local=20:03:21
+window OK (local 2003 < 2145)
+unit afldb-settle-afl-api.service inactive
+unit afldb-settle-afl-api-brownlow.service inactive
+unit afldb-backup.service inactive
+unit afldb-backup-verify.service inactive
+unit afldb-settle-afltables.service inactive
+unit afldb-email-intake.service inactive
+running_batches|0
+batch|118|tools/records/import-first-kick-goal.ts|player_achievements|completed|2026-12-07 11:46:28.688595+11|2026-12-07 11:46:28.688595+11
+batch|117|import_awards.py|under_22|completed|2026-12-07 11:45:39.472278+11|2026-12-07 11:46:27.176585+11
+batch|116|settle-afl-api.ts|staging.source_record_versions|completed|2026-12-07 05:03:48.08238+11|2026-12-07 05:03:48.107922+11
+session|afldb_app|postgres.js||2
+== load (the single write) 2026-12-07T09:03:21Z
+AFLDB DraftGuru import (Stage B2-4/5)
+  snapshot   : annual-html-20261122 (42 year pages, sha256 verified)
+  persons    : 5088
+  picks      : 6845
+  ledger     : 6 explicit decisions
+  bridge     : 3562 entries
+  target: afldb_import@localhost:5432/afldb_prod
+    reload guard                          REVIEW  0 pick deletion(s) (0 audited); 0 person deletion(s) (0 audited); 35 audited pick rewrite(s); 35 audited person rewrite(s); 191 original_club_raw change(s) {'INSERT_CLUB': 11, 'INSERT_SCHOOL': 174, 'RENAME_EXPAND': 3, 'REPLACE_CLUB': 3}
+    reload guard effect digest         ff8ef1b8ef900d9ab5b17c89b2f0f85d5b3091e9493456a45b2a5f67cf766452
+    persons                                5,088
+    picks                                  6,845
+    authority: ledger                          6
+    authority: live_override                   0
+    authority: bridge                      3,559
+    authority: unmatched                   1,524
+    authority: seeded                          0
+import rc=0
+load rc=0
+== digest post 2026-12-07T09:03:55Z
+link_persons|5088|785da2d6bbf20684f5463fa22913dbda
+link_picks|6845|eeb306710454813f8ee9a60276733dde
+link_idents|5088|785da2d6bbf20684f5463fa22913dbda
+facts_picks|6845|8b3eac47b4f751db56b272d65144223b
+facts_persons|5088|aa5f6ae557e284f4de65ad6924453da2
+facts_idents|5088|dcd4264f3a67060fe192d5a49fbe09b5
+non_dg_picks|8|b4cefe0b3a325ebaa37d92494aebc620
+data_edits|206|097af20b7e0b8bfd0c28f4228711c94d
+data_overrides|165|ffbcf7fa7c7a8b39726e250c671b2730
+players|13365|90a2ca1f64ec1fa872bd50fd84796ae2
+DIGEST post MATCHES
+digest post rc=0
+== snap post -> /home/arm/ops/i348/postcheck/post (db afldb_prod) 2026-12-07T09:03:56Z
+rows: picks=6845 persons=5088 idents=5088 nondg_picks=8 batches=112
+SNAP post OK
+snap post rc=0
+compare rc=0
+146
+POSTLOAD RESULT PASS
+  persons    : 5088
+  picks      : 6845
+    reload guard effect digest         ff8ef1b8ef900d9ab5b17c89b2f0f85d5b3091e9493456a45b2a5f67cf766452
+    persons                                5,088
+    picks                                  6,845
+== B done 2026-12-07T09:03:59Z local=20:03:59

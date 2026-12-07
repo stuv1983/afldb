@@ -1,0 +1,28 @@
+== S4 read-only plan: start 2026-12-07T09:37:33Z local=2026-12-07 20:37:33
+pin OK tools/rebuild/draftguru/repair_brisbane_clubs.py
+pin OK tools/rebuild/draftguru/import_draftguru.py
+pin OK tools/rebuild/draftguru/draftguru-contract.json
+python 3.12.3 psycopg 3.3.4
+== probe before 2026-12-07T09:37:33Z local=2026-12-07 20:37:33
+max_batch|119
+running_batches|0
+last_batch|119|import_draftguru.py|completed|2026-12-07 20:03:39.131328+11
+brisbane_rows|425|0
+protected|6823|2009|pre_draft|NULL
+protected|6824|2009|pre_draft|NULL
+protected|6826|2009|pre_draft|NULL
+picks_total|6853
+== plan (read-only) 2026-12-07T09:37:33Z local=2026-12-07 20:37:33
+AFLDB-ISSUE-379 S4 Brisbane club repair: plan
+REFUSED: missing clubs reference: /home/arm/ops/i379-s4-plan-20261207/code/data/reference/clubs.json
+plan rc=1
+== probe after 2026-12-07T09:37:34Z local=2026-12-07 20:37:34
+max_batch|119
+running_batches|0
+last_batch|119|import_draftguru.py|completed|2026-12-07 20:03:39.131328+11
+brisbane_rows|425|0
+protected|6823|2009|pre_draft|NULL
+protected|6824|2009|pre_draft|NULL
+protected|6826|2009|pre_draft|NULL
+picks_total|6853
+== S4 read-only plan: done 2026-12-07T09:37:34Z local=2026-12-07 20:37:34
