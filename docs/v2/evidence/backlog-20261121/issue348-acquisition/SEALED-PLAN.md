@@ -4,6 +4,17 @@
 separate owner approval of this plan and an attended window. No production host was contacted to prepare it: production facts
 come from `../R0-SITTING-20261122.md` and `tools/v2/gap029-ops/profile.production.env`.
 
+**7 Dec 2026, 20:03 AEDT: EXECUTED on production under the owner's approval of the same evening.** The load committed and import
+rc was 0, with effect digest `ff8ef1b8…6452` and import batch 119. `digest post` MATCHES, and the post-load compare passed 146/0.
+The beta-authenticated page check passed at 21:12 AEDT; the owner chose RETAIN for the sitting files and backups; ISSUE-348 is
+resolved. Record: `../../issue348-load-20261207/README.md`. The paragraph below is the pre-load status, kept for history.
+
+**7 Dec 2026: re-seal APPROVED by the owner; the production load is still PENDING (not approved, not executed).** The owner
+approved, in chat, the re-seal of the runner to `2a702f55…eb61`, re-pinning `import_draftguru.py` `fa56694e…` and
+`draftguru-contract.json` `9cb11d67…`; every other sealed value and `expected-pre/post` are unchanged. The candidate checkout
+for the load is a `git archive` of `f4e6c909` (§3 item 2). The load, its window and any production write each still need the
+owner's separate approval.
+
 **Authority.** Owner message 2026-11-22, decision 4 (F-348-1): update the source check for this reviewed acquisition and pin
 it by digest; re-baseline (Q2(b)); accept the three REPLACE_CLUB rows only where incoming equals the 2026-11-05 owner CSV
 byte for byte, reference = the CSV hash in `SHA256SUMS.owner-csv` (Q2(c)); present a sealed plan; no production write.
@@ -22,10 +33,10 @@ byte for byte, reference = the CSV hash in `SHA256SUMS.owner-csv` (Q2(c)); prese
 | Bridge (the production GAP-029 S2 child, byte-equal off-production copy) | `d6251609b12f48ad1c48a8bd33482820e606e123f9b12fa16a3769e6b7f15d6e` |
 | Transfer archive `i348-transfer.tar` (90 snapshot files + child + reconciliation; deterministic, rebuilt twice) | `478d4f809204f329251e9f58d03f1ab8a7491cb51f710c90a5b27f51aea77afb` |
 | `sealed/i348-transfer.SHA256SUMS` (92 lines) | `632aefe9024253acd86e967d9285f3f81656788cc20bdbc5a893d3d3de951326` |
-| Runner `sealed/i348-load.sh` | **RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61` (superseded, sealed 22 Nov: `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d`) |
+| Runner `sealed/i348-load.sh` | **RE-SEALED, owner-approved 7 Dec 2026** (candidate of 5 Dec): `2a702f554016cacc53d1de43a2e80d089309052d2d879428f9ebab93f784eb61` (superseded, sealed 22 Nov: `61f44acb10cd63bbc7465e56289759b3a8bddd49713228ebc358683c10429c0d`) |
 | Digest SQL `sealed/draftguru-surface-digest.sql` | `ae742dcc1cae5f5429e1e8c6a022b27c960ab1f89761f2d90b7456d9746e1dd0` |
 | R0 dump (rehearsal base) `afldb_prod-20261122-025248.dump` | `26db476126b8a2e5474a452d5bfdb9b790031a11e797481065e37041c1761d8b` |
-| Tool commit (local, unpublished) | `7b52c46c`; `git archive` of it `b03eaf6f…f1e012`. The runner checks **file blobs**, not the commit id (**RE-SEAL CANDIDATE 5 Dec 2026, not approved**: `import_draftguru.py` `fa56694ea677c456917e889532a7dd3a4afe635fb8c4a07c5a45fb4bfe699248`, `draftguru-contract.json` `9cb11d67a60b106524ca4900acf19eb4fd29acd4d36976ce0d604fac78e044f0`, the blobs published at `f66286c3`; superseded below): `import_draftguru.py fd7b0abb…`, `reload_guard.py af3874e7…`, `parse_draft_snapshot.py 6f2faa37…`, `draftguru-contract.json cc5e0858…`, manifest `26ca190b…` |
+| Tool commit | Sealed 22 Nov at `7b52c46c` (then local; **published since**: it, `731a5025`, `f66286c3` and `f4e6c909` are all ancestors of `origin/main`, checked 7 Dec 2026); `git archive` of it `b03eaf6f…f1e012`. The runner checks **file blobs**, not the commit id (**RE-SEALED, owner-approved 7 Dec 2026**: `import_draftguru.py` `fa56694ea677c456917e889532a7dd3a4afe635fb8c4a07c5a45fb4bfe699248`, `draftguru-contract.json` `9cb11d67a60b106524ca4900acf19eb4fd29acd4d36976ce0d604fac78e044f0`, the blobs published at `f66286c3` and present at `f4e6c909`; superseded below): `import_draftguru.py fd7b0abb…`, `reload_guard.py af3874e7…`, `parse_draft_snapshot.py 6f2faa37…`, `draftguru-contract.json cc5e0858…`, manifest `26ca190b…`. **Candidate checkout for the load:** `git archive` of `f4e6c90905895ba15ff25a55536a180bef0b4680`, tar sha256 `ab780939545be87ce7da97d0531b0a6f109c00fdd924f131a1c765121f9fad97` (equal to the R2 and F10 control trees); all five runner pins pass on it (re-checked 7 Dec) |
 
 ## 2. Effect (rehearsed on the R0 state; identical across three fresh restores)
 
@@ -64,6 +75,10 @@ identical for reh1, reh2 and the runner rehearsal reh3).
    or any attended daytime window; not while a writer unit runs.
 2. The tool change is published (origin/main contains blobs equal to §1) and the candidate checkout is extracted from the
    published revision at `/home/arm/ops/i348/cand` (`git archive` of that revision; `node_modules` not needed).
+   **7 Dec 2026:** the published revision is `f4e6c90905895ba15ff25a55536a180bef0b4680` (`git archive` tar sha256
+   `ab780939545be87ce7da97d0531b0a6f109c00fdd924f131a1c765121f9fad97`). This item is satisfied **by history**, not by the tip:
+   `f4e6c909` is an ancestor of `origin/main` and carries the re-sealed blobs, while `main`'s tip carries the ISSUE-379 S4
+   importer `261e75e8…` and contract `1d3e38ff…`, on which `verify` would STOP rc 3 (ISSUE-379 order (b)).
 3. `i348-transfer.tar` copied to `/home/arm/ops/i348/in/` (0700), sealed folder copied to `/home/arm/ops/i348/seal/`.
 4. A fresh pre-load backup: R0's command with a new directory (`backup.sh --dir <new> --keep 1000`, never bare), sidecar
    hash, off-host copy verified (as R0).

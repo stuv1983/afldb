@@ -1,0 +1,10 @@
+brisbane|2|146
+brisbane|3|277
+brisbane|NULL|2
+null_ids|1978,2001
+picks_total|6853
+protected|6823|3
+protected|6824|3
+protected|6826|3
+max_batch|120
+batch|120|repair_brisbane_clubs.py|draft_picks|completed|2026-12-07 22:00:54.970117+11

@@ -1,0 +1,32 @@
+== S4-A gate, pins, fresh post-348 backup 2026-12-07T11:00:15Z local=22:00:15
+window OK (local 2200 < 2240)
+unit afldb-settle-afl-api.service inactive
+unit afldb-settle-afl-api-brownlow.service inactive
+unit afldb-backup.service inactive
+unit afldb-backup-verify.service inactive
+unit afldb-settle-afltables.service inactive
+unit afldb-email-intake.service inactive
+running_batches|0
+max_batch|119
+batch|119|import_draftguru.py|draft_picks|completed|2026-12-07 20:03:25.131157+11|2026-12-07 20:03:39.131328+11
+batch|118|tools/records/import-first-kick-goal.ts|player_achievements|completed|2026-12-07 11:46:28.688595+11|2026-12-07 11:46:28.688595+11
+c54dc198-tools2.tar: OK
+code2/tools/rebuild/draftguru/repair_brisbane_clubs.py: OK
+code2/tools/rebuild/draftguru/import_draftguru.py: OK
+code2/tools/rebuild/draftguru/draftguru-contract.json: OK
+code2 == archive
+==> Backing up afldb_prod to /home/arm/backups/afldb-i379-s4-pre-20261207T110016Z/afldb_prod-20261207-220016.dump
+    wrote 29M in 10s
+    archive readable, 1651 objects
+    a dump is not proven until restored: tools/maintenance/restore-test.sh
+==> Pruning backups older than the newest 1000
+==> Done. 1 backup(s) of afldb_prod retained in /home/arm/backups/afldb-i379-s4-pre-20261207T110016Z
+backup_rc=0
+total 29352
+drwx------  2 arm arm     4096 Dec  7 22:00 .
+drwxrwxr-x 11 arm arm     4096 Dec  7 22:00 ..
+-rw-------  1 arm arm 30042781 Dec  7 22:00 afldb_prod-20261207-220016.dump
+-rw-------  1 arm arm       98 Dec  7 22:00 afldb_prod-20261207-220016.dump.sha256
+8f2743d769d94c903ec0ec5204d19312fe784b1de210d3907b23117e111f8548  afldb_prod-20261207-220016.dump
+BACKUP_DIR=/home/arm/backups/afldb-i379-s4-pre-20261207T110016Z
+== S4-A done 2026-12-07T11:00:26Z local=22:00:26

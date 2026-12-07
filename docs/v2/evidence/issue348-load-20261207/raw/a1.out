@@ -1,0 +1,20 @@
+== A1 pre-check and staging directories 2026-12-07T09:00:42Z local=20:00:42
+window OK (local 2000 < 2230)
+unit afldb-settle-afl-api.service inactive
+unit afldb-settle-afl-api-brownlow.service inactive
+unit afldb-backup.service inactive
+unit afldb-backup-verify.service inactive
+unit afldb-settle-afltables.service inactive
+unit afldb-email-intake.service inactive
+running_batches|0
+batch|118|tools/records/import-first-kick-goal.ts|player_achievements|completed|2026-12-07 11:46:28.688595+11|2026-12-07 11:46:28.688595+11
+batch|117|import_awards.py|under_22|completed|2026-12-07 11:45:39.472278+11|2026-12-07 11:46:27.176585+11
+batch|116|settle-afl-api.ts|staging.source_record_versions|completed|2026-12-07 05:03:48.08238+11|2026-12-07 05:03:48.107922+11
+session|afldb_app|postgres.js||2
+total 20
+drwx------ 5 arm arm 4096 Dec  7 20:00 .
+drwx------ 7 arm arm 4096 Dec  7 20:00 ..
+drwx------ 2 arm arm 4096 Dec  7 20:00 in
+drwx------ 2 arm arm 4096 Dec  7 20:00 seal
+drwx------ 2 arm arm 4096 Dec  7 20:00 upload
+== A1 done 2026-12-07T09:00:42Z local=20:00:42

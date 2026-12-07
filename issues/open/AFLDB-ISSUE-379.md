@@ -1083,6 +1083,70 @@ copy's care. The log, drivers and 46 evidence files are copied to `D:\tmp\afldb-
 > which returns exactly those rows to NULL. It does not cover the ISSUE-348 re-seal or load, the 1996 Hilton and Notting
 > rows, any other data write, a deployment, a merge or cleanup.
 
+## 1l. Production read-only S4 plan after the ISSUE-348 load (7 Dec 2026, 20:38 AEDT; MATCHES) and the S4 execution packet
+
+**EXECUTED 7 Dec 2026, 22:00:15–22:00:57 AEDT under the approval below (given verbatim by the owner, then "go ahead at 22:00"):** fresh backup `/home/arm/backups/afldb-i379-s4-pre-20261207T110016Z/afldb_prod-20261207-220016.dump` (sha256 `8f2743d7…8548`), copied to streamanator and verified there (`sha256sum -c` OK, `pg_restore --list` rc 0); plan `f3f120ef…` with every expected count; dry run 423; **COMMITTED 423, `import_batches.id` 120**; `verify` RULE-CONSISTENT; second `apply` NOTHING TO APPLY; 146 → club 2, 277 → club 3, 1978/2001 NULL, `draft_picks` 6,853, 0 other columns changed; the ISSUE-348 digest differs from `expected-post.txt` in `facts_picks` only. No rollback. Record: `docs/v2/evidence/issue379-s4-plan-20261207/README.md` ("S4 sitting").
+
+**Precondition met:** the ISSUE-348 load ran on production at 20:03 AEDT (`digest post` MATCHES, compare 146/0) and ISSUE-348
+was closed the same evening after the page check. **Plan (owner-authorised, read-only):** `repair_brisbane_clubs.py plan
+--expect-database afldb_prod --out …` from a `git archive` of `c54dc198` (tar `bc236f28…`, staged in
+`/home/arm/ops/i379-s4-plan-20261207/code2/`, pins `2d09dacd…` / `261e75e8…` / `1d3e38ff…` checked on the host) as `afldb_import`:
+population 425; 423 to update (146 `brisbane-bears`, 277 `brisbane-lions`); 0 already correct; 2 left NULL (1978 Rory Hilton,
+2001 Tim Notting); 0 problems; 6823/6824/6826 to Lions; rule `b44d9fa0…`; **plan sha256
+`f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0` = the R2/F11 digest.** No write: `max(import_batches.id)` 119
+before and after. A first attempt refused before planning (archive without `data/reference/`; no write). Record:
+`docs/v2/evidence/issue379-s4-plan-20261207/README.md`.
+
+**Earliest viable attended window (as proposed before the sitting; the Mon 7 Dec window was approved and used):** **Mon 7 Dec 2026, 22:00–23:00 AEDT, `apply` to start by 22:40**, subject to the
+approval arriving in time; otherwise **Tue 8 Dec 2026, 20:00–22:00 AEDT, `apply` by 21:40**. Both avoid every scheduled
+production job that touches the database, as installed per the read-only probe of 7 Dec 19:18 AEDT
+(`docs/v2/evidence/issue348-load-20261207/raw/i348-probe-20261207.out`): `afldb-backup` about 02:23, `afldb-settle-afl-api` about
+05:02, weekly `afldb-backup-verify` Wed about 03:32; `afldb-isr-prune` (every 15 min) prunes ISR files, not the database. No
+Brownlow or AFL Tables settle timer was installed then (the repo's unit files are not the installed set). The gate still refuses
+if any of the six writer units the ISSUE-348 sitting checked is active.
+
+**Sitting order (all on `afldb-prod`, the plan staging directory above; stop at the first failure):**
+1. Gate: window; no writer unit active; 0 running import batches; tar and three pins re-checked.
+2. Fresh post-348 backup: `backup.sh --dir /home/arm/backups/afldb-i379-s4-pre-<UTC stamp> --keep 1000` rc 0; sha256 sidecar;
+   copy to streamanator `/mnt/ssd/afldb-i379-s4-pre-<UTC stamp>/`; `sha256sum -c` OK and `pg_restore --list` rc 0 there, before step 3.
+3. `plan --out plan-<stamp>.json` (read-only): 425 / 423 (146 / 277) / 0 / 2 (Hilton, Notting) / 0 problems / 6823, 6824, 6826 to
+   Lions / sha256 `f3f120ef…a7c0`. Any difference: stop, report, no write.
+4. `apply --dry-run --expect-plan-sha256 f3f120ef…`: 423 would change.
+5. `apply --expect-plan-sha256 f3f120ef…`: COMMITTED 423, one `import_batches` row.
+6. `verify`: RULE-CONSISTENT (423 correct, 2 NULL by rule).
+7. `apply` again: NOTHING TO APPLY, no new batch row.
+8. Read-only checks as `afldb_backup`: 'Brisbane' 425 = 146 `club_id` 2 + 277 `club_id` 3 + 2 NULL (Hilton, Notting);
+   `draft_picks` 6,853; no other `draft_picks` column changed (R2 diff method); the sealed ISSUE-348 digest
+   (`/home/arm/ops/i348/seal/draftguru-surface-digest.sql`) differs from `expected-post.txt` in `facts_picks` only.
+9. Rollback only if a check after step 5 fails: `rollback --plan plan-<stamp>.json --expect-database afldb_prod
+   --expect-plan-sha256 f3f120ef… --dry-run` (423), then without `--dry-run`; then `plan` must repeat `f3f120ef…` and the ISSUE-348
+   digest must equal `expected-post.txt`. Restoring the backup is not part of this; it stays the owner's decision.
+
+**Approval text (given by the owner on 7 Dec 2026 and used for the 22:00 sitting; spent. Its rollback clause applied only to a
+failed post-apply check in that sitting; any later rollback needs a new approval):**
+> I approve the ISSUE-379 S4 repair on production, target afldb-prod / afldb_prod, connected as afldb_import with
+> --expect-database afldb_prod, in the attended window [Mon 7 Dec 2026 22:00–23:00 AEDT, apply to start by 22:40]. Script:
+> tools/rebuild/draftguru/repair_brisbane_clubs.py at commit c54dc198 (LF sha256
+> 2d09dacd199f2d9cddc506741f93d5cd667af5c99ca6d84e1d2f64794426987c; import_draftguru.py
+> 261e75e89f3551e324b29a7b690568afba11e3b25ac45bb9d1ad6c5c02d5b764; contract
+> 1d3e38ffe45ee4c648d548f94d837710525843234348c51232a0dbd990269bca; rule sha256
+> b44d9fa04874ce0c5b330fb35a05358622a01003172b4e761b59840790f65446), from the archive staged in
+> /home/arm/ops/i379-s4-plan-20261207 (tar sha256 bc236f287173e788babcd763d5f4fed6e2c5b76e51a3d43b0e22365c5df2f813), pins
+> re-checked in the window. First a fresh post-348 backup with backup.sh --dir /home/arm/backups/afldb-i379-s4-pre-<UTC stamp>
+> --keep 1000, copied to streamanator and verified there (sha256sum -c OK and pg_restore --list rc 0) before any write. Then a
+> read-only plan, proceeding only if it reports population 425, 423 to update (146 brisbane-bears, 277 brisbane-lions), 0 already
+> correct, 2 left NULL (1978 Rory Hilton, 2001 Tim Notting), 0 problems, rows 6823, 6824 and 6826 to brisbane-lions, and plan
+> sha256 f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0; if anything differs, stop and report. Then apply
+> --dry-run, apply --expect-plan-sha256 f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0, verify (must be
+> RULE-CONSISTENT), apply again (must be NOTHING TO APPLY), and read-only checks: 146 rows club_id 2, 277 rows club_id 3, Hilton
+> and Notting NULL, draft_picks 6,853, no other column changed, and the ISSUE-348 surface digest differing from expected-post.txt
+> in facts_picks only. The write set is draft_picks.club_id on those 423 rows (each currently NULL) and one import_batches row.
+> If any check after the apply fails, stop and run rollback --plan <that sitting's plan file> --expect-database afldb_prod
+> --expect-plan-sha256 f3f120ef6d1d6a0b3fcecb740c36c76adeecc0a100bfa295fea6bd46a007a7c0, dry run first, which returns exactly
+> those 423 rows to NULL; then confirm the plan digest repeats and the ISSUE-348 digest equals expected-post.txt. This does not
+> cover restoring a backup, the 1996 Hilton and Notting rows, any other data write, a deployment, a merge, or disposal of the
+> retained ISSUE-348 files and backups.
+
 ## 2. Stages
 
 | Stage | Work | Needs |
