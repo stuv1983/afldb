@@ -1,0 +1,25 @@
+### real state, now
+PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+FAIL G2 good run since 2026-12-08T16:00:00Z: 'none'; failed ENDs: none
+FAIL G3 no VERIFIED afldb_prod-20261209-*.dump in run 'none'
+FAIL G4 newest good pull 2026-12-06T16:10:08Z, 31 h old
+PASS G5 last settle line 17 min old: 2026-12-07T23:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+PASS G6 minute :34
+INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+VERDICT NO-GO
+exit=1
+### synthetic GO fixture
+PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+PASS G2 pull run 2026-12-07T22:34:37Z-99999 END rc=0 at 2026-12-07T22:34:37Z
+PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+PASS G4 newest good pull 2026-12-07T22:34:37Z, 1 h old
+PASS G5 last settle line 10 min old: 2026-12-07T23:24:37Z rc=0 AFLDB_SETTLE_STATUS OK
+PASS G6 minute :34
+INFO 352: 8 Dec dump backfilled (dump=afldb_prod-20261208-022045.dump)
+INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+VERDICT GO
+exit=0
+### synthetic: a later failed END
+FAIL G2 good run since 2026-12-07T21:34:37Z: '2026-12-07T22:34:37Z-99999'; failed ENDs: 2026-12-07T23:04:37Z:rc=3
+VERDICT NO-GO

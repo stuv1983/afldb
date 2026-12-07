@@ -1,0 +1,34 @@
+== step 1: the 'installed' file is the old kit; keep it as state/afldb-settle-check.sh.pre-387
+PASS step1 old sha (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+== step 2: install the new script (mode kept at the installed file's, 700)
+PASS step2 new sha (8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56)
+PASS step2 mode (700)
+== T0: installed today, before the 9 Dec pull (copies of the real logs, real clock)
+PASS T0 exit (stale pull alarms) (1)
+PASS T0 one alarm (1)
+PASS T0 pull finding (1)
+PASS T0 no gap finding (0)
+PASS T0 next hour: alarmed once only (0)
+== T1: after a good 9 Dec pull (synthetic END appended), first :17 run
+PASS T1 exit (0)
+PASS T1 no alarm (0)
+PASS T1 no catch-up log (no)
+== T2: section 9 step 3 deliberate test (one settle line 3 h old, fresh pull log copy, stub ssh, real clock)
+PASS T2 exit (1)
+PASS T2 one alarm (1)
+PASS T2 subject (1)
+PASS T2 gap finding (180 min) (1)
+PASS T2 no pull finding (0)
+== T3: section 9 step 4, the next :17 run in the same state
+PASS T3 exit (0)
+PASS T3 no alarm (0)
+PASS T3 settle-catchup.log unchanged (1)
+PASS T3 new rc=0 line (1)
+== rollback: restore pre-387; the old kit ignores the new state files
+PASS rollback sha (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+PASS rollback old kit exit (0)
+PASS rollback no alarm (0)
+PASS real kit, logs, crontab unchanged (same)
+RESULT pass=24 fail=0
+8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56  /tmp/afldb-settle-check.sh
+9a872014846d969b2452263b52261e62ebb489b4444aa8070290560873b4eaa7  real-before.txt
