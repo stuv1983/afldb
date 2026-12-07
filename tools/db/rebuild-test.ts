@@ -2364,8 +2364,11 @@ export const AWARDS_HONOURS_EXPECTED = {
    * equals this only when the accepted baseline covers the manifest's last season.
    */
   under22: 330,
-  /** bf-* (19) + named medals (24) + all-australian + rising-star + 22-under-22. */
-  awardDefinitions: 46,
+  /**
+   * bf-* (20; bf-brisbane-bears split from bf-brisbane by AFLDB-ISSUE-383) + named medals (24)
+   * + all-australian + rising-star + 22-under-22.
+   */
+  awardDefinitions: 47,
 };
 
 const UNDER_22_MANIFEST = 'data/awards/22-under-22.csv';

@@ -1196,11 +1196,14 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
                            GROUP BY w.player_id HAVING count(*) >= ${n})`;
     }
     case 'best_and_fairest_multi_club': {
-      // Each of the 18 club_best_and_fairest awards already IS one
-      // current club identity (its winner rows carry the historical club
-      // as it was at the time, but the award_id itself never changes
-      // across a rename) -- counting distinct award_id is exactly
-      // "distinct clubs' B&F won" with no separate lineage lookup needed.
+      // Each of the 20 club_best_and_fairest awards is one club's award
+      // (its winner rows carry the historical club as it was at the time)
+      // -- counting distinct award_id is "distinct clubs' B&F won" with no
+      // separate lineage lookup. Fitzroy (bf-fitzroy) and, since
+      // AFLDB-ISSUE-383 (owner decision A, 7 Dec 2026), the Brisbane Bears
+      // (bf-brisbane-bears, 1987-1996) have their own award apart from the
+      // Brisbane Lions' Merrett-Murray Medal (bf-brisbane, 1997-), so a
+      // Bears and a Lions B&F count as two clubs (Michael Voss).
       const n = requireInt(axis, 'clubs', 'Clubs');
       return sql`p.id IN (SELECT w.player_id FROM award_winners w
                             JOIN awards a ON a.id = w.award_id

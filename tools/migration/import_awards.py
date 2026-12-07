@@ -543,6 +543,23 @@ def import_awards(pg, lite, rep: Reporter, batch, clubs: ClubResolver,
             entry["first"] = min(entry["first"] or r["season"], r["season"])
             entry["last"] = max(entry["last"] or r["season"], r["season"])
 
+    # AFLDB-ISSUE-383: the club best-and-fairest definitions are owned by the
+    # tracked manifest (the club_bf group). The legacy SQLite predates the
+    # Brisbane Bears / Brisbane Lions split (bf-brisbane-bears, 1987-1996), so
+    # its bf-* spans and slugs no longer agree with the manifest. The awards
+    # reload below is scope_exclude over every slug but 22 Under 22: an award
+    # missing from this dict would be DELETED, cascading to its winners. Take
+    # the bf-* entries from the manifest instead, so this compatibility group
+    # agrees with club_bf by construction.
+    for slug in [s for s, e in definitions.items() if e["category"] == "club_best_and_fairest"]:
+        del definitions[slug]
+    for d in load_club_best_and_fairest_definitions():
+        definitions[d.slug] = {
+            "slug": d.slug, "name": d.name, "category": d.category,
+            "competition": None, "club_key": d.club,
+            "first": d.first_season, "last": d.last_season,
+        }
+
     # The All-Australian team is a separate source; its definition is
     # created here so every award lives in one table.
     definitions[ALL_AUSTRALIAN_SLUG] = {
@@ -614,7 +631,7 @@ def import_awards(pg, lite, rep: Reporter, batch, clubs: ClubResolver,
     ]
     # Club best-and-fairest winners are loaded by the legacy-free 'club_bf'
     # group (AFLDB-ISSUE-112 phase 6) from data/awards/club-best-and-fairest.csv,
-    # so the 19 bf-* awards are out of this reload's winner scope too — exactly
+    # so the 20 bf-* awards are out of this reload's winner scope too — exactly
     # as under_22, all_australian and coleman are. Their definitions stay in
     # build_definitions() above (reconciled on the same slug key by both
     # groups, id-stable), so nothing about the named-medal definitions here
@@ -837,14 +854,14 @@ def import_club_best_and_fairest(pg, rep: Reporter, batch, clubs: ClubResolver,
 
     AFLDB-ISSUE-112 phase 6: ``data/awards/club-best-and-fairest.csv`` (752
     winner rows) and ``data/awards/club-best-and-fairest-definitions.csv``
-    (the 19 ``bf-*`` award rows) replace the
+    (the 20 ``bf-*`` award rows) replace the
     ``award_category = 'club_best_and_fairest'`` slice of the legacy SQLite
     ``awards`` table as the sole input, so this family runs with
     ``AFLDB_LEGACY_SQLITE`` unset.
 
     Two reloads, both keyed and id-preserving:
 
-    * the 19 definitions on ``slug``, scoped to exactly those slugs. The
+    * the 20 definitions on ``slug``, scoped to exactly those slugs. The
       still-legacy ``awards`` group also lists them in its own definition
       build, keyed the same way, so a full refresh has the two paths agree
       (and the named-medal definitions there are untouched);

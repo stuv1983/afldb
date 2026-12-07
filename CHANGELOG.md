@@ -15,6 +15,15 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-383: The Brisbane Bears club best-and-fairest (1987–1996) is its own award, re-keyed in place (7 December 2026; owner decisions A and option 1; uncommitted on `claude/issue-379-grid-draft`; not deployed; nothing changed on DEV or production; issue open)
+
+- New award `bf-brisbane-bears`, "Brisbane Bears Club Champion", 1987–1996, club Brisbane Bears (the `bf-fitzroy` shape). `bf-brisbane` (Merrett-Murray Medal) now covers 1997–2025, so the 11 Bears-era winners (1987–1996, 1990 tied) no longer carry the Lions' medal name.
+- The 11 manifest keys become `bf-brisbane-bears:<season>:<n>` with their DraftGuru row numbers kept; the family is 20 awards and still 752 winners.
+- New guarded one-off step `tools/migration/rekey_brisbane_bears_bf.py` (`check`, `apply [--dry-run]`, `verify`, `rollback`; `--expect-database`; owner DSN from the environment). Run before the club B&F reload, it moves the stored rows' award and source key, the matching `data_overrides` keys and the award definition in place, so `award_winners` ids, human link decisions and admin overrides survive the reload. It refuses on any unexpected state and is a no-op when already applied.
+- The legacy-SQLite `awards` compatibility group now takes its club B&F definitions from the tracked manifest, so it can no longer delete the new award.
+- Grid Solver: "won a club best-and-fairest at N clubs" now counts the Bears and the Lions as two clubs (accepted by the owner): Michael Voss goes from 1 to 2; Craig Lambert stays at 2.
+- Tests (streamanator): seven focused suites 1,346/1,346, `tsc --noEmit` exit 0; the club_bf block of `tests/integration/awards-reload-links.test.ts` 9/9 on a disposable database. Disposable-database proof on the final tool bytes, with the 1990 link decisions made through the `/admin/player-links` code path: without the step the reload refuses with LinkDecisionLoss and writes no data; with it the 11 ids, link decisions and overrides survive, every rerun is a no-op, unexpected states refuse without writing data, and `rollback` restores the prior keys, award, overrides and spans (only `updated_at` and audit rows differ). The app's award queries show the 1990 Bears winners under "Brisbane Bears Club Champion" and the Lions' Merrett-Murray Medal from 1997.
+
 ### ISSUE-384: First-kick-goal pages show AFLDB's round beside the source's round where they differ (7 December 2026; owner display decision; uncommitted on `claude/issue-379-grid-draft`; not deployed; issue open)
 
 - The owner decided to keep the source round and add the AFLDB round where they differ. From 2024 the source numbers the Opening Round apart, so its round N is AFLDB round N+1.
