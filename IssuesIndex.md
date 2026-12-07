@@ -1,5 +1,14 @@
 # AFLDB Current Issues Index
 
+**7 December 2026, open-issues pass (from PR #23 head `5645a81b`; ISSUE-384 committed as `6a580aa5` and the ISSUE-357 kit as `872303a7`, with their records, on PR #23; the 382, 383 and 379 review notes follow in a records commit; nothing deployed, no DEV or production data changed):**
+- **ISSUE-384:** two defects fixed and verified on streamanator: a Player Links link now derives `match_id`, and the 2024+ Opening Round rule no longer picks an exact-round game (fkg-320). The new cases failed before (3 unit, 3 integration) and pass after (233/233, 23/23); tsc exit 0. Still needed: deploy, an approved reload, and the display decision.
+- **ISSUE-383:** traced to `bf-brisbane` covering 1987–2025 (11 Bears rows); owner route decision A/B.
+- **ISSUE-382:** owner decision D-382-1.
+- **ISSUE-357:** kit alarm text corrected.
+- **ISSUE-379:** no code step left; `grid-solver.test.ts:903` still needs an S3-linked `afldb_test` restore.
+- The other open issues are unchanged and gated by owner decisions, dates or the successor release. R6 stays NO-GO.
+- Open issues: 332, 348, 350, 351, 352, 357, 362, 367, 376, 379 and 382–384.
+
 **7 December 2026, ISSUE-381 resolved:** a rebuild now holds out 22 Under 22 and first-kick-goal rows for seasons after the loaded matches (D-381-2), and six census URLs are corrected (`20f9137c`, not published). The isolated rebuild passed 91/91 checks. Production's 26 stale rows were repaired the same day: backup first, then the serving importers rerun; every link verified. Open issues: 332, 348, 350, 351, 352, 357, 362, 367, 376, 379 and 382–384.
 
 **7 December 2026, ISSUE-380 resolved (test-verified):** the Player Links queue search now treats U+00A0 (and other Unicode spaces) as an ordinary space in both the query and the stored name or context; `npx vitest run tests/player-links-page.test.ts` 14/14, exit 0, on streamanator (negative control on the unfixed page: 3 failed). Live DEV check PASS on build `_02u69aLZLFEr4y5XK4B6` (`c9db9853`, deployed 7 Dec): both `q=nick stevens` and the U+00A0 form list draft pick 5989. Open issues: 332, 348, 350, 351, 352, 357, 362, 367, 376, 379 and 381–384.
@@ -300,6 +309,7 @@ Record: its `issues.md` entry and runbook `issues/closed/AFLDB-ISSUE-344.md`; th
 
 ### AFLDB-ISSUE-379 — Grid Solver draft clues: DEV/test draft links missing, Brisbane selections have no club, "drafted" builders too wide
 
+- **7 Dec 2026 (pass):** no code step remains; every open item is an owner decision or production sequencing (runbook §1i: F-002, Hilton/Notting, production S4 keep-open or split, order (a)/(b)/(d) with ISSUE-348, cleanup). The LOW item `tests/integration/grid-solver.test.ts:903` cannot be closed on the ISSUE-381 isolated rebuild: it has the S4 split (146/274/2) and ledger 118, but only 5 linked picks, because the rebuild does not apply the D-379-7 relink. It still needs a disposable restore of the current S3-linked `afldb_test`. Nothing was re-run from the Brisbane rehearsal, and no rehearsal is treated as production acceptance.
 - **Severity / area:** Medium; Grid Solver, draft data (DraftGuru).
 - **State:** Open (6 Dec 2026). **Current (6 Dec, draft PR #23 head `17c98e79`):** S1, S2, C1, C3 and the S4 code are in draft PR #23, not merged; DEV serves it (`ff264649`, BUILD_ID `V1cpEtZs…`; no served file changed after `ff264649`); S3 and S4 executed and verified on `afldb_test` and `afldb_dev`; S5's functional checks pass; closure items in runbook §1i. **Later on 6 Dec:** C2 decided (keep, no code change); S5 verified (closure separate); F9 sequencing corrected (runbook §1g); F11 repair rehearsal on the R0 production state PASS (runbook §1j). The history follows. **6 Dec, later:** owner decided C1 and C3; implemented in a follow-up commit on the same branch, pushed as a draft PR; C2 reported for decision (runbook §1a). Read-only review at `origin/main` `f4e6c909`; production not queried. Findings 2 to 5 were measured with links emulated from the tracked bridge file. **6 Dec:** D-379-2 decided by the owner; S1 (findings 3 and 4) and S2 implemented in `d42bd7b411d28f599294dcf7c3fdc50a877911ca` on `claude/issue-379-grid-draft`, local only. No data changed.
 - **Findings:** (1) `afldb_dev` and `afldb_test` hold 5 of 6,810 linked picks since the 26 Sep / 3 Oct reloads, so every draft builder is near-empty there; (2) all 422 `Brisbane` rows have `club_id` NULL by a recorded decision; (3) `drafted_by_club`, `draft_year_between` and `drafted_by_club_never_played` count pre-draft and post-draft acquisitions; (4) `draft_pick_between` spans every draft kind; (5) two draft axes are not held to one selection.
@@ -321,13 +331,18 @@ Record: its `issues.md` entry and runbook `issues/closed/AFLDB-ISSUE-344.md`; th
 - **Severity / area:** Low; admin, Player Links (product limitation).
 - **State:** Open (7 Dec 2026). 1,493 of 1,816 DEV queue entries were unlinked draft persons with 0 reported games; 1,442 have no exact-name or alias match. A zero-game report is not proof of absence (Gary Stevens, person 1685, was linked to player 4745). Nothing hidden; no design approved.
 - **Key files:** `src/app/admin/player-links/page.tsx`, `src/db/queries/player-links.ts`.
-- **Next action:** owner decision on a queue filter.
+- **Reviewed 7 Dec:** migration 019 already separates the matching backlog (played, `is_matching_backlog`) from zero-game draftees ("correctly unlinked"). The queue's draft branch ignores that, and the zero-game premise has a known exception (Gary Stevens, person 1685, is player 4745). No change; nothing hidden or linked.
+- **Next action:** owner decision D-382-1, three options:
+  - (a) hide by default the 1,442 zero-game persons with no exact-name or alias candidate, one filter away, keeping the 29 + 22 with candidates visible;
+  - (b) hide nothing, and sort zero-game persons last;
+  - (c) no change.
 
 ### AFLDB-ISSUE-383 — 1990 Brisbane Bears best and fairest is labelled "Merrett-Murray Medal"
 
 - **Severity / area:** Low; data, awards.
-- **State:** Open (7 Dec 2026). `award_winners` 1648 and 1649. Wikipedia (the only source read) dates the Merrett–Murray Medal from 1997 and lists 1987–1996 as the Brisbane Bears Club Champion. Scope beyond 1990 not measured.
-- **Next action:** count the pre-1997 rows; owner decision on the label.
+- **State:** Open (7 Dec 2026). `award_winners` 1648 and 1649. Wikipedia (the only source read) dates the Merrett–Murray Medal from 1997 and lists 1987–1996 as the Brisbane Bears Club Champion. **Traced 7 Dec:** the label is the single definition `bf-brisbane` (`data/awards/club-best-and-fairest-definitions.csv:3`, 1987–2025), so all 11 Bears rows for 1987–1996 carry it; 1989 and 1991 are wrong in the same way, and 1997 (Lions) is right. No code change, because the fix is a modelling choice.
+- **Key files:** `data/awards/club-best-and-fairest-definitions.csv`, `data/awards/club-best-and-fairest.csv`, `tools/migration/club_best_and_fairest.py:282` (each source key must name its award), `src/db/queries/grid-solver.ts:1198-1210`.
+- **Next action:** owner decision. (A) A separate Bears award, `Brisbane Bears Club Champion` 1987–1996, like `bf-fitzroy`: the 11 source ids are re-keyed, and Voss counts as a two-club B&F winner in the Grid Solver. (B) One award with a season-bounded display name: a schema change, with no Grid Solver effect. Either reaches a database only through a club B&F reload, which needs its own approval.
 
 ### AFLDB-ISSUE-384 — 2026 first-kick-goal rows carry a round number one lower than AFLDB's `round_code`
 
