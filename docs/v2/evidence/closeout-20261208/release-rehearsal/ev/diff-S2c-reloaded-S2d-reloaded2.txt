@@ -1,0 +1,3 @@
+== S2c-reloaded -> S2d-reloaded2
+table public.import_batches: 114 -> 115 rows (content differs)
+import_batches_max: 121 -> 122

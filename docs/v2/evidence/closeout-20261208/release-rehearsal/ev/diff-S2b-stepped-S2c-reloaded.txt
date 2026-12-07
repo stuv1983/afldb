@@ -1,0 +1,6 @@
+== S2b-stepped -> S2c-reloaded
+table public.award_winners: 3712 -> 3712 rows (content differs)
+table public.import_batches: 113 -> 114 rows (content differs)
+import_batches_max: 120 -> 121
+award_winners_brisbane id 1648: link_status_value 'unmatched' -> 'resolved'; player_id None -> 3468
+award_winners_brisbane id 1649: link_status_value 'unmatched' -> 'resolved'; player_id None -> 9175

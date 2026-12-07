@@ -1,0 +1,9 @@
+== S1-migrated -> R383
+table public.award_winners: 3712 -> 3712 rows (content differs)
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 112 -> 118 rows (content differs)
+table public.player_achievements: 334 -> 334 rows (content differs)
+import_batches_max: 119 -> 125
+award_winners_brisbane id 1648: link_status_value 'unmatched' -> 'resolved'; player_id None -> 3468
+award_winners_brisbane id 1649: link_status_value 'unmatched' -> 'resolved'; player_id None -> 9175
+player_achievements id 320: match_id 16829 -> 16626

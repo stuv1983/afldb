@@ -1,0 +1,107 @@
+## club_bf again
+  groups        : club_bf
+  target        : afldb_import@127.0.0.1:55811/afldb_v2_rel20261208_test
+  club_bf — Club best-and-fairest awards and winners
+    club best-and-fairest                    752  (46 seasons, 744 linked, 20 awards)
+  done in 0 s
+rc=0
+## verify after reload
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1997,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": {
+      "club_id": 2,
+      "first_season": 1987,
+      "id": 50,
+      "last_season": 1996
+    }
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 11,
+    "rows_old_keys": 0
+  },
+  "database": "afldb_v2_rel20261208_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "done",
+  "user": "afldb_owner"
+}
+VERIFY: PASS
+rc=0

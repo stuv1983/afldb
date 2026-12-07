@@ -1,0 +1,11 @@
+isolated-pg: afldb_v2_relgs_test verified (cluster afldb_v2_isolated, 127.0.0.1:55811); running node_modules/.bin/vitest
+
+ RUN  v4.1.10 /mnt/ssd/afldb/workspaces/closeout-rel-20261208/co
+
+ ✓ tests/integration/grid-solver.test.ts (228 tests | 226 skipped) 118ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 226 skipped (228)
+   Start at  09:19:56
+   Duration  1.26s (transform 486ms, setup 176ms, import 601ms, tests 118ms, environment 0ms)
+

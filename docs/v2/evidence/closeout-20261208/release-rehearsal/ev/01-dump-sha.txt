@@ -1,0 +1,3 @@
+afldb_prod-20261207-220016.dump: OK
+dump sha256 8f2743d769d94c903ec0ec5204d19312fe784b1de210d3907b23117e111f8548
+pg_restore --list rc 0

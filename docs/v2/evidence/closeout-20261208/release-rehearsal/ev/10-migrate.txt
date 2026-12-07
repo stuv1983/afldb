@@ -1,0 +1,15 @@
+  applied  118_fixtures_unconfirmed_participants.sql
+  PENDING  119_draftguru_gate_app_read.sql
+
+1 pending.
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55811/afldb_v2_rel20261208_test)
+  119 migration file(s), 118 already applied
+
+  applying 119_draftguru_gate_app_read.sql ... ok (11 ms)
+
+Applied 1 migration(s).
+rc=0
+rc=0
+
+Nothing to apply — schema is up to date.
+rc=0

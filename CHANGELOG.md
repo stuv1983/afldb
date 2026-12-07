@@ -15,6 +15,11 @@ commit.
 
 ## [Unreleased]
 
+### Closeout pass: release data operations rehearsed on production data (8 December 2026; nothing deployed)
+
+- On a disposable restore of the 7 Dec 22:00 production dump at `0fed73d1`: migration 119 (registry +2 and the ledger row only), the ISSUE-383 re-key step and club_bf reload (11 rows re-keyed in place; the reload also links winners 1648 and 1649), and the ISSUE-384 first-kick-goal reload (one row, fkg-320 `match_id` 16829 → 16626), each with a no-op re-run and a proven rollback. ISSUE-379's LOW Grid Solver integration case passed there. Evidence in `docs/v2/evidence/closeout-20261208/`.
+- ISSUE-387 opened: the owner-host monitors alarm only when they run, so streamanator's unclean stop on 8 Dec (02:38–06:48 AEDT) silenced four hourly checks of each kind and the 03:10 off-host pull.
+
 ### ISSUE-385: `afldb_app` reads the DraftGuru gate tables (8 December 2026; on DEV, not production)
 
 - Migration `119_draftguru_gate_app_read.sql` registers `player_link_resolutions` and `data_overrides` through

@@ -1,0 +1,12 @@
+## club_bf --dry-run
+  groups        : club_bf
+  dry run — source counts only
+    Club best-and-fairest source             752  (46 seasons, 20 awards)
+rc=0
+## club_bf
+  groups        : club_bf
+  target        : afldb_import@127.0.0.1:55811/afldb_v2_rel20261208_test
+  club_bf — Club best-and-fairest awards and winners
+    club best-and-fairest                    752  (46 seasons, 744 linked, 20 awards)
+  done in 0 s
+rc=0
