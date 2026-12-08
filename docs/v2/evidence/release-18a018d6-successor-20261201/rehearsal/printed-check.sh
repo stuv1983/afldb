@@ -105,7 +105,7 @@ for e in "${ARM[@]}"; do
   else no "row $o without SUCC4: $(tr '\n' '|' <<< "$o2" | tail -c 200)"; fi
 done
 # CAND5 re-pin: row 5a, A1 backup and A2 apply (the cell holds both; take the two arm commands)
-AC=$(row 5a); A1=$(sed -n 's/^A1: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS); A2=$(sed -n 's/.*; A2: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS)
+AC=$(row 5a); A1=$(sed -n 's/^A1: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS); A2=$(sed -n 's/.* A2: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS)
 ACMD=("$A1" "$A2"); AARG=("backup 0123456789abcdef0123456789abcdef" "apply 0123456789abcdef0123456789abcdef /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z")
 want=$(git -C "$WT" show "$SREV4:$P/scripts/r1-m119-migrate.sh" | tr -d '\r' | sha256sum | cut -c1-64)
 for i in 0 1; do
