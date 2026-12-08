@@ -38,14 +38,18 @@
 #      scenarios are added after op-p2-fetch: op-clock and op-p4-clock (op- names: d4p4-host.sh ships them the bundle), which run the SHIPPED scripts
 #      under a FAKE CLOCK (a PATH-first date shim written by d4p4-scen.sh inside the container; nothing in this driver, the packet or the image changes).
 #      The list is now 22 scenarios (was 20); the pass/fail bookkeeping below counts ${#SCEN[@]}, so it follows the list.
+#   9. CAND5 RE-PIN (8 Dec 2026; owner decision D-R1; items above are history): CAND is now 24a21815706dbff29991bb2bdd32cab253f498db
+#      (release id prefix 24a21815706d-). Its deploy/release.mjs is the SAME blob 7b192a9a and its tools/build/env-in-standalone.mjs the same
+#      blob c0c25cd9 as a21eeb05's, so the tool bytes sent are unchanged. The bundle's main (PREP) is 9b4931dd, standing in for the reviewed
+#      main (it descends from CAND). r1-m119-migrate.sh (the new member) is sent too: lease-preamble checks its lease block is byte-identical.
 set -uo pipefail; export LC_ALL=C
 REV=${1:?rev}; RID=${2:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
 [[ $REV != -* ]] || { echo "STOP bad REV"; exit 2; }
 WT=${D4P4_WT:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)} || { echo "STOP no worktree"; exit 2; }
 COMMIT=$(git -C "$WT" rev-parse "$REV^{commit}" 2> /dev/null) || COMMIT=
 [[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <REV> $REV does not resolve to a 40-hex commit (git rev-parse $REV^{commit} gave: ${COMMIT:-nothing})"; exit 2; }
-CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; CAND_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891   # CAND's deploy/release.mjs (D4 amended 2 Dec: was 18a018d6, same blob)
-SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; PREP=d28d716007e681a3d13329fa27672fd068416b9c   # superseded CAND; serving release; origin/main
+CAND=24a21815706dbff29991bb2bdd32cab253f498db; CAND_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891   # CAND's deploy/release.mjs (CAND5 re-pin 8 Dec: was a21eeb05, before that 18a018d6, same blob)
+SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; PREP=9b4931ddf6b6972f1c24450eeda14db9684b51f6   # superseded CAND; serving release; origin/main (CAND5 re-pin: was d28d7160)
 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OLD_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed       # the stale candidate's deploy/release.mjs
 SREV4=59a39c200f6e2f0909dc23ac2a845af12eecf8e9; SREV4_P2_BLOB=de6d131fba19a2f97a30df85e89a239645bbe855   # Astra R1: the previous r1-p2-ff.sh (unguarded fetch), op-p2-fetch's TEETH
 R6=docs/v2/evidence/backlog-20261121/r6-20261125
@@ -70,7 +74,8 @@ SENT=("$COMMIT|$R10/phase4/afldb-phase4.sh|afldb-phase4.sh" "$COMMIT|$R10/phase4
       "$COMMIT|$SUCC/scripts/r1-p2-ff.sh|r1-p2-ff.sh" "$COMMIT|$SUCC/scripts/r1-p3-build.sh|r1-p3-build.sh"
       "$COMMIT|$SUCC/scripts/r1-p4-gate-promote.sh|r1-p4-gate-promote.sh" "$COMMIT|$SUCC/scripts/r1-p5-accept.sh|r1-p5-accept.sh"
       "$COMMIT|$SUCC/scripts/r1-p1-precheck.sh|r1-p1-precheck.sh" "$COMMIT|$SUCC/scripts/r1-rawhead.sh|r1-rawhead.sh"
-      "$COMMIT|$SUCC/scripts/r1-rollback.sh|r1-rollback.sh" "$SREV4|$SUCC/scripts/r1-p2-ff.sh|r1-p2-ff-r2.sh")
+      "$COMMIT|$SUCC/scripts/r1-rollback.sh|r1-rollback.sh" "$COMMIT|$SUCC/scripts/r1-m119-migrate.sh|r1-m119-migrate.sh"
+      "$SREV4|$SUCC/scripts/r1-p2-ff.sh|r1-p2-ff-r2.sh")
 say() { printf '%s\n' "$*" | tee -a "$SUM" >> "$RUN"; printf '%s\n' "$*"; }
 [ "$(git -C "$WT" rev-parse "$CAND^{commit}")" = "$CAND" ] && [ "$(git -C "$WT" rev-parse "$OLD^{commit}")" = "$OLD" ] || { echo "STOP CAND or OLD is not in this repository"; exit 2; }
 [ "$(git -C "$WT" rev-parse "$CAND:deploy/release.mjs")" = "$CAND_BLOB" ] || { echo "STOP $CAND:deploy/release.mjs is not blob $CAND_BLOB"; exit 2; }

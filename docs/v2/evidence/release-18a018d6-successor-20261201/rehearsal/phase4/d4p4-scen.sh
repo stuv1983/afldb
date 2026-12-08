@@ -39,6 +39,11 @@
 #      `STOP today is <today> (Australia/Melbourne), not the approved sitting date <SL>` before any lease, node call or git call, and writes nothing
 #      under /home/arm. op-pending is renamed op-date-gate (both branches). Every fixture-dated copy (op-p1-gate, op-p2-fetch, p4-sitting-date) is now
 #      made by a sed that re-dates ANY literal (='[^']*'), so the copies work whatever the shipped literal is.
+#   8. CAND5 RE-PIN (8 Dec 2026; owner decision D-R1; items above are history): OPCAND = 24a21815706dbff29991bb2bdd32cab253f498db, NEW_ID 24a21815706d-d4P4Fixture,
+#      NEWR 24a21815706d-d4RbFixture; OPPREP = the bundle main 9b4931dd; the stale PREP is the previous main d28d7160 (was 1175f212).
+#      lease-preamble adds r1-m119-migrate.sh (five leased scripts). P4 now reads the migration 119 state after its lease and before its
+#      cutoff check, so the DATED branch of op-p4-clock (a permitted instant reaching '== R1 P4 host-gate') needs a 119-state fixture
+#      before a dated run: NOT done in this re-pin (the packet is UNDATED; only the PENDING branch runs).
 #      Two NEW scenarios, op-clock and op-p4-clock (their names start with op-, so d4p4-host.sh ships them the bundle), use a FAKE CLOCK: a date SHIM
 #      (/srv/clock/date, written here, PATH-first for the script under test only, never part of the packet): called without -d/--date/-r/-f/-s it
 #      runs `/usr/bin/date -d "@<FAKE_NOW_MS as seconds.millis>" <same args>`, otherwise it execs the real date unchanged (no libfaketime on DEV).
@@ -280,9 +285,9 @@ cnt_in() { if [ -e "$1" ]; then grep -c -- "$2" "$1"; else echo 0; fi; }   # FIL
 # the shim logs, then truncates the log). The release fixtures below are built with /usr/local/bin/node directly, never through the shim.
 OPLOG=/srv/op-node.log; OPNODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; OPCHK=/home/arm/projects/afldb; OPROOT=/home/arm/afldb-releases
 OPBUN=/srv/rehearse.bundle; OPFIX=/srv/op-p1-fixture.sh; OPRB=/srv/op-rollback.sh
-OPPREP=d28d716007e681a3d13329fa27672fd068416b9c; OPCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
+OPPREP=9b4931ddf6b6972f1c24450eeda14db9684b51f6; OPCAND=24a21815706dbff29991bb2bdd32cab253f498db; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
 OPOLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OPSERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OPBLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891
-OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=a21eeb05c18f-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=24a21815706d-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
 gc() { asarm git -C $OPCHK "$@"; }   # git in the operator's checkout, as arm
 op_fixture() { # /home/arm/projects/afldb (empty, arm's) and the node logging shim at arm's real node path; the log is empty afterwards
   asarm /usr/bin/bash -c "mkdir -p $(dirname $OPNODE) $OPCHK" || { echo "STOP op fixture dirs"; exit 1; }
@@ -635,13 +640,13 @@ lease-squatter)        # r12 (F-03): only root and arm's group can open the use 
   hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ "$(stat -c '%a %u' "$ULK")" = "640 0" ]; need "the next hold restores the lease to root:arm 0640" $?
   hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; ln_none
   X="other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED,respawning squat->remedy(chmod 0600+kill)->invalidate PASS,next hold 0640";;
-lease-preamble)        # r12: the use-lease block of the four leased successor P-scripts (byte-identical), run as arm: STOP with no lease,
+lease-preamble)        # r12: the use-lease block of the five leased successor scripts (byte-identical; CAND5: r1-m119-migrate.sh), run as arm: STOP with no lease,
                        # no hold, another id, a releasing hold; LEASE ACTIVE under the ACTIVE hold, and the lease is then held
   inval "fixture: E1"; E1=$(epoch)
-  for f in r1-p2-ff.sh r1-p3-build.sh r1-p4-gate-promote.sh r1-p5-accept.sh; do
+  for f in r1-p2-ff.sh r1-p3-build.sh r1-p4-gate-promote.sh r1-p5-accept.sh r1-m119-migrate.sh; do
     sed -n '/^# --- R6 r12 use lease/,/^# --- end of the r12 use lease$/p' $IN/$f > /srv/r12-lease-$f; done
   BS=$(sha256sum /srv/r12-lease-* | awk '{print $1}' | sort -u); [ "$(wc -l <<< "$BS")" = 1 ] && [ "$(wc -l < /srv/r12-lease-r1-p2-ff.sh)" -gt 20 ]
-  need "the lease block is byte-identical in P2, P3, P4 and P5 (sha256 ${BS:0:16}, $(wc -l < /srv/r12-lease-r1-p2-ff.sh) lines)" $?
+  need "the lease block is byte-identical in P2, P3, P4, P5 and r1-m119-migrate.sh ($(ls /srv/r12-lease-* | wc -l) files; sha256 ${BS:0:16}, $(wc -l < /srv/r12-lease-r1-p2-ff.sh) lines)" $?
   install -m 0644 /srv/r12-lease-r1-p2-ff.sh /srv/r12-lease.sh
   pre() { run asarm /usr/bin/bash -c "set -euo pipefail; . /srv/r12-lease.sh; afldb_lease $1; echo HELD-BY \$\$ \$(find /proc/\$\$/fd -maxdepth 1 -lname $ULK | wc -l); afldb_lease_check $1 before-ff"; }
   pre 0123456789abcdef; [ $RC = 1 ] && has "$OUT" "LEASE STOP: no use lease $ULK (root-owned, regular) on this boot"; need "no use lease: STOP" $?
@@ -762,7 +767,7 @@ p4-script-negatives)   # d4 (c): the NEW r1-p4-gate-promote.sh. Sourced with R1_
   AR=/home/arm/afldb-releases
   asarm /usr/bin/bash -c "mkdir -p /home/arm/projects/afldb $AR/releases && ln -s releases/d4-cur $AR/current && ln -s releases/d4-prev $AR/previous" || { echo "STOP fixture links"; exit 1; }
   LK0="$(readlink $AR/current) $(readlink $AR/previous)"; [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
-  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < $P4S"
+  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 24a21815706d-d4P4Fixture 0123456789abcdef < $P4S"
   [ $RC = 1 ]; need "the NEW P4 script, literal unchanged, exits 1" $?
   if [ $DATED = 0 ]; then
     has "$OUT" STOP && has "$OUT" PENDING; need "it STOPs on the PENDING cutoff" $?
@@ -811,7 +816,7 @@ op-date-gate)          # D4 amended (a), literal-agnostic (was op-pending): the 
   done
   # P4 on the real clock (operator form, both branches): PENDING STOPs on the PENDING cutoff, dated STOPs on the sitting date (R2-008); no lease, no link read
   install -m 0644 $IN/r1-p4-gate-promote.sh /srv/op-p4.sh || { echo "STOP staging P4"; exit 1; }
-  : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < /srv/op-p4.sh"
+  : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 24a21815706d-d4P4Fixture 0123456789abcdef < /srv/op-p4.sh"
   [ $RC = 1 ]; need "p4: exit 1" $?
   if [ $DATED = 0 ]; then has "$OUT" "STOP promotion cutoff PENDING"; need "p4: the output has 'STOP promotion cutoff PENDING'" $?
   else hasre "$OUT" "STOP today is [0-9]{4}-[0-9]{2}-[0-9]{2} \(Australia/Melbourne\), not the approved sitting date $SLV; nothing was read or changed" && has "$OUT" "STOP P4 runs only on the approved sitting date"
@@ -1016,7 +1021,7 @@ p4-sitting-date)       # ASTRA R1 (2 Dec 2026), R2-008: the NEW r1-p4-gate-promo
       $IN/r1-p4-gate-promote.sh > $P4F-$1.sh && chmod 0644 $P4F-$1.sh || { echo "STOP fixture P4 $1"; exit 1; }
     fx_check "P4 fixture $1 (cutoff '$2', restart '$3')" $IN/r1-p4-gate-promote.sh $P4F-$1.sh 2
   }
-  p4run() { : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- a21eeb05c18f-d4P4Fixture 0123456789abcdef < $P4F-$1.sh"; NC=$(grep -c '' $OPLOG); }   # LABEL; sets OUT RC NC
+  p4run() { : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 24a21815706d-d4P4Fixture 0123456789abcdef < $P4F-$1.sh"; NC=$(grep -c '' $OPLOG); }   # LABEL; sets OUT RC NC
   p4untouched() { # LABEL: no lease, no host-gate or promote step, links and events.log unchanged, zero node calls
     ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ -z "$(lessees)" ]; need "$1: no use lease was taken: no LEASE line, no /run/afldb-access, no lessee" $?
     ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote"; need "$1: neither the host-gate nor the promote step was reached" $?
@@ -1088,8 +1093,8 @@ op-clock)              # DATED PACKET (2 Dec 2026): the SHIPPED P1, P2, P3 and r
     for s in "${STOPS[@]}"; do IFS='|' read -r k ms <<< "$s"; clrun "p2-$k" $ms /srv/op-clk-p2.sh $OPPREP $H; g_stop "p2-$k" $ms; done
     for s in "${STOPS[@]}"; do IFS='|' read -r k ms <<< "$s"; clrun "p3-$k" $ms /srv/op-clk-p3.sh $H; g_stop "p3-$k" $ms; done
     [ "$(gstate)" = "$G0" ] && [ "$(gc rev-parse HEAD)" = $OPOLD ]; need "after every refused P2 and P3 run (a live hold present) HEAD is still OLD ${OPOLD:0:8} and git status is unchanged" $?
-    # (4) P2 with the STALE PREP 1175f212 at the sitting date: through the date gate and the lease, then the unchanged drift refusal
-    PRE7=1175f212491f92d5bf81b080a00a683646839cbd
+    # (4) P2 with the STALE PREP d28d7160 (CAND5 re-pin; was 1175f212) at the sitting date: through the date gate and the lease, then the unchanged drift refusal
+    PRE7=d28d716007e681a3d13329fa27672fd068416b9c
     clrun p2-stale-B $CB /srv/op-clk-p2.sh $PRE7 $H; g_pass p2-stale-B $CB P2
     [ $RC = 1 ]; need "p2-stale-B: exit 1" $?
     has "$OUT" "LEASE ACTIVE (start): hold-id=$H" && has "$OUT" "PASS start checkout $OPOLD on main" && has "$OUT" "origin/main = $OPPREP"; need "p2-stale-B: past the date gate it took the lease, passed the start checkout and read origin/main = $OPPREP" $?
@@ -1129,7 +1134,7 @@ op-p4-clock)           # DATED PACKET (2 Dec 2026): the SHIPPED r1-p4-gate-promo
   op_fixture; clk_setup; lit_state; clk_control; clk_stage
   install -m 0644 $IN/r1-p4-gate-promote.sh $P4S || { echo "STOP staging P4"; exit 1; }
   if [ $DATED = 0 ]; then
-    clrun pending-p4 $(fk "2026-12-16 11:30:00" 0) /srv/op-clk-p4.sh a21eeb05c18f-d4P4Fixture 0123456789abcdef
+    clrun pending-p4 $(fk "2026-12-16 11:30:00" 0) /srv/op-clk-p4.sh 24a21815706d-d4P4Fixture 0123456789abcdef
     [ $RC = 1 ] && has "$OUT" "STOP promotion cutoff PENDING"; need "pending-p4: under the fake clock the PENDING cutoff still STOPs: exit 1, 'STOP promotion cutoff PENDING'" $?
     ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ "$NC" = 0 ]; need "pending-p4: no lease, no /run/afldb-access, zero node calls" $?
     X="fake-clock shim effective,PENDING branch: P4 STOPs on the PENDING cutoff under a fake clock too (no lease, no node call)"
@@ -1159,12 +1164,12 @@ LIB
     hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "hold ACTIVE ($H): the lease P4 takes after the date, checkout and cutoff-shape checks" $?
     G0=$(gstate)
     for s in "11:00|$(fk "$SLm 11:00:00" 0)" "23:59:59.999|$(fk "$SLm 23:59:59" 999)" "00:00:00.000|$(fk "$SLp 00:00:00" 0)" "11:00|$(fk "$SLp 11:00:00" 0)"; do IFS='|' read -r k ms <<< "$s"
-      clrun "p4-date-$(mdate $ms)-$k" $ms /srv/op-clk-p4.sh a21eeb05c18f-d4P4Fixture $H; g_stop "p4-date-$(mdate $ms)-$k" $ms
+      clrun "p4-date-$(mdate $ms)-$k" $ms /srv/op-clk-p4.sh 24a21815706d-d4P4Fixture $H; g_stop "p4-date-$(mdate $ms)-$k" $ms
       has "$OUT" "STOP P4 runs only on the approved sitting date"; need "p4-date-$(mdate $ms)-$k: 'STOP P4 runs only on the approved sitting date'" $?
       [ "$(rbl)" = "$LK0" ] && [ "$(gstate)" = "$G0" ]; need "p4-date-$(mdate $ms)-$k: links and checkout unchanged" $?
     done
     for b in "${BD[@]}"; do IFS='|' read -r k ms v <<< "$b"
-      clrun "p4-$k" $ms /srv/op-clk-p4.sh a21eeb05c18f-d4P4Fixture $H; g_pass "p4-$k" $ms ""
+      clrun "p4-$k" $ms /srv/op-clk-p4.sh 24a21815706d-d4P4Fixture $H; g_pass "p4-$k" $ms ""
       has "$OUT" "PASS checkout HEAD = CAND $OPCAND" && has "$OUT" "LEASE ACTIVE (start): hold-id=$H"; need "p4-$k: past the date gate: PASS checkout HEAD = CAND, the lease is taken" $?
       if [ $v = PERMITTED ]; then
         has "$OUT" "== R1 P4 host-gate $(ISO $ms)" && ! has "$OUT" "STOP past the promotion cutoff"; need "p4-$k: the cutoff check PERMITS: '== R1 P4 host-gate $(ISO $ms)' is printed (the script's own timestamp reads the fake instant), no 'past the promotion cutoff' STOP" $?

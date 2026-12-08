@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p5-accept.sh at 18a018d6, sha256 1b713f535a6fc619a96a12c261e3c623d30b19b01cf3ce84b4ee4e7bd3c39772.
-# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR_OLD = 7d92042f (serving before the restart, rollback target; CUR_OLD/OLD_BUILD below name that release).
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 24a21815706dbff29991bb2bdd32cab253f498db (release id prefix 24a21815706d-); OLD = 17822b29e6de... (the stale candidate, prefix 17822b29e6de-, now refused here); SERVE/CUR_OLD = 7d92042f (serving before the restart, rollback target; CUR_OLD/OLD_BUILD below name that release).
 # Executable changes: the NEW_ID pattern (^18a018d6c086-...) and the PASS 3 message naming the candidate; SUP_NEW unchanged (deploy/server-cluster.mjs is one blob at 17822b29 and 18a018d6). The r12 use lease block is byte-identical to the predecessor.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block and the bound-tools block: release.mjs status, post-install-check.sh and revalidate-season.ts run from a fresh copy of a21eeb05 verified against seven sha256 pins at the point of use (r1_bind_tools), never from the checkout working tree; new check 5, service active with NRestarts 0 (a rollback trigger).
 # DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal, the NEW_ID prefix and R1_TOOLS_REV = CAND (the seven tool pins are unchanged: the same bytes at 24a21815 as at a21eeb05); the lease and checks-block comments.
 # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p5-accept.sh of release-17822b29, the original
 # (sha256 13a7a8a61d4b8c77b19c5ea5133f0fd7ef505ac1a263222494356ed86ede8523, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
 # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
-# Release a21eeb05, block P5: acceptance after the owner's restart. PRODUCTION, as arm. READ-ONLY except the named writes:
+# Release 24a21815, block P5: acceptance after the owner's restart. PRODUCTION, as arm. READ-ONLY except the named writes:
 # one `status-pass` line in events.log (status --expect), post-install-check.sh's own writes (its header: an events.log line and
 # one POST to the retired email-intake route, which answers 410), and the season refresh (loopback POST fan-out that expires
 # /seasons/2026 and /brownlow/2026 on every worker; no data write).
 #   1. release.mjs status --expect NEW_ID --confirm-restart-invocation <owner's InvocationID>             (rollback trigger)
 #   2. post-install-check.sh --confirm-restart-invocation <INV> NEW_ID XWruOm_9nLCSMY8nGPqYU              (rollback trigger)
 #      (health, manifests, the previous BUILD_ID answers 404 at the origin, assets, journal as arm can see it)
-#   3. identity: the primary runs `node deploy/server-cluster.mjs` in releases/NEW_ID and that file is the a21eeb05 blob
+#   3. identity: the primary runs `node deploy/server-cluster.mjs` in releases/NEW_ID and that file is the 24a21815 blob
 #      (4e8ea9b5...); exactly two workers in that release with AFLDB_WORKER_ID 1 and 2, AFLDB_WORKER_COUNT 2; revalidation names
 #      present and non-empty in all three (counts only)                                                    (rollback trigger)
 #   4. revalidate-season.ts --season 2026: exit 0 and exactly one "REVALIDATED season 2026: 2/2 worker(s) reached (a,b)" line
@@ -70,7 +71,7 @@ revalidate_ordinals() { # cli-output exit-code season
   echo "  revalidate: 2/2, ordinals $ords"
 }
 
-# --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh
+# --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-m119-migrate.sh
 # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
 # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
 # holds the lease, the hold cannot release the access lock (its release marks state=releasing and waits for the lease EXCLUSIVE)
@@ -112,7 +113,7 @@ afldb_lease() { # HOLD_ID: take the use lease SHARED on fd 9 (non-blocking), the
 # --- end of the r12 use lease
 
 # --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
-# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
+# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh, r1-rollback.sh and r1-m119-migrate.sh. Each check prints PASS only on its own success path and
 # returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
 # set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
 r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
@@ -162,7 +163,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # checkout whose working tree, index or HEAD has drifted neither substitutes a tool nor stops recovery; only a missing CAND object or
 # a byte that differs from the pin stops it, before anything runs. .env and node_modules are linked from the checkout (configuration
 # and the installed packages, not tools; package-lock.json is unchanged SERVE..CAND, P2).
-R1_TOOLS_REV=a21eeb05c18f9885bb7fc7605e056a92201f23de
+R1_TOOLS_REV=24a21815706dbff29991bb2bdd32cab253f498db
 R1_TOOLS_PINS='9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  deploy/release.mjs
 99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  tools/build/env-in-standalone.mjs
 4cdb7d9a812b012ed0b4b0f806eac61114ac949903cc107dcf99d6f87b629972  deploy/post-install-check.sh
@@ -196,7 +197,7 @@ N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/ver
 CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
 CUR_OLD=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; OLD_BUILD=XWruOm_9nLCSMY8nGPqYU
 SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
-NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]]
+NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^24a21815706d-[A-Za-z0-9_-]{1,64}$ ]]
 INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; HOLD_ID=${3:?HOLD_ID}
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
 afldb_lease "$HOLD_ID" || exit 1
@@ -208,7 +209,7 @@ r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT
 F=0; T=0
 "$N" "$TB/deploy/release.mjs" status --expect "$NEW_ID" --confirm-restart-invocation "$INV" && echo "PASS 1 status --expect" || { echo "FAIL 1 status --expect (rollback trigger)"; F=1; T=1; }
 CHECKOUT="$TB" bash "$TB/deploy/post-install-check.sh" --confirm-restart-invocation "$INV" "$NEW_ID" "$OLD_BUILD" && echo "PASS 2 post-install-check" || { echo "FAIL 2 post-install-check (rollback trigger)"; F=1; T=1; }
-if serving_identity afldb "$(realpath "$ROOT/releases/$NEW_ID")" "$SUP_NEW"; then echo "PASS 3 identity: a21eeb05 supervisor in releases/$NEW_ID, workers 1 and 2, names 1/1"
+if serving_identity afldb "$(realpath "$ROOT/releases/$NEW_ID")" "$SUP_NEW"; then echo "PASS 3 identity: 24a21815 supervisor in releases/$NEW_ID, workers 1 and 2, names 1/1"
 else echo "FAIL 3 identity (rollback trigger)"; F=1; T=1; fi
 OUT=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
 printf '%s\n' "$OUT" | tail -n 5; echo "revalidate exit=$RC"

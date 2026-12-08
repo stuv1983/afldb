@@ -1,27 +1,34 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rollback.sh at 18a018d6, sha256 d9e2e32a25d3adc3aa58a040c764ad2e7d19da64f0ff65d502e5494da70ba1b7.
-# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 24a21815706dbff29991bb2bdd32cab253f498db (release id prefix 24a21815706d-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
 # Executable changes: `current` must match releases/18a018d6c086-*; STOP, usage and PASS messages name 18a018d6 and its BUILD_ID; nothing else.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block and the bound-tools block: links and verify run release.mjs, post-install-check.sh and revalidate-season.ts from a fresh copy of a21eeb05 verified at the point of use, so a drifted checkout cannot change what runs; links STOPs if the retained target is missing; verify STOPs unless current is the rollback target and <a21eeb05 BUILD_ID> is the BUILD_ID of `previous` (reviewer F-008), and adds the service-state check.
 # DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
-# Release a21eeb05, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal, R1_TOOLS_REV and the FROM prefix; LEDGER 119 with --accept-schema-ahead 119_draftguru_gate_app_read.sql (the rollback leaves 119 applied; the 7d92042f release records head 118); the checks-block comment.
+# Release 24a21815, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
 # Two modes, the owner's restart between them:
-#   links   release.mjs rollback --attended --to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --ledger-head 118_fixtures_unconfirmed_participants.sql
-#           (renames current back to the retained 7d92042f release, previous becomes the a21eeb05 release; rebuilds nothing). Then
+#   links   release.mjs rollback --attended --to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql
+#           (renames current back to the retained 7d92042f release, previous becomes the 24a21815 release; rebuilds nothing). Then
 #           OWNER: the RESTART block of the runbook (systemd then starts `node deploy/server-cluster.mjs` inside the 7d92042f release
 #           directory, i.e. the 7d92042f supervisor bytes d82f24c4..., whatever the checkout holds).
 #   verify  1. status --expect 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --confirm-restart-invocation <INV>
-#           2. post-install-check.sh against the a21eeb05 BUILD_ID (the rolled-back-from build must answer 404 at the origin)
+#           2. post-install-check.sh against the 24a21815 BUILD_ID (the rolled-back-from build must answer 404 at the origin)
 #           3. identity: primary in releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU, supervisor d82f24c4..., workers 1 and 2, names 1/1
-#           4. season refresh 2/2 with ordinals 1 and 2 (the a21eeb05 CLI sends the unchanged season-only body the 7d92042f route
+#           4. season refresh 2/2 with ordinals 1 and 2 (the 24a21815 CLI sends the unchanged season-only body the 7d92042f route
 #              accepts); record only.
 #           Then r1-rawhead.sh check none (the 2026 pages, the genuine 404 controls and the sitemap codes must PASS; the ISSUE-367
 #           live controls are left out, because the 7d92042f build serves unaccepted years exactly as it did before) and S9 with
 #           XWruOm_9nLCSMY8nGPqYU.
-# The checkout stays at a21eeb05 (harmless: the service runs the release tree; the a21eeb05 tools are compatible with the 7d92042f
-# release: no migration, dependency or unit change; P2). R6 (NO-GO; a separate owner decision) would then run with outcome `accepted`, CURRENT_ID 7d92042fd110-XWruOm_9nLCSMY8nGPqYU.
+# The checkout stays at 24a21815 (harmless: the service runs the release tree; the 24a21815 tools are the a21eeb05 bytes, compatible
+# with the 7d92042f release: no dependency or unit change, P2). The ONE schema change, migration 119 (RUNBOOK row 5a; additive: two
+# app_readable_tables rows and SELECT for afldb_app on player_link_resolutions and data_overrides), has no down path and the rollback
+# LEAVES IT APPLIED: 7d92042f records migration head 118, so release.mjs rollback (ISSUE-351, docs/deployment.md section 11, the
+# ISSUE-257 guard) refuses the database-ahead state unless --accept-schema-ahead 119_draftguru_gate_app_read.sql is given, which this
+# script gives (CAND5 re-pin, 8 Dec 2026). Reason: at 118 afldb_app has no SELECT on either table (the
+# m119 rehearsal on the 7 Dec production dump), so 7d92042f, which serves at 118, cannot depend on reading them as afldb_app; two
+# more readable tables do not change what it reads. P4 promotes only at ledger 119, so a rollback starts at 119. R6 (NO-GO; a separate owner decision) would then run with outcome `accepted`, CURRENT_ID 7d92042fd110-XWruOm_9nLCSMY8nGPqYU.
 # Run: tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- links
-#      tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify <InvocationID> <a21eeb05 BUILD_ID>
+#      tr -d '\r' < "$SUCC4/r1-rollback.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify <InvocationID> <24a21815 BUILD_ID>
 # Test seam: R1_LIB_ONLY=1 when sourced (serving_identity and revalidate_ordinals, verbatim from r1-p5-accept.sh).
 
 serving_identity() { # unit release-dir supervisor-sha256 [proc-root]
@@ -67,7 +74,7 @@ revalidate_ordinals() { # cli-output exit-code season
 }
 
 # --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
-# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
+# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh, r1-rollback.sh and r1-m119-migrate.sh. Each check prints PASS only on its own success path and
 # returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
 # set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
 r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
@@ -117,7 +124,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # checkout whose working tree, index or HEAD has drifted neither substitutes a tool nor stops recovery; only a missing CAND object or
 # a byte that differs from the pin stops it, before anything runs. .env and node_modules are linked from the checkout (configuration
 # and the installed packages, not tools; package-lock.json is unchanged SERVE..CAND, P2).
-R1_TOOLS_REV=a21eeb05c18f9885bb7fc7605e056a92201f23de
+R1_TOOLS_REV=24a21815706dbff29991bb2bdd32cab253f498db
 R1_TOOLS_PINS='9b810a012cc6d5917941f518e7fba2eb4b2471813f2a6b1a81419e2912840182  deploy/release.mjs
 99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  tools/build/env-in-standalone.mjs
 4cdb7d9a812b012ed0b4b0f806eac61114ac949903cc107dcf99d6f87b629972  deploy/post-install-check.sh
@@ -149,7 +156,7 @@ set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; SC=systemctl
 CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
-OLD=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; LEDGER=118_fixtures_unconfirmed_participants.sql
+OLD=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; LEDGER=119_draftguru_gate_app_read.sql
 SUP_OLD=d82f24c48e2bc310857826e8fecc2e5ad90381ec3267c0d1ddba5ae19a822865
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
 MODE=${1:?mode}
@@ -157,16 +164,16 @@ case $MODE in
   links)
     echo "== R1 rollback links $(date -u +%FT%TZ)"
     FROM=$(readlink "$ROOT/current"); echo "current before: $FROM"
-    [[ $FROM =~ ^releases/a21eeb05c18f-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP current is not an a21eeb05 release: nothing to roll back (record the state; owner)"; exit 1; }
+    [[ $FROM =~ ^releases/24a21815706d-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP current is not an 24a21815 release: nothing to roll back (record the state; owner)"; exit 1; }
     [ -d "$ROOT/releases/$OLD" ] || { echo "STOP the retained rollback target releases/$OLD is missing (owner)"; exit 1; }
     r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
     "$N" "$TB/deploy/release.mjs" verify "$OLD"
-    "$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER"
+    "$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER" --accept-schema-ahead "$LEDGER"
     [ "$(readlink "$ROOT/current")" = "releases/$OLD" ]; [ "$(readlink "$ROOT/previous")" = "$FROM" ]; echo "PASS current -> $OLD, previous -> ${FROM#releases/}"
     tail -n 1 "$ROOT/events.log"
     echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)";;
   verify)
-    INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; NEWB=${3:?a21eeb05 BUILD_ID}; [[ $NEWB =~ ^[A-Za-z0-9_-]{1,64}$ ]]
+    INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; NEWB=${3:?24a21815 BUILD_ID}; [[ $NEWB =~ ^[A-Za-z0-9_-]{1,64}$ ]]
     echo "== R1 rollback verify $(date -u +%FT%TZ)"
     [ "$(readlink "$ROOT/current")" = "releases/$OLD" ] || { echo "STOP current is $(readlink "$ROOT/current"), not the rollback target releases/$OLD: run links first (owner)"; exit 1; }
     PB=$(cat "$ROOT/previous/.next/standalone/.next/BUILD_ID" 2> /dev/null) || PB=unreadable
@@ -175,14 +182,14 @@ case $MODE in
     r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
     F=0
     "$N" "$TB/deploy/release.mjs" status --expect "$OLD" --confirm-restart-invocation "$INV" && echo "PASS 1 status --expect $OLD" || { echo "FAIL 1"; F=1; }
-    CHECKOUT="$TB" bash "$TB/deploy/post-install-check.sh" --confirm-restart-invocation "$INV" "$OLD" "$NEWB" && echo "PASS 2 post-install-check (a21eeb05 build answers 404)" || { echo "FAIL 2"; F=1; }
+    CHECKOUT="$TB" bash "$TB/deploy/post-install-check.sh" --confirm-restart-invocation "$INV" "$OLD" "$NEWB" && echo "PASS 2 post-install-check (24a21815 build answers 404)" || { echo "FAIL 2"; F=1; }
     serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" && echo "PASS 3 identity: 7d92042f supervisor in releases/$OLD, workers 1 and 2" || { echo "FAIL 3"; F=1; }
     if r1_service_state afldb; then :; else echo "FAIL 3s service state"; F=1; fi
     OUT=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
     printf '%s\n' "$OUT" | tail -n 3
     revalidate_ordinals "$OUT" "$RC" 2026 && echo "PASS 4 season refresh 2/2 on the rolled-back release" || echo "RECORD 4 season refresh did not pass (record; owner; never restart again)"
     [ $F = 0 ] && echo "ROLLBACK RESULT VERIFIED (1-3): now r1-rawhead.sh check and S9 with $(cut -d- -f2- <<< "$OLD")" || { echo "ROLLBACK RESULT VERIFY FAIL: owner; site state as printed"; exit 1; };;
-  *) echo "usage: links | verify <InvocationID> <a21eeb05 BUILD_ID>"; exit 2;;
+  *) echo "usage: links | verify <InvocationID> <24a21815 BUILD_ID>"; exit 2;;
 esac
 }
 if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi

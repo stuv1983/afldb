@@ -15,6 +15,8 @@
 # D4 AMENDED (2 Dec 2026): main = BASE = PREP 1175f212, d4-cand = CAND a21eeb05, plus d4-supc = the superseded 18a018d6 and
 # d4-merge1 = the 1 Dec main dbbfc524 (both are ancestors of CAND; the refs only name them).
 # DATED PACKET (2 Dec 2026): main = BASE = PREP d28d7160 (the merge of PR #7); 1175f212 stays in the history as the stale PREP.
+# CAND5 RE-PIN (8 Dec 2026; owner decision D-R1): main = BASE = 9b4931dd (standing in for the reviewed main), d4-cand = CAND 24a21815,
+# plus d4-pcand = the superseded a21eeb05 and d4-dev5 = 0fed73d1 (DEV's commit); d28d7160 stays in the history as the stale PREP.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/rehearsal/<RID>-run.txt (.txt: *.log is git-ignored), then,
 # after `sleep 6` (the owner's home firewall IPS blocks bursts of ssh connections), a SECOND ssh residue check, a secret scan and the
 # host's final verdict line. Exit 0 only when the host verdict is PASS, ssh exited 0, no REH FAIL line, the cleanup and residue lines
@@ -25,17 +27,18 @@ T=${1:?commit (40 hex)}; RID=${2:?run label}
 [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID (1-24 of A-Za-z0-9-)"; exit 2; }
 WT=${D4REH_WT:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)} || { echo "STOP no worktree"; exit 2; }
 [ "$(git -C "$WT" cat-file -t "$T" 2> /dev/null)" = commit ] || { echo "STOP $T is not a commit in $WT"; exit 2; }
-BASE=d28d716007e681a3d13329fa27672fd068416b9c; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003
+BASE=9b4931ddf6b6972f1c24450eeda14db9684b51f6; CAND=24a21815706dbff29991bb2bdd32cab253f498db; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003
 SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; MERGE1=dbbfc524f1c6436d58d902229042a0b72a977972
+PCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; DEV5=0fed73d17e1283675751c162d1f31ee872113543
 SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; TESTED=6953898083f184e9624996dc97b74884e5262250; PREV=c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76
-for c in $BASE $CAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREV; do
+for c in $BASE $CAND $PCAND $DEV5 $SUPC $MERGE1 $OLD $SERVE $TESTED $PREV; do
   [ "$(git -C "$WT" rev-parse "$c^{commit}" 2> /dev/null)" = "$c" ] || { echo "STOP commit $c is not in this repository"; exit 2; }
 done
 SUCC=docs/v2/evidence/release-18a018d6-successor-20261201; RELR=docs/v2/evidence/release-17822b29-20261124/rehearsal
 for p in "$SUCC/scripts/SHA256SUMS" "$SUCC/rehearsal/rehearse-d4.sh" "$SUCC/rehearsal/rehearse-d4-run.sh" "$RELR/stub-server.cjs" "$RELR/make-release.mjs"; do
   git -C "$WT" cat-file -e "$T:$p" 2> /dev/null || { echo "STOP $T does not contain $p (is the packet committed and manifested?)"; exit 2; }
 done
-NMHOST=/mnt/ssd/afldb-verify-20261108T002136Z/node_modules   # the node_modules of the 17822b29 rehearsals (REHEARSAL r5/r7 READMEs); its package-lock is a21eeb05's (= 18a018d6's)
+NMHOST=/mnt/ssd/afldb-verify-20261108T002136Z/node_modules   # the node_modules of the 17822b29 rehearsals (REHEARSAL r5/r7 READMEs); its package-lock is 24a21815's (= a21eeb05's = 18a018d6's; lock 984b4422)
 DEVSSH=(ssh -o BatchMode=yes -o ServerAliveInterval=30 -i "$HOME/.ssh/afldb_dev" arm@10.0.40.100)
 EV=$WT/$SUCC/evidence/rehearsal; mkdir -p "$EV"; RUN=$EV/$RID-run.txt; : > "$RUN"
 KD=$(mktemp -d) || { echo "STOP no private temp directory"; exit 2; }; trap 'rm -rf "$KD"' EXIT
@@ -57,10 +60,10 @@ git -C "$WT" show "$T:$SUCC/rehearsal/rehearse-d4.sh" | tr -d '\r' > "$KD/ship/r
 # 4. the bundle: refs of a private scratch repository only
 OBJ=$(git -C "$WT" rev-parse --path-format=absolute --git-path objects) && [ -d "$OBJ" ] || { echo "STOP cannot locate the object store of $WT"; exit 2; }
 SCR=$KD/scratch.git; git init -q --bare "$SCR" && printf '%s\n' "$OBJ" > "$SCR/objects/info/alternates" || { echo "STOP scratch repository"; exit 2; }
-for r in "main $BASE" "d4-cand $CAND" "d4-supc $SUPC" "d4-merge1 $MERGE1" "d4-old $OLD" "d4-serve $SERVE" "d4-tested $TESTED" "d4-prev $PREV"; do
+for r in "main $BASE" "d4-cand $CAND" "d4-pcand $PCAND" "d4-dev5 $DEV5" "d4-supc $SUPC" "d4-merge1 $MERGE1" "d4-old $OLD" "d4-serve $SERVE" "d4-tested $TESTED" "d4-prev $PREV"; do
   read -r rname rsha <<< "$r"; git -C "$SCR" update-ref "refs/heads/$rname" "$rsha" || { echo "STOP update-ref $rname"; exit 2; }
 done
-git -C "$SCR" bundle create "$KD/ship/rehearse.bundle" refs/heads/main refs/heads/d4-cand refs/heads/d4-supc refs/heads/d4-merge1 refs/heads/d4-old refs/heads/d4-serve refs/heads/d4-tested refs/heads/d4-prev > /dev/null 2>&1 \
+git -C "$SCR" bundle create "$KD/ship/rehearse.bundle" refs/heads/main refs/heads/d4-cand refs/heads/d4-pcand refs/heads/d4-dev5 refs/heads/d4-supc refs/heads/d4-merge1 refs/heads/d4-old refs/heads/d4-serve refs/heads/d4-tested refs/heads/d4-prev > /dev/null 2>&1 \
   && git -C "$SCR" bundle verify "$KD/ship/rehearse.bundle" > /dev/null 2>&1 || { echo "STOP bundle create/verify failed"; exit 2; }
 { echo "== rehearse-d4-run $RID $(date -u +%FT%TZ) workstation $(hostname); worktree $WT"
   echo "[T] $T   git get-tar-commit-id of the stage tar: $(git get-tar-commit-id < "$KD/ship/stage.tar")"
@@ -69,7 +72,7 @@ git -C "$SCR" bundle create "$KD/ship/rehearse.bundle" refs/heads/main refs/head
   echo "[BUNDLE] refs: $(git -C "$SCR" bundle list-heads "$KD/ship/rehearse.bundle" | sed 's/ refs\/heads\// /' | awk '{print $2"="substr($1,1,8)}' | tr '\n' ' '): $(wc -c < "$KD/ship/rehearse.bundle") bytes, sha256 $(sha256sum < "$KD/ship/rehearse.bundle" | cut -c1-64)"
   echo "[HOSTSCRIPT] rehearse-d4.sh (git show, CR removed): sha256 $(sha256sum < "$KD/ship/rehearse-d4.sh" | cut -c1-64)"
   echo "[PIN] workstation: $PIN SHA256SUMS digest $(sha256sum < "$KD/chk/$SUCC/scripts/SHA256SUMS" | cut -c1-64)"
-  echo "[NM] $NMHOST (its package-lock.json must hash to a21eeb05's; the host checks)"; } | tee -a "$RUN"
+  echo "[NM] $NMHOST (its package-lock.json must hash to CAND 24a21815's; the host checks)"; } | tee -a "$RUN"
 # 5. ONE ssh connection: unpack, run, (the host script removes the stage dir at exit)
 REMOTE='set -u; S=$(mktemp -d /mnt/ssd/afldb-d4-stage.XXXXXX) || exit 97; if tar -C "$S" -xf - && mkdir "$S/stage" && tar -C "$S/stage" -xf "$S/stage.tar" && rm -f "$S/stage.tar"; then :; else rm -rf "$S"; echo "D4REH TRANSPORT FAILED"; exit 98; fi; exec bash "$S/rehearse-d4.sh" "$S/stage" "$S/rehearse.bundle" '"$NMHOST"
 REMOTE=$(printf '%s' "$REMOTE" | tr -d '\r')

@@ -11,18 +11,19 @@
 # Every run also starts with the RECORDER (round 5 of r15): a mktemp() function that runs the real mktemp with the same arguments,
 # returns its output and status unchanged, and, as soon as the real mktemp has returned and before the block runs its next command,
 # reports 'HARNESS-MK <path> <device:inode>' on stderr. It changes no block text and no command's result.
-# The D4 directory holds the manifest plus 13 members (14 entries; D4 amended 2 Dec 2026, was 11 and 12): a verified run prints thirteen ': OK' lines.
-#   v1  valid revision, as printed                                    -> thirteen OK, SUCC4 VERIFIED, rc=0, SUCC4 set
+# The D4 directory holds the manifest plus 14 members (15 entries; CAND5 re-pin 8 Dec 2026 added r1-m119-migrate.sh; D4 amended 2 Dec 2026
+# was 13 and 14, before that 11 and 12): a verified run prints fourteen ': OK' lines.
+#   v1  valid revision, as printed                                    -> fourteen OK, SUCC4 VERIFIED, rc=0, SUCC4 set
 #   v2  SREV4 = 40 zeros (textual)                                    -> SUCC4 STOP, rc=1, SUCC4 unset, no OK line
 #   v3  failed archive (clone path does not exist; textual), after v1 in the SAME shell (an earlier verified extraction present)
-#                                                                      -> SUCC4 STOP, rc=1, SUCC4 unset (thirteen OK from the first copy)
-#   v5  wrong manifest pin (expected digest = 64 zeros; textual)     -> thirteen OK, SUCC4 STOP, rc=1, unset
-#   v6  SHIM digest: 'sha256sum' with no arguments prints the true digest, then exits 1 -> thirteen OK, STOP, rc=1, unset
-#   v7  SHIM enumeration: 'find' and 'ls' print their true output, then exit 1          -> thirteen OK, STOP, rc=1, unset
-#   v8  SHIM extra entry: 'tar' succeeds, then a 15th entry appears in the directory    -> thirteen OK, STOP, rc=1, unset
+#                                                                      -> SUCC4 STOP, rc=1, SUCC4 unset (fourteen OK from the first copy)
+#   v5  wrong manifest pin (expected digest = 64 zeros; textual)     -> fourteen OK, SUCC4 STOP, rc=1, unset
+#   v6  SHIM digest: 'sha256sum' with no arguments prints the true digest, then exits 1 -> fourteen OK, STOP, rc=1, unset
+#   v7  SHIM enumeration: 'find' and 'ls' print their true output, then exit 1          -> fourteen OK, STOP, rc=1, unset
+#   v8  SHIM extra entry: 'tar' succeeds, then a 16th entry appears in the directory    -> fourteen OK, STOP, rc=1, unset
 #   v9  SHIM missing member: 'tar' succeeds, then one member is deleted                 -> ten OK, STOP, rc=1, unset
 #   n5a CROSS: SREV4 = the old successor SREV (textual); the D4 directory does not exist there -> no OK, STOP, rc=1, unset
-#   n5b CROSS: the manifest pin = the old successor's manifest pin (textual)            -> thirteen OK, STOP, rc=1, unset
+#   n5b CROSS: the manifest pin = the old successor's manifest pin (textual)            -> fourteen OK, STOP, rc=1, unset
 #   n5c CROSS: SD4 = the old r12 successor path (textual; it exists at SREV4, 5 entries, 4 members) -> four OK, STOP, rc=1, unset
 #   n5d CROSS: in ONE shell, the HISTORICAL section-0 block (RUNBOOK of release 17822b29 at <pin-rev>, '^SREV=' to the fence; it
 #      legitimately prints SUCC VERIFIED and sets SUCC), then a probe of a new section-4 row's selector
@@ -113,7 +114,7 @@ PINV=$(sed -E 's/.* = ([0-9a-f]{64}) \]$/\1/' <<< "$PINS")
 [[ $SREV4 =~ ^[0-9a-f]{40}$ ]] || { say "STOP SREV4 in the block at $PIN_REV is not 40 hex characters (unfilled placeholder?): $SREV4"; exit 2; }
 [[ $PINV =~ ^[0-9a-f]{64}$ ]] || { say "STOP the manifest pin in the block at $PIN_REV is not 64 hex characters (unfilled placeholder?)"; exit 2; }
 [ -n "$SD4" ] || { say "STOP no SD4 line in the block at $PIN_REV"; exit 2; }
-grep -qF '"$SN4" = xxxxxxxxxxxxxx ]' <<< "$B" || { say "STOP the block at $PIN_REV does not compare the entry count with exactly fourteen x"; exit 2; }
+grep -qF '"$SN4" = xxxxxxxxxxxxxxx ]' <<< "$B" || { say "STOP the block at $PIN_REV does not compare the entry count with exactly fifteen x"; exit 2; }
 # Preconditions that make each CROSS contrast meaningful (read-only git on the clone).
 git -C "$CLONE" cat-file -e "$SREV4^{commit}" 2> /dev/null || { say "STOP SREV4 $SREV4 is not a commit in $CLONE"; exit 2; }
 git -C "$CLONE" cat-file -e "$SREV4:$SD4" 2> /dev/null || { say "STOP the D4 directory $SD4 does not exist at SREV4 $SREV4"; exit 2; }
@@ -213,7 +214,7 @@ say "[BLOCK $PIN_REV] sha256 $(printf '%s\n' "$B" | sha256sum | cut -c1-64), $(w
 say "[CROSS inputs] old SREV $OLD_SREV (no D4 directory there); old pin $OLD_PIN; old path $OLD_SD at SREV4: $OLD_N entries, $OLD_M manifest lines"
 say "[TOOLS] find: $(command -v find) ($(find --version 2> /dev/null | head -n 1)); sha256sum: $(command -v sha256sum); git: $(git --version 2> /dev/null)"
 say "[EVIDENCE] $OUT created by this shell with noclobber on descriptor $EVFD, kept open (identity $EV_ID from the descriptor); every line is written through it"
-check v1-valid "$(run '' "$B")" "SUCC4 VERIFIED" 0 set 13
+check v1-valid "$(run '' "$B")" "SUCC4 VERIFIED" 0 set 14
 # d1: a stand-in for another shell's staging, made DURING the run by a separate process with the block's own mktemp template and a
 # marker file. No block run reports it, so cleanup must leave it intact; the harness removes it last, by the path and identity
 # that process printed as soon as mktemp returned (before the marker write, so a failed marker write still leaves both recorded).
@@ -225,14 +226,14 @@ D1PATH=$FOREIGN
 say "[SETUP d1] foreign staging stand-in created mid-run by a separate process: $D1PATH (identity at creation $FOREIGN_ID)"
 check v2-missing-revision "$(run '' "$(mut_rev "$B")")" "SUCC4 STOP" 1 unset 0
 # v3: an earlier verified extraction is present in the SAME shell (v1's block first), then the failed-archive copy.
-check v3-same-shell-valid-then-failed-archive "$(run '' "$B" "$(mut_clone "$B")")" "SUCC4 STOP" 1 unset 13
-check v5-wrong-manifest-pin "$(run '' "$(mut_pin "$B")")" "SUCC4 STOP" 1 unset 13
-check v6-digest-expected-text-exit1 "$(run "$SHIM_DIGEST" "$B")" "SUCC4 STOP" 1 unset 13
-check v7-enumeration-expected-text-exit1 "$(run "$SHIM_ENUM" "$B")" "SUCC4 STOP" 1 unset 13
-check v8-extra-entry "$(run "$SHIM_EXTRA" "$B")" "SUCC4 STOP" 1 unset 13
-check v9-missing-member "$(run "$SHIM_MISSING" "$B")" "SUCC4 STOP" 1 unset 12
+check v3-same-shell-valid-then-failed-archive "$(run '' "$B" "$(mut_clone "$B")")" "SUCC4 STOP" 1 unset 14
+check v5-wrong-manifest-pin "$(run '' "$(mut_pin "$B")")" "SUCC4 STOP" 1 unset 14
+check v6-digest-expected-text-exit1 "$(run "$SHIM_DIGEST" "$B")" "SUCC4 STOP" 1 unset 14
+check v7-enumeration-expected-text-exit1 "$(run "$SHIM_ENUM" "$B")" "SUCC4 STOP" 1 unset 14
+check v8-extra-entry "$(run "$SHIM_EXTRA" "$B")" "SUCC4 STOP" 1 unset 14
+check v9-missing-member "$(run "$SHIM_MISSING" "$B")" "SUCC4 STOP" 1 unset 13
 check n5a-cross-old-srev-no-d4-directory "$(run '' "$(mut_old "$B")")" "SUCC4 STOP" 1 unset 0
-check n5b-cross-old-manifest-pin "$(run '' "$(mut_pinold "$B")")" "SUCC4 STOP" 1 unset 13
+check n5b-cross-old-manifest-pin "$(run '' "$(mut_pinold "$B")")" "SUCC4 STOP" 1 unset 14
 check n5c-cross-old-r12-successor-path "$(run '' "$(mut_sd "$B")")" "SUCC4 STOP" 1 unset 4
 # n5d: the historical block verifies the OLD successor (SUCC set) but cannot satisfy a new row's selector (SUCC4 stays unset).
 check n5d-cross-historical-block-then-new-row-selector "$(run '' "$OLDB" "$ROWPROBE")" "SUCC VERIFIED" 0 unset 4 set ROW-STOP ROW-SELECTS
