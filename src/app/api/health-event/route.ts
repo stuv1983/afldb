@@ -1,12 +1,10 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 
 import { isAppHealthEventType, logAppHealthEvent } from '@/db/queries/app-health';
 import { requestIp } from '@/lib/auth/session';
 import { RateLimiter } from '@/lib/auth/rate-limit';
+import { readBuildId } from '@/lib/build-id';
 import { isValidNlSessionId, NL_SESSION_COOKIE } from '@/lib/nl-session';
 
 export const dynamic = 'force-dynamic';
@@ -55,29 +53,9 @@ async function readBounded(request: Request): Promise<string | null> {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-let cachedBuildVersion: string | null | undefined;
-
-/**
- * Same BUILD_ID file server-cluster.mjs already reads for its trace
- * headers, read once per worker process and cached -- not from a
- * client-supplied field, so a report can't claim a build it didn't run.
- * Falls back to null on any failure (a bare `next dev`, an unexpected
- * standalone layout): a missing build_version must never be why a
- * report is dropped.
- */
-function buildVersion(): string | null {
-  if (cachedBuildVersion !== undefined) return cachedBuildVersion;
-  for (const rel of ['.next/BUILD_ID', '../.next/BUILD_ID']) {
-    try {
-      cachedBuildVersion = readFileSync(path.join(process.cwd(), rel), 'utf8').trim();
-      return cachedBuildVersion;
-    } catch {
-      // try the next candidate
-    }
-  }
-  cachedBuildVersion = null;
-  return cachedBuildVersion;
-}
+// The build version comes from the server's own BUILD_ID file (readBuildId),
+// not from a client-supplied field, so a report can't claim a build it didn't
+// run. A missing build_version must never be why a report is dropped.
 
 /**
  * Public by design (middleware.ts's PUBLIC_PREFIXES) -- a visitor's
@@ -117,7 +95,7 @@ export async function POST(request: Request) {
   logAppHealthEvent({
     eventType: b.eventType,
     route: typeof b.route === 'string' ? b.route : null,
-    buildVersion: buildVersion(),
+    buildVersion: readBuildId(),
     sessionId: isValidNlSessionId(sessionId) ? sessionId : null,
     navigationId: typeof b.navigationId === 'string' ? b.navigationId : null,
     reactErrorCode: typeof b.reactErrorCode === 'string' ? b.reactErrorCode : null,

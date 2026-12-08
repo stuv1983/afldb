@@ -4,7 +4,7 @@ import Link, { useLinkStatus } from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import { adminLogout } from '@/app/admin/logout-action';
+import { adminLogout, adminLogoutWithoutRedirect } from '@/app/admin/logout-action';
 import {
   isCurrentAdminPath,
   type AdminNavGroup,
@@ -68,10 +68,18 @@ export function AdminNav({
   groups,
   email,
   roleLabel,
+  fullLoadSignOut = false,
 }: {
   groups: AdminNavGroup[];
   email: string;
   roleLabel: string;
+  /**
+   * True while Draft Mode is on (a site design preview, AFLDB-ISSUE-388 plan
+   * 3.5): signing out must end in a FULL document load, because the root
+   * layout that draws the preview banner is reused by client navigations.
+   * Only an onSubmit handler is added, so the rendered markup is unchanged.
+   */
+  fullLoadSignOut?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(true);
@@ -158,7 +166,22 @@ export function AdminNav({
           </ul>
           {/* A server action in a client component: the form posts to it
               directly, so signing out needs no route of its own. */}
-          <form action={adminLogout}>
+          <form
+            action={adminLogout}
+            onSubmit={fullLoadSignOut ? (event) => {
+              event.preventDefault();
+              // Deferred out of the submit event: calling a server action
+              // starts a transition, and React would then also run the
+              // form's own action for this prevented submit.
+              setTimeout(() => {
+                void adminLogoutWithoutRedirect().finally(() => {
+                  // A full document load is the point here (see fullLoadSignOut).
+                  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+                  window.location.assign('/admin/login');
+                });
+              }, 0);
+            } : undefined}
+          >
             <button className="btn btn-secondary" type="submit">Sign out</button>
           </form>
         </div>

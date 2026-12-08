@@ -24,8 +24,11 @@ const encoder = new TextEncoder();
 
 export type AccessClaim = {
   v: 1;
-  kind: 'beta' | 'admin';
-  /** Who or what was admitted: a code id, an email, a user id. */
+  kind: 'beta' | 'admin' | 'preview';
+  /**
+   * Who or what was admitted: a code id, an email, a user id. For 'preview'
+   * (AFLDB-ISSUE-388) it is `"<adminId>:<design>"`.
+   */
   sub: string;
   /** Unix seconds. */
   exp: number;

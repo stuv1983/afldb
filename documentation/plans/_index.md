@@ -6,6 +6,7 @@
 - PLAN-issue388-site-designs-REVIEW.md : REVIEW: AFLDB-ISSUE-388 site designs (launch plan review, afldb-reviewer, 8 Dec 2026)
 - PLAN-issue388-site-designs-REVIEW-r3.md : REVIEW r3: AFLDB-ISSUE-388 site designs, plan rev 3 (afldb-reviewer, 8 Dec 2026)
 - PLAN-issue388-site-designs-REVIEW-r2.md : REVIEW r2: AFLDB-ISSUE-388 site designs, plan rev 2 (afldb-reviewer, 8 Dec 2026)
+- PLAN-issue388-site-designs-REVIEW-p1a.md : REVIEW p1a: AFLDB-ISSUE-388 site designs, plan rev 6, phase P1a launch (afldb-reviewer, 8 Dec 2026)
 - PLAN-issue333-o2-20261104.md : Execution plan for ISSUE-333 (O1) narrow coach-assignment insert and O2 guarded resolution of 36 converged findings.
 - PLAN-backlog-20261122e.md : PLAN: backlog run 22 Nov 2026 (e), owner decisions round 4 (R6 approved, R5, ISSUE-348, R2, C-F-001, handoff refresh)
 - PLAN-backlog-20261122e-REVIEW.md : REVIEW: PLAN-backlog-20261122e (launch plan review, afldb-reviewer, 22 Nov 2026)

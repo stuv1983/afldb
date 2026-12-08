@@ -55,6 +55,12 @@ export const SETTING_KEYS = {
   frontendTheme: 'site.frontend_theme',
   frontendLayout: 'site.frontend_layout',
   /**
+   * AFLDB-ISSUE-388: the design SELECTED for the next release. Never the live
+   * design (that is the build constant, see src/lib/site-design.ts) and only
+   * ever written by `saveSiteDesign`, never by `saveSiteSettings`.
+   */
+  frontendDesign: 'site.frontend_design',
+  /**
    * AFLDB-ISSUE-228 follow-up — super-admin ingestion switches. See the
    * "Acquisition ingestion switches" section below for the fail-closed
    * contract these two keys share.
@@ -632,6 +638,52 @@ export function parseSiteLayout(value: unknown): SiteLayout {
     : DEFAULT_SITE_LAYOUT;
 }
 
+// --- Frontend Design (AFLDB-ISSUE-388) ---
+
+/**
+ * The whole-site visual design. Independent of `SiteTheme` and `SiteLayout`
+ * above, which apply to Classic and to the admin pages only.
+ *
+ * The stored value is the SELECTION for the next release; the live design is
+ * a build input (`AFLDB_SITE_DESIGN_BUILT`). See issues/open/AFLDB-ISSUE-388.md
+ * section 3.1.
+ */
+export type SiteDesign = 'classic' | 'footy-record' | 'stats-desk' | 'club-archive';
+
+export const SITE_DESIGNS: { value: SiteDesign; label: string; help: string }[] = [
+  { value: 'classic', label: 'Classic', help: 'The current AFLDB design.' },
+  { value: 'footy-record', label: 'Footy Record', help: 'A printed match-programme look: ruled tables, serif headings, club-colour accents.' },
+  { value: 'stats-desk', label: 'Stats Desk', help: 'A dense, monospaced-figure analyst view built for scanning tables.' },
+  { value: 'club-archive', label: 'Club Archive', help: 'An archival, club-first presentation with heritage typography.' },
+];
+
+export const DEFAULT_SITE_DESIGN: SiteDesign = 'classic';
+
+/**
+ * Whether a design may be selected for a release. A reviewed code constant:
+ * the three new designs stay false until their own P6 flip (plan 3.3).
+ */
+export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+  classic: true,
+  'footy-record': false,
+  'stats-desk': false,
+  'club-archive': false,
+};
+
+/**
+ * STRICT: true only for a known design string. Used by every write and every
+ * gate (saveSiteDesign, preview start, preview-claim verification, the build
+ * resolver).
+ */
+export function isSiteDesign(value: unknown): value is SiteDesign {
+  return typeof value === 'string' && SITE_DESIGNS.some((option) => option.value === value);
+}
+
+/** LENIENT: unknown or absent falls back to Classic. For display reads only. */
+export function parseSiteDesign(value: unknown): SiteDesign {
+  return isSiteDesign(value) ? value : DEFAULT_SITE_DESIGN;
+}
+
 export type SiteSettings = {
   homeLayout: HomeLayout;
   homeRecord: HomeRecordCategory;
@@ -656,6 +708,8 @@ export type SiteSettings = {
   pageIntros: PageIntros;
   frontendTheme: SiteTheme;
   frontendLayout: SiteLayout;
+  /** AFLDB-ISSUE-388: the design selected for the NEXT release (display only). */
+  frontendDesign: SiteDesign;
   /** AFLDB-ISSUE-228 follow-up. See "Acquisition ingestion switches" above. */
   aflApiCurrentSeasonEnabled: boolean;
   aflApiBrownlowEnabled: boolean;
@@ -679,6 +733,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   pageIntros: DEFAULT_PAGE_INTROS,
   frontendTheme: DEFAULT_SITE_THEME,
   frontendLayout: DEFAULT_SITE_LAYOUT,
+  frontendDesign: DEFAULT_SITE_DESIGN,
   aflApiCurrentSeasonEnabled: DEFAULT_AFL_API_CURRENT_SEASON_ENABLED,
   aflApiBrownlowEnabled: DEFAULT_AFL_API_BROWNLOW_ADMIN_ENABLED,
 };
@@ -753,6 +808,7 @@ export function parseSiteSettings(
     frontendLayout: byKey.has(SETTING_KEYS.frontendLayout)
       ? parseSiteLayout(byKey.get(SETTING_KEYS.frontendLayout))
       : DEFAULT_SITE_LAYOUT,
+    frontendDesign: parseSiteDesign(byKey.get(SETTING_KEYS.frontendDesign)),
     // Fail closed (§B): `parseBooleanSetting` returns `false` for anything
     // but the literal `true`, so a missing row parses the same as an
     // explicit `false` — there is no `.has()` branch here on purpose.

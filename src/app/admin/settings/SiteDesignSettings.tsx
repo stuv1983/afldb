@@ -1,0 +1,141 @@
+'use client';
+
+import { useActionState, useEffect } from 'react';
+
+import { saveSiteDesign, type SettingsState } from '@/app/admin/settings/actions';
+import { startSiteDesignPreview } from '@/app/admin/settings/preview-actions';
+import {
+  SITE_DESIGNS,
+  SITE_DESIGN_READINESS,
+  type SiteDesign,
+} from '@/lib/site-settings';
+
+function labelOf(design: SiteDesign): string {
+  return SITE_DESIGNS.find((option) => option.value === design)?.label ?? design;
+}
+
+/**
+ * One Preview form per design (every design, ready or not).
+ *
+ * The preview ends in a FULL document load: the root layout is reused across
+ * soft navigations, so only a real load makes the new design appear
+ * (AFLDB-ISSUE-388 plan 3.5).
+ */
+function PreviewForm({ design }: { design: SiteDesign }) {
+  const [state, action, starting] = useActionState<SettingsState, FormData>(
+    startSiteDesignPreview,
+    {},
+  );
+
+  useEffect(() => {
+    // A deliberate FULL document load of '/', not a soft navigation (see above).
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    if (state.message && !state.error) window.location.assign('/');
+  }, [state]);
+
+  return (
+    <form action={action} style={{ display: 'inline-block', marginRight: '0.5rem' }}>
+      <input type="hidden" name="design" value={design} />
+      <button
+        className="btn btn-secondary"
+        type="submit"
+        data-preview-start={design}
+        disabled={starting}
+      >
+        Preview {labelOf(design)}
+      </button>
+      {state.error && <p className="notice" role="alert">{state.error}</p>}
+    </form>
+  );
+}
+
+/**
+ * The "Site design" section of /admin/settings (AFLDB-ISSUE-388, plan 3.1).
+ *
+ * Shows the LIVE design (a build input, with its build id), the SELECTION for
+ * the next release, each design's readiness, a save form and the preview
+ * controls. Its own forms, siblings of the settings form: saving here must not
+ * submit a half-edited settings form, and vice versa. The server refusal in
+ * `saveSiteDesign` is the real gate; disabling unready options is a convenience.
+ */
+export function SiteDesignSettings({
+  liveDesign,
+  buildId,
+  selectedDesign,
+}: {
+  liveDesign: SiteDesign;
+  buildId: string;
+  selectedDesign: SiteDesign;
+}) {
+  const [state, action, saving] = useActionState<SettingsState, FormData>(saveSiteDesign, {});
+  const differs = liveDesign !== selectedDesign;
+
+  return (
+    <section className="section" data-site-design-settings>
+      <h2>Site design</h2>
+      <p className="section-note">
+        Live in this release: <strong>{labelOf(liveDesign)}</strong> (build {buildId}).
+        {' '}Selected for the next release: <strong>{labelOf(selectedDesign)}</strong>.
+      </p>
+      {differs && (
+        <p className="notice">
+          The selected design differs from the live design. It takes effect only when the
+          site is rebuilt and restarted through the release process.
+        </p>
+      )}
+      <p className="section-note">
+        Theme and Layout apply to Classic and to the admin pages; a non-Classic design
+        ignores them.
+      </p>
+
+      <form action={action}>
+        {state.message && <p className="notice">{state.message}</p>}
+        {state.error && <p className="notice" role="alert">{state.error}</p>}
+
+        <div role="radiogroup" aria-label="Design for the next release">
+          {SITE_DESIGNS.map((design) => {
+            const ready = SITE_DESIGN_READINESS[design.value];
+            return (
+              <label key={design.value} style={{ display: 'block', marginBottom: '0.6rem' }}>
+                <input
+                  type="radio"
+                  name="design"
+                  value={design.value}
+                  defaultChecked={selectedDesign === design.value}
+                  disabled={!ready}
+                  style={{ marginRight: '0.45rem' }}
+                />
+                <strong style={{ fontWeight: 500 }}>{design.label}</strong>
+                {' '}
+                <span className="muted">
+                  {ready ? 'Ready to publish' : 'Preview only, not ready to publish'}
+                </span>
+                <span
+                  className="muted"
+                  style={{ display: 'block', marginLeft: '1.45rem', fontSize: '0.85rem' }}
+                >
+                  {design.help}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+
+        <button className="btn" type="submit" disabled={saving}>
+          {saving ? 'Saving…' : 'Save for next release'}
+        </button>
+      </form>
+
+      <h3>Preview</h3>
+      <p className="section-note">
+        A preview is visible only to you, for two hours or until you exit it. It does not
+        change the live site.
+      </p>
+      <div>
+        {SITE_DESIGNS.map((design) => (
+          <PreviewForm key={design.value} design={design.value} />
+        ))}
+      </div>
+    </section>
+  );
+}

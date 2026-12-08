@@ -141,7 +141,48 @@ Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -lt $pinnedS
 Assert-True ($pinnedScript.IndexOf("`nafldb_pf_revalidate_before_restart`n") -lt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'restart must be revalidated first'
 Assert-True ($pinnedScript.IndexOf('unset AFLDB_PF_NOW AFLDB_PF_MEMINFO') -lt $pinnedScript.IndexOf("AFLDB_PF_PHASE='execute'")) 'test-only clock/meminfo hooks must be cleared'
 Assert-True ($pinnedScript.Contains("`ntrap 'afldb_pf_finish `$?' EXIT`n")) 'the final exit status must be recorded'
+# AFLDB-ISSUE-388: the site design gate runs after the install, the migration and its parity (it needs the new revision and its
+# node_modules) and before the build; it resolves with --check only (no write), reads the SERVING design, and cannot be bypassed.
+$sdGateLabel = "echo '[deploy] >>> site design gate (after install and migration, before the build)'"
+$sdBuildLabel = "echo '[deploy] >>> build Next.js standalone output'"
+$sdGateAt = $pinnedScript.IndexOf($sdGateLabel)
+$sdBuildAt = $pinnedScript.IndexOf($sdBuildLabel)
+Assert-True ($sdGateAt -gt 0 -and $sdBuildAt -gt $sdGateAt) 'the site design gate must be its own step, before the build step'
+Assert-True ($pinnedScript.IndexOf("`nnpm run build`n") -gt $sdGateAt) 'the gate must precede npm run build'
+foreach ($before in @("`nnpm ci`n", $migrateLine, "`nafldb_pf_migration_parity`n")) {
+  Assert-True ($sdGateAt -gt $pinnedScript.IndexOf($before)) "the gate must follow: $($before.Trim())"
+}
+$sdGateText = $pinnedScript.Substring($sdGateAt + $sdGateLabel.Length, $sdBuildAt - $sdGateAt - $sdGateLabel.Length)
+Assert-True ($sdGateText.Contains('./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check)"')) 'the gate must resolve the design with --check'
+Assert-True ($pinnedScript -notmatch 'resolve-site-design\.ts(?! --check\)")') 'the resolver may only run with --check before the build (a bare run writes the build record)'
+Assert-True ($sdGateText.Contains('node deploy/release.mjs site-design-gate --resolved "$AFLDB_SD_RESOLVED" --url "$AFLDB_SD_URL" --accept-site-design "$AFLDB_SD_ACCEPT"')) 'the gate must read the serving design and pass the accepted design on every run'
+Assert-True (([regex]::Matches($sdGateText, 'exit 48')).Count -ge 3) 'the gate must refuse with exit 48 on a resolver refusal, a gate refusal, a missing player and no verdict'
+Assert-True ($sdGateText -notmatch '\|\|\s*true|2>\s*/dev/null') 'the gate must not swallow a failure'
+# The gate writes nothing: every redirection in it is the `>&2` of an error message, and it runs no mutating command.
+Assert-True ($sdGateText.Replace('>&2', '').IndexOf('>') -lt 0) 'the gate must not redirect output into a file'
+foreach ($mutating in @('npm ', 'git ', 'sudo', 'systemctl', 'kill ', 'rm ', 'mv ', 'cp ', 'tee ', 'touch ', 'mkdir ')) {
+  Assert-True (-not $sdGateText.Contains($mutating)) "the gate must not run: $mutating"
+}
+Assert-True ($pinnedScript.IndexOf($sdBuildLabel) -lt $pinnedScript.IndexOf("echo '[deploy] >>> capture standalone build identity'")) 'build identity is captured after the build'
+Assert-True ($defaultScript -match "(?m)^AFLDB_SD_ACCEPT=''$" -and $defaultScript -match "(?m)^AFLDB_SD_SEASON='1964'$" -and $defaultScript -match "(?m)^AFLDB_SD_CLUB='fitzroy'$" -and
+  $defaultScript -match "(?m)^AFLDB_SD_WORKERS='4'$" -and $defaultScript -match "(?m)^AFLDB_SD_PLAYER=''$" -and $defaultScript -match "(?m)^AFLDB_SD_URL='http://127\.0\.0\.1:3100'$") 'default site design inputs are missing'
+$sdAccepted = & { . $syncScript -WhatIf -AcceptSiteDesign 'stats-desk' -SiteDesignPlayer 'jack-dyer-6244' -SiteDesignSeason 1965 -SiteDesignClub 'collingwood' -SiteDesignWorkers 2 -HealthUrl 'http://127.0.0.1:3101/api/health' *> $null; $remoteScript }
+foreach ($line in @("AFLDB_SD_ACCEPT='stats-desk'", "AFLDB_SD_PLAYER='jack-dyer-6244'", "AFLDB_SD_SEASON='1965'", "AFLDB_SD_CLUB='collingwood'", "AFLDB_SD_WORKERS='2'", "AFLDB_SD_URL='http://127.0.0.1:3101'")) {
+  Assert-True ($sdAccepted -match "(?m)^$([regex]::Escape($line))$") "the site design input was not generated: $line"
+}
+# R4-388-04: the unreachable-serving-with-accept path is the gate's alone (release.mjs site-design-gate: tests/deploy-release.test.ts
+# evaluateSiteDesignGate; the real payload end to end: tests/sync-dev-remote.test.sh). Here: the accepted design always reaches the gate.
+Assert-True ($sdAccepted.Contains('--accept-site-design "$AFLDB_SD_ACCEPT"')) 'the accepted design must reach the gate even when the serving design cannot be read'
+# After the restart and readiness: the per-worker check, before the preserved-state verification.
+$sdCheckLabel = "echo '[deploy] >>> verify the site design on every worker'"
+$sdCheckAt = $pinnedScript.IndexOf($sdCheckLabel)
+Assert-True ($sdCheckAt -gt $pinnedScript.IndexOf("echo '[deploy] >>> wait for healthy service readiness'")) 'the per-worker check must follow readiness'
+Assert-True ($sdCheckAt -lt $pinnedScript.IndexOf("echo '[deploy] >>> verify preserved state'")) 'the per-worker check must precede the preserved-state verification'
+Assert-True ($sdCheckAt -gt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the per-worker check must follow the restart'
+Assert-True ($pinnedScript.Contains('node deploy/release.mjs site-design-check --url "$AFLDB_SD_URL" --expect "$AFLDB_SD_DESIGN" --season "$AFLDB_SD_SEASON" --club "$AFLDB_SD_CLUB" --player "$AFLDB_SD_PLAYER" --workers "$AFLDB_SD_WORKERS" --expect-build "$AFLDB_BUILT_BUILD_ID"')) 'the per-worker check must name the resolved design, the workers and the built BUILD_ID'
+Assert-True ($pinnedScript.Contains('exit 49')) 'a failed per-worker check must exit 49'
 $assessScript = & { . $syncScript -WhatIf -Phase assess -RemoteRef 'dev-v2-main' -ExpectedBranch 'dev-v2-main' -ExpectedRevision $pin *> $null; $remoteScript }
+Assert-True (-not $assessScript.Contains('site-design-gate') -and -not $assessScript.Contains('resolve-site-design')) 'assessment must not run the site design gate'
 $assessSteps = ($assessScript -split "`n" | Where-Object { $_.StartsWith("echo '[deploy] >>> ") }) -join "`n"
 Assert-True ($assessScript.Contains("`nafldb_deploy_gate`n") -and $assessScript.Contains("`ngit fetch`n")) 'assessment must fetch (no prune) and run the gate'
 foreach ($forbidden in @('npm ci', 'npm run', 'git switch', 'afldb_checkout_pinned_revision "', 'kill "', 'git fetch --prune')) {
@@ -224,6 +265,7 @@ Assert-True (([regex]::Matches($migrateOnlyScript, [regex]::Escape($migrateLine)
 Assert-True ($migrateOnlyScript -notmatch '(?m)^(env [^\n]*)?npm run db:migrate(?! -- --target dev$)') 'migration-only: no other db:migrate form'
 Assert-True ($migrateOnlyScript.IndexOf("`nafldb_pf_revalidate_before_migration`n") -lt $moMigrate -and $moMigrate -lt $moParity) 'migration-only: revalidate, migrate, parity in that order'
 Assert-True ($migrateOnlyScript -notmatch '(?m)^npm run build') 'migration-only: no build'
+Assert-True (-not $migrateOnlyScript.Contains('site-design-gate') -and -not $migrateOnlyScript.Contains('site-design-check')) 'migration-only: no build, so no site design gate or check'
 foreach ($forbidden in @('kill "$AFLDB_OLD_PID"', 'sudo', "`nafldb_pf_revalidate_before_restart`n", 'systemctl restart', 'built BUILD_ID:')) {
   Assert-True (-not $migrateOnlyScript.Contains($forbidden)) "migration-only must not contain: $forbidden"
 }
@@ -247,7 +289,7 @@ Assert-True ($remoteSource.Contains("AFLDB_PF_MIGRATION_NAME_RE='^([0-9]+)_([A-Z
 
 $tempScript = Join-Path ([IO.Path]::GetTempPath()) ("afldb-sync-dev-{0}.sh" -f [guid]::NewGuid())
 try {
-  foreach ($generated in @($defaultScript, $pinnedScript, $assessScript, $respawnScript, $migrateOnlyScript)) {
+  foreach ($generated in @($defaultScript, $pinnedScript, $assessScript, $respawnScript, $migrateOnlyScript, $sdAccepted)) {
     [IO.File]::WriteAllText($tempScript, $generated, [Text.UTF8Encoding]::new($false))
     & $bash -p -n $tempScript
     Assert-True ($LASTEXITCODE -eq 0) 'generated remote Bash script failed syntax validation'

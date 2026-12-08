@@ -434,7 +434,12 @@ e2e_setup() {
     git init -q -b main "$E2E/seed"
     cd "$E2E/seed"
     mkdir -p src/db/migrations docs/rebuild-manifests/afltables_fitzroy_core
-    printf '.next/\n.env\n' > .gitignore
+    printf '.next/\n.env\nnode_modules/\n' > .gitignore
+    # AFLDB-ISSUE-388: the payload's site design gate runs the real deploy/release.mjs (its imports are Node built-ins plus
+    # tools/build/env-in-standalone.mjs); the resolver is a stub (a node_modules/.bin/tsx below).
+    mkdir -p deploy tools/build
+    cp "$ROOT/deploy/release.mjs" deploy/release.mjs
+    cp "$ROOT/tools/build/env-in-standalone.mjs" tools/build/env-in-standalone.mjs
     : > docs/rebuild-manifests/afltables_fitzroy_core/.gitkeep
     printf 'create table a();\n' > src/db/migrations/001_a.sql
     printf 'create table b();\n' > src/db/migrations/002_b.sql
@@ -529,9 +534,43 @@ out=''; while (( $# )); do case "$1" in --output) out="$2"; shift ;; esac; shift
 printf '{"status":"ok","database":"ok"}' > "$out"; printf 200
 S
   chmod +x "$stubs"/*
+  # AFLDB-ISSUE-388: the resolver the gate runs (`./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check`) and the
+  # service the gate reads. STUB_SD_RESOLVED is the one JSON line the resolver prints; STUB_SD_RESOLVER_FAIL makes it refuse.
+  mkdir -p "$E2E/work/node_modules/.bin"
+  cat > "$E2E/work/node_modules/.bin/tsx" <<'S'
+#!/usr/bin/env bash
+echo "tsx $*" >> "$E2E/calls"
+if [[ -n "${STUB_SD_RESOLVER_FAIL:-}" ]]; then echo 'resolver refused' >&2; exit 1; fi
+if [[ -n "${STUB_SD_RESOLVED:-}" ]]; then printf '%s\n' "$STUB_SD_RESOLVED"; else printf '%s\n' '{"design":"classic","source":"db"}'; fi
+S
+  chmod +x "$E2E/work/node_modules/.bin/tsx"
+  sd_server_start "${STUB_SD_SERVING:-classic}"
 }
+# The service the gate reads: STUB_SD_SERVING is classic (default), a design name, "ambiguous" (neither marker) or "down".
+sd_server_start() {
+  local mode="$1" i
+  [[ "$mode" == down ]] && return 0
+  cat > "$E2E/sdserver.js" <<'JS'
+const http = require('node:http');
+const fs = require('node:fs');
+const mode = process.argv[3];
+const head = '<!DOCTYPE html><html lang="en" data-site-layout="classic"><body>';
+let page;
+if (mode === 'classic') page = head + '<header class="site-header">x</header></body></html>';
+else if (mode === 'ambiguous') page = '<!DOCTYPE html><html><body>hello</body></html>';
+else page = head + '<div class="site-design" data-site-design="' + mode + '">x</div></body></html>';
+http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(page); })
+  .listen(0, '127.0.0.1', function () { fs.writeFileSync(process.argv[2], String(this.address().port)); });
+JS
+  node "$E2E/sdserver.js" "$E2E/sdport" "$mode" &
+  echo $! > "$E2E/sdpid"
+  for i in $(seq 1 100); do [[ -s "$E2E/sdport" ]] && break; sleep 0.1; done
+  [[ -s "$E2E/sdport" ]]
+}
+sd_url() { if [[ -s "$E2E/sdport" ]]; then printf 'http://127.0.0.1:%s' "$(cat "$E2E/sdport")"; else printf 'http://127.0.0.1:1'; fi; }
 e2e_teardown() {
   kill "$(cat "$E2E/victim")" 2>/dev/null || true
+  if [[ -f "$E2E/sdpid" ]]; then kill "$(cat "$E2E/sdpid")" 2>/dev/null || true; fi
   rm -rf -- "$E2E"; E2E=''
 }
 e2e_pin() { (unset -f git; git -C "$E2E/seed" rev-parse HEAD~1); }
@@ -544,7 +583,7 @@ e2e_run() {
   for kv in "AFLDB_PF_EXPECTED_REVISION=$(e2e_pin)" "AFLDB_PF_EXPECTED_ORIGIN=$E2E/origin.git" \
             "AFLDB_PF_WINDOW_START=$((now - 600))" "AFLDB_PF_WINDOW_END=$((now + 3600))" \
             'AFLDB_PF_ACCEPTANCE=ok:200' "AFLDB_PF_EVIDENCE_DIR=$E2E/evidence" "AFLDB_PF_BACKUP_DIR=$E2E/backup" \
-            "AFLDB_PF_ARTIFACT=$E2E/backup/app.tar" 'AFLDB_PF_MIN_FREE_GIB=0' 'AFLDB_PF_MIN_MEM_MIB=0' \
+            "AFLDB_PF_ARTIFACT=$E2E/backup/app.tar" 'AFLDB_PF_MIN_FREE_GIB=0' 'AFLDB_PF_MIN_MEM_MIB=0' "AFLDB_SD_URL=$(sd_url)" \
             'AFLDB_PF_REQUIRED_CONFIG=DATABASE_URL AFLDB_OWNER_DATABASE_URL' 'AFLDB_PF_LEDGER_BEFORE=2' 'AFLDB_PF_LEDGER_AFTER=3' "$@"; do
     name="${kv%%=*}"; value="${kv#*=}"
     # AFLDB-ISSUE-346: a pin published by a case's preparation is resolved here, after it exists.
@@ -642,6 +681,64 @@ test_e2e_exit_status_survives_a_logging_pipeline() {
     "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" > "$E2E/run.sh"
   (unset -f git command 2>/dev/null; export E2E NVM_DIR="$E2E/no-nvm"; PATH="$E2E/stubs:$(e2e_node_dir):$PATH" bash "$E2E/run.sh" 2>&1 | tee "$E2E/log" >/dev/null; exit "${PIPESTATUS[0]}"); rc=$?
   (( rc == 40 )) && grep -q 'gate result -- BLOCKED' "$E2E/log" && e2e_untouched && ok=0
+  e2e_teardown; return $ok
+}
+
+# --- AFLDB-ISSUE-388: the site design gate, the real generated payload against the real deploy/release.mjs ---
+# The gate is a payload step AFTER the fast-forward, npm ci and migrations (it needs the new revision and its node_modules) and BEFORE
+# the build. A refusal (48) therefore leaves the checkout and ledger advanced (R4-388-12) but no build run and nothing written by the
+# gate. The resolver is a stub; the serving service is a loopback server (STUB_SD_SERVING); release.mjs is the real tool.
+sd_line() { grep -n -m1 -- "$1" "$E2E/calls" | cut -d: -f1; }
+test_e2e_388_gate_follows_install_and_migration_and_precedes_build() {
+  local rc ok=1 ci mig tsx build
+  e2e_setup; e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
+  ci="$(sd_line '^npm ci')"; mig="$(sd_line '^MIGRATE_CHILD')"; tsx="$(sd_line '^tsx tools/build/resolve-site-design.ts --check$')"; build="$(sd_line '^npm run build')"
+  if (( rc == 0 )) && [[ -n "$ci" && -n "$mig" && -n "$tsx" && -n "$build" ]] && (( ci < mig && mig < tsx && tsx < build )) \
+      && grep -q 'site design: the build bakes classic (unchanged)' "$E2E/out" \
+      && grep -q 'site-design-check not run: no -SiteDesignPlayer' "$E2E/out" \
+      && [[ ! -e "$E2E/work/site-design.build.json" ]]; then ok=0
+  else echo "    rc=$rc ci=$ci mig=$mig tsx=$tsx build=$build; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  e2e_teardown; return $ok
+}
+# sd_refused <text> [NAME=value ...]: exit 48 with that text, the gate's own refusal line, no build, and nothing written by the gate.
+sd_refused() {
+  local text="$1" rc ok=1
+  shift
+  e2e_setup
+  e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" "$@"; rc=$?
+  if (( rc == 48 )) && grep -qF -- "$text" "$E2E/out" && grep -q 'site-design gate REFUSED' "$E2E/out" \
+      && ! grep -q '^npm run build' "$E2E/calls" && kill -0 "$(cat "$E2E/victim")" 2>/dev/null \
+      && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] && [[ ! -e "$E2E/work/site-design.build.json" ]] \
+      && grep -q '^RESULT exit=48 ' "$E2E"/evidence/*.txt; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  e2e_teardown; return $ok
+}
+SD_STATS='{"design":"stats-desk","source":"db"}'
+test_e2e_388_difference_refused_without_accept() {
+  STUB_SD_SERVING=classic STUB_SD_RESOLVED="$SD_STATS" sd_refused 'Accept the change with -AcceptSiteDesign stats-desk'
+}
+test_e2e_388_accept_must_name_the_resolved_design() {
+  STUB_SD_SERVING=classic STUB_SD_RESOLVED="$SD_STATS" sd_refused 'Accept the change with -AcceptSiteDesign stats-desk' AFLDB_SD_ACCEPT=club-archive AFLDB_SD_PLAYER=jack-dyer-6244
+}
+test_e2e_388_env_unready_refused_even_when_accepted() {
+  STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED='{"design":"stats-desk","source":"env-unready"}' \
+    sd_refused 'refused outright' AFLDB_SD_ACCEPT=stats-desk AFLDB_SD_PLAYER=jack-dyer-6244
+}
+test_e2e_388_unreachable_serving_refused_without_accept() { STUB_SD_SERVING=down sd_refused 'could not be read'; }
+test_e2e_388_ambiguous_serving_refused_without_accept() { STUB_SD_SERVING=ambiguous sd_refused 'ambiguous'; }
+test_e2e_388_resolver_refusal_stops_before_build() { STUB_SD_RESOLVER_FAIL=1 sd_refused 'the resolver refused'; }
+test_e2e_388_accepted_change_needs_the_player_for_the_check() {
+  STUB_SD_SERVING=classic STUB_SD_RESOLVED="$SD_STATS" sd_refused '-SiteDesignPlayer' AFLDB_SD_ACCEPT=stats-desk
+}
+# R4-388-04: an unreachable serving design proceeds only because -AcceptSiteDesign names the resolved design; the build then runs,
+# and the post-restart check (here against a dead address) decides: 49.
+test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check() {
+  local rc ok=1
+  STUB_SD_SERVING=down e2e_setup
+  e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" AFLDB_SD_ACCEPT=classic AFLDB_SD_PLAYER=jack-dyer-6244; rc=$?
+  if (( rc == 49 )) && grep -q 'proceeding because -AcceptSiteDesign classic names the resolved design' "$E2E/out" \
+      && grep -q '^npm run build' "$E2E/calls" && grep -q 'site-design-check FAILED' "$E2E/out"; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
   e2e_teardown; return $ok
 }
 
@@ -967,6 +1064,15 @@ if [[ -n "${SYNC_DEV_GENERATED_DIR:-}" && -f "$SYNC_DEV_GENERATED_DIR/gen-execut
   run_test 'e2e R339-A: duplicate .env DSN line blocks' test_e2e_r339a_duplicate_dsn_line_blocks
   run_test 'e2e R339-A: migration child is pinned to --target dev with no exported target/DSN' test_e2e_r339a_migration_child_is_pinned
   run_test 'e2e 346: a full deploy records its planned steps (build and restart unchanged)' test_e2e_346_full_deploy_records_its_steps
+  run_test 'e2e 388: the site design gate follows install and migration and precedes the build, writing nothing' test_e2e_388_gate_follows_install_and_migration_and_precedes_build
+  run_test 'e2e 388: a different serving design is refused (48) before the build without -AcceptSiteDesign' test_e2e_388_difference_refused_without_accept
+  run_test 'e2e 388: -AcceptSiteDesign must name the RESOLVED design' test_e2e_388_accept_must_name_the_resolved_design
+  run_test 'e2e 388: env-unready is refused (48) even when accepted' test_e2e_388_env_unready_refused_even_when_accepted
+  run_test 'e2e 388: an unreachable serving design is refused (48) without -AcceptSiteDesign' test_e2e_388_unreachable_serving_refused_without_accept
+  run_test 'e2e 388: an ambiguous serving design is refused (48) without -AcceptSiteDesign' test_e2e_388_ambiguous_serving_refused_without_accept
+  run_test 'e2e 388: a resolver refusal stops before the build (48)' test_e2e_388_resolver_refusal_stops_before_build
+  run_test 'e2e 388: an accepted change without -SiteDesignPlayer is refused (48) before the build' test_e2e_388_accepted_change_needs_the_player_for_the_check
+  run_test 'e2e 388: an unreachable serving design with -AcceptSiteDesign proceeds, and the post-restart check decides (49)' test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check
   if [[ -f "$SYNC_DEV_GENERATED_DIR/gen-migrate-only.sh" ]]; then
     run_test 'e2e 346: migration-only applies exactly the approved 2->3, no build, no restart, evidence recorded' test_e2e_346_migrate_only_applies_exactly_the_approved_transition
     run_test 'e2e 346: no approval refused (40), no child' test_e2e_346_no_approval_refused

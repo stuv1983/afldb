@@ -3,12 +3,15 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
 import Link from 'next/link';
 
 import { ConsentBanner } from '@/components/ConsentBanner';
+import { PreviewBanner } from '@/components/PreviewBanner';
 import { PrimaryNav, TabBar } from '@/components/SiteNav';
+import { SiteFrame } from '@/components/SiteFrame';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { getSiteFooter, getSiteLayout, getSiteTheme } from '@/db/queries/site-settings';
 import { HEALTH_INIT_SCRIPT } from '@/lib/health-init-script';
 import { indexingEnabled } from '@/lib/indexing';
 import { siteUrl } from '@/lib/seo';
+import { getSiteDesignState } from '@/lib/site-design';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import '@/styles/globals.css';
 import '@/styles/themes.css';
@@ -90,11 +93,18 @@ export const metadata: Metadata = {
  */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const fonts = `${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`;
-  const [footer, siteTheme, siteLayout] = await Promise.all([
+  const [footer, siteTheme, siteLayout, design] = await Promise.all([
     getSiteFooter(),
     getSiteTheme(),
     getSiteLayout(),
+    // AFLDB-ISSUE-388 plan 3.5. With Draft Mode off (every prerender, every ISR
+    // regeneration, every ordinary visitor) this returns the design baked in at
+    // build time and reads nothing else, so no route turns dynamic.
+    getSiteDesignState(),
   ]);
+  // Only while Draft Mode is on, on every page including admin (plan 3.5):
+  // a Classic page with Draft Mode off renders exactly what it did before.
+  const banner = design.draftMode ? <PreviewBanner state={design} /> : null;
   // The `sidebar` preset moves `PrimaryNav` out of the header and beside
   // `main` in a two-column shell (`src/styles/layouts.css`); every other
   // preset renders it in the header as before. This is the one difference
@@ -109,6 +119,47 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // skipping the nav and the nav/main landmarks nest (AFLDB-ISSUE-173
   // web-interface-guidelines remediation).
   const sidebarLayout = siteLayout === 'sidebar';
+
+  // The Classic header and footer, shared by both branches below so a
+  // non-Classic frame (AFLDB-ISSUE-388) carries exactly the Classic pieces.
+  const header = (
+    <header className="site-header">
+      <div className="container">
+        <div className="masthead">
+          <Link href="/" className="brand">AFLDB</Link>
+          <span className="span">1897 — Present</span>
+        </div>
+        {!sidebarLayout && <PrimaryNav />}
+        <ThemeToggle />
+      </div>
+    </header>
+  );
+
+  const siteFooter = (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="colophon">
+          {footer.lines.map((line, index) => (
+            <p key={index}>
+              {line}
+              {/* The About link rides on the first paragraph, where it has
+                  always been. The apex publishes the same lines WITHOUT it,
+                  having no /about of its own to point at. */}
+              {index === 0 && footer.aboutLinkText && (
+                <>{' '}<Link href="/about">{footer.aboutLinkText}</Link></>
+              )}
+            </p>
+          ))}
+          {footer.contactEmail && (
+            <p>
+              Contact:{' '}
+              <a href={`mailto:${footer.contactEmail}`}>{footer.contactEmail}</a>
+            </p>
+          )}
+        </div>
+      </div>
+    </footer>
+  );
 
   return (
     // The pre-paint script below sets data-theme on this element, so the
@@ -131,19 +182,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             layout) has run -- see health-init-script.ts's own comment. */}
         <script dangerouslySetInnerHTML={{ __html: HEALTH_INIT_SCRIPT }} />
       </head>
+      {design.effective === 'classic' ? (
+      // Classic (plan 3.6): today's JSX unchanged -- no wrapper, attribute or
+      // client boundary. `banner` is null unless Draft Mode is on.
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-
-        <header className="site-header">
-          <div className="container">
-            <div className="masthead">
-              <Link href="/" className="brand">AFLDB</Link>
-              <span className="span">1897 — Present</span>
-            </div>
-            {!sidebarLayout && <PrimaryNav />}
-            <ThemeToggle />
-          </div>
-        </header>
+        {banner}
+        {header}
 
         {sidebarLayout ? (
           // Same shape as the admin shell's own nav-beside-content grid
@@ -166,33 +211,40 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
         )}
 
-        <footer className="site-footer">
-          <div className="container">
-            <div className="colophon">
-              {footer.lines.map((line, index) => (
-                <p key={index}>
-                  {line}
-                  {/* The About link rides on the first paragraph, where it has
-                      always been. The apex publishes the same lines WITHOUT it,
-                      having no /about of its own to point at. */}
-                  {index === 0 && footer.aboutLinkText && (
-                    <>{' '}<Link href="/about">{footer.aboutLinkText}</Link></>
-                  )}
-                </p>
-              ))}
-              {footer.contactEmail && (
-                <p>
-                  Contact:{' '}
-                  <a href={`mailto:${footer.contactEmail}`}>{footer.contactEmail}</a>
-                </p>
-              )}
-            </div>
-          </div>
-        </footer>
+        {siteFooter}
 
         <TabBar />
         <ConsentBanner />
       </body>
+      ) : (
+      // A non-Classic effective design (a super admin's preview at P1a): the
+      // public-only frame of plan 3.4. The same Classic pieces go in as props;
+      // SiteFrame keeps them as they are on staff paths and wraps them on
+      // public ones. ConsentBanner stays here, after either frame, as in Classic.
+      <body>
+        <SiteFrame
+          design={design.effective}
+          before={(
+            <>
+              <a className="skip-link" href="#main">Skip to content</a>
+              {banner}
+              {header}
+            </>
+          )}
+          sidebarLayout={sidebarLayout}
+          sidebarNav={<PrimaryNav />}
+          after={(
+            <>
+              {siteFooter}
+              <TabBar />
+            </>
+          )}
+        >
+          {children}
+        </SiteFrame>
+        <ConsentBanner />
+      </body>
+      )}
     </html>
   );
 }

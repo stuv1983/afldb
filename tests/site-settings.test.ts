@@ -24,12 +24,16 @@ import {
   DEFAULT_PAGE_INTROS,
   DEFAULT_PLACEHOLDER_INTERVAL,
   DEFAULT_SEARCH_ANIMATION,
+  DEFAULT_SITE_DESIGN,
   DEFAULT_SITE_LAYOUT,
   DEFAULT_SITE_THEME,
   EARLY_ACCESS_LIMITS,
   HOME_SECTIONS,
   SETTING_KEYS,
+  SITE_DESIGNS,
+  SITE_DESIGN_READINESS,
   homeSectionRows,
+  isSiteDesign,
   parseAflwLeaders,
   parseEarlyAccessNotifyTo,
   parseEarlyAccessQuestions,
@@ -39,6 +43,7 @@ import {
   parsePlaceholderInterval,
   parsePlaceholders,
   parseSearchAnimation,
+  parseSiteDesign,
   parseSiteLayout,
   parseSiteSettings,
   visibleHomeSections,
@@ -200,6 +205,7 @@ describe('parseSiteSettings', () => {
       pageIntros: DEFAULT_PAGE_INTROS,
       frontendTheme: DEFAULT_SITE_THEME,
       frontendLayout: DEFAULT_SITE_LAYOUT,
+      frontendDesign: DEFAULT_SITE_DESIGN,
       // The AFL API write-path switches default OFF (src/lib/site-settings.ts: they gate a WRITE
       // path and must never fail open). Pinned as literals so a default that silently turned
       // acquisition on would fail here.
@@ -288,6 +294,46 @@ describe('parseSiteLayout', () => {
     expect(parseSiteLayout('dashboard')).toBe(DEFAULT_SITE_LAYOUT);
     expect(parseSiteLayout(42)).toBe(DEFAULT_SITE_LAYOUT);
     expect(DEFAULT_SITE_LAYOUT).toBe('classic');
+  });
+});
+
+describe('site design selection (AFLDB-ISSUE-388)', () => {
+  it('isSiteDesign is strict: a known design string and nothing else', () => {
+    for (const design of ['classic', 'footy-record', 'stats-desk', 'club-archive']) {
+      expect(isSiteDesign(design)).toBe(true);
+    }
+    for (const value of ['', 'garbage', 'Classic', ' classic', 'classic ', null, undefined, 0, 1, {}, ['classic']]) {
+      expect(isSiteDesign(value)).toBe(false);
+    }
+  });
+
+  it('parseSiteDesign is lenient: unknown and absent fall back to classic', () => {
+    expect(parseSiteDesign('stats-desk')).toBe('stats-desk');
+    expect(parseSiteDesign('garbage')).toBe('classic');
+    expect(parseSiteDesign(undefined)).toBe('classic');
+    expect(parseSiteDesign(null)).toBe('classic');
+    expect(parseSiteDesign(7)).toBe('classic');
+    expect(DEFAULT_SITE_DESIGN).toBe('classic');
+  });
+
+  it('SITE_DESIGN_READINESS lists every design, with only classic ready', () => {
+    expect(Object.keys(SITE_DESIGN_READINESS).sort()).toEqual(SITE_DESIGNS.map((d) => d.value).sort());
+    expect(SITE_DESIGNS.map((d) => d.label)).toEqual(['Classic', 'Footy Record', 'Stats Desk', 'Club Archive']);
+    expect(SITE_DESIGN_READINESS.classic).toBe(true);
+    expect(SITE_DESIGN_READINESS['footy-record']).toBe(false);
+    expect(SITE_DESIGN_READINESS['stats-desk']).toBe(false);
+    expect(SITE_DESIGN_READINESS['club-archive']).toBe(false);
+  });
+
+  it('parseSiteSettings reads frontendDesign leniently, from raw text or a decoded value', () => {
+    expect(SETTING_KEYS.frontendDesign).toBe('site.frontend_design');
+    expect(parseSiteSettings([{ key: SETTING_KEYS.frontendDesign, value: '"stats-desk"' }]).frontendDesign)
+      .toBe('stats-desk');
+    expect(parseSiteSettings([{ key: SETTING_KEYS.frontendDesign, value: 'club-archive' }]).frontendDesign)
+      .toBe('club-archive');
+    expect(parseSiteSettings([{ key: SETTING_KEYS.frontendDesign, value: '"nonsense"' }]).frontendDesign)
+      .toBe('classic');
+    expect(parseSiteSettings([]).frontendDesign).toBe('classic');
   });
 });
 

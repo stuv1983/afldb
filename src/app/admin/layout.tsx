@@ -1,3 +1,5 @@
+import { draftMode } from 'next/headers';
+
 import { AdminNav } from '@/app/admin/AdminNav';
 import { adminNavFor } from '@/app/admin/nav-model';
 import { getAdminUser } from '@/lib/auth/session';
@@ -29,12 +31,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   // would be eight links to nowhere.
   if (!admin || admin.mustChangePassword) return <>{children}</>;
 
+  // AFLDB-ISSUE-388 plan 3.5: while Draft Mode is on (a site design preview),
+  // signing out ends in a full document load. Display-only, like the read above.
+  const { isEnabled: draftModeOn } = await draftMode();
+
   return (
     <div className="admin-shell">
       <AdminNav
         groups={adminNavFor({ role: admin.role, canManageAdmins: admin.canManageAdmins })}
         email={admin.email}
         roleLabel={roleLabel(admin.role, admin.canManageAdmins)}
+        fullLoadSignOut={draftModeOn}
       />
       <div className="admin-main">{children}</div>
     </div>

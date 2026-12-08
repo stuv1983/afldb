@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 
 import { SettingsForm } from '@/app/admin/settings/SettingsForm';
+import { SiteDesignSettings } from '@/app/admin/settings/SiteDesignSettings';
 import { TestEmailForm } from '@/app/admin/settings/TestEmailForm';
 import { getSiteSettingsForAdmin } from '@/db/queries/site-settings';
 import { requireCapability } from '@/lib/auth/session';
+import { readBuildId } from '@/lib/build-id';
 import { emailConfigured } from '@/lib/email/send';
 import { homeRecordOptionGroups } from '@/lib/home-records';
+import { builtSiteDesign } from '@/lib/site-design';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +47,12 @@ export default async function SettingsPage() {
         settings={settings}
         recordGroups={recordGroups}
         smtpConfigured={smtpConfigured}
+      />
+
+      <SiteDesignSettings
+        liveDesign={builtSiteDesign()}
+        buildId={readBuildId() ?? 'unknown'}
+        selectedDesign={settings.frontendDesign}
       />
 
       <TestEmailForm defaultTo={settings.earlyAccessNotifyTo} />

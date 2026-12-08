@@ -17,8 +17,23 @@
   "src/app/admin/AdminSection.tsx": {
     "react-hooks/set-state-in-effect": 1
   },
+  "src/app/admin/access/AccessManager.tsx": {
+    "@next/next/no-html-link-for-pages": 1
+  },
+  "src/app/admin/admins/AdminSessionsClient.tsx": {
+    "@next/next/no-html-link-for-pages": 1
+  },
+  "src/app/admin/admins/LifecycleControls.tsx": {
+    "@next/next/no-html-link-for-pages": 1
+  },
+  "src/app/admin/content/ContentEditor.tsx": {
+    "@next/next/no-html-link-for-pages": 1
+  },
   "src/app/admin/nl-search/ClearTelemetryForm.tsx": {
     "react-hooks/set-state-in-effect": 1
+  },
+  "src/app/admin/settings/EarlyAccessSettings.tsx": {
+    "@next/next/no-html-link-for-pages": 1
   },
   "src/app/admin/settings/SearchPlaceholderSettings.tsx": {
     "react-hooks/set-state-in-effect": 2

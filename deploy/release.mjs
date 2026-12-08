@@ -32,7 +32,13 @@
  *                                    [--access-hold <hold-id>]       also proves this tool enforces the access hold (one exact line)
  *   node deploy/release.mjs check-node-modules --checkout <dir>                                  installed tree vs lock
  *   node deploy/release.mjs adopt    --checkout <dir> --revision <sha> --afldb-env production
- *                                    [--from-manifest <sha256sum file>] [--expect-build-id <id>]
+ *                                    [--from-manifest <sha256sum file>] [--expect-build-id <id>] [--site-design <design>]
+ *   AFLDB-ISSUE-388 (site designs): promote also takes [--accept-site-design <design>], required when the candidate's design
+ *   differs from the serving release's; status prints the serving design; two read-only commands that write nothing:
+ *   node deploy/release.mjs site-design-check --url <base> --expect <design> --season <year> --club <slug> --player <slug-id>
+ *                                    [--unmatched <path>] [--expect-build <BUILD_ID>] [--workers N] [--rounds R] [--env-file <path>]
+ *   node deploy/release.mjs site-design-gate --resolved '<json>' --url <base> [--accept-site-design <design>] [--env-file <path>]
+ *                                    the DEV pre-build gate of deploy/sync-dev.ps1
  *
  * Every command takes --root (default /home/arm/afldb-releases).
  *
@@ -49,6 +55,8 @@ import {
   openSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmSync, statfsSync,
   statSync, symlinkSync, writeFileSync, writeSync,
 } from 'node:fs';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { createConnection } from 'node:net';
 import { hostname } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
@@ -756,6 +764,7 @@ async function get(url, cookie = null) {
     type: response.headers.get('content-type') ?? '',
     location: response.headers.get('location'),
     cache: response.headers.get('x-nextjs-cache') ?? '',
+    cacheControl: response.headers.get('cache-control') ?? '',
     body,
   };
 }
@@ -786,6 +795,391 @@ export function smokeClaimCookie(env, nowSeconds = Math.floor(Date.now() / 1000)
   return `afldb_beta=${payload.toString('base64url')}.${mac.toString('base64url')}`;
 }
 
+// ------------------------------------------------------------------ AFLDB-ISSUE-388: site design record, gate and per-worker check
+
+/**
+ * The selectable site designs. Source of truth: SITE_DESIGNS in src/lib/site-settings.ts. This tool is Node built-ins
+ * only and runs before any `npm ci`, so it cannot import that TypeScript; tests/deploy-release.test.ts pins the two lists.
+ */
+export const SITE_DESIGN_NAMES = Object.freeze(['classic', 'footy-record', 'stats-desk', 'club-archive']);
+/** Written by tools/build/resolve-site-design.ts at the build root: { design, source, readAt }. */
+export const SITE_DESIGN_RECORD = 'site-design.build.json';
+const SITE_DESIGN_SOURCES = Object.freeze(['db', 'env', 'env-unready']);
+export const SITE_DESIGN_CHECK = Object.freeze({
+  // A non-AFLW path: `/aflw/<unmatched>` already mismatches on hydration in Classic.
+  unmatched: '/afldb-design-check-404',
+  // With --workers N: up to rounds x N requests per path, stopping once every worker has answered enough.
+  rounds: 8,
+});
+
+export function isSiteDesign(value) {
+  return typeof value === 'string' && SITE_DESIGN_NAMES.includes(value);
+}
+
+/** The design a release.json records. No `siteDesign` key (every release built before 388) reads as classic. */
+export function releaseSiteDesign(info) {
+  const record = info?.siteDesign;
+  if (record === undefined || record === null) return { design: 'classic', source: 'none' };
+  if (typeof record !== 'object' || !isSiteDesign(record.design)) {
+    throw new Refusal(`release.json siteDesign is not a known design: ${JSON.stringify(record).slice(0, 120)}`);
+  }
+  return { design: record.design, source: typeof record.source === 'string' ? record.source : 'none' };
+}
+
+/** The resolver's JSON: site-design.build.json, or the one line `resolve-site-design.ts --check` prints. */
+export function parseSiteDesignJson(text) {
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    throw new Refusal(`the site design record is not JSON: ${String(text).slice(0, 120)}`);
+  }
+  if (!value || typeof value !== 'object' || !isSiteDesign(value.design) || !SITE_DESIGN_SOURCES.includes(value.source)) {
+    throw new Refusal(`the site design record names an unknown design or source: ${String(text).slice(0, 120)}`);
+  }
+  return { design: value.design, source: value.source };
+}
+
+/**
+ * The design a build tree baked. A revision built before 388 has no record: classic, source "none". An env-unready
+ * record (AFLDB_SITE_DESIGN_ALLOW_UNREADY, the live-path proof only) is never released.
+ */
+export function readBuildSiteDesign(dir) {
+  const file = join(dir, SITE_DESIGN_RECORD);
+  if (!existsSync(file)) return { design: 'classic', source: 'none' };
+  const record = parseSiteDesignJson(readFileSync(file, 'utf8'));
+  if (record.source === 'env-unready') {
+    throw new Refusal(`the build baked ${record.design} from source env-unready (AFLDB_SITE_DESIGN_ALLOW_UNREADY): `
+      + 'an unready design is never released; rebuild without it');
+  }
+  return record;
+}
+
+/**
+ * promote: a design change needs `--accept-site-design <candidate design>`; the refusal names both exits.
+ * @param {{ serving: { design: string, source: string }, candidate: { design: string, source: string }, accept?: string | null }} args
+ */
+export function evaluatePromoteDesign({ serving, candidate, accept = null }) {
+  if (serving.design === candidate.design) {
+    return { ok: true, change: false, message: `site design unchanged: ${candidate.design}` };
+  }
+  const change = `${serving.design} (${serving.source}) -> ${candidate.design} (${candidate.source})`;
+  if (accept === candidate.design) return { ok: true, change: true, message: `site design change ACCEPTED: ${change}` };
+  return {
+    ok: false,
+    change: true,
+    message: `promote: the site design would change ${change}. Either accept it with --accept-site-design ${candidate.design}, `
+      + `or rebuild this revision with AFLDB_SITE_DESIGN=${serving.design} so that the design does not change `
+      + '(docs/deployment.md, "Site design releases"). No link was switched and events.log was not written. Nothing was changed.',
+  };
+}
+
+/**
+ * The DEV pre-build gate (deploy/sync-dev.ps1). `serving` is the design the running service answers with, or null when it
+ * could not be read or was ambiguous (`why` says which); `resolved` is what the build would bake.
+ * @param {{ resolved: { design: string, source: string }, serving: string | null, why?: string | null, accept?: string }} args
+ */
+export function evaluateSiteDesignGate({ resolved, serving, why = null, accept = '' }) {
+  if (resolved.source === 'env-unready') {
+    return { ok: false, change: true, message: 'the build would bake an UNREADY design (source env-unready, AFLDB_SITE_DESIGN_ALLOW_UNREADY): refused outright; nothing was built' };
+  }
+  if (serving === null) {
+    if (accept === resolved.design) {
+      return { ok: true, change: true, message: `the serving design could not be read (${why ?? 'unknown'}); proceeding because -AcceptSiteDesign ${accept} names the resolved design` };
+    }
+    return {
+      ok: false,
+      change: true,
+      message: `the design DEV serves could not be read (${why ?? 'unknown'}); refusing before any build. `
+        + `Rerun with -AcceptSiteDesign ${resolved.design} to proceed without that proof. Nothing was built or written.`,
+    };
+  }
+  if (serving === resolved.design) return { ok: true, change: false, message: `site design unchanged: DEV serves ${serving}; the build bakes ${resolved.design} (${resolved.source})` };
+  if (accept === resolved.design) {
+    return { ok: true, change: true, message: `site design change ACCEPTED: DEV serves ${serving}; the build bakes ${resolved.design} (${resolved.source})` };
+  }
+  return {
+    ok: false,
+    change: true,
+    message: `DEV serves ${serving} but the build would bake ${resolved.design} (${resolved.source}); refusing before any build. `
+      + `Accept the change with -AcceptSiteDesign ${resolved.design}, or restore the saved selection to ${serving}. Nothing was built or written.`,
+  };
+}
+
+const CLASSIC_HTML_MARKER = /<html\b[^>]*\sdata-site-layout=/;
+const CLASSIC_HEADER_MARKER = /class="(?:[^"]*\s)?site-header(?:\s[^"]*)?"/;
+const DESIGN_MARKER = /data-site-design="([^"]*)"/;
+
+/**
+ * What a response proves about the design. Every response must carry the expected status (200, or 404 for the unmatched
+ * URL) and text/html; a redirect or any other status is a FAIL. A non-Classic design is witnessed by
+ * `data-site-design="<x>"`; Classic by `data-site-layout=` on <html> and class="site-header" with no design marker.
+ */
+export function designWitness(response, { expect, expectStatus = 200 }) {
+  const problems = [];
+  const status = response.status;
+  if (status >= 300 && status < 400) problems.push(`redirect ${status} to ${response.location ?? '(no location)'}`);
+  else if (status !== expectStatus) problems.push(`status ${status}, expected ${expectStatus}`);
+  if (!/text\/html/i.test(response.type ?? '')) problems.push(`content type ${response.type || '(none)'}, expected text/html`);
+  const body = typeof response.body === 'string' ? response.body : '';
+  const marker = DESIGN_MARKER.exec(body);
+  const classic = CLASSIC_HTML_MARKER.test(body) && CLASSIC_HEADER_MARKER.test(body);
+  const design = marker ? marker[1] : (classic ? 'classic' : null);
+  // A wrong status is the wrong page: its body proves nothing, so it adds no marker noise.
+  if (status === expectStatus) {
+    if (expect === 'classic') {
+      if (marker) problems.push(`carries data-site-design="${marker[1]}", expected Classic (no design marker)`);
+      if (!CLASSIC_HTML_MARKER.test(body)) problems.push('Classic marker missing: data-site-layout= on <html>');
+      if (!CLASSIC_HEADER_MARKER.test(body)) problems.push('Classic marker missing: class="site-header"');
+    } else if (!marker) {
+      problems.push(`data-site-design="${expect}" missing`);
+    } else if (marker[1] !== expect) {
+      problems.push(`carries data-site-design="${marker[1]}", expected ${expect}`);
+    }
+  }
+  return { ok: problems.length === 0, problems, design };
+}
+
+/** The design a service answers `/` with, or { design: null, why } when it cannot be told unambiguously. */
+export function servingDesignOf(response) {
+  if (response.status !== 200 || !/text\/html/i.test(response.type ?? '')) {
+    return { design: null, why: `/ answered ${response.status}${response.location ? ` to ${response.location}` : ''} ${response.type || ''}`.trim() };
+  }
+  const witness = designWitness(response, { expect: 'classic' });
+  const marker = DESIGN_MARKER.exec(response.body ?? '');
+  if (marker) {
+    return isSiteDesign(marker[1]) ? { design: marker[1], why: null } : { design: null, why: `unknown data-site-design "${marker[1]}"` };
+  }
+  if (witness.ok) return { design: 'classic', why: null };
+  return { design: null, why: 'ambiguous: neither a data-site-design marker nor the Classic markers' };
+}
+
+/** A repeat request for a cached route must be an ISR hit that no shared cache is forbidden to keep. */
+export function cachingVerdict({ cache, cacheControl }) {
+  const state = String(cache ?? '').trim().toUpperCase();
+  if (state === '') return { ok: false, reason: 'x-nextjs-cache missing' };
+  if (state !== 'HIT' && state !== 'STALE') return { ok: false, reason: `x-nextjs-cache ${state}, expected HIT or STALE` };
+  if (/\b(private|no-store)\b/i.test(cacheControl ?? '')) return { ok: false, reason: `Cache-Control "${cacheControl}" forbids a shared cache` };
+  return { ok: true, reason: state };
+}
+
+/** The seven requests of the check: the cached routes, then the unmatched URL (404, not cache-asserted). */
+export function siteDesignCheckPaths({ season, club, player, unmatched }) {
+  const cached = (path) => ({ path, status: 200, cached: true });
+  return [
+    cached('/'), cached(`/seasons/${season}`), cached(`/clubs/${club}`), cached('/about'), cached('/privacy'),
+    cached(`/players/${player}`), { path: unmatched, status: 404, cached: false },
+  ];
+}
+
+function siteDesignBase(opts) {
+  const url = String(opts.url ?? '').replace(/\/+$/, '');
+  if (!/^https?:\/\/[^\s/]+$/.test(url)) throw new Refusal('--url must be http(s)://host[:port] with no path');
+  return url;
+}
+
+function boundedInt(opts, name, min, max) {
+  const text = String(opts[name]);
+  if (!/^\d+$/.test(text) || Number(text) < min || Number(text) > max) throw new Refusal(`--${name} must be a whole number from ${min} to ${max}`);
+  return Number(text);
+}
+
+/** Argument rules of `site-design-check` (R3-388-09). Throws Refusal on any malformed value. */
+export function parseSiteDesignCheckArgs(opts) {
+  const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const expect = required(opts, 'expect');
+  if (!isSiteDesign(expect)) throw new Refusal(`--expect must be one of ${SITE_DESIGN_NAMES.join(', ')}`);
+  if (!/^\d{4}$/.test(String(required(opts, 'season')))) throw new Refusal('--season must be a four-digit year');
+  if (!slug.test(String(required(opts, 'club')))) throw new Refusal('--club must be a club slug such as fitzroy');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*-\d+$/.test(String(required(opts, 'player')))) {
+    throw new Refusal('--player must be a player slug-id such as jack-dyer-6244 (one outside the prebuilt 500)');
+  }
+  const unmatched = opts.unmatched ?? SITE_DESIGN_CHECK.unmatched;
+  if (!/^\/[A-Za-z0-9._~/-]+$/.test(unmatched)) throw new Refusal('--unmatched must be an absolute path such as /afldb-design-check-404');
+  if (opts['expect-build'] !== undefined && !isBuildId(opts['expect-build'])) throw new Refusal('--expect-build must be a BUILD_ID');
+  return {
+    url: siteDesignBase(opts),
+    expect,
+    season: String(opts.season),
+    club: opts.club,
+    player: opts.player,
+    unmatched,
+    expectBuild: opts['expect-build'] ?? null,
+    workers: opts.workers === undefined ? null : boundedInt(opts, 'workers', 1, 64),
+    rounds: opts.rounds === undefined ? SITE_DESIGN_CHECK.rounds : boundedInt(opts, 'rounds', 1, 50),
+    envFile: opts['env-file'] ?? null,
+  };
+}
+
+/**
+ * One GET over a fresh connection (no keep-alive agent), redirects not followed. Resolves the headers the check reads.
+ * @param {string} url
+ * @param {string | null} [cookie]
+ * @param {number} [timeoutMs]
+ * @returns {Promise<{ status: number, type: string, location: string | null, cache: string, cacheControl: string, worker: string, build: string, body: string }>}
+ */
+export function fetchFresh(url, cookie = null, timeoutMs = 15_000) {
+  return new Promise((resolvePromise, reject) => {
+    const target = new URL(url);
+    const send = target.protocol === 'https:' ? httpsRequest : httpRequest;
+    const headers = { connection: 'close', ...(cookie ? { cookie } : {}) };
+    const req = send(target, { method: 'GET', agent: false, headers, timeout: timeoutMs }, (res) => {
+      const chunks = [];
+      res.on('data', (chunk) => chunks.push(chunk));
+      res.on('error', reject);
+      res.on('end', () => resolvePromise({
+        status: res.statusCode ?? 0,
+        type: String(res.headers['content-type'] ?? ''),
+        location: res.headers.location ?? null,
+        cache: String(res.headers['x-nextjs-cache'] ?? ''),
+        cacheControl: String(res.headers['cache-control'] ?? ''),
+        worker: String(res.headers['x-afldb-worker'] ?? ''),
+        build: String(res.headers['x-afldb-build'] ?? ''),
+        body: Buffer.concat(chunks).toString('utf8'),
+      }));
+    });
+    req.on('timeout', () => req.destroy(new Error(`no answer within ${timeoutMs} ms`)));
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+function everyWorkerAnswered(counts, workers, wanted) {
+  for (let k = 1; k <= workers; k += 1) if ((counts.get(String(k)) ?? 0) < wanted) return false;
+  return true;
+}
+
+/**
+ * The per-worker check, over an injected `fetchOne(path)`. With `workers` (x-afldb-worker attribution) it fails unless every
+ * worker 1..workers answered every path, up to rounds x workers requests per path; a cached route needs two answers per
+ * worker, because a worker's first answer may be a MISS and the repeat must be a HIT or STALE. Without `workers` it asks each
+ * cached path twice and reports "workers: unattributed".
+ * @param {{ expect: string, paths: Array<{ path: string, status: number, cached: boolean }>, workers?: number | null, rounds?: number,
+ *   expectBuild?: string | null, fetchOne: (path: string) => Promise<any> }} args
+ */
+export async function runSiteDesignCheck({ expect, paths, workers = null, rounds = SITE_DESIGN_CHECK.rounds, expectBuild = null, fetchOne }) {
+  const rows = [];
+  let attributedAny = false;
+  for (const spec of paths) {
+    const problems = [];
+    const counts = new Map();
+    const wanted = spec.cached ? 2 : 1;
+    const limit = workers === null ? wanted : rounds * workers;
+    let requests = 0;
+    let last = null;
+    let design = null;
+    let headerMissing = false;
+    for (let n = 0; n < limit; n += 1) {
+      let response;
+      try {
+        response = await fetchOne(spec.path);
+      } catch (error) {
+        problems.push(`request failed: ${error.message ?? error}`);
+        break;
+      }
+      requests += 1;
+      last = response;
+      const worker = String(response.worker ?? '').trim();
+      const label = worker ? `worker ${worker}` : `request ${requests}`;
+      if (worker) attributedAny = true;
+      if (workers !== null && !worker) {
+        problems.push(`${label}: x-afldb-worker header missing`);
+        headerMissing = true;
+        break;
+      }
+      if (workers !== null && !(/^[1-9]\d*$/.test(worker) && Number(worker) <= workers)) problems.push(`${label}: not one of workers 1..${workers}`);
+      const witness = designWitness(response, { expect, expectStatus: spec.status });
+      design = witness.design;
+      for (const problem of witness.problems) problems.push(`${label}: ${problem}`);
+      const key = worker || '-';
+      const prior = counts.get(key) ?? 0;
+      if (spec.cached && prior >= 1) {
+        const verdict = cachingVerdict(response);
+        if (!verdict.ok) problems.push(`${label}: ${verdict.reason}`);
+      }
+      counts.set(key, prior + 1);
+      if (expectBuild && response.build && response.build !== expectBuild) problems.push(`${label}: x-afldb-build ${response.build}, expected ${expectBuild}`);
+      if (workers !== null && everyWorkerAnswered(counts, workers, wanted)) break;
+    }
+    if (workers !== null && !headerMissing && problems.every((p) => !p.startsWith('request failed'))) {
+      for (let k = 1; k <= workers; k += 1) {
+        const got = counts.get(String(k)) ?? 0;
+        if (got < wanted) problems.push(`worker ${k} answered ${got} of the ${wanted} request(s) needed within ${requests} requests`);
+      }
+    }
+    const seen = [...counts.keys()].filter((k) => k !== '-').sort((a, b) => Number(a) - Number(b));
+    rows.push({ path: spec.path, status: last?.status ?? null, cache: last?.cache ?? '', design, workers: seen, requests, problems, ok: problems.length === 0 });
+  }
+  const global = [];
+  if (workers !== null && !attributedAny) {
+    global.push(`--workers ${workers} was given but no response carried x-afldb-worker: the service needs AFLDB_TRACE_REQUESTS=on `
+      + '(docs/deployment.md, "Site design releases")');
+  }
+  const ok = global.length === 0 && rows.every((row) => row.ok);
+  const lines = [`site design check: expect ${expect}, workers: ${workers === null ? 'unattributed' : workers}, ${rows.length} paths`];
+  for (const row of rows) {
+    lines.push(`${row.ok ? 'PASS' : 'FAIL'} ${row.path} status=${row.status ?? '-'} design=${row.design ?? '-'} cache=${row.cache || '-'} `
+      + `workers=${row.workers.join(',') || '-'} requests=${row.requests}`);
+    for (const problem of row.problems) lines.push(`  ${problem}`);
+  }
+  for (const problem of global) lines.push(`FAIL ${problem}`);
+  lines.push(`SITE DESIGN CHECK ${ok ? 'PASS' : 'FAIL'} ${expect}`);
+  return { ok, rows, global, lines };
+}
+
+function readSiteDesignEnv(file) {
+  const path = resolve(file ?? '.env');
+  if (!existsSync(path)) {
+    if (file) throw new Refusal(`--env-file ${path} not found`);
+    return {};
+  }
+  return parseEnv(readFileSync(path, 'utf8'));
+}
+
+/** Read-only. Exit 0 only when every path witnesses the expected design and (where required) caches. */
+async function cmdSiteDesignCheck(opts) {
+  const args = parseSiteDesignCheckArgs(opts);
+  const env = readSiteDesignEnv(args.envFile);
+  if (smokeClaimCookie(env) === null) log('no beta claim (AFLDB_SESSION_SECRET not in the env file): requests are unauthenticated');
+  const result = await runSiteDesignCheck({
+    expect: args.expect,
+    paths: siteDesignCheckPaths(args),
+    workers: args.workers,
+    rounds: args.rounds,
+    expectBuild: args.expectBuild,
+    fetchOne: (path) => fetchFresh(`${args.url}${path}`, smokeClaimCookie(env)),
+  });
+  for (const line of result.lines) log(line);
+  return result.ok ? 0 : 1;
+}
+
+/**
+ * Read-only DEV gate (deploy/sync-dev.ps1, before `npm run build`). `--resolved` is the line `resolve-site-design.ts --check`
+ * printed. Reads the design DEV serves from the running service (`/` with the minted beta claim), never from a build record.
+ * stdout carries ONE line, "<design> changed|unchanged"; every note goes to stderr. A refusal exits 1 and writes nothing.
+ */
+async function cmdSiteDesignGate(opts) {
+  const resolved = parseSiteDesignJson(required(opts, 'resolved'));
+  const accept = opts['accept-site-design'] ?? '';
+  if (accept !== '' && !isSiteDesign(accept)) throw new Refusal(`--accept-site-design must be one of ${SITE_DESIGN_NAMES.join(', ')}`);
+  const base = siteDesignBase(opts);
+  let serving = null;
+  let why = null;
+  if (resolved.source !== 'env-unready') {
+    try {
+      const home = await fetchFresh(`${base}/`, smokeClaimCookie(readSiteDesignEnv(opts['env-file'] ?? null)));
+      ({ design: serving, why } = servingDesignOf(home));
+    } catch (error) {
+      why = `request failed: ${error.message ?? error}`;
+    }
+  }
+  const verdict = evaluateSiteDesignGate({ resolved, serving, why, accept });
+  if (!verdict.ok) throw new Refusal(verdict.message);
+  console.error(`release: site design gate: ${verdict.message}`);
+  console.log(`${resolved.design} ${verdict.change ? 'changed' : 'unchanged'}`);
+  return 0;
+}
+
 /**
  * V6: boot the candidate as the service would and prove it serves its own
  * build and renders. The BUILD_ID-specific _buildManifest.js is what proves
@@ -793,7 +1187,7 @@ export function smokeClaimCookie(env, nowSeconds = Math.floor(Date.now() / 1000)
  * AFLDB_WORKERS and HOSTNAME are set LAST: the production .env names the live
  * port and worker count.
  */
-async function smokeStart({ candidate, buildId, unitText, envFileText, node, port, paths, logFile, guard }) {
+async function smokeStart({ candidate, buildId, unitText, envFileText, node, port, paths, logFile, guard, designChange = null }) {
   if (await portInUse(port)) throw new Refusal(`smoke: 127.0.0.1:${port} is already in use`);
   const env = {
     PATH: childPath(),
@@ -872,6 +1266,22 @@ async function smokeStart({ candidate, buildId, unitText, envFileText, node, por
       result.pages['/beta'] = 200;
     } else {
       throw new Refusal(`smoke: / answered ${home.status} ${home.location ?? ''}`);
+    }
+    // AFLDB-ISSUE-388: a design change is proven here or not at all. The tolerated beta-gate 307 proves nothing about the
+    // design, so `/` must have rendered 200 (a claim was minted); it must witness the candidate's design, and a second
+    // request for `/` must come from the ISR cache (HIT or STALE, never private or no-store).
+    if (designChange) {
+      const change = `${designChange.serving} -> ${designChange.candidate}`;
+      if (!html(home)) {
+        throw new Refusal(`smoke: the site design changes (${change}) but \`/\` did not render (answered ${home.status}`
+          + `${cookie === null ? '; no beta claim could be minted: AFLDB_SESSION_SECRET is not in the environment file' : ''}); a design change needs a rendered \`/\``);
+      }
+      const witness = designWitness(home, { expect: designChange.candidate });
+      if (!witness.ok) throw new Refusal(`smoke: \`/\` does not witness design ${designChange.candidate} (${change}): ${witness.problems.join('; ')}`);
+      const again = await page('/');
+      const verdict = cachingVerdict(again);
+      if (!verdict.ok) throw new Refusal(`smoke: second request for \`/\` (${change}): ${verdict.reason} (status ${again.status})`);
+      result.siteDesign = { design: designChange.candidate, from: designChange.serving, witnessed: true, cache: again.cache };
     }
     for (const path of paths) {
       const response = await page(path);
@@ -1089,6 +1499,11 @@ async function cmdBuild(opts) {
         AFLDB_BUILD_TYPECHECK: opts.typecheck === 'off-host' ? 'off-host' : '',
       }, 'build.log');
 
+      // AFLDB-ISSUE-388: what the build baked, read from the workspace before the source is removed below. A pre-388
+      // revision has no record (classic, source "none"); env-unready is refused here, so it can never be published.
+      const siteDesign = readBuildSiteDesign(src);
+      log(`site design baked: ${siteDesign.design} (source ${siteDesign.source})`);
+
       // Assemble: the bundle moves out of the build tree, the supervisor of the same revision goes beside it.
       const buildStandalone = join(src, STANDALONE);
       const buildId = readBuildId(buildStandalone);
@@ -1111,7 +1526,20 @@ async function cmdBuild(opts) {
       rmSync(src, { recursive: true, force: true });
       // V5 before the smoke, so nothing the smoke server writes enters the baseline.
       const manifestText = formatManifest(releaseTree(candidate));
-      log(`candidate ${id} passed V1-V5; boot smoke on 127.0.0.1:${num(opts, 'smoke-port')}`);
+      // The serving release's design (none recorded reads classic). With nothing serving there is nothing to change from;
+      // a serving release that cannot be read counts as a change, so the smoke asks for the full proof.
+      let servingDesign = null;
+      try {
+        const servingId = readReleaseLink(root, 'current');
+        if (servingId) servingDesign = releaseSiteDesign(readRelease(root, servingId).info).design;
+      } catch (error) {
+        servingDesign = 'unreadable';
+        log(`the serving release's site design could not be read (${error.message}); the smoke will require the design proof`);
+      }
+      const designChange = servingDesign !== null && servingDesign !== siteDesign.design
+        ? { serving: servingDesign, candidate: siteDesign.design } : null;
+      log(`candidate ${id} passed V1-V5; boot smoke on 127.0.0.1:${num(opts, 'smoke-port')}`
+        + `${designChange ? ` (site design ${designChange.serving} -> ${designChange.candidate}: \`/\` must render and witness it)` : ''}`);
       const smoke = await smokeStart({
         guard,
         candidate,
@@ -1122,6 +1550,7 @@ async function cmdBuild(opts) {
         port: num(opts, 'smoke-port'),
         paths: smokePaths,
         logFile: join(workspace, 'smoke.log'),
+        designChange,
       });
       log(`smoke: health ${smoke.health}, _buildManifest.js 200, ${smoke.css} 200, pages ${JSON.stringify(smoke.pages)}`
         + `${smoke.authenticated ? ' (beta claim)' : ''}`);
@@ -1140,6 +1569,7 @@ async function cmdBuild(opts) {
         afldbEnv,
         createdBy: 'build',
         migrationHead: gitMigrationHead(checkout, revision),
+        siteDesign: { design: siteDesign.design, source: siteDesign.source },
         createdAt: new Date().toISOString(),
         host: hostname(),
         node: process.version,
@@ -1161,7 +1591,8 @@ async function cmdBuild(opts) {
       if (active.interrupted) throw new Refusal(`interrupted by ${active.interrupted}`);
       const target = await publishWhenFree(root, candidate, id);
       event(root, 'build-pass', { id, revision, buildId, manifest: record.manifest.sha256, workspace });
-      log(`RELEASE READY ${id} (${record.manifest.files} files, manifest ${record.manifest.sha256.slice(0, 12)}…) at ${target}`);
+      log(`RELEASE READY ${id} (${record.manifest.files} files, manifest ${record.manifest.sha256.slice(0, 12)}…) at ${target}; `
+        + `site design ${siteDesign.design} (${siteDesign.source})`);
       log(`next: node deploy/release.mjs promote ${id} --attended${rootArg(root)}`);
       return 0;
     } catch (error) {
@@ -1503,10 +1934,23 @@ export async function cmdPromote(opts, id, now = Date.now, access = ACCESS_PATHS
 
 function promoteUnderLinksLock(opts, id, now, root, notAfter, holdId, access) {
   return withLock(root, 'links', 'promote', async () => {
-    const { drift } = await verifyRelease(root, id);
+    const { info, drift } = await verifyRelease(root, id);
     reportDrift(id, drift);
     const current = readReleaseLink(root, 'current');
     if (current === id) throw new Refusal(`${id} is already current`);
+    // AFLDB-ISSUE-388: a design change is never promoted by accident. A serving release with no siteDesign reads as classic.
+    const accept = opts['accept-site-design'] ?? null;
+    if (accept !== null && !isSiteDesign(accept)) throw new Refusal(`--accept-site-design must be one of ${SITE_DESIGN_NAMES.join(', ')}`);
+    const candidateDesign = releaseSiteDesign(info);
+    const servingDesign = current ? releaseSiteDesign(readRelease(root, current).info) : null;
+    log(`site design: serving ${servingDesign ? `${servingDesign.design} (${servingDesign.source})` : '(no current release)'}, `
+      + `candidate ${candidateDesign.design} (${candidateDesign.source})`);
+    const designVerdict = servingDesign ? evaluatePromoteDesign({ serving: servingDesign, candidate: candidateDesign, accept }) : null;
+    if (designVerdict) {
+      if (!designVerdict.ok) throw new Refusal(designVerdict.message);
+      log(designVerdict.message);
+    }
+    if (accept !== null && !designVerdict?.change) log('--accept-site-design ignored: the site design does not change');
     if (current && !opts['no-live']) {
       const live = serviceRelease(opts);
       const want = realpathSync(join(root, 'releases', current));
@@ -1524,6 +1968,7 @@ function promoteUnderLinksLock(opts, id, now, root, notAfter, holdId, access) {
     if (current) switchLink(root, 'previous', `releases/${current}`);
     switchLink(root, 'current', `releases/${id}`);
     event(root, 'promote', { id, previous: current, attended: true, hostGateSkipped: gate.skipped, window: gate.window,
+      siteDesign: { from: servingDesign?.design ?? null, to: candidateDesign.design, changed: designVerdict?.change ?? false },
       ...(notAfter !== null ? { notAfter } : {}), ...(hold !== null ? { accessHold: hold } : {}) });
     log(`PROMOTED ${id}; previous ${current ?? '(none)'}. The running service is unchanged until it restarts.`);
     // R6 r13 (Astra MED 1): a held promotion prints only the leased restart, never the bare one.
@@ -1566,6 +2011,15 @@ async function cmdRollback(opts) {
     log(`ledger: ${ledger.message}`);
     if (!ledger.ok) throw new Refusal(`rollback: ${ledger.message}`);
     const gate = runHostGate(opts, 'rollback');
+    // AFLDB-ISSUE-388: informational only; the emergency path is never gated by a design change.
+    try {
+      const to = releaseSiteDesign(info);
+      const from = current ? releaseSiteDesign(readRelease(root, current).info) : null;
+      log(`site design: ${from ? `${from.design} -> ` : ''}${to.design}${from && from.design !== to.design
+        ? '; after the restart run site-design-check --expect ' + to.design + ', then re-save the prior design in admin (docs/deployment.md)' : ''}`);
+    } catch (error) {
+      log(`site design not read: ${error.message}`);
+    }
     event(root, 'rollback-start', { id: target, from: current });
     switchLink(root, 'current', `releases/${target}`);
     if (current) switchLink(root, 'previous', `releases/${current}`);
@@ -1654,6 +2108,15 @@ async function cmdStatus(opts) {
   const prev = describe(previous);
   log(`current  ${cur.id ?? '(none)'}${cur.id ? ` revision ${cur.revision} BUILD_ID ${cur.buildId} ${cur.afldbEnv}` : ''}`);
   log(`previous ${prev.id ?? '(none)'}${prev.id ? ` revision ${prev.revision} BUILD_ID ${prev.buildId}` : ''}`);
+  if (cur.id) {
+    // AFLDB-ISSUE-388: the serving release's design; a release with no record (every pre-388 release) reads as classic.
+    try {
+      const design = releaseSiteDesign(readRelease(root, cur.id).info);
+      log(`design   ${design.design} (source ${design.source})`);
+    } catch (error) {
+      problems.push(`site design unreadable: ${error.message}`);
+    }
+  }
   if (!cur.id) problems.push('no current release');
   if (opts.expect && opts.expect !== cur.id) problems.push(`current is ${cur.id}, expected ${opts.expect}`);
 
@@ -1859,6 +2322,9 @@ async function cmdAdopt(opts) {
   const afldbEnv = required(opts, 'afldb-env');
   checkRootOutsideCheckout(root, checkout);
   checkRevision(checkout, revision);
+  // AFLDB-ISSUE-388: the adopted bundle has no resolver record; it is recorded as classic unless the operator says otherwise.
+  const adoptedDesign = opts['site-design'] ?? 'classic';
+  if (!isSiteDesign(adoptedDesign)) throw new Refusal(`--site-design must be one of ${SITE_DESIGN_NAMES.join(', ')}`);
   const source = join(checkout, STANDALONE);
   if (!existsSync(join(source, 'server.js'))) throw new Refusal(`${source}/server.js not found`);
   return withLock(root, 'build', 'adopt', async () => {
@@ -1898,6 +2364,7 @@ async function cmdAdopt(opts) {
       afldbEnv,
       createdBy: 'adopt',
       migrationHead: gitMigrationHead(checkout, revision),
+      siteDesign: { design: adoptedDesign, source: 'adopted' },
       createdAt: new Date().toISOString(),
       host: hostname(),
       adoptedFrom: source,
@@ -1959,7 +2426,9 @@ export function parseArgs(argv) {
 
 export async function main(argv) {
   const { command, args, opts } = parseArgs(argv);
-  if (process.platform !== 'linux') throw new Refusal('the release route runs on the Linux host only');
+  // The two site-design commands only read HTTP and the env file; tests/sync-dev-remote.test.sh runs them on a workstation shell too.
+  const readOnlyAnywhere = command === 'site-design-check' || command === 'site-design-gate';
+  if (process.platform !== 'linux' && !readOnlyAnywhere) throw new Refusal('the release route runs on the Linux host only');
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => onSignal(signal));
   // A dropped SSH session turns writes to the terminal into EIO; keep cleaning up regardless.
   process.stdout.on('error', () => {});
@@ -1973,8 +2442,10 @@ export async function main(argv) {
     case 'adopt': return cmdAdopt(opts);
     case 'host-gate': return cmdHostGate(opts);
     case 'check-node-modules': return cmdCheckNodeModules(opts);
+    case 'site-design-check': return cmdSiteDesignCheck(opts);
+    case 'site-design-gate': return cmdSiteDesignGate(opts);
     default:
-      console.error('usage: node deploy/release.mjs build|verify|promote|rollback|status|adopt|host-gate|check-node-modules [options]; see the file header');
+      console.error('usage: node deploy/release.mjs build|verify|promote|rollback|status|adopt|host-gate|check-node-modules|site-design-check|site-design-gate [options]; see the file header');
       return 2;
   }
 }

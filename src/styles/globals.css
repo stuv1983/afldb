@@ -1938,3 +1938,56 @@ details.admin-section > summary h2 {
     bottom: var(--tabbar-height, 3.5rem);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Design preview banner (AFLDB-ISSUE-388). Rendered only while Draft Mode is
+   on, for a super admin previewing a site design, so no ordinary page carries
+   it. A printer's proof strip: inverted ink with a gold rule, the one place on
+   the site that says "this page is not what the public sees".
+   -------------------------------------------------------------------------- */
+.preview-banner {
+  background: var(--text);
+  color: var(--text-invert);
+  border-bottom: 3px solid var(--accent-subtle);
+  font-size: 0.85rem;
+}
+
+.preview-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.preview-banner-mark {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  padding: 0.05rem 0.4rem;
+}
+
+.preview-banner-text {
+  margin: 0;
+  flex: 1;
+}
+
+.preview-banner-exit {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.preview-banner-exit:hover { background: rgba(255, 255, 255, 0.08); }
+.preview-banner-exit:focus-visible { outline: 2px solid var(--accent-subtle); outline-offset: 2px; }
+.preview-banner-exit:disabled { cursor: progress; opacity: 0.7; }
+
+@media (max-width: 640px) {
+  .preview-banner-mark { display: none; }
+}
