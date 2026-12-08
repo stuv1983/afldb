@@ -10,8 +10,10 @@ STAMP="$1"; CAND_SHA="$2"; BUNDLE="$3"
 BASE_SHA=ecebec0721939bbed60d4c0ae2f32292e5c56eb8
 C="/mnt/ssd/afldb-i388-p1a-cand-$STAMP"
 B="/mnt/ssd/afldb-i388-p1a-base-$STAMP"
-for W in "$C" "$B"; do if [ -e "$W" ]; then echo "REFUSE: $W exists"; exit 4; fi; done
-for W in "$C" "$B"; do mkdir -m 700 "$W" "$W/p1a"; done
+# CAND_ONLY=1: build only a new candidate workspace (the same-day base of an earlier stamp stays the comparison base).
+if [ "${CAND_ONLY:-}" = 1 ]; then WS=("$C"); else WS=("$C" "$B"); fi
+for W in "${WS[@]}"; do if [ -e "$W" ]; then echo "REFUSE: $W exists"; exit 4; fi; done
+for W in "${WS[@]}"; do mkdir -m 700 "$W" "$W/p1a"; done
 build_one() {
   local W="$1" SHA="$2"
   echo "=== $W start $(date -u +%FT%TZ)"
@@ -46,5 +48,5 @@ build_one() {
   if [ -f site-design.build.json ]; then echo "site-design.build.json: $(cat site-design.build.json)"; fi
 }
 build_one "$C" "$CAND_SHA"
-build_one "$B" "$BASE_SHA"
+if [ "${CAND_ONLY:-}" != 1 ]; then build_one "$B" "$BASE_SHA"; fi
 echo "ALL DONE $(date -u +%FT%TZ)"

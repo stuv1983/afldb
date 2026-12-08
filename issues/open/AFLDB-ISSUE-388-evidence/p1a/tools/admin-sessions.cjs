@@ -39,7 +39,7 @@ async function census(sql) {
       FROM auth_sessions WHERE user_id = ${u.id}`;
   let audit = null;
   try {
-    audit = await sql`SELECT action, count(*)::int AS n FROM auth_audit_log WHERE user_id = ${u.id} GROUP BY action ORDER BY action`;
+    audit = await sql`SELECT action, count(*)::int AS n FROM auth_audit_log WHERE actor_user_id = ${u.id} GROUP BY action ORDER BY action`;
   } catch (e) {
     audit = `unreadable on this role (${e.code || 'error'})`;
   }

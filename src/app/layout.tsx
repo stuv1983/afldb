@@ -184,11 +184,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       {design.effective === 'classic' ? (
       // Classic (plan 3.6): today's JSX unchanged -- no wrapper, attribute or
-      // client boundary. `banner` is null unless Draft Mode is on.
+      // client boundary. `banner` is null unless Draft Mode is on, and it shares
+      // the header's slot so <body> keeps exactly today's six children: an extra
+      // (even null) child changes React's tree-position ids (useId values, the
+      // $ACTION_KEY of form actions) on every page, which the Classic baseline
+      // comparison (plan 5.1) sees.
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        {banner}
-        {header}
+        {banner ? <>{banner}{header}</> : header}
 
         {sidebarLayout ? (
           // Same shape as the admin shell's own nav-beside-content grid

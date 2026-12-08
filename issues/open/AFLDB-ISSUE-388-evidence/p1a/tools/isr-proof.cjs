@@ -74,6 +74,33 @@ async function get(ctx, p) {
   return { path: p, status: r.status(), worker: h['x-afldb-worker'] ?? null, cache: h['x-nextjs-cache'] ?? null,
     cacheControl: h['cache-control'] ?? null, witness: body.includes(WITNESS), at: new Date().toISOString() };
 }
+// One fresh TCP connection per request (agent:false, Connection: close): the cluster balances per connection, so a
+// keep-alive client (Playwright's request context) only ever reaches one worker. Used for item 2.
+function fresh(p) {
+  const http = require('node:http');
+  const u = new URL(BASE + p);
+  if (u.hostname !== '127.0.0.1' && u.hostname !== 'localhost') throw new Error('refuse non-loopback');
+  return new Promise((resolve, reject) => {
+    http.get(u, { agent: false, headers: { connection: 'close', accept: 'text/html', 'x-afldb-run-tag': cfg.runTag,
+      cookie: `afldb_beta=${betaCookie()}; afldb_consent=declined` } }, (res) => {
+      res.resume();
+      res.on('end', () => resolve({ path: p, status: res.statusCode, worker: res.headers['x-afldb-worker'] ?? null,
+        cache: res.headers['x-nextjs-cache'] ?? null, at: new Date().toISOString() }));
+    }).on('error', reject);
+  });
+}
+async function item2() {
+  const out = {};
+  for (const p of [cfg.isrRoute, cfg.clubPath]) {
+    const seen = {}; const answers = [];
+    for (let i = 0; i < 40 && Object.keys(seen).length < 4; i += 1) {
+      const r = await fresh(p); answers.push(r);
+      if (r.cache === 'HIT' && r.worker) seen[r.worker] = r.cache;
+    }
+    out[p] = { workersHit: Object.keys(seen).sort(), requests: answers.length, pass: Object.keys(seen).length >= 2 };
+  }
+  return out;
+}
 function isrEntries(slugPath) {
   const base = path.join(ISR_DIR, slugPath);
   const found = {};
@@ -135,6 +162,17 @@ async function main() {
   const anon = await ctxFor(browser, 'anon');
   const R = cfg.isrRoute; // e.g. /seasons/1964 (3600 s)
 
+  if (process.argv.includes('--item2-only')) {
+    // Re-run of item 2 alone (the first run's item 2 used a keep-alive client and reached one worker only).
+    rec.mode = 'item2-only';
+    rec.steps.item2 = await item2();
+    rec.finishedAt = new Date().toISOString();
+    fs.writeFileSync(path.join(OUT, 'isr-proof-item2.json'), JSON.stringify(rec, null, 2));
+    console.log(`item 2: ${Object.entries(rec.steps.item2).map(([p, v]) => `${p} ${v.pass ? 'PASS' : 'FAIL'} [${v.workersHit}] in ${v.requests}`).join('; ')}`);
+    await browser.close();
+    return;
+  }
+
   if (AFTER) {
     const admin = await login(browser);
     rec.steps.item3AfterWindow = await item3(admin, anon, R);
@@ -154,16 +192,8 @@ async function main() {
   rec.coldSlugs = cold;
   fs.writeFileSync(path.join(OUT, 'cold-slugs.json'), JSON.stringify({ forIsrProof: cold[0], forSiteDesignCheck: cold[1] }, null, 2));
 
-  // Item 2: two or more workers each answer HIT for the hourly and the daily route.
-  rec.steps.item2 = {};
-  for (const p of [cfg.isrRoute, cfg.clubPath]) {
-    const seen = {};
-    for (let i = 0; i < 40 && Object.keys(seen).length < 4; i += 1) {
-      const r = await get(anon, p);
-      if (r.cache === 'HIT' && r.worker) seen[r.worker] = r.cache;
-    }
-    rec.steps.item2[p] = { workersHit: Object.keys(seen).sort(), pass: Object.keys(seen).length >= 2 };
-  }
+  // Item 2: two or more workers each answer HIT for the hourly and the daily route (fresh connections).
+  rec.steps.item2 = await item2();
 
   const admin = await login(browser);
   rec.steps.item3 = await item3(admin, anon, R);
