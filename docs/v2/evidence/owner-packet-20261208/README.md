@@ -151,6 +151,8 @@ The opening date is now confirmed inside D-350-1's window (15 Feb – 3 Mar). St
 **Owner (verbatim): "I approve the documented install after the Wednesday 9 December 03:10 AEDT pull completes, provided the recorded
 gate prints GO and the target and script match the reviewed packet."**
 
+**8 Dec, later: `i387-install.sh` was revised after the independent review (C-01). The new bytes are sha256 `435e7245…57abff`; this approval was given for the documented install and the first form `112d65c2…`, and is not treated as covering the revision. The replacement approval text is in [review-fixes-20261208](../review-fixes-20261208/README.md) §6.**
+
 The install is prepared in [closeout-20261208](../closeout-20261208/README.md) §9. The gate is `i387/install-gate.sh` (G1–G6). The
 reviewed script is `deploy/afldb-settle-check.sh` at `c9edcd15`, sha256 `8e3afb35…`, merged in PR #32. The result is recorded in §7 once it runs.
 
