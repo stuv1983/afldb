@@ -1100,7 +1100,21 @@ run_test 'gate: ledger accepts CRLF checksum, refuses drift and reordering' test
 run_test 'gate: .env presence by name never prints values' test_gate_env_presence_never_prints_values
 run_test 'gate: approval window missing/expired/too long/future/open' test_gate_window_states
 run_test 'gate 346: migration-set check is not evaluated under -SkipMigrate' test_346_migration_set_skipped_with_skip_migrate
+# AFLDB-ISSUE-388 (PR #41 re-review): sync-dev.ps1 drops the helper's comment-only lines from the payload. The copy it ships
+# (between the ERR trap and the gate inputs) must hold no comment line and define exactly the functions and variables of
+# deploy/sync-dev-remote.sh (declare -f prints bodies without comments, so any dropped command line would differ).
+helper_defs() { env -i PATH="$PATH" bash --norc --noprofile -c '. "$1"; declare -f; declare -p | grep "^declare -[-a-zA-Z]* AFLDB_PF_"' _ "$1"; }
+test_e2e_payload_helper_matches_file() {
+  local shipped ok=1
+  shipped="$(mktemp)"
+  sed -n '3,/^unset AFLDB_PF_NOW AFLDB_PF_MEMINFO$/p' "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" | sed '$d' > "$shipped"
+  if ! grep -q '^[[:space:]]*#' "$shipped" && (( $(grep -c '^afldb_[a-z_0-9]*() {$' "$shipped") > 20 )) \
+      && diff <(helper_defs "$ROOT/deploy/sync-dev-remote.sh") <(helper_defs "$shipped") > /dev/null; then ok=0
+  else echo "    the shipped helper differs from deploy/sync-dev-remote.sh"; fi
+  rm -f "$shipped"; return $ok
+}
 if [[ -n "${SYNC_DEV_GENERATED_DIR:-}" && -f "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" && -f "$SYNC_DEV_GENERATED_DIR/gen-assess.sh" ]]; then
+  run_test 'e2e 388: shipped helper drops only comment lines (same functions and variables)' test_e2e_payload_helper_matches_file
   run_test 'e2e: READY pin behind tip deploys, migrates exactly, preserves main/stash' test_e2e_ready_pin_deploys_and_preserves
   run_test 'e2e: wrong host blocks before any change' test_e2e_wrong_host_blocks
   run_test 'e2e: branch namespace collision blocks before any change' test_e2e_branch_collision_blocks

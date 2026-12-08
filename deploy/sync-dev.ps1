@@ -275,6 +275,10 @@ if (-not (Test-Path -LiteralPath $remoteHelperPath -PathType Leaf)) {
   throw "Remote deployment helper was not found: $remoteHelperPath"
 }
 $remoteHelper = [IO.File]::ReadAllText($remoteHelperPath) -replace "`r`n", "`n"
+# Comment-only lines are dropped from the payload (AFLDB-ISSUE-388, PR #41 re-review: SSH argument headroom). The helper
+# has no heredocs; tests/sync-dev-remote.test.sh proves the shipped copy defines the same functions and variables as the
+# file (declare -f / declare -p), so no command line is lost.
+$remoteHelper = $remoteHelper -replace '(?m)^[ \t]*#[^\n]*\n', ''
 
 $quotedProjectDir = Escape-BashSingleQuoted $ProjectDir
 $quotedServiceName = Escape-BashSingleQuoted $ServiceName

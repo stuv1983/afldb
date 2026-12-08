@@ -249,13 +249,20 @@ $pinnedGatePayload = & {
   $remotePayload
 }
 Assert-True ($pinnedGatePayload.Length -le 24000) 'the pinned ISSUE-107-gated SSH payload exceeds the enforced safety limit'
-# AFLDB-ISSUE-388: the largest generated variant (pinned, ISSUE-107 gate, accepted design change with the player check).
+# AFLDB-ISSUE-388: the largest generated variant (pinned, ISSUE-107 gate, accepted design change with the player check), with
+# worst-case inputs: the longest design name in SITE_DESIGN_NAMES (deploy/release.mjs), the longest club slug and a long
+# 6-digit-id player slug. It must keep at least 300 characters of headroom for inputs this case does not model.
+$designNames = [regex]::Matches([regex]::Match((Get-Content -Raw (Join-Path $root 'deploy/release.mjs')), 'SITE_DESIGN_NAMES = Object\.freeze\(\[([^\]]+)\]').Groups[1].Value, "'([a-z-]+)'") | ForEach-Object { $_.Groups[1].Value }
+Assert-True ($designNames.Count -ge 2) 'SITE_DESIGN_NAMES could not be read from deploy/release.mjs'
+$longestDesign = $designNames | Sort-Object Length -Descending | Select-Object -First 1
 $largestPayload = & {
-  . $syncScript -WhatIf -RemoteRef 'dev/v2-main' -ExpectedBranch 'dev/v2-main' -ExpectedRevision $pin -Issue107Gate -AcceptSiteDesign 'stats-desk' -SiteDesignPlayer 'jack-dyer-6244' *> $null
+  . $syncScript -WhatIf -RemoteRef 'dev/v2-main' -ExpectedBranch 'dev/v2-main' -ExpectedRevision $pin -Issue107Gate -AcceptSiteDesign $longestDesign -SiteDesignClub 'greater-western-sydney' -SiteDesignPlayer 'christian-petracca-anderson-123456' -SiteDesignSeason 2026 -SiteDesignWorkers 16 *> $null
   $remotePayload
 }
-Assert-True ($largestPayload.Length -le 24000) 'the largest (pinned, gated, accepted) SSH payload exceeds the enforced safety limit'
-Write-Output "payload base64 characters: default $($payload.Length); pinned+Issue107Gate $($pinnedGatePayload.Length); pinned+Issue107Gate+accept+player $($largestPayload.Length) (limit 24000)"
+$largestHeadroom = 24000 - $largestPayload.Length
+Assert-True ($largestPayload.Length -le 24000) 'the largest (pinned, gated, accepted, worst-case inputs) SSH payload exceeds the enforced safety limit'
+Assert-True ($largestHeadroom -ge 300) "the largest SSH payload leaves only $largestHeadroom characters of headroom (at least 300 required)"
+Write-Output "payload base64 characters: default $($payload.Length); pinned+Issue107Gate $($pinnedGatePayload.Length); worst case (pinned+Issue107Gate+accept $longestDesign+long club and player) $($largestPayload.Length), headroom $largestHeadroom (limit 24000)"
 
 # -RestartMethod respawn: one explicit restart method with no sudo invocation anywhere in the generated script.
 $respawnScript = & {
