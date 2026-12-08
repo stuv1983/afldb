@@ -10,7 +10,8 @@ open. Nothing implemented. **P1.0 done 8 Dec 2026** (rev 6: reference export and
 section 5.1). P1a approved by the owner 8 Dec 2026. **Rev 7: P1a implemented (8 Dec 2026), branch
 `claude/issue-388-p1a`, local commits, not pushed; exit criteria run on loopback builds on the DEV host PASS, the
 deployment-dependent ones PENDING owner approval (section 4 row; evidence `issues/open/AFLDB-ISSUE-388-evidence/p1a/`).
-P1a is not exited.**
+P1a is not exited.** **Rev 8 (9 Dec 2026): the three "important" findings of the PR #41 review fixed (owner-approved),
+local commits on `claude/issue-388-p1a`; dispositions 7e.**
 
 ## Revision history
 
@@ -23,6 +24,7 @@ P1a is not exited.**
 | 5 | 8 Dec 2026 | uncommitted | REVIEWED | Owner answered D-388-9: option (a), production tracing on for the design-switch release (sections 3.2, 4, 6, 7b). No other change. |
 | 6 | 8 Dec 2026 | P1.0 commit | REVIEWED | P1.0 executed (section 4 row, 5.1 record): Classic baseline of `ecebec07`, `SHA256SUMS` `8cc99251…d6c4`; normaliser frozen with R5 and R6 (render-varying content) and an email redaction step for committed HTML. No design change. |
 | 7 | 8 Dec 2026 | P1a records commit | REVIEWED | P1a implemented on `claude/issue-388-p1a` (local). Launch review of the P1a plan PASS-WITH-MED (`documentation/plans/PLAN-issue388-site-designs-REVIEW-p1a.md`); dispositions in 7d. Text changes only where implementation evidence required them: 3.2.2 (typegen exemption; config imports a dependency-free leaf), 4 (P1a row status). Design unchanged. |
+| 8 | 9 Dec 2026 | PR #41 fix commits | REVIEWED | Three PR #41 review findings fixed (owner-approved 9 Dec); fix plan reviewed PASS-WITH-MED (7e). 3.2.3: `adopt` records the checkout's resolver record. 3.2.4: the DEV build is pinned to the gated design and checked before the restart (exit 50). 3.5: preview refuses, visibly, on an origin that is not a secure context; known DEV limitation. |
 
 ## 1. Request and decisions
 
@@ -119,15 +121,21 @@ still governed by Theme and Layout); admin-only preview before switching. Decisi
    `--accept-site-design <design>` names the candidate's; the refusal text names both exits (accept, or rebuild
    with `AFLDB_SITE_DESIGN=<serving design>`). A serving release with no `siteDesign` (every pre-388 release)
    reads as `classic`; a candidate built from a pre-388 revision has no record and reads `classic` with
-   `source: "none"`; `adopt` (`release.mjs:1855`) records `classic`, `source: "adopted"` unless
-   `--site-design <design>` is given. One unit case each. `status` prints the serving release's design. The
+   `source: "none"`. `adopt` (`release.mjs` `adoptSiteDesign`, rev 8) records the checkout's
+   `site-design.build.json` when present: its design and source, as `build` does; `env-unready` refused; a
+   `--site-design` that disagrees refused; a record newer than the in-place `BUILD_ID` refused (the resolver writes
+   it before `next build`, so it belongs to a later build that did not finish; the refusal names both exits). Known
+   limit: one-directional, an older record left by a different build is not detected. A checkout with no record (a
+   pre-388 bundle) records `classic`, or `--site-design <design>`, with `source: "adopted"`. One unit case each. `status` prints the serving release's design. The
    restart stays the operator's attended step.
 4. **DEV (`deploy/sync-dev.ps1`).** A new remote step runs **before** `npm run build` (`sync-dev.ps1:353`):
    `resolve-site-design.ts --check` (no write) gives the design the build would bake; the design DEV is serving
    is read from the running service (the `site-design-check` witness reader against `http://127.0.0.1:3100`
    with the minted claim), never from the resolver's own record. Unreachable or ambiguous, or a difference
    without `-AcceptSiteDesign <design>` naming the resolved design: refuse before any build, writing nothing.
-   `source: "env-unready"` is refused outright. After the restart it runs the check below. Cases in
+   `source: "env-unready"` is refused outright. The build then runs as `AFLDB_SITE_DESIGN=<gated design> npm run
+   build` (rev 8), so a selection saved after the gate cannot reach it, and the record it wrote must name the gated
+   design, else exit 50 before the restart. After the restart it runs the check below. Cases in
    `tests/sync-dev-static.test.ps1` and `tests/sync-dev-remote.test.sh`: the gate step precedes the build step;
    a refusal writes nothing; `env-unready` is refused.
 5. **Per-worker check.** New read-only subcommand `node deploy/release.mjs site-design-check --url <base>
@@ -240,7 +248,15 @@ and (C).
     `isSiteDesign` (any known design may be previewed, ready or not); sets the claim cookie (`httpOnly`,
     `sameSite: 'lax'`, `secure: secureCookies()` from `src/lib/cookie-security.ts:25-27`, `path: '/'`, claim
     and cookie expiry 2 h); `(await draftMode()).enable()` (`draft-mode.md:308`); audits
-    `settings.design_preview_started`.
+    `settings.design_preview_started`. **Secure context (rev 8):** a production build's Draft Mode cookie is always
+    `Secure; SameSite=None`, so on an origin that is not a secure context (plain HTTP to a host other than
+    localhost/loopback, judged from the first `x-forwarded-proto` and `x-forwarded-host`/`host` values,
+    `previewOriginIsSecure`) the action refuses after the capability check, with no claim, no Draft Mode and no audit
+    row, and `/admin/settings` shows `[data-preview-insecure]` with the reason and disables the Preview buttons (the
+    note takes the section's last slot, so the secure-path DOM is unchanged). `next dev` is exempt (its cookie is not
+    Secure). **Known DEV limitation:** DEV's LAN origin is plain HTTP, so preview on DEV works only through localhost
+    on the host (or HTTPS); production is HTTPS, and after a release `/admin/settings` there must show no
+    `[data-preview-insecure]`.
   - `src/app/admin/preview-exit-action.ts` (`'use server'`, exit only, listed in `PRE_AUTH_BOUNDARIES` with
     the reason "removes only the caller's own preview cookies; must work after the session or claim has
     ended", as `logout-action.ts` is at `tests/auth.test.ts:1919`): `draftMode().disable()`, deletes the claim
@@ -617,7 +633,7 @@ linking to `/players/compare`; D-388-5 accept per-worker effect with a restart a
 | R4-388-04 | MED | r3 wording: an unreachable or ambiguous serving design refuses unless `-AcceptSiteDesign <resolved>` | `sync-dev-remote.test.sh` 388 cases (Linux 95/95) |
 | R4-388-05 | MED | Recorded staff hashes are a P1.0 record; `/admin` compared as a same-day cand/base pair; `/admin/settings` by removing the declared section, then computed style | p1a `html-compare.json`, `settings-attribution.json` |
 | R4-388-06 | MED | Empty diff conclusive; a non-empty data-route diff is attributed by the paired same-day base | p1a `html-compare.json` |
-| R4-388-07 | MED | No HTTPS origin on DEV (repo `deploy/Caddyfile` and read-only host inspection: Caddy `:8090` only, no `:443`/`:80`); 5.5 run on the host through `http://localhost` of a production build. **Pending owner confirmation** | p1a `isr-proof.json` cookies; preview spec evidence |
+| R4-388-07 | MED | No HTTPS origin on DEV (repo `deploy/Caddyfile` and read-only host inspection: Caddy `:8090` only, no `:443`/`:80`); 5.5 run on the host through `http://localhost` of a production build. **Pending owner confirmation.** Rev 8: the limitation is now visible, not silent (3.5, 7e PR41-1) | p1a `isr-proof.json` cookies; preview spec evidence |
 | R4-388-08 | MED | P1a is reported with a RUN/PENDING table; not marked exited while deployment items are pending | Section 4 P1a row |
 | R4-388-09..12 | LOW | Preview claim epoch constant 1, invalid built constant falls back to Classic; client `location.assign` for full loads, banner after the skip link; `--workers` with no worker header is a FAIL naming `AFLDB_TRACE_REQUESTS`; shared `BUILD_ID` reader; `@next/env` reliance documented in `docs/deployment.md` 3b (no dependency change) | Unit tests; `docs/deployment.md` |
 | R4-388-13 | INFO | Noted | — |
@@ -627,6 +643,25 @@ linking to `/players/compare`; D-388-5 accept per-worker effect with a restart a
 | P1a-F4 | MED (fixed) | Sign-out spec followed the beta gate's redirect off loopback (refused by the black-hole proxy); the signed-out reader now holds a beta claim | `da3744ca`; sign-out PASS |
 | W2b-W-001 | MED | `-SiteDesignPlayer` optional: a changing (or unreadable but accepted) design is refused by the gate without it; an unchanged design skips the post-restart check and says so | `sync-dev-static.test.ps1`, `sync-dev-remote.test.sh` |
 | W2b-W-002 | MED | SSH payload measured: 23,472 base64 characters (23,496 with acceptance) of the 24,000 limit; headroom about 500 characters, noted for P1b | `sync-dev-static.test.ps1` PASS |
+
+### 7e. PR #41 review (9 Dec 2026; the three "important" findings, owner-approved fixes) and the fix-plan review
+
+Fix plan reviewed by `afldb-reviewer` before any edit: PASS-WITH-MED, no CRIT/HIGH (return persisted in
+`.phaneslight/returns/issue388-p1a-fix-20261209/`).
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| PR41-1 | Important | Confirmed (`next/dist/server/async-storage/draft-mode-provider.js:39-40`: Secure unless `NODE_ENV=development`). Fixed: 3.5 "Secure context"; known DEV limitation recorded there and in `docs/deployment.md` 3b | `site-design.test.ts` (origin table, `next dev` exemption), `admin-settings-actions.test.ts` (insecure → refused, no cookie/Draft Mode/audit; localhost and HTTPS → unchanged; capability first); captures `reports/ui-evidence/2026-12-09-issue388-p1a-fix/` (p1a `ADDENDUM-20261209-pr41-fixes.md`) |
+| PR41-2 | Important | Confirmed (`sync-dev.ps1` built with plain `npm run build`, which re-reads the selection). Fixed: build pinned to the gated design, record checked before the restart, exit 50 (3.2.4) | `sync-dev-static.test.ps1` (pinned line, no unpinned build, check after build and before restart, payload of every variant); `sync-dev-remote.test.sh` 3 new e2e cases |
+| PR41-3 | Important | Confirmed (`adopt` ignored the checkout's record). Fixed: `adoptSiteDesign` (3.2.3) | `deploy-release.test.ts` unit case and 3 spawn cases (record recorded, disagreement and env-unready refused, nothing created) |
+| F-001 | MED | Accepted: the reason travels as a prop (`previewBlockedReason`); the client never imports `site-design.ts` (server-only) | typecheck |
+| F-002 | MED | Accepted: migration-only assertion matches the pinned form; "no unpinned build" added; markers repointed; npm stub writes the record only for `run build` | static and remote suites |
+| F-003 | MED | Accepted: every variant measured before and after; one-line `node -e` check; limit unchanged. Largest (pinned, ISSUE-107 gate, accepted design, player) 23,692 → 23,792; default 23,472 → 23,576 | `sync-dev-static.test.ps1` prints and asserts the sizes |
+| F-004 | MED | Accepted: strict `>`, missing `BUILD_ID` is a Refusal, refusal names both exits, tests set mtimes | `deploy-release.test.ts` |
+| F-005 | LOW | Accepted: `previewBlockedReason` returns null under `next dev` | unit case |
+| F-006 | LOW | Accepted: the capture uses its own route guard (no black-hole proxy) allowing only the host under test | capture record |
+| F-007 | INFO | Recorded as the known limit in 3.2.3 | Text |
+| F-008 | INFO | Accepted: existing 388 entry updated; R4-388-07 stays pending owner confirmation, now with the limitation visible in the UI | Records |
 
 ## 8. Risks
 
