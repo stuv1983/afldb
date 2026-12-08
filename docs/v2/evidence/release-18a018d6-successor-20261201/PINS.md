@@ -19,6 +19,7 @@ Every value below was derived with read-only Git from Git objects (`git rev-pars
 `git show <rev>:<path> | sha256sum` for the bytes), never from a working tree. The same commands reproduce the old 17822b29 pins
 exactly (`DELTA` `a5a86e97…`, `DELTA_EXEC` `519f54c5…`, `TREE_APP` `a8c3623f…`), which validates the method.
 
+(History, as of D4 amended on 2 Dec: this paragraph and the tables of sections 1, 2 and 2a name `a21eeb05` as CAND. The current CAND is `24a21815` and its values are in the opening paragraph and section 2b; review finding B-07.)
 Roles: **CAND** `a21eeb05c18f9885bb7fc7605e056a92201f23de` (the release candidate; was `18a018d6c0862f4bf4c24e3f352ece3607bfff65`); **BASE**
 `1175f212491f92d5bf81b080a00a683646839cbd` (`main` and the peeled `afldb-gate-reviewed`, tag object `a9cbdb93`, 2 Dec; was `dbbfc524`, tag object `bab01eb0`; history only: in the dated packet PREP is class L, read on the day by RUNBOOK §0a, never a literal); **OLD** `17822b29e6de2b6248cd7ada4221800fd81e0003` (stale candidate);
 **SERVE** `7d92042fd11010eaa20966e2f49ae7a93e286568` (serving, rollback target); **TESTED** `6953898083f184e9624996dc97b74884e5262250`
@@ -122,7 +123,7 @@ on both (observed on the restored 7 Dec production dump before and after the run
 ## 3. Owner-path pins at REV `3ba4f3ea` (dated packet, 2 Dec)
 
 **CAND5 (8 Dec):** `P_ACCEPT`, `P_PHASE4`, `P_BACKUP` and `P_OWNERCHECKS` are byte-identical at `3ba4f3ea`, `24a21815`, `9b4931dd` and the
-CAND5 `SREV4` `95cb6bb4` (re-checked 8 Dec). The verify packet is NOT touched by this re-pin: at `24a21815` and after, its manifests hash to
+CAND5 re-pin `SREV4` `95cb6bb4` (re-checked 8 Dec; the review-fix `SREV4` `0da4fe66` changes only `scripts/r1-m119-migrate.sh`, its manifest and one harness, so these four are identical there too). The verify packet is NOT touched by this re-pin: at `24a21815` and after, its manifests hash to
 `P_VERIFY` `f0b2da80…` and `P_BUNDLE` `a3682630…` (the 4 Dec qualify-before-sitting form, RUNBOOK §5 item 2), which is what
 `OWNER-PROCEDURE.md` names; the table below is the 2 Dec dated state.
 
@@ -156,6 +157,8 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 | `ws-accept` authority | `main` = `afldb-gate-reviewed` = `CK` | L: owner moves the tag after any merge |
 
 ## 5. The new packet's own pins
+
+**Review fixes (8 Dec, later):** `SREV4` = `0da4fe661c6d6700753ddcb97b0d1dac35ec1589` and the `scripts/SHA256SUMS` digest `64592b3393afb5a49d548457eb79c674f474104013ea5c56ce2a03134dc1a199` (14 members, 15 entries). Against the re-pin below, one member differs: `r1-m119-migrate.sh` (`512c4080…` → `affbd55a7969f3fcb708cb2d41f71ea0a33658cc760f3ea438802d41462eab73`; findings B-01 and B-02 of the independent review, [review-fixes-20261208](../review-fixes-20261208/README.md)). The other thirteen member hashes, CAND `24a21815` and every class C pin of §2b are unchanged. Superseded: the re-pin pair below.
 
 **CAND5 re-pin (8 Dec):** `SREV4` = `95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e` and the `scripts/SHA256SUMS` digest `71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392`
 (14 members, 15 entries; [REPIN.diff](evidence/repin-cand5-20261208/REPIN.diff) shows every member against the dated `3ba4f3ea`). Superseded:
