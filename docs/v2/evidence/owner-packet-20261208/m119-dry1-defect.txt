@@ -1,0 +1,35 @@
+m119 dry run 1 (streamanator /mnt/ssd/afldb/workspaces/repin-cand5-m119-dry-20261208T040351Z), kept before the workspace was deleted on 8 Dec 2026.
+This run found the pg_restore --list | grep -q SIGPIPE defect (re-pin finding F-101); the dry-run logs were not committed.
+Defective r1-m119-migrate.sh sha256 79286393a458f0b587869cb4a638a3164bfde6b0fc266acf4826ec94799730ca
+Fixed (committed b533c461+) sha256 512c40803c0baca3b79e914e0d8fd5b609ef0c2dabf1542c4959e07621eb08b8
+
+== state.txt at the end of dry run 1 (database left at 118: the apply never ran)
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+
+== diff defective -> fixed
+--- dry1/r1-m119-migrate.sh
++++ committed/r1-m119-migrate.sh
+@@ -200,7 +200,7 @@
+   echo "PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's"
+ }
+ m119_backup() { # CHECKOUT ENVFILE PARENT: a fresh backup by the checkout's tools/maintenance/backup.sh into a NEW directory
+-  local chk=$1 envf=$2 bd out n dump
++  local chk=$1 envf=$2 bd out n dump toc
+   m119_state "$envf" 118 || return 1
+   bd=$3/afldb-r1-m119-pre-$(date -u +%Y%m%dT%H%M%SZ)
+   [ ! -e "$bd" ] || { echo "STOP $bd already exists; nothing was changed"; return 1; }
+@@ -211,7 +211,8 @@
+   n=$(find "$bd" -maxdepth 1 -type f -name "$M_DB-*.dump" | wc -l)
+   [ "$n" = 1 ] || { echo "STOP $bd holds $n $M_DB-*.dump files, not exactly one; nothing was migrated"; return 1; }
+   dump=$(find "$bd" -maxdepth 1 -type f -name "$M_DB-*.dump")
+-  pg_restore --list "$dump" 2> /dev/null | grep -q "^;[[:space:]]*dbname: $M_DB\$" || { echo "STOP pg_restore --list does not name dbname $M_DB in $dump; nothing was migrated"; return 1; }
++  # captured first: under pipefail a `| grep -q` that exits at its match SIGPIPEs pg_restore and fails the test (m119 rehearsal dry run 1)
++  toc=$(pg_restore --list "$dump" 2> /dev/null) && grep -q "^;[[:space:]]*dbname: $M_DB\$" <<< "$toc" || { echo "STOP pg_restore --list does not name dbname $M_DB in $dump; nothing was migrated"; return 1; }
+   (cd "$bd" && sha256sum "$(basename "$dump")" > SHA256SUMS) && printf '%s\n' "$M_DIGEST" > "$bd/LEDGER-118-DIGEST" || { echo "STOP cannot write the backup records in $bd; nothing was migrated"; return 1; }
+   echo "M119 BACKUP DONE $bd $(basename "$dump") sha256 $(cut -c1-64 "$bd/SHA256SUMS") ledger-digest ${M_DIGEST:0:16} (the 118 state; nothing migrated)"
+ }
