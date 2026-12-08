@@ -23,13 +23,16 @@
 #     clone /d/dev/afldb -> a FIXTURE clone and the authority URL -> a FIXTURE bare origin (alternates onto this worktree's object store;
 #     every fixture ref, tag and synthetic commit lives only in the private directory; nothing is pushed or contacted). Matching: main =
 #     the peeled tag = the clone's origin/main and HEAD = T (the commit under test, standing in for the reviewed merge) -> PREP VERIFIED T.
-#     Stale and broken: the tag still at the PREVIOUS merge d28d7160 after main moved; main and tag moved but the clone not fetched; the
+#     Stale and broken: the tag still at the PREVIOUS merge 9b4931dd (CAND5 re-pin; was d28d7160) after main moved; main and tag moved but the clone not fetched; the
 #     clone HEAD not main; a synthetic main whose scripts manifest is not the section 0 pin; a squash-like main without SREV4 (1175f212);
 #     ls-remote failing; another origin URL; no SUCC4 -> PREP STOP or refused, PREP unset. A lightweight tag is read as the checker reads
 #     it. A later commit on main (an approval commit) verifies after a fetch with no new literal. Rows 0, 3 and 5 carry ": ${PREP:?}"
 #     and are refused, with nothing run, in a shell where section 0a did not pass; rows 3 and 5 send the verified PREP; row 0 is refused
 #     when the clone HEAD is no longer PREP. Row 0's expected pending list follows the staged SITTING_DATE literal (PENDING: five inputs;
 #     dated: approval and endpoint only), and N-ws re-dates whatever literal the staged p2 carries.
+#   * CAND5 re-pin (8 Dec 2026): row 5a (migration 119) prints two arm commands, A1 backup <HOLD_ID> and A2 apply <HOLD_ID> <BACKUP_DIR>;
+#     each as printed must send exactly r1-m119-migrate.sh at SREV4 with those arguments (A2 under MSYS_NO_PATHCONV=1, as row 7), and
+#     each is refused in a shell without SUCC4. Release ids are 24a21815706d-<BUILD_ID>.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/printed/<RID>-run.txt
 set -uo pipefail; export LC_ALL=C
 T=${1:?commit}; RID=${2:?rid}
@@ -59,13 +62,13 @@ unstage() { # OUTPUT: remove the staging directory the section 0 block made in t
   local d; d=$(sed -n 's/^SUCC4 VERIFIED \(\/tmp\/afldb-d4-succ\.[A-Za-z0-9]\{6\}\)\/x\/docs\/.*/\1/p' <<< "$1")
   if [ -n "$d" ] && [ -d "$d" ]; then rm -r -- "$d" && NSTG=$((NSTG+1)); fi; }
 SUBS() { sed -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
-  -e "s|<LOG>|/home/arm/afldb-build-a21eeb05.log|g" -e "s|<NEW_ID>|a21eeb05c18f-PrintedCheckBuild0000|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
+  -e "s|<LOG>|/home/arm/afldb-build-24a21815.log|g" -e "s|<NEW_ID>|24a21815706d-PrintedCheckBuild0000|g" -e "s|<BACKUP_DIR>|/home/arm/backups/afldb-r1-m119-pre-20261208T000000Z|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
   -e "s|<NEW_BUILD>|PrintedCheckBuild0000|g" -e "s|<SREV4>|$SREV4|g" -e "s|<manifest digest>|$MAN|g" -e 's|`||g' -e 's|^ *R[12]: ||'; }
 # Dated packet, section P fixture: a bare origin and a no-checkout clone (alternates onto this worktree's object store); main = the peeled
 # annotated tag = T. PB0 is the printed section 0a block; pblock prints it with the clone and the authority URL replaced by the fixture's.
 PB0=$(awk '/^unset PREP /{f=1} f&&/^```$/{exit} f{print}' <<< "$RB")
 echo "[PREP BLOCK] $(wc -l <<< "$PB0") lines, sha256 $(printf '%s\n' "$PB0" | sha256sum | cut -c1-16)"
-PREV_MERGE=d28d716007e681a3d13329fa27672fd068416b9c; PRE7=1175f212491f92d5bf81b080a00a683646839cbd; CANDX=a21eeb05c18f9885bb7fc7605e056a92201f23de
+PREV_MERGE=9b4931ddf6b6972f1c24450eeda14db9684b51f6; PRE7=1175f212491f92d5bf81b080a00a683646839cbd; CANDX=a21eeb05c18f9885bb7fc7605e056a92201f23de
 FX=$W/fx; FXB=$FX/origin.git; FXC=$FX/clone; mkdir "$FX"
 OBJ=$(git -C "$WT" rev-parse --path-format=absolute --git-common-dir)/objects
 fxg() { git -C "$FXB" -c user.name=FIXTURE -c user.email=fixture@invalid "$@"; }
@@ -79,9 +82,9 @@ fxset() { # MAIN TAG(annotated; 'light:<sha>' for a lightweight tag) CLONE-ORIGI
     && git -C "$FXC" update-ref refs/remotes/origin/main "$3" && git -C "$FXC" update-ref refs/heads/main "$4"; }
 # the arm rows: order, script, expected args after `bash -s --` (rows 3 and 5 send the section 0a PREP, here T)
 ARM=("3|r1-p1-precheck.sh|$T" "4|r1-rawhead.sh|baseline 1897" "5|r1-p2-ff.sh|$T 0123456789abcdef0123456789abcdef"
-     "6|r1-p3-build.sh|0123456789abcdef0123456789abcdef" "7|r1-p3b-build-check.sh|/home/arm/afldb-build-a21eeb05.log" "8|r1-p4-gate-promote.sh|a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef"
-     "10|r1-p5-accept.sh|a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef" "11|r1-rawhead.sh|check 1897"
-     "12|r1-p6-observe.sh|a21eeb05c18f-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef")
+     "6|r1-p3-build.sh|0123456789abcdef0123456789abcdef" "7|r1-p3b-build-check.sh|/home/arm/afldb-build-24a21815.log" "8|r1-p4-gate-promote.sh|24a21815706d-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef"
+     "10|r1-p5-accept.sh|24a21815706d-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef" "11|r1-rawhead.sh|check 1897"
+     "12|r1-p6-observe.sh|24a21815706d-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef")
 for e in "${ARM[@]}"; do
   IFS='|' read -r o scr args <<< "$e"; c=$(row "$o" | SUBS)
   [ -n "$c" ] && grep -qF ': "${SUCC4:?}" && ' <<< "$c" && grep -qF "\"\$SUCC4/$scr\"" <<< "$c" || { no "row $o: the printed command lacks the SUCC4 prefix or does not select \"\$SUCC4/$scr\": [$c]"; continue; }
@@ -100,6 +103,20 @@ for e in "${ARM[@]}"; do
   o2=$(printf '%s\n' "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1)
   if grep -q 'SUCC4' <<< "$o2" && ! grep -qx 'ROW-EXIT=0' <<< "$o2" && [ ! -s "$W/ssh.log" ]; then ok "row $o in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called"
   else no "row $o without SUCC4: $(tr '\n' '|' <<< "$o2" | tail -c 200)"; fi
+done
+# CAND5 re-pin: row 5a, A1 backup and A2 apply (the cell holds both; take the two arm commands)
+AC=$(row 5a); A1=$(sed -n 's/^A1: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS); A2=$(sed -n 's/.* A2: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS)
+ACMD=("$A1" "$A2"); AARG=("backup 0123456789abcdef0123456789abcdef" "apply 0123456789abcdef0123456789abcdef /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z")
+want=$(git -C "$WT" show "$SREV4:$P/scripts/r1-m119-migrate.sh" | tr -d '\r' | sha256sum | cut -c1-64)
+for i in 0 1; do
+  c=${ACMD[$i]}; : > "$W/ssh.log"; o1=$(printf '%s\n' "$BLOCK" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o1"
+  if [ -n "$c" ] && grep -qF ': "${SUCC4:?}" && ' <<< "$c" && grep -qF '"$SUCC4/r1-m119-migrate.sh"' <<< "$c" && { [ $i = 0 ] || grep -qF 'MSYS_NO_PATHCONV=1 $S bash -s --' <<< "$c"; } \
+    && grep -qx 'ROW-EXIT=0' <<< "$o1" && grep -qx "SSH-ARGS bash -s -- ${AARG[$i]}" "$W/ssh.log" && grep -qx "SSH-STDIN $want" "$W/ssh.log" && [ "$(grep -c '^SSH-ARGS' "$W/ssh.log")" = 1 ]
+  then ok "row 5a A$((i+1)) as printed: sends exactly r1-m119-migrate.sh at SREV4 (sha256 ${want:0:16}) with 'bash -s -- ${AARG[$i]}'"
+  else no "row 5a A$((i+1)): [$c] $(tr '\n' '|' <<< "$o1" | tail -c 200) $(tr '\n' '|' < "$W/ssh.log")"; fi
+  : > "$W/ssh.log"; o2=$(printf '%s\n' "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1)
+  if [ -n "$c" ] && grep -q 'SUCC4' <<< "$o2" && ! grep -qx 'ROW-EXIT=0' <<< "$o2" && [ ! -s "$W/ssh.log" ]; then ok "row 5a A$((i+1)) in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called"
+  else no "row 5a A$((i+1)) without SUCC4: $(tr '\n' '|' <<< "$o2" | tail -c 200)"; fi
 done
 # rollback row R: R1 links, R2 verify (the cell holds both; take the two arm commands)
 RC=$(row R); R1=$(sed -n 's/^R1: `\([^`]*\)`.*/\1/p' <<< "$RC" | SUBS)

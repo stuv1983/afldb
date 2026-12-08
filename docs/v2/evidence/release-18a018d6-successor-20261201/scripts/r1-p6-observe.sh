@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p6-observe.sh at 18a018d6, sha256 7288411cc13c37da2767114fe32f626ccff22bd6555304034d61bbdc1a1cfe1f.
-# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (accepted after a rollback).
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 24a21815706dbff29991bb2bdd32cab253f498db (release id prefix 24a21815706d-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (accepted after a rollback).
 # Executable changes: the NEW_ID pattern is ^(18a018d6c086-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$; nothing else.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the NEW_ID pattern names a21eeb05c18f-; nothing else.
 # DATED PACKET (2026-12-02; comment only; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Only the role comment changed (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No code change.
-# Release a21eeb05, block P6: the full observation, about 31 minutes, READ-ONLY, in ONE connection: four ticks 10 minutes apart
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the NEW_ID prefix 24a21815706d-.
+# Release 24a21815, block P6: the full observation, about 31 minutes, READ-ONLY, in ONE connection: four ticks 10 minutes apart
 # (t+0, +10, +20, +30) then release.mjs status (plain form, no events.log write). Each tick requires: ActiveState active, NRestarts 0,
 # InvocationID = the owner's restart, the primary still running in releases/<NEW_ID>, loopback /api/health "status":"ok",
 # /seasons/2026 and /brownlow/2026 200 with exactly one document <title> equal to the expected text (outside <script> and <svg>;
@@ -59,7 +60,7 @@ set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
 C=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$C"
-NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^(a21eeb05c18f-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$ ]]   # the second form after a rollback
+NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^(24a21815706d-[A-Za-z0-9_-]{1,64}|7d92042fd110-XWruOm_9nLCSMY8nGPqYU)$ ]]   # the second form after a rollback
 INV0=${2:?InvocationID}; [[ $INV0 =~ ^[0-9a-f]{32}$ ]]
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
 P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}

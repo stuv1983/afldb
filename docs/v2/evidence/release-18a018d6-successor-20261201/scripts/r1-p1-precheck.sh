@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-p1-precheck.sh at 18a018d6, sha256 95adf6290446275b41b721a319b082e9fdcf4feb61ba8788c4bbc33c367d89b9.
-# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = a21eeb05c18f9885bb7fc7605e056a92201f23de (release id prefix a21eeb05c18f-); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate, prefix 17822b29e6de-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target).
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 24a21815706dbff29991bb2bdd32cab253f498db (release id prefix 24a21815706d-); OLD = 17822b29e6de2b6248cd7ada4221800fd81e0003 (the stale candidate, prefix 17822b29e6de-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target).
 # Executable changes: CAND constant is 18a018d6, new OLD constant (17822b29); the start-HEAD allowed set is {SERVE, OLD, CAND} (STOP otherwise); RECORD lines for any existing releases/17822b29e6de-* and releases/18a018d6c086-* (never promoted); message wording only elsewhere.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (PENDING: STOP before anything is read); the shared D4 amended checks block; the start checkout (HEAD in {SERVE, OLD, CAND}, branch main, `git status` exit 0 with empty porcelain) is established BEFORE any checkout tool runs and re-checked at the end (HEAD unchanged); an inactive service or NRestarts other than 0 STOPs before any PASS (r1_service_state); RECORD prefixes include a21eeb05c18f- and 18a018d6c086-.
 # DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: SITTING_DATE='2026-12-02'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
-# Release a21eeb05 (attended, D4 successor sitting; date and window PENDING owner approval), block P1: verify the ACTUAL serving release before any change. PRODUCTION, as arm,
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal (comments 24a21815); RECORD prefixes add 24a21815706d; .env must name AFLDB_OWNER_DATABASE_URL exactly once (count only; row 5a); the ledger may be 118 or 119 (an earlier sitting's row 5a); SITTING_DATE back to 'PENDING'; the checks-block comment names r1-m119-migrate.sh.
+# Release 24a21815 (attended, D4 successor sitting; date and window PENDING owner approval), block P1: verify the ACTUAL serving release before any change. PRODUCTION, as arm,
 # READ-ONLY (one read-only transaction through the backup role; nothing written; no sudo).
 # Expected state = Sunday's accepted A1 (SITTING-A1-A2-20261122.md) plus nothing since:
 #   current  -> releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU (revision 7d92042f, BUILD_ID XWruOm_9nLCSMY8nGPqYU) = the ROLLBACK TARGET
@@ -15,13 +16,13 @@
 #   restart InvocationID 342040625f6d4012a35d598dfbf9afe6 (Sun 22 Nov 14:42:40) unless the owner names a later, explained one;
 #   two workers with AFLDB_WORKER_ID 1 and 2; revalidation names present and non-empty in the primary and both workers.
 #   checkout /home/arm/projects/afldb on main, clean, HEAD 7d92042f (SERVE), or 17822b29 (OLD: the 24 Nov P2 left the checkout there),
-#   or a21eeb05 (CAND: an earlier attempt of this release already fast-forwarded it); STOP for any other HEAD;
+#   or 24a21815 (CAND: an earlier attempt of this release already fast-forwarded it); STOP for any other HEAD;
 #   origin/main (ls-remote) = PREP, the tip the owner confirms at the start (read and verified on the day by RUNBOOK section 0a); PREP must descend from
-#   CAND a21eeb05 (checked in P2). The release builds CAND exactly, never PREP.
+#   CAND 24a21815 (checked in P2). The release builds CAND exactly, never PREP.
 #   .env: beta gate on, AFLDB_WORKERS=2, PORT absent or 3100, both revalidation names once and non-empty (Sunday's E2), tracing off.
-#   The backup DSN password contains neither "%" nor "\" (count-only): the a21eeb05 backup.sh percent-decodes it, so this proves
+#   The backup DSN password contains neither "%" nor "\" (count-only): the 24a21815 backup.sh percent-decodes it, so this proves
 #   the first scheduled backup under the fast-forwarded checkout passes the same credential bytes as today.
-#   ledger 118; 2026 Brownlow published revision 3 (183 rows, 1,242 votes, 14 ineligible); lists every season with votes that the
+#   .env names AFLDB_OWNER_DATABASE_URL exactly once (count only; row 5a). Ledger 118, or 119 after an earlier sitting's row 5a; 2026 Brownlow published revision 3 (183 rows, 1,242 votes, 14 ineligible); lists every season with votes that the
 #   accepted-row rule hides (ISSUE-367 live controls for r1-rawhead.sh; "none" means only repository test evidence applies).
 # Run (workstation Git Bash, one connection; never at minute :16-:18):
 #   tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- <PREP 40 hex> [<expected InvocationID>]
@@ -81,7 +82,7 @@ serving_identity() { # unit release-dir supervisor-sha256 [proc-root]
 }
 
 # --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
-# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
+# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh, r1-rollback.sh and r1-m119-migrate.sh. Each check prints PASS only on its own success path and
 # returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
 # set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
 r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
@@ -128,14 +129,14 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 
 # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; P1 then STOPs before it reads anything. A value
 # is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
-SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
+SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
 
 main() {
 set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; SC=systemctl
 CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
-SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
+SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; CAND=24a21815706dbff29991bb2bdd32cab253f498db
 CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; CUR_BUILD=XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
 SUP_OLD=d82f24c48e2bc310857826e8fecc2e5ad90381ec3267c0d1ddba5ae19a822865
 ROUTE_SHA=14942fc53421ff60eddb738b338e7a3db38a22429839fb4eabd8978edea1f5ff; UNIT_SHA=a3444840e0bd5f94ea05ea4b01508e0e8209d65ae452be665c1049c6b34e149a
@@ -176,7 +177,7 @@ r1_start_checkout "$CHK" "$SERVE" "$OLD" "$CAND" || exit 1
 [ "$(git rev-parse HEAD)" = "$HEAD0" ] || { echo "STOP checkout HEAD moved during P1 (was $HEAD0)"; exit 1; }
 [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$PREP" ]; echo "PASS origin/main = PREP $PREP (ls-remote)"
 [ -z "$(ls "$ROOT"/*.lock 2>/dev/null || true)" ];            echo "PASS no release locks"
-for PFX in 17822b29e6de 18a018d6c086 a21eeb05c18f; do   # the stale OLD, the superseded 1 Dec CAND and the current CAND release-id prefixes: a leftover build is recorded, never a stop
+for PFX in 17822b29e6de 18a018d6c086 a21eeb05c18f 24a21815706d; do   # the stale OLD, the superseded 1 Dec and 2 Dec CANDs and the current CAND release-id prefixes: a leftover build is recorded, never a stop
   if ls -d "$ROOT"/releases/$PFX-* >/dev/null 2>&1; then echo "RECORD an earlier $PFX-* release exists (never promoted): $(ls -d "$ROOT"/releases/$PFX-* | xargs -n1 basename | tr '\n' ' ')"; fi
 done
 "$N" deploy/release.mjs status     # plain form: --expect would append a status line to events.log
@@ -199,7 +200,9 @@ echo "-- .env (counts only; values never read out)"
 PL=$(grep '^PORT=' .env || true); echo "PORT line: ${PL:-none (default 3100)}"; [ -z "$PL" ] || [ "$PL" = PORT=3100 ]; echo "PASS app port 3100"
 U=$(grep -c '^AFLDB_REVALIDATE_URL=[^[:space:]]' .env || true); S=$(grep -c '^AFLDB_REVALIDATE_SECRET=[^[:space:]]' .env || true)
 [ "$U/$S" = 1/1 ] || { echo "STOP .env revalidation names $U/$S (Sunday left 1/1): owner decides"; exit 1; }; echo "PASS .env revalidation names 1/1, non-empty (no env change in this release)"
-T=$(grep -c '^AFLDB_TRACE_REQUESTS=on' .env || true); echo "RECORD AFLDB_TRACE_REQUESTS=on lines: $T (0 = the a21eeb05 trace change is inert on production)"
+[ "$(grep -c '^AFLDB_OWNER_DATABASE_URL=' .env || true)" = 1 ] || { echo "STOP .env must name AFLDB_OWNER_DATABASE_URL exactly once (count only; RUNBOOK row 5a's migration runner uses it): owner"; exit 1; }
+echo "PASS .env names AFLDB_OWNER_DATABASE_URL once (count only; the value is not read)"
+T=$(grep -c '^AFLDB_TRACE_REQUESTS=on' .env || true); echo "RECORD AFLDB_TRACE_REQUESTS=on lines: $T (0 = the 24a21815 trace change is inert on production)"
 [ "$(tail -c1 .env | wc -l)" = 1 ]; echo "PASS .env ends with a newline ($(wc -l < .env) lines)"
 test -f node_modules/tsx/package.json; test -f node_modules/postgres/package.json; echo "PASS deps tsx+postgres"
 [ "$(node --version)" = v22.23.2 ]; echo "PASS node v22.23.2"
@@ -225,9 +228,11 @@ ROLLBACK;
 SQL
 ) )
 echo "$RO"
-grep -qx 'pwshape|0|0' <<< "$RO" || { echo "STOP the backup DSN password contains % or \\: the a21eeb05 backup.sh would pass different bytes than 7d92042f's; owner decides"; exit 1; }
+grep -qx 'pwshape|0|0' <<< "$RO" || { echo "STOP the backup DSN password contains % or \\: the 24a21815 backup.sh would pass different bytes than 7d92042f's; owner decides"; exit 1; }
 echo "PASS backup password has no % and no \\: the new percent-decoding is a no-op for this credential"
-grep -qx 'ledger|118|118_fixtures_unconfirmed_participants.sql' <<< "$RO"; echo "PASS ledger head 118_fixtures_unconfirmed_participants.sql (118 rows)"
+if grep -qx 'ledger|118|118_fixtures_unconfirmed_participants.sql' <<< "$RO"; then echo "PASS ledger head 118_fixtures_unconfirmed_participants.sql (118 rows): RUNBOOK row 5a applies 119"
+elif grep -qx 'ledger|119|119_draftguru_gate_app_read.sql' <<< "$RO"; then echo "PASS ledger head 119_draftguru_gate_app_read.sql (119 rows): an earlier sitting's row 5a applied it; row 5a verifies the whole 119 state and applies nothing"
+else echo "STOP the ledger is neither 118 (head 118_fixtures_unconfirmed_participants.sql) nor 119 (head 119_draftguru_gate_app_read.sql): owner"; exit 1; fi
 grep -qx 'pub2026|3' <<< "$RO";            echo "PASS 2026 Brownlow published revision 3"
 grep -qx 'bsv2026|183|1242|14' <<< "$RO";  echo "PASS 2026 season votes 183 rows, 1242 votes, 14 ineligible"
 UNACC=$(sed -n 's/^brownlow_years|[0-9]*|//p' <<< "$RO"); [[ $UNACC =~ ^(none|[0-9]{4}(,[0-9]{4})*)$ ]]

@@ -75,6 +75,15 @@
 #      dates (FIXD, SDT2, ND2, SDX) are moved off SL when they would collide. The FAKE CLOCK is a PATH-first `date` SHIM written by section 0 and used
 #      only through atclock (no libfaketime on DEV): called without -d/--date/-r/-f/-s it runs `/usr/bin/date -d "@<FAKE_NOW_MS>" <same args>`, else it
 #      execs the real date. A control call proves it effective and proves the same call reads the real clock without it. No shipped script is modified.
+#  18. CAND5 RE-PIN (8 Dec 2026; owner decision D-R1): CAND 24a21815 (sandbox NEW 24a21815706d-R1D4rehearsal00000000a); BASE = origin main
+#      9b4931dd (standing in for the reviewed main; it descends from CAND); PCAND a21eeb05 (the superseded D4 amended CAND) and DEV5 0fed73d1
+#      are refused start states and a21eeb05c18f- a refused release-id prefix; the stale PREP is the previous main d28d7160; fifteen staged
+#      entries (the new member r1-m119-migrate.sh: guards, call order, lease functions; the CAND5 migration 119 state block identical in it and
+#      P4; P4 checks the 119 state after the lease and before the host gate); the rollback passes --ledger-head 119 with --accept-schema-ahead
+#      and is refused without it (the fixture 7d92042f release records head 118); P3 TC_EVIDENCE names the 8 Dec run (cand5-check.out); the
+#      approval template ends 'including migration 119_draftguru_gate_app_read.sql. Production release only; R6, the reboot and the 383/384
+#      data steps are not approved.' and the a21eeb05-era sentence is refused; the fixture dates r1-m119-migrate.sh too. The real-database
+#      rehearsal of row 5a (the migration itself) is rehearsal/m119/, not this script.
 set -uo pipefail; export LC_ALL=C
 STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}
 [ "$(hostname)" != afldb-prod ] || { echo "REFUSED: rehearsal never runs on production"; exit 2; }
@@ -82,12 +91,13 @@ STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}
 export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; NODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node
 SUCC=$STAGE/docs/v2/evidence/release-18a018d6-successor-20261201; S=$SUCC/scripts
 H=$STAGE/docs/v2/evidence/release-17822b29-20261124/rehearsal   # stub-server.cjs and make-release.mjs (unchanged helper bytes)
-BASE=d28d716007e681a3d13329fa27672fd068416b9c; CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003   # BASE = PREP (origin main)
+BASE=9b4931ddf6b6972f1c24450eeda14db9684b51f6; CAND=24a21815706dbff29991bb2bdd32cab253f498db; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003   # BASE = PREP (origin main)
 SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; MERGE1=dbbfc524f1c6436d58d902229042a0b72a977972   # the superseded CAND and the 1 Dec main
+PCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; DEV5=0fed73d17e1283675751c162d1f31ee872113543   # CAND5 re-pin: the superseded 2 Dec CAND and the commit DEV serves
 SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; TESTED=6953898083f184e9624996dc97b74884e5262250; PREVC=c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76
 CAND_RELEASE_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891; OLD_RELEASE_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed
 SERVE_ID=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; SERVE_B=XWruOm_9nLCSMY8nGPqYU; PREV_ID=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC; PREV_B=aATnIlFOIQjq2z5oDdoHC
-NEWB=R1D4rehearsal00000000a; NEW=a21eeb05c18f-$NEWB; DECOYB=R1D4decoy000000000a; DECOY=17822b29e6de-$DECOYB
+NEWB=R1D4rehearsal00000000a; NEW=24a21815706d-$NEWB; DECOYB=R1D4decoy000000000a; DECOY=17822b29e6de-$DECOYB
 SUP_OLD=d82f24c48e2bc310857826e8fecc2e5ad90381ec3267c0d1ddba5ae19a822865; SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
 LOCK_SHA=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
 HOLD=0123456789abcdef; INV=0123456789abcdef0123456789abcdef
@@ -129,11 +139,11 @@ echo "== D4 REHEARSAL $(date -u +%FT%TZ) host=$(hostname) user=$(id -un) workspa
 echo "-- 0. the packet pin and the node_modules pin"
 t "SHA256SUMS: every staged member verifies (sha256sum -c --strict)" bash -c "cd '$S' && sha256sum -c --strict SHA256SUMS"
 echo "SHA256SUMS digest (the RUNBOOK section 0 pin): $(sha256sum < "$S/SHA256SUMS" | cut -c1-64), $(wc -l < "$S/SHA256SUMS") lines"
-t "the staged scripts directory holds exactly the manifest and its thirteen members (fourteen entries)" bash -c "[ \"\$(find '$S' -mindepth 1 -maxdepth 1 | wc -l)\" = 14 ]"
+t "the staged scripts directory holds exactly the manifest and its fourteen members (fifteen entries)" bash -c "[ \"\$(find '$S' -mindepth 1 -maxdepth 1 | wc -l)\" = 15 ]"
 [ "$F" = 0 ] || { echo "STOP the staged packet does not match its manifest: nothing else is tested"; exit 1; }
 LOCKF=$(dirname "$NM")/package-lock.json; LK=$(sha256sum < "$LOCKF" 2>/dev/null | cut -c1-64)
 echo "node_modules package-lock: ${LK:-unreadable} ($LOCKF)"
-t "the node_modules package-lock sha256 is a21eeb05's $LOCK_SHA (unchanged since 18a018d6)" bash -c "[ '$LK' = '$LOCK_SHA' ]"
+t "the node_modules package-lock sha256 is CAND's $LOCK_SHA (unchanged since 18a018d6)" bash -c "[ '$LK' = '$LOCK_SHA' ]"
 [ "$F" = 0 ] || { echo "STOP node_modules does not match CAND's package-lock.json (or its lock file is not at $LOCKF)"; exit 1; }
 
 # DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026; header item 17): read the shipped literals from the staged bytes and branch. DATED=0: every literal is PENDING
@@ -147,10 +157,10 @@ nextday_awk() { # YYYY-MM-DD: the next calendar date by plain arithmetic, indepe
 dshift() { date -u -d "@$(( $(date -u -d "$1 12:00:00 UTC" +%s) + $2 * 86400 ))" +%F; }   # DATE DAYS: the calendar date DAYS away (UTC-noon arithmetic; never `date -d "D 12:00 - 1 day"`, which GNU date reads as a -01:00 zone offset)
 litof() { local v; v=$(sed -n "s/^$2='\([^']*\)'.*\$/\1/p" "$S/$1" 2> /dev/null); case $(grep -c . <<< "$v") in 1) printf '%s' "$v";; 0) printf MISSING;; *) printf MULTIPLE;; esac; }
 SL=$(litof r1-p1-precheck.sh SITTING_DATE); CU=$(litof r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(litof r1-p4-gate-promote.sh RESTART_BY_LOCAL)
-for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do [ "$(litof "$f" SITTING_DATE)" = "$SL" ] || SL=DIFFERS; done
+for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-m119-migrate.sh; do [ "$(litof "$f" SITTING_DATE)" = "$SL" ] || SL=DIFFERS; done
 TODAY=$(TZ=Australia/Melbourne date +%F)
 if [ "$SL" = PENDING ]; then DATED=0
-  t "shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING" bash -c "[ '$CU' = PENDING ] && [ '$RB' = PENDING ]"
+  t "shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3, rawhead and r1-m119-migrate.sh; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING" bash -c "[ '$CU' = PENDING ] && [ '$RB' = PENDING ]"
 else DATED=1
   dated_shape() { local hm='([01][0-9]|2[0-3]):[0-5][0-9]' c r; [[ $SL =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && [ "$(date -u -d "$SL" +%F 2> /dev/null)" = "$SL" ] \
     && [[ $CU =~ ^$SL\ $hm$ ]] && [[ $RB =~ ^$SL\ $hm$ ]] && c=$(TZ=Australia/Melbourne date -d "$CU" +%s) && r=$(TZ=Australia/Melbourne date -d "$RB" +%s) && [ $(( r - c )) = 300 ]; }
@@ -193,6 +203,9 @@ t "guard r1-rawhead.sh baseline none"                guard "$S/r1-rawhead.sh" ba
 t "guard r1-p6-observe.sh <NEW> <INV>"               guard "$S/r1-p6-observe.sh" "$NEW" "$INV"
 t "guard r1-rollback.sh links"                       guard "$S/r1-rollback.sh" links
 t "guard r1-rollback.sh verify <INV> <BUILD_ID>"     guard "$S/r1-rollback.sh" verify "$INV" "$NEWB"
+t "guard r1-m119-migrate.sh backup <HOLD>"           guard "$S/r1-m119-migrate.sh" backup "$HOLD"
+t "guard r1-m119-migrate.sh apply <HOLD> <DIR>"      guard "$S/r1-m119-migrate.sh" apply "$HOLD" /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z
+t "guard r1-m119-migrate.sh verify"                  guard "$S/r1-m119-migrate.sh" verify
 tn "the guard helper is not vacuous (P5 with a malformed InvocationID stops for another reason)" guard "$S/r1-p5-accept.sh" "$NEW" notaninvocation "$HOLD"
 tn "the guard helper is not vacuous (P4 without its HOLD_ID argument stops for another reason)"  guard "$S/r1-p4-gate-promote.sh" "$NEW"
 t "the guard runs wrote nothing in /home/arm (no r1-* file, no tmux session r1-build)" bash -c "[ -z \"\$(ls -d /home/arm/r1-* 2>/dev/null)\" ] && ! tmux has-session -t r1-build 2>/dev/null"
@@ -245,21 +258,30 @@ t "serving_identity identical in P1, P5 and rollback" bash -c "[ '$(fn "$S/r1-p1
 t "revalidate_ordinals identical in P5 and rollback" bash -c "[ '$(fn "$S/r1-p5-accept.sh" revalidate_ordinals)' = '$(fn "$S/r1-rollback.sh" revalidate_ordinals)' ]"
 for g in afldb_root_file afldb_lease_check afldb_lease; do
   t "r12 lease function $g identical in P2, P3, P4 and P5" bash -c "[ '$(fn "$S/r1-p2-ff.sh" $g)' = '$(fn "$S/r1-p3-build.sh" $g)' ] && [ '$(fn "$S/r1-p3-build.sh" $g)' = '$(fn "$S/r1-p4-gate-promote.sh" $g)' ] && [ '$(fn "$S/r1-p4-gate-promote.sh" $g)' = '$(fn "$S/r1-p5-accept.sh" $g)' ]"
+  t "r12 lease function $g identical in P2 and r1-m119-migrate.sh (CAND5)" bash -c "[ '$(fn "$S/r1-p2-ff.sh" $g)' = '$(fn "$S/r1-m119-migrate.sh" $g)' ]"
 done
+lzblk() { sed -n '/^# --- R6 r12 use lease/,/^# --- end of the r12 use lease$/p' "$1"; }
+lz_same() { local f; for f in r1-p3-build r1-p4-gate-promote r1-p5-accept r1-m119-migrate; do [ "$(lzblk "$S/$f.sh" | sha256sum)" = "$(lzblk "$S/r1-p2-ff.sh" | sha256sum)" ] || return 1; done; [ "$(lzblk "$S/r1-p2-ff.sh" | wc -l)" -gt 20 ]; }
+t "the whole r12 lease block (comment included) is byte-identical in P2, P3, P4, P5 and r1-m119-migrate.sh" lz_same
+m119blk() { sed -n '/^# --- CAND5 migration 119 state (8 Dec 2026)/,/^# --- end of the CAND5 migration 119 state$/p' "$1"; }
+m119_same() { local a b; a=$(m119blk "$S/r1-m119-migrate.sh" | sha256sum | cut -c1-64); b=$(m119blk "$S/r1-p4-gate-promote.sh" | sha256sum | cut -c1-64)
+  echo "  m119 state block: $(m119blk "$S/r1-m119-migrate.sh" | wc -l) lines, sha256 $a (m119) / $b (P4)"; [ "$a" = "$b" ] && [ "$(m119blk "$S/r1-p4-gate-promote.sh" | wc -l)" -gt 40 ]; }
+t "the CAND5 migration 119 state block is byte-identical in r1-m119-migrate.sh and P4 (more than 40 lines)" m119_same
 for f in r1-p1-precheck r1-p2-ff r1-p3b-build-check r1-p5-accept r1-rawhead r1-p6-observe r1-rollback; do R1_LIB_ONLY=1 . "$S/$f.sh"; done
 
-echo "-- B. disposable Git: bare origin (main = BASE = PREP d28d7160) and a checkout on main at OLD 17822b29"
+echo "-- B. disposable Git: bare origin (main = BASE = PREP 9b4931dd) and a checkout on main at OLD 17822b29"
 git clone -q --bare "$BUNDLE" "$W/origin.git" && git -C "$W/origin.git" symbolic-ref HEAD refs/heads/main
 origin_main_is_base() { [ "$(git ls-remote "$W/origin.git" refs/heads/main | cut -f1)" = "$BASE" ]; }
-origin_history() { local c; for c in $BASE $CAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREVC; do [ "$(git -C "$W/origin.git" cat-file -t "$c")" = commit ] || return 1; done
-  git -C "$W/origin.git" merge-base --is-ancestor "$CAND" "$BASE" && git -C "$W/origin.git" merge-base --is-ancestor "$MERGE1" "$CAND" \
+origin_history() { local c; for c in $BASE $CAND $DEV5 $PCAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREVC; do [ "$(git -C "$W/origin.git" cat-file -t "$c")" = commit ] || return 1; done
+  git -C "$W/origin.git" merge-base --is-ancestor "$CAND" "$BASE" && git -C "$W/origin.git" merge-base --is-ancestor "$DEV5" "$CAND" \
+  && git -C "$W/origin.git" merge-base --is-ancestor "$PCAND" "$DEV5" && git -C "$W/origin.git" merge-base --is-ancestor "$MERGE1" "$PCAND" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$SUPC" "$MERGE1" && git -C "$W/origin.git" merge-base --is-ancestor "$OLD" "$SUPC" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$TESTED" "$OLD" && git -C "$W/origin.git" merge-base --is-ancestor "$SERVE" "$OLD"; }
-t "origin refs/heads/main = BASE = PREP d28d7160 (ls-remote)" origin_main_is_base
-t "origin holds PREP, CAND, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP descends from CAND, CAND from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
+t "origin refs/heads/main = BASE = PREP 9b4931dd (ls-remote)" origin_main_is_base
+t "origin holds PREP, CAND, DEV5 0fed73d1, a21eeb05, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP descends from CAND, CAND from DEV5, DEV5 from a21eeb05, a21eeb05 from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
 git clone -q -b main "$W/origin.git" "$CHK" && git -C "$CHK" reset -q --hard "$OLD"
 chk_start_state() { [ "$(git -C "$CHK" rev-parse --abbrev-ref HEAD) $(git -C "$CHK" rev-parse HEAD) $(git -C "$CHK" rev-parse origin/main)" = "main $OLD $BASE" ] && [ -z "$(git -C "$CHK" status --porcelain)" ]; }
-t "checkout on main at OLD 17822b29, clean, origin/main = PREP d28d7160" chk_start_state
+t "checkout on main at OLD 17822b29, clean, origin/main = PREP 9b4931dd" chk_start_state
 t "c8d4202a4cb3 resolves to the full PREV revision" bash -c "[ \"\$(git -C '$CHK' rev-parse 'c8d4202a4cb3^{commit}')\" = $PREVC ]"
 SEC1=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'); SEC2=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
 umask 077; printf '%s\n' "PORT=$PORT" AFLDB_WORKERS=2 AFLDB_BETA_GATE=on AFLDB_BETA_EPOCH=1 "AFLDB_SESSION_SECRET=$SEC1" \
@@ -274,23 +296,26 @@ patno() { local e; e=$(patexpr "$1" "$2") && [ -n "$e" ] || return 1; ! ( printf
 for sc in r1-p3b-build-check r1-p4-gate-promote r1-p5-accept r1-p6-observe; do echo "  extracted $sc: $(patexpr "$S/$sc.sh" NEW_ID)"; done
 echo "  extracted r1-rollback: $(patexpr "$S/r1-rollback.sh" FROM)"
 for sc in r1-p3b-build-check r1-p4-gate-promote r1-p5-accept r1-p6-observe; do
-  t "$sc NEW_ID pattern accepts a21eeb05c18f-R1D4x"                patok "$S/$sc.sh" NEW_ID a21eeb05c18f-R1D4x
+  t "$sc NEW_ID pattern accepts 24a21815706d-R1D4x"                patok "$S/$sc.sh" NEW_ID 24a21815706d-R1D4x
+  t "$sc NEW_ID pattern refuses the superseded a21eeb05c18f-R1D4x (CAND5)" patno "$S/$sc.sh" NEW_ID a21eeb05c18f-R1D4x
+  t "$sc NEW_ID pattern refuses the DEV5 prefix 0fed73d17e12-R1D4x (CAND5)" patno "$S/$sc.sh" NEW_ID 0fed73d17e12-R1D4x
   t "$sc NEW_ID pattern accepts the sandbox id $NEW"               patok "$S/$sc.sh" NEW_ID "$NEW"
   t "$sc NEW_ID pattern refuses the superseded 18a018d6c086-R1D4x" patno "$S/$sc.sh" NEW_ID 18a018d6c086-R1D4x
   t "$sc NEW_ID pattern refuses the stale 17822b29e6de-R1D4x"      patno "$S/$sc.sh" NEW_ID 17822b29e6de-R1D4x
   t "$sc NEW_ID pattern refuses the decoy $DECOY"                  patno "$S/$sc.sh" NEW_ID "$DECOY"
-  t "$sc NEW_ID pattern refuses the PREP prefix 1175f212491f-R1D4x"        patno "$S/$sc.sh" NEW_ID 1175f212491f-R1D4x
+  t "$sc NEW_ID pattern refuses the PREP prefix 9b4931ddf6b6-R1D4x"        patno "$S/$sc.sh" NEW_ID 9b4931ddf6b6-R1D4x
   t "$sc NEW_ID pattern refuses the 1 Dec merge prefix dbbfc524f1c6-R1D4x"  patno "$S/$sc.sh" NEW_ID dbbfc524f1c6-R1D4x
   t "$sc NEW_ID pattern refuses the serving prefix 7d92042fd110-R1D4x"      patno "$S/$sc.sh" NEW_ID 7d92042fd110-R1D4x
-  t "$sc NEW_ID pattern refuses an empty suffix a21eeb05c18f-"              patno "$S/$sc.sh" NEW_ID a21eeb05c18f-
-  t "$sc NEW_ID pattern refuses a leading character Xa21eeb05c18f-R1D4x"    patno "$S/$sc.sh" NEW_ID Xa21eeb05c18f-R1D4x
+  t "$sc NEW_ID pattern refuses an empty suffix 24a21815706d-"              patno "$S/$sc.sh" NEW_ID 24a21815706d-
+  t "$sc NEW_ID pattern refuses a leading character X24a21815706d-R1D4x"    patno "$S/$sc.sh" NEW_ID X24a21815706d-R1D4x
 done
 for sc in r1-p3b-build-check r1-p4-gate-promote r1-p5-accept; do
   t "$sc NEW_ID pattern refuses the serving release $SERVE_ID (the rollback target is never a promotion)" patno "$S/$sc.sh" NEW_ID "$SERVE_ID"
 done
 t "r1-p6-observe NEW_ID pattern accepts exactly the serving release $SERVE_ID (the form after a rollback)" patok "$S/r1-p6-observe.sh" NEW_ID "$SERVE_ID"
 t "r1-p6-observe NEW_ID pattern refuses ${SERVE_ID}x (anchored)"                                          patno "$S/r1-p6-observe.sh" NEW_ID "${SERVE_ID}x"
-t "r1-rollback current pattern accepts releases/a21eeb05c18f-R1D4x"       patok "$S/r1-rollback.sh" FROM releases/a21eeb05c18f-R1D4x
+t "r1-rollback current pattern accepts releases/24a21815706d-R1D4x"       patok "$S/r1-rollback.sh" FROM releases/24a21815706d-R1D4x
+t "r1-rollback current pattern refuses releases/a21eeb05c18f-R1D4x (the superseded 2 Dec candidate)" patno "$S/r1-rollback.sh" FROM releases/a21eeb05c18f-R1D4x
 t "r1-rollback current pattern refuses releases/18a018d6c086-R1D4x (the superseded candidate)" patno "$S/r1-rollback.sh" FROM releases/18a018d6c086-R1D4x
 t "r1-rollback current pattern refuses releases/17822b29e6de-R1D4x"       patno "$S/r1-rollback.sh" FROM releases/17822b29e6de-R1D4x
 t "r1-rollback current pattern refuses releases/7d92042fd110-R1D4x"       patno "$S/r1-rollback.sh" FROM releases/7d92042fd110-R1D4x
@@ -298,11 +323,11 @@ t "r1-rollback current pattern refuses the serving release (nothing to roll back
 gate_line_ok() { [ -n "$1" ] && [ "$(printf '%s\n' "$1" | wc -l)" = 1 ]; }
 P3S=$S/r1-p3-build.sh
 TCA=$(sed -n "s/^\(TC_EVIDENCE='[^']*'\).*\$/\1/p" "$P3S"); TCG=$(sed -n '/^\[ "\$TC_EVIDENCE" != PENDING ]/p' "$P3S"); echo "  extracted P3: $TCA | $TCG"
-tc_literal() { [ "$(printf '%s\n' "$TCA" | grep -c .)" = 1 ] && [ "$TCA" != "TC_EVIDENCE='PENDING'" ] && [[ $TCA == *"$CAND"* && $TCA == *2026-12-01T19:26Z* && $TCA == *i378tc-fix-run.txt* ]]; }
+tc_literal() { [ "$(printf '%s\n' "$TCA" | grep -c .)" = 1 ] && [ "$TCA" != "TC_EVIDENCE='PENDING'" ] && [[ $TCA == *"$CAND"* && $TCA == *2026-12-08T03:14Z* && $TCA == *cand5-check.out* ]]; }
 tc_run() { ( eval "$1"; eval "$TCG"; echo GATE-OPEN ) 2>&1; }
 tc_stops() { local o; gate_line_ok "$TCG" || return 1; o=$(tc_run "TC_EVIDENCE='PENDING'"); ! grep -q GATE-OPEN <<< "$o" && grep -q '^STOP type-check evidence PENDING' <<< "$o"; }
 tc_control() { local o; gate_line_ok "$TCG" || return 1; o=$(tc_run "$TCA"); grep -q GATE-OPEN <<< "$o"; }
-t "P3 TC_EVIDENCE is one assignment naming CAND $CAND, the 2026-12-01T19:26Z DEV run and its record i378tc-fix-run.txt (not PENDING)" tc_literal
+t "P3 TC_EVIDENCE is one assignment naming CAND $CAND, the 2026-12-08T03:14Z DEV run and its record cand5-check.out (not PENDING)" tc_literal
 t "P3 guard line still STOPs on a PENDING value (evaluated: no GATE-OPEN, the STOP text is printed)" tc_stops
 t "P3 guard line lets the packet's own TC_EVIDENCE through (the shipped value opens it)" tc_control
 
@@ -313,7 +338,7 @@ echo "  checks block in P1: $CHN lines, sha256 $CHB"
 chn_ok() { [ "$CHN" -gt 30 ]; }
 t "the checks block exists in P1 (more than 30 lines)" chn_ok
 blk_same() { [ "$(blk "$1" "$2" | sha256sum | cut -c1-64)" = "$3" ]; }
-for f in r1-p2-ff r1-p3-build r1-p3b-build-check r1-p4-gate-promote r1-p5-accept r1-rawhead r1-rollback; do
+for f in r1-p2-ff r1-p3-build r1-p3b-build-check r1-p4-gate-promote r1-p5-accept r1-rawhead r1-rollback r1-m119-migrate; do
   t "the checks block in $f.sh is byte-identical to P1's" blk_same "$S/$f.sh" checks "$CHB"
 done
 TBB=$(blk "$S/r1-p5-accept.sh" 'bound tools' | sha256sum | cut -c1-64)
@@ -348,6 +373,13 @@ t "P4: the restart deadline is at most 30 minutes after the cutoff (checked befo
 t "P4 (Astra r1): the sitting-date check on the date of CUTOFF_LOCAL follows the 30-minute check"  before "$S/r1-p4-gate-promote.sh" '[ $((RESTART_BY - CUTOFF)) -le 1800 ]' 'r1_sitting_date "${CUTOFF_LOCAL%% *}"'
 t "P4 (Astra r1): the sitting-date check precedes r1_at_cand"                       before "$S/r1-p4-gate-promote.sh" 'r1_sitting_date "${CUTOFF_LOCAL%% *}"' 'r1_at_cand "$CHK"'
 t "P4 (Astra r1): the sitting-date check precedes the lease"                        before "$S/r1-p4-gate-promote.sh" 'r1_sitting_date "${CUTOFF_LOCAL%% *}"' 'afldb_lease "$HOLD_ID"'
+t "P4 (CAND5, reviewer F-004): the 119-state check follows the lease"            before "$S/r1-p4-gate-promote.sh" 'afldb_lease "$HOLD_ID" || exit 1' 'm119_state "$CHK/.env" 119 ||'
+t "P4 (CAND5): the 119-state check precedes the host gate (and so the promote)"    before "$S/r1-p4-gate-promote.sh" 'm119_state "$CHK/.env" 119 ||' 'deploy/release.mjs host-gate'
+t "m119: the sitting-date check precedes the lease"                                before "$S/r1-m119-migrate.sh" 'r1_sitting_date "$SITTING_DATE" || exit 1' 'afldb_lease "$HOLD_ID" || exit 1'
+t "m119: r1_at_cand precedes m119_bytes"                                           before "$S/r1-m119-migrate.sh" 'r1_at_cand "$CHK" "$CAND" || exit 1' 'm119_bytes "$CHK" "$CAND" || exit 1'
+t "m119: m119_bytes precedes the backup row"                                       before "$S/r1-m119-migrate.sh" 'm119_bytes "$CHK" "$CAND" || exit 1' 'm119_row_backup'
+m119_hook() { [ "$(mainof "$S/r1-m119-migrate.sh" | grep -cF 'm119_row_apply "$CHK" "$ENVF" "$BD" "afldb_lease_check $HOLD_ID before-migrate" || exit 1')" = 1 ]; }
+t "m119 apply passes the lease re-check as the hook run immediately before the runner writes" m119_hook
 p4_sd_exit() { [ "$(mainof "$S/r1-p4-gate-promote.sh" | grep -cE '^r1_sitting_date "\$\{CUTOFF_LOCAL%% \*\}" \|\| \{ .*exit 1; \}')" = 1 ]; }
 t "P4 (Astra r1): the sitting-date check is one line that exits 1 on a refusal (no bare test)" p4_sd_exit
 tb_only() { local bad; bad=$(mainof "$1" | grep -E 'deploy/release\.mjs|deploy/post-install-check\.sh|revalidate-season\.ts' \
@@ -358,10 +390,10 @@ t "rollback: the same holds for links and verify"                               
 t "P5: r1_bind_tools precedes the first \$TB use"                                     before "$S/r1-p5-accept.sh" 'r1_bind_tools "$CHK" || exit 1' '"$TB/'
 p5_trig() { grep -q 'FAIL 5 service state (rollback trigger)' "$S/r1-p5-accept.sh"; }
 t "P5: the service-state check is a rollback trigger (check 5)"                      p5_trig
-rh_sd() { mainof "$S/r1-rawhead.sh" | grep -q 'r1_sitting_date "$SITTING_DATE" || exit 1' && grep -qF '"/home/arm/r1-rawhead-baseline-a21eeb05-$SITTING_DATE.json"' "$S/r1-rawhead.sh"; }
+rh_sd() { mainof "$S/r1-rawhead.sh" | grep -q 'r1_sitting_date "$SITTING_DATE" || exit 1' && grep -qF '"/home/arm/r1-rawhead-baseline-24a21815-$SITTING_DATE.json"' "$S/r1-rawhead.sh"; }
 t "rawhead: baseline mode checks the sitting date, and the baseline file is named for it" rh_sd
 sd_lit() { [ "$(grep -c "^SITTING_DATE='$SL'" "$1")" = 1 ] && [ "$(grep -c '^SITTING_DATE=' "$1")" = 1 ]; }   # DATED PACKET: $SL is the shipped literal (PENDING, or the date)
-for f in r1-p1-precheck r1-p2-ff r1-p3-build r1-rawhead; do
+for f in r1-p1-precheck r1-p2-ff r1-p3-build r1-rawhead r1-m119-migrate; do
   t "$f.sh ships SITTING_DATE='$SL' (exactly one top-level literal)" sd_lit "$S/$f.sh"
 done
 # The functions themselves (sourced above with R1_LIB_ONLY=1 from the shipped bytes), on the a2 clone of the disposable origin.
@@ -375,8 +407,8 @@ ac_no() { local o rc; o=$(ac); rc=$?; echo "  r1_at_cand -> rc=$rc: $(head -n 2 
 git -C "$A" checkout -q -B main "$OLD"
 t "start checkout: OLD 17822b29 on main, clean -> PASS"             cs_ok "$OLD"
 git -C "$A" reset -q --hard "$SERVE";  t "start checkout: SERVE 7d92042f -> PASS" cs_ok "$SERVE"
-git -C "$A" reset -q --hard "$CAND";   t "start checkout: CAND a21eeb05 -> PASS"  cs_ok "$CAND"
-for c in "$SUPC superseded-CAND-18a018d6" "$BASE PREP-d28d7160" "$MERGE1 1-Dec-main-dbbfc524" "$TESTED TESTED-69538980"; do
+git -C "$A" reset -q --hard "$CAND";   t "start checkout: CAND 24a21815 -> PASS"  cs_ok "$CAND"
+for c in "$SUPC superseded-CAND-18a018d6" "$PCAND superseded-CAND-a21eeb05" "$DEV5 DEV5-0fed73d1" "$BASE PREP-9b4931dd" "$MERGE1 1-Dec-main-dbbfc524" "$TESTED TESTED-69538980"; do
   read -r cc cn <<< "$c"; git -C "$A" reset -q --hard "$cc"
   t "start checkout: $cn on main -> STOP (not an allowed HEAD), no PASS" cs_no "is none of SERVE"
 done
@@ -465,9 +497,9 @@ mk() { local id=$1 rev=$2 bid=$3 d=$ROOT/releases/$1
 mkdir -p "$ROOT/releases"; mk "$PREV_ID" "$PREVC" "$PREV_B"; mk "$SERVE_ID" "$SERVE" "$SERVE_B"; mk "$NEW" "$CAND" "$NEWB"; mk "$DECOY" "$OLD" "$DECOYB"
 ln -s "releases/$SERVE_ID" "$ROOT/current"; ln -s "releases/$PREV_ID" "$ROOT/previous"
 t "7d92042f release supervisor = pinned $SUP_OLD and in its MANIFEST" release_pins "$ROOT/releases/$SERVE_ID" "$SERVE" "$SUP_OLD"
-t "a21eeb05 release supervisor = pinned $SUP_NEW and in its MANIFEST (P3b rule)" release_pins "$ROOT/releases/$NEW" "$CAND" "$SUP_NEW"
+t "CAND release supervisor = pinned $SUP_NEW and in its MANIFEST (P3b rule)" release_pins "$ROOT/releases/$NEW" "$CAND" "$SUP_NEW"
 t "the stale 17822b29 decoy carries the SAME supervisor bytes (one blob at OLD and CAND), so only its revision tells it apart" release_pins "$ROOT/releases/$DECOY" "$OLD" "$SUP_NEW"
-tn "P3b rule on the stale decoy against CAND (revision 17822b29 is not a21eeb05)" release_pins "$ROOT/releases/$DECOY" "$CAND" "$SUP_NEW"
+tn "P3b rule on the stale decoy against CAND (revision 17822b29 is not CAND)" release_pins "$ROOT/releases/$DECOY" "$CAND" "$SUP_NEW"
 cp -a "$ROOT/releases/$NEW" "$W/tamper" && printf '\n' >> "$W/tamper/deploy/server-cluster.mjs"
 tn "P3b rule on a release whose supervisor changed by one byte" release_pins "$W/tamper" "$CAND" "$SUP_NEW"
 tn "P3b rule on the right bytes but the wrong revision (SERVE)" release_pins "$ROOT/releases/$NEW" "$SERVE" "$SUP_NEW"
@@ -484,7 +516,7 @@ systemctl --user daemon-reload && systemctl --user start "$UNIT" && up || { echo
 echo "serving line: $(serving_line)"
 t "P1 route check: drop-in loaded, WorkingDirectory=<root>/current, relative ExecStart" service_route "$UNIT" "$ROOT" "$NODE"
 t "P1 identity: primary in the 7d92042f release, supervisor d82f24c4, workers 1 and 2, names 1/1" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$SERVE_ID")" "$SUP_OLD"
-tn "P1 identity with the a21eeb05 supervisor pin" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$SERVE_ID")" "$SUP_NEW"
+tn "P1 identity with the CAND supervisor pin" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$SERVE_ID")" "$SUP_NEW"
 t "supervisor log names the 7d92042f release" bash -c "[[ '$(serving_line)' == *\"serving build $SERVE_B release $SERVE_ID revision $SERVE\"* ]]"
 t "raw-head baseline on the old build (records /brownlow/1897 = 200 as the ISSUE-367 live control)" rawhead_run "$CHK/.env" "$PORT" baseline "$W/bl.json" 1897 ""
 cp "$W/bl.json" "$W/sunday.json"
@@ -574,15 +606,15 @@ clean_and_at() { head_is "$CHK" "$1" && [ -z "$(git -C "$CHK" status --porcelain
 dirty_and_at() { head_is "$CHK" "$1" && [ -n "$(git -C "$CHK" status --porcelain)" ]; }
 tn "P2 with an unexpected origin/main pin (remote drift stop)" p2 "$CHK" 0123456789abcdef0123456789abcdef01234567
 t "after the refusal the checkout is still OLD 17822b29" head_is "$CHK" "$OLD"
-# Dated packet (2 Dec 2026): a STALE PREP is the previous main. origin main is now d28d7160 (the merge of PR #7); the PREP of the 2 Dec
-# D4-amended packet, 1175f212, is a real ancestor of it, so only P2's drift refusal (unchanged) can stop it. The matching PREP is p2_to_cand below.
-PRE7=1175f212491f92d5bf81b080a00a683646839cbd
+# Dated packet (2 Dec 2026), CAND5 re-pin (8 Dec): a STALE PREP is the previous main. origin main is now 9b4931dd (standing in for the
+# reviewed main); the PREP of the dated packet, d28d7160, is a real ancestor of it, so only P2's drift refusal (unchanged) can stop it.
+PRE7=d28d716007e681a3d13329fa27672fd068416b9c
 p2_stale() { local o rc; o=$(p2 "$CHK" "$PRE7" 2>&1); rc=$?; printf '%s\n' "$o" | tail -n 2 | sed 's/^/    | /'
   [ "$rc" != 0 ] && grep -qF "STOP unexpected remote drift: origin/main is $BASE, the approved pin is $PRE7" <<< "$o" && ! grep -q '^PASS CAND is an ancestor' <<< "$o"; }
-t "P2 given a STALE PREP (the previous main 1175f212, a real ancestor of origin main d28d7160): STOP unexpected remote drift, before the ancestry check" p2_stale
+t "P2 given a STALE PREP (the previous main d28d7160, a real ancestor of origin main 9b4931dd): STOP unexpected remote drift, before the ancestry check" p2_stale
 t "after the stale-PREP refusal the checkout is still OLD 17822b29 and clean" clean_and_at "$OLD"
 git -C "$CHK" reset -q --hard "$BASE"
-tn "P2 from a checkout at BASE = PREP d28d7160 (N6: BASE is never a start state)" p2 "$CHK" "$BASE"
+tn "P2 from a checkout at BASE = PREP 9b4931dd (N6: BASE is never a start state)" p2 "$CHK" "$BASE"
 t "after the N6 refusal HEAD is unchanged (still BASE) and the tree is clean" clean_and_at "$BASE"
 git -C "$CHK" reset -q --hard "$SUPC"
 tn "P2 from a checkout at the superseded CAND 18a018d6 (not in {SERVE, OLD, CAND})" p2 "$CHK" "$BASE"
@@ -613,7 +645,7 @@ ln -s "$NM" "$CHK/node_modules"
 # this fixture SYMLINK would show as untracked (run d4reh5). Exclude it locally so the checkout's clean state matches production's.
 echo /node_modules >> "$CHK/.git/info/exclude"
 RV=$(cd "$CHK" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1); RC=$?; echo "$RV" | tail -n 2
-t "a21eeb05 revalidate CLI against the old-build cluster: 2/2, ordinals 1 and 2" revalidate_ordinals "$RV" "$RC" 2026
+t "CAND revalidate CLI against the old-build cluster: 2/2, ordinals 1 and 2" revalidate_ordinals "$RV" "$RC" 2026
 
 echo "-- F. promote (real release.mjs): links switch, the running service does NOT change"
 RELM=$CHK/deploy/release.mjs
@@ -634,11 +666,11 @@ kill -9 "$W1"; for i in $(seq 1 40); do sleep 0.5; [ "$(pgrep -P "$(main_pid)" |
 echo "killed worker 1 (pid $W1); workers now: $(pgrep -P "$(main_pid)" | tr '\n' ' ')"
 t "a crash re-fork (worker 1 killed) stays in the 7d92042f release, ordinals 1 and 2" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$SERVE_ID")" "$SUP_OLD"
 
-echo "-- G. restart = the a21eeb05 supervisor from the a21eeb05 release"
+echo "-- G. restart = the CAND supervisor from the CAND release"
 systemctl --user restart "$UNIT" && up
 echo "serving line: $(serving_line)"
 t "P5 identity: primary in releases/$NEW, supervisor 4e8ea9b5, workers 1 and 2, names 1/1" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$NEW")" "$SUP_NEW"
-t "supervisor log names the a21eeb05 release and revision" bash -c "[[ '$(serving_line)' == *\"serving build $NEWB release $NEW revision $CAND\"* ]]"
+t "supervisor log names the CAND release and revision" bash -c "[[ '$(serving_line)' == *\"serving build $NEWB release $NEW revision $CAND\"* ]]"
 t "the checkout is at CAND (P2 moved it) and its supervisor is the one blob 4e8ea9b5" bash -c "[ \"\$(git -C '$CHK' rev-parse HEAD)\" = $CAND ] && [ \"\$(sha256sum < '$CHK/deploy/server-cluster.mjs' | cut -c1-64)\" = $SUP_NEW ]"
 RV=$(cd "$CHK" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1); RC=$?; echo "$RV" | tail -n 2
 t "P5 check 4: 2/2, ordinals 1 and 2" revalidate_ordinals "$RV" "$RC" 2026
@@ -673,19 +705,24 @@ t "drift fixture: the checkout is at OLD, dirty, and its own release.mjs is the 
 mkdir -p "$W/tt"; TB=; BT=$(export TMPDIR=$W/tt; r1_bind_tools "$CHK" && echo "TB=$R1_TB"); echo "$BT" | sed 's/^/    | /'; TB=$(sed -n 's/^TB=//p' <<< "$BT")
 bound() { [ -n "$TB" ] && [ -d "$TB" ] && cmp -s "$TB/deploy/release.mjs" "$CREL" && [ "$(git hash-object --no-filters "$TB/deploy/release.mjs")" = "$CAND_RELEASE_BLOB" ]; }
 t "r1_bind_tools on the drifted checkout: TOOLS BOUND, and the bound release.mjs is CAND's blob $CAND_RELEASE_BLOB" bound
-RBO=$("$NODE" "$TB/deploy/release.mjs" verify "$SERVE_ID" --root "$ROOT" 2>&1 && "$NODE" "$TB/deploy/release.mjs" rollback --attended --to "$SERVE_ID" --ledger-head 118_fixtures_unconfirmed_participants.sql --root "$ROOT" --skip-host-gate "d4 rehearsal sandbox" 2>&1); RBC=$?
+RBN=$("$NODE" "$TB/deploy/release.mjs" rollback --attended --to "$SERVE_ID" --ledger-head 119_draftguru_gate_app_read.sql --root "$ROOT" --skip-host-gate "d4 rehearsal sandbox" 2>&1); RBNC=$?
+printf '%s\n' "$RBN" | tail -n 3 | sed 's/^/    no-accept| /'
+rb_needs_accept() { [ "$RBNC" != 0 ] && grep -qF 'the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql)' <<< "$RBN" \
+  && grep -qF 'repeat with --accept-schema-ahead 119_draftguru_gate_app_read.sql' <<< "$RBN" && links_are "$NEW" "$SERVE_ID"; }
+t "CAND5: rollback at ledger 119 WITHOUT --accept-schema-ahead is refused (the 7d92042f fixture release records head 118), links unchanged" rb_needs_accept
+RBO=$("$NODE" "$TB/deploy/release.mjs" verify "$SERVE_ID" --root "$ROOT" 2>&1 && "$NODE" "$TB/deploy/release.mjs" rollback --attended --to "$SERVE_ID" --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql --root "$ROOT" --skip-host-gate "d4 rehearsal sandbox" 2>&1); RBC=$?
 printf '%s\n' "$RBO" | tail -n 6 | sed 's/^/    | /'
-rb_ok() { [ "$RBC" = 0 ] && ! grep -q DRIFTED-TOOL-RAN <<< "$RBO"; }
-t "verify $SERVE_ID and rollback --to $SERVE_ID through the BOUND tool succeed (exit 0); the drifted stub never ran" rb_ok
+rb_ok() { [ "$RBC" = 0 ] && ! grep -q DRIFTED-TOOL-RAN <<< "$RBO" && grep -qF 'accepted with --accept-schema-ahead 119_draftguru_gate_app_read.sql' <<< "$RBO"; }
+t "verify $SERVE_ID and rollback --to $SERVE_ID --ledger-head 119 --accept-schema-ahead 119 (as r1-rollback.sh) through the BOUND tool succeed (exit 0, ledger accepted); the drifted stub never ran" rb_ok
 t "links current=$SERVE_ID previous=$NEW" links_are "$SERVE_ID" "$NEW"
-t "rollback verify's BUILD_ID rule: previous/.next/standalone/.next/BUILD_ID is the a21eeb05 build $NEWB" bash -c "[ \"\$(cat '$ROOT/previous/.next/standalone/.next/BUILD_ID')\" = '$NEWB' ]"
-t "before the restart the a21eeb05 supervisor still serves" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$NEW")" "$SUP_NEW"
+t "rollback verify's BUILD_ID rule: previous/.next/standalone/.next/BUILD_ID is the CAND build $NEWB" bash -c "[ \"\$(cat '$ROOT/previous/.next/standalone/.next/BUILD_ID')\" = '$NEWB' ]"
+t "before the restart the CAND supervisor still serves" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$NEW")" "$SUP_NEW"
 systemctl --user restart "$UNIT" && up
 echo "serving line: $(serving_line)"
 t "rollback verify 3: primary in the 7d92042f release, supervisor d82f24c4, workers 1 and 2" serving_identity "$UNIT" "$(realpath "$ROOT/releases/$SERVE_ID")" "$SUP_OLD"
 t "supervisor log names the 7d92042f release again" bash -c "[[ '$(serving_line)' == *\"serving build $SERVE_B release $SERVE_ID revision $SERVE\"* ]]"
 RV=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1); RC=$?; echo "$RV" | tail -n 2
-t "rollback verify 4: the BOUND a21eeb05 CLI (cd \$TB, .env and node_modules linked from the drifted checkout) against the rolled-back cluster 2/2" revalidate_ordinals "$RV" "$RC" 2026
+t "rollback verify 4: the BOUND CAND CLI (cd \$TB, .env and node_modules linked from the drifted checkout) against the rolled-back cluster 2/2" revalidate_ordinals "$RV" "$RC" 2026
 nodrift_rv() { ! grep -q DRIFTED-TOOL-RAN <<< "$RV"; }
 t "  ... and the drifted stub never ran" nodrift_rv
 rm -rf -- "$TB"; git -C "$CHK" reset -q --hard "$CAND"; rm -f "$CHK/untracked-drift"
@@ -766,8 +803,8 @@ mut_hash_differs() { [ -n "$WANT" ] && [ "$WANT" != "$GOT" ] && [ "$WANT" = "$(s
 t "the fixture copy's sha256 differs from the manifest entry for r1-p4-gate-promote.sh (the entry exists and equals the shipped P4)" mut_hash_differs
 t "control: the manifest against a directory holding the UNMUTATED copy passes sha256sum -c --strict" bash -c "cd '$MCTL' && sha256sum -c --strict SHA256SUMS > /dev/null"
 MOUT=$(cd "$MUT" && sha256sum -c --strict SHA256SUMS 2>&1); MRC=$?; printf '%s\n' "$MOUT" | grep -v ': OK$' | sed 's/^/    /'
-mut_manifest_fails() { [ "$MRC" != 0 ] && grep -qx 'r1-p4-gate-promote.sh: FAILED' <<< "$MOUT" && [ "$(grep -c ': OK$' <<< "$MOUT")" = 12 ]; }
-t "the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other twelve members OK): a fixture-dated packet cannot pass the printed section 0 pin" mut_manifest_fails
+mut_manifest_fails() { [ "$MRC" != 0 ] && grep -qx 'r1-p4-gate-promote.sh: FAILED' <<< "$MOUT" && [ "$(grep -c ': OK$' <<< "$MOUT")" = 13 ]; }
+t "the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other thirteen members OK): a fixture-dated packet cannot pass the printed section 0 pin" mut_manifest_fails
 t "the manifest file itself is unchanged in that directory (the printed digest alone would NOT catch the mutation; the -c step does)" bash -c "[ \"\$(sha256sum < '$MUT/SHA256SUMS' | cut -c1-64)\" = \"\$(sha256sum < '$S/SHA256SUMS' | cut -c1-64)\" ]"
 mut_literals() { local a b; a=$( ( R1_LIB_ONLY=1; . "$MP4"; p4_cutoff "$CUTOFF_LOCAL" ) 2>&1 ); b=$( ( R1_LIB_ONLY=1; . "$MP4"; p4_cutoff "$RESTART_BY_LOCAL" 'restart deadline' ) 2>&1 )
   echo "  fixture copy: cutoff $a restart-by $b"; [ "$a" = "$CEXP" ] && [[ $b =~ ^[0-9]{10}$ ]] && [ "$b" -gt "$a" ]; }
@@ -1024,7 +1061,7 @@ if [ $DATED = 0 ]; then
   RDSD_RE='^PENDING sitting-date: SITTING_DATE is PENDING'; RDWIN_RE='^PENDING window: '
   RD5='5 input(s) pending (sitting-date window approval endpoint g0-date)'; RDPK='6 input(s) pending (packet sitting-date window approval endpoint g0-date)'; RDNM='6 input(s) pending (sitting-date window approval endpoint g0-date next-morning)'
 else
-  RDSD_RE="^READY sitting-date PASS $SL in P1, P2, P3 and r1-rawhead.sh"; RDWIN_RE="^READY window PASS cutoff $CU, restart by $RB (Australia/Melbourne)"
+  RDSD_RE="^READY sitting-date PASS $SL in P1, P2, P3, r1-rawhead.sh and r1-m119-migrate.sh"; RDWIN_RE="^READY window PASS cutoff $CU, restart by $RB (Australia/Melbourne)"
   RD5='3 input(s) pending (approval endpoint g0-date)'; RDPK='4 input(s) pending (packet approval endpoint g0-date)'; RDNM='4 input(s) pending (approval endpoint g0-date next-morning)'
 fi
 rd_shipped() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q "^READY packet PASS staged scripts verify; manifest $MANS = SHA256SUMS at SREV4 ${SREVS:0:12}" <<< "$RDO" \
@@ -1050,11 +1087,11 @@ t "R2-002: an unclosed next-morning marker from an earlier cycle under HOME: PEN
 rm -r -- "$RH/afldb-r9-accept"
 SDX=$(TZ=Australia/Melbourne date +%F); NDX=$(date -u -d "$SDX + 1 day" +%F); FX=$W/readyfx; CKX=$W/ckfx
 mkdir -p "$FX"; cp -a "$S"/. "$FX"/
-for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do sed -i "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/$f"; done   # any shipped literal (PENDING or the date) -> today (the FIXTURE)
+for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-m119-migrate.sh; do sed -i "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/$f"; done   # any shipped literal (PENDING or the date) -> today (the FIXTURE)
 sed -i -e "s|^CUTOFF_LOCAL='[^']*'.*\$|CUTOFF_LOCAL='$SDX 11:30'   # FIXTURE-NOT-APPROVED|" -e "s|^RESTART_BY_LOCAL='[^']*'.*\$|RESTART_BY_LOCAL='$SDX 11:35'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p4-gate-promote.sh"
-fx_diff() { local f n=0; for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-p4-gate-promote.sh; do n=$((n + $(diff "$S/$f" "$FX/$f" | grep -c '^>'))); done
-  [ "$n" = 6 ] && [ "$(diff -r "$S" "$FX" | grep '^>' | grep -vc 'FIXTURE-NOT-APPROVED')" = 0 ]; }
-t "the fixture copy differs from the shipped scripts only by six FIXTURE-NOT-APPROVED literal lines (four SITTING_DATE, CUTOFF_LOCAL, RESTART_BY_LOCAL)" fx_diff
+fx_diff() { local f n=0; for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-m119-migrate.sh r1-p4-gate-promote.sh; do n=$((n + $(diff "$S/$f" "$FX/$f" | grep -c '^>'))); done
+  [ "$n" = 7 ] && [ "$(diff -r "$S" "$FX" | grep '^>' | grep -vc 'FIXTURE-NOT-APPROVED')" = 0 ]; }
+t "the fixture copy differs from the shipped scripts only by seven FIXTURE-NOT-APPROVED literal lines (five SITTING_DATE, CUTOFF_LOCAL, RESTART_BY_LOCAL)" fx_diff
 git init -q "$CKX"; mkdir -p "$CKX/$PK/scripts" "$CKX/$R9X/offhost" "$CKX/$R7X/verify/bundle"
 echo 'FIXTURE-NOT-APPROVED qualified endpoint' > "$CKX/$R9X/offhost/QUALIFIED-ENDPOINT"
 echo 'FIXTURE-NOT-APPROVED verify packet manifest (any content: the fixture statement names its sha256)' > "$CKX/$R7X/verify/SHA256SUMS"
@@ -1071,9 +1108,9 @@ printf '%s\n' '#!/usr/bin/env bash' '  g0)' '    [ $# = 1 ] && [[ $1 =~ ^20[0-9]
 TPL=$(tr -d '\r' < "$SUCC/RUNBOOK.md" | awk '/^## 6\. /{s=1} s && /^```text$/{f=1; next} f && /^```$/{exit} f')
 tpl_shape() { local p; [ "$(grep -c . <<< "$TPL")" = 4 ] && [ "$(head -n 1 <<< "$TPL" | cut -c1-30)" = 'I approve the attended release' ] && grep -qF "CAND $CAND on <date>" <<< "$TPL" \
   && for p in '<date>' '<start>' '<end>' '<CUTOFF_LOCAL>' '<RESTART_BY_LOCAL>' 'SREV4 <40-hex>' 'with manifest <64-hex>' '<P_VERIFY>'; do [ "$(grep -oF -- "$p" <<< "$TPL" | wc -l)" = 1 ] || return 1; done \
-  && [ "$(tail -n 1 <<< "$TPL")" = 'Production release only; R6 and the reboot are not approved.' ] && [ "$(grep -o '<[^>]*>' <<< "$TPL" | wc -l)" = 8 ] \
+  && [ "$(tail -n 1 <<< "$TPL")" = 'Production release only; R6, the reboot and the 383/384 data steps are not approved.' ] && grep -qF 'inside an access hold, including migration 119_draftguru_gate_app_read.sql.' <<< "$TPL" && [ "$(grep -o '<[^>]*>' <<< "$TPL" | wc -l)" = 8 ] \
   && ! LC_ALL=C grep -q '[^ -~]' <<< "$TPL" && ! grep -q '`' <<< "$TPL"; }
-t "the staged RUNBOOK section 6 template block: four lines of plain ASCII with no backtick, from 'I approve the attended release' to 'Production release only; R6 and the reboot are not approved.', naming CAND, each of its eight placeholders once and no other <...>" tpl_shape
+t "the staged RUNBOOK section 6 template block: four lines of plain ASCII with no backtick, from 'I approve the attended release' to 'Production release only; R6, the reboot and the 383/384 data steps are not approved.', naming CAND and migration 119, each of its eight placeholders once and no other <...>" tpl_shape
 pvof() { git -C "$CKX" cat-file blob "HEAD:$R7X/verify/SHA256SUMS" | sha256sum | cut -c1-64; }   # the verify packet r1-ready.sh derives: sha256 of the raw blob at CK HEAD
 stmt() { local cand="${A_CAND:-$CAND}" sd="${A_SD:-$SDX}" st="${A_ST:-10:30}" en="${A_EN:-12:30}" cu="${A_CU:-$SDX 11:30}" rb="${A_RB:-$SDX 11:35}" srev="${A_SREV:-$SREVX}" man="${A_MAN:-$MANX}" pv="${A_PV:-$(pvof)}"
   printf '%s\n' "$TPL" | sed -e "s|CAND $CAND on|CAND $cand on|" -e "s|<date>|$sd|" -e "s|<start>|$st|" -e "s|<end>|$en|" -e "s|<CUTOFF_LOCAL>|$cu|" -e "s|<RESTART_BY_LOCAL>|$rb|" \
@@ -1110,7 +1147,7 @@ rd_ap() { # FRAGMENT: exit 1; READY RESULT STOP names approval alone; its one PE
     && ! grep -q '^READY approval PASS' <<< "$RDO" && nonet; }
 # NEGATIVE CONTROL (owner requirement): a PARTIALLY filled template. CAND, SREV4, manifest, cutoff and restart are filled; the date, both
 # times and the verify packet are still placeholders; the text still contains "Production release only".
-partx() { printf 'I approve the attended release of CAND `%s` on `<YYYY-MM-DD>` between `<HH:MM>` and `<HH:MM>` Australia/Melbourne,\nwith promotion cutoff `%s` and restart deadline `%s`, using the successor scripts\nat `SREV4 %s` with manifest `%s`, G0 by my\nowner path with the reviewed verify packet `<64hex>`, inside an access hold.\nProduction release only; R6 and the reboot are not approved.\n' "$CAND" "$SDX 11:30" "$SDX 11:35" "$SREVX" "$MANX"; }
+partx() { printf 'I approve the attended release of CAND `%s` on `<YYYY-MM-DD>` between `<HH:MM>` and `<HH:MM>` Australia/Melbourne,\nwith promotion cutoff `%s` and restart deadline `%s`, using the successor scripts\nat `SREV4 %s` with manifest `%s`, G0 by my\nowner path with the reviewed verify packet `<64hex>`, inside an access hold, including migration 119_draftguru_gate_app_read.sql.\nProduction release only; R6, the reboot and the 383/384 data steps are not approved.\n' "$CAND" "$SDX 11:30" "$SDX 11:35" "$SREVX" "$MANX"; }
 partx | apraw 'partially filled template'
 # The OLD six-substring approval test (the pre-Astra-r1 r1-ready.sh input 4), kept INLINE as a labelled specimen, never as the gate:
 old_six() { local A w CU RB; A=$(git -C "$CKX" show "HEAD:$PK/APPROVAL-$SDX.md"); CU="$SDX 11:30"; RB="$SDX 11:35"; [ -z "${1:-}" ] || A=${A//$1/}
@@ -1127,7 +1164,8 @@ A_EN=24:61 apprv;          t "approval whose end (24:61) is not a real time: PEN
 A_CU="$SDX 11:45" apprv;   t "approval whose cutoff (11:45) is not CUTOFF_LOCAL: PENDING approval cutoff(...), STOP" rd_ap "cutoff($SDX 11:45, not CUTOFF_LOCAL $SDX 11:30)"
 A_RB="$SDX 11:36" apprv;   t "approval whose restart deadline (11:36) is not RESTART_BY_LOCAL: PENDING approval restart-deadline(...), STOP" rd_ap "restart-deadline($SDX 11:36, not RESTART_BY_LOCAL $SDX 11:35)"
 A_CAND=$SUPC apprv;        t "approval naming the superseded CAND 18a018d6: PENDING approval CAND(...), STOP" rd_ap "CAND(${SUPC:0:12})"
-A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP d28d7160): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
+A_CAND=$PCAND apprv;       t "approval naming the superseded CAND a21eeb05 (CAND5 re-pin): PENDING approval CAND(...), STOP" rd_ap "CAND(${PCAND:0:12})"
+A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP 9b4931dd): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
 A_MAN=$OLDMAN apprv;       t "approval naming an older re-pin's manifest digest (the old 'does not name the manifest digest' case): PENDING approval manifest(...), STOP" rd_ap "manifest(${OLDMAN:0:12}, not ${MANX:0:12})"
 A_PV=$MANX apprv;          t "approval naming another sha256 as the verify packet: PENDING approval verify-packet(...), STOP" rd_ap "verify-packet(${MANX:0:12}, not ${PVX:0:12} = "
 # Whole-file form (parser round on 576b0ba2): the entire normalised file must BE the statement. The surrounding-prose word list is gone,
@@ -1160,7 +1198,7 @@ t "  ... the committed blob really holds three NUL bytes" nul_in
 t "the canonical statement followed by three NUL bytes: PENDING approval '3 $NB', STOP" rd_ap "holds 3 $NB"
 { printf '\357\273\277'; stmt; } | apraw 'UTF-8 byte-order mark'
 t "the canonical statement saved with a UTF-8 byte-order mark: PENDING approval '3 $NB' (its own message), STOP" rd_ap "holds 3 $NB"
-{ stmt | sed '$d'; printf 'Production release only;\302\240R6 and the reboot are not approved.\n'; } | apraw 'non-breaking space'
+{ stmt | sed '$d'; printf 'Production release only;\302\240R6, the reboot and the 383/384 data steps are not approved.\n'; } | apraw 'non-breaking space'
 t "the canonical statement with one non-breaking space: PENDING approval '2 $NB', STOP" rd_ap "holds 2 $NB"
 sl_commit() { local b; b=$(stmt | tr '\n' ' ' | git -C "$CKX" hash-object -w --stdin) && git -C "$CKX" rm -q --cached "$PK/APPROVAL-$SDX.md" && rm -f "$CKX/$PK/APPROVAL-$SDX.md" \
   && git -C "$CKX" update-index --add --cacheinfo "120000,$b,$PK/APPROVAL-$SDX.md" && git -C "$CKX" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q -m 'FIXTURE approval as a symlink blob'; }
@@ -1193,7 +1231,11 @@ t "approval with a reworded sentence ('inside the access hold'): PENDING approva
 stmt | sed 's/G0 by my/G0 by the/' | apraw 'reworded: owner path'
 t "approval with a reworded sentence ('G0 by the owner path'): PENDING approval '$NW', STOP" rd_ap "$NW"
 stmt | sed '$d' | apraw 'partial: last line missing'
-t "approval missing its last line ('Production release only; R6 and the reboot are not approved.'): PENDING approval '$NW', STOP" rd_ap "$NW"
+t "approval missing its last line ('Production release only; R6, the reboot and the 383/384 data steps are not approved.'): PENDING approval '$NW', STOP" rd_ap "$NW"
+stmt | sed -e 's/, including migration 119_draftguru_gate_app_read[.]sql[.]$/./' -e 's/^Production release only; R6, the reboot and the 383\/384 data steps are not approved[.]$/Production release only; R6 and the reboot are not approved./' | apraw 'the a21eeb05-era sentence'
+old_era() { git -C "$CKX" show "HEAD:$PK/APPROVAL-$SDX.md" | grep -q 'inside an access hold[.]$' && ! git -C "$CKX" show "HEAD:$PK/APPROVAL-$SDX.md" | grep -q 'migration 119'; }
+t "  ... (fixture check) the committed approval is the a21eeb05-era sentence: no migration clause, the old last line" old_era
+t "CAND5: the a21eeb05-era sentence (no 'including migration 119_draftguru_gate_app_read.sql', the old last line) with every field right: PENDING approval '$NW', STOP" rd_ap "$NW"
 { printf '"'; stmt | sed '$s/$/"/'; } | apraw 'in quotation marks'
 t "the canonical statement wrapped in quotation marks (the old RUNBOOK printed form): PENDING approval '$NW', STOP" rd_ap "$NW"
 # The review A1-001/A1-007 cases (negating, qualifying or widening text around a correct statement) STOP on the same whole-file refusal
@@ -1235,6 +1277,6 @@ t "fixture without QUALIFIED-ENDPOINT at CK HEAD: PENDING endpoint" rd_fx 1 '^PE
 t "no r1-ready.sh run called curl (the shim log is empty)" nonet
 
 echo "-- K. (not run) R6 amendment gates"
-echo "NOTE section K of the 17822b29 rehearsal (the R6 amendment gates) is not run here: R6 is NO-GO and is not amended for a21eeb05, and r1-g0-dump.sh (the G0 pick tests) is not in this packet."
+echo "NOTE section K of the 17822b29 rehearsal (the R6 amendment gates) is not run here: R6 is NO-GO and is not amended for 24a21815 (its a2-core.sh still asserts ledger 118), and r1-g0-dump.sh (the G0 pick tests) is not in this packet."
 DONE=1
 exit 0

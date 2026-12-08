@@ -6,13 +6,14 @@
 # writes its transcript into a NEW evidence directory (the second argument) that must not exist, created before any request and
 # refused if it does; --print-config prints the resolved configuration and exits before creating anything or contacting anyone;
 # curl runs with -q (no ~/.curlrc) and --noproxy '*' (no inherited proxy).
-# Release a21eeb05, block S9 = public smoke from the WORKSTATION (unauthenticated; beta gate on). Read-only: GETs only.
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: comments name 24a21815; no code change.
+# Release 24a21815, block S9 = public smoke from the WORKSTATION (unauthenticated; beta gate on). Read-only: GETs only.
 # Same expectations as Sunday's a1-s9-public-smoke.sh (B1-RUNBOOK S9), plus: the PREVIOUS build's manifest must answer 404 (the
 # edge serves the new build only) and the unauthenticated sitemap/robots codes are recorded (the gate redirects them).
 # A 5xx, a 503, or the "Beta gate is on but ..." text anywhere is a rollback trigger.
 # Run (workstation Git Bash), only as RUNBOOK section 4 prints it, from "$SUCC4":
 #   bash "$SUCC4/r1-s9-public-smoke.sh" https://beta.afldb.com <NEW EVIDENCE DIR> <SERVING BUILD_ID> <OTHER BUILD_ID> [--print-config]
-#   after promotion: <a21eeb05 BUILD_ID from P3b> XWruOm_9nLCSMY8nGPqYU;  after a rollback: XWruOm_9nLCSMY8nGPqYU <a21eeb05 BUILD_ID>
+#   after promotion: <24a21815 BUILD_ID from P3b> XWruOm_9nLCSMY8nGPqYU;  after a rollback: XWruOm_9nLCSMY8nGPqYU <24a21815 BUILD_ID>
 # The only other origin accepted is a loopback rehearsal stub, http://127.0.0.1:<port>, and only as that explicit first argument.
 set -uo pipefail
 LIVE=https://beta.afldb.com

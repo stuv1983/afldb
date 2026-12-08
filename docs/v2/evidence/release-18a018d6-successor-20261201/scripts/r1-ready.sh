@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1, whole-file approval; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal; the sitting-date input also reads r1-m119-migrate.sh (five scripts; reviewer F-003); the approval sentence now ends 'inside an access hold, including migration 119_draftguru_gate_app_read.sql. Production release only; R6, the reboot and the 383/384 data steps are not approved.'
 # WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
 # against the manifest pin) and Git objects of the owner's clone CK. It contacts no host and writes nothing.
 # It checks every mandatory packet input BEFORE the first row that contacts or changes production (row 1, the owner's G0 path, then
@@ -8,8 +9,8 @@
 #   0. the packet (re-pin r2, independent review R2-001): the staged directory beside this script verifies against its own
 #      SHA256SUMS, that manifest's sha256 is the <manifest digest> argument, and <SREV4>:scripts/SHA256SUMS in CK is the same
 #      manifest. So the SREV4 and digest the approval is checked against (input 4) are those of the bytes actually staged;
-#   1. the sitting date: the SITTING_DATE literal of r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh and r1-rawhead.sh (one value,
-#      a real date, the same in all four);
+#   1. the sitting date: the SITTING_DATE literal of r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-rawhead.sh and
+#      r1-m119-migrate.sh (one value, a real date, the same in all five; CAND5 re-pin, reviewer F-003);
 #   2. the promotion window: CUTOFF_LOCAL and RESTART_BY_LOCAL of r1-p4-gate-promote.sh (on the sitting date; restart-by after the
 #      cutoff and at most 30 minutes after it);
 #   3. the type-check evidence: TC_EVIDENCE of r1-p3-build.sh names the full CAND;
@@ -37,7 +38,7 @@
 #      row N step (6) close was not run; this sitting's row 1 would otherwise write into that morning's directory).
 # Usage: bash "$SUCC4/r1-ready.sh" <CK> <SREV4 40 hex> <manifest digest 64 hex>
 set -uo pipefail; export LC_ALL=C; shopt -u nocasematch   # case-sensitive matching even if BASHOPTS exported nocasematch
-CAND=a21eeb05c18f9885bb7fc7605e056a92201f23de
+CAND=24a21815706dbff29991bb2bdd32cab253f498db
 PKT=docs/v2/evidence/release-18a018d6-successor-20261201
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
@@ -62,10 +63,10 @@ isdate() { [[ $1 =~ ^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] && 
 
 # 1. the sitting date
 SD=$(lit r1-p1-precheck.sh SITTING_DATE); SD_OK=0
-for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh; do [ "$(lit "$f" SITTING_DATE)" = "$SD" ] || SD=DIFFERS; done
-if [ "$SD" = PENDING ]; then pend sitting-date "SITTING_DATE is PENDING in P1, P2, P3 and r1-rawhead.sh (owner input; new bytes, a new SREV4 and a new review)"
-elif [ "$SD" = DIFFERS ] || ! isdate "$SD"; then pend sitting-date "the SITTING_DATE literals are not one real YYYY-MM-DD date in all four scripts"
-else SD_OK=1; ok sitting-date "$SD in P1, P2, P3 and r1-rawhead.sh"; fi
+for f in r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-m119-migrate.sh; do [ "$(lit "$f" SITTING_DATE)" = "$SD" ] || SD=DIFFERS; done
+if [ "$SD" = PENDING ]; then pend sitting-date "SITTING_DATE is PENDING in P1, P2, P3, r1-rawhead.sh and r1-m119-migrate.sh (owner input; new bytes, a new SREV4 and a new review)"
+elif [ "$SD" = DIFFERS ] || ! isdate "$SD"; then pend sitting-date "the SITTING_DATE literals are not one real YYYY-MM-DD date in all five scripts"
+else SD_OK=1; ok sitting-date "$SD in P1, P2, P3, r1-rawhead.sh and r1-m119-migrate.sh"; fi
 
 # 2. the promotion window
 CU=$(lit r1-p4-gate-promote.sh CUTOFF_LOCAL); RB=$(lit r1-p4-gate-promote.sh RESTART_BY_LOCAL); WIN_OK=0
@@ -83,7 +84,7 @@ else pend type-check "TC_EVIDENCE in r1-p3-build.sh is PENDING or does not name 
 
 # 4. the owner approval statement, committed at CK's HEAD: the whole file is ONE complete RUNBOOK section 6 statement (Astra r1 MED 3)
 APH='I approve the attended release'; APS='Production release only'   # diagnostics only; the gate is the anchored $apre
-apre='^I approve the attended release of CAND ([0-9a-f]{40}) on (20[0-9]{2}-[0-9]{2}-[0-9]{2}) between ([0-9]{2}:[0-9]{2}) and ([0-9]{2}:[0-9]{2}) Australia/Melbourne, with promotion cutoff (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}) and restart deadline (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}), using the successor scripts at SREV4 ([0-9a-f]{40}) with manifest ([0-9a-f]{64}), G0 by my owner path with the reviewed verify packet ([0-9a-f]{64}), inside an access hold\. Production release only; R6 and the reboot are not approved\.$'
+apre='^I approve the attended release of CAND ([0-9a-f]{40}) on (20[0-9]{2}-[0-9]{2}-[0-9]{2}) between ([0-9]{2}:[0-9]{2}) and ([0-9]{2}:[0-9]{2}) Australia/Melbourne, with promotion cutoff (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}) and restart deadline (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}), using the successor scripts at SREV4 ([0-9a-f]{40}) with manifest ([0-9a-f]{64}), G0 by my owner path with the reviewed verify packet ([0-9a-f]{64}), inside an access hold, including migration 119_draftguru_gate_app_read\.sql\. Production release only; R6, the reboot and the 383/384 data steps are not approved\.$'
 hm() { [[ $1 =~ ^([01][0-9]|2[0-3]):([0-5][0-9])$ ]] && echo $((10#${BASH_REMATCH[1]} * 60 + 10#${BASH_REMATCH[2]})); }   # HH:MM -> minutes
 nocc() { grep -oF -- "$1" <<< "$2" | wc -l; }   # occurrences of the fixed string $1 in $2
 if [ "$SD_OK" != 1 ] || [ "$WIN_OK" != 1 ]; then pend approval "no approval can be checked without a sitting date and window ($PKT/APPROVAL-<SITTING_DATE>.md at CK HEAD)"

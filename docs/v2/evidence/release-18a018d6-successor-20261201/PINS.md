@@ -1,4 +1,9 @@
-# Traced operator commands and re-derived pins for the D4 successor packet (1 Dec 2026; re-pinned 2 Dec 2026 for D4 amended)
+# Traced operator commands and re-derived pins for the D4 successor packet (1 Dec 2026; re-pinned 2 Dec 2026 for D4 amended; re-pinned 8 Dec 2026 for CAND5)
+
+**CAND5 re-pin (8 Dec 2026; owner decision D-R1).** CAND is now `24a21815706dbff29991bb2bdd32cab253f498db`; the packet is UNDATED.
+Section 2b holds the new class C pins, each re-derived on 8 Dec from Git objects with the commands shown (and re-checked with the exact
+awk forms P2 uses). Everything in sections 2 and 2a that names "CAND" was true of `a21eeb05`; section 2b says which values still hold
+at `24a21815`. The sections below 2b are history where they name the dated revision.
 
 **D4 amended (2 Dec).** CAND is now `a21eeb05c18f9885bb7fc7605e056a92201f23de` and BASE/PREP `1175f212491f92d5bf81b080a00a683646839cbd`.
 Every class C value below was re-derived on 2 Dec from Git objects with the commands shown; the 1 Dec values that changed are kept
@@ -88,7 +93,38 @@ Each value = `git show a21eeb05:<path> | sha256sum` (re-derived 2 Dec):
 | `tsconfig.json` | `5aba1478ee44dd0c6e48585777ebf0066cf2a97c529b0e4445c7c7d3e9958d6d` |
 | `package.json` | `f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f` |
 
+### 2b. CAND5 pins (8 Dec 2026), as P2 (`p2_checks`), P4/`r1-m119-migrate.sh` and P5/rollback use them
+
+Commands (Git Bash, any clone holding the commits; `REC='^(docs/|documentation/|issues/|[^/]+[.]md$)'`, `SV=7d92042f…`, `PC=a21eeb05…`,
+`C5=24a21815…`, `D5=0fed73d17e1283675751c162d1f31ee872113543`):
+
+| Pin | Value | Command |
+|---|---|---|
+| `DELTA` | `c3b3a9393c137ac692bbf07f8c9db42d8519bfe35652ce6df3d5808d17da6431` (2959 paths) | `git -c core.quotepath=true diff --raw --no-abbrev --no-renames $SV $C5 \| sha256sum` |
+| `DELTA_EXEC` | `ef58ae59d0c4b702eba4a4e68a49cd10ae5e50daecb96293948d4c625c007dd8` (105) | the same `\| awk -F'\t' -v r="$REC" '$2 !~ r' \| sha256sum` |
+| `NEW_DELTA` | `04ef00d068c41ab771a04f024257dba2c83d040dd4c4da78b786e235f42724ce` (69; NOT independently reviewed) | `git -c core.quotepath=true diff --raw --no-abbrev --no-renames $PC $C5 \| awk -F'\t' -v r="$REC" '$2 !~ r' \| sha256sum` |
+| `TREE_APP_DEV` | `9e24b7b2fb5689cbe37f19e4a4fc5dbe932b662ce01ade980509575f633c4a5a` (equal at `$C5` and `$D5`) | `git ls-tree -r <c> \| awk -F'\t' -v r="$REC" '$2 !~ r && $2 !~ /^tests\/python\// && $2 !~ /^(deploy\/afldb-settle-check[.]sh\|tests\/afl-api-ingestion-safety[.]test[.]ts)$/' \| sha256sum` |
+| class change | exactly `A\tsrc/db/migrations/119_draftguru_gate_app_read.sql` | `git diff --name-status --no-renames $SV $C5 -- src/db/migrations package.json package-lock.json next.config.ts deploy/afldb.service deploy/afldb.service.d` |
+| `MIG_SHA` = `M119_SHA` | `506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a` (LF only, so also the runner's canonical-LF checksum) | `git cat-file blob $C5:src/db/migrations/119_draftguru_gate_app_read.sql \| sha256sum` |
+| `SUP_NEW` | `4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17` (unchanged) | `git cat-file blob $C5:deploy/server-cluster.mjs \| sha256sum` |
+| `TREE_APP` | `a8c3623f…` (unchanged: OLD = TESTED) | as section 2 |
+| `LOCK_SHA` | `984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86` (unchanged; `package-lock.json` blob `53b7f105` at `a21eeb05` and `$C5`) | `git cat-file blob $C5:package-lock.json \| sha256sum` |
+
+Section 2a's seven bound-tool sha256 values are **unchanged at `24a21815`** (each re-derived 8 Dec with `git cat-file blob $C5:<path> \| sha256sum`
+and found once in `r1-p5-accept.sh`); only `R1_TOOLS_REV` moved to `24a21815` in `r1-p5-accept.sh` and `r1-rollback.sh`. The same blobs at
+`a21eeb05` and `$C5`: `deploy/release.mjs` `7b192a9a`, `deploy/post-install-check.sh` `07f70e19`, `tools/maintenance/revalidate-season.ts`
+`be7d78ad`, `src/lib/acquisition/season-revalidation.ts` `dd646857`, `deploy/server-cluster.mjs` `c365d465`, `tools/db/migrate.ts` `279ea2a6`,
+`tools/db/migration-safety.ts` `f08e0530`, `tools/maintenance/backup.sh` `82eea6df`. The migration 119 state (`r1-m119-migrate.sh` and P4, one
+identical block): the 118 state is ledger 118 with head `118_fixtures_unconfirmed_participants.sql`, no 119 row, `app_readable_tables` 55 without
+the two tables, `afldb_app` without `SELECT` on either; the 119 state is ledger 119 with the 119 checksum = `M119_SHA`, 57 with both, `SELECT`
+on both (observed on the restored 7 Dec production dump before and after the runner, evidence/repin-cand5-20261208/README.md).
+
 ## 3. Owner-path pins at REV `3ba4f3ea` (dated packet, 2 Dec)
+
+**CAND5 (8 Dec):** `P_ACCEPT`, `P_PHASE4`, `P_BACKUP` and `P_OWNERCHECKS` are byte-identical at `3ba4f3ea`, `24a21815`, `9b4931dd` and the
+CAND5 `SREV4` `95cb6bb4` (re-checked 8 Dec). The verify packet is NOT touched by this re-pin: at `24a21815` and after, its manifests hash to
+`P_VERIFY` `f0b2da80…` and `P_BUNDLE` `a3682630…` (the 4 Dec qualify-before-sitting form, RUNBOOK §5 item 2), which is what
+`OWNER-PROCEDURE.md` names; the table below is the 2 Dec dated state.
 
 Class I (byte-identical at the old REV `b83a7130`, CAND, BASE and the dated `REV`): `P_ACCEPT`, `P_PHASE4`, `P_BACKUP`, `P_OWNERCHECKS`. Re-pinned
 by the re-dated verify packet (RUNBOOK §5 item 2): `P_VERIFY` and `P_BUNDLE`, derived with `git show 3ba4f3ea:<path> | sha256sum` and
@@ -109,9 +145,9 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 
 | Where | What | Disposition |
 |---|---|---|
-| `scripts/r1-p1-precheck.sh`, `r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-rawhead.sh` `SITTING_DATE` | the sitting date | `'2026-12-02'` (dated 2 Dec); STOP on any other Melbourne day before any lease, node call or checkout change (RUNBOOK §2) |
-| `scripts/r1-p4-gate-promote.sh` `CUTOFF_LOCAL`, `RESTART_BY_LOCAL` | sitting cutoff and restart deadline (at most 30 min apart) | `'2026-12-02 22:00'` and `'2026-12-02 22:05'` (dated 2 Dec; RUNBOOK §2) |
-| `scripts/r1-p3-build.sh` `TC_EVIDENCE` | the type-check evidence | names CAND `a21eeb05` and evidence README run 11 (was `PENDING`) |
+| `scripts/r1-p1-precheck.sh`, `r1-p2-ff.sh`, `r1-p3-build.sh`, `r1-rawhead.sh`, `r1-m119-migrate.sh` `SITTING_DATE` | the sitting date | `'PENDING'` (CAND5 re-pin, 8 Dec; was `'2026-12-02'` in the dated revision); STOP before any lease, node call or checkout change (RUNBOOK §2) |
+| `scripts/r1-p4-gate-promote.sh` `CUTOFF_LOCAL`, `RESTART_BY_LOCAL` | sitting cutoff and restart deadline (at most 30 min apart) | `'PENDING'` and `'PENDING'` (CAND5 re-pin; were `'2026-12-02 22:00'` and `'2026-12-02 22:05'`; RUNBOOK §2) |
+| `scripts/r1-p3-build.sh` `TC_EVIDENCE` | the type-check evidence | names CAND `24a21815`, the 8 Dec DEV run `2026-12-08T03:14Z` and `successor-repin-20261208/cand5-check.out` (was `a21eeb05`, run 11) |
 | `verify/bundle/g0-core.sh`:18, `verify/afldb-verify-call.sh`:91, :378 | G0 accepts 2026-12-02 and 2026-12-03; fixed AEDT offset (both +11:00, DEV zoneinfo) | re-dated in place 2 Dec (RUNBOOK §5.2); Astra's review and the owner's reinstall pending |
 | `verify/bundle/a2-core.sh`:174, `r6-pre-verify.sh` | R6 A-2 on 2026-11-25 | R6 NO-GO |
 | `review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT` | qualified off-host endpoint | absent = fail closed (RUNBOOK §5.3) |
@@ -120,6 +156,10 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 | `ws-accept` authority | `main` = `afldb-gate-reviewed` = `CK` | L: owner moves the tag after any merge |
 
 ## 5. The new packet's own pins
+
+**CAND5 re-pin (8 Dec):** `SREV4` = `95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e` and the `scripts/SHA256SUMS` digest `71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392`
+(14 members, 15 entries; [REPIN.diff](evidence/repin-cand5-20261208/REPIN.diff) shows every member against the dated `3ba4f3ea`). Superseded:
+the dated `3ba4f3ea…` / `3549d933…` below (13 members), which named CAND `a21eeb05` and 2 Dec.
 
 `SREV4` = `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` and the `scripts/SHA256SUMS` digest `3549d9331ee3b88c3e51cc3d7acbff0af0bbc8f8bada455c89f1f564cad43b6c`
 (13 members, 14 entries; the dated packet, 2 Dec: the six literals and the role comments, [DATED.diff](DATED.diff)) are in RUNBOOK §0; each member's sha256 is

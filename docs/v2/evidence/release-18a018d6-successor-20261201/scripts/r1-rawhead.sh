@@ -3,8 +3,9 @@
 # Executable change: the baseline file is /home/arm/r1-rawhead-baseline-18a018d6.json (the 24 Nov sitting already wrote /home/arm/r1-rawhead-baseline.json, and baseline mode refuses to overwrite). Nothing else changed.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (baseline mode STOPs on PENDING before reading or writing anything); the baseline file is /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json; the shared D4 amended checks block.
 # ASTRA R1 FORM (2 Dec 2026, LOW R2-012b; PREPARED, NOT RUN, NOT APPROVED): baseline mode writes the baseline file only from a PASSING sample (never over an existing file); a FAILED sample goes to <baseline minus .json>.FAILED-<UTC time>.json as diagnostic evidence, leaving any existing baseline unchanged and the baseline path free for a same-day retry; check mode STOPs unless the baseline it reads has pass=true.
-# Release a21eeb05 (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
-#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json (refuses to
+# CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the dated baseline name r1-rawhead-baseline-24a21815-<SITTING_DATE>.json; SITTING_DATE back to 'PENDING'; the checks-block comment.
+# Release 24a21815 (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
+#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-24a21815-<SITTING_DATE>.json (refuses to
 #             overwrite; D4 amended: named for the sitting date, so a deferred sitting's file never blocks the next one; reviewer F-006).
 #   check     (after the restart and the season refresh; and after a rollback): compares with that baseline.
 # Pages /brownlow/2026 and /seasons/2026, 8 samples each, EVERY request on a NEW connection (agent:false; the cluster primary
@@ -134,7 +135,7 @@ NODE
 rm -f "$js"; return $rc
 }
 # --- D4 amended checks (2 Dec 2026): byte-identical in r1-p1-precheck.sh, r1-p2-ff.sh, r1-p3-build.sh, r1-p3b-build-check.sh,
-# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh and r1-rollback.sh. Each check prints PASS only on its own success path and
+# r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-rawhead.sh, r1-rollback.sh and r1-m119-migrate.sh. Each check prints PASS only on its own success path and
 # returns 1 after a STOP line otherwise; a caller uses `check ... || exit 1` (or `|| return 1`), never a bare test whose failure
 # set -e can miss (inside an && list, or as a command substitution inside [ ], a failing command does not stop the script).
 r1_clean() { # CHECKOUT: 0 only when `git status` itself exits 0 AND its porcelain output (untracked files included) is empty
@@ -182,7 +183,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; baseline mode then STOPs before it reads or
 # writes anything, and check mode STOPs too (it names the baseline file). A value is new bytes: a new tested commit, a new manifest pin
 # and a new review. Never an argument or an environment variable.
-SITTING_DATE='2026-12-02'      # the sitting date (owner sitting date), Australia/Melbourne, YYYY-MM-DD; a change is new bytes: a new tested commit, a new SREV4 and manifest pin, a new review and a new approval
+SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
 
 main() {
 set -euo pipefail; export LC_ALL=C
@@ -196,7 +197,7 @@ if [ "$MODE" = baseline ]; then r1_sitting_date "$SITTING_DATE" || exit 1
 else [[ $SITTING_DATE =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] || { echo "STOP sitting date $SITTING_DATE: check mode needs the dated baseline file"; exit 1; }; fi
 echo "== R1 rawhead $MODE $(date -u +%FT%TZ) unaccepted=$UNACC"
 P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}; [[ $P =~ ^[0-9]+$ ]]
-rawhead_run "$C/.env" "$P" "$MODE" "/home/arm/r1-rawhead-baseline-a21eeb05-$SITTING_DATE.json" "$UNACC" /home/arm/a1-rawhead-baseline.json
+rawhead_run "$C/.env" "$P" "$MODE" "/home/arm/r1-rawhead-baseline-24a21815-$SITTING_DATE.json" "$UNACC" /home/arm/a1-rawhead-baseline.json
 }
 if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
 main "$@" < /dev/null
