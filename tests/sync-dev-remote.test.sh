@@ -434,7 +434,8 @@ e2e_setup() {
     git init -q -b main "$E2E/seed"
     cd "$E2E/seed"
     mkdir -p src/db/migrations docs/rebuild-manifests/afltables_fitzroy_core
-    printf '.next/\n.env\nnode_modules/\n' > .gitignore
+    # site-design.build.json: gitignored as in the repository (.gitignore), so the build's record is not untracked state.
+    printf '.next/\n.env\nnode_modules/\n/site-design.build.json\n' > .gitignore
     # AFLDB-ISSUE-388: the payload's site design gate runs the real deploy/release.mjs (its imports are Node built-ins plus
     # tools/build/env-in-standalone.mjs); the resolver is a stub (a node_modules/.bin/tsx below).
     mkdir -p deploy tools/build
