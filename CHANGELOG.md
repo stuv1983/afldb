@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P1a: site design plumbing, no visible change (8 December 2026; local branch, not merged or deployed)
+
+- New `site.frontend_design` setting (Classic, Footy Record, Stats Desk, Club Archive; only Classic is ready to publish) with its own "Site design" section on `/admin/settings`. Saving records the design for the next release; the live design is fixed at build time (`npm run build` resolves it into `site-design.build.json`, and a direct `next build` refuses).
+- A super admin can preview any design: a signed two-hour claim plus Next Draft Mode, a "Preview" banner with an Exit button, full page loads on start, exit and sign-out, and no effect on cached pages. Unmatched `/admin/...` and `/beta/...` URLs now return the 404 page dynamically.
+- `deploy/release.mjs` records each release's design, refuses an unaccepted design change at promote, and gains read-only `site-design-check` and `site-design-gate`; `deploy/sync-dev.ps1` gates the design before the build and checks every worker after the restart. Classic pages are byte-identical to the 8 Dec baseline after normalisation (the stylesheet grows by 150 bytes gzip).
+
 ### ISSUE-385 resolved (8 December 2026)
 
 - DEV's `.env` defines `AFLDB_DEV_DATABASE_URL` (the restricted `afldb_app` login), so DraftGuru DEV gate checks no longer fall back to the owner login. With migration 119 already on DEV, a read-only `plan --target dev` through it reads every table it needs.

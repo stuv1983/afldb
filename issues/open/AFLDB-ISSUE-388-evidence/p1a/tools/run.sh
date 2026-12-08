@@ -13,7 +13,9 @@ K="$1"; STAMP="$2"; PHASE="$3"
 C="/mnt/ssd/afldb-i388-p1a-cand-${CSTAMP:-$STAMP}"; B="/mnt/ssd/afldb-i388-p1a-base-$STAMP"
 PC=3891; PB=3892
 TAG=afldb-issue388-p1a
-EMAIL="afldb-i388-p1a-$(echo "$STAMP" | tr 'A-Z' 'a-z')@example.invalid"
+AT='@'; DOM=example.invalid   # addresses are assembled, so no address is written in the evidence folder (plan 5.1)
+EMAIL="afldb-i388-p1a-$(echo "$STAMP" | tr 'A-Z' 'a-z')${AT}${DOM}"
+P10_EMAIL="afldb-i388-p10-20261208t0906z${AT}${DOM}"   # the P1.0 throwaway account (deleted 8 Dec), for hash substitution
 S="/mnt/ssd/afldb-i388-p1a-cand-$STAMP/p1a/secret"
 envval() { node -e 'const fs=require("fs");for(const l of fs.readFileSync(process.argv[1],"utf8").split("\n")){const t=l.trim();if(!t||t[0]==="#")continue;const i=t.indexOf("=");if(i<0)continue;if(t.slice(0,i).trim()!==process.argv[2])continue;let v=t.slice(i+1).trim();if((v[0]==="\""&&v.endsWith("\""))||(v[0]==="'"'"'"&&v.endsWith("'"'"'")))v=v.slice(1,-1);process.stdout.write(v)}' "$1" "$2"; }
 routes_json() {
@@ -64,7 +66,7 @@ case "$PHASE" in
 {"builds":{"cand":{"repo":"$C/repo","base":"http://localhost:$PC"},"base":{"repo":"$B/repo","base":"http://localhost:$PB"}},
  "normaliser":"$K/baseline/tools/normalise-html.cjs","redactor":"$K/baseline/tools/redact-emails.cjs",
  "p10Dir":"$K/baseline","p10Sums":"$K/baseline/SHA256SUMS","admin":$(admin_cfg),
- "p10AdminEmail":"afldb-i388-p10-20261208t0906z@example.invalid","runTag":"$TAG","out":"$C/p1a/html-compare",
+ "p10AdminEmail":"$P10_EMAIL","runTag":"$TAG","out":"$C/p1a/html-compare",
  "routes":$(routes_json)}
 EOF
     node "$K/html-compare.cjs" "$C/p1a/html.json" ;;
