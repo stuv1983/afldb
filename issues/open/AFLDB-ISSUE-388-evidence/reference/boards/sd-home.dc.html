@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Stats Desk · Home · desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0d5a3c}a:hover{color:#083a27}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.rail a{display:block;padding:8px 12px;color:#1c2420;text-decoration:none;border-radius:4px}.rail a:hover{background:#e6efe9}
+.t th,.t td{padding:8px 12px;border-bottom:1px solid #e1e6e3;text-align:left;font-size:14px}
+.t thead th{font-size:12px;font-weight:600;color:#4b5650;text-transform:uppercase;letter-spacing:.04em;background:#f3f6f4}
+.n{text-align:right!important;font-family:'IBM Plex Mono',monospace}
+</style>
+</helmet>
+<div style="width:1440px;min-height:900px;background:#ffffff;color:#1c2420;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column">
+<header style="background:#0b3d2a;color:#fff;display:flex;align-items:center;gap:24px;padding:0 24px;height:64px">
+<a href="sd-home.dc.html" style="display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:20px"><svg aria-hidden="true" width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="12" rx="15" ry="10"/><rect x="12" y="8" width="10" height="8"/></svg>AFLDB</a>
+<nav aria-label="Tools" style="display:flex;gap:4px;margin-left:24px">
+<a href="sd-home.dc.html" aria-current="page" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px;background:#14573d;font-weight:600">Search</a>
+<a href="#compare" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px">Compare</a>
+<a href="#grid-solver" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px">Grid Solver</a>
+</nav>
+<span style="flex:1"></span>
+<a href="#help" style="color:#fff;font-size:14px">How the data works</a>
+</header>
+<div style="display:flex;flex:1">
+<nav class="rail" aria-label="Browse" style="width:232px;flex:none;border-right:1px solid #e1e6e3;padding:20px 12px;display:flex;flex-direction:column;gap:2px;font-size:15px">
+<p style="margin:0 12px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4b5650">Browse</p>
+<a href="sd-profile.dc.html">Players</a><a href="#clubs">Clubs</a><a href="#seasons">Seasons</a><a href="sd-draft.dc.html">Draft</a><a href="#records">Records</a><a href="#coaches">Coaches</a><a href="#venues">Venues</a><a href="#awards">Awards</a>
+<p style="margin:18px 12px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4b5650">Competition</p>
+<a href="#afl" style="background:#e6efe9;font-weight:600">VFL/AFL</a><a href="#aflw">AFLW</a>
+</nav>
+<main style="flex:1;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:28px">
+<form role="search" onSubmit="{{ noSubmit }}" style="display:flex;flex-direction:column;gap:10px">
+<label for="sd-q" style="font-size:28px;font-weight:700">Search AFLDB</label>
+<p style="margin:0;font-size:15px;color:#4b5650">Type a name, or a question like “most goals for Brisbane Bears in 1990”.</p>
+<div style="display:flex;gap:8px">
+<input id="sd-q" type="search" value="{{ q }}" onInput="{{ onQ }}" autocomplete="off" placeholder="Try: leslie" style="flex:1;height:52px;box-sizing:border-box;padding:0 16px;font:inherit;font-size:18px;border:2px solid #0d5a3c;border-radius:6px">
+<button type="submit" style="height:52px;padding:0 24px;font:inherit;font-weight:600;font-size:16px;background:#0d5a3c;color:#fff;border:0;border-radius:6px">Search</button>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:14px" aria-label="Filters">
+<span style="color:#4b5650;align-self:center">Filter:</span>
+<button type="button" style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #9fb3a8;border-radius:999px;background:#fff">Players ✓</button>
+<button type="button" style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #9fb3a8;border-radius:999px;background:#fff">Any club</button>
+<button type="button" style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #9fb3a8;border-radius:999px;background:#fff">Any era</button>
+</div>
+</form>
+<sc-if value="{{ showRes }}" hint-placeholder-val="{{ false }}">
+<section aria-live="polite" style="border:1px solid #cfd8d3;border-radius:6px;overflow:hidden">
+<p style="margin:0;padding:10px 12px;font-size:14px;background:#f3f6f4;border-bottom:1px solid #e1e6e3">{{ resLabel }}</p>
+<sc-if value="{{ hit }}" hint-placeholder-val="{{ true }}">
+<table class="t" style="border-collapse:collapse;width:100%">
+<thead><tr><th scope="col">Player</th><th scope="col">Club(s), as named then</th><th scope="col">Seasons</th><th scope="col" class="n">Games</th><th scope="col">Drafted</th><th scope="col"><span style="position:absolute;left:-9999px">Compare</span></th></tr></thead>
+<tbody><tr><th scope="row"><a href="sd-profile.dc.html" style="font-weight:600">Martin Leslie</a></th><td>Brisbane Bears</td><td class="n" style="text-align:left!important">1989–1995</td><td class="n">107</td><td><a href="sd-draft.dc.html">1986 National, pick 1</a></td><td><button type="button" style="font:inherit;font-size:13px;padding:4px 10px;border:1px solid #0d5a3c;color:#0d5a3c;background:#fff;border-radius:4px">+ Compare</button></td></tr></tbody>
+</table>
+</sc-if>
+</section>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px">Record lookups</h2>
+<table class="t" style="border-collapse:collapse;width:100%;border:1px solid #e1e6e3">
+<thead><tr><th scope="col">Record</th><th scope="col">Player</th><th scope="col">When</th></tr></thead>
+<tbody>
+<tr><td>Goal with first kick (latest)</td><td><a href="#milan-murdock">Milan Murdock</a></td><td><a href="#match">R1 2026</a> <abbr tabindex="0" title="AFLDB Round 2: AFLDB counts the Opening Round as Round 1" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4b5650;border:1px solid #c4cec8;border-radius:3px;padding:1px 4px;text-decoration:none">AFLDB R2</abbr><br><span style="font-size:13px;color:#4b5650">West Coast v Gold Coast</span></td></tr>
+<tr><td>First national draft, pick 1</td><td><a href="sd-profile.dc.html">Martin Leslie</a></td><td><a href="sd-draft.dc.html">1986</a> · Brisbane Bears</td></tr>
+</tbody>
+</table>
+<a href="#records" style="font-size:14px">All record tables →</a>
+</section>
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px">Go straight to</h2>
+<table class="t" style="border-collapse:collapse;width:100%;border:1px solid #e1e6e3">
+<thead><tr><th scope="col">Table</th><th scope="col">Range</th></tr></thead>
+<tbody>
+<tr><td><a href="#season-2026">2026 season: ladder, results, leaders</a></td><td>R1–GF</td></tr>
+<tr><td><a href="sd-draft.dc.html">Draft history</a></td><td>1986–2025</td></tr>
+<tr><td><a href="#brownlow">Brownlow Medal votes</a></td><td>by season</td></tr>
+<tr><td><a href="#clubs">Clubs, including former names</a></td><td>1897–2026</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px">How to read AFLDB tables</h2>
+<div style="display:flex;gap:28px;font-size:14px;align-items:center;flex-wrap:wrap;color:#2f3833">
+<span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">0</span> recorded zero</span>
+<span><span style="font-family:'IBM Plex Mono',monospace;color:#4b5650;background:repeating-linear-gradient(135deg,#e9eeeb 0 3px,#fff 3px 6px);padding:2px 6px;border:1px dashed #9fb3a8">n/r</span> not recorded that season</span>
+<span><abbr title="example" style="font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid #c4cec8;border-radius:3px;padding:1px 4px;text-decoration:none">AFLDB R2</abbr> AFLDB's round number where the source numbers it differently</span>
+<span>Every column heading has a definition on hover and focus.</span>
+</div>
+</section>
+</main>
+<aside id="compare" aria-label="Compare tray" style="width:260px;flex:none;border-left:1px solid #e1e6e3;background:#f7f9f8;padding:20px 16px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:15px">Compare tray</h2>
+<p style="margin:0;font-size:14px;color:#4b5650;line-height:1.5">Add up to four players, clubs or seasons from any table, then open them side by side.</p>
+<div style="border:1px dashed #9fb3a8;border-radius:6px;padding:18px 12px;font-size:14px;color:#4b5650;text-align:center">Nothing added yet</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const q = (this.state && this.state.q) || '';
+const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const showRes = q.trim().length >= 2;
+const hit = showRes && toks.every((t) => 'martin leslie brisbane bears'.includes(t));
+return { q, showRes, hit,
+resLabel: hit ? '1 player matches “' + q.trim() + '”' : 'No player matches “' + q.trim() + '” in this mock-up. Try “leslie”.',
+onQ: (e) => this.setState({ q: e.target.value }),
+noSubmit: (e) => e.preventDefault() };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Club Archive · Home · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Libre+Franklin:wght@400;500;600&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f3a5f;text-underline-offset:3px}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.cat{font-family:'Courier Prime',monospace;font-size:12px;color:#5a4526}
+.ci{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-top:1px solid #cbbd9f;text-decoration:none;color:#2a2622;font-family:'Libre Caslon Text',serif;font-size:17px}
+summary{min-height:48px;display:flex;align-items:center;padding:0 16px;font-family:'Libre Caslon Text',serif;font-weight:700;font-size:20px;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;min-height:2000px;background:#ede6d6;color:#2a2622;font-family:'Libre Franklin',sans-serif;display:flex;flex-direction:column">
+<header style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a2622">
+<a href="ca-home-m.dc.html" style="text-decoration:none;color:#2a2622;display:flex;flex-direction:column"><span style="font-family:'Libre Caslon Text',serif;font-weight:700;font-size:28px;line-height:1">AFLDB</span><span style="font-family:'Libre Caslon Text',serif;font-style:italic;font-size:14px;color:#5a4526">The Football Archive</span></a>
+<button type="button" onClick="{{ toggleTools }}" aria-expanded="{{ toolsOpen }}" style="height:44px;padding:0 14px;font:inherit;font-weight:600;background:#2a2622;color:#fbf8f1;border:0">{{ toolsLabel }}</button>
+</header>
+<sc-if value="{{ toolsOpen }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Archive and tools" style="background:#2a2622;color:#fbf8f1;padding:8px 16px 16px;display:flex;flex-direction:column">
+<p class="cat" style="margin:6px 0;color:#d9cdb3">ARCHIVE</p>
+<a href="ca-home-m.dc.html" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Clubs</a><a href="#eras" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Eras</a><a href="#seasons" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Seasons</a><a href="ca-profile-m.dc.html" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">People</a><a href="ca-draft.dc.html" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Drafts</a><a href="#records" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Records</a>
+<p class="cat" style="margin:12px 0 6px;color:#d9cdb3">TOOLS</p>
+<a href="#compare" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Compare</a><a href="#grid-solver" style="color:#fbf8f1;min-height:44px;display:flex;align-items:center">Grid Solver</a>
+</nav>
+</sc-if>
+<form role="search" onSubmit="{{ noSubmit }}" style="padding:16px;display:flex;flex-direction:column;gap:6px">
+<label for="cam-q" class="cat">FIND IN THE ARCHIVE</label>
+<input id="cam-q" type="search" value="{{ q }}" onInput="{{ onQ }}" autocomplete="off" placeholder="Club, person or season (try: leslie)" style="height:48px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:17px;border:1px solid #2a2622;background:#fbf8f1">
+<sc-if value="{{ hit }}" hint-placeholder-val="{{ false }}">
+<a href="ca-profile-m.dc.html" style="display:block;padding:12px;background:#fbf8f1;border:1px solid #2a2622;border-top:0;text-decoration:none;color:#2a2622"><span class="cat">PERSON · PLAYER</span><br><strong style="font-family:'Libre Caslon Text',serif;font-size:18px">Martin Leslie</strong><br><span style="font-size:14px">Brisbane Bears, 1989–1995</span></a>
+</sc-if>
+<sc-if value="{{ miss }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px">Nothing filed under that here. Try <a href="ca-profile-m.dc.html">Martin Leslie</a>.</p></sc-if>
+</form>
+<section style="padding:4px 16px 20px;display:flex;flex-direction:column;gap:10px">
+<h1 style="margin:0;font-family:'Libre Caslon Text',serif;font-weight:400;font-size:32px;line-height:1.1">Start with a club</h1>
+<p style="margin:0;font-size:16px;line-height:1.5">Each club is filed under the name it played under at the time.</p>
+</section>
+<details open="" style="border-top:1px solid #2a2622">
+<summary>Clubs of today</summary>
+<sc-for list="{{ clubs }}" as="c" hint-placeholder-count="18"><a href="#club" class="ci"><span>{{ c }}</span><span aria-hidden="true">›</span></a></sc-for>
+</details>
+<details open="" style="border-top:1px solid #2a2622">
+<summary>Former clubs and earlier names</summary>
+<a href="#club-bears" class="ci" style="flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 16px;gap:2px"><span>Brisbane Bears</span><span class="cat">1987–1996 → BRISBANE LIONS 1997</span></a>
+<a href="#club" class="ci" style="flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 16px;gap:2px"><span>Fitzroy</span><span class="cat">1897–1996 → BRISBANE LIONS 1997</span></a>
+<a href="#club" class="ci" style="flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 16px;gap:2px"><span>South Melbourne</span><span class="cat">1897–1981 → SYDNEY 1982</span></a>
+<a href="#club" class="ci" style="flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 16px;gap:2px"><span>Footscray</span><span class="cat">1925–1996 → WESTERN BULLDOGS 1997</span></a>
+<a href="#club" class="ci" style="flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 16px;gap:2px"><span>University</span><span class="cat">1908–1914</span></a>
+</details>
+<section style="border-top:1px solid #2a2622;padding:18px 16px;display:flex;flex-direction:column;gap:10px">
+<p class="cat" style="margin:0">FROM THE CATALOGUE · RECORDS</p>
+<p style="margin:0;font-family:'Libre Caslon Text',serif;font-size:19px;line-height:1.35"><a href="#milan-murdock">Milan Murdock</a>: a goal with their first VFL/AFL kick.</p>
+<p style="margin:0;font-size:15px;line-height:1.5">Round 1, 2026 · West Coast v Gold Coast<br><span class="cat" style="border:1px solid #8a7656;padding:1px 5px">AFLDB ROUND 2</span></p>
+<details style="font-size:14px;line-height:1.5"><summary style="min-height:44px;padding:0;font-family:'Libre Franklin',sans-serif;font-weight:500;font-size:15px;color:#1f3a5f;text-decoration:underline">Why two round numbers?</summary><p style="margin:0">The source calls it Round 1. AFLDB counts the Opening Round as Round 1, so the same match is AFLDB Round 2.</p></details>
+</section>
+<section style="border-top:1px solid #2a2622;padding:18px 16px 28px;display:flex;flex-direction:column;gap:8px">
+<p class="cat" style="margin:0">FROM THE CATALOGUE · DRAFTS</p>
+<p style="margin:0;font-family:'Libre Caslon Text',serif;font-size:19px;line-height:1.35"><a href="ca-profile-m.dc.html">Martin Leslie</a>: first pick of the first national draft, <a href="ca-draft.dc.html">1986</a>, filed under the Brisbane Bears.</p>
+</section>
+<footer style="margin-top:auto;border-top:1px solid #2a2622;padding:14px 16px;font-size:13px">AFLDB · concept 3, Club Archive</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const q = s.q || '';
+const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hit = q.trim().length >= 2 && toks.every((t) => 'martin leslie brisbane bears'.includes(t));
+return { q, hit, miss: q.trim().length >= 2 && !hit,
+clubs: ['Adelaide','Brisbane Lions','Carlton','Collingwood','Essendon','Fremantle','Geelong','Gold Coast','GWS Giants','Hawthorn','Melbourne','North Melbourne','Port Adelaide','Richmond','St Kilda','Sydney','West Coast','Western Bulldogs'],
+toolsOpen: !!s.tools, toolsLabel: s.tools ? 'Close' : 'Menu',
+toggleTools: () => this.setState({ tools: !s.tools }),
+onQ: (e) => this.setState({ q: e.target.value }), noSubmit: (e) => e.preventDefault() };
+}
+}
+</script>
+</body>
+</html>

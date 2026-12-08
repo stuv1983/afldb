@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Club Archive · Martin Leslie · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Libre+Franklin:wght@400;500;600&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f3a5f;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.cat{font-family:'Courier Prime',monospace;font-size:12px;color:#5a4526}
+.link{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:56px;padding:8px 16px;border-top:1px solid #cbbd9f;text-decoration:none;color:#2a2622}
+.st{display:flex;flex-direction:column;padding:8px 10px;border-top:1px solid #e0d5bd}
+.st dt{font-size:12px;color:#5a4526}
+.st dd{margin:0;font-size:18px;font-variant-numeric:tabular-nums}
+.nr{background:repeating-linear-gradient(90deg,transparent 0 3px,#e3d8c0 3px 4px)}
+.nr dd{font-family:'Courier Prime',monospace;font-size:14px;color:#5a4526}
+</style>
+</helmet>
+<div style="width:390px;min-height:2000px;background:#ede6d6;color:#2a2622;font-family:'Libre Franklin',sans-serif;display:flex;flex-direction:column">
+<header style="padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a2622">
+<a href="ca-home-m.dc.html" style="text-decoration:none;color:#2a2622;font-family:'Libre Caslon Text',serif;font-weight:700;font-size:26px">AFLDB</a>
+<a href="ca-home-m.dc.html" style="display:flex;align-items:center;height:44px;padding:0 14px;background:#2a2622;color:#fbf8f1;text-decoration:none;font-weight:600">Menu</a>
+</header>
+<nav aria-label="Breadcrumb" style="padding:10px 16px;font-size:14px;border-bottom:1px solid #cbbd9f"><a href="ca-home-m.dc.html">Clubs</a> › <a href="#club-bears">Brisbane Bears</a> › Martin Leslie</nav>
+<section style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<p class="cat" style="margin:0">PERSON · PLAYER · 1989–1995</p>
+<h1 style="margin:0;font-family:'Libre Caslon Text',serif;font-weight:400;font-size:40px;line-height:1">Martin Leslie</h1>
+<p style="margin:0;font-family:'Libre Caslon Text',serif;font-size:17px;line-height:1.45">107 games for the Brisbane Bears. First pick of the 1986 National Draft, from Ethelton / Port Adelaide (SANFL).</p>
+</section>
+<section aria-label="Filed with this record" style="border-top:1px solid #2a2622">
+<p class="cat" style="margin:0;padding:12px 16px 6px">FILED WITH THIS RECORD</p>
+<a href="#club-bears" class="link"><span class="cat">CLUB</span><span style="font-family:'Libre Caslon Text',serif;font-size:17px">Brisbane Bears, 1987–1996</span></a>
+<a href="ca-draft.dc.html" class="link" style="background:#f7f2e6"><span class="cat">DRAFT</span><span style="font-family:'Libre Caslon Text',serif;font-size:17px">1986 National Draft, selection 1 ›</span></a>
+<a href="#honours" class="link"><span class="cat">HONOURS</span><span style="font-family:'Libre Caslon Text',serif;font-size:17px">All-Australian 1988 · Bears best and fairest 1990</span></a>
+</section>
+<section style="border-top:1px solid #2a2622;padding:16px 0 8px;display:flex;flex-direction:column;gap:10px">
+<div style="padding:0 16px;display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-family:'Libre Caslon Text',serif;font-weight:700;font-size:24px">Season by season</h2>
+<span class="cat" style="align-self:flex-start;border:1px solid #8a3a1e;color:#8a3a1e;padding:1px 6px">SAMPLE FIGURES · NOT AFLDB DATA</span>
+<p style="margin:0;font-size:14px;line-height:1.45">One card per season. The season heading stays at the top while you read its card.</p>
+</div>
+<nav aria-label="Jump to season" style="display:flex;gap:6px;overflow-x:auto;padding:0 16px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7"><a href="#s{{ r.s }}" style="flex:none;min-width:52px;min-height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #6b4f2a;background:#fbf8f1;text-decoration:none;color:#2a2622;font-size:14px">{{ r.s }}</a></sc-for>
+</nav>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+<article id="s{{ r.s }}" style="margin:0 16px;background:#f7f2e6;border:1px solid #cbbd9f">
+<h3 style="position:sticky;top:0;margin:0;padding:10px;background:#2a2622;color:#fbf8f1;display:flex;justify-content:space-between;align-items:baseline;font-family:'Libre Caslon Text',serif;font-weight:700;font-size:20px"><a href="#season" style="color:#fbf8f1">{{ r.s }}</a><span style="font-family:'Libre Franklin',sans-serif;font-weight:500;font-size:14px">Brisbane Bears · {{ r.gm }} games</span></h3>
+<dl style="margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="st"><dt>Goals</dt><dd>{{ r.g }}</dd></div><div class="st"><dt>Behinds</dt><dd>{{ r.b }}</dd></div><div class="st"><dt>Disposals</dt><dd>{{ r.d }}</dd></div><div class="st"><dt>Marks</dt><dd>{{ r.m }}</dd></div>
+<div class="st"><dt>Tackles</dt><dd>{{ r.t }}</dd></div><div class="st"><dt>Hit-outs</dt><dd>{{ r.ho }}</dd></div><div class="st"><dt>Brownlow</dt><dd>{{ r.bv }}</dd></div><div class="st nr"><dt>Clearances</dt><dd>not rec.</dd></div>
+</dl>
+</article>
+</sc-for>
+<p style="margin:0;padding:0 16px;font-size:14px;line-height:1.5"><strong>0</strong> is a recorded zero. <span class="nr" style="padding:1px 6px;font-family:'Courier Prime',monospace">not rec.</span> means not kept that season (goal assists likewise).</p>
+</section>
+<footer style="margin-top:auto;border-top:1px solid #2a2622;padding:14px 16px;font-size:13px">AFLDB · concept 3, Club Archive</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() {
+const rows = [
+['1989',15,4,3,241,48,22,0,0],['1990',21,6,5,402,77,41,0,1],['1991',18,3,4,311,59,30,0,0],['1992',20,5,2,388,70,39,0,6],['1993',14,2,1,226,41,25,0,0],['1994',11,1,2,170,33,18,0,0],['1995',8,0,1,104,20,11,0,0]
+].map(([s, gm, g, b, d, m, t, ho, bv]) => ({ s, gm, g, b, d, m, t, ho, bv }));
+return { rows };
+}
+}
+</script>
+</body>
+</html>

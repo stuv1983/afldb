@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Stats Desk · Martin Leslie · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0d5a3c}a:hover{color:#083a27}
+a:focus-visible,button:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:#2f3833;text-decoration:none;font-size:12px;font-weight:500}
+.t th,.t td{padding:10px 8px;border-bottom:1px solid #e1e6e3;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:15px}
+.t thead th{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;color:#2f3833;background:#f3f6f4}
+.t .l{text-align:left}
+.nr{color:#4b5650;background:repeating-linear-gradient(135deg,#e9eeeb 0 3px,#fff 3px 6px)}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border-bottom:1px solid #e1e6e3;color:#1c2420;text-decoration:none;font-size:15px}
+</style>
+</helmet>
+<div style="width:390px;min-height:1250px;background:#ffffff;color:#1c2420;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column">
+<header style="background:#0b3d2a;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;height:52px">
+<a href="sd-home-m.dc.html" aria-label="Back to search" style="color:#fff;display:flex;align-items:center;justify-content:center;width:44px;height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></a>
+<span style="font-weight:600;font-size:16px">Martin Leslie</span>
+</header>
+<section style="padding:16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #e1e6e3">
+<h1 style="margin:0;font-size:28px">Martin Leslie</h1>
+<p style="margin:0;font-size:15px"><a href="#club-bears">Brisbane Bears</a> 1989–1995</p>
+<dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:14px">
+<div><dt style="font-size:12px;color:#4b5650;text-transform:uppercase">Games</dt><dd style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600">107</dd></div>
+<div><dt style="font-size:12px;color:#4b5650;text-transform:uppercase">Drafted</dt><dd style="margin:0"><a href="sd-draft.dc.html" style="font-weight:600">1986 National, pick 1</a></dd></div>
+<div style="grid-column:span 2"><dt style="font-size:12px;color:#4b5650;text-transform:uppercase">Honours</dt><dd style="margin:0"><a href="#aa">All-Australian 1988</a> · <a href="#bf">Bears best and fairest 1990</a></dd></div>
+</dl>
+<button type="button" onClick="{{ toggleCmp }}" aria-pressed="{{ inCmp }}" style="height:44px;font:inherit;font-size:15px;font-weight:600;border:2px solid #0d5a3c;border-radius:6px;background:{{ cmpBg }};color:{{ cmpFg }}">{{ cmpLabel }}</button>
+</section>
+<section style="padding:16px 0;display:flex;flex-direction:column;gap:10px">
+<div style="padding:0 16px;display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-size:18px">Season by season</h2>
+<span style="align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.06em;background:#fff4d6;color:#5c4400;border:1px solid #d9b65a;padding:2px 6px;border-radius:3px">SAMPLE FIGURES · NOT AFLDB DATA</span>
+</div>
+<div role="tablist" aria-label="Stat group" style="display:flex;gap:6px;padding:0 16px;overflow-x:auto">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ g.on }}" onClick="{{ g.pick }}" style="flex:none;min-height:40px;font:inherit;font-size:14px;font-weight:600;padding:0 12px;border-radius:999px;border:1px solid #0d5a3c;background:{{ g.bg }};color:{{ g.fg }}">{{ g.label }}</button></sc-for>
+</div>
+<p style="margin:0;padding:0 16px;font-size:13px;color:#4b5650">Season and club stay put; the group changes the other columns.</p>
+<table class="t" role="tabpanel" style="border-collapse:collapse;width:100%">
+<thead><tr><th scope="col" class="l" style="padding-left:16px">Season</th><th scope="col" class="l">Club</th><sc-for list="{{ cols }}" as="c" hint-placeholder-count="3"><th scope="col"><abbr title="{{ c.title }}">{{ c.k }}</abbr></th></sc-for></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+<tr><th scope="row" class="l" style="padding-left:16px;font-weight:500"><a href="#season">{{ r.s }}</a></th><td class="l" style="font-family:'IBM Plex Sans',sans-serif;font-size:14px"><abbr title="Brisbane Bears" style="text-decoration:none">Bris. Bears</abbr></td>
+<sc-for list="{{ r.cells }}" as="c"><td class="{{ c.cls }}">{{ c.v }}</td></sc-for></tr>
+</sc-for>
+</tbody>
+</table>
+<p style="margin:0;padding:0 16px;font-size:13px;color:#2f3833"><strong style="font-family:'IBM Plex Mono',monospace">0</strong> recorded zero · <span class="nr" style="font-family:'IBM Plex Mono',monospace;padding:1px 6px;border:1px dashed #9fb3a8">n/r</span> not recorded that season</p>
+</section>
+<section style="padding:4px 0 24px">
+<a href="sd-draft.dc.html" class="row"><span>Draft &amp; recruitment</span><span aria-hidden="true">›</span></a>
+<a href="#clubs" class="row"><span>Clubs</span><span aria-hidden="true">›</span></a>
+<a href="#brownlow" class="row"><span>Brownlow Medal</span><span aria-hidden="true">›</span></a>
+<a href="#matches" class="row"><span>Match log</span><span aria-hidden="true">›</span></a>
+</section>
+<nav aria-label="Main" style="position:sticky;bottom:0;margin-top:auto;display:flex;background:#fff;border-top:1px solid #cfd8d3">
+<a href="sd-home-m.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+<a href="#browse" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse</a>
+<a href="#compare" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="7" height="14"/><rect x="14" y="5" width="7" height="14"/></svg>Compare {{ cmpCount }}</a>
+<a href="#grid-solver" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid Solver</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const grp = s.grp || 'score';
+const inCmp = !!s.cmp;
+const defs = { gm: 'Games', g: 'Goals', b: 'Behinds', d: 'Disposals', m: 'Marks', t: 'Tackles', ho: 'Hit-outs', bv: 'Brownlow votes', cl: 'Clearances', ga: 'Goal assists' };
+const sets = { score: ['gm','g','b'], ball: ['d','m','t'], ruck: ['ho','bv'], later: ['cl','ga'] };
+const data = [
+['1989',15,4,3,241,48,22,0,0],['1990',21,6,5,402,77,41,0,1],['1991',18,3,4,311,59,30,0,0],['1992',20,5,2,388,70,39,0,6],['1993',14,2,1,226,41,25,0,0],['1994',11,1,2,170,33,18,0,0],['1995',8,0,1,104,20,11,0,0]
+];
+const keys = sets[grp];
+const rows = data.map(([s0, gm, g, b, d, m, t, ho, bv]) => {
+const v = { gm, g, b, d, m, t, ho, bv, cl: null, ga: null };
+return { s: s0, cells: keys.map((k) => v[k] === null ? { v: 'n/r', cls: 'nr' } : { v: String(v[k]), cls: '' }) };
+});
+const groups = [['score','Games & scoring'],['ball','Ball use'],['ruck','Ruck & votes'],['later','Later stats']].map(([id, label]) => ({
+label, on: grp === id, bg: grp === id ? '#0d5a3c' : '#ffffff', fg: grp === id ? '#ffffff' : '#0d5a3c', pick: () => this.setState({ grp: id }) }));
+return { rows, groups, cols: keys.map((k) => ({ k: k.toUpperCase(), title: defs[k] })),
+inCmp, cmpLabel: inCmp ? '✓ In compare tray' : '+ Add to compare', cmpCount: inCmp ? '(1)' : '',
+cmpBg: inCmp ? '#0d5a3c' : '#ffffff', cmpFg: inCmp ? '#ffffff' : '#0d5a3c',
+toggleCmp: () => this.setState({ cmp: !inCmp }) };
+}
+}
+</script>
+</body>
+</html>

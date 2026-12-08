@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Club Archive · Home · desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Libre+Franklin:wght@400;500;600&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f3a5f;text-underline-offset:3px}a:hover{color:#10233d}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.cat{font-family:'Courier Prime',monospace;font-size:13px;color:#5a4526;letter-spacing:.02em}
+.card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:#f7f2e6;border:1px solid #cbbd9f;text-decoration:none;color:#2a2622}
+.card:hover{border-color:#6b4f2a}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1500px;background:#ede6d6;color:#2a2622;font-family:'Libre Franklin',sans-serif;display:flex;flex-direction:column">
+<header style="padding:20px 80px 0;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #2a2622">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:32px">
+<a href="ca-home.dc.html" style="text-decoration:none;color:#2a2622;display:flex;align-items:baseline;gap:12px"><span style="font-family:'Libre Caslon Text',serif;font-weight:700;font-size:40px">AFLDB</span><span style="font-family:'Libre Caslon Text',serif;font-style:italic;font-size:20px;color:#5a4526">The Football Archive</span></a>
+<div style="display:flex;align-items:center;gap:12px">
+<form role="search" onSubmit="{{ noSubmit }}" style="position:relative">
+<label for="ca-q" class="cat" style="position:absolute;left:-9999px">Find in the archive</label>
+<input id="ca-q" type="search" value="{{ q }}" onInput="{{ onQ }}" autocomplete="off" placeholder="Find a club, person or season (try: leslie)" style="width:420px;height:44px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:16px;border:1px solid #2a2622;background:#fbf8f1">
+<sc-if value="{{ showList }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:46px;left:0;right:0;background:#fbf8f1;border:1px solid #2a2622;z-index:3">
+<sc-if value="{{ hit }}" hint-placeholder-val="{{ true }}">
+<a href="ca-profile.dc.html" style="display:block;padding:12px 14px;text-decoration:none;color:#2a2622"><span class="cat">PERSON · PLAYER</span><br><strong style="font-family:'Libre Caslon Text',serif;font-size:18px">Martin Leslie</strong><br><span style="font-size:14px">Brisbane Bears, 1989–1995</span></a>
+</sc-if>
+<sc-if value="{{ miss }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:12px 14px;font-size:14px">Nothing filed under “{{ q }}” in this mock-up. Try <a href="ca-profile.dc.html">Martin Leslie</a>.</p></sc-if>
+</div>
+</sc-if>
+</form>
+<button type="button" onClick="{{ toggleTools }}" aria-expanded="{{ toolsOpen }}" style="height:44px;padding:0 16px;font:inherit;font-size:15px;font-weight:600;border:1px solid #2a2622;background:#2a2622;color:#fbf8f1;cursor:pointer">Tools ▾</button>
+</div>
+</div>
+<sc-if value="{{ toolsOpen }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-end;display:flex;gap:24px;padding:10px 16px;background:#2a2622;color:#fbf8f1;font-size:15px"><span class="cat" style="color:#d9cdb3">TOOLS</span><a href="#search" style="color:#fbf8f1">Advanced search</a><a href="#compare" style="color:#fbf8f1">Compare</a><a href="#grid-solver" style="color:#fbf8f1">Grid Solver</a></div>
+</sc-if>
+<nav aria-label="Archive" style="display:flex;gap:36px;font-family:'Libre Caslon Text',serif;font-size:19px;padding-bottom:12px">
+<a href="ca-home.dc.html" aria-current="page" style="color:#2a2622;text-decoration:none;border-bottom:2px solid #2a2622">Clubs</a><a href="#eras" style="color:#2a2622;text-decoration:none">Eras</a><a href="#seasons" style="color:#2a2622;text-decoration:none">Seasons</a><a href="ca-profile.dc.html" style="color:#2a2622;text-decoration:none">People</a><a href="ca-draft.dc.html" style="color:#2a2622;text-decoration:none">Drafts</a><a href="#records" style="color:#2a2622;text-decoration:none">Records</a><a href="#grounds" style="color:#2a2622;text-decoration:none">Grounds</a><a href="#aflw" style="color:#2a2622;text-decoration:none">AFLW</a>
+</nav>
+</header>
+
+<section style="padding:40px 80px 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px">
+<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px">
+<p class="cat" style="margin:0">ARCHIVE OF VFL/AFL FOOTBALL · 1897–2026</p>
+<h1 style="margin:0;font-family:'Libre Caslon Text',serif;font-weight:400;font-size:60px;line-height:1.05">Start with a club. Follow it through its eras, seasons and people.</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:640px">Every club is filed under the name it played under at the time. Mergers, relocations and renamings are links, not overwrites.</p>
+</div>
+<figure style="grid-column:9 / span 4;margin:0;display:flex;flex-direction:column;gap:8px">
+<div role="img" aria-label="Placeholder for a sourced archive photograph" style="height:240px;background:repeating-linear-gradient(45deg,#ddd2bb 0 10px,#e6dcc7 10px 20px);border:1px solid #8a7656;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-size:14px">[Archive photograph: a VFL ground, early 20th century. Source and licence required.]</div>
+<figcaption class="cat">PLATE 1 · caption and credit from the source</figcaption>
+</figure>
+</section>
+
+<section style="padding:8px 80px 32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px">
+<div style="grid-column:span 8;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Libre Caslon Text',serif;font-weight:700;font-size:26px">Clubs of today</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{ clubs }}" as="c" hint-placeholder-count="18">
+<a href="#club" class="card"><span class="cat">{{ c.code }}</span><span style="font-family:'Libre Caslon Text',serif;font-size:18px">{{ c.name }}</span></a>
+</sc-for>
+</div>
+<h2 style="margin:16px 0 0;font-family:'Libre Caslon Text',serif;font-weight:700;font-size:26px">Former clubs and earlier names</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<a href="#club-bears" class="card" style="border:2px solid #6b4f2a"><span class="cat">CLUB · 1987–1996</span><span style="font-family:'Libre Caslon Text',serif;font-size:18px">Brisbane Bears</span><span style="font-size:13px">→ Brisbane Lions, 1997</span></a>
+<a href="#club" class="card"><span class="cat">CLUB · 1897–1996</span><span style="font-family:'Libre Caslon Text',serif;font-size:18px">Fitzroy</span><span style="font-size:13px">→ Brisbane Lions, 1997</span></a>
+<a href="#club" class="card"><span class="cat">NAME · 1897–1981</span><span style="font-family:'Libre Caslon Text',serif;font-size:18px">South Melbourne</span><span style="font-size:13px">→ Sydney, 1982</span></a>
+<a href="#club" class="card"><span class="cat">NAME · 1925–1996</span><span style="font-family:'Libre Caslon Text',serif;font-size:18px">Footscray</span><span style="font-size:13px">→ Western Bulldogs, 1997</span></a>
+<a href="#club" class="card"><span class="cat">CLUB · 1908–1914</span><span style="font-family:'Libre Caslon Text',serif;font-size:18px">University</span><span style="font-size:13px">No successor</span></a>
+</div>
+</div>
+<aside style="grid-column:10 / span 3;display:flex;flex-direction:column;gap:18px">
+<div style="background:#f7f2e6;border:1px solid #cbbd9f;padding:18px;display:flex;flex-direction:column;gap:10px">
+<p class="cat" style="margin:0">FROM THE CATALOGUE · DRAFTS</p>
+<p style="margin:0;font-family:'Libre Caslon Text',serif;font-size:20px;line-height:1.35"><a href="ca-profile.dc.html">Martin Leslie</a>: first pick of the first national draft, <a href="ca-draft.dc.html">1986</a>.</p>
+<p style="margin:0;font-size:14px">Filed under <a href="#club-bears">Brisbane Bears</a>, not the Lions.</p>
+</div>
+<div style="background:#f7f2e6;border:1px solid #cbbd9f;padding:18px;display:flex;flex-direction:column;gap:10px">
+<p class="cat" style="margin:0">FROM THE CATALOGUE · RECORDS</p>
+<p style="margin:0;font-family:'Libre Caslon Text',serif;font-size:20px;line-height:1.35"><a href="#milan-murdock">Milan Murdock</a>: a goal with their first VFL/AFL kick.</p>
+<p style="margin:0;font-size:15px">Round 1, 2026 · West Coast v Gold Coast <span class="cat" style="border:1px solid #8a7656;padding:1px 5px;white-space:nowrap">AFLDB ROUND 2</span></p>
+<details style="font-size:14px;line-height:1.5"><summary style="cursor:pointer;color:#1f3a5f;text-decoration:underline">Why two round numbers?</summary><p style="margin:6px 0 0">The source calls it Round 1. AFLDB counts the Opening Round as Round 1, so the same match is AFLDB Round 2.</p></details>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<p class="cat" style="margin:0">ERAS</p>
+<a href="#era-vfl" style="font-family:'Libre Caslon Text',serif;font-size:18px">Victorian Football League, 1897–1989</a>
+<a href="#era-afl" style="font-family:'Libre Caslon Text',serif;font-size:18px">Australian Football League, 1990–</a>
+</div>
+</aside>
+</section>
+<footer style="margin-top:auto;border-top:1px solid #2a2622;padding:18px 80px;font-size:14px;display:flex;justify-content:space-between"><span>AFLDB · design concept 3, Club Archive</span><span class="cat">SOURCES · METHODS · PRIVACY</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const q = s.q || '';
+const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const showList = q.trim().length >= 2;
+const hit = showList && toks.every((t) => 'martin leslie brisbane bears'.includes(t));
+const names = ['Adelaide','Brisbane Lions','Carlton','Collingwood','Essendon','Fremantle','Geelong','Gold Coast','GWS Giants','Hawthorn','Melbourne','North Melbourne','Port Adelaide','Richmond','St Kilda','Sydney','West Coast','Western Bulldogs'];
+const clubs = names.map((name, i) => ({ name, code: 'CLUB ' + String(i + 1).padStart(2, '0') }));
+return { q, showList, hit, miss: showList && !hit, clubs,
+toolsOpen: !!s.tools, toggleTools: () => this.setState({ tools: !s.tools }),
+onQ: (e) => this.setState({ q: e.target.value }), noSubmit: (e) => e.preventDefault() };
+}
+}
+</script>
+</body>
+</html>
