@@ -1,0 +1,25 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-08T10:00:00Z"},"title":"AFLDB UI directions: Footy Record, Stats Desk, Club Archive","launch":{"view":"canvas"},"pages":[],"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":2200,"title":"Comparison and recommendation"},
+"fr-home.dc.html":{"x":0,"y":2800,"w":1440,"h":1500,"title":"Footy Record · Home · 1440","is_interactive":true},
+"fr-profile.dc.html":{"x":1520,"y":2800,"w":1440,"h":1500,"title":"Footy Record · Player profile · 1440","is_interactive":true},
+"fr-draft.dc.html":{"x":3040,"y":2800,"w":1440,"h":1100,"title":"Footy Record · 1986 National Draft · 1440","is_interactive":true},
+"fr-home-m.dc.html":{"x":4560,"y":2800,"w":390,"h":1650,"title":"Footy Record · Home · 390","is_interactive":true},
+"fr-profile-m.dc.html":{"x":5030,"y":2800,"w":390,"h":1500,"title":"Footy Record · Player profile · 390","is_interactive":true},
+"sd-home.dc.html":{"x":0,"y":5100,"w":1440,"h":900,"title":"Stats Desk · Home · 1440","is_interactive":true},
+"sd-profile.dc.html":{"x":1520,"y":5100,"w":1440,"h":1000,"title":"Stats Desk · Player profile · 1440","is_interactive":true},
+"sd-draft.dc.html":{"x":3040,"y":5100,"w":1440,"h":800,"title":"Stats Desk · 1986 National Draft · 1440","is_interactive":true},
+"sd-home-m.dc.html":{"x":4560,"y":5100,"w":390,"h":844,"title":"Stats Desk · Home · 390","is_interactive":true},
+"sd-profile-m.dc.html":{"x":5030,"y":5100,"w":390,"h":1250,"title":"Stats Desk · Player profile · 390","is_interactive":true},
+"ca-home.dc.html":{"x":0,"y":7000,"w":1440,"h":1500,"title":"Club Archive · Home · 1440","is_interactive":true},
+"ca-profile.dc.html":{"x":1520,"y":7000,"w":1440,"h":1250,"title":"Club Archive · Player profile · 1440","is_interactive":true},
+"ca-draft.dc.html":{"x":3040,"y":7000,"w":1440,"h":1100,"title":"Club Archive · 1986 National Draft · 1440","is_interactive":true},
+"ca-home-m.dc.html":{"x":4560,"y":7000,"w":390,"h":2000,"title":"Club Archive · Home · 390","is_interactive":true},
+"ca-profile-m.dc.html":{"x":5030,"y":7000,"w":390,"h":2000,"title":"Club Archive · Player profile · 390","is_interactive":true}
+},"order":["Main.dc.html","fr-home.dc.html","fr-profile.dc.html","fr-draft.dc.html","fr-home-m.dc.html","fr-profile-m.dc.html","sd-home.dc.html","sd-profile.dc.html","sd-draft.dc.html","sd-home-m.dc.html","sd-profile-m.dc.html","ca-home.dc.html","ca-profile.dc.html","ca-draft.dc.html","ca-home-m.dc.html","ca-profile-m.dc.html"],
+"notes":{
+"t0":{"x":0,"y":-300,"text":"AFLDB · three directions, compared","kind":"title1","maxW":1440},
+"t1":{"x":0,"y":2500,"text":"1 · Footy Record","kind":"title1","maxW":5420},
+"t2":{"x":0,"y":4800,"text":"2 · Stats Desk","kind":"title1","maxW":5420},
+"t3":{"x":0,"y":6700,"text":"3 · Club Archive","kind":"title1","maxW":5420},
+"s1":{"x":1540,"y":0,"w":420,"fill":"orange","text":"Journey to try in Play: on any Home board type “leslie” in search, pick Martin Leslie, then follow the 1986 National Draft link from the profile.\n\nAll per-season figures are marked SAMPLE. Real facts come from AFLDB's repository data (draftguru award rows, issues ledger)."}
+},"designSystems":[]}

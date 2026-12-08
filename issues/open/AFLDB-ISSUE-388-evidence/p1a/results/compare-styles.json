@@ -1,0 +1,1377 @@
+{
+  "keys": 78,
+  "counts": {
+    "baseline": 78,
+    "cand": 78,
+    "base": 78,
+    "candBanner": 78
+  },
+  "candVsP10": {
+    "compared": 78,
+    "equal": 70,
+    "differing": {
+      "admin-settings__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        }
+      ],
+      "admin-settings__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        }
+      ],
+      "admin-settings__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        }
+      ],
+      "admin-settings__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        }
+      ],
+      "admin-settings__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        }
+      ],
+      "admin-settings__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        }
+      ],
+      "home__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2905.11px"
+        }
+      ],
+      "home__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2905.11px"
+        }
+      ]
+    }
+  },
+  "baseVsP10": {
+    "compared": 78,
+    "equal": 76,
+    "differing": {
+      "home__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2921.61px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2921.61px",
+          "right": "2905.11px"
+        }
+      ],
+      "home__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2921.61px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2921.61px",
+          "right": "2905.11px"
+        }
+      ]
+    }
+  },
+  "candVsBase": {
+    "compared": 78,
+    "equal": 70,
+    "differing": {
+      "admin-settings__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        }
+      ],
+      "admin-settings__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3971.08px",
+          "right": "3478.94px"
+        }
+      ],
+      "admin-settings__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        }
+      ],
+      "admin-settings__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5713.25px",
+          "right": "4970.92px"
+        }
+      ],
+      "admin-settings__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        }
+      ],
+      "admin-settings__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4872.61px",
+          "right": "4380.47px"
+        }
+      ],
+      "home__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2921.61px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2921.61px"
+        }
+      ],
+      "home__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2921.61px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2888.61px",
+          "right": "2921.61px"
+        }
+      ]
+    }
+  },
+  "bannerVsNoBanner": {
+    "compared": 78,
+    "equal": 6,
+    "differing": {
+      "home__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1976.16px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1976.16px",
+          "right": "1927.72px"
+        }
+      ],
+      "player__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5550.55px",
+          "right": "5502.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5550.55px",
+          "right": "5502.11px"
+        }
+      ],
+      "club__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "23540.7px",
+          "right": "23492.3px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "23540.7px",
+          "right": "23492.3px"
+        }
+      ],
+      "season__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3653.83px",
+          "right": "3605.39px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3653.83px",
+          "right": "3605.39px"
+        }
+      ],
+      "search-no-match__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        }
+      ],
+      "about__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1064.28px",
+          "right": "1015.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1064.28px",
+          "right": "1015.84px"
+        }
+      ],
+      "privacy__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1343.19px",
+          "right": "1294.75px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1343.19px",
+          "right": "1294.75px"
+        }
+      ],
+      "unmatched__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        }
+      ],
+      "aflw__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1848.28px",
+          "right": "1799.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1848.28px",
+          "right": "1799.84px"
+        }
+      ],
+      "beta__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1351.28px",
+          "right": "1302.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1351.28px",
+          "right": "1302.84px"
+        }
+      ],
+      "admin-login__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "900px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "900px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1040px",
+          "right": "384px"
+        },
+        {
+          "sel": "first table header",
+          "left": "present",
+          "right": "absent"
+        },
+        {
+          "sel": "first table cell",
+          "left": "present",
+          "right": "absent"
+        }
+      ],
+      "admin__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "2581.95px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "2581.95px"
+        }
+      ],
+      "admin-settings__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4019.52px",
+          "right": "3971.08px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4019.52px",
+          "right": "3971.08px"
+        }
+      ],
+      "home__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1976.16px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1976.16px",
+          "right": "1927.72px"
+        }
+      ],
+      "player__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5550.55px",
+          "right": "5502.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5550.55px",
+          "right": "5502.11px"
+        }
+      ],
+      "club__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "23540.7px",
+          "right": "23492.3px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "23540.7px",
+          "right": "23492.3px"
+        }
+      ],
+      "season__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3653.83px",
+          "right": "3605.39px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3653.83px",
+          "right": "3605.39px"
+        }
+      ],
+      "search-no-match__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        }
+      ],
+      "about__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1064.28px",
+          "right": "1015.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1064.28px",
+          "right": "1015.84px"
+        }
+      ],
+      "privacy__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1343.19px",
+          "right": "1294.75px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1343.19px",
+          "right": "1294.75px"
+        }
+      ],
+      "unmatched__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "935.344px",
+          "right": "900px"
+        }
+      ],
+      "aflw__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1848.28px",
+          "right": "1799.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1848.28px",
+          "right": "1799.84px"
+        }
+      ],
+      "beta__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1351.28px",
+          "right": "1302.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1351.28px",
+          "right": "1302.84px"
+        }
+      ],
+      "admin-login__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "900px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "900px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1040px",
+          "right": "384px"
+        },
+        {
+          "sel": "first table header",
+          "left": "present",
+          "right": "absent"
+        },
+        {
+          "sel": "first table cell",
+          "left": "present",
+          "right": "absent"
+        }
+      ],
+      "admin__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "2581.95px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2630.39px",
+          "right": "2581.95px"
+        }
+      ],
+      "admin-settings__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4019.52px",
+          "right": "3971.08px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4019.52px",
+          "right": "3971.08px"
+        }
+      ],
+      "home__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2278.53px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2278.53px",
+          "right": "2230.09px"
+        }
+      ],
+      "player__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5516px",
+          "right": "5467.56px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5516px",
+          "right": "5467.56px"
+        }
+      ],
+      "club__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "23602.9px",
+          "right": "23554.4px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "23602.9px",
+          "right": "23554.4px"
+        }
+      ],
+      "season__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3619.28px",
+          "right": "3570.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3619.28px",
+          "right": "3570.84px"
+        }
+      ],
+      "privacy__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1308.64px",
+          "right": "1260.2px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1308.64px",
+          "right": "1260.2px"
+        }
+      ],
+      "aflw__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2174.22px",
+          "right": "2125.78px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2174.22px",
+          "right": "2125.78px"
+        }
+      ],
+      "beta__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1316.73px",
+          "right": "1268.3px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1316.73px",
+          "right": "1268.3px"
+        }
+      ],
+      "admin-login__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "1112px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "1112px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "750.625px",
+          "right": "384px"
+        },
+        {
+          "sel": "first table header",
+          "left": "present",
+          "right": "absent"
+        },
+        {
+          "sel": "first table cell",
+          "left": "present",
+          "right": "absent"
+        }
+      ],
+      "admin__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "3681.22px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "3681.22px"
+        }
+      ],
+      "admin-settings__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4921.05px",
+          "right": "4872.61px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4921.05px",
+          "right": "4872.61px"
+        }
+      ],
+      "home__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2278.53px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2278.53px",
+          "right": "2230.09px"
+        }
+      ],
+      "player__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5516px",
+          "right": "5467.56px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5516px",
+          "right": "5467.56px"
+        }
+      ],
+      "club__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "23602.9px",
+          "right": "23554.4px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "23602.9px",
+          "right": "23554.4px"
+        }
+      ],
+      "season__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3619.28px",
+          "right": "3570.84px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3619.28px",
+          "right": "3570.84px"
+        }
+      ],
+      "privacy__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1308.64px",
+          "right": "1260.2px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1308.64px",
+          "right": "1260.2px"
+        }
+      ],
+      "aflw__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2174.22px",
+          "right": "2125.78px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2174.22px",
+          "right": "2125.78px"
+        }
+      ],
+      "beta__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1316.73px",
+          "right": "1268.3px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1316.73px",
+          "right": "1268.3px"
+        }
+      ],
+      "admin-login__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "1112px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "1112px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "750.625px",
+          "right": "384px"
+        },
+        {
+          "sel": "first table header",
+          "left": "present",
+          "right": "absent"
+        },
+        {
+          "sel": "first table cell",
+          "left": "present",
+          "right": "absent"
+        }
+      ],
+      "admin__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "3681.22px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3729.66px",
+          "right": "3681.22px"
+        }
+      ],
+      "admin-settings__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "4921.05px",
+          "right": "4872.61px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "4921.05px",
+          "right": "4872.61px"
+        }
+      ],
+      "home__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2946.77px",
+          "right": "2888.61px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2946.77px",
+          "right": "2888.61px"
+        }
+      ],
+      "player__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5182.59px",
+          "right": "5124.44px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5182.59px",
+          "right": "5124.44px"
+        }
+      ],
+      "club__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "21141.8px",
+          "right": "21083.7px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "21141.8px",
+          "right": "21083.7px"
+        }
+      ],
+      "season__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3768.91px",
+          "right": "3710.75px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3768.91px",
+          "right": "3710.75px"
+        }
+      ],
+      "search-no-match__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        }
+      ],
+      "about__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1381.91px",
+          "right": "1323.75px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1381.91px",
+          "right": "1323.75px"
+        }
+      ],
+      "privacy__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1579.22px",
+          "right": "1521.06px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1579.22px",
+          "right": "1521.06px"
+        }
+      ],
+      "unmatched__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        }
+      ],
+      "aflw__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2776.47px",
+          "right": "2701.81px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2776.47px",
+          "right": "2701.81px"
+        }
+      ],
+      "beta__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1378.23px",
+          "right": "1320.08px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1378.23px",
+          "right": "1320.08px"
+        }
+      ],
+      "admin-login__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "first table header",
+          "left": "present",
+          "right": "absent"
+        },
+        {
+          "sel": "first table cell",
+          "left": "present",
+          "right": "absent"
+        }
+      ],
+      "admin__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "3069.16px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "3069.16px"
+        }
+      ],
+      "admin-settings__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5771.41px",
+          "right": "5713.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5771.41px",
+          "right": "5713.25px"
+        }
+      ],
+      "home__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2930.27px",
+          "right": "2888.61px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2930.27px",
+          "right": "2888.61px"
+        }
+      ],
+      "player__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5182.59px",
+          "right": "5124.44px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5182.59px",
+          "right": "5124.44px"
+        }
+      ],
+      "club__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "21141.8px",
+          "right": "21083.7px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "21141.8px",
+          "right": "21083.7px"
+        }
+      ],
+      "season__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3768.91px",
+          "right": "3710.75px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3768.91px",
+          "right": "3710.75px"
+        }
+      ],
+      "search-no-match__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        }
+      ],
+      "about__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1381.91px",
+          "right": "1323.75px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1381.91px",
+          "right": "1323.75px"
+        }
+      ],
+      "privacy__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1579.22px",
+          "right": "1521.06px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1579.22px",
+          "right": "1521.06px"
+        }
+      ],
+      "unmatched__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "980.203px",
+          "right": "922.047px"
+        }
+      ],
+      "aflw__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2759.97px",
+          "right": "2701.81px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2759.97px",
+          "right": "2701.81px"
+        }
+      ],
+      "beta__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1378.23px",
+          "right": "1320.08px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1378.23px",
+          "right": "1320.08px"
+        }
+      ],
+      "admin-login__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "first table header",
+          "left": "present",
+          "right": "absent"
+        },
+        {
+          "sel": "first table cell",
+          "left": "present",
+          "right": "absent"
+        }
+      ],
+      "admin__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "3069.16px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "3127.31px",
+          "right": "3069.16px"
+        }
+      ],
+      "admin-settings__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "5771.41px",
+          "right": "5713.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "5771.41px",
+          "right": "5713.25px"
+        }
+      ]
+    }
+  }
+}

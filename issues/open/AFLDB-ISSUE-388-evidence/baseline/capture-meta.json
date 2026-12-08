@@ -1,0 +1,753 @@
+{
+  "startedAt": "2026-12-08T09:20:30.645Z",
+  "builds": {
+    "a": {
+      "base": "http://127.0.0.1:3881",
+      "buildId": "rNfazck37-nV9G5W0JyD6"
+    },
+    "b": {
+      "base": "http://127.0.0.1:3882",
+      "buildId": "YpDwWwqyRm7w4Qf4q4zA7"
+    }
+  },
+  "logins": [
+    {
+      "build": "a",
+      "at": "2026-12-08T09:21:03.947Z",
+      "landed": "/admin"
+    },
+    {
+      "build": "b",
+      "at": "2026-12-08T09:21:33.721Z",
+      "landed": "/admin"
+    }
+  ],
+  "fetch": [
+    {
+      "build": "a",
+      "name": "home",
+      "status": 200,
+      "at": "2026-12-08T09:21:33.804Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "b",
+      "name": "home",
+      "status": 200,
+      "at": "2026-12-08T09:21:33.826Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "a",
+      "name": "player",
+      "status": 200,
+      "at": "2026-12-08T09:21:33.849Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "b",
+      "name": "player",
+      "status": 200,
+      "at": "2026-12-08T09:21:33.883Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "a",
+      "name": "club",
+      "status": 200,
+      "at": "2026-12-08T09:21:33.989Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+    },
+    {
+      "build": "b",
+      "name": "club",
+      "status": 200,
+      "at": "2026-12-08T09:21:34.118Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+    },
+    {
+      "build": "a",
+      "name": "season",
+      "status": 200,
+      "at": "2026-12-08T09:21:34.191Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "b",
+      "name": "season",
+      "status": 200,
+      "at": "2026-12-08T09:21:34.250Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "a",
+      "name": "search-no-match",
+      "status": 200,
+      "at": "2026-12-08T09:21:34.641Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "b",
+      "name": "search-no-match",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.018Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "a",
+      "name": "about",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.030Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=31536000"
+    },
+    {
+      "build": "b",
+      "name": "about",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.042Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=31536000"
+    },
+    {
+      "build": "a",
+      "name": "privacy",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.054Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=31536000"
+    },
+    {
+      "build": "b",
+      "name": "privacy",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.065Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=31536000"
+    },
+    {
+      "build": "a",
+      "name": "unmatched",
+      "status": 404,
+      "at": "2026-12-08T09:21:35.076Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "b",
+      "name": "unmatched",
+      "status": 404,
+      "at": "2026-12-08T09:21:35.088Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "a",
+      "name": "aflw",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.098Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "b",
+      "name": "aflw",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.110Z",
+      "cacheHeader": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+    },
+    {
+      "build": "a",
+      "name": "beta",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.153Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "b",
+      "name": "beta",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.194Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "a",
+      "name": "admin-login",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.231Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "b",
+      "name": "admin-login",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.275Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "a",
+      "name": "admin",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.591Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "b",
+      "name": "admin",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.917Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "a",
+      "name": "admin-settings",
+      "status": 200,
+      "at": "2026-12-08T09:21:35.981Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "build": "b",
+      "name": "admin-settings",
+      "status": 200,
+      "at": "2026-12-08T09:21:36.026Z",
+      "cacheHeader": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+    }
+  ],
+  "captures": [
+    {
+      "file": "home__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:38.501Z"
+    },
+    {
+      "file": "player__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:40.932Z"
+    },
+    {
+      "file": "club__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:45.226Z"
+    },
+    {
+      "file": "season__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:47.160Z"
+    },
+    {
+      "file": "search-no-match__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:49.486Z"
+    },
+    {
+      "file": "about__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:51.024Z"
+    },
+    {
+      "file": "privacy__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:52.745Z"
+    },
+    {
+      "file": "unmatched__1440x900__light.png",
+      "status": 404,
+      "at": "2026-12-08T09:21:54.298Z"
+    },
+    {
+      "file": "aflw__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:56.259Z"
+    },
+    {
+      "file": "beta__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:57.900Z"
+    },
+    {
+      "file": "admin-login__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:21:59.426Z"
+    },
+    {
+      "file": "admin__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:02.387Z"
+    },
+    {
+      "file": "admin-settings__1440x900__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:04.899Z"
+    },
+    {
+      "file": "home__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:06.890Z"
+    },
+    {
+      "file": "player__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:09.217Z"
+    },
+    {
+      "file": "club__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:12.930Z"
+    },
+    {
+      "file": "season__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:14.784Z"
+    },
+    {
+      "file": "search-no-match__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:16.928Z"
+    },
+    {
+      "file": "about__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:18.453Z"
+    },
+    {
+      "file": "privacy__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:20.096Z"
+    },
+    {
+      "file": "unmatched__834x1112__light.png",
+      "status": 404,
+      "at": "2026-12-08T09:22:21.534Z"
+    },
+    {
+      "file": "aflw__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:23.322Z"
+    },
+    {
+      "file": "beta__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:24.875Z"
+    },
+    {
+      "file": "admin-login__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:26.375Z"
+    },
+    {
+      "file": "admin__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:29.079Z"
+    },
+    {
+      "file": "admin-settings__834x1112__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:31.419Z"
+    },
+    {
+      "file": "home__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:33.237Z"
+    },
+    {
+      "file": "player__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:35.320Z"
+    },
+    {
+      "file": "club__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:38.384Z"
+    },
+    {
+      "file": "season__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:40.304Z"
+    },
+    {
+      "file": "search-no-match__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:42.465Z"
+    },
+    {
+      "file": "about__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:44.013Z"
+    },
+    {
+      "file": "privacy__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:45.700Z"
+    },
+    {
+      "file": "unmatched__390x844__light.png",
+      "status": 404,
+      "at": "2026-12-08T09:22:47.120Z"
+    },
+    {
+      "file": "aflw__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:48.792Z"
+    },
+    {
+      "file": "beta__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:50.324Z"
+    },
+    {
+      "file": "admin-login__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:51.831Z"
+    },
+    {
+      "file": "admin__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:54.024Z"
+    },
+    {
+      "file": "admin-settings__390x844__light.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:55.946Z"
+    },
+    {
+      "file": "home__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:22:57.950Z"
+    },
+    {
+      "file": "player__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:00.280Z"
+    },
+    {
+      "file": "club__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:04.454Z"
+    },
+    {
+      "file": "season__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:06.513Z"
+    },
+    {
+      "file": "search-no-match__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:08.698Z"
+    },
+    {
+      "file": "about__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:10.314Z"
+    },
+    {
+      "file": "privacy__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:12.036Z"
+    },
+    {
+      "file": "unmatched__1440x900__dark.png",
+      "status": 404,
+      "at": "2026-12-08T09:23:13.582Z"
+    },
+    {
+      "file": "aflw__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:15.582Z"
+    },
+    {
+      "file": "beta__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:17.225Z"
+    },
+    {
+      "file": "admin-login__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:18.731Z"
+    },
+    {
+      "file": "admin__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:21.534Z"
+    },
+    {
+      "file": "admin-settings__1440x900__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:23.981Z"
+    },
+    {
+      "file": "home__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:25.910Z"
+    },
+    {
+      "file": "player__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:28.102Z"
+    },
+    {
+      "file": "club__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:31.824Z"
+    },
+    {
+      "file": "season__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:33.856Z"
+    },
+    {
+      "file": "search-no-match__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:36.022Z"
+    },
+    {
+      "file": "about__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:37.531Z"
+    },
+    {
+      "file": "privacy__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:39.229Z"
+    },
+    {
+      "file": "unmatched__834x1112__dark.png",
+      "status": 404,
+      "at": "2026-12-08T09:23:40.733Z"
+    },
+    {
+      "file": "aflw__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:42.673Z"
+    },
+    {
+      "file": "beta__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:44.090Z"
+    },
+    {
+      "file": "admin-login__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:45.553Z"
+    },
+    {
+      "file": "admin__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:48.030Z"
+    },
+    {
+      "file": "admin-settings__834x1112__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:50.177Z"
+    },
+    {
+      "file": "home__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:51.788Z"
+    },
+    {
+      "file": "player__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:53.745Z"
+    },
+    {
+      "file": "club__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:56.773Z"
+    },
+    {
+      "file": "season__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:23:58.613Z"
+    },
+    {
+      "file": "search-no-match__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:00.796Z"
+    },
+    {
+      "file": "about__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:02.318Z"
+    },
+    {
+      "file": "privacy__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:03.985Z"
+    },
+    {
+      "file": "unmatched__390x844__dark.png",
+      "status": 404,
+      "at": "2026-12-08T09:24:05.480Z"
+    },
+    {
+      "file": "aflw__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:07.226Z"
+    },
+    {
+      "file": "beta__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:08.695Z"
+    },
+    {
+      "file": "admin-login__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:10.183Z"
+    },
+    {
+      "file": "admin__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:12.308Z"
+    },
+    {
+      "file": "admin-settings__390x844__dark.png",
+      "status": 200,
+      "at": "2026-12-08T09:24:14.106Z"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "file": "unmatched__1440x900__light.png",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "file": "beta__1440x900__light.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "admin-login__1440x900__light.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "unmatched__834x1112__light.png",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "file": "beta__834x1112__light.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "admin-login__834x1112__light.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "unmatched__390x844__light.png",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "file": "beta__390x844__light.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "admin-login__390x844__light.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "unmatched__1440x900__dark.png",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "file": "beta__1440x900__dark.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "admin-login__1440x900__dark.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "unmatched__834x1112__dark.png",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "file": "beta__834x1112__dark.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "admin-login__834x1112__dark.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "unmatched__390x844__dark.png",
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "file": "beta__390x844__dark.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    {
+      "file": "admin-login__390x844__dark.png",
+      "errors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    }
+  ],
+  "browser": {
+    "name": "chromium",
+    "version": "151.0.7922.34"
+  },
+  "controlUnequal": [
+    "admin-settings"
+  ],
+  "finishedAt": "2026-12-08T09:24:15.701Z"
+}

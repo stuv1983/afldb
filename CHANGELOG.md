@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P1a: site design plumbing, no visible change (8 December 2026; deployed to DEV 9 December 2026 as BUILD_ID `LPCOx097BYPjR0eN-kt7c` through `sync-dev.ps1`; not merged; not on production)
+
+- New `site.frontend_design` setting (Classic, Footy Record, Stats Desk, Club Archive; only Classic is ready to publish) with its own "Site design" section on `/admin/settings`. Saving records the design for the next release; the live design is fixed at build time (`npm run build` resolves it into `site-design.build.json`, and a direct `next build` refuses).
+- A super admin can preview any design: a signed two-hour claim plus Next Draft Mode, a "Preview" banner with an Exit button, full page loads on start, exit and sign-out, and no effect on cached pages. Unmatched `/admin/...` and `/beta/...` URLs now return the 404 page dynamically.
+- `deploy/release.mjs` records each release's design, refuses an unaccepted design change at promote, and gains read-only `site-design-check` and `site-design-gate`; `deploy/sync-dev.ps1` gates the design before the build and checks every worker after the restart. Classic pages are byte-identical to the 8 Dec baseline after normalisation (the stylesheet grows by 150 bytes gzip).
+- PR #41 review fixes (9 December 2026): on a plain-HTTP address other than localhost (DEV's LAN origin) the "Site design" section says preview needs HTTPS or localhost, disables the Preview buttons, and the start action refuses, instead of silently showing the live design (a production build's Draft Mode cookie is always Secure). `sync-dev.ps1` builds with the gated design pinned, proves the pinned resolution before the build (exit 50, nothing built), and stops before the restart (exit 51, DEV to be rebuilt or restored) if the build baked anything else. `release.mjs adopt` records the checkout's `site-design.build.json` when present.
+
 ### ISSUE-385 resolved (8 December 2026)
 
 - DEV's `.env` defines `AFLDB_DEV_DATABASE_URL` (the restricted `afldb_app` login), so DraftGuru DEV gate checks no longer fall back to the owner login. With migration 119 already on DEV, a read-only `plan --target dev` through it reads every table it needs.

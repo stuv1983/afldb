@@ -1,0 +1,12 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.3s)
+
+  1 passed (2.3s)
+
+Running 1 test using 1 worker
+
+  ✓  1 [site-design-signout] › tests/admin-nav/site-design-preview.spec.ts:526:7 › site design sign-out @signout › sign-out while previewing ends in a full load, clears both cookies, leaves no witness @signout (3.0s)
+
+  1 passed (4.5s)

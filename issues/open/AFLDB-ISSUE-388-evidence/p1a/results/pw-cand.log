@@ -1,0 +1,60 @@
+
+Running 27 tests using 1 worker
+
+  ✓   1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.4s)
+  ✘   2 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:278:7 › site design preview (P1a) › start (classic): full load, banner active, preview document private and no-store, cookies recorded (967ms)
+  -   3 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:311:7 › site design preview (P1a) › banner is also present on staff screens while Draft Mode is on, and they carry no design
+  -   4 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:323:7 › site design preview (P1a) › Exit: full load, no banner, both cookies gone
+  -   5 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:334:7 › site design preview (P1a) › claim expiry: a valid forged claim keeps the preview, an expired one shows "ended" after reload
+  -   6 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:371:7 › site design preview (P1a) › soft navigation after Exit to a page viewed in preview shows no witness (5.4 item 5)
+  -   7 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:404:7 › site design preview (P1a) › cross-origin replay of the start Server Action is refused and sets no preview cookie
+  -   8 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:474:7 › site design preview (P1a) › staff screens carry no design; unmatched /admin and /beta URLs 404 inside the Classic frame
+  ✓   9 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored light: screenshots and computed styles (29.1s)
+  ✓  10 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored dark: screenshots and computed styles (28.5s)
+  ✓  11 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored light: screenshots and computed styles (31.6s)
+  ✓  12 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored dark: screenshots and computed styles (30.3s)
+  -  13 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:348:7 › site design capture (P1a) › per-design nav parity, including the AFLW swap
+  -  14 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:352:7 › site design capture (P1a) › preset and layout equality runs
+  ✓  15 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored light: screenshots and computed styles (27.4s)
+  ✓  16 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored dark: screenshots and computed styles (26.9s)
+  ✓  17 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored light: screenshots and computed styles (29.5s)
+  ✓  18 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored dark: screenshots and computed styles (29.0s)
+  -  19 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:348:7 › site design capture (P1a) › per-design nav parity, including the AFLW swap
+  -  20 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:352:7 › site design capture (P1a) › preset and layout equality runs
+  ✓  21 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored light: screenshots and computed styles (25.1s)
+  ✓  22 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored dark: screenshots and computed styles (25.1s)
+  ✓  23 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored light: screenshots and computed styles (28.0s)
+  ✓  24 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored dark: screenshots and computed styles (27.0s)
+  -  25 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:348:7 › site design capture (P1a) › per-design nav parity, including the AFLW swap
+  -  26 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:352:7 › site design capture (P1a) › preset and layout equality runs
+
+
+  1) [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:278:7 › site design preview (P1a) › start (classic): full load, banner active, preview document private and no-store, cookies recorded 
+
+    Error: expected a full document load, not a soft navigation
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      175 |   await navigated;
+      176 |   await page.waitForLoadState('load');
+    > 177 |   expect(await markSurvived(page), 'expected a full document load, not a soft navigation').toBe(false);
+          |                                                                                            ^
+      178 | }
+      179 |
+      180 | /** Click the settings Preview button; resolves with the captured Server Action POST. */
+        at fullLoadAfter (/mnt/ssd/afldb-i388-p1a-cand-20261208T1044Z/repo/tests/admin-nav/site-design-preview.spec.ts:177:92)
+        at startPreview (/mnt/ssd/afldb-i388-p1a-cand-20261208T1044Z/repo/tests/admin-nav/site-design-preview.spec.ts:188:3)
+        at /mnt/ssd/afldb-i388-p1a-cand-20261208T1044Z/repo/tests/admin-nav/site-design-preview.spec.ts:283:19
+
+    Error Context: test-results/site-design-preview-site-d-41f1d-d-no-store-cookies-recorded-site-design-preview/error-context.md
+
+    Error Context: test-results/site-design-preview-site-d-41f1d-d-no-store-cookies-recorded-site-design-preview/error-context.md
+
+  1 failed
+    [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:278:7 › site design preview (P1a) › start (classic): full load, banner active, preview document private and no-store, cookies recorded 
+  6 skipped
+  7 did not run
+  13 passed (5.8m)

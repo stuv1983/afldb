@@ -3,15 +3,33 @@ import {
   appendFileSync, chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync,
   utimesSync, writeFileSync,
 } from 'node:fs';
+import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { verifyClaim } from '../src/lib/auth/tokens';
+import { SITE_DESIGNS } from '../src/lib/site-settings';
 import {
   ACCESS_PATHS,
   DEFAULTS,
   Refusal,
+  adoptSiteDesign,
+  SITE_DESIGN_CHECK,
+  SITE_DESIGN_NAMES,
+  cachingVerdict,
+  designWitness,
+  evaluatePromoteDesign,
+  evaluateSiteDesignGate,
+  fetchFresh,
+  isSiteDesign,
+  parseSiteDesignCheckArgs,
+  parseSiteDesignJson,
+  readBuildSiteDesign,
+  releaseSiteDesign,
+  runSiteDesignCheck,
+  servingDesignOf,
+  siteDesignCheckPaths,
   accessHoldEnforcedLine,
   checkAccessHold,
   cmdHostGate,
@@ -648,6 +666,321 @@ describe('AFLDB-ISSUE-351 — the attended gate and the activation audit (pure)'
   });
 });
 
+// ---------------------------------------------------------------------------- AFLDB-ISSUE-388
+
+/**
+ * AFLDB-ISSUE-388 — site designs on the release path. Pure rules and the per-worker check over an injected fetch; the
+ * fresh-connection requirement against a real loopback server. The CLI wiring (build, promote, status) is in the Linux block.
+ */
+describe('AFLDB-ISSUE-388 — site design record, promote rule, witnesses and the per-worker check (pure)', () => {
+  const CLASSIC_HTML = '<!DOCTYPE html><html lang="en" data-site-layout="classic"><body><header class="site-header">x</header></body></html>';
+  const designHtml = (design: string) => `<!DOCTYPE html><html lang="en" data-site-layout="classic"><body><div class="site-design" data-site-design="${design}">x</div></body></html>`;
+  type Res = { status: number; type: string; location: string | null; cache: string; cacheControl: string; worker: string; build: string; body: string };
+  const res = (over: Partial<Res> = {}): Res => ({
+    status: 200, type: 'text/html; charset=utf-8', location: null, cache: 'HIT', cacheControl: 's-maxage=3600, stale-while-revalidate',
+    worker: '', build: '', body: CLASSIC_HTML, ...over,
+  });
+  const UNMATCHED = SITE_DESIGN_CHECK.unmatched;
+  const paths = siteDesignCheckPaths({ season: '1964', club: 'fitzroy', player: 'jack-dyer-6244', unmatched: UNMATCHED });
+  /** The worker answering rotates over `ring`; a worker's first answer for a path is a MISS, every later one a HIT. */
+  const rotating = (ring: number[], make: (path: string, nth: number) => Partial<Res> = () => ({}), attributed = true) => {
+    const nth = new Map<string, number>();
+    let tick = 0;
+    return async (path: string) => {
+      const worker = ring[tick % ring.length];
+      tick += 1;
+      const key = attributed ? `${path}|${worker}` : path;
+      const n = nth.get(key) ?? 0;
+      nth.set(key, n + 1);
+      const unmatched = path === UNMATCHED;
+      return res({
+        status: unmatched ? 404 : 200, cache: unmatched ? '' : (n === 0 ? 'MISS' : 'HIT'), worker: attributed ? String(worker) : '', ...make(path, n),
+      });
+    };
+  };
+
+  it('pins the tool\'s design list to src/lib/site-settings.ts', () => {
+    expect([...SITE_DESIGN_NAMES]).toEqual(SITE_DESIGNS.map((option) => option.value));
+    expect(isSiteDesign('classic')).toBe(true);
+    expect(isSiteDesign('Classic')).toBe(false);
+    expect(isSiteDesign(undefined)).toBe(false);
+  });
+
+  it('reads an absent siteDesign (every pre-388 release, and an adopted one) as classic, and refuses a malformed one', () => {
+    expect(releaseSiteDesign({})).toEqual({ design: 'classic', source: 'none' });
+    expect(releaseSiteDesign({ siteDesign: null })).toEqual({ design: 'classic', source: 'none' });
+    expect(releaseSiteDesign({ siteDesign: { design: 'classic', source: 'adopted' } })).toEqual({ design: 'classic', source: 'adopted' });
+    expect(releaseSiteDesign({ siteDesign: { design: 'stats-desk', source: 'env' } })).toEqual({ design: 'stats-desk', source: 'env' });
+    expect(() => releaseSiteDesign({ siteDesign: { design: 'neon' } })).toThrow(Refusal);
+    expect(() => releaseSiteDesign({ siteDesign: 'classic' })).toThrow(Refusal);
+  });
+
+  it('parses the resolver record, reads a build tree\'s record, and refuses env-unready or a malformed record', () => {
+    expect(parseSiteDesignJson('{"design":"classic","source":"db"}')).toEqual({ design: 'classic', source: 'db' });
+    expect(parseSiteDesignJson('{"design":"footy-record","source":"env","readAt":"2026-12-08T00:00:00Z"}')).toEqual({ design: 'footy-record', source: 'env' });
+    for (const bad of ['', 'not json', '[]', '{"design":"neon","source":"db"}', '{"design":"classic","source":"guess"}', '{"design":"classic"}']) {
+      expect(() => parseSiteDesignJson(bad), bad).toThrow(Refusal);
+    }
+    const dir = mkdtempSync(join(tmpdir(), 'afldb-388-record-'));
+    try {
+      // A revision built before 388 has no record: classic, source "none".
+      expect(readBuildSiteDesign(dir)).toEqual({ design: 'classic', source: 'none' });
+      writeFileSync(join(dir, 'site-design.build.json'), JSON.stringify({ design: 'classic', source: 'db', readAt: 'x' }));
+      expect(readBuildSiteDesign(dir)).toEqual({ design: 'classic', source: 'db' });
+      writeFileSync(join(dir, 'site-design.build.json'), JSON.stringify({ design: 'stats-desk', source: 'env-unready', readAt: 'x' }));
+      expect(() => readBuildSiteDesign(dir)).toThrow(/env-unready.*never released/);
+      writeFileSync(join(dir, 'site-design.build.json'), '{ truncated');
+      expect(() => readBuildSiteDesign(dir)).toThrow(Refusal);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('adopt (PR #41 review): records the checkout\'s resolver record, refuses env-unready, a disagreeing --site-design and a stale record; no record keeps classic/adopted', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'afldb-388-adopt-'));
+    const record = join(dir, 'site-design.build.json');
+    const buildId = join(dir, '.next', 'standalone', '.next', 'BUILD_ID');
+    const writeRecord = (value: object, recordAt: number, buildAt = 2_000_000) => {
+      writeFileSync(record, JSON.stringify({ ...value, readAt: 'x' }));
+      utimesSync(record, recordAt, recordAt);
+      utimesSync(buildId, buildAt, buildAt);
+    };
+    try {
+      // No record (a pre-388 bundle): unchanged behaviour.
+      expect(adoptSiteDesign(dir, undefined)).toEqual({ design: 'classic', source: 'adopted' });
+      expect(adoptSiteDesign(dir, 'stats-desk')).toEqual({ design: 'stats-desk', source: 'adopted' });
+      expect(() => adoptSiteDesign(dir, 'neon')).toThrow(/--site-design must be one of/);
+      // A record, but no in-place BUILD_ID: a refusal, not a raw ENOENT.
+      writeFileSync(record, JSON.stringify({ design: 'stats-desk', source: 'env', readAt: 'x' }));
+      expect(() => adoptSiteDesign(dir, undefined)).toThrow(Refusal);
+      mkdirSync(join(dir, '.next', 'standalone', '.next'), { recursive: true });
+      writeFileSync(buildId, 'B1\n');
+      // The record (written before `next build`) is older than BUILD_ID, or the same tick: recorded as the build's own.
+      writeRecord({ design: 'stats-desk', source: 'env' }, 1_000_000);
+      expect(adoptSiteDesign(dir, undefined)).toEqual({ design: 'stats-desk', source: 'env' });
+      expect(adoptSiteDesign(dir, 'stats-desk')).toEqual({ design: 'stats-desk', source: 'env' });
+      writeRecord({ design: 'classic', source: 'db' }, 2_000_000);
+      expect(adoptSiteDesign(dir, undefined)).toEqual({ design: 'classic', source: 'db' });
+      // --site-design disagreeing with the record is refused and names the recorded design.
+      expect(() => adoptSiteDesign(dir, 'stats-desk')).toThrow(/disagrees .*records classic \(db\)/);
+      // env-unready is never adopted.
+      writeRecord({ design: 'stats-desk', source: 'env-unready' }, 1_000_000);
+      expect(() => adoptSiteDesign(dir, undefined)).toThrow(/env-unready.*never released/);
+      // A record newer than BUILD_ID belongs to a later build that did not finish; the refusal names both exits.
+      writeRecord({ design: 'stats-desk', source: 'env' }, 3_000_000);
+      expect(() => adoptSiteDesign(dir, undefined)).toThrow(/newer than the in-place build's BUILD_ID.*rebuild.*--site-design/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('promote: an unchanged design passes; a change is refused without --accept-site-design naming the candidate, and the refusal names both exits', () => {
+    const classic = { design: 'classic', source: 'none' };
+    const adopted = { design: 'classic', source: 'adopted' };
+    const stats = { design: 'stats-desk', source: 'db' };
+    expect(evaluatePromoteDesign({ serving: classic, candidate: adopted })).toMatchObject({ ok: true, change: false });
+    expect(evaluatePromoteDesign({ serving: adopted, candidate: classic, accept: 'stats-desk' })).toMatchObject({ ok: true, change: false });
+    const refused = evaluatePromoteDesign({ serving: classic, candidate: stats });
+    expect(refused).toMatchObject({ ok: false, change: true });
+    expect(refused.message).toContain('classic (none) -> stats-desk (db)');
+    expect(refused.message).toContain('--accept-site-design stats-desk');
+    expect(refused.message).toContain('AFLDB_SITE_DESIGN=classic');
+    expect(refused.message).toMatch(/Nothing was changed\.$/);
+    expect(evaluatePromoteDesign({ serving: classic, candidate: stats, accept: 'club-archive' }).ok).toBe(false);
+    expect(evaluatePromoteDesign({ serving: classic, candidate: stats, accept: null }).ok).toBe(false);
+    expect(evaluatePromoteDesign({ serving: classic, candidate: stats, accept: 'stats-desk' })).toMatchObject({ ok: true, change: true });
+    expect(evaluatePromoteDesign({ serving: stats, candidate: stats }).ok).toBe(true);
+  });
+
+  it('DEV gate: env-unready is refused always; an unreadable or different serving design needs -AcceptSiteDesign naming the resolved design', () => {
+    const resolved = (design: string, source = 'db') => ({ design, source });
+    const unready = evaluateSiteDesignGate({ resolved: resolved('stats-desk', 'env-unready'), serving: 'stats-desk', accept: 'stats-desk' });
+    expect(unready.ok).toBe(false);
+    expect(unready.message).toMatch(/UNREADY.*refused outright/);
+    expect(evaluateSiteDesignGate({ resolved: resolved('classic'), serving: 'classic' })).toMatchObject({ ok: true, change: false });
+    // unreachable or ambiguous (serving null)
+    const unreachable = evaluateSiteDesignGate({ resolved: resolved('classic'), serving: null, why: 'request failed: ECONNREFUSED' });
+    expect(unreachable.ok).toBe(false);
+    expect(unreachable.message).toContain('could not be read (request failed: ECONNREFUSED)');
+    expect(unreachable.message).toContain('-AcceptSiteDesign classic');
+    expect(evaluateSiteDesignGate({ resolved: resolved('classic'), serving: null, why: 'x', accept: 'stats-desk' }).ok).toBe(false);
+    expect(evaluateSiteDesignGate({ resolved: resolved('classic'), serving: null, why: 'x', accept: 'classic' })).toMatchObject({ ok: true, change: true });
+    // a difference
+    const differs = evaluateSiteDesignGate({ resolved: resolved('stats-desk'), serving: 'classic' });
+    expect(differs.ok).toBe(false);
+    expect(differs.message).toContain('Nothing was built or written');
+    expect(evaluateSiteDesignGate({ resolved: resolved('stats-desk'), serving: 'classic', accept: 'club-archive' }).ok).toBe(false);
+    expect(evaluateSiteDesignGate({ resolved: resolved('stats-desk'), serving: 'classic', accept: 'stats-desk' })).toMatchObject({ ok: true, change: true });
+  });
+
+  it('witness: Classic needs its positive markers and no design marker; a design needs data-site-design; a redirect, a wrong status or a wrong type is a FAIL', () => {
+    expect(designWitness(res(), { expect: 'classic' })).toMatchObject({ ok: true, design: 'classic' });
+    expect(designWitness(res({ body: designHtml('stats-desk') }), { expect: 'stats-desk' })).toMatchObject({ ok: true, design: 'stats-desk' });
+    // Classic's markers are positive: a bare page proves nothing.
+    const bare = designWitness(res({ body: '<html><body>hello</body></html>' }), { expect: 'classic' });
+    expect(bare.ok).toBe(false);
+    expect(bare.problems.join('|')).toMatch(/data-site-layout.*site-header|site-header/);
+    expect(designWitness(res({ body: '<html data-site-layout="x"><body>no header</body></html>' }), { expect: 'classic' }).ok).toBe(false);
+    expect(designWitness(res({ body: designHtml('stats-desk') }), { expect: 'classic' }).problems.join('|')).toContain('expected Classic');
+    expect(designWitness(res({ body: CLASSIC_HTML }), { expect: 'stats-desk' }).problems.join('|')).toContain('data-site-design="stats-desk" missing');
+    expect(designWitness(res({ body: designHtml('club-archive') }), { expect: 'stats-desk' }).problems.join('|')).toContain('carries data-site-design="club-archive"');
+    // Redirect (the beta gate's 307) is a FAIL, even though its target would render.
+    const redirect = designWitness(res({ status: 307, location: '/beta', body: '' }), { expect: 'classic' });
+    expect(redirect.ok).toBe(false);
+    expect(redirect.problems).toEqual(['redirect 307 to /beta']);
+    expect(designWitness(res({ status: 500 }), { expect: 'classic' }).problems[0]).toBe('status 500, expected 200');
+    expect(designWitness(res({ type: 'application/json' }), { expect: 'classic' }).problems.join('|')).toContain('content type application/json');
+    // The unmatched URL must answer 404, and a 200 there is a FAIL.
+    expect(designWitness(res({ status: 404 }), { expect: 'classic', expectStatus: 404 }).ok).toBe(true);
+    expect(designWitness(res({ status: 200 }), { expect: 'classic', expectStatus: 404 }).problems[0]).toBe('status 200, expected 404');
+  });
+
+  it('serving design: read from `/` by its markers; a redirect, an error or a page with neither marker is ambiguous', () => {
+    expect(servingDesignOf(res())).toEqual({ design: 'classic', why: null });
+    expect(servingDesignOf(res({ body: designHtml('footy-record') }))).toEqual({ design: 'footy-record', why: null });
+    expect(servingDesignOf(res({ body: designHtml('neon') })).design).toBeNull();
+    expect(servingDesignOf(res({ status: 307, location: '/beta' })).why).toContain('/ answered 307 to /beta');
+    expect(servingDesignOf(res({ status: 503 })).design).toBeNull();
+    expect(servingDesignOf(res({ body: '<html>hello</html>' })).why).toContain('ambiguous');
+  });
+
+  it('caching: HIT and STALE pass; missing, MISS, private and no-store FAIL', () => {
+    expect(cachingVerdict({ cache: 'HIT', cacheControl: 's-maxage=3600' }).ok).toBe(true);
+    expect(cachingVerdict({ cache: 'stale', cacheControl: '' }).ok).toBe(true);
+    expect(cachingVerdict({ cache: '', cacheControl: 's-maxage=3600' })).toEqual({ ok: false, reason: 'x-nextjs-cache missing' });
+    expect(cachingVerdict({ cache: 'MISS', cacheControl: 's-maxage=3600' }).reason).toBe('x-nextjs-cache MISS, expected HIT or STALE');
+    expect(cachingVerdict({ cache: 'HIT', cacheControl: 'private, no-cache, no-store, max-age=0, must-revalidate' }).ok).toBe(false);
+    expect(cachingVerdict({ cache: 'HIT', cacheControl: 'public, no-store' }).ok).toBe(false);
+    expect(cachingVerdict({ cache: 'HIT', cacheControl: 'PRIVATE' }).ok).toBe(false);
+    expect(cachingVerdict({ cache: 'HIT', cacheControl: 'public, s-maxage=60' }).ok).toBe(true);
+  });
+
+  it('parses the check\'s arguments with the documented defaults and refuses a malformed one (R3-388-09)', () => {
+    const argv = ['site-design-check', '--expect', 'classic', '--season', '1964', '--club', 'fitzroy', '--player', 'jack-dyer-6244'];
+    const parse = (...extra: string[]) => parseSiteDesignCheckArgs(parseArgs([...argv, ...extra]).opts);
+    expect(parse()).toEqual({
+      url: 'http://127.0.0.1:3100', expect: 'classic', season: '1964', club: 'fitzroy', player: 'jack-dyer-6244', unmatched: '/afldb-design-check-404',
+      expectBuild: null, workers: null, rounds: 8, envFile: null,
+    });
+    expect(parse('--workers', '4', '--rounds', '3', '--unmatched', '/nope', '--expect-build', 'abc_DEF-1', '--env-file', '/x/.env', '--url', 'https://host:1/'))
+      .toMatchObject({ workers: 4, rounds: 3, unmatched: '/nope', expectBuild: 'abc_DEF-1', envFile: '/x/.env', url: 'https://host:1' });
+    expect(siteDesignCheckPaths({ season: '1964', club: 'fitzroy', player: 'jack-dyer-6244', unmatched: '/u' }).map((p) => p.path))
+      .toEqual(['/', '/seasons/1964', '/clubs/fitzroy', '/about', '/privacy', '/players/jack-dyer-6244', '/u']);
+    const refused = (...extra: string[]) => expect(() => parse(...extra));
+    refused('--workers', '0').toThrow(/--workers must be a whole number/);
+    refused('--workers', 'four').toThrow(Refusal);
+    refused('--rounds', '51').toThrow(/--rounds/);
+    refused('--unmatched', 'nope').toThrow(/--unmatched/);
+    refused('--expect-build', 'a b').toThrow(/--expect-build/);
+    refused('--url', 'http://h/path').toThrow(/--url/);
+    expect(() => parseSiteDesignCheckArgs(parseArgs(['site-design-check', '--expect', 'neon', '--season', '1964', '--club', 'a', '--player', 'p-1']).opts)).toThrow(/--expect/);
+    expect(() => parseSiteDesignCheckArgs(parseArgs(['site-design-check', '--expect', 'classic', '--season', '64', '--club', 'a', '--player', 'p-1']).opts)).toThrow(/--season/);
+    expect(() => parseSiteDesignCheckArgs(parseArgs(['site-design-check', '--expect', 'classic', '--season', '1964', '--club', 'A B', '--player', 'p-1']).opts)).toThrow(/--club/);
+    expect(() => parseSiteDesignCheckArgs(parseArgs(['site-design-check', '--expect', 'classic', '--season', '1964', '--club', 'a', '--player', 'dyer']).opts)).toThrow(/--player/);
+    expect(() => parseSiteDesignCheckArgs(parseArgs(['site-design-check', '--expect', 'classic', '--season', '1964', '--club', 'a']).opts)).toThrow(/--player is required/);
+    expect(TOOL).toContain("case 'site-design-check': return cmdSiteDesignCheck(opts);");
+    expect(TOOL).toContain("case 'site-design-gate': return cmdSiteDesignGate(opts);");
+  });
+
+  it('check: PASSES only when every worker 1..N answered every path with the witness, and a repeat from each worker is cached', async () => {
+    const result = await runSiteDesignCheck({ expect: 'classic', paths, workers: 4, fetchOne: rotating([1, 2, 3, 4]) });
+    expect(result.ok, result.lines.join('\n')).toBe(true);
+    expect(result.rows).toHaveLength(7);
+    for (const row of result.rows) expect(row.workers).toEqual(['1', '2', '3', '4']);
+    expect(result.lines.at(-1)).toBe('SITE DESIGN CHECK PASS classic');
+    expect(result.lines[0]).toBe('site design check: expect classic, workers: 4, 7 paths');
+    // A non-Classic design is witnessed by its own marker.
+    const stats = await runSiteDesignCheck({ expect: 'stats-desk', paths, workers: 2, fetchOne: rotating([1, 2], () => ({ body: designHtml('stats-desk') })) });
+    expect(stats.ok, stats.lines.join('\n')).toBe(true);
+  });
+
+  it('check: a worker that never answers, an unexpected worker, a build mismatch or a worker serving another design FAILS', async () => {
+    const missing = await runSiteDesignCheck({ expect: 'classic', paths, workers: 4, fetchOne: rotating([1, 2, 4]) });
+    expect(missing.ok).toBe(false);
+    expect(missing.lines.join('\n')).toContain('worker 3 answered 0 of the 2 request(s) needed');
+    expect(missing.lines.at(-1)).toBe('SITE DESIGN CHECK FAIL classic');
+    const stray = await runSiteDesignCheck({ expect: 'classic', paths, workers: 2, fetchOne: rotating([1, 2, 7]) });
+    expect(stray.ok).toBe(false);
+    expect(stray.lines.join('\n')).toContain('not one of workers 1..2');
+    const build = await runSiteDesignCheck({ expect: 'classic', paths, workers: 2, expectBuild: 'NEW', fetchOne: rotating([1, 2], () => ({ build: 'OLD' })) });
+    expect(build.ok).toBe(false);
+    expect(build.lines.join('\n')).toContain('x-afldb-build OLD, expected NEW');
+    // One worker still renders the previous design: the exact failure this check exists to catch.
+    const oneStale = rotating([1, 2, 3, 4]);
+    const mixed = await runSiteDesignCheck({
+      expect: 'stats-desk', paths, workers: 4,
+      fetchOne: async (path) => { const r = await oneStale(path); return { ...r, body: r.worker === '3' ? designHtml('classic') : designHtml('stats-desk') }; },
+    });
+    expect(mixed.ok).toBe(false);
+    expect(mixed.lines.join('\n')).toContain('worker 3: carries data-site-design="classic", expected stats-desk');
+  });
+
+  it('check: --workers with no x-afldb-worker header ever seen FAILS naming AFLDB_TRACE_REQUESTS; without --workers it reports "workers: unattributed"', async () => {
+    const noHeader = await runSiteDesignCheck({ expect: 'classic', paths, workers: 4, fetchOne: rotating([1], () => ({}), false) });
+    expect(noHeader.ok).toBe(false);
+    expect(noHeader.global.join('\n')).toContain('AFLDB_TRACE_REQUESTS=on');
+    expect(noHeader.lines.join('\n')).toContain('x-afldb-worker header missing');
+    const unattributed = await runSiteDesignCheck({ expect: 'classic', paths, fetchOne: rotating([1], () => ({}), false) });
+    expect(unattributed.ok, unattributed.lines.join('\n')).toBe(true);
+    expect(unattributed.lines[0]).toBe('site design check: expect classic, workers: unattributed, 7 paths');
+    for (const row of unattributed.rows) expect(row.requests).toBe(row.path === UNMATCHED ? 1 : 2);
+  });
+
+  it('check: a repeat that is a MISS, private or no-store, a redirect, a wrong status or a failed request FAILS', async () => {
+    const run = (make: (path: string, nth: number) => Partial<Res>) => runSiteDesignCheck({ expect: 'classic', paths, fetchOne: rotating([1], make, false) });
+    const miss = await run((path, nth) => (path === '/about' && nth === 1 ? { cache: 'MISS' } : {}));
+    expect(miss.ok).toBe(false);
+    expect(miss.rows.find((r) => r.path === '/about')!.problems).toEqual(['request 2: x-nextjs-cache MISS, expected HIT or STALE']);
+    expect(miss.rows.filter((r) => !r.ok).map((r) => r.path)).toEqual(['/about']);
+    expect((await run((path, nth) => (path === '/' && nth === 1 ? { cacheControl: 'private, no-store' } : {}))).ok).toBe(false);
+    expect((await run((path) => (path === '/' ? { cache: '' } : {}))).ok).toBe(false);
+    const redirect = await run((path) => (path === '/privacy' ? { status: 307, location: '/beta', body: '' } : {}));
+    expect(redirect.ok).toBe(false);
+    expect(redirect.lines.join('\n')).toContain('redirect 307 to /beta');
+    expect((await run((path) => (path === UNMATCHED ? { status: 200 } : {}))).lines.join('\n')).toContain('status 200, expected 404');
+    const throwing = await runSiteDesignCheck({ expect: 'classic', paths, fetchOne: async () => { throw new Error('ECONNREFUSED'); } });
+    expect(throwing.ok).toBe(false);
+    expect(throwing.lines.join('\n')).toContain('request failed: ECONNREFUSED');
+  });
+
+  describe('over real loopback connections', () => {
+    let server: Server;
+    let base: string;
+    let connections = 0;
+    let requests = 0;
+    const seenCookies: string[] = [];
+    beforeAll(async () => {
+      server = createServer((req, res) => {
+        requests += 1;
+        seenCookies.push(String(req.headers.cookie ?? ''));
+        const unmatched = req.url === SITE_DESIGN_CHECK.unmatched;
+        res.writeHead(unmatched ? 404 : 200, {
+          'content-type': 'text/html; charset=utf-8', 'x-nextjs-cache': 'HIT', 'cache-control': 's-maxage=3600', 'x-afldb-worker': '1',
+        });
+        res.end(CLASSIC_HTML);
+      });
+      server.on('connection', () => { connections += 1; });
+      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+      base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+    });
+    afterAll(async () => { await new Promise((resolve) => server.close(resolve)); });
+
+    it('uses a fresh connection for every request and sends the claim cookie', async () => {
+      const result = await runSiteDesignCheck({
+        expect: 'classic', paths, workers: 1, fetchOne: (path) => fetchFresh(`${base}${path}`, 'afldb_beta=claim'),
+      });
+      expect(result.ok, result.lines.join('\n')).toBe(true);
+      expect(requests).toBeGreaterThan(6);
+      expect(connections).toBe(requests);
+      expect(new Set(seenCookies)).toEqual(new Set(['afldb_beta=claim']));
+      // A refused connection is a failed request, never an exception out of the run.
+      const dead = await runSiteDesignCheck({ expect: 'classic', paths: paths.slice(0, 1), fetchOne: (path) => fetchFresh(`http://127.0.0.1:1${path}`) });
+      expect(dead.ok).toBe(false);
+      expect(dead.lines.join('\n')).toContain('request failed');
+    });
+  });
+});
+
 // ---------------------------------------------------------------------------- Linux route test
 
 const FIXTURE_SERVER = `'use strict';
@@ -666,8 +999,13 @@ http.createServer((req, res) => {
     return;
   }
   if (url.pathname === '/' || url.pathname === '/beta') {
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end('<!doctype html><title>fixture</title>');
+    // ISSUE-388: a build that baked a design writes design.txt; its \`/\` then witnesses the design and answers from the ISR cache.
+    let design = null;
+    try { design = fs.readFileSync(path.join(__dirname, 'design.txt'), 'utf8').trim(); } catch { /* a Classic fixture */ }
+    res.writeHead(200, design
+      ? { 'content-type': 'text/html; charset=utf-8', 'x-nextjs-cache': 'HIT', 'cache-control': 's-maxage=3600, stale-while-revalidate' }
+      : { 'content-type': 'text/html; charset=utf-8' });
+    res.end(design ? '<!doctype html><title>fixture</title><div data-site-design="' + design + '"></div>' : '<!doctype html><title>fixture</title>');
     return;
   }
   if (url.pathname.startsWith('/_next/static/')) {
@@ -721,6 +1059,11 @@ if (mode === 'good') {
   fs.writeFileSync('.next/standalone/.next/routes-manifest.json', routes);
   fs.writeFileSync('.next/standalone/.next/server/app/page.js', 'module.exports = 1;');
   fs.cpSync('.next/static', '.next/standalone/.next/static', { recursive: true });
+  // ISSUE-388: the resolver's record (tools/build/resolve-site-design.ts), when the revision carries one.
+  if (fs.existsSync('SITE_DESIGN')) {
+    fs.copyFileSync('SITE_DESIGN', 'site-design.build.json');
+    fs.writeFileSync('.next/standalone/design.txt', JSON.parse(fs.readFileSync('SITE_DESIGN', 'utf8')).design);
+  }
 }
 `;
 
@@ -1422,6 +1765,118 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  // Last in this block on purpose: it adds a release and moves `current` away and back.
+  it('ISSUE-388: build records the design and refuses env-unready; a design change needs a witnessed `/` in the smoke and --accept-site-design at promote', async () => {
+    const releasesBefore = readdirSync(join(root, 'releases')).sort();
+    const start = readReleaseLink(root, 'current')!;
+    expect(start).toBe(ids[0]);
+    const info = (id: string) => JSON.parse(readFileSync(join(root, 'releases', id, 'release.json'), 'utf8'));
+    // A revision with no resolver record (the fixture's, like any built before 388) is recorded as classic, source "none".
+    expect(info(ids[0]).siteDesign).toEqual({ design: 'classic', source: 'none' });
+    const before = await tool('status', '--no-live');
+    expect(before.out).toMatch(/design {3}classic \(source none\)/);
+
+    // env-unready is refused after the build and nothing is published.
+    writeFileSync(join(checkout, 'SITE_DESIGN'), JSON.stringify({ design: 'stats-desk', source: 'env-unready', readAt: 'x' }));
+    const unready = await build(commit('good', 'green')).done;
+    expect(unready.code, unready.out).toBe(1);
+    expect(unready.out).toMatch(/env-unready.*never released/);
+    expect(readdirSync(join(root, 'releases')).sort()).toEqual(releasesBefore);
+
+    // A design the serving release does not have: the smoke must witness it on `/` (the fixture server does, from design.txt).
+    writeFileSync(join(checkout, 'SITE_DESIGN'), JSON.stringify({ design: 'stats-desk', source: 'env', readAt: 'x' }));
+    const built = await build(commit('good', 'amber')).done;
+    expect(built.code, built.out).toBe(0);
+    const id = /RELEASE READY (\S+)/.exec(built.out)![1];
+    ids.push(id);
+    expect(built.out).toMatch(/site design baked: stats-desk \(source env\)/);
+    expect(built.out).toMatch(/RELEASE READY \S+ .*site design stats-desk \(env\)/);
+    expect(built.out).toMatch(/site design classic -> stats-desk/);
+    expect(info(id).siteDesign).toEqual({ design: 'stats-desk', source: 'env' });
+    expect(info(id).smoke.siteDesign).toMatchObject({ design: 'stats-desk', from: 'classic', witnessed: true, cache: 'HIT' });
+
+    // promote refuses the unaccepted change and writes nothing.
+    const eventsBefore = readFileSync(join(root, 'events.log'), 'hex');
+    const promote = (...extra: string[]) => tool('promote', id, ...att(), '--no-live', ...extra);
+    for (const extra of [[], ['--accept-site-design', 'club-archive'], ['--accept-site-design', 'neon']]) {
+      const refused = await promote(...extra);
+      expect(refused.code, refused.out).toBe(1);
+      expect(readReleaseLink(root, 'current')).toBe(start);
+      expect(readFileSync(join(root, 'events.log'), 'hex')).toBe(eventsBefore);
+    }
+    const noAccept = await promote();
+    expect(noAccept.out).toMatch(/site design: serving classic \(none\), candidate stats-desk \(env\)/);
+    expect(noAccept.out).toMatch(/would change classic \(none\) -> stats-desk \(env\)/);
+    expect(noAccept.out).toMatch(/--accept-site-design stats-desk/);
+    expect(noAccept.out).toMatch(/AFLDB_SITE_DESIGN=classic/);
+
+    const accepted = await promote('--accept-site-design', 'stats-desk');
+    expect(accepted.code, accepted.out).toBe(0);
+    expect(accepted.out).toMatch(/site design change ACCEPTED: classic \(none\) -> stats-desk \(env\)/);
+    expect(readReleaseLink(root, 'current')).toBe(id);
+    const promoted = readFileSync(join(root, 'events.log'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((e) => e.op === 'promote').at(-1);
+    expect(promoted).toMatchObject({ id, siteDesign: { from: 'classic', to: 'stats-desk', changed: true } });
+    const during = await tool('status', '--no-live');
+    expect(during.out).toMatch(/design {3}stats-desk \(source env\)/);
+
+    // Restore the serving release (the emergency path is never gated by a design change, but it says what changed).
+    const back = await tool('rollback', '--to', start, ...att());
+    expect(back.code, back.out).toBe(0);
+    expect(back.out).toMatch(/site design: stats-desk -> classic; after the restart run site-design-check --expect classic/);
+    expect(readReleaseLink(root, 'current')).toBe(start);
+
+    // adopt records classic, source "adopted", unless --site-design says otherwise; an unknown design is refused.
+    const adoptRoot = join(base, 'adopt-design');
+    const inPlace = join(checkout, '.next', 'standalone');
+    cpSync(join(root, 'releases', ids[0], '.next', 'standalone'), inPlace, { recursive: true });
+    try {
+      const adoptInto = (into: string, ...extra: string[]) => new Promise<ToolRun>((res) => {
+        const child = spawn(process.execPath, [RELEASE, 'adopt', '--checkout', checkout, '--revision', revs.good1, '--afldb-env', 'production',
+          '--root', into, ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let out = '';
+        child.stdout!.on('data', (d) => { out += d; });
+        child.stderr!.on('data', (d) => { out += d; });
+        child.on('exit', (code, signal) => res({ code, signal, out }));
+      });
+      const adopt = (...extra: string[]) => adoptInto(adoptRoot, ...extra);
+      const bad = await adopt('--site-design', 'neon');
+      expect(bad.code).toBe(1);
+      expect(bad.out).toMatch(/--site-design must be one of/);
+      expect(existsSync(adoptRoot)).toBe(false);
+      const ok = await adopt();
+      expect(ok.code, ok.out).toBe(0);
+      const adopted = readReleaseLink(adoptRoot, 'current')!;
+      expect(JSON.parse(readFileSync(join(adoptRoot, 'releases', adopted, 'release.json'), 'utf8')).siteDesign).toEqual({ design: 'classic', source: 'adopted' });
+
+      // PR #41 review: a checkout with a resolver record (written before `next build`, so older than BUILD_ID) is adopted
+      // with that record's design and source; a disagreeing --site-design and env-unready are refused, creating nothing.
+      const recordFile = join(checkout, 'site-design.build.json');
+      const setRecord = (value: object) => {
+        writeFileSync(recordFile, JSON.stringify({ ...value, readAt: 'x' }));
+        utimesSync(recordFile, 1_000_000, 1_000_000);
+        utimesSync(join(inPlace, '.next', 'BUILD_ID'), 2_000_000, 2_000_000);
+      };
+      setRecord({ design: 'stats-desk', source: 'env' });
+      const disagree = await adoptInto(join(base, 'adopt-disagree'), '--site-design', 'classic');
+      expect(disagree.code, disagree.out).toBe(1);
+      expect(disagree.out).toMatch(/--site-design classic disagrees with site-design\.build\.json, which records stats-desk \(env\)/);
+      expect(existsSync(join(base, 'adopt-disagree'))).toBe(false);
+      const recorded = await adoptInto(join(base, 'adopt-record'));
+      expect(recorded.code, recorded.out).toBe(0);
+      const recordedId = readReleaseLink(join(base, 'adopt-record'), 'current')!;
+      expect(JSON.parse(readFileSync(join(base, 'adopt-record', 'releases', recordedId, 'release.json'), 'utf8')).siteDesign)
+        .toEqual({ design: 'stats-desk', source: 'env' });
+      setRecord({ design: 'stats-desk', source: 'env-unready' });
+      const unreadyAdopt = await adoptInto(join(base, 'adopt-unready'), '--site-design', 'stats-desk');
+      expect(unreadyAdopt.code, unreadyAdopt.out).toBe(1);
+      expect(unreadyAdopt.out).toMatch(/env-unready.*never released/);
+      expect(existsSync(join(base, 'adopt-unready'))).toBe(false);
+    } finally {
+      rmSync(join(checkout, '.next'), { recursive: true, force: true });
+      rmSync(join(checkout, 'site-design.build.json'), { force: true });
+    }
+  }, 240_000);
 });
 
 /**

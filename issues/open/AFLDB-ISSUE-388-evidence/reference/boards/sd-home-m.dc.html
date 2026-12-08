@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Stats Desk · Home · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0d5a3c}a:hover{color:#083a27}
+a:focus-visible,input:focus-visible,button:focus-visible,abbr:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:#2f3833;text-decoration:none;font-size:12px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 16px;border-bottom:1px solid #e1e6e3;color:#1c2420;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;min-height:844px;background:#ffffff;color:#1c2420;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column">
+<header style="background:#0b3d2a;color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;height:52px">
+<svg aria-hidden="true" width="30" height="22" viewBox="0 0 34 24" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="17" cy="12" rx="15" ry="10"/><rect x="12" y="8" width="10" height="8"/></svg><span style="font-weight:700;font-size:18px">AFLDB</span>
+<span style="flex:1"></span><span style="font-size:13px;border:1px solid #8fb8a5;border-radius:999px;padding:3px 10px">VFL/AFL</span>
+</header>
+<form role="search" onSubmit="{{ noSubmit }}" style="padding:16px;display:flex;flex-direction:column;gap:8px;background:#f3f6f4;border-bottom:1px solid #e1e6e3">
+<label for="sdm-q" style="font-size:20px;font-weight:700">Search AFLDB</label>
+<input id="sdm-q" type="search" value="{{ q }}" onInput="{{ onQ }}" autocomplete="off" placeholder="Name or question, e.g. leslie" style="height:50px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:17px;border:2px solid #0d5a3c;border-radius:6px;background:#fff">
+<div style="display:flex;gap:8px;overflow-x:auto;font-size:13px"><span style="border:1px solid #9fb3a8;border-radius:999px;padding:5px 10px;background:#fff;white-space:nowrap">Players</span><span style="border:1px solid #9fb3a8;border-radius:999px;padding:5px 10px;background:#fff;white-space:nowrap">Any club</span><span style="border:1px solid #9fb3a8;border-radius:999px;padding:5px 10px;background:#fff;white-space:nowrap">Any era</span></div>
+</form>
+<sc-if value="{{ showRes }}" hint-placeholder-val="{{ false }}">
+<section aria-live="polite">
+<p style="margin:0;padding:10px 16px;font-size:13px;color:#4b5650;border-bottom:1px solid #e1e6e3">{{ resLabel }}</p>
+<sc-if value="{{ hit }}" hint-placeholder-val="{{ true }}">
+<a href="sd-profile-m.dc.html" class="row"><span><strong style="font-size:16px;color:#0d5a3c">Martin Leslie</strong><br><span style="font-size:14px;color:#2f3833">Brisbane Bears · 1989–1995</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;text-align:right">107<br><span style="font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#4b5650">games</span></span></a>
+</sc-if>
+</section>
+</sc-if>
+<section style="padding:20px 0 8px">
+<h2 style="margin:0 16px 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#2f3833">Record lookups</h2>
+<a href="#milan-murdock" class="row"><span><span style="font-size:13px;color:#4b5650">Goal with first kick (latest)</span><br><strong style="font-size:16px">Milan Murdock</strong><br><span style="font-size:14px">R1 2026 <abbr tabindex="0" title="AFLDB Round 2: AFLDB counts the Opening Round as Round 1" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4b5650;border:1px solid #c4cec8;border-radius:3px;padding:1px 4px;text-decoration:none">AFLDB R2</abbr> · West Coast v Gold Coast</span></span><span aria-hidden="true">›</span></a>
+<a href="sd-draft.dc.html" class="row"><span><span style="font-size:13px;color:#4b5650">1986 National Draft, pick 1</span><br><strong style="font-size:16px">Martin Leslie</strong> <span style="font-size:14px">· Brisbane Bears</span></span><span aria-hidden="true">›</span></a>
+</section>
+<section style="padding:12px 0 24px">
+<h2 style="margin:0 16px 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#2f3833">Browse</h2>
+<a href="#season-2026" class="row"><span>2026 season</span><span style="font-size:13px;color:#4b5650">Ladder, results, leaders ›</span></a>
+<a href="sd-profile-m.dc.html" class="row"><span>Players</span><span aria-hidden="true">›</span></a>
+<a href="#clubs" class="row"><span>Clubs, including former names</span><span aria-hidden="true">›</span></a>
+<a href="sd-draft.dc.html" class="row"><span>Draft history</span><span aria-hidden="true">›</span></a>
+<a href="#records" class="row"><span>Records</span><span aria-hidden="true">›</span></a>
+</section>
+<nav aria-label="Main" style="position:sticky;bottom:0;margin-top:auto;display:flex;background:#fff;border-top:1px solid #cfd8d3">
+<a href="sd-home-m.dc.html" class="tab" aria-current="page" style="color:#0d5a3c;font-weight:700"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a>
+<a href="#browse" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse</a>
+<a href="#compare" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="7" height="14"/><rect x="14" y="5" width="7" height="14"/></svg>Compare</a>
+<a href="#grid-solver" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid Solver</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const q = (this.state && this.state.q) || '';
+const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const showRes = q.trim().length >= 2;
+const hit = showRes && toks.every((t) => 'martin leslie brisbane bears'.includes(t));
+return { q, showRes, hit,
+resLabel: hit ? '1 player' : 'No match in this mock-up. Try “leslie”.',
+onQ: (e) => this.setState({ q: e.target.value }),
+noSubmit: (e) => e.preventDefault() };
+}
+}
+</script>
+</body>
+</html>

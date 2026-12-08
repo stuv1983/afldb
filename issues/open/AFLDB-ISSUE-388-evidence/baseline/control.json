@@ -1,0 +1,236 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "2ad7454af2c58145b58d145db2cc46e1f06b53ee668b1f682bb12d03c497ca4f",
+      "normSha256": "394a56844f5fa9c47599ed87207601723bb865326898146a7bce71d98c0fa37f",
+      "bytes": 42979
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "b0a870aa5335fe99f34a27987eca4c453f383c8bb374f6fac7196948cabd397d",
+      "normSha256": "394a56844f5fa9c47599ed87207601723bb865326898146a7bce71d98c0fa37f",
+      "bytes": 42973
+    },
+    "equal": true
+  },
+  {
+    "name": "player",
+    "path": "/players/jack-dyer-6244",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "5597754a15bf87f5ddc7e27af906a4d327d487c2d8fcf4d85fc1b62ca96b72bd",
+      "normSha256": "5d408318c31234ffc9fcd2b40efdd14a71417eafae03645254e44f04dce71d32",
+      "bytes": 191806
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "a04147baed0f97b9e24c79339bd329c4caaa4df08d589dfac5b56eec0da89c01",
+      "normSha256": "5d408318c31234ffc9fcd2b40efdd14a71417eafae03645254e44f04dce71d32",
+      "bytes": 191806
+    },
+    "equal": true
+  },
+  {
+    "name": "club",
+    "path": "/clubs/fitzroy",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "409f02dc71cc655744b1d3bb3544b4ed90ffa3deda86abce06c4792c4234116a",
+      "normSha256": "f0738ec003e8b3e38d10e35b9daaba1a38c3e9d3f419e56c93454e95ed820c06",
+      "bytes": 1249751
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "3f6c8a2073842676b3049e761c101d7da085e22c309626e3fec3251fe403cbbc",
+      "normSha256": "f0738ec003e8b3e38d10e35b9daaba1a38c3e9d3f419e56c93454e95ed820c06",
+      "bytes": 1249751
+    },
+    "equal": true
+  },
+  {
+    "name": "season",
+    "path": "/seasons/1964",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "1d51d2cbf70e4d05c194ea58c7aaa74005e42b04322d55ddc5977216c2d0bd33",
+      "normSha256": "06b63b851e24da127ffaaddcc4fccc61653a6d3fa8d85b60ff61842085b2910c",
+      "bytes": 455690
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "d0c70cae4cd2f53432af3c3d6ded33749ce4272f5c3f0b7a9c6073fa217b857f",
+      "normSha256": "06b63b851e24da127ffaaddcc4fccc61653a6d3fa8d85b60ff61842085b2910c",
+      "bytes": 455690
+    },
+    "equal": true
+  },
+  {
+    "name": "search-no-match",
+    "path": "/search?q=zzqxv",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "5396fb08b20d9ede6359ea165ac8a73bd29a454c47dcd94b3a1fc06c873112bc",
+      "normSha256": "8e63a68bf07fbd8ced9e5900553e6d45dcd6b11b09b39c1f9293b99a4eabd2aa",
+      "bytes": 22320
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "53a86013d66ce65f371b084db584b03ccb6eafab97a8ba5779ea641a6d565261",
+      "normSha256": "8e63a68bf07fbd8ced9e5900553e6d45dcd6b11b09b39c1f9293b99a4eabd2aa",
+      "bytes": 22320
+    },
+    "equal": true
+  },
+  {
+    "name": "about",
+    "path": "/about",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "03535a3b7dc2ae247383e46e53d31b46df99476d08ad080531346f8818a9f3a3",
+      "normSha256": "99810566ad41f248918230fdfc7e6c1773f954acab3c37006d891f96fbac58f3",
+      "bytes": 25330
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "d7fb95e6c4c7000b3c825ab3b9680d3decf2af9de635955675df55ff492cbad2",
+      "normSha256": "99810566ad41f248918230fdfc7e6c1773f954acab3c37006d891f96fbac58f3",
+      "bytes": 25330
+    },
+    "equal": true
+  },
+  {
+    "name": "privacy",
+    "path": "/privacy",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "75ed17d88fed532bc28f073d10c9affdaefa76fdb3a817a2259085d5d9229b7e",
+      "normSha256": "8718c4de3581d60039ee7b0220cb144d2e63a54497fecc142a33f81414fbf973",
+      "bytes": 27660
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "814a803c884637f90ffd7d6f1fdf58554c7a06cd27c48efbab92df9e3e0db235",
+      "normSha256": "8718c4de3581d60039ee7b0220cb144d2e63a54497fecc142a33f81414fbf973",
+      "bytes": 27660
+    },
+    "equal": true
+  },
+  {
+    "name": "unmatched",
+    "path": "/afldb-design-check-404",
+    "audience": "public",
+    "a": {
+      "status": 404,
+      "rawSha256": "a98b7c592548e34ac85a6594a145cfa503774b0cecdc51b716aa6984b6f6a00e",
+      "normSha256": "076ea36253004981f854d0cfb198a04bd06d59d2b4cf28a99da6d4c2119a548c",
+      "bytes": 22278
+    },
+    "b": {
+      "status": 404,
+      "rawSha256": "54f50d2ec3fb7992d4191ea0f32b26a7dfa27d7ae89ed7793126c710ab47f661",
+      "normSha256": "076ea36253004981f854d0cfb198a04bd06d59d2b4cf28a99da6d4c2119a548c",
+      "bytes": 22278
+    },
+    "equal": true
+  },
+  {
+    "name": "aflw",
+    "path": "/aflw",
+    "audience": "public",
+    "a": {
+      "status": 200,
+      "rawSha256": "44bcaef8af32889d1f06d349c3cf850e1fc992b557868e00441bebc105f318c7",
+      "normSha256": "fa300202207998e4a20240e770ba76a12c5abaf8b1d6faf780f9fd7668fa7eff",
+      "bytes": 38916
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "2583ae0872de52f7ee2b890954d5571c3201702cdc590b34cac0e24b6b2d94e8",
+      "normSha256": "fa300202207998e4a20240e770ba76a12c5abaf8b1d6faf780f9fd7668fa7eff",
+      "bytes": 38924
+    },
+    "equal": true
+  },
+  {
+    "name": "beta",
+    "path": "/beta",
+    "audience": "anon",
+    "a": {
+      "status": 200,
+      "rawSha256": "3ba72a7a514fb9ac5f2e72c2fa79b2dee5eee0317c9d0ad546cff948e51a7f45",
+      "normSha256": "a861d39c2692b7e7d7c6a19550dfda998c80117e429f30dbdf18aac567b47d73",
+      "bytes": 23700
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "dbfd9472d5bfa4b102b0ae290e290092279c1eaf60e6eb31eabf0e2258329fa1",
+      "normSha256": "a861d39c2692b7e7d7c6a19550dfda998c80117e429f30dbdf18aac567b47d73",
+      "bytes": 23699
+    },
+    "equal": true
+  },
+  {
+    "name": "admin-login",
+    "path": "/admin/login",
+    "audience": "anon",
+    "a": {
+      "status": 200,
+      "rawSha256": "c328cf26f2f0d3cf48a7f37b8d7dcb32b538f2e649375932ad548d189b27444b",
+      "normSha256": "7954b695d8ff755ae77a40d1a10d1eec1f0089d05437512ab1ca656b128336a8",
+      "bytes": 22988
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "ba88433464e87ceed3022efb3cf29798d97d3cde28a69328557207f2b1132687",
+      "normSha256": "7954b695d8ff755ae77a40d1a10d1eec1f0089d05437512ab1ca656b128336a8",
+      "bytes": 22988
+    },
+    "equal": true
+  },
+  {
+    "name": "admin",
+    "path": "/admin",
+    "audience": "admin",
+    "a": {
+      "status": 200,
+      "rawSha256": "27ddd59d7c4b8e512ffaf5b0e2865c513a06e6e216253d3f053f6e54b2cbcdec",
+      "normSha256": "4be983607b05ff7687b00c6e861466151d565875d04a003865681e524794d33b",
+      "bytes": 56676
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "f8471d1be7cfaaa4f92e7893404f454a52ee63150d7c33daa02234e6a1b44c63",
+      "normSha256": "4be983607b05ff7687b00c6e861466151d565875d04a003865681e524794d33b",
+      "bytes": 56676
+    },
+    "equal": true
+  },
+  {
+    "name": "admin-settings",
+    "path": "/admin/settings",
+    "audience": "admin",
+    "a": {
+      "status": 200,
+      "rawSha256": "a45963bc326867968cecb8e0634c5843d4341a495222344594899565b795559b",
+      "normSha256": "ddb154f7d7ce715ef4909a9e196c0e396dfea8108edf9577ae72066a4ff8a326",
+      "bytes": 62721
+    },
+    "b": {
+      "status": 200,
+      "rawSha256": "de7344315a8c594dc5724c04be8c9b16666fbc0a4519f56e2815ca55ec060fc5",
+      "normSha256": "ddb154f7d7ce715ef4909a9e196c0e396dfea8108edf9577ae72066a4ff8a326",
+      "bytes": 62721
+    },
+    "equal": true
+  }
+]

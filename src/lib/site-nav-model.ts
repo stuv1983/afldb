@@ -116,6 +116,17 @@ export function inAflw(pathname: string): boolean {
   return pathname === '/aflw' || pathname.startsWith('/aflw/');
 }
 
+/**
+ * True for the staff surfaces (`/admin`, `/beta` and anything beneath them),
+ * which keep today's UI whatever site design is live (AFLDB-ISSUE-388, 3.4).
+ * The match is on a path-segment boundary: `/administrator` and `/betas` are
+ * public paths.
+ */
+export function isStaffPath(pathname: string): boolean {
+  return pathname === '/admin' || pathname.startsWith('/admin/')
+    || pathname === '/beta' || pathname.startsWith('/beta/');
+}
+
 /** True for the section's own page and anything beneath it. */
 export function isCurrentSection(pathname: string, href: string): boolean {
   // '/' and '/aflw' are each a section root as well as that section's own

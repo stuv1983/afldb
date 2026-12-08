@@ -20,9 +20,13 @@ import {
   parsePlaceholders,
   parseSearchAnimation,
   parseSiteLayout,
+  parseSiteSettings,
   parseSiteTheme,
+  isSiteDesign,
+  SITE_DESIGN_READINESS,
   type HomeSectionId,
 } from '@/lib/site-settings';
+import { builtSiteDesign } from '@/lib/site-design';
 
 export type SettingsState = { error?: string; message?: string };
 
@@ -138,6 +142,59 @@ export async function saveSiteSettings(
   revalidatePath('/', 'layout');
 
   return { message: 'Saved. Settings have been updated.' };
+}
+
+/**
+ * Save the site design SELECTED for the next release (AFLDB-ISSUE-388, 3.1).
+ *
+ * Its own action on its own form (the separation `sendTestEmail` uses), so a
+ * stale Settings tab can never reset the selection, and `saveSiteSettings`
+ * above never writes `site.frontend_design`. The stored value is the
+ * selection, never the live design: the live design is a build input, so this
+ * revalidates nothing and the message says so.
+ *
+ * Refuses (error, no write, no audit) a value that is not a known design or
+ * whose readiness is false; the form disabling those options is a convenience,
+ * this refusal is the gate.
+ */
+export async function saveSiteDesign(
+  _previous: SettingsState,
+  formData: FormData,
+): Promise<SettingsState> {
+  const admin = await requireCapability('site.settings');
+
+  const design = formData.get('design');
+  if (!isSiteDesign(design)) {
+    return { error: 'Choose one of the listed designs.' };
+  }
+  if (!SITE_DESIGN_READINESS[design]) {
+    return { error: 'That design is not ready to publish. It can only be previewed.' };
+  }
+
+  const previousRows = await authSql<{ key: string; value: unknown }[]>`
+    SELECT key, value FROM site_settings WHERE key = ${SETTING_KEYS.frontendDesign}
+  `;
+  const previous = previousRows.length > 0
+    ? parseSiteSettings(previousRows).frontendDesign
+    : null;
+
+  await authSql`
+    INSERT INTO site_settings (key, value, updated_by)
+    VALUES (${SETTING_KEYS.frontendDesign}, ${JSON.stringify(design)}::jsonb, ${admin.id})
+    ON CONFLICT (key) DO UPDATE
+      SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()
+  `;
+
+  await audit('settings.design_selected', {
+    selected: design,
+    previous,
+    liveBuilt: builtSiteDesign(),
+  }, { userId: admin.id, label: admin.email });
+
+  return {
+    message: 'Saved as the design for the next release. The live site is unchanged until '
+      + 'it is rebuilt and restarted through the release process.',
+  };
 }
 
 /**

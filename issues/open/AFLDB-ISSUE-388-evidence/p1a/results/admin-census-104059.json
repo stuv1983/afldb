@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-08T10:40:59.210Z",
+  "database": "afldb_dev",
+  "before": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 0,
+      "not_revoked": 0,
+      "active": 0
+    },
+    "audit": "unreadable on this role (42703)"
+  },
+  "revoked": null,
+  "after": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 0,
+      "not_revoked": 0,
+      "active": 0
+    },
+    "audit": "unreadable on this role (42703)"
+  }
+}

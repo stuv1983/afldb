@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Footy Record · Home · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1b1a17;text-underline-offset:3px}a:hover{color:#a3221b}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #1f4fd6;outline-offset:2px}
+.menu a{color:#fff;text-decoration:none;display:block;padding:12px 0;border-bottom:1px solid #4a453c}
+.menu a:focus-visible{outline-color:#ffd24a}
+</style>
+</helmet>
+<div style="width:390px;min-height:1650px;background:#f6f1e7;color:#1b1a17;font-family:'Barlow',sans-serif;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:4px double #1b1a17">
+<a href="fr-home-m.dc.html" style="text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;line-height:1;color:#a3221b">AFLDB</a>
+<button type="button" onClick="{{ toggle }}" aria-expanded="{{ menuOpen }}" aria-controls="frm-menu" style="height:44px;min-width:88px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;background:#1b1a17;color:#fff;border:0;cursor:pointer">{{ menuLabel }}</button>
+</header>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="frm-menu" class="menu" aria-label="Sections" style="background:#1b1a17;padding:8px 16px 16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase">
+<a href="#seasons">Seasons</a><a href="#clubs">Clubs</a><a href="fr-profile-m.dc.html">Players</a><a href="fr-draft.dc.html">Draft</a><a href="#records">Records</a><a href="#coaches">Coaches</a><a href="#venues">Venues</a><a href="#aflw">AFLW</a>
+<p style="margin:14px 0 0;color:#c9c0ad;font-size:15px">Puzzles</p><a href="#grid-solver">Grid Solver</a>
+</nav>
+</sc-if>
+<form role="search" onSubmit="{{ noSubmit }}" style="padding:16px;display:flex;flex-direction:column;gap:6px;background:#efe5cf">
+<label for="frm-q" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase">Find a player or ask a question</label>
+<input id="frm-q" type="search" value="{{ q }}" onInput="{{ onQ }}" autocomplete="off" placeholder="e.g. leslie" style="height:50px;box-sizing:border-box;padding:0 14px;font:inherit;font-size:18px;border:2px solid #1b1a17;background:#fffdf8">
+<sc-if value="{{ hit }}" hint-placeholder-val="{{ false }}">
+<a href="fr-profile-m.dc.html" style="display:block;background:#fffdf8;border:2px solid #1b1a17;border-top:0;padding:12px 14px;text-decoration:none"><strong style="font-size:18px">Martin Leslie</strong><br><span style="font-size:15px;color:#4a453c">Brisbane Bears 1989–1995 · 107 games</span></a>
+</sc-if>
+<sc-if value="{{ miss }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:15px">No match in this mock-up. Try <a href="fr-profile-m.dc.html">Martin Leslie</a>.</p>
+</sc-if>
+</form>
+<section style="padding:22px 16px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid #b9ae98">
+<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#a3221b">Season 2026 · complete</p>
+<h1 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:.95;text-transform:uppercase">Every game, every player, 1897 to 2026</h1>
+<a href="#season-2026" style="align-self:flex-start;background:#1b1a17;color:#fff;text-decoration:none;padding:12px 18px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase">Open the 2026 season</a>
+<p style="margin:0;font-size:16px;display:flex;gap:14px;flex-wrap:wrap"><a href="#s2025">2025</a><a href="#s2024">2024</a><a href="#s2000">2000</a><a href="#s1990">1990</a><a href="#s1897">1897</a><a href="#seasons">All seasons</a></p>
+</section>
+<section style="padding:22px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #b9ae98">
+<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#a3221b">Draft history</p>
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1;text-transform:uppercase">First pick of the first national draft</h2>
+<p style="margin:0;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.55"><a href="fr-profile-m.dc.html">Martin Leslie</a>, No. 1 in the <a href="fr-draft.dc.html">1986 National Draft</a>, to the Brisbane Bears.</p>
+</section>
+<section style="padding:22px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #b9ae98">
+<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#a3221b">From the record books</p>
+<h2 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1;text-transform:uppercase">A goal with their first kick</h2>
+<p style="margin:0;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.55"><a href="#milan-murdock">Milan Murdock</a> · Round 1, 2026<sup><a href="#frm-note" aria-label="Note 1: round numbering">1</a></sup><br>West Coast v Gold Coast</p>
+<p id="frm-note" style="margin:0;font-size:14px;line-height:1.5;color:#4a453c;border-top:1px solid #d8cfbd;padding-top:8px"><sup>1</sup> Source's Round 1; <strong>AFLDB Round 2</strong>, because AFLDB counts the Opening Round as Round 1.</p>
+</section>
+<section style="padding:22px 16px 32px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0 0 6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase">The clubs</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px">
+<sc-for list="{{ clubs }}" as="c" hint-placeholder-count="18">
+<a href="#club" style="display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid #d8cfbd;text-decoration:none;font-size:16px;font-weight:500"><span aria-hidden="true" style="width:5px;height:20px;background:{{ c.colour }}"></span>{{ c.name }}</a>
+</sc-for>
+</div>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.5"><strong>Former names:</strong> <a href="#club">Brisbane Bears 1987–1996</a>, <a href="#club">Fitzroy 1897–1996</a>, <a href="#club">South Melbourne</a>, <a href="#club">Footscray</a>, <a href="#club">University</a></p>
+</section>
+<footer style="margin-top:auto;border-top:4px double #1b1a17;padding:16px;font-size:13px;color:#4a453c">AFLDB · concept 1, Footy Record</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1650}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const q = s.q || '';
+const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hit = q.trim().length >= 2 && toks.every((t) => 'martin leslie brisbane bears'.includes(t));
+const clubs = [['Adelaide','#002b5c'],['Brisbane Lions','#7a1f3d'],['Carlton','#0e1e2d'],['Collingwood','#000000'],['Essendon','#cc2031'],['Fremantle','#2a0d54'],['Geelong','#1c3c63'],['Gold Coast','#d93e39'],['GWS Giants','#f47920'],['Hawthorn','#4d2004'],['Melbourne','#0f1131'],['North Melbourne','#013b9f'],['Port Adelaide','#008aab'],['Richmond','#ffd200'],['St Kilda','#ed0f05'],['Sydney','#ed171f'],['West Coast','#062ee2'],['Western Bulldogs','#014896']].map(([name, colour]) => ({ name, colour }));
+return { q, hit, miss: q.trim().length >= 2 && !hit, clubs,
+menuOpen: !!s.menuOpen, menuLabel: s.menuOpen ? 'Close' : 'Menu',
+toggle: () => this.setState({ menuOpen: !s.menuOpen }),
+onQ: (e) => this.setState({ q: e.target.value }),
+noSubmit: (e) => e.preventDefault() };
+}
+}
+</script>
+</body>
+</html>

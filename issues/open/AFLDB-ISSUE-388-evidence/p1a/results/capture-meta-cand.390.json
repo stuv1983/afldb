@@ -1,0 +1,291 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:58:57.448Z",
+      "consoleErrors": []
+    },
+    "player__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:58:59.536Z",
+      "consoleErrors": []
+    },
+    "club__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:02.497Z",
+      "consoleErrors": []
+    },
+    "season__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:04.430Z",
+      "consoleErrors": []
+    },
+    "search-no-match__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:06.576Z",
+      "consoleErrors": []
+    },
+    "about__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:08.224Z",
+      "consoleErrors": []
+    },
+    "privacy__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:09.882Z",
+      "consoleErrors": []
+    },
+    "unmatched__390x844__light.png": {
+      "status": 404,
+      "at": "2026-12-08T10:59:11.479Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "aflw__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:13.164Z",
+      "consoleErrors": []
+    },
+    "beta__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:14.634Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin-login__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:16.126Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:18.446Z",
+      "consoleErrors": []
+    },
+    "admin-settings__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:20.553Z",
+      "consoleErrors": []
+    },
+    "home__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:22.466Z",
+      "consoleErrors": []
+    },
+    "player__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:24.564Z",
+      "consoleErrors": []
+    },
+    "club__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:27.668Z",
+      "consoleErrors": []
+    },
+    "season__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:29.642Z",
+      "consoleErrors": []
+    },
+    "search-no-match__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:31.923Z",
+      "consoleErrors": []
+    },
+    "about__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:33.393Z",
+      "consoleErrors": []
+    },
+    "privacy__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:35.060Z",
+      "consoleErrors": []
+    },
+    "unmatched__390x844__dark.png": {
+      "status": 404,
+      "at": "2026-12-08T10:59:36.600Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "aflw__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:38.446Z",
+      "consoleErrors": []
+    },
+    "beta__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:40.102Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin-login__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:41.649Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:43.831Z",
+      "consoleErrors": []
+    },
+    "admin-settings__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:45.687Z",
+      "consoleErrors": []
+    },
+    "home__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:48.436Z",
+      "consoleErrors": []
+    },
+    "player__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:50.677Z",
+      "consoleErrors": []
+    },
+    "club__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:54.077Z",
+      "consoleErrors": []
+    },
+    "season__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:56.152Z",
+      "consoleErrors": []
+    },
+    "search-no-match__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T10:59:58.472Z",
+      "consoleErrors": []
+    },
+    "about__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:00.136Z",
+      "consoleErrors": []
+    },
+    "privacy__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:01.914Z",
+      "consoleErrors": []
+    },
+    "unmatched__390x844__light__banner.png": {
+      "status": 404,
+      "at": "2026-12-08T11:00:03.556Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "aflw__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:05.535Z",
+      "consoleErrors": []
+    },
+    "beta__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:07.194Z",
+      "consoleErrors": []
+    },
+    "admin-login__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:09.439Z",
+      "consoleErrors": []
+    },
+    "admin__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:11.646Z",
+      "consoleErrors": []
+    },
+    "admin-settings__390x844__light__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:13.722Z",
+      "consoleErrors": []
+    },
+    "home__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:15.647Z",
+      "consoleErrors": []
+    },
+    "player__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:17.868Z",
+      "consoleErrors": []
+    },
+    "club__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:21.282Z",
+      "consoleErrors": []
+    },
+    "season__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:23.346Z",
+      "consoleErrors": []
+    },
+    "search-no-match__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:25.624Z",
+      "consoleErrors": []
+    },
+    "about__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:27.313Z",
+      "consoleErrors": []
+    },
+    "privacy__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:29.093Z",
+      "consoleErrors": []
+    },
+    "unmatched__390x844__dark__banner.png": {
+      "status": 404,
+      "at": "2026-12-08T11:00:30.744Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "aflw__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:32.785Z",
+      "consoleErrors": []
+    },
+    "beta__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:34.400Z",
+      "consoleErrors": []
+    },
+    "admin-login__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:36.445Z",
+      "consoleErrors": []
+    },
+    "admin__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:38.664Z",
+      "consoleErrors": []
+    },
+    "admin-settings__390x844__dark__banner.png": {
+      "status": 200,
+      "at": "2026-12-08T11:00:40.777Z",
+      "consoleErrors": []
+    }
+  }
+}

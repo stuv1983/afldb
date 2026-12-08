@@ -55,6 +55,12 @@ export const SETTING_KEYS = {
   frontendTheme: 'site.frontend_theme',
   frontendLayout: 'site.frontend_layout',
   /**
+   * AFLDB-ISSUE-388: the design SELECTED for the next release. Never the live
+   * design (that is the build constant, see src/lib/site-design.ts) and only
+   * ever written by `saveSiteDesign`, never by `saveSiteSettings`.
+   */
+  frontendDesign: 'site.frontend_design',
+  /**
    * AFLDB-ISSUE-228 follow-up — super-admin ingestion switches. See the
    * "Acquisition ingestion switches" section below for the fail-closed
    * contract these two keys share.
@@ -632,6 +638,22 @@ export function parseSiteLayout(value: unknown): SiteLayout {
     : DEFAULT_SITE_LAYOUT;
 }
 
+// --- Frontend Design (AFLDB-ISSUE-388) ---
+
+// The whole-site visual design (plan 3.1). Defined in the dependency-free
+// `site-design-names.ts` because `next.config.ts` loads it through Next's config
+// transpiler, which cannot resolve this module's `@/` imports; re-exported here,
+// the import site for application code.
+import { DEFAULT_SITE_DESIGN, parseSiteDesign, type SiteDesign } from './site-design-names';
+export {
+  DEFAULT_SITE_DESIGN,
+  SITE_DESIGNS,
+  SITE_DESIGN_READINESS,
+  isSiteDesign,
+  parseSiteDesign,
+  type SiteDesign,
+} from './site-design-names';
+
 export type SiteSettings = {
   homeLayout: HomeLayout;
   homeRecord: HomeRecordCategory;
@@ -656,6 +678,8 @@ export type SiteSettings = {
   pageIntros: PageIntros;
   frontendTheme: SiteTheme;
   frontendLayout: SiteLayout;
+  /** AFLDB-ISSUE-388: the design selected for the NEXT release (display only). */
+  frontendDesign: SiteDesign;
   /** AFLDB-ISSUE-228 follow-up. See "Acquisition ingestion switches" above. */
   aflApiCurrentSeasonEnabled: boolean;
   aflApiBrownlowEnabled: boolean;
@@ -679,6 +703,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   pageIntros: DEFAULT_PAGE_INTROS,
   frontendTheme: DEFAULT_SITE_THEME,
   frontendLayout: DEFAULT_SITE_LAYOUT,
+  frontendDesign: DEFAULT_SITE_DESIGN,
   aflApiCurrentSeasonEnabled: DEFAULT_AFL_API_CURRENT_SEASON_ENABLED,
   aflApiBrownlowEnabled: DEFAULT_AFL_API_BROWNLOW_ADMIN_ENABLED,
 };
@@ -753,6 +778,7 @@ export function parseSiteSettings(
     frontendLayout: byKey.has(SETTING_KEYS.frontendLayout)
       ? parseSiteLayout(byKey.get(SETTING_KEYS.frontendLayout))
       : DEFAULT_SITE_LAYOUT,
+    frontendDesign: parseSiteDesign(byKey.get(SETTING_KEYS.frontendDesign)),
     // Fail closed (§B): `parseBooleanSetting` returns `false` for anything
     // but the literal `true`, so a missing row parses the same as an
     // explicit `false` — there is no `.has()` branch here on purpose.

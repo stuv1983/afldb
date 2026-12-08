@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>AFLDB directions compared</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@700&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4f91}a:hover{color:#0f2f5a}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid #d9d6cf}
+th[scope=row]{font-weight:600;width:220px}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;padding:72px 80px;background:#fbfaf7;color:#1b1a17;font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:48px">
+<header style="display:flex;flex-direction:column;gap:12px;max-width:920px">
+<p style="margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5c5852">AFLDB design exercise · 8 December 2026</p>
+<h1 style="margin:0;font-size:48px;line-height:1.1">Three directions for AFLDB, side by side</h1>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#3d3a35">Each direction shows a home page, a player profile (Martin Leslie) and the 1986 National Draft at 1440 px, plus home and profile at 390 px. All three use the same content, the same journey (search → profile → draft) and the same four test cases. Per-season figures are marked as sample data; everything else comes from AFLDB's own records.</p>
+</header>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<article style="background:#f6f1e7;border:1px solid #d8cfbd;padding:28px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-size:36px;text-transform:uppercase;color:#a3221b">1 · Footy Record</p>
+<p style="margin:0;font-size:15px;line-height:1.55">A match-day programme. Masthead, round banner and a section bar across the top. Editorial headings over plain, ruled tables. Club colour only as a thin band beside the club name.</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4a463f"><strong>Navigation:</strong> Seasons · Clubs · Players · Draft · Records · Grid Solver (last item, under Puzzles).</p>
+</article>
+<article style="background:#ffffff;border:1px solid #cfd8d3;padding:28px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:32px;font-weight:700;color:#0d5a3c">2 · Stats Desk</p>
+<p style="margin:0;font-size:15px;line-height:1.55">A research tool with a footy accent. One search box takes names and questions; filters and a compare tray stay on screen. Compact sortable tables, monospaced figures, green as the only colour.</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4a463f"><strong>Navigation:</strong> tool bar Search · Compare · Grid Solver; data sections in a left rail. Bottom tabs on mobile.</p>
+</article>
+<article style="background:#ede6d6;border:1px solid #cbbd9f;padding:28px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-family:'Libre Caslon Text',serif;font-size:32px;font-weight:700;color:#4a3518">3 · Club Archive</p>
+<p style="margin:0;font-size:15px;line-height:1.55">A catalogue of clubs, eras and people. You enter through a club and its eras; every record carries a catalogue line linking to its club, season and draft. Room for sourced historical photographs.</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4a463f"><strong>Navigation:</strong> Clubs → Eras → Seasons → People, breadcrumbs on every page. Grid Solver in the Tools drawer.</p>
+</article>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:28px">How each one handles the test cases</h2>
+<table style="border-collapse:collapse;font-size:15px;line-height:1.5;background:#fff;border:1px solid #d9d6cf">
+<thead style="background:#efece6"><tr><th scope="col">Case</th><th scope="col">Footy Record</th><th scope="col">Stats Desk</th><th scope="col">Club Archive</th></tr></thead>
+<tbody>
+<tr><th scope="row">Season-by-season on a phone</th><td>Season column pinned while the table scrolls sideways; grouped headings (Scoring, Ball use, Ruck &amp; votes).</td><td>A group switcher swaps the stat columns; Season and Club never move.</td><td>One card per season, the season is the card's heading; stats as labelled pairs.</td></tr>
+<tr><th scope="row">Bears 1986 vs a Lions pick</th><td>Full historical name in every row, plus era years and a lettered club tag.</td><td>Club column shows the club as it was; the filter lists Brisbane Bears and Brisbane Lions separately.</td><td>A lineage strip (Bears 1987–1996 → Lions 1997–) files each pick under its own era.</td></tr>
+<tr><th scope="row">Round 1 (AFLDB Round 2), 2026</th><td>“Round 1, 2026” with a numbered note; the note gives the AFLDB round.</td><td>“R1 2026” with a muted “AFLDB R2” in the same cell; full wording on focus or hover.</td><td>“Round 1, 2026” plus an “AFLDB Round 2” catalogue tag and a short “Why two numbers?” disclosure.</td></tr>
+<tr><th scope="row">Not recorded vs recorded zero</th><td colspan="3">Same rule everywhere: a zero prints as 0 in normal ink. A missing figure prints as “n/r” on a hatched cell, with “not recorded” for screen readers, and a key under each table. Clearances and goal assists show n/r for 1989–1995 because they were not recorded then. Focus rings are 3 px and never colour-only; club identity is always written, not just coloured.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:28px">Comparison</h2>
+<table style="border-collapse:collapse;font-size:15px;line-height:1.5;background:#fff;border:1px solid #d9d6cf">
+<thead style="background:#efece6"><tr><th scope="col">Criterion</th><th scope="col">Footy Record</th><th scope="col">Stats Desk</th><th scope="col">Club Archive</th></tr></thead>
+<tbody>
+<tr><th scope="row">Easiest for a first-time visitor</th><td><strong>Best.</strong> Looks like footy, familiar sections, search sits in the masthead.</td><td>Good. One box answers names and questions, but the page reads as a tool.</td><td>Fair. Browsing by club is inviting, but slower to a direct answer.</td></tr>
+<tr><th scope="row">Strongest for detailed research</th><td>Fair. Readable tables, but fewer columns per screen.</td><td><strong>Best.</strong> Dense sortable tables, filters always visible, compare tray, column definitions on every heading.</td><td>Good. Strongest links between club, era, season and draft; weaker for scanning many rows.</td></tr>
+<tr><th scope="row">Best mobile experience</th><td>Good. Pinned season column; sideways scrolling is less discoverable.</td><td><strong>Best.</strong> Bottom tabs, search under the thumb, column groups never lose the season.</td><td>Fair. Season cards read well but get long; comparing seasons means scrolling.</td></tr>
+<tr><th scope="row">Effort to adapt the current site</th><td>Medium. New type system, home page and profile header; current CollapsibleTable and SortableTable kept and restyled.</td><td><strong>Lowest (low–medium).</strong> Closest to today's section-and-table pages, TableFilters and NL search. New: column-group control, n/r cell, compare tray, nav regroup.</td><td>High. New club-and-era hub pages, lineage navigation across every record type, and sourced, licensed photographs.</td></tr>
+</tbody>
+</table>
+<p style="margin:0;font-size:13px;color:#5c5852">Effort is relative, judged against the current routes (src/app) and shared components (src/components); it is not a costed estimate.</p>
+</section>
+
+<section style="background:#0d5a3c;color:#ffffff;padding:36px 40px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Recommendation</p>
+<h2 style="margin:0;font-size:34px;line-height:1.2">Stats Desk</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;max-width:1000px">It wins research and mobile, it is the cheapest to adapt from the current site, and it makes “find a player or answer a question” the first thing on every page. <strong>Biggest trade-off:</strong> it has the least sense of occasion and history. A casual fan meets a tool, not a story, and the home page gives up the editorial pull Footy Record has.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
