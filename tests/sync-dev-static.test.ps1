@@ -251,18 +251,72 @@ $pinnedGatePayload = & {
 Assert-True ($pinnedGatePayload.Length -le 24000) 'the pinned ISSUE-107-gated SSH payload exceeds the enforced safety limit'
 # AFLDB-ISSUE-388: the largest generated variant (pinned, ISSUE-107 gate, accepted design change with the player check), with
 # worst-case inputs: the longest design name in SITE_DESIGN_NAMES (deploy/release.mjs), the longest club slug and a long
-# 6-digit-id player slug. It must keep at least 300 characters of headroom for inputs this case does not model.
+# 6-digit-id player slug, plus the inputs every real execute run supplies (long backup and artifact paths, an approval window,
+# an approved ledger transition; the default RequiredConfig and ConflictTimers lists). It must keep at least 300 characters
+# of headroom for inputs this case does not model.
 $designNames = [regex]::Matches([regex]::Match((Get-Content -Raw (Join-Path $root 'deploy/release.mjs')), 'SITE_DESIGN_NAMES = Object\.freeze\(\[([^\]]+)\]').Groups[1].Value, "'([a-z-]+)'") | ForEach-Object { $_.Groups[1].Value }
 Assert-True ($designNames.Count -ge 2) 'SITE_DESIGN_NAMES could not be read from deploy/release.mjs'
 $longestDesign = $designNames | Sort-Object Length -Descending | Select-Object -First 1
+$worstWorkspace = '/mnt/ssd/afldb/workspaces/i388-p1a-dev-deploy-20261209T000000Z'
+$worstInputs = @{
+  RemoteRef = 'dev/v2-main'; ExpectedBranch = 'dev/v2-main'; ExpectedRevision = $pin; Issue107Gate = $true
+  AcceptSiteDesign = $longestDesign; SiteDesignClub = 'greater-western-sydney'; SiteDesignPlayer = 'christian-petracca-anderson-123456'
+  SiteDesignSeason = 2026; SiteDesignWorkers = 16
+  BackupDir = "$worstWorkspace/backup-20261209T000000Z"; ArtifactArchive = "$worstWorkspace/dev-app-vf-apb8d5Sn0h03utlRh0.tar"
+  ApprovalWindowStart = '2026-12-09T08:00:00+11:00'; ApprovalWindowEnd = '2026-12-09T20:00:00+11:00'
+  ExpectedLedgerBefore = 119; ExpectedLedgerAfter = 119
+}
 $largestPayload = & {
-  . $syncScript -WhatIf -RemoteRef 'dev/v2-main' -ExpectedBranch 'dev/v2-main' -ExpectedRevision $pin -Issue107Gate -AcceptSiteDesign $longestDesign -SiteDesignClub 'greater-western-sydney' -SiteDesignPlayer 'christian-petracca-anderson-123456' -SiteDesignSeason 2026 -SiteDesignWorkers 16 *> $null
+  . $syncScript -WhatIf @worstInputs *> $null
   $remotePayload
 }
 $largestHeadroom = 24000 - $largestPayload.Length
 Assert-True ($largestPayload.Length -le 24000) 'the largest (pinned, gated, accepted, worst-case inputs) SSH payload exceeds the enforced safety limit'
 Assert-True ($largestHeadroom -ge 300) "the largest SSH payload leaves only $largestHeadroom characters of headroom (at least 300 required)"
-Write-Output "payload base64 characters: default $($payload.Length); pinned+Issue107Gate $($pinnedGatePayload.Length); worst case (pinned+Issue107Gate+accept $longestDesign+long club and player) $($largestPayload.Length), headroom $largestHeadroom (limit 24000)"
+Write-Output "payload base64 characters: default $($payload.Length); pinned+Issue107Gate $($pinnedGatePayload.Length); worst case (pinned, Issue107Gate, accept $longestDesign, long club/player/backup/artifact, window, ledger) $($largestPayload.Length), headroom $largestHeadroom (limit 24000)"
+
+# AFLDB-ISSUE-388 (PR #41 re-review): sync-dev.ps1 drops the helper's comment-only lines from the payload. Always proven here,
+# by bash itself: the shipped copy has no comment line and defines the same functions (declare -f prints bodies without
+# comments) and the same AFLDB_PF_* variables as deploy/sync-dev-remote.sh, so no command line or string content was lost.
+# Two mutated copies (one function line, one variable line dropped) must be told apart, so the proof is not vacuous.
+$shippedHelper = & { . $syncScript -WhatIf *> $null; $remoteHelper }
+$fileHelper = [IO.File]::ReadAllText((Join-Path $root 'deploy/sync-dev-remote.sh')) -replace "`r`n", "`n"
+Assert-True ($shippedHelper -notmatch '(?m)^[ \t]*#') 'the shipped helper still holds a comment-only line'
+Assert-True ($shippedHelper.Length -lt $fileHelper.Length) 'the shipped helper was not reduced'
+# declare -f / declare -p cover everything only while the helper's top level is function definitions and AFLDB_PF_* assignments.
+$topLevelOther = @(($fileHelper -split "`n") | Where-Object { $_ -match '^\S' -and $_ -notmatch '^(#.*|\}|[a-z_0-9]+\(\) \{( .*)?|AFLDB_PF_[A-Z_0-9]+=.*)$' })
+Assert-True ($topLevelOther.Count -eq 0) "deploy/sync-dev-remote.sh has top-level lines the equivalence proof does not cover: $($topLevelOther -join ' | ')"
+$helperProbeDir = Join-Path ([IO.Path]::GetTempPath()) ('afldb-helper-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $helperProbeDir | Out-Null
+try {
+  $noBom = [Text.UTF8Encoding]::new($false)
+  $shippedLines = $shippedHelper -split "`n"
+  $dropFunctionLine = [Array]::IndexOf($shippedLines, ($shippedLines | Where-Object { $_ -match '^\s+local ' } | Select-Object -First 1))
+  $dropVariableLine = [Array]::IndexOf($shippedLines, 'AFLDB_PF_FAILS=0')
+  Assert-True ($dropFunctionLine -ge 0 -and $dropVariableLine -ge 0) 'the helper mutation anchors were not found'
+  $copies = [ordered] @{
+    'file.sh' = $fileHelper; 'shipped.sh' = $shippedHelper
+    'drop-function-line.sh' = (($shippedLines | Select-Object -Index (0..($shippedLines.Count - 1) | Where-Object { $_ -ne $dropFunctionLine })) -join "`n")
+    'drop-variable-line.sh' = (($shippedLines | Select-Object -Index (0..($shippedLines.Count - 1) | Where-Object { $_ -ne $dropVariableLine })) -join "`n")
+  }
+  foreach ($copy in $copies.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $helperProbeDir $copy.Key), $copy.Value, $noBom) }
+  $probe = @'
+export PATH="/usr/bin:/bin:$PATH"
+defs() { ( . "$1" && declare -f && declare -p | grep '^declare -[-a-zA-Z]* AFLDB_PF_' ); }
+base="$(defs file.sh)" || exit 2
+test "$(printf '%s\n' "$base" | grep -c '^afldb_[a-z_0-9]* () $')" -gt 20 || exit 3
+for copy in shipped.sh drop-function-line.sh drop-variable-line.sh; do
+  if [ "$(defs "$copy")" = "$base" ]; then echo "$copy equal"; else echo "$copy different"; fi
+done
+'@
+  [IO.File]::WriteAllText((Join-Path $helperProbeDir 'probe.sh'), $probe, $noBom)
+  Push-Location $helperProbeDir
+  try { $probeOut = (& $bash --norc --noprofile probe.sh) -join ';'; $probeExit = $LASTEXITCODE } finally { Pop-Location }
+  Assert-True ($probeExit -eq 0) "the helper equivalence probe failed to run (exit $probeExit)"
+  Assert-True ($probeOut -ceq 'shipped.sh equal;drop-function-line.sh different;drop-variable-line.sh different') "the shipped helper is not equivalent to deploy/sync-dev-remote.sh, or the proof is vacuous: $probeOut"
+} finally {
+  Remove-Item -LiteralPath $helperProbeDir -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 # -RestartMethod respawn: one explicit restart method with no sudo invocation anywhere in the generated script.
 $respawnScript = & {
