@@ -1,0 +1,663 @@
+== install-test-run rf-i387-dry2 2026-12-08T05:33:42Z workstation Office; T 0da4fe661c6d6700753ddcb97b0d1dac35ec1589
+[SHIP] 435e7245a73b5ca839eb8a032a015ef5edbbfa3df2c46b1584feb12e7357abff *i387-install.sh;50f27a21b215d36ad973ec0248c4e14d2140b52c7648b8a3635d2a1adc96d6fc *install-gate.sh;8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56 *new.sh;c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 *old.sh;8ac9e43c877f0e1a8ba4ad7695b7173ff9f2dce62cec08e2de02e80de261c5aa *install-test-host.sh;
+[WORKSPACE] streamanator:/mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z (removed at the end)
+== install-test-host 2026-12-08T05:33:42Z streamanator as arm WS=/mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z bash 5.2.21(1)-release coreutils 9.4
+installer sha256 435e7245a73b5ca839eb8a032a015ef5edbbfa3df2c46b1584feb12e7357abff; gate 50f27a21b215d36ad973ec0248c4e14d2140b52c7648b8a3635d2a1adc96d6fc; new.sh 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56; old.sh c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896
+-- S1 successful install (a concurrent reader hashes the installed file throughout)
+    | == 2026-12-08T05:33:42Z ISSUE-387 install (revision 2), run 20261208T053342Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops.tmp/i387-install-test-20261208T053342Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | PASS installed sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | PASS crontab unchanged
+    | == step 5: deliberate test through /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/alarm-email.sh (temp state /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops.tmp/i387-install-test-20261208T053342Z, stub ssh; no production contact)
+    | deliberate test exit 1 (want 1)
+    | -- temp settle-catchup.log:
+    | 2026-12-08T05:33:42Z previous settle check ran at 2026-12-08T02:33:42Z, 180 min ago (limit 120 min): hourly runs were missed
+    | -- temp alarms.log:
+    | AFLDB monitor gap detected at 2026-12-08T05:33:42Z (from streamanator)
+    | previous settle check ran at 2026-12-08T02:33:42Z, 180 min ago (limit 120 min): hourly runs were missed
+    | ---
+    | PASS deliberate test: exit 1, gap finding recorded, alarm command returned success
+    | == after: hashes (settle-check.log/offhost-pull.log may change only if a cron run fell in between)
+    | 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  -
+    | RESULT INSTALLED and tested. Owner: confirm the email 'AFLDB monitor gap detected ...' arrived; then /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops.tmp/i387-install-test-20261208T053342Z is removed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/afldb-settle-check.sh is the NEW reviewed script, sha256 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s1/ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+    | == done 2026-12-08T05:33:42Z EXIT 0
+  RECORD exit=0 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563710) installed-after=8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56 (arm:arm 700 inode 57563730) backup=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 temp-files-left=0 real-ssh-calls=0
+  concurrent reader saw:
+         44 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56
+         77 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896
+  PASS S1 exit (0)
+  PASS S1 installed = the reviewed new script (8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56)
+  PASS S1 owner and mode preserved (arm:arm 700)
+  PASS S1 replaced by rename (new inode) (new)
+  PASS S1 backup = the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+  PASS S1 backup is the exact old bytes (identical)
+  PASS S1 backup owner and mode (arm:arm 700)
+  PASS S1 no temp file left (0)
+  PASS S1 reader saw only the old or the new hash, never a partial or missing file (0)
+  PASS S1 reader saw both versions (2)
+  PASS S1 one alarm through the stub alarm command (1)
+  PASS S1 reports the new script installed (yes)
+  PASS S1 no real ssh (none)
+-- S2 the backup copy FAILS (cp exits 1 leaving a partial file)
+    | == 2026-12-08T05:33:42Z ISSUE-387 install (revision 2), run 20261208T053342Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops.tmp/i387-install-test-20261208T053342Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | cp: write error: No space left on device (injected)
+    | RESULT STOP the backup copy failed (cp exit 1): nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s2/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:42Z EXIT 6
+  RECORD exit=6 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563742) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563742) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S2: exit (6)
+  PASS S2: installed file is the exact old bytes (identical)
+  PASS S2: owner and mode unchanged (arm:arm 700)
+  PASS S2: same inode (never replaced) (57563742)
+  PASS S2: no pre-387 copy left behind (none)
+  PASS S2: no temp file left (0)
+  PASS S2: reports the old kit installed (yes)
+  PASS S2: no real ssh (none)
+  PASS S2 says the backup copy failed (yes)
+-- S3 the backup copy is silently TRUNCATED (cp exits 0)
+    | == 2026-12-08T05:33:42Z ISSUE-387 install (revision 2), run 20261208T053342Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops.tmp/i387-install-test-20261208T053342Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | RESULT STOP the backup copy does not hash to the old kit (got 'f85c70f19c12d04c13b6ccdf7faf3ad0649f7ee86d88fcfbf300756dcd4b1879': truncated or failed): nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s3/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:43Z EXIT 6
+  RECORD exit=6 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563766) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563766) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S3: exit (6)
+  PASS S3: installed file is the exact old bytes (identical)
+  PASS S3: owner and mode unchanged (arm:arm 700)
+  PASS S3: same inode (never replaced) (57563766)
+  PASS S3: no pre-387 copy left behind (none)
+  PASS S3: no temp file left (0)
+  PASS S3: reports the old kit installed (yes)
+  PASS S3: no real ssh (none)
+  PASS S3 says the copy does not hash to the old kit (yes)
+-- S4a a bad replacement: the uploaded file is not the reviewed script
+    | == 2026-12-08T05:33:43Z ISSUE-387 install (revision 2), run 20261208T053343Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4a/ops (REHEARSAL: disposable files, NOT the live install)
+    | STOP uploaded script sha differs from the reviewed 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56; nothing changed
+  RECORD exit=2 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563791) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563791) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S4a exit (2)
+  PASS S4a installed file is the exact old bytes (identical)
+  PASS S4a same inode (57563791)
+  PASS S4a no backup made (none)
+-- S4b a bad replacement: the staged copy is truncated
+    | == 2026-12-08T05:33:43Z ISSUE-387 install (revision 2), run 20261208T053343Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops.tmp/i387-install-test-20261208T053343Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | RESULT STOP the staged replacement does not verify (sha256 '8a403ac71c18efbba4c42d66a9cf5a280922e922827ef014c54c5579eb7b1e94', owner and mode 'arm:arm 700'; want 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, arm:arm 700): nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s4b/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:43Z EXIT 5
+  RECORD exit=5 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563814) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563814) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S4b: exit (5)
+  PASS S4b: installed file is the exact old bytes (identical)
+  PASS S4b: owner and mode unchanged (arm:arm 700)
+  PASS S4b: same inode (never replaced) (57563814)
+  PASS S4b: no pre-387 copy left behind (none)
+  PASS S4b: no temp file left (0)
+  PASS S4b: reports the old kit installed (yes)
+  PASS S4b: no real ssh (none)
+  PASS S4b says the staged replacement does not verify (yes)
+-- S5 a failure AFTER the replacement (the installed file is corrupted right after the rename): rollback
+    | == 2026-12-08T05:33:43Z ISSUE-387 install (revision 2), run 20261208T053343Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops.tmp/i387-install-test-20261208T053343Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | ROLLBACK because: install verification failed (rename exit 0, installed sha256 '504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555', owner and mode 'arm:arm 700')
+    | RESULT ROLLED BACK (install verification failed (rename exit 0, installed sha256 '504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555', owner and mode 'arm:arm 700')): the installed file is again the old kit, verified after the restore; the pre-387 copy is kept (remove it before any re-run: gate G1); the rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops.tmp/i387-install-test-20261208T053343Z is kept; OWNER
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s5/ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+    | == done 2026-12-08T05:33:43Z EXIT 7
+  RECORD exit=7 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563836) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563836) backup=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 temp-files-left=0 real-ssh-calls=0
+  PASS S5 exit (7)
+  PASS S5 rollback restored the exact old bytes (identical)
+  PASS S5 owner and mode (arm:arm 700)
+  PASS S5 installed sha (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+  PASS S5 backup kept = the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+  PASS S5 no temp file left (0)
+  PASS S5 says ROLLED BACK (yes)
+  PASS S5 reports the old kit (yes)
+  PASS S5 the deliberate test never ran (no)
+-- S6 a failure AFTER the replacement (the deliberate test's alarm command fails): rollback
+    | == 2026-12-08T05:33:43Z ISSUE-387 install (revision 2), run 20261208T053343Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops.tmp/i387-install-test-20261208T053343Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | PASS installed sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | PASS crontab unchanged
+    | == step 5: deliberate test through /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/alarm-email.sh (temp state /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops.tmp/i387-install-test-20261208T053343Z, stub ssh; no production contact)
+    | deliberate test exit 4 (want 1)
+    | -- temp settle-catchup.log:
+    | 2026-12-08T05:33:43Z previous settle check ran at 2026-12-08T02:33:43Z, 180 min ago (limit 120 min): hourly runs were missed
+    | -- temp alarms.log:
+    | AFLDB monitor gap detected at 2026-12-08T05:33:43Z (from streamanator)
+    | previous settle check ran at 2026-12-08T02:33:43Z, 180 min ago (limit 120 min): hourly runs were missed
+    | ---
+    | ROLLBACK because: the deliberate test exited 4 or recorded no gap finding (want exit 1: one alarm delivered)
+    | RESULT ROLLED BACK (the deliberate test exited 4 or recorded no gap finding (want exit 1: one alarm delivered)): the installed file is again the old kit, verified after the restore; the pre-387 copy is kept (remove it before any re-run: gate G1); the rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops.tmp/i387-install-test-20261208T053343Z is kept; OWNER
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s6/ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+    | == done 2026-12-08T05:33:43Z EXIT 7
+  RECORD exit=7 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563870) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563902) backup=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 temp-files-left=0 real-ssh-calls=0
+  PASS S6 exit (7)
+  PASS S6 rollback restored the exact old bytes (identical)
+  PASS S6 owner and mode (arm:arm 700)
+  PASS S6 backup kept = the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+  PASS S6 says the deliberate test exited 4 (yes)
+-- S7 an UNSUCCESSFUL rollback (corrupted after the rename, and the rollback rename fails)
+    | == 2026-12-08T05:33:43Z ISSUE-387 install (revision 2), run 20261208T053343Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops.tmp/i387-install-test-20261208T053343Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | ROLLBACK because: install verification failed (rename exit 0, installed sha256 '504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555', owner and mode 'arm:arm 700')
+    | mv: cannot move (injected)
+    | rollback rename exit 1
+    | RESULT ROLLBACK FAILED (install verification failed (rename exit 0, installed sha256 '504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555', owner and mode 'arm:arm 700')): the installed file is NOT a verified old kit; the verified backup is /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/state/afldb-settle-check.sh.pre-387; OWNER NOW (cron runs the installed file at :17)
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/afldb-settle-check.sh is UNKNOWN BYTES, sha256 504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s7/ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+    | == done 2026-12-08T05:33:44Z EXIT 9
+  RECORD exit=9 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563908) installed-after=504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555 (arm:arm 700 inode 57563932) backup=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 temp-files-left=0 real-ssh-calls=0
+  PASS S7 exit (9)
+  PASS S7 says ROLLBACK FAILED (yes)
+  PASS S7 reports the installed file as unknown bytes with its real hash (yes)
+  PASS S7 the installed file really is neither version (neither)
+  PASS S7 the verified backup is still the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+  PASS S7 never says ROLLED BACK (no)
+-- S8 the backup is damaged before the rollback needs it: not used
+    | == 2026-12-08T05:33:44Z ISSUE-387 install (revision 2), run 20261208T053344Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops.tmp/i387-install-test-20261208T053344Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | ROLLBACK because: install verification failed (rename exit 0, installed sha256 '504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555', owner and mode 'arm:arm 700')
+    | RESULT ROLLBACK NOT ATTEMPTED: the backup /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/state/afldb-settle-check.sh.pre-387 is not a verified old kit (sha256 '8a403ac71c18efbba4c42d66a9cf5a280922e922827ef014c54c5579eb7b1e94'), so it was not copied anywhere; the installed file was left as the failed step left it; OWNER
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/afldb-settle-check.sh is UNKNOWN BYTES, sha256 504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s8/ops/state/afldb-settle-check.sh.pre-387 sha256 8a403ac71c18efbba4c42d66a9cf5a280922e922827ef014c54c5579eb7b1e94 (NOT the old kit)
+    | == done 2026-12-08T05:33:44Z EXIT 9
+  RECORD exit=9 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563940) installed-after=504498cb497ee84da50d69d687f3e1044ec950e7bed41781d167e753d7173555 (arm:arm 700 inode 57563964) backup=8a403ac71c18efbba4c42d66a9cf5a280922e922827ef014c54c5579eb7b1e94 temp-files-left=0 real-ssh-calls=0
+  PASS S8 exit (9)
+  PASS S8 says ROLLBACK NOT ATTEMPTED (yes)
+  PASS S8 the damaged backup was not copied over the installed file (not-copied)
+  PASS S8 says the backup is NOT the old kit (yes)
+-- S9 the gate says NO-GO (a pre-387 copy already exists)
+    | == 2026-12-08T05:33:44Z ISSUE-387 install (revision 2), run 20261208T053344Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s9/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | FAIL G1 installed kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, pre-387 copy present
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT NO-GO
+    | RESULT STOP the gate exited 1 or did not print VERDICT GO: install left pending, nothing changed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s9/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s9/ops/state/afldb-settle-check.sh.pre-387 sha256 44ea8ede9025c26663124ceeefca2a35e40e5021cd116e436d368e2deae3355e (NOT the old kit)
+    | == done 2026-12-08T05:33:44Z EXIT 10
+  RECORD exit=10 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563972) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563972) backup=44ea8ede9025c26663124ceeefca2a35e40e5021cd116e436d368e2deae3355e temp-files-left=0 real-ssh-calls=0
+  PASS S9 exit (10)
+  PASS S9 installed file is the exact old bytes (identical)
+  PASS S9 same inode (57563972)
+  PASS S9 the existing copy was not overwritten or removed (stale)
+-- S10 the minute is :17 (C-02): STOP, no copy left; the re-run at :30 then installs
+    | == 2026-12-08T05:33:44Z ISSUE-387 install (revision 2), run 20261208T053344Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | FAIL G6 minute :17 is inside :15-:19
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT NO-GO
+    | RESULT STOP the gate exited 1 or did not print VERDICT GO: install left pending, nothing changed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:44Z EXIT 10
+  RECORD exit=10 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563996) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563996) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S10 the gate itself refuses at :17 (G6), exit (10)
+  PASS S10 installed file is the exact old bytes (identical)
+  PASS S10 no pre-387 copy left (none)
+    | == 2026-12-08T05:33:44Z ISSUE-387 install (revision 2), run 20261208T053344Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops.tmp/i387-install-test-20261208T053344Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | PASS installed sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | PASS crontab unchanged
+    | == step 5: deliberate test through /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/alarm-email.sh (temp state /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops.tmp/i387-install-test-20261208T053344Z, stub ssh; no production contact)
+    | deliberate test exit 1 (want 1)
+    | -- temp settle-catchup.log:
+    | 2026-12-08T05:33:44Z previous settle check ran at 2026-12-08T02:33:44Z, 180 min ago (limit 120 min): hourly runs were missed
+    | -- temp alarms.log:
+    | AFLDB monitor gap detected at 2026-12-08T05:33:44Z (from streamanator)
+    | previous settle check ran at 2026-12-08T02:33:44Z, 180 min ago (limit 120 min): hourly runs were missed
+    | ---
+    | PASS deliberate test: exit 1, gap finding recorded, alarm command returned success
+    | == after: hashes (settle-check.log/offhost-pull.log may change only if a cron run fell in between)
+    | 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  -
+    | RESULT INSTALLED and tested. Owner: confirm the email 'AFLDB monitor gap detected ...' arrived; then /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops.tmp/i387-install-test-20261208T053344Z is removed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/afldb-settle-check.sh is the NEW reviewed script, sha256 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10/ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+    | == done 2026-12-08T05:33:44Z EXIT 0
+  RECORD exit=0 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57563996) installed-after=8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56 (arm:arm 700 inode 57564019) backup=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 temp-files-left=0 real-ssh-calls=0
+  PASS S10 re-run exit (0)
+  PASS S10 re-run installed the new script (8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56)
+-- S10b the gate passes at :14, the installer's own first minute read is :15: STOP before the backup
+    | == 2026-12-08T05:33:44Z ISSUE-387 install (revision 2), run 20261208T053344Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | RESULT STOP the minute is inside :15-:19: nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10b/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:44Z EXIT 4
+  RECORD exit=4 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564029) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564029) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S10b: exit (4)
+  PASS S10b: installed file is the exact old bytes (identical)
+  PASS S10b: owner and mode unchanged (arm:arm 700)
+  PASS S10b: same inode (never replaced) (57564029)
+  PASS S10b: no pre-387 copy left behind (none)
+  PASS S10b: no temp file left (0)
+  PASS S10b: reports the old kit installed (yes)
+  PASS S10b: no real ssh (none)
+-- S10c the minute turns :15 AFTER the backup was made (the installer's second read): STOP, this run's copy removed, the re-run installs
+    | == 2026-12-08T05:33:44Z ISSUE-387 install (revision 2), run 20261208T053344Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops.tmp/i387-install-test-20261208T053344Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | removed this run's pre-387 copy (the installed file is still the old kit; a re-run makes its own)
+    | RESULT STOP the minute is now inside :15-:19: nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:45Z EXIT 4
+  RECORD exit=4 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564048) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564048) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S10c: exit (4)
+  PASS S10c: installed file is the exact old bytes (identical)
+  PASS S10c: owner and mode unchanged (arm:arm 700)
+  PASS S10c: same inode (never replaced) (57564048)
+  PASS S10c: no pre-387 copy left behind (none)
+  PASS S10c: no temp file left (0)
+  PASS S10c: reports the old kit installed (yes)
+  PASS S10c: no real ssh (none)
+  PASS S10c says its own copy was removed (yes)
+  PASS S10c the backup had been made and verified first (yes)
+    | == 2026-12-08T05:33:45Z ISSUE-387 install (revision 2), run 20261208T053345Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops.tmp/i387-install-test-20261208T053345Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+    | PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | == step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+    | PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+    | == step 4: replace by one rename
+    | PASS installed sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+    | PASS crontab unchanged
+    | == step 5: deliberate test through /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/alarm-email.sh (temp state /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops.tmp/i387-install-test-20261208T053345Z, stub ssh; no production contact)
+    | deliberate test exit 1 (want 1)
+    | -- temp settle-catchup.log:
+    | 2026-12-08T05:33:45Z previous settle check ran at 2026-12-08T02:33:45Z, 180 min ago (limit 120 min): hourly runs were missed
+    | -- temp alarms.log:
+    | AFLDB monitor gap detected at 2026-12-08T05:33:45Z (from streamanator)
+    | previous settle check ran at 2026-12-08T02:33:45Z, 180 min ago (limit 120 min): hourly runs were missed
+    | ---
+    | PASS deliberate test: exit 1, gap finding recorded, alarm command returned success
+    | == after: hashes (settle-check.log/offhost-pull.log may change only if a cron run fell in between)
+    | 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  -
+    | RESULT INSTALLED and tested. Owner: confirm the email 'AFLDB monitor gap detected ...' arrived; then /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops.tmp/i387-install-test-20261208T053345Z is removed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/afldb-settle-check.sh is the NEW reviewed script, sha256 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56; owner and mode arm:arm 700
+    | BACKUP: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s10c/ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+    | == done 2026-12-08T05:33:45Z EXIT 0
+  RECORD exit=0 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564048) installed-after=8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56 (arm:arm 700 inode 57564067) backup=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 temp-files-left=0 real-ssh-calls=0
+  PASS S10c re-run exit (not blocked by gate G1) (0)
+  PASS S10c re-run installed the new script (8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56)
+-- S11 the crontab line is not the expected one (C-03)
+    | == 2026-12-08T05:33:45Z ISSUE-387 install (revision 2), run 20261208T053345Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops/state/alarms.log
+    | 7fe7bfd09c1b79dd990564b11df4ad190a9f54eebf70d2a73baa611746457ce4  crontab
+    | == step 1: preconditions (read-only)
+    | RESULT STOP the crontab does not hold the expected 17 * * * * line: nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s11/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:45Z EXIT 3
+  RECORD exit=3 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564873) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564873) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S11: exit (3)
+  PASS S11: installed file is the exact old bytes (identical)
+  PASS S11: owner and mode unchanged (arm:arm 700)
+  PASS S11: same inode (never replaced) (57564873)
+  PASS S11: no pre-387 copy left behind (none)
+  PASS S11: no temp file left (0)
+  PASS S11: reports the old kit installed (yes)
+  PASS S11: no real ssh (none)
+-- S12 the rig directory cannot be made (C-04): STOP before anything, no real ssh
+    | == 2026-12-08T05:33:45Z ISSUE-387 install (revision 2), run 20261208T053345Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT GO
+    | == before: hashes of the files and crontab
+    | c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops/afldb-settle-check.sh
+    | fc2b73d83bf68e3b4553fb18a9951893092c6091ca5c21788b85236eb508c79c  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops/state/settle-check.log
+    | 62f8e77124383e7c5e194b61c482514f2b2749c1a90f5947ae1bf7b191629adb  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops/state/offhost-pull.log
+    | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops/state/alarms.log
+    | e9ad3709a682f4fae1e610ee8169b2b93d4ea02d4d784487d8af24e5f3025425  crontab
+    | == step 1: preconditions (read-only)
+    | PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+    | == step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+    | mkdir: cannot create directory '/mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops.tmp/i387-install-test-20261208T053345Z': Permission denied
+    | mkdir: cannot create directory '/mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops.tmp/i387-install-test-20261208T053345Z': Permission denied
+    | RESULT STOP cannot make the new rig directory /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops.tmp/i387-install-test-20261208T053345Z: nothing was installed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops/afldb-settle-check.sh is the OLD kit (pre-387), sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s12/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:45Z EXIT 5
+  RECORD exit=5 installed-before=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564890) installed-after=c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (arm:arm 700 inode 57564890) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S12: exit (5)
+  PASS S12: installed file is the exact old bytes (identical)
+  PASS S12: owner and mode unchanged (arm:arm 700)
+  PASS S12: same inode (never replaced) (57564890)
+  PASS S12: no pre-387 copy left behind (none)
+  PASS S12: no temp file left (0)
+  PASS S12: reports the old kit installed (yes)
+  PASS S12: no real ssh (none)
+-- S13 the installed file is not the old kit
+    | == 2026-12-08T05:33:45Z ISSUE-387 install (revision 2), run 20261208T053345Z, target /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s13/ops (REHEARSAL: disposable files, NOT the live install)
+    | == step 0: install gate
+    | FAIL G1 installed kit e3c97f7267e754e5008272245df695f597c73539de3dc4229be829ab42dcdf7a, pre-387 copy absent
+    | PASS G2 pull run 2026-12-08T04:33:42Z-99999 END rc=0 at 2026-12-08T04:33:42Z
+    | PASS G3 dump=afldb_prod-20261209-022045.dump sha256=111111111111
+    | PASS G4 newest good pull 2026-12-08T04:33:42Z, 1 h old
+    | PASS G5 last settle line 10 min old: 2026-12-08T05:23:42Z rc=0 AFLDB_SETTLE_STATUS OK
+    | PASS G6 minute :30
+    | INFO 352: 8 Dec dump NOT in the off-host copy (record under ISSUE-352; does not gate 387)
+    | INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+    | VERDICT NO-GO
+    | RESULT STOP the gate exited 1 or did not print VERDICT GO: install left pending, nothing changed
+    | INSTALLED NOW: /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s13/ops/afldb-settle-check.sh is UNKNOWN BYTES, sha256 e3c97f7267e754e5008272245df695f597c73539de3dc4229be829ab42dcdf7a; owner and mode arm:arm 700
+    | BACKUP: no /mnt/ssd/afldb/workspaces/i387-install-test-20261208T053342Z/s13/ops/state/afldb-settle-check.sh.pre-387
+    | == done 2026-12-08T05:33:45Z EXIT 10
+  RECORD exit=10 installed-before=e3c97f7267e754e5008272245df695f597c73539de3dc4229be829ab42dcdf7a (arm:arm 700 inode 57564908) installed-after=e3c97f7267e754e5008272245df695f597c73539de3dc4229be829ab42dcdf7a (arm:arm 700 inode 57564908) backup=none temp-files-left=0 real-ssh-calls=0
+  PASS S13 exit (the gate's G1 refuses) (10)
+  PASS S13 file untouched (identical)
+  PASS S13 no backup (none)
+-- S14 the rehearsal seam refuses the live directory and a directory without the marker
+  PASS S14 live directory as the rehearsal target: exit (2)
+  PASS S14 no marker: exit (2)
+  PASS the real ~/afldb-ops kit, logs, crontab and pre-387 count are unchanged (same)
+real kit sha256 now: c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (old kit = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+I387TEST RESULT PASS (119 passed, 0 failed)
+WORKSPACE removed: yes
+== ssh exit 0

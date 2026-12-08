@@ -8,7 +8,8 @@
 # What 119 does (src/db/migrations/119_draftguru_gate_app_read.sql): afldb_meta.grant_app_read() for player_link_resolutions and
 # data_overrides, i.e. two afldb_meta.app_readable_tables rows (55 -> 57) and GRANT SELECT to afldb_app on those two tables. Additive;
 # no down path; a rollback leaves it applied (r1-rollback.sh passes --accept-schema-ahead 119_draftguru_gate_app_read.sql).
-# Modes (each STOPs before the lease on a PENDING or other-day SITTING_DATE, and on a checkout that is not a clean CAND):
+# Modes (ALL THREE STOP on a PENDING or other-day SITTING_DATE before any lease, .env read or database connection; backup and apply
+# also STOP on a checkout that is not a clean CAND):
 #   backup <HOLD_ID>   the runner's own migration-safety inventory (read-only); one read-only state read as afldb_backup; at the 119
 #                      state (an earlier sitting applied it) prints `M119 RESULT ALREADY APPLIED` and does nothing else; at EXACTLY
 #                      the 118 state (ledger 118, no 119 row, app_readable_tables 55 without the two tables, afldb_app without SELECT
@@ -22,13 +23,15 @@
 #                      `migrate.ts --target prod` (one transaction); `--status` 0 pending; then the 119 state (ledger 119 with the
 #                      pinned checksum, app_readable_tables 57 with both tables, afldb_app SELECT on both) -> `M119 RESULT PASS`.
 #                      tools/db/privileges.ts is NOT run: 119's grant_app_read() grants directly (rehearsal: evidence README).
-#   verify             read-only: the 119 state -> `M119 RESULT VERIFIED` (no lease; after a STOP, and for the record).
+#   verify             read-only: the 119 state -> `M119 RESULT VERIFIED` (no lease; after a STOP, and for the record). Gated on the
+#                      sitting date like the other modes (review-fixes 8 Dec, B-01): on the undated packet, or on another day, it
+#                      STOPs before its one read-only connection; a state read outside a sitting is an owner step, not this script.
 # Writes: the backup directory (backup mode) and the migration (apply mode). Nothing else: no service, link, release or .env change.
 # Run: tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- backup <HOLD_ID>
 #      tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- apply <HOLD_ID> <BACKUP_DIR>
 #      tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify
 #      (MSYS_NO_PATHCONV=1 on ssh.exe: Git Bash would otherwise rewrite the /home/arm/... argument; Sunday defect D2)
-# Test seam: R1_LIB_ONLY=1 when sourced; M_DB, M_HOST, M_PORT and M_NODE may then be set to an isolated fixture's identity.
+# Test seam: R1_LIB_ONLY=1 when sourced; M_DB, M_HOST, M_PORT, M_NODE and M_BK may then be set to an isolated fixture's identity.
 # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-m119-migrate.sh
 # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
 # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
@@ -178,7 +181,7 @@ m119_state() { # ENVFILE WANT(118|119): requires exactly the 118 state (before r
 # --- end of the CAND5 migration 119 state
 
 # --- CAND5 migration 119 operations (8 Dec 2026; r1-m119-migrate.sh only)
-M_NODE=node
+M_NODE=node; M_BK=/home/arm/backups   # M_BK: the one backup root; apply accepts a backup directory only directly under it (B-02)
 m119_bytes() { # CHECKOUT CAND: src/db/migrations/119 at CAND and in the checkout are the pinned bytes
   local f=$1/src/db/migrations/$M119 a b
   a=$(git -C "$1" cat-file blob "$2:src/db/migrations/$M119" 2> /dev/null | sha256sum | cut -c1-64); b=$(sha256sum < "$f" 2> /dev/null | cut -c1-64)
@@ -216,15 +219,17 @@ m119_backup() { # CHECKOUT ENVFILE PARENT: a fresh backup by the checkout's tool
   (cd "$bd" && sha256sum "$(basename "$dump")" > SHA256SUMS) && printf '%s\n' "$M_DIGEST" > "$bd/LEDGER-118-DIGEST" || { echo "STOP cannot write the backup records in $bd; nothing was migrated"; return 1; }
   echo "M119 BACKUP DONE $bd $(basename "$dump") sha256 $(cut -c1-64 "$bd/SHA256SUMS") ledger-digest ${M_DIGEST:0:16} (the 118 state; nothing migrated)"
 }
-m119_fresh() { # BACKUP_DIR MAX_MINUTES: this row's own backup, verified, at most MAX_MINUTES old, taken at the CURRENT ledger (M_DIGEST)
-  local bd=$1 max=$2 dump age
-  [[ $bd =~ /afldb-r1-m119-pre-[0-9]{8}T[0-9]{6}Z$ ]] && [ -d "$bd" ] && [ ! -L "$bd" ] || { echo "STOP $bd is not a backup directory made by row 5a's backup mode; nothing was changed"; return 1; }
+m119_fresh() { # BACKUP_DIR MAX_MINUTES: this row's own backup, directly under M_BK, verified, at most MAX_MINUTES old, taken at the CURRENT ledger (M_DIGEST)
+  local bd=$1 max=$2 dump age name toc
+  [[ $bd =~ /afldb-r1-m119-pre-[0-9]{8}T[0-9]{6}Z$ ]] && [ "${bd%/*}" = "$M_BK" ] && [ -d "$bd" ] && [ ! -L "$bd" ] || { echo "STOP $bd is not a backup directory made by row 5a's backup mode (directly under $M_BK); nothing was changed"; return 1; }
   [ "$(grep -c . "$bd/SHA256SUMS" 2> /dev/null)" = 1 ] && (cd "$bd" && sha256sum -c --strict --quiet SHA256SUMS) || { echo "STOP $bd/SHA256SUMS does not name and verify exactly one dump; nothing was changed"; return 1; }
-  dump=$bd/$(awk '{print $2}' "$bd/SHA256SUMS")
+  name=$(awk '{print $2}' "$bd/SHA256SUMS"); dump=$bd/$name
+  [[ $name != */* ]] && [[ $name == "$M_DB"-*.dump ]] && [ -f "$dump" ] && [ ! -L "$dump" ] || { echo "STOP the one file $bd/SHA256SUMS names is not a regular $M_DB-*.dump in that directory; nothing was changed"; return 1; }
+  toc=$(pg_restore --list "$dump" 2> /dev/null) && grep -q "^;[[:space:]]*dbname: $M_DB\$" <<< "$toc" || { echo "STOP pg_restore --list does not name dbname $M_DB in $dump: not this row's backup; nothing was changed"; return 1; }
   age=$(( ( $(date +%s) - $(stat -c %Y "$dump") ) / 60 ))
   [ "$age" -ge 0 ] && [ "$age" -le "$max" ] || { echo "STOP the backup $dump is $age min old (limit $max): run backup mode again; nothing was changed"; return 1; }
   [ "$(cat "$bd/LEDGER-118-DIGEST" 2> /dev/null)" = "$M_DIGEST" ] || { echo "STOP the ledger changed since the backup was taken (digest $(head -c 16 "$bd/LEDGER-118-DIGEST" 2> /dev/null), now ${M_DIGEST:0:16}); nothing was changed"; return 1; }
-  echo "PASS backup $dump verified, $age min old (limit $max), taken at the current ledger (digest ${M_DIGEST:0:16})"
+  echo "PASS backup $dump under $M_BK verified (checksum, pg_restore --list names $M_DB), $age min old (limit $max), taken at the current ledger (digest ${M_DIGEST:0:16})"
 }
 m119_apply() { # CHECKOUT ENVFILE BACKUP_DIR [HOOK]: migration 119 by the repository runner as afldb_owner; then the 119 state
   local chk=$1 envf=$2 bd=$3 hook=${4:-}
@@ -272,7 +277,7 @@ main() {
 set -euo pipefail; export LC_ALL=C; umask 077
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 M_NODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
-CHK=/home/arm/projects/afldb; ENVF=/home/arm/projects/afldb/.env; BK=/home/arm/backups
+CHK=/home/arm/projects/afldb; ENVF=/home/arm/projects/afldb/.env; BK=/home/arm/backups; M_BK=$BK
 CAND=24a21815706dbff29991bb2bdd32cab253f498db
 MODE=${1:-}
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
@@ -294,6 +299,7 @@ case $MODE in
     m119_row_apply "$CHK" "$ENVF" "$BD" "afldb_lease_check $HOLD_ID before-migrate" || exit 1
     r1_at_cand "$CHK" "$CAND" || exit 1;;
   verify)
+    r1_sitting_date "$SITTING_DATE" || exit 1
     m119_state "$ENVF" 119 || exit 1
     echo "M119 RESULT VERIFIED: the 119 state, read-only; nothing was changed";;
   *) echo "usage: backup <HOLD_ID> | apply <HOLD_ID> <BACKUP_DIR> | verify"; exit 2;;

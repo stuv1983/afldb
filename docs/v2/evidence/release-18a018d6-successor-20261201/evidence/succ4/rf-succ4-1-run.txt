@@ -1,0 +1,229 @@
+== succ4-block-test rf-succ4-1 2026-12-08T05:34:33Z Office bash 5.3.15(2)-release; clone /d/dev/afldb; pin-rev 09e12366faeceb0fc887f8536e4382c2671dc9e0; harness b22114a06659102c6561bd5d0cc568370b13b3a0c618bedb145d940060a456b7
+[DISCOVERED from the block at 09e12366faeceb0fc887f8536e4382c2671dc9e0] SREV4=0da4fe661c6d6700753ddcb97b0d1dac35ec1589 PIN=64592b3393afb5a49d548457eb79c674f474104013ea5c56ce2a03134dc1a199 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
+[BLOCK 09e12366faeceb0fc887f8536e4382c2671dc9e0] sha256 e61f7b5fa348b0f8083870100b8d0bc439d30f3012d6e8be3ea3be7f58e9a72e, 4 lines; [HISTORICAL BLOCK 09e12366faeceb0fc887f8536e4382c2671dc9e0:docs/v2/evidence/release-17822b29-20261124/RUNBOOK.md] sha256 4f9f0f0eec9f7046a9c0cc4f95de9901ff320d9f5f8ad545dc5c1cc5b5d5b8ed, 4 lines
+[CROSS inputs] old SREV b83a71307e53f82ba92d1d113ea10cfb1c84df9d (no D4 directory there); old pin 55944fa3b2b460059767543500b48edac586da8c033045137c0a6fc3af5ee383; old path docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor at SREV4: 5 entries, 4 manifest lines
+[TOOLS] find: /usr/bin/find (find (GNU findutils) 4.11.0); sha256sum: /usr/bin/sha256sum; git: git version 2.56.0.windows.4
+[EVIDENCE] D:/dev/afldb-i379/docs/v2/evidence/release-18a018d6-successor-20261201/evidence/succ4/rf-succ4-1-run.txt created by this shell with noclobber on descriptor 11, kept open (identity 3157351680:1407374884900281 from the descriptor); every line is written through it
+== v1-valid
+   HARNESS-MK /tmp/afldb-d4-succ.A1waT1 1421795873:43910096366916279
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 VERIFIED /tmp/afldb-d4-succ.A1waT1/x/docs/v2/evidence/release-18a018d6-successor-20261201/scripts
+   HARNESS-SU /tmp/afldb-d4-succ.A1waT1
+   HARNESS-SU 
+   HARNESS-STATE rc=0 succ4=/tmp/afldb-d4-succ.A1waT1/x/docs/v2/evidence/release-18a018d6-successor-20261201/scripts succ=<unset>
+SCENARIO v1-valid PASS last='SUCC4 VERIFIED' rc=0 succ4=set succ=unset ok-lines=14
+[SETUP d1] foreign staging stand-in created mid-run by a separate process: /tmp/afldb-d4-succ.4FvU50 (identity at creation 1421795873:22517998136893762)
+== v2-missing-revision
+   HARNESS-MK /tmp/afldb-d4-succ.cPcn7v 1421795873:4785074604147633
+   fatal: not a tree object: 0000000000000000000000000000000000000000
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.cPcn7v
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v2-missing-revision PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=0
+== v3-same-shell-valid-then-failed-archive
+   HARNESS-MK /tmp/afldb-d4-succ.PKV0VH 1421795873:4785074604147651
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 VERIFIED /tmp/afldb-d4-succ.PKV0VH/x/docs/v2/evidence/release-18a018d6-successor-20261201/scripts
+   HARNESS-SU /tmp/afldb-d4-succ.PKV0VH
+   HARNESS-SU 
+   HARNESS-MK /tmp/afldb-d4-succ.8lMWRY 1421795873:79375943432472272
+   fatal: cannot change to 'D:/dev/afldb-no-such-clone-d4': No such file or directory
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.8lMWRY
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v3-same-shell-valid-then-failed-archive PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=14
+== v5-wrong-manifest-pin
+   HARNESS-MK /tmp/afldb-d4-succ.taIEuS 1421795873:9851624184940261
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.taIEuS
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v5-wrong-manifest-pin PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=14
+== v6-digest-expected-text-exit1
+   HARNESS-MK /tmp/afldb-d4-succ.O72gss 1421795873:30962247438187538
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.O72gss
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v6-digest-expected-text-exit1 PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=14
+== v7-enumeration-expected-text-exit1
+   HARNESS-MK /tmp/afldb-d4-succ.shwyUr 1421795873:25332747904041330
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.shwyUr
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v7-enumeration-expected-text-exit1 PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=14
+== v8-extra-entry
+   HARNESS-MK /tmp/afldb-d4-succ.h9oLYo 1421795873:19421773393123858
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.h9oLYo
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v8-extra-entry PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=14
+== v9-missing-member
+   HARNESS-MK /tmp/afldb-d4-succ.fYt8mv 1421795873:13510798882206482
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   sha256sum: r1-rawhead.sh: No such file or directory
+   r1-rawhead.sh: FAILED open or read
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   sha256sum: WARNING: 1 listed file could not be read
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.fYt8mv
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO v9-missing-member PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=13
+== n5a-cross-old-srev-no-d4-directory
+   HARNESS-MK /tmp/afldb-d4-succ.UmO4TX 1421795873:9851624184976545
+   fatal: pathspec 'docs/v2/evidence/release-18a018d6-successor-20261201/scripts' did not match any files
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.UmO4TX
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO n5a-cross-old-srev-no-d4-directory PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=0
+== n5b-cross-old-manifest-pin
+   HARNESS-MK /tmp/afldb-d4-succ.0V3lhZ 1421795873:6755399441073239
+   r1-browser.cjs: OK
+   r1-m119-migrate.sh: OK
+   r1-next-morning.sh: OK
+   r1-p1-precheck.sh: OK
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p3b-build-check.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   r1-p6-observe.sh: OK
+   r1-rawhead.sh: OK
+   r1-ready.sh: OK
+   r1-rollback.sh: OK
+   r1-s9-public-smoke.sh: OK
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.0V3lhZ
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO n5b-cross-old-manifest-pin PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=14
+== n5c-cross-old-r12-successor-path
+   HARNESS-MK /tmp/afldb-d4-succ.AH7y9f 1421795873:4785074604190983
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC4 STOP
+   HARNESS-SU /tmp/afldb-d4-succ.AH7y9f
+   HARNESS-SU 
+   HARNESS-STATE rc=1 succ4=<unset> succ=<unset>
+SCENARIO n5c-cross-old-r12-successor-path PASS last='SUCC4 STOP' rc=1 succ4=unset succ=unset ok-lines=4
+== n5d-cross-historical-block-then-new-row-selector
+   HARNESS-MK /tmp/afldb-r1-succ.Aj2SeM 1421795873:20547673299989702
+   r1-p2-ff.sh: OK
+   r1-p3-build.sh: OK
+   r1-p4-gate-promote.sh: OK
+   r1-p5-accept.sh: OK
+   SUCC VERIFIED /tmp/afldb-r1-succ.Aj2SeM/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+   HARNESS-SU 
+   HARNESS-SU /tmp/afldb-r1-succ.Aj2SeM
+   ROW-STOP
+   HARNESS-SU 
+   HARNESS-SU /tmp/afldb-r1-succ.Aj2SeM
+   HARNESS-STATE rc=0 succ4=<unset> succ=/tmp/afldb-r1-succ.Aj2SeM/x/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor
+SCENARIO n5d-cross-historical-block-then-new-row-selector PASS last='SUCC VERIFIED' rc=0 succ4=unset succ=set ok-lines=4 line-present='ROW-STOP' line-absent='ROW-SELECTS'
+[RESIDUE] directories the recorder saw this run's blocks create: 13; removed (rm returned 0 after a matching identity sample): 13; missing: 0; left: 0; failing the type or identity checks: 0; HARNESS-SU reports without a creation record: 0
+SCENARIO d1-foreign-staging-survives-cleanup PASS (/tmp/afldb-d4-succ.4FvU50 present after cleanup, identity unchanged since creation)
+[RESIDUE d1] stand-in removed by its reported path and identity (rm returned 0 after a matching sample): yes; recorded path cleared: yes
+[SECRET SCAN] credential-shaped matches in the evidence text written by this run (not a repository scan): 0
+[EVIDENCE] before the verdict: write errors: no; the name still has the creating descriptor's identity and holds exactly the bytes written through it: yes
+SUCC4 HARNESS RESULT PASS (13 of 13)

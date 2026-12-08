@@ -1,0 +1,26 @@
+host streamanator 2026-12-08T05:50:29Z sh=/usr/bin/dash script sha256 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56
+== Scenario 1: key 'none' alarmed once; good pulls; later rotation + failing pulls gives 'none' again
+ 1a empty pull log (expect alarm, exit 1, marker none)
+  run now=+0h exit 1 marker='none' delivered=1 catchup_lines=1
+ 1b a good pull arrives (expect exit 0; does the marker clear?)
+  run now=+1h exit 0 marker='none' delivered=1 catchup_lines=1
+ 1c log rotated to empty and pulls failing (a NEW stale condition; expect an alarm if correct)
+  run now=+2h exit 0 marker='none' delivered=1 catchup_lines=1
+ 1d next hour
+  run now=+3h exit 0 marker='none' delivered=1 catchup_lines=1
+== Scenario 2: AFLDB_ALARM_CMD unset, pull stale
+ 2a first run (expect exit 3, logged only)
+  run now=+0h exit 3 marker='2026-12-06T23:33:20Z' delivered= catchup_lines=1
+ 2b next hour, still stale, still no alarm command (correct: still non-zero)
+  run now=+1h exit 0 marker='2026-12-06T23:33:20Z' delivered= catchup_lines=1
+ 2c next hour, alarm command restored, still the same stale pull (correct: deliver now)
+  run now=+2h exit 0 marker='2026-12-06T23:33:20Z' delivered= catchup_lines=1
+== Control: normal re-arm (a newer good pull that then goes stale alarms again)
+ 3a stale
+  run now=+0h exit 1 marker='2026-12-06T23:33:20Z' delivered=1 catchup_lines=1
+ 3b same stale, next hour (expect quiet)
+  run now=+1h exit 0 marker='2026-12-06T23:33:20Z' delivered=1 catchup_lines=1
+ 3c good pull
+  run now=+2h exit 0 marker='2026-12-06T23:33:20Z' delivered=1 catchup_lines=1
+ 3d that pull now 27 h old (expect a new alarm)
+  run now=+28h exit 1 marker='2026-12-08T04:43:20Z' delivered=2 catchup_lines=2
