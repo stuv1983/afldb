@@ -1,4 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import type { NextConfig } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
+
+// The dependency-free leaf, NOT site-settings.ts: Next's config transpiler cannot resolve `@/` imports.
+import { DEFAULT_SITE_DESIGN, isSiteDesign, type SiteDesign } from './src/lib/site-design-names';
 
 /**
  * AFLDB_ENV is the TRANSPORT SECURITY flag: HSTS and the stricter CSP here,
@@ -134,4 +141,83 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Site design build input (AFLDB-ISSUE-388, plan 3.2).
+ *
+ * The live design is a BUILD constant: `env.AFLDB_SITE_DESIGN_BUILT` is defined
+ * by Next for every compiler, so every worker started from one release serves
+ * one design and ISR regeneration can never render another. This is the
+ * repository's first use of `env`.
+ *
+ * In the production-build phase the design comes ONLY from
+ * `site-design.build.json`, which `tools/build/resolve-site-design.ts` writes
+ * (it applies the readiness rule), so a direct `next build` cannot skip that
+ * gate: an absent or invalid record throws.
+ *
+ * `next typegen` (what `npm run typecheck` runs first) loads this config with
+ * the SAME phase constant (next/dist/cli/next-typegen.js:81), and a checkout
+ * has no record before its first build. So that one process, recognised by its
+ * argv (`next typegen`, commander parses process.argv in-process), takes the
+ * non-build path below. `next build` and its static-generation and webpack
+ * workers never have `typegen` as their command, so none of them can use the
+ * exemption. Every other phase, and typegen, uses AFLDB_SITE_DESIGN if it is a
+ * known design, else classic.
+ */
+export const SITE_DESIGN_BUILD_RECORD = 'site-design.build.json';
+
+/** True only inside the `next typegen` process (argv: node, .../next/dist/bin/next, typegen, ...). */
+export function isNextTypegenProcess(argv: readonly string[]): boolean {
+  const bin = (argv[1] ?? '').replace(/\\/g, '/').split('/').pop() ?? '';
+  return argv[2] === 'typegen' && /^next(\.[cm]?js)?$/.test(bin);
+}
+
+export function builtSiteDesign(
+  phase: string,
+  opts: {
+    argv?: readonly string[];
+    env?: Record<string, string | undefined>;
+    cwd?: string;
+    readRecord?: (path: string) => string | undefined;
+  } = {},
+): SiteDesign {
+  const argv = opts.argv ?? process.argv;
+  const env = opts.env ?? process.env;
+  if (phase === PHASE_PRODUCTION_BUILD && !isNextTypegenProcess(argv)) {
+    const path = join(opts.cwd ?? process.cwd(), SITE_DESIGN_BUILD_RECORD);
+    const readRecord = opts.readRecord ?? ((p: string) => {
+      try {
+        return readFileSync(p, 'utf8');
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+        throw error;
+      }
+    });
+    const text = readRecord(path);
+    if (text === undefined) {
+      throw new Error(
+        `${SITE_DESIGN_BUILD_RECORD} is missing. The production build takes its site design only from that record, `
+          + 'which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` directly.',
+      );
+    }
+    let design: unknown;
+    try {
+      design = (JSON.parse(text) as { design?: unknown } | null)?.design;
+    } catch {
+      throw new Error(`${SITE_DESIGN_BUILD_RECORD} is not valid JSON. Re-run \`npm run build\`.`);
+    }
+    if (!isSiteDesign(design)) {
+      throw new Error(`${SITE_DESIGN_BUILD_RECORD} does not name a known site design. Re-run \`npm run build\`.`);
+    }
+    return design;
+  }
+  const fromEnv = env.AFLDB_SITE_DESIGN;
+  return isSiteDesign(fromEnv) ? fromEnv : DEFAULT_SITE_DESIGN;
+}
+
+// A phase function (01-next-config-js/index.md:85-88): Next calls it with (phase, { defaultConfig }).
+export default function config(phase: string): NextConfig {
+  return {
+    ...nextConfig,
+    env: { AFLDB_SITE_DESIGN_BUILT: builtSiteDesign(phase) },
+  };
+}

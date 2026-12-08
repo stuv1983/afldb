@@ -6,7 +6,13 @@
 items (section 7c) and was not separately re-reviewed; rev 5 records the owner's answer to D-388-9 (option a)
 and changes nothing else. Earlier rounds: launch review BLOCKED, r2 BLOCKED (both folded in). No owner decision
 open. Nothing implemented. **P1.0 done 8 Dec 2026** (rev 6: reference export and Classic baseline, `SHA256SUMS`
-`8cc99251…d6c4`); next P1a, which needs owner approval.
+`8cc99251…d6c4`; workspaces and tagged search-log rows deleted afterwards, 117 of 125 entries verify locally,
+section 5.1). P1a approved by the owner 8 Dec 2026. **Rev 7: P1a implemented (8 Dec 2026), branch
+`claude/issue-388-p1a`, local commits, not pushed; exit criteria run on loopback builds on the DEV host PASS, the
+deployment-dependent ones PENDING owner approval (section 4 row; evidence `issues/open/AFLDB-ISSUE-388-evidence/p1a/`).
+P1a is not exited.** **Rev 8 (9 Dec 2026): the three "important" findings of the PR #41 review fixed (owner-approved),
+local commits on `claude/issue-388-p1a`; dispositions 7e.** **9 Dec 2026: P1a deployed to DEV (`63cfda76`, BUILD_ID
+`LPCOx097BYPjR0eN-kt7c`); every P1a criterion PASS; P1a COMPLETE (section 4 row). Next phase P1b.**
 
 ## Revision history
 
@@ -18,6 +24,8 @@ open. Nothing implemented. **P1.0 done 8 Dec 2026** (rev 6: reference export and
 | 4 | 8 Dec 2026 | uncommitted | REVIEWED | r3 MED/LOW folded in (7c): DEV gate before the build and read from the running service; declared differences and a frozen normaliser; merge-base comparison; no staff HTML in Git; reference boards in the repository; presentation parity checks. |
 | 5 | 8 Dec 2026 | uncommitted | REVIEWED | Owner answered D-388-9: option (a), production tracing on for the design-switch release (sections 3.2, 4, 6, 7b). No other change. |
 | 6 | 8 Dec 2026 | P1.0 commit | REVIEWED | P1.0 executed (section 4 row, 5.1 record): Classic baseline of `ecebec07`, `SHA256SUMS` `8cc99251…d6c4`; normaliser frozen with R5 and R6 (render-varying content) and an email redaction step for committed HTML. No design change. |
+| 7 | 8 Dec 2026 | P1a records commit | REVIEWED | P1a implemented on `claude/issue-388-p1a` (local). Launch review of the P1a plan PASS-WITH-MED (`documentation/plans/PLAN-issue388-site-designs-REVIEW-p1a.md`); dispositions in 7d. Text changes only where implementation evidence required them: 3.2.2 (typegen exemption; config imports a dependency-free leaf), 4 (P1a row status). Design unchanged. |
+| 8 | 9 Dec 2026 | PR #41 fix commits | REVIEWED | Three PR #41 review findings fixed (owner-approved 9 Dec); fix plan reviewed PASS-WITH-MED (7e). 3.2.3: `adopt` records the checkout's resolver record. 3.2.4: the DEV build is pinned to the gated design, proven before the build (exit 50) and its record checked before the restart (exit 51; PR41-R1, after the main-session re-review). 3.5: preview refuses, visibly, on an origin that is not a secure context; known DEV limitation. |
 
 ## 1. Request and decisions
 
@@ -98,8 +106,12 @@ still governed by Theme and Layout); admin-only preview before switching. Decisi
    writes nothing, used by the DEV gate.
 2. **Config.** `next.config.ts` becomes a phase function (`01-next-config-js/index.md:85-88`). In
    `PHASE_PRODUCTION_BUILD` it requires `site-design.build.json` and throws if absent (the resolver is its only
-   writer, so a direct `next build` cannot skip readiness); in other phases (`next dev`, `next typegen`) it uses
-   `AFLDB_SITE_DESIGN` or `classic`.
+   writer, so a direct `next build` cannot skip readiness); in other phases (`next dev`) it uses
+   `AFLDB_SITE_DESIGN` or `classic`. `next typegen` loads the config under `PHASE_PRODUCTION_BUILD` too
+   (`next/dist/cli/next-typegen.js:81`), so the `next` CLI's own `typegen` command is exempted by its argv
+   token (R4-388-01, 7d). The config imports the design names from the dependency-free
+   `src/lib/site-design-names.ts` (re-exported by `site-settings.ts`): Next's config transpiler cannot resolve
+   `@/` imports (P1a host build, 7d).
 3. **Release record and gate (production, `deploy/release.mjs`).** `build` refuses `source: "env-unready"`;
    reads the resolution record from the workspace before the source is removed (`release.mjs:1111`); writes
    `siteDesign: { design, source }` into `release.json`; prints it on `RELEASE READY`. When the candidate's
@@ -110,15 +122,24 @@ still governed by Theme and Layout); admin-only preview before switching. Decisi
    `--accept-site-design <design>` names the candidate's; the refusal text names both exits (accept, or rebuild
    with `AFLDB_SITE_DESIGN=<serving design>`). A serving release with no `siteDesign` (every pre-388 release)
    reads as `classic`; a candidate built from a pre-388 revision has no record and reads `classic` with
-   `source: "none"`; `adopt` (`release.mjs:1855`) records `classic`, `source: "adopted"` unless
-   `--site-design <design>` is given. One unit case each. `status` prints the serving release's design. The
+   `source: "none"`. `adopt` (`release.mjs` `adoptSiteDesign`, rev 8) records the checkout's
+   `site-design.build.json` when present: its design and source, as `build` does; `env-unready` refused; a
+   `--site-design` that disagrees refused; a record newer than the in-place `BUILD_ID` refused (the resolver writes
+   it before `next build`, so it belongs to a later build that did not finish; the refusal names both exits). Known
+   limit: one-directional, an older record left by a different build is not detected. A checkout with no record (a
+   pre-388 bundle) records `classic`, or `--site-design <design>`, with `source: "adopted"`. One unit case each. `status` prints the serving release's design. The
    restart stays the operator's attended step.
 4. **DEV (`deploy/sync-dev.ps1`).** A new remote step runs **before** `npm run build` (`sync-dev.ps1:353`):
    `resolve-site-design.ts --check` (no write) gives the design the build would bake; the design DEV is serving
    is read from the running service (the `site-design-check` witness reader against `http://127.0.0.1:3100`
    with the minted claim), never from the resolver's own record. Unreachable or ambiguous, or a difference
    without `-AcceptSiteDesign <design>` naming the resolved design: refuse before any build, writing nothing.
-   `source: "env-unready"` is refused outright. After the restart it runs the check below. Cases in
+   `source: "env-unready"` is refused outright. The build then runs as `AFLDB_SITE_DESIGN=<gated design> npm run
+   build` (rev 8), so a selection saved after the gate cannot reach it. `next build` replaces `.next/standalone` in
+   place and `deploy/server-cluster.mjs:226` loads every (re-)forked worker from it, so the pinned resolution is proven
+   first with `--check` (exactly `{"design":"<gated>","source":"env"}`, else exit 50, nothing built or written); the
+   record the build wrote must then name the gated design, else exit 51, no restart, and the message says DEV is in a
+   mixed state and must be rebuilt or restored. After the restart it runs the check below. Cases in
    `tests/sync-dev-static.test.ps1` and `tests/sync-dev-remote.test.sh`: the gate step precedes the build step;
    a refusal writes nothing; `env-unready` is refused.
 5. **Per-worker check.** New read-only subcommand `node deploy/release.mjs site-design-check --url <base>
@@ -231,7 +252,15 @@ and (C).
     `isSiteDesign` (any known design may be previewed, ready or not); sets the claim cookie (`httpOnly`,
     `sameSite: 'lax'`, `secure: secureCookies()` from `src/lib/cookie-security.ts:25-27`, `path: '/'`, claim
     and cookie expiry 2 h); `(await draftMode()).enable()` (`draft-mode.md:308`); audits
-    `settings.design_preview_started`.
+    `settings.design_preview_started`. **Secure context (rev 8):** a production build's Draft Mode cookie is always
+    `Secure; SameSite=None`, so on an origin that is not a secure context (plain HTTP to a host other than
+    localhost/loopback, judged from the first `x-forwarded-proto` and `x-forwarded-host`/`host` values,
+    `previewOriginIsSecure`) the action refuses after the capability check, with no claim, no Draft Mode and no audit
+    row, and `/admin/settings` shows `[data-preview-insecure]` with the reason and disables the Preview buttons (the
+    note takes the section's last slot, so the secure-path DOM is unchanged). `next dev` is exempt (its cookie is not
+    Secure). **Known DEV limitation:** DEV's LAN origin is plain HTTP, so preview on DEV works only through localhost
+    on the host (or HTTPS); production is HTTPS, and after a release `/admin/settings` there must show no
+    `[data-preview-insecure]`.
   - `src/app/admin/preview-exit-action.ts` (`'use server'`, exit only, listed in `PRE_AUTH_BOUNDARIES` with
     the reason "removes only the caller's own preview cookies; must work after the session or claim has
     ended", as `logout-action.ts` is at `tests/auth.test.ts:1919`): `draftMode().disable()`, deletes the claim
@@ -319,7 +348,7 @@ boundary entries; no query file changes.
 |---|---|---|
 | P0 | Records: this plan, ledger entry, index row | Re-review returns no CRIT/HIGH |
 | P1.0 | **Baseline before any code edit**, pinned to `ecebec07` (5.1), the frozen normaliser and its two-build control (5.1), and the **reference export**: the canvas boards exported as images plus a written token and component specification per design into `issues/open/AFLDB-ISSUE-388-evidence/reference/` (the main session or owner exports them; agents cannot open the canvas link), with a board-to-route-and-state map (5.3) | Artefacts tracked; no staff HTML and no `@` address in the evidence folder; `SHA256SUMS` hash recorded in this issue before the first P1a commit. **DONE 8 Dec 2026:** reference export `078ee8cf`; baseline `issues/open/AFLDB-ISSUE-388-evidence/baseline/`, its `SHA256SUMS` SHA-256 `8cc992510151b343f90de15813df93173cb198eadb081f9ede4d9af6db46d6c4` (record in 5.1) |
-| P1a | Plumbing, no visible change: setting, strict and lenient parsers, readiness, `saveSiteDesign`, build resolver, `next.config.ts` phase function, release record and gate, `sync-dev.ps1` gate, `site-design-check`, `getEffectiveSiteDesign`, preview and exit actions, banner, `SiteFrame` with Classic only, staff catch-alls, Playwright wiring (5.2), `docs/deployment.md` section | Route table and Classic DOM equal baseline; tests (5.2) pass; preview proven in a browser (5.5) with the banner as witness; 5.4 run with the banner witness; `site-design-check --expect classic` PASS on 4 DEV workers |
+| P1a | Plumbing, no visible change: setting, strict and lenient parsers, readiness, `saveSiteDesign`, build resolver, `next.config.ts` phase function, release record and gate, `sync-dev.ps1` gate, `site-design-check`, `getEffectiveSiteDesign`, preview and exit actions, banner, `SiteFrame` with Classic only, staff catch-alls, Playwright wiring (5.2), `docs/deployment.md` section | Route table and Classic DOM equal baseline; tests (5.2) pass; preview proven in a browser (5.5) with the banner as witness; 5.4 run with the banner witness; `site-design-check --expect classic` PASS on 4 DEV workers. **8 Dec 2026 (rev 7), loopback builds on the DEV host:** route table PASS (two declared rows); Classic DOM PASS (11/11 public routes equal to base and P1.0; `/admin` equal to base; `/admin/settings` attributed to the declared section); tests PASS (local vitest 357, Linux deploy-release 79/79, sync-dev static and remote 95/95, Playwright preview 8/8, sign-out, captures 78+78 plus base 78); 5.4 items 1-5 PASS incl. the after-window repeat; 5.5 PASS on the host through localhost (cookies recorded). **PENDING owner deployment approval:** `site-design-check --expect classic` on the 4 DEV workers, 5.5 against the DEV cluster, a real `sync-dev.ps1` gate run; R4-388-07 (no HTTPS on DEV) awaits owner confirmation. Evidence `issues/open/AFLDB-ISSUE-388-evidence/p1a/` (`SHA256SUMS`). **9 Dec 2026, DEV deploy of `63cfda76` (owner-approved route (a)): P1a COMPLETE.** The first execute halted after `git switch` (a workstation PowerShell redirection fault). The owner then said "Resume the deploy without output redirection". The resumed `sync-dev.ps1` run passed: assess READY, execute exit 0, BUILD_ID `LPCOx097BYPjR0eN-kt7c`, in-script `site-design-check` PASS. A separate `site-design-check --expect classic` on the 4 DEV workers passed. 5.5 passed against the DEV cluster through `http://localhost:3100` (preview 8/8, sign-out 1/1, Secure `__prerender_bypass` stored, 0 aborted). Ordinary sessions are Classic, with HTML equal to the P1a candidate. The stored design is unchanged (no row, so Classic). R4-388-07: DEV has no HTTPS; the owner accepts localhost for this phase (9 Dec). Record `p1a/ADDENDUM-20261209-dev-deploy.md` |
 | P1b | Three shells, design CSS (light and dark), fonts, primitives, `TOOL_NAV` | Classic equals baseline; captures PASS (5.3); CSS-scope and computed-style tests pass; 5.4 and 5.5 re-run with a non-Classic design incl. the cold route; live-path proof (5.6 items 1-3) for each design |
 | P2 | `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft`, `/draft/[year]` | Journey search → profile → draft in each design; mobile season tables; not-recorded cells; live-path proof |
 | P3 | `/seasons`, `/seasons/[year]`, `/clubs`, `/clubs/[slug]` (Club Archive club/era hub), `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]`, `/coaches/compare` | Lineage shown; historical names by club id; live-path proof |
@@ -372,6 +401,12 @@ list above, both for render-varying content: R5, the "From the vault" meeting dr
 normalised routes equal in three fetch pairs. The public pages carry the site's published contact address, so
 committed HTML is also passed through `tools/redact-emails.cjs` after normalisation; later comparisons apply
 the normaliser, then the redaction, to the candidate.
+**P1.0 cleanup (8 Dec 2026, owner-approved; `baseline/ADDENDUM-20261208-cleanup.md`, outside `SHA256SUMS`).**
+Both disposable workspaces (with their `.env` copies) and the 12 tagged `nl_search_log` rows were deleted and stay
+deleted; later phases reuse this verified baseline and do not rebuild it. 117 of the 125 `SHA256SUMS` entries
+still verify locally; the other 8 are recorded hashes of the staff HTML (`/admin`, `/admin/settings`, builds A and
+B) whose source files were removed. Later phases compare fresh normalised staff captures against those recorded
+hashes. The `/privacy` overflow seen in the baseline is tracked separately as AFLDB-ISSUE-389 (not fixed here).
 
 ### 5.2 Tests (existing homes first)
 
@@ -591,6 +626,49 @@ linking to `/players/compare`; D-388-5 accept per-worker effect with a restart a
 | R3-388-15 | LOW | Accepted: claim-expiry case reloads before asserting (5.2); r3 addendum LQ3-2 | Preview spec |
 | R3-388-16 | INFO | Accepted: non-AFLW unmatched URL (3.2.5, 5.6) | Text |
 | R3-388-17..19 | INFO | Fixture build writes the record; guide citation noted; index row at P0 | P1a tests; P0 records |
+
+### 7d. P1a launch review (R4-388-01 to R4-388-13; verdict PASS-WITH-MED) and P1a implementation findings
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R4-388-01 | MED | Accepted: `next typegen` exempted by the `next` CLI's `typegen` argv token (3.2.2) | Host, fresh checkout: `npm run typecheck` before the first build exit 0; direct `next build --webpack` refused ("site-design.build.json is missing"); `npm run build` succeeded (p1a evidence `build-facts.json`) |
+| R4-388-02 | MED | Option A: at P1a the public frame wraps the Classic chrome in `div.site-design[data-site-design]` | `SiteFrame`; preview spec (staff screens carry no design) |
+| R4-388-03 | MED | P1a test subset: site-settings, admin-settings-actions, site-design (runtime, resolver), auth, deploy-release, both sync-dev tests, preview and capture specs. Deferred: CSS scope, `TOOL_NAV`, `getGridAudienceForNav`, tray, `format.test.ts` (P1b); coverage manifest (P1b, before any readiness flip); parity (P2 on) | Test runs in the p1a evidence README |
+| R4-388-04 | MED | r3 wording: an unreachable or ambiguous serving design refuses unless `-AcceptSiteDesign <resolved>` | `sync-dev-remote.test.sh` 388 cases (Linux 95/95) |
+| R4-388-05 | MED | Recorded staff hashes are a P1.0 record; `/admin` compared as a same-day cand/base pair; `/admin/settings` by removing the declared section, then computed style | p1a `html-compare.json`, `settings-attribution.json` |
+| R4-388-06 | MED | Empty diff conclusive; a non-empty data-route diff is attributed by the paired same-day base | p1a `html-compare.json` |
+| R4-388-07 | MED | No HTTPS origin on DEV (repo `deploy/Caddyfile` and read-only host inspection: Caddy `:8090` only, no `:443`/`:80`); 5.5 run on the host through `http://localhost` of a production build. **Owner confirmed 9 Dec 2026 (verbatim): "I confirm localhost is the accepted browser test environment for this phase"; 5.5 then PASS on the deployed DEV cluster through `http://localhost:3100` (p1a `ADDENDUM-20261209-dev-deploy.md`).** Rev 8: the limitation is now visible, not silent (3.5, 7e PR41-1) | p1a `isr-proof.json` cookies; preview spec evidence |
+| R4-388-08 | MED | P1a is reported with a RUN/PENDING table; not marked exited while deployment items are pending | Section 4 P1a row |
+| R4-388-09..12 | LOW | Preview claim epoch constant 1, invalid built constant falls back to Classic; client `location.assign` for full loads, banner after the skip link; `--workers` with no worker header is a FAIL naming `AFLDB_TRACE_REQUESTS`; shared `BUILD_ID` reader; `@next/env` reliance documented in `docs/deployment.md` 3b (no dependency change) | Unit tests; `docs/deployment.md` |
+| R4-388-13 | INFO | Noted | — |
+| P1a-F1 | MED (fixed; caught by the phase's own build gate, unmerged) | Host build failed: `next.config.ts` imported `site-settings.ts`, whose `@/` imports Next's config transpiler cannot resolve. Design names moved to the dependency-free `src/lib/site-design-names.ts`, re-exported; a test pins the config's import set | `e7220dd3`; host build and typecheck PASS |
+| P1a-F2 | MED (fixed; caught by the 5.1 comparison, unmerged) | Every Classic page differed from the base only in React tree-position ids (`useId`, `$ACTION_KEY`): the banner had its own null child slot in `<body>`. The banner now shares the header's slot | `0fb459e5`; 11/11 public routes byte-equal to base and to P1.0 |
+| P1a-F3 | MED (fixed) | Preview spec judged "full load" on `framenavigated`, which also fires for a same-document history update; now the page `load` event | `a5045a61`; preview suite 8/8 |
+| P1a-F4 | MED (fixed) | Sign-out spec followed the beta gate's redirect off loopback (refused by the black-hole proxy); the signed-out reader now holds a beta claim | `da3744ca`; sign-out PASS |
+| W2b-W-001 | MED | `-SiteDesignPlayer` optional: a changing (or unreadable but accepted) design is refused by the gate without it; an unchanged design skips the post-restart check and says so | `sync-dev-static.test.ps1`, `sync-dev-remote.test.sh` |
+| W2b-W-002 | MED | SSH payload measured: 23,472 base64 characters (23,496 with acceptance) of the 24,000 limit; headroom about 500 characters, noted for P1b (superseded: 56 after rev 8, then 3,532 true worst case after PR41-R3, see 7e) | `sync-dev-static.test.ps1` PASS |
+
+### 7e. PR #41 review (9 Dec 2026; the three "important" findings, owner-approved fixes) and the fix-plan review
+
+Fix plan reviewed by `afldb-reviewer` before any edit: PASS-WITH-MED, no CRIT/HIGH (return persisted in
+`.phaneslight/returns/issue388-p1a-fix-20261209/`).
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| PR41-1 | Important | Confirmed (`next/dist/server/async-storage/draft-mode-provider.js:39-40`: Secure unless `NODE_ENV=development`). Fixed: 3.5 "Secure context"; known DEV limitation recorded there and in `docs/deployment.md` 3b | `site-design.test.ts` (origin table, `next dev` exemption), `admin-settings-actions.test.ts` (insecure → refused, no cookie/Draft Mode/audit; localhost and HTTPS → unchanged; capability first); captures `reports/ui-evidence/2026-12-09-issue388-p1a-fix/` (p1a `ADDENDUM-20261209-pr41-fixes.md`) |
+| PR41-2 | Important | Confirmed (`sync-dev.ps1` built with plain `npm run build`, which re-reads the selection). Fixed: build pinned to the gated design, pinned resolution proven before the build (50), record checked after it (51) (3.2.4) | `sync-dev-static.test.ps1` (pinned line, no unpinned build, pre-build proof before `npm run build`, post-build check before the restart, payload of every variant); `sync-dev-remote.test.sh` 6 new e2e cases |
+| PR41-R1 | Important (re-review of the fix, 9 Dec) | Confirmed (`deploy/server-cluster.mjs:90`, `:226`): the first fix checked the record only AFTER `next build` had replaced `.next/standalone`, and its exit-50 text ("the old build keeps serving") was false: a re-forked worker or a unit restart loads the new tree. Fixed: pinned `--check` proof before the build (50, tree, `BUILD_ID` and record untouched); the post-build check is now 51 with an accurate "mixed state; rebuild or restore DEV now" message; exit meanings and `docs/deployment.md` 3b corrected. Payload largest 23,944 (headroom 56) | `sync-dev-static.test.ps1` PASS; host `sync-dev-remote.test.sh` 101/101 (3 pre-build refusals: another design, env-unready, resolver refusal; 2 post-build 51 cases) |
+| PR41-R2 | Important (second re-review, 9 Dec) | Confirmed: the pre-build proof left 56 characters of the 24,000 SSH argument limit, measured only with short inputs; long real inputs (design `club-archive`, club `greater-western-sydney`, a long player slug) gave 23,968, so a longer branch or slug could throw "too large" before connecting (fails safe, blocks the deploy). Fixed without removing a check: `sync-dev.ps1` drops the remote helper's comment-only lines from the payload (the helper has no heredocs). Worst case 23,968 → 20,348 (3,620 reclaimed; headroom 3,652); default 23,724 → 20,100; pinned + gate 23,924 → 20,300 | static test measures the worst case (longest `SITE_DESIGN_NAMES` entry, long club and player slugs) and requires ≥ 300 headroom; remote suite `e2e 388: shipped helper drops only comment lines` (`declare -f` / `declare -p` equal, negative control detected); host 102/102 (the 101 unchanged plus that case), commit `fc097961` |
+| PR41-R3 | Important ×2 (third re-review, 9 Dec) | (1) Confirmed: the R2 "worst case" omitted inputs every execute run supplies. It now adds a long `-BackupDir` and `-ArtifactArchive` (workspace path, 21-character BUILD_ID), an ISO window with offset and ledger 119/119, with the default `RequiredConfig`/`ConflictTimers`: 20,468 of 24,000, headroom 3,532 (the same inputs at `be718bad` give 24,088, over the limit). (2) Confirmed: the strip was proven only by an opt-in e2e case. Chosen option: an always-run proof in the static test, run by the Git Bash the test already requires: the shipped helper has no comment line; bash `declare -f` (bodies without comments) and `declare -p AFLDB_PF_*` of the shipped copy equal the file's; two mutated copies (one function line, one variable line dropped) differ; and the helper's top level holds only comments, function definitions, `}` and `AFLDB_PF_*` assignments, so the proof covers every line. Residual risk: none known while that top-level rule holds (it fails loudly otherwise); the proof uses the workstation's bash, whose parse of this POSIX-plain helper matches Linux bash in the e2e case | `sync-dev-static.test.ps1` PASS (commit `397e5ace`); `sync-dev.ps1` and the generated script unchanged, so the host suite (102/102 at `fc097961`) stands |
+| PR41-3 | Important | Confirmed (`adopt` ignored the checkout's record). Fixed: `adoptSiteDesign` (3.2.3) | `deploy-release.test.ts` unit case and 3 spawn cases (record recorded, disagreement and env-unready refused, nothing created) |
+| F-001 | MED | Accepted: the reason travels as a prop (`previewBlockedReason`); the client never imports `site-design.ts` (server-only) | typecheck |
+| F-002 | MED | Accepted: migration-only assertion matches the pinned form; "no unpinned build" added; markers repointed; npm stub writes the record only for `run build` | static and remote suites |
+| F-003 | MED | Accepted: every variant measured before and after; one-line `node -e` check; limit unchanged. Largest (pinned, ISSUE-107 gate, accepted design, player) 23,692 → 23,792, then 23,944 after PR41-R1; default 23,472 → 23,576 → 23,724. Headroom 56 characters with short inputs (superseded by PR41-R2/R3: true worst case 20,468, headroom 3,532, test requires ≥ 300) | `sync-dev-static.test.ps1` prints and asserts the sizes |
+| F-004 | MED | Accepted: strict `>`, missing `BUILD_ID` is a Refusal, refusal names both exits, tests set mtimes | `deploy-release.test.ts` |
+| F-005 | LOW | Accepted: `previewBlockedReason` returns null under `next dev` | unit case |
+| F-006 | LOW | Accepted: the capture uses its own route guard (no black-hole proxy) allowing only the host under test | capture record |
+| F-007 | INFO | Recorded as the known limit in 3.2.3 | Text |
+| F-008 | INFO | Accepted: existing 388 entry updated; R4-388-07 stays pending owner confirmation, now with the limitation visible in the UI (confirmed by the owner 9 Dec 2026, see R4-388-07) | Records |
 
 ## 8. Risks
 

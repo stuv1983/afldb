@@ -1,0 +1,12 @@
+{
+  "equalAfterMask": true,
+  "firstDiffAfterMask": null,
+  "candActionKeys": 2,
+  "baseActionKeys": 2,
+  "candUseIds": 1,
+  "baseUseIds": 1,
+  "lengths": [
+    40828,
+    40828
+  ]
+}

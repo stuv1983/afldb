@@ -1918,6 +1918,8 @@ const PRE_AUTH_BOUNDARIES: Record<string, string> = {
   'src/app/admin/invite/[token]/actions.ts': 'beginEnrolment / confirmEnrolment, token-authenticated',
   'src/app/admin/logout-action.ts': 'ends the session; reads it only to name the audit row',
   'src/app/admin/grid-solver/page.tsx': 'a permanent redirect to /grid-solver that reads nothing',
+  'src/app/admin/preview-exit-action.ts': 'removes only the caller\'s own preview cookies; must work after the session or claim has ended',
+  'src/app/admin/[...missing]/page.tsx': 'answers notFound() for an unmatched staff URL; reads nothing',
 };
 
 type TopLevelFn = { name: string; exported: boolean; chunk: string };
@@ -2042,6 +2044,17 @@ describe('capability enforcement contract (AFLDB-ISSUE-158)', () => {
       expect([...b!.source.matchAll(ROLE_GUARD_CALL)].map((m) => m[1]),
         `${path} now calls a role guard; drop it from the pre-auth list`).toEqual([]);
     }
+  });
+
+  it('guards the site-design preview start with requireCapability(site.settings) and leaves exit guard-free', () => {
+    // AFLDB-ISSUE-388: starting a preview is a publication-adjacent act and
+    // is gated like the settings it sits beside; exiting must work after the
+    // session or claim has ended, so it is a listed pre-auth boundary.
+    const start = boundary('src/app/admin/settings/preview-actions.ts');
+    expect(start, 'preview-actions.ts is not an admin boundary').toBeDefined();
+    expect(enforcedCapabilities(start!.source)).toEqual(['site.settings']);
+    expect(PRE_AUTH_BOUNDARIES).not.toHaveProperty(['src/app/admin/settings/preview-actions.ts']);
+    expect(boundary('src/app/admin/preview-exit-action.ts'), 'exit action missing').toBeDefined();
   });
 
   it('asserts people.admins.lifecycle beside requireSuperAdmin(), never instead of it', () => {

@@ -1,0 +1,50 @@
+
+Running 8 tests using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.5s)
+  ✓  2 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:290:7 › site design preview (P1a) › start (classic): full load, banner active, preview document private and no-store, cookies recorded (1.7s)
+  ✓  3 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:323:7 › site design preview (P1a) › banner is also present on staff screens while Draft Mode is on, and they carry no design (867ms)
+  ✓  4 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:335:7 › site design preview (P1a) › Exit: full load, no banner, both cookies gone (921ms)
+  ✓  5 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:346:7 › site design preview (P1a) › claim expiry: a valid forged claim keeps the preview, an expired one shows "ended" after reload (1.6s)
+  ✓  6 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:383:7 › site design preview (P1a) › soft navigation after Exit to a page viewed in preview shows no witness (5.4 item 5) (2.0s)
+  ✓  7 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:416:7 › site design preview (P1a) › cross-origin replay of the start Server Action is refused and sets no preview cookie (426ms)
+  ✓  8 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:486:7 › site design preview (P1a) › staff screens carry no design; unmatched /admin and /beta URLs 404 inside the Classic frame (2.1s)
+
+  8 passed (13.5s)
+
+Running 19 tests using 1 worker
+
+  ✓   1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.2s)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored light: screenshots and computed styles (7.0s)
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored dark: screenshots and computed styles (6.7s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored light: screenshots and computed styles (8.7s)
+  ✓   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored dark: screenshots and computed styles (8.0s)
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:348:7 › site design capture (P1a) › per-design nav parity, including the AFLW swap
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:352:7 › site design capture (P1a) › preset and layout equality runs
+  ✓   8 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored light: screenshots and computed styles (6.9s)
+  ✓   9 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored dark: screenshots and computed styles (6.5s)
+  ✓  10 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored light: screenshots and computed styles (8.3s)
+  ✓  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored dark: screenshots and computed styles (7.8s)
+  -  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:348:7 › site design capture (P1a) › per-design nav parity, including the AFLW swap
+  -  13 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:352:7 › site design capture (P1a) › preset and layout equality runs
+  ✓  14 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored light: screenshots and computed styles (6.9s)
+  ✓  15 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:334:9 › site design capture (P1a) › routes, stored dark: screenshots and computed styles (6.7s)
+  ✓  16 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored light: screenshots and computed styles (8.0s)
+  ✓  17 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:340:9 › site design capture (P1a) › banner on, stored dark: screenshots and computed styles (7.5s)
+  -  18 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:348:7 › site design capture (P1a) › per-design nav parity, including the AFLW swap
+  -  19 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:352:7 › site design capture (P1a) › preset and layout equality runs
+
+  6 skipped
+  13 passed (1.6m)
+
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.3s)
+
+  1 passed (2.4s)
+
+Running 1 test using 1 worker
+
+  ✓  1 [site-design-signout] › tests/admin-nav/site-design-preview.spec.ts:526:7 › site design sign-out @signout › sign-out while previewing ends in a full load, clears both cookies, leaves no witness @signout (3.0s)
+
+  1 passed (4.1s)

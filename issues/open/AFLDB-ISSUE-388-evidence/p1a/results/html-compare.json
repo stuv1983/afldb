@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "startedAt": "2026-12-08T10:51:59.011Z",
+    "builds": {
+      "cand": {
+        "base": "http://localhost:3891",
+        "buildId": "pLVrj6p44mta7HW1dDrjc"
+      },
+      "base": {
+        "base": "http://localhost:3892",
+        "buildId": "cLZOWZfdsKG25L2I62cws"
+      }
+    },
+    "logins": [
+      {
+        "build": "cand",
+        "at": "2026-12-08T10:52:03.537Z",
+        "landed": "/admin"
+      },
+      {
+        "build": "base",
+        "at": "2026-12-08T10:52:32.670Z",
+        "landed": "/admin"
+      }
+    ],
+    "fetch": [
+      {
+        "build": "cand",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-08T10:52:33.156Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-08T10:52:33.494Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player",
+        "status": 200,
+        "at": "2026-12-08T10:52:33.590Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player",
+        "status": 200,
+        "at": "2026-12-08T10:52:33.635Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "club",
+        "status": 200,
+        "at": "2026-12-08T10:52:33.780Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club",
+        "status": 200,
+        "at": "2026-12-08T10:52:33.904Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "season",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.031Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.074Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "search-no-match",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.528Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "search-no-match",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.882Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "about",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.928Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=31536000"
+      },
+      {
+        "build": "base",
+        "name": "about",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.940Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=31536000"
+      },
+      {
+        "build": "cand",
+        "name": "privacy",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.965Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=31536000"
+      },
+      {
+        "build": "base",
+        "name": "privacy",
+        "status": 200,
+        "at": "2026-12-08T10:52:34.976Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=31536000"
+      },
+      {
+        "build": "cand",
+        "name": "unmatched",
+        "status": 404,
+        "at": "2026-12-08T10:52:34.999Z",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "unmatched",
+        "status": 404,
+        "at": "2026-12-08T10:52:35.012Z",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "aflw",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.038Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "aflw",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.052Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "beta",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.093Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "beta",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.123Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "admin-login",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.158Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "admin-login",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.185Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "admin",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.529Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "admin",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.843Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "admin-settings",
+        "status": 200,
+        "at": "2026-12-08T10:52:35.963Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "admin-settings",
+        "status": 200,
+        "at": "2026-12-08T10:52:36.033Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    ],
+    "blocked": [],
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "searchRenders": 2,
+    "finishedAt": "2026-12-08T10:52:36.097Z"
+  },
+  "results": [
+    {
+      "name": "home",
+      "path": "/",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "f8124b6d9356fbb9341836a6f1f297f1d4a5423374ccacd524804adc3a431354",
+        "normSha256": "394a56844f5fa9c47599ed87207601723bb865326898146a7bce71d98c0fa37f",
+        "bytes": 42924
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "59380fcc5d4e3d65dc6cceeac7157ff0f30c9cbd12088aef6f15430fafe9c730",
+        "normSha256": "394a56844f5fa9c47599ed87207601723bb865326898146a7bce71d98c0fa37f",
+        "bytes": 42971
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "player",
+      "path": "/players/jack-dyer-6244",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "7d0bc07bc3995811571910e747ebe49ee7758c70e154db5c375881ffcfc5f82d",
+        "normSha256": "5d408318c31234ffc9fcd2b40efdd14a71417eafae03645254e44f04dce71d32",
+        "bytes": 191804
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "64cd2cd370acc1600cc3c62e4d24e263abd1f8c5b4f17984581148a335e90167",
+        "normSha256": "5d408318c31234ffc9fcd2b40efdd14a71417eafae03645254e44f04dce71d32",
+        "bytes": 191806
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "club",
+      "path": "/clubs/fitzroy",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "a458de10bea9fbc95ae2064b5afcb37cc47642b870d81d154120a1852b790eb1",
+        "normSha256": "f0738ec003e8b3e38d10e35b9daaba1a38c3e9d3f419e56c93454e95ed820c06",
+        "bytes": 1249749
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "5244a6cd6d0dc391136255a48cdcea7d56a27545ade4f54b3507f0007d66d29a",
+        "normSha256": "f0738ec003e8b3e38d10e35b9daaba1a38c3e9d3f419e56c93454e95ed820c06",
+        "bytes": 1249751
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "season",
+      "path": "/seasons/1964",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "14baf4da4e0eb5ac9b8734a64327f2932e2d9b12d2dbac48ac88544da173bd2a",
+        "normSha256": "06b63b851e24da127ffaaddcc4fccc61653a6d3fa8d85b60ff61842085b2910c",
+        "bytes": 455688
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "e16cf89b78bc816a7d4f7ad691042a0dd079c716cbfa147a581555f1bda4c2f9",
+        "normSha256": "06b63b851e24da127ffaaddcc4fccc61653a6d3fa8d85b60ff61842085b2910c",
+        "bytes": 455690
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "search-no-match",
+      "path": "/search?q=zzqxv",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "06835dfe0e90faaff1318d00af1f4d3fd35260bc966b026f79ad9405dfb04941",
+        "normSha256": "8e63a68bf07fbd8ced9e5900553e6d45dcd6b11b09b39c1f9293b99a4eabd2aa",
+        "bytes": 22318
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "42422f9eac7ad84c5564dc761182749b01e9697191e95050d30bb5332ae78ca0",
+        "normSha256": "8e63a68bf07fbd8ced9e5900553e6d45dcd6b11b09b39c1f9293b99a4eabd2aa",
+        "bytes": 22320
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "about",
+      "path": "/about",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "4ac20d693f89d0b60c27a666b5b6d7040ce6cbef43482d50cbc59a43284047f3",
+        "normSha256": "99810566ad41f248918230fdfc7e6c1773f954acab3c37006d891f96fbac58f3",
+        "bytes": 25328
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "c3b5cefb812c7cb85c0c3902f9891f18c45d8f08517ed3c06f51a8f444975248",
+        "normSha256": "99810566ad41f248918230fdfc7e6c1773f954acab3c37006d891f96fbac58f3",
+        "bytes": 25330
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "2e7d2ec6236e50869a3d5921e1ce8081d87b42890e92ce17727177b7cb7ed386",
+        "normSha256": "8718c4de3581d60039ee7b0220cb144d2e63a54497fecc142a33f81414fbf973",
+        "bytes": 27658
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "6f7248d993255f3421ccd310fe173ff0846d31b454fce975d6bdb001c0df27ad",
+        "normSha256": "8718c4de3581d60039ee7b0220cb144d2e63a54497fecc142a33f81414fbf973",
+        "bytes": 27660
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "unmatched",
+      "path": "/afldb-design-check-404",
+      "audience": "public",
+      "cand": {
+        "status": 404,
+        "rawSha256": "7dcffcf0bf204c2c017c9ab1c9d6a6547e174c6a8b5ac175be800482beb2fb06",
+        "normSha256": "076ea36253004981f854d0cfb198a04bd06d59d2b4cf28a99da6d4c2119a548c",
+        "bytes": 22276
+      },
+      "base": {
+        "status": 404,
+        "rawSha256": "be2875dfd286fda4218d5a0c863d766db8f368433a2a408ec6467a1fea963d63",
+        "normSha256": "076ea36253004981f854d0cfb198a04bd06d59d2b4cf28a99da6d4c2119a548c",
+        "bytes": 22278
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "aflw",
+      "path": "/aflw",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "9af9ded9ee5a5ff6a29473539d6a391e7086717108877ec0578b59c41f61881e",
+        "normSha256": "fa300202207998e4a20240e770ba76a12c5abaf8b1d6faf780f9fd7668fa7eff",
+        "bytes": 38894
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "89f7343fb433fe836ad01159c01d202fea22516241eef13256134a8a87bd355c",
+        "normSha256": "fa300202207998e4a20240e770ba76a12c5abaf8b1d6faf780f9fd7668fa7eff",
+        "bytes": 38908
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "beta",
+      "path": "/beta",
+      "audience": "anon",
+      "cand": {
+        "status": 200,
+        "rawSha256": "74fda257ca814a41c33e865f03a731186fb4867fa8387a5fb7d0b12da78540e3",
+        "normSha256": "a861d39c2692b7e7d7c6a19550dfda998c80117e429f30dbdf18aac567b47d73",
+        "bytes": 23698
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "b42ae922456ebae4e26b36e80dd742e43bd9175dcd666f7e833292a8f20c655c",
+        "normSha256": "a861d39c2692b7e7d7c6a19550dfda998c80117e429f30dbdf18aac567b47d73",
+        "bytes": 23700
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "audience": "anon",
+      "cand": {
+        "status": 200,
+        "rawSha256": "72e20cc49f1cb7801ebfd1e8e231c45a82bf55c82442da5dabc733f146aeaca4",
+        "normSha256": "7954b695d8ff755ae77a40d1a10d1eec1f0089d05437512ab1ca656b128336a8",
+        "bytes": 22986
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "c5096dc433320369efed1f37319501d577bf751cf218e9156c5ddc05d4febef3",
+        "normSha256": "7954b695d8ff755ae77a40d1a10d1eec1f0089d05437512ab1ca656b128336a8",
+        "bytes": 22988
+      },
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": true,
+      "equalBaseP10": true
+    },
+    {
+      "name": "admin",
+      "path": "/admin",
+      "audience": "admin",
+      "cand": {
+        "status": 200,
+        "rawSha256": "8234b95f94a0015f40c79117f0449c74810c3019c8f88836b3dee34f67ee6a2d",
+        "normSha256": "40e29d3827ef91abaed82b2c9b49471c2586e485dd626dcd68015ba658fa266f",
+        "bytes": 56720
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "6d50cd0e7ac832eeeb136ccf1eb031901db64d7b38805f2fa3c03ba371e3f466",
+        "normSha256": "40e29d3827ef91abaed82b2c9b49471c2586e485dd626dcd68015ba658fa266f",
+        "bytes": 56696
+      },
+      "equalCandBase": true,
+      "p10NormSha256": "4be983607b05ff7687b00c6e861466151d565875d04a003865681e524794d33b",
+      "equalCandP10Hash": false,
+      "equalBaseP10Hash": false,
+      "addressSubstituted": {
+        "occurrences": 8
+      },
+      "equalCandP10HashSubst": false,
+      "equalBaseP10HashSubst": false
+    },
+    {
+      "name": "admin-settings",
+      "path": "/admin/settings",
+      "audience": "admin",
+      "cand": {
+        "status": 200,
+        "rawSha256": "91c2f36f8b6ccc323c6a66770f33902f54e445b747512fbdc0c0b115b09277ff",
+        "normSha256": "dd8ea253d8334ee684557fc34a458a64fc35ed1ad87db05a629b51bcda018dc9",
+        "bytes": 68296
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "8f0178a1e3ac987a95cf9589e7992c65f82c229e3180549f3edcb4d2bef9212f",
+        "normSha256": "b77ca856055f4eb96fe5f99dbf4507e5c5bb2dcf92d3cea187ec8f3ff347bcaf",
+        "bytes": 62721
+      },
+      "siteDesignSectionFound": true,
+      "candMinusSectionSha256": "2920fa6f06107b32c267e93fc59334ba5bb1e5c184da70fab325e6b9079252b8",
+      "equalCandBase": false,
+      "p10NormSha256": "ddb154f7d7ce715ef4909a9e196c0e396dfea8108edf9577ae72066a4ff8a326",
+      "equalCandP10Hash": false,
+      "equalBaseP10Hash": false,
+      "addressSubstituted": {
+        "occurrences": 1
+      },
+      "equalCandP10HashSubst": false,
+      "equalBaseP10HashSubst": true
+    }
+  ]
+}

@@ -130,18 +130,78 @@ Assert-True ($gateAt -gt 0) 'the deploy gate must run as its own step'
 Assert-True ($pinnedScript.IndexOf("`ngit fetch --prune`n") -lt $gateAt) 'the gate must run after the fetch'
 # AFLDB-ISSUE-339 R339-A: the migration child is pinned (explicit target, no exported target/DSN).
 $migrateLine = "`nenv -u AFLDB_MIGRATE_TARGET -u AFLDB_OWNER_DATABASE_URL npm run db:migrate -- --target dev`n"
+# AFLDB-ISSUE-388: the build is pinned to the gated site design (AFLDB_SITE_DESIGN); no unpinned build may remain.
+$buildLine = "`nAFLDB_SITE_DESIGN=`"`$AFLDB_SD_DESIGN`" npm run build`n"
 Assert-True ($pinnedScript.Contains($migrateLine)) 'the migration must run pinned to --target dev with the target/DSN variables removed'
 Assert-True ($pinnedScript -notmatch "(?m)^npm run db:migrate") 'no unpinned db:migrate may remain'
-foreach ($mutation in @('git switch --no-guess', $ffLine, "`nnpm ci`n", $migrateLine, "`nnpm run build`n", 'kill "$AFLDB_OLD_PID"')) {
+foreach ($mutation in @('git switch --no-guess', $ffLine, "`nnpm ci`n", $migrateLine, $buildLine, 'kill "$AFLDB_OLD_PID"')) {
   Assert-True ($pinnedScript.IndexOf($mutation) -gt $gateAt) "the gate must precede: $mutation"
 }
 Assert-True ($pinnedScript.IndexOf('afldb_pf_revalidate_before_migration') -lt $pinnedScript.IndexOf($migrateLine)) 'migration must be revalidated first'
 Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -gt $pinnedScript.IndexOf($migrateLine)) 'post-migration parity must follow the migration'
-Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -lt $pinnedScript.IndexOf("`nnpm run build`n")) 'parity must be proven before the build'
+Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -lt $pinnedScript.IndexOf($buildLine)) 'parity must be proven before the build'
 Assert-True ($pinnedScript.IndexOf("`nafldb_pf_revalidate_before_restart`n") -lt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'restart must be revalidated first'
 Assert-True ($pinnedScript.IndexOf('unset AFLDB_PF_NOW AFLDB_PF_MEMINFO') -lt $pinnedScript.IndexOf("AFLDB_PF_PHASE='execute'")) 'test-only clock/meminfo hooks must be cleared'
 Assert-True ($pinnedScript.Contains("`ntrap 'afldb_pf_finish `$?' EXIT`n")) 'the final exit status must be recorded'
+# AFLDB-ISSUE-388: the site design gate runs after the install, the migration and its parity (it needs the new revision and its
+# node_modules) and before the build; it resolves with --check only (no write), reads the SERVING design, and cannot be bypassed.
+$sdGateLabel = "echo '[deploy] >>> site design gate (after install and migration, before the build)'"
+$sdBuildLabel = "echo '[deploy] >>> build Next.js standalone output'"
+$sdGateAt = $pinnedScript.IndexOf($sdGateLabel)
+$sdBuildAt = $pinnedScript.IndexOf($sdBuildLabel)
+Assert-True ($sdGateAt -gt 0 -and $sdBuildAt -gt $sdGateAt) 'the site design gate must be its own step, before the build step'
+Assert-True ($pinnedScript.IndexOf($buildLine) -gt $sdGateAt) 'the gate must precede npm run build'
+foreach ($before in @("`nnpm ci`n", $migrateLine, "`nafldb_pf_migration_parity`n")) {
+  Assert-True ($sdGateAt -gt $pinnedScript.IndexOf($before)) "the gate must follow: $($before.Trim())"
+}
+$sdGateText = $pinnedScript.Substring($sdGateAt + $sdGateLabel.Length, $sdBuildAt - $sdGateAt - $sdGateLabel.Length)
+Assert-True ($sdGateText.Contains('./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check)"')) 'the gate must resolve the design with --check'
+Assert-True ($pinnedScript -notmatch 'resolve-site-design\.ts(?! --check\)")') 'the resolver may only run with --check before the build (a bare run writes the build record)'
+Assert-True ($sdGateText.Contains('node deploy/release.mjs site-design-gate --resolved "$AFLDB_SD_RESOLVED" --url "$AFLDB_SD_URL" --accept-site-design "$AFLDB_SD_ACCEPT"')) 'the gate must read the serving design and pass the accepted design on every run'
+Assert-True (([regex]::Matches($sdGateText, 'exit 48')).Count -ge 3) 'the gate must refuse with exit 48 on a resolver refusal, a gate refusal, a missing player and no verdict'
+Assert-True ($sdGateText -notmatch '\|\|\s*true|2>\s*/dev/null') 'the gate must not swallow a failure'
+# The gate writes nothing: every redirection in it is the `>&2` of an error message, and it runs no mutating command.
+Assert-True ($sdGateText.Replace('>&2', '').IndexOf('>') -lt 0) 'the gate must not redirect output into a file'
+foreach ($mutating in @('npm ', 'git ', 'sudo', 'systemctl', 'kill ', 'rm ', 'mv ', 'cp ', 'tee ', 'touch ', 'mkdir ')) {
+  Assert-True (-not $sdGateText.Contains($mutating)) "the gate must not run: $mutating"
+}
+Assert-True ($pinnedScript.IndexOf($sdBuildLabel) -lt $pinnedScript.IndexOf("echo '[deploy] >>> capture standalone build identity'")) 'build identity is captured after the build'
+Assert-True ($defaultScript -match "(?m)^AFLDB_SD_ACCEPT=''$" -and $defaultScript -match "(?m)^AFLDB_SD_SEASON='1964'$" -and $defaultScript -match "(?m)^AFLDB_SD_CLUB='fitzroy'$" -and
+  $defaultScript -match "(?m)^AFLDB_SD_WORKERS='4'$" -and $defaultScript -match "(?m)^AFLDB_SD_PLAYER=''$" -and $defaultScript -match "(?m)^AFLDB_SD_URL='http://127\.0\.0\.1:3100'$") 'default site design inputs are missing'
+$sdAccepted = & { . $syncScript -WhatIf -AcceptSiteDesign 'stats-desk' -SiteDesignPlayer 'jack-dyer-6244' -SiteDesignSeason 1965 -SiteDesignClub 'collingwood' -SiteDesignWorkers 2 -HealthUrl 'http://127.0.0.1:3101/api/health' *> $null; $remoteScript }
+foreach ($line in @("AFLDB_SD_ACCEPT='stats-desk'", "AFLDB_SD_PLAYER='jack-dyer-6244'", "AFLDB_SD_SEASON='1965'", "AFLDB_SD_CLUB='collingwood'", "AFLDB_SD_WORKERS='2'", "AFLDB_SD_URL='http://127.0.0.1:3101'")) {
+  Assert-True ($sdAccepted -match "(?m)^$([regex]::Escape($line))$") "the site design input was not generated: $line"
+}
+# R4-388-04: the unreachable-serving-with-accept path is the gate's alone (release.mjs site-design-gate: tests/deploy-release.test.ts
+# evaluateSiteDesignGate; the real payload end to end: tests/sync-dev-remote.test.sh). Here: the accepted design always reaches the gate.
+Assert-True ($sdAccepted.Contains('--accept-site-design "$AFLDB_SD_ACCEPT"')) 'the accepted design must reach the gate even when the serving design cannot be read'
+# After the restart and readiness: the per-worker check, before the preserved-state verification.
+$sdCheckLabel = "echo '[deploy] >>> verify the site design on every worker'"
+$sdCheckAt = $pinnedScript.IndexOf($sdCheckLabel)
+Assert-True ($sdCheckAt -gt $pinnedScript.IndexOf("echo '[deploy] >>> wait for healthy service readiness'")) 'the per-worker check must follow readiness'
+Assert-True ($sdCheckAt -lt $pinnedScript.IndexOf("echo '[deploy] >>> verify preserved state'")) 'the per-worker check must precede the preserved-state verification'
+Assert-True ($sdCheckAt -gt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the per-worker check must follow the restart'
+Assert-True ($pinnedScript.Contains('node deploy/release.mjs site-design-check --url "$AFLDB_SD_URL" --expect "$AFLDB_SD_DESIGN" --season "$AFLDB_SD_SEASON" --club "$AFLDB_SD_CLUB" --player "$AFLDB_SD_PLAYER" --workers "$AFLDB_SD_WORKERS" --expect-build "$AFLDB_BUILT_BUILD_ID"')) 'the per-worker check must name the resolved design, the workers and the built BUILD_ID'
+Assert-True ($pinnedScript.Contains('exit 49')) 'a failed per-worker check must exit 49'
+# AFLDB-ISSUE-388 (PR #41 review): the build bakes the GATED design, never a selection saved after the gate, and the record it
+# wrote is compared with that design before any restart (exit 51: the in-place tree is already replaced).
+Assert-True ($pinnedScript -notmatch '(?m)^npm run build') 'no unpinned npm run build may remain'
+$sdBakeCheck = 'node -e ''process.exit(require("./site-design.build.json").design===process.argv[1]?0:1)'' "$AFLDB_SD_DESIGN" || {'
+$sdBakeAt = $pinnedScript.IndexOf($sdBakeCheck)
+Assert-True ($sdBakeAt -gt $pinnedScript.IndexOf($buildLine)) 'the baked design must be checked after the build'
+Assert-True ($sdBakeAt -lt $pinnedScript.IndexOf("`nafldb_pf_revalidate_before_restart`n") -and $sdBakeAt -lt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the baked design must be checked before the restart'
+Assert-True ($pinnedScript.Substring($sdBakeAt, 340).Contains('exit 51; }')) 'a build that did not bake the gated design must exit 51 (the in-place tree is already replaced)'
+# PR #41 re-review: `next build` replaces .next/standalone in place and server-cluster.mjs loads every (re-)forked worker from it,
+# so the pinned resolution is proven BEFORE the build, with --check (writes nothing): exit 50, the tree untouched.
+$sdPinCheck = "`nAFLDB_SD_PIN=`"`$(AFLDB_SITE_DESIGN=`"`$AFLDB_SD_DESIGN`" ./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check)`" || AFLDB_SD_PIN=refused`n"
+$sdPinAt = $pinnedScript.IndexOf($sdPinCheck)
+Assert-True ($sdPinAt -gt $pinnedScript.IndexOf($sdBuildLabel) -and $sdPinAt -lt $pinnedScript.IndexOf($buildLine)) 'the pinned resolution must be proven in the build step, before npm run build'
+$sdPinTest = '[ "$AFLDB_SD_PIN" = "{\"design\":\"$AFLDB_SD_DESIGN\",\"source\":\"env\"}" ] || {'
+$sdPinTestAt = $pinnedScript.IndexOf($sdPinTest)
+Assert-True ($sdPinTestAt -gt $sdPinAt -and $sdPinTestAt -lt $pinnedScript.IndexOf($buildLine)) 'the pinned resolution must be compared with the gated design (source env) before the build'
+Assert-True ($pinnedScript.Substring($sdPinTestAt, 220).Contains('exit 50; }')) 'a pinned resolution that is not the gated design must exit 50 before the build'
 $assessScript = & { . $syncScript -WhatIf -Phase assess -RemoteRef 'dev-v2-main' -ExpectedBranch 'dev-v2-main' -ExpectedRevision $pin *> $null; $remoteScript }
+Assert-True (-not $assessScript.Contains('site-design-gate') -and -not $assessScript.Contains('resolve-site-design')) 'assessment must not run the site design gate'
 $assessSteps = ($assessScript -split "`n" | Where-Object { $_.StartsWith("echo '[deploy] >>> ") }) -join "`n"
 Assert-True ($assessScript.Contains("`nafldb_deploy_gate`n") -and $assessScript.Contains("`ngit fetch`n")) 'assessment must fetch (no prune) and run the gate'
 foreach ($forbidden in @('npm ci', 'npm run', 'git switch', 'afldb_checkout_pinned_revision "', 'kill "', 'git fetch --prune')) {
@@ -189,6 +249,74 @@ $pinnedGatePayload = & {
   $remotePayload
 }
 Assert-True ($pinnedGatePayload.Length -le 24000) 'the pinned ISSUE-107-gated SSH payload exceeds the enforced safety limit'
+# AFLDB-ISSUE-388: the largest generated variant (pinned, ISSUE-107 gate, accepted design change with the player check), with
+# worst-case inputs: the longest design name in SITE_DESIGN_NAMES (deploy/release.mjs), the longest club slug and a long
+# 6-digit-id player slug, plus the inputs every real execute run supplies (long backup and artifact paths, an approval window,
+# an approved ledger transition; the default RequiredConfig and ConflictTimers lists). It must keep at least 300 characters
+# of headroom for inputs this case does not model.
+$designNames = [regex]::Matches([regex]::Match((Get-Content -Raw (Join-Path $root 'deploy/release.mjs')), 'SITE_DESIGN_NAMES = Object\.freeze\(\[([^\]]+)\]').Groups[1].Value, "'([a-z-]+)'") | ForEach-Object { $_.Groups[1].Value }
+Assert-True ($designNames.Count -ge 2) 'SITE_DESIGN_NAMES could not be read from deploy/release.mjs'
+$longestDesign = $designNames | Sort-Object Length -Descending | Select-Object -First 1
+$worstWorkspace = '/mnt/ssd/afldb/workspaces/i388-p1a-dev-deploy-20261209T000000Z'
+$worstInputs = @{
+  RemoteRef = 'dev/v2-main'; ExpectedBranch = 'dev/v2-main'; ExpectedRevision = $pin; Issue107Gate = $true
+  AcceptSiteDesign = $longestDesign; SiteDesignClub = 'greater-western-sydney'; SiteDesignPlayer = 'christian-petracca-anderson-123456'
+  SiteDesignSeason = 2026; SiteDesignWorkers = 16
+  BackupDir = "$worstWorkspace/backup-20261209T000000Z"; ArtifactArchive = "$worstWorkspace/dev-app-vf-apb8d5Sn0h03utlRh0.tar"
+  ApprovalWindowStart = '2026-12-09T08:00:00+11:00'; ApprovalWindowEnd = '2026-12-09T20:00:00+11:00'
+  ExpectedLedgerBefore = 119; ExpectedLedgerAfter = 119
+}
+$largestPayload = & {
+  . $syncScript -WhatIf @worstInputs *> $null
+  $remotePayload
+}
+$largestHeadroom = 24000 - $largestPayload.Length
+Assert-True ($largestPayload.Length -le 24000) 'the largest (pinned, gated, accepted, worst-case inputs) SSH payload exceeds the enforced safety limit'
+Assert-True ($largestHeadroom -ge 300) "the largest SSH payload leaves only $largestHeadroom characters of headroom (at least 300 required)"
+Write-Output "payload base64 characters: default $($payload.Length); pinned+Issue107Gate $($pinnedGatePayload.Length); worst case (pinned, Issue107Gate, accept $longestDesign, long club/player/backup/artifact, window, ledger) $($largestPayload.Length), headroom $largestHeadroom (limit 24000)"
+
+# AFLDB-ISSUE-388 (PR #41 re-review): sync-dev.ps1 drops the helper's comment-only lines from the payload. Always proven here,
+# by bash itself: the shipped copy has no comment line and defines the same functions (declare -f prints bodies without
+# comments) and the same AFLDB_PF_* variables as deploy/sync-dev-remote.sh, so no command line or string content was lost.
+# Two mutated copies (one function line, one variable line dropped) must be told apart, so the proof is not vacuous.
+$shippedHelper = & { . $syncScript -WhatIf *> $null; $remoteHelper }
+$fileHelper = [IO.File]::ReadAllText((Join-Path $root 'deploy/sync-dev-remote.sh')) -replace "`r`n", "`n"
+Assert-True ($shippedHelper -notmatch '(?m)^[ \t]*#') 'the shipped helper still holds a comment-only line'
+Assert-True ($shippedHelper.Length -lt $fileHelper.Length) 'the shipped helper was not reduced'
+# declare -f / declare -p (whole records, so multi-line values compare in full) cover everything only while the helper's top level is function definitions and AFLDB_PF_* assignments.
+$topLevelOther = @(($fileHelper -split "`n") | Where-Object { $_ -match '^\S' -and $_ -notmatch '^(#.*|\}|[a-z_0-9]+\(\) \{( .*)?|AFLDB_PF_[A-Z_0-9]+=.*)$' })
+Assert-True ($topLevelOther.Count -eq 0) "deploy/sync-dev-remote.sh has top-level lines the equivalence proof does not cover: $($topLevelOther -join ' | ')"
+$helperProbeDir = Join-Path ([IO.Path]::GetTempPath()) ('afldb-helper-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $helperProbeDir | Out-Null
+try {
+  $noBom = [Text.UTF8Encoding]::new($false)
+  $shippedLines = $shippedHelper -split "`n"
+  $dropFunctionLine = [Array]::IndexOf($shippedLines, ($shippedLines | Where-Object { $_ -match '^\s+local ' } | Select-Object -First 1))
+  $dropVariableLine = [Array]::IndexOf($shippedLines, 'AFLDB_PF_FAILS=0')
+  Assert-True ($dropFunctionLine -ge 0 -and $dropVariableLine -ge 0) 'the helper mutation anchors were not found'
+  $copies = [ordered] @{
+    'file.sh' = $fileHelper; 'shipped.sh' = $shippedHelper
+    'drop-function-line.sh' = (($shippedLines | Select-Object -Index (0..($shippedLines.Count - 1) | Where-Object { $_ -ne $dropFunctionLine })) -join "`n")
+    'drop-variable-line.sh' = (($shippedLines | Select-Object -Index (0..($shippedLines.Count - 1) | Where-Object { $_ -ne $dropVariableLine })) -join "`n")
+  }
+  foreach ($copy in $copies.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $helperProbeDir $copy.Key), $copy.Value, $noBom) }
+  $probe = @'
+export PATH="/usr/bin:/bin:$PATH"
+defs() { ( . "$1" && declare -f && n="$(compgen -v AFLDB_PF_)" && test -n "$n" && declare -p $n ); }
+base="$(defs file.sh)" || exit 2
+test "$(printf '%s\n' "$base" | grep -c '^afldb_[a-z_0-9]* () $')" -gt 20 || exit 3
+for copy in shipped.sh drop-function-line.sh drop-variable-line.sh; do
+  if [ "$(defs "$copy")" = "$base" ]; then echo "$copy equal"; else echo "$copy different"; fi
+done
+'@
+  [IO.File]::WriteAllText((Join-Path $helperProbeDir 'probe.sh'), $probe, $noBom)
+  Push-Location $helperProbeDir
+  try { $probeOut = (& $bash --norc --noprofile probe.sh) -join ';'; $probeExit = $LASTEXITCODE } finally { Pop-Location }
+  Assert-True ($probeExit -eq 0) "the helper equivalence probe failed to run (exit $probeExit)"
+  Assert-True ($probeOut -ceq 'shipped.sh equal;drop-function-line.sh different;drop-variable-line.sh different') "the shipped helper is not equivalent to deploy/sync-dev-remote.sh, or the proof is vacuous: $probeOut"
+} finally {
+  Remove-Item -LiteralPath $helperProbeDir -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 # -RestartMethod respawn: one explicit restart method with no sudo invocation anywhere in the generated script.
 $respawnScript = & {
@@ -223,7 +351,8 @@ foreach ($mutation in @('git switch --no-guess', $ffLine, "`nnpm ci`n", $migrate
 Assert-True (([regex]::Matches($migrateOnlyScript, [regex]::Escape($migrateLine))).Count -eq 1) 'migration-only: exactly one pinned migration child'
 Assert-True ($migrateOnlyScript -notmatch '(?m)^(env [^\n]*)?npm run db:migrate(?! -- --target dev$)') 'migration-only: no other db:migrate form'
 Assert-True ($migrateOnlyScript.IndexOf("`nafldb_pf_revalidate_before_migration`n") -lt $moMigrate -and $moMigrate -lt $moParity) 'migration-only: revalidate, migrate, parity in that order'
-Assert-True ($migrateOnlyScript -notmatch '(?m)^npm run build') 'migration-only: no build'
+Assert-True ($migrateOnlyScript -notmatch '(?m)^(AFLDB_SITE_DESIGN=\S+ )?npm run build') 'migration-only: no build'
+Assert-True (-not $migrateOnlyScript.Contains('site-design-gate') -and -not $migrateOnlyScript.Contains('site-design-check')) 'migration-only: no build, so no site design gate or check'
 foreach ($forbidden in @('kill "$AFLDB_OLD_PID"', 'sudo', "`nafldb_pf_revalidate_before_restart`n", 'systemctl restart', 'built BUILD_ID:')) {
   Assert-True (-not $migrateOnlyScript.Contains($forbidden)) "migration-only must not contain: $forbidden"
 }
@@ -247,7 +376,7 @@ Assert-True ($remoteSource.Contains("AFLDB_PF_MIGRATION_NAME_RE='^([0-9]+)_([A-Z
 
 $tempScript = Join-Path ([IO.Path]::GetTempPath()) ("afldb-sync-dev-{0}.sh" -f [guid]::NewGuid())
 try {
-  foreach ($generated in @($defaultScript, $pinnedScript, $assessScript, $respawnScript, $migrateOnlyScript)) {
+  foreach ($generated in @($defaultScript, $pinnedScript, $assessScript, $respawnScript, $migrateOnlyScript, $sdAccepted)) {
     [IO.File]::WriteAllText($tempScript, $generated, [Text.UTF8Encoding]::new($false))
     & $bash -p -n $tempScript
     Assert-True ($LASTEXITCODE -eq 0) 'generated remote Bash script failed syntax validation'

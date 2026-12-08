@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-08T10:52:36.255Z",
+  "cand": {
+    "base": "http://127.0.0.1:3891",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/04b2c645671e94ee.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 8902,
+        "decodedBytes": 47296,
+        "decodedSha256": "a2f277b41808c74bbd68830787520ac84333dc768e83ad3226f3b47af7a7b34b"
+      }
+    ],
+    "totalTransferred": 8902,
+    "totalDecoded": 47296
+  },
+  "base": {
+    "base": "http://127.0.0.1:3892",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/b99cbb581759dab0.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 8752,
+        "decodedBytes": 46452,
+        "decodedSha256": "3adcfbd71941a7e56f4f2968604a5e1ec3eb88d8aea9eb4780b695abf4e2f82a"
+      }
+    ],
+    "totalTransferred": 8752,
+    "totalDecoded": 46452
+  },
+  "addedTransferred": 150,
+  "addedDecoded": 844
+}

@@ -1,0 +1,24 @@
+{
+  "cand": {
+    "workspace": "/mnt/ssd/afldb-i388-p1a-cand-20261208T1044Z",
+    "buildId": "pLVrj6p44mta7HW1dDrjc",
+    "siteDesignBuildRecord": {
+      "design": "classic",
+      "source": "db",
+      "readAt": "2026-12-08T10:47:57.038Z"
+    },
+    "typecheckBeforeBuildLogTail": [
+      "",
+      "Generating route types...",
+      "✓ Types generated successfully"
+    ],
+    "directNextBuildRefusal": "Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` directly."
+  },
+  "base": {
+    "workspace": "/mnt/ssd/afldb-i388-p1a-base-20261208T1029Z",
+    "buildId": "cLZOWZfdsKG25L2I62cws",
+    "siteDesignBuildRecord": null,
+    "typecheckBeforeBuildLogTail": null,
+    "directNextBuildRefusal": null
+  }
+}
