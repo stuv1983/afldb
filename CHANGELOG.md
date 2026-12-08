@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-385 resolved (8 December 2026)
+
+- DEV's `.env` defines `AFLDB_DEV_DATABASE_URL` (the restricted `afldb_app` login), so DraftGuru DEV gate checks no longer fall back to the owner login. With migration 119 already on DEV, a read-only `plan --target dev` through it reads every table it needs.
+
 ### ISSUE-387: catch-up alarm in the streamanator settle check (8 December 2026; not installed)
 
 - `deploy/afldb-settle-check.sh` (the hourly settle check run on streamanator) now also alarms when its previous run is more than 2 hours old or the last successful off-host pull is more than 26 hours old, so an outage of the monitoring host is reported once it is back. The settle check and its log are unchanged. Install is a separate owner step.

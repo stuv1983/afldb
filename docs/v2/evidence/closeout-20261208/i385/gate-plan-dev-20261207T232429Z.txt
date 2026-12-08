@@ -1,0 +1,110 @@
+current_user/database via AFLDB_DEV_DATABASE_URL: afldb_app afldb_dev
+AFLDB DraftGuru bridge import gate -- plan --link-only (read-only, afldb_dev only) [target=dev]
+  lineage  : v3-r20261206
+  snapshot : annual-html-20260826 (ASSERTED against the target's stored identity notes; no Stage A page, manifest or parsed artefact opened)
+  write set: draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+  write set: draft_picks -> player_id, link_status_value, match_method, confidence_notes
+  write set: external_identities -> player_id, status, match_method
+  child    : data/reference/draftguru-person-bridge-20260918-v3-r20261206.afldb_dev.json fda204ffac746285...
+  parent   : data/reference/draftguru-person-bridge-20260918-v3.json (parent_sha256 chain verified)
+
+1. plan: inputs
+  PASS  1.1 child sha256 pinned
+  PASS  1.2 bridges[] loads through the importer's load_bridge
+  PASS  1.3 no withheld person appears in bridges[]
+  PASS  1.4 neither rejected identity appears in bridges[] or the parent
+  PASS  1.5 every rejected person is withheld different_person_wrong_href
+  PASS  1.6 every target_not_registered person has its identity in the parent
+  PASS  1.7 link-only: accepted + withheld partition the whole population exactly
+  PASS  1.8 link-only: the child names its pinned source-evidence parent
+
+2. read-only connection
+  PASS  2.1 server confirms transaction_read_only=on and default_transaction_read_only=on
+  PASS  2.2 current_database() is afldb_dev
+  PASS  2.3 session TimeZone is UTC (digest stability)
+  PASS  2.4 the target's live decisions are consistent (read_live_decisions)
+
+3. target state
+  PASS  3.1 draftguru draft_persons population is 5057
+  PASS  3.2 draftguru draft_picks population is 6810
+  PASS  3.3 no duplicate draftguru person url or pick key stored
+  PASS  3.4 every stored draftguru pick carries its person's player_id
+  WARN  1 live player_link_resolutions decision(s) on draftguru picks are in force and outrank the ledger and the bridge (importer step 1)
+        import_batches_before: 9 (draftguru batches now; max id 182)
+        import_batches_expected_after: 10 (pass import_batches_before as --expect-batches-before to verify)
+
+4. registration (importer HALT conditions and child staleness)
+  PASS  4.1 every bridge target is registered exactly once (else the importer HALTs)
+  PASS  4.2 no target_not_registered identity has since become registered (child not stale)
+  PASS  4.3 no stored draftguru person reaches a rejected AFL Tables identity
+
+5. the importer's decision, replayed (apply_authority, seeding forbidden)
+  PASS  5.1 apply_authority completes without a HALT
+  PASS  5.2 no live decision overrides the tracked ledger
+  PASS  5.3 authority: bridge + decided persons in the bridge == bridges.length
+  PASS  5.4 authority: ledger == the tracked ledger's decision count (+ live decisions)
+  PASS  5.5 nothing would be seeded
+  PASS  5.6 no canonical player is claimed by two DraftGuru persons after the import
+  PASS  5.7 every expected person state is in the allowed vocabulary
+  PASS  5.8 both rejected persons compute to unlinked
+  PASS  5.9 every withheld person computes to unlinked-by-bridge
+
+6. classification: stored vs expected
+        persons.newly_linked: 0
+        persons.already_agreeing_linked_human: 5
+        persons.already_agreeing_linked_bridge: 3559
+        persons.already_agreeing_unlinked: 1492
+        persons.link_dropped: 0
+        persons.relinked: 0
+        persons.link_metadata_change: 1
+        persons.unexpected_link_change: 0
+        persons.missing: 0
+        persons.extra: 0
+        persons.nonlink_change: 0
+        persons.dg_person_id_permutation: 0
+        picks.missing: 0
+        picks.extra: 0
+        picks.link_change: 1
+        picks.nonlink_change: 0
+        identities.missing: 0
+        identities.extra: 0
+        identities.link_change: 1
+        identities.other_change: 0
+  PASS  6.1 no person missing from or extra to the target
+  PASS  6.2 no pick missing from or extra to the target
+  FAIL  6.3 no conflicting link change (dropped / relinked / metadata / unexpected) -- dropped [], relinked [], metadata ['https://www.draftguru.com.au/players/gary_stevens/1'], unexpected []
+  PASS  6.4 link-only: the draft_persons write set is exactly the person link columns and disjoint from every non-link column
+  PASS  6.4a link-only: no non-link person column differs from the stored row
+  PASS  6.5 dg_person_id is not permuted
+  PASS  6.6 link-only: the draft_picks write set is exactly the pick link columns, disjoint from every non-link column, and never names import_batch_id
+  PASS  6.6a link-only: no non-link pick column differs from the stored row
+  PASS  6.7 link-only: the external_identities write set is exactly (player_id, status, match_method) and never names notes
+  PASS  6.7a link-only: all 5057 stored identity notes are exactly 'stage_a_snapshot=annual-html-20260826' (the label this run asserts)
+  PASS  6.7b link-only: no identity row is missing, extra or changed outside the link columns
+  FAIL  6.8 external_identities link changes are exactly the newly linked persons -- 1 vs 0
+  FAIL  6.9 pick link changes belong exactly to the newly linked persons -- 1 persons vs 0
+  PASS  6.10 no active manual selection would be re-created or rewritten
+  PASS  6.11 newly linked + already bridge-linked == every non-decided bridge person
+
+7. hashes and totals
+        after_state_sha256: 1bfc6ba305b0612b53721b662affab4cf7a3da7f04249a2e1ed2dfa8ae5be4b4
+        picks_after_sha256: e9f5aba07addf589f8006b63565a9d7bcf9f9d25d86f93c1289321c41f85184e
+        newly_linked_sha256: d4a65f47e71b072f0cfae78a2e014945f5f02af93d27698033ce95de3464afca
+        changes_sha256: 33cdab9c510d15d429e8cb37f25392348f9d0fc8338af0178a2de04032b2ddfa
+        baseline_sha256: 0b1a6e679bac58c74e73e632275d1168a5a44270595a5f1fca5cf491ad2058bf
+        changes (persons whose link state differs now vs after): 1
+        totals_after: {"linked_persons": 3565, "linked_picks": 5214, "persons_by_status_method": {"resolved|draftguru_explicit_admin_decision": 6, "unique|draftguru_person_page_afltables_bridge": 3559, "unmatched|": 1491, "unmatched|draftguru_explicit_admin_decision": 1}, "pick_capability_pct": 76.56, "picks_by_status": {"resolved": 6, "unique": 5208, "unmatched": 1596}}
+        baseline: {"clubs": {"count": 24, "md5": "e00c7e012447e038fb1235cff85fc197"}, "data_overrides": {"count": 122, "md5": "1a209d8c9cc368726cd0beef9e7367e4"}, "draft_persons_draftguru_nonlink": {"count": 5057, "md5": "c0f0ff04335dd6e3c9e7b997d6ef108a"}, "draft_persons_not_draftguru": {"count": 0, "md5": "d41d8cd98f00b204e9800998ecf8427e"}, "draft_picks_draftguru_batch_ids": {"count": 6810, "md5": "02e3997ce34eafba599fb5e366a8d4b5"}, "draft_picks_draftguru_nonlink": {"count": 6810, "md5": "6580890fbc12be78cdbd9537f3e59932"}, "draft_picks_not_draftguru": {"count": 0, "md5": "d41d8cd98f00b204e9800998ecf8427e"}, "external_identities_draftguru_nonlink": {"count": 5057, "md5": "018b16cefaa4c1caee374c18cdf8c223"}, "external_identities_not_draftguru": {"count": 14262, "md5": "3084951b12deb932088d9c8175f7c36e"}, "player_career_stats": {"count": 13363, "md5": "9e16c0d180058c9cdf32dded335496d1"}, "player_link_resolutions": {"count": 53, "md5": "9d9a7092486933451c6bdd21975a6b4e"}, "players": {"count": 13365, "md5": "9f4dabe59117a31b96952c526acd9ecb"}, "sources": {"count": 14, "md5": "6c0db5191ebfb2bbacf8d92cec92910f"}}
+
+8. plan verdict
+  FAIL  8.1 the only change is newly linked persons (and their picks / identity rows)
+        import_batches_before: 9
+        import_batches_expected_after: 10
+
+summary_sha256: c3c346c39630e145bb837587589ba6dbd6df05be8934f9f8d5cc5c382505ef15
+PLAN: REFUSED -- 4 check(s) failed:
+  - 6.3 no conflicting link change (dropped / relinked / metadata / unexpected)
+  - 6.8 external_identities link changes are exactly the newly linked persons
+  - 6.9 pick link changes belong exactly to the newly linked persons
+  - 8.1 the only change is newly linked persons (and their picks / identity rows)
+gate rc=1

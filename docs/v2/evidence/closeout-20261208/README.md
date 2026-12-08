@@ -144,10 +144,31 @@ The evidence each supports is already recorded in `docs/v2/evidence/issue348-loa
 
 On streamanator as `arm`, after the 9 Dec 03:10 pull has an `END … rc=0` line (otherwise the first run alarms on the stale pull):
 
-1. Confirm the installed file is the old kit: `sha256sum ~/afldb-ops/afldb-settle-check.sh` = `c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896`; keep it as `~/afldb-ops/state/afldb-settle-check.sh.pre-387`.
-2. Copy `deploy/afldb-settle-check.sh` from the merged commit to `~/afldb-ops/afldb-settle-check.sh` (mode 644, as now); `sha256sum` = `8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56`. Not between :15 and :19 past the hour. The crontab line stays as is.
+0. **Install gate (added 8 Dec, later):** `bash install-gate.sh` ([`i387/install-gate.sh`](i387/install-gate.sh), read-only) must print `VERDICT GO`. It checks G1 the installed kit is still `c6467ff4…` with no `.pre-387` copy; G2 a pull run started on or after 2026-12-08T16:00Z (the 9 Dec 03:10 AEDT run) ended `rc=0`, with no failed `END` after it; G3 that run `VERIFIED` an `afldb_prod-20261209-*.dump`; G4 the newest good pull is under 24 h old; G5 the last `settle-check.log` line is under 90 min old; G6 the minute is not :15–:19. It also reports, without gating, whether the 8 Dec dump was backfilled (ISSUE-352) and any `alarms.log` entry after the 8 Dec probe, which must be read before installing. **That evidence, G1–G6 PASS, is what permits the install.** If G2 or G3 fails, do not install: the pull itself is the problem (ISSUE-352), and the old kit stays in place.
+1. Confirm the installed file is the old kit: `sha256sum ~/afldb-ops/afldb-settle-check.sh` = `c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896`; keep it as `~/afldb-ops/state/afldb-settle-check.sh.pre-387` (`cp -p`).
+2. Copy `deploy/afldb-settle-check.sh` from the merged commit (`c9edcd15`) to `~/afldb-ops/afldb-settle-check.sh` and keep the installed file's mode, **700** (measured 8 Dec; this line said 644 before, which was wrong); `sha256sum` = `8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56`. Not between :15 and :19 past the hour. The crontab line stays as is (cron runs it with `/bin/sh`, so the mode does not matter to cron).
 3. Deliberate test (no production SSH): a temp state dir holding `settle-check.log` with one line three hours old and a copy of `offhost-pull.log`; a stub `ssh` first on `PATH` that prints `AFLDB_SETTLE_STATUS OK`; run the installed script with `AFLDB_OPS_STATE=<temp>` and the crontab's `AFLDB_ALARM_CMD`. Expect exit 1 and one email "AFLDB monitor gap detected …". The owner confirms receipt; then remove the temp dir.
 4. Watch the next :17 run: a new `rc=0` line in `settle-check.log`, nothing new in `settle-catchup.log`.
 
 Rollback: copy `state/afldb-settle-check.sh.pre-387` back (sha256 `c6467ff4…`). The new state files (`settle-catchup.log`, `settle-catchup-pull.alarmed`) are ignored by the old script.
 
+**Rehearsal of this procedure, 8 Dec 2026 10:33 AEDT (disposable, streamanator `/mnt/ssd/afldb/workspaces/i387-install-rehearsal-20261208`, 396 KB):** steps 1–4 and the rollback run against a copy of `~/afldb-ops` and copies of the real logs, with a stub `ssh` and a stub alarm command that writes to a file (no email sent). [`i387/rehearse.sh`](i387/rehearse.sh) → [`i387/rehearsal.out`](i387/rehearsal.out): **24/24 PASS**. T0, installing now (before the 9 Dec pull), exits 1 with one alarm, "last successful off-host pull ended 2026-12-06T16:10:08Z" (31 h), and does not repeat it the next hour: this is why the install waits for the pull. T1, after a good pull (synthetic `END … rc=0` at 8 Dec 16:10Z), exits 0 with no alarm. T2, the step 3 deliberate test, exits 1 with exactly one message, subject "AFLDB monitor gap detected at …", "180 min ago (limit 120 min): hourly runs were missed", and no pull finding. T3, step 4, exits 0 with `settle-catchup.log` unchanged. Rollback restores `c6467ff4…` and the old kit exits 0 on the new state files. The real kit, `settle-check.log`, `offhost-pull.log`, `alarms.log` and the crontab hash the same before and after. The gate itself: [`i387/gate-test.out`](i387/gate-test.out), NO-GO on the real state at 10:34 AEDT (G2–G4: no 9 Dec run yet, last good pull 31 h old), GO on a synthetic good-pull fixture, NO-GO when a later failed `END` follows. Hashes: [`i387/SHA256SUMS`](i387/SHA256SUMS). The real deliberate test (step 3, real `alarm-email.sh`) and the owner's receipt are still needed.
+
+## 10. Item 5 executed: ISSUE-385 DEV setup (8 Dec 2026)
+
+Owner: "I approve item 5: the 385 DEV setup". `AFLDB_DEV_DATABASE_URL` added to DEV's `.env` from the existing `afldb_app` `DATABASE_URL` on the host (backup `.env.bak-pre385-20261207T232429Z`); read-only gate plan through it: [`i385/gate-plan-dev-20261207T232429Z.txt`](i385/gate-plan-dev-20261207T232429Z.txt). Details and the expected REFUSED verdict: the ISSUE-385 entry in `issues.md`. ISSUE-385 resolved.
+
+## 11. Open-issues work pass, 8 Dec 2026 (later; branch `claude/open-issues-20261208` from `96e937ae`)
+
+Owner brief: work every open issue as far as existing approvals allow; local commits and disposable streamanator work
+only. Nothing installed, deployed, pushed or written on DEV or production. Open: 332, 350, 351, 352, 357, 362, 367, 376,
+383, 384, 387; none closed.
+
+- **387:** §9 rehearsed (24/24) and gated by [`i387/install-gate.sh`](i387/install-gate.sh); details in §9 and the
+  ISSUE-387 entry.
+- **357:** [`i357/assess-phase-a.sh`](i357/assess-phase-a.sh), the 20 Dec assessment summariser, tested on fixtures
+  ([`i357/SHA256SUMS`](i357/SHA256SUMS)).
+- **383/384:** [`RELEASE-DATA-STEPS-383-384.md`](RELEASE-DATA-STEPS-383-384.md), the production data steps after the
+  successor release.
+- **Handoff items 6–9** (332 G0b record, 362 R5 option, 350 date, 351 endpoint) are owner decisions not yet given;
+  nothing in this pass depends on them except the release chain behind 351.

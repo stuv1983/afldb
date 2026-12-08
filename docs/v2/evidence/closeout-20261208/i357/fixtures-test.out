@@ -1,0 +1,41 @@
+7e295e10afdcad882b122b22dd466bafbc425ffd5c0ee00174f18a6e6fad0849  /tmp/assess-phase-a.sh
+GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0)
+### F1 clean 14 days (1345 runs)
+runs 1345
+window 2026-12-06T13:37:00+1100 .. 2026-12-20T13:37:00+1100 (14.0 days); expected at 15 min 1345; missed ticks (gap > 20 min) 0
+rc=0 1345
+mode=dry-run 1345
+target 1345 /home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app
+elapsed_s max 2; over 300 s: 0
+would delete entries first 3 last 16 max 16; disk_KiB first 160 last 1504 max 1504
+exit=0
+### F2 a 4 h outage, one rc=1, one delete-mode run, one slow run, a second target
+runs 121
+window 2026-12-06T13:37:00+1100 .. 2026-12-10T02:10:20+1100 (3.5 days); expected at 15 min 339; missed ticks (gap > 20 min) 2
+  gap 255 min before 2026-12-07T18:37:00+1100
+  gap 3048 min before 2026-12-10T02:10:20+1100
+rc=0 120
+rc=1 1
+FLAG 1 run(s) with rc=1
+mode=delete 1
+FLAG 1 run(s) with mode=delete in Phase A
+mode=dry-run 120
+target 1 /other
+target 120 /home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app
+FLAG 2 distinct targets (a release change during Phase A moves the target; check it matches the serving release)
+elapsed_s max 301; over 300 s: 1
+FLAG 1 run(s) over 300 s
+would delete entries first 3 last 0 max 3; disk_KiB first 160 last 0 max 259
+FLAG 2 missed tick(s)
+exit=0
+### F3 the real first-run line, -o cat form (no timestamp)
+runs 1
+FLAG no timestamps (use -o short-iso); gaps not measured
+rc=0 1
+mode=dry-run 1
+target 1 /home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU/.next/standalone/.next/server/app
+elapsed_s max 1; over 300 s: 0
+would delete entries first 3 last 3 max 3; disk_KiB first 160 last 160 max 160
+### F4 empty
+FLAG no afldb-isr-prune summary lines on stdin
+exit=1
