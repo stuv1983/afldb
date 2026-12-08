@@ -230,6 +230,16 @@ function signPreviewClaim(adminId: string, design: string, exp: number, secret: 
   return `${b64u(payload)}.${b64u(mac)}`;
 }
 
+/** A beta-access claim, exactly as the capture spec mints it, for a signed-out reader of a public page. */
+function signBetaClaim(secret: string): string {
+  const payload = Buffer.from(JSON.stringify({
+    v: 1, kind: 'beta', sub: 'probe', exp: Math.floor(Date.now() / 1000) + 3600,
+    epoch: Number(process.env.AFLDB_E2E_BETA_EPOCH ?? 1),
+  }));
+  const mac = createHmac('sha256', secret).update(payload).digest();
+  return `${b64u(payload)}.${b64u(mac)}`;
+}
+
 function adminIdOf(claimValue: string): string {
   const raw = decodeURIComponent(claimValue);
   const payload = JSON.parse(Buffer.from(raw.split('.')[0], 'base64url').toString('utf8')) as {
@@ -530,7 +540,12 @@ test.describe('site design sign-out @signout', () => {
       expect(after.draft, `${DRAFT_COOKIE} cleared by sign-out`).toBeUndefined();
       expect(after.claim, `${CLAIM_COOKIE} cleared by sign-out`).toBeUndefined();
 
-      // In-page link to / (the brand link) from the login page.
+      // In-page link to / (the brand link) from the login page. Signed out, `/` is behind the beta gate,
+      // whose redirect leaves loopback (to AFLDB_BASE_URL), so the reader holds beta access, as a
+      // beta reader would. Only the sign-in is gone; the witness check is unchanged.
+      const secret = process.env.AFLDB_E2E_SESSION_SECRET;
+      expect(secret, 'AFLDB_E2E_SESSION_SECRET is not set').toBeTruthy();
+      await admin.addCookies([{ name: 'afldb_beta', value: signBetaClaim(secret!), url: test.info().project.use.baseURL! }]);
       await mark(page);
       await page.locator('a.brand').first().click();
       await page.waitForURL((u) => new URL(u).pathname !== '/admin/login');

@@ -70,7 +70,11 @@ EOF
     node "$K/html-compare.cjs" "$C/p1a/html.json" ;;
   css) node "$K/css-bytes.cjs" "$C/repo" "http://127.0.0.1:$PC" "$B/repo" "http://127.0.0.1:$PB" "$C/p1a/css-bytes.json" ;;
   pw-cand) AFLDB_E2E_CAPTURE_BANNER=1 pw "$C/repo" "http://localhost:$PC" "$C/p1a/pw-cand" "$C/repo" --project=site-design-signout 2>&1 | tee "$C/p1a/pw-cand.log" ;;
-  pw-base) pw "$C/repo" "http://localhost:$PB" "$C/p1a/pw-base" "$B/repo" --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$C/p1a/pw-base.log" ;;
+  # Re-run of the preview suite alone, then sign-out last (its own dependencies already ran in pw-cand).
+  pw-preview) pw "$C/repo" "http://localhost:$PC" "$C/p1a/pw-cand" "$C/repo" --project=site-design-preview 2>&1 | tee "$C/p1a/pw-preview.log" ;;
+  pw-signout) { pw "$C/repo" "http://localhost:$PC" "$C/p1a/pw-cand" "$C/repo" --project=setup \
+                && pw "$C/repo" "http://localhost:$PC" "$C/p1a/pw-cand" "$C/repo" --project=site-design-signout --no-deps; } 2>&1 | tee "$C/p1a/pw-signout.log" ;;
+  pw-base)pw "$C/repo" "http://localhost:$PB" "$C/p1a/pw-base" "$B/repo" --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$C/p1a/pw-base.log" ;;
   routes) for W in "$C" "$B"; do awk '/^Route \(app\)/,/^$/' "$W/p1a/build-output.log" > "$W/p1a/route-table.txt"; wc -l < "$W/p1a/route-table.txt"; done
           diff "$B/p1a/route-table.txt" "$C/p1a/route-table.txt" || true ;;
   revoke) node "$K/admin-sessions.cjs" "$C/repo" "$S/admin.email" --revoke | tee "$C/p1a/admin-sessions-revoke.json" ;;
