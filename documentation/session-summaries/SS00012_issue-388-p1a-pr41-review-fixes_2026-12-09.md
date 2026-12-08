@@ -17,6 +17,10 @@ Orchestrator run `issue388-p1a-fix-20261209` (T3). Returns: `.phaneslight/return
   re-forked workers load; now a pinned `--check` proof before the build (50) and the post-build check as 51 with an
   accurate message (`5f79719a`). Payload largest 23,944. Host sync-dev-remote 101/101. Closure re-run on the delta
   (return 03).
+- PR41-R2 (second re-review): payload headroom 56 with short inputs only (23,968 with long ones). `sync-dev.ps1` now drops
+  the helper's comment-only lines (`fc097961`): worst case 20,348, headroom 3,652; the static test requires ≥ 300 with the
+  longest design name and long club/player slugs; a remote case proves `declare -f`/`declare -p` equality. Host
+  sync-dev-remote 102/102. Closure on the delta (return 04).
 - PR41-3: `release.mjs` `adoptSiteDesign` (record, disagreement, env-unready, stale-record refusal).
 - Tests: focused vitest 372; Linux deploy-release 80/80, sync-dev-remote 98/98; static PASS; typecheck; lint ratchet.
 - Visual: 3 captures in `reports/ui-evidence/2026-12-09-issue388-p1a-fix/`, hashes in

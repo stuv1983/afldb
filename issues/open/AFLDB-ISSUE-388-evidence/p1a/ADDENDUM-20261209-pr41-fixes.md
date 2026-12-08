@@ -76,3 +76,19 @@ that DEV is in a mixed state and must be rebuilt or restored. Exit meanings and 
 
 No application code changed in this follow-up, so the build, captures and the other suites above stand. No database
 access, no admin sign-in and no server was started for it.
+
+## Second re-review follow-up (9 December 2026, PR41-R2)
+
+The pre-build proof had left 56 characters of the 24,000 SSH argument limit, measured with short test inputs only. With
+worst-case inputs (pinned, ISSUE-107 gate, `-AcceptSiteDesign club-archive`, `-SiteDesignClub greater-western-sydney`,
+`-SiteDesignPlayer christian-petracca-anderson-123456`, season 2026, 16 workers) the payload was 23,968. Commit `fc097961`
+drops the remote helper's comment-only lines from the payload; no command or check is removed, and the remote suite proves
+the shipped copy defines the same functions and variables as `deploy/sync-dev-remote.sh`.
+
+| Check | Result |
+|---|---|
+| SSH payload (base64 characters, limit 24,000) | default 20,100; pinned + ISSUE-107 gate 20,300; worst case 20,348 (was 23,968; 3,620 reclaimed; headroom 3,652, test requires ≥ 300) |
+| `tests/sync-dev-static.test.ps1` (workstation) | PASS |
+| `tests/sync-dev-remote.test.sh` (DEV host, same workspace, checkout at `fc097961`, payloads re-exported to `kit/gen3`) | 102/102: the 101 earlier cases unchanged plus the shipped-helper equivalence case (16 ISSUE-388 cases) |
+
+No application code changed; no database access, admin sign-in or server for this follow-up.
