@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-388 P1a: site design plumbing, no visible change (8 December 2026; local branch, not merged or deployed)
+### ISSUE-388 P1a: site design plumbing, no visible change (8 December 2026; deployed to DEV 9 December 2026 as BUILD_ID `LPCOx097BYPjR0eN-kt7c` through `sync-dev.ps1`; not merged; not on production)
 
 - New `site.frontend_design` setting (Classic, Footy Record, Stats Desk, Club Archive; only Classic is ready to publish) with its own "Site design" section on `/admin/settings`. Saving records the design for the next release; the live design is fixed at build time (`npm run build` resolves it into `site-design.build.json`, and a direct `next build` refuses).
 - A super admin can preview any design: a signed two-hour claim plus Next Draft Mode, a "Preview" banner with an Exit button, full page loads on start, exit and sign-out, and no effect on cached pages. Unmatched `/admin/...` and `/beta/...` URLs now return the 404 page dynamically.

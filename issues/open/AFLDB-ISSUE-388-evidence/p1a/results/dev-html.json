@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-08T23:36:47.605Z",
+  "base": "http://localhost:3100",
+  "buildId": "LPCOx097BYPjR0eN-kt7c",
+  "browser": {
+    "name": "chromium",
+    "version": "151.0.7922.34"
+  },
+  "routes": [
+    {
+      "name": "home",
+      "path": "/",
+      "audience": "public",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "build": "LPCOx097BYPjR0eN-kt7c",
+      "worker": "3",
+      "bytes": 42969,
+      "rawSha256": "8bd13b3331164da8f99d4be6c36884cfe63ea9b542f3bcbb1464c127a68bcb47",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false
+      },
+      "classic": true,
+      "normSha256": "394a56844f5fa9c47599ed87207601723bb865326898146a7bce71d98c0fa37f",
+      "candNormSha256": "394a56844f5fa9c47599ed87207601723bb865326898146a7bce71d98c0fa37f",
+      "equalToP1aCandidate": true
+    },
+    {
+      "name": "about",
+      "path": "/about",
+      "audience": "public",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=31536000",
+      "build": "LPCOx097BYPjR0eN-kt7c",
+      "worker": "3",
+      "bytes": 25328,
+      "rawSha256": "7ec6e3ae128a425ffadd96e23f08faefb6b963ff5eb695f496ff3e4307dc03be",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false
+      },
+      "classic": true,
+      "normSha256": "99810566ad41f248918230fdfc7e6c1773f954acab3c37006d891f96fbac58f3",
+      "candNormSha256": "99810566ad41f248918230fdfc7e6c1773f954acab3c37006d891f96fbac58f3",
+      "equalToP1aCandidate": true
+    },
+    {
+      "name": "beta",
+      "path": "/beta",
+      "audience": "anon",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "build": "LPCOx097BYPjR0eN-kt7c",
+      "worker": "3",
+      "bytes": 23698,
+      "rawSha256": "06ae36c6fd091283d87058898e3c806fca481c60f90537367dfc0a69a541e143",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false
+      },
+      "classic": true,
+      "normSha256": "a861d39c2692b7e7d7c6a19550dfda998c80117e429f30dbdf18aac567b47d73",
+      "candNormSha256": "a861d39c2692b7e7d7c6a19550dfda998c80117e429f30dbdf18aac567b47d73",
+      "equalToP1aCandidate": true
+    },
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "audience": "anon",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "build": "LPCOx097BYPjR0eN-kt7c",
+      "worker": "3",
+      "bytes": 22986,
+      "rawSha256": "9664bcf522c05cc069dbdfcf731b1145e801887919c686a163f5fd8b6e260ec5",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false
+      },
+      "classic": true,
+      "normSha256": "7954b695d8ff755ae77a40d1a10d1eec1f0089d05437512ab1ca656b128336a8",
+      "candNormSha256": "7954b695d8ff755ae77a40d1a10d1eec1f0089d05437512ab1ca656b128336a8",
+      "equalToP1aCandidate": true
+    }
+  ],
+  "pass": true,
+  "allEqualToP1aCandidate": true
+}
