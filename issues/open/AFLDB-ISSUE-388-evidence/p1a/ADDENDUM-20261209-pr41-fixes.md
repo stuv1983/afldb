@@ -92,3 +92,16 @@ the shipped copy defines the same functions and variables as `deploy/sync-dev-re
 | `tests/sync-dev-remote.test.sh` (DEV host, same workspace, checkout at `fc097961`, payloads re-exported to `kit/gen3`) | 102/102: the 101 earlier cases unchanged plus the shipped-helper equivalence case (16 ISSUE-388 cases) |
 
 No application code changed; no database access, admin sign-in or server for this follow-up.
+
+## Third re-review follow-up (9 December 2026, PR41-R3)
+
+The worst case now includes the inputs every execute run supplies: `-BackupDir /mnt/ssd/afldb/workspaces/i388-p1a-dev-deploy-20261209T000000Z/backup-20261209T000000Z`,
+`-ArtifactArchive <same workspace>/dev-app-vf-apb8d5Sn0h03utlRh0.tar`, window `2026-12-09T08:00:00+11:00` to `2026-12-09T20:00:00+11:00`,
+ledger 119/119, default `RequiredConfig` and `ConflictTimers`, with the R2 design, club, player, season and workers.
+The strip proof now always runs in the static test (bash `declare -f`/`declare -p` equality, two mutation controls, top-level coverage rule).
+
+| Check | Result |
+|---|---|
+| SSH payload, true worst case (limit 24,000) | 20,468, headroom 3,532 (test requires ≥ 300); the same inputs at `be718bad` give 24,088 (over the limit) |
+| `tests/sync-dev-static.test.ps1` (workstation, commit `397e5ace`) | PASS |
+| `tests/sync-dev-remote.test.sh` | not re-run: `sync-dev.ps1` and the generated script are unchanged since `fc097961` (102/102) |

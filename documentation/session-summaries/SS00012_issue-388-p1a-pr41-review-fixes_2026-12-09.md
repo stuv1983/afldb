@@ -21,6 +21,10 @@ Orchestrator run `issue388-p1a-fix-20261209` (T3). Returns: `.phaneslight/return
   the helper's comment-only lines (`fc097961`): worst case 20,348, headroom 3,652; the static test requires ≥ 300 with the
   longest design name and long club/player slugs; a remote case proves `declare -f`/`declare -p` equality. Host
   sync-dev-remote 102/102. Closure on the delta (return 04).
+- PR41-R3 (third re-review): the worst case now carries backup, artifact, window and ledger inputs: 20,468, headroom
+  3,532 (24,088 at `be718bad`). The strip proof always runs in the static test (bash declare equality, two mutation
+  controls, top-level coverage rule) (`397e5ace`). Static PASS; host suite not re-run (generator unchanged). Closure
+  return 05.
 - PR41-3: `release.mjs` `adoptSiteDesign` (record, disagreement, env-unready, stale-record refusal).
 - Tests: focused vitest 372; Linux deploy-release 80/80, sync-dev-remote 98/98; static PASS; typecheck; lint ratchet.
 - Visual: 3 captures in `reports/ui-evidence/2026-12-09-issue388-p1a-fix/`, hashes in
