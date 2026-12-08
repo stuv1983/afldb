@@ -283,7 +283,7 @@ $shippedHelper = & { . $syncScript -WhatIf *> $null; $remoteHelper }
 $fileHelper = [IO.File]::ReadAllText((Join-Path $root 'deploy/sync-dev-remote.sh')) -replace "`r`n", "`n"
 Assert-True ($shippedHelper -notmatch '(?m)^[ \t]*#') 'the shipped helper still holds a comment-only line'
 Assert-True ($shippedHelper.Length -lt $fileHelper.Length) 'the shipped helper was not reduced'
-# declare -f / declare -p cover everything only while the helper's top level is function definitions and AFLDB_PF_* assignments.
+# declare -f / declare -p (whole records, so multi-line values compare in full) cover everything only while the helper's top level is function definitions and AFLDB_PF_* assignments.
 $topLevelOther = @(($fileHelper -split "`n") | Where-Object { $_ -match '^\S' -and $_ -notmatch '^(#.*|\}|[a-z_0-9]+\(\) \{( .*)?|AFLDB_PF_[A-Z_0-9]+=.*)$' })
 Assert-True ($topLevelOther.Count -eq 0) "deploy/sync-dev-remote.sh has top-level lines the equivalence proof does not cover: $($topLevelOther -join ' | ')"
 $helperProbeDir = Join-Path ([IO.Path]::GetTempPath()) ('afldb-helper-' + [guid]::NewGuid().ToString('N'))
@@ -302,7 +302,7 @@ try {
   foreach ($copy in $copies.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $helperProbeDir $copy.Key), $copy.Value, $noBom) }
   $probe = @'
 export PATH="/usr/bin:/bin:$PATH"
-defs() { ( . "$1" && declare -f && declare -p | grep '^declare -[-a-zA-Z]* AFLDB_PF_' ); }
+defs() { ( . "$1" && declare -f && n="$(compgen -v AFLDB_PF_)" && test -n "$n" && declare -p $n ); }
 base="$(defs file.sh)" || exit 2
 test "$(printf '%s\n' "$base" | grep -c '^afldb_[a-z_0-9]* () $')" -gt 20 || exit 3
 for copy in shipped.sh drop-function-line.sh drop-variable-line.sh; do
