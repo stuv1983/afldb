@@ -180,6 +180,15 @@ async function main() {
       const candForP10 = route.name === 'admin-settings' ? stripSiteDesignSection(norm.cand).html : norm.cand;
       rec.equalCandP10Hash = rec.p10NormSha256 === sha256(Buffer.from(candForP10));
       rec.equalBaseP10Hash = rec.p10NormSha256 === rec.base.normSha256;
+      // Secondary (R4-388-05): staff pages carry the signed-in account's address, so the P1.0 hashes can only be
+      // reproduced with the P1.0 account's address substituted for this run's. Any other drift stays visible.
+      if (cfg.p10AdminEmail) {
+        const mine = fs.readFileSync(cfg.admin.emailFile, 'utf8').trim();
+        const subst = (s) => s.split(mine).join(cfg.p10AdminEmail);
+        rec.addressSubstituted = { occurrences: norm.cand.split(mine).length - 1 };
+        rec.equalCandP10HashSubst = rec.p10NormSha256 === sha256(Buffer.from(subst(candForP10)));
+        rec.equalBaseP10HashSubst = rec.p10NormSha256 === sha256(Buffer.from(subst(norm.base)));
+      }
     } else {
       const p10File = path.join(cfg.p10Dir, 'html', 'normalised-redacted', `${route.name}.html`);
       const p10 = fs.readFileSync(p10File, 'utf8');
@@ -195,7 +204,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT, 'html-compare.json'), JSON.stringify({ meta, results }, null, 2));
   for (const r of results) {
     console.log(`${r.name.padEnd(16)} cand=base:${r.equalCandBase} ` + (r.audience === 'admin'
-      ? `candP10hash:${r.equalCandP10Hash} baseP10hash:${r.equalBaseP10Hash}${r.name === 'admin-settings' ? ` section:${r.siteDesignSectionFound}` : ''}`
+      ? `candP10hash:${r.equalCandP10Hash} baseP10hash:${r.equalBaseP10Hash} subst cand/base:${r.equalCandP10HashSubst}/${r.equalBaseP10HashSubst}${r.name === 'admin-settings' ? ` section:${r.siteDesignSectionFound}` : ''}`
       : `candP10:${r.equalCandP10} baseP10:${r.equalBaseP10}`));
   }
   console.log(`search renders: ${searchRenders}; blocked: ${meta.blocked.length}`);

@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import type { NextConfig } from 'next';
 import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 
-import { DEFAULT_SITE_DESIGN, isSiteDesign, type SiteDesign } from './src/lib/site-settings';
+// The dependency-free leaf, NOT site-settings.ts: Next's config transpiler cannot resolve `@/` imports.
+import { DEFAULT_SITE_DESIGN, isSiteDesign, type SiteDesign } from './src/lib/site-design-names';
 
 /**
  * AFLDB_ENV is the TRANSPORT SECURITY flag: HSTS and the stricter CSP here,

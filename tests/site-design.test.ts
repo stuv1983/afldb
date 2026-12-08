@@ -422,6 +422,21 @@ describe('site design build input in next.config.ts (plan 3.2.2, R4-388-01, R3-3
   const NEXT_BIN = '/repo/node_modules/next/dist/bin/next';
   const record = (design: unknown) => () => JSON.stringify({ design, source: 'db', readAt: 'x' });
 
+  it('next.config.ts imports only node:, next and the dependency-free design-names leaf', () => {
+    // Next's config transpiler rewrites `@/` aliases to a root-relative path that Node resolves against the
+    // importing file, so an aliased import anywhere in the config's graph fails every build (DEV host, 8 Dec 2026:
+    // "Cannot find module './src/lib/home-records'" from site-settings.ts). Neither vitest nor tsc can see it.
+    const root = bpath.resolve(__dirname, '..');
+    const specifiers = (file: string) =>
+      [...bfs.readFileSync(bpath.join(root, file), 'utf8').matchAll(/^\s*(?:import|export)\b[^'"]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]/gm)]
+        .map((m) => m[1] ?? m[2]);
+    const configImports = specifiers('next.config.ts');
+    expect(configImports).toContain('./src/lib/site-design-names');
+    for (const s of configImports) expect(s, s).toMatch(/^(node:|next(\/|$)|\.\/src\/lib\/site-design-names$)/);
+    expect(specifiers('src/lib/site-design-names.ts')).toEqual([]);
+    expect(bfs.readFileSync(bpath.join(root, 'src/lib/site-design-names.ts'), 'utf8')).not.toMatch(/\brequire\(|\bimport\(/);
+  });
+
   it('the typegen process is recognised by its command token and the next binary only', () => {
     expect(isNextTypegenProcess(['node', NEXT_BIN, 'typegen'])).toBe(true);
     expect(isNextTypegenProcess(['node', 'C:\\repo\\node_modules\\next\\dist\\bin\\next', 'typegen'])).toBe(true);
