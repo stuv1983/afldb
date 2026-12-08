@@ -557,3 +557,9 @@ Closure independently re-derived the same facts from git objects at B and C. All
 - R6.
 
 Release and R6 stay **NO-GO**. Nothing was installed, and neither production nor any off-host machine was contacted.
+
+## CAND5 re-pin (8 December 2026): CAND 24a21815, UNDATED
+
+Owner decision D-R1. `SREV4` `b533c461e11be1f78bccf81a803eb7913e32fcb5`, manifest `c7c3f1b690518de5891c78862e2a506ff962ee6298cd54f50d50f720f288bc1e`
+(14 members). Design decisions, the plan review, the m119 real-database rehearsal and the harness runs at the re-pinned revision:
+[repin-cand5-20261208/README.md](repin-cand5-20261208/README.md). The dated revision above is superseded for every future use.
