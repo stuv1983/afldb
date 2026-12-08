@@ -170,10 +170,12 @@ const markSurvived = (page: Page) => page.evaluate(
 /** Run `trigger`, wait for the main frame to navigate, and prove it was a full document load. */
 async function fullLoadAfter(page: Page, trigger: () => Promise<unknown>): Promise<void> {
   await mark(page);
-  const navigated = page.waitForEvent('framenavigated', (f) => f === page.mainFrame());
+  // The page `load` event fires only for a new main-frame document. `framenavigated` also fires for a
+  // same-document history update, which Next's router makes when a Server Action returns, before the
+  // client's location.assign has run (DEV host, 8 Dec 2026), so it cannot tell the two apart.
+  const loaded = page.waitForEvent('load');
   await trigger();
-  await navigated;
-  await page.waitForLoadState('load');
+  await loaded;
   expect(await markSurvived(page), 'expected a full document load, not a soft navigation').toBe(false);
 }
 
