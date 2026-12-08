@@ -6,7 +6,8 @@
 items (section 7c) and was not separately re-reviewed; rev 5 records the owner's answer to D-388-9 (option a)
 and changes nothing else. Earlier rounds: launch review BLOCKED, r2 BLOCKED (both folded in). No owner decision
 open. Nothing implemented. **P1.0 done 8 Dec 2026** (rev 6: reference export and Classic baseline, `SHA256SUMS`
-`8cc99251…d6c4`); next P1a, which needs owner approval.
+`8cc99251…d6c4`; workspaces and tagged search-log rows deleted afterwards, 117 of 125 entries verify locally,
+section 5.1). P1a approved by the owner 8 Dec 2026.
 
 ## Revision history
 
@@ -372,6 +373,12 @@ list above, both for render-varying content: R5, the "From the vault" meeting dr
 normalised routes equal in three fetch pairs. The public pages carry the site's published contact address, so
 committed HTML is also passed through `tools/redact-emails.cjs` after normalisation; later comparisons apply
 the normaliser, then the redaction, to the candidate.
+**P1.0 cleanup (8 Dec 2026, owner-approved; `baseline/ADDENDUM-20261208-cleanup.md`, outside `SHA256SUMS`).**
+Both disposable workspaces (with their `.env` copies) and the 12 tagged `nl_search_log` rows were deleted and stay
+deleted; later phases reuse this verified baseline and do not rebuild it. 117 of the 125 `SHA256SUMS` entries
+still verify locally; the other 8 are recorded hashes of the staff HTML (`/admin`, `/admin/settings`, builds A and
+B) whose source files were removed. Later phases compare fresh normalised staff captures against those recorded
+hashes. The `/privacy` overflow seen in the baseline is tracked separately as AFLDB-ISSUE-389 (not fixed here).
 
 ### 5.2 Tests (existing homes first)
 
