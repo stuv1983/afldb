@@ -13,6 +13,10 @@ Orchestrator run `issue388-p1a-fix-20261209` (T3). Returns: `.phaneslight/return
   Preview. Localhost DOM byte-equal to the P1a build.
 - PR41-2: `sync-dev.ps1` build `AFLDB_SITE_DESIGN="$AFLDB_SD_DESIGN" npm run build` plus a record check, exit 50.
   Payload largest 23,792 of 24,000.
+- PR41-R1 (main-session re-review): the record check ran only after `next build` replaced `.next/standalone`, which
+  re-forked workers load; now a pinned `--check` proof before the build (50) and the post-build check as 51 with an
+  accurate message (`5f79719a`). Payload largest 23,944. Host sync-dev-remote 101/101. Closure re-run on the delta
+  (return 03).
 - PR41-3: `release.mjs` `adoptSiteDesign` (record, disagreement, env-unready, stale-record refusal).
 - Tests: focused vitest 372; Linux deploy-release 80/80, sync-dev-remote 98/98; static PASS; typecheck; lint ratchet.
 - Visual: 3 captures in `reports/ui-evidence/2026-12-09-issue388-p1a-fix/`, hashes in

@@ -134,8 +134,11 @@ still governed by Theme and Layout); admin-only preview before switching. Decisi
    with the minted claim), never from the resolver's own record. Unreachable or ambiguous, or a difference
    without `-AcceptSiteDesign <design>` naming the resolved design: refuse before any build, writing nothing.
    `source: "env-unready"` is refused outright. The build then runs as `AFLDB_SITE_DESIGN=<gated design> npm run
-   build` (rev 8), so a selection saved after the gate cannot reach it, and the record it wrote must name the gated
-   design, else exit 50 before the restart. After the restart it runs the check below. Cases in
+   build` (rev 8), so a selection saved after the gate cannot reach it. `next build` replaces `.next/standalone` in
+   place and `deploy/server-cluster.mjs:226` loads every (re-)forked worker from it, so the pinned resolution is proven
+   first with `--check` (exactly `{"design":"<gated>","source":"env"}`, else exit 50, nothing built or written); the
+   record the build wrote must then name the gated design, else exit 51, no restart, and the message says DEV is in a
+   mixed state and must be rebuilt or restored. After the restart it runs the check below. Cases in
    `tests/sync-dev-static.test.ps1` and `tests/sync-dev-remote.test.sh`: the gate step precedes the build step;
    a refusal writes nothing; `env-unready` is refused.
 5. **Per-worker check.** New read-only subcommand `node deploy/release.mjs site-design-check --url <base>
@@ -652,11 +655,12 @@ Fix plan reviewed by `afldb-reviewer` before any edit: PASS-WITH-MED, no CRIT/HI
 | ID | Grade | Disposition | Verification |
 |---|---|---|---|
 | PR41-1 | Important | Confirmed (`next/dist/server/async-storage/draft-mode-provider.js:39-40`: Secure unless `NODE_ENV=development`). Fixed: 3.5 "Secure context"; known DEV limitation recorded there and in `docs/deployment.md` 3b | `site-design.test.ts` (origin table, `next dev` exemption), `admin-settings-actions.test.ts` (insecure → refused, no cookie/Draft Mode/audit; localhost and HTTPS → unchanged; capability first); captures `reports/ui-evidence/2026-12-09-issue388-p1a-fix/` (p1a `ADDENDUM-20261209-pr41-fixes.md`) |
-| PR41-2 | Important | Confirmed (`sync-dev.ps1` built with plain `npm run build`, which re-reads the selection). Fixed: build pinned to the gated design, record checked before the restart, exit 50 (3.2.4) | `sync-dev-static.test.ps1` (pinned line, no unpinned build, check after build and before restart, payload of every variant); `sync-dev-remote.test.sh` 3 new e2e cases |
+| PR41-2 | Important | Confirmed (`sync-dev.ps1` built with plain `npm run build`, which re-reads the selection). Fixed: build pinned to the gated design, pinned resolution proven before the build (50), record checked after it (51) (3.2.4) | `sync-dev-static.test.ps1` (pinned line, no unpinned build, pre-build proof before `npm run build`, post-build check before the restart, payload of every variant); `sync-dev-remote.test.sh` 6 new e2e cases |
+| PR41-R1 | Important (re-review of the fix, 9 Dec) | Confirmed (`deploy/server-cluster.mjs:90`, `:226`): the first fix checked the record only AFTER `next build` had replaced `.next/standalone`, and its exit-50 text ("the old build keeps serving") was false: a re-forked worker or a unit restart loads the new tree. Fixed: pinned `--check` proof before the build (50, tree, `BUILD_ID` and record untouched); the post-build check is now 51 with an accurate "mixed state; rebuild or restore DEV now" message; exit meanings and `docs/deployment.md` 3b corrected. Payload largest 23,944 (headroom 56) | `sync-dev-static.test.ps1` PASS; host `sync-dev-remote.test.sh` 101/101 (3 pre-build refusals: another design, env-unready, resolver refusal; 2 post-build 51 cases) |
 | PR41-3 | Important | Confirmed (`adopt` ignored the checkout's record). Fixed: `adoptSiteDesign` (3.2.3) | `deploy-release.test.ts` unit case and 3 spawn cases (record recorded, disagreement and env-unready refused, nothing created) |
 | F-001 | MED | Accepted: the reason travels as a prop (`previewBlockedReason`); the client never imports `site-design.ts` (server-only) | typecheck |
 | F-002 | MED | Accepted: migration-only assertion matches the pinned form; "no unpinned build" added; markers repointed; npm stub writes the record only for `run build` | static and remote suites |
-| F-003 | MED | Accepted: every variant measured before and after; one-line `node -e` check; limit unchanged. Largest (pinned, ISSUE-107 gate, accepted design, player) 23,692 → 23,792; default 23,472 → 23,576 | `sync-dev-static.test.ps1` prints and asserts the sizes |
+| F-003 | MED | Accepted: every variant measured before and after; one-line `node -e` check; limit unchanged. Largest (pinned, ISSUE-107 gate, accepted design, player) 23,692 → 23,792, then 23,944 after PR41-R1; default 23,472 → 23,576 → 23,724. Headroom 56 characters: any further growth of the remote script needs a payload decision first | `sync-dev-static.test.ps1` prints and asserts the sizes |
 | F-004 | MED | Accepted: strict `>`, missing `BUILD_ID` is a Refusal, refusal names both exits, tests set mtimes | `deploy-release.test.ts` |
 | F-005 | LOW | Accepted: `previewBlockedReason` returns null under `next dev` | unit case |
 | F-006 | LOW | Accepted: the capture uses its own route guard (no black-hole proxy) allowing only the host under test | capture record |

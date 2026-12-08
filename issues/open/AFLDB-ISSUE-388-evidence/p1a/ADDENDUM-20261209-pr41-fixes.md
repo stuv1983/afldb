@@ -58,3 +58,21 @@ audit row are kept (`admin.login` 13, `admin.logout` 2, `settings.design_preview
 What ran: `tools/pr41-fix-host.sh` (phases setup, tests, build, admin-check, admin-reset, serve, capture, stop, revoke,
 shred) and `tools/pr41-capture.cjs`, copied from `<workspace>/kit/` (the driver as it ran, pinned to `13d6f26c`).
 Workspace size 3.5 GB; kept for the owner to delete.
+
+## Re-review follow-up (9 December 2026, PR41-R1)
+
+The main session's re-review found that the first finding-2 fix checked `site-design.build.json` only after `next build`
+had replaced `.next/standalone` in place, and that its exit-50 text ("the old build keeps serving") was false:
+`deploy/server-cluster.mjs` loads every worker, including one re-forked after a crash (`:90`, `:226`), from that tree.
+Commit `5f79719a`: the pinned resolution is proven first with `--check` (exactly `{"design":"<gated>","source":"env"}`,
+else exit 50 with the tree, `BUILD_ID` and record untouched); the post-build record check is now exit 51 with a message
+that DEV is in a mixed state and must be rebuilt or restored. Exit meanings and `docs/deployment.md` 3b corrected.
+
+| Check | Result |
+|---|---|
+| SSH payload (base64 characters, limit 24,000) | default 23,724; accepted + player 23,748; pinned + ISSUE-107 gate 23,924; pinned + gate + respawn 23,856; largest (pinned + gate + accepted + player) 23,944 (headroom 56) |
+| `tests/sync-dev-static.test.ps1` (workstation) | PASS |
+| `tests/sync-dev-remote.test.sh` (DEV host, same workspace, checkout at `5f79719a`, payloads re-exported) | 101/101 (15 ISSUE-388 cases: 3 new pre-build refusals, each with no `npm run build`, `BUILD_ID` still OLDBUILD, no record and no restart; the 2 post-build cases now 51) |
+
+No application code changed in this follow-up, so the build, captures and the other suites above stand. No database
+access, no admin sign-in and no server was started for it.
