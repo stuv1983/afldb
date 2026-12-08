@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en-AU" class="__variable_804dcf __variable_987bfa __variable_30a8c4" data-site-theme="editorial" data-site-layout="classic"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/[hashed]" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/[hashed]" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/[hashed]" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/[hashed]" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/[hashed]" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/[hashed]"/><script src="/_next/static/[hashed]" async=""></script><script src="/_next/static/[hashed]" async=""></script><script src="/_next/static/[hashed]" async=""></script><script src="/_next/static/[hashed]" async=""></script><script src="/_next/static/[hashed]" async=""></script><script src="/_next/static/[hashed]" async=""></script><script src="/_next/static/[hashed]" async=""></script><meta name="robots" content="noindex"/><title>Page not found | AFLDB</title><meta name="description" content="Historical Australian Football (AFL/VFL) statistics from 1897 to the present: players, clubs, seasons, matches, venues, records, awards and Brownlow history."/><meta name="robots" content="noindex, nofollow"/><meta property="og:title" content="Page not found | AFLDB"/><meta property="og:description" content="Historical Australian Football (AFL/VFL) statistics from 1897 to the present: players, clubs, seasons, matches, venues, records, awards and Brownlow history."/><meta property="og:site_name" content="AFLDB"/><meta property="og:locale" content="en_AU"/><meta property="og:image" content="http://10.0.40.100:8090/opengraph-image?f75517b834d3b923"/><meta property="og:image:type" content="image/png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="AFLDB — Australian Football statistics, 1897 to present"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Page not found | AFLDB"/><meta name="twitter:description" content="Historical Australian Football (AFL/VFL) statistics from 1897 to the present: players, clubs, seasons, matches, venues, records, awards and Brownlow history."/><meta name="twitter:image" content="http://10.0.40.100:8090/opengraph-image?f75517b834d3b923"/><meta name="twitter:image:alt" content="AFLDB — Australian Football statistics, 1897 to present"/><meta name="twitter:image:type" content="image/png"/><meta name="twitter:image:width" content="1200"/><meta name="twitter:image:height" content="630"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"/><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"/><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"/><link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png"/><meta name="next-size-adjust" content=""/><script>(function(){try{var t=localStorage.getItem("afldb-theme");if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}}catch(e){}})();</script><script>(function(){
+try{
+var ENDPOINT='/api/health-event';
+var navigationId=(function(){
+  if(window.crypto&&typeof window.crypto.randomUUID==='function'){
+    try{return window.crypto.randomUUID();}catch(e){}
+  }
+  var s='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx';
+  return s.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});
+})();
+var startedAt=(window.performance&&performance.now)?performance.now():Date.now();
+var reported={};
+function isHydrationError(msg){
+  var m=String(msg).toLowerCase();
+  return m.indexOf('hydration')!==-1||m.indexOf('did not match')!==-1
+    ||/minified react error #(418|419|420|421|422|423|424|425)\b/.test(m);
+}
+function extractCode(msg){var m=/react error #(\d+)/i.exec(msg);return m?m[1]:null;}
+function clientRef(){var el=document.querySelector('input[name="clientRef"]');return (el&&el.value)||null;}
+function truncate(s,n){return s.length>n?s.slice(0,n):s;}
+function send(eventType,extra){
+  if(reported[eventType])return;
+  reported[eventType]=true;
+  var body={eventType:eventType,route:window.location.pathname,navigationId:navigationId,
+    timeSinceNavigationMs:Math.round(((window.performance&&performance.now)?performance.now():Date.now())-startedAt),
+    relatedSearchClientRef:clientRef()};
+  for(var k in extra){body[k]=extra[k];}
+  try{
+    var payload=JSON.stringify(body);
+    if(navigator.sendBeacon){navigator.sendBeacon(ENDPOINT,new Blob([payload],{type:'application/json'}));}
+    else{fetch(ENDPOINT,{method:'POST',body:payload,keepalive:true,headers:{'Content-Type':'application/json'}});}
+  }catch(e){}
+}
+var originalConsoleError=console.error;
+console.error=function(){
+  try{
+    var args=Array.prototype.slice.call(arguments);
+    var message=args.map(function(a){return (a&&a.message)?a.message:String(a);}).join(' ');
+    if(isHydrationError(message)){
+      send('RECOVERABLE_HYDRATION_ERROR',{reactErrorCode:extractCode(message),recovered:true,detail:truncate(message,500)});
+    }
+  }catch(e){}
+  return originalConsoleError.apply(console,arguments);
+};
+window.addEventListener('error',function(event){
+  var message=(event.error&&event.error.message)?event.error.message:String(event.message||'unknown error');
+  if(isHydrationError(message)){
+    send('RECOVERABLE_HYDRATION_ERROR',{reactErrorCode:extractCode(message),recovered:true,detail:truncate(message,500)});
+  }else{
+    send('UNHANDLED_CLIENT_ERROR',{detail:truncate(message,500)});
+  }
+});
+window.addEventListener('unhandledrejection',function(event){
+  var reason=event.reason;
+  var message=(reason&&reason.message)?reason.message:String(reason);
+  send('UNHANDLED_CLIENT_ERROR',{detail:truncate('unhandled rejection: '+message,500)});
+});
+}catch(e){}
+})();</script><script src="/_next/static/[hashed]" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container"><div class="masthead"><a class="brand" href="/">AFLDB</a><span class="span">1897 — Present</span></div><nav class="site-nav" aria-label="Primary"><a href="/players">Players</a><a href="/clubs">Clubs</a><a href="/seasons">Seasons</a><a href="/venues">Venues</a><a href="/records">Records</a><a href="/coaches">Coaches</a><a href="/awards">Awards</a><a href="/draft">Draft</a><a href="/aflw">AFLW</a></nav><button type="button" class="theme-toggle"><span class="when-light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" stroke-linejoin="round"></path></svg><span class="visually-hidden">Switch to dark mode</span></span><span class="when-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3.1"></circle><path d="M8 1v1.6M8 13.4V15M15 8h-1.6M2.6 8H1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1M12.9 12.9l-1.1-1.1M4.2 4.2 3.1 3.1" stroke-linecap="round"></path></svg><span class="visually-hidden">Switch to light mode</span></span></button></div></header><main id="main"><div class="container"><div class="empty"><h1>Page not found</h1><p>That player, club, season or match isn’t in AFLDB — the address may be mistyped or out of date.</p><p class="empty-actions"><a class="btn" href="/">Search AFLDB</a></p></div><!--$--><!--/$--></div></main><footer class="site-footer"><div class="container"><div class="colophon"><p>AFLDB — Australian Football statistics, 1897 to present. Data derived from publicly available sources including AFL Tables and Wikipedia.<!-- --> <a href="/about">About this data →</a></p><p>AFLDB is an independent hobby project, and is not affiliated with the AFL.</p><p>Statistics not collected in a given era are shown as “—”, never as zero.</p><p>Contact:<!-- --> <a href="mailto:[email-redacted]">[email-redacted]</a></p></div></div></footer><nav class="tab-bar" aria-label="Sections"><a href="/">Home</a><a href="/players">Players</a><a href="/clubs">Clubs</a><a href="/seasons">Seasons</a><button type="button" class="tab-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="_R_1db_">More</button></nav><script src="/_next/static/[hashed]" id="_R_" async=""></script></body></html>

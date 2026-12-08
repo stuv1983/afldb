@@ -1,11 +1,12 @@
 # AFLDB-ISSUE-388 — Admin-selectable site designs: Footy Record, Stats Desk, Club Archive
 
 **Status:** Open · Low (enhancement) · Frontend / design · opened 8 December 2026.
-**Plan state:** rev 5 (8 Dec 2026), REVIEWED: r3 review PASS (no CRIT/HIGH,
+**Plan state:** rev 6 (8 Dec 2026), REVIEWED: r3 review PASS (no CRIT/HIGH,
 `documentation/plans/PLAN-issue388-site-designs-REVIEW-r3.md`) on rev 3; rev 4 folds r3's 6 MED and 9 LOW
 items (section 7c) and was not separately re-reviewed; rev 5 records the owner's answer to D-388-9 (option a)
 and changes nothing else. Earlier rounds: launch review BLOCKED, r2 BLOCKED (both folded in). No owner decision
-open. Nothing implemented.
+open. Nothing implemented. **P1.0 done 8 Dec 2026** (rev 6: reference export and Classic baseline, `SHA256SUMS`
+`8cc99251…d6c4`); next P1a, which needs owner approval.
 
 ## Revision history
 
@@ -16,6 +17,7 @@ open. Nothing implemented.
 | 3 | 8 Dec 2026 | uncommitted | AMENDED | r2 findings folded in: live-path proof that every design keeps routes static/ISR (3.3, 5.6); strict validator; positive Classic witness; release-gate edge cases; durable baseline; Playwright wiring; contract fixes; owner line D-388-9 OPEN. r3 review: PASS. |
 | 4 | 8 Dec 2026 | uncommitted | REVIEWED | r3 MED/LOW folded in (7c): DEV gate before the build and read from the running service; declared differences and a frozen normaliser; merge-base comparison; no staff HTML in Git; reference boards in the repository; presentation parity checks. |
 | 5 | 8 Dec 2026 | uncommitted | REVIEWED | Owner answered D-388-9: option (a), production tracing on for the design-switch release (sections 3.2, 4, 6, 7b). No other change. |
+| 6 | 8 Dec 2026 | P1.0 commit | REVIEWED | P1.0 executed (section 4 row, 5.1 record): Classic baseline of `ecebec07`, `SHA256SUMS` `8cc99251…d6c4`; normaliser frozen with R5 and R6 (render-varying content) and an email redaction step for committed HTML. No design change. |
 
 ## 1. Request and decisions
 
@@ -316,7 +318,7 @@ boundary entries; no query file changes.
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | P0 | Records: this plan, ledger entry, index row | Re-review returns no CRIT/HIGH |
-| P1.0 | **Baseline before any code edit**, pinned to `ecebec07` (5.1), the frozen normaliser and its two-build control (5.1), and the **reference export**: the canvas boards exported as images plus a written token and component specification per design into `issues/open/AFLDB-ISSUE-388-evidence/reference/` (the main session or owner exports them; agents cannot open the canvas link), with a board-to-route-and-state map (5.3) | Artefacts tracked; no staff HTML and no `@` address in the evidence folder; `SHA256SUMS` hash recorded in this issue before the first P1a commit |
+| P1.0 | **Baseline before any code edit**, pinned to `ecebec07` (5.1), the frozen normaliser and its two-build control (5.1), and the **reference export**: the canvas boards exported as images plus a written token and component specification per design into `issues/open/AFLDB-ISSUE-388-evidence/reference/` (the main session or owner exports them; agents cannot open the canvas link), with a board-to-route-and-state map (5.3) | Artefacts tracked; no staff HTML and no `@` address in the evidence folder; `SHA256SUMS` hash recorded in this issue before the first P1a commit. **DONE 8 Dec 2026:** reference export `078ee8cf`; baseline `issues/open/AFLDB-ISSUE-388-evidence/baseline/`, its `SHA256SUMS` SHA-256 `8cc992510151b343f90de15813df93173cb198eadb081f9ede4d9af6db46d6c4` (record in 5.1) |
 | P1a | Plumbing, no visible change: setting, strict and lenient parsers, readiness, `saveSiteDesign`, build resolver, `next.config.ts` phase function, release record and gate, `sync-dev.ps1` gate, `site-design-check`, `getEffectiveSiteDesign`, preview and exit actions, banner, `SiteFrame` with Classic only, staff catch-alls, Playwright wiring (5.2), `docs/deployment.md` section | Route table and Classic DOM equal baseline; tests (5.2) pass; preview proven in a browser (5.5) with the banner as witness; 5.4 run with the banner witness; `site-design-check --expect classic` PASS on 4 DEV workers |
 | P1b | Three shells, design CSS (light and dark), fonts, primitives, `TOOL_NAV` | Classic equals baseline; captures PASS (5.3); CSS-scope and computed-style tests pass; 5.4 and 5.5 re-run with a non-Classic design incl. the cold route; live-path proof (5.6 items 1-3) for each design |
 | P2 | `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft`, `/draft/[year]` | Journey search → profile → draft in each design; mobile season tables; not-recorded cells; live-path proof |
@@ -357,6 +359,19 @@ phase branch's merge-base with `main` (P1a: `ecebec07` or its merge-base, whiche
 against the same database as the candidate; the phase report lists the non-388 commits between anchor and base.
 The data-free routes (`/about`, `/privacy`, unmatched URL, `/admin/login`, `/beta`) may also compare against
 P1.0 directly.
+**P1.0 record (8 Dec 2026, done).** Evidence `issues/open/AFLDB-ISSUE-388-evidence/baseline/` (README has the
+environment, route instances, capture conditions and temporary-admin record); `SHA256SUMS` SHA-256
+`8cc992510151b343f90de15813df93173cb198eadb081f9ede4d9af6db46d6c4` (39 committed files, 78 images in
+`reports/ui-evidence/2026-12-08-issue388-p10/`, 8 staff-HTML hashes on the DEV host). Builds A
+`rNfazck37-nV9G5W0JyD6` and B `YpDwWwqyRm7w4Qf4q4zA7` of `ecebec07`; route tables byte-identical. Route
+instances: `/players/jack-dyer-6244`, `/clubs/fitzroy`, `/seasons/1964`, `/search?q=zzqxv`,
+`/afldb-design-check-404`. Normaliser `tools/normalise-html.cjs` SHA-256
+`b592474302ee0a0cddf41ee744bdddf1abc620323c759336a31b9e7c2022a66a`; the control needed two rules beyond the
+list above, both for render-varying content: R5, the "From the vault" meeting drawn by `ORDER BY random()` on
+`/` and `/aflw`; R6, the per-render `$ACTION_REF_<n>` counter of bound Server Action forms. Control: 13 of 13
+normalised routes equal in three fetch pairs. The public pages carry the site's published contact address, so
+committed HTML is also passed through `tools/redact-emails.cjs` after normalisation; later comparisons apply
+the normaliser, then the redaction, to the candidate.
 
 ### 5.2 Tests (existing homes first)
 

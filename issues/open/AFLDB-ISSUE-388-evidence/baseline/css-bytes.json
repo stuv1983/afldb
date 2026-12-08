@@ -1,0 +1,16 @@
+{
+  "route": "/",
+  "build": "a",
+  "stylesheets": [
+    {
+      "path": "/_next/static/css/b99cbb581759dab0.css",
+      "status": 200,
+      "contentEncoding": "gzip",
+      "transferBodyBytes": 8770,
+      "headerBytes": 848,
+      "decodedBytes": 46452
+    }
+  ],
+  "totalTransferBodyBytes": 8770,
+  "totalDecodedBytes": 46452
+}
