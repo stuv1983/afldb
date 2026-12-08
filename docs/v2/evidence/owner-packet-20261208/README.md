@@ -153,6 +153,8 @@ gate prints GO and the target and script match the reviewed packet."**
 
 **8 Dec, later: `i387-install.sh` was revised after the independent review (C-01). The new bytes are sha256 `435e7245…57abff`; this approval was given for the documented install and the first form `112d65c2…`, and is not treated as covering the revision. The replacement approval text is in [review-fixes-20261208](../review-fixes-20261208/README.md) §6.**
 
+**8 Dec, evening: the owner gave the replacement approval** for installer `435e7245a73b5ca839eb8a032a015ef5edbbfa3df2c46b1584feb12e7357abff` (commit `0da4fe66`), including its automatic restore of the verified old kit. It is quoted in full, with the owner's conditions for the run, in [closeout-20261208b](../closeout-20261208b/README.md) §1. The install is pending the 9 Dec pull; the steps are in [I387-LIVE-INSTALL-HANDOFF.md](../closeout-20261208b/I387-LIVE-INSTALL-HANDOFF.md).
+
 The install is prepared in [closeout-20261208](../closeout-20261208/README.md) §9. The gate is `i387/install-gate.sh` (G1–G6). The
 reviewed script is `deploy/afldb-settle-check.sh` at `c9edcd15`, sha256 `8e3afb35…`, merged in PR #32. The result is recorded in §7 once it runs.
 
