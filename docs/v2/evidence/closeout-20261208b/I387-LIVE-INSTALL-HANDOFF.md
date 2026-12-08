@@ -17,9 +17,45 @@ Owner conditions for the run (same message, summarised; the message is quoted in
 - the Wed 9 Dec 2026 03:10 AEDT pull ended `rc=0`; the gate file hashes to `50f27a21…` and prints `VERDICT GO`; not in minutes :15–:19;
 - the installed old kit and the replacement match their full reviewed hashes;
 - `I387_REHEARSAL_DIR` and `I387_REHEARSAL_FROM` are cleared; the target is `~/afldb-ops`; the first output line names no rehearsal;
-- the installer runs **once**. If it is interrupted or its result is unclear: inspect, keep the backup, no blind retry;
+- the installer runs **once**. If it is interrupted or its result is unclear: inspect, keep the backup, no blind retry
+  (the one exception, a minute-only refusal, is in §0a);
 - the fault harness (`review-fixes-20261208/i387/install-test-*.sh`) is **not** run (re-review R-03: its case S14 aims at the real directory);
 - record the pull result, the gate verdict, the installer exit code, the final installed hash and the deliberate-test result.
+
+### 0a. Owner instruction of 8 Dec 2026 (late): one retry after a minute-only refusal
+
+Given with the publication approval (PR #38, merged as `088f4333`). It keeps the approval and the attended handoff above, and
+it answers the question left open in the Step D exit table. Verbatim:
+
+> Keep the existing ISSUE-387 approval and attended handoff. At the next attended opportunity after the Wednesday 9 December
+> 03:10 AEDT pull, verify that pull ended rc=0, record whether it backfilled the 8 December dump for ISSUE-352, and use the
+> pinned gate. Proceed only on VERDICT GO and outside minutes :15–:19.
+>
+> I authorise one later invocation after a minute-only refusal if the handoff evidence shows the installer exited before any
+> write or deliberate test, the installed old hash is unchanged, and all gates are rechecked and pass. If execution started or
+> its state is uncertain, inspect and report before retrying. Keep ISSUE-387 open until the deliberate test, my confirmation of
+> the alarm email and the next scheduled :17 run are recorded.
+
+How it applies here:
+
+- **A minute-only refusal** is installer exit 4 (`STOP … the minute is inside :15-:19` or `… is now inside :15-:19`), or exit 10
+  where the gate failed on G6 (minute) alone. Nothing else counts: exits 2, 3, 5 and 6, exit 10 on any other gate (G5 included),
+  and exits 7 and 9 are outside this authorisation and go to the owner as the Step D table says.
+- **Before the one later invocation, all of these must hold and be recorded:**
+  1. `install.log` shows the STOP line, `INSTALLED NOW` naming the OLD kit and `INSTALLER_EXIT=4` (or `10` with G6 the only
+     failing gate), and no backup, rename, crontab or deliberate-test line;
+  2. the read-only state block under "If the run was interrupted" shows the installed file at
+     `c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896`, no `state/afldb-settle-check.sh.pre-387*`, no
+     `.afldb-settle-check.sh.i387-*`, no rig left under `/mnt/ssd/afldb/workspaces/i387-install-test-*`, and no installer process;
+  3. Step B is run again in full: the pull `END … rc=0` still stands and the gate prints `PASS` on G1 to G6 and `VERDICT GO`;
+  4. the three staged files in `$W` still hash to §1 (Step C's `sha256sum` line; `$W` is reused, not recreated). Keep the first
+     log: `mv install.log install-refused.log` before the second run.
+- **One** later invocation, by Step D, started between :22 and :08. A second refusal of any kind, or any other outcome, is
+  reported to the owner; there is no third run.
+- **If execution started or the state is uncertain** (anything in item 1 or 2 does not hold, the log is missing or cut short, or
+  the first line says `REHEARSAL`): inspect with the read-only block, report, and do not retry.
+- ISSUE-387 stays open until the deliberate test, the owner's confirmation of the alarm email and the next scheduled :17 run
+  are all recorded (§4).
 
 ## 1. Pins (full values)
 
@@ -115,7 +151,7 @@ Check, in this order:
 | Exit | Meaning | Do |
 |---|---|---|
 | 0 | `RESULT INSTALLED and tested`; `INSTALLED NOW` says the NEW reviewed script `8e3afb35…`; `BACKUP` is the old kit | Step E |
-| 2, 3, 4, 5, 6, 10 | nothing was installed; `INSTALLED NOW` says the OLD kit `c6467ff4…`; this run's own copy, staged file and rig are removed | record the STOP text and report to the owner before any further run. (My reading, for the owner to confirm: after exit 4, or exit 10 on G5 or G6 alone, nothing was attempted, so one run at a better minute would still be the single approved install. It is not the operator's call.) |
+| 2, 3, 4, 5, 6, 10 | nothing was installed; `INSTALLED NOW` says the OLD kit `c6467ff4…`; this run's own copy, staged file and rig are removed | record the STOP text. Exit 4, or exit 10 on G6 alone (a minute-only refusal): the owner has authorised **one** later invocation under the conditions of §0a. Every other case, G5 included: report to the owner before any further run |
 | 7 | the replacement check, the crontab check or the deliberate test failed; **rolled back** to the verified old kit (owner-approved) | no re-run. Keep `state/afldb-settle-check.sh.pre-387` and the rig; report the `ROLLBACK because:` line to the owner |
 | 9 | rollback failed or was not attempted; the installed file is **not** a verified old kit | owner now: cron runs the installed file at :17. Read `INSTALLED NOW` and `BACKUP`; restore by hand only from a backup that hashes to `c6467ff4…` |
 
@@ -186,5 +222,6 @@ Stay visible after closure (not conditions of it): A-02 (marker never cleared; w
 
 > Run the ISSUE-387 live install on streamanator by `docs/v2/evidence/closeout-20261208b/I387-LIVE-INSTALL-HANDOFF.md` (branch
 > `claude/records-20261208`). The owner's approval of installer `435e7245…57abff` is quoted in §0. Do steps A to E in order, stop
-> where the file says stop, run the installer once, do not run the fault harness, and record the results listed in §3. I am
+> where the file says stop, run the installer once (one later run only under §0a, after a minute-only refusal), do not run the
+> fault harness, and record the results listed in §3. I am
 > available to confirm the alarm email. Do not push.
