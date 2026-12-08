@@ -1,133 +1,596 @@
 # AFLDB-ISSUE-388 — Admin-selectable site designs: Footy Record, Stats Desk, Club Archive
 
 **Status:** Open · Low (enhancement) · Frontend / design · opened 8 December 2026.
-**Plan state:** PROPOSED. Owner decisions D-388-1 to D-388-5 approved (8 Dec, §6). Not yet reviewed by `afldb-reviewer`. Nothing implemented.
+**Plan state:** rev 5 (8 Dec 2026), REVIEWED: r3 review PASS (no CRIT/HIGH,
+`documentation/plans/PLAN-issue388-site-designs-REVIEW-r3.md`) on rev 3; rev 4 folds r3's 6 MED and 9 LOW
+items (section 7c) and was not separately re-reviewed; rev 5 records the owner's answer to D-388-9 (option a)
+and changes nothing else. Earlier rounds: launch review BLOCKED, r2 BLOCKED (both folded in). No owner decision
+open. Nothing implemented.
+
+## Revision history
+
+| Rev | Date | Commit | State | Change |
+|---|---|---|---|---|
+| 1 | 8 Dec 2026 | `ecebec07` | PROPOSED | First plan; D-388-1 to D-388-5 approved. Launch review BLOCKED (HIGH R-388-01, -02, -03, -04, -08). Preserved in Git. |
+| 2 | 8 Dec 2026 | uncommitted | AMENDED | Owner decisions of 8 Dec; live design as a build input; readiness; public-only design frame from code evidence; preview security and HTTPS proof; evidence contract; R-388 dispositions. r2 review BLOCKED (HIGH R2-388-01). |
+| 3 | 8 Dec 2026 | uncommitted | AMENDED | r2 findings folded in: live-path proof that every design keeps routes static/ISR (3.3, 5.6); strict validator; positive Classic witness; release-gate edge cases; durable baseline; Playwright wiring; contract fixes; owner line D-388-9 OPEN. r3 review: PASS. |
+| 4 | 8 Dec 2026 | uncommitted | REVIEWED | r3 MED/LOW folded in (7c): DEV gate before the build and read from the running service; declared differences and a frozen normaliser; merge-base comparison; no staff HTML in Git; reference boards in the repository; presentation parity checks. |
+| 5 | 8 Dec 2026 | uncommitted | REVIEWED | Owner answered D-388-9: option (a), production tracing on for the design-switch release (sections 3.2, 4, 6, 7b). No other change. |
 
 ## 1. Request and decisions
 
 Owner request (8 Dec 2026): "add all to site and allow admin to set what ui is used", following the
 design exercise on the canvas <https://claude.ai/artifact/FWvXisAJRUc85LaboHttxn> (three directions,
-16 boards, comparison board; Stats Desk recommended there).
-
-Owner answers (8 Dec 2026, same session):
-
-| Question | Answer |
-|---|---|
-| How much of the site each design changes | **Every public page** |
-| Relationship to today's Theme (5 presets) and Layout (Classic/Sidebar) settings | **New "Site design" switch**: Classic (today's site, still governed by Theme and Layout), Footy Record, Stats Desk, Club Archive. Default Classic. |
-| Preview | **Yes, admin-only preview** before switching the live site |
+16 boards, comparison board; Stats Desk recommended there). Owner answers (8 Dec): every public page;
+a new "Site design" switch (Classic, Footy Record, Stats Desk, Club Archive; default Classic; Classic is
+still governed by Theme and Layout); admin-only preview before switching. Decisions in section 6.
 
 ## 2. Current state (verified 8 Dec 2026, read-only)
 
-- `src/lib/site-settings.ts:591-633`: `SiteTheme` (classic, modern, editorial, data-dense, minimal) and
-  `SiteLayout` (classic, sidebar) with `SITE_THEMES` / `SITE_LAYOUTS`, parsers and defaults.
-- `src/db/queries/site-settings.ts`: one `site_settings` read per request (`getSiteSettings`, React
-  `cache`), `getSiteTheme` / `getSiteLayout` swallow failures to defaults.
-- `src/app/layout.tsx`: sets `data-site-theme` / `data-site-layout` on `<html>`; the sidebar layout
-  moves `PrimaryNav` beside `<main>` (ISSUE-173 landmark rules: `<main id="main">` wraps only page
-  content; nav is a sibling, never a child).
-- `src/app/admin/settings/actions.ts:92-138`: saves both keys and calls `revalidatePath('/', 'layout')`.
-- `site_settings` values are free key/value rows; no migration found constraining theme/layout values.
-- 22 public routes export `revalidate` (ISR). Fonts are self-hosted with `next/font` because the CSP
-  allows `font-src 'self'` only.
-- Grid Solver (`src/app/grid-solver/page.tsx`) is gated by `requireAudience` and is not in the public
-  nav (`src/lib/site-nav-model.ts`).
-- Next 16 Draft Mode (`node_modules/next/dist/docs/01-app/02-guides/draft-mode.md`): requests carrying
-  the bypass cookie skip the ISR response cache; other visitors keep cached pages.
+- `src/lib/site-settings.ts:591-633`: `SiteTheme` (5 presets) and `SiteLayout` (classic, sidebar); parsers
+  are lenient (unknown → default, `:603-607`); keys at `:55-56`. The module has no server-only imports.
+- `src/db/queries/site-settings.ts:76-97`: one `site_settings` read per request (React `cache`); getters
+  swallow failures to defaults.
+- `src/app/layout.tsx` is the ONLY layout that renders `<html>`, header, `PrimaryNav`, footer, `TabBar` and
+  `ConsentBanner` (`:91-197`); it stamps `data-site-theme` / `data-site-layout` and the Classic font classes
+  on `<html>` (`:116-122`) for every route. `src/app/admin/layout.tsx:19-41` is nested and adds only
+  `.admin-shell`; `/admin/login` and `/beta` render inside the root chrome. No route group, no
+  `global-error.tsx`; `src/app/error.tsx` is a Client Component; `src/app/not-found.tsx` is static.
+- `src/app/admin/settings/actions.ts:41-141` saves every setting in one transaction and calls
+  `revalidatePath('/', 'layout')`; a missing field parses to its default (`:92-93`).
+- 20 public pages plus `sitemap.ts` and `sitemap-index.xml/route.ts` export `revalidate`; 50 public
+  `page.tsx` files outside `admin/` and `beta/`; `/players/[slug]` prebuilds 500 slugs and renders the rest on
+  demand into the ISR cache (`src/app/players/[slug]/page.tsx:56`, `:60-75`). Production runs 2 workers, DEV 4
+  (`deploy/afldb.service:82-83`). Fonts are self-hosted by `next/font` (CSP `font-src 'self'`).
+- A `revalidatePath` invalidation lives in each worker's heap and is lost on restart; a restart does not
+  refresh a recent on-disk ISR entry (`src/lib/acquisition/season-revalidation.ts:11-21`; launch review Q-7).
+  A new release starts with an empty ISR directory.
+- DEV is plain HTTP on the LAN (`deploy/Caddyfile:142`; `playwright.admin-nav.config.ts:16`). A production
+  build's Draft Mode cookie is `HttpOnly; Secure; SameSite=None` (launch review Q-4). Worker identity
+  headers exist only with `AFLDB_TRACE_REQUESTS=on` (`deploy/server-cluster.mjs:147`, `:203-206`), which DEV sets.
+- Grid Solver is gated by `requireAudience` (`src/lib/auth/audience.ts:31-38`) and absent from
+  `src/lib/site-nav-model.ts`; staff reach it at `/admin/grid-solver`.
 
 ## 3. Architecture (binding for implementation)
 
-1. **Setting.** `SiteDesign = 'classic' | 'footy-record' | 'stats-desk' | 'club-archive'`,
-   `SITE_DESIGNS`, `DEFAULT_SITE_DESIGN = 'classic'`, `parseSiteDesign`, new `SETTING_KEYS.frontendDesign`
-   in `src/lib/site-settings.ts`; `getSiteDesign()` in `src/db/queries/site-settings.ts` with the same
-   swallow-to-default shape. Admin control in `/admin/settings` beside Theme and Layout; when a
-   non-Classic design is selected, the form states that Theme and Layout do not apply.
-2. **Classic is untouched.** With `classic` selected the rendered markup of every route is identical to
-   today's (a snapshot test pins the root layout and two representative pages).
-3. **One fetch, three presentations.** Each page keeps its existing data loading and hands the same
-   typed data to `Classic…`, `FootyRecord…`, `StatsDesk…` or `ClubArchive…` presentational components.
-   Queries, SQL and data semantics do not change.
-4. **Effective design.** `getEffectiveSiteDesign()` returns the live setting, unless Draft Mode is
-   enabled AND the request carries a valid admin session AND a preview-design cookie, in which case it
-   returns the previewed design. Cookies are read only inside the Draft Mode branch, so ordinary
-   requests stay static/ISR. **Must be proven** in phase 1 by the build's route table (no public route
-   changes from static/ISR to dynamic) and a DEV check that a second worker still answers `HIT`.
-5. **Preview controls.** Admin-only POST route handlers enable/disable Draft Mode and set/clear the
-   preview cookie (`httpOnly`, `sameSite=lax`, `secure`, admin-session-bound). A preview banner with
-   an exit button renders whenever preview is active.
-6. **Shells.** The root layout renders one of four shells; each keeps the ISSUE-173 landmark rules and
-   the skip link. Navigation items come from `src/lib/site-nav-model.ts`, never a second hand-written
-   list. Footy Record: masthead, section bar, mobile menu. Stats Desk: tool bar (Search, Compare, Grid
-   Solver), left rail, bottom tabs, compare tray. Club Archive: archive nav, breadcrumbs, Tools drawer.
-7. **Styling.** `src/styles/designs/<design>.css`, scoped under `html[data-site-design="…"]`. New fonts
-   (Barlow Condensed, Barlow, Source Serif 4, Libre Caslon Text, Libre Franklin, Courier Prime) via
-   `next/font/google` with `preload: false` except for the active design's.
-8. **Shared primitives** (unit-tested, used by all three designs): `StatValue` (null renders "n/r"
-   with "not recorded" for assistive tech; 0 renders 0), `ClubIdentity` (historical club name, era
-   years, lettered tag; never colour alone), `RoundLabel` (wraps `aflDbRoundAside` in
-   `src/lib/format.ts`), `StatGroupSwitcher`, `PinnedColumnTable`, `SeasonCards`, `LineageStrip`.
-9. **Invalidation.** Saving a new design calls `revalidatePath('/', 'layout')` as today. On a
-   multi-worker host that refreshes the acting worker only (ISSUE-376, ISSUE-357 pattern), so other
-   workers can serve the old design until they revalidate or restart. Phase 1 documents this in the
-   admin form and in the operating note; a fan-out is out of scope (D-388-5, approved 8 Dec).
+### 3.1 Selection versus live design (D-388-5 as amended)
 
-## 4. Phases (each its own branch, PR, review and DEV deploy)
+- `SiteDesign = 'classic' | 'footy-record' | 'stats-desk' | 'club-archive'`, `SITE_DESIGNS`,
+  `DEFAULT_SITE_DESIGN = 'classic'`, `SITE_DESIGN_READINESS` (3.3) and
+  `SETTING_KEYS.frontendDesign = 'site.frontend_design'` in `src/lib/site-settings.ts`. Two functions:
+  **`isSiteDesign(value)`, strict** (a known design or nothing), used by every write and every gate:
+  `saveSiteDesign`, `startSiteDesignPreview`, preview-claim verification and the build resolver; and
+  **`parseSiteDesign(value)`, lenient** (unknown → `classic`), used only for display reads. No migration,
+  seed or grant (launch review section 5).
+- **The stored value is the SELECTION for the next release, never the live design.** The LIVE design is a
+  build input: `next.config.ts` sets `env.AFLDB_SITE_DESIGN_BUILT`, which Next defines for every compiler at
+  build time (`next/dist/build/define-env.js:54`, `:62`; `env.md:53`). This is the repository's first use of
+  `env`. Every worker started from one release serves one design, and ISR regeneration at any time renders the
+  same design, because nothing at runtime reads the selection.
+- Saving is its own Server Action, `saveSiteDesign`, in `src/app/admin/settings/actions.ts`, on its own form
+  (the separation `sendTestEmail` uses, `:143-151`), so a stale Settings tab can never reset the selection.
+  It calls `requireCapability('site.settings')` first; refuses (error, no write, no audit) a value that is not
+  `isSiteDesign` or not ready (3.3); upserts the one row; audits `settings.design_selected`
+  (`{ selected, previous, liveBuilt }`); calls no `revalidatePath`. Its message: "Saved as the design for the
+  next release. The live site is unchanged until it is rebuilt and restarted through the release process."
+- `/admin/settings` shows "Live in this release: <X> (build <BUILD_ID>)", "Selected for the next release:
+  <Y>", a notice when they differ, each design's readiness, Preview buttons (3.5), and "Theme and Layout
+  apply to Classic and to the admin pages; a non-Classic design ignores them."
+- The per-worker acceptance of D-388-5 (no fan-out) stays in force for every setting still read at runtime
+  (Theme, Layout, home layout, Grid audience and the rest), which keep today's behaviour.
+
+### 3.2 Release path: build input, gate, per-worker verification, restore
+
+1. **Build input.** `npm run build` becomes `tsx tools/build/resolve-site-design.ts && next build --webpack
+   && node tools/build/prepare-standalone.mjs`. The resolver loads `.env` with `@next/env` `loadEnvConfig`
+   (the loader `next build` itself uses, so it reads the database the build prerenders from), imports
+   `isSiteDesign` and `SITE_DESIGN_READINESS` from `src/lib/site-settings.ts`, reads `site.frontend_design`,
+   and writes `site-design.build.json` (gitignored, repository root:
+   `{ design, source, readAt }`). Sources: `db`; `env` (an explicit `AFLDB_SITE_DESIGN`); `env-unready`
+   (`AFLDB_SITE_DESIGN` plus `AFLDB_SITE_DESIGN_ALLOW_UNREADY=1`, for the live-path proof only, 3.3).
+   Readiness applies to `db` and `env` alike. **It fails the build, never falls back, on** a database read
+   error, a stored value that is not `isSiteDesign`, or an unready design without the unready switch. An
+   absent row resolves `classic`. The resolver cannot import the application's `server-only` client
+   (`src/db/client.ts:7`); it opens its own `postgres` connection from `DATABASE_URL` after
+   `loadEnvConfig(dir, false)`. It also has a no-write mode (`--check`) that prints the resolved design and
+   writes nothing, used by the DEV gate.
+2. **Config.** `next.config.ts` becomes a phase function (`01-next-config-js/index.md:85-88`). In
+   `PHASE_PRODUCTION_BUILD` it requires `site-design.build.json` and throws if absent (the resolver is its only
+   writer, so a direct `next build` cannot skip readiness); in other phases (`next dev`, `next typegen`) it uses
+   `AFLDB_SITE_DESIGN` or `classic`.
+3. **Release record and gate (production, `deploy/release.mjs`).** `build` refuses `source: "env-unready"`;
+   reads the resolution record from the workspace before the source is removed (`release.mjs:1111`); writes
+   `siteDesign: { design, source }` into `release.json`; prints it on `RELEASE READY`. When the candidate's
+   design differs from the serving release's, the boot smoke **refuses unless it rendered `/`** (a claim could
+   be minted, so `/` answered 200, not the 307 the smoke otherwise tolerates, `release.mjs:864-875`), asserts
+   the design witness (3.2.5) on `/`, and asserts `x-nextjs-cache` on a second request for one ISR path.
+   `promote` prints the serving and candidate designs and refuses a change unless
+   `--accept-site-design <design>` names the candidate's; the refusal text names both exits (accept, or rebuild
+   with `AFLDB_SITE_DESIGN=<serving design>`). A serving release with no `siteDesign` (every pre-388 release)
+   reads as `classic`; a candidate built from a pre-388 revision has no record and reads `classic` with
+   `source: "none"`; `adopt` (`release.mjs:1855`) records `classic`, `source: "adopted"` unless
+   `--site-design <design>` is given. One unit case each. `status` prints the serving release's design. The
+   restart stays the operator's attended step.
+4. **DEV (`deploy/sync-dev.ps1`).** A new remote step runs **before** `npm run build` (`sync-dev.ps1:353`):
+   `resolve-site-design.ts --check` (no write) gives the design the build would bake; the design DEV is serving
+   is read from the running service (the `site-design-check` witness reader against `http://127.0.0.1:3100`
+   with the minted claim), never from the resolver's own record. Unreachable or ambiguous, or a difference
+   without `-AcceptSiteDesign <design>` naming the resolved design: refuse before any build, writing nothing.
+   `source: "env-unready"` is refused outright. After the restart it runs the check below. Cases in
+   `tests/sync-dev-static.test.ps1` and `tests/sync-dev-remote.test.sh`: the gate step precedes the build step;
+   a refusal writes nothing; `env-unready` is refused.
+5. **Per-worker check.** New read-only subcommand `node deploy/release.mjs site-design-check --url <base>
+   --expect <design> --season <year> --club <slug> --player <slug-id> [--unmatched <path>]
+   [--expect-build <BUILD_ID>] [--workers N] [--rounds R] [--env-file <path>]` (Node built-ins only; mints the
+   smoke's beta claim, `release.mjs:779-787`; `--unmatched` defaults to a fixed non-AFLW path such as
+   `/afldb-design-check-404`, because `/aflw/<unmatched>` already mismatches on hydration in Classic). Over fresh
+   connections it requests `/`, `/seasons/<year>` (3600), `/clubs/<slug>` (86400), `/about`, `/privacy`, the
+   on-demand player slug (one not in the prebuilt 500), and the unmatched URL. The design-change boot smoke's ISR
+   path is `/` (`src/app/page.tsx:26`). **Witnesses:** every response must be status 200 (404 for the unmatched
+   URL) with `text/html`; a redirect or any other status is a FAIL. A non-Classic design is witnessed by
+   `data-site-design="<x>"`; Classic by the positive markers already in today's DOM (`data-site-layout=` on
+   `<html>` and `class="site-header"`) together with the absence of `data-site-design`. **Caching:** for `/`,
+   the hourly and daily routes, `/about`, `/privacy` and the on-demand slug, a repeat request must answer
+   `x-nextjs-cache: HIT` (or `STALE`) and its `Cache-Control` must not contain `private` or `no-store`; anything
+   else is a FAIL. With `x-afldb-worker` present (DEV) it fails unless every worker 1..N answered every path.
+   Production attribution follows D-388-9 option (a) (section 6): `AFLDB_TRACE_REQUESTS=on` is set for the
+   design-switch release, so the same every-worker rule applies on production. The pure helpers are unit-tested in
+   `tests/deploy-release.test.ts`.
+6. **Restore or hold.** (a) Fast restore: `release.mjs rollback` to the previous release, attended restart,
+   `site-design-check --expect <prior>`; then re-save the prior design, or the next release republishes the
+   newer selection. (b) Forward restore: save the prior design, build, promote with
+   `--accept-site-design <prior>`, restart, check. (c) **Hotfix while a selection is pending:** build with
+   `AFLDB_SITE_DESIGN=<serving design>` (record shows `source: "env"`), so promote sees no design change. DEV
+   uses (b). All three go into a new "Site design releases" section of `docs/deployment.md`.
+7. An older build ignores the unknown key and renders Classic (`034_site_settings.sql:14-17`).
+
+### 3.3 Readiness (D-388-8)
+
+- `SITE_DESIGN_READINESS: Record<SiteDesign, boolean>` is a reviewed code constant: `classic: true`, the
+  three new designs `false` until their P6 flip. Classic is always selectable and previewable.
+- Enforced by `saveSiteDesign` (refusal, nothing written), by the build resolver, and by `release.mjs build`
+  and `sync-dev.ps1` refusing `env-unready`. The form shows unready designs as "Preview only, not ready to
+  publish". Incomplete designs reach a browser only through authorised preview; an `env-unready` build exists
+  only in a disposable workspace on the DEV host, served on loopback to the operator's check, never by the DEV
+  service or a release.
+- **A design is ready when, and only when**, in one reviewed change: (1) the coverage manifest
+  `src/lib/site-design-coverage.ts` lists every public `page.tsx` and the test in `tests/site-design.test.ts`
+  passes with that design marked ready (a ready design covers every route); (2) every phase's capture verdict
+  for it is PASS with no `VISUAL: UNVERIFIED`; (3) the **live-path proof** for it is PASS (5.6: route table
+  per design equals baseline, `site-design-check` caching assertions, anonymous captures); (4) the owner
+  approves the flip, recorded in section 6. Only then does the flag change, as P6's exit step for that design.
+- A route with no presentation for the effective design renders its Classic presentation inside the design
+  frame; before readiness this is visible only in preview or in the loopback live-path run.
+
+### 3.4 Public-only design frame (D-388-6: admin, login and beta keep today's UI)
+
+**Mechanism (chosen from code evidence, owner instruction 2).** Keep the one root layout and every route
+where it is. `src/app/layout.tsx` keeps `<html>`, the `<head>` scripts, Classic font classes and
+`data-site-theme` / `data-site-layout` exactly as today, then:
+- if the effective design (3.5) is `classic`, it renders **today's JSX unchanged** (no wrapper, attribute or
+  client boundary);
+- otherwise it renders a Client Component `SiteFrame` that receives the Classic chrome (skip link, header with
+  `PrimaryNav` and `ThemeToggle`, the sidebar or single-column `<main id="main">` structure, footer, `TabBar`)
+  and the design shell as server-rendered props, places `children` once, and picks the frame with
+  `isStaffPath(usePathname())` (`/admin`, `/admin/**`, `/beta`, `/beta/**`; a plain helper in
+  `src/lib/site-nav-model.ts` beside `inAflw`). The staff frame is today's Classic chrome; the public frame is
+  `<div class="site-design <design font variables>" data-site-design="<x>">` holding the design shell.
+  `ConsentBanner` stays in the root after either frame, as today (its DOM position is Classic's); each design
+  styles it only through `body:has(> .site-design[data-site-design="x"]) .consent-banner` and keeps it clear
+  of its own fixed bars.
+- Design overlays (menus, drawers, tray) render inside the wrapper; no design component portals to `<body>`.
+  Every design class carries the prefix `ds-`, so the rule is testable (5.2).
+- `src/app/admin/[...missing]/page.tsx` and `src/app/beta/[...missing]/page.tsx` call `notFound()`, so no
+  staff-prefixed URL is answered by the static `/_not-found` document (built for the route `/_not-found`,
+  `next/dist/shared/lib/entry-constants.js:31`; the client's pathname is the real URL,
+  `create-initial-router-state.js:30-32`). The admin one is listed in `PRE_AUTH_BOUNDARIES`
+  (`tests/auth.test.ts:1914`) with its reason; middleware still redirects signed-out visitors.
+
+**Evidence, surface by surface.**
+
+| Surface | Finding | How the frame isolates it | Proof |
+|---|---|---|---|
+| Root-level CSS | `globals.css`, `themes.css`, `layouts.css` are imported by the root layout (`layout.tsx:13-15`) and style `:root`, `html`, `body`, `a`, `h1-h4`, `p`, `table` (`globals.css:12-163`, `:473`). Any CSS in the root's import graph ships on every route (r2 addendum LQ-1, `flight-client-entry-plugin.js:491-497`) | Design → staff: every design rule is scoped to `.site-design[data-site-design="x"]` or `body:has(> .site-design[...])` (precedent `globals.css:1460`); staff documents never contain the wrapper. Classic → design: the wrapper declares the complete token set on itself (an element's own custom properties beat inherited ones whatever the specificity) and resets inherited typography | CSS-scope test; computed-style tests (5.2) |
+| Theme attributes | `data-site-theme` / `data-site-layout` stay on `<html>` for every route; presets reach `body` (`themes.css:111`) and `.panel` / `.split` (`:50`, `:178`) | Staff keep them (their current UI). Inside the wrapper the full token set and typography reset neutralise every preset; design markup does not use `.panel` / `.split`; `html` and `body` are in the equality list, and where a preset and a design rule tie on `body` the design rule wins by a higher-specificity selector, not source order | Computed-style equality (`html`, `body`, and the element list) under all 5 presets x 2 layouts, set client-side in Playwright |
+| Theme state | `THEME_INIT_SCRIPT` (`src/lib/theme.ts:18`) stamps `data-theme` from `localStorage['afldb-theme']` | One reader preference shared by every frame, as today | Scheme captures (5.3) |
+| Fonts | Classic fonts preload on all routes (`layout.tsx:20-43`) | Six new families with `preload: false`; variable classes on the wrapper, never `<html>`; their `@font-face` rules ship inert on every route (LQ-1) | Classic `<head>`: no new font link; CSS bytes recorded (5.1) |
+| Error pages | `error.tsx` renders inside the root layout's children; no `global-error.tsx` | Renders inside whichever frame owns the path; designs style it by CSS only, markup unchanged | Component render test; error state declared unreachable on demand (5.3) |
+| Not-found | `not-found.tsx` is prerendered once as `/_not-found` and served for every unmatched URL | Public unmatched URLs get the live design's frame on server and client; staff-prefixed URLs are caught by the catch-alls | `site-design-check` 404 path; no hydration error on an unmatched URL (5.6); staff catch-all checks (5.2) |
+
+**Alternatives rejected, with evidence.** (B) A `(site)` route group with a nested public layout, or (C)
+separate root layouts, both move all 50 public pages, and Next derives the implicit tags that
+`revalidatePath(pattern, type)` targets from the route FILE path including the group
+(`next/dist/server/lib/implicit-tags.js:15-42`, `:63`; `revalidatePath.md:149-151`, `:161-162`): every
+pattern-typed call on a public route (`src/app/admin/brownlow/actions.ts:142-146`, `:301-305`;
+`src/app/admin/player-links/public-link-pages.ts:16-20`; `src/app/admin/operations/brownlow/revalidate/route.ts:9`)
+would silently stop refreshing pages. (C) also needs the experimental `globalNotFound` flag
+(`next/dist/server/config-shared.js:276`; `next-app-loader/index.js:243-253`, `:286-295`) or a dynamic
+catch-all, and makes admin to public navigation a full page load (`layout.md:145`). (D) A layout per public
+top-level folder remounts the Classic chrome on every cross-section navigation. If P1's proofs fail, the
+orchestrator stops and the owner chooses between (B) with every pattern `revalidatePath` rewritten and tested,
+and (C).
+
+### 3.5 Effective design and preview (D-388-7)
+
+- `getEffectiveSiteDesign()` (`src/lib/site-design.ts`, React `cache`): when `(await draftMode()).isEnabled`
+  is false it returns `AFLDB_SITE_DESIGN_BUILT` and reads nothing else (routes stay static/ISR, Q-1/Q-2). When
+  true it returns the preview design only if `getAdminUser()` returns a user without `mustChangePassword`,
+  `hasCapability(user, 'site.settings')` (`capabilities.ts:177`, `:201`), and the `afldb_design_preview`
+  cookie verifies as a signed claim whose admin id equals the current user's and whose design is
+  `isSiteDesign`. Any thrown error in this branch returns the live design (the root layout has no
+  `global-error.tsx`). Pages converted in P2 to P6 call the same resolver.
+- **Claim encoding.** `AccessClaim.kind` (`src/lib/auth/tokens.ts:25-34`) gains `'preview'`, with
+  `sub = "<adminId>:<design>"`; `signClaim` / `verifyClaim` are reused unchanged. Middleware verifies only
+  `beta` and `admin` kinds, and `verifyClaim` rejects a kind mismatch (`tokens.ts:101`), so a preview token can
+  never stand in for either.
+- **Actions** (guard: `requireCapability` first, not the middleware door):
+  - `src/app/admin/settings/preview-actions.ts` (`'use server'`, start only, NOT in `PRE_AUTH_BOUNDARIES`):
+    `startSiteDesignPreview(design)` → `requireCapability('site.settings')`; refuses a value that is not
+    `isSiteDesign` (any known design may be previewed, ready or not); sets the claim cookie (`httpOnly`,
+    `sameSite: 'lax'`, `secure: secureCookies()` from `src/lib/cookie-security.ts:25-27`, `path: '/'`, claim
+    and cookie expiry 2 h); `(await draftMode()).enable()` (`draft-mode.md:308`); audits
+    `settings.design_preview_started`.
+  - `src/app/admin/preview-exit-action.ts` (`'use server'`, exit only, listed in `PRE_AUTH_BOUNDARIES` with
+    the reason "removes only the caller's own preview cookies; must work after the session or claim has
+    ended", as `logout-action.ts` is at `tests/auth.test.ts:1919`): `draftMode().disable()`, deletes the claim
+    cookie, audits when a session exists.
+  - `src/app/admin/logout-action.ts` also disables Draft Mode and deletes the claim cookie; while Draft Mode is
+    on, the sign-out control ends with a full document load.
+- **CSRF.** Server Actions only: Next refuses a request whose `Origin` host differs from `Host` /
+  `x-forwarded-host` (`next/dist/server/app-render/action-handler.js:438-466`); the admin cookie is
+  `SameSite=Lax` (`src/lib/auth/session.ts:220-221`). No Route Handler is added.
+- **Ending.** Exit, sign-out, claim expiry (2 h), admin session end, or capability loss: Draft Mode may remain,
+  the resolver returns the live design, and the root layout renders a banner **whenever Draft Mode is
+  enabled** ("Preview: <design>" or "Preview ended; you are seeing the live site uncached") with the Exit
+  button; the banner carries `data-preview-banner` as a stable witness. **A new build**: the old bypass cookie
+  no longer matches the build's secret, so Draft Mode is simply not enabled
+  (`next/dist/server/async-storage/draft-mode-provider.js:18-20`); the visitor is silently back on the live,
+  cached site, no banner shows, and both stale cookies are inert until Exit or expiry. Start and Exit finish
+  with a full document load, because the root layout is reused across soft navigations (`layout.md:152-154`).
+  The banner shows on admin pages too while Draft Mode is on: the only difference to the staff UI, declared.
+- **Never in the public cache.** A Draft Mode request computes no ISR cache key, so it neither reads, writes
+  nor triggers regeneration of a shared entry, and is sent a `Cache-Control` containing `private` and
+  `no-store` (launch review Q-3; `app-page-runtime.js:373`, `:1001-1028`). Empirical proof: 5.4.
+
+### 3.6 Classic is untouched
+
+With Classic effective and Draft Mode off, every route's DOM equals the baseline (5.1). Classic gains no
+`data-site-design` attribute, no font class and no font preload link. Accepted, declared differences, fixed
+now: (1) added hashed stylesheet links and their bytes (design CSS and `@font-face` rules ship inert on every
+route, LQ-1), recorded per phase; (2) two added route-table rows, `/admin/[...missing]` and
+`/beta/[...missing]`, both dynamic; (3) `/admin/settings` gains the Site design section and preview controls
+(compared by computed style of the listed elements, not DOM); (4) an unmatched `/admin/**` URL (signed in) or
+`/beta/**` URL now answers a dynamic 404 inside the Classic staff frame instead of the static not-found,
+captured once at P1a. Any other difference is a FAIL. Rendering behaviour is otherwise unchanged.
+
+### 3.7 Shells and navigation
+
+- Each design shell keeps the ISSUE-173 rules: one `<main id="main">` wrapping only page content, nav a
+  sibling, the skip link first. Items come only from `src/lib/site-nav-model.ts`, extended with `TOOL_NAV`
+  (Search `/search`, Compare `/players/compare`, Grid Solver `/grid-solver` marked audience-gated). Every shell
+  swaps to `AFLW_PRIMARY_NAV` / `AFLW_QUICK_TABS` under `/aflw` (`site-nav-model.ts:47-73`, `SiteNav.tsx:34-36`).
+  Footy Record: masthead, section bar, mobile menu. Stats Desk: tool bar, left rail, bottom tabs, compare tray.
+  Club Archive: archive nav, breadcrumbs, Tools drawer.
+- **Grid Solver (D-388-2).** A shell shows the entry only when the stored `gridAudience` is `'public'`, read
+  through a new `getGridAudienceForNav()` in `src/db/queries/site-settings.ts`, in the `getSiteTheme` shape
+  (same cached row; any failure returns "omit", because `getSiteSettings()` rethrows, `:40-47`, and the root
+  layout has no `global-error.tsx`); it never reads the session. Otherwise
+  omitted (staff use `/admin/grid-solver`). A cached page may show a stale entry until its window expires after
+  an audience change; `requireAudience` on the page stays the only gate. Classic unchanged. That no route turns
+  dynamic is proven per design by 5.6, not by the Classic route table.
+- **Compare tray (D-388-4).** Players only; numeric player ids in `localStorage`; links to
+  `/players/compare?a=<id>&b=<id>` (`players/compare/page.tsx:60-71`).
+
+### 3.8 Styling, theme and fonts (D-388-1 as amended)
+
+- `src/styles/designs/<design>.css`, imported from the design-shell modules, every selector scoped as in 3.4.
+  Each design defines a light and a dark token set on its wrapper, keyed on `data-theme` and
+  `prefers-color-scheme` with the same three paths Classic uses (`globals.css:70-122`): nothing stored follows
+  the system, a stored choice wins. Every design shell renders the existing `ThemeToggle` (same storage key).
+  No dark reference exists; dark tokens derive from each light palette and are approved only by captures.
+- Six families (Barlow Condensed, Barlow, Source Serif 4, Libre Caslon Text, Libre Franklin, Courier Prime)
+  via `next/font/google`, all `preload: false` (build-time option, launch review Q-6), `display: 'swap'`.
+
+### 3.9 Presentations and shared primitives
+
+- One fetch, several presentations: each page keeps its data loading and hands the same typed data to its
+  Classic or design presentation. No presentation reads `cookies()`, `headers()` or `searchParams` beyond what
+  its page already reads (proven per design by 5.6). Queries, SQL and data semantics do not change.
+- `StatValue` renders `formatStat` (`src/lib/format.ts:16-19`): null and undefined only are "not recorded", 0
+  stays 0; a design may swap the glyph (em dash or "n/r") with visually hidden "not recorded"; Classic markup
+  unchanged. **Brownlow figures never use `StatValue`**; they stay on `formatBrownlow` (`:44-61`).
+- `ClubIdentity` takes the stable club id, never a name, and resolves name, abbreviation and era years from the
+  existing `listClubs()` (`src/db/queries/clubs.ts:9-33`, `:61`) through one React-`cache`d map. A null era year
+  renders nothing, never 0. Brisbane Bears and Brisbane Lions, Footscray and Western Bulldogs stay distinct.
+- `RoundLabel` wraps `aflDbRoundAside` (`format.ts:148`); `StatGroupSwitcher`, `PinnedColumnTable`,
+  `SeasonCards`, `LineageStrip` are presentational only.
+- No file under `src/search/` changes, so NL search output cannot change and needs no corpus run.
+
+### 3.10 What does not change
+
+No migration, seed or grant; no change to middleware, `requireAudience`, or auth policy beyond the listed
+boundary entries; no query file changes.
+
+## 4. Phases (each its own branch, PR, review and DEV deploy; all commands user-executed, CLAUDE.md §9)
 
 | Phase | Scope | Exit criteria |
 |---|---|---|
-| P0 | Records: this plan, ledger entry, index row | Plan reviewed by `afldb-reviewer`; no CRIT/HIGH open |
-| P1 | Setting, admin control, effective-design resolver, preview handlers and banner, fonts, three shells, design CSS tokens, shared primitives | Classic snapshot unchanged; route table unchanged; preview visible to an admin only; unit tests for parsers, resolver and primitives |
-| P2 | Home, player profile (`/players/[slug]`, `/players/[slug]/matches`), draft (`/draft`) | Journey search → profile → draft works in all three designs; mobile season-table behaviour per design |
-| P3 | Seasons, clubs (Club Archive club/era hub), venues, coaches | Club lineage shown on club pages; historical names preserved |
-| P4 | Records (all categories incl. first-kick-goal, after-the-siren, family, father-son, coaches), awards, Brownlow, Hall of Fame, honour teams | Round asides and n/r rendering consistent |
-| P5 | Search, advanced search, players list and compare, match pages, venue matches, Grid Solver page (audience gate unchanged) | NL search output unchanged (presentation only) |
-| P6 | AFLW routes, about, privacy, beta pages, not-found and error pages | Every public route has all three presentations |
+| P0 | Records: this plan, ledger entry, index row | Re-review returns no CRIT/HIGH |
+| P1.0 | **Baseline before any code edit**, pinned to `ecebec07` (5.1), the frozen normaliser and its two-build control (5.1), and the **reference export**: the canvas boards exported as images plus a written token and component specification per design into `issues/open/AFLDB-ISSUE-388-evidence/reference/` (the main session or owner exports them; agents cannot open the canvas link), with a board-to-route-and-state map (5.3) | Artefacts tracked; no staff HTML and no `@` address in the evidence folder; `SHA256SUMS` hash recorded in this issue before the first P1a commit |
+| P1a | Plumbing, no visible change: setting, strict and lenient parsers, readiness, `saveSiteDesign`, build resolver, `next.config.ts` phase function, release record and gate, `sync-dev.ps1` gate, `site-design-check`, `getEffectiveSiteDesign`, preview and exit actions, banner, `SiteFrame` with Classic only, staff catch-alls, Playwright wiring (5.2), `docs/deployment.md` section | Route table and Classic DOM equal baseline; tests (5.2) pass; preview proven in a browser (5.5) with the banner as witness; 5.4 run with the banner witness; `site-design-check --expect classic` PASS on 4 DEV workers |
+| P1b | Three shells, design CSS (light and dark), fonts, primitives, `TOOL_NAV` | Classic equals baseline; captures PASS (5.3); CSS-scope and computed-style tests pass; 5.4 and 5.5 re-run with a non-Classic design incl. the cold route; live-path proof (5.6 items 1-3) for each design |
+| P2 | `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft`, `/draft/[year]` | Journey search → profile → draft in each design; mobile season tables; not-recorded cells; live-path proof |
+| P3 | `/seasons`, `/seasons/[year]`, `/clubs`, `/clubs/[slug]` (Club Archive club/era hub), `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]`, `/coaches/compare` | Lineage shown; historical names by club id; live-path proof |
+| P4 | `/records`, `/records/[category]`, `/records/{after-the-siren,coaches,family,father-son,first-kick-goal}`, `/awards`, `/awards/[slug]`, `/awards/[slug]/[season]`, `/brownlow`, `/brownlow/[year]`, `/hall-of-fame`, `/honour-teams/[slug]` | Round asides consistent; every Brownlow absent-state keeps its text in every design; live-path proof |
+| P5 | `/search`, `/search/qualifying-matches`, `/advanced-search`, `/match-search`, `/players`, `/players/compare`, `/matches/[id]`, `/venues/[slug]/matches`, `/grid-solver` (gate unchanged) | No file under `src/search/` changed; live-path proof |
+| P6 | `/aflw` and its 9 child routes, `/about`, `/privacy`, not-found, error (CSS only). Then per design: readiness flip (3.3) with owner approval; DEV live switch (5.7) | Coverage manifest complete; `/beta` stays Classic; live path proven on all DEV workers |
 
-Admin routes (`/admin/**`) stay in their own shell and are out of scope.
+A production design switch is a separate release approved by the owner, through 3.2.3 and 3.2.5, with
+production tracing enabled for that release per D-388-9 (a).
 
-## 5. Verification per phase (user-executed, §9)
+## 5. Verification (user-executed, CLAUDE.md §9; smallest test first, §10)
 
-- Focused Vitest in the closest existing suites (§10), plus a new `tests/site-design.test.ts` only for
-  the setting/resolver if no existing suite fits.
-- `npm run typecheck`; `npm run build` at the end of each phase (the route table check in P1).
-- Visual evidence at 1440 and 390 px for every changed route in every design, captured with the
-  repository's Playwright on streamanator; otherwise `VISUAL: UNVERIFIED` (Visual Evidence Mandate).
-- DEV deploy (`deploy/sync-dev.ps1`) and smoke with the setting switched through all four values.
+### 5.1 Baseline (P1.0) and the Classic comparison
+
+From a production build of **`ecebec07`** on the DEV host: (a) the `next build` route table; (b) served HTML of
+the 13 baseline routes: public `/`, `/players/<pre-1965 slug with not-recorded cells>`, `/clubs/<slug>`,
+`/seasons/<year>`, `/search?q=<no match>`, `/about`, `/privacy`, an unmatched URL, `/aflw`; staff `/beta`,
+`/admin/login`, and with an admin session `/admin`, `/admin/settings`; (c) captures of those routes at each
+viewport and scheme in 5.3, plus a computed-style JSON of `html`, `body`, `.site-header`, `.brand`, first `h1`,
+first table header and cell, first link, `.site-footer`, `.tab-bar`; (d) CSS transfer bytes of `/`.
+**Durability:** text artefacts (route table, public, `/beta` and `/admin/login` HTML, computed-style JSON, byte
+counts) are committed under `issues/open/AFLDB-ISSUE-388-evidence/baseline/` with a tracked `SHA256SUMS`
+covering them and the images (images stay under the gitignored `reports/ui-evidence/`). **Staff HTML
+(`/admin`, `/admin/settings`) is never committed**: it carries the signed-in account's email and the
+notification address (`src/app/admin/layout.tsx:34-38`, `src/app/admin/settings/page.tsx:43-49`); only its
+SHA-256 goes into `SHA256SUMS`. Before the P1.0 commit a search of the evidence folder for `@` addresses
+returns nothing. The `SHA256SUMS` hash is written into this issue before the first P1a commit.
+**Normaliser (frozen at P1.0).** It removes hashed `/_next/static` URLs, build ids, Next's flight-data scripts
+and Server Action ids (salted per build, `next/dist/build/webpack-config.js:426`, `next/dist/build/index.js:646`).
+Control: build `ecebec07` twice in separate workspaces; the normalised HTML of the 13 routes must diff empty; the
+normaliser's hash is recorded with the baseline, and any later change to it re-runs the control.
+**Comparison:** route table identical except the two declared rows (3.6); Classic computed styles identical;
+DOM identical after normalising, with only the declared differences of 3.6 (added stylesheet links,
+`/admin/settings` by computed style only); no new font link. **Comparison base:** P1.0 (`ecebec07`) stays the
+before-any-edit anchor for captures and computed styles. For each phase, DOM and route-table comparisons use the
+phase branch's merge-base with `main` (P1a: `ecebec07` or its merge-base, whichever is later), built the same day
+against the same database as the candidate; the phase report lists the non-388 commits between anchor and base.
+The data-free routes (`/about`, `/privacy`, unmatched URL, `/admin/login`, `/beta`) may also compare against
+P1.0 directly.
+
+### 5.2 Tests (existing homes first)
+
+| Suite | Cases added |
+|---|---|
+| `tests/site-settings.test.ts` | `isSiteDesign` strict (known true; unknown, empty, non-string false); `parseSiteDesign` lenient (unknown and absent → classic); `SITE_DESIGN_READINESS` lists every design with `classic: true` |
+| `tests/admin-settings-actions.test.ts` | "saveSiteDesign refuses an unready design on a direct request and writes nothing" (FormData `design=stats-desk`, no upsert, no audit); "refuses `design=garbage` and writes nothing"; classic saved and audited with `{ selected, previous, liveBuilt }`; no `revalidatePath`; capability checked first; "saveSiteSettings never writes site.frontend_design" |
+| `tests/site-design.test.ts` (new: no suite covers design resolution) | Resolver: Draft off returns built and reads no cookie; Draft on with no session, no capability, `mustChangePassword`, invalid, expired, other-admin or unknown-design claim → live; session read throws → live; valid claim → preview. Claim encoding round-trip and kind isolation. `isStaffPath` cases. Build resolver: db value, env, env-unready, unready refused, stored garbage fails, read error fails, absent row → classic. Coverage manifest complete; a ready design covers every route. CSS scope: every selector in `src/styles/designs/*.css` scoped; every class and every at-rule name (`@keyframes` and the like) it defines starts `ds-`. `TOOL_NAV`: Grid Solver only for `'public'`; `getGridAudienceForNav` failure → omit. Tray href builder uses numeric ids. **Presentation parity** (from P2, each converted route): render the Classic and each design presentation from one fixture holding null and zero statistics; same count and order of not-recorded cells and the same set of zero cells, in both directions |
+| `tests/auth.test.ts` | Policy covers `preview-actions.ts` (guarded) and lists `preview-exit-action.ts` and `admin/[...missing]/page.tsx` in `PRE_AUTH_BOUNDARIES` with reasons |
+| `tests/format.test.ts` | `StatValue` (null → not recorded, 0 → 0, hidden text); Brownlow states render their own text in each design; `ClubIdentity` by id keeps Bears and Lions distinct and renders a null era year as nothing |
+| `tests/deploy-release.test.ts` | Witness parser (Classic positive markers, design marker, redirect = FAIL, wrong status = FAIL); caching verdict (HIT/STALE pass, missing or `private`/`no-store` FAIL); absent `siteDesign` (incl. an adopted release) reads `classic`; promote refuses an unaccepted change; build refuses `env-unready` |
+| `tests/e2e/responsive-nav.spec.ts` | Unchanged; stays the Classic parity check |
+| `tests/sync-dev-static.test.ps1`, `tests/sync-dev-remote.test.sh` | The design gate step precedes the build step; a refusal writes nothing; `env-unready` refused |
+| `tests/admin-nav/site-design-preview.spec.ts` (new) | Start, banner witness, Exit, claim-expiry banner (asserted after a reload), staff screens contain no `.site-design` and match baseline computed styles, `/admin/x.txt` and `/admin/a/b/c` (signed in) and `/beta/a/b` → 404 in the Classic frame, cross-origin replay of the start action refused, cookie attributes recorded. **Sign-out runs last**, in its own project `site-design-signout` that depends on every other new project (it destroys the shared session): both cookies cleared, and after an in-page link click to `/` no witness |
+| `tests/admin-nav/site-design-capture.spec.ts` (new) | The 5.3 captures, computed-style JSON, per-design nav parity including the AFLW swap, `ds-` elements all inside `.site-design`, preset and layout equality runs |
+
+**Playwright wiring (P1a).** `playwright.admin-nav.config.ts` gains a `site-design-preview` project (match
+`site-design-preview\.spec\.ts`, depends on `setup`) and three capture projects `capture-1440`, `capture-834`,
+`capture-390` (match `site-design-capture\.spec\.ts`, depend on `setup`, viewports 1440x900, 834x1112,
+390x844), plus `site-design-signout` (above). States needing no stored consent or no session use a fresh
+context inside the spec. 5.5 runs with
+`AFLDB_E2E_BASE_URL=http://localhost:3100`. Acceptance: the run's list output names each new project with a
+non-zero test count. `npm run typecheck` and `npm run build` per phase (Client Component imports,
+`ui-change.yaml:69-76`).
+
+### 5.3 Visual evidence contract (declared now, before any apply)
+
+- **Viewports:** 1440x900, 834x1112, 390x844 in every phase.
+- **Schemes:** every capture in stored light and stored dark; per design one system-dark and one system-light
+  frame (nothing stored, emulated `prefers-color-scheme`) at 390 and 1440 on `/`. Classic: light and dark.
+- **Reference:** the boards and written specification exported at P1.0 into
+  `issues/open/AFLDB-ISSUE-388-evidence/reference/` (light only; no dark reference exists), hashed in
+  `SHA256SUMS`. The P1.0 map ties each board to a route and state; every route or state with no board is
+  declared "no reference; composed from the design's primitives; owner eyeball at phase exit".
+- **Routes:** P1.0 and Classic regression: the 13 routes of 5.1. P1a: those 13, Classic, plus banner on. P1b:
+  the 9 public routes of 5.1 in each design via preview (page bodies in Classic fallback), and `/admin`,
+  `/admin/login`, `/admin/settings`, `/beta` in preview of each design. P2 to P6: the phase's routes (section 4)
+  in each design, one named instance per dynamic route recorded at phase start, plus those routes in Classic
+  against the baseline; each of P2 to P5 also names, per route that shows statistics, one pre-recording-era
+  instance carrying nullable statistics. Live-path anonymous captures: 5.6.
+- **States:** preview banner on, off and "preview ended"; consent banner unanswered (fresh context) at 390 and
+  1440 per design; mobile menu (Footy Record), bottom tabs and rail (Stats Desk), Tools drawer (Club Archive)
+  open at 390; compare tray empty and with two players; theme toggle switched; player table with not-recorded
+  cells; empty search result; Brownlow pending, no medal, not recorded (P4); AFLW nav swap (P6); not-found. The
+  error boundary cannot be reached on demand without fault injection: markup unchanged, component test, declared.
+- Output `reports/ui-evidence/<date>-issue388-<phase>/` with hashes in the phase's tracked `SHA256SUMS`;
+  `afldb-closure` runs the checklist; otherwise `VISUAL: UNVERIFIED` with a diagnosis, which blocks readiness.
+
+### 5.4 ISR and preview no-leak proof
+
+Run at P1a (witness: `data-preview-banner`, design Classic) and again at P1b with a non-Classic design
+(witness: `data-site-design="<x>"` and the banner):
+1. Route table equals baseline apart from the two declared rows (3.6).
+2. With a minted beta cookie and `x-afldb-worker`: two workers each answer `x-nextjs-cache: HIT` for
+   `/seasons/<year>` and `/clubs/<slug>`.
+3. An admin in preview requests route R: the witness is present and `Cache-Control` contains `private` and
+   `no-store`. An anonymous (beta-cookie) request for R straight after, same worker: no witness, `HIT`.
+   Repeated after R's window expires. On the host the on-disk entry for R contains no witness.
+4. **Cold path:** a player slug outside the prebuilt 500 and never requested since the build: after the preview
+   request no `.html`/`.rsc` entry exists for it; after an anonymous request it exists without the witness.
+5. Soft navigation (Q-8): after Exit, navigate client-side to a page viewed in preview; no witness.
+
+### 5.5 Preview in a real browser over HTTPS with a production build (D-388-7)
+
+Before P1a code is written the operator states whether DEV has an HTTPS origin serving the production build
+(the repository configures none). If yes, the preview spec runs there. If not, the documented environment is
+Playwright Chromium on the DEV host against `http://localhost:3100` (the cluster's loopback port, production
+build after `sync-dev.ps1`; localhost is a secure context, so the browser stores the `Secure` Draft Mode
+cookie); Secure behaviour is left as Next sets it. The evidence records host, URL, `BUILD_ID`, browser and
+version, `AFLDB_ENV`, and both cookies' observed attributes. A run that cannot show the Secure cookie stored
+stops P1a and goes to the owner.
+
+### 5.6 Live-path proof per design (P1b and every later phase exit; readiness condition 3)
+
+In a disposable workspace on the DEV host, for each new design: build with `AFLDB_SITE_DESIGN=<design>` and
+`AFLDB_SITE_DESIGN_ALLOW_UNREADY=1` (refused by `release.mjs build` and `sync-dev.ps1`), start it on a loopback
+port as the release boot smoke does, and:
+1. its route table classifies every route exactly as the phase's comparison base does (static, ISR with the
+   same window, dynamic), the two declared rows included; any difference is a FAIL;
+2. `site-design-check --expect <design>` passes with the caching assertions of 3.2.5, including the on-demand slug;
+3. anonymous (beta-cookie, no Draft Mode, consent unanswered) captures of the phase's routes at the three
+   viewports, light and dark;
+4. an unmatched public non-AFLW URL (`/afldb-design-check-404`; `/aflw/<unmatched>` already mismatches in
+   Classic) loads with no hydration error (no React #418 in the console, no `RECOVERABLE_HYDRATION_ERROR`
+   health event, `src/lib/health-init-script.ts:4`);
+5. for the phase's routes, `<title>`, canonical link, robots meta, `h1` text and the parsed JSON-LD blocks equal
+   those of a same-day Classic build (seven page bodies and `Breadcrumbs` emit JSON-LD).
+The workspace and its server are removed afterwards; nothing is served beyond loopback.
+
+### 5.7 Live switch and restore (P6, DEV, per ready design)
+
+Save the ready design without rebuilding: `site-design-check --expect classic` still passes on all four workers
+(saving does not publish). Negative gate run: `sync-dev.ps1` WITHOUT `-AcceptSiteDesign`, twice; both refuse
+before the build, `BUILD_ID` is unchanged, and `site-design-check --expect classic` passes after each. `sync-dev.ps1 -AcceptSiteDesign <design>`: the check passes on every worker for every
+path, with caching; admin, login, settings and beta captured without preview equal the baseline. Restore by
+3.2.6(b): the check passes for `classic`.
+
+### 5.8 Records per phase
+
+`CHANGELOG.md` `Unreleased` entry per phase with retained behaviour; `issues.md`, the Open Issues table and
+`IssuesIndex.md` per phase (CLAUDE.md §5); plan state line; `doc-index` after each review artefact.
 
 ## 6. Owner decisions
 
-**8 Dec 2026, owner decision (verbatim): "approve all recommended decisions D-388-1 to D-388-5".**
-In force: D-388-1 (a) light only for the three new designs, theme toggle hidden while one is active;
-D-388-2 Grid Solver entry shown only to audiences that can open it today; D-388-3 photo slots hidden
-on the live site until a sourced, licensed image exists; D-388-4 compare tray for players only, linking
-to `/players/compare`; D-388-5 accept per-worker effect, with a restart after switching designs (state
-this in the admin form). The options as first proposed follow.
+**8 Dec 2026 (first): "approve all recommended decisions D-388-1 to D-388-5".** As approved: D-388-1 (a) light
+only, toggle hidden; D-388-2 Grid Solver entry only for audiences that can open it; D-388-3 photo slots hidden
+on the live site until a sourced, licensed image exists, no placeholders; D-388-4 compare tray for players only,
+linking to `/players/compare`; D-388-5 accept per-worker effect with a restart after switching.
 
-- **D-388-1 Dark mode.** The designs were drawn light only. Options: (a) light only for the three new
-  designs, toggle hidden; (b) design dark variants in P1; (c) follow Classic's dark tokens. Recommended (a) first, (b) later.
-- **D-388-2 Grid Solver in navigation.** Show the entry only to audiences that can open it today
-  (recommended), or change its audience (separate decision).
-- **D-388-3 Photographs.** Footy Record and Club Archive photo slots stay hidden on the live site until a
-  sourced, licensed image exists (recommended); no placeholders in production.
-- **D-388-4 Compare tray (Stats Desk).** Players only, linking to the existing `/players/compare`
-  (recommended); clubs and seasons would be a separate issue.
-- **D-388-5 Multi-worker switch.** Accept "takes effect per worker" with a restart after switching
-  (recommended for now), or add a fan-out like `src/lib/admin/award-season-fanout.ts`.
+**8 Dec 2026 (second), after the launch review; recorded as given:**
 
-## 7. Risks
+- **D-388-5 AMENDED.** A live design switch takes effect through a rebuild and restart using the normal release
+  gate. Saving a selection alone is not presented as publishing it. Implemented by 3.1 and 3.2 (build input,
+  release record and gate, per-worker check covering hourly and daily routes, `/about`, `/privacy` and
+  not-found, restore). The first wording ("restart after switching") is withdrawn: a restart does not converge
+  cached pages (R-388-01). The per-worker acceptance stays in force for settings still read at runtime (3.1).
+- **D-388-6 (new).** `/admin/**`, `/admin/login` and `/beta` keep their current UI; a public-only wrapper only
+  if it genuinely isolates styles and theme state (root-level CSS, fonts, theme attributes, error pages),
+  otherwise separate layouts. Determination from the code: the wrapper (3.4, evidence table, rejected
+  alternatives); a failed P1 proof stops P1 for an owner choice.
+- **D-388-7 (new).** Admin preview proven in a real browser over HTTPS with a production build, or, without DEV
+  HTTPS, a browser on the host through localhost, documented (5.5). Secure cookie behaviour kept.
+  Authorisation, CSRF, expiry, ending and the public-cache proof: 3.5, 5.4.
+- **D-388-8 (new).** Per-design readiness flag enforced by the server-side save action; Classic always
+  selectable; incomplete designs only through authorised preview; readiness defined in 3.3; negative test in 5.2.
+  One stated exception, for proof only: the operator's loopback `env-unready` build on the DEV host (3.3, 5.6),
+  never served beyond loopback and refused by both release paths.
+- **D-388-1 AMENDED.** The theme toggle stays usable in every design with saved and system preferences; each
+  new design gets light and dark tokens (3.8). Supersedes D-388-1 (a) "light only, toggle hidden".
+- Also required: every MED resolved; Classic baseline before any edit and per-phase captures at desktop, 834
+  tablet and mobile in light and dark (5.1, 5.3); Grid Solver navigation without making public pages dynamic
+  (3.7, 5.6); `formatStat` reused, Brownlow's states kept, stable club ids (3.9).
 
-- Scope: every public page × three designs triples presentational code to maintain. Mitigated by the
-  shared primitives and by keeping data loading single.
-- Static rendering regression if the resolver reads cookies outside Draft Mode (guarded by the P1
-  route-table check).
-- Mixed designs across workers after a live switch (section 3.9).
-- Font payload: six new families; only the active design's fonts preload.
+**Decided 8 Dec 2026 (raised by r2 review R2-388-11):**
 
-## 8. Execution model
+- **D-388-9 (APPROVED 8 Dec 2026: option (a)).** Owner, verbatim: "D-388-9: option (a), turn tracing on for
+  the switch release". Production tracing (`AFLDB_TRACE_REQUESTS=on`) is enabled before the design-switch
+  release's attended restart, `site-design-check` must see every worker 1..N answer every path, and tracing is
+  removed at a later routine restart. The extra response headers and per-request journal lines are accepted
+  for that window. Original question, kept for the record: Production does not send worker identity unless
+  `AFLDB_TRACE_REQUESTS=on` (`deploy/server-cluster.mjs:147`, `:203-206`), which also adds `x-afldb-worker`,
+  `x-afldb-pid`, `x-afldb-request-id` and `x-afldb-build` response headers and one journal line per request.
+  Options: **(a)** enable tracing on production for the design-switch release (set before its attended restart,
+  removed at a later routine restart), so the check proves every worker by identity; **(b)** accept
+  zero-mismatch sampling (8 rounds per worker) plus `release.mjs status --expect <id>` as proof for
+  production. The orchestrator does not choose: (a) changes production's response headers and logging. Until
+  answered, a production design switch does not proceed; P1 to P6 on DEV are unaffected (DEV traces).
 
-T3 (multi-module). Per CLAUDE.md §15, a plan of five or more steps is executed by
-`afldb-orchestrator`, whose first act is an `afldb-reviewer` review of this plan. Work happens in a
-dedicated worktree created by the operator:
+## 7. Finding dispositions
+
+### 7a. Launch review (R-388-01 to R-388-18)
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R-388-01 | HIGH | Accepted, changed: live design is a build input; saving never publishes (3.1, 3.2); D-388-5 amended. Item 3 (per-page attribute) rejected: no runtime mixing remains | `site-design.test.ts` "Draft off returns built"; `admin-settings-actions` "no revalidatePath"; 5.7 save-without-rebuild and per-worker check with witnesses |
+| R-388-02 | HIGH | Accepted: public-only frame, staff path test, staff catch-alls (3.4) | `site-design-preview.spec.ts` staff screens and catch-all 404s; captures of staff screens per design; 5.7 live captures |
+| R-388-03 | HIGH | Accepted: readiness in action and build (3.3); Classic fallback; coverage manifest | `admin-settings-actions` negative direct-save test; build-resolver refusal; coverage test |
+| R-388-04 | HIGH | Accepted: viewports, states, schemes, routes per phase (5.3) | Closure checklist per phase; missing viewport is a FAIL |
+| R-388-05 | MED | Changed by owner (D-388-1 amended): light and dark per design (3.8) | Scheme captures incl. system-dark and system-light; toggle state |
+| R-388-06 | MED | Accepted: entry only when `gridAudience === 'public'`, no session read (3.7) | `site-design.test.ts` TOOL_NAV gating; 5.6 per-design route table and caching assertions |
+| R-388-07 | MED | Accepted: guarded start action, separate pre-auth exit file, signed claim, expiry, audit, logout clears (3.5) | Resolver cases; `auth.test.ts` boundary entries; preview spec incl. cross-origin replay |
+| R-388-08 | HIGH | Accepted: HTTPS or documented host-localhost environment (5.5) | Preview spec evidence with cookie attributes and BUILD_ID |
+| R-388-09 | MED | Accepted: baseline pinned to `ecebec07`, tracked, hashed, same-day comparison (5.1) | `SHA256SUMS` hash in this issue before the first P1a commit; P1a/P1b comparison |
+| R-388-10 | MED | Accepted (5.4) with real witnesses at P1a and P1b and a cold path | 5.4 items 1-5 at P1a and P1b |
+| R-388-11 | MED | Accepted: all six families `preload: false` | 5.1 head comparison: no new font link |
+| R-388-12 | MED | Accepted (3.9) | `tests/format.test.ts` cases |
+| R-388-13 | MED | Accepted (3.7, 3.9) | `format.test.ts` Bears/Lions and null year; tray href case |
+| R-388-14 | MED | Accepted: test homes and wiring (5.2); `TOOL_NAV`; AFLW swap in every shell | `site-design-capture.spec.ts` per-design nav parity; project test counts listed |
+| R-388-15 | MED | Accepted: audits, records, operating note, CSS-only error/not-found, design to client only as a prop or the build constant, build per phase | Closure reconciliation; audit payload asserted |
+| R-388-16 | LOW | Accepted: separate `saveSiteDesign` (3.1) | `admin-settings-actions` "saveSiteSettings never writes site.frontend_design" |
+| R-388-17 | INFO | Accepted: section 2 corrected | Text only |
+| R-388-18 | INFO | Accepted, corrected by R2-388-10: after a new build no banner shows; the visitor is on the live cached site (3.5) | P1b redeploy: no banner, live witness, `x-nextjs-cache` present |
+| Q-8 | (question) | Moot for live designs; preview start and exit use full loads | 5.4 item 5 |
+
+### 7b. r2 review (R2-388-01 to R2-388-23)
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R2-388-01 | HIGH | Accepted: loopback-only `env-unready` builds, per-design route table, caching assertions incl. on-demand slug, readiness condition 3, design-change smoke (3.2, 3.3, 5.6) | 5.6 items 1-2 per design per phase; `deploy-release.test.ts` caching verdict and `env-unready` refusal |
+| R2-388-02 | MED | Accepted: banner witness at P1a, real design and cold path at P1b (5.4) | 5.4 at P1a and P1b |
+| R2-388-03 | MED | Accepted: two files (3.5) | `auth.test.ts` boundary policy passes unmodified in its rules |
+| R2-388-04 | MED | Accepted: strict `isSiteDesign` for writes and gates (3.1) | `site-settings.test.ts`; garbage-save and stored-garbage cases |
+| R2-388-05 | MED | Accepted: status, content type and positive Classic witness; redirect is FAIL; design-change smoke must render `/` (3.2.3, 3.2.5) | `deploy-release.test.ts` witness cases |
+| R2-388-06 | MED | Accepted: absent `siteDesign` = classic; hotfix path; readiness for both sources; DEV pre-read from the previous record (3.2) | `deploy-release.test.ts` adopted-release case; resolver cases |
+| R2-388-07 | MED | Accepted: tracked text artefacts and hashes; same-day comparison for data routes (5.1) | Hash recorded before the first P1a commit |
+| R2-388-08 | MED | Accepted: projects and specs named (5.2) | Run lists each new project with a non-zero count |
+| R2-388-09 | MED | Accepted: 13 routes named; consent state; `html`/`body` in equality; no portals, `ds-` rule (3.4, 5.1, 5.3) | Capture spec checks; CSS-scope test |
+| R2-388-10 | MED | Accepted (3.5, R-388-18 row) | P1b redeploy observation |
+| R2-388-11 | MED | Owner decision D-388-9: option (a) APPROVED 8 Dec (section 6); production tracing on for the switch release | Switch-release record shows `AFLDB_TRACE_REQUESTS=on` before the restart and `site-design-check` output naming every worker 1..N |
+| R2-388-12 | MED | Accepted: readiness condition 3 (3.3) | Flip PR cites 5.6 evidence |
+| R2-388-13 | LOW | Accepted: CSS bytes of `/` recorded per phase | 5.1(d) per phase |
+| R2-388-14 | LOW | Accepted: `@next/env` `loadEnvConfig` | Resolver unit case |
+| R2-388-15 | LOW | Accepted: resolver catches and returns live | "session read throws → live" case |
+| R2-388-16 | LOW | Accepted: sign-out in Draft Mode ends with a full load | Preview spec "after sign-out `/` shows no witness" |
+| R2-388-17 | LOW | Accepted | `format.test.ts` null era year |
+| R2-388-18 | LOW | Accepted: baseline pinned to `ecebec07` | 5.1 |
+| R2-388-19..23 | INFO | Accepted: citation corrected (3.1), guard wording (3.5), `Cache-Control` by containment (3.5, 5.4), claim encoding (3.5), index row at P0 | Text; P0 records |
+
+### 7c. r3 review (R3-388-01 to R3-388-19; verdict PASS)
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R3-388-01 | MED | Accepted: DEV gate before the build, serving design read from the running service, resolver `--check` writes nothing (3.2.1, 3.2.4); closes R2-388-06 (d) | `sync-dev` test cases (5.2); 5.7 negative run twice, `BUILD_ID` unchanged |
+| R3-388-02 | MED | Accepted: declared differences fixed before apply (3.6); `/admin/settings` by computed style; normaliser strips Server Action ids and is frozen by a two-build control (5.1) | P1.0 control diff empty; P1a comparison |
+| R3-388-03 | MED | Accepted: per-phase comparison base is the branch's merge-base with `main`; `ecebec07` stays the visual anchor (5.1) | Phase report lists non-388 commits between anchor and base |
+| R3-388-04 | MED | Accepted: staff HTML hashed, never committed (5.1) | No `@` address in the evidence folder before the P1.0 commit |
+| R3-388-05 | MED | Accepted: boards and written spec exported into the repository at P1.0, with a board-to-route map; uncovered routes declared (P1.0, 5.3) | Reference folder and its hashes exist before P1b |
+| R3-388-06 | MED | Accepted: presentation parity test; pre-recording-era instances per phase; head and JSON-LD equality (5.2, 5.3, 5.6 item 5) | `site-design.test.ts` parity cases; 5.6 item 5 per phase |
+| R3-388-07 | LOW | Accepted: production config requires the resolver's record only (3.2.2) | Config unit case or build refusal observed |
+| R3-388-08 | LOW | Accepted: `source: "none"` and `"adopted"`; refusal text names both exits (3.2.3) | `deploy-release.test.ts` cases |
+| R3-388-09 | LOW | Accepted: check arguments named; smoke ISR path `/` (3.2.3, 3.2.5) | `deploy-release.test.ts` argument parsing |
+| R3-388-10 | LOW | Accepted: at-rule names carry `ds-` (5.2) | CSS-scope test |
+| R3-388-11 | LOW | Accepted: `getGridAudienceForNav` fails to omit (3.7) | `site-design.test.ts` failure case |
+| R3-388-12 | LOW | Accepted: sign-out last in its own project; in-page link before asserting (5.2) | Project order in the run output |
+| R3-388-13 | LOW | Accepted: own connection, `loadEnvConfig(dir, false)` (3.2.1) | Resolver unit case |
+| R3-388-14 | LOW | Accepted: exception written under D-388-8 (section 6) | Text |
+| R3-388-15 | LOW | Accepted: claim-expiry case reloads before asserting (5.2); r3 addendum LQ3-2 | Preview spec |
+| R3-388-16 | INFO | Accepted: non-AFLW unmatched URL (3.2.5, 5.6) | Text |
+| R3-388-17..19 | INFO | Fixture build writes the record; guide citation noted; index row at P0 | P1a tests; P0 records |
+
+## 8. Risks
+
+- Scope: every public page times three designs. Mitigated by shared primitives and single data loading.
+- Isolation by override (Classic CSS into the design frame) can regress when Classic CSS changes; the
+  computed-style and CSS-scope tests guard it in every phase.
+- `SiteFrame` relies on `usePathname()` matching the server's pathname; true for every rendered route; the
+  static not-found is non-staff on both sides once the staff catch-alls exist (3.4).
+- A database outage at build time fails the build (by design, 3.2.1); builds already prerender from it.
+- Design CSS and `@font-face` rules add bytes to every page, inert unless used; measured per phase.
+
+## 9. Execution model
+
+T3 (multi-module). Per CLAUDE.md §15, executed by `afldb-orchestrator` after a clean re-review. Worktree
+`D:\dev\afldb-issue-388`, branch `claude/issue-388-site-designs`:
 
 ```text
 npm run worktree:bootstrap -- --issue 388 --branch claude/issue-388-site-designs
