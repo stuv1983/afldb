@@ -184,7 +184,7 @@ Assert-True ($sdCheckAt -gt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the
 Assert-True ($pinnedScript.Contains('node deploy/release.mjs site-design-check --url "$AFLDB_SD_URL" --expect "$AFLDB_SD_DESIGN" --season "$AFLDB_SD_SEASON" --club "$AFLDB_SD_CLUB" --player "$AFLDB_SD_PLAYER" --workers "$AFLDB_SD_WORKERS" --expect-build "$AFLDB_BUILT_BUILD_ID"')) 'the per-worker check must name the resolved design, the workers and the built BUILD_ID'
 Assert-True ($pinnedScript.Contains('exit 49')) 'a failed per-worker check must exit 49'
 # AFLDB-ISSUE-388 (PR #41 review): the build bakes the GATED design, never a selection saved after the gate, and the record it
-# wrote is compared with that design before any restart (exit 50).
+# wrote is compared with that design before any restart (exit 51: the in-place tree is already replaced).
 Assert-True ($pinnedScript -notmatch '(?m)^npm run build') 'no unpinned npm run build may remain'
 $sdBakeCheck = 'node -e ''process.exit(require("./site-design.build.json").design===process.argv[1]?0:1)'' "$AFLDB_SD_DESIGN" || {'
 $sdBakeAt = $pinnedScript.IndexOf($sdBakeCheck)

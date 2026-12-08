@@ -766,7 +766,10 @@ test_e2e_388_build_is_pinned_to_the_gated_design() {
   STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_setup
   STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
   pin="$(sd_line "^PINNED_CHECK AFLDB_SITE_DESIGN=stats-desk$")"; build="$(sd_line "^npm run build")"
-  if (( rc == 0 )) && [[ -n "$pin" && -n "$build" ]] && (( pin < build ))       && grep -qx "BUILD_ENV AFLDB_SITE_DESIGN=stats-desk" "$E2E/calls"       && grep -q "\"design\":\"stats-desk\"" "$E2E/work/site-design.build.json"       && grep -q "site design: the build bakes stats-desk (unchanged)" "$E2E/out"; then ok=0
+  if (( rc == 0 )) && [[ -n "$pin" && -n "$build" ]] && (( pin < build )) \
+      && grep -qx "BUILD_ENV AFLDB_SITE_DESIGN=stats-desk" "$E2E/calls" \
+      && grep -q "\"design\":\"stats-desk\"" "$E2E/work/site-design.build.json" \
+      && grep -q "site design: the build bakes stats-desk (unchanged)" "$E2E/out"; then ok=0
   else echo "    rc=$rc pin=$pin build=$build; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
 }
@@ -774,7 +777,11 @@ sd_pin_refused() { # sd_pin_refused <STUB_SD_PINNED>: exit 50 before the build; 
   local rc ok=1
   e2e_setup
   STUB_SD_PINNED="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  if (( rc == 50 )) && grep -q "REFUSED: a pinned build would not bake classic" "$E2E/out" && grep -q "nothing built" "$E2E/out"       && grep -q "^PINNED_CHECK AFLDB_SITE_DESIGN=classic$" "$E2E/calls" && ! grep -q "^npm run build" "$E2E/calls"       && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] && [[ ! -e "$E2E/work/site-design.build.json" ]]       && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls"       && grep -q "^RESULT exit=50 " "$E2E"/evidence/*.txt; then ok=0
+  if (( rc == 50 )) && grep -q "REFUSED: a pinned build would not bake classic" "$E2E/out" && grep -q "nothing built" "$E2E/out" \
+      && grep -q "^PINNED_CHECK AFLDB_SITE_DESIGN=classic$" "$E2E/calls" && ! grep -q "^npm run build" "$E2E/calls" \
+      && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] && [[ ! -e "$E2E/work/site-design.build.json" ]] \
+      && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls" \
+      && grep -q "^RESULT exit=50 " "$E2E"/evidence/*.txt; then ok=0
   else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
 }
@@ -785,7 +792,10 @@ sd_not_baked() { # sd_not_baked <STUB_SD_BAKES>: exit 51 after the build, no res
   local rc ok=1
   e2e_setup
   STUB_SD_BAKES="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  if (( rc == 51 )) && grep -q "FAILED: the in-place build lacks classic; not restarted, but re-forked workers load it: rebuild or restore DEV now" "$E2E/out"       && grep -q "^npm run build" "$E2E/calls" && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == NEWBUILD ]]       && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls"       && grep -q "^RESULT exit=51 " "$E2E"/evidence/*.txt; then ok=0
+  if (( rc == 51 )) && grep -q "FAILED: the in-place build lacks classic; not restarted, but re-forked workers load it: rebuild or restore DEV now" "$E2E/out" \
+      && grep -q "^npm run build" "$E2E/calls" && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == NEWBUILD ]] \
+      && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls" \
+      && grep -q "^RESULT exit=51 " "$E2E"/evidence/*.txt; then ok=0
   else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
 }

@@ -24,7 +24,7 @@ local commits on `claude/issue-388-p1a`; dispositions 7e.**
 | 5 | 8 Dec 2026 | uncommitted | REVIEWED | Owner answered D-388-9: option (a), production tracing on for the design-switch release (sections 3.2, 4, 6, 7b). No other change. |
 | 6 | 8 Dec 2026 | P1.0 commit | REVIEWED | P1.0 executed (section 4 row, 5.1 record): Classic baseline of `ecebec07`, `SHA256SUMS` `8cc99251…d6c4`; normaliser frozen with R5 and R6 (render-varying content) and an email redaction step for committed HTML. No design change. |
 | 7 | 8 Dec 2026 | P1a records commit | REVIEWED | P1a implemented on `claude/issue-388-p1a` (local). Launch review of the P1a plan PASS-WITH-MED (`documentation/plans/PLAN-issue388-site-designs-REVIEW-p1a.md`); dispositions in 7d. Text changes only where implementation evidence required them: 3.2.2 (typegen exemption; config imports a dependency-free leaf), 4 (P1a row status). Design unchanged. |
-| 8 | 9 Dec 2026 | PR #41 fix commits | REVIEWED | Three PR #41 review findings fixed (owner-approved 9 Dec); fix plan reviewed PASS-WITH-MED (7e). 3.2.3: `adopt` records the checkout's resolver record. 3.2.4: the DEV build is pinned to the gated design and checked before the restart (exit 50). 3.5: preview refuses, visibly, on an origin that is not a secure context; known DEV limitation. |
+| 8 | 9 Dec 2026 | PR #41 fix commits | REVIEWED | Three PR #41 review findings fixed (owner-approved 9 Dec); fix plan reviewed PASS-WITH-MED (7e). 3.2.3: `adopt` records the checkout's resolver record. 3.2.4: the DEV build is pinned to the gated design, proven before the build (exit 50) and its record checked before the restart (exit 51; PR41-R1, after the main-session re-review). 3.5: preview refuses, visibly, on an origin that is not a secure context; known DEV limitation. |
 
 ## 1. Request and decisions
 
@@ -645,7 +645,7 @@ linking to `/players/compare`; D-388-5 accept per-worker effect with a restart a
 | P1a-F3 | MED (fixed) | Preview spec judged "full load" on `framenavigated`, which also fires for a same-document history update; now the page `load` event | `a5045a61`; preview suite 8/8 |
 | P1a-F4 | MED (fixed) | Sign-out spec followed the beta gate's redirect off loopback (refused by the black-hole proxy); the signed-out reader now holds a beta claim | `da3744ca`; sign-out PASS |
 | W2b-W-001 | MED | `-SiteDesignPlayer` optional: a changing (or unreadable but accepted) design is refused by the gate without it; an unchanged design skips the post-restart check and says so | `sync-dev-static.test.ps1`, `sync-dev-remote.test.sh` |
-| W2b-W-002 | MED | SSH payload measured: 23,472 base64 characters (23,496 with acceptance) of the 24,000 limit; headroom about 500 characters, noted for P1b | `sync-dev-static.test.ps1` PASS |
+| W2b-W-002 | MED | SSH payload measured: 23,472 base64 characters (23,496 with acceptance) of the 24,000 limit; headroom about 500 characters, noted for P1b (superseded: 56 after rev 8, see 7e F-003) | `sync-dev-static.test.ps1` PASS |
 
 ### 7e. PR #41 review (9 Dec 2026; the three "important" findings, owner-approved fixes) and the fix-plan review
 
