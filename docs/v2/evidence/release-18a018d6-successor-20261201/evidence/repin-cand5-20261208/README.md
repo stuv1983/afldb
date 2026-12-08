@@ -71,3 +71,60 @@ now captured first and then searched. Dry run 2 passed 29/29 on the fixed bytes.
 ## Runs
 
 Recorded in the sections below as they are made, each against committed bytes; nothing here is claimed before its log exists.
+
+### Commits (branch `claude/successor-repin-20261208`, local, not pushed)
+
+| Commit | What |
+|---|---|
+| `b533c461e11be1f78bccf81a803eb7913e32fcb5` | scripts and harnesses (manifest in binary form; superseded as `SREV4`) |
+| `0578161a106055f130afed4dbddcf742dfe05696` | RUNBOOK, PINS, this README, REPIN.diff (naming `b533c461`) |
+| `e0662d7ae9e715979157053971d87061b603699a` | printed-check reads row 5a's `, A2:` (harness fix after `cand5-printed-1`) |
+| `95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e` | `scripts/SHA256SUMS` in text form: **`SREV4`** |
+| `d78cd80f166cb0ab4cdb057407e482d00aa510c5` | records re-pinned to `95cb6bb4` / `71bac8c4`: **the tested revision T** |
+
+### Runs at T = `d78cd80f` (every byte from git objects of T; DEV host streamanator for the last three)
+
+| Harness | Run | Result |
+|---|---|---|
+| `rehearsal/succ4-block-test.sh` (workstation) | `evidence/succ4/cand5-succ4-2-run.txt` | **SUCC4 HARNESS RESULT PASS (13 of 13)**, fourteen `OK` lines on the valid block |
+| `rehearsal/printed-check.sh` (workstation) | `evidence/printed/cand5-printed-3-run.txt` | **PRINTED CHECK RESULT PASS: 72 passed, 0 failed** (68 before; +4 for row 5a A1/A2 as printed and without `SUCC4`); row 0 on the staged bytes: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` |
+| `rehearsal/rehearse-d4-run.sh` | `evidence/rehearsal/cand5-reh-2-run.txt` | **D4 REHEARSAL RESULT PASS: 473 passed, 0 failed, 0 skipped**; residue none; NMHOST `package-lock.json` = `984b4422…` |
+| `rehearsal/phase4/d4p4-run.sh` | `evidence/phase4/cand5-p4-1-run.txt`, `-summary.txt` | **D4 PHASE4 HARNESS RESULT PASS (22 of 22 scenarios)**; residue 0; `lease-preamble` checks five leased scripts including `r1-m119-migrate.sh` |
+| `rehearsal/m119/m119-run.sh` | `evidence/m119/cand5-m119-2-run.txt` | **M119REH RESULT PASS (29 passed, 0 failed)** on an isolated PostgreSQL 16.16 cluster restored from the 7 Dec production dump (`8f2743d7…`) |
+
+Earlier runs, kept as records: `cand5-printed-1` at `0578161a` (70/2: the harness's A2 extraction, fixed in `e0662d7a`);
+`cand5-printed-2` at `e0662d7a` (72/0) and `cand5-succ4-1` at `0578161a` (13/13), both on the binary-form manifest; `cand5-reh-1` at
+`e0662d7a` (421/52: every failure in section R, whose fixture reads member names from `SHA256SUMS` with `awk $2` and got `*name`;
+fixed by `95cb6bb4`, no script byte changed); `cand5-m119-1` at `e0662d7a` (29/0, the same member bytes). Two m119 dry runs from the
+working tree before commit `b533c461` (not committed evidence): dry run 1 found the `pg_restore --list | grep -q` SIGPIPE defect, dry
+run 2 passed 29/29 on the fixed bytes.
+
+What the m119 rehearsal shows (`cand5-m119-2`): the restored production state is EXACTLY the 118 state (ledger 118, `checksum119`
+none, `app_readable_tables` 55 without the two tables, `afldb_app` SELECT false on both), read by `afldb_backup` in a read-only
+transaction; P4's `m119_state 119` STOPs at it; the shipped `M_DB` refuses another database's DSN; an unmerged ref carrying a different
+119, and an `origin/main` carrying a migration the checkout lacks, each make `m119_inventory` STOP **and** make the runner itself refuse,
+the ledger staying 118 (F-001); apply without this row's backup refuses; backup mode writes one verified dump with the ledger digest
+and a free-space line; apply with a refusing hook stops after the status read and before the write; apply prints the owner target
+`afldb_owner@127.0.0.1:55819/afldb_v2_m119_test`, exactly 119 pending, `Applied 1 migration(s).`, `0 pending.` and the 119 state
+(registry 57 with both tables, `afldb_app` SELECT on both, stored checksum = `M119_SHA`) **without `tools/db/privileges.ts`** (F-006);
+P4's check then passes; a re-sit's backup mode prints `ALREADY APPLIED` and makes no directory; apply at 119 refuses. The rollback's
+accept flag is rehearsed in `cand5-reh-2` section H (refused without `--accept-schema-ahead`, accepted with it, links unchanged on the
+refusal).
+
+### Workspaces left on streamanator
+
+`/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z` (`cand5-m119-2`), `…-20261208T041823Z` (`cand5-m119-1`),
+`…-dry-20261208T040532Z` and `…-dry-20261208T040351Z` (the dry runs). Each holds `co/` (a private clone at CAND whose `.env` holds the
+isolated database's two DSNs, mode 0600), `pgt/`, `pg/` (the stopped cluster, its data and its generated role secrets) and `bk/` (the
+row's backup dump of the restored production data). **They contain a copy of production data: the owner decides their disposal.**
+The D4 rehearsal and phase4 harnesses remove their own temporary directories (none left, checked). The retained
+`cand5-check-20261208` workspace was only read (its `node_modules`, by symlink).
+
+### Not run, and why
+
+- Anything on production, DEV services, DEV's database or `.env`: out of scope (owner hold).
+- The DATED branches of the harnesses: the packet is UNDATED. Before a dated run, phase4 `op-p4-clock` needs a 119-state fixture for its
+  permitted instants (P4 now reads the database after its lease); not done here.
+- P1's ledger and owner-DSN checks against a real database (read in code and exercised only by the harness fixtures).
+- The G0 verify bundle and OWNER-PROCEDURE: untouched (owner instruction).
+- `afldb-closure`: not dispatched (agent count kept small); the harnesses above re-derive the pins from git objects.

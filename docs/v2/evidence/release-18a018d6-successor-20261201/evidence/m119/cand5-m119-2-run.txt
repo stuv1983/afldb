@@ -1,0 +1,353 @@
+== m119-run cand5-m119-2 2026-12-08T04:28:25Z workstation Office; T d78cd80f166cb0ab4cdb057407e482d00aa510c5
+[SHIP] scripts manifest sha256 71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392 (15 entries); m119-host.sh sha256 fd3705fa40fb135fe30241a298a43cb6c6b1a2c7090f189f655d002656905a23
+[WORKSPACE] streamanator:/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z
+tar: ./m119-host.sh: time stamp 2026-12-08 15:28:25 is 0.104758202 s in the future
+tar: .: time stamp 2026-12-08 15:28:25 is 0.04481036 s in the future
+== m119-host 2026-12-08T04:28:24Z streamanator WS=/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z port=55819 node v22.23.2 psql 16.16
+PRE dump sha256 8f2743d769d94c903ec0ec5204d19312fe784b1de210d3907b23117e111f8548 (30042781 bytes); node_modules lock 984b44221f8f7256; free 450G
+CLONE /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/co HEAD 24a21815706dbff29991bb2bdd32cab253f498db branch main; refs: refs/heads/main refs/remotes/origin/main 
+CLUSTER isolated-pg init/start/roles/create-db afldb_v2_m119_test on 127.0.0.1:55819: OK
+  restore isolated-pg: afldb_v2_m119_test verified (cluster afldb_v2_isolated, 127.0.0.1:55819); running node
+  restore pg_restore exit=0 seconds=6 stderrLines=0
+ENV /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/co/.env mode 600, 2 lines, keys: AFLDB_OWNER_DATABASE_URL AFLDB_BACKUP_DATABASE_URL (values not printed)
+M119REH PASS the migration 119 state block is byte-identical in r1-m119-migrate.sh and r1-p4-gate-promote.sh (fe4343316165c916)
+-- 1. the checkout and the 118 state (F-006 baseline: read as afldb_backup in a read-only transaction)
+PASS checkout HEAD = CAND 24a21815706dbff29991bb2bdd32cab253f498db, git status exit 0, porcelain empty
+M119REH PASS r1_at_cand: the private clone is a clean CAND
+    | PASS 119_draftguru_gate_app_read.sql at CAND and in the checkout = pinned 506dc73e6136
+M119REH PASS m119_bytes: 119 at CAND and in the checkout = the pinned bytes
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+M119REH PASS m119_inventory (the runner's own migration-safety functions): base origin/main, no finding
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS the restored 7 Dec production state classifies as EXACTLY 118 (ledger 118, no 119 row, registry 55 without the two tables, afldb_app SELECT false on both)
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | STOP the database is not the 119 state (it reads as '118'): RUNBOOK row 5a has not passed; nothing was changed
+M119REH PASS P4's m119_state 119 at the 118 state: STOP 'RUNBOOK row 5a has not passed' (P4 would not promote)
+    | STOP AFLDB_BACKUP_DATABASE_URL names afldb_backup@127.0.0.1:55819/afldb_v2_m119_test, not afldb_backup@127.0.0.1:55819/afldb_prod; nothing was read or changed
+M119REH PASS identity: with the shipped M_DB afldb_prod the fixture DSN is refused ('names afldb_backup@127.0.0.1:55819/afldb_v2_m119_test, not afldb_backup@127.0.0.1:55819/afldb_prod'), nothing read
+-- 2. F-001: the runner's ref inventory refuses before any write, and so does the runner itself
+    |   finding|duplicate-name|119_draftguru_gate_app_read.sql has different contents across relevant refs/worktrees: ref:refs/heads/fixture-collide, ref:refs/heads/main, ref:refs/remotes/origin/main, worktree:/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/co
+    |   inventory|refs/remotes/origin/main|4|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+M119REH PASS an unmerged ref carrying a DIFFERENT 119: m119_inventory STOPs (finding printed)
+    | ERROR: migration collision across relevant refs/worktrees:
+    |   - 119_draftguru_gate_app_read.sql has different contents across relevant refs/worktrees: ref:refs/heads/fixture-collide, ref:refs/heads/main, ref:refs/remotes/origin/main, worktree:/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/co
+    | Reserve a unique migration number/name before touching a shared database.
+M119REH PASS   ... and the runner itself refuses to apply (exit non-zero)
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the database is still EXACTLY the 118 state
+    |   finding|missing-base-migration|worktree:/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/co is missing 120_fixture_extra.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+    |   inventory|refs/remotes/origin/main|3|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+M119REH PASS origin/main holding an extra migration the checkout lacks: m119_inventory STOPs (missing-base finding)
+    | ERROR: migration set is not safe to apply to target 'prod':
+    |   - worktree:/mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/co is missing 120_fixture_extra.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+M119REH PASS   ... and the runner itself refuses to apply (exit non-zero)
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the database is still EXACTLY the 118 state
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+M119REH PASS fixture refs removed: m119_inventory PASSes again
+-- 3. row 5a: apply needs this row's backup; backup mode; the hook; apply
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | STOP /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T000000Z is not a backup directory made by row 5a's backup mode; nothing was changed
+M119REH PASS apply naming a backup directory that does not exist: STOP, nothing changed
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the 118 state
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | RECORD free space for the dump: 448G on /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk
+    |   backup ==> Backing up afldb_v2_m119_test to /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T042902Z/afldb_v2_m119_test-20261208-152902.dump
+    |   backup     wrote 29M in 9s
+    |   backup     archive readable, 1329 objects
+    |   backup     a dump is not proven until restored: tools/maintenance/restore-test.sh
+    |   backup ==> Pruning backups older than the newest 1000
+    |   backup ==> Done. 1 backup(s) of afldb_v2_m119_test retained in /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T042902Z
+    | M119 BACKUP DONE /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T042902Z afldb_v2_m119_test-20261208-152902.dump sha256 b36937dad9db3b2476a8c93a6fedf91ec47300672fca409b6e79356c8a6f3898 ledger-digest 91c21e786ab9eab0 (the 118 state; nothing migrated)
+    | M119 RESULT BACKUP PASS: next, in this sitting and within 60 minutes of the dump: row 5a apply <HOLD_ID> <the directory above>
+M119REH PASS backup mode at the 118 state: M119 RESULT BACKUP PASS, one verified dump in a new directory, the ledger digest recorded
+M119REH PASS   ... RECORD free-space line printed
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | PASS backup /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T042902Z/afldb_v2_m119_test-20261208-152902.dump verified, 0 min old (limit 60), taken at the current ledger (digest 91c21e786ab9eab0)
+    |   status-before AFLDB migrations -> prod (afldb_owner@127.0.0.1:55819/afldb_v2_m119_test)
+    |   status-before   119 migration file(s), 118 already applied
+    |   status-before 
+    |   status-before   PENDING  119_draftguru_gate_app_read.sql
+    |   status-before 
+    |   status-before 1 pending.
+M119REH PASS apply with a refusing hook (the lease re-check stand-in): STOP after the status read, before the write
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the 118 state (nothing written)
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | PASS backup /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T042902Z/afldb_v2_m119_test-20261208-152902.dump verified, 0 min old (limit 60), taken at the current ledger (digest 91c21e786ab9eab0)
+    |   status-before AFLDB migrations -> prod (afldb_owner@127.0.0.1:55819/afldb_v2_m119_test)
+    |   status-before   119 migration file(s), 118 already applied
+    |   status-before 
+    |   status-before   PENDING  119_draftguru_gate_app_read.sql
+    |   status-before 
+    |   status-before 1 pending.
+    |   migrate AFLDB migrations -> prod (afldb_owner@127.0.0.1:55819/afldb_v2_m119_test)
+    |   migrate   119 migration file(s), 118 already applied
+    |   migrate 
+    |   migrate   applying 119_draftguru_gate_app_read.sql ... ok (10 ms)
+    |   migrate 
+    |   migrate Applied 1 migration(s).
+    | PASS runner: 119_draftguru_gate_app_read.sql applied as afldb_owner, 0 pending
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+    | M119 RESULT PASS ledger 118 -> 119, app_readable_tables 55 -> 57, afldb_app SELECT on player_link_resolutions and data_overrides (backup /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/bk/afldb-r1-m119-pre-20261208T042902Z)
+M119REH PASS apply: status names the owner target, exactly 119 pending, 'Applied 1 migration(s).', 0 pending, then the 119 state: M119 RESULT PASS
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS F-006: the 119 state (ledger 119 with the pinned checksum, registry 57 with both tables, afldb_app SELECT true on both) WITHOUT tools/db/privileges.ts
+M119REH PASS   ... the state lines
+    | AFLDB migrations -> prod (afldb_owner@127.0.0.1:55819/afldb_v2_m119_test)
+    |   119 migration file(s), 119 already applied
+    | 
+    |   applied  001_foundations.sql
+    |   applied  002_core_entities.sql
+    |   applied  003_matches.sql
+    |   applied  004_player_match_stats.sql
+    |   applied  005_brownlow_awards.sql
+    |   applied  006_draft_relationships.sql
+    |   applied  007_derived_stats.sql
+    |   applied  008_search.sql
+    |   applied  009_fix_name_normalisation.sql
+    |   applied  010_import_role_truncate.sql
+    |   applied  011_import_role_sequences.sql
+    |   applied  012_clubs_deferrable_identity.sql
+    |   applied  013_drop_season_premier_fk.sql
+    |   applied  014_staging_schema.sql
+    |   applied  015_brownlow_grain_and_coverage.sql
+    |   applied  016_brownlow_grain_availability.sql
+    |   applied  017_club_organizations.sql
+    |   applied  018_player_birth_evidence.sql
+    |   applied  019_draft_persons.sql
+    |   applied  020_attendance_provenance.sql
+    |   applied  021_club_organizations_reloadable.sql
+    |   applied  022_match_result_integrity.sql
+    |   applied  023_auth_submissions.sql
+    |   applied  024_beta_join_requests.sql
+    |   applied  025_staging_aflw.sql
+    |   applied  026_aflw_read_model.sql
+    |   applied  027_aflw_read_model_fixes.sql
+    |   applied  028_totp_replay_guard.sql
+    |   applied  029_admin_roles.sql
+    |   applied  030_admin_invites.sql
+    |   applied  031_afldb_app_read_only_fix.sql
+    |   applied  032_auth_reads_matches_venues.sql
+    |   applied  033_contributor_role.sql
+    |   applied  034_site_settings.sql
+    |   applied  035_early_access_answers.sql
+    |   applied  036_unlimited_access_codes.sql
+    |   applied  037_site_media.sql
+    |   applied  038_site_media_not_public.sql
+    |   applied  039_app_read_is_fail_closed.sql
+    |   applied  040_password_reset.sql
+    |   applied  041_fk_indexes_and_dead_indexes.sql
+    |   applied  042_awards_natural_keys.sql
+    |   applied  043_submission_content_lookup.sql
+    |   applied  044_schema_integrity.sql
+    |   applied  045_import_write_is_fail_closed.sql
+    |   applied  046_nl_search_log.sql
+    |   applied  047_nl_search_log_observability.sql
+    |   applied  048_nl_search_log_jsonb_repair.sql
+    |   applied  049_nl_search_feedback.sql
+    |   applied  050_nl_search_fk_indexes.sql
+    |   applied  051_nl_search_run_tag.sql
+    |   applied  052_app_health_events.sql
+    |   applied  053_player_achievements.sql
+    |   applied  054_fix_player_achievement_comments.sql
+    |   applied  055_nl_search_log_achievement_grain.sql
+    |   applied  056_player_link_review.sql
+    |   applied  057_data_edits.sql
+    |   applied  058_data_edits_editor_entities.sql
+    |   applied  059_honour_team_member_identity.sql
+    |   applied  060_wikipedia_22_under_22_source.sql
+    |   applied  061_award_winner_sort_order.sql
+    |   applied  062_player_match_period_stats.sql
+    |   applied  063_external_current_match_sources.sql
+    |   applied  064_matches_external_provenance.sql
+    |   applied  065_career_frees_derived.sql
+    |   applied  066_atomic_audit_import_grants.sql
+    |   applied  067_player_link_match_candidates.sql
+    |   applied  068_import_reads_link_resolutions.sql
+    |   applied  069_draft_source_identity.sql
+    |   applied  070_import_reads_link_suggestions.sql
+    |   applied  071_audit_link_fk_indexes.sql
+    |   applied  072_dob_conflict_ownership.sql
+    |   applied  073_data_overrides.sql
+    |   applied  074_source_observation_spine.sql
+    |   applied  075_data_overrides_fk_index.sql
+    |   applied  076_afltables_settle_projections.sql
+    |   applied  077_afl_api_lineups.sql
+    |   applied  078_data_overrides_admin_write.sql
+    |   applied  079_nl_search_log_head_to_head_grain.sql
+    |   applied  080_external_grids.sql
+    |   applied  081_nl_search_telemetry_clear.sql
+    |   applied  082_auth_audit_log_jsonb_repair.sql
+    |   applied  083_canonical_auto_apply.sql
+    |   applied  084_round_type_wildcard_final.sql
+    |   applied  085_matches_is_finals_series.sql
+    |   applied  086_player_height_evidence.sql
+    |   applied  087_coaches.sql
+    |   applied  088_father_son_link_checks.sql
+    |   applied  089_after_siren_kicks.sql
+    |   applied  090_players_height_evidence_fk_index.sql
+    |   applied  091_access_code_delete.sql
+    |   applied  092_nl_search_log_coach_record_grain.sql
+    |   applied  093_nl_search_log_after_siren_grain.sql
+    |   applied  094_brownlow_admin_workflow.sql
+    |   applied  095_coach_admin_overrides.sql
+    |   applied  096_season_list_members.sql
+    |   applied  097_fixtures.sql
+    |   applied  098_club_leadership.sql
+    |   applied  099_normalise_unicode_whitespace.sql
+    |   applied  100_nl_search_log_family_grain.sql
+    |   applied  101_awards_honours_lifecycle.sql
+    |   applied  102_special_records_lifecycle.sql
+    |   applied  103_afl_api_match_projections.sql
+    |   applied  104_afl_api_identity_adjudications.sql
+    |   applied  105_prod_actor_lifecycle_assertion.sql
+    |   applied  106_afl_api_identity_corrected_action.sql
+    |   applied  107_canonical_applications_delete_audit.sql
+    |   applied  108_import_reads_data_edits.sql
+    |   applied  109_import_reads_player_match_period_stats.sql
+    |   applied  110_match_sheet_player_match_stats_authority.sql
+    |   applied  111_curated_award_proposals.sql
+    |   applied  112_derived_award_results.sql
+    |   applied  113_brownlow_eligibility_decisions.sql
+    |   applied  114_award_projections_and_curated_revisions.sql
+    |   applied  115_adjudication_supersession_fk_index.sql
+    |   applied  116_brownlow_correction_receipts.sql
+    |   applied  117_brownlow_provider_eligibility_unknown.sql
+    |   applied  118_fixtures_unconfirmed_participants.sql
+    |   applied  119_draftguru_gate_app_read.sql
+    | 
+    | 0 pending.
+M119REH PASS the runner's own --status: 0 pending
+-- 4. after row 5a: P4, a re-sit, a repeated apply
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+M119REH PASS P4's m119_state 119: PASS the 119 state
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state (verified above)
+    | M119 RESULT ALREADY APPLIED: an earlier sitting's row 5a applied 119; no backup and no apply: continue with P3
+M119REH PASS a re-sit's backup mode at the 119 state: M119 RESULT ALREADY APPLIED, no new backup directory
+    |   inventory|refs/remotes/origin/main|3|0
+    | PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | STOP the database is not exactly the 118 state (it reads as '119'): nothing was changed; owner
+M119REH PASS apply at the 119 state: STOP 'not exactly the 118 state', nothing changed
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... still the 119 state
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+M119REH PASS verify mode's check (m119_state 119): PASS
+CLUSTER stopped (data kept under /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z/pg)
+M119REH RESULT PASS (29 passed, 0 failed); workspace left in place: /mnt/ssd/afldb/workspaces/repin-cand5-m119-20261208T042825Z
+== ssh exit 0; secret scan of cand5-m119-2-run.txt: 0 match(es) for private key blocks, DSNs or password assignments
