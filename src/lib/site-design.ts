@@ -62,6 +62,51 @@ export function parsePreviewClaimSub(sub: unknown): { adminId: number; design: S
   return { adminId, design };
 }
 
+/** Why a preview cannot start from this origin (shown on /admin/settings and returned by the start action). */
+export const PREVIEW_INSECURE_ORIGIN_MESSAGE =
+  'Preview needs HTTPS or localhost. On this plain-HTTP address the browser would drop the Draft Mode cookie '
+  + '(Next always sets it Secure in a production build), so a preview would silently show the live design. '
+  + 'Open the site over HTTPS, or through localhost on the host.';
+
+function isLoopbackHostname(hostname: string): boolean {
+  if (hostname === 'localhost' || hostname.endsWith('.localhost') || hostname === '[::1]') return true;
+  return /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname);
+}
+
+/**
+ * Whether the request came from a browser secure context, where the `Secure`
+ * Draft Mode cookie Next sets in a production build is stored
+ * (`next/dist/server/async-storage/draft-mode-provider.js`): `https`, or a
+ * localhost/loopback host over plain HTTP. Judged from the first
+ * `x-forwarded-proto` value and the first `x-forwarded-host` value, else `host`:
+ * the reverse proxy sets them, and Next fills any that are absent from the socket
+ * and `Host` (`next/dist/server/base-server.js`). Not a security boundary: a
+ * forged value only decides whether this refusal shows; the signed claim, the
+ * capability and Draft Mode remain the boundary. Pure.
+ */
+export function previewOriginIsSecure(headers: { get(name: string): string | null }): boolean {
+  const proto = headers.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  if (proto === 'https') return true;
+  const host = headers.get('x-forwarded-host')?.split(',')[0]?.trim() || headers.get('host')?.trim();
+  if (!host) return false;
+  let hostname: string;
+  try {
+    hostname = new URL(`http://${host}`).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return isLoopbackHostname(hostname);
+}
+
+/**
+ * The reason a preview cannot start for this request, or null when it can. Under
+ * `next dev` the Draft Mode cookie is not Secure, so any origin works there.
+ */
+export function previewBlockedReason(headers: { get(name: string): string | null }): string | null {
+  if (process.env.NODE_ENV === 'development') return null;
+  return previewOriginIsSecure(headers) ? null : PREVIEW_INSECURE_ORIGIN_MESSAGE;
+}
+
 export type SiteDesignState = {
   /** The design this build serves. */
   built: SiteDesign;

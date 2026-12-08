@@ -14,6 +14,7 @@ import {
   ACCESS_PATHS,
   DEFAULTS,
   Refusal,
+  adoptSiteDesign,
   SITE_DESIGN_CHECK,
   SITE_DESIGN_NAMES,
   cachingVerdict,
@@ -730,6 +731,44 @@ describe('AFLDB-ISSUE-388 — site design record, promote rule, witnesses and th
       expect(() => readBuildSiteDesign(dir)).toThrow(/env-unready.*never released/);
       writeFileSync(join(dir, 'site-design.build.json'), '{ truncated');
       expect(() => readBuildSiteDesign(dir)).toThrow(Refusal);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('adopt (PR #41 review): records the checkout\'s resolver record, refuses env-unready, a disagreeing --site-design and a stale record; no record keeps classic/adopted', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'afldb-388-adopt-'));
+    const record = join(dir, 'site-design.build.json');
+    const buildId = join(dir, '.next', 'standalone', '.next', 'BUILD_ID');
+    const writeRecord = (value: object, recordAt: number, buildAt = 2_000_000) => {
+      writeFileSync(record, JSON.stringify({ ...value, readAt: 'x' }));
+      utimesSync(record, recordAt, recordAt);
+      utimesSync(buildId, buildAt, buildAt);
+    };
+    try {
+      // No record (a pre-388 bundle): unchanged behaviour.
+      expect(adoptSiteDesign(dir, undefined)).toEqual({ design: 'classic', source: 'adopted' });
+      expect(adoptSiteDesign(dir, 'stats-desk')).toEqual({ design: 'stats-desk', source: 'adopted' });
+      expect(() => adoptSiteDesign(dir, 'neon')).toThrow(/--site-design must be one of/);
+      // A record, but no in-place BUILD_ID: a refusal, not a raw ENOENT.
+      writeFileSync(record, JSON.stringify({ design: 'stats-desk', source: 'env', readAt: 'x' }));
+      expect(() => adoptSiteDesign(dir, undefined)).toThrow(Refusal);
+      mkdirSync(join(dir, '.next', 'standalone', '.next'), { recursive: true });
+      writeFileSync(buildId, 'B1\n');
+      // The record (written before `next build`) is older than BUILD_ID, or the same tick: recorded as the build's own.
+      writeRecord({ design: 'stats-desk', source: 'env' }, 1_000_000);
+      expect(adoptSiteDesign(dir, undefined)).toEqual({ design: 'stats-desk', source: 'env' });
+      expect(adoptSiteDesign(dir, 'stats-desk')).toEqual({ design: 'stats-desk', source: 'env' });
+      writeRecord({ design: 'classic', source: 'db' }, 2_000_000);
+      expect(adoptSiteDesign(dir, undefined)).toEqual({ design: 'classic', source: 'db' });
+      // --site-design disagreeing with the record is refused and names the recorded design.
+      expect(() => adoptSiteDesign(dir, 'stats-desk')).toThrow(/disagrees .*records classic \(db\)/);
+      // env-unready is never adopted.
+      writeRecord({ design: 'stats-desk', source: 'env-unready' }, 1_000_000);
+      expect(() => adoptSiteDesign(dir, undefined)).toThrow(/env-unready.*never released/);
+      // A record newer than BUILD_ID belongs to a later build that did not finish; the refusal names both exits.
+      writeRecord({ design: 'stats-desk', source: 'env' }, 3_000_000);
+      expect(() => adoptSiteDesign(dir, undefined)).toThrow(/newer than the in-place build's BUILD_ID.*rebuild.*--site-design/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -1792,14 +1831,15 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     const inPlace = join(checkout, '.next', 'standalone');
     cpSync(join(root, 'releases', ids[0], '.next', 'standalone'), inPlace, { recursive: true });
     try {
-      const adopt = (...extra: string[]) => new Promise<ToolRun>((res) => {
+      const adoptInto = (into: string, ...extra: string[]) => new Promise<ToolRun>((res) => {
         const child = spawn(process.execPath, [RELEASE, 'adopt', '--checkout', checkout, '--revision', revs.good1, '--afldb-env', 'production',
-          '--root', adoptRoot, ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
+          '--root', into, ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
         let out = '';
         child.stdout!.on('data', (d) => { out += d; });
         child.stderr!.on('data', (d) => { out += d; });
         child.on('exit', (code, signal) => res({ code, signal, out }));
       });
+      const adopt = (...extra: string[]) => adoptInto(adoptRoot, ...extra);
       const bad = await adopt('--site-design', 'neon');
       expect(bad.code).toBe(1);
       expect(bad.out).toMatch(/--site-design must be one of/);
@@ -1808,8 +1848,33 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
       expect(ok.code, ok.out).toBe(0);
       const adopted = readReleaseLink(adoptRoot, 'current')!;
       expect(JSON.parse(readFileSync(join(adoptRoot, 'releases', adopted, 'release.json'), 'utf8')).siteDesign).toEqual({ design: 'classic', source: 'adopted' });
+
+      // PR #41 review: a checkout with a resolver record (written before `next build`, so older than BUILD_ID) is adopted
+      // with that record's design and source; a disagreeing --site-design and env-unready are refused, creating nothing.
+      const recordFile = join(checkout, 'site-design.build.json');
+      const setRecord = (value: object) => {
+        writeFileSync(recordFile, JSON.stringify({ ...value, readAt: 'x' }));
+        utimesSync(recordFile, 1_000_000, 1_000_000);
+        utimesSync(join(inPlace, '.next', 'BUILD_ID'), 2_000_000, 2_000_000);
+      };
+      setRecord({ design: 'stats-desk', source: 'env' });
+      const disagree = await adoptInto(join(base, 'adopt-disagree'), '--site-design', 'classic');
+      expect(disagree.code, disagree.out).toBe(1);
+      expect(disagree.out).toMatch(/--site-design classic disagrees with site-design\.build\.json, which records stats-desk \(env\)/);
+      expect(existsSync(join(base, 'adopt-disagree'))).toBe(false);
+      const recorded = await adoptInto(join(base, 'adopt-record'));
+      expect(recorded.code, recorded.out).toBe(0);
+      const recordedId = readReleaseLink(join(base, 'adopt-record'), 'current')!;
+      expect(JSON.parse(readFileSync(join(base, 'adopt-record', 'releases', recordedId, 'release.json'), 'utf8')).siteDesign)
+        .toEqual({ design: 'stats-desk', source: 'env' });
+      setRecord({ design: 'stats-desk', source: 'env-unready' });
+      const unreadyAdopt = await adoptInto(join(base, 'adopt-unready'), '--site-design', 'stats-desk');
+      expect(unreadyAdopt.code, unreadyAdopt.out).toBe(1);
+      expect(unreadyAdopt.out).toMatch(/env-unready.*never released/);
+      expect(existsSync(join(base, 'adopt-unready'))).toBe(false);
     } finally {
       rmSync(join(checkout, '.next'), { recursive: true, force: true });
+      rmSync(join(checkout, 'site-design.build.json'), { force: true });
     }
   }, 240_000);
 });

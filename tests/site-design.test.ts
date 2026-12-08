@@ -15,8 +15,11 @@ import {
   builtSiteDesign as runtimeBuiltSiteDesign,
   getEffectiveSiteDesign,
   getSiteDesignState,
+  PREVIEW_INSECURE_ORIGIN_MESSAGE,
   parsePreviewClaimSub,
+  previewBlockedReason,
   previewClaimSub,
+  previewOriginIsSecure,
 } from '@/lib/site-design';
 import { isStaffPath } from '@/lib/site-nav-model';
 
@@ -224,6 +227,45 @@ describe('site design runtime: preview claim encoding (AFLDB-ISSUE-388 3.5)', ()
       const other = await mintPreview('1:classic', { kind });
       expect(await verifyClaim(other, SECRET, { kind })).not.toBeNull();
       expect(await verifyClaim(other, SECRET, { kind: 'preview' })).toBeNull();
+    }
+  });
+});
+
+describe('site design runtime: preview needs a secure context (PR #41 review)', () => {
+  const h = (values: Record<string, string>) => new Headers(values);
+  it('is secure over https or on a loopback host, and not on a plain-HTTP LAN or other host', () => {
+    const secure: Record<string, string>[] = [
+      { 'x-forwarded-proto': 'https', host: 'afldb.com' },
+      { 'x-forwarded-proto': 'https, http', 'x-forwarded-host': 'beta.afldb.com' },
+      { 'x-forwarded-proto': 'http', host: 'localhost:3100' },
+      { 'x-forwarded-proto': 'http', host: '127.0.0.1:3891' },
+      { 'x-forwarded-proto': 'http', host: '127.8.9.10' },
+      { 'x-forwarded-proto': 'http', host: '[::1]:3100' },
+      { 'x-forwarded-proto': 'http', host: 'admin.localhost:3100' },
+      { 'x-forwarded-proto': 'http', 'x-forwarded-host': 'LOCALHOST:3100, 10.0.40.100:8090', host: '10.0.40.100:8090' },
+    ];
+    const insecure: Record<string, string>[] = [
+      { 'x-forwarded-proto': 'http', host: '10.0.40.100:8090' },
+      { 'x-forwarded-proto': 'http', 'x-forwarded-host': '10.0.40.100:8090', host: '127.0.0.1:3100' },
+      { 'x-forwarded-proto': 'http', host: 'dev-insecure.invalid:3893' },
+      { 'x-forwarded-proto': 'http', host: 'localhost.example.com' },
+      { 'x-forwarded-proto': 'http', host: '127.0.0.1.nip.io' },
+      { 'x-forwarded-proto': 'http' },
+      { host: 'bad host:x' },
+    ];
+    for (const values of secure) expect(previewOriginIsSecure(h(values)), JSON.stringify(values)).toBe(true);
+    for (const values of insecure) expect(previewOriginIsSecure(h(values)), JSON.stringify(values)).toBe(false);
+  });
+
+  it('previewBlockedReason is the message on an insecure origin, null on a secure one, and null under next dev', () => {
+    const lan = h({ 'x-forwarded-proto': 'http', host: '10.0.40.100:8090' });
+    expect(previewBlockedReason(lan)).toBe(PREVIEW_INSECURE_ORIGIN_MESSAGE);
+    expect(previewBlockedReason(h({ 'x-forwarded-proto': 'http', host: 'localhost:3100' }))).toBeNull();
+    vi.stubEnv('NODE_ENV', 'development');
+    try {
+      expect(previewBlockedReason(lan)).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
 });

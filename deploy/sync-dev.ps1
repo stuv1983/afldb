@@ -73,7 +73,9 @@ fast-forward, npm ci and migrations (the resolver needs the new revision and its
 `npm run build`; "writes nothing" is true of the gate and of the build it stops, not of the steps before it.
 It refuses (exit 48) when the serving design is unreachable or ambiguous, or differs from the resolved design,
 unless -AcceptSiteDesign <design> names the RESOLVED design; a resolution from source env-unready is refused
-always. After the restart and readiness, `release.mjs site-design-check --workers N` must pass (exit 49):
+always. The build is then pinned to the gated design (AFLDB_SITE_DESIGN, so a selection saved meanwhile cannot
+reach it) and must have baked it (site-design.build.json), else exit 50 before any restart.
+After the restart and readiness, `release.mjs site-design-check --workers N` must pass (exit 49):
 -SiteDesignSeason (default 1964), -SiteDesignClub (default fitzroy), -SiteDesignWorkers (default 4) and
 -SiteDesignPlayer, a player slug-id OUTSIDE the prebuilt 500 (they depend on view counts, so there is no safe
 default). Without -SiteDesignPlayer an unchanged design skips the check and says so; a CHANGING design is refused
@@ -399,7 +401,13 @@ esac
 echo "[deploy] site design: the build bakes $AFLDB_SD_DESIGN ($AFLDB_SD_CHANGE)"
 '@
   Add-RemoteStep $remoteCommands 'site design gate (after install and migration, before the build)' ($siteDesignGate -replace "`r`n", "`n").TrimEnd("`n")
-  Add-RemoteStep $remoteCommands 'build Next.js standalone output' 'npm run build'
+  # The build is pinned to the GATED design (the resolver then reads no database selection, readiness still enforced), and
+  # the record it wrote must name that design, or the run stops (50) before any restart.
+  $siteDesignBuild = @'
+AFLDB_SITE_DESIGN="$AFLDB_SD_DESIGN" npm run build
+node -e 'process.exit(require("./site-design.build.json").design===process.argv[1]?0:1)' "$AFLDB_SD_DESIGN" || { echo "[deploy] REFUSED: the build did not bake the gated $AFLDB_SD_DESIGN; not restarted" >&2; exit 50; }
+'@
+  Add-RemoteStep $remoteCommands 'build Next.js standalone output' ($siteDesignBuild -replace "`r`n", "`n").TrimEnd("`n")
 }
 
 if (-not $SkipBuild) {
@@ -552,6 +560,7 @@ if ($PSCmdlet.ShouldProcess($SshTarget, "AFLDB dev deployment ($Phase)")) {
       47 { 'the payload could not be decoded on the server; no gate or deployment step ran' }
       48 { 'site design gate refused; no build ran and the gate wrote nothing (the checkout and migrations had already advanced)' }
       49 { 'site-design-check failed after the restart; the service does not serve the resolved design on every worker' }
+      50 { 'the build did not bake the gated site design; the service was not restarted (the new build is on disk, not serving)' }
       default { "look above for the '[deploy] FAILED' line" }
     }
     Write-Error "Remote deployment exited $remoteExit ($meaning)." -ErrorAction Continue

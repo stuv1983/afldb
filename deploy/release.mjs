@@ -33,6 +33,8 @@
  *   node deploy/release.mjs check-node-modules --checkout <dir>                                  installed tree vs lock
  *   node deploy/release.mjs adopt    --checkout <dir> --revision <sha> --afldb-env production
  *                                    [--from-manifest <sha256sum file>] [--expect-build-id <id>] [--site-design <design>]
+ *                                    records the checkout's site-design.build.json when present (--site-design must agree),
+ *                                    else --site-design or classic (source "adopted")
  *   AFLDB-ISSUE-388 (site designs): promote also takes [--accept-site-design <design>], required when the candidate's design
  *   differs from the serving release's; status prints the serving design; two read-only commands that write nothing:
  *   node deploy/release.mjs site-design-check --url <base> --expect <design> --season <year> --club <slug> --player <slug-id>
@@ -851,6 +853,37 @@ export function readBuildSiteDesign(dir) {
   if (record.source === 'env-unready') {
     throw new Refusal(`the build baked ${record.design} from source env-unready (AFLDB_SITE_DESIGN_ALLOW_UNREADY): `
       + 'an unready design is never released; rebuild without it');
+  }
+  return record;
+}
+
+/**
+ * The design `adopt` records for the bundle serving in place at `<checkout>/.next/standalone` (PR #41 review).
+ * A checkout with a resolver record (any 388-era build): that record's design and source, as `build` records them;
+ * env-unready is refused (readBuildSiteDesign); `--site-design` must agree with it; and the record must not be newer
+ * than the bundle's BUILD_ID, since the resolver writes it before `next build`, so a newer one belongs to a later
+ * build that did not finish. One-directional: an older record from a different build is not detected.
+ * No record (a pre-388 bundle): `--site-design` or classic, source `adopted`. Throws Refusal; writes nothing.
+ * @param {string} checkout @param {string | undefined} requested
+ */
+export function adoptSiteDesign(checkout, requested) {
+  if (requested !== undefined && !isSiteDesign(requested)) {
+    throw new Refusal(`--site-design must be one of ${SITE_DESIGN_NAMES.join(', ')}`);
+  }
+  const recordFile = join(checkout, SITE_DESIGN_RECORD);
+  if (!existsSync(recordFile)) return { design: requested ?? 'classic', source: 'adopted' };
+  const record = readBuildSiteDesign(checkout);
+  if (requested !== undefined && requested !== record.design) {
+    throw new Refusal(`adopt: --site-design ${requested} disagrees with ${SITE_DESIGN_RECORD}, which records ${record.design} `
+      + `(${record.source}); omit --site-design to record the build's own design. Nothing was changed.`);
+  }
+  const buildIdFile = join(checkout, STANDALONE, '.next', 'BUILD_ID');
+  let buildIdStat;
+  try { buildIdStat = statSync(buildIdFile); } catch { throw new Refusal(`adopt: ${buildIdFile} not found`); }
+  if (statSync(recordFile).mtimeMs > buildIdStat.mtimeMs) {
+    throw new Refusal(`adopt: ${SITE_DESIGN_RECORD} is newer than the in-place build's BUILD_ID, so it records a later build `
+      + 'that did not finish, not the bundle being adopted. Either rebuild, or remove the stale record and pass '
+      + '--site-design <the design the bundle serves>. Nothing was changed.');
   }
   return record;
 }
@@ -2322,9 +2355,9 @@ async function cmdAdopt(opts) {
   const afldbEnv = required(opts, 'afldb-env');
   checkRootOutsideCheckout(root, checkout);
   checkRevision(checkout, revision);
-  // AFLDB-ISSUE-388: the adopted bundle has no resolver record; it is recorded as classic unless the operator says otherwise.
-  const adoptedDesign = opts['site-design'] ?? 'classic';
-  if (!isSiteDesign(adoptedDesign)) throw new Refusal(`--site-design must be one of ${SITE_DESIGN_NAMES.join(', ')}`);
+  // AFLDB-ISSUE-388: the checkout's resolver record when present (refusing env-unready, a disagreeing --site-design or a stale
+  // record), else --site-design or classic with source "adopted". Before the lock, so a refusal creates nothing.
+  const adoptedDesign = adoptSiteDesign(checkout, opts['site-design']);
   const source = join(checkout, STANDALONE);
   if (!existsSync(join(source, 'server.js'))) throw new Refusal(`${source}/server.js not found`);
   return withLock(root, 'build', 'adopt', async () => {
@@ -2364,7 +2397,7 @@ async function cmdAdopt(opts) {
       afldbEnv,
       createdBy: 'adopt',
       migrationHead: gitMigrationHead(checkout, revision),
-      siteDesign: { design: adoptedDesign, source: 'adopted' },
+      siteDesign: adoptedDesign,
       createdAt: new Date().toISOString(),
       host: hostname(),
       adoptedFrom: source,

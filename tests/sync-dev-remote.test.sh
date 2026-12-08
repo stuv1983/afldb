@@ -508,7 +508,13 @@ case "$*" in
       if [[ -n "${STUB_MIGRATE_BAD:-}" ]]; then sum=deadbeef; else sum="$(sha256sum < "src/db/migrations/$f" | cut -d' ' -f1)"; fi
       echo "$f $sum" >> "$E2E/ledger"
     done ;;
-  'run build') echo NEWBUILD > .next/standalone/.next/BUILD_ID ;;
+  'run build')
+    # AFLDB-ISSUE-388: model the resolver npm run build runs first: it bakes AFLDB_SITE_DESIGN when set. STUB_SD_BAKES forces
+    # another design (a build that did not bake the gated one), or "none" for no record at all.
+    echo "BUILD_ENV AFLDB_SITE_DESIGN=${AFLDB_SITE_DESIGN-<unset>}" >> "$E2E/calls"
+    echo NEWBUILD > .next/standalone/.next/BUILD_ID
+    bakes="${STUB_SD_BAKES:-${AFLDB_SITE_DESIGN:-classic}}"
+    if [[ "$bakes" != none ]]; then printf '{"design":"%s","source":"env","readAt":"x"}\n' "$bakes" > site-design.build.json; fi ;;
 esac
 S
   cat > "$stubs/systemctl" <<'S'
@@ -696,7 +702,8 @@ test_e2e_388_gate_follows_install_and_migration_and_precedes_build() {
   if (( rc == 0 )) && [[ -n "$ci" && -n "$mig" && -n "$tsx" && -n "$build" ]] && (( ci < mig && mig < tsx && tsx < build )) \
       && grep -q 'site design: the build bakes classic (unchanged)' "$E2E/out" \
       && grep -q 'site-design-check not run: no -SiteDesignPlayer' "$E2E/out" \
-      && [[ ! -e "$E2E/work/site-design.build.json" ]]; then ok=0
+      && grep -qx 'BUILD_ENV AFLDB_SITE_DESIGN=classic' "$E2E/calls" \
+      && grep -q '"design":"classic"' "$E2E/work/site-design.build.json"; then ok=0
   else echo "    rc=$rc ci=$ci mig=$mig tsx=$tsx build=$build; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
   e2e_teardown; return $ok
 }
@@ -741,6 +748,31 @@ test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check() {
   else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
   e2e_teardown; return $ok
 }
+# PR #41 review: the build is pinned to the GATED design (a selection saved during the build cannot reach it), and a build whose
+# record names another design, or none, stops (50) before the restart: the old service keeps serving.
+test_e2e_388_build_is_pinned_to_the_gated_design() {
+  local rc ok=1
+  STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_setup
+  STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
+  if (( rc == 0 )) && grep -qx 'BUILD_ENV AFLDB_SITE_DESIGN=stats-desk' "$E2E/calls" \
+      && grep -q '"design":"stats-desk"' "$E2E/work/site-design.build.json" \
+      && grep -q 'site design: the build bakes stats-desk (unchanged)' "$E2E/out"; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  e2e_teardown; return $ok
+}
+sd_not_baked() { # sd_not_baked <STUB_SD_BAKES>: exit 50 after the build, no restart, evidence records 50
+  local rc ok=1
+  e2e_setup
+  STUB_SD_BAKES="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
+  if (( rc == 50 )) && grep -q 'REFUSED: the build did not bake the gated classic; not restarted' "$E2E/out" \
+      && grep -q '^npm run build' "$E2E/calls" && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == NEWBUILD ]] \
+      && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- '--property Restart ' "$E2E/calls" \
+      && grep -q '^RESULT exit=50 ' "$E2E"/evidence/*.txt; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  e2e_teardown; return $ok
+}
+test_e2e_388_build_baking_another_design_stops_before_restart() { sd_not_baked stats-desk; }
+test_e2e_388_build_with_no_record_stops_before_restart() { sd_not_baked none; }
 
 # --- AFLDB-ISSUE-339 corrections (R339-A/B/C/D) ---
 
@@ -1073,6 +1105,9 @@ if [[ -n "${SYNC_DEV_GENERATED_DIR:-}" && -f "$SYNC_DEV_GENERATED_DIR/gen-execut
   run_test 'e2e 388: a resolver refusal stops before the build (48)' test_e2e_388_resolver_refusal_stops_before_build
   run_test 'e2e 388: an accepted change without -SiteDesignPlayer is refused (48) before the build' test_e2e_388_accepted_change_needs_the_player_for_the_check
   run_test 'e2e 388: an unreachable serving design with -AcceptSiteDesign proceeds, and the post-restart check decides (49)' test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check
+  run_test 'e2e 388: the build is pinned to the gated design and its record names it' test_e2e_388_build_is_pinned_to_the_gated_design
+  run_test 'e2e 388: a build that baked another design stops (50) before the restart' test_e2e_388_build_baking_another_design_stops_before_restart
+  run_test 'e2e 388: a build that wrote no design record stops (50) before the restart' test_e2e_388_build_with_no_record_stops_before_restart
   if [[ -f "$SYNC_DEV_GENERATED_DIR/gen-migrate-only.sh" ]]; then
     run_test 'e2e 346: migration-only applies exactly the approved 2->3, no build, no restart, evidence recorded' test_e2e_346_migrate_only_applies_exactly_the_approved_transition
     run_test 'e2e 346: no approval refused (40), no child' test_e2e_346_no_approval_refused

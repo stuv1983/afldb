@@ -366,7 +366,11 @@ resolver loads `.env` through `@next/env`, which it relies on being present thro
 
 **Production.** `release.mjs build` reads that record from its workspace before it deletes the source, refuses
 `env-unready`, and writes `siteDesign: { design, source }` into `release.json` (a revision built before 388 has no record:
-`classic`, source `none`; `adopt` records `classic`, source `adopted`, unless `--site-design <d>` is given). It prints the
+`classic`, source `none`). `adopt` records the checkout's `site-design.build.json` when it has one (its design and source;
+`env-unready` refused; `--site-design` must agree; a record newer than the in-place `BUILD_ID` belongs to a later build that
+did not finish and is refused: rebuild, or remove it and pass `--site-design`), and otherwise `classic` or `--site-design
+<d>`, source `adopted` (a pre-388 bundle). The staleness check is one-directional: an older record left by a different
+build is not detected. It prints the
 design on `RELEASE READY`; `status` prints the serving release's. When the candidate's design differs from the serving
 release's, the boot smoke refuses unless `/` rendered 200 (a beta claim could be minted; the usual tolerated 307 is not
 enough), carries the design witness, and answers a second request from the ISR cache. `promote` prints both designs and
@@ -405,10 +409,20 @@ service (`/` with the minted claim), never from a build record. It refuses (exit
 ambiguous, or differs from the resolved one, **unless** `-AcceptSiteDesign <the resolved design>` is given (an unreachable
 serving design proceeds only on that acceptance); `env-unready` is refused always; an accepted change also needs
 `-SiteDesignPlayer`. "Writes nothing" is true of the gate and of the build it stops; the fast-forward, install and migrations
-before it have run. After the restart and readiness, `site-design-check --expect <resolved> --workers <-SiteDesignWorkers,
+before it have run. The build then runs as `AFLDB_SITE_DESIGN=<gated design> npm run build`, so it bakes exactly the design
+the gate passed (the resolver reads no database selection; readiness still applies), and a selection saved during the build
+cannot reach it; the `site-design.build.json` it wrote must name that design, or the run stops with exit 50 **before** the
+restart (the old build keeps serving; the new one is on disk). After the restart and readiness, `site-design-check --expect <resolved> --workers <-SiteDesignWorkers,
 default 4>` runs with `-SiteDesignSeason` (1964), `-SiteDesignClub` (fitzroy) and `-SiteDesignPlayer` (a slug-id outside the
 prebuilt 500: those depend on view counts, so there is no safe default); a failure exits 49. DEV needs
 `AFLDB_TRACE_REQUESTS=on` (3, ISSUE-107). Without `-SiteDesignPlayer` an unchanged design skips the check and says so.
+
+**Preview needs a secure context.** In a production build Next always sets the Draft Mode cookie `Secure; SameSite=None`, so a
+browser stores it only over HTTPS or on `localhost`/loopback. On any other plain-HTTP origin (DEV's LAN address
+`http://10.0.40.100:8090`) `/admin/settings` says so, the Preview buttons are disabled, and the start action refuses (no
+claim, no Draft Mode, no audit row) instead of silently showing the live design. Known DEV limitation: preview DEV through a
+browser on the host via `localhost`, or HTTPS. Production is HTTPS; after a release, `/admin/settings` there must show no
+`[data-preview-insecure]` note (that proves the proxy reports `https`).
 
 ## 4. Service management
 

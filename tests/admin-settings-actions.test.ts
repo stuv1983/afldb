@@ -1,6 +1,8 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { revalidatePath } from 'next/cache';
 import { saveSiteDesign, saveSiteSettings } from '@/app/admin/settings/actions';
+import { startSiteDesignPreview } from '@/app/admin/settings/preview-actions';
+import { PREVIEW_COOKIE, PREVIEW_INSECURE_ORIGIN_MESSAGE } from '@/lib/site-design';
 import { audit, requireCapability } from '@/lib/auth/session';
 import { SETTING_KEYS } from '@/lib/site-settings';
 
@@ -49,6 +51,27 @@ vi.mock('@/lib/auth/session', () => ({
   // site.settings (super-admin-only) since AFLDB-ISSUE-158.
   requireCapability: vi.fn().mockResolvedValue({ id: 1, email: 'admin@example.com' }),
   audit: vi.fn().mockResolvedValue(undefined),
+  sessionSecret: () => 'preview-action-test-secret-0123456789abcdef',
+}));
+
+// startSiteDesignPreview (AFLDB-ISSUE-388, PR #41 review): the request headers it judges the origin by, and every
+// cookie or Draft Mode write it makes.
+const previewRequest = vi.hoisted(() => ({
+  headers: {} as Record<string, string>,
+  cookiesSet: [] as { name: string; options: Record<string, unknown> }[],
+  draftEnabled: 0,
+}));
+vi.mock('next/headers', () => ({
+  headers: vi.fn(async () => new Headers(previewRequest.headers)),
+  cookies: vi.fn(async () => ({
+    set: (name: string, _value: string, options: Record<string, unknown>) => {
+      previewRequest.cookiesSet.push({ name, options });
+    },
+  })),
+  draftMode: vi.fn(async () => ({
+    isEnabled: false,
+    enable: () => { previewRequest.draftEnabled += 1; },
+  })),
 }));
 
 describe('saveSiteSettings', () => {
@@ -217,6 +240,66 @@ describe('saveSiteDesign (AFLDB-ISSUE-388)', () => {
     expect(requireCapability).toHaveBeenCalledWith('site.settings');
     expect(designPool.selects).toEqual([]);
     expect(designPool.upserts).toEqual([]);
+    expect(audit).not.toHaveBeenCalled();
+  });
+});
+
+describe('startSiteDesignPreview needs a secure context (AFLDB-ISSUE-388, PR #41 review)', () => {
+  const start = (design = 'stats-desk') => {
+    const formData = new FormData();
+    formData.set('design', design);
+    return startSiteDesignPreview({}, formData);
+  };
+
+  beforeEach(() => {
+    previewRequest.headers = {};
+    previewRequest.cookiesSet.length = 0;
+    previewRequest.draftEnabled = 0;
+    vi.mocked(audit).mockClear();
+    vi.mocked(requireCapability).mockClear();
+  });
+
+  it('refuses on a plain-HTTP LAN origin: no claim cookie, no Draft Mode, no audit row', async () => {
+    previewRequest.headers = { 'x-forwarded-proto': 'http', 'x-forwarded-host': '10.0.40.100:8090', host: '10.0.40.100:8090' };
+
+    const result = await start();
+
+    expect(result).toEqual({ error: PREVIEW_INSECURE_ORIGIN_MESSAGE });
+    expect(requireCapability).toHaveBeenCalledWith('site.settings');
+    expect(previewRequest.cookiesSet).toEqual([]);
+    expect(previewRequest.draftEnabled).toBe(0);
+    expect(audit).not.toHaveBeenCalled();
+  });
+
+  it('starts as before on localhost over HTTP and behind an HTTPS proxy', async () => {
+    for (const headers of <Record<string, string>[]>[
+      { 'x-forwarded-proto': 'http', host: 'localhost:3100' },
+      { 'x-forwarded-proto': 'https', 'x-forwarded-host': 'beta.afldb.com', host: 'beta.afldb.com' },
+    ]) {
+      previewRequest.headers = headers;
+      previewRequest.cookiesSet.length = 0;
+      previewRequest.draftEnabled = 0;
+      vi.mocked(audit).mockClear();
+
+      const result = await start();
+
+      expect(result).toEqual({ message: 'Preview of stats-desk started.' });
+      expect(previewRequest.cookiesSet.map((c) => c.name)).toEqual([PREVIEW_COOKIE]);
+      expect(previewRequest.cookiesSet[0].options).toMatchObject({ httpOnly: true, sameSite: 'lax', path: '/' });
+      expect(previewRequest.draftEnabled).toBe(1);
+      expect(audit).toHaveBeenCalledTimes(1);
+      expect(audit).toHaveBeenCalledWith('settings.design_preview_started', { design: 'stats-desk' }, { userId: 1, label: 'admin@example.com' });
+    }
+  });
+
+  it('still checks the capability first: a rejection reads no origin and writes nothing', async () => {
+    vi.mocked(requireCapability).mockRejectedValueOnce(new Error('NEXT_REDIRECT'));
+    previewRequest.headers = { 'x-forwarded-proto': 'http', host: 'localhost:3100' };
+
+    await expect(start()).rejects.toThrow('NEXT_REDIRECT');
+
+    expect(previewRequest.cookiesSet).toEqual([]);
+    expect(previewRequest.draftEnabled).toBe(0);
     expect(audit).not.toHaveBeenCalled();
   });
 });

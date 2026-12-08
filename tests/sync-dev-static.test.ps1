@@ -130,14 +130,16 @@ Assert-True ($gateAt -gt 0) 'the deploy gate must run as its own step'
 Assert-True ($pinnedScript.IndexOf("`ngit fetch --prune`n") -lt $gateAt) 'the gate must run after the fetch'
 # AFLDB-ISSUE-339 R339-A: the migration child is pinned (explicit target, no exported target/DSN).
 $migrateLine = "`nenv -u AFLDB_MIGRATE_TARGET -u AFLDB_OWNER_DATABASE_URL npm run db:migrate -- --target dev`n"
+# AFLDB-ISSUE-388: the build is pinned to the gated site design (AFLDB_SITE_DESIGN); no unpinned build may remain.
+$buildLine = "`nAFLDB_SITE_DESIGN=`"`$AFLDB_SD_DESIGN`" npm run build`n"
 Assert-True ($pinnedScript.Contains($migrateLine)) 'the migration must run pinned to --target dev with the target/DSN variables removed'
 Assert-True ($pinnedScript -notmatch "(?m)^npm run db:migrate") 'no unpinned db:migrate may remain'
-foreach ($mutation in @('git switch --no-guess', $ffLine, "`nnpm ci`n", $migrateLine, "`nnpm run build`n", 'kill "$AFLDB_OLD_PID"')) {
+foreach ($mutation in @('git switch --no-guess', $ffLine, "`nnpm ci`n", $migrateLine, $buildLine, 'kill "$AFLDB_OLD_PID"')) {
   Assert-True ($pinnedScript.IndexOf($mutation) -gt $gateAt) "the gate must precede: $mutation"
 }
 Assert-True ($pinnedScript.IndexOf('afldb_pf_revalidate_before_migration') -lt $pinnedScript.IndexOf($migrateLine)) 'migration must be revalidated first'
 Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -gt $pinnedScript.IndexOf($migrateLine)) 'post-migration parity must follow the migration'
-Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -lt $pinnedScript.IndexOf("`nnpm run build`n")) 'parity must be proven before the build'
+Assert-True ($pinnedScript.IndexOf("`nafldb_pf_migration_parity`n") -lt $pinnedScript.IndexOf($buildLine)) 'parity must be proven before the build'
 Assert-True ($pinnedScript.IndexOf("`nafldb_pf_revalidate_before_restart`n") -lt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'restart must be revalidated first'
 Assert-True ($pinnedScript.IndexOf('unset AFLDB_PF_NOW AFLDB_PF_MEMINFO') -lt $pinnedScript.IndexOf("AFLDB_PF_PHASE='execute'")) 'test-only clock/meminfo hooks must be cleared'
 Assert-True ($pinnedScript.Contains("`ntrap 'afldb_pf_finish `$?' EXIT`n")) 'the final exit status must be recorded'
@@ -148,7 +150,7 @@ $sdBuildLabel = "echo '[deploy] >>> build Next.js standalone output'"
 $sdGateAt = $pinnedScript.IndexOf($sdGateLabel)
 $sdBuildAt = $pinnedScript.IndexOf($sdBuildLabel)
 Assert-True ($sdGateAt -gt 0 -and $sdBuildAt -gt $sdGateAt) 'the site design gate must be its own step, before the build step'
-Assert-True ($pinnedScript.IndexOf("`nnpm run build`n") -gt $sdGateAt) 'the gate must precede npm run build'
+Assert-True ($pinnedScript.IndexOf($buildLine) -gt $sdGateAt) 'the gate must precede npm run build'
 foreach ($before in @("`nnpm ci`n", $migrateLine, "`nafldb_pf_migration_parity`n")) {
   Assert-True ($sdGateAt -gt $pinnedScript.IndexOf($before)) "the gate must follow: $($before.Trim())"
 }
@@ -181,6 +183,14 @@ Assert-True ($sdCheckAt -lt $pinnedScript.IndexOf("echo '[deploy] >>> verify pre
 Assert-True ($sdCheckAt -gt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the per-worker check must follow the restart'
 Assert-True ($pinnedScript.Contains('node deploy/release.mjs site-design-check --url "$AFLDB_SD_URL" --expect "$AFLDB_SD_DESIGN" --season "$AFLDB_SD_SEASON" --club "$AFLDB_SD_CLUB" --player "$AFLDB_SD_PLAYER" --workers "$AFLDB_SD_WORKERS" --expect-build "$AFLDB_BUILT_BUILD_ID"')) 'the per-worker check must name the resolved design, the workers and the built BUILD_ID'
 Assert-True ($pinnedScript.Contains('exit 49')) 'a failed per-worker check must exit 49'
+# AFLDB-ISSUE-388 (PR #41 review): the build bakes the GATED design, never a selection saved after the gate, and the record it
+# wrote is compared with that design before any restart (exit 50).
+Assert-True ($pinnedScript -notmatch '(?m)^npm run build') 'no unpinned npm run build may remain'
+$sdBakeCheck = 'node -e ''process.exit(require("./site-design.build.json").design===process.argv[1]?0:1)'' "$AFLDB_SD_DESIGN" || {'
+$sdBakeAt = $pinnedScript.IndexOf($sdBakeCheck)
+Assert-True ($sdBakeAt -gt $pinnedScript.IndexOf($buildLine)) 'the baked design must be checked after the build'
+Assert-True ($sdBakeAt -lt $pinnedScript.IndexOf("`nafldb_pf_revalidate_before_restart`n") -and $sdBakeAt -lt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the baked design must be checked before the restart'
+Assert-True ($pinnedScript.Substring($sdBakeAt, 260).Contains('exit 50; }')) 'a build that did not bake the gated design must exit 50'
 $assessScript = & { . $syncScript -WhatIf -Phase assess -RemoteRef 'dev-v2-main' -ExpectedBranch 'dev-v2-main' -ExpectedRevision $pin *> $null; $remoteScript }
 Assert-True (-not $assessScript.Contains('site-design-gate') -and -not $assessScript.Contains('resolve-site-design')) 'assessment must not run the site design gate'
 $assessSteps = ($assessScript -split "`n" | Where-Object { $_.StartsWith("echo '[deploy] >>> ") }) -join "`n"
@@ -230,6 +240,13 @@ $pinnedGatePayload = & {
   $remotePayload
 }
 Assert-True ($pinnedGatePayload.Length -le 24000) 'the pinned ISSUE-107-gated SSH payload exceeds the enforced safety limit'
+# AFLDB-ISSUE-388: the largest generated variant (pinned, ISSUE-107 gate, accepted design change with the player check).
+$largestPayload = & {
+  . $syncScript -WhatIf -RemoteRef 'dev/v2-main' -ExpectedBranch 'dev/v2-main' -ExpectedRevision $pin -Issue107Gate -AcceptSiteDesign 'stats-desk' -SiteDesignPlayer 'jack-dyer-6244' *> $null
+  $remotePayload
+}
+Assert-True ($largestPayload.Length -le 24000) 'the largest (pinned, gated, accepted) SSH payload exceeds the enforced safety limit'
+Write-Output "payload base64 characters: default $($payload.Length); pinned+Issue107Gate $($pinnedGatePayload.Length); pinned+Issue107Gate+accept+player $($largestPayload.Length) (limit 24000)"
 
 # -RestartMethod respawn: one explicit restart method with no sudo invocation anywhere in the generated script.
 $respawnScript = & {
@@ -264,7 +281,7 @@ foreach ($mutation in @('git switch --no-guess', $ffLine, "`nnpm ci`n", $migrate
 Assert-True (([regex]::Matches($migrateOnlyScript, [regex]::Escape($migrateLine))).Count -eq 1) 'migration-only: exactly one pinned migration child'
 Assert-True ($migrateOnlyScript -notmatch '(?m)^(env [^\n]*)?npm run db:migrate(?! -- --target dev$)') 'migration-only: no other db:migrate form'
 Assert-True ($migrateOnlyScript.IndexOf("`nafldb_pf_revalidate_before_migration`n") -lt $moMigrate -and $moMigrate -lt $moParity) 'migration-only: revalidate, migrate, parity in that order'
-Assert-True ($migrateOnlyScript -notmatch '(?m)^npm run build') 'migration-only: no build'
+Assert-True ($migrateOnlyScript -notmatch '(?m)^(AFLDB_SITE_DESIGN=\S+ )?npm run build') 'migration-only: no build'
 Assert-True (-not $migrateOnlyScript.Contains('site-design-gate') -and -not $migrateOnlyScript.Contains('site-design-check')) 'migration-only: no build, so no site design gate or check'
 foreach ($forbidden in @('kill "$AFLDB_OLD_PID"', 'sudo', "`nafldb_pf_revalidate_before_restart`n", 'systemctl restart', 'built BUILD_ID:')) {
   Assert-True (-not $migrateOnlyScript.Contains($forbidden)) "migration-only must not contain: $forbidden"

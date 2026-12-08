@@ -21,7 +21,7 @@ function labelOf(design: SiteDesign): string {
  * soft navigations, so only a real load makes the new design appear
  * (AFLDB-ISSUE-388 plan 3.5).
  */
-function PreviewForm({ design }: { design: SiteDesign }) {
+function PreviewForm({ design, blocked }: { design: SiteDesign; blocked: boolean }) {
   const [state, action, starting] = useActionState<SettingsState, FormData>(
     startSiteDesignPreview,
     {},
@@ -40,7 +40,7 @@ function PreviewForm({ design }: { design: SiteDesign }) {
         className="btn btn-secondary"
         type="submit"
         data-preview-start={design}
-        disabled={starting}
+        disabled={starting || blocked}
       >
         Preview {labelOf(design)}
       </button>
@@ -62,10 +62,13 @@ export function SiteDesignSettings({
   liveDesign,
   buildId,
   selectedDesign,
+  previewBlockedReason,
 }: {
   liveDesign: SiteDesign;
   buildId: string;
   selectedDesign: SiteDesign;
+  /** Why preview cannot start from this origin (plain HTTP, not localhost), or null. */
+  previewBlockedReason: string | null;
 }) {
   const [state, action, saving] = useActionState<SettingsState, FormData>(saveSiteDesign, {});
   const differs = liveDesign !== selectedDesign;
@@ -133,9 +136,14 @@ export function SiteDesignSettings({
       </p>
       <div>
         {SITE_DESIGNS.map((design) => (
-          <PreviewForm key={design.value} design={design.value} />
+          <PreviewForm key={design.value} design={design.value} blocked={previewBlockedReason !== null} />
         ))}
       </div>
+      {/* Last on purpose: a slot added before an existing sibling would shift React's tree-position ids
+          (useId, $ACTION_KEY) on the secure path, where this section's DOM must stay unchanged. */}
+      {previewBlockedReason !== null && (
+        <p className="notice" role="note" data-preview-insecure>{previewBlockedReason}</p>
+      )}
     </section>
   );
 }

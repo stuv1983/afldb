@@ -1,6 +1,6 @@
 'use server';
 
-import { cookies, draftMode } from 'next/headers';
+import { cookies, draftMode, headers } from 'next/headers';
 
 import { audit, requireCapability, sessionSecret } from '@/lib/auth/session';
 import { signClaim } from '@/lib/auth/tokens';
@@ -9,6 +9,7 @@ import {
   PREVIEW_CLAIM_EPOCH,
   PREVIEW_COOKIE,
   PREVIEW_TTL_SECONDS,
+  previewBlockedReason,
   previewClaimSub,
 } from '@/lib/site-design';
 import { isSiteDesign } from '@/lib/site-settings';
@@ -26,12 +27,20 @@ import type { SettingsState } from '@/app/admin/settings/actions';
  *
  * Exit is a separate action (`../preview-exit-action.ts`) with no guard, since
  * it must work after the session or claim has ended.
+ *
+ * On an origin that is not a secure context (plain HTTP to a non-loopback host,
+ * e.g. DEV's LAN address) it refuses with no claim, no Draft Mode and no audit
+ * row: the browser would drop Next's Secure Draft Mode cookie and the preview
+ * would silently show the live design (PR #41 review).
  */
 export async function startSiteDesignPreview(
   _previous: SettingsState,
   formData: FormData,
 ): Promise<SettingsState> {
   const admin = await requireCapability('site.settings');
+
+  const blocked = previewBlockedReason(await headers());
+  if (blocked !== null) return { error: blocked };
 
   const design = formData.get('design');
   if (!isSiteDesign(design)) {
