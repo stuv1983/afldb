@@ -9,14 +9,21 @@
 #         (READ only; excluded in .git/info/exclude); co/.env holds ONLY AFLDB_OWNER_DATABASE_URL and AFLDB_BACKUP_DATABASE_URL of
 #         the isolated database, written by isolated-pg's own `run` (mode 0600; never printed)
 #   pgt/  git archive of CAND (no .env: isolated-pg refuses a repository holding one); pg/ the cluster; bk/ row 5a's backups
-# The scripts under test are SOURCED with R1_LIB_ONLY=1 (main, with its afldb-prod host guard and the access-hold lease, never
-# runs); the test seams M_DB, M_HOST, M_PORT and M_NODE are set to the isolated database's identity. The lease functions are
-# rehearsed by the phase4 harness and the hook position by case T10 below.
+# The scripts under test are SOURCED with R1_LIB_ONLY=1 for sections 1-4 (main's backup and apply modes need the root-owned
+# access-hold lease and never run here: review finding B-05, still open); the test seams M_DB, M_HOST, M_PORT, M_NODE and M_BK are
+# set to the isolated database's identity. The lease functions are rehearsed by the phase4 harness and the hook position by the
+# refusing-hook case below. Section 5 (review-fixes 8 Dec, B-01) RUNS main() in verify mode in the operator form
+# (`bash -s -- verify < script`, as arm, `hostname` answering afldb-prod through an exported function): the SHIPPED bytes undated,
+# and FIXTURE copies whose only changed lines are the identity line, the path line and the SITTING_DATE literal, with a PATH-first
+# psql shim that records every call (the proof that nothing connects), a mutant without the gate (the proof the shim detects a
+# connection attempt), and the real psql on the fixture dated today (the valid path, against the isolated database).
 # Cases: the 118 state as read by afldb_backup (F-006 baseline); P4's check refuses at 118; an identity mismatch refuses; the
 # runner's own inventory (F-001) refuses an unmerged ref with a colliding 119 and an origin/main holding an extra migration, and so
 # does the runner itself, the ledger staying 118; apply without a backup refuses; backup mode; apply with a refusing hook stops
 # before the write; apply; the 119 state without tools/db/privileges.ts (F-006); P4's check passes at 119; a re-sit's backup mode
-# prints ALREADY APPLIED; apply at 119 refuses; no DSN or password in the output.
+# prints ALREADY APPLIED; apply at 119 refuses; no DSN or password in the output. Review-fixes 8 Dec: B-02 (apply refuses a backup
+# directory outside the backup root, one whose file is not a <db>-*.dump, and one whose dump pg_restore cannot list); B-04 (the
+# runner's refusal is matched on the runner's own text); B-01 (section 5).
 set -uo pipefail; export LC_ALL=C
 WS=${1:?WS}; [ -d "$WS/scripts" ] || { echo "STOP $WS/scripts missing"; exit 2; }
 [ "$(hostname)" = streamanator ] || { echo "STOP not streamanator"; exit 2; }
@@ -53,7 +60,7 @@ ENVF=$CO/.env
 echo "ENV $ENVF mode $(stat -c %a "$ENVF"), $(grep -c . "$ENVF") lines, keys: $(cut -d= -f1 "$ENVF" | tr '\n' ' ')(values not printed)"
 # --- the scripts under test, sourced; the seams set to the isolated identity
 export R1_LIB_ONLY=1
-. "$S/r1-m119-migrate.sh"; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; M_NODE=node
+. "$S/r1-m119-migrate.sh"; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; M_NODE=node; M_BK=$BK
 p4state() { ( . "$S/r1-p4-gate-promote.sh"; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; m119_state "$ENVF" "$1" ); }
 blk() { sed -n '/^# --- CAND5 migration 119 state (8 Dec 2026)/,/^# --- end of the CAND5 migration 119 state$/p' "$1" | sha256sum | cut -c1-64; }
 t "the migration 119 state block is byte-identical in r1-m119-migrate.sh and r1-p4-gate-promote.sh ($(blk "$S/r1-m119-migrate.sh" | cut -c1-16))" \
@@ -81,13 +88,13 @@ echo "-- 2. F-001: the runner's ref inventory refuses before any write, and so d
 X=$(fixc "$CAND" src/db/migrations/119_draftguru_gate_app_read.sql '-- FIXTURE: a colliding 119 on an unmerged branch' 'FIXTURE collide (never pushed)') \
   && git -C "$CO" update-ref refs/heads/fixture-collide "$X" || { echo "STOP fixture-collide"; exit 2; }
 run m119_inventory "$CO"; t "an unmerged ref carrying a DIFFERENT 119: m119_inventory STOPs (finding printed)" bash -c "[ $RC = 1 ] && grep -q '^  finding|' <<< \"\$1\"" _ "$OUT"
-run mig; t "  ... and the runner itself refuses to apply (exit non-zero)" test "$RC" != 0
+run mig; t "  ... and the runner itself refuses to apply (exit non-zero AND its own 'ERROR: migration collision' text, so a broken helper cannot pass: B-04)" bash -c "[ $RC != 0 ] && [ $RC != 9 ] && grep -qF 'ERROR: migration collision across relevant refs/worktrees' <<< \"\$1\"" _ "$OUT"
 t "  ... the database is still EXACTLY the 118 state" st 118
 git -C "$CO" update-ref -d refs/heads/fixture-collide
 X=$(fixc "$CAND" src/db/migrations/120_fixture_extra.sql '-- FIXTURE: a migration on origin/main the checkout lacks' 'FIXTURE origin main + 120 (never pushed)') \
   && git -C "$CO" update-ref refs/remotes/origin/main "$X" || { echo "STOP fixture origin/main"; exit 2; }
 run m119_inventory "$CO"; t "origin/main holding an extra migration the checkout lacks: m119_inventory STOPs (missing-base finding)" bash -c "[ $RC = 1 ] && grep -q 'missing-base-migration' <<< \"\$1\"" _ "$OUT"
-run mig; t "  ... and the runner itself refuses to apply (exit non-zero)" test "$RC" != 0
+run mig; t "  ... and the runner itself refuses to apply (exit non-zero AND its own 'ERROR: migration set is not safe to apply' text: B-04)" bash -c "[ $RC != 0 ] && [ $RC != 9 ] && grep -qF 'ERROR: migration set is not safe to apply to target' <<< \"\$1\"" _ "$OUT"
 t "  ... the database is still EXACTLY the 118 state" st 118
 git -C "$CO" update-ref refs/remotes/origin/main "$CAND"
 run m119_inventory "$CO"; t "fixture refs removed: m119_inventory PASSes again" test "$RC" = 0
@@ -98,6 +105,15 @@ run m119_row_backup "$CO" "$ENVF" "$BK"; BD=$(sed -n 's/^M119 BACKUP DONE \([^ ]
 t "backup mode at the 118 state: M119 RESULT BACKUP PASS, one verified dump in a new directory, the ledger digest recorded" \
   bash -c "[ $RC = 0 ] && grep -q '^M119 RESULT BACKUP PASS' <<< \"\$1\" && [ -d '$BD' ] && [ \$(ls '$BD'/$DB-*.dump | wc -l) = 1 ] && (cd '$BD' && sha256sum -c --strict --quiet SHA256SUMS) && [ \"\$(cat '$BD/LEDGER-118-DIGEST')\" = '$D118' ]" _ "$OUT"
 t "  ... RECORD free-space line printed" has "$OUT" "RECORD free space for the dump: "
+echo "-- 3a. B-02: apply accepts only this row's backup (directly under the backup root, one <db>-*.dump that pg_restore lists)"
+EL=$WS/elsewhere; mkdir "$EL" && cp -a "$BD" "$EL/" || { echo "STOP elsewhere"; exit 2; }
+run m119_row_apply "$CO" "$ENVF" "$EL/${BD##*/}" false; t "a byte-identical copy of the real backup OUTSIDE the backup root: STOP 'directly under', before the status read" bash -c "[ $RC = 1 ] && grep -qF 'is not a backup directory made by row 5a' <<< \"\$1\" && grep -qF '(directly under $BK)' <<< \"\$1\" && ! grep -q 'status-before' <<< \"\$1\"" _ "$OUT"
+FA=$BK/afldb-r1-m119-pre-20261208T000001Z; mkdir "$FA" && echo "any one file" > "$FA/notes.txt" && (cd "$FA" && sha256sum notes.txt > SHA256SUMS) && printf '%s\n' "$D118" > "$FA/LEDGER-118-DIGEST" || { echo "STOP forged-a"; exit 2; }
+run m119_row_apply "$CO" "$ENVF" "$FA" false; t "a hand-made directory under the root: one file, a matching checksum line, the current ledger digest (the review's B-02 scenario): STOP 'is not a regular <db>-*.dump'" bash -c "[ $RC = 1 ] && grep -qF 'is not a regular $DB-*.dump in that directory' <<< \"\$1\" && ! grep -q 'status-before' <<< \"\$1\"" _ "$OUT"
+FB=$BK/afldb-r1-m119-pre-20261208T000002Z; mkdir "$FB" && echo "not a pg_dump archive" > "$FB/$DB-forged.dump" && (cd "$FB" && sha256sum "$DB-forged.dump" > SHA256SUMS) && printf '%s\n' "$D118" > "$FB/LEDGER-118-DIGEST" || { echo "STOP forged-b"; exit 2; }
+run m119_row_apply "$CO" "$ENVF" "$FB" false; t "a hand-made directory whose <db>-*.dump is not a dump: STOP at pg_restore --list" bash -c "[ $RC = 1 ] && grep -qF 'pg_restore --list does not name dbname $DB' <<< \"\$1\" && ! grep -q 'status-before' <<< \"\$1\"" _ "$OUT"
+t "  ... the 118 state after the three refusals" st 118
+rm -rf "$EL" "$FA" "$FB"
 run m119_row_apply "$CO" "$ENVF" "$BD" false; t "apply with a refusing hook (the lease re-check stand-in): STOP after the status read, before the write" bash -c "[ $RC = 1 ] && grep -qF 'PENDING  119_draftguru_gate_app_read.sql' <<< \"\$1\" && ! grep -q 'Applied' <<< \"\$1\"" _ "$OUT"
 t "  ... the 118 state (nothing written)" st 118
 run m119_row_apply "$CO" "$ENVF" "$BD" true
@@ -113,6 +129,36 @@ run m119_row_backup "$CO" "$ENVF" "$BK"; t "a re-sit's backup mode at the 119 st
 run m119_row_apply "$CO" "$ENVF" "$BD" true; t "apply at the 119 state: STOP 'not exactly the 118 state', nothing changed" bash -c "[ $RC = 1 ] && grep -qF 'is not exactly the 118 state' <<< \"\$1\"" _ "$OUT"
 t "  ... still the 119 state" st 119
 run m119_state "$ENVF" 119; t "verify mode's check (m119_state 119): PASS" test "$RC" = 0
+echo "-- 5. B-01: main() in verify mode, operator form (bash -s -- verify < script), every psql call recorded by a PATH-first shim"
+SH=$WS/shim; CALLS=$WS/psql-calls; mkdir "$SH" && printf '#!/bin/bash\necho "psql called: $# argument(s)" >> %s\nexit 3\n' "$CALLS" > "$SH/psql" && chmod 755 "$SH/psql" || { echo "STOP shim"; exit 2; }
+opform() { # SCRIPT shim|real: main() of SCRIPT in verify mode, as the RUNBOOK row sends it (stdin, bash -s --)
+  ( unset R1_LIB_ONLY; hostname() { echo afldb-prod; }; export -f hostname; [ "$2" = shim ] && PATH="$SH:$PATH"; rm -f "$CALLS"; bash -s -- verify < "$1" ); }
+ncalls() { [ -e "$CALLS" ] && wc -l < "$CALLS" || echo 0; }
+SDX=$(TZ=Australia/Melbourne date +%F); FXU=$WS/fx-undated.sh; FXM=$WS/fx-mutant.sh; FXO=$WS/fx-otherday.sh; FXD=$WS/fx-dated.sh
+sed -e "s|^M_DB=afldb_prod; M_HOST=localhost; M_PORT=5432;|M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT;|" \
+    -e "s|^CHK=/home/arm/projects/afldb; ENVF=/home/arm/projects/afldb/.env; BK=/home/arm/backups;|CHK=$CO; ENVF=$ENVF; BK=$BK;|" "$S/r1-m119-migrate.sh" > "$FXU"
+sed '/^  verify)$/{n;/r1_sitting_date/d}' "$FXU" > "$FXM"
+sed "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='2026-01-01'   # FIXTURE-NOT-APPROVED|" "$FXU" > "$FXO"
+sed "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FXU" > "$FXD"
+dl() { diff "$S/r1-m119-migrate.sh" "$1" | grep -c "^[<>]"; }
+t "fixtures: the undated copy differs from the shipped script in exactly 2 lines (identity, paths), the mutant in those and the 1 removed gate line, the dated copies in 3 lines ($(dl "$FXU")/$(dl "$FXM")/$(dl "$FXO")/$(dl "$FXD") diff lines)" \
+  test "$(dl "$FXU") $(dl "$FXM") $(dl "$FXO") $(dl "$FXD")" = "4 5 6 6"
+t "the shipped literal is SITTING_DATE='PENDING'" grep -qx "SITTING_DATE='PENDING' .*" "$S/r1-m119-migrate.sh"
+run opform "$S/r1-m119-migrate.sh" shim
+t "SHIPPED bytes, undated, verify: exit 1 with 'STOP sitting date PENDING', no state line, and the database client was NOT invoked (0 psql calls)" \
+  bash -c "[ $RC = 1 ] && grep -q '^STOP sitting date PENDING: .*nothing was read or changed' <<< \"\$1\" && ! grep -q 'state \|M119 RESULT' <<< \"\$1\" && [ $(ncalls) = 0 ]" _ "$OUT"
+run opform "$FXU" shim
+t "fixture-path copy, undated, verify: the same STOP, 0 psql calls" bash -c "[ $RC = 1 ] && grep -q '^STOP sitting date PENDING' <<< \"\$1\" && [ $(ncalls) = 0 ]" _ "$OUT"
+run opform "$FXM" shim
+t "CONTROL (the pre-fix behaviour: the same copy without the gate line): verify reaches the database client ($(ncalls) psql call) and prints no sitting-date STOP, so the shim does detect a connection attempt" \
+  bash -c "[ $RC = 1 ] && ! grep -q 'STOP sitting date' <<< \"\$1\" && [ $(ncalls) = 1 ]" _ "$OUT"
+run opform "$FXO" shim
+t "fixture dated another day (2026-01-01), verify: STOP 'today is ...', 0 psql calls" bash -c "[ $RC = 1 ] && grep -q '^STOP today is $SDX (Australia/Melbourne), not the approved sitting date 2026-01-01' <<< \"\$1\" && [ $(ncalls) = 0 ]" _ "$OUT"
+run opform "$FXD" real
+t "VALID PATH: fixture dated today ($SDX), verify, the real psql against the isolated database at the 119 state: 'PASS sitting date', 'PASS the 119 state', 'M119 RESULT VERIFIED', exit 0" \
+  bash -c "[ $RC = 0 ] && grep -q '^PASS sitting date $SDX = today' <<< \"\$1\" && grep -q '^PASS the 119 state' <<< \"\$1\" && grep -q '^M119 RESULT VERIFIED' <<< \"\$1\"" _ "$OUT"
+t "  ... the sitting-date PASS precedes the first state line" bash -c "[ \"\$(grep -n '^PASS sitting date' <<< \"\$1\" | cut -d: -f1)\" -lt \"\$(grep -n '^  state ' <<< \"\$1\" | head -n 1 | cut -d: -f1)\" ]" _ "$OUT"
+t "  ... still the 119 state" st 119
 ipg stop > /dev/null 2>&1; echo "CLUSTER stopped (data kept under $WS/pg)"
 echo "M119REH RESULT $([ $NF = 0 ] && echo PASS || echo FAIL) ($NP passed, $NF failed); workspace left in place: $WS"
 [ $NF = 0 ]

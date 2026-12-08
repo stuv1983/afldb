@@ -380,6 +380,9 @@ t "m119: r1_at_cand precedes m119_bytes"                                        
 t "m119: m119_bytes precedes the backup row"                                       before "$S/r1-m119-migrate.sh" 'm119_bytes "$CHK" "$CAND" || exit 1' 'm119_row_backup'
 m119_hook() { [ "$(mainof "$S/r1-m119-migrate.sh" | grep -cF 'm119_row_apply "$CHK" "$ENVF" "$BD" "afldb_lease_check $HOLD_ID before-migrate" || exit 1')" = 1 ]; }
 t "m119 apply passes the lease re-check as the hook run immediately before the runner writes" m119_hook
+m119_vgate() { local v; v=$(mainof "$S/r1-m119-migrate.sh" | sed -n '/^  verify)$/,/;;$/p'); echo "  verify branch: $(grep -c . <<< "$v") lines"   # review-fixes 8 Dec, B-01
+  [ "$(sed -n 2p <<< "$v")" = '    r1_sitting_date "$SITTING_DATE" || exit 1' ] && [ "$(sed -n 3p <<< "$v")" = '    m119_state "$ENVF" 119 || exit 1' ] && [ "$(mainof "$S/r1-m119-migrate.sh" | grep -c 'r1_sitting_date "$SITTING_DATE" || exit 1')" = 3 ]; }
+t "m119 verify (B-01): the sitting-date check is the branch's first command, directly before its one state read; all three modes carry it" m119_vgate
 p4_sd_exit() { [ "$(mainof "$S/r1-p4-gate-promote.sh" | grep -cE '^r1_sitting_date "\$\{CUTOFF_LOCAL%% \*\}" \|\| \{ .*exit 1; \}')" = 1 ]; }
 t "P4 (Astra r1): the sitting-date check is one line that exits 1 on a refusal (no bare test)" p4_sd_exit
 tb_only() { local bad; bad=$(mainof "$1" | grep -E 'deploy/release\.mjs|deploy/post-install-check\.sh|revalidate-season\.ts' \
