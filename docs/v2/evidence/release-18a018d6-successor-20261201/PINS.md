@@ -122,7 +122,7 @@ on both (observed on the restored 7 Dec production dump before and after the run
 ## 3. Owner-path pins at REV `3ba4f3ea` (dated packet, 2 Dec)
 
 **CAND5 (8 Dec):** `P_ACCEPT`, `P_PHASE4`, `P_BACKUP` and `P_OWNERCHECKS` are byte-identical at `3ba4f3ea`, `24a21815`, `9b4931dd` and the
-CAND5 `SREV4` `b533c461` (re-checked 8 Dec). The verify packet is NOT touched by this re-pin: at `24a21815` and after, its manifests hash to
+CAND5 `SREV4` `95cb6bb4` (re-checked 8 Dec). The verify packet is NOT touched by this re-pin: at `24a21815` and after, its manifests hash to
 `P_VERIFY` `f0b2da80…` and `P_BUNDLE` `a3682630…` (the 4 Dec qualify-before-sitting form, RUNBOOK §5 item 2), which is what
 `OWNER-PROCEDURE.md` names; the table below is the 2 Dec dated state.
 
@@ -157,7 +157,7 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 
 ## 5. The new packet's own pins
 
-**CAND5 re-pin (8 Dec):** `SREV4` = `b533c461e11be1f78bccf81a803eb7913e32fcb5` and the `scripts/SHA256SUMS` digest `c7c3f1b690518de5891c78862e2a506ff962ee6298cd54f50d50f720f288bc1e`
+**CAND5 re-pin (8 Dec):** `SREV4` = `95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e` and the `scripts/SHA256SUMS` digest `71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392`
 (14 members, 15 entries; [REPIN.diff](evidence/repin-cand5-20261208/REPIN.diff) shows every member against the dated `3ba4f3ea`). Superseded:
 the dated `3ba4f3ea…` / `3549d933…` below (13 members), which named CAND `a21eeb05` and 2 Dec.
 

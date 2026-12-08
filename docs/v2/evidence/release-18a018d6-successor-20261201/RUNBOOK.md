@@ -38,8 +38,8 @@ the Astra r1 `SREV4` against the 1 Dec one; [PREDECESSOR.diff](PREDECESSOR.diff)
 revision; owner decision D-R1):** CAND `24a21815`; P2 allows exactly the added migration 119 and pins CAND5's state; the new member
 `r1-m119-migrate.sh` (row 5a: backup, then 119 through the repository runner as `afldb_owner`); P4 promotes only at the 119 state; P1
 requires the owner DSN line and accepts ledger 118 or 119; rollback passes `--accept-schema-ahead 119_draftguru_gate_app_read.sql`;
-P3's `TC_EVIDENCE` names the 8 Dec CAND5 run; the literals are **PENDING again** (undated); `SREV4` `b533c461…` and the manifest
-`c7c3f1b6…` (§0). The design decisions, the reviewer's plan review and the rehearsals: [evidence/repin-cand5-20261208/README.md](evidence/repin-cand5-20261208/README.md);
+P3's `TC_EVIDENCE` names the 8 Dec CAND5 run; the literals are **PENDING again** (undated); `SREV4` `95cb6bb4…` and the manifest
+`71bac8c4…` (§0). The design decisions, the reviewer's plan review and the rehearsals: [evidence/repin-cand5-20261208/README.md](evidence/repin-cand5-20261208/README.md);
 [REPIN.diff](evidence/repin-cand5-20261208/REPIN.diff) shows every member at this `SREV4` against the dated `3ba4f3ea`.
 
 | Historical text (17822b29 RUNBOOK) | Read instead, for this packet |
@@ -77,14 +77,14 @@ every step succeeded, and otherwise prints `SUCC4 STOP`, leaves `SUCC4` unset an
 satisfy any row below (rehearsal n5d).
 
 ```bash
-SREV4=b533c461e11be1f78bccf81a803eb7913e32fcb5
+SREV4=95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = c7c3f1b690518de5891c78862e2a506ff962ee6298cd54f50d50f720f288bc1e ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392 ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
 STOP before row 0 unless the fourteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
-`c7c3f1b690518de5891c78862e2a506ff962ee6298cd54f50d50f720f288bc1e` at `SREV4` and the directory holds exactly the manifest and its fourteen members (fifteen entries). `SUCC4 STOP`, or any
+`71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392` at `SREV4` and the directory holds exactly the manifest and its fourteen members (fifteen entries). `SUCC4 STOP`, or any
 `git`, `mktemp`, `tar`, `sha256sum` or `find` error, means STOP. Every row in §4 uses only `"$SUCC4/<script>"` and starts with
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
@@ -290,7 +290,7 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
 7. **Live production state** assumed from the 24 Nov record and re-checked only on the day by P1/P2: checkout at OLD (or 7d92042f/CAND),
    `current`/`previous` links, the leftover unpromoted `17822b29e6de-dbJRijbyEKVd4WDNTmOju` (obsolete; P1 records it).
 8. **Reviews before the approval (CAND5 re-pin).** (a) An **independent review of `a21eeb05..24a21815`**, the 69 non-record paths P2
-   prints (§1), none of which a release review has covered; (b) Astra's review of this re-pin (`SREV4` `b533c461…`: the P2 redesign,
+   prints (§1), none of which a release review has covered; (b) Astra's review of this re-pin (`SREV4` `95cb6bb4…`: the P2 redesign,
    `r1-m119-migrate.sh`, P4's 119-state check, P1's ledger and owner-DSN checks, the rollback's accept flag); then a new owner approval
    statement (§6). History: Astra's review of this packet, and a new owner approval statement naming `SREV4`, the manifest pin and the window. Recorded
    2 Dec (owner, via the main session): Astra gave **OVERALL: PASS** for the prepared, unapproved packet at `585a606d` (PR #7 head,

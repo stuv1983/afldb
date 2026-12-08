@@ -8,9 +8,9 @@ unless I explicitly change it." Push, merge and production release execution are
 |---|---|
 | CAND | `24a21815706dbff29991bb2bdd32cab253f498db` (release ids `24a21815706d-<BUILD_ID>`); replaces `a21eeb05c18f9885bb7fc7605e056a92201f23de` |
 | Prepared from | `main` `9b4931ddf6b6972f1c24450eeda14db9684b51f6`, branch `claude/successor-repin-20261208` |
-| `SREV4` (commit A, the scripts) | `b533c461e11be1f78bccf81a803eb7913e32fcb5` |
-| Manifest pin (`scripts/SHA256SUMS`) | `c7c3f1b690518de5891c78862e2a506ff962ee6298cd54f50d50f720f288bc1e` (14 members, 15 entries) |
-| Predecessor | the dated `SREV4` `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` / `3549d933…`; [REPIN.diff](REPIN.diff) = `git diff 3ba4f3ea b533c461 -- scripts/` (14 files, +534 −136) |
+| `SREV4` (the scripts) | `95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e`. Superseded within this re-pin: `b533c461e11be1f78bccf81a803eb7913e32fcb5` / `c7c3f1b6…`, the same member bytes with `SHA256SUMS` written in Git Bash's binary form (`*name`), which the D4 rehearsal fixture could not read (run `cand5-reh-1`, below) |
+| Manifest pin (`scripts/SHA256SUMS`) | `71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392` (14 members, 15 entries; text form, two spaces, as every earlier manifest) |
+| Predecessor | the dated `SREV4` `3ba4f3eac1373cfbc518ba3af644bb8da317d19f` / `3549d933…`; [REPIN.diff](REPIN.diff) = `git diff 3ba4f3ea 95cb6bb4 -- scripts/` (14 files, +533 −135) |
 | Plan review | `afldb-reviewer`, before any edit: no CRIT/HIGH; MED F-001…F-006 and LOW F-007, F-008, each resolved below |
 
 ## Design decisions, each with its reason
