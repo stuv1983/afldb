@@ -190,7 +190,16 @@ $sdBakeCheck = 'node -e ''process.exit(require("./site-design.build.json").desig
 $sdBakeAt = $pinnedScript.IndexOf($sdBakeCheck)
 Assert-True ($sdBakeAt -gt $pinnedScript.IndexOf($buildLine)) 'the baked design must be checked after the build'
 Assert-True ($sdBakeAt -lt $pinnedScript.IndexOf("`nafldb_pf_revalidate_before_restart`n") -and $sdBakeAt -lt $pinnedScript.IndexOf('kill "$AFLDB_OLD_PID"')) 'the baked design must be checked before the restart'
-Assert-True ($pinnedScript.Substring($sdBakeAt, 260).Contains('exit 50; }')) 'a build that did not bake the gated design must exit 50'
+Assert-True ($pinnedScript.Substring($sdBakeAt, 340).Contains('exit 51; }')) 'a build that did not bake the gated design must exit 51 (the in-place tree is already replaced)'
+# PR #41 re-review: `next build` replaces .next/standalone in place and server-cluster.mjs loads every (re-)forked worker from it,
+# so the pinned resolution is proven BEFORE the build, with --check (writes nothing): exit 50, the tree untouched.
+$sdPinCheck = "`nAFLDB_SD_PIN=`"`$(AFLDB_SITE_DESIGN=`"`$AFLDB_SD_DESIGN`" ./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check)`" || AFLDB_SD_PIN=refused`n"
+$sdPinAt = $pinnedScript.IndexOf($sdPinCheck)
+Assert-True ($sdPinAt -gt $pinnedScript.IndexOf($sdBuildLabel) -and $sdPinAt -lt $pinnedScript.IndexOf($buildLine)) 'the pinned resolution must be proven in the build step, before npm run build'
+$sdPinTest = '[ "$AFLDB_SD_PIN" = "{\"design\":\"$AFLDB_SD_DESIGN\",\"source\":\"env\"}" ] || {'
+$sdPinTestAt = $pinnedScript.IndexOf($sdPinTest)
+Assert-True ($sdPinTestAt -gt $sdPinAt -and $sdPinTestAt -lt $pinnedScript.IndexOf($buildLine)) 'the pinned resolution must be compared with the gated design (source env) before the build'
+Assert-True ($pinnedScript.Substring($sdPinTestAt, 220).Contains('exit 50; }')) 'a pinned resolution that is not the gated design must exit 50 before the build'
 $assessScript = & { . $syncScript -WhatIf -Phase assess -RemoteRef 'dev-v2-main' -ExpectedBranch 'dev-v2-main' -ExpectedRevision $pin *> $null; $remoteScript }
 Assert-True (-not $assessScript.Contains('site-design-gate') -and -not $assessScript.Contains('resolve-site-design')) 'assessment must not run the site design gate'
 $assessSteps = ($assessScript -split "`n" | Where-Object { $_.StartsWith("echo '[deploy] >>> ") }) -join "`n"

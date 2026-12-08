@@ -411,8 +411,12 @@ serving design proceeds only on that acceptance); `env-unready` is refused alway
 `-SiteDesignPlayer`. "Writes nothing" is true of the gate and of the build it stops; the fast-forward, install and migrations
 before it have run. The build then runs as `AFLDB_SITE_DESIGN=<gated design> npm run build`, so it bakes exactly the design
 the gate passed (the resolver reads no database selection; readiness still applies), and a selection saved during the build
-cannot reach it; the `site-design.build.json` it wrote must name that design, or the run stops with exit 50 **before** the
-restart (the old build keeps serving; the new one is on disk). After the restart and readiness, `site-design-check --expect <resolved> --workers <-SiteDesignWorkers,
+cannot reach it. Because `next build` replaces `.next/standalone` **in place**, and `deploy/server-cluster.mjs` loads every
+worker, including one re-forked after a crash, from that tree, the pinned resolution is proven first with `--check` (it must
+be `{"design":"<gated>","source":"env"}`): otherwise exit 50, nothing built or written. After the build, the
+`site-design.build.json` it wrote must name the gated design; otherwise exit 51 with no restart, but the in-place tree is
+already replaced, so DEV is in a mixed state (running workers on the old build, any re-forked worker on the new one) and must
+be rebuilt or restored at once. After the restart and readiness, `site-design-check --expect <resolved> --workers <-SiteDesignWorkers,
 default 4>` runs with `-SiteDesignSeason` (1964), `-SiteDesignClub` (fitzroy) and `-SiteDesignPlayer` (a slug-id outside the
 prebuilt 500: those depend on view counts, so there is no safe default); a failure exits 49. DEV needs
 `AFLDB_TRACE_REQUESTS=on` (3, ISSUE-107). Without `-SiteDesignPlayer` an unchanged design skips the check and says so.

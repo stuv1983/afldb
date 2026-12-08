@@ -548,6 +548,14 @@ S
 #!/usr/bin/env bash
 echo "tsx $*" >> "$E2E/calls"
 if [[ -n "${STUB_SD_RESOLVER_FAIL:-}" ]]; then echo 'resolver refused' >&2; exit 1; fi
+# Pinned (the build step's pre-check): an explicit AFLDB_SITE_DESIGN resolves to itself, source env, as the real resolver does;
+# STUB_SD_PINNED forces another line (a resolver that would not bake the gated design), "fail" a refusal.
+if [[ -n "${AFLDB_SITE_DESIGN:-}" ]]; then
+  echo "PINNED_CHECK AFLDB_SITE_DESIGN=$AFLDB_SITE_DESIGN" >> "$E2E/calls"
+  if [[ "${STUB_SD_PINNED:-}" == fail ]]; then echo 'resolver refused' >&2; exit 1; fi
+  if [[ -n "${STUB_SD_PINNED:-}" ]]; then printf '%s\n' "$STUB_SD_PINNED"; else printf '{"design":"%s","source":"env"}\n' "$AFLDB_SITE_DESIGN"; fi
+  exit 0
+fi
 if [[ -n "${STUB_SD_RESOLVED:-}" ]]; then printf '%s\n' "$STUB_SD_RESOLVED"; else printf '%s\n' '{"design":"classic","source":"db"}'; fi
 S
   chmod +x "$E2E/work/node_modules/.bin/tsx"
@@ -749,27 +757,36 @@ test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check() {
   else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
   e2e_teardown; return $ok
 }
-# PR #41 review: the build is pinned to the GATED design (a selection saved during the build cannot reach it), and a build whose
-# record names another design, or none, stops (50) before the restart: the old service keeps serving.
+# PR #41 review: the build is pinned to the GATED design (a selection saved during the build cannot reach it). The pinned
+# resolution is proven BEFORE the build (50: nothing built, the in-place tree and the record untouched), because next build
+# replaces .next/standalone, which server-cluster.mjs loads for every (re-)forked worker. A build whose record then names
+# another design, or none, stops (51) with no restart, and says DEV must be rebuilt or restored (the tree is replaced).
 test_e2e_388_build_is_pinned_to_the_gated_design() {
-  local rc ok=1
+  local rc ok=1 pin build
   STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_setup
   STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  if (( rc == 0 )) && grep -qx 'BUILD_ENV AFLDB_SITE_DESIGN=stats-desk' "$E2E/calls" \
-      && grep -q '"design":"stats-desk"' "$E2E/work/site-design.build.json" \
-      && grep -q 'site design: the build bakes stats-desk (unchanged)' "$E2E/out"; then ok=0
-  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  pin="$(sd_line "^PINNED_CHECK AFLDB_SITE_DESIGN=stats-desk$")"; build="$(sd_line "^npm run build")"
+  if (( rc == 0 )) && [[ -n "$pin" && -n "$build" ]] && (( pin < build ))       && grep -qx "BUILD_ENV AFLDB_SITE_DESIGN=stats-desk" "$E2E/calls"       && grep -q "\"design\":\"stats-desk\"" "$E2E/work/site-design.build.json"       && grep -q "site design: the build bakes stats-desk (unchanged)" "$E2E/out"; then ok=0
+  else echo "    rc=$rc pin=$pin build=$build; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
 }
-sd_not_baked() { # sd_not_baked <STUB_SD_BAKES>: exit 50 after the build, no restart, evidence records 50
+sd_pin_refused() { # sd_pin_refused <STUB_SD_PINNED>: exit 50 before the build; tree, BUILD_ID and record untouched; no restart
+  local rc ok=1
+  e2e_setup
+  STUB_SD_PINNED="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
+  if (( rc == 50 )) && grep -q "REFUSED: a pinned build would not bake classic" "$E2E/out" && grep -q "nothing built" "$E2E/out"       && grep -q "^PINNED_CHECK AFLDB_SITE_DESIGN=classic$" "$E2E/calls" && ! grep -q "^npm run build" "$E2E/calls"       && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] && [[ ! -e "$E2E/work/site-design.build.json" ]]       && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls"       && grep -q "^RESULT exit=50 " "$E2E"/evidence/*.txt; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
+  e2e_teardown; return $ok
+}
+test_e2e_388_pinned_resolution_of_another_design_refused_before_build() { sd_pin_refused "{\"design\":\"stats-desk\",\"source\":\"env\"}"; }
+test_e2e_388_pinned_resolution_env_unready_refused_before_build() { sd_pin_refused "{\"design\":\"classic\",\"source\":\"env-unready\"}"; }
+test_e2e_388_pinned_resolver_refusal_refused_before_build() { sd_pin_refused fail; }
+sd_not_baked() { # sd_not_baked <STUB_SD_BAKES>: exit 51 after the build, no restart, the in-place tree replaced and said so
   local rc ok=1
   e2e_setup
   STUB_SD_BAKES="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  if (( rc == 50 )) && grep -q 'REFUSED: the build did not bake the gated classic; not restarted' "$E2E/out" \
-      && grep -q '^npm run build' "$E2E/calls" && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == NEWBUILD ]] \
-      && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- '--property Restart ' "$E2E/calls" \
-      && grep -q '^RESULT exit=50 ' "$E2E"/evidence/*.txt; then ok=0
-  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  if (( rc == 51 )) && grep -q "FAILED: the in-place build lacks classic; not restarted, but re-forked workers load it: rebuild or restore DEV now" "$E2E/out"       && grep -q "^npm run build" "$E2E/calls" && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == NEWBUILD ]]       && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls"       && grep -q "^RESULT exit=51 " "$E2E"/evidence/*.txt; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
 }
 test_e2e_388_build_baking_another_design_stops_before_restart() { sd_not_baked stats-desk; }
@@ -1107,8 +1124,11 @@ if [[ -n "${SYNC_DEV_GENERATED_DIR:-}" && -f "$SYNC_DEV_GENERATED_DIR/gen-execut
   run_test 'e2e 388: an accepted change without -SiteDesignPlayer is refused (48) before the build' test_e2e_388_accepted_change_needs_the_player_for_the_check
   run_test 'e2e 388: an unreachable serving design with -AcceptSiteDesign proceeds, and the post-restart check decides (49)' test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check
   run_test 'e2e 388: the build is pinned to the gated design and its record names it' test_e2e_388_build_is_pinned_to_the_gated_design
-  run_test 'e2e 388: a build that baked another design stops (50) before the restart' test_e2e_388_build_baking_another_design_stops_before_restart
-  run_test 'e2e 388: a build that wrote no design record stops (50) before the restart' test_e2e_388_build_with_no_record_stops_before_restart
+  run_test 'e2e 388: a pinned resolution of another design is refused (50) before the build, the tree untouched' test_e2e_388_pinned_resolution_of_another_design_refused_before_build
+  run_test 'e2e 388: a pinned env-unready resolution is refused (50) before the build, the tree untouched' test_e2e_388_pinned_resolution_env_unready_refused_before_build
+  run_test 'e2e 388: a pinned resolver refusal is refused (50) before the build, the tree untouched' test_e2e_388_pinned_resolver_refusal_refused_before_build
+  run_test 'e2e 388: a build that baked another design stops (51) before the restart and says DEV is mixed' test_e2e_388_build_baking_another_design_stops_before_restart
+  run_test 'e2e 388: a build that wrote no design record stops (51) before the restart and says DEV is mixed' test_e2e_388_build_with_no_record_stops_before_restart
   if [[ -f "$SYNC_DEV_GENERATED_DIR/gen-migrate-only.sh" ]]; then
     run_test 'e2e 346: migration-only applies exactly the approved 2->3, no build, no restart, evidence recorded' test_e2e_346_migrate_only_applies_exactly_the_approved_transition
     run_test 'e2e 346: no approval refused (40), no child' test_e2e_346_no_approval_refused
