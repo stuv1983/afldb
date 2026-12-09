@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState } from 'react';
 
 import { saveSiteDesign, type SettingsState } from '@/app/admin/settings/actions';
 import { startSiteDesignPreview } from '@/app/admin/settings/preview-actions';
@@ -23,15 +23,19 @@ function labelOf(design: SiteDesign): string {
  */
 function PreviewForm({ design, blocked }: { design: SiteDesign; blocked: boolean }) {
   const [state, action, starting] = useActionState<SettingsState, FormData>(
-    startSiteDesignPreview,
+    async (previous, formData) => {
+      const result = await startSiteDesignPreview(previous, formData);
+      // A deliberate FULL document load of '/', not a soft navigation (see above),
+      // started as soon as the action resolves (AFLDB-ISSUE-388 P1b-F2): for a
+      // non-Classic design the action's refresh swaps the root layout's body
+      // subtree (Classic chrome -> SiteFrame), which remounts this form and drops
+      // any state an effect could have waited on, so the load never happened.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      if (result.message && !result.error) window.location.assign('/');
+      return result;
+    },
     {},
   );
-
-  useEffect(() => {
-    // A deliberate FULL document load of '/', not a soft navigation (see above).
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    if (state.message && !state.error) window.location.assign('/');
-  }, [state]);
 
   return (
     <form action={action} style={{ display: 'inline-block', marginRight: '0.5rem' }}>
