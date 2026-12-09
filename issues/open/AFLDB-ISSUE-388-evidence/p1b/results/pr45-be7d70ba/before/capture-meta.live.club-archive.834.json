@@ -1,0 +1,412 @@
+{
+  "viewport": {
+    "width": 834,
+    "height": 1112
+  },
+  "mode": "live",
+  "design": "club-archive",
+  "consent": "unanswered",
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:18.171Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "player__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:20.753Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "club__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:25.074Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "season__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:27.283Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "search-no-match__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:29.637Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "about__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:31.299Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "privacy__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:33.229Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "unmatched__834x1112__light.png": {
+      "status": 404,
+      "at": "2026-12-09T04:28:35.016Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "aflw__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:37.031Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "beta__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:38.582Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": null
+    },
+    "admin-login__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:40.190Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": null
+    },
+    "home__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:42.497Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "player__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:45.112Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "club__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:49.301Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "season__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:51.493Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "search-no-match__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:53.994Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "about__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:55.705Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "privacy__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:28:57.444Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "unmatched__834x1112__dark.png": {
+      "status": 404,
+      "at": "2026-12-09T04:28:59.232Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "aflw__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:29:01.324Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": {
+        "bannerBottom": 1112,
+        "tabsTop": null,
+        "viewportBottom": 1112,
+        "against": "viewport bottom"
+      }
+    },
+    "beta__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:29:02.995Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": null
+    },
+    "admin-login__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:29:04.669Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true,
+      "bannerPlacement": null
+    }
+  },
+  "skipped": {
+    "light": [
+      {
+        "name": "admin",
+        "reason": "admin route: live mode has no sign-in"
+      },
+      {
+        "name": "admin-settings",
+        "reason": "admin route: live mode has no sign-in"
+      }
+    ],
+    "dark": [
+      {
+        "name": "admin",
+        "reason": "admin route: live mode has no sign-in"
+      },
+      {
+        "name": "admin-settings",
+        "reason": "admin route: live mode has no sign-in"
+      }
+    ]
+  }
+}

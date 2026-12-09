@@ -1,0 +1,14 @@
+{
+  "currentLinkCloses": [
+    {
+      "route": "/players",
+      "toggle": "tools",
+      "href": "/players"
+    },
+    {
+      "route": "/search?q=carlton",
+      "toggle": "tools",
+      "href": "/search"
+    }
+  ]
+}

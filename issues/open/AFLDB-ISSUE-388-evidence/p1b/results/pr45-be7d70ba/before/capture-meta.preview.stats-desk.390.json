@@ -1,0 +1,58 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "mode": "preview",
+  "design": "stats-desk",
+  "consent": "unanswered",
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__390x844__light__consent.png": {
+      "status": 200,
+      "at": "2026-12-09T04:24:01.296Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consent": "unanswered",
+      "bannerPlacement": {
+        "bannerBottom": 788,
+        "tabsTop": 788,
+        "viewportBottom": 844,
+        "against": "bottom tabs top"
+      },
+      "dataTheme": "light"
+    },
+    "home__390x844__dark__consent.png": {
+      "status": 200,
+      "at": "2026-12-09T04:24:03.425Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consent": "unanswered",
+      "bannerPlacement": {
+        "bannerBottom": 788,
+        "tabsTop": 788,
+        "viewportBottom": 844,
+        "against": "bottom tabs top"
+      },
+      "dataTheme": "dark"
+    }
+  },
+  "backKeepsMenusClosed": [
+    {
+      "toggle": "more",
+      "via": "/match-search"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+
+Running 19 tests using 1 worker
+
+  ✓   1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.9s)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:stats-desk] state consent (6.4s)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus stay closed after a body link and Back (R2) (2.0s)
+  ✓   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent (6.1s)
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:club-archive] menus close on a tap on the current page's link (R1)
+  ✘   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2) (10.1s)
+  -   8 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:stats-desk] state consent
+  ✘   9 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1) (11.0s)
+  -  10 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus stay closed after a body link and Back (R2)
+  -  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent
+  ✓  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:club-archive] menus close on a tap on the current page's link (R1) (9.8s)
+  -  13 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2)
+  ✓  14 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:stats-desk] state consent (5.1s)
+  ✘  15 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1) (9.2s)
+  ✓  16 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus stay closed after a body link and Back (R2) (5.9s)
+  ✘  17 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent (3.1s)
+  ✓  18 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:club-archive] menus close on a tap on the current page's link (R1) (10.5s)
+  ✘  19 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2) (9.7s)
+
+
+  1) [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2) 
+
+    Error: club-archive at 1440: "tools" after /match-search and Back (R2): aria-expanded
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('button[data-ds-toggle="tools"]:visible').first()
+    Expected: "false"
+    Received: "true"
+    Timeout:  5000ms
+
+    Call log:
+      - club-archive at 1440: "tools" after /match-search and Back (R2): aria-expanded with timeout 5000ms
+      - waiting for locator('button[data-ds-toggle="tools"]:visible').first()
+        14 × locator resolved to <button type="button" class="ds-ca-toggle" aria-expanded="true" data-ds-toggle="tools" aria-controls="ds-ca-panel-tools">…</button>
+           - unexpected value "true"
+
+
+      953 |       const toggle = toggleFor(page, name);
+      954 |       const panelId = (await toggle.getAttribute('aria-controls')) ?? '';
+    > 955 |       await expect(toggle, `${label}: aria-expanded`).toHaveAttribute('aria-expanded', 'false');
+          |                                                       ^
+      956 |       await expect(page.locator(`[id="${panelId}"]`), `${label}: panel hidden`).toBeHidden();
+      957 |       tested.push({ toggle: name, via: href });
+      958 |     }
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:955:55
+        at withCtx (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:404:12)
+        at checkBackKeepsMenusClosed (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:929:3)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1270:9
+
+    Error Context: test-results/site-design-capture-site-d-8a2cf-er-a-body-link-and-Back-R2--capture-1440/error-context.md
+
+  2) [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1) 
+
+    Error: stats-desk at 834 on /players: "rail" after a tap on its link /players (R1): aria-expanded
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('button[data-ds-toggle="rail"]:visible').first()
+    Expected: "false"
+    Received: "true"
+    Timeout:  5000ms
+
+    Call log:
+      - stats-desk at 834 on /players: "rail" after a tap on its link /players (R1): aria-expanded with timeout 5000ms
+      - waiting for locator('button[data-ds-toggle="rail"]:visible').first()
+        14 × locator resolved to <button type="button" aria-expanded="true" data-ds-toggle="rail" aria-controls="ds-sd-rail" class="ds-sd-bar-button ds-sd-rail-toggle">Browse</button>
+           - unexpected value "true"
+
+
+      904 |         await settle(page);
+      905 |         const label = `${design} at ${vp.width} on ${route.path}: "${name}" after a tap on its link ${href} (R1)`;
+    > 906 |         await expect(toggle, `${label}: aria-expanded`).toHaveAttribute('aria-expanded', 'false');
+          |                                                         ^
+      907 |         await expect(page.locator(`[id="${panelId}"]`), `${label}: panel hidden`).toBeHidden();
+      908 |         tested.push({ route: route.path, toggle: name, href });
+      909 |       }
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:906:57
+        at withCtx (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:404:12)
+        at checkCurrentLinkCloses (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:891:3)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1265:9
+
+    Error Context: test-results/site-design-capture-site-d-12af4-the-current-page-s-link-R1--capture-834/error-context.md
+
+  3) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1) 
+
+    Error: stats-desk at 390 on /players: "more" after a tap on its link /players (R1): aria-expanded
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('button[data-ds-toggle="more"]:visible').first()
+    Expected: "false"
+    Received: "true"
+    Timeout:  5000ms
+
+    Call log:
+      - stats-desk at 390 on /players: "more" after a tap on its link /players (R1): aria-expanded with timeout 5000ms
+      - waiting for locator('button[data-ds-toggle="more"]:visible').first()
+        14 × locator resolved to <button type="button" aria-expanded="true" data-ds-toggle="more" aria-controls="ds-sd-more" class="ds-sd-tab ds-sd-tab-more">…</button>
+           - unexpected value "true"
+
+
+      904 |         await settle(page);
+      905 |         const label = `${design} at ${vp.width} on ${route.path}: "${name}" after a tap on its link ${href} (R1)`;
+    > 906 |         await expect(toggle, `${label}: aria-expanded`).toHaveAttribute('aria-expanded', 'false');
+          |                                                         ^
+      907 |         await expect(page.locator(`[id="${panelId}"]`), `${label}: panel hidden`).toBeHidden();
+      908 |         tested.push({ route: route.path, toggle: name, href });
+      909 |       }
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:906:57
+        at withCtx (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:404:12)
+        at checkCurrentLinkCloses (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:891:3)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1265:9
+
+    Error Context: test-results/site-design-capture-site-d-12af4-the-current-page-s-link-R1--capture-390/error-context.md
+
+  4) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent 
+
+    Error: club-archive at 390 state consent light: consent banner bottom 788 px vs viewport bottom 844 px (R3)
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   56
+
+      862 |     Math.abs(m.bannerBottom! - target),
+      863 |     `${label}: consent banner bottom ${m.bannerBottom} px vs ${against} ${target} px (R3)`,
+    > 864 |   ).toBeLessThan(1);
+          |     ^
+      865 |   return { ...m, against };
+      866 | }
+      867 |
+        at expectConsentBannerPlacement (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:864:5)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:725:31
+        at withCtx (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:404:12)
+        at captureConsent (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:722:5)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1255:9
+
+    Error Context: test-results/site-design-capture-site-d-18187--club-archive-state-consent-capture-390/error-context.md
+
+  5) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2) 
+
+    Error: club-archive at 390: "tools" after /match-search and Back (R2): aria-expanded
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('button[data-ds-toggle="tools"]:visible').first()
+    Expected: "false"
+    Received: "true"
+    Timeout:  5000ms
+
+    Call log:
+      - club-archive at 390: "tools" after /match-search and Back (R2): aria-expanded with timeout 5000ms
+      - waiting for locator('button[data-ds-toggle="tools"]:visible').first()
+        14 × locator resolved to <button type="button" class="ds-ca-toggle" aria-expanded="true" data-ds-toggle="tools" aria-controls="ds-ca-panel-tools">…</button>
+           - unexpected value "true"
+
+
+      953 |       const toggle = toggleFor(page, name);
+      954 |       const panelId = (await toggle.getAttribute('aria-controls')) ?? '';
+    > 955 |       await expect(toggle, `${label}: aria-expanded`).toHaveAttribute('aria-expanded', 'false');
+          |                                                       ^
+      956 |       await expect(page.locator(`[id="${panelId}"]`), `${label}: panel hidden`).toBeHidden();
+      957 |       tested.push({ toggle: name, via: href });
+      958 |     }
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:955:55
+        at withCtx (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:404:12)
+        at checkBackKeepsMenusClosed (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:929:3)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1270:9
+
+    Error Context: test-results/site-design-capture-site-d-8a2cf-er-a-body-link-and-Back-R2--capture-390/error-context.md
+
+  5 failed
+    [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2) 
+    [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1) 
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1263:11 › site design capture (P1a/P1b) › [preview:stats-desk] menus close on a tap on the current page's link (R1) 
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1253:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent 
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1268:11 › site design capture (P1a/P1b) › [preview:club-archive] menus stay closed after a body link and Back (R2) 
+  6 skipped
+  8 passed (1.7m)

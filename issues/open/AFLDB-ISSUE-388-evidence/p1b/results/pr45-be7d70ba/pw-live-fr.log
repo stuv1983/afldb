@@ -1,0 +1,24 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:footy-record] routes, stored light: screenshots and computed styles (27.1s)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:footy-record] routes, stored dark: screenshots and computed styles (25.3s)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓   7 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:footy-record] routes, stored light: screenshots and computed styles (24.4s)
+  ✓   8 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:footy-record] routes, stored dark: screenshots and computed styles (23.9s)
+  -   9 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  10 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓  13 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:footy-record] routes, stored light: screenshots and computed styles (22.7s)
+  ✓  14 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:footy-record] routes, stored dark: screenshots and computed styles (22.4s)
+  -  15 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  16 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  17 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  18 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+
+  12 skipped
+  6 passed (2.5m)

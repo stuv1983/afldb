@@ -95,16 +95,19 @@ EOF
     totp_wait; pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" -- --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-cand.log"
     totp_wait; pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" -- --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log" ;;
   pw-preview) # 5.3 P1b: the 9 public + 2 staff routes in preview of each design, states, nav parity, preset equality
-    totp_wait; pw "http://localhost:$PC" "$OUT/pw-preview" "$C/repo" AFLDB_E2E_CAPTURE_MODE=preview AFLDB_E2E_CAPTURE_DESIGNS=footy-record,stats-desk,club-archive \
-      -- --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-preview.log" ;;
+    # Optional (PR #45 review run): PW_DESIGNS (comma list), PW_GREP (Playwright --grep), PW_TAG (output suffix).
+    S_="${PW_TAG:+-$PW_TAG}"; G_=(); [ -n "${PW_GREP:-}" ] && G_=(--grep "$PW_GREP")
+    totp_wait; pw "http://localhost:$PC" "$OUT/pw-preview$S_" "$C/repo" AFLDB_E2E_CAPTURE_MODE=preview AFLDB_E2E_CAPTURE_DESIGNS="${PW_DESIGNS:-footy-record,stats-desk,club-archive}" \
+      -- --project=capture-1440 --project=capture-834 --project=capture-390 "${G_[@]}" 2>&1 | tee "$OUT/pw-preview$S_.log" ;;
   pw-suite) # 5.5 / 5.4 item 5 with Stats Desk
     totp_wait; pw "http://localhost:$PC" "$OUT/pw-suite" "$C/repo" AFLDB_E2E_PREVIEW_DESIGN=stats-desk -- --project=site-design-preview 2>&1 | tee "$OUT/pw-suite.log" ;;
   pw-signout) # last use of the shared Playwright admin session
     totp_wait; pw "http://localhost:$PC" "$OUT/pw-suite" "$C/repo" AFLDB_E2E_PREVIEW_DESIGN=stats-desk -- --project=setup 2>&1 | tee "$OUT/pw-signout.log"
     pw "http://localhost:$PC" "$OUT/pw-suite" "$C/repo" AFLDB_E2E_PREVIEW_DESIGN=stats-desk -- --project=site-design-signout --no-deps 2>&1 | tee -a "$OUT/pw-signout.log" ;;
   pw-live) d="$ARG"; W="${WS[$d]}"   # 5.6 item 3 (+ item 4 on `unmatched`), anonymous, consent unanswered
-    pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d" "$W/repo" AFLDB_E2E_CAPTURE_MODE=live AFLDB_E2E_CAPTURE_EXPECT_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=unanswered \
-      -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-live-$d.log" ;;
+    S_="${PW_TAG:+-$PW_TAG}"
+    pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_CAPTURE_MODE=live AFLDB_E2E_CAPTURE_EXPECT_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=unanswered \
+      -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;
   revoke) node "$K/admin-sessions.cjs" "$C/repo" "$S/admin.email" --revoke | tee "$OUT/admin-sessions-revoke.json" ;;
   census) EF="$S/admin.email"; [ -f "$EF" ] || EF="$C/p1b/admin.email.kept"
           node "$K/admin-sessions.cjs" "$C/repo" "$EF" | tee "$OUT/admin-census-$(date -u +%H%M%S).json" ;;
