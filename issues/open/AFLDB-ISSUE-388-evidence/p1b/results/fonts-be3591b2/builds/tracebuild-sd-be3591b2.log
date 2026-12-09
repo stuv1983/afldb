@@ -1,0 +1,53 @@
+cold traced rebuild /mnt/ssd/afldb-i388-p1b-sd-20261209T0057Z at be3591b2 (070839Z); warm cache kept as .next/cache/webpack-warm-be3591b2-070839Z
+=== /mnt/ssd/afldb-i388-p1b-sd-20261209T0057Z 937fa0e7 -> be3591b2 design=stats-desk start 2026-12-09T07:08:39Z
+build end 2026-12-09T07:11:01Z attempts 1 BUILD_ID LQtETgbGTSHw-KuQyHvZc record {"design":"stats-desk","source":"env-unready","readAt":"2026-12-09T07:08:40.311Z"}
+route-table lines: 171
+size: 4.9G
+--- net-trace (Node requests)
+{
+ "/mnt/ssd/afldb-i388-p1b-sd-20261209T0057Z/p1b/net-trace-cold-be3591b2.jsonl": {
+  "records": 238,
+  "processes": 26,
+  "nonLoopback": {
+   "https.request fonts.googleapis.com": 6,
+   "connect fonts.googleapis.com": 6,
+   "dns fonts.googleapis.com": 6,
+   "https.request fonts.gstatic.com": 42,
+   "connect fonts.gstatic.com": 42,
+   "dns fonts.gstatic.com": 42
+  },
+  "googleFontsCss": [
+   "IBM Plex Mono:wght@400;500",
+   "IBM Plex Sans:wght@400;500;600",
+   "Newsreader:wght@200..800"
+  ],
+  "gstaticFamilies": [
+   "/s/ibmplexmono",
+   "/s/ibmplexsans",
+   "/s/newsreader"
+  ]
+ }
+}
+--- strace (all processes and threads)
+{
+ "processesOrThreads": 1156,
+ "inetConnects": 241,
+ "loopbackConnects": 94,
+ "unixConnects": 60,
+ "dnsNames": {
+  "fonts.googleapis.com": 6,
+  "fonts.gstatic.com": 42
+ },
+ "nonLoopbackTargets": {
+  "2404:6800:400a:1007::5f (address-selection probe, port 0)": 6,
+  "142.250.124.95 (address-selection probe, port 0)": 6,
+  "142.250.124.95:443": 6,
+  "142.251.119.94 (address-selection probe, port 0)": 3,
+  "2404:6800:4013:407::5e (address-selection probe, port 0)": 1,
+  "2404:6800:4013:400::5e (address-selection probe, port 0)": 41,
+  "192.178.188.94 (address-selection probe, port 0)": 39,
+  "142.251.119.94:443": 3,
+  "192.178.188.94:443": 39,
+  "loopback 127.0.0.1:5432": 46
+ }
+}

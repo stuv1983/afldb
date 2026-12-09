@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-09T07:23:05.807Z",
+  "cand": {
+    "base": "http://127.0.0.1:3891",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/42101d349ee227b9.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 2540,
+        "decodedBytes": 24978,
+        "decodedSha256": "141a40c883874c76ae7affdd5625e67fb8936320e096ad5c8435778b579c00b1"
+      },
+      {
+        "href": "/_next/static/[hashed]/069f0393e518e67f.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 4638,
+        "decodedBytes": 35621,
+        "decodedSha256": "aedac77568113e4f0e7b39810f6af77eb39c35001b7cb10e94c4ec8a1a47a6ea"
+      },
+      {
+        "href": "/_next/static/[hashed]/cf30e2a688e3baad.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 3504,
+        "decodedBytes": 23752,
+        "decodedSha256": "020aac33486b42096fcec98b2eee9618b75338c10b2a20629650270dbd1291cb"
+      },
+      {
+        "href": "/_next/static/[hashed]/eecc51a1432f7bb7.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 7753,
+        "decodedBytes": 36587,
+        "decodedSha256": "83a0ff2bd3e8637a956c612fbba2bcd6aea95f3642fba24858e6d7bb47e291c9"
+      }
+    ],
+    "totalTransferred": 18435,
+    "totalDecoded": 120938
+  },
+  "base": {
+    "base": "http://127.0.0.1:3892",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/04b2c645671e94ee.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 8902,
+        "decodedBytes": 47296,
+        "decodedSha256": "a2f277b41808c74bbd68830787520ac84333dc768e83ad3226f3b47af7a7b34b"
+      }
+    ],
+    "totalTransferred": 8902,
+    "totalDecoded": 47296
+  },
+  "addedTransferred": 9533,
+  "addedDecoded": 73642
+}

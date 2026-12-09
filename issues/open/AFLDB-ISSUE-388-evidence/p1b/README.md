@@ -3,18 +3,21 @@
 P1b ("three shells, design CSS (light and dark), fonts, primitives, `TOOL_NAV`", plan section 4) on branch
 `claude/issue-388-p1b` (draft PR #45), from `origin/main` `f76904ad`. Verified on the DEV host `streamanator` in
 NEW disposable workspaces, served on loopback only. Nothing was deployed; the live DEV checkout, `afldb.service`, its
-timers and ports 3100/8090 were not touched. Plan: `issues/open/AFLDB-ISSUE-388.md` (rev 12). Execution plan and the
+timers and ports 3100/8090 were not touched. Plan: `issues/open/AFLDB-ISSUE-388.md` (rev 13). Execution plan and the
 launch-review dispositions: `documentation/plans/PLAN-issue388-p1b-execution.md` (criteria E1-E9, section 4).
 Baseline: `../baseline/` (P1.0, frozen; normaliser `b5924743…` verified on the host). Images (gitignored):
 `reports/ui-evidence/2026-12-09-issue388-p1b/` (`classic-cand/`, `classic-base/`, `preview/<design>/`,
-`live/<design>/`; 603 PNGs) and `reports/ui-evidence/2026-12-09-issue388-p1b-pr45/` (the PR #45 re-run, same layout,
-603 PNGs), hashed in this folder's `SHA256SUMS`. Staff screenshots there show the temporary
+`live/<design>/`; 603 PNGs), `reports/ui-evidence/2026-12-09-issue388-p1b-pr45/` (the PR #45 re-run, same layout,
+603 PNGs) and `reports/ui-evidence/2026-12-09-issue388-p1b-fonts/` (the self-hosted fonts run, same layout plus
+`hint-view-linux/` and `hint-view-windows/`), hashed in this folder's `SHA256SUMS`. Staff screenshots there show the temporary
 admin's address; they stay out of Git. Observation for the owner (pre-existing, Classic too): `/seasons/1964`'s
 subtitle reads "— matches · clubs" in base and candidate alike.
 
 **State: implemented; every loopback criterion PASS (E1-E8 below; P1b-F5 resolved by the declared difference in plan
 3.6 item 5 plus the font-loading equality check, `938d896f`). READY FOR REVIEW. PR #45 review findings R1-R3 fixed
-(`be7d70ba`, checks `062beab6`; section "PR #45 review fixes"), all checks re-run PASS. Exit criteria PENDING owner:
+(`be7d70ba`, checks `062beab6`; section "PR #45 review fixes"), all checks re-run PASS. Design fonts self-hosted
+(`937fa0e7`), Stats Desk under its own family names after F-001 (`be3591b2`); every check re-run PASS (section
+"Self-hosted design fonts"). Exit criteria PENDING owner:
 E6 and E8 on the DEV cluster, E9 (review, merge, DEV deploy), owner eyeball. P1b is not exited.**
 
 ## Commits
@@ -32,12 +35,20 @@ E6 and E8 on the DEV cluster, E9 (review, merge, DEV deploy), owner eyeball. P1b
 | `938d896f` | P1b-F5: the preset/layout equality sweep loads every font the measured text uses before each measurement (tests only; `src/` unchanged since `653bcac3`) |
 | `062beab6` | PR #45 review R1-R3: regression checks (tests only; they fail on the pre-fix builds) |
 | `be7d70ba` | PR #45 review R1-R3: Stats Desk More panel and Browse rail close on a link tap; Club Archive Tools drawer cleared on navigation; Club Archive consent banner `bottom: 0` |
+| `bee4795f` | Records (PR #45 head before the fonts work) |
+| `937fa0e7` | Design fonts self-hosted with `next/font/local`: 18 files, licences, README with SHA-256s, test (not pushed alone: F-001) |
+| `be3591b2` | F-001: Stats Desk's Plex faces under `AFLDB Stats Sans` / `AFLDB Stats Mono` (all seven weights), wrapper tokens, Classic-name test |
 
 ## Builds (Node v22.23.2, Next.js 16.3.1, `@playwright/test` 1.62.1)
 
 | Build | Commit | Workspace | BUILD_ID | Design record |
 |---|---|---|---|---|
-| Same-day base | `f76904ad` (merge-base) | `/mnt/ssd/afldb-i388-p1b-base-20261209T0032Z` | `Ldl--KC8HD5_aPaiRYvIa` | classic / db |
+| Same-day base (fonts run; rebuilt 06:20Z for the changed DEV settings) | `f76904ad` | `/mnt/ssd/afldb-i388-p1b-base-20261209T0032Z` | `qDQD4WJ0ktgSkk47o4Szy` | classic / db |
+| Candidate (fonts, final) | `be3591b2` | `/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z` | `-dNVMLsdl-aszFaBmHvZH` (warm, first attempt; cold traced build `vdWJiOUX1t__OfKLFmYX1`) | classic / db |
+| Stats Desk (fonts, final) | `be3591b2` | `/mnt/ssd/afldb-i388-p1b-sd-20261209T0057Z` | `LQtETgbGTSHw-KuQyHvZc` (cold traced, first attempt) | stats-desk / env-unready |
+| Footy Record (fonts, final) | `be3591b2` | `/mnt/ssd/afldb-i388-p1b-fr-20261209T0057Z` | `KxkEFb1s2UXlk9ui_y3bX` (cold traced, first attempt) | footy-record / env-unready |
+| Club Archive (fonts, final) | `be3591b2` | `/mnt/ssd/afldb-i388-p1b-ca-20261209T0057Z` | `A0TT8YGTH3f6d0ULxAqlO` (warm, first attempt; cold traced build `28fMec9sA81sLlt2L2itx`) | club-archive / env-unready |
+| Same-day base (until 06:20Z) | `f76904ad` (merge-base) | `/mnt/ssd/afldb-i388-p1b-base-20261209T0032Z` | `Ldl--KC8HD5_aPaiRYvIa` | classic / db |
 | Candidate (final, PR #45 review fixes) | `be7d70ba` | `/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z` | `MTT-Goe9QmQ0bfyLOdx46` | classic / db |
 | Candidate (F5 re-run; R1-R3 "before" preview run) | `938d896f` (`src/` identical to `653bcac3`) | same workspace, earlier build | `aYIA6D-s8UeD2MyavYLTH` | classic / db |
 | Candidate (E1-E8 except the F5 re-run) | `653bcac3` (specs from `edb500c2`, no `src/` change) | same workspace, earlier build | `ca7m--tDMlKsQpJxamfGO` | classic / db |
@@ -121,12 +132,71 @@ with the viewport. The new placement check closes that gap for every design capt
 untouched. Because the design stylesheets ship (inert) on every route, the shared CSS bytes changed, so E1 was re-run
 (E1 row above: PASS).
 
+## Self-hosted design fonts (9 December 2026)
+
+Owner instructions (verbatim): "Self-host the eight design font families and push to PR #45"; "Use the upstream
+release files for Plex and Source Serif"; on F-001, "Give Stats Desk its own font family names". Files, sources,
+licences, Reserved Font Names, fontkit verification and SHA-256s: `src/lib/fonts/site-design/README.md`. Evidence:
+`results/fonts-be3591b2/` (`builds/`, `e1/`, `fonts/`, `captures/`, `halted-937fa0e7/`); tools in `tools/`
+(`trace-build*.sh`, `net-trace*.cjs`, `strace-sum.cjs`, `media-check.cjs`, `classic-font-check.cjs`,
+`measure-*.cjs`, `design-face-scan.cjs`, `hint-view.cjs`, `plex-verify.cjs`, `height-diff.cjs`, `export-fonts.sh`).
+
+**F-001 (HIGH, fixed in `be3591b2`).** At `937fa0e7` the Stats Desk faces were declared as `'IBM Plex Sans'` 700 and
+`'IBM Plex Mono'` 600. Every `@font-face` ships on every route, so after the DEV settings changed to the Classic
+`modern` theme, Classic text at 650/700 outside any wrapper matched the Stats Desk face: Classic computed style vs base
+70/78 (player `th` 324.45 vs 326.67 px); the Stats Desk 700 file loaded on 5 Classic routes
+(`halted-937fa0e7/`). The same leak existed at `bee4795f` with Google's 700 face (`th` 332.84 px); the `be7d70ba` E1
+run captured the player page in the earlier Classic theme, so it was not exercised. Fix: Stats Desk's faces are
+`AFLDB Stats Sans` (400/500/600/700) and `AFLDB Stats Mono` (400/500/600), derived from `stats-desk.css` and a computed
+scan of 9 routes x 2 widths (`fonts/sd-face-scan-*.json`: inside the wrapper Sans 400/500/600/700, Mono 400/500/600,
+2 italic `<em>` on `/privacy`, synthesised as on the board, which loads no italic; the consent banner outside the
+wrapper uses 400/500 and stays on Classic's faces). After the fix the scan asks for exactly the same weights with the
+same element counts, all under the new families, and all seven faces load. `tests/site-design.test.ts` fails if any
+design family or fallback name equals a family `layout.tsx` loads, or if Stats Desk's wrapper tokens read
+`--font-plex-*`.
+
+| Check | Result |
+|---|---|
+| Builds at `be3591b2` | Stats Desk and Footy Record cold traced builds first attempt. Candidate and Club Archive cold traced builds needed 3 and 2 attempts: each failed attempt is ISSUE-391 in **Classic's** `next/font/google` call in `src/app/layout.tsx` (`loader.js:122`, "reading '1'"; logs `builds/*-attempt*-font-kit-url.log`); their warm rebuilds at the same commit (the served builds) succeeded at the first attempt with **0** non-loopback requests (`builds/net-trace-warm-*.json`). Route tables of all four identical to base |
+| No design font download | Cold traced builds (net-trace plus strace of every process): Google CSS only for `IBM Plex Mono:wght@400;500`, `IBM Plex Sans:wght@400;500;600`, `Newsreader:wght@200..800`; gstatic only `/s/ibmplexmono`, `/s/ibmplexsans`, `/s/newsreader` and Newsreader kit URLs; DNS only `fonts.googleapis.com` / `fonts.gstatic.com` (`builds/net-trace-cold-*.json`, `strace-cold-*.json`) |
+| Emitted files (`media-check`) | Each build: 49 font files, the 28 committed files emitted, 0 missing, 0 design faces on another file, **0 committed files under a Classic family**; Classic faces: Plex Mono 400/500, Plex Sans 400/500/600, Newsreader (no 700 any more) |
+| E1 Classic computed style | Candidate vs same-day base **76/78**. The 2 differences are `/admin/settings` at 390 (light, dark), `html`/`body` height 5,615.08 vs 5,634.58 px: the note "Live in this release: Classic (build <BUILD_ID>)" wraps onto 2 lines in the candidate and 3 in base because the candidate's BUILD_ID contains hyphens (break opportunities) and base's `qDQD4WJ0ktgSkk47o4Szy` does not; same text, same fonts loaded, same face on that `p` (`e1/admin-settings-390-height-diff.txt`). The `be7d70ba` run (both IDs hyphenated) had equal heights. Player `th` now equal to base |
+| E1 HTML, CSS | HTML 12/13 equal to base after the frozen normaliser (`/admin/settings` as declared, P1b-F3). CSS of `/`: 4 sheets 18,435 B gzip / 120,938 decoded vs base 8,902 / 47,296 (added 9,533 / 73,642; vs `be7d70ba` -102 / -8,827) |
+| Classic requests no design font | `classic-font-check` on 11 public/anonymous routes x 1440/390 (22 pages, Classic theme `modern`): **0** requests for a design font file (identified by SHA-256 against the committed files); status, asked faces, loaded faces and media requests identical to base on 22 of 22 (`e1/classic-font-check-*.json`). At `937fa0e7` the Stats Desk 700 file was requested on 5 routes |
+| Preview spec (all designs) | **88 passed, 0 failed, 33 skipped**; equality with font loading PASS for all three designs, R1-R3 PASS, banner placement PASS, nav parity PASS; 0 aborted, 0 idle timeouts |
+| 5.6 items 1-3 | Route tables identical; `site-design-check --workers 4` PASS for each design; live specs 6 passed, 0 failed for each design |
+
+**Declared differences (measured against the `bee4795f`-era builds, Linux headless Chromium 1234 on the DEV host).**
+
+1. Stats Desk, IBM's hinted files (F-002). Every Stats Desk sans face is now an IBM static file with TrueType hinting
+   (the replaced Google files have none). Linux headless Chromium draws hinted advances, so Stats Desk sans text widths
+   change: 199 of the measured rows, per route `/` -4.9% to +2.9%, `/seasons/1964` -8.3% to +1.6%,
+   `/players/jack-dyer-6244` -8.9% to +8.5%, `/clubs/fitzroy` -6.9% to +8.5%, `/about` -5.7% to +7.4% (largest relative
+   changes on short strings, e.g. "Date of birth" 90 → 82 px, "Richmond" 59 → 64 px; largest absolute -31 px on a
+   paragraph); `/seasons/1964` `th` "Club" 33.92 → 31.92 px; mono unchanged. Page heights change by at most 39 px
+   (20 of 66 live captures; `/privacy`'s pre-existing overflow, ISSUE-389, grows 28 px). **Windows Chromium draws the
+   old and new files at equal widths** (Sans 400, 600, 700 and every Mono weight identical; Sans 500 within 0.05%, the
+   old 500 being an instance of Classic's variable file). The font-level sample shows why this is not a departure from
+   the boards (rendered in Chromium with unhinted Google files at fractional advances): at 13/14/16/20 px the Linux
+   width of the old files is -0.7% to +7.0% off the Windows width, the new files -1.6% to +1.9%
+   (`fonts/hint-view-*.json`). Captures inspected against the boards and the `be7d70ba` captures: same layout,
+   same families and weights, glyph widths only.
+2. Footy Record: Source Serif 4 SmText statics (optical size closer to the boards; captions 1-4% narrower, motto
+   0.66%); measured 0 width changes on matched rows. Club Archive: 0 width changes.
+3. Fallback faces (`next/font/local` metrics; drawn only before a face loads, only where Arial / Times New Roman
+   exist): table in the font README (`AFLDB Stats Sans Fallback` size-adjust 101.13% vs Classic's 101.17%,
+   `AFLDB Stats Mono Fallback` 131.49% vs 134.59%).
+4. Latin-only ranges: code points the replaced Google latin files served that IBM's Latin1 + Pi ranges do not (font
+   README) fall through to the next family; none occurs in a player or club name on `afldb_dev`.
+
 ## Tests (workstation, Windows; focused)
 
 At `edb500c2`: `npx vitest run tests/site-design.test.ts tests/format.test.ts tests/site-settings.test.ts
 tests/admin-settings-actions.test.ts tests/auth.test.ts` 5 files, **452/452**; `npm run typecheck` exit 0;
 `npm run lint:gate` PASSED (ratchet 343 errors in 48 files, unchanged from the baseline). `deploy/sync-dev.ps1` and
 `deploy/release.mjs` are unchanged in P1b, so their suites were not re-run. Playwright on the DEV host: see E1-E8.
+At `be3591b2` (fonts): the same five files **459/459**; `npm run typecheck` exit 0; `npm run lint:gate` PASSED (343 in
+48, unchanged).
 At `938d896f`: the same five files **452/452**; `npm run typecheck` exit 0; `npm run lint:gate` PASSED (343 in 48,
 unchanged). E1 is not re-run: `src/` is identical to the measured `653bcac3`, so Classic HTML and the shipped CSS
 (+9,631 B gzip on `/`) are unchanged.
@@ -180,9 +250,16 @@ identical in candidate and base and as recorded at P1.0 and P1a.
   printed), loopback sign-ins only; at 05:05:26Z 6 active sessions revoked, then **0 active** of 56 total; audit rows
   kept (`admin.login` 56, `admin.logout` 4, `settings.design_preview_started` 107, `settings.design_preview_ended` 12,
   cumulative; no `settings.saved`); secret directory deleted again. `results/pr45-be7d70ba/admin-*.json`.
+  Fonts runs (937fa0e7 at 06:18Z, be3591b2 at 07:20Z): reset each time, output straight to the 0600 directory,
+  nothing printed, loopback sign-ins only; at 07:53:28Z 5 active sessions revoked, then **0 active** of 68 total; audit
+  rows kept (`admin.login` 68, `admin.logout` 4, `settings.design_preview_started` 125, `settings.design_preview_ended`
+  12, cumulative); secret directory deleted; the capture spec's saved browser state file
+  (`tests/admin-nav/.auth/state.json` in the candidate workspace, a revoked session) was removed.
+  `results/fonts-be3591b2/admin-*.json`.
 - `nl_search_log` on `afldb_dev`: **120** rows tagged `afldb-issue388-p1b` (from `/search` renders), counted and NOT
   deleted (deletion not approved); 0 rows carry the P1a tag. `results/search-count-025912.json`. After the F5 re-run
-  156; after the PR #45 review-fix runs **232** (76 added, none deleted), `results/pr45-be7d70ba/search-count-050526.json`.
+  156; after the PR #45 review-fix runs **232** (76 added, none deleted), `results/pr45-be7d70ba/search-count-050526.json`;
+  after the fonts runs **358** (none deleted), `results/fonts-be3591b2/search-count-075329.json`.
 - The stored site design stayed Classic (no save in admin; preview only). At 04:59:04Z, during the PR #45 E1 re-run,
   another admin (`auth_users.id` 4) saved the `afldb_dev` site settings (Classic theme `modern`, layout `sidebar`); not
   this run (see E1).
@@ -192,5 +269,6 @@ identical in candidate and base and as recorded at P1.0 and P1a.
 ## PENDING
 
 - Review of draft PR #45, merge and DEV deploy (issue section 4); `site-design-check` and 5.5 on the DEV cluster; the owner's eyeball of
-  dark, 834 and no-reference frames; ISSUE-391 decision.
+  dark, 834 and no-reference frames; ISSUE-391 for Classic's three `next/font/google` calls (the design fonts are
+  self-hosted); the owner's view of declared difference 1 (F-002, IBM hinting on Linux Chromium).
 - Workspaces kept for the owner to delete (sizes above).

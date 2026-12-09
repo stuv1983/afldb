@@ -1,0 +1,157 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:36.772Z",
+      "consoleErrors": []
+    },
+    "player__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:38.793Z",
+      "consoleErrors": []
+    },
+    "club__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:41.906Z",
+      "consoleErrors": []
+    },
+    "season__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:43.874Z",
+      "consoleErrors": []
+    },
+    "search-no-match__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:46.066Z",
+      "consoleErrors": []
+    },
+    "about__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:47.691Z",
+      "consoleErrors": []
+    },
+    "privacy__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:49.414Z",
+      "consoleErrors": []
+    },
+    "unmatched__390x844__light.png": {
+      "status": 404,
+      "at": "2026-12-09T07:28:51.011Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "aflw__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:52.913Z",
+      "consoleErrors": []
+    },
+    "beta__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:54.577Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin-login__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:56.193Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:28:58.557Z",
+      "consoleErrors": []
+    },
+    "admin-settings__390x844__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:00.516Z",
+      "consoleErrors": []
+    },
+    "home__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:02.432Z",
+      "consoleErrors": []
+    },
+    "player__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:04.415Z",
+      "consoleErrors": []
+    },
+    "club__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:07.535Z",
+      "consoleErrors": []
+    },
+    "season__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:09.418Z",
+      "consoleErrors": []
+    },
+    "search-no-match__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:11.706Z",
+      "consoleErrors": []
+    },
+    "about__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:13.324Z",
+      "consoleErrors": []
+    },
+    "privacy__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:15.103Z",
+      "consoleErrors": []
+    },
+    "unmatched__390x844__dark.png": {
+      "status": 404,
+      "at": "2026-12-09T07:29:16.706Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "aflw__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:18.586Z",
+      "consoleErrors": []
+    },
+    "beta__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:20.191Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin-login__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:21.615Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ]
+    },
+    "admin__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:23.900Z",
+      "consoleErrors": []
+    },
+    "admin-settings__390x844__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:29:25.810Z",
+      "consoleErrors": []
+    }
+  }
+}

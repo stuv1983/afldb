@@ -1,0 +1,4 @@
+=== /mnt/ssd/afldb-i388-p1b-ca-20261209T0057Z be3591b2 -> be3591b2 design=club-archive start 2026-12-09T07:18:18Z
+build end 2026-12-09T07:19:56Z attempts 1 BUILD_ID A0TT8YGTH3f6d0ULxAqlO record {"design":"club-archive","source":"env-unready","readAt":"2026-12-09T07:18:18.782Z"}
+route-table lines: 171
+size: 5.0G

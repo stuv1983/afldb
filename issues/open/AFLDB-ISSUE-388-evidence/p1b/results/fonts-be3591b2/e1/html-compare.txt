@@ -1,0 +1,14 @@
+home             cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+player           cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+club             cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+season           cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+search-no-match  cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:0/0 candP10:false baseP10:false
+about            cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+privacy          cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+unmatched        cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+aflw             cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:4/4 candP10:false baseP10:false
+beta             cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:0/0 candP10:false baseP10:false
+admin-login      cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:0/0 candP10:false baseP10:false
+admin            cand=base(declared links removed):true exact:false links cand/base:4/1 fontPreload cand/base:0/0 candP10hash:false baseP10hash:false subst cand/base:undefined/undefined
+admin-settings   cand=base(declared links removed):false exact:false links cand/base:4/1 fontPreload cand/base:0/0 candP10hash:false baseP10hash:false subst cand/base:undefined/undefined section:undefined
+search renders: 2; blocked: 0

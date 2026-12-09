@@ -19,7 +19,8 @@ F5 fix (distinct self-hosted family names) does not remove the first-render miss
 **Rev 11 (9 Dec 2026): owner accepted the swap as declared difference 3.6 (5); the equality check now loads fonts
 before measuring (`938d896f`); P1b-F5 resolved; every loopback criterion PASS; P1b READY FOR REVIEW (E6/E8 on DEV, E9
 and the owner eyeball PENDING). P1b is not exited.** **Rev 12 (9 Dec 2026): PR #45 review findings R1-R3 fixed with
-regression checks (7f); pushed to draft PR #45.**
+regression checks (7f); pushed to draft PR #45.** **Rev 13 (9 Dec 2026): design fonts self-hosted; Stats Desk under
+its own family names (F-001); every check re-run PASS.**
 
 ## Revision history
 
@@ -37,6 +38,7 @@ regression checks (7f); pushed to draft PR #45.**
 | 10 | 9 Dec 2026 | F5 records commit | REVIEWED (no design change) | Owner-chosen P1b-F5 fix (self-hosted Stats Desk faces under distinct family names, `fc5aa9ad`) checked first and disproved; reverted (`455f15c2`). 7f P1b-F5 row records the result; F5 stays open. |
 | 11 | 9 Dec 2026 | F5 resolution commits | REVIEWED (owner decision, no design change) | Owner decision on P1b-F5: accept the swap. 3.6 gains declared difference (5) (design faces fetched on first use may reflow wrapper text once; not Classic). The capture spec's preset/layout equality loads every measured font before each measurement (`938d896f`). 7f P1b-F5 resolved. Every loopback criterion PASS; P1b ready for review. |
 | 12 | 9 Dec 2026 | PR #45 review-fix commits | REVIEWED (owner instruction "Fix the three review findings and push to PR #45"; no design change) | Three important PR #45 review findings fixed (`be7d70ba`) with browser and static regression checks (`062beab6`); 7f PR45-R1 to R3. Classic untouched. |
+| 13 | 9 Dec 2026 | `937fa0e7`, `be3591b2` and records | REVIEWED (owner instructions "Self-host the eight design font families and push to PR #45", "Use the upstream release files for Plex and Source Serif", "Give Stats Desk its own font family names") | 3.8: design fonts self-hosted with `next/font/local` (ISSUE-391 option (b) for the designs; Classic's three calls unchanged). F-001 (HIGH, found before push): a design face under a Classic family name leaked into Classic; Stats Desk moved to `AFLDB Stats Sans` / `AFLDB Stats Mono`; 3.6 gains the name rule and the E1 check that no Classic page requests a design font. F-002 (IBM hinting, Linux widths) declared in the evidence README. Every check re-run PASS. |
 
 ## 1. Request and decisions
 
@@ -313,6 +315,12 @@ face. It does not apply to Classic, whose fonts and preloads are unchanged. The 
 explicitly loads every font the measured text uses before each measurement and fails if one does not load.
 Evidence: `issues/open/AFLDB-ISSUE-388-evidence/p1b/results/font-diag*.txt`.
 
+Rev 13 (F-001): "Classic gains no font" includes faces matched by name. A design `@font-face` under a family
+Classic loads makes Classic text at that weight use the design file (found at `937fa0e7`: Classic `th` 324.45 vs
+326.67 px under the `modern` theme, Stats Desk's 700 file requested on 5 Classic routes; latent since P1b with
+Google's file). Design faces therefore use only their own family names (3.8), and E1 adds a check that no Classic
+page requests a design font file (identified by SHA-256; evidence `p1b/results/fonts-be3591b2/e1/`).
+
 ### 3.7 Shells and navigation
 
 - Each design shell keeps the ISSUE-173 rules: one `<main id="main">` wrapping only page content, nav a
@@ -339,7 +347,24 @@ Evidence: `issues/open/AFLDB-ISSUE-388-evidence/p1b/results/font-diag*.txt`.
   the system, a stored choice wins. Every design shell renders the existing `ThemeToggle` (same storage key).
   No dark reference exists; dark tokens derive from each light palette and are approved only by captures.
 - Six families (Barlow Condensed, Barlow, Source Serif 4, Libre Caslon Text, Libre Franklin, Courier Prime)
-  via `next/font/google`, all `preload: false` (build-time option, launch review Q-6), `display: 'swap'`.
+  plus Stats Desk's IBM Plex (until rev 13 only Sans 700 and Mono 600), all `preload: false` (build-time option, launch
+  review Q-6), `display: 'swap'`. **Rev 13: self-hosted for the designs** (owner, 9 Dec 2026: "Self-host the
+  eight design font families and push to PR #45"; "Use the upstream release files for Plex and Source Serif"):
+  `src/lib/site-design-fonts.ts` uses `next/font/local` only, so a design build downloads no font (ISSUE-391
+  option (b) for these families). Files in `src/lib/fonts/site-design/` with licence texts and a README (source,
+  SHA-256, licence, Reserved Font Name), pinned by `tests/site-design.test.ts`: the five families without a
+  Reserved Font Name are Google's latin subsets byte-identical; IBM Plex (RFN "Plex") uses IBM's own Latin1 and
+  Pi split files, Source Serif 4 (RFN "Source") Adobe's 4.005R SmText statics, both unmodified. **F-001 (owner,
+  9 Dec 2026: "Give Stats Desk its own font family names"):** every `@font-face` ships on every route, so a design
+  face may never use a family Classic loads (Classic text at that weight would match it). Stats Desk's faces are
+  therefore `AFLDB Stats Sans` (400/500/600/700) and `AFLDB Stats Mono` (400/500/600), every weight its wrapper
+  uses (italic synthesised, as on the board), variables `--font-ds-stats-sans` / `--font-ds-stats-mono`, and its
+  wrapper tokens read only those; the consent banner outside the wrapper keeps Classic's faces. The other
+  designs' family names, weights, styles and `--font-ds-*` variables are unchanged. `tests/site-design.test.ts`
+  fails if any design family or fallback name equals a family `layout.tsx` loads. Classic's three
+  `next/font/google` calls in `src/app/layout.tsx` are untouched (ISSUE-391 stays open for them). Measured
+  differences (IBM hinting on Linux Chromium, F-002; Source Serif optical size; fallback metrics; latin-only
+  ranges) are declared in the P1b evidence README, section "Self-hosted design fonts".
 
 ### 3.9 Presentations and shared primitives
 
@@ -713,6 +738,8 @@ dispositions `documentation/plans/PLAN-issue388-p1b-execution.md` section 3b (re
 | PR45-R1 | Important (PR #45 review; fixed, unmerged) | Stats Desk's phone More panel and tablet Browse rail closed only when `usePathname()` changed, not on a link tap, so Search from `/search?q=…` or Players on `/players` left the panel over the page. Both now close on a tap on any link inside them (pathname, Escape, outside press and focus return unchanged) | `be7d70ba`; capture spec "menus close on a tap on the current page's link (R1)" at 390/834 (`062beab6`): FAILS on the pre-fix build, PASSES after (p1b README, review fixes) |
 | PR45-R2 | Important (PR #45 review; fixed, unmerged) | Club Archive's Tools drawer (`openAt`) survived a client navigation, so Back to the page it was opened on showed it open again with `aria-expanded=true`. Any pathname change now clears it (adjust state while rendering, no effect) | `be7d70ba`; capture spec "menus stay closed after a body link and Back (R2)" at 390/1440 (`062beab6`): FAILS before, PASSES after |
 | PR45-R3 | Important (PR #45 review; fixed, unmerged) | Club Archive's consent banner kept Classic's 640px-and-narrower lift (`globals.css:1937`, `bottom: var(--tabbar-height)`), 56 px above the viewport bottom with page content beneath, though the design has no tab bar. It now resets `bottom: 0` (as Footy Record). Missed earlier because no check measured the banner's position: the computed-style list has no `bottom`/`top`, and the 390 consent captures and the closure visual checklist checked presence and colours only. New checks: banner bottom edge = viewport bottom (or Stats Desk's tab-bar top where the tabs show) on every design capture with the banner, preview and live; static rule check in `tests/site-design.test.ts` | `be7d70ba`; checks `062beab6`: FAIL before (788 vs 844 px at 390, preview and live), PASS after |
+| F-001 (fonts) | HIGH (found before push; fixed, unmerged) | Stats Desk's design faces were declared under Classic's family names (`'IBM Plex Sans'` 700, `'IBM Plex Mono'` 600). Every `@font-face` ships on every route, so Classic text at those weights matched the design file (Classic computed style 70/78 at `937fa0e7` under the `modern` theme; latent since P1b with Google's file). Owner: "Give Stats Desk its own font family names". Stats Desk now uses `AFLDB Stats Sans` / `AFLDB Stats Mono` for every weight its wrapper uses; a test forbids any design name equal to a Classic family; E1 adds a no-design-font-request check (3.6) | `be3591b2`; E1 76/78 (2 explained: BUILD_ID wrap on `/admin/settings` 390), classic-font-check 0 requests on 22 pages, every check PASS (p1b README, "Self-hosted design fonts") |
+| F-002 (fonts) | Declared difference (owner view pending) | IBM's Plex files carry TrueType hinting; on Linux headless Chromium Stats Desk sans text widths change by -8.9% to +8.5% per row (per-route ranges in the p1b README); Windows Chromium widths equal. The new Linux widths are closer to the Windows/board widths than before | p1b README, declared difference 1 |
 | P1b-F3 | LOW | Consequence of P1b-F2: the preview Start forms take a client action, so without JavaScript they no longer post (server-rendered `action="javascript:…"`); staff-only, and without JavaScript the old form never navigated either. Within declared difference 3.6 item 3 | E1 `/admin/settings` (computed style equal to base) |
 
 ## 8. Risks

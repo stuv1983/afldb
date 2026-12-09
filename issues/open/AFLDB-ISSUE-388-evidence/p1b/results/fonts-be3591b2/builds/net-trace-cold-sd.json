@@ -1,0 +1,24 @@
+{
+ "/mnt/ssd/afldb-i388-p1b-sd-20261209T0057Z/p1b/net-trace-cold-be3591b2.jsonl": {
+  "records": 238,
+  "processes": 26,
+  "nonLoopback": {
+   "https.request fonts.googleapis.com": 6,
+   "connect fonts.googleapis.com": 6,
+   "dns fonts.googleapis.com": 6,
+   "https.request fonts.gstatic.com": 42,
+   "connect fonts.gstatic.com": 42,
+   "dns fonts.gstatic.com": 42
+  },
+  "googleFontsCss": [
+   "IBM Plex Mono:wght@400;500",
+   "IBM Plex Sans:wght@400;500;600",
+   "Newsreader:wght@200..800"
+  ],
+  "gstaticFamilies": [
+   "/s/ibmplexmono",
+   "/s/ibmplexsans",
+   "/s/newsreader"
+  ]
+ }
+}

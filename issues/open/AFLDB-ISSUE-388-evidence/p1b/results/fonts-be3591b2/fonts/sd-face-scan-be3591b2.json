@@ -1,0 +1,684 @@
+{
+ "1440|/": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 70,
+   "AFLDB Stats Sans|700|normal": 6,
+   "AFLDB Stats Sans|500|normal": 11,
+   "AFLDB Stats Sans|600|normal": 15,
+   "Arial|400|normal": 3,
+   "AFLDB Stats Mono|500|normal": 15,
+   "AFLDB Stats Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/players/jack-dyer-6244": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 341,
+   "AFLDB Stats Sans|700|normal": 31,
+   "AFLDB Stats Sans|500|normal": 15,
+   "AFLDB Stats Sans|600|normal": 56,
+   "Arial|400|normal": 3,
+   "AFLDB Stats Mono|500|normal": 6,
+   "AFLDB Stats Mono|600|normal": 61,
+   "AFLDB Stats Mono|400|normal": 769
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Mono|600|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43-s.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "80be94e2e7e2442e.woff2",
+   "8bcb0c507a7ae89b.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "ae2a60bf99189cd7.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/clubs/fitzroy": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 1906,
+   "AFLDB Stats Sans|700|normal": 37,
+   "AFLDB Stats Sans|500|normal": 19,
+   "AFLDB Stats Sans|600|normal": 53,
+   "Arial|400|normal": 3,
+   "AFLDB Stats Mono|500|normal": 6,
+   "AFLDB Stats Mono|600|normal": 78,
+   "AFLDB Stats Mono|400|normal": 5313
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Mono|600|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43-s.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "80be94e2e7e2442e.woff2",
+   "8bcb0c507a7ae89b.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/seasons/1964": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 755,
+   "AFLDB Stats Sans|700|normal": 46,
+   "AFLDB Stats Sans|500|normal": 8,
+   "AFLDB Stats Sans|600|normal": 116,
+   "Arial|400|normal": 3,
+   "AFLDB Stats Mono|600|normal": 226,
+   "AFLDB Stats Mono|400|normal": 2296
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43-s.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "80be94e2e7e2442e.woff2",
+   "8bcb0c507a7ae89b.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "ae2a60bf99189cd7.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/search?q=zzqxv": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 42,
+   "AFLDB Stats Sans|700|normal": 3,
+   "AFLDB Stats Sans|500|normal": 6,
+   "AFLDB Stats Sans|600|normal": 6,
+   "Arial|400|normal": 3
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/about": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 55,
+   "AFLDB Stats Sans|700|normal": 7,
+   "AFLDB Stats Sans|500|normal": 5,
+   "AFLDB Stats Sans|600|normal": 5,
+   "Arial|400|normal": 3
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/privacy": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 58,
+   "AFLDB Stats Sans|700|normal": 6,
+   "AFLDB Stats Sans|500|normal": 5,
+   "AFLDB Stats Sans|600|normal": 9,
+   "Arial|400|normal": 3,
+   "monospace|400|normal": 3,
+   "AFLDB Stats Sans|400|italic": 1
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/afldb-design-check-404": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 41,
+   "AFLDB Stats Sans|700|normal": 2,
+   "AFLDB Stats Sans|500|normal": 6,
+   "AFLDB Stats Sans|600|normal": 5,
+   "Arial|400|normal": 3
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/aflw": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 62,
+   "AFLDB Stats Sans|700|normal": 5,
+   "AFLDB Stats Sans|500|normal": 11,
+   "AFLDB Stats Sans|600|normal": 11,
+   "Arial|400|normal": 3,
+   "AFLDB Stats Mono|500|normal": 15,
+   "AFLDB Stats Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 62,
+   "AFLDB Stats Sans|700|normal": 7,
+   "AFLDB Stats Sans|500|normal": 15,
+   "AFLDB Stats Sans|600|normal": 19,
+   "Arial|400|normal": 2,
+   "AFLDB Stats Mono|500|normal": 15,
+   "AFLDB Stats Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/players/jack-dyer-6244": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 332,
+   "AFLDB Stats Sans|700|normal": 32,
+   "AFLDB Stats Sans|500|normal": 19,
+   "AFLDB Stats Sans|600|normal": 61,
+   "Arial|400|normal": 2,
+   "AFLDB Stats Mono|500|normal": 6,
+   "AFLDB Stats Mono|600|normal": 61,
+   "AFLDB Stats Mono|400|normal": 769
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Mono|600|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43-s.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "80be94e2e7e2442e.woff2",
+   "8bcb0c507a7ae89b.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "ae2a60bf99189cd7.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/clubs/fitzroy": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 1897,
+   "AFLDB Stats Sans|700|normal": 38,
+   "AFLDB Stats Sans|500|normal": 23,
+   "AFLDB Stats Sans|600|normal": 58,
+   "Arial|400|normal": 2,
+   "AFLDB Stats Mono|500|normal": 6,
+   "AFLDB Stats Mono|600|normal": 78,
+   "AFLDB Stats Mono|400|normal": 5313
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Mono|600|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43-s.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "80be94e2e7e2442e.woff2",
+   "8bcb0c507a7ae89b.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/seasons/1964": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 746,
+   "AFLDB Stats Sans|700|normal": 47,
+   "AFLDB Stats Sans|500|normal": 12,
+   "AFLDB Stats Sans|600|normal": 121,
+   "Arial|400|normal": 2,
+   "AFLDB Stats Mono|600|normal": 226,
+   "AFLDB Stats Mono|400|normal": 2296
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43-s.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "80be94e2e7e2442e.woff2",
+   "8bcb0c507a7ae89b.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "ae2a60bf99189cd7.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/search?q=zzqxv": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 33,
+   "AFLDB Stats Sans|700|normal": 3,
+   "AFLDB Stats Sans|500|normal": 11,
+   "AFLDB Stats Sans|600|normal": 11,
+   "Arial|400|normal": 2
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/about": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 47,
+   "AFLDB Stats Sans|700|normal": 7,
+   "AFLDB Stats Sans|500|normal": 10,
+   "AFLDB Stats Sans|600|normal": 9,
+   "Arial|400|normal": 2
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/privacy": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 50,
+   "AFLDB Stats Sans|700|normal": 6,
+   "AFLDB Stats Sans|500|normal": 10,
+   "AFLDB Stats Sans|600|normal": 13,
+   "Arial|400|normal": 2,
+   "monospace|400|normal": 3,
+   "AFLDB Stats Sans|400|italic": 1
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/afldb-design-check-404": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 33,
+   "AFLDB Stats Sans|700|normal": 2,
+   "AFLDB Stats Sans|500|normal": 11,
+   "AFLDB Stats Sans|600|normal": 9,
+   "Arial|400|normal": 2
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/aflw": {
+  "design": "stats-desk",
+  "inside": {
+   "AFLDB Stats Sans|400|normal": 54,
+   "AFLDB Stats Sans|700|normal": 6,
+   "AFLDB Stats Sans|500|normal": 15,
+   "AFLDB Stats Sans|600|normal": 15,
+   "Arial|400|normal": 2,
+   "AFLDB Stats Mono|500|normal": 15,
+   "AFLDB Stats Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "AFLDB Stats Mono|400|normal",
+   "AFLDB Stats Mono|500|normal",
+   "AFLDB Stats Sans|400|normal",
+   "AFLDB Stats Sans|500|normal",
+   "AFLDB Stats Sans|600|normal",
+   "AFLDB Stats Sans|700|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal"
+  ],
+  "fontFiles": [
+   "04da93c7080f068d.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2eebb590c12a237a-s.woff2",
+   "423ce9d9f483a10e-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518-s.woff2",
+   "721fbfdd69c5b7c9-s.woff2",
+   "a913b0e2a0a190ad-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3d29e029a4be84c-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ }
+}

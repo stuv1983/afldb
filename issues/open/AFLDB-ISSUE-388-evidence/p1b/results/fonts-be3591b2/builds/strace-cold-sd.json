@@ -1,0 +1,22 @@
+{
+ "processesOrThreads": 1156,
+ "inetConnects": 241,
+ "loopbackConnects": 94,
+ "unixConnects": 60,
+ "dnsNames": {
+  "fonts.googleapis.com": 6,
+  "fonts.gstatic.com": 42
+ },
+ "nonLoopbackTargets": {
+  "2404:6800:400a:1007::5f (address-selection probe, port 0)": 6,
+  "142.250.124.95 (address-selection probe, port 0)": 6,
+  "142.250.124.95:443": 6,
+  "142.251.119.94 (address-selection probe, port 0)": 3,
+  "2404:6800:4013:407::5e (address-selection probe, port 0)": 1,
+  "2404:6800:4013:400::5e (address-selection probe, port 0)": 41,
+  "192.178.188.94 (address-selection probe, port 0)": 39,
+  "142.251.119.94:443": 3,
+  "192.178.188.94:443": 39,
+  "loopback 127.0.0.1:5432": 46
+ }
+}
