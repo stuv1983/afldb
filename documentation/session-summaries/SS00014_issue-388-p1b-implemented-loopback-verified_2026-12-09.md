@@ -17,6 +17,11 @@ Orchestrator run `issue388-p1b-20261209` (T3). Returns, verbatim: `.phaneslight/
 - Records: plan rev 9 (P1b row, 5.2 `format.test.ts` row, 7f, revision row), issues.md 388 entry and row, new
   ISSUE-391, IssuesIndex (LF), CHANGELOG Unreleased.
 
+- Closure (08): drift, re-run (452/452, typecheck 0, lint:gate PASSED), evidence hashes (671/671), visual checklist,
+  consistency and records all PASS; no CRIT/HIGH/MED; LOW F-001 (README stray table cells, fixed in the follow-up
+  records commit), F-003 (DOC header form on two plan files, shared with 11 older plans), F-005 (390 header search
+  placeholders), F-009 (hooks in `sd-nav.ts`; the host builds passed), F-010 (spec fails for Stats Desk until F5).
+
 ## Open items
 - **MED P1b-F5 (open, owner decision):** Stats Desk's Plex Mono 600 face is not requested at first render in Chromium;
   the capture spec's Stats Desk preset/layout equality fails until fixed. Evidence `p1b/results/font-diag.txt`.
