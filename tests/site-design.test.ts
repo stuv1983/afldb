@@ -772,6 +772,7 @@ describe('site design build input in next.config.ts (plan 3.2.2, R4-388-01, R3-3
 // AFLDB-ISSUE-388 P1b: R5-388-01 (scope grammar), R5-388-02 (specificity, no reliance on
 // source order), R5-388-03 (token completeness), LQ5-1 (fonts module out of unit-test graphs).
 // The three design files and frame.css are parsed with postcss; nothing here imports a CSS file.
+import { createHash } from 'node:crypto';
 import * as sfs from 'node:fs';
 import * as spath from 'node:path';
 import { parse as parseCss } from 'postcss';
@@ -1249,33 +1250,97 @@ describe('P1b design fonts module (LQ5-1)', () => {
     expect(importers.filter((file) => file.startsWith('src/components/'))).toEqual([]);
   });
 
-  it('every font call is self-hosted, swap, latin and preload: false with its own --font-ds-* variable', () => {
+  // [family, weight/style faces, variable] per call, in file order. The Plex Pi calls share their Latin1 call's
+  // family and variable (same value), so nine variables cover eleven calls.
+  const FONT_CALLS: Array<[string, string, string]> = [
+    ['Barlow Condensed', '600 normal,700 normal,800 normal', '--font-ds-barlow-condensed'],
+    ['Barlow', '400 normal,500 normal,600 normal', '--font-ds-barlow'],
+    ['Source Serif 4', '400 normal,600 normal', '--font-ds-source-serif'],
+    ['IBM Plex Sans', '700 normal', '--font-ds-plex-sans-700'],
+    ['IBM Plex Sans', '700 normal', '--font-ds-plex-sans-700'],
+    ['IBM Plex Mono', '600 normal', '--font-ds-plex-mono-600'],
+    ['IBM Plex Mono', '600 normal', '--font-ds-plex-mono-600'],
+    ['Libre Caslon Text', '400 normal,700 normal', '--font-ds-caslon'],
+    ['Libre Caslon Text', '400 italic', '--font-ds-caslon-italic'],
+    ['Libre Franklin', '400 normal,500 normal,600 normal', '--font-ds-libre-franklin'],
+    ['Courier Prime', '400 normal,700 normal', '--font-ds-courier-prime'],
+  ];
+  const fontCalls = (): Array<[string, string]> =>
+    [...sdRead('src/lib/site-design-fonts.ts').matchAll(/=\s*([A-Za-z_][A-Za-z0-9_]*)\(\{([\s\S]*?)\n\}\);/g)].map((m) => [m[1], m[2]]);
+
+  it('every font call is next/font/local, swap and preload: false, under its published family and --font-ds-* variable', () => {
     const text = sdRead('src/lib/site-design-fonts.ts');
-    const calls = [...text.matchAll(/=\s*([A-Z][A-Za-z0-9_]*)\(\{([\s\S]*?)\n\}\);/g)];
-    expect(calls.map((call) => call[1])).toEqual([
-      'Barlow_Condensed',
-      'Barlow',
-      'Source_Serif_4',
-      'IBM_Plex_Sans',
-      'IBM_Plex_Mono',
-      'Libre_Caslon_Text',
-      'Libre_Caslon_Text',
-      'Libre_Franklin',
-      'Courier_Prime',
-    ]);
-    const variables = new Set<string>();
-    for (const call of calls) {
-      const body = call[2];
-      expect(body, call[1]).toMatch(/preload:\s*false/);
-      expect(body, call[1]).toMatch(/display:\s*'swap'/);
-      expect(body, call[1]).toMatch(/subsets:\s*\['latin'\]/);
-      const variable = /variable:\s*'(--font-ds-[\w-]+)'/.exec(body);
-      expect(variable, call[1]).not.toBeNull();
-      variables.add(variable![1]);
-    }
-    expect(variables.size).toBe(calls.length);
+    const calls = fontCalls();
+    expect(calls.map(([loader]) => loader)).toEqual(FONT_CALLS.map(() => 'localFont'));
+    calls.forEach(([, body], i) => {
+      const [family, faces, variable] = FONT_CALLS[i];
+      expect(body, family).toMatch(/preload:\s*false/);
+      expect(body, family).toMatch(/display:\s*'swap'/);
+      expect(body, family).not.toMatch(/subsets:/);
+      expect(/\{\s*prop:\s*'font-family',\s*value:\s*"'([^']+)'"\s*\}/.exec(body)?.[1], family).toBe(family);
+      expect([...body.matchAll(/weight:\s*'(\d+)',\s*style:\s*'(normal|italic)'/g)].map((m) => `${m[1]} ${m[2]}`).join(','), family).toBe(faces);
+      expect(/variable:\s*'(--font-ds-[\w-]+)'/.exec(body)?.[1], family).toBe(variable);
+    });
     expect(text).not.toMatch(/preload:\s*true/);
     expect(text).toContain('export function designFontClass(design: Exclude<SiteDesign, \'classic\'>): string');
+  });
+
+  it('imports only next/font/local (Classic keeps next/font/google in src/app/layout.tsx; ISSUE-391)', () => {
+    const imports = [...sdRead('src/lib/site-design-fonts.ts').matchAll(/^import\s[^;]*?from\s*'([^']+)';/gm)].map((m) => m[1]);
+    expect(imports).toEqual(['next/font/local', '@/lib/site-settings']);
+    expect(sdRead('src/lib/site-design-fonts.ts')).not.toMatch(/(?:\bfrom|\bimport|\brequire)\s*\(?\s*['"]next\/font\/google['"]/);
+    expect(sdRead('src/app/layout.tsx')).toMatch(/from 'next\/font\/google'/);
+  });
+
+  it('a family that shares a name with another call reuses that fallback face instead of emitting its own', () => {
+    const calls = fontCalls();
+    const reuse: Record<string, string> = {
+      'IBM Plex Sans': "'IBM Plex Sans Fallback'", 'IBM Plex Mono': "'IBM Plex Mono Fallback'",
+    };
+    calls.forEach(([, body], i) => {
+      const [family, faces] = FONT_CALLS[i];
+      const expected = reuse[family] ?? (faces === '400 italic' ? "'Libre Caslon Text Fallback'" : null);
+      if (expected) {
+        expect(body, family).toMatch(/adjustFontFallback:\s*false/);
+        expect(body, family).toContain(`fallback: ["${expected}"]`);
+      } else {
+        expect(body, family).not.toMatch(/adjustFontFallback:\s*false/);
+      }
+    });
+  });
+
+  it('every referenced font file exists and every file in the font folder matches the README SHA-256 list', () => {
+    const dir = 'src/lib/fonts/site-design';
+    const readme = sdRead(`${dir}/README.md`);
+    const block = /```sha256\n([\s\S]*?)```/.exec(readme);
+    expect(block, 'README.md has a ```sha256 block').not.toBeNull();
+    const listed = new Map(block![1].trim().split('\n').map((line) => {
+      const m = /^([0-9a-f]{64}) {2}(\S+)$/.exec(line);
+      expect(m, line).not.toBeNull();
+      return [m![2], m![1]] as [string, string];
+    }));
+    const onDisk: string[] = [];
+    for (const sub of sfs.readdirSync(spath.join(SD_ROOT, dir), { withFileTypes: true })) {
+      if (!sub.isDirectory()) continue;
+      for (const f of sfs.readdirSync(spath.join(SD_ROOT, dir, sub.name))) onDisk.push(`${sub.name}/${f}`);
+    }
+    expect([...listed.keys()].sort()).toEqual(onDisk.sort());
+    for (const [rel, sha] of listed) {
+      const bytes = sfs.readFileSync(spath.join(SD_ROOT, dir, rel));
+      expect(createHash('sha256').update(bytes).digest('hex'), rel).toBe(sha);
+      if (rel.endsWith('.woff2')) expect(bytes.subarray(0, 4).toString('latin1'), rel).toBe('wOF2');
+    }
+    const referenced = [...sdRead('src/lib/site-design-fonts.ts').matchAll(/path:\s*'\.\/fonts\/site-design\/([^']+)'/g)].map((m) => m[1]);
+    expect(referenced.length).toBe(20); // 18 files; the Libre Franklin variable file is declared once per weight
+    for (const rel of referenced) {
+      expect(sfs.existsSync(spath.join(SD_ROOT, dir, rel)), rel).toBe(true);
+      expect(listed.has(rel), rel).toBe(true);
+    }
+    // Every font file on disk is used, and every family folder carries its licence text.
+    expect(new Set(referenced)).toEqual(new Set(onDisk.filter((f) => f.endsWith('.woff2'))));
+    for (const sub of new Set(onDisk.map((f) => f.split('/')[0]))) {
+      expect(onDisk.some((f) => f.startsWith(`${sub}/`) && /^(OFL\.txt|LICENSE\.(txt|md))$/.test(f.split('/')[1])), sub).toBe(true);
+    }
   });
 });
 // ---- END P1b CSS scope and token cases ----
