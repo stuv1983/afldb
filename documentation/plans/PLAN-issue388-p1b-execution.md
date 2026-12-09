@@ -137,10 +137,10 @@ execute or assess, `release.mjs build|promote`; anything in the live checkout, `
 | E3 | Captures (5.3), staff | `/admin`, `/admin/settings` in preview of each design (3 x 3 x 2 = 36): no `.site-design`, computed styles equal to the base. `/admin/login` and `/beta`: anonymous captures on each env-unready build (3 x 2 x 3 x 2 = 36): no wrapper, computed styles equal to the baseline | RUN |
 | E4 | CSS-scope and computed-style tests | vitest scope + token-completeness; capture spec nav parity (incl. AFLW swap) and preset/layout equality (5 x 2 per design) un-skipped | RUN |
 | E5 | 5.4 items 1-5, design witness | Stats Desk preview on the candidate cluster: items 1, 2, 3 (+ after-window repeat, 3600 s), 4 (cold slug untouched by any earlier capture or check on that build), 5 | RUN |
-| E6 | 5.5 with a non-Classic design | Preview spec with Stats Desk on the candidate through `http://localhost:<port>` | RUN (loopback build); DEV cluster PENDING deployment |
+| E6 | 5.5 with a non-Classic design | Preview spec with Stats Desk on the candidate through `http://localhost:<port>` | RUN (loopback build); DEV cluster PASS 10 Dec (`p1b/ADDENDUM-20261210-dev-deploy.md`) |
 | E7 | 5.6 items 1-3 per design (+ item 4) | Three env-unready workspaces: route table vs base; `site-design-check --expect <design> --workers 4` incl. an on-demand slug outside the prebuilt 500; anonymous, consent-unanswered captures of the 9 public routes x 3 viewports x 2 schemes; unmatched URL with no hydration error | RUN |
-| E8 | R-388-18 / R2-388-10 redeploy observation | A preview cookie jar minted on the candidate replayed against an env-unready build: no banner, that build's live witness, `x-nextjs-cache` present | RUN (loopback); on DEV PENDING deployment |
-| E9 | PR, review, DEV deploy (issue `:345`) | Not approved | PENDING owner |
+| E8 | R-388-18 / R2-388-10 redeploy observation | A preview cookie jar minted on the candidate replayed against an env-unready build: no banner, that build's live witness, `x-nextjs-cache` present | RUN (loopback); DEV 10 Dec: observation only (issue plan rev 14), preview survived the in-place redeploy (P1b-F6) |
+| E9 | PR, review, DEV deploy (issue `:345`) | Owner-approved DEV deploy through the gate | DEV deploy PASS 10 Dec; review and merge PENDING owner |
 
 ## 4b. Risks noted at launch
 

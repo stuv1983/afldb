@@ -1,0 +1,77 @@
+{
+  "mode": "mint",
+  "at": "2026-12-09T22:18:36.897Z",
+  "base": "http://localhost:3100",
+  "design": "stats-desk",
+  "expectBuild": "UvYubSGaeyAmWIKwJlR0I",
+  "blocked": [],
+  "browser": "151.0.7922.34",
+  "insecureNote": 0,
+  "startControls": 4,
+  "startClickedAt": "2026-12-09T22:19:03.618Z",
+  "navigatedByForm": false,
+  "onHome": {
+    "url": "/",
+    "bannerActive": 1,
+    "designWitness": 1
+  },
+  "request": {
+    "status": 200,
+    "build": "UvYubSGaeyAmWIKwJlR0I",
+    "worker": "1",
+    "cache": "HIT",
+    "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "banner": true,
+    "bannerActive": true,
+    "bannerValue": "active",
+    "siteDesign": "stats-desk",
+    "classicHtmlMarker": true,
+    "classicHeaderMarker": true
+  },
+  "jar": [
+    {
+      "name": "afldb_consent",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax",
+      "session": true,
+      "expiresAt": null
+    },
+    {
+      "name": "afldb_admin",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax",
+      "session": false,
+      "expiresAt": "2026-12-10T10:19:02.797Z"
+    },
+    {
+      "name": "afldb_design_preview",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax",
+      "session": false,
+      "expiresAt": "2026-12-10T00:19:03.827Z"
+    },
+    {
+      "name": "__prerender_bypass",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "session": true,
+      "expiresAt": null
+    }
+  ],
+  "bypassIdHash12": "f056146e57c4",
+  "jarUsable": true,
+  "pass": true,
+  "finishedAt": "2026-12-09T22:19:08.032Z"
+}

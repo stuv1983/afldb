@@ -1,0 +1,376 @@
+Deploy target: arm@10.0.40.100
+Project dir:   /home/arm/projects/afldb
+Service:       afldb
+Health URL:    http://127.0.0.1:3100/api/health
+Readiness:     120 s timeout / 2 s interval
+ISSUE-107 gate: off
+Restart:       auto (sudo -n, else respawn)
+Remote ref:    dev-issue-388-p1b
+Pinned to:     82572c61e73ea6bf871d8d872967dcefcb5d0017 (fast-forward only; no git pull)
+
+Phase:         execute (gate, then mutation)
+Steps:         checkout install migrate build restart:auto health
+Acceptance:    ok:200
+Evidence:      /mnt/ssd/afldb/records/deploy-preflight
+Site design:   gate before the build; check after restart: fitzroy 1964 david-mcmahon-3538, 4 workers
+
+[deploy] >>> enter project directory
+[deploy] >>> show host
+[deploy] host: streamanator
+[deploy] >>> show directory
+[deploy] directory: /home/arm/projects/afldb
+[deploy] >>> select nvm-managed Node when present
+[deploy] node binary: /home/arm/.nvm/versions/node/v22.23.2/bin/node
+[deploy] >>> show node version
+[deploy] node: v22.23.2
+[deploy] >>> enforce Next.js Node floor
+[deploy] >>> show npm version
+[deploy] npm: 10.9.8
+[deploy] >>> show current revision
+[deploy] before: 33b05485 dev-v2-main
+[deploy] >>> fetch Git refs with prune
+[deploy] >>> deploy gate (readiness to mutate)
+[preflight] INFO phase -- execute
+[preflight] INFO planned mutation steps -- checkout install migrate build restart:auto health
+[preflight] PASS expected host -- streamanator
+[preflight] PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+[preflight] PASS expected origin -- git@github.com-afldb-deploy:stuv1983/afldb.git
+[deploy] Remote working tree:
+[deploy] - tracked modifications: 0
+[deploy] - known operational untracked: 11
+[deploy] - unknown untracked: 0
+[deploy] known operational artifact path(s) (preserved):
+[deploy]   .env.bak-issue272-u1b-20261010-191158
+[deploy]   .env.bak-pre385-20261207T232429Z
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2201.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2203.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-22-0444.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-26-0941.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-01-1936.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2019.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2044.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2047.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-06-1334.json
+[preflight] PASS working tree holds only permitted operational files -- exact allowlist
+[preflight] PASS branch namespace and existence -- dev-issue-388-p1b (current: dev-v2-main)
+[preflight] PASS expected upstream -- origin/claude/issue-388-p1b at 82572c61
+[preflight] PASS target revision -- 82572c61e73ea6bf871d8d872967dcefcb5d0017 on dev-issue-388-p1b; 0 commit(s) behind the published tip of origin/claude/issue-388-p1b
+[preflight] INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+[preflight] INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=11/c5be16b7b4682a43 env=a714ee77b44cff6e
+[preflight] PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+[preflight] PASS migration set is one db:migrate accepts -- 119 well-formed, unique-numbered name(s), the same set as origin/main
+[preflight] INFO checkout change outside src/db/migrations -- 342 file(s)
+[preflight] PASS required configuration present in .env (names only) -- 9 name(s)
+[preflight] PASS free disk space -- 76 GiB >= 10 GiB
+[preflight] PASS available memory -- 27131 MiB >= 2100 MiB
+[preflight] PASS runtime matches the service -- build and service both v22.23.2
+[preflight] PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+[preflight] PASS approval window -- open until 2026-12-10T01:19:00Z
+[preflight] PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+[preflight] PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+[preflight] PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+[preflight] PASS approved migration transition -- 119 -> 119
+[preflight] PASS verified database backup -- /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/backup-20261209T221721Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-09T22:17:33Z)
+[preflight] PASS recoverable application artifact -- /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/dev-app-UvYubSGaeyAmWIKwJlR0I.tar (BUILD_ID UvYubSGaeyAmWIKwJlR0I)
+[preflight] INFO gate result -- READY: target 82572c61e73ea6bf871d8d872967dcefcb5d0017 on dev-issue-388-p1b
+[deploy] >>> switch to the target branch if needed
+Switched to branch 'dev-issue-388-p1b'
+Your branch is up to date with 'origin/claude/issue-388-p1b'.
+[deploy] >>> fast-forward to the assessed revision
+[deploy] pinned revision: dev-issue-388-p1b at 82572c61e73ea6bf871d8d872967dcefcb5d0017 (upstream origin/claude/issue-388-p1b at 82572c61)
+[deploy] >>> revalidate the checkout
+[preflight] PASS checkout revalidation -- dev-issue-388-p1b at 82572c61e73ea6bf871d8d872967dcefcb5d0017; main and stashes as expected
+[deploy] >>> show deployed revision
+[deploy] after: 82572c61 dev-issue-388-p1b
+[deploy] >>> install dependencies
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages, and audited 428 packages in 2m
+
+160 packages are looking for funding
+  run `npm fund` for details
+
+18 vulnerabilities (9 moderate, 7 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+[deploy] >>> revalidate before migration
+[preflight] PASS pre-migration revalidation -- ledger unchanged since the gate; no running job
+[deploy] >>> run database migrations
+
+> afldb@0.1.0 db:migrate
+> tsx tools/db/migrate.ts --target dev
+
+AFLDB migrations -> dev (afldb_owner@127.0.0.1:5432/afldb_dev)
+  119 migration file(s), 119 already applied
+
+Nothing to apply — schema is up to date.
+[deploy] >>> post-migration parity
+[preflight] PASS post-migration parity -- 119/119, names and checksums equal
+[deploy] >>> site design gate (after install and migration, before the build)
+release: site design gate: site design unchanged: DEV serves classic; the build bakes classic (db)
+[deploy] site design: the build bakes classic (unchanged)
+[deploy] >>> build Next.js standalone output
+
+> afldb@0.1.0 build
+> tsx tools/build/resolve-site-design.ts && next build --webpack && node tools/build/prepare-standalone.mjs
+
+resolve-site-design: design=classic source=env -> site-design.build.json
+▲ Next.js 16.3.1 (webpack)
+- Environments: .env
+✓ Running next.config.ts took 54ms
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 33.6s
+  Running TypeScript ...
+  Finished TypeScript in 25.1s ...
+  Collecting page data using 23 workers ...
+  Generating static pages using 23 workers (0/1519) ...
+  Generating static pages using 23 workers (379/1519) 
+  Generating static pages using 23 workers (759/1519) 
+  Generating static pages using 23 workers (1139/1519) 
+✓ Generating static pages using 23 workers (1519/1519) in 33.0s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)                                         Revalidate  Expire
+┌ ○ /                                                       1h      1y
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /admin
+├ ƒ /admin/[...missing]
+├ ƒ /admin/access
+├ ƒ /admin/admins
+├ ƒ /admin/app-health
+├ ƒ /admin/audit
+├ ƒ /admin/audit/entity/[table]/[rowId]
+├ ƒ /admin/awards
+├ ƒ /admin/awards/hall-of-fame
+├ ƒ /admin/awards/hall-of-fame/[id]
+├ ƒ /admin/awards/hall-of-fame/new
+├ ƒ /admin/awards/honour-teams
+├ ƒ /admin/awards/honour-teams/[id]
+├ ƒ /admin/awards/honour-teams/new
+├ ƒ /admin/awards/revalidate
+├ ƒ /admin/awards/winners
+├ ƒ /admin/awards/winners/[id]
+├ ƒ /admin/awards/winners/new
+├ ƒ /admin/brownlow
+├ ƒ /admin/brownlow/[season]
+├ ƒ /admin/brownlow/[season]/[round]
+├ ƒ /admin/coaches
+├ ƒ /admin/coaches/[id]
+├ ƒ /admin/coaches/revalidate
+├ ƒ /admin/content
+├ ƒ /admin/content/asset/[...path]
+├ ƒ /admin/content/media
+├ ƒ /admin/content/preview
+├ ƒ /admin/current-season
+├ ƒ /admin/data-editor
+├ ƒ /admin/db-health
+├ ƒ /admin/draft
+├ ƒ /admin/draft/[id]
+├ ƒ /admin/draft/new
+├ ƒ /admin/draft/revalidate
+├ ƒ /admin/fixtures
+├ ƒ /admin/fixtures/[season]
+├ ƒ /admin/fixtures/[season]/[fixtureKey]
+├ ƒ /admin/fixtures/[season]/new
+├ ƒ /admin/grid-solver
+├ ƒ /admin/invite/[token]
+├ ƒ /admin/login
+├ ƒ /admin/nl-search
+├ ƒ /admin/nl-search/[id]
+├ ƒ /admin/nl-search/export
+├ ƒ /admin/nl-search/feedback
+├ ƒ /admin/operations
+├ ƒ /admin/operations/afl-api-refusals
+├ ƒ /admin/operations/awards
+├ ƒ /admin/operations/awards/[id]
+├ ƒ /admin/operations/brownlow
+├ ƒ /admin/operations/brownlow/revalidate
+├ ƒ /admin/operations/coleman
+├ ƒ /admin/password
+├ ƒ /admin/player-links
+├ ƒ /admin/player-links/afl-api
+├ ƒ /admin/player-links/afl-api/[providerId]
+├ ƒ /admin/player-links/revalidate
+├ ƒ /admin/query-builder
+├ ƒ /admin/records
+├ ƒ /admin/records/after-the-siren
+├ ƒ /admin/records/after-the-siren/[id]
+├ ƒ /admin/records/after-the-siren/new
+├ ƒ /admin/records/first-kick-goal
+├ ƒ /admin/records/first-kick-goal/[id]
+├ ƒ /admin/records/first-kick-goal/new
+├ ƒ /admin/records/revalidate
+├ ƒ /admin/season-lists
+├ ƒ /admin/season-lists/[season]
+├ ƒ /admin/season-lists/[season]/[club]
+├ ƒ /admin/season-lists/revalidate
+├ ƒ /admin/settings
+├ ƒ /admin/submissions/[id]
+├ ƒ /admin/upload
+├ ƒ /admin/upload/stage
+├ ƒ /advanced-search
+├ ○ /aflw                                                   1h      1y
+├ ƒ /aflw/clubs
+├ ƒ /aflw/clubs/[code]
+├ ƒ /aflw/match-search
+├ ƒ /aflw/matches/[key]
+├ ƒ /aflw/players
+├ ƒ /aflw/players/[slug]
+├ ƒ /aflw/seasons
+├ ƒ /aflw/seasons/[key]
+├ ƒ /aflw/venues
+├ ƒ /api/admin/email-intake
+├ ƒ /api/coaches/[id]/opponent-record
+├ ƒ /api/early-access
+├ ƒ /api/health
+├ ƒ /api/health-event
+├ ƒ /api/internal/revalidate-season
+├ ƒ /api/search/autocomplete
+├ ○ /awards                                                 1d      1y
+├ ƒ /awards/[slug]
+├ ƒ /awards/[slug]/[season]
+├ ƒ /beta
+├ ƒ /beta/[...missing]
+├ ƒ /beta/verify
+├ ƒ /brownlow
+├   /brownlow/[year]
+│ ├ ● /brownlow/1924                                        1h      1y
+│ ├ ● /brownlow/1925                                        1h      1y
+│ ├ ● /brownlow/1926                                        1h      1y
+│ └ ● [+96 more paths]
+├ ƒ /clubs
+├   /clubs/[slug]
+│ ├ ● /clubs/adelaide                                       1d      1y
+│ ├ ● /clubs/brisbane-lions                                 1d      1y
+│ ├ ● /clubs/carlton                                        1d      1y
+│ └ ● [+21 more paths]
+├ ƒ /clubs/compare
+├ ○ /coaches                                                1h      1y
+├ ƒ /coaches/[slug]
+├ ƒ /coaches/compare
+├ ƒ /draft
+├ ƒ /draft/[year]
+├ ƒ /grid-solver
+├ ƒ /hall-of-fame
+├   /honour-teams/[slug]
+│ ├ ● /honour-teams/afl-vfl-team-of-the-century             1d      1y
+│ ├ ● /honour-teams/greek-team-of-the-century               1d      1y
+│ ├ ● /honour-teams/indigenous-team-of-the-century          1d      1y
+│ └ ● [+2 more paths]
+├ ○ /icon.svg
+├ ƒ /match-search
+├   /matches/[id]
+│ ├ ● /matches/16592                                        1h      1y
+│ ├ ● /matches/16691                                        1h      1y
+│ ├ ● /matches/16774                                        1h      1y
+│ └ ● [+625 more paths]
+├ ○ /opengraph-image
+├ ƒ /players
+├   /players/[slug]
+│ ├ ● /players/scott-pendlebury-11724                       1h      1y
+│ ├ ● /players/brent-harvey-2164                            1h      1y
+│ ├ ● /players/michael-tuck-9593                            1h      1y
+│ └ ● [+497 more paths]
+├ ƒ /players/[slug]/matches
+├ ƒ /players/compare
+├ ○ /privacy
+├ ○ /records                                                1h      1y
+├ ƒ /records/[category]
+├ ○ /records/after-the-siren                                1d      1y
+├ ○ /records/coaches                                        1d      1y
+├ ○ /records/family                                         1d      1y
+├ ○ /records/father-son                                     1d      1y
+├ ƒ /records/first-kick-goal
+├ ○ /robots.txt
+├ ƒ /search
+├ ƒ /search/qualifying-matches
+├ ƒ /seasons
+├   /seasons/[year]
+│ ├ ● /seasons/2026                                         1h      1y
+│ ├ ● /seasons/2025                                         1h      1y
+│ ├ ● /seasons/2024                                         1h      1y
+│ └ ● [+127 more paths]
+├ ○ /sitemap-index.xml                                      1d      1y
+├ ● /sitemap/[__metadata_id__]
+├ ƒ /venues
+├   /venues/[slug]
+│ ├ ● /venues/albury                                        1d      1y
+│ ├ ● /venues/arden-st                                      1d      1y
+│ ├ ● /venues/blacktown                                     1d      1y
+│ └ ● [+49 more paths]
+└ ƒ /venues/[slug]/matches
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+prepare-standalone: confirmed no .env* under .next/standalone
+prepare-standalone: info: AFLDB_ENV is not production; building with development headers
+prepare-standalone: copied .next/static
+prepare-standalone: copied public
+prepare-standalone: copied deploy/coming-soon
+prepare-standalone: copied and verified 7 runtime reference files
+prepare-standalone: created .next/cache for ISR
+prepare-standalone: confirmed no .env* anywhere under .next/standalone
+prepare-standalone: standalone bundle ready
+[deploy] >>> capture standalone build identity
+[deploy] built BUILD_ID: zwje8pHoft6oiSNPo04k6
+[deploy] >>> revalidate before restart
+[preflight] PASS approval window -- open until 2026-12-10T01:19:00Z
+[preflight] PASS pre-restart revalidation -- no running job or due writer timer; approval window open
+[deploy] >>> restart systemd service
+[deploy] passwordless sudo unavailable; restarting through the unit Restart= policy
+[deploy] systemd respawned the service: 3436253 -> 3588288
+[deploy] >>> show systemd service status
+● afldb.service - AFLDB — Australian Football statistics database
+     Loaded: loaded (/etc/systemd/system/afldb.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-10 09:24:06 AEDT; 104ms ago
+       Docs: https://github.com/afldb
+   Main PID: 3588288 ((node))
+      Tasks: 1 (limit: 38220)
+     Memory: 1000.0K (peak: 1000.0K)
+        CPU: 101ms
+     CGroup: /system.slice/afldb.service
+             └─3588288 "(node)"
+
+Dec 10 09:24:06 streamanator systemd[1]: afldb.service: Scheduled restart job, restart counter is at 1.
+Dec 10 09:24:06 streamanator systemd[1]: Started afldb.service - AFLDB — Australian Football statistics database.
+Dec 10 09:24:06 streamanator afldb[3588288]: [afldb] primary 3588288 starting 4 worker(s)
+Dec 10 09:24:06 streamanator afldb[3588288]: [afldb] serving build zwje8pHoft6oiSNPo04k6 release in-place revision unknown
+[deploy] >>> wait for healthy service readiness
+[deploy] readiness pending (0s/120s): curl exit 7: curl: (7) Failed to connect to 127.0.0.1 port 3100 after 0 ms: Couldn't connect to server 
+[deploy] health ready after 3s and 2 probe(s): {"status":"ok","database":"ok","latencyMs":29}
+[deploy] >>> verify the site design on every worker
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/david-mcmahon-3538 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+[deploy] >>> verify preserved state
+[preflight] PASS preserved state after deploy -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=11/c5be16b7b4682a43 env=a714ee77b44cff6e
+[preflight] evidence: /mnt/ssd/afldb/records/deploy-preflight/20261209T221954Z-streamanator-33b05485dd5b-execute-3577604.txt (exit 0)
+EXIT=0
+
+[exited with code 0]
