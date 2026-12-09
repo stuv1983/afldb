@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Club Archive (AFLDB-ISSUE-388, P1b). "A catalogue of clubs, eras and
+   people": warm paper, ink, catalogue brown, square corners, one navy link
+   colour. Palette and type from
+   issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 4.
+
+   PLACEHOLDER STYLES (step S2): this file declares the complete token set and
+   the body / consent-banner rules; the Club Archive shell worker (S3) adds the
+   archive nav, section trail and Tools drawer below, under the same prefix.
+
+   Scope grammar (tests/site-design.test.ts, R5-388-01/-02/-03):
+   - prefix  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]  (0,4,0)
+   - body form  body:has(> <prefix>)  (0,4,1)
+   - dark: BOTH `:root[data-theme='dark'] <prefix>` and, inside
+     `@media (prefers-color-scheme: dark)`, `:root:not([data-theme='light'])
+     <prefix>`, the same three paths as Classic (globals.css:70-122);
+   - every class defined here starts `ds-`; Classic classes are only TARGETED
+     (`.consent-banner`), never defined;
+   - the tokens are declared on the wrapper, on `body` and on the consent
+     banner (a sibling of the wrapper that reads them), so no preset reaches any
+     of them. Font tokens use `var(--x, fallback)` so a missing variable class
+     (the banner and body sit outside the wrapper) never invalidates them.
+
+   Libre Caslon Text italic is its own `next/font` call (LQ5-2); reach it
+   through --ds-font-serif-italic WITH `font-style: italic`.
+
+   The dark palette is DERIVED from the light one (no dark reference exists);
+   text pairs keep at least 4.5:1. It is approved by captures only.
+   ========================================================================== */
+
+/* Light tokens ---------------------------------------------------------- */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] {
+  --bg:            #ede6d6;
+  --bg-subtle:     #e4dcc9;
+  --bg-raised:     #f7f2e6;
+  --bg-hover:      #e0d6bf;
+  --border:        #cbbd9f;
+  --border-strong: #9a8660;
+
+  --text:          #2a2622;
+  --text-muted:    #5a4526;
+  --text-faint:    #6b5a40;
+  --text-invert:   #f7f2e6;
+
+  --edge-shadow:   rgba(42, 38, 34, 0.24);
+
+  --accent:        #1f3a5f;
+  --accent-hover:  #10233d;
+  --accent-subtle: #d9d9cf;
+  --focus:         #1f4fd6;
+
+  --win:           #3f6b34;
+  --loss:          #8a3a1e;
+  --draw:          #8a6d1f;
+
+  /* Square corners, 1px borders (SPEC section 4). */
+  --radius:        0;
+  --radius-lg:     0;
+  --radius-pill:   999px;
+
+  --font-serif: var(--font-ds-caslon, "Libre Caslon Text"), "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans:  var(--font-ds-libre-franklin, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  var(--font-ds-courier-prime, "Courier New"), "Courier New", Courier, ui-monospace, monospace;
+  --ds-font-serif-italic: var(--font-ds-caslon-italic, "Libre Caslon Text"), Georgia, "Times New Roman", serif;
+
+  --measure: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --anchor-offset: 5rem;
+  --header-h: 4.5rem;
+
+  --ds-text-size: 16px;
+  --ds-text-leading: 1.6;
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: 0;
+  --ds-heading-leading: 1.2;
+}
+
+/* The same tokens on `body` and on the consent banner. A separate rule from the
+   wrapper's: a browser without `:has()` drops this whole rule, and must not
+   take the wrapper's tokens with it. */
+body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]),
+body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) > .consent-banner {
+  --bg:            #ede6d6;
+  --bg-subtle:     #e4dcc9;
+  --bg-raised:     #f7f2e6;
+  --bg-hover:      #e0d6bf;
+  --border:        #cbbd9f;
+  --border-strong: #9a8660;
+
+  --text:          #2a2622;
+  --text-muted:    #5a4526;
+  --text-faint:    #6b5a40;
+  --text-invert:   #f7f2e6;
+
+  --edge-shadow:   rgba(42, 38, 34, 0.24);
+
+  --accent:        #1f3a5f;
+  --accent-hover:  #10233d;
+  --accent-subtle: #d9d9cf;
+  --focus:         #1f4fd6;
+
+  --win:           #3f6b34;
+  --loss:          #8a3a1e;
+  --draw:          #8a6d1f;
+
+  --radius:        0;
+  --radius-lg:     0;
+  --radius-pill:   999px;
+
+  --font-serif: var(--font-ds-caslon, "Libre Caslon Text"), "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans:  var(--font-ds-libre-franklin, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  var(--font-ds-courier-prime, "Courier New"), "Courier New", Courier, ui-monospace, monospace;
+  --ds-font-serif-italic: var(--font-ds-caslon-italic, "Libre Caslon Text"), Georgia, "Times New Roman", serif;
+
+  --measure: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --anchor-offset: 5rem;
+  --header-h: 4.5rem;
+
+  --ds-text-size: 16px;
+  --ds-text-leading: 1.6;
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: 0;
+  --ds-heading-leading: 1.2;
+}
+
+/* Dark tokens, system preference (nothing stored) ------------------------ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] {
+    --bg:            #181510;
+    --bg-subtle:     #1f1b14;
+    --bg-raised:     #26211a;
+    --bg-hover:      #2f2920;
+    --border:        #3f372a;
+    --border-strong: #5c503a;
+    --edge-shadow:   rgba(236, 228, 210, 0.16);
+
+    --text:          #ece4d2;
+    --text-muted:    #c8b898;
+    --text-faint:    #a89a7c;
+    --text-invert:   #181510;
+
+    --accent:        #8fb0dc;
+    --accent-hover:  #b3caea;
+    --accent-subtle: #1f2a3a;
+    --focus:         #9bbcf2;
+
+    --win:           #7fb06f;
+    --loss:          #d98a6a;
+    --draw:          #cfaa55;
+  }
+
+  :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]),
+  :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) > .consent-banner {
+    --bg:            #181510;
+    --bg-subtle:     #1f1b14;
+    --bg-raised:     #26211a;
+    --bg-hover:      #2f2920;
+    --border:        #3f372a;
+    --border-strong: #5c503a;
+    --edge-shadow:   rgba(236, 228, 210, 0.16);
+
+    --text:          #ece4d2;
+    --text-muted:    #c8b898;
+    --text-faint:    #a89a7c;
+    --text-invert:   #181510;
+
+    --accent:        #8fb0dc;
+    --accent-hover:  #b3caea;
+    --accent-subtle: #1f2a3a;
+    --focus:         #9bbcf2;
+
+    --win:           #7fb06f;
+    --loss:          #d98a6a;
+    --draw:          #cfaa55;
+  }
+}
+
+/* Dark tokens, stored choice (always wins) ------------------------------- */
+:root[data-theme='dark'] .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] {
+  --bg:            #181510;
+  --bg-subtle:     #1f1b14;
+  --bg-raised:     #26211a;
+  --bg-hover:      #2f2920;
+  --border:        #3f372a;
+  --border-strong: #5c503a;
+  --edge-shadow:   rgba(236, 228, 210, 0.16);
+
+  --text:          #ece4d2;
+  --text-muted:    #c8b898;
+  --text-faint:    #a89a7c;
+  --text-invert:   #181510;
+
+  --accent:        #8fb0dc;
+  --accent-hover:  #b3caea;
+  --accent-subtle: #1f2a3a;
+  --focus:         #9bbcf2;
+
+  --win:           #7fb06f;
+  --loss:          #d98a6a;
+  --draw:          #cfaa55;
+}
+
+:root[data-theme='dark'] body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]),
+:root[data-theme='dark'] body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) > .consent-banner {
+  --bg:            #181510;
+  --bg-subtle:     #1f1b14;
+  --bg-raised:     #26211a;
+  --bg-hover:      #2f2920;
+  --border:        #3f372a;
+  --border-strong: #5c503a;
+  --edge-shadow:   rgba(236, 228, 210, 0.16);
+
+  --text:          #ece4d2;
+  --text-muted:    #c8b898;
+  --text-faint:    #a89a7c;
+  --text-invert:   #181510;
+
+  --accent:        #8fb0dc;
+  --accent-hover:  #b3caea;
+  --accent-subtle: #1f2a3a;
+  --focus:         #9bbcf2;
+
+  --win:           #7fb06f;
+  --loss:          #d98a6a;
+  --draw:          #cfaa55;
+}
+
+/* Body and consent banner (both outside the wrapper) --------------------- */
+body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The banner reads --bg, --text, --border-strong, --accent, --text-invert,
+   --radius and --font-sans, plus --measure and --gutter through `.container`;
+   all are redeclared above, so a theme preset cannot turn it blue or round. */
+body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) > .consent-banner {
+  font-family: var(--font-sans);
+}

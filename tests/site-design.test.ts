@@ -285,6 +285,220 @@ describe('site design runtime: isStaffPath (AFLDB-ISSUE-388 3.4)', () => {
 });
 // ---- END runtime cases ----
 
+// ---- BEGIN P1b nav, tray and coverage cases ----
+import * as cfs from 'node:fs';
+import * as cpath from 'node:path';
+
+import { getGridAudienceForNav } from '@/db/queries/site-settings';
+import { SITE_DESIGN_COVERAGE, uncoveredRoutes } from '@/lib/site-design-coverage';
+import { SITE_DESIGN_READINESS, SITE_DESIGNS, type SiteDesign } from '@/lib/site-design-names';
+import {
+  AFLW_PRIMARY_NAV,
+  COMPARE_TRAY_STORAGE_KEY,
+  DESIGN_NAV_LABELS,
+  PRIMARY_NAV,
+  QUICK_TABS,
+  TOOL_NAV,
+  compareTrayHref,
+  designNavLabel,
+  parseCompareTray,
+  toolNavFor,
+} from '@/lib/site-nav-model';
+
+const settingsDb = vi.hoisted(() => ({
+  rows: [] as { key: string; value: unknown }[],
+  throws: undefined as unknown,
+}));
+
+// getGridAudienceForNav reads through getSiteSettings -> sql; the public pool is stubbed here.
+vi.mock('@/db/client', () => ({
+  sql: vi.fn(async () => {
+    if (settingsDb.throws !== undefined) throw settingsDb.throws;
+    return settingsDb.rows;
+  }),
+}));
+vi.mock('@/db/authClient', () => ({ authSql: vi.fn() }));
+
+describe('site nav model: TOOL_NAV and toolNavFor (AFLDB-ISSUE-388 3.7)', () => {
+  it('TOOL_NAV is Search, Compare, Grid Solver in that order, with only Grid Solver audience-gated', () => {
+    expect(TOOL_NAV.map((item) => item.href)).toEqual(['/search', '/players/compare', '/grid-solver']);
+    expect(TOOL_NAV.map((item) => item.label)).toEqual(['Search', 'Compare', 'Grid Solver']);
+    expect(TOOL_NAV.filter((item) => item.audienceGated).map((item) => item.href)).toEqual(['/grid-solver']);
+  });
+
+  it("toolNavFor('public') includes Grid Solver; toolNavFor('omit') excludes it and keeps the rest in order", () => {
+    expect(toolNavFor('public').map((item) => item.href)).toEqual(['/search', '/players/compare', '/grid-solver']);
+    expect(toolNavFor('omit').map((item) => item.href)).toEqual(['/search', '/players/compare']);
+  });
+
+  it('toolNavFor returns plain nav items (no audienceGated flag leaks to a shell)', () => {
+    for (const item of toolNavFor('public')) expect(Object.keys(item).sort()).toEqual(['href', 'label']);
+  });
+});
+
+describe('site nav model: DESIGN_NAV_LABELS and designNavLabel (plan I-5)', () => {
+  const item = (href: string) => PRIMARY_NAV.find((entry) => entry.href === href)!;
+
+  it('maps the Club Archive and Stats Desk labels and leaves Footy Record unchanged', () => {
+    expect(designNavLabel('club-archive', item('/players'))).toBe('People');
+    expect(designNavLabel('club-archive', item('/venues'))).toBe('Grounds');
+    expect(designNavLabel('club-archive', item('/draft'))).toBe('Drafts');
+    expect(designNavLabel('stats-desk', { href: '/', label: 'AFL' })).toBe('VFL/AFL');
+    expect(DESIGN_NAV_LABELS['footy-record']).toEqual({});
+  });
+
+  it('falls back to the item label for an unmapped href and always for Classic', () => {
+    expect(designNavLabel('club-archive', item('/clubs'))).toBe('Clubs');
+    expect(designNavLabel('stats-desk', item('/players'))).toBe('Players');
+    expect(designNavLabel('footy-record', item('/draft'))).toBe('Draft');
+    expect(designNavLabel('classic', item('/players'))).toBe('Players');
+  });
+
+  it('every relabelled href is a destination in the nav model (PRIMARY_NAV, or the root in the AFLW list / quick tabs)', () => {
+    const known = new Set([...PRIMARY_NAV, ...AFLW_PRIMARY_NAV, ...QUICK_TABS].map((entry) => entry.href));
+    for (const [design, labels] of Object.entries(DESIGN_NAV_LABELS)) {
+      for (const href of Object.keys(labels)) expect(known.has(href), `${design} ${href}`).toBe(true);
+    }
+    // Every Club Archive relabel targets a PRIMARY_NAV item itself.
+    for (const href of Object.keys(DESIGN_NAV_LABELS['club-archive'])) {
+      expect(PRIMARY_NAV.some((entry) => entry.href === href), href).toBe(true);
+    }
+  });
+});
+
+describe('site nav model: compare tray (D-388-4, plan I-7)', () => {
+  it('keys the tray on afldb-compare', () => {
+    expect(COMPARE_TRAY_STORAGE_KEY).toBe('afldb-compare');
+  });
+
+  it('builds a/b hrefs from two numeric ids, as numbers or canonical strings', () => {
+    expect(compareTrayHref([12, 345])).toBe('/players/compare?a=12&b=345');
+    expect(compareTrayHref(['12', '345'])).toBe('/players/compare?a=12&b=345');
+    expect(compareTrayHref([1, '2147483647'])).toBe('/players/compare?a=1&b=2147483647');
+  });
+
+  it('a lone id gives a lone a (the compare page pre-fills the first picker); none gives null', () => {
+    expect(compareTrayHref([7])).toBe('/players/compare?a=7');
+    expect(compareTrayHref([])).toBeNull();
+  });
+
+  it('dedupes and keeps at most the first two valid ids', () => {
+    expect(compareTrayHref([5, 5])).toBe('/players/compare?a=5');
+    expect(compareTrayHref([5, '5', 6])).toBe('/players/compare?a=5&b=6');
+    expect(compareTrayHref([1, 2, 3, 4])).toBe('/players/compare?a=1&b=2');
+    expect(compareTrayHref(['x', 1, 'y', 2, 3])).toBe('/players/compare?a=1&b=2');
+  });
+
+  it('refuses anything that is not a canonical positive int4 id', () => {
+    const bad: unknown[] = [
+      '0', '-1', '01', '1.5', '2147483648', '12345678901', 'abc', '', ' 1', '1 ', '1e3', '0x1',
+      0, -1, 1.5, 2147483648, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1,
+      null, undefined, true, {}, [], { id: 1 }, ['1'], () => 1,
+    ];
+    for (const value of bad) expect(compareTrayHref([value]), String(value)).toBeNull();
+    expect(compareTrayHref([...bad, 9])).toBe('/players/compare?a=9');
+  });
+
+  it('parseCompareTray reads a JSON array of canonical ids, at most two, and treats garbage as empty', () => {
+    expect(parseCompareTray('[3,4]')).toEqual([3, 4]);
+    expect(parseCompareTray('["3","4",5]')).toEqual([3, 4]);
+    expect(parseCompareTray('[3,3,4]')).toEqual([3, 4]);
+    expect(parseCompareTray('[0,"abc",-2,7]')).toEqual([7]);
+    for (const raw of [null, '', 'not json', '{"a":1}', '3', '"3"', 'null', '{', '[', '[null]', '[[1]]']) {
+      expect(parseCompareTray(raw), String(raw)).toEqual([]);
+    }
+  });
+});
+
+describe('getGridAudienceForNav (AFLDB-ISSUE-388 3.7, D-388-2)', () => {
+  beforeEach(() => {
+    settingsDb.rows = [];
+    settingsDb.throws = undefined;
+  });
+
+  it("is 'public' only when the stored grid audience is exactly public", async () => {
+    settingsDb.rows = [{ key: 'grid_solver.audience', value: 'public' }];
+    expect(await getGridAudienceForNav()).toBe('public');
+    settingsDb.rows = [{ key: 'grid_solver.audience', value: '"public"' }];
+    expect(await getGridAudienceForNav()).toBe('public');
+  });
+
+  it("is 'omit' for every other audience, an unknown value, and an absent row", async () => {
+    for (const value of ['super_admin', 'admin', 'staff', 'Public', 'everyone', '', null, 1]) {
+      settingsDb.rows = [{ key: 'grid_solver.audience', value }];
+      expect(await getGridAudienceForNav(), String(value)).toBe('omit');
+    }
+    settingsDb.rows = [];
+    expect(await getGridAudienceForNav()).toBe('omit');
+  });
+
+  it("is 'omit' when the settings read throws, including a permission error and a dead pool", async () => {
+    for (const error of [new Error('connection terminated'), Object.assign(new Error('denied'), { code: '42501' })]) {
+      settingsDb.throws = error;
+      expect(await getGridAudienceForNav()).toBe('omit');
+    }
+  });
+
+  it('does not read the session or cookies', async () => {
+    runtime.cookiesRead = 0;
+    runtime.userRead = 0;
+    settingsDb.rows = [{ key: 'grid_solver.audience', value: 'public' }];
+    await getGridAudienceForNav();
+    expect(runtime.cookiesRead).toBe(0);
+    expect(runtime.userRead).toBe(0);
+  });
+});
+
+describe('site design coverage manifest (plan 3.3 (1))', () => {
+  const appDir = cpath.resolve(__dirname, '..', 'src', 'app');
+
+  /** Route patterns of every public page.tsx: route groups stripped, admin and beta excluded. */
+  function publicRoutes(): string[] {
+    const routes: string[] = [];
+    const walk = (dir: string, segments: string[]) => {
+      for (const entry of cfs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) {
+          walk(cpath.join(dir, entry.name), [...segments, entry.name]);
+        } else if (entry.name === 'page.tsx') {
+          const route = segments.filter((segment) => !/^\(.*\)$/.test(segment));
+          if (route[0] === 'admin' || route[0] === 'beta') continue;
+          routes.push(`/${route.join('/')}`);
+        }
+      }
+    };
+    walk(appDir, []);
+    return routes.sort();
+  }
+
+  const NON_CLASSIC: SiteDesign[] = SITE_DESIGNS.map((option) => option.value).filter((value) => value !== 'classic');
+
+  it('lists exactly the public page.tsx routes found on disk', () => {
+    expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
+  });
+
+  it('every value holds only known, non-Classic designs', () => {
+    for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
+      for (const design of designs) expect(NON_CLASSIC, `${route} ${design}`).toContain(design);
+    }
+  });
+
+  it('uncoveredRoutes returns a route that lacks the design, and none once it is covered', () => {
+    const manifest = { '/a': ['stats-desk'], '/b': [], '/c': ['stats-desk', 'club-archive'] } as const;
+    expect(uncoveredRoutes('stats-desk', manifest)).toEqual(['/b']);
+    expect(uncoveredRoutes('club-archive', manifest)).toEqual(['/a', '/b']);
+    expect(uncoveredRoutes('footy-record', manifest)).toEqual(['/a', '/b', '/c']);
+    expect(uncoveredRoutes('classic', manifest)).toEqual([]);
+    expect(uncoveredRoutes('stats-desk', { '/a': ['stats-desk'] })).toEqual([]);
+  });
+
+  it('every non-Classic design marked ready has no uncovered routes', () => {
+    for (const design of NON_CLASSIC) {
+      if (SITE_DESIGN_READINESS[design]) expect(uncoveredRoutes(design), design).toEqual([]);
+    }
+  });
+});
+// ---- END P1b nav, tray and coverage cases ----
+
 // ---- BEGIN build resolver cases (tools/build/resolve-site-design.ts) ----
 import * as bfs from 'node:fs';
 import * as bos from 'node:os';
@@ -553,3 +767,490 @@ describe('site design build input in next.config.ts (plan 3.2.2, R4-388-01, R3-3
   });
 });
 // ---- END build resolver cases ----
+
+// ---- BEGIN P1b CSS scope and token cases ----
+// AFLDB-ISSUE-388 P1b: R5-388-01 (scope grammar), R5-388-02 (specificity, no reliance on
+// source order), R5-388-03 (token completeness), LQ5-1 (fonts module out of unit-test graphs).
+// The three design files and frame.css are parsed with postcss; nothing here imports a CSS file.
+import * as sfs from 'node:fs';
+import * as spath from 'node:path';
+import { parse as parseCss } from 'postcss';
+import type { AtRule, Container, Rule } from 'postcss';
+
+const SD_ROOT = spath.resolve(__dirname, '..');
+const SD_DESIGNS = ['footy-record', 'stats-desk', 'club-archive'] as const;
+type SdFile = 'frame' | (typeof SD_DESIGNS)[number];
+type SdSpec = [number, number, number];
+
+const SD_FRAME_PREFIX = '.site-design.ds-root[data-site-design]';
+const sdPrefix = (file: SdFile): string => (
+  file === 'frame' ? SD_FRAME_PREFIX : `.site-design.ds-root.ds-${file}[data-site-design="${file}"]`
+);
+const sdBodyForm = (file: SdFile): string => `body:has(> ${sdPrefix(file)})`;
+const sdRead = (rel: string): string => sfs.readFileSync(spath.join(SD_ROOT, rel), 'utf8');
+const sdCss = (file: SdFile): string => sdRead(`src/styles/designs/${file}.css`);
+const sdNorm = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+/** The two theme-anchor families a design may put before its prefix (R5-388-01). */
+const SD_ANCHORS = [
+  { text: ":root[data-theme='dark'] ", needsPrefersMedia: false },
+  { text: ":root[data-theme='light'] ", needsPrefersMedia: false },
+  { text: ":root:not([data-theme='light']) ", needsPrefersMedia: true },
+  { text: ":root:not([data-theme='dark']) ", needsPrefersMedia: true },
+] as const;
+
+/**
+ * Classic classes a design or the frame may TARGET (never define). Anything else that is
+ * not `ds-*` or `site-design` is refused, so a rule can never reach a Classic element by
+ * accident. One reason each.
+ */
+const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
+  'consent-banner': 'a sibling of the wrapper; restyled as body:has(> prefix) > .consent-banner (plan 3.4)',
+  'consent-banner-inner': 'the banner\'s own wrapper, when a design adjusts its layout',
+  'consent-banner-actions': 'the banner\'s button row, when a design adjusts its layout',
+  btn: 'the banner buttons and Classic-fallback page bodies use it',
+  container: 'the banner and the preview banner wrap their content in it',
+  panel: 'a theme preset restyles it (themes.css:50); frame.css neutralises that',
+  split: 'a theme preset restyles it (themes.css:178); frame.css neutralises that',
+  'skip-link': 'the shell\'s first link keeps Classic\'s off-screen-until-focus behaviour',
+  'preview-banner': 'the Draft Mode banner renders inside the wrapper in Classic markup',
+  'preview-banner-inner': 'part of the preview banner',
+  'theme-toggle': 'the existing ThemeToggle (same storage key) renders in every shell',
+  'not-recorded': 'Classic-fallback page bodies mark "not recorded" with it',
+  empty: 'not-found markup is restyled by CSS only (plan 3.4)',
+};
+
+function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): string[] {
+  const out: string[] = [];
+  let rest = sdNorm(raw);
+  for (const anchor of SD_ANCHORS) {
+    if (!rest.startsWith(anchor.text)) continue;
+    if (file === 'frame') out.push(`frame.css must not use a theme anchor: ${raw}`);
+    if (anchor.needsPrefersMedia && !inPrefersMedia) {
+      out.push(`${anchor.text.trim()} is only allowed inside a prefers-color-scheme media rule: ${raw}`);
+    }
+    rest = rest.slice(anchor.text.length);
+    break;
+  }
+  const prefix = sdPrefix(file);
+  const bodyForm = sdBodyForm(file);
+  const form = rest.startsWith(bodyForm) ? bodyForm : rest.startsWith(prefix) ? prefix : null;
+  if (form === null) {
+    out.push(`selector does not begin with the file's prefix (leaky list, unscoped, bare :root/html or wrong design): ${raw}`);
+    return out;
+  }
+  const after = rest.slice(form.length);
+  const followOk = form === prefix ? /^(?:$|[ :.[])/ : /^(?:$| )/;
+  if (!followOk.test(after)) out.push(`the prefix is followed by something that is not a scoped continuation: ${raw}`);
+  if (/^\s*[+~]/.test(after)) out.push(`a sibling combinator after the prefix reaches outside the wrapper: ${raw}`);
+  if (/(^|[^\w-])(?:html|body|:root)(?![\w-])/.test(after)) out.push(`html, body or :root inside the scoped part: ${raw}`);
+  for (const match of rest.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
+    const cls = match[1];
+    if (cls.startsWith('ds-') || cls === 'site-design' || cls in SD_CLASSIC_CLASS_ALLOWLIST) continue;
+    out.push(`class .${cls} is neither ds-*, site-design nor allowlisted: ${raw}`);
+  }
+  return out;
+}
+
+function sdWalkScope(container: Container, file: SdFile, inPrefersMedia: boolean, out: string[]): void {
+  container.each((node) => {
+    if (node.type === 'comment') return;
+    if (node.type === 'atrule') {
+      const name = node.name.toLowerCase();
+      if (name === 'media' || name === 'supports') {
+        const prefers = inPrefersMedia || (name === 'media' && /prefers-color-scheme/i.test(node.params));
+        sdWalkScope(node, file, prefers, out);
+      } else if (name === 'keyframes') {
+        if (!node.params.trim().startsWith('ds-')) out.push(`@keyframes ${node.params.trim()} must be named ds-*`);
+      } else {
+        out.push(`@${node.name} is not allowed in a design stylesheet`);
+      }
+      return;
+    }
+    if (node.type === 'rule') {
+      if (node.nodes.some((child) => child.type === 'rule' || child.type === 'atrule')) {
+        out.push(`nesting inside ${sdNorm(node.selector)}`);
+      }
+      for (const selector of node.selectors) out.push(...sdCheckSelector(selector, file, inPrefersMedia));
+      if (file === 'frame') {
+        node.each((child) => {
+          if (child.type === 'decl' && child.prop.startsWith('--')) out.push(`frame.css declares custom property ${child.prop}`);
+        });
+      }
+    }
+  });
+}
+
+/** The one checker used for the real files AND the negative fixtures. */
+function sdCheckCss(css: string, file: SdFile): string[] {
+  const out: string[] = [];
+  try {
+    sdWalkScope(parseCss(css), file, false, out);
+  } catch (error) {
+    out.push(`parse error: ${(error as Error).message}`);
+  }
+  return out;
+}
+
+describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
+  it.each(['frame', ...SD_DESIGNS] as SdFile[])('%s.css obeys the scope grammar', (file) => {
+    expect(sdCheckCss(sdCss(file), file)).toEqual([]);
+  });
+
+  it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {
+    const p = sdPrefix('stats-desk');
+    const css = [
+      `${p} .ds-a, ${p} > .ds-b:hover { color: red; }`,
+      `body:has(> ${p}) > .consent-banner { --bg: #fff; }`,
+      `:root[data-theme='dark'] ${p} { --bg: #000; }`,
+      `@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) ${p} { --bg: #000; } }`,
+      `@keyframes ds-spin { from { opacity: 0; } to { opacity: 1; } }`,
+    ].join('\n');
+    expect(sdCheckCss(css, 'stats-desk')).toEqual([]);
+  });
+
+  const fp = SD_FRAME_PREFIX;
+  const dp = sdPrefix('stats-desk');
+  const negatives: Array<[string, SdFile, string, RegExp]> = [
+    ['a leaky selector list', 'frame', `${fp} .ds-a, a:hover { color: red; }`, /does not begin with the file's prefix/],
+    ['an unscoped selector', 'frame', '.ds-a { color: red; }', /does not begin with the file's prefix/],
+    ['a bare :root', 'stats-desk', ':root { --bg: red; }', /does not begin with the file's prefix/],
+    ['an html selector', 'stats-desk', 'html { color: red; }', /does not begin with the file's prefix/],
+    ['an @import', 'frame', '@import url("x.css");', /@import is not allowed/],
+    ['an @font-face', 'frame', '@font-face { font-family: x; src: url(x.woff2); }', /@font-face is not allowed/],
+    ['a non-ds keyframes name', 'frame', '@keyframes spin { from { opacity: 0; } to { opacity: 1; } }', /@keyframes spin must be named ds-/],
+    ['a non-allowlisted class', 'frame', `${fp} .btn-evil { color: red; }`, /class \.btn-evil is neither/],
+    ['a custom property in frame.css', 'frame', `${fp} { --bg: red; }`, /frame\.css declares custom property --bg/],
+    ['a theme anchor in frame.css', 'frame', `:root[data-theme='dark'] ${fp} { color: red; }`, /frame\.css must not use a theme anchor/],
+    ['the wrong design prefix in a design file', 'stats-desk', `${sdPrefix('footy-record')} { color: red; }`, /does not begin with the file's prefix/],
+    ['a prefers-only anchor outside a prefers-color-scheme media rule', 'stats-desk', `:root:not([data-theme='light']) ${dp} { --bg: red; }`, /only allowed inside a prefers-color-scheme/],
+    ['nesting', 'stats-desk', `${dp} { .ds-a { color: red; } }`, /nesting inside/],
+    ['a sibling combinator after the prefix', 'stats-desk', `${dp} + .ds-a { color: red; }`, /sibling combinator/],
+    ['html inside the scoped part', 'stats-desk', `${dp} html { color: red; }`, /html, body or :root inside the scoped part/],
+    ['a prefix glued to an identifier', 'stats-desk', `${dp}x .ds-a { color: red; }`, /not a scoped continuation/],
+    ['another at-rule (@layer)', 'stats-desk', `@layer base { ${dp} { color: red; } }`, /@layer is not allowed/],
+  ];
+
+  it.each(negatives)('refuses %s', (_name, file, css, expected) => {
+    const found = sdCheckCss(css, file);
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.join('\n')).toMatch(expected);
+  });
+
+  it('each shell imports its own design css and the registry imports frame.css', () => {
+    for (const design of SD_DESIGNS) {
+      const shell = sdRead(`src/components/site-design/${design}/Shell.tsx`);
+      expect(shell).toContain(`@/styles/designs/${design}.css`);
+      for (const other of SD_DESIGNS.filter((d) => d !== design)) {
+        expect(shell).not.toContain(`@/styles/designs/${other}.css`);
+      }
+    }
+    expect(sdRead('src/components/site-design/shells.tsx')).toContain('@/styles/designs/frame.css');
+  });
+
+  it('design markup never uses a class a theme or layout preset restyles', () => {
+    const files: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of sfs.readdirSync(spath.join(SD_ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) walk(rel);
+        else if (/\.tsx?$/.test(entry.name)) files.push(rel);
+      }
+    };
+    walk('src/components/site-design');
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const text = sdRead(file);
+      expect(text, file).not.toMatch(/(?<![\w-])layout-(?:shell|nav|main)(?![\w-])/);
+      expect(text, file).not.toMatch(/className=\{?[`'"][^`'"]*(?<![\w-])(?:panel|split)(?![\w-])/);
+    }
+  });
+});
+
+// ---- specificity (R5-388-02) ----
+// Computed from the selector text. The exact-prefix rule above fixes the floor (frame
+// 0,3,0 / body 0,3,1; designs 0,4,0 / body 0,4,1); this proves it against the presets.
+function sdSplitTop(list: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i += 1) {
+    if (list[i] === '(' || list[i] === '[') depth += 1;
+    else if (list[i] === ')' || list[i] === ']') depth -= 1;
+    else if (list[i] === ',' && depth === 0) {
+      parts.push(list.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(list.slice(start));
+  return parts;
+}
+
+function sdCmp(a: SdSpec, b: SdSpec): number {
+  return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
+
+function sdSpecificity(selector: string): SdSpec {
+  let s = selector.replace(/"[^"]*"|'[^']*'/g, '""');
+  let a = 0;
+  let b = 0;
+  let c = 0;
+  for (;;) {
+    const m = /:(not|is|has|where|matches)\(/.exec(s);
+    if (!m) break;
+    const innerStart = m.index + m[0].length;
+    let depth = 1;
+    let i = innerStart;
+    while (i < s.length && depth > 0) {
+      if (s[i] === '(') depth += 1;
+      else if (s[i] === ')') depth -= 1;
+      i += 1;
+    }
+    const inner = s.slice(innerStart, i - 1);
+    s = s.slice(0, m.index) + ' ' + s.slice(i);
+    if (m[1] === 'where') continue;
+    let best: SdSpec = [0, 0, 0];
+    for (const part of sdSplitTop(inner)) {
+      const spec = sdSpecificity(part.replace(/^\s*[>+~]\s*/, ''));
+      if (sdCmp(spec, best) > 0) best = spec;
+    }
+    a += best[0];
+    b += best[1];
+    c += best[2];
+  }
+  s = s.replace(/\[[^\]]*\]/g, () => { b += 1; return ' '; });
+  s = s.replace(/#[\w-]+/g, () => { a += 1; return ' '; });
+  s = s.replace(/\.[\w-]+/g, () => { b += 1; return ' '; });
+  s = s.replace(/::[\w-]+/g, () => { c += 1; return ' '; });
+  s = s.replace(/:[\w-]+/g, () => { b += 1; return ' '; });
+  s = s.replace(/[A-Za-z][\w-]*/g, () => { c += 1; return ' '; });
+  return [a, b, c];
+}
+
+type SdSelector = { selector: string; rule: Rule; tokenOnly: boolean };
+
+function sdSelectors(css: string): SdSelector[] {
+  const out: SdSelector[] = [];
+  parseCss(css).walkRules((rule) => {
+    const parent = rule.parent;
+    if (parent?.type === 'atrule' && (parent as AtRule).name.toLowerCase().endsWith('keyframes')) return;
+    let declarations = 0;
+    let custom = 0;
+    rule.each((child) => {
+      if (child.type !== 'decl') return;
+      declarations += 1;
+      if (child.prop.startsWith('--')) custom += 1;
+    });
+    for (const selector of rule.selectors) {
+      out.push({ selector: sdNorm(selector), rule, tokenOnly: declarations > 0 && declarations === custom });
+    }
+  });
+  return out;
+}
+
+describe('P1b design CSS specificity (R5-388-02)', () => {
+  it('the specificity calculator is right on the forms that matter', () => {
+    expect(sdSpecificity(SD_FRAME_PREFIX)).toEqual([0, 3, 0]);
+    expect(sdSpecificity(sdBodyForm('frame'))).toEqual([0, 3, 1]);
+    expect(sdSpecificity(sdPrefix('stats-desk'))).toEqual([0, 4, 0]);
+    expect(sdSpecificity(sdBodyForm('stats-desk'))).toEqual([0, 4, 1]);
+    expect(sdSpecificity(`:root[data-theme='dark'] ${sdPrefix('stats-desk')}`)).toEqual([0, 6, 0]);
+    expect(sdSpecificity(`:root:not([data-theme='light']) ${sdPrefix('stats-desk')}`)).toEqual([0, 6, 0]);
+    expect(sdSpecificity(":root[data-site-theme='data-dense'] body")).toEqual([0, 2, 1]);
+    expect(sdSpecificity(":root[data-site-theme='modern'] .panel")).toEqual([0, 3, 0]);
+    expect(sdSpecificity(':where(.a) .b:not(.c, #d)')).toEqual([1, 1, 0]);
+  });
+
+  it('frame.css is at least 0,3,0 everywhere and body rules at least 0,3,1', () => {
+    const selectors = sdSelectors(sdCss('frame'));
+    expect(selectors.length).toBeGreaterThan(0);
+    for (const { selector } of selectors) {
+      const spec = sdSpecificity(selector);
+      expect(sdCmp(spec, [0, 3, 0]), selector).toBeGreaterThanOrEqual(0);
+      if (selector.startsWith('body:')) expect(sdCmp(spec, [0, 3, 1]), selector).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it.each(SD_DESIGNS)('%s.css is at least 0,4,0 everywhere and beats frame.css at the same anchor', (design) => {
+    const selectors = sdSelectors(sdCss(design));
+    expect(selectors.length).toBeGreaterThan(0);
+    for (const { selector } of selectors) {
+      expect(sdCmp(sdSpecificity(selector), [0, 4, 0]), selector).toBeGreaterThanOrEqual(0);
+    }
+    expect(sdCmp(sdSpecificity(sdPrefix(design)), sdSpecificity(SD_FRAME_PREFIX))).toBeGreaterThan(0);
+    expect(sdCmp(sdSpecificity(sdBodyForm(design)), sdSpecificity(sdBodyForm('frame')))).toBeGreaterThan(0);
+  });
+
+  it('every frame rule that can reach a preset-styled element out-specifies the preset rule', () => {
+    const presets = [
+      ...sdSelectors(sdRead('src/styles/themes.css')),
+      ...sdSelectors(sdRead('src/styles/layouts.css')),
+    ].filter((entry) => !entry.tokenOnly);
+    // What reaches below <html> in the presets: `body`, `.panel`, `.split` (themes.css), and the
+    // sidebar structure (layouts.css: .layout-*, .container.layout-shell), which design markup never uses.
+    const reachable = presets.filter((entry) => /(?:^|[ >])(?:body|\.panel|\.split)$/.test(entry.selector));
+    expect(reachable.map((entry) => entry.selector.replace(/^:root\[data-site-theme='[a-z-]+'\] /, ''))).toEqual([
+      '.panel',
+      'body',
+      '.split',
+    ]);
+    const maxReach = reachable.reduce<SdSpec>((max, entry) => {
+      const spec = sdSpecificity(entry.selector);
+      return sdCmp(spec, max) > 0 ? spec : max;
+    }, [0, 0, 0]);
+    expect(sdCmp(maxReach, [0, 3, 0])).toBeLessThanOrEqual(0);
+    const frame = sdSelectors(sdCss('frame'));
+    for (const { selector } of frame) {
+      if (!/(?:^|[ >])(?:\.panel|\.split)$/.test(selector) && !/^body:has\(/.test(selector)) continue;
+      const floor = selector.startsWith('body:has(') ? [0, 2, 1] as SdSpec : [0, 3, 0] as SdSpec;
+      expect(sdCmp(sdSpecificity(selector), floor), selector).toBeGreaterThan(0);
+    }
+    // Every other preset rule is either a token declaration or keyed on the sidebar classes.
+    for (const entry of presets.filter((p) => !reachable.includes(p))) {
+      expect(entry.selector, entry.selector).toMatch(/layout-(?:shell|nav|main)|\[data-site-layout=/);
+    }
+  });
+});
+
+// ---- token completeness (R5-388-03) ----
+function sdCustomProps(rule: Rule): string[] {
+  const props: string[] = [];
+  rule.each((child) => {
+    if (child.type === 'decl' && child.prop.startsWith('--')) props.push(child.prop);
+  });
+  return props;
+}
+
+/** Every custom property Classic declares under a :root selector, and those a Classic dark block sets. */
+function sdClassicTokens(): { all: Set<string>; dark: Set<string> } {
+  const all = new Set<string>();
+  const dark = new Set<string>();
+  for (const file of ['globals.css', 'themes.css', 'layouts.css']) {
+    parseCss(sdRead(`src/styles/${file}`)).walkRules((rule) => {
+      if (!rule.selectors.some((s) => /(^|[^\w-]):root(?![\w-])/.test(s))) return;
+      const isDark = rule.selectors.some((s) => s.includes("[data-theme='dark']") || s.includes(":not([data-theme='light'])"));
+      for (const prop of sdCustomProps(rule)) {
+        all.add(prop);
+        if (isDark) dark.add(prop);
+      }
+    });
+  }
+  return { all, dark };
+}
+
+/** The custom properties declared by the rules whose selector list includes `selectorText`. */
+function sdDeclared(css: string, selectorText: string, where: 'top' | 'dark-media'): Set<string> {
+  const props = new Set<string>();
+  parseCss(css).walkRules((rule) => {
+    const parent = rule.parent;
+    const top = parent?.type === 'root';
+    const darkMedia = parent?.type === 'atrule'
+      && (parent as AtRule).name.toLowerCase() === 'media'
+      && /prefers-color-scheme:\s*dark/i.test((parent as AtRule).params);
+    if (where === 'top' ? !top : !darkMedia) return;
+    if (!rule.selectors.map(sdNorm).includes(selectorText)) return;
+    for (const prop of sdCustomProps(rule)) props.add(prop);
+  });
+  return props;
+}
+
+describe('P1b design token completeness (R5-388-03)', () => {
+  const classic = sdClassicTokens();
+
+  it('finds the Classic token set (a floor, so a broken scan cannot pass vacuously)', () => {
+    expect(classic.all.size).toBeGreaterThanOrEqual(28);
+    for (const token of ['--bg', '--win', '--edge-shadow', '--font-sans', '--measure', '--gutter', '--header-h', '--radius-pill']) {
+      expect(classic.all.has(token), token).toBe(true);
+    }
+    expect(classic.dark.size).toBeGreaterThanOrEqual(18);
+    expect(classic.dark.has('--win')).toBe(true);
+    expect(classic.dark.has('--font-sans')).toBe(false);
+  });
+
+  it.each(SD_DESIGNS)('%s declares every Classic token in its light rules (wrapper, body, consent banner)', (design) => {
+    const css = sdCss(design);
+    const prefix = sdPrefix(design);
+    const body = sdBodyForm(design);
+    for (const selector of [prefix, body, `${body} > .consent-banner`]) {
+      const declared = sdDeclared(css, selector, 'top');
+      const missing = [...classic.all].filter((token) => !declared.has(token));
+      expect(missing, `${design} light ${selector}`).toEqual([]);
+    }
+  });
+
+  it.each(SD_DESIGNS)('%s declares every Classic dark token on BOTH dark paths', (design) => {
+    const css = sdCss(design);
+    const prefix = sdPrefix(design);
+    const body = sdBodyForm(design);
+    for (const target of [prefix, body, `${body} > .consent-banner`]) {
+      const stored = sdDeclared(css, `:root[data-theme='dark'] ${target}`, 'top');
+      const system = sdDeclared(css, `:root:not([data-theme='light']) ${target}`, 'dark-media');
+      expect([...classic.dark].filter((token) => !stored.has(token)), `${design} stored dark ${target}`).toEqual([]);
+      expect([...classic.dark].filter((token) => !system.has(token)), `${design} system dark ${target}`).toEqual([]);
+    }
+  });
+
+  it.each(SD_DESIGNS)('%s declares every --ds-* token that frame.css reads', (design) => {
+    const wanted = new Set([...sdCss('frame').matchAll(/var\((--ds-[\w-]+)/g)].map((m) => m[1]));
+    expect(wanted.size).toBeGreaterThan(0);
+    for (const selector of [sdPrefix(design), sdBodyForm(design)]) {
+      const declared = sdDeclared(sdCss(design), selector, 'top');
+      expect([...wanted].filter((token) => !declared.has(token)), `${design} ${selector}`).toEqual([]);
+    }
+  });
+
+  it('the completeness check can fail (a design missing --win is reported)', () => {
+    const css = `${sdPrefix('stats-desk')} { --bg: #fff; }`;
+    const declared = sdDeclared(css, sdPrefix('stats-desk'), 'top');
+    expect([...classic.all].filter((token) => !declared.has(token))).toContain('--win');
+  });
+});
+
+// ---- fonts (LQ5-1, R5-388-07, LQ5-2) ----
+describe('P1b design fonts module (LQ5-1)', () => {
+  const importOfFonts = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s*)['"][^'"]*site-design-fonts['"]/m;
+
+  it('is imported by src/app/layout.tsx and by nothing under src/components (or anywhere else)', () => {
+    const importers: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of sfs.readdirSync(spath.join(SD_ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) walk(rel);
+        else if (/\.(?:ts|tsx|js|jsx|mjs)$/.test(entry.name) && importOfFonts.test(sdRead(rel))) importers.push(rel);
+      }
+    };
+    walk('src');
+    expect(importers).toEqual(['src/app/layout.tsx']);
+    expect(importers.filter((file) => file.startsWith('src/components/'))).toEqual([]);
+  });
+
+  it('every font call is self-hosted, swap, latin and preload: false with its own --font-ds-* variable', () => {
+    const text = sdRead('src/lib/site-design-fonts.ts');
+    const calls = [...text.matchAll(/=\s*([A-Z][A-Za-z0-9_]*)\(\{([\s\S]*?)\n\}\);/g)];
+    expect(calls.map((call) => call[1])).toEqual([
+      'Barlow_Condensed',
+      'Barlow',
+      'Source_Serif_4',
+      'IBM_Plex_Sans',
+      'IBM_Plex_Mono',
+      'Libre_Caslon_Text',
+      'Libre_Caslon_Text',
+      'Libre_Franklin',
+      'Courier_Prime',
+    ]);
+    const variables = new Set<string>();
+    for (const call of calls) {
+      const body = call[2];
+      expect(body, call[1]).toMatch(/preload:\s*false/);
+      expect(body, call[1]).toMatch(/display:\s*'swap'/);
+      expect(body, call[1]).toMatch(/subsets:\s*\['latin'\]/);
+      const variable = /variable:\s*'(--font-ds-[\w-]+)'/.exec(body);
+      expect(variable, call[1]).not.toBeNull();
+      variables.add(variable![1]);
+    }
+    expect(variables.size).toBe(calls.length);
+    expect(text).not.toMatch(/preload:\s*true/);
+    expect(text).toContain('export function designFontClass(design: Exclude<SiteDesign, \'classic\'>): string');
+  });
+});
+// ---- END P1b CSS scope and token cases ----

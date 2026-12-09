@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Footy Record (AFLDB-ISSUE-388, P1b). "A match-day programme": paper, ink,
+   one brick-red accent, square corners. Palette and type from
+   issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 2.
+
+   PLACEHOLDER STYLES (step S2): this file declares the complete token set and
+   the body / consent-banner rules; the Footy Record shell worker (S3) adds the
+   masthead, section bar and menu rules below, all under the same prefix.
+
+   Scope grammar (tests/site-design.test.ts, R5-388-01/-02/-03):
+   - prefix  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]  (0,4,0)
+   - body form  body:has(> <prefix>)  (0,4,1)
+   - dark: BOTH `:root[data-theme='dark'] <prefix>` and, inside
+     `@media (prefers-color-scheme: dark)`, `:root:not([data-theme='light'])
+     <prefix>`, the same three paths as Classic (globals.css:70-122);
+   - every class defined here starts `ds-`; Classic classes are only TARGETED
+     (`.consent-banner`), never defined;
+   - the tokens are declared on the wrapper, on `body` and on the consent
+     banner (a sibling of the wrapper that reads them), so no preset reaches any
+     of them. Font tokens use `var(--x, fallback)` so a missing variable class
+     (the banner and body sit outside the wrapper) never invalidates them.
+
+   The dark palette is DERIVED from the light one (no dark reference exists);
+   text pairs keep at least 4.5:1. It is approved by captures only.
+   ========================================================================== */
+
+/* Light tokens ---------------------------------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] {
+  --bg:            #f6f1e7;
+  --bg-subtle:     #efe8da;
+  --bg-raised:     #fffdf8;
+  --bg-hover:      #e9e1d0;
+  --border:        #d8cfbd;
+  --border-strong: #c9c0ad;
+
+  --text:          #1b1a17;
+  --text-muted:    #4a453c;
+  --text-faint:    #5a544a;
+  --text-invert:   #ffffff;
+
+  --edge-shadow:   rgba(27, 26, 23, 0.24);
+
+  --accent:        #a3221b;
+  --accent-hover:  #7d1812;
+  --accent-subtle: #ecd9d3;
+  --focus:         #1f4fd6;
+
+  --win:           #2f6b2f;
+  --loss:          #9c2a22;
+  --draw:          #8a6410;
+
+  /* Square corners (SPEC section 2). */
+  --radius:        0;
+  --radius-lg:     0;
+  --radius-pill:   999px;
+
+  /* Barlow Condensed is the display face, so Classic's heading rule (which
+     reads --font-serif) sets headings in it. Source Serif 4 is the editorial
+     body face (--ds-font-editorial). */
+  --font-serif: var(--font-ds-barlow-condensed, "Arial Narrow"), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans:  var(--font-ds-barlow, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --ds-font-editorial: var(--font-ds-source-serif, Georgia), Georgia, "Times New Roman", serif;
+
+  --measure: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --anchor-offset: 5rem;
+  --header-h: 4.5rem;
+
+  --ds-text-size: 16px;
+  --ds-text-leading: 1.55;
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: 0.005em;
+  --ds-heading-leading: 1.1;
+}
+
+/* The same tokens on `body` and on the consent banner. A separate rule from the
+   wrapper's: a browser without `:has()` drops this whole rule, and must not
+   take the wrapper's tokens with it. */
+body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]),
+body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) > .consent-banner {
+  --bg:            #f6f1e7;
+  --bg-subtle:     #efe8da;
+  --bg-raised:     #fffdf8;
+  --bg-hover:      #e9e1d0;
+  --border:        #d8cfbd;
+  --border-strong: #c9c0ad;
+
+  --text:          #1b1a17;
+  --text-muted:    #4a453c;
+  --text-faint:    #5a544a;
+  --text-invert:   #ffffff;
+
+  --edge-shadow:   rgba(27, 26, 23, 0.24);
+
+  --accent:        #a3221b;
+  --accent-hover:  #7d1812;
+  --accent-subtle: #ecd9d3;
+  --focus:         #1f4fd6;
+
+  --win:           #2f6b2f;
+  --loss:          #9c2a22;
+  --draw:          #8a6410;
+
+  /* Square corners (SPEC section 2). */
+  --radius:        0;
+  --radius-lg:     0;
+  --radius-pill:   999px;
+
+  /* Barlow Condensed is the display face, so Classic's heading rule (which
+     reads --font-serif) sets headings in it. Source Serif 4 is the editorial
+     body face (--ds-font-editorial). */
+  --font-serif: var(--font-ds-barlow-condensed, "Arial Narrow"), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans:  var(--font-ds-barlow, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --ds-font-editorial: var(--font-ds-source-serif, Georgia), Georgia, "Times New Roman", serif;
+
+  --measure: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --anchor-offset: 5rem;
+  --header-h: 4.5rem;
+
+  --ds-text-size: 16px;
+  --ds-text-leading: 1.55;
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: 0.005em;
+  --ds-heading-leading: 1.1;
+}
+
+/* Dark tokens, system preference (nothing stored) ------------------------ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] {
+    --bg:            #14120f;
+    --bg-subtle:     #1b1814;
+    --bg-raised:     #211e19;
+    --bg-hover:      #2a261f;
+    --border:        #3a352c;
+    --border-strong: #544d41;
+    --edge-shadow:   rgba(239, 233, 219, 0.16);
+
+    --text:          #efe9db;
+    --text-muted:    #c3baa8;
+    --text-faint:    #a39a88;
+    --text-invert:   #14120f;
+
+    --accent:        #e8695f;
+    --accent-hover:  #f08a82;
+    --accent-subtle: #3a1d1a;
+    /* The dark section bar in Footy Record uses #ffd24a for its outline. */
+    --focus:         #ffd24a;
+
+    --win:           #79b56a;
+    --loss:          #e8695f;
+    --draw:          #d6ad4c;
+  }
+
+  :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]),
+  :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) > .consent-banner {
+    --bg:            #14120f;
+    --bg-subtle:     #1b1814;
+    --bg-raised:     #211e19;
+    --bg-hover:      #2a261f;
+    --border:        #3a352c;
+    --border-strong: #544d41;
+    --edge-shadow:   rgba(239, 233, 219, 0.16);
+
+    --text:          #efe9db;
+    --text-muted:    #c3baa8;
+    --text-faint:    #a39a88;
+    --text-invert:   #14120f;
+
+    --accent:        #e8695f;
+    --accent-hover:  #f08a82;
+    --accent-subtle: #3a1d1a;
+    /* The dark section bar in Footy Record uses #ffd24a for its outline. */
+    --focus:         #ffd24a;
+
+    --win:           #79b56a;
+    --loss:          #e8695f;
+    --draw:          #d6ad4c;
+  }
+}
+
+/* Dark tokens, stored choice (always wins) ------------------------------- */
+:root[data-theme='dark'] .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] {
+  --bg:            #14120f;
+  --bg-subtle:     #1b1814;
+  --bg-raised:     #211e19;
+  --bg-hover:      #2a261f;
+  --border:        #3a352c;
+  --border-strong: #544d41;
+  --edge-shadow:   rgba(239, 233, 219, 0.16);
+
+  --text:          #efe9db;
+  --text-muted:    #c3baa8;
+  --text-faint:    #a39a88;
+  --text-invert:   #14120f;
+
+  --accent:        #e8695f;
+  --accent-hover:  #f08a82;
+  --accent-subtle: #3a1d1a;
+  --focus:         #ffd24a;
+
+  --win:           #79b56a;
+  --loss:          #e8695f;
+  --draw:          #d6ad4c;
+}
+
+:root[data-theme='dark'] body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]),
+:root[data-theme='dark'] body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) > .consent-banner {
+  --bg:            #14120f;
+  --bg-subtle:     #1b1814;
+  --bg-raised:     #211e19;
+  --bg-hover:      #2a261f;
+  --border:        #3a352c;
+  --border-strong: #544d41;
+  --edge-shadow:   rgba(239, 233, 219, 0.16);
+
+  --text:          #efe9db;
+  --text-muted:    #c3baa8;
+  --text-faint:    #a39a88;
+  --text-invert:   #14120f;
+
+  --accent:        #e8695f;
+  --accent-hover:  #f08a82;
+  --accent-subtle: #3a1d1a;
+  --focus:         #ffd24a;
+
+  --win:           #79b56a;
+  --loss:          #e8695f;
+  --draw:          #d6ad4c;
+}
+
+/* Body and consent banner (both outside the wrapper) --------------------- */
+body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The banner reads --bg, --text, --border-strong, --accent, --text-invert,
+   --radius and --font-sans, plus --measure and --gutter through `.container`;
+   all are redeclared above, so a theme preset cannot turn it blue or round. */
+body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) > .consent-banner {
+  font-family: var(--font-sans);
+}

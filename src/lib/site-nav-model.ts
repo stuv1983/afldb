@@ -16,6 +16,8 @@
  * asserts parity against what the masthead actually renders.
  */
 
+import type { SiteDesign } from '@/lib/site-design-names';
+
 export type NavItem = { href: string; label: string };
 
 export const PRIMARY_NAV: NavItem[] = [
@@ -133,4 +135,99 @@ export function isCurrentSection(pathname: string, href: string): boolean {
   // "Home" tab; matching by prefix would keep Home lit on every page below.
   if (href === '/' || href === '/aflw') return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+// ---- AFLDB-ISSUE-388 (P1b): tools, design labels and the compare tray ----
+
+/**
+ * What a non-Classic shell may know about the Grid Solver's audience: the
+ * entry is shown only for `'public'`; every other stored audience, and any
+ * failure to read it, is `'omit'` (staff use `/admin/grid-solver`).
+ */
+export type GridNavAudience = 'public' | 'omit';
+
+/** A tool destination shown beside the primary nav; `audienceGated` items follow the Grid Solver audience. */
+export type ToolNavItem = NavItem & { audienceGated?: true };
+
+export const TOOL_NAV: ToolNavItem[] = [
+  { href: '/search', label: 'Search' },
+  { href: '/players/compare', label: 'Compare' },
+  { href: '/grid-solver', label: 'Grid Solver', audienceGated: true },
+];
+
+/** `TOOL_NAV` as a shell should render it: the Grid Solver only when its audience is public. */
+export function toolNavFor(audience: GridNavAudience): NavItem[] {
+  return TOOL_NAV
+    .filter((item) => !item.audienceGated || audience === 'public')
+    .map(({ href, label }) => ({ href, label }));
+}
+
+/**
+ * Design-specific nav labels, keyed by href. Hrefs still come only from the
+ * lists above; this map changes wording, never destinations. Classic never
+ * relabels, so it is not a key.
+ */
+export const DESIGN_NAV_LABELS: Record<Exclude<SiteDesign, 'classic'>, Partial<Record<string, string>>> = {
+  'footy-record': {},
+  'stats-desk': { '/': 'VFL/AFL' },
+  'club-archive': { '/players': 'People', '/venues': 'Grounds', '/draft': 'Drafts' },
+};
+
+/** The label a design shows for a nav item; falls back to the item's own label (always, for Classic). */
+export function designNavLabel(design: SiteDesign, item: NavItem): string {
+  if (design === 'classic') return item.label;
+  return DESIGN_NAV_LABELS[design][item.href] ?? item.label;
+}
+
+/** `localStorage` key holding the compare tray's player ids (a JSON array, at most two). */
+export const COMPARE_TRAY_STORAGE_KEY = 'afldb-compare';
+
+const MAX_INT4 = 2_147_483_647;
+const CANONICAL_ID = /^[1-9][0-9]{0,9}$/;
+
+/** A canonical positive int4 player id, or null. Accepts a number or its canonical decimal string. */
+function canonicalTrayId(value: unknown): number | null {
+  if (typeof value === 'number') {
+    return Number.isSafeInteger(value) && value >= 1 && value <= MAX_INT4 ? value : null;
+  }
+  if (typeof value === 'string' && CANONICAL_ID.test(value)) {
+    const id = Number(value);
+    return id <= MAX_INT4 ? id : null;
+  }
+  return null;
+}
+
+/** Valid ids in first-seen order, de-duplicated, at most two (the compare page takes `a` and `b`). */
+function trayIds(values: readonly unknown[]): number[] {
+  const ids: number[] = [];
+  for (const value of values) {
+    const id = canonicalTrayId(value);
+    if (id !== null && !ids.includes(id)) ids.push(id);
+    if (ids.length === 2) break;
+  }
+  return ids;
+}
+
+/**
+ * `/players/compare?a=<id>&b=<id>` for two valid ids, `?a=<id>` for one (the
+ * compare page pre-fills the first picker from a lone `a`), null for none.
+ * Ids are player ids, never names (AFLDB-ISSUE-388 D-388-4).
+ */
+export function compareTrayHref(ids: readonly unknown[]): string | null {
+  const valid = trayIds(ids);
+  if (valid.length === 0) return null;
+  return valid.length === 1
+    ? `/players/compare?a=${valid[0]}`
+    : `/players/compare?a=${valid[0]}&b=${valid[1]}`;
+}
+
+/** The stored tray value as canonical ids; anything that is not a JSON array of them is []. */
+export function parseCompareTray(raw: string | null): number[] {
+  if (raw === null) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? trayIds(parsed) : [];
+  } catch {
+    return [];
+  }
 }
