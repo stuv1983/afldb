@@ -1206,6 +1206,31 @@ describe('P1b design token completeness (R5-388-03)', () => {
   });
 });
 
+// ---- consent banner placement (PR #45 review R3) ----
+describe('P1b consent banner bottom edge (R3)', () => {
+  /** `bottom` declarations on the design's banner rule: [media condition or '', value]. */
+  const bannerBottoms = (design: (typeof SD_DESIGNS)[number]): Array<[string, string]> => {
+    const banner = sdNorm(`${sdBodyForm(design)} > .consent-banner`);
+    const found: Array<[string, string]> = [];
+    parseCss(sdCss(design)).walkDecls('bottom', (decl) => {
+      const rule = decl.parent as Rule;
+      if (!rule.selectors?.map(sdNorm).includes(banner)) return;
+      const media = rule.parent?.type === 'atrule' ? (rule.parent as AtRule).params : '';
+      found.push([sdNorm(media), decl.value]);
+    });
+    return found;
+  };
+
+  // Classic's globals.css lifts the banner by `--tabbar-height` at 640px and narrower, above its own tab bar.
+  it.each(['footy-record', 'club-archive'] as const)('%s (no bottom bar) resets it to 0 outside any media query', (design) => {
+    expect(bannerBottoms(design)).toContainEqual(['', '0']);
+  });
+
+  it('stats-desk puts it on its bottom tabs where they show', () => {
+    expect(bannerBottoms('stats-desk').some(([media, value]) => /max-width/.test(media) && /--tabbar-height/.test(value))).toBe(true);
+  });
+});
+
 // ---- fonts (LQ5-1, R5-388-07, LQ5-2) ----
 describe('P1b design fonts module (LQ5-1)', () => {
   const importOfFonts = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s*)['"][^'"]*site-design-fonts['"]/m;

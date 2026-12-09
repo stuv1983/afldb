@@ -614,9 +614,14 @@ async function captureRoute(
       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
     }
     await expectFrame(page, design, route);
+    // R3: in a design frame (preview or live), wherever the consent banner shows, its bottom edge is checked.
+    const bannerPlacement = MODE !== 'classic' && consentShown && (await page.locator('.site-design').count()) > 0
+      ? await expectConsentBannerPlacement(page, design, `${design} at ${viewport().width} ${route.path} ${theme}`)
+      : null;
 
     await snap(page, { design, name: route.name, themeLabel: theme, banner }, probe, status, {
       consentBannerShown: consentShown,
+      bannerPlacement,
     });
     if (MODE === 'live' && route.name === 'unmatched') {
       const verdict = hydrationVerdict(probe);
@@ -717,8 +722,10 @@ async function captureConsent(browser: Browser, design: string, state: StorageSt
     await withCtx(browser, 'admin', theme, state, { consent: 'unanswered' }, async (context) => {
       const { page, probe, status } = await openPage(context, home, design);
       await expect(page.locator('.consent-banner'), 'consent banner (unanswered)').toBeVisible();
+      const bannerPlacement = await expectConsentBannerPlacement(page, design, `${design} at ${viewport().width} state consent ${theme}`);
       await snap(page, { design, name: home.name, themeLabel: theme, state: 'consent' }, probe, status, {
         consent: 'unanswered',
+        bannerPlacement,
         ...(await stateMeta(page)),
       });
     });
@@ -823,6 +830,140 @@ async function captureEnded(browser: Browser, design: string, state: StorageStat
       ...(await stateMeta(page)),
     });
   });
+}
+
+// ---------------------------------------------------------------------------
+// Banner placement and menu closing (PR #45 review findings R1-R3)
+// ---------------------------------------------------------------------------
+
+/**
+ * R3: the consent banner sits flush on the viewport bottom in a design with no fixed bottom bar, and on the top edge
+ * of Stats Desk's bottom tabs where they show (760px and narrower). Classic's own rule lifts it by the tab bar height
+ * at 640px and narrower; a design that forgets to reset it leaves page content showing underneath.
+ */
+async function expectConsentBannerPlacement(page: Page, design: string, label: string): Promise<Record<string, unknown>> {
+  const m = await page.evaluate(() => {
+    const banner = document.querySelector('.consent-banner');
+    const tabs = document.querySelector('.site-design [data-ds-tabs]');
+    const tabsShown = !!tabs && getComputedStyle(tabs).display !== 'none' && tabs.getBoundingClientRect().height > 0;
+    return {
+      bannerBottom: banner ? banner.getBoundingClientRect().bottom : null,
+      tabsTop: tabsShown ? tabs!.getBoundingClientRect().top : null,
+      viewportBottom: window.innerHeight,
+    };
+  });
+  expect(m.bannerBottom, `${label}: consent banner present`).not.toBeNull();
+  if (design === 'stats-desk' && viewport().width <= 760) {
+    expect(m.tabsTop, `${label}: Stats Desk bottom tabs show at ${viewport().width}`).not.toBeNull();
+  }
+  const against = m.tabsTop === null ? 'viewport bottom' : 'bottom tabs top';
+  const target = m.tabsTop ?? m.viewportBottom;
+  expect(
+    Math.abs(m.bannerBottom! - target),
+    `${label}: consent banner bottom ${m.bannerBottom} px vs ${against} ${target} px (R3)`,
+  ).toBeLessThan(1);
+  return { ...m, against };
+}
+
+/** The toggle's panel, and the visible link inside it whose pathname is the page's own, if any. */
+async function currentLinkIn(page: Page, panelId: string) {
+  const links = page.locator(`[id="${panelId}"] a[href]:visible`);
+  const count = await links.count();
+  for (let i = 0; i < count; i++) {
+    const same = await links.nth(i).evaluate((a) => new URL((a as HTMLAnchorElement).href).pathname === location.pathname);
+    if (same) return links.nth(i);
+  }
+  return null;
+}
+
+/**
+ * R1: a tap on a link inside an open menu panel closes it even when the pathname does not change (Search from
+ * `/search?q=…`, Players on `/players`), where no pathname-driven reset can. Every visible toggle is tried on both
+ * routes; Stats Desk must have had at least one panel tested, so the check cannot pass vacuously.
+ */
+async function checkCurrentLinkCloses(browser: Browser, design: string, state: StorageState): Promise<void> {
+  const vp = viewport();
+  const tested: Array<Record<string, string>> = [];
+  const routes: CaptureRoute[] = [
+    { name: 'players', path: '/players', audience: 'public', expect: 200 },
+    { name: 'search-carlton', path: '/search?q=carlton', audience: 'public', expect: 200 },
+  ];
+  await withCtx(browser, 'admin', 'light', state, {}, async (context) => {
+    for (const route of routes) {
+      const { page } = await openPage(context, route, design);
+      for (const name of await visibleToggleNames(page)) {
+        await page.goto(route.path, { waitUntil: 'load' });
+        await settle(page);
+        await openToggle(page, name);
+        const toggle = toggleFor(page, name);
+        const panelId = (await toggle.getAttribute('aria-controls')) ?? '';
+        const link = await currentLinkIn(page, panelId);
+        if (!link) continue;
+        const href = (await link.getAttribute('href')) ?? '';
+        await link.click({ timeout: 5_000 });
+        await settle(page);
+        const label = `${design} at ${vp.width} on ${route.path}: "${name}" after a tap on its link ${href} (R1)`;
+        await expect(toggle, `${label}: aria-expanded`).toHaveAttribute('aria-expanded', 'false');
+        await expect(page.locator(`[id="${panelId}"]`), `${label}: panel hidden`).toBeHidden();
+        tested.push({ route: route.path, toggle: name, href });
+      }
+      await page.close();
+    }
+  });
+  mergeJson(metaFileFor(design, vp), (json) => {
+    json.currentLinkCloses = tested;
+  });
+  if (design === 'stats-desk') {
+    expect(tested.length, `${design} at ${vp.width}: at least one panel with a current-page link was tested`).toBeGreaterThan(0);
+  }
+}
+
+/**
+ * R2: open a menu on `/`, follow a link in the page body (a client navigation), go Back: every toggle is closed.
+ * A marker on `window` proves both moves were client navigations (a full load would reset the state anyway).
+ */
+async function checkBackKeepsMenusClosed(browser: Browser, design: string, state: StorageState): Promise<void> {
+  const vp = viewport();
+  const home = homeRoute();
+  const tested: Array<Record<string, string>> = [];
+  await withCtx(browser, 'admin', 'light', state, {}, async (context) => {
+    const { page } = await openPage(context, home, design);
+    for (const name of await visibleToggleNames(page)) {
+      await page.goto(home.path, { waitUntil: 'load' });
+      await settle(page);
+      await openToggle(page, name);
+      await page.evaluate(() => {
+        (window as unknown as { afldbSoftNav?: number }).afldbSoftNav = 1;
+      });
+      const link = page.locator('main a[href^="/"]:not([href="/"]):not([href^="//"]):not([href^="/?"]):not([target]):visible').last();
+      const href = (await link.getAttribute('href')) ?? '';
+      // A DOM click on the anchor: an open panel may cover the body (Stats Desk's More panel on a phone), and
+      // the point here is the client navigation, not the pointer path.
+      await link.evaluate((a) => (a as HTMLAnchorElement).click());
+      await page.waitForURL((url) => url.pathname !== home.path, { timeout: 15_000 });
+      await settle(page);
+      await page.goBack();
+      await page.waitForURL((url) => url.pathname === home.path, { timeout: 15_000 });
+      await settle(page);
+      const label = `${design} at ${vp.width}: "${name}" after ${href} and Back (R2)`;
+      expect(
+        await page.evaluate(() => (window as unknown as { afldbSoftNav?: number }).afldbSoftNav ?? null),
+        `${label}: both navigations were client-side`,
+      ).toBe(1);
+      const toggle = toggleFor(page, name);
+      const panelId = (await toggle.getAttribute('aria-controls')) ?? '';
+      await expect(toggle, `${label}: aria-expanded`).toHaveAttribute('aria-expanded', 'false');
+      await expect(page.locator(`[id="${panelId}"]`), `${label}: panel hidden`).toBeHidden();
+      tested.push({ toggle: name, via: href });
+    }
+    await page.close();
+  });
+  mergeJson(metaFileFor(design, vp), (json) => {
+    json.backKeepsMenusClosed = tested;
+  });
+  if (design === 'club-archive') {
+    expect(tested.length, `${design} at ${vp.width}: at least one toggle was tested`).toBeGreaterThan(0);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1117,6 +1258,16 @@ test.describe('site design capture (P1a/P1b)', () => {
       test(`${tag}state menu-open`, async ({ browser }) => {
         test.skip(viewport().width !== 390, 'the open menu, tabs or drawer is captured at 390');
         await captureMenuOpen(browser, design, await previewState(browser, design));
+      });
+
+      test(`${tag}menus close on a tap on the current page's link (R1)`, async ({ browser }) => {
+        test.skip(![390, 834].includes(viewport().width), 'menu panels with toggles are checked at 390 and 834');
+        await checkCurrentLinkCloses(browser, design, await previewState(browser, design));
+      });
+
+      test(`${tag}menus stay closed after a body link and Back (R2)`, async ({ browser }) => {
+        test.skip(![390, 1440].includes(viewport().width), 'checked at 390 and 1440');
+        await checkBackKeepsMenusClosed(browser, design, await previewState(browser, design));
       });
 
       if (design === 'stats-desk') {
