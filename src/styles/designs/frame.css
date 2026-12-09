@@ -100,5 +100,8 @@ body:has(> .site-design.ds-root[data-site-design]) {
 }
 
 .site-design.ds-root[data-site-design] .split {
+  /* themes.css:178 sets all four sides transparent; globals.css draws only the
+     top rule, so the other three return to their initial currentcolor (P1b-F4). */
+  border-color: currentcolor;
   border-top-color: var(--border-strong);
 }
