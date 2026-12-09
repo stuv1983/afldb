@@ -267,8 +267,12 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
 /* The banner reads --bg, --text, --border-strong, --accent, --text-invert,
    --radius and --font-sans, plus --measure and --gutter through `.container`;
-   all are redeclared above, so a theme preset cannot turn it blue or round. */
+   all are redeclared above, so a theme preset cannot turn it blue or round.
+   Club Archive has no fixed bottom bar, so the banner sits flush at the bottom
+   on a phone too (Classic's globals.css lifts it above its tab bar at 640px and
+   narrower; review finding R3). */
 body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) > .consent-banner {
+  bottom: 0;
   font-family: var(--font-sans);
 }
 

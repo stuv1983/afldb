@@ -22,8 +22,8 @@ const RAIL_ID = 'ds-sd-rail';
  * `[data-ds-panel="rail"]` is `hidden` while closed. At 1024px and wider the CSS
  * keeps the rail on screen regardless (and hides the toggle); at tablet width the
  * toggle opens it; on a phone it is gone and the bottom tabs' More panel carries
- * the same list. Server markup is the closed state, so there is nothing to
- * mismatch on hydration.
+ * the same list. A tap on a rail link, Escape or any navigation closes it. Server
+ * markup is the closed state, so there is nothing to mismatch on hydration.
  */
 export function TopChrome({ tools }: { tools: NavItem[] }) {
   const pathname = usePathname() ?? '/';
@@ -114,6 +114,11 @@ export function TopChrome({ tools }: { tools: NavItem[] }) {
         data-ds-nav="primary"
         data-ds-panel="rail"
         hidden={!open}
+        // A tap on a rail link closes the tablet panel even when the pathname does not change (the
+        // current section's own link); at 1024px and wider the CSS shows the rail regardless.
+        onClick={(event) => {
+          if ((event.target as Element).closest('a')) setOpen(false);
+        }}
       >
         <p className="ds-sd-rail-label" id="ds-sd-rail-browse">Browse</p>
         <ul className="ds-sd-rail-list" aria-labelledby="ds-sd-rail-browse">

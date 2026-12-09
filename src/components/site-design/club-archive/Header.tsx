@@ -24,12 +24,19 @@ const SEARCH_ID = 'ds-ca-q';
  * the drawer instead, so every PRIMARY_NAV item (the AFLW list under `/aflw`)
  * and every visible tool is reachable at every width.
  *
- * The drawer is "open" only for the pathname it was opened on, so a route
- * change closes it without an effect.
+ * The drawer is "open" only for the pathname it was opened on, and any route
+ * change clears it (so Back to that page does not reopen it), without an effect.
  */
 export function ClubArchiveHeader({ tools }: { tools: NavItem[] }) {
   const pathname = usePathname() ?? '/';
   const [openAt, setOpenAt] = useState<string | null>(null);
+  const [seenPath, setSeenPath] = useState(pathname);
+  // Any pathname change clears the drawer, so going Back to the page it was opened on does not reopen it
+  // (adjust state while rendering, as FootyRecordHeader and TopChrome do; no effect).
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setOpenAt(null);
+  }
   const open = openAt === pathname;
   const toggleRef = useRef<HTMLButtonElement>(null);
   const items = archiveNav(pathname);

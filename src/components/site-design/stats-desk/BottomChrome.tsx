@@ -47,8 +47,9 @@ function tabIcon(label: string): ReactNode {
  * a More button. `[data-ds-panel="more"]` lists the FULL primary set (the same
  * groups as the desktop rail) and every tool, so nothing reachable on a desktop is
  * missing on a phone. Both are fixed to the viewport inside the wrapper (no portal).
- * Escape closes the panel and returns focus to More; so does a press outside it, a
- * link, or any navigation. At 761px and wider the CSS hides all of it.
+ * Escape closes the panel and returns focus to More; so does a press outside it. A
+ * tap on a link inside it closes it (even when the pathname does not change), and so
+ * does any navigation. At 761px and wider the CSS hides all of it.
  */
 export function BottomChrome({ tools }: { tools: NavItem[] }) {
   const pathname = usePathname() ?? '/';
@@ -109,7 +110,18 @@ export function BottomChrome({ tools }: { tools: NavItem[] }) {
         </button>
       </nav>
 
-      <div ref={panelRef} id={MORE_ID} className="ds-sd-more" data-ds-panel="more" hidden={!open}>
+      <div
+        ref={panelRef}
+        id={MORE_ID}
+        className="ds-sd-more"
+        data-ds-panel="more"
+        hidden={!open}
+        // A tap on any link in the panel closes it, including a link whose pathname is the current one
+        // (`/search` from `/search?q=…`), where no navigation reaches the pathname check above.
+        onClick={(event) => {
+          if ((event.target as Element).closest('a')) setOpen(false);
+        }}
+      >
         <nav aria-label="All sections" data-ds-nav="primary">
           <p className="ds-sd-more-label" id="ds-sd-more-browse">Browse</p>
           <ul className="ds-sd-more-list" aria-labelledby="ds-sd-more-browse">
