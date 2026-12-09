@@ -1250,16 +1250,16 @@ describe('P1b design fonts module (LQ5-1)', () => {
     expect(importers.filter((file) => file.startsWith('src/components/'))).toEqual([]);
   });
 
-  // [family, weight/style faces, variable] per call, in file order. The Plex Pi calls share their Latin1 call's
-  // family and variable (same value), so nine variables cover eleven calls.
+  // [family, weight/style faces, variable] per call, in file order. The Stats Desk Pi calls share their Latin1
+  // call's family and variable (same value), so nine variables cover eleven calls.
   const FONT_CALLS: Array<[string, string, string]> = [
     ['Barlow Condensed', '600 normal,700 normal,800 normal', '--font-ds-barlow-condensed'],
     ['Barlow', '400 normal,500 normal,600 normal', '--font-ds-barlow'],
     ['Source Serif 4', '400 normal,600 normal', '--font-ds-source-serif'],
-    ['IBM Plex Sans', '700 normal', '--font-ds-plex-sans-700'],
-    ['IBM Plex Sans', '700 normal', '--font-ds-plex-sans-700'],
-    ['IBM Plex Mono', '600 normal', '--font-ds-plex-mono-600'],
-    ['IBM Plex Mono', '600 normal', '--font-ds-plex-mono-600'],
+    ['AFLDB Stats Sans', '400 normal,500 normal,600 normal,700 normal', '--font-ds-stats-sans'],
+    ['AFLDB Stats Sans', '400 normal,500 normal,600 normal,700 normal', '--font-ds-stats-sans'],
+    ['AFLDB Stats Mono', '400 normal,500 normal,600 normal', '--font-ds-stats-mono'],
+    ['AFLDB Stats Mono', '400 normal,500 normal,600 normal', '--font-ds-stats-mono'],
     ['Libre Caslon Text', '400 normal,700 normal', '--font-ds-caslon'],
     ['Libre Caslon Text', '400 italic', '--font-ds-caslon-italic'],
     ['Libre Franklin', '400 normal,500 normal,600 normal', '--font-ds-libre-franklin'],
@@ -1292,14 +1292,41 @@ describe('P1b design fonts module (LQ5-1)', () => {
     expect(sdRead('src/app/layout.tsx')).toMatch(/from 'next\/font\/google'/);
   });
 
+  it('no design @font-face uses a Classic family name, so Classic text can never match a design face (F-001)', () => {
+    // Classic's families are the next/font/google loaders src/app/layout.tsx imports (IBM_Plex_Sans -> 'IBM Plex Sans').
+    const layoutImport = /^import\s*\{([^}]*)\}\s*from\s*'next\/font\/google';/m.exec(sdRead('src/app/layout.tsx'));
+    expect(layoutImport, 'layout.tsx imports its Classic fonts from next/font/google').not.toBeNull();
+    const classic = layoutImport![1].split(',').map((name) => name.trim().replace(/_/g, ' ')).filter(Boolean);
+    expect(classic.sort()).toEqual(['IBM Plex Mono', 'IBM Plex Sans', 'Newsreader']);
+    const text = sdRead('src/lib/site-design-fonts.ts');
+    const declared = [...text.matchAll(/\{\s*prop:\s*'font-family',\s*value:\s*"'([^']+)'"\s*\}/g)].map((m) => m[1]);
+    expect(declared.length).toBe(FONT_CALLS.length);
+    const fallbacks = [...text.matchAll(/fallback:\s*\["'([^']+)'"\]/g)].map((m) => m[1]);
+    for (const name of [...declared, ...fallbacks]) {
+      for (const family of classic) {
+        expect(name === family || name === `${family} Fallback`, `${name} collides with Classic's ${family}`).toBe(false);
+      }
+    }
+    // Stats Desk's wrapper tokens read only its own families, never Classic's --font-plex-* variables.
+    const css = sdRead('src/styles/designs/stats-desk.css');
+    const wrapper = /\.site-design\.ds-root\.ds-stats-desk\[data-site-design="stats-desk"\] \{([\s\S]*?)\n\}/.exec(css);
+    expect(wrapper).not.toBeNull();
+    for (const token of ['--font-serif', '--font-sans', '--ds-font-sans-bold']) {
+      expect(wrapper![1], token).toMatch(new RegExp(`${token}:\\s*var\\(--font-ds-stats-sans,`));
+    }
+    for (const token of ['--font-mono', '--ds-font-mono-semibold']) {
+      expect(wrapper![1], token).toMatch(new RegExp(`${token}:\\s*var\\(--font-ds-stats-mono,`));
+    }
+    expect(wrapper![1]).not.toMatch(/--font-plex-/);
+  });
+
   it('a family that shares a name with another call reuses that fallback face instead of emitting its own', () => {
     const calls = fontCalls();
-    const reuse: Record<string, string> = {
-      'IBM Plex Sans': "'IBM Plex Sans Fallback'", 'IBM Plex Mono': "'IBM Plex Mono Fallback'",
-    };
+    const seen = new Set<string>();
     calls.forEach(([, body], i) => {
-      const [family, faces] = FONT_CALLS[i];
-      const expected = reuse[family] ?? (faces === '400 italic' ? "'Libre Caslon Text Fallback'" : null);
+      const [family] = FONT_CALLS[i];
+      const expected = seen.has(family) ? `'${family} Fallback'` : null;
+      seen.add(family);
       if (expected) {
         expect(body, family).toMatch(/adjustFontFallback:\s*false/);
         expect(body, family).toContain(`fallback: ["${expected}"]`);
@@ -1331,7 +1358,7 @@ describe('P1b design fonts module (LQ5-1)', () => {
       if (rel.endsWith('.woff2')) expect(bytes.subarray(0, 4).toString('latin1'), rel).toBe('wOF2');
     }
     const referenced = [...sdRead('src/lib/site-design-fonts.ts').matchAll(/path:\s*'\.\/fonts\/site-design\/([^']+)'/g)].map((m) => m[1]);
-    expect(referenced.length).toBe(20); // 18 files; the Libre Franklin variable file is declared once per weight
+    expect(referenced.length).toBe(30); // 28 files; the Libre Franklin variable file is declared once per weight
     for (const rel of referenced) {
       expect(sfs.existsSync(spath.join(SD_ROOT, dir, rel)), rel).toBe(true);
       expect(listed.has(rel), rel).toBe(true);
