@@ -889,10 +889,17 @@ async function sweepPresets(page: Page, selectors: Selectors): Promise<Record<st
       requestAnimationFrame(() => requestAnimationFrame(() => done()));
     });
     const out: Record<string, Record<string, Record<string, string> | null>> = {};
+    // Design fonts load on first use (`preload: false`, `display: swap`): a combination measured before a face
+    // has swapped in reads fallback metrics (P1b: Stats Desk's first `th` was 0.7 px narrower in the first
+    // combination only). Settle the fonts before the first read and after every attribute change.
+    await document.fonts.ready;
+    await frames();
     for (const t of ts) {
       for (const l of ls) {
         root.dataset.siteTheme = t;
         root.dataset.siteLayout = l;
+        await frames();
+        await document.fonts.ready;
         await frames();
         const styles: Record<string, Record<string, string> | null> = {};
         for (const [label, sel] of sels) {
