@@ -16,6 +16,9 @@ local commits on `claude/issue-388-p1a`; dispositions 7e.** **9 Dec 2026: P1a de
 local branch `claude/issue-388-p1b` (not pushed); loopback criteria per `issues/open/AFLDB-ISSUE-388-evidence/p1b/README.md`;
 P1b-F5 open (7f); PR, review, DEV deploy PENDING. P1b is not exited.** **Rev 10 (9 Dec 2026): the owner-chosen
 F5 fix (distinct self-hosted family names) does not remove the first-render miss; tried, reverted, F5 open (7f).**
+**Rev 11 (9 Dec 2026): owner accepted the swap as declared difference 3.6 (5); the equality check now loads fonts
+before measuring (`938d896f`); P1b-F5 resolved; every loopback criterion PASS; P1b READY FOR REVIEW (E6/E8 on DEV, E9
+and the owner eyeball PENDING). P1b is not exited.**
 
 ## Revision history
 
@@ -31,6 +34,7 @@ F5 fix (distinct self-hosted family names) does not remove the first-render miss
 | 8 | 9 Dec 2026 | PR #41 fix commits | REVIEWED | Three PR #41 review findings fixed (owner-approved 9 Dec); fix plan reviewed PASS-WITH-MED (7e). 3.2.3: `adopt` records the checkout's resolver record. 3.2.4: the DEV build is pinned to the gated design, proven before the build (exit 50) and its record checked before the restart (exit 51; PR41-R1, after the main-session re-review). 3.5: preview refuses, visibly, on an origin that is not a secure context; known DEV limitation. |
 | 9 | 9 Dec 2026 | P1b records commit | REVIEWED (launch review of the P1b execution plan PASS-WITH-MED) | P1b implemented on `claude/issue-388-p1b` (local). R5-388-06 scope move written into section 4 (P1b row) and 5.2 (`format.test.ts` row); dispositions and P1b findings in 7f. Design unchanged. |
 | 10 | 9 Dec 2026 | F5 records commit | REVIEWED (no design change) | Owner-chosen P1b-F5 fix (self-hosted Stats Desk faces under distinct family names, `fc5aa9ad`) checked first and disproved; reverted (`455f15c2`). 7f P1b-F5 row records the result; F5 stays open. |
+| 11 | 9 Dec 2026 | F5 resolution commits | REVIEWED (owner decision, no design change) | Owner decision on P1b-F5: accept the swap. 3.6 gains declared difference (5) (design faces fetched on first use may reflow wrapper text once; not Classic). The capture spec's preset/layout equality loads every measured font before each measurement (`938d896f`). 7f P1b-F5 resolved. Every loopback criterion PASS; P1b ready for review. |
 
 ## 1. Request and decisions
 
@@ -298,6 +302,14 @@ route, LQ-1), recorded per phase; (2) two added route-table rows, `/admin/[...mi
 (compared by computed style of the listed elements, not DOM); (4) an unmatched `/admin/**` URL (signed in) or
 `/beta/**` URL now answers a dynamic 404 inside the Classic staff frame instead of the static not-found,
 captured once at P1a. Any other difference is a FAIL. Rendering behaviour is otherwise unchanged.
+
+(5) Added rev 11 (owner decision 9 Dec 2026, P1b-F5), a declared difference of the DESIGN frames, not of Classic:
+a design face declared with `preload: false` / `display: swap` is fetched on first use, so text inside the design
+wrapper may reflow once when it arrives. Seen on Stats Desk's Plex Mono 600 face (Chromium requests it only on the
+first style recalculation; first `th` on `/seasons/1964` 68.5625 → 67.8438 px) and applies to any similar design
+face. It does not apply to Classic, whose fonts and preloads are unchanged. The preset/layout equality check (5.3)
+explicitly loads every font the measured text uses before each measurement and fails if one does not load.
+Evidence: `issues/open/AFLDB-ISSUE-388-evidence/p1b/results/font-diag*.txt`.
 
 ### 3.7 Shells and navigation
 
@@ -695,7 +707,7 @@ dispositions `documentation/plans/PLAN-issue388-p1b-execution.md` section 3b (re
 | P1b-F1 | MED (open as ISSUE-391) | `next/font/google` build failure `Cannot read properties of null (reading '1')` (`next/dist/compiled/@next/font/dist/google/loader.js:122`): Google Fonts intermittently answers with extensionless `fonts.gstatic.com/l/font?kit=…` URLs; 3 failed builds in about 9 font-heavy builds on the DEV host (once in a Classic family). Fails closed; a retry builds. P1b's six families make it more likely | ISSUE-391; build logs in the p1b evidence |
 | P1b-F2 | MED (fixed, unmerged) | Starting a non-Classic preview did not navigate to `/`: the refresh swaps the root `<body>` subtree from the Classic frame to `SiteFrame`'s design branch, remounting the form before its effect ran. The navigation now happens inside the action wrapper | `61f8cfb8`; 5.4 item 3 and the preview suite with Stats Desk |
 | P1b-F4 | MED (fixed, unmerged) | Classic's minimal preset (`themes.css:178`, all four `.split` border colours) reached `.split` inside every design frame; `frame.css` now restores all four sides | `653bcac3`; capture spec preset/layout equality PASS for Footy Record and Club Archive |
-| P1b-F5 | MED (open; owner decision) | In Chromium, Stats Desk's IBM Plex Mono 600 face (`site-design-fonts.ts` `plexMono600`, same family name as Classic's 400/500 call, `preload: false`) is not requested at first render although 248 elements on `/seasons/1964` ask for weight 600; it loads on the first style recalculation, and the text reflows (first `th` 68.56 → 67.84 px). Reproduced on the env-unready Stats Desk build too. Mechanism inside Chromium not established. The owner-chosen fix (9 Dec: self-hosted faces under distinct family names, `fc5aa9ad`) was checked first and does NOT remove the miss (the 600 face of `AFLDB Stats Mono` is equally unrequested; `th` 68.5625 → 67.8438 px, 3 of 3 runs), so the shared family is not the cause; reverted in `455f15c2` | capture spec preset/layout equality FAILS for Stats Desk (`results/pw-preview.log`); diagnostics `results/font-diag.txt`, `results/font-diag-fc5aa9ad.txt` |
+| P1b-F5 | MED (resolved by declared difference plus test, rev 11) | **Owner decision 9 Dec: "Accept the swap and make the equality check wait for fonts".** Declared difference 3.6 item 5; the capture spec's preset/layout sweep loads every font the measured text uses (enumerated from computed styles) before each measurement and fails on any font that does not load (`938d896f`, tests only). Re-run at `938d896f`: preset/layout equality PASS for all three designs, 76 passed / 0 failed / 27 skipped (`results/f5-938d896f/`). History: in Chromium, Stats Desk's IBM Plex Mono 600 face (`site-design-fonts.ts` `plexMono600`, same family name as Classic's 400/500 call, `preload: false`) is not requested at first render although 248 elements on `/seasons/1964` ask for weight 600; it loads on the first style recalculation, and the text reflows (first `th` 68.56 → 67.84 px). Reproduced on the env-unready Stats Desk build too. Mechanism inside Chromium not established. The owner-chosen fix (9 Dec: self-hosted faces under distinct family names, `fc5aa9ad`) was checked first and does NOT remove the miss (the 600 face of `AFLDB Stats Mono` is equally unrequested; `th` 68.5625 → 67.8438 px, 3 of 3 runs), so the shared family is not the cause; reverted in `455f15c2` | capture spec preset/layout equality PASS at `938d896f` (`results/f5-938d896f/pw-preview.log`; it failed for Stats Desk before, `results/pw-preview.log`); diagnostics `results/font-diag.txt`, `results/font-diag-fc5aa9ad.txt` |
 | P1b-F3 | LOW | Consequence of P1b-F2: the preview Start forms take a client action, so without JavaScript they no longer post (server-rendered `action="javascript:…"`); staff-only, and without JavaScript the old form never navigated either. Within declared difference 3.6 item 3 | E1 `/admin/settings` (computed style equal to base) |
 
 ## 8. Risks
