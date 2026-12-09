@@ -27,15 +27,12 @@
      of them. Font tokens use `var(--x, fallback)` so a missing variable class
      never invalidates them.
 
-   Fonts (P1b-F5, superseding R5-388-07 option B): every face inside the
-   wrapper comes from Stats Desk's own self-hosted families, `AFLDB Stats Sans`
-   (400/500/600/700, --font-ds-stats-sans) and `AFLDB Stats Mono`
-   (400/500/600, --font-ds-stats-mono), whose classes ride on this wrapper
-   (src/lib/site-design-fonts.ts). They are IBM Plex under names Classic never
-   uses, so no Stats Desk text shares a family with Classic's Plex faces.
-   --ds-font-sans-bold / --ds-font-mono-semibold remain as names for the bold
-   and semibold uses. The body and consent-banner rule cannot see the wrapper's
-   variables, so the banner's --font-* stay on Classic's --font-plex-* faces.
+   Fonts (R5-388-07, option B): the base IBM Plex Sans 400/500/600 and Plex
+   Mono 400/500 are Classic's, already on <html> as --font-plex-sans and
+   --font-plex-mono. Weight 700 sans and weight 600 mono are the two extra
+   `next/font` calls whose classes ride on this wrapper; use them through
+   --ds-font-sans-bold / --ds-font-mono-semibold WITH `font-weight: 700` / `600`
+   (a stack that lists such a family first will win for every weight).
 
    The dark palette is DERIVED from the light one (no dark reference exists);
    text pairs keep at least 4.5:1. It is approved by captures only.
@@ -83,12 +80,12 @@
   --radius-pill:   999px;
 
   /* There is no serif in Stats Desk: Classic's heading rule (which reads
-     --font-serif) sets headings in AFLDB Stats Sans. */
-  --font-serif: var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-sans:  var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono:  var(--font-ds-stats-mono, ui-monospace), ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
-  --ds-font-sans-bold: var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
-  --ds-font-mono-semibold: var(--font-ds-stats-mono, ui-monospace), ui-monospace, "SF Mono", Consolas, monospace;
+     --font-serif) sets headings in Plex Sans. */
+  --font-serif: var(--font-plex-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans:  var(--font-plex-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  var(--font-plex-mono, ui-monospace), ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --ds-font-sans-bold: var(--font-ds-plex-sans-700, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono-semibold: var(--font-ds-plex-mono-600, ui-monospace), ui-monospace, "SF Mono", Consolas, monospace;
 
   --measure: 1180px;
   --gutter: clamp(1rem, 3vw, 2rem);
@@ -137,8 +134,8 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   --font-serif: var(--font-plex-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-sans:  var(--font-plex-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono:  var(--font-plex-mono, ui-monospace), ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
-  --ds-font-sans-bold: var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
-  --ds-font-mono-semibold: var(--font-ds-stats-mono, ui-monospace), ui-monospace, "SF Mono", Consolas, monospace;
+  --ds-font-sans-bold: var(--font-ds-plex-sans-700, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono-semibold: var(--font-ds-plex-mono-600, ui-monospace), ui-monospace, "SF Mono", Consolas, monospace;
 
   --measure: 1180px;
   --gutter: clamp(1rem, 3vw, 2rem);

@@ -772,7 +772,6 @@ describe('site design build input in next.config.ts (plan 3.2.2, R4-388-01, R3-3
 // AFLDB-ISSUE-388 P1b: R5-388-01 (scope grammar), R5-388-02 (specificity, no reliance on
 // source order), R5-388-03 (token completeness), LQ5-1 (fonts module out of unit-test graphs).
 // The three design files and frame.css are parsed with postcss; nothing here imports a CSS file.
-import { createHash } from 'node:crypto';
 import * as sfs from 'node:fs';
 import * as spath from 'node:path';
 import { parse as parseCss } from 'postcss';
@@ -1225,15 +1224,15 @@ describe('P1b design fonts module (LQ5-1)', () => {
     expect(importers.filter((file) => file.startsWith('src/components/'))).toEqual([]);
   });
 
-  it('every font call is self-hosted, swap and preload: false with its own --font-ds-* variable', () => {
+  it('every font call is self-hosted, swap, latin and preload: false with its own --font-ds-* variable', () => {
     const text = sdRead('src/lib/site-design-fonts.ts');
-    const calls = [...text.matchAll(/=\s*([A-Za-z][A-Za-z0-9_]*)\(\{([\s\S]*?)\n\}\);/g)];
+    const calls = [...text.matchAll(/=\s*([A-Z][A-Za-z0-9_]*)\(\{([\s\S]*?)\n\}\);/g)];
     expect(calls.map((call) => call[1])).toEqual([
       'Barlow_Condensed',
       'Barlow',
       'Source_Serif_4',
-      'localFont',
-      'localFont',
+      'IBM_Plex_Sans',
+      'IBM_Plex_Mono',
       'Libre_Caslon_Text',
       'Libre_Caslon_Text',
       'Libre_Franklin',
@@ -1244,59 +1243,14 @@ describe('P1b design fonts module (LQ5-1)', () => {
       const body = call[2];
       expect(body, call[1]).toMatch(/preload:\s*false/);
       expect(body, call[1]).toMatch(/display:\s*'swap'/);
-      // Google calls name the latin subset; local calls carry latin-only files instead (P1b-F5).
-      if (call[1] !== 'localFont') expect(body, call[1]).toMatch(/subsets:\s*\['latin'\]/);
+      expect(body, call[1]).toMatch(/subsets:\s*\['latin'\]/);
       const variable = /variable:\s*'(--font-ds-[\w-]+)'/.exec(body);
       expect(variable, call[1]).not.toBeNull();
       variables.add(variable![1]);
     }
     expect(variables.size).toBe(calls.length);
     expect(text).not.toMatch(/preload:\s*true/);
-    expect(text).not.toMatch(/IBM_Plex_(?:Sans|Mono)/);
     expect(text).toContain('export function designFontClass(design: Exclude<SiteDesign, \'classic\'>): string');
-  });
-
-  it('Stats Desk uses its own self-hosted families, covering every weight it had, from committed checked files (P1b-F5)', () => {
-    const text = sdRead('src/lib/site-design-fonts.ts');
-    const local = [...text.matchAll(/=\s*localFont\(\{([\s\S]*?)\n\}\);/g)].map((m) => m[1]);
-    const readme = sdRead('src/lib/fonts/stats-desk/README.md');
-    expect(sdRead('src/lib/fonts/stats-desk/OFL.txt')).toContain('SIL OPEN FONT LICENSE Version 1.1');
-    const families = local.map((body) => {
-      const family = /prop:\s*'font-family',\s*value:\s*"'([^']+)'"/.exec(body)?.[1];
-      const variable = /variable:\s*'(--font-ds-[\w-]+)'/.exec(body)?.[1];
-      const faces = [...body.matchAll(/\{\s*path:\s*'\.\/(fonts\/stats-desk\/[\w.-]+\.woff2)',\s*weight:\s*'(\d+)',\s*style:\s*'normal'\s*\}/g)];
-      expect(body).toMatch(/prop:\s*'unicode-range'/);
-      for (const [, rel] of faces) {
-        const bytes = sfs.readFileSync(spath.join(SD_ROOT, 'src/lib', rel));
-        expect(bytes.subarray(0, 4).toString('latin1'), rel).toBe('wOF2');
-        const sha = createHash('sha256').update(bytes).digest('hex');
-        expect(readme, `${rel} SHA-256 recorded in README.md`).toContain(sha);
-      }
-      return { family, variable, weights: faces.map((face) => face[2]) };
-    });
-    expect(families).toEqual([
-      { family: 'AFLDB Stats Sans', variable: '--font-ds-stats-sans', weights: ['400', '500', '600', '700'] },
-      { family: 'AFLDB Stats Mono', variable: '--font-ds-stats-mono', weights: ['400', '500', '600'] },
-    ]);
-    // Classic's families stay Google's own names, so the two sets can never share a family.
-    expect(sdRead('src/app/layout.tsx')).not.toMatch(/AFLDB Stats/);
-  });
-
-  it('no Stats Desk wrapper rule reads Classic\'s --font-plex-* faces; its --font-ds-* reads are all declared (P1b-F5)', () => {
-    const css = sdCss('stats-desk');
-    const declared = new Set([...sdRead('src/lib/site-design-fonts.ts').matchAll(/variable:\s*'(--font-ds-[\w-]+)'/g)].map((m) => m[1]));
-    const offenders: string[] = [];
-    parseCss(css).walkDecls((decl) => {
-      const rule = decl.parent as Rule;
-      // Only the body / consent-banner rule (outside the wrapper, where the wrapper's variables do not exist) may.
-      const outside = rule.selectors?.every((sel) => sdNorm(sel).startsWith('body:has('));
-      if (!outside && decl.value.includes('--font-plex-')) offenders.push(`${sdNorm(rule.selector)} ${decl.prop}`);
-      for (const m of decl.value.matchAll(/var\((--font-ds-[\w-]+)/g)) {
-        expect(declared.has(m[1]), m[1]).toBe(true);
-      }
-    });
-    expect(offenders).toEqual([]);
-    expect(css).toMatch(/--font-mono:\s*var\(--font-ds-stats-mono/);
   });
 });
 // ---- END P1b CSS scope and token cases ----
