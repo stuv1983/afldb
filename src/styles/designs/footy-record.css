@@ -3,9 +3,14 @@
    one brick-red accent, square corners. Palette and type from
    issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 2.
 
-   PLACEHOLDER STYLES (step S2): this file declares the complete token set and
-   the body / consent-banner rules; the Footy Record shell worker (S3) adds the
-   masthead, section bar and menu rules below, all under the same prefix.
+   Sections: tokens (light, three dark paths) / body and consent banner /
+   skip link / masthead (strip, wordmark, search, menu) / section bar and More /
+   footer / the Classic-fallback page body inside `.ds-main`.
+
+   Mobile first: the base rules are the phone; one breakpoint, `min-width:
+   761px`, switches on the section bar and hides the menu button (the shell
+   contract's "<= ~760px" collapse). The tablet width (834) uses the desktop
+   layout with the narrower search column.
 
    Scope grammar (tests/site-design.test.ts, R5-388-01/-02/-03):
    - prefix  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]  (0,4,0)
@@ -14,14 +19,22 @@
      `@media (prefers-color-scheme: dark)`, `:root:not([data-theme='light'])
      <prefix>`, the same three paths as Classic (globals.css:70-122);
    - every class defined here starts `ds-`; Classic classes are only TARGETED
-     (`.consent-banner`), never defined;
+     (`.consent-banner`, `.btn`, `.theme-toggle`), never defined;
    - the tokens are declared on the wrapper, on `body` and on the consent
      banner (a sibling of the wrapper that reads them), so no preset reaches any
      of them. Font tokens use `var(--x, fallback)` so a missing variable class
      (the banner and body sit outside the wrapper) never invalidates them.
 
+   The prefix has specificity (0,4,0), above every Classic class rule, so an
+   element rule written under it for `.ds-main` replaces a Classic class rule
+   for the same property. The page-body rules below therefore set only what
+   the design must own (heading face, plain-link underline, table head, form
+   and button borders), never sizes or colours a Classic component sets itself.
+
    The dark palette is DERIVED from the light one (no dark reference exists);
-   text pairs keep at least 4.5:1. It is approved by captures only.
+   text pairs keep at least 4.5:1. It is approved by captures only. The section
+   bar is the darkest element on the paper page; in dark mode it becomes a raised
+   panel with cream rules, because an ink bar on a near-black page would vanish.
    ========================================================================== */
 
 /* Light tokens ---------------------------------------------------------- */
@@ -72,6 +85,23 @@
   --ds-heading-weight: 700;
   --ds-heading-tracking: 0.005em;
   --ds-heading-leading: 1.1;
+
+  /* The section bar, mobile menu and menu button (ink with white links; SPEC
+     section 2). `edge` is the rule drawn above and below the bar. */
+  --ds-fr-bar-bg:    #1b1a17;
+  --ds-fr-bar-fg:    #ffffff;
+  --ds-fr-bar-muted: #c9c0ad;
+  --ds-fr-bar-rule:  #4a453c;
+  --ds-fr-bar-edge:  #1b1a17;
+  --ds-fr-bar-focus: #ffd24a;
+}
+
+/* The programme's side margin: the reading measure's own gutter, so the
+   masthead, bar and footer align with `.ds-main` at every width. A percentage
+   in a custom property resolves where it is used (a full-width block), so this
+   is declared once, on the wrapper, with no theme anchor. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] {
+  --ds-fr-pad: max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter)));
 }
 
 /* The same tokens on `body` and on the consent banner. A separate rule from the
@@ -152,6 +182,13 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
     --win:           #79b56a;
     --loss:          #e8695f;
     --draw:          #d6ad4c;
+
+    --ds-fr-bar-bg:    #2a261f;
+    --ds-fr-bar-fg:    #efe9db;
+    --ds-fr-bar-muted: #c3baa8;
+    --ds-fr-bar-rule:  #544d41;
+    --ds-fr-bar-edge:  #efe9db;
+    --ds-fr-bar-focus: #ffd24a;
   }
 
   :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]),
@@ -204,6 +241,13 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   --win:           #79b56a;
   --loss:          #e8695f;
   --draw:          #d6ad4c;
+
+  --ds-fr-bar-bg:    #2a261f;
+  --ds-fr-bar-fg:    #efe9db;
+  --ds-fr-bar-muted: #c3baa8;
+  --ds-fr-bar-rule:  #544d41;
+  --ds-fr-bar-edge:  #efe9db;
+  --ds-fr-bar-focus: #ffd24a;
 }
 
 :root[data-theme='dark'] body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]),
@@ -239,7 +283,567 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 
 /* The banner reads --bg, --text, --border-strong, --accent, --text-invert,
    --radius and --font-sans, plus --measure and --gutter through `.container`;
-   all are redeclared above, so a theme preset cannot turn it blue or round. */
+   all are redeclared above, so a theme preset cannot turn it blue or round.
+   Footy Record has no fixed bottom bar, so the banner sits flush at the bottom
+   on a phone too (Classic lifts it above its tab bar). The display face is the
+   system condensed fallback here: the Barlow variable classes live on the
+   wrapper, which the banner is not inside. */
 body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) > .consent-banner {
+  bottom: 0;
+  background: var(--bg-raised);
+  border-top: 4px double var(--text);
+  box-shadow: none;
   font-family: var(--font-sans);
+}
+
+body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]) > .consent-banner .btn {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-width: 2px;
+}
+
+/* Skip link --------------------------------------------------------------- */
+/* Classic's `.skip-link` supplies the off-screen-until-focus position. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-skip-link {
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 2px solid var(--text);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Masthead ---------------------------------------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-header {
+  position: relative;
+  z-index: 20;
+  background: var(--bg);
+}
+
+/* The strip: the span of the record, the tools (desktop), the theme switch. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem var(--ds-fr-pad);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tools {
+  display: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tools ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tools a {
+  display: inline-block;
+  padding: 0.3rem 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tools a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tools a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* The existing ThemeToggle, squared and inked. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .theme-toggle {
+  border: 2px solid var(--text);
+  color: var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Wordmark row and phone menu. On a phone the mast is a two-column grid:
+   wordmark and menu button on the first row; the menu panel and the search band
+   span both. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-brand {
+  padding: 0.6rem 0 0.6rem var(--gutter);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-wordmark {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-wordmark:hover {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-motto {
+  display: none;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu-button {
+  height: 2.75rem;
+  min-width: 5.5rem;
+  margin-right: var(--gutter);
+  padding: 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-fr-bar-fg);
+  background: var(--ds-fr-bar-bg);
+  border: 2px solid var(--ds-fr-bar-edge);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu-button[aria-expanded='true'] {
+  color: var(--text-invert);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu {
+  grid-column: 1 / -1;
+  padding: 0.5rem var(--gutter) 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ds-fr-bar-fg);
+  background: var(--ds-fr-bar-bg);
+  border-block: 2px solid var(--ds-fr-bar-edge);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu a {
+  display: block;
+  padding: 0.7rem 0;
+  color: var(--ds-fr-bar-fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ds-fr-bar-rule);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu-head {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ds-fr-bar-muted);
+}
+
+/* Focus on an ink surface is #ffd24a (SPEC section 1); `--ds-fr-bar-focus` is a
+   dark-on-cream pair in the dark palette. The longer selector out-ranks the
+   frame's `:focus-visible` (0,4,0). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu :focus-visible,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar :focus-visible {
+  outline-color: var(--ds-fr-bar-focus);
+}
+
+/* The search form: a labelled input with an ink submit button. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem var(--gutter);
+  background: var(--bg-subtle);
+  border-top: 4px double var(--text);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-label {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-label-long {
+  display: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row {
+  display: flex;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 3.125rem;
+  min-height: 0;
+  padding: 0 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  color: var(--text);
+  background: var(--bg-raised);
+  border: 2px solid var(--text);
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row input::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-go {
+  flex: 0 0 auto;
+  margin-left: -2px;
+  padding: 0 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--text);
+  border: 2px solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-go:hover {
+  color: var(--text-invert);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Section bar (desktop and tablet) and More ------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar {
+  display: none;
+}
+
+/* A closed disclosure stays closed whatever display a rule above gives it. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] [data-ds-panel][hidden] {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-tools {
+    display: block;
+    margin-left: auto;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-toggle {
+    margin-left: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-mast {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, min(32.5rem, 46vw));
+    align-items: end;
+    column-gap: 2.5rem;
+    padding: 1.5rem var(--ds-fr-pad) 1.25rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-brand {
+    padding: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-wordmark {
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.85;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-motto {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--ds-font-editorial);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu-button,
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-menu {
+    display: none;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search {
+    grid-column: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-label-long {
+    display: inline;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-label-short {
+    display: none;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row input {
+    height: 3.25rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar {
+    display: block;
+    padding-inline: var(--ds-fr-pad);
+    color: var(--ds-fr-bar-fg);
+    background: var(--ds-fr-bar-bg);
+    border-block: 2px solid var(--ds-fr-bar-edge);
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: clamp(1rem, 2.4vw, 2rem);
+    min-height: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar a,
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button {
+    display: block;
+    padding: 0.8rem 0;
+    color: var(--ds-fr-bar-fg);
+    text-decoration: none;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar a:hover,
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar a[aria-current='page'],
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button[data-ds-has-current='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more {
+    position: relative;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+  }
+
+  /* A caret drawn with borders; it turns over while the panel is open. */
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button::after {
+    content: "";
+    width: 0.4em;
+    height: 0.4em;
+    margin-top: -0.2em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button[aria-expanded='true']::after {
+    margin-top: 0.2em;
+    transform: rotate(-135deg);
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-panel {
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    z-index: 30;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0 1rem 0.4rem;
+    list-style: none;
+    background: var(--ds-fr-bar-bg);
+    border: 2px solid var(--ds-fr-bar-edge);
+    border-top: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-panel a {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--ds-fr-bar-rule);
+  }
+}
+
+/* Footer ------------------------------------------------------------------ */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-footer {
+  margin-top: 2rem;
+  padding: 1.25rem var(--ds-fr-pad) 1.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-top: 4px double var(--text);
+}
+
+/* Until the consent banner is answered it sits over the bottom of the page;
+   leave the colophon clear of it. `:has()` only matches, it styles nothing outside. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"]:has(~ .consent-banner) .ds-fr-footer {
+  padding-bottom: 7rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-footer p {
+  max-width: 62ch;
+  margin: 0 0 0.35rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-footer a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-footer a:hover {
+  color: var(--accent);
+}
+
+/* Page body (Classic-fallback presentations inside `.ds-main`) ------------- */
+/* Headings: the display face comes from the frame; the design adds the
+   programme's uppercase and a size that reads as a headline without crowding
+   a table page. Display sizes above this are for converted pages (P2 onward). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main h3 {
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Plain links (no class of their own): ink, underlined, red on hover, as on the
+   boards. A classed link (a card, a button, a tab) keeps its component styling. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main a:not([class]) {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main a:not([class]):hover {
+  color: var(--accent);
+}
+
+/* Plain ruled tables: a heavy ink rule under a condensed head. (Classic's
+   `td.num` figures keep `--font-mono`: `.num` is not on the scope test's
+   Classic-class allowlist, so the design cannot target it.) */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main thead th {
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  background: transparent;
+  border-bottom: 2px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main caption {
+  font-family: var(--ds-font-editorial);
+  color: var(--text-muted);
+}
+
+/* Inputs and buttons: 2px ink borders (SPEC section 2). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main input[type='text'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main input[type='search'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main input[type='number'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main select {
+  border: 2px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main .btn {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-width: 2px;
 }

@@ -2,11 +2,13 @@
    Club Archive (AFLDB-ISSUE-388, P1b). "A catalogue of clubs, eras and
    people": warm paper, ink, catalogue brown, square corners, one navy link
    colour. Palette and type from
-   issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 4.
+   issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 4 and the
+   boards ca-home.dc.html / ca-home-m.dc.html.
 
-   PLACEHOLDER STYLES (step S2): this file declares the complete token set and
-   the body / consent-banner rules; the Club Archive shell worker (S3) adds the
-   archive nav, section trail and Tools drawer below, under the same prefix.
+   This file holds the complete token set, the body / consent-banner rules and
+   the shell: header (wordmark, search, theme toggle, Tools drawer), archive nav,
+   section trail, footer, plus a few element rules that let a Classic-fallback
+   page body (tables, headings, "not recorded") read as the archive.
 
    Scope grammar (tests/site-design.test.ts, R5-388-01/-02/-03):
    - prefix  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]  (0,4,0)
@@ -15,17 +17,23 @@
      `@media (prefers-color-scheme: dark)`, `:root:not([data-theme='light'])
      <prefix>`, the same three paths as Classic (globals.css:70-122);
    - every class defined here starts `ds-`; Classic classes are only TARGETED
-     (`.consent-banner`), never defined;
+     (`.consent-banner`, `.theme-toggle`, `.not-recorded`, `.btn`), never defined;
    - the tokens are declared on the wrapper, on `body` and on the consent
      banner (a sibling of the wrapper that reads them), so no preset reaches any
      of them. Font tokens use `var(--x, fallback)` so a missing variable class
      (the banner and body sit outside the wrapper) never invalidates them.
+   - the --ds-ca-* tokens are used only inside the wrapper (header, drawer,
+     inputs, hatching), so they are declared on the wrapper only.
 
    Libre Caslon Text italic is its own `next/font` call (LQ5-2); reach it
    through --ds-font-serif-italic WITH `font-style: italic`.
 
    The dark palette is DERIVED from the light one (no dark reference exists);
-   text pairs keep at least 4.5:1. It is approved by captures only.
+   body text keeps at least 4.5:1, large text and UI edges at least 3:1. It is
+   approved by captures only.
+
+   Narrow screens: at 760px and below the archive nav leaves the page and the
+   same links appear in the Tools drawer ("Menu" on the button there).
    ========================================================================== */
 
 /* Light tokens ---------------------------------------------------------- */
@@ -73,6 +81,15 @@
   --ds-heading-weight: 700;
   --ds-heading-tracking: 0;
   --ds-heading-leading: 1.2;
+
+  /* Chrome (board: ink rules, ink Tools button with paper text, #fbf8f1 input). */
+  --ds-ca-rule:         #2a2622;
+  --ds-ca-chrome-bg:    #2a2622;
+  --ds-ca-chrome-ink:   #fbf8f1;
+  --ds-ca-chrome-label: #d9cdb3;
+  --ds-ca-input:        #fbf8f1;
+  --ds-ca-hatch-a:      #ddd2bb;
+  --ds-ca-hatch-b:      #e6dcc7;
 }
 
 /* The same tokens on `body` and on the consent banner. A separate rule from the
@@ -148,6 +165,14 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     --win:           #7fb06f;
     --loss:          #d98a6a;
     --draw:          #cfaa55;
+
+    --ds-ca-rule:         #8a7a5c;
+    --ds-ca-chrome-bg:    #2f2920;
+    --ds-ca-chrome-ink:   #f3ecdc;
+    --ds-ca-chrome-label: #c8b898;
+    --ds-ca-input:        #1f1b14;
+    --ds-ca-hatch-a:      #2a241a;
+    --ds-ca-hatch-b:      #231e16;
   }
 
   :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]),
@@ -199,6 +224,14 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   --win:           #7fb06f;
   --loss:          #d98a6a;
   --draw:          #cfaa55;
+
+  --ds-ca-rule:         #8a7a5c;
+  --ds-ca-chrome-bg:    #2f2920;
+  --ds-ca-chrome-ink:   #f3ecdc;
+  --ds-ca-chrome-label: #c8b898;
+  --ds-ca-input:        #1f1b14;
+  --ds-ca-hatch-a:      #2a241a;
+  --ds-ca-hatch-b:      #231e16;
 }
 
 :root[data-theme='dark'] body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]),
@@ -237,4 +270,516 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
    all are redeclared above, so a theme preset cannot turn it blue or round. */
 body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]) > .consent-banner {
   font-family: var(--font-sans);
+}
+
+/* Shell: shared container ------------------------------------------------- */
+/* The same measure and gutter as `.ds-main` (frame.css), so header, trail, page
+   and footer share one left edge. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-inner {
+  box-sizing: border-box;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* The skip link keeps Classic's off-screen-until-focus behaviour; this only
+   re-colours it so it reads as archive chrome (paper on ink, 14:1). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-skip-link {
+  background: var(--ds-ca-chrome-bg);
+  color: var(--ds-ca-chrome-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Header ------------------------------------------------------------------ */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-header {
+  padding-top: 20px;
+  border-bottom: 1px solid var(--ds-ca-rule);
+  background: var(--bg);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-bottom: 14px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-brand:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-wordmark {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tagline {
+  font-family: var(--ds-font-serif-italic);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search {
+  position: relative;
+  flex: 0 1 420px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* The label is the visible prompt on narrow screens and screen-reader text
+   alone on wide ones (the placeholder carries the prompt there). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-input {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--ds-ca-input);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-input::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+/* The existing ThemeToggle, enlarged to a 44px target and drawn in ink. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions .theme-toggle {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  background: transparent;
+  border-color: var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions .theme-toggle:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+  border-color: var(--text);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions .theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The Tools button: ink with paper text (SPEC section 4). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ds-ca-chrome-ink);
+  background: var(--ds-ca-chrome-bg);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle:hover {
+  box-shadow: inset 0 0 0 1px var(--ds-ca-chrome-ink);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle-narrow {
+  display: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-caret {
+  width: 0;
+  height: 0;
+  border-top: 5px solid currentColor;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle[aria-expanded="true"] .ds-ca-caret {
+  transform: rotate(180deg);
+}
+
+/* Tools drawer. Wide: an ink strip under the bar, aligned right (board). The
+   panel carries no display of its own, so the `hidden` attribute hides it. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel-inner {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 14px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-drawer-archive {
+  display: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tools {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 10px 16px;
+  font-size: 15px;
+  color: var(--ds-ca-chrome-ink);
+  background: var(--ds-ca-chrome-bg);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tools .ds-ca-drawer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ds-ca-chrome-label);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel a {
+  color: var(--ds-ca-chrome-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel a:hover {
+  color: var(--ds-ca-chrome-ink);
+  text-decoration-thickness: 2px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel a[aria-current="page"] {
+  text-decoration-thickness: 3px;
+}
+
+/* The shared ring (frame.css) is blue; on the ink drawer it would fall below
+   3:1, so inside the drawer it takes the paper colour. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel a:focus-visible {
+  outline-color: var(--ds-ca-chrome-ink);
+}
+
+/* Archive nav (wide) ------------------------------------------------------ */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(18px, 2.6vw, 36px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-nav-list a {
+  display: inline-block;
+  padding: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-nav-list a:hover {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom-color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-nav-list a[aria-current="page"] {
+  border-bottom-color: var(--text);
+}
+
+/* Section trail ------------------------------------------------------------ */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail {
+  padding-top: 14px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-sep {
+  padding: 0 0.6em;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-list a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-list a:hover {
+  color: var(--text);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-list [aria-current="page"] {
+  color: var(--text);
+}
+
+/* Footer -------------------------------------------------------------------- */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-footer {
+  padding: 18px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-top: 1px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-footer p {
+  max-width: 72ch;
+  margin: 0 0 0.35em;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-footer p:last-child {
+  margin-bottom: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-footer a:hover {
+  color: var(--accent-hover);
+}
+
+/* Classic-fallback page bodies (every page until its own phase) -------------- */
+/* Headings: Libre Caslon, a lighter display weight for the page title. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main h1 {
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main h2 {
+  font-size: 1.625rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main h3 {
+  font-size: 1.25rem;
+}
+
+/* Running-text links are underlined so they never rely on colour alone
+   (navy against ink is under 3:1). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main p a:not(.btn),
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main li a:not(.btn),
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main dd a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tables: catalogue-line column heads (Courier Prime, uppercase, brown). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main thead th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main caption {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+/* "Not recorded" is never a zero: a hatched cell in Courier Prime (SPEC section 1). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main .not-recorded {
+  display: inline-block;
+  min-width: 2.25em;
+  padding: 0 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.8125em;
+  text-align: center;
+  color: var(--text-muted);
+  background: repeating-linear-gradient(45deg, var(--ds-ca-hatch-a) 0 10px, var(--ds-ca-hatch-b) 10px 20px);
+}
+
+/* Narrow screens (about 760px and below) ---------------------------------- */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-header {
+    padding-top: 12px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar {
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-right: auto;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-wordmark {
+    font-size: 28px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tagline {
+    font-size: 14px;
+  }
+
+  /* The actions wrapper dissolves so the bar can order brand, toggles, search. */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions {
+    display: contents;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions .theme-toggle {
+    order: 1;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle {
+    order: 2;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle-wide {
+    display: none;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-toggle-narrow {
+    display: inline;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search {
+    order: 3;
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-input {
+    height: 48px;
+    padding: 0 12px;
+    font-size: 17px;
+  }
+
+  /* The visible label is the prompt here; an echoing placeholder is redundant. */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-input::placeholder {
+    color: transparent;
+  }
+
+  /* The archive nav moves into the drawer, which becomes a full-width ink panel. */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-nav {
+    display: none;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel {
+    color: var(--ds-ca-chrome-ink);
+    background: var(--ds-ca-chrome-bg);
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel-inner {
+    display: block;
+    max-width: none;
+    padding: 8px var(--gutter) 16px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-drawer-archive {
+    display: block;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tools {
+    display: block;
+    padding: 0;
+    margin-top: 12px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-label {
+    margin: 6px 0;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-drawer-list,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tools .ds-ca-drawer-list {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panel .ds-ca-drawer-list a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-serif);
+    font-size: 19px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-list {
+    font-size: 12px;
+  }
 }

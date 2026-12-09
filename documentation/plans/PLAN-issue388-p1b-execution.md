@@ -33,6 +33,24 @@ tray, breadcrumbs) are small client components inside the shell. Overlays render
 Each shell renders `ThemeToggle`, a GET search form to `/search` (`name="q"`), the footer lines from
 `getSiteFooter()`. The Classic branch of `src/app/layout.tsx` is not edited at all (P1a F2: tree shape).
 
+## 2a. Shell test-hook contract (binds S3 shells and the S4 capture spec)
+
+- Every rendered nav link carrying a model item: `a[data-ds-nav-item]` with its `href`; primary items inside an element
+  `[data-ds-nav="primary"]`, tool items inside `[data-ds-nav="tools"]` (a shell may have several of each: desktop bar,
+  rail, menu, drawer, tabs).
+- Every control that reveals hidden nav (Footy Record menu or More, Stats Desk tabs "More"/rail toggle, Club Archive
+  Tools drawer): `button[data-ds-toggle="<name>"]` with `aria-expanded` and `aria-controls` naming the panel; the panel
+  carries `data-ds-panel="<name>"` and is `hidden` when closed. Names: `menu` (FR), `more` (any desktop/tablet More),
+  `rail` (SD), `tools` (CA).
+- Stats Desk bottom tabs: `nav[data-ds-tabs]`. Compare tray: `[data-ds-compare-tray]` with `data-ds-compare-count="<n>"`
+  after mount, its link `a[data-ds-compare-link]` (absent when empty).
+- Club Archive section trail: `nav[aria-label="Section"][data-ds-trail]` (not "Breadcrumb": pages own that name).
+- Search form: `form[data-ds-search][action="/search"][method="get"]` with `input[name="q"]`.
+- Masthead/header root: `[data-ds-header]`; footer root: `[data-ds-footer]`.
+- Parity rule the spec asserts per design and viewport: after opening every visible `[data-ds-toggle]`, the set of
+  visible `a[data-ds-nav-item]` hrefs contains every `PRIMARY_NAV` href (under `/aflw`: every `AFLW_PRIMARY_NAV` href)
+  and every `toolNavFor(<stored audience>)` href.
+
 ## 3. Steps
 
 | Step | Owner | Scope | Acceptance |

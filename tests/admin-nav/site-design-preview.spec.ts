@@ -29,6 +29,18 @@ import {
  *   AFLDB_E2E_SESSION_SECRET    signs the forged claims (claim-expiry case)
  *   AFLDB_E2E_BUILD_ID          recorded only
  *   AFLDB_E2E_AFLDB_ENV         recorded only
+ *   AFLDB_E2E_PREVIEW_DESIGN    classic (default) | footy-record | stats-desk | club-archive. The
+ *                               design the start, exit, expiry, soft-navigation and sign-out cases
+ *                               preview. Not classic: the start also requires exactly one
+ *                               [data-site-design="<design>"] on the public page it lands on, the
+ *                               exit and soft-navigation cases require no [data-site-design] and no
+ *                               banner, and staff screens still contain no .site-design. Every
+ *                               evidence key carries `design`; a non-classic run writes
+ *                               preview-evidence.<design>.json and preview-signout-evidence.<design>.json
+ *                               (classic keeps the P1a file names).
+ *
+ * The cross-origin replay, catch-all and cookie-attribute cases are unchanged: the replay uses the
+ * start action this run captured, so it replays the previewed design's start.
  */
 
 const STATE_PATH = resolve('tests/admin-nav/.auth/state.json');
@@ -52,6 +64,17 @@ type StartAction = {
 
 const EVIDENCE_DIR = process.env.AFLDB_E2E_EVIDENCE_DIR;
 const aborted: string[] = [];
+
+const KNOWN_DESIGNS = ['classic', 'footy-record', 'stats-desk', 'club-archive'];
+function readDesign(): string {
+  const raw = process.env.AFLDB_E2E_PREVIEW_DESIGN ?? 'classic';
+  if (!KNOWN_DESIGNS.includes(raw)) {
+    throw new Error(`AFLDB_E2E_PREVIEW_DESIGN must be one of ${KNOWN_DESIGNS.join(', ')} (got "${raw}")`);
+  }
+  return raw;
+}
+/** The design every case previews (default classic = the P1a behaviour). */
+const DESIGN = readDesign();
 
 /** Merge `value` under `key` into an evidence file (re-read, so a worker restart loses nothing). */
 function record(file: string, key: string, value: unknown): void {
@@ -89,6 +112,7 @@ const cookieAttrs = (c: PwCookie | undefined) => (c
 async function runMeta(browser: Browser, page: Page) {
   const base = test.info().project.use.baseURL ?? '';
   return {
+    design: DESIGN,
     baseURL: base,
     host: base ? new URL(base).host : null,
     pageUrl: page.url(),
@@ -191,6 +215,7 @@ async function startPreview(page: Page, design = 'classic'): Promise<StartAction
   const req = await posted;
   const headers = await req.allHeaders();
   expect(new URL(page.url()).pathname, 'start ends on /').toBe('/');
+  await expectDesignFrame(page);
   return { url: req.url(), headers, body: req.postDataBuffer() };
 }
 
@@ -207,6 +232,13 @@ async function expectBanner(page: Page, state: 'active' | 'ended', design?: stri
 
 async function expectNoDesign(page: Page): Promise<void> {
   await expect(page.locator('.site-design, [data-site-design]')).toHaveCount(0);
+}
+
+/** A previewed public page carries exactly one wrapper for DESIGN (nothing to check for classic). */
+async function expectDesignFrame(page: Page): Promise<void> {
+  if (DESIGN === 'classic') return;
+  await expect(page.locator(`[data-site-design="${DESIGN}"]`), `${DESIGN} wrapper on ${page.url()}`).toHaveCount(1);
+  await expect(page.locator('[data-site-design]'), `any wrapper on ${page.url()}`).toHaveCount(1);
 }
 
 /** Classic witness (brief DOM contract): data-site-layout, .site-header, no design wrapper. */
@@ -270,8 +302,11 @@ async function replaceClaim(context: BrowserContext, original: PwCookie, value: 
 // Specs
 // ---------------------------------------------------------------------------
 
-const EVIDENCE_FILE = 'preview-evidence.json';
-const SIGNOUT_EVIDENCE_FILE = 'preview-signout-evidence.json';
+// Classic keeps the P1a names; another design writes beside them without overwriting.
+const EVIDENCE_FILE = DESIGN === 'classic' ? 'preview-evidence.json' : `preview-evidence.${DESIGN}.json`;
+const SIGNOUT_EVIDENCE_FILE = DESIGN === 'classic'
+  ? 'preview-signout-evidence.json'
+  : `preview-signout-evidence.${DESIGN}.json`;
 
 test.describe('site design preview (P1a)', () => {
   // One shared admin context walks the lifecycle in order; a failure skips the
@@ -287,13 +322,13 @@ test.describe('site design preview (P1a)', () => {
     await admin?.close();
   });
 
-  test('start (classic): full load, banner active, preview document private and no-store, cookies recorded', async ({ browser }) => {
+  test(`start (${DESIGN}): full load, banner active, preview document private and no-store, cookies recorded`, async ({ browser }) => {
     admin = await newContext(browser, 'admin');
     page = await admin.newPage();
     preStartState = await admin.storageState();
 
-    startAction = await startPreview(page, 'classic');
-    await expectBanner(page, 'active', 'classic');
+    startAction = await startPreview(page, DESIGN);
+    await expectBanner(page, 'active', DESIGN);
 
     // Plan 5.5: a run that cannot show the Secure Draft Mode cookie stored stops P1a.
     const { draft, claim } = await previewCookies(admin);
@@ -309,7 +344,8 @@ test.describe('site design preview (P1a)', () => {
     const cacheControl = (await response!.allHeaders())['cache-control'] ?? '';
     expect(cacheControl, 'preview document Cache-Control').toMatch(/private/i);
     expect(cacheControl, 'preview document Cache-Control').toMatch(/no-store/i);
-    await expectBanner(page, 'active', 'classic');
+    await expectBanner(page, 'active', DESIGN);
+    await expectDesignFrame(page);
 
     record(EVIDENCE_FILE, 'start', {
       ...(await runMeta(browser, page)),
@@ -325,7 +361,7 @@ test.describe('site design preview (P1a)', () => {
     for (const path of ['/admin', '/admin/settings']) {
       const response = await page.goto(path);
       expect(response!.status(), `${path} status`).toBeLessThan(400);
-      await expectBanner(page, 'active', 'classic');
+      await expectBanner(page, 'active', DESIGN);
       await expectNoDesign(page);
       seen[path] = await page.locator('[data-preview-banner]').getAttribute('data-preview-banner');
     }
@@ -334,12 +370,18 @@ test.describe('site design preview (P1a)', () => {
 
   test('Exit: full load, no banner, both cookies gone', async ({ browser }) => {
     await page.goto('/admin/settings');
-    await expectBanner(page, 'active', 'classic');
+    await expectBanner(page, 'active', DESIGN);
     await exitPreview(page);
     await expect(page.locator('[data-preview-banner]')).toHaveCount(0);
     const { draft, claim } = await previewCookies(admin!);
     expect(draft, `${DRAFT_COOKIE} removed by Exit`).toBeUndefined();
     expect(claim, `${CLAIM_COOKIE} removed by Exit`).toBeUndefined();
+    if (DESIGN !== 'classic') {
+      // A public page after Exit: no banner and no design wrapper (plan 5.4 item 5 / 5.5 with a design).
+      await page.goto('/');
+      await expect(page.locator('[data-preview-banner]')).toHaveCount(0);
+      await expectNoDesign(page);
+    }
     record(EVIDENCE_FILE, 'exit', { ...(await runMeta(browser, page)), cookiesGone: true });
   });
 
@@ -347,8 +389,8 @@ test.describe('site design preview (P1a)', () => {
     const secret = process.env.AFLDB_E2E_SESSION_SECRET;
     expect(secret, 'AFLDB_E2E_SESSION_SECRET is not set').toBeTruthy();
 
-    await startPreview(page, 'classic');
-    await expectBanner(page, 'active', 'classic');
+    await startPreview(page, DESIGN);
+    await expectBanner(page, 'active', DESIGN);
     const { claim } = await previewCookies(admin!);
     expect(claim, 'live claim cookie after a real start').toBeTruthy();
     const adminId = adminIdOf(claim!.value);
@@ -356,12 +398,13 @@ test.describe('site design preview (P1a)', () => {
     // Control: a freshly forged, unexpired claim must verify. Without this an
     // "ended" below could merely mean the forging code or secret is wrong.
     const now = Math.floor(Date.now() / 1000);
-    await replaceClaim(admin!, claim!, signPreviewClaim(adminId, 'classic', now + 3600, secret!));
+    await replaceClaim(admin!, claim!, signPreviewClaim(adminId, DESIGN, now + 3600, secret!));
     await page.reload();
-    await expectBanner(page, 'active', 'classic');
+    await expectBanner(page, 'active', DESIGN);
+    await expectDesignFrame(page);
 
     // The expiry case proper.
-    await replaceClaim(admin!, claim!, signPreviewClaim(adminId, 'classic', now - 3600, secret!));
+    await replaceClaim(admin!, claim!, signPreviewClaim(adminId, DESIGN, now - 3600, secret!));
     await page.reload();
     await expectBanner(page, 'ended');
     await expect(page.locator('[data-preview-banner]')).not.toHaveAttribute('data-preview-design', /.+/);
@@ -381,8 +424,8 @@ test.describe('site design preview (P1a)', () => {
   });
 
   test('soft navigation after Exit to a page viewed in preview shows no witness (5.4 item 5)', async ({ browser }) => {
-    await startPreview(page, 'classic');
-    await expectBanner(page, 'active', 'classic');
+    await startPreview(page, DESIGN);
+    await expectBanner(page, 'active', DESIGN);
 
     const hrefs = await page.locator('a[href^="/"]').evaluateAll(
       (as) => as.map((a) => a.getAttribute('href') ?? ''),
@@ -393,13 +436,14 @@ test.describe('site design preview (P1a)', () => {
     expect(target, 'an in-page public link on / to view in preview').toBeTruthy();
 
     await page.goto(target!);
-    await expectBanner(page, 'active', 'classic');
+    await expectBanner(page, 'active', DESIGN);
+    await expectDesignFrame(page);
     await exitPreview(page);
     await expect(page.locator('[data-preview-banner]')).toHaveCount(0);
 
     await page.goto('/');
     await mark(page);
-    await page.locator(`a[href="${target}"]`).first().click();
+    await page.locator(`a[href="${target}"]:visible`).first().click();
     await page.waitForURL((u) => new URL(u).pathname === target);
     await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => undefined);
     const softNav = await markSurvived(page);
@@ -527,8 +571,8 @@ test.describe('site design sign-out @signout', () => {
     const admin = await newContext(browser, 'admin');
     const page = await admin.newPage();
     try {
-      await startPreview(page, 'classic');
-      await expectBanner(page, 'active', 'classic');
+      await startPreview(page, DESIGN);
+      await expectBanner(page, 'active', DESIGN);
       const before = await previewCookies(admin);
       expect(before.draft, 'Draft Mode cookie stored after start').toBeTruthy();
 
