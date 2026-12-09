@@ -875,8 +875,33 @@ async function checkNavParity(browser: Browser, design: string, state: StorageSt
   });
 }
 
-/** Sets each preset x layout client-side and returns the element list's computed styles per combination. */
-async function sweepPresets(page: Page, selectors: Selectors): Promise<Record<string, Styles>> {
+/** One font the measured text asks for, as loaded before a measurement (P1b-F5). */
+interface FontLoad {
+  font: string;
+  family: string;
+  webFont: boolean;
+  faces: number;
+  failure: string | null;
+}
+
+interface PresetSweep {
+  combos: Record<string, Styles>;
+  /** Per combination: every font (style, weight, first family) the measured elements' text uses, and its load. */
+  fonts: Record<string, FontLoad[]>;
+}
+
+/**
+ * Sets each preset x layout client-side and returns the element list's computed styles per combination.
+ *
+ * P1b-F5 (declared difference, plan 3.6): a design face with `preload: false` / `display: swap` is fetched on first
+ * use, and text inside the wrapper may reflow once when it arrives (Chromium does not even request Stats Desk's
+ * mono 600 face until the first style recalculation). So before EVERY measurement this explicitly loads each font
+ * the measured text uses, enumerated from the computed styles of the text-bearing elements inside the measured
+ * elements (never a hand-written list, so a new face is covered), then waits for `document.fonts.ready`. A load
+ * that rejects, a web-font family that yields no face for latin text, or a font still unloaded afterwards is a
+ * failure, reported by the caller; nothing is skipped and no tolerance is added.
+ */
+async function sweepPresets(page: Page, selectors: Selectors): Promise<PresetSweep> {
   const themes = SITE_THEMES.map((t) => t.value as string);
   const layouts = SITE_LAYOUTS.map((l) => l.value as string);
   return page.evaluate(async ({ themes: ts, layouts: ls, sels, props }) => {
@@ -888,20 +913,63 @@ async function sweepPresets(page: Page, selectors: Selectors): Promise<Record<st
     const frames = () => new Promise<void>((done) => {
       requestAnimationFrame(() => requestAnimationFrame(() => done()));
     });
+    const unquote = (name: string) => name.trim().replace(/^(["'])(.*)\1$/, '$2');
+    const settleFonts = async () => {
+      // Text sample per font shorthand, from every text node inside the measured elements.
+      const wanted = new Map<string, { family: string; text: string }>();
+      const seen = new Set<Element>();
+      for (const [, sel] of sels) {
+        const el = document.querySelector(sel);
+        if (!el) continue;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const parent = node.parentElement;
+          const text = (node.nodeValue ?? '').replace(/\s+/g, ' ').trim();
+          if (!parent || !text || seen.has(parent)) continue;
+          seen.add(parent);
+          const cs = getComputedStyle(parent);
+          // Only the stack's first family: it is the face that renders once loaded. (The rest are fallbacks,
+          // including next/font's local() metric faces, which may legitimately be absent on the host.)
+          const family = unquote(cs.fontFamily.split(',')[0] ?? '');
+          const font = `${cs.fontStyle} ${cs.fontWeight} 16px "${family.replace(/["\\]/g, '')}"`;
+          const entry = wanted.get(font) ?? { family, text: '' };
+          if (entry.text.length < 400) entry.text = `${entry.text}${text}`.slice(0, 400);
+          wanted.set(font, entry);
+        }
+      }
+      const webFamilies = new Set([...document.fonts].map((face) => unquote(face.family)));
+      const loads: FontLoad[] = [];
+      for (const [font, { family, text }] of wanted) {
+        const webFont = webFamilies.has(family);
+        let faces = 0;
+        let failure: string | null = null;
+        try {
+          const loaded = await document.fonts.load(font, text);
+          faces = loaded.length;
+          const bad = loaded.filter((face) => face.status !== 'loaded');
+          if (bad.length > 0) failure = `${bad.length} face(s) not loaded (${bad.map((face) => face.status).join(', ')})`;
+          else if (webFont && faces === 0 && /[A-Za-z0-9]/.test(text)) failure = 'web-font family yielded no face for latin text';
+        } catch (error) {
+          failure = `load rejected: ${String(error)}`;
+        }
+        loads.push({ font, family, webFont, faces, failure });
+      }
+      await document.fonts.ready;
+      await frames();
+      for (const load of loads) {
+        const text = wanted.get(load.font)!.text;
+        if (!load.failure && !document.fonts.check(load.font, text)) load.failure = 'still unloaded after load and fonts.ready';
+      }
+      return loads;
+    };
     const out: Record<string, Record<string, Record<string, string> | null>> = {};
-    // Design fonts load on first use (`preload: false`, `display: swap`), so settle them before the first read
-    // and after every attribute change. This does NOT hide P1b-F5: in Chromium, Stats Desk's Plex Mono 600 face
-    // is not requested at first render and loads only on the first style recalculation, so the first
-    // combination still differs (first `th` 0.7 px wider) and this check fails until F5 is fixed.
-    await document.fonts.ready;
-    await frames();
+    const fonts: Record<string, FontLoad[]> = {};
     for (const t of ts) {
       for (const l of ls) {
         root.dataset.siteTheme = t;
         root.dataset.siteLayout = l;
         await frames();
-        await document.fonts.ready;
-        await frames();
+        fonts[`${t}/${l}`] = await settleFonts();
         const styles: Record<string, Record<string, string> | null> = {};
         for (const [label, sel] of sels) {
           const el = document.querySelector(sel);
@@ -917,7 +985,7 @@ async function sweepPresets(page: Page, selectors: Selectors): Promise<Record<st
         out[`${t}/${l}`] = styles;
       }
     }
-    return out;
+    return { combos: out, fonts };
   }, { themes, layouts, sels: selectors, props: STYLE_PROPS });
 }
 
@@ -960,14 +1028,20 @@ async function checkPresetLayoutEquality(browser: Browser, design: string, state
     await withCtx(browser, 'admin', 'light', state, { consent: run.consent }, async (context) => {
       const { page } = await openPage(context, run.route, design);
       if (run.consent === 'unanswered') await expect(page.locator('.consent-banner')).toBeVisible();
-      const combos = await sweepPresets(page, DESIGN_STYLE_SELECTORS);
+      const { combos, fonts } = await sweepPresets(page, DESIGN_STYLE_SELECTORS);
       const first = Object.values(combos)[0];
       const missing = run.required.filter((label) => first[label] === null);
       const diffs = diffCombos(combos);
       const label = `${run.route.path} consent ${run.consent}`;
+      const fontFailures = Object.entries(fonts).flatMap(([combo, loads]) => (
+        loads.filter((load) => load.failure !== null).map((load) => `${combo} ${load.font}: ${load.failure}`)
+      ));
+      const fontsLoaded = Object.values(fonts)[0] ?? [];
       results[label] = {
         combinations: Object.keys(combos).length,
         missingRequired: missing,
+        fontsLoadedFirstCombination: fontsLoaded.map(({ font, webFont, faces }) => ({ font, webFont, faces })),
+        fontFailures: fontFailures.slice(0, 40),
         differences: diffs.slice(0, 40),
         differenceCount: diffs.length,
         optionalPresent: {
@@ -979,6 +1053,9 @@ async function checkPresetLayoutEquality(browser: Browser, design: string, state
         SITE_THEMES.length * SITE_LAYOUTS.length,
       );
       expect(missing, `${design} ${label}: required elements missing`).toEqual([]);
+      // Every combination must have loaded at least one font, and every load must have resolved (P1b-F5).
+      expect(Object.values(fonts).every((loads) => loads.length > 0), `${design} ${label}: no fonts enumerated`).toBe(true);
+      expect(fontFailures.slice(0, 40), `${design} ${label}: design fonts did not load before measuring`).toEqual([]);
       expect(diffs.slice(0, 40), `${design} ${label}: computed styles differ across presets and layouts (${diffs.length})`).toEqual([]);
     });
   }
