@@ -1,0 +1,122 @@
+{
+  "start": {
+    "design": "stats-desk",
+    "baseURL": "http://localhost:3891",
+    "host": "localhost:3891",
+    "pageUrl": "http://localhost:3891/",
+    "buildId": "ca7m--tDMlKsQpJxamfGO",
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "afldbEnv": "development",
+    "loopbackOnly": true,
+    "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "status": 200,
+    "cookies": {
+      "draftMode": {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      },
+      "claim": {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796789829.45537
+      }
+    },
+    "startActionPost": {
+      "url": "http://localhost:3891/admin/settings",
+      "hasNextActionHeader": true
+    }
+  },
+  "guard": {
+    "allowedHosts": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "abortedRequests": 0,
+    "abortedHosts": []
+  },
+  "staffScreensWithDraftModeOn": {
+    "/admin": "active",
+    "/admin/settings": "active"
+  },
+  "exit": {
+    "design": "stats-desk",
+    "baseURL": "http://localhost:3891",
+    "host": "localhost:3891",
+    "pageUrl": "http://localhost:3891/",
+    "buildId": "ca7m--tDMlKsQpJxamfGO",
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "afldbEnv": "development",
+    "loopbackOnly": true,
+    "cookiesGone": true
+  },
+  "claimExpiry": {
+    "design": "stats-desk",
+    "baseURL": "http://localhost:3891",
+    "host": "localhost:3891",
+    "pageUrl": "http://localhost:3891/",
+    "buildId": "ca7m--tDMlKsQpJxamfGO",
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "afldbEnv": "development",
+    "loopbackOnly": true,
+    "forgedValidBanner": "active",
+    "forgedExpiredBanner": "ended"
+  },
+  "softNavAfterExit": {
+    "design": "stats-desk",
+    "baseURL": "http://localhost:3891",
+    "host": "localhost:3891",
+    "pageUrl": "http://localhost:3891/about",
+    "buildId": "ca7m--tDMlKsQpJxamfGO",
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "afldbEnv": "development",
+    "loopbackOnly": true,
+    "target": "/about",
+    "clientSideNavigation": true,
+    "witnessAbsent": true
+  },
+  "crossOriginReplay": {
+    "origin": "http://evil.example.invalid",
+    "status": 500,
+    "setCookieNames": [],
+    "jarHasDraft": false,
+    "jarHasClaim": false,
+    "refused": true,
+    "bodyPreview": "0:{\"a\":\"$@1\",\"f\":\"\",\"q\":\"\",\"i\":false,\"b\":\"ca7m--tDMlKsQpJxamfGO\"}\n1:E{\"digest\":\"2802448310@E80\"}\n"
+  },
+  "crossOriginReplayControl": {
+    "origin": "http://localhost:3891",
+    "status": 200,
+    "setCookieNames": [
+      "afldb_design_preview",
+      "__prerender_bypass"
+    ]
+  },
+  "staffScreens": {
+    "/admin": 200,
+    "/admin/settings": 200,
+    "/admin/x.txt": 404,
+    "/admin/a/b/c": 404,
+    "/admin/login": 200,
+    "/beta": 200,
+    "/beta/a/b": 404
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-12-09T01:57:04.570Z",
+  "base": "http://localhost:3891",
+  "mode": "main",
+  "blocked": [],
+  "steps": {
+    "item2": {
+      "/seasons/1964": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      }
+    },
+    "item3": {
+      "preview": {
+        "path": "/seasons/1964",
+        "status": 200,
+        "worker": "4",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "anyWitness": true,
+        "at": "2026-12-09T01:57:34.978Z"
+      },
+      "previewOk": true,
+      "anonSameWorker": {
+        "path": "/seasons/1964",
+        "status": 200,
+        "worker": "4",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "anyWitness": false,
+        "at": "2026-12-09T01:57:35.012Z"
+      },
+      "anonOk": true,
+      "onDiskWitness": false,
+      "pass": true
+    },
+    "item4": {
+      "slug": "alan-ruthven-174",
+      "before": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "preview": {
+        "path": "/players/alan-ruthven-174",
+        "status": 200,
+        "worker": "4",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "anyWitness": true,
+        "at": "2026-12-09T01:57:35.174Z"
+      },
+      "afterPreview": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "anon": {
+        "path": "/players/alan-ruthven-174",
+        "status": 200,
+        "worker": "4",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "anyWitness": false,
+        "at": "2026-12-09T01:57:37.366Z"
+      },
+      "afterAnon": {
+        ".html": true,
+        ".rsc": true,
+        ".meta": true,
+        ".segments": true,
+        ".prefetch.rsc": false
+      },
+      "onDiskWitness": false,
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "coldSlugs": [
+    "alan-ruthven-174",
+    "david-mcmahon-3538"
+  ],
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796788653.68401
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-09T01:57:34.175Z"
+  },
+  "finishedAt": "2026-12-09T01:57:39.367Z"
+}

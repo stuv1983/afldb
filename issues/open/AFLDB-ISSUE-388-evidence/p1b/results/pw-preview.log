@@ -1,0 +1,157 @@
+
+Running 103 tests using 1 worker
+
+  ✓    1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.3s)
+  ✓    2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:footy-record] routes, stored light: screenshots and computed styles (27.9s)
+  ✓    3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:footy-record] routes, stored dark: screenshots and computed styles (27.4s)
+  ✓    4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored light: screenshots and computed styles (27.2s)
+  ✓    5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored dark: screenshots and computed styles (26.2s)
+  ✓    6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:club-archive] routes, stored light: screenshots and computed styles (28.5s)
+  ✓    7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:club-archive] routes, stored dark: screenshots and computed styles (27.6s)
+  -    8 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -    9 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  ✓   10 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:footy-record] per-design nav parity, including the AFLW swap (4.4s)
+  ✓   11 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:footy-record] preset and layout equality runs (7.9s)
+  ✓   12 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:footy-record] state consent (4.2s)
+  -   13 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:footy-record] state menu-open
+  ✓   14 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:footy-record] state toggled (2.7s)
+  ✓   15 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:footy-record] state system-dark (2.4s)
+  ✓   16 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:footy-record] state system-light (2.3s)
+  ✓   17 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:footy-record] state ended (4.0s)
+  ✓   18 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:stats-desk] per-design nav parity, including the AFLW swap (3.8s)
+  ✘   19 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:stats-desk] preset and layout equality runs (5.2s)
+  ✓   20 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:stats-desk] state consent (5.6s)
+  -   21 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:stats-desk] state menu-open
+  ✓   22 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1045:13 › site design capture (P1a/P1b) › [preview:stats-desk] state tray-empty (2.1s)
+  ✓   23 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1048:13 › site design capture (P1a/P1b) › [preview:stats-desk] state tray-two (2.2s)
+  ✓   24 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:stats-desk] state toggled (2.8s)
+  ✓   25 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:stats-desk] state system-dark (2.2s)
+  ✓   26 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:stats-desk] state system-light (2.2s)
+  ✓   27 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:stats-desk] state ended (3.9s)
+  ✓   28 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:club-archive] per-design nav parity, including the AFLW swap (5.8s)
+  ✓   29 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:club-archive] preset and layout equality runs (8.2s)
+  ✓   30 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent (4.5s)
+  -   31 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:club-archive] state menu-open
+  ✓   32 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:club-archive] state toggled (2.8s)
+  ✓   33 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:club-archive] state system-dark (2.2s)
+  ✓   34 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:club-archive] state system-light (2.4s)
+  ✓   35 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:club-archive] state ended (4.1s)
+  ✓   36 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:footy-record] routes, stored light: screenshots and computed styles (27.1s)
+  ✓   37 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:footy-record] routes, stored dark: screenshots and computed styles (25.9s)
+  ✓   38 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored light: screenshots and computed styles (26.0s)
+  ✓   39 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored dark: screenshots and computed styles (25.8s)
+  ✓   40 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:club-archive] routes, stored light: screenshots and computed styles (26.4s)
+  ✓   41 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:club-archive] routes, stored dark: screenshots and computed styles (26.2s)
+  -   42 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   43 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  ✓   44 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:footy-record] per-design nav parity, including the AFLW swap (4.3s)
+  -   45 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:footy-record] preset and layout equality runs
+  -   46 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:footy-record] state consent
+  -   47 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:footy-record] state menu-open
+  ✓   48 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:footy-record] state toggled (2.8s)
+  -   49 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:footy-record] state system-dark
+  -   50 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:footy-record] state system-light
+  ✓   51 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:footy-record] state ended (3.7s)
+  ✓   52 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:stats-desk] per-design nav parity, including the AFLW swap (3.9s)
+  -   53 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:stats-desk] preset and layout equality runs
+  -   54 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:stats-desk] state consent
+  -   55 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:stats-desk] state menu-open
+  ✓   56 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1045:13 › site design capture (P1a/P1b) › [preview:stats-desk] state tray-empty (2.1s)
+  ✓   57 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1048:13 › site design capture (P1a/P1b) › [preview:stats-desk] state tray-two (2.2s)
+  ✓   58 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:stats-desk] state toggled (2.8s)
+  -   59 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:stats-desk] state system-dark
+  -   60 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:stats-desk] state system-light
+  ✓   61 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:stats-desk] state ended (3.7s)
+  ✓   62 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:club-archive] per-design nav parity, including the AFLW swap (4.1s)
+  -   63 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:club-archive] preset and layout equality runs
+  -   64 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent
+  -   65 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:club-archive] state menu-open
+  ✓   66 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:club-archive] state toggled (2.9s)
+  -   67 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:club-archive] state system-dark
+  -   68 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:club-archive] state system-light
+  ✓   69 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:club-archive] state ended (3.8s)
+  ✓   70 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:footy-record] routes, stored light: screenshots and computed styles (24.8s)
+  ✓   71 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:footy-record] routes, stored dark: screenshots and computed styles (23.8s)
+  ✓   72 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored light: screenshots and computed styles (24.0s)
+  ✓   73 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored dark: screenshots and computed styles (23.5s)
+  ✓   74 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:club-archive] routes, stored light: screenshots and computed styles (24.5s)
+  ✓   75 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [preview:club-archive] routes, stored dark: screenshots and computed styles (23.9s)
+  -   76 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   77 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  ✓   78 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:footy-record] per-design nav parity, including the AFLW swap (4.6s)
+  -   79 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:footy-record] preset and layout equality runs
+  ✓   80 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:footy-record] state consent (3.9s)
+  ✓   81 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:footy-record] state menu-open (2.8s)
+  ✓   82 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:footy-record] state toggled (2.7s)
+  ✓   83 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:footy-record] state system-dark (2.0s)
+  ✓   84 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:footy-record] state system-light (2.1s)
+  ✓   85 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:footy-record] state ended (3.7s)
+  ✓   86 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:stats-desk] per-design nav parity, including the AFLW swap (3.8s)
+  -   87 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:stats-desk] preset and layout equality runs
+  ✓   88 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:stats-desk] state consent (4.0s)
+  ✓   89 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:stats-desk] state menu-open (2.6s)
+  ✓   90 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1045:13 › site design capture (P1a/P1b) › [preview:stats-desk] state tray-empty (2.1s)
+  ✓   91 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1048:13 › site design capture (P1a/P1b) › [preview:stats-desk] state tray-two (2.1s)
+  ✓   92 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:stats-desk] state toggled (2.6s)
+  ✓   93 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:stats-desk] state system-dark (2.1s)
+  ✓   94 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:stats-desk] state system-light (2.0s)
+  ✓   95 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:stats-desk] state ended (3.5s)
+  ✓   96 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1025:11 › site design capture (P1a/P1b) › [preview:club-archive] per-design nav parity, including the AFLW swap (4.0s)
+  -   97 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:club-archive] preset and layout equality runs
+  ✓   98 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1034:11 › site design capture (P1a/P1b) › [preview:club-archive] state consent (4.0s)
+  ✓   99 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1039:11 › site design capture (P1a/P1b) › [preview:club-archive] state menu-open (2.8s)
+  ✓  100 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1053:11 › site design capture (P1a/P1b) › [preview:club-archive] state toggled (2.6s)
+  ✓  101 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:club-archive] state system-dark (2.2s)
+  ✓  102 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1058:13 › site design capture (P1a/P1b) › [preview:club-archive] state system-light (2.1s)
+  ✓  103 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1064:11 › site design capture (P1a/P1b) › [preview:club-archive] state ended (3.5s)
+
+
+  1) [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:stats-desk] preset and layout equality runs 
+
+    Error: stats-desk /seasons/1964 consent declined: computed styles differ across presets and layouts (18)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 20
+
+    - Array []
+    + Array [
+    +   "classic/sidebar first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "classic/sidebar first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "modern/classic first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "modern/classic first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "modern/sidebar first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "modern/sidebar first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "editorial/classic first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "editorial/classic first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "editorial/sidebar first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "editorial/sidebar first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "data-dense/classic first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "data-dense/classic first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "data-dense/sidebar first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "data-dense/sidebar first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "minimal/classic first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "minimal/classic first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "minimal/sidebar first table header width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    +   "minimal/sidebar first table cell width: \"67.8438px\" vs \"68.5625px\" (classic/classic)",
+    + ]
+
+      979 |       );
+      980 |       expect(missing, `${design} ${label}: required elements missing`).toEqual([]);
+    > 981 |       expect(diffs.slice(0, 40), `${design} ${label}: computed styles differ across presets and layouts (${diffs.length})`).toEqual([]);
+          |                                                                                                                             ^
+      982 |     });
+      983 |   }
+      984 |   mergeJson(metaFileFor(design, vp), (json) => {
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:981:125
+        at withCtx (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:404:12)
+        at checkPresetLayoutEquality (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:959:5)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1031:9
+
+    Error Context: test-results/site-design-capture-site-d-d733d-et-and-layout-equality-runs-capture-1440/error-context.md
+
+  1 failed
+    [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1029:11 › site design capture (P1a/P1b) › [preview:stats-desk] preset and layout equality runs 
+  27 skipped
+  75 passed (11.1m)

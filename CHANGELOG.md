@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P1b: the three design frames, fonts and primitives (9 December 2026; local branch `claude/issue-388-p1b`; not pushed, merged or deployed)
+
+- Footy Record, Stats Desk and Club Archive now each have a site frame (header, navigation, footer; Stats Desk adds a side rail and a compare tray), light and dark styles scoped to a `.site-design` wrapper, and their fonts (loaded without preload). Pages keep their current content inside the frame until their own phase. Staff screens, `/admin/login` and `/beta` keep the Classic frame in every design.
+- No visible change on a Classic site: every Classic page is identical to the previous build after normalisation, apart from three added stylesheet links on every page (design CSS and font faces, about 9.6 kB gzip on `/`). The designs stay "not ready to publish", so they are seen only through the super-admin preview.
+- New shared pieces: a tool navigation list (Search, Compare, Grid Solver only where its audience allows), and `StatValue` (a missing statistic reads "not recorded", zero stays 0), `ClubIdentity` and `RoundLabel`.
+- Fixes found while verifying: starting a preview of a non-Classic design now always lands on the home page (the form used to be remounted before it could navigate); Classic's "minimal" preset no longer changes the design frames.
+
 ### ISSUE-388 P1a: site design plumbing, no visible change (8 December 2026; deployed to DEV 9 December 2026 as BUILD_ID `LPCOx097BYPjR0eN-kt7c` through `sync-dev.ps1`; not merged; not on production)
 
 - New `site.frontend_design` setting (Classic, Footy Record, Stats Desk, Club Archive; only Classic is ready to publish) with its own "Site design" section on `/admin/settings`. Saving records the design for the next release; the live design is fixed at build time (`npm run build` resolves it into `site-design.build.json`, and a direct `next build` refuses).

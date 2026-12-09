@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-09T02:29:03.744Z",
+  "base": "http://localhost:3891",
+  "mode": "redeploy",
+  "blocked": [],
+  "steps": {
+    "redeploy": {
+      "otherBase": "http://localhost:3893",
+      "otherDesign": "footy-record",
+      "onCandidate": {
+        "path": "/",
+        "status": 200,
+        "worker": "4",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "anyWitness": true,
+        "at": "2026-12-09T02:29:33.809Z"
+      },
+      "cookiesSentToOther": [
+        "__prerender_bypass",
+        "afldb_admin",
+        "afldb_consent",
+        "afldb_design_preview"
+      ],
+      "other": {
+        "status": 200,
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "banner": false,
+        "liveWitness": true,
+        "previewWitness": false
+      },
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796790573.004786
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-09T02:29:33.359Z"
+  },
+  "finishedAt": "2026-12-09T02:29:34.153Z"
+}
