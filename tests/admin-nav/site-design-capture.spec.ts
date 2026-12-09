@@ -889,9 +889,10 @@ async function sweepPresets(page: Page, selectors: Selectors): Promise<Record<st
       requestAnimationFrame(() => requestAnimationFrame(() => done()));
     });
     const out: Record<string, Record<string, Record<string, string> | null>> = {};
-    // Design fonts load on first use (`preload: false`, `display: swap`): a combination measured before a face
-    // has swapped in reads fallback metrics (P1b: Stats Desk's first `th` was 0.7 px narrower in the first
-    // combination only). Settle the fonts before the first read and after every attribute change.
+    // Design fonts load on first use (`preload: false`, `display: swap`), so settle them before the first read
+    // and after every attribute change. This does NOT hide P1b-F5: in Chromium, Stats Desk's Plex Mono 600 face
+    // is not requested at first render and loads only on the first style recalculation, so the first
+    // combination still differs (first `th` 0.7 px wider) and this check fails until F5 is fixed.
     await document.fonts.ready;
     await frames();
     for (const t of ts) {
