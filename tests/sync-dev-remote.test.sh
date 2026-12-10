@@ -226,7 +226,8 @@ test_curl_probe_healthy_with_build() (
     && contains "$AFLDB_LAST_PROBE_BODY" '"database":"ok"'
 )
 
-test_diagnostics_are_bounded() {
+# A subshell: its systemctl, journalctl and command() mocks must not leak into the later e2e setup (which runs `command -v node`).
+test_diagnostics_are_bounded() (
   local output
   AFLDB_LAST_HTTP_STATUS=000
   AFLDB_LAST_PROBE_KIND=connection
@@ -239,7 +240,7 @@ test_diagnostics_are_bounded() {
     && contains "$output" 'recent journal (40 lines)' \
     && contains "$output" 'listener check (:3100)' \
     && contains "$output" 'last health probe: status=000'
-}
+)
 
 test_no_repository_cleanup_commands() {
   local classifier
@@ -1528,8 +1529,10 @@ test_392_symlinked_tmpdir_never_passes_silently() {
   if (( RR_RC != 0 )); then ok=0
   elif grep -q 'PASS current release verifies -- release: VERIFY PASS' "$E2E/out" && grep -q 'PASS release host gate -- release: HOST GATE PASS' "$E2E/out" \
       && grep -q '^release: VERIFY PASS ' "$E2E/out" && e2e_deployed_new; then ok=0; fi
+  # Teardown first: it reads $E2E/sdpid, which lives under the link.
+  local rc=0; rr_done $ok || rc=$?
   rm -rf -- "$real" "$link"
-  rr_done $ok
+  return "$rc"
 }
 
 # R339-C: the real transport command (deploy/sync-dev-transport.sh), executed by a POSIX shell.
