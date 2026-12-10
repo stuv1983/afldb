@@ -2167,3 +2167,5 @@ decfb92fd453cde1f0f17ec5a80ba8defbfe948ceddede659b044487a6cdaac1 *reports/ui-evi
 e22cd149463671429bd94128d5ac34b637566df3914b6cd104b7a951dbb3b8e8 *reports/ui-evidence/2026-12-10-issue388-p1b-dev/pw-preview/images/preview/stats-desk/home__390x844__light.png
 41a9c8b0782156a385314c56da79a3186f57b6b152b585f96aa8ee10368070d9 *reports/ui-evidence/2026-12-10-issue388-p1b-dev/pw-preview/images/preview/stats-desk/home__834x1112__dark.png
 21c3654f6693da4c84cc02d8e638e5d214f5c442a98db8398c0484898564d8de *reports/ui-evidence/2026-12-10-issue388-p1b-dev/pw-preview/images/preview/stats-desk/home__834x1112__light.png
+bc6baa405cbe9570454c59321661a285eefad67b522fc4df4dc7a2a5926013da *issues/open/AFLDB-ISSUE-388-evidence/p1b/ADDENDUM-20261210-dev-return-main.md
+c7abfd448c62ed93ee2840351550b8172a34b22506fe760a92299ba3836e700d *issues/open/AFLDB-ISSUE-388-evidence/p1b/tools/dev-return-host.sh
