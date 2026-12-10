@@ -96,7 +96,7 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-389 | /privacy cookie table makes the whole page scroll sideways | Low | Public pages / layout | Open (8 Dec): pre-existing, confirmed from the ISSUE-388 P1.0 Classic captures at 1440, 834 and 390 px | Owner decides when to fix (wrap in `.table-wrap` or let prose cells wrap); not in ISSUE-388 P1a |
 | AFLDB-ISSUE-390 | sync-dev.ps1 halts mid-deploy when its output is redirected in Windows PowerShell | Medium | Deployment / tooling | Open (9 Dec): pre-existing; seen in the ISSUE-388 P1a DEV deploy (halted after `git switch`, old build kept serving); workaround: no PowerShell-level redirection | Owner decides when to fix (guard the native `ssh` call against stderr promotion, add a static test, document the rule) |
 | AFLDB-ISSUE-391 | next/font/google build fails intermittently on an extensionless Google Fonts URL | Medium | Build / tooling | Open (9 Dec): pre-existing in Next.js 16.3.1, seen 3 times in about 9 font-heavy ISSUE-388 P1b builds on the DEV host; fails closed, a retry builds; 9 Dec: the design fonts are self-hosted on PR #45 (option (b), ISSUE-388 rev 13), Classic's three `next/font/google` calls remain and still fail intermittently; **10 Dec: forced-failure rehearsal on the DEV host reproduced it offline and showed a failed in-place DEV build turns every serving asset into a 500 and stops workers restarting (ISSUE-392)** | Owner decides for Classic's three calls: accept retry (documented), or self-host them too |
-| AFLDB-ISSUE-392 | A failed in-place DEV build deletes the serving bundle (ISSUE-329 fixed production only) | Medium | Deployment / tooling (DEV) | Open (10 Dec): confirmed by the ISSUE-391 rehearsal: 220/220 static assets 200 → 500, a killed worker cannot restart (`server.js` gone); production unaffected (release route) | Owner decides whether to plan DEV on the existing release route (`release-route.conf`, `release.mjs adopt`, `sync-dev.ps1` builds via `release.mjs build --afldb-env development`) |
+| AFLDB-ISSUE-392 | A failed in-place DEV build deletes the serving bundle (ISSUE-329 fixed production only) | Medium | Deployment / tooling (DEV) | Open (10 Dec): confirmed by the ISSUE-391 rehearsal: 220/220 static assets 200 → 500, a killed worker cannot restart (`server.js` gone); production unaffected (release route) | Plan rev 2 (10 Dec; [runbook](issues/open/AFLDB-ISSUE-392.md)): D-392-1 to D-392-8 APPROVED as recommended; rev 2 review BLOCKED; rev 3 reviews PASS-WITH-MED and BLOCKED (second run switched to Opus); rev 4 and rev 5 apply all; rev 5 review PASS-WITH-MED (4 MED, on Opus); rev 6 applies all; rev 6 review PASS-WITH-MED (2 MED, on Opus); next owner decides rev 7 |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -56915,4 +56915,78 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
   Validation: extend `tests/deploy-release.test.ts` / the sync-dev static tests; re-run this rehearsal against the release route (forced font failure: serving release assets stay 200 and a killed worker restarts on the same BUILD_ID); then one DEV deploy through the gate.
 - **Workaround until fixed:** on a failed DEV build, rebuild (or restore an archive) at once; take a backup and an archive of the serving build before each DEV deploy.
 - **10 Dec 2026:** the rehearsal workspace `/mnt/ssd/afldb-i391-rehearsal-20261210T020912Z` was deleted (owner-approved; details under ISSUE-391); the committed evidence stays the record.
-- **Next action:** owner decides whether to plan the DEV release-route change.
+- **10 Dec 2026, plan rev 1 PROPOSED (owner: "Proceed with planning only for ISSUE-392 from main at 804da834"):** [`issues/open/AFLDB-ISSUE-392.md`](issues/open/AFLDB-ISSUE-392.md). DEV moves onto the existing release route with `deploy/release.mjs` unchanged; `sync-dev.ps1`/`sync-dev-remote.sh` replace the in-place build and restart with `release.mjs build --afldb-env development`, candidate checks, `promote`, respawn and `status --expect`, with an automatic rollback after a failed post-switch step when no migration ran (new exits 52–55, 51 redefined). Proposed files, the gate additions, a disposable loopback rehearsal (forced build failure, successful promotion, promotion-refused and post-switch recovery), the one-time install L0–L3 and owner decisions D-392-1 to D-392-8 are in the runbook. Nothing was implemented or run on any host.
+- **10 Dec 2026, decisions (owner: "Approve all recommended decisions D-392-1 to D-392-8"):** all eight approved as recommended; plan rev 2. This reverses ISSUE-329's production-only scope for DEV (D-392-1) and records a DEV-only exception to the "scripted callers never pass `--attended`" rule (D-392-2, production unchanged). The rehearsal (D-392-7) still needs a go-ahead when the implementation is ready.
+- **10 Dec 2026, plan review of rev 2 (owner: "Launch the reviewer plan review of rev 2"): BLOCKED**, 1 HIGH, 9 MED, 9 LOW, 6 INFO ([`issues/open/AFLDB-ISSUE-392-evidence/plan-review/REVIEW-rev2.md`](issues/open/AFLDB-ISSUE-392-evidence/plan-review/REVIEW-rev2.md)). F-01 HIGH: the reused restart block exits the payload directly (`exit 23/24/25`), and readiness failures exit through the payload's ERR trap (`deploy/sync-dev.ps1:289-290`), so real post-switch failures would skip the planned automatic rollback; only the synthetic fault hooks would reach it. The review confirmed that `release.mjs` needs no change, the restart semantics, the site-design chain and D-392-2. Every finding has a plan-level fix; none needs a changed owner decision. The plan was not amended. Reviewer model: pinned Fable, possibly substituted by Opus mid-review (orchestrator report).
+- **10 Dec 2026, plan rev 3 (owner: "Amend the runbook to rev 3 with the review fixes"):** every rev 2 finding applied (mapping in runbook §11). Main changes:
+  - post-switch steps return a status instead of exiting, with end-to-end tests of real stubbed failures (F-01);
+  - the build, promote, restart and recovery steps move to a new committed `deploy/sync-dev-release.sh`, sourced from the pinned checkout after its revalidation, while the gate stays in the SSH payload (F-02, I-1);
+  - migration detection compares the ledger hash recorded at the gate (F-03);
+  - recovery moves the link back first and prints commands that match the actual state (F-04);
+  - new gate checks for "restart pending" and "current never verified" (F-05);
+  - a validity limit on the L2 back-out (F-08);
+  - rehearsal live-safety guards and preconditions (F-09, F-10).
+
+  No new owner decision. No implementation, and no command run on any host.
+- **10 Dec 2026, re-review of rev 3 (owner: "Launch the reviewer re-review of rev 3"): PASS-WITH-MED** ([`plan-review/REVIEW-rev3.md`](issues/open/AFLDB-ISSUE-392-evidence/plan-review/REVIEW-rev3.md)).
+  - No CRIT or HIGH finding remains open. Of the rev 2 findings, F-01, F-02, F-10, F-16 and F-17 are partly closed; the rest are closed.
+  - New findings: 6 MED (G-01 to G-06), 4 LOW and 1 INFO. The main ones:
+    - G-01: the prescribed `if ! f; then rc=$?` records 0, and `set -u` still applies inside conditions.
+    - G-04: readiness needs `AFLDB_TRACE_REQUESTS=on`.
+    - G-05: rehearsal steps R2 and R3b could not pass as written.
+  - Reviewer model: the review started on Fable and a mid-run notice identified Opus. The owner asked for the review on Fable ("review with fable"), so a Fable-only re-run was requested, writing to `REVIEW-rev3-fable.md`; it was pending when rev 4 was written.
+- **10 Dec 2026, plan rev 4 (owner: "Amend the runbook to rev 4 with the review fixes"):** applies every rev 3 finding without changing the design (mapping in runbook §11). The main changes:
+  - bash rules, enforced by static tests;
+  - an end-to-end harness that runs the real `release.mjs`;
+  - the release script loaded from the committed blob at the pin, plus an API-marker gate check;
+  - the gate requires tracing for building runs;
+  - rehearsal plumbing: unit or PID mode, the rehearsal URLs, a non-owner ledger role;
+  - switch rules: a building run must restart and run every check;
+  - exits 56 and 57.
+
+  No implementation was done and no command was run on any host.
+- **10 Dec 2026, Fable re-run of the rev 3 review:** the orchestrator launched the reviewer with `model: "fable"`. It was again switched to Opus 5.5 by a system notice right after its first tool call, so the owner's Fable-only request could not be met (switched both times, apparently by the harness). The orchestrator stopped as instructed. The output `plan-review/REVIEW-rev3-fable.md` (written on Opus despite its name) is BLOCKED: it grades the `rc=$?` defect HIGH (G-01), adding a `-SkipBuild` restart case that could exit 0 with the service down, and lists G-02 to G-10 MED, G-11 to G-14 LOW and I-A to I-D INFO. It reviewed rev 3, not rev 4. Most of it is already covered by rev 4. Not covered:
+  - `-SkipBuild` restart end-to-end cases expecting 25 and 27;
+  - `EnvironmentFile=` overriding `--setenv` in the rehearsal unit (G-05);
+  - a host tripwire against the pre-392 script after L2 (G-09);
+  - a `release.mjs` wrapper that always passes `--root`, `--url` and `--unit` (G-10);
+  - promote failing after its link switch, reported as 53 (G-13);
+  - smaller points: G-04 extras, G-07 "no opening event", G-14 `-SkipHealth`, G-11, G-12.
+- **10 Dec 2026, plan rev 5 (owner: "Amend the runbook to rev 5 with the uncovered points"):** folds in every point from `REVIEW-rev3-fable.md` that rev 4 did not cover, with no design change and no new owner decision (mapping in runbook §11). The main changes:
+  - `-SkipBuild` restart e2e cases expecting 25 and 27;
+  - `release.mjs` runs from a `git archive` copy at the pin, through one wrapper that always passes `--root`, `--unit` and `--url`;
+  - a concrete e2e fixture and the full list of existing cases to rewrite;
+  - the rehearsal `.env` strips the `--setenv` names, and R0 proves the environment;
+  - an `.afldb-release-route` tripwire against the pre-392 script, created at L2;
+  - a promote that fails after moving the link enters recovery;
+  - recovery refinements, and back-out with `-SkipRestart -SkipHealth`.
+
+  No implementation, and no command was run.
+- **10 Dec 2026, plan review of rev 5 (owner: "Launch the reviewer plan review of rev 5"): PASS-WITH-MED** ([`plan-review/REVIEW-rev5.md`](issues/open/AFLDB-ISSUE-392-evidence/plan-review/REVIEW-rev5.md)).
+  - Findings: 0 CRIT, 0 HIGH, 4 MED, 5 LOW, 1 INFO (H-01 to H-10). Of the 54 earlier findings, 47 are closed, 7 partly closed (each carried by an H finding) and none open; both earlier HIGHs are closed.
+  - The MED findings:
+    - H-01: the pre-restart check (45) and the preserved-state check (46) are lost on two paths.
+    - H-02: the e2e fixture cannot pass a real `status --expect`.
+    - H-03: a promote that fails after moving the link always ends 55.
+    - H-04: the "owner sudo" gate text and the readiness-function assertion contradict the static tests.
+  - Model: launched on Fable, then switched to Opus 5.5 by a system notice after its first tool call. Every finding is from Opus. This is the fourth switch; no ISSUE-392 review has run on Fable.
+- **10 Dec 2026, plan rev 6 (owner: "amend the runbook to rev 6 with H-01 to H-10"):** applies every rev 5 review finding, with no design change and no new owner decision (mapping in runbook §11). The main changes:
+  - the 45 and 46 checks restored on the new paths;
+  - a corrected e2e fixture (a fake HTTP service restarted inside `current`, so a real `status --expect` can pass);
+  - promote-partial expects 55, with ordered commands and "do not restart";
+  - no `sudo` text in any payload, with static `:326` and `:356` unchanged, and call-form assertions;
+  - verdict-line checks on every `release.mjs` call;
+  - exit 58;
+  - a tripwire `check-ignore` check;
+  - the payload-size assertion over every payload kind;
+  - rehearsal fixes (`AFLDB_PF_PROJECT_DIR`, R0 tracing check, single-executable hooks).
+
+  No implementation, and no command was run.
+- **10 Dec 2026, plan review of rev 6 (owner: "Launch the reviewer plan review of rev 6"): PASS-WITH-MED** ([`plan-review/REVIEW-rev6.md`](issues/open/AFLDB-ISSUE-392-evidence/plan-review/REVIEW-rev6.md)).
+  - Findings: 0 CRIT, 0 HIGH, 2 MED, 10 LOW, 1 INFO (J-01 to J-13). Of H-01 to H-10, 8 are closed and 2 partly closed (H-02, H-04); none is open and nothing earlier was reopened.
+  - All six cited `release.mjs` verdict strings were confirmed verbatim.
+  - The MED findings:
+    - J-01: the e2e build cannot reach `RELEASE READY` under the real `release.mjs`. Node's own directory comes first on the child PATH, so the real npm shadows the stub, and the build, smoke and host checks are not modelled. The reviewer proposes either a copied node without npm plus a complete fake tree, or a named build hook that runs the real `adopt`.
+    - J-02: the "`sudo` exactly once" rule contradicts the owner `sudo` command moved into the script, and that command hardcodes `afldb`.
+  - Model: launched on Fable and switched to Opus 5.5 after its first tool call, the fifth time this has happened.
+- **Next action:** owner decides on a rev 7 for J-01 and J-02 (the LOW findings are optional tidy-up), and whether to accept Opus reviews. Implementation (new worktree, separately approved) starts with the orchestrator's launch plan review.
