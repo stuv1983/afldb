@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-391: Classic's fonts are shipped with the site (10 December 2026)
+
+- Classic's three font families (Newsreader, IBM Plex Sans, IBM Plex Mono) now come from files in the repository (`next/font/local`, `src/lib/fonts/classic/`, with each family's OFL licence text and a README of sources and SHA-256) instead of being downloaded from Google Fonts at build time, so a build no longer fails intermittently on Google's extensionless font URLs. The files are byte-identical to the ones Google served (the IBM Plex files are Google's subsets, published as-is by owner decision F-101 = A), and Classic pages render identically. (AFLDB-ISSUE-391.)
+
 ### ISSUE-393: build site-design resolver reads a saved design (10 December 2026; PR #54)
 
 - The build's site-design step (`tools/build/resolve-site-design.ts`) now decodes the stored `site.frontend_design` exactly as the site does. Admin saves store settings with an extra layer of JSON encoding, so after any design save the resolver read `"classic"` with its quotes, refused it, and every gated DEV deploy and release build stopped before building. Unknown, unready or malformed stored values are still refused; stored data and the admin writers are unchanged. (AFLDB-ISSUE-393.)

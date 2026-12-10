@@ -67,13 +67,16 @@ at `1179807583d55291a13604e30b6affd988d08bb4`, fetched 2026-12-10).
 | `newsreader/` | Copyright 2020 The Newsreader Project Authors | none |
 | `ibm-plex-sans/`, `ibm-plex-mono/` | Copyright © 2017 IBM Corp. (same text as IBM's `LICENSE.txt` in `../site-design/`) | **"Plex"** |
 
-**Open owner decision (ISSUE-391, review F-101):** `../site-design/README.md` records the project's
-reading that Google's subsets of IBM Plex are Modified Versions, which the OFL does not allow to be
-distributed under the Reserved Font Name; that is why Stats Desk uses IBM's own release files. The
-Classic Plex files here are Google's subsets (the only way to keep Classic identical; IBM's files
-render differently, ISSUE-388 F-002). The site has served these exact bytes from its own origin
-since it began using `next/font/google`; committing them adds the repository as a place they are
-distributed. Whether to accept that is the owner's decision, recorded in ISSUE-391.
+**Owner decision F-101 = A (ISSUE-391, 10 Dec 2026; owner, verbatim: "F-101: option A, publish
+Google's bytes as-is"):** the IBM Plex Sans and IBM Plex Mono files here are Google Fonts' subsets of
+IBM Plex, published as-is (byte-identical to what Google serves; nothing edited, re-subset or
+converted). `../site-design/README.md` records the project's reading that Google's subsets of IBM
+Plex are Modified Versions, which the OFL does not allow to be distributed under the Reserved Font
+Name; that is why Stats Desk uses IBM's own release files. For Classic the owner accepted publishing
+Google's subsets as they are (the only way to keep Classic identical; IBM's files render differently,
+ISSUE-388 F-002); the site has served these exact bytes from its own origin since it began using
+`next/font/google`. The OFL text and copyright line of each family are in its folder (above), which is
+the attribution the licence requires.
 
 `.gitattributes` marks every file in the family folders `-text`, so the licence texts keep their
 exact bytes (and hashes) on every checkout.
