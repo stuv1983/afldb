@@ -12,6 +12,8 @@ failed=0
 run_test() {
   local name="$1"
   shift
+  # SYNC_DEV_TEST_FILTER (an ERE on the case name) runs a subset while iterating; the full suite runs without it.
+  if [[ -n "${SYNC_DEV_TEST_FILTER:-}" ]] && ! grep -Eq -- "$SYNC_DEV_TEST_FILTER" <<<"$name"; then return 0; fi
   if "$@"; then
     echo "PASS: $name"
     passed=$((passed + 1))
@@ -441,6 +443,11 @@ e2e_setup() {
     mkdir -p deploy tools/build
     cp "$ROOT/deploy/release.mjs" deploy/release.mjs
     cp "$ROOT/tools/build/env-in-standalone.mjs" tools/build/env-in-standalone.mjs
+    # AFLDB-ISSUE-392: the release route reads these at the pinned revision: the release script (loaded from its blob), the
+    # supervisor (adopt), and the unit (build's resolveNode; its interpreter exists on no host, so build logs and continues).
+    cp "$ROOT/deploy/sync-dev-release.sh" deploy/sync-dev-release.sh
+    cp "$ROOT/deploy/server-cluster.mjs" deploy/server-cluster.mjs
+    printf '[Service]\nExecStart=/nonexistent/afldb-e2e/node deploy/server-cluster.mjs\nRestart=always\n' > deploy/afldb.service
     : > docs/rebuild-manifests/afltables_fitzroy_core/.gitkeep
     printf 'create table a();\n' > src/db/migrations/001_a.sql
     printf 'create table b();\n' > src/db/migrations/002_b.sql
@@ -457,8 +464,12 @@ e2e_setup() {
     echo stash-me > stash.txt && git add stash.txt && git stash -q && test "$(git stash list | wc -l)" = 1
     mkdir -p docs/rebuild-manifests/afltables_fitzroy_core .next/standalone/.next
     echo '{}' > docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-test.json
-    printf 'DATABASE_URL=x\nAFLDB_OWNER_DATABASE_URL=postgres://u:p@h/afldb_dev\n' > .env
+    printf 'DATABASE_URL=x\nAFLDB_OWNER_DATABASE_URL=postgres://u:p@h/afldb_dev\nAFLDB_TRACE_REQUESTS=on\n' > .env
+    # AFLDB-ISSUE-392: the bundle DEV served before the route (adopted below as id0), and the route tripwire.
     echo OLDBUILD > .next/standalone/.next/BUILD_ID
+    echo '{"headers":[]}' > .next/standalone/.next/routes-manifest.json
+    echo '// e2e' > .next/standalone/server.js
+    : > .afldb-release-route
     tar -cf "$E2E/backup/app.tar" .next/standalone/.next/BUILD_ID
     (cd "$E2E/backup" && sha256sum app.tar > SHA256SUMS-app)
     git rev-parse HEAD > "$E2E/start"
@@ -473,8 +484,6 @@ e2e_setup() {
   local stamp; stamp="$(date -u -d "@$((now - 3600))" +%Y-%m-%dT%H:%M:%SZ)"
   printf '{"label":"live","database":"afldb_dev","readAt":"%s","ledger":{"n":2,"last":"002_b.sql"},"counts":{"t":1}}\n' "$stamp" > "$E2E/backup/live-counts.json"
   printf '{"label":"restored","database":"afldb_v2_x_test","readAt":"%s","ledger":{"n":2,"last":"002_b.sql"},"counts":{"t":1}}\n' "$stamp" > "$E2E/backup/restored-counts.json"
-  sleep 600 & E2E_VICTIM=$!
-  echo "$E2E_VICTIM" > "$E2E/victim"
   cat > "$stubs/hostname" <<'S'
 #!/usr/bin/env bash
 echo "${STUB_HOST:-streamanator}"
@@ -494,7 +503,18 @@ S
 echo "npm $*" >> "$E2E/calls"
 case "$*" in
   --version) echo 10.0.0 ;;
+  ci)
+    # AFLDB-ISSUE-392: service changes after the gate. STUB_CI_STOP: the service stops and stays stopped. STUB_CI_ELSEWHERE:
+    # it is restarted from a directory outside the release root (the PID guard must refuse to signal it).
+    if [[ -n "${STUB_CI_STOP:-}" ]]; then touch "$E2E/svc/sticky"; kill -9 "$(cat "$E2E/svc/pid")"; sleep 0.2; fi
+    if [[ -n "${STUB_CI_ELSEWHERE:-}" ]]; then
+      kill -9 "$(cat "$E2E/svc/pid")"; sleep 0.2; mkdir -p "$E2E/elsewhere"; cp "$E2E/rr/current/release.json" "$E2E/elsewhere/"
+      (cd "$E2E/elsewhere" && { ( exec "$(cat "$E2E/node")" "$E2E/svc.js" "$(cat "$E2E/svc/port")" "$E2E/svc" </dev/null >>"$E2E/svc/log" 2>&1 ) & echo $! > "$E2E/svc/pid"; })
+      sleep 0.5
+    fi ;;
   'run db:migrate'*)
+    # AFLDB-ISSUE-392 (J-05, K-01b): a job that starts after the gate and the pre-migration revalidation.
+    if [[ -n "${STUB_LATE_JOB:-}" ]]; then touch "$E2E/late-job"; fi
     # AFLDB-ISSUE-339 R339-A: model tools/db/migrate.ts's own target resolution (flag, then
     # exported AFLDB_MIGRATE_TARGET, then .env's, default dev) and record what the child saw.
     flag=''; [[ "$*" =~ --target\ ([a-z-]+) ]] && flag="${BASH_REMATCH[1]}"
@@ -518,27 +538,128 @@ case "$*" in
     if [[ "$bakes" != none ]]; then printf '{"design":"%s","source":"env","readAt":"x"}\n' "$bakes" > site-design.build.json; fi ;;
 esac
 S
+  # AFLDB-ISSUE-392: a stateful systemctl emulating the unit (Restart=always): when the main process has died, the next
+  # query about the service starts a new fake service in the release `current` names THEN, with a new InvocationID, unless
+  # the case scripted the unit (files in $E2E/svc: down = queries left in the scripted state, sticky = stays failed).
+  # STUB_AFTER_ROLLBACK (failed|activating|crashloop) kills the service once release.mjs has logged a rollback;
+  # STUB_FAIL_ON_RESPAWN reports `failed` for a few queries before systemd's own restart; STUB_PROMOTE_PARTIAL replaces
+  # events.log with a directory on promote's own MainPID read (after the shim's adopt), once.
   cat > "$stubs/systemctl" <<'S'
 #!/usr/bin/env bash
 echo "systemctl $*" >> "$E2E/calls"
-victim="$(cat "$E2E/victim")"
+S="$E2E/svc"
+svc=afldb
+is_svc() { [[ " $* " == *" $svc "* ]]; }
+alive() { local p; p="$(cat "$S/pid" 2>/dev/null)"; [[ "$p" =~ ^[1-9][0-9]*$ ]] && kill -0 "$p" 2>/dev/null; }
+scripted() { echo "$1" > "$S/state"; echo 0 > "$S/pid"; }
+tick() {
+  if [[ -n "${STUB_AFTER_ROLLBACK:-}" && ! -f "$S/ar-done" ]] && grep -q '"op":"rollback"' "$E2E/rr/events.log" 2>/dev/null; then
+    touch "$S/ar-done"; kill -9 "$(cat "$S/pid")" 2>/dev/null; sleep 0.2
+    case "$STUB_AFTER_ROLLBACK" in
+      failed) touch "$S/sticky"; scripted failed ;;
+      activating) echo 3 > "$S/down"; scripted activating ;;
+      crashloop) echo 3 > "$S/down"; touch "$S/then-failed"; scripted activating ;;
+    esac
+    return 0
+  fi
+  if alive; then return 0; fi
+  if [[ -f "$S/sticky" ]]; then scripted failed; return 0; fi
+  local down; down="$(cat "$S/down" 2>/dev/null || echo 0)"
+  if (( down > 0 )); then echo $((down - 1)) > "$S/down"; scripted "$(cat "$S/state")"; return 0; fi
+  if [[ -f "$S/then-failed" ]]; then touch "$S/sticky"; scripted failed; return 0; fi
+  if [[ -n "${STUB_FAIL_ON_RESPAWN:-}" && ! -f "$S/failed-once" ]]; then touch "$S/failed-once"; echo 3 > "$S/down"; scripted failed; return 0; fi
+  "$E2E/bin/svc-start"
+}
+prop() { # the value of one property
+  case "$1" in
+    MainPID) tick; cat "$S/pid" ;;
+    InvocationID) if [[ -z "${STUB_EMPTY_INVOCATION:-}" ]] && alive; then cat "$S/inv"; fi ;;
+    ActiveState) tick; cat "$S/state" ;;
+    SubState) tick; case "$(cat "$S/state")" in active) echo running ;; activating) echo auto-restart ;; *) echo dead ;; esac ;;
+    Restart) echo always ;;
+    MemoryCurrent) echo 104857600 ;;
+    NRestarts) cat "$S/nrestarts" ;;
+    ActiveEnterTimestamp) echo '' ;;
+  esac
+}
 case "$*" in
-  *'list-units'*) [[ -n "${STUB_RUNNING:-}" ]] && echo "$STUB_RUNNING loaded active running x" ;;
+  *'list-units'*)
+    if [[ -n "${STUB_RUNNING:-}" ]]; then echo "$STUB_RUNNING loaded active running x"; fi
+    if [[ -f "$E2E/late-job" ]]; then echo 'afldb-settle-afl-api.service loaded active running x'; fi ;;
   *ExecStart*) echo "{ path=$(command -v node) ; argv[]=node deploy/server-cluster.mjs ; }" ;;
   *NextElapseUSecRealtime*) echo "${STUB_TIMER_NEXT:-}" ;;
   *ExecMainStartTimestamp*) echo "${STUB_WRITER_START:-}" ;;
-  *'--property Restart '*) echo always ;;
-  *MainPID*) if kill -0 "$victim" 2>/dev/null; then echo "$victim"; else echo 4242; fi ;;
-  *ActiveState*) echo active ;;
-  *SubState*) echo running ;;
-  'is-active'*) echo active ;;
+  'list-timers'*) echo '[]' ;;
+  'is-active '*)
+    if is_svc "$@"; then tick; st="$(cat "$S/state")"; echo "$st"; [[ "$st" == active ]]; exit; fi
+    case "$*" in *apt-daily*)
+      if [[ -n "${STUB_APT_AFTER_BUILD:-}" && -f "$E2E/shim-done" ]]; then echo active; exit 0; fi
+      echo inactive; exit 3 ;; esac
+    echo active ;;
+  'status '*) echo "$svc.service - e2e fake (state $(cat "$S/state"), MainPID $(cat "$S/pid"))" ;;
+  'show '*)
+    names=(); value=0; next=0
+    for a in "$@"; do
+      if (( next )); then names+=("$a"); next=0; continue; fi
+      case "$a" in -p|--property) next=1 ;; --property=*) names+=("${a#--property=}") ;; --value) value=1 ;; esac
+    done
+    if ! is_svc "$@"; then
+      for n in "${names[@]}"; do
+        case "$n" in ActiveState) v=active ;; MainPID) v=1 ;; InvocationID) v=other ;; NRestarts) v=0 ;; *) v='' ;; esac
+        if (( value )); then echo "$v"; else echo "$n=$v"; fi
+      done
+      exit 0
+    fi
+    if [[ "${names[*]}" == MainPID && -n "${STUB_PROMOTE_PARTIAL:-}" && -f "$E2E/shim-done" && ! -f "$S/partial" ]]; then
+      touch "$S/partial"; rm -f "$E2E/rr/events.log"; mkdir "$E2E/rr/events.log"
+    fi
+    for n in "${names[@]}"; do
+      if (( value )); then prop "$n"; else echo "$n=$(prop "$n")"; fi
+    done ;;
 esac
 exit 0
 S
-  cat > "$stubs/curl" <<'S'
+  cat > "$stubs/journalctl" <<'S'
 #!/usr/bin/env bash
-out=''; while (( $# )); do case "$1" in --output) out="$2"; shift ;; esac; shift; done
-printf '{"status":"ok","database":"ok"}' > "$out"; printf 200
+echo "journalctl $*" >> "$E2E/calls"
+echo 'e2e journal: no entries'
+S
+  # Nothing package-manager-like runs (release.mjs's host gate reads pgrep; the real host's apt must not flake a case).
+  cat > "$stubs/pgrep" <<'S'
+#!/usr/bin/env bash
+exit 1
+S
+  # Passwordless sudo is never available here: every respawn case also covers the auto fallback (G-11).
+  cat > "$stubs/sudo" <<'S'
+#!/usr/bin/env bash
+echo "sudo $*" >> "$E2E/calls"
+exit 1
+S
+  # AFLDB_RR_BUILD_SHIM (D-392-8, option B): a NEWBUILD tree (a BUILD_ID unique per call: publish refuses an existing id) in
+  # the checkout's ignored .next/standalone, then the REAL release.mjs adopt into the release root (it writes no build-pass).
+  # STUB_BUILD_FAIL fails the build; STUB_SD_BAKES bakes another design; STUB_SHIM_DRIFT alters the candidate after adopt.
+  cat > "$stubs/shim" <<'S'
+#!/usr/bin/env bash
+echo "SHIM $*" >> "$E2E/calls"
+echo "BUILD_ENV AFLDB_SITE_DESIGN=${AFLDB_SITE_DESIGN-<unset>}" >> "$E2E/calls"
+co='' rev='' env='' root=''
+while (( $# )); do
+  case "$1" in --checkout) co="$2"; shift ;; --revision) rev="$2"; shift ;; --afldb-env) env="$2"; shift ;; --root) root="$2"; shift ;; esac
+  shift
+done
+if [[ -n "${STUB_BUILD_FAIL:-}" ]]; then echo 'release: REFUSED e2e shim build failure' >&2; exit 1; fi
+n=$(( $(cat "$E2E/buildseq" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$E2E/buildseq"
+echo "NEWBUILD$n" > "$co/.next/standalone/.next/BUILD_ID"
+rm -f "$co/site-design.build.json"
+out="$(node "$E2E/tool/deploy/release.mjs" adopt --checkout "$co" --revision "$rev" --afldb-env "$env" \
+  --site-design "${STUB_SD_BAKES:-$AFLDB_SITE_DESIGN}" --root "$root" 2>&1)" || { echo "$out"; exit 1; }
+echo "$out"
+id="$(sed -n 's/^release: ADOPTED \([^ ]*\) .*/\1/p' <<<"$out")"
+[[ -n "$id" ]] || exit 1
+if [[ -n "${STUB_SHIM_STASH_DROP:-}" ]]; then git -C "$co" stash drop -q; fi
+if [[ -n "${STUB_SHIM_DRIFT:-}" ]]; then chmod -R u+w "$root/releases/$id"; echo drift >> "$root/releases/$id/.next/standalone/server.js"; fi
+touch "$E2E/shim-done"
+echo "release: RELEASE READY $id (e2e shim: adopt of NEWBUILD$n)"
 S
   chmod +x "$stubs"/*
   # AFLDB-ISSUE-388: the resolver the gate runs (`./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check`) and the
@@ -560,6 +681,86 @@ if [[ -n "${STUB_SD_RESOLVED:-}" ]]; then printf '%s\n' "$STUB_SD_RESOLVED"; els
 S
   chmod +x "$E2E/work/node_modules/.bin/tsx"
   sd_server_start "${STUB_SD_SERVING:-classic}"
+  e2e_route_setup
+}
+# AFLDB-ISSUE-392: the release root, id0 (the real adopt of the in-place OLDBUILD bundle at the start revision, baking the
+# serving design), the fake service running it, and a real status --expect id0 (the opening status-pass the gate requires).
+e2e_route_setup() {
+  local design=classic
+  case "${STUB_SD_SERVING:-classic}" in classic|stats-desk|club-archive|footy-record) design="${STUB_SD_SERVING:-classic}" ;; esac
+  mkdir -p "$E2E/bin" "$E2E/svc" "$E2E/tool/deploy" "$E2E/tool/tools/build" "$E2E/rr"
+  cp "$ROOT/deploy/release.mjs" "$E2E/tool/deploy/release.mjs"
+  cp "$ROOT/tools/build/env-in-standalone.mjs" "$E2E/tool/tools/build/env-in-standalone.mjs"
+  node -e 'const s = require("net").createServer().listen(0, "127.0.0.1", () => { console.log(s.address().port); s.close(); })' > "$E2E/svc/port"
+  echo active > "$E2E/svc/state"; echo 0 > "$E2E/svc/nrestarts"; echo 0 > "$E2E/svc/pid"
+  command -v node > "$E2E/node"
+  cat > "$E2E/svc.js" <<'JS'
+// The e2e service: answers as the release in its cwd. Misbehaviour (file $S/bad: health, wrong-build, manifest) applies only to
+// releases other than id0 (OLDBUILD), $S/bad-all to every release; $S/ignore-term makes id0 ignore SIGTERM (no respawn).
+const http = require('node:http');
+const fs = require('node:fs');
+const [port, S] = [Number(process.argv[2]), process.argv[3]];
+const build = JSON.parse(fs.readFileSync('release.json', 'utf8')).buildId;
+const knob = (f) => (fs.existsSync(`${S}/${f}`) ? fs.readFileSync(`${S}/${f}`, 'utf8').trim() : '');
+const bad = () => knob('bad-all') || (build !== 'OLDBUILD' ? knob('bad') : '');
+process.on('SIGTERM', () => { if (build === 'OLDBUILD' && fs.existsSync(`${S}/ignore-term`)) return; process.exit(0); });
+http.createServer((req, res) => {
+  const h = { 'x-afldb-build': bad() === 'wrong-build' ? 'SOMEOTHERBUILD' : build, 'x-afldb-worker': '1', 'content-type': 'application/json' };
+  if (req.url === '/api/health') {
+    if (bad() === 'health') { res.writeHead(503, h); res.end('{"status":"starting"}'); return; }
+    res.writeHead(200, h); res.end('{"status":"ok","database":"ok"}'); return;
+  }
+  if (req.url === `/_next/static/${build}/_buildManifest.js` && bad() !== 'manifest') { res.writeHead(200, h); res.end('self.__BUILD_MANIFEST={}'); return; }
+  res.writeHead(404, h); res.end('not found');
+}).listen(port, '127.0.0.1');
+JS
+  cat > "$E2E/bin/svc-start" <<'S'
+#!/usr/bin/env bash
+# Start the fake service in the release current names now (it outlives this script and is reaped by init, so a dead one is
+# never a zombie that kill -0 still finds).
+S="$E2E/svc"
+dir="$(realpath -e "$E2E/rr/current")" || exit 1
+cd "$dir" || exit 1
+( exec "$(cat "$E2E/node")" "$E2E/svc.js" "$(cat "$S/port")" "$S" </dev/null >>"$S/log" 2>&1 ) &
+echo $! > "$S/pid"
+head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$S/inv"
+echo $(( $(cat "$S/nrestarts") + 1 )) > "$S/nrestarts"
+echo active > "$S/state"
+for i in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$(cat "$S/port")/api/health" && break; sleep 0.1; done
+exit 0
+S
+  chmod +x "$E2E/bin/svc-start"
+  (unset -f git; export E2E; PATH="$E2E/stubs:$PATH"
+   node "$E2E/tool/deploy/release.mjs" adopt --checkout "$E2E/work" --revision "$(cat "$E2E/start")" --afldb-env development \
+     --site-design "$design" --root "$E2E/rr" > "$E2E/setup.log" 2>&1
+   "$E2E/bin/svc-start"
+   node "$E2E/tool/deploy/release.mjs" status --expect "$(e2e_id0)" --root "$E2E/rr" --unit afldb \
+     --url "http://127.0.0.1:$(cat "$E2E/svc/port")" >> "$E2E/setup.log" 2>&1)
+  cat "$E2E/svc/pid" > "$E2E/victim"
+  : > "$E2E/calls"
+  grep -q "^release: STATUS PASS $(e2e_id0)\$" "$E2E/setup.log" || { echo '    e2e route setup failed:'; sed 's/^/    /' "$E2E/setup.log"; return 1; }
+}
+e2e_id0() { ls "$E2E/rr/releases" 2>/dev/null | grep -- '-OLDBUILD$'; }
+e2e_current() { local l; l="$(readlink "$E2E/rr/current" 2>/dev/null)"; printf '%s' "${l#releases/}"; }
+e2e_events() { cat "$E2E/rr/events.log" 2>/dev/null; }
+e2e_design() { node -e 'process.stdout.write(String((JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).siteDesign || {}).design))' "$E2E/rr/$1/release.json" 2>/dev/null; }
+# A deploy that promoted and verified a new release: current is not id0, previous is id0, and the real tool said so.
+e2e_deployed_new() {
+  local cur; cur="$(e2e_current)"
+  [[ -n "$cur" && "$cur" != "$(e2e_id0)" ]] && [[ "$(readlink "$E2E/rr/previous")" == "releases/$(e2e_id0)" ]] \
+    && grep -q "^release: PROMOTED $cur;" "$E2E/out" && grep -q "^release: STATUS PASS $cur\$" "$E2E/out" \
+    && grep -q "DEPLOYED $cur" "$E2E/out"
+}
+# An automatic rollback (54): current is id0 again, a rollback event names it, and the real status passed for it last.
+e2e_rolled_back() {
+  [[ "$(e2e_current)" == "$(e2e_id0)" ]] && e2e_events | grep -q "\"op\":\"rollback\".*\"id\":\"$(e2e_id0)\"" \
+    && grep -q "^release: ROLLED BACK to $(e2e_id0) " "$E2E/out" && [[ "$(grep '^release: STATUS PASS' "$E2E/out" | tail -n 1)" == "release: STATUS PASS $(e2e_id0)" ]] \
+    && grep -q '^RESULT exit=54 ' "$E2E"/evidence/*.txt
+}
+# No migration in the run: 003_c.sql is already applied (run with AFLDB_PF_LEDGER_BEFORE=3 AFLDB_PF_LEDGER_AFTER=3).
+e2e_premigrated() {
+  printf '003_c.sql %s\n' "$(printf 'create table c();\n' | sha256sum | cut -d' ' -f1)" >> "$E2E/ledger"
+  sed -i 's/"ledger":{"n":2,"last":"002_b.sql"}/"ledger":{"n":3,"last":"003_c.sql"}/' "$E2E/backup/live-counts.json" "$E2E/backup/restored-counts.json"
 }
 # The service the gate reads: STUB_SD_SERVING is classic (default), a design name, "ambiguous" (neither marker) or "down".
 sd_server_start() {
@@ -584,7 +785,7 @@ JS
 }
 sd_url() { if [[ -s "$E2E/sdport" ]]; then printf 'http://127.0.0.1:%s' "$(cat "$E2E/sdport")"; else printf 'http://127.0.0.1:1'; fi; }
 e2e_teardown() {
-  kill "$(cat "$E2E/victim")" 2>/dev/null || true
+  pkill -9 -f "$E2E/svc.js" 2>/dev/null || true
   if [[ -f "$E2E/sdpid" ]]; then kill "$(cat "$E2E/sdpid")" 2>/dev/null || true; fi
   rm -rf -- "$E2E"; E2E=''
 }
@@ -594,7 +795,11 @@ e2e_run() {
   local gen="$1" script="$E2E/run.sh" now kv name value
   shift
   now="$(date +%s)"
-  sed -e "s#/__PROJECT__#$E2E/work#g" "$gen" > "$script"
+  sed -e "s#/__PROJECT__#$E2E/work#g" -e "s#/__RELEASES__#$E2E/rr#g" -e "s#127\.0\.0\.1:39999#127.0.0.1:$(cat "$E2E/svc/port")#g" "$gen" > "$script"
+  # The test hooks this case keeps (E2E_HOOKS_KEPT, default the build shim and the fault hook) are dropped from the payload's
+  # own unset line; every other hook stays unset exactly as a deploy unsets it (G-01, K-02).
+  local kept="${E2E_HOOKS_KEPT-AFLDB_RR_BUILD_SHIM AFLDB_RR_FAULT}" hook
+  for hook in $kept; do sed -i -e "/^unset AFLDB_RR_SYSTEMCTL /s/ $hook\b//" "$script"; done
   for kv in "AFLDB_PF_EXPECTED_REVISION=$(e2e_pin)" "AFLDB_PF_EXPECTED_ORIGIN=$E2E/origin.git" \
             "AFLDB_PF_WINDOW_START=$((now - 600))" "AFLDB_PF_WINDOW_END=$((now + 3600))" \
             'AFLDB_PF_ACCEPTANCE=ok:200' "AFLDB_PF_EVIDENCE_DIR=$E2E/evidence" "AFLDB_PF_BACKUP_DIR=$E2E/backup" \
@@ -611,7 +816,8 @@ e2e_run() {
     echo 'MemAvailable: 4194304 kB' > "$E2E/meminfo"
     sed -i "s#^unset AFLDB_PF_NOW AFLDB_PF_MEMINFO\$#AFLDB_PF_MEMINFO='$E2E/meminfo'#" "$script"
   fi
-  (unset -f git command 2>/dev/null; export E2E NVM_DIR="$E2E/no-nvm"; PATH="$E2E/stubs:$(e2e_node_dir):$PATH" bash "$script" > "$E2E/out" 2>&1)
+  (unset -f git command 2>/dev/null; export E2E NVM_DIR="$E2E/no-nvm" AFLDB_RR_BUILD_SHIM="$E2E/stubs/shim"
+   PATH="$E2E/stubs:$(e2e_node_dir):$PATH" bash "$script" > "$E2E/out" 2>&1)
 }
 # A Node >= 20 for the payload's floor check, with the payload's nvm step neutralised (NVM_DIR) so
 # the stubs stay first on PATH.
@@ -624,11 +830,11 @@ e2e_node_dir() {
 }
 e2e_head() { (unset -f git; git -C "$E2E/work" rev-parse HEAD); }
 e2e_untouched() {
-  # No checkout change, install, migration, build or restart.
+  # No checkout change, install, migration, build, switch or restart.
   # The head e2e_setup left (upstream~2 at setup); recorded, because some cases publish to origin.
   local start; start="$(cat "$E2E/start")"
-  [[ "$(e2e_head)" == "$start" ]] && ! grep -q '^npm ci\|^npm run' "$E2E/calls" 2>/dev/null \
-    && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] \
+  [[ "$(e2e_head)" == "$start" ]] && ! grep -q '^npm ci\|^npm run\|^SHIM' "$E2E/calls" 2>/dev/null \
+    && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && [[ "$(e2e_current)" == "$(e2e_id0)" ]] \
     && [[ "$(wc -l < "$E2E/ledger")" == 2 ]]
 }
 e2e_case() { # name expected_rc expected_text [NAME=value ...]
@@ -648,8 +854,8 @@ test_e2e_ready_pin_deploys_and_preserves() {
   e2e_setup; pin="$(e2e_pin)"
   e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
   if (( rc == 0 )) && [[ "$(e2e_head)" == "$pin" ]] && grep -q '^npm ci' "$E2E/calls" \
-      && grep -q '^npm run build' "$E2E/calls" && [[ "$(wc -l < "$E2E/ledger")" == 3 ]] \
-      && ! kill -0 "$(cat "$E2E/victim")" 2>/dev/null \
+      && grep -q '^SHIM build' "$E2E/calls" && [[ "$(wc -l < "$E2E/ledger")" == 3 ]] \
+      && ! kill -0 "$(cat "$E2E/victim")" 2>/dev/null && e2e_deployed_new \
       && grep -q 'PASS post-migration parity' "$E2E/out" && grep -q 'PASS preserved state after deploy' "$E2E/out" \
       && grep -q '1 commit(s) behind the published tip' "$E2E/out" && grep -q 'diverged from the target' "$E2E/out" \
       && [[ "$(unset -f git; git -C "$E2E/work" stash list | wc -l)" == 1 ]] && grep -q '^RESULT exit=0 ' "$E2E"/evidence/*.txt \
@@ -677,7 +883,7 @@ test_e2e_parity_failure_stops_before_build() {
   local rc ok=1
   e2e_setup
   STUB_MIGRATE_BAD=1 e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  (( rc == 44 )) && grep -q 'FAIL post-migration parity' "$E2E/out" && ! grep -q '^npm run build' "$E2E/calls" \
+  (( rc == 44 )) && grep -q 'FAIL post-migration parity' "$E2E/out" && ! grep -q '^SHIM' "$E2E/calls" \
     && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && grep -q '^RESULT exit=44 ' "$E2E"/evidence/*.txt && ok=0
   e2e_teardown; return $ok
 }
@@ -686,7 +892,7 @@ test_e2e_assessment_reports_all_and_changes_nothing() {
   e2e_setup
   e2e_run "$SYNC_DEV_GENERATED_DIR/gen-assess.sh" AFLDB_PF_BACKUP_DIR= AFLDB_PF_ARTIFACT= AFLDB_PF_LEDGER_BEFORE= AFLDB_PF_LEDGER_AFTER=; rc=$?
   (( rc == 40 )) && grep -q 'unapproved pending' "$E2E/out" && grep -q 'PREP verified database backup' "$E2E/out" \
-    && grep -q 'PREP recoverable application artifact' "$E2E/out" && e2e_untouched && ok=0
+    && grep -q 'PASS release route state' "$E2E/out" && grep -q 'PASS current release verifies' "$E2E/out" && e2e_untouched && ok=0
   e2e_teardown; return $ok
 }
 test_e2e_exit_status_survives_a_logging_pipeline() {
@@ -707,12 +913,12 @@ sd_line() { grep -n -m1 -- "$1" "$E2E/calls" | cut -d: -f1; }
 test_e2e_388_gate_follows_install_and_migration_and_precedes_build() {
   local rc ok=1 ci mig tsx build
   e2e_setup; e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  ci="$(sd_line '^npm ci')"; mig="$(sd_line '^MIGRATE_CHILD')"; tsx="$(sd_line '^tsx tools/build/resolve-site-design.ts --check$')"; build="$(sd_line '^npm run build')"
+  ci="$(sd_line '^npm ci')"; mig="$(sd_line '^MIGRATE_CHILD')"; tsx="$(sd_line '^tsx tools/build/resolve-site-design.ts --check$')"; build="$(sd_line '^SHIM build')"
   if (( rc == 0 )) && [[ -n "$ci" && -n "$mig" && -n "$tsx" && -n "$build" ]] && (( ci < mig && mig < tsx && tsx < build )) \
       && grep -q 'site design: the build bakes classic (unchanged)' "$E2E/out" \
       && grep -q 'site-design-check not run: no -SiteDesignPlayer' "$E2E/out" \
       && grep -qx 'BUILD_ENV AFLDB_SITE_DESIGN=classic' "$E2E/calls" \
-      && grep -q '"design":"classic"' "$E2E/work/site-design.build.json"; then ok=0
+      && [[ "$(e2e_design current)" == classic ]]; then ok=0
   else echo "    rc=$rc ci=$ci mig=$mig tsx=$tsx build=$build; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
   e2e_teardown; return $ok
 }
@@ -723,7 +929,7 @@ sd_refused() {
   e2e_setup
   e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" "$@"; rc=$?
   if (( rc == 48 )) && grep -qF -- "$text" "$E2E/out" && grep -q 'site-design gate REFUSED' "$E2E/out" \
-      && ! grep -q '^npm run build' "$E2E/calls" && kill -0 "$(cat "$E2E/victim")" 2>/dev/null \
+      && ! grep -q '^SHIM' "$E2E/calls" && kill -0 "$(cat "$E2E/victim")" 2>/dev/null \
       && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] && [[ ! -e "$E2E/work/site-design.build.json" ]] \
       && grep -q '^RESULT exit=48 ' "$E2E"/evidence/*.txt; then ok=0
   else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
@@ -747,14 +953,15 @@ test_e2e_388_accepted_change_needs_the_player_for_the_check() {
   STUB_SD_SERVING=classic STUB_SD_RESOLVED="$SD_STATS" sd_refused '-SiteDesignPlayer' AFLDB_SD_ACCEPT=stats-desk
 }
 # R4-388-04: an unreachable serving design proceeds only because -AcceptSiteDesign names the resolved design; the build then runs,
-# and the post-restart check (here against a dead address) decides: 49.
+# and the post-restart check (here against a dead address) decides. AFLDB-ISSUE-392: 49 is now the cause of a recovery; with no
+# migration in the run DEV is rolled back to id0 and verified (54).
 test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check() {
   local rc ok=1
-  STUB_SD_SERVING=down e2e_setup
-  e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" AFLDB_SD_ACCEPT=classic AFLDB_SD_PLAYER=jack-dyer-6244; rc=$?
-  if (( rc == 49 )) && grep -q 'proceeding because -AcceptSiteDesign classic names the resolved design' "$E2E/out" \
-      && grep -q '^npm run build' "$E2E/calls" && grep -q 'site-design-check FAILED' "$E2E/out"; then ok=0
-  else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed 's/^/    /'; fi
+  STUB_SD_SERVING=down e2e_setup; e2e_premigrated
+  e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" AFLDB_SD_ACCEPT=classic AFLDB_SD_PLAYER=jack-dyer-6244 AFLDB_PF_LEDGER_BEFORE=3 AFLDB_PF_LEDGER_AFTER=3; rc=$?
+  if (( rc == 54 )) && grep -q 'proceeding because -AcceptSiteDesign classic names the resolved design' "$E2E/out" \
+      && grep -q '^SHIM build' "$E2E/calls" && grep -q 'ROLLED BACK (54): cause 49' "$E2E/out" && e2e_rolled_back; then ok=0
+  else echo "    rc=$rc; tail:"; tail -n 8 "$E2E/out" | sed 's/^/    /'; fi
   e2e_teardown; return $ok
 }
 # PR #41 review: the build is pinned to the GATED design (a selection saved during the build cannot reach it). The pinned
@@ -765,10 +972,10 @@ test_e2e_388_build_is_pinned_to_the_gated_design() {
   local rc ok=1 pin build
   STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_setup
   STUB_SD_SERVING=stats-desk STUB_SD_RESOLVED="$SD_STATS" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  pin="$(sd_line "^PINNED_CHECK AFLDB_SITE_DESIGN=stats-desk$")"; build="$(sd_line "^npm run build")"
+  pin="$(sd_line "^PINNED_CHECK AFLDB_SITE_DESIGN=stats-desk$")"; build="$(sd_line "^SHIM build")"
   if (( rc == 0 )) && [[ -n "$pin" && -n "$build" ]] && (( pin < build )) \
       && grep -qx "BUILD_ENV AFLDB_SITE_DESIGN=stats-desk" "$E2E/calls" \
-      && grep -q "\"design\":\"stats-desk\"" "$E2E/work/site-design.build.json" \
+      && [[ "$(e2e_design current)" == stats-desk ]] \
       && grep -q "site design: the build bakes stats-desk (unchanged)" "$E2E/out"; then ok=0
   else echo "    rc=$rc pin=$pin build=$build; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
@@ -778,7 +985,7 @@ sd_pin_refused() { # sd_pin_refused <STUB_SD_PINNED>: exit 50 before the build; 
   e2e_setup
   STUB_SD_PINNED="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
   if (( rc == 50 )) && grep -q "REFUSED: a pinned build would not bake classic" "$E2E/out" && grep -q "nothing built" "$E2E/out" \
-      && grep -q "^PINNED_CHECK AFLDB_SITE_DESIGN=classic$" "$E2E/calls" && ! grep -q "^npm run build" "$E2E/calls" \
+      && grep -q "^PINNED_CHECK AFLDB_SITE_DESIGN=classic$" "$E2E/calls" && ! grep -q "^SHIM" "$E2E/calls" \
       && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == OLDBUILD ]] && [[ ! -e "$E2E/work/site-design.build.json" ]] \
       && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls" \
       && grep -q "^RESULT exit=50 " "$E2E"/evidence/*.txt; then ok=0
@@ -788,19 +995,22 @@ sd_pin_refused() { # sd_pin_refused <STUB_SD_PINNED>: exit 50 before the build; 
 test_e2e_388_pinned_resolution_of_another_design_refused_before_build() { sd_pin_refused "{\"design\":\"stats-desk\",\"source\":\"env\"}"; }
 test_e2e_388_pinned_resolution_env_unready_refused_before_build() { sd_pin_refused "{\"design\":\"classic\",\"source\":\"env-unready\"}"; }
 test_e2e_388_pinned_resolver_refusal_refused_before_build() { sd_pin_refused fail; }
-sd_not_baked() { # sd_not_baked <STUB_SD_BAKES>: exit 51 after the build, no restart, the in-place tree replaced and said so
-  local rc ok=1
+# AFLDB-ISSUE-392: a candidate that does not bake the gated design, or fails verify, is never promoted (51): current stays id0,
+# the service is not restarted, and nothing in the serving tree changed.
+sd_not_promoted() { # sd_not_promoted <expected text> [NAME=value ...] (case knobs in the environment)
+  local text="$1" rc ok=1
+  shift
   e2e_setup
-  STUB_SD_BAKES="$1" e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
-  if (( rc == 51 )) && grep -q "FAILED: the in-place build lacks classic; not restarted, but re-forked workers load it: rebuild or restore DEV now" "$E2E/out" \
-      && grep -q "^npm run build" "$E2E/calls" && [[ "$(cat "$E2E/work/.next/standalone/.next/BUILD_ID")" == NEWBUILD ]] \
+  e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh" "$@"; rc=$?
+  if (( rc == 51 )) && grep -qF -- "$text" "$E2E/out" && grep -q '^SHIM build' "$E2E/calls" \
+      && [[ "$(e2e_current)" == "$(e2e_id0)" ]] && ! e2e_events | grep -q '"op":"promote"' \
       && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- "--property Restart " "$E2E/calls" \
       && grep -q "^RESULT exit=51 " "$E2E"/evidence/*.txt; then ok=0
   else echo "    rc=$rc; tail:"; tail -n 6 "$E2E/out" | sed "s/^/    /"; fi
   e2e_teardown; return $ok
 }
-test_e2e_388_build_baking_another_design_stops_before_restart() { sd_not_baked stats-desk; }
-test_e2e_388_build_with_no_record_stops_before_restart() { sd_not_baked none; }
+test_e2e_388_build_baking_another_design_stops_before_restart() { STUB_SD_BAKES=stats-desk sd_not_promoted 'bakes stats-desk, not the gated classic; not promoted'; }
+test_e2e_392_candidate_failing_verify_is_not_promoted() { STUB_SHIM_DRIFT=1 sd_not_promoted 'failed verify; not promoted'; }
 
 # --- AFLDB-ISSUE-339 corrections (R339-A/B/C/D) ---
 
@@ -949,7 +1159,7 @@ test_e2e_346_full_deploy_records_its_steps() {
   local rc ok=1
   e2e_setup; e2e_run "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; rc=$?
   (( rc == 0 )) && grep -q '^INFO planned mutation steps -- checkout install migrate build restart:respawn health$' "$E2E"/evidence/*.txt \
-    && grep -q '^npm run build' "$E2E/calls" && ! kill -0 "$(cat "$E2E/victim")" 2>/dev/null && grep -q 'built BUILD_ID: NEWBUILD' "$E2E/out" && ok=0
+    && grep -q '^SHIM build' "$E2E/calls" && ! kill -0 "$(cat "$E2E/victim")" 2>/dev/null && grep -q 'built BUILD_ID: NEWBUILD' "$E2E/out" && ok=0
   e2e_teardown; return $ok
 }
 m_refused() { # m_refused <rc> <text> [NAME=value ...]: refused with that status and text, and no child
@@ -1015,7 +1225,7 @@ test_e2e_346_parity_failure_stops_with_44() {
   local rc ok=1
   e2e_setup
   STUB_MIGRATE_BAD=1 e2e_run "$(m_gen)"; rc=$?
-  (( rc == 44 )) && grep -q 'FAIL post-migration parity' "$E2E/out" && ! grep -q '^npm run build' "$E2E/calls" \
+  (( rc == 44 )) && grep -q 'FAIL post-migration parity' "$E2E/out" && ! grep -q '^SHIM' "$E2E/calls" \
     && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && grep -q '^RESULT exit=44 ' "$E2E"/evidence/*.txt && ok=0
   e2e_teardown; return $ok
 }
@@ -1032,6 +1242,294 @@ test_346_migration_set_skipped_with_skip_migrate() {
   local out
   out="$(AFLDB_PF_SKIP_MIGRATE=1 AFLDB_PF_TARGET_REV=x AFLDB_PF_EVIDENCE_FILE='' afldb_pf_migration_set)"
   [[ "$out" == '[preflight] INFO migration set is one db:migrate accepts -- not evaluated: -SkipMigrate' ]]
+}
+
+# --- AFLDB-ISSUE-392: the release route, the real generated payload against the real deploy/release.mjs ---
+# Every case runs the real verify, promote, rollback, status and host-gate against a temporary release root; only `build` is
+# modelled (AFLDB_RR_BUILD_SHIM, D-392-8 option B). The unit is the stateful systemctl stub; the service is a fake HTTP server
+# whose cwd is the release it runs; curl is real. A failing sudo stub is on PATH in every case.
+g_exec() { printf '%s' "$SYNC_DEV_GENERATED_DIR/gen-execute.sh"; }
+g_auto() { printf '%s' "$SYNC_DEV_GENERATED_DIR/gen-execute-auto.sh"; }
+g_skip() { printf '%s' "$SYNC_DEV_GENERATED_DIR/gen-skipbuild.sh"; }
+NOMIG=(AFLDB_PF_LEDGER_BEFORE=3 AFLDB_PF_LEDGER_AFTER=3)
+# rr_run <gen> [NAME=value ...]: set up, run the optional E2E_PREP (after e2e_premigrated unless E2E_MIGRATE is set), run.
+rr_run() {
+  local gen="$1"
+  shift
+  e2e_setup || { RR_RC=255; return 0; }
+  if [[ -z "${E2E_MIGRATE:-}" ]]; then e2e_premigrated; fi
+  if [[ -n "${E2E_PREP:-}" ]]; then "$E2E_PREP"; fi
+  e2e_current > "$E2E/current-before"
+  e2e_run "$gen" "$@"; RR_RC=$?
+}
+rr_why() { echo "    rc=$RR_RC; FAIL lines and tail:"; { grep -F '[preflight] FAIL' "$E2E/out"; tail -n 8 "$E2E/out"; } | sed 's/^/    /'; }
+rr_done() { local ok="$1"; if (( ok != 0 )); then rr_why; fi; e2e_teardown; return "$ok"; }
+rr_result() { grep -q "^RESULT exit=$1 " "$E2E"/evidence/*.txt; }
+rr_no_promote() { [[ "$(e2e_current)" == "$(e2e_id0)" ]] && ! e2e_events | grep -q '"op":"promote"'; }
+knob() { printf '%s\n' "${2:-1}" > "$E2E/svc/$1"; }
+
+# Success, both restart methods (G-11: the failing sudo is tried first under auto).
+test_392_deploy_promotes_restarts_and_verifies() {
+  local ok=1
+  rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 0 )) && e2e_deployed_new && grep -q 'PASS preserved state after deploy' "$E2E/out" && rr_result 0 \
+    && ! grep -q '^sudo' "$E2E/calls" && grep -q '^\[deploy\] promoting ' "$E2E/out" && ok=0
+  rr_done $ok
+}
+test_392_auto_falls_back_to_respawn_when_sudo_fails() {
+  local ok=1
+  rr_run "$(g_auto)" "${NOMIG[@]}"
+  (( RR_RC == 0 )) && e2e_deployed_new && grep -q '^sudo -n systemctl restart afldb$' "$E2E/calls" \
+    && grep -q 'non-interactive privileged restart unavailable; restarting through the unit Restart= policy' "$E2E/out" && ok=0
+  rr_done $ok
+}
+# 54: a failure after the promote, no migration in the run: rolled back to id0 and verified, with the printed cause.
+rr_54() { # rr_54 <cause text> [NAME=value ...]
+  local text="$1" ok=1
+  shift
+  rr_run "$(g_exec)" "${NOMIG[@]}" "$@"
+  (( RR_RC == 54 )) && e2e_rolled_back && grep -qF -- "ROLLED BACK (54): cause $text" "$E2E/out" \
+    && grep -q 'previous is now the FAILED release' "$E2E/out" && ok=0
+  rr_done $ok
+}
+p_ignore_term() { knob ignore-term; }
+test_392_54_mainpid_never_changes() { E2E_PREP=p_ignore_term rr_54 25; }
+test_392_54_unit_failed_during_respawn_wait() { STUB_FAIL_ON_RESPAWN=1 rr_54 25; }
+p_bad_health() { knob bad health; }
+test_392_54_readiness_timeout() { E2E_PREP=p_bad_health rr_54 27; }
+p_bad_build() { knob bad wrong-build; }
+test_392_54_build_id_mismatch() { E2E_PREP=p_bad_build rr_54 22; }
+p_bad_manifest() { knob bad manifest; }
+test_392_54_status_fails() { E2E_PREP=p_bad_manifest rr_54 status; }
+test_392_54_after_switch_fault_skips_the_restart() {
+  local ok=1
+  AFLDB_RR_FAULT=after-switch rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 54 )) && e2e_rolled_back && grep -q 'ROLLED BACK (54): cause after-switch' "$E2E/out" \
+    && grep -q "already runs $(e2e_id0); no recovery restart" "$E2E/out" && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ok=0
+  rr_done $ok
+}
+test_392_54_after_restart_fault() { AFLDB_RR_FAULT=after-restart rr_54 after-restart; }
+test_392_54_activating_unit_during_recovery() {
+  local ok=1
+  AFLDB_RR_FAULT=after-restart STUB_AFTER_ROLLBACK=activating rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 54 )) && e2e_rolled_back && grep -q 'the unit is activating' "$E2E/out" && ok=0
+  rr_done $ok
+}
+# G-01/K-02: every hook unset except the build shim (stubs only through PATH, no --host-state): success, and a 54.
+test_392_hooks_unset_but_shim_success() {
+  local ok=1
+  AFLDB_RR_FAULT=after-switch E2E_HOOKS_KEPT=AFLDB_RR_BUILD_SHIM rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 0 )) && e2e_deployed_new && ! grep -q 'TEST FAULT' "$E2E/out" && ok=0
+  rr_done $ok
+}
+test_392_hooks_unset_but_shim_54() { E2E_HOOKS_KEPT=AFLDB_RR_BUILD_SHIM E2E_PREP=p_bad_health rr_54 27; }
+# K-02: the payload's unset line unmodified: the shim is unset too, so the real build runs and cannot build the seed (52).
+test_392_fully_unhooked_build_is_real_and_fails_52() {
+  local ok=1
+  E2E_HOOKS_KEPT='' rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 52 )) && ! grep -q '^SHIM' "$E2E/calls" && rr_no_promote && kill -0 "$(cat "$E2E/victim")" 2>/dev/null \
+    && { e2e_events | grep -q '"op":"build-start"' || grep -q 'admission:' "$E2E/out"; } && grep -q 'BUILD FAILED (52' "$E2E/out" && ok=0
+  rr_done $ok
+}
+# J-06: the preserved state is checked after the payload; a 54 keeps its code.
+test_392_changed_stash_after_success_is_46() {
+  local ok=1
+  STUB_SHIM_STASH_DROP=1 rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 46 )) && e2e_deployed_new && rr_result 46 && ok=0
+  rr_done $ok
+}
+test_392_changed_stash_after_54_stays_54() {
+  local ok=1
+  STUB_SHIM_STASH_DROP=1 E2E_PREP=p_bad_health rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 54 )) && e2e_rolled_back && grep -q 'preserved-state check failed after the automatic rollback; exit stays 54' "$E2E/out" && ok=0
+  rr_done $ok
+}
+# 55: not fully rolled back; the state-dependent commands are printed in order.
+order_ok() { # order_ok <ERE> ...: each pattern appears, in this order, in the output
+  local prev=0 line pat
+  for pat in "$@"; do
+    line="$(grep -nE -- "$pat" "$E2E/out" | head -n 1 | cut -d: -f1)"
+    [[ -n "$line" ]] && (( line > prev )) || return 1
+    prev="$line"
+  done
+}
+test_392_55_after_a_migration_no_rollback() {
+  local ok=1
+  E2E_MIGRATE=1 E2E_PREP=p_bad_health rr_run "$(g_exec)"
+  (( RR_RC == 55 )) && [[ "$(e2e_current)" != "$(e2e_id0)" ]] && ! e2e_events | grep -q '"op":"rollback' \
+    && grep -q 'PASS post-migration parity' "$E2E/out" && grep -q 'the migration ledger changed in this run' "$E2E/out" \
+    && order_ok 'do not restart before the rollback' "rollback --attended --to $(e2e_id0) --ledger-head" 'status --expect <the id' && rr_result 55 && ok=0
+  rr_done $ok
+}
+test_392_55_unit_failed_after_the_link_rollback() {
+  local ok=1
+  AFLDB_RR_FAULT=after-restart STUB_AFTER_ROLLBACK=failed rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 55 )) && [[ "$(e2e_current)" == "$(e2e_id0)" ]] \
+    && order_ok 'RECOVERY INCOMPLETE \(55\)' '[0-9]\. owner: sudo systemctl reset-failed afldb && sudo systemctl start afldb' 'status --expect <the id' \
+    && ! grep -q 'do not restart before the rollback' "$E2E/out" && ok=0
+  rr_done $ok
+}
+test_392_55_crash_loop_during_recovery() {
+  local ok=1
+  AFLDB_RR_FAULT=after-restart STUB_AFTER_ROLLBACK=crashloop rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 55 )) && grep -q 'the unit is activating' "$E2E/out" && grep -q 'owner: sudo systemctl reset-failed afldb' "$E2E/out" && ok=0
+  rr_done $ok
+}
+test_392_55_promote_partial() {
+  local ok=1 pid0
+  STUB_PROMOTE_PARTIAL=1 rr_run "$(g_exec)" "${NOMIG[@]}"
+  pid0="$(cat "$E2E/victim" 2>/dev/null)"
+  (( RR_RC == 55 )) && [[ -d "$E2E/rr/events.log" && "$(e2e_current)" != "$(e2e_id0)" ]] && kill -0 "$pid0" 2>/dev/null \
+    && [[ "$(cat "$E2E/svc/pid")" == "$pid0" ]] && grep -q 'cause promote-partial' "$E2E/out" \
+    && grep -q '^release: RELEASE READY ' "$E2E/out" && ! grep -q '^release: PROMOTED' "$E2E/out" \
+    && order_ok 'do not restart before the rollback' '1\. free disk space' "2\. node deploy/release.mjs rollback --attended --to $(e2e_id0) --root" '3\. node deploy/release.mjs status --expect' && ok=0
+  rr_done $ok
+}
+# Other outcomes before any switch.
+test_392_build_failure_is_52_nothing_switched() {
+  local ok=1
+  STUB_BUILD_FAIL=1 rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 52 )) && rr_no_promote && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && grep -q 'BUILD FAILED (52' "$E2E/out" && rr_result 52 && ok=0
+  rr_done $ok
+}
+test_392_promote_refused_is_53() {
+  local ok=1
+  STUB_APT_AFTER_BUILD=1 rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 53 )) && rr_no_promote && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && grep -q 'PROMOTE REFUSED (53)' "$E2E/out" \
+    && grep -q 'apt is running now' "$E2E/out" && ok=0
+  rr_done $ok
+}
+test_392_service_not_on_current_is_57() {
+  local ok=1
+  STUB_CI_STOP=1 rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 57 )) && rr_no_promote && ! grep -q '^SHIM' "$E2E/calls" && grep -q 'REFUSED (57)' "$E2E/out" && ok=0
+  rr_done $ok
+}
+# -SkipBuild with a restart: restarts current, never builds, promotes or rolls back.
+rr_skip() { # rr_skip <rc> <text> [NAME=value ...]
+  local want="$1" text="$2" ok=1
+  shift 2
+  rr_run "$(g_skip)" "${NOMIG[@]}" "$@"
+  (( RR_RC == want )) && grep -qF -- "$text" "$E2E/out" && rr_no_promote && ! e2e_events | grep -q '"op":"rollback' \
+    && ! grep -q '^SHIM' "$E2E/calls" && rr_result "$want" && ok=0
+  rr_done $ok
+}
+test_392_skipbuild_restart_success() {
+  local ok=1
+  rr_run "$(g_skip)" "${NOMIG[@]}"
+  (( RR_RC == 0 )) && rr_no_promote && ! kill -0 "$(cat "$E2E/victim")" 2>/dev/null \
+    && grep -q "^release: STATUS PASS $(e2e_id0)\$" "$E2E/out" && grep -q "serving BUILD_ID (not rebuilt): OLDBUILD" "$E2E/out" && ok=0
+  rr_done $ok
+}
+test_392_skipbuild_mainpid_never_changes_is_25() { E2E_PREP=p_ignore_term rr_skip 25 'systemd did not respawn the service'; }
+p_bad_all_health() { knob bad-all health; }
+test_392_skipbuild_readiness_timeout_is_27() { E2E_PREP=p_bad_all_health rr_skip 27 'did not become ready'; }
+test_392_skipbuild_empty_invocation_is_25() { STUB_EMPTY_INVOCATION=1 rr_skip 25 'has no InvocationID'; }
+test_392_skipbuild_late_job_is_45_no_kill() {
+  local ok=1
+  STUB_LATE_JOB=1 rr_run "$(g_skip)" "${NOMIG[@]}"
+  (( RR_RC == 45 )) && kill -0 "$(cat "$E2E/victim")" 2>/dev/null && ! grep -q -- '--property Restart ' "$E2E/calls" && rr_result 45 && ok=0
+  rr_done $ok
+}
+p_bad_all_manifest() { knob bad-all manifest; }
+test_392_skipbuild_status_failure_is_58() { E2E_PREP=p_bad_all_manifest rr_skip 58 'post-restart status failed (no build; nothing to roll back)'; }
+test_392_pid_guard_refuses_outside_releases() {
+  local ok=1
+  STUB_CI_ELSEWHERE=1 rr_run "$(g_skip)" "${NOMIG[@]}"
+  (( RR_RC == 25 )) && grep -q 'not under .*releases; not signalled' "$E2E/out" && kill -0 "$(cat "$E2E/svc/pid")" 2>/dev/null && ok=0
+  rr_done $ok
+}
+# Gate cases: each refuses (40) before any change.
+rr_gate() { # rr_gate <FAIL text> [NAME=value ...] (E2E_GEN optional)
+  local text="$1" ok=1
+  shift
+  rr_run "${E2E_GEN:-$(g_exec)}" "${NOMIG[@]}" "$@"
+  (( RR_RC == 40 )) && grep -F '[preflight] FAIL' "$E2E/out" | grep -qF -- "$text" && e2e_untouched_but_ledger && rr_result 40 && ok=0
+  rr_done $ok
+}
+e2e_untouched_but_ledger() { # e2e_untouched with the premigrated ledger (3 rows); current as the preparation left it
+  [[ "$(e2e_head)" == "$(cat "$E2E/start")" ]] && ! grep -q '^npm ci\|^npm run\|^SHIM' "$E2E/calls" && [[ "$(e2e_current)" == "$(cat "$E2E/current-before")" ]]
+}
+p_no_mainpid() { touch "$E2E/svc/sticky"; kill -9 "$(cat "$E2E/svc/pid")"; sleep 0.2; }
+test_392_gate_no_mainpid() {
+  local ok=1
+  E2E_PREP=p_no_mainpid rr_run "$(g_exec)" "${NOMIG[@]}"
+  (( RR_RC == 40 )) && grep -q 'FAIL release route state -- no MainPID: owner restart required' "$E2E/out" \
+    && ! grep 'release route state' "$E2E/out" | grep -q sudo && ok=0
+  rr_done $ok
+}
+p_other_current() {
+  local other="$(e2e_id0)"; other="${other%-OLDBUILD}-OTHERBUILD"
+  cp -a "$E2E/rr/releases/$(e2e_id0)" "$E2E/rr/releases/$other"
+  ln -sfn "releases/$other" "$E2E/rr/current"
+}
+test_392_gate_restart_pending() { E2E_PREP=p_other_current rr_gate 'restart pending: MainPID'; }
+p_elsewhere() {
+  kill -9 "$(cat "$E2E/svc/pid")"; sleep 0.2; mkdir -p "$E2E/elsewhere"; cp "$E2E/rr/current/release.json" "$E2E/elsewhere/"
+  (cd "$E2E/elsewhere" && { ( exec "$(cat "$E2E/node")" "$E2E/svc.js" "$(cat "$E2E/svc/port")" "$E2E/svc" </dev/null >>"$E2E/svc/log" 2>&1 ) & echo $! > "$E2E/svc/pid"; })
+  sleep 0.5
+}
+test_392_gate_not_on_route() { E2E_PREP=p_elsewhere rr_gate 'DEV is not on the release route'; }
+p_adopt_only() { sed -i '/"op":"status-pass"/d' "$E2E/rr/events.log"; }
+test_392_gate_adopt_without_status_pass() { E2E_PREP=p_adopt_only rr_gate 'current was never verified'; }
+p_promote_unverified() { printf '{"ts":"x","op":"promote","id":"%s"}\n' "$(e2e_id0)" >> "$E2E/rr/events.log"; }
+test_392_gate_promote_without_status_pass() { E2E_PREP=p_promote_unverified rr_gate 'current was never verified'; }
+p_no_opening() { sed -i '/"op":"adopt"/d' "$E2E/rr/events.log"; }
+test_392_gate_no_opening_event() { E2E_PREP=p_no_opening rr_gate 'no promote/rollback/adopt event names'; }
+p_rollback_start_only() { p_other_current; printf '{"ts":"x","op":"rollback-start","id":"%s"}\n' "$(readlink "$E2E/rr/current" | sed 's#releases/##')" >> "$E2E/rr/events.log"; }
+test_392_gate_rollback_start_is_not_an_opening() { E2E_PREP=p_rollback_start_only rr_gate 'no promote/rollback/adopt event names'; }
+p_env_line() { printf '%s\n' "$RR_ENV_LINE" >> "$E2E/work/.env"; }
+test_392_gate_env_forbidden_names() {
+  local line rc=0
+  for line in 'AFLDB_SITE_DESIGN=' 'AFLDB_SITE_DESIGN=stats-desk' 'AFLDB_SITE_DESIGN_ALLOW_UNREADY=' 'NEXT_FONT_GOOGLE_MOCKED_RESPONSES='; do
+    RR_ENV_LINE="$line" E2E_PREP=p_env_line rr_gate "${line%%=*}" || { echo "    .env line: $line"; rc=1; }
+  done
+  return $rc
+}
+p_trace_off() { sed -i 's/^AFLDB_TRACE_REQUESTS=on$/AFLDB_TRACE_REQUESTS=off/' "$E2E/work/.env"; }
+test_392_gate_tracing_off_in_a_building_run() { E2E_PREP=p_trace_off rr_gate 'AFLDB_TRACE_REQUESTS (must be on)'; }
+seed_commit() { # seed_commit <message> <command>: a commit on main in the seed, published to origin
+  (unset -f git; set -e; cd "$E2E/seed"
+   export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@e.invalid GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@e.invalid
+   eval "$2"; git add -A . && git commit -qm "$1" && git push -q "$E2E/origin.git" main)
+}
+p_api_2() { seed_commit api2 "sed -i 's/^AFLDB_RR_API=1\$/AFLDB_RR_API=2/' deploy/sync-dev-release.sh"; }
+test_392_gate_api_marker_mismatch() { E2E_PREP=p_api_2 rr_gate 'this payload expects AFLDB_RR_API=1' AFLDB_PF_EXPECTED_REVISION=__TIP__; }
+p_marker_tracked() { seed_commit marker ': > .afldb-release-route'; }
+test_392_gate_tripwire_tracked_at_the_pin() { E2E_PREP=p_marker_tracked rr_gate 'the pinned commit tracks .afldb-release-route' AFLDB_PF_EXPECTED_REVISION=__TIP__; }
+p_edit_release_script() { echo '# local edit' >> "$E2E/work/deploy/sync-dev-release.sh"; }
+test_392_gate_dirty_release_script_refused_even_when_allowed() {
+  E2E_PREP=p_edit_release_script rr_gate 'tracked edits to deploy/release.mjs' AFLDB_PF_ALLOW_DIRTY=1
+}
+p_edit_release_tool() { echo 'import("node:fs").then((f) => f.writeFileSync(`${process.env.E2E}/edited-tool-ran`, ""));' >> "$E2E/work/deploy/release.mjs"; }
+test_392_gate_edited_release_tool_never_runs() {
+  local ok=1
+  E2E_PREP=p_edit_release_tool rr_run "$(g_exec)" "${NOMIG[@]}" AFLDB_PF_ALLOW_DIRTY=1
+  (( RR_RC == 40 )) && grep -q 'FAIL release-route files unmodified in the checkout' "$E2E/out" && [[ ! -e "$E2E/edited-tool-ran" ]] && ok=0
+  rr_done $ok
+}
+p_marker_absent() { rm -f "$E2E/work/.afldb-release-route"; }
+test_392_gate_tripwire_absent_on_the_route() { E2E_PREP=p_marker_absent rr_gate '.afldb-release-route is absent while MainPID runs under'; }
+p_marker_ignored() { echo '.afldb-release-route' >> "$E2E/work/.git/info/exclude"; }
+test_392_gate_tripwire_ignored() { E2E_PREP=p_marker_ignored rr_gate 'git check-ignore exit 0'; }
+test_392_migration_only_is_exempt_from_the_route() {
+  local ok=1
+  # The service runs outside the release root (every route check would FAIL), yet the migration-only run proceeds.
+  E2E_PREP=p_elsewhere rr_run "$(m_gen)" AFLDB_PF_LEDGER_BEFORE=3 AFLDB_PF_LEDGER_AFTER=3
+  (( RR_RC == 0 )) && grep -q 'INFO release route -- not evaluated: migration-only run' "$E2E/out" \
+    && ! grep -q 'release host gate\|current release verifies\|release route state' "$E2E/out" && ok=0
+  rr_done $ok
+}
+# H-05: with TMPDIR a symlinked directory the run still prints every verdict, or fails; it never passes silently.
+test_392_symlinked_tmpdir_never_passes_silently() {
+  local ok=1 real="" link=""
+  real="$(mktemp -d)"; link="$real.link"; ln -s "$real" "$link"
+  TMPDIR="$link" rr_run "$(g_exec)" "${NOMIG[@]}"
+  if (( RR_RC != 0 )); then ok=0
+  elif grep -q 'PASS current release verifies -- release: VERIFY PASS' "$E2E/out" && grep -q 'PASS release host gate -- release: HOST GATE PASS' "$E2E/out" \
+      && grep -q '^release: VERIFY PASS ' "$E2E/out" && e2e_deployed_new; then ok=0; fi
+  rm -rf -- "$real" "$link"
+  rr_done $ok
 }
 
 # R339-C: the real transport command (deploy/sync-dev-transport.sh), executed by a POSIX shell.
@@ -1146,13 +1644,63 @@ if [[ -n "${SYNC_DEV_GENERATED_DIR:-}" && -f "$SYNC_DEV_GENERATED_DIR/gen-execut
   run_test 'e2e 388: an ambiguous serving design is refused (48) without -AcceptSiteDesign' test_e2e_388_ambiguous_serving_refused_without_accept
   run_test 'e2e 388: a resolver refusal stops before the build (48)' test_e2e_388_resolver_refusal_stops_before_build
   run_test 'e2e 388: an accepted change without -SiteDesignPlayer is refused (48) before the build' test_e2e_388_accepted_change_needs_the_player_for_the_check
-  run_test 'e2e 388: an unreachable serving design with -AcceptSiteDesign proceeds, and the post-restart check decides (49)' test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check
+  run_test 'e2e 388/392: an unreachable serving design with -AcceptSiteDesign proceeds; a failed post-restart check (49) rolls back (54)' test_e2e_388_unreachable_serving_with_accept_proceeds_to_the_check
   run_test 'e2e 388: the build is pinned to the gated design and its record names it' test_e2e_388_build_is_pinned_to_the_gated_design
   run_test 'e2e 388: a pinned resolution of another design is refused (50) before the build, the tree untouched' test_e2e_388_pinned_resolution_of_another_design_refused_before_build
   run_test 'e2e 388: a pinned env-unready resolution is refused (50) before the build, the tree untouched' test_e2e_388_pinned_resolution_env_unready_refused_before_build
   run_test 'e2e 388: a pinned resolver refusal is refused (50) before the build, the tree untouched' test_e2e_388_pinned_resolver_refusal_refused_before_build
-  run_test 'e2e 388: a build that baked another design stops (51) before the restart and says DEV is mixed' test_e2e_388_build_baking_another_design_stops_before_restart
-  run_test 'e2e 388: a build that wrote no design record stops (51) before the restart and says DEV is mixed' test_e2e_388_build_with_no_record_stops_before_restart
+  run_test 'e2e 388/392: a candidate baking another design is not promoted (51); DEV keeps serving id0' test_e2e_388_build_baking_another_design_stops_before_restart
+  run_test 'e2e 392: a candidate failing verify is not promoted (51)' test_e2e_392_candidate_failing_verify_is_not_promoted
+  if [[ -f "$SYNC_DEV_GENERATED_DIR/gen-execute-auto.sh" && -f "$SYNC_DEV_GENERATED_DIR/gen-skipbuild.sh" && -f "$SYNC_DEV_GENERATED_DIR/gen-migrate-only.sh" ]]; then
+    run_test 'e2e 392: deploy promotes restarts and verifies' test_392_deploy_promotes_restarts_and_verifies
+    run_test 'e2e 392: auto falls back to respawn when sudo fails' test_392_auto_falls_back_to_respawn_when_sudo_fails
+    run_test 'e2e 392: 54 mainpid never changes' test_392_54_mainpid_never_changes
+    run_test 'e2e 392: 54 unit failed during respawn wait' test_392_54_unit_failed_during_respawn_wait
+    run_test 'e2e 392: 54 readiness timeout' test_392_54_readiness_timeout
+    run_test 'e2e 392: 54 build id mismatch' test_392_54_build_id_mismatch
+    run_test 'e2e 392: 54 status fails' test_392_54_status_fails
+    run_test 'e2e 392: 54 after switch fault skips the restart' test_392_54_after_switch_fault_skips_the_restart
+    run_test 'e2e 392: 54 after restart fault' test_392_54_after_restart_fault
+    run_test 'e2e 392: 54 activating unit during recovery' test_392_54_activating_unit_during_recovery
+    run_test 'e2e 392: hooks unset but shim success' test_392_hooks_unset_but_shim_success
+    run_test 'e2e 392: hooks unset but shim 54' test_392_hooks_unset_but_shim_54
+    run_test 'e2e 392: fully unhooked build is real and fails 52' test_392_fully_unhooked_build_is_real_and_fails_52
+    run_test 'e2e 392: changed stash after success is 46' test_392_changed_stash_after_success_is_46
+    run_test 'e2e 392: changed stash after 54 stays 54' test_392_changed_stash_after_54_stays_54
+    run_test 'e2e 392: 55 after a migration no rollback' test_392_55_after_a_migration_no_rollback
+    run_test 'e2e 392: 55 unit failed after the link rollback' test_392_55_unit_failed_after_the_link_rollback
+    run_test 'e2e 392: 55 crash loop during recovery' test_392_55_crash_loop_during_recovery
+    run_test 'e2e 392: 55 promote partial' test_392_55_promote_partial
+    run_test 'e2e 392: build failure is 52 nothing switched' test_392_build_failure_is_52_nothing_switched
+    run_test 'e2e 392: promote refused is 53' test_392_promote_refused_is_53
+    run_test 'e2e 392: service not on current is 57' test_392_service_not_on_current_is_57
+    run_test 'e2e 392: skipbuild restart success' test_392_skipbuild_restart_success
+    run_test 'e2e 392: skipbuild mainpid never changes is 25' test_392_skipbuild_mainpid_never_changes_is_25
+    run_test 'e2e 392: skipbuild readiness timeout is 27' test_392_skipbuild_readiness_timeout_is_27
+    run_test 'e2e 392: skipbuild empty invocation is 25' test_392_skipbuild_empty_invocation_is_25
+    run_test 'e2e 392: skipbuild late job is 45 no kill' test_392_skipbuild_late_job_is_45_no_kill
+    run_test 'e2e 392: skipbuild status failure is 58' test_392_skipbuild_status_failure_is_58
+    run_test 'e2e 392: pid guard refuses outside releases' test_392_pid_guard_refuses_outside_releases
+    run_test 'e2e 392: gate no mainpid' test_392_gate_no_mainpid
+    run_test 'e2e 392: gate restart pending' test_392_gate_restart_pending
+    run_test 'e2e 392: gate not on route' test_392_gate_not_on_route
+    run_test 'e2e 392: gate adopt without status pass' test_392_gate_adopt_without_status_pass
+    run_test 'e2e 392: gate promote without status pass' test_392_gate_promote_without_status_pass
+    run_test 'e2e 392: gate no opening event' test_392_gate_no_opening_event
+    run_test 'e2e 392: gate rollback start is not an opening' test_392_gate_rollback_start_is_not_an_opening
+    run_test 'e2e 392: gate env forbidden names' test_392_gate_env_forbidden_names
+    run_test 'e2e 392: gate tracing off in a building run' test_392_gate_tracing_off_in_a_building_run
+    run_test 'e2e 392: gate api marker mismatch' test_392_gate_api_marker_mismatch
+    run_test 'e2e 392: gate tripwire tracked at the pin' test_392_gate_tripwire_tracked_at_the_pin
+    run_test 'e2e 392: gate dirty release script refused even when allowed' test_392_gate_dirty_release_script_refused_even_when_allowed
+    run_test 'e2e 392: gate edited release tool never runs' test_392_gate_edited_release_tool_never_runs
+    run_test 'e2e 392: gate tripwire absent on the route' test_392_gate_tripwire_absent_on_the_route
+    run_test 'e2e 392: gate tripwire ignored' test_392_gate_tripwire_ignored
+    run_test 'e2e 392: migration only is exempt from the route' test_392_migration_only_is_exempt_from_the_route
+    run_test 'e2e 392: symlinked tmpdir never passes silently' test_392_symlinked_tmpdir_never_passes_silently
+  else
+    echo 'NOT RUN: e2e 392 release-route cases (gen-execute-auto.sh, gen-skipbuild.sh or gen-migrate-only.sh missing)'
+  fi
   if [[ -f "$SYNC_DEV_GENERATED_DIR/gen-migrate-only.sh" ]]; then
     run_test 'e2e 346: migration-only applies exactly the approved 2->3, no build, no restart, evidence recorded' test_e2e_346_migrate_only_applies_exactly_the_approved_transition
     run_test 'e2e 346: no approval refused (40), no child' test_e2e_346_no_approval_refused

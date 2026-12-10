@@ -6,12 +6,11 @@ Sync AFLDB's development server from Git and redeploy the app.
 Runs the routine deployment documented in docs/deployment.md on the dev
 server over SSH:
 
-  git pull --ff-only
+  fast-forward to the assessed revision
   npm ci
   npm run db:migrate
-  npm run build
-  sudo systemctl restart afldb
-  poll /api/health until its JSON health contract is ready
+  build a release OUTSIDE the serving tree, promote it, restart, check
+  (AFLDB-ISSUE-392: deploy/release.mjs through deploy/sync-dev-release.sh)
 
 The script is designed to be run from a Windows workstation:
 
@@ -32,9 +31,9 @@ refused before install, migration or build (sync-dev-remote.sh,
 afldb_checkout_pinned_revision). Combine with -RemoteRef <branch> to select the
 branch first.
 
--RestartMethod selects how the service is restarted. 'auto' (default) tries
-`sudo -n systemctl restart` and falls back to the respawn below when passwordless
-sudo is unavailable. 'respawn' never invokes sudo: it requires the unit's
+-RestartMethod selects how the service is restarted. 'auto' (default) tries a
+non-interactive privileged restart and falls back to the respawn below when that
+is unavailable. 'respawn' never invokes sudo: it requires the unit's
 Restart=always, sends SIGTERM to the unit's MainPID (server-cluster.mjs stops its
 workers and exits within 5 s; KillMode=mixed), and systemd starts the unit again
 after RestartSec; a new MainPID must appear within 60 s, then readiness is polled.
@@ -81,6 +80,17 @@ After the restart and readiness, `release.mjs site-design-check --workers N` mus
 -SiteDesignPlayer, a player slug-id OUTSIDE the prebuilt 500 (they depend on view counts, so there is no safe
 default). Without -SiteDesignPlayer an unchanged design skips the check and says so; a CHANGING design is refused
 by the gate until it is given. docs/deployment.md, "Site design releases".
+
+RELEASE ROUTE (AFLDB-ISSUE-392). DEV serves -ReleaseRoot/current (default /home/arm/afldb-releases), as production
+does (docs/deployment.md §3a). A run that builds never touches the serving tree: after the site design gate it loads
+deploy/sync-dev-release.sh from the COMMITTED blob at the pin (56 if it cannot), checks the service runs `current` (57),
+builds the candidate with `release.mjs build --afldb-env development` (52: nothing switched), checks its design and
+`verify` (51), promotes it (53: refused, nothing switched), restarts, then readiness, `status --expect` and the
+site-design-check. A failed step after the promote rolls DEV back to the pre-run release when this run applied no
+migration (54, verified), else stops with state-dependent commands (55). A building run cannot skip the restart or the
+health checks. A -SkipBuild run with a restart restarts `current` and checks it (58 if status fails); migration-only is
+unchanged. The gate adds the route checks (route state, current verified, verify, host gate, .env names and tracing, the
+release script's API, the route tripwire .afldb-release-route). Never redirect this script's output in PowerShell.
 
 The remote exit status is returned as this script's exit code. -WhatIf only
 generates the payload; it never contacts the host and is not an inspection mode.
@@ -150,7 +160,9 @@ param(
   [ValidatePattern('^([a-z0-9]+(-[a-z0-9]+)*-[0-9]+)?$')]
   [string] $SiteDesignPlayer = '',
   [ValidateRange(1, 64)]
-  [int] $SiteDesignWorkers = 4
+  [int] $SiteDesignWorkers = 4,
+  # AFLDB-ISSUE-392: the release root DEV serves from (an absolute Linux path outside the checkout).
+  [string] $ReleaseRoot = '/home/arm/afldb-releases'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -195,6 +207,16 @@ Assert-Command ssh
 
 if ($Issue107Gate -and ($SkipInstall -or $SkipBuild -or $SkipRestart -or $SkipHealth)) {
   throw '-Issue107Gate requires install, build, restart and health checks; do not combine it with their skip switches.'
+}
+# AFLDB-ISSUE-392 switch rules: a run that builds always promotes, so it must also restart and run every check.
+if (-not $SkipBuild -and ($SkipRestart -or $SkipHealth)) {
+  throw 'A building run promotes a release, so it must restart and check it: do not combine -SkipRestart or -SkipHealth with a build (use -SkipBuild).'
+}
+$route = if (-not $SkipBuild) { 'build' } elseif (-not $SkipRestart) { 'restart' } else { 'none' }
+if (-not $SkipBuild -and -not $PSBoundParameters.ContainsKey('MinMemAvailableMiB')) { $MinMemAvailableMiB = 3300 }
+if ($ReleaseRoot -notmatch '^/[A-Za-z0-9._/-]+$' -or $ReleaseRoot -match '(^|/)\.\.?(/|$)|//' -or $ReleaseRoot.TrimEnd('/') -eq '' -or
+    $ReleaseRoot.TrimEnd('/') -eq $ProjectDir.TrimEnd('/') -or $ReleaseRoot.StartsWith($ProjectDir.TrimEnd('/') + '/')) {
+  throw "-ReleaseRoot must be an absolute Linux path outside -ProjectDir: '$ReleaseRoot'."
 }
 if ($ReadinessIntervalSeconds -gt $ReadinessTimeoutSeconds) {
   throw '-ReadinessIntervalSeconds cannot exceed -ReadinessTimeoutSeconds.'
@@ -310,6 +332,7 @@ $gateInputs = [ordered] @{
   AFLDB_PF_MIN_FREE_GIB = [string] $MinFreeGiB
   AFLDB_PF_MIN_MEM_MIB = [string] $MinMemAvailableMiB
   AFLDB_PF_SERVICE = $ServiceName
+  AFLDB_PF_ROUTE = $route
   AFLDB_PF_CONFLICT_TIMERS = ($ConflictTimers -join ' ')
   AFLDB_PF_CONFLICT_MINUTES = [string] $ConflictWindowMinutes
   AFLDB_PF_WINDOW_START = $windowStart
@@ -327,9 +350,23 @@ $gateInputs = [ordered] @{
   AFLDB_SD_PLAYER = $SiteDesignPlayer
   AFLDB_SD_WORKERS = [string] $SiteDesignWorkers
 }
+# AFLDB-ISSUE-392: the release script's inputs (runbook §2.4). Assigned before the gate, which already calls the release tool.
+$releaseInputs = [ordered] @{
+  AFLDB_RR_ROOT = $ReleaseRoot.TrimEnd('/')
+  AFLDB_RR_RESTART_METHOD = $RestartMethod
+  AFLDB_RR_HEALTH_URL = $HealthUrl
+  AFLDB_RR_HEALTH_BASE = ($HealthUrl -replace '/api/health/?$', '')
+  AFLDB_RR_READY_TIMEOUT = [string] $ReadinessTimeoutSeconds
+  AFLDB_RR_READY_INTERVAL = [string] $ReadinessIntervalSeconds
+  AFLDB_RR_ISSUE107 = $(if ($Issue107Gate) { '1' } else { '0' })
+  AFLDB_RR_API = '1'
+  AFLDB_RR_TOOLS = ''
+}
 # The helper's clock/meminfo overrides exist for its unit tests only; a deploy never honours them.
 Add-RemoteCommand $remoteCommands 'unset AFLDB_PF_NOW AFLDB_PF_MEMINFO'
-foreach ($entry in $gateInputs.GetEnumerator()) {
+# AFLDB-ISSUE-392: the release script's test-only hooks (D-392-8) and the font mock are never honoured by a deploy.
+Add-RemoteCommand $remoteCommands 'unset AFLDB_RR_SYSTEMCTL AFLDB_RR_JOURNALCTL AFLDB_RR_HOST_STATE AFLDB_RR_FAULT AFLDB_RR_SMOKE_PORT AFLDB_RR_PID_MODE AFLDB_RR_BUILD_SHIM NEXT_FONT_GOOGLE_MOCKED_RESPONSES'
+foreach ($entry in @($gateInputs.GetEnumerator()) + @($releaseInputs.GetEnumerator())) {
   $value = if ($entry.Value) { Escape-BashSingleQuoted ([string] $entry.Value) } else { "''" }
   Add-RemoteCommand $remoteCommands "$($entry.Key)=$value"
 }
@@ -367,11 +404,17 @@ if (-not $NoPrune) {
 
 # The gate precedes every mutation; under `set -e` a non-zero gate ends the run here.
 Add-RemoteStep $remoteCommands 'deploy gate (readiness to mutate)' 'afldb_deploy_gate'
+# AFLDB-ISSUE-392: the ledger the gate read, before this run's migrations; recovery compares it (no rollback after a migration).
+Add-RemoteCommand $remoteCommands 'readonly AFLDB_RR_LEDGER_SHA_AT_GATE="$AFLDB_PF_LEDGER_SHA"'
 Add-RemoteStep $remoteCommands 'switch to the target branch if needed' 'if [ "$(git branch --show-current)" != "$AFLDB_PF_TARGET_BRANCH_RESOLVED" ]; then git switch --no-guess "$AFLDB_PF_TARGET_BRANCH_RESOLVED"; fi'
 # Pinned or not, the branch fast-forwards to exactly the revision the gate assessed (an unpinned
 # deploy's target is the upstream tip seen by the gate); `git pull` is never run.
 Add-RemoteStep $remoteCommands 'fast-forward to the assessed revision' 'afldb_checkout_pinned_revision "$AFLDB_PF_TARGET_REV"'
 Add-RemoteStep $remoteCommands 'revalidate the checkout' 'afldb_pf_revalidate_checkout'
+if ($route -ne 'none') {
+  # AFLDB-ISSUE-392: the release script is the COMMITTED blob at the pin (the gate checked its API), never the working tree.
+  Add-RemoteStep $remoteCommands 'load the release script from the pinned commit' 'AFLDB_RR_SCRIPT="$(mktemp)" || exit 56; git cat-file blob "$AFLDB_PF_TARGET_REV:deploy/sync-dev-release.sh" > "$AFLDB_RR_SCRIPT" || { rm -f -- "$AFLDB_RR_SCRIPT"; exit 56; }; . "$AFLDB_RR_SCRIPT" || { rm -f -- "$AFLDB_RR_SCRIPT"; exit 56; }; rm -f -- "$AFLDB_RR_SCRIPT"; declare -F afldb_rr_deploy >/dev/null || exit 56; echo "[deploy] release script loaded from $AFLDB_PF_TARGET_REV (AFLDB_RR_API=$AFLDB_RR_API)"'
+}
 Add-RemoteStep $remoteCommands 'show deployed revision' 'echo "[deploy] after: $(git rev-parse --short HEAD) $(git branch --show-current)"'
 
 if (-not $SkipInstall) {
@@ -406,95 +449,33 @@ esac
 echo "[deploy] site design: the build bakes $AFLDB_SD_DESIGN ($AFLDB_SD_CHANGE)"
 '@
   Add-RemoteStep $remoteCommands 'site design gate (after install and migration, before the build)' ($siteDesignGate -replace "`r`n", "`n").TrimEnd("`n")
-  # The build is pinned to the GATED design (the resolver then reads no database selection, readiness still enforced). The
-  # pinned resolution is proven BEFORE the build (50: nothing built or written), because `next build` replaces .next/standalone
-  # in place and server-cluster.mjs loads every (re-)forked worker from it. The record the build wrote is checked after (51).
-  $siteDesignBuild = @'
+  # The build is pinned to the GATED design (AFLDB_SITE_DESIGN). The pinned resolution is proven first (50: nothing built).
+  $sitePin = @'
 AFLDB_SD_PIN="$(AFLDB_SITE_DESIGN="$AFLDB_SD_DESIGN" ./node_modules/.bin/tsx tools/build/resolve-site-design.ts --check)" || AFLDB_SD_PIN=refused
 [ "$AFLDB_SD_PIN" = "{\"design\":\"$AFLDB_SD_DESIGN\",\"source\":\"env\"}" ] || { echo "[deploy] REFUSED: a pinned build would not bake $AFLDB_SD_DESIGN ($AFLDB_SD_PIN); nothing built" >&2; exit 50; }
-AFLDB_SITE_DESIGN="$AFLDB_SD_DESIGN" npm run build
-node -e 'process.exit(require("./site-design.build.json").design===process.argv[1]?0:1)' "$AFLDB_SD_DESIGN" || { echo "[deploy] FAILED: the in-place build lacks $AFLDB_SD_DESIGN; not restarted, but re-forked workers load it: rebuild or restore DEV now" >&2; exit 51; }
 '@
-  Add-RemoteStep $remoteCommands 'build Next.js standalone output' ($siteDesignBuild -replace "`r`n", "`n").TrimEnd("`n")
-}
-
-if (-not $SkipBuild) {
-  Add-RemoteStep $remoteCommands 'capture standalone build identity' 'test -s .next/standalone/.next/BUILD_ID; AFLDB_BUILT_BUILD_ID="$(tr -d ''\r\n'' < .next/standalone/.next/BUILD_ID)"; test -n "$AFLDB_BUILT_BUILD_ID"; echo "[deploy] built BUILD_ID: $AFLDB_BUILT_BUILD_ID"'
+  Add-RemoteStep $remoteCommands 'prove the pinned site design resolution' ($sitePin -replace "`r`n", "`n").TrimEnd("`n")
+  # AFLDB-ISSUE-392: build outside the serving tree, promote, restart and check, with automatic recovery (deploy/sync-dev-release.sh,
+  # loaded above). Only the payload exits; the preserved state is checked after it (46), and a 54 keeps its code.
+  Add-RemoteStep $remoteCommands 'build, promote, restart and check through the release route' 'rc=0; afldb_rr_deploy || rc=$?; if [ "$rc" -eq 0 ]; then afldb_pf_verify_preserved || rc=$?; elif [ "$rc" -eq 54 ]; then afldb_pf_verify_preserved || echo "[deploy] preserved-state check failed after the automatic rollback; exit stays 54" >&2; fi; exit "$rc"'
 } else {
-  # AFLDB-ISSUE-346: nothing was built; report the existing (serving) build without calling it built.
-  Add-RemoteStep $remoteCommands 'capture serving build identity (build skipped)' 'test -s .next/standalone/.next/BUILD_ID; AFLDB_BUILT_BUILD_ID="$(tr -d ''\r\n'' < .next/standalone/.next/BUILD_ID)"; test -n "$AFLDB_BUILT_BUILD_ID"; echo "[deploy] serving BUILD_ID (not rebuilt): $AFLDB_BUILT_BUILD_ID"'
-}
-
-if (-not $SkipRestart) {
-  Add-RemoteStep $remoteCommands 'revalidate before restart' 'afldb_pf_revalidate_before_restart'
-  # `sudo` is password-protected on the development host, so `sudo -n` cannot
-  # restart the unit over a non-interactive SSH session. The unit runs as the
-  # deploying user with Restart=always, so terminating the main process makes
-  # *systemd* respawn it from the unit — the environment file is re-read and
-  # the restart is still systemd-managed. The respawn is then proven by a new
-  # MainPID rather than assumed.
-  # The respawn path: SIGTERM to MainPID, systemd's Restart=always starts the unit
-  # again, proven by a new MainPID. Shared verbatim by both methods.
-  $respawnCommand = @'
-AFLDB_RESTART_POLICY="$(systemctl show --property Restart --value __SERVICE__)"
-test "$AFLDB_RESTART_POLICY" = always || { echo "[deploy] cannot respawn: the unit has Restart=$AFLDB_RESTART_POLICY, not always" >&2; exit 23; }
-AFLDB_OLD_PID="$(systemctl show --property MainPID --value __SERVICE__)"
-test "$AFLDB_OLD_PID" -gt 0 || { echo "[deploy] service is stopped; a privileged start is required" >&2; exit 24; }
-kill "$AFLDB_OLD_PID"
-AFLDB_NEW_PID="$AFLDB_OLD_PID"
-for _ in $(seq 1 60); do
-  sleep 1
-  AFLDB_NEW_PID="$(systemctl show --property MainPID --value __SERVICE__)"
-  if [ "$(systemctl is-active __SERVICE__)" = active ] && [ "$AFLDB_NEW_PID" -gt 0 ] && [ "$AFLDB_NEW_PID" != "$AFLDB_OLD_PID" ]; then break; fi
-  afldb_service_state __SERVICE__
-  if [ "$AFLDB_SERVICE_ACTIVE" = failed ] || { [ "$AFLDB_SERVICE_ACTIVE" = inactive ] && [ "$AFLDB_SERVICE_SUB" = dead ]; }; then
-    afldb_readiness_diagnostics __SERVICE__ __HEALTH_URL__ 0 "service failed before systemd respawn completed"
-    exit 25
-  fi
-done
-test "$AFLDB_NEW_PID" -gt 0 && test "$AFLDB_NEW_PID" != "$AFLDB_OLD_PID" || { echo "[deploy] systemd did not respawn the service" >&2; exit 25; }
-echo "[deploy] systemd respawned the service: $AFLDB_OLD_PID -> $AFLDB_NEW_PID"
-'@
-  $respawnCommand = $respawnCommand -replace "`r`n", "`n"
-  if ($RestartMethod -eq 'respawn') {
-    # Explicit, sudo-free method: no sudo invocation is generated at all.
-    $restartCommand = "echo `"[deploy] restart method: respawn (SIGTERM to MainPID; systemd Restart=always)`"`n" + $respawnCommand
-  } else {
-    $indented = (($respawnCommand.TrimEnd("`n") -split "`n") | ForEach-Object { '  ' + $_ }) -join "`n"
-    $restartCommand = "if sudo -n systemctl restart __SERVICE__ 2>/dev/null; then`n" +
-      "  echo `"[deploy] restarted through sudo systemctl`"`n" +
-      "else`n" +
-      "  echo `"[deploy] passwordless sudo unavailable; restarting through the unit Restart= policy`"`n" +
-      $indented + "`nfi"
+  # AFLDB-ISSUE-346/392: nothing is built; the serving build is current's release.json, never the checkout's .next.
+  Add-RemoteStep $remoteCommands 'capture serving build identity (build skipped)' 'if [ -s "$AFLDB_RR_ROOT/current/release.json" ]; then AFLDB_BUILT_BUILD_ID="$(node -e ''process.stdout.write(String(require(process.argv[1]).buildId))'' "$AFLDB_RR_ROOT/current/release.json")"; echo "[deploy] serving BUILD_ID (not rebuilt): $AFLDB_BUILT_BUILD_ID"; else AFLDB_BUILT_BUILD_ID=''''; echo "[deploy] INFO serving BUILD_ID not read: $AFLDB_RR_ROOT/current does not exist yet (before runbook §6 L1)"; fi'
+  if (-not $SkipRestart) {
+    Add-RemoteStep $remoteCommands 'revalidate before restart' 'afldb_pf_revalidate_before_restart'
+    Add-RemoteStep $remoteCommands 'restart systemd service (current release, no build)' 'rc=0; afldb_rr_restart || rc=$?; [ "$rc" -eq 0 ] || exit "$rc"'
+    Add-RemoteStep $remoteCommands 'show systemd service status' "systemctl --no-pager --lines=20 status $quotedServiceName || true"
   }
-  $restartCommand = $restartCommand -replace '__SERVICE__', $quotedServiceName
-  $restartCommand = $restartCommand -replace '__HEALTH_URL__', $quotedHealthUrl
-  Add-RemoteStep $remoteCommands 'restart systemd service' $restartCommand
-  Add-RemoteStep $remoteCommands 'show systemd service status' "systemctl --no-pager --lines=20 status $quotedServiceName || true"
-  if ($Issue107Gate) {
-    Add-RemoteStep $remoteCommands 'verify development worker and pool controls' "AFLDB_MAIN_PID=`"`$(systemctl show --property MainPID --value $quotedServiceName)`"; test `"`$AFLDB_MAIN_PID`" -gt 0; AFLDB_RUNTIME_CONTROLS=`"`$(tr '\0' '\n' < /proc/`$AFLDB_MAIN_PID/environ | grep -E '^(AFLDB_WORKERS|AFLDB_POOL_MAX)=' | sort)`"; echo `"`$AFLDB_RUNTIME_CONTROLS`"; echo `"`$AFLDB_RUNTIME_CONTROLS`" | grep -qx 'AFLDB_POOL_MAX=10'; echo `"`$AFLDB_RUNTIME_CONTROLS`" | grep -qx 'AFLDB_WORKERS=4'"
+  if (-not $SkipHealth) {
+    $readinessCommand = 'afldb_wait_for_readiness ' + $quotedServiceName + ' ' + $quotedHealthUrl + ' ' +
+      $ReadinessTimeoutSeconds + ' ' + $ReadinessIntervalSeconds + " ''"
+    Add-RemoteStep $remoteCommands 'wait for healthy service readiness' $readinessCommand
+    if (-not $SkipRestart) {
+      Add-RemoteStep $remoteCommands 'status of the restarted current release' 'AFLDB_RR_CURRENT="$(readlink "$AFLDB_RR_ROOT/current")"; AFLDB_RR_CURRENT="${AFLDB_RR_CURRENT#releases/}"; rc=0; afldb_rr_status "$AFLDB_RR_CURRENT" "$AFLDB_RR_INVOCATION" || rc=$?; [ "$rc" -eq 0 ] || { echo "[deploy] post-restart status failed (no build; nothing to roll back)" >&2; exit 58; }'
+    }
   }
+  Add-RemoteStep $remoteCommands 'verify preserved state' 'afldb_pf_verify_preserved'
 }
-
-if (-not $SkipHealth) {
-  $expectedBuildArgument = if ($Issue107Gate) { '"$AFLDB_BUILT_BUILD_ID"' } else { "''" }
-  $readinessCommand = 'afldb_wait_for_readiness ' + $quotedServiceName + ' ' + $quotedHealthUrl + ' ' +
-    $ReadinessTimeoutSeconds + ' ' + $ReadinessIntervalSeconds + ' ' + $expectedBuildArgument
-  Add-RemoteStep $remoteCommands 'wait for healthy service readiness' $readinessCommand
-  if (-not $SkipBuild -and -not $SkipRestart) {
-    # AFLDB-ISSUE-388: the restarted service must serve the resolved design on every worker, from the ISR cache. The workers need
-    # x-afldb-worker (AFLDB_TRACE_REQUESTS=on in the host's .env); without -SiteDesignPlayer only an unchanged design may skip it.
-    $siteDesignCheck = @'
-if [ -z "$AFLDB_SD_PLAYER" ]; then
-  echo "[deploy] site-design-check not run: no -SiteDesignPlayer (the design is unchanged: $AFLDB_SD_DESIGN)"
-else
-  node deploy/release.mjs site-design-check --url "$AFLDB_SD_URL" --expect "$AFLDB_SD_DESIGN" --season "$AFLDB_SD_SEASON" --club "$AFLDB_SD_CLUB" --player "$AFLDB_SD_PLAYER" --workers "$AFLDB_SD_WORKERS" --expect-build "$AFLDB_BUILT_BUILD_ID" --env-file .env || { echo "[deploy] site-design-check FAILED: the restarted service does not serve $AFLDB_SD_DESIGN on every worker" >&2; exit 49; }
-fi
-'@
-    Add-RemoteStep $remoteCommands 'verify the site design on every worker' ($siteDesignCheck -replace "`r`n", "`n").TrimEnd("`n")
-  }
-}
-Add-RemoteStep $remoteCommands 'verify preserved state' 'afldb_pf_verify_preserved'
 }
 
 # PowerShell writes a UTF-8 BOM into a native command's stdin pipe, so piping
@@ -524,6 +505,7 @@ Write-Host "Readiness:     $ReadinessTimeoutSeconds s timeout / $ReadinessInterv
 Write-Host "ISSUE-107 gate: $(if ($Issue107Gate) { 'on' } else { 'off' })"
 if (-not $SkipRestart) {
   Write-Host "Restart:       $RestartMethod$(if ($RestartMethod -eq 'respawn') { ' (SIGTERM to MainPID, systemd Restart=always; no sudo)' } else { ' (sudo -n, else respawn)' })"
+  Write-Host "Release root:  $ReleaseRoot (route: $route)"
 }
 if ($RemoteRef.Trim()) {
   Write-Host "Remote ref:    $($RemoteRef.Trim())"
@@ -567,9 +549,16 @@ if ($PSCmdlet.ShouldProcess($SshTarget, "AFLDB dev deployment ($Phase)")) {
       46 { 'preserved-state check failed' }
       47 { 'the payload could not be decoded on the server; no gate or deployment step ran' }
       48 { 'site design gate refused; no build ran and the gate wrote nothing (the checkout and migrations had already advanced)' }
-      49 { 'site-design-check failed after the restart; the service does not serve the resolved design on every worker' }
+      49 { 'site-design-check failed after the restart (a -SkipBuild run; in a building run 49 is printed as the cause of a 54 or 55)' }
       50 { 'the pinned build would not bake the gated site design; nothing was built (the checkout and migrations had already advanced)' }
-      51 { 'the in-place build does not bake the gated site design and was not restarted, but it replaced .next/standalone, which re-forked workers load: DEV is in a mixed state; rebuild or restore it now' }
+      51 { 'the candidate release does not bake the gated site design or fails verify; not promoted; DEV still serves the pre-run release' }
+      52 { 'the release build failed, was refused or was interrupted; nothing was switched (the checkout and migrations had already advanced; rerun, docs/deployment.md §3)' }
+      53 { 'promote refused; nothing was switched; DEV still serves the pre-run release' }
+      54 { 'a step after the promote failed; DEV was rolled back to the pre-run release and verified (see the printed cause; never run a bare rollback)' }
+      55 { 'a step after the promote failed and DEV was NOT fully rolled back; run the printed commands in order' }
+      56 { 'the release script could not be loaded from the pinned commit; nothing was built' }
+      57 { 'the service was not running the release current names; nothing was built' }
+      58 { 'a -SkipBuild restart passed readiness but status --expect failed; no build, nothing to roll back' }
       default { "look above for the '[deploy] FAILED' line" }
     }
     Write-Error "Remote deployment exited $remoteExit ($meaning)." -ErrorAction Continue

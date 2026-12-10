@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-392: DEV deploys through the release route (10 December 2026; branch `claude/issue-392-dev-release-route`; not merged, not installed on DEV)
+
+- `deploy/sync-dev.ps1` no longer builds in DEV's serving checkout. A run that builds now loads `deploy/sync-dev-release.sh` from the committed blob at the pin and builds a release outside the serving tree with `release.mjs build --afldb-env development`, checks its design and `verify`, promotes it, restarts and runs readiness, `status --expect` and the site-design-check. A failed or interrupted build changes nothing that serves (52).
+- A failure after the promote is recovered automatically: with no migration in the run DEV is rolled back to the pre-run release and verified (54, cause printed); otherwise the run stops with the commands for the state found (55). New exits 52 to 58; 51 now means the candidate was not promoted (no more "mixed state").
+- The deploy gate adds the release-route checks: the service runs `current`, `current` was verified, `verify`, the release host gate, `.env` names and request tracing, the release script's API marker, unmodified route files and the `.afldb-release-route` tripwire. A building run refuses `-SkipRestart` and `-SkipHealth`; `-SkipBuild` with a restart restarts and checks `current` (58). Migration-only runs are unchanged.
+- `deploy/release.mjs` is unchanged. DEV switches only after the owner's one-time installation (runbook `issues/open/AFLDB-ISSUE-392.md` §6 L0-L3); until then deploy DEV with the pre-392 script.
+
 ### ISSUE-388 P1b: the three design frames, fonts and primitives (9 December 2026; branch `claude/issue-388-p1b`, draft PR #45; not merged or deployed)
 
 - Footy Record, Stats Desk and Club Archive now each have a site frame (header, navigation, footer; Stats Desk adds a side rail and a compare tray), light and dark styles scoped to a `.site-design` wrapper, and their fonts (loaded without preload, so a design's text may shift once when a font arrives on first use; Classic's fonts are unchanged). Pages keep their current content inside the frame until their own phase. Staff screens, `/admin/login` and `/beta` keep the Classic frame in every design.

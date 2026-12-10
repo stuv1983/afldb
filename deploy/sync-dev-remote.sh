@@ -5,7 +5,7 @@ afldb_is_known_operational_artifact() {
   local path="$1"
 
   case "$path" in
-    .deploy-backups/|.deploy-backups/*|FETCH_HEAD)
+    .deploy-backups/|.deploy-backups/*|FETCH_HEAD|.afldb-release-route)
       return 0
       ;;
   esac
@@ -215,8 +215,8 @@ afldb_set_now_seconds() {
 
 afldb_service_state() {
   local service="$1"
-  AFLDB_SERVICE_ACTIVE="$(systemctl show --property=ActiveState --value "$service" 2>/dev/null || true)"
-  AFLDB_SERVICE_SUB="$(systemctl show --property=SubState --value "$service" 2>/dev/null || true)"
+  AFLDB_SERVICE_ACTIVE="$("${AFLDB_RR_SYSTEMCTL:-systemctl}" show --property=ActiveState --value "$service" 2>/dev/null || true)"
+  AFLDB_SERVICE_SUB="$("${AFLDB_RR_SYSTEMCTL:-systemctl}" show --property=SubState --value "$service" 2>/dev/null || true)"
 }
 
 afldb_readiness_diagnostics() {
@@ -229,9 +229,9 @@ afldb_readiness_diagnostics() {
   echo "[deploy] readiness failure after ${elapsed}s: $reason" >&2
   echo "[deploy] last health probe: status=${AFLDB_LAST_HTTP_STATUS:-<none>} kind=${AFLDB_LAST_PROBE_KIND:-<none>} error=${AFLDB_LAST_PROBE_ERROR:-<none>}" >&2
   echo "[deploy] --- systemctl status (20 lines) ---" >&2
-  systemctl status "$service" --no-pager --lines=20 >&2 || true
+  "${AFLDB_RR_SYSTEMCTL:-systemctl}" status "$service" --no-pager --lines=20 >&2 || true
   echo "[deploy] --- recent journal (40 lines) ---" >&2
-  journalctl --no-pager -u "$service" -n 40 >&2 || true
+  "${AFLDB_RR_JOURNALCTL:-journalctl}" --no-pager -u "$service" -n 40 >&2 || true
 
   if [[ "$health_url" =~ ^https?://[^/:]+:([0-9]+)(/|$) ]]; then
     port="${BASH_REMATCH[1]}"
@@ -368,6 +368,8 @@ afldb_pf_finish() {
       "$(git rev-parse HEAD 2>/dev/null || echo unknown)" >> "$AFLDB_PF_EVIDENCE_FILE"
     echo "[preflight] evidence: $AFLDB_PF_EVIDENCE_FILE (exit $rc)"
   fi
+  # AFLDB-ISSUE-392: the release tool extracted by the gate (absent in migration-only runs and early gate failures).
+  [[ -n "${AFLDB_RR_TOOLS:-}" && -d "$AFLDB_RR_TOOLS" ]] && rm -rf -- "$AFLDB_RR_TOOLS" || true
   return 0
 }
 
@@ -756,33 +758,174 @@ afldb_pf_backup_check() {
   fi
 }
 
-# Recoverable artifact: a checksummed archive of the build serving now, without any .env member.
+# AFLDB-ISSUE-392: on the release route the retained releases are the recoverable artifact (`verify <current>` in
+# afldb_pf_route_gate); the old in-place tar archive check is gone with the in-place build.
 afldb_pf_artifact_check() {
-  local archive="${AFLDB_PF_ARTIFACT:-}" dir base listed members live archived
-  local -a problems=()
-  if [[ -z "$archive" ]]; then
-    afldb_pf_record PREP 'recoverable application artifact' 'not supplied (-ArtifactArchive)'
-    return 0
+  if [[ "${AFLDB_PF_ROUTE:-build}" == none ]]; then
+    afldb_pf_record INFO 'recoverable application artifact' 'not evaluated: migration-only run (nothing is built or restarted)'
+  elif [[ -n "${AFLDB_PF_ARTIFACT:-}" ]]; then
+    afldb_pf_record INFO 'recoverable application artifact' '-ArtifactArchive ignored: the retained releases are the artifact (verify of current below)'
   fi
-  if [[ ! -s "$archive" ]]; then
-    afldb_pf_record FAIL 'recoverable application artifact' "$archive is missing or empty"
-    return 0
+  return 0
+}
+
+# AFLDB-ISSUE-392: release.mjs, always the copy the gate extracted from the pinned commit, with the release root, the unit and
+# the URL always explicit: the tool's defaults name live DEV, so a call missing any of them is refused (2).
+afldb_rr_release() {
+  local cmd="$1"
+  shift
+  if [[ -z "${AFLDB_RR_NODE:-}" || -z "${AFLDB_RR_TOOLS:-}" || -z "${AFLDB_RR_ROOT:-}" || -z "${AFLDB_PF_SERVICE:-}" || -z "${AFLDB_RR_HEALTH_BASE:-}" ]]; then
+    echo "[deploy] release tool $cmd refused: node, tools, root, unit or URL is not set" >&2
+    return 2
   fi
-  dir="$(dirname -- "$archive")"; base="$(basename -- "$archive")"
-  listed="$(cd "$dir" && grep -h -E "^[0-9a-f]{64}[ *]+${base//./\\.}$" SHA256SUMS-app SHA256SUMS 2>/dev/null | head -n 1 || true)"
-  if [[ -z "$listed" ]]; then problems+=('not listed in SHA256SUMS-app or SHA256SUMS')
-  elif ! (cd "$dir" && printf '%s\n' "$listed" | sha256sum --quiet --strict -c - >/dev/null 2>&1); then problems+=('checksum mismatch'); fi
-  members="$(tar -tf "$archive" 2>/dev/null || true)"
-  if ! grep -qx '.next/standalone/.next/BUILD_ID' <<<"$members"; then problems+=('no .next/standalone/.next/BUILD_ID member'); fi
-  if grep -Eq '(^|/)\.env($|[.])' <<<"$members"; then problems+=('contains an .env member'); fi
-  live="$(tr -d '\r\n' < .next/standalone/.next/BUILD_ID 2>/dev/null || true)"
-  archived="$(tar -xOf "$archive" .next/standalone/.next/BUILD_ID 2>/dev/null | tr -d '\r\n' || true)"
-  if [[ -z "$live" || "$archived" != "$live" ]]; then problems+=("archived build ${archived:-<none>} is not the serving build ${live:-<none>}"); fi
-  if (( ${#problems[@]} )); then
-    afldb_pf_record FAIL 'recoverable application artifact' "$archive: $(IFS=';'; echo "${problems[*]}")"
+  case "$cmd" in
+    promote|rollback|status|host-gate) set -- "$@" --unit "$AFLDB_PF_SERVICE" --url "$AFLDB_RR_HEALTH_BASE" ;;
+  esac
+  "$AFLDB_RR_NODE" "$AFLDB_RR_TOOLS/deploy/release.mjs" "$cmd" "$@" --root "$AFLDB_RR_ROOT"
+}
+# afldb_rr_call <verdict ERE> <command> [args]: exit 0 is not enough; the tool's own verdict line must be printed too (a CLI
+# that never ran prints nothing). The output is echoed unless AFLDB_RR_QUIET is set, and kept in AFLDB_RR_OUT.
+afldb_rr_call() {
+  local want="$1" rc=0
+  shift
+  AFLDB_RR_OUT="$(afldb_rr_release "$@" 2>&1)" || rc=$?
+  if [[ -z "${AFLDB_RR_QUIET:-}" ]]; then printf '%s\n' "$AFLDB_RR_OUT"; fi
+  if (( rc != 0 )); then return "$rc"; fi
+  if ! grep -Eq -- "$want" <<<"$AFLDB_RR_OUT"; then
+    echo "[deploy] release tool $1 exited 0 without its verdict line" >&2
+    return 3
+  fi
+  return 0
+}
+# afldb_pf_rr_check <label> <verdict ERE> <command> [args]: one gate line from one release.mjs call.
+afldb_pf_rr_check() {
+  local label="$1"
+  shift
+  if AFLDB_RR_QUIET=1 afldb_rr_call "$@"; then
+    afldb_pf_record PASS "$label" "$(grep -Em1 -- "$1" <<<"$AFLDB_RR_OUT" || true)"
   else
-    afldb_pf_record PASS 'recoverable application artifact' "$archive (BUILD_ID $live)"
+    afldb_pf_record FAIL "$label" "$(grep -E 'REFUSE|FAIL|ERROR' <<<"$AFLDB_RR_OUT" | head -n 3 | tr '\n' ';' || true)"
   fi
+}
+
+# AFLDB-ISSUE-392 (runbook §2.2): the release-route checks of a run that builds or restarts. Read-only; nothing runs from the
+# working tree. AFLDB_PF_ROUTE is build, restart (-SkipBuild with a restart) or none (migration-only: not evaluated).
+afldb_pf_route_gate() {
+  local route="${AFLDB_PF_ROUTE:-build}" releases cur cur_dir pid cwd verdict out api n ci=0 kb
+  local marker=.afldb-release-route
+  local -a hs=()
+  if [[ "$route" == none ]]; then
+    afldb_pf_record INFO 'release route' 'not evaluated: migration-only run (no build, no restart)'
+    return 0
+  fi
+  if [[ -z "${AFLDB_PF_TARGET_REV:-}" || -z "${AFLDB_RR_NODE:-}" ]]; then
+    afldb_pf_record FAIL 'release route' 'no target revision, or the unit interpreter is not node'
+    return 0
+  fi
+  AFLDB_RR_TOOLS="$(realpath -e "$(mktemp -d)" 2>/dev/null)" || AFLDB_RR_TOOLS=''
+  export AFLDB_RR_TOOLS AFLDB_RR_NODE
+  if [[ -z "$AFLDB_RR_TOOLS" ]] || ! (set -o pipefail; git archive "$AFLDB_PF_TARGET_REV" deploy/release.mjs tools/build/env-in-standalone.mjs | tar -x -C "$AFLDB_RR_TOOLS") 2>/dev/null; then
+    afldb_pf_record FAIL 'release tool from the pinned commit' "git archive of deploy/release.mjs at $AFLDB_PF_TARGET_REV failed"
+    return 0
+  fi
+  afldb_pf_record PASS 'release tool from the pinned commit' "$AFLDB_PF_TARGET_REV (never the working tree)"
+  # 1. Route state: the service runs the release current names.
+  releases="$(realpath -e "$AFLDB_RR_ROOT/releases" 2>/dev/null)" || releases=''
+  cur_dir="$(realpath -e "$AFLDB_RR_ROOT/current" 2>/dev/null)" || cur_dir=''
+  cur="$(readlink "$AFLDB_RR_ROOT/current" 2>/dev/null)" || cur=''
+  cur="${cur#releases/}"
+  pid="$("${AFLDB_RR_SYSTEMCTL:-systemctl}" show -p MainPID --value "$AFLDB_PF_SERVICE" 2>/dev/null)" || pid=''
+  cwd=''
+  if [[ "$pid" =~ ^[1-9][0-9]*$ ]]; then cwd="$(readlink "/proc/$pid/cwd" 2>/dev/null)" || cwd=''; fi
+  if [[ ! "$pid" =~ ^[1-9][0-9]*$ ]]; then
+    afldb_pf_record FAIL 'release route state' "no MainPID: owner restart required (docs/deployment.md §3, 'no MainPID')"
+  elif [[ -n "$releases" && -n "$cur_dir" && "$cwd" == "$cur_dir" ]]; then
+    afldb_pf_record PASS 'release route state' "MainPID $pid runs current $cur"
+  elif [[ -n "$releases" && "$cwd" == "$releases"/* ]]; then
+    afldb_pf_record FAIL 'release route state' "restart pending: MainPID $pid runs ${cwd##*/}, current is ${cur:-<none>}: status, then respawn and status --expect, or rollback --attended"
+  else
+    afldb_pf_record FAIL 'release route state' "DEV is not on the release route (MainPID $pid runs ${cwd:-?}; runbook issues/open/AFLDB-ISSUE-392.md §6 L1-L2)"
+  fi
+  # 2. Current was verified: a status-pass AFTER the last promote / rollback / adopt-that-set-current naming it.
+  if [[ -n "$cur" && -n "$cur_dir" ]]; then
+    verdict="$(node -e '
+      const [f, id] = process.argv.slice(1); let open = 0, pass = 0, i = 0;
+      for (const l of require("fs").readFileSync(f, "utf8").split("\n")) {
+        i += 1; let e; try { e = JSON.parse(l); } catch { continue; }
+        if (!e || e.id !== id) continue;
+        if (e.op === "promote" || e.op === "rollback" || (e.op === "adopt" && e.setCurrent === true)) { open = i; pass = 0; }
+        else if (e.op === "status-pass" && open) pass = i;
+      }
+      console.log(!open ? "none" : pass ? "verified" : "unverified");' "$AFLDB_RR_ROOT/events.log" "$cur" 2>/dev/null)" || verdict=''
+    case "$verdict" in
+      verified) afldb_pf_record PASS 'current release was verified' "$cur: status-pass after its promote, rollback or adopt" ;;
+      unverified) afldb_pf_record FAIL 'current release was verified' "current was never verified; status --expect $cur" ;;
+      none) afldb_pf_record FAIL 'current release was verified' "no promote/rollback/adopt event names $cur: rollback --attended --to <verified id>, restart, status --expect" ;;
+      *) afldb_pf_record FAIL 'current release was verified' "$AFLDB_RR_ROOT/events.log unreadable" ;;
+    esac
+    # 3. Recoverable artifact: the serving release verifies.
+    afldb_pf_rr_check 'current release verifies' "^release: VERIFY PASS ${cur} " verify "$cur"
+  else
+    afldb_pf_record FAIL 'current release' "$AFLDB_RR_ROOT/current names no release (runbook §6 L1)"
+  fi
+  # 4. Release host gate (promote mode, 120-minute window).
+  if [[ -n "${AFLDB_RR_HOST_STATE:-}" ]]; then hs=(--host-state "${AFLDB_RR_HOST_STATE:-}"); fi
+  afldb_pf_rr_check 'release host gate' '^release: HOST GATE PASS$' host-gate --mode promote --window-min 120 "${hs[@]}"
+  # 5. Admission: free space where the release is built.
+  kb="$(df -Pk "$AFLDB_RR_ROOT" 2>/dev/null | awk 'NR == 2 { print $4 }')" || kb=''
+  if [[ "$kb" =~ ^[0-9]+$ ]] && (( kb >= ${AFLDB_PF_MIN_FREE_GIB:-10} * 1048576 )); then
+    afldb_pf_record PASS 'free space on the release root' "$(( kb / 1048576 )) GiB >= ${AFLDB_PF_MIN_FREE_GIB:-10} GiB"
+  else
+    afldb_pf_record FAIL 'free space on the release root' "${kb:-unknown} KiB < ${AFLDB_PF_MIN_FREE_GIB:-10} GiB at $AFLDB_RR_ROOT"
+  fi
+  # 6. .env (names only, util.parseEnv as release.mjs reads it): no build-steering names; tracing on for a building run.
+  out="$(node -e '
+    const e = require("node:util").parseEnv(require("fs").readFileSync(".env", "utf8"));
+    const bad = ["AFLDB_SITE_DESIGN", "AFLDB_SITE_DESIGN_ALLOW_UNREADY", "NEXT_FONT_GOOGLE_MOCKED_RESPONSES"].filter((n) => n in e);
+    if (process.argv[1] === "build" && e.AFLDB_TRACE_REQUESTS !== "on") bad.push("AFLDB_TRACE_REQUESTS (must be on)");
+    console.log(bad.length ? bad.join(", ") : "OK");' "$route" 2>/dev/null)" || out=''
+  case "$out" in
+    OK) afldb_pf_record PASS '.env leaves the build to the gate and traces requests (names only)' 'util.parseEnv' ;;
+    '') afldb_pf_record FAIL '.env leaves the build to the gate and traces requests (names only)' 'not evaluated: node util.parseEnv (Node >= 20.12) failed' ;;
+    *) afldb_pf_record FAIL '.env leaves the build to the gate and traces requests (names only)' "$out" ;;
+  esac
+  # 7. The release script at the pin carries the API this payload expects.
+  # The blob is read whole first: `git cat-file | grep -m1` under pipefail fails whenever grep exits before git finishes (SIGPIPE).
+  api="$(git cat-file blob "$AFLDB_PF_TARGET_REV:deploy/sync-dev-release.sh" 2>/dev/null)" || api=''
+  api="$(grep -m1 -E '^AFLDB_RR_API=' <<<"$api")" || api=''
+  if [[ -n "$api" && "$api" == "AFLDB_RR_API=${AFLDB_RR_API:-}" ]]; then
+    afldb_pf_record PASS 'release script at the pinned commit' "$api"
+  else
+    afldb_pf_record FAIL 'release script at the pinned commit' "deploy/sync-dev-release.sh at the pin is absent or has ${api:-no AFLDB_RR_API}; this payload expects AFLDB_RR_API=${AFLDB_RR_API:-?}"
+  fi
+  # 9. Tracked edits to the switch's own files are refused even under -AllowDirtyServer.
+  if git diff --quiet HEAD -- deploy/release.mjs tools/build/env-in-standalone.mjs deploy/sync-dev-release.sh 2>/dev/null; then
+    afldb_pf_record PASS 'release-route files unmodified in the checkout' 'release.mjs, env-in-standalone.mjs, sync-dev-release.sh'
+  else
+    afldb_pf_record FAIL 'release-route files unmodified in the checkout' 'tracked edits to deploy/release.mjs, tools/build/env-in-standalone.mjs or deploy/sync-dev-release.sh (refused even under -AllowDirtyServer)'
+  fi
+  # 10. Retention (D-392-5: manual).
+  n="$(find "$AFLDB_RR_ROOT/releases" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)" || n='?'
+  afldb_pf_record INFO 'retained releases' "$n release(s), $(du -sh "$AFLDB_RR_ROOT/releases" 2>/dev/null | cut -f1 || true); builds/ $(du -sh "$AFLDB_RR_ROOT/builds" 2>/dev/null | cut -f1 || true) (manual retention)"
+  # 11. The route tripwire: untracked, never ignored, present whenever the service runs under releases/.
+  if [[ -e "$marker" ]]; then
+    git check-ignore -q "$marker" 2>/dev/null || ci=$?
+    if (( ci != 1 )); then
+      afldb_pf_record FAIL 'route tripwire' "git check-ignore exit $ci (0 ignored, 128 error): the pre-392 classifier would not see $marker"
+    elif git ls-files --error-unmatch "$marker" >/dev/null 2>&1; then
+      afldb_pf_record FAIL 'route tripwire' "$marker is tracked"
+    else
+      afldb_pf_record PASS 'route tripwire' "$marker present, untracked and not ignored"
+    fi
+  elif [[ -n "$releases" && "$cwd" == "$releases"/* ]]; then
+    afldb_pf_record FAIL 'route tripwire' "$marker is absent while MainPID runs under $releases (runbook §6 L2)"
+  else
+    afldb_pf_record INFO 'route tripwire' "$marker absent (DEV is not on the release route)"
+  fi
+  if git cat-file -e "$AFLDB_PF_TARGET_REV:$marker" 2>/dev/null; then
+    afldb_pf_record FAIL 'route tripwire' "the pinned commit tracks $marker"
+  fi
+  return 0
 }
 
 afldb_deploy_gate() {
@@ -910,6 +1053,8 @@ afldb_deploy_gate() {
   unit_exec="$(systemctl show -p ExecStart --value "$AFLDB_PF_SERVICE" 2>/dev/null || true)"
   unit_node=''
   if [[ "$unit_exec" =~ path=([^[:space:]\;]+) ]]; then unit_node="${BASH_REMATCH[1]}"; fi
+  AFLDB_RR_NODE=''
+  if [[ "${unit_node##*/}" == node ]]; then AFLDB_RR_NODE="$unit_node"; fi
   if [[ -z "$unit_node" ]]; then
     afldb_pf_record FAIL 'runtime matches the service' "cannot read $AFLDB_PF_SERVICE ExecStart"
   elif [[ "${unit_node##*/}" != node ]]; then
@@ -979,6 +1124,7 @@ afldb_deploy_gate() {
     afldb_pf_record FAIL 'verified database backup' 'not evaluated without a live ledger'
   fi
   afldb_pf_artifact_check
+  afldb_pf_route_gate
 
   if (( AFLDB_PF_FAILS > 0 )); then
     afldb_pf_record INFO 'gate result' "BLOCKED: $AFLDB_PF_FAILS blocker(s), $AFLDB_PF_PREPS preparation item(s); nothing was changed"
