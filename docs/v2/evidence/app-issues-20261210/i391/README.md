@@ -36,3 +36,9 @@ Not tested here: production (`deploy/release.mjs build`) and the live DEV route;
   of scope); reported to the main session.
 - Unit tests for the change: `tests/site-design.test.ts` and `tests/auth.test.ts` 337/337 on the DEV host candidate
   workspace (`unit-linux.txt`) and 113 + 224 on the workstation; `npx tsc --noEmit` exit 0.
+
+## After merging `main` (10 Dec 2026, integration run)
+
+Branch head `92fce354` (main merged in, F-101 = A recorded): one more cold traced build on the DEV host `rc=0` with no
+non-loopback connection (Google-font mock set to fail), the build resolving Classic from the database; the unit suite
+12547 passed, with every failure classified as environmental or pre-existing on `main` (`merged-92fce354.txt`).

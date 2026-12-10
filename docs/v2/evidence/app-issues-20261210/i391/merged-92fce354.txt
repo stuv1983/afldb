@@ -1,0 +1,33 @@
+# ISSUE-391 after merging main (92fce354): DEV host, fresh workspace /mnt/ssd/afldb-i391-merged-20261210T064316Z, Node v22.23.2, flock /mnt/ssd/afldb-claude-heavy.lock
+## Unit suite (npx vitest run, no .env, no AFLDB_TEST_DATABASE_URL)
+ Test Files  111 failed | 208 passed | 2 skipped (321)
+      Tests  87 failed | 12547 passed | 52 skipped (12686)
+tests/site-design.test.ts: ✓ tests/site-design.test.ts (119 tests) 641ms
+failed files: 111 = 101 integration (guard: AFLDB_TEST_DATABASE_URL not set) + 10 others:
+  tests/after-siren-normalisation.test.ts
+  tests/brownlow-season-artefact.test.ts
+  tests/coach-reconciliation.test.ts
+  tests/draftguru-acquisition.test.ts
+  tests/father-son-reconciliation.test.ts
+  tests/fitzroy-core-import.test.ts
+  tests/height-reconciliation.test.ts
+  tests/reference-data.test.ts
+  tests/sibling-reconciliation.test.ts
+  tests/workflow-preflight.test.ts
+## Cold traced build (AFLDB_SITE_DESIGN unset; NEXT_FONT_GOOGLE_MOCKED_RESPONSES = failing mock; .next removed)
+rc=0 BUILD_ID cneT5z3s0nnhtg5c7Y5yq
+resolve-site-design: design=classic source=db -> site-design.build.json
+net trace: records 97 processes 24 googleFontsCss [] gstatic [] nonLoopback {}
+media woff2 files: 49
+## Classification of the 10 non-integration failures (none involves fonts, layout or the site-design resolver)
+- 8 need inputs a `git archive` workspace does not have: Python helpers exit 1 (after-siren-normalisation,
+  coach-, father-son-, height-, sibling-reconciliation, brownlow-season-artefact, reference-data) and gitignored
+  source data (draftguru-acquisition `data/sources/draftguru/.../sample.json`, fitzroy-core-import
+  `data/sources/afltables/fitzroy_core/.../player_stats_1909.csv`, ENOENT).
+- 1 pre-existing on `main`: tests/workflow-preflight.test.ts "holds no more than the 338 errors in 43 files" fails
+  with 343 (the baseline grew to 343/48 in ee16c658, ISSUE-388 P1a); reproduced on `main` 136cfae0 without this
+  branch (workstation, 1 failed). Not caused by ISSUE-391.
+## Notes
+- The build's resolver read afldb_dev's stored design (double-encoded since 04:57Z) as classic from the database: the
+  merged ISSUE-393 fix working in a real build.
+- 3 more cold builds were run before the merge (build{1,2,3}-cand.log.txt); this is the one re-run the merge needs.
