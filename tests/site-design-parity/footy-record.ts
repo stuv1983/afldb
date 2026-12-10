@@ -16,16 +16,18 @@ export const cases: DesignCases = {
     'player-matches': {},
     'draft-index': {},
     'draft-year': {},
-    // P3 (S2 flips each to an object when its presentation replaces the stub).
-    'seasons-index': 'todo',
-    'season-year': 'todo',
-    'clubs-index': 'todo',
-    'club-hub': 'todo',
-    'club-compare': 'todo',
-    'venues-index': 'todo',
-    'venue': 'todo',
-    'coaches-index': 'todo',
-    'coach': 'todo',
-    'coach-compare': 'todo',
+    // P3 (S2-B): every route is a real presentation. The compare pages wrap Classic's own view unchanged; the reused
+    // Classic components (crowd records, venue player leaders, the coach biggest win and loss table and opponent record)
+    // match no section 10 table, so nothing needs `unhookedTables`.
+    'seasons-index': {},
+    'season-year': {},
+    'clubs-index': {},
+    'club-hub': {},
+    'club-compare': {},
+    'venues-index': {},
+    'venue': {},
+    'coaches-index': {},
+    'coach': {},
+    'coach-compare': {},
   },
 };
