@@ -267,3 +267,131 @@ items 1-7 apply to both uses, the abort path included.
 
 **Tag:** `afldb-issue388-p3` everywhere in `p3/tools` (no `issue388-p2` string except path references to P2 evidence). No P3
 pass uses `/search`, so the expected tagged-row count is 0; the cleanup still records before and after counts on `afldb_dev`.
+
+## 10. Parity table (S1b, binding for S2)
+
+Written by S1b (worker A2, 11 Dec 2026) from the ten Classic bodies at `e8d6a1a7`, and encoded in
+`tests/site-design-parity/p3-spec.ts` (the Classic extractor reads exactly these tables). It fixes review 3.3 items 1-6.
+
+**Conventions.** Page ids: `seasons-index`, `season-year`, `clubs-index`, `club-hub`, `club-compare`, `venues-index`, `venue`,
+`coaches-index`, `coach`, `coach-compare`. A re-presented table carries `data-ds-table="<id>"` on a wrapper, `data-ds-row="<key>"` on
+each body row and `data-ds-col="<column>"` on each statistic or Brownlow cell (hook contract of P2 12.1, unchanged). **Row keys are
+read from Classic's own markup, so Classic can be parsed: a club row is keyed by `clubSlug`, a player row by `playerId`, a coach row
+by `coachId`, a match by match id, a venue by `venueSlug`, a season by the year** (Classic's links carry the slug or the trailing
+id, not a bare club id; the review's "`clubId`" is read as "the club's explicit identity", the slug of the row, never a name).
+Statistic kinds: **S** = `StatValue` over `number | null`; **F** = `FormattedStatValue` (source tested for `null` BEFORE conversion,
+`'0.0'` is a value) with Classic's formatter; **B** = `brownlow` column (exact Classic text, never `StatValue`, never
+`data-not-recorded`); text columns carry no parity set. "Order" is Classic's server-rendered row order (`SortableTable`
+`defaultSort`, else query order); a design copies the array and either keeps it or sorts identically.
+
+| Route / table id | Row key | Statistic columns (Classic header, formatter) | Brownlow | Text columns | Classic order |
+|---|---|---|---|---|---|
+| `seasons-index` / `seasons` | year | `matchCount` S (Matches), `clubCount` S (Clubs); both `formatNumber` | - | league, premier, status | season desc |
+| `season-year` / `ladder` | `clubSlug` | `ladderRank` S (Pos), `played` `wins` `losses` `draws` S, `pointsFor` `pointsAgainst` S, `percentage` **F** `formatPercentage` (string or null), `premiershipPoints` S (Pts) | - | club (+ Premiers badge) | rank asc, null rank last |
+| `season-year` / `ladder-after-<A>` | `clubSlug` | as `ladder` | - | club | query order |
+| `season-year` / `matches-<A>` | match id | `attendance` S (Crowd) | - | date, home, score, away, venue | chronological |
+| `season-year` / `votes-<A>` | `playerId` | - | `brownlowVotes` B, **raw** `v.votes` | player, club | query order |
+| `season-year` / `brownlow` | `playerId` | - | `brownlowVotes` B, `formatNumber(votes)` | player, status (Winner / Ineligible) | votes desc |
+| `season-year` / `goalkickers` | `playerId` | `goals` S | - | player, club | goals desc |
+| `season-year` / `top-marks` `top-kicks` `top-handballs` `top-disposals` `top-tackles` | `playerId` | `value` S | - | player, club | query order |
+| `season-year` / text lists `all-australian`, `best-and-fairest`, `rising-star`, `hall-of-fame` | name order | none | - | all | query order |
+| `clubs-index` / `clubs` (cards, no table) | `clubSlug` | none | - | name, state, span | `listClubs()` order |
+| `club-hub` / `club-totals` (stat strip) | `totals` | `seasons` `played` `wins` `premierships` `woodenSpoons` S, `winRate` **S-null** (null when no matches, Classic prints the dash) | - | - | - |
+| `club-hub` / `premierships` | year | `crowd` S (`formatAttendance`) | - | opponent, score, venue, date | year desc |
+| `club-hub` / `club-records` | record label | `crowd` S | - | score, opponent, season, date, venue | fixed kind order |
+| `club-hub` / `games-leaders`, `goalkicking-leaders` | `playerId` | `games`, `goals` S | - | rank, player, seasons span | rank asc |
+| `club-hub` / `players` | `playerId` | `games`, `goals` S | - | player, years span | games desc |
+| `club-hub` / `premiership-players` | `<season>-<playerId>` | `games`, `finals`, `goals` S (`goals` nullable) | - | season, player | season desc |
+| `club-hub` / `brownlow-medallists` | `<season>-<playerId>` | - | `brownlowVotes` B, `formatNumber(votes)` | year, player, award | query order |
+| `club-hub` / `coach-records` | `coachId` | `games` `wins` `draws` `losses` S, `winPct` **F** (string) | - | coach, span | span desc |
+| `club-hub` / `season-history` | season | `played` `wins` `losses` `draws` `pointsFor` `pointsAgainst` S, `percentage` **F**, `ladderRank` S (Pos) | - | played-as, result | season desc |
+| `club-hub` / text lists `honours`, `best-and-fairest`, `captains` | name order | none | - | all | query order |
+| `venues-index` / `venues` | `venueSlug` | `matches` S | - | venue, seasons span | matches desc |
+| `venue` / `venue-overview` (stat strip) | `overview` | `matches` S, `avgAttendance` S, `recordCrowd` S | - | - | - |
+| `venue` / `venue-first-latest` | label (First match / Most recent) | `attendance` S | - | date, round, home, score, away | fixed |
+| `venue` / `venue-records` | record label | none (`figure` is text, see below) | - | figure, home, score, away, date | fixed kind order |
+| `venue` / `venue-clubs` | `clubSlug` | `games` `wins` `draws` `losses` S, `winPct` **F** | - | club | games desc |
+| `venue` / `venue-recent` | match id | `attendance` S | - | date, round, home, score, away | date desc |
+| `coaches-index` / `coaches` | `coachId` | `games` S | - | name, seasons span | name asc |
+| `coach` / `coach-totals` (stat strip) | `career` | `games` `finals` `grandFinals` `premierships` S, `winPct` **F** (number or null) | - | W-L-D | - |
+| `coach` / `coach-clubs` | `clubSlug` | `games` `finals` `grandFinals` `premierships` S, `winPct` **F** | - | club, seasons span, W-L-D | first season asc |
+| `coach` / `coach-venues` | `venueSlug` | `games` `finals` `grandFinals` S, `winPct` **F** | - | venue, W-L-D, first, last | games desc |
+| `club-compare`, `coach-compare` | - | none (shared view reused whole) | - | - | - |
+
+Notes that bind S2. (1) `figure` on `venue-records` is a text column: its values are recorded by construction (the query picks
+recorded attendances only), a recorded `0` prints `0`, and the margin row prints `N pts`. (2) A text list has no hooks: parity
+asserts each Classic name appears, in Classic's order, after that section's `h2` in the design's visible text. (3) `<A>` is the
+round block anchor Classic emits (`round-5`, `qualifying-final`, `grand-final`): the id of the design's anchor equals it, and the
+table ids are `ladder-after-<A>`, `matches-<A>`, `votes-<A>`. (4) The `club-hub` tables other than `season-history` and
+`premierships` are lineage-wide (see the era rules below). (5) The `coach` totals strip prints `formatPercentage`, so a null win
+percentage prints the dash in Classic and the glyph in a design.
+
+**Classic's absence forms on these pages (every cell is detected by its whole text, as in P2).** (a) `?? '—'` plain text: ladder
+rank, season-history rank, best-and-fairest season, honours year. (b) the `not-recorded` span: round-match crowd, season premier,
+goalkicker or top-5 club, round-vote club. (c) the `muted` dash: All-Australian position, best-and-fairest club, rising-star club,
+hall-of-fame category. (d) "Not recorded" in a `muted` cell (`colSpan` 5): a venue with no first or most recent match. (e) a null
+win rate (`—` in the club strip). (f) a formatter dash: `formatNumber`, `formatAttendance`, `formatPercentage`, `formatSpan` of
+`null` print the same `—` as plain text. **Statistic cells (a), (b)-attendance and (f) print the design glyph (`n/r`) with
+`data-not-recorded`; the non-statistic absences (b) club or premier names, (c), (d) keep Classic's words** (P2 12.1).
+
+**Sections.** Every Classic `CollapsibleTable` title is an `h2`, including each round block (`Round 5`, `Ladder after Round 5`,
+`Brownlow votes`), so the heading comparison of P2 applies unchanged (a design declares an omission or a rename). Default section
+order is Classic's (R7-388-18): season page Matches, Ladder, Leading goalkickers / Brownlow / Top 5, Awards; club page
+Premierships, Club records, Record crowds, Games leaders, Goalkicking leaders, Players, Premiership players, Best and fairest,
+Captains, Awards & honours, Coaches, Season history. **Anchors** (R7-388-10): `seasons` (index), `round-<n>` and the finals ids on
+`/seasons/[year]`, `venues`, `coaches`; no others are emitted. **Notices and empty blocks** are compared as text: every Classic
+`.notice` and `.empty` text, plus the venue sentence "N of M matches have no recorded attendance" and the coach messages
+("... is not a club on record.", "No canonical coaching ...") must appear verbatim in the design's visible text.
+
+### 10.1 Per-Classic-component decision (decided once, all three designs; review 3.3 item 6)
+
+| Classic component | Decision | Why |
+|---|---|---|
+| `ClubPremierships` | **re-presented** (`premierships`) | `crowd` is nullable and central |
+| `ClubMatchRecords` | **re-presented** (`club-records`) | `crowd` nullable |
+| `ClubCrowdRecords` | **reused** under a `ds-` wrapper | the query drops null crowds, so no cell can be unrecorded; prints no dash |
+| `ClubPlayers` | **re-presented** (`players`) | the long statistic list; `games` and `goals` zeros |
+| `ClubPremiershipPlayers` | **re-presented** (`premiership-players`) | `goals` is nullable |
+| `ClubHonours` | **re-presented** (`brownlow-medallists` B column; `honours` text list) | the medallist votes must be a `brownlow` column (R7-388-04) |
+| `ClubLeadership` | **reused** | a text-only current fact (no table, no statistic) |
+| `ClubCoachRecords` | **re-presented** (`coach-records`) | percentage held as a string: the `FormattedStatValue` trap |
+| `VenueRecords` | **re-presented** (`venue-records`) | attendance records; `figure` stays text |
+| `VenueClubRecords` | **re-presented** (`venue-clubs`) | win percentage formatter |
+| `VenuePlayerLeaders` | **reused** | five small boards whose cells are recorded by construction (sums over recorded matches only) |
+| `CoachCareerBody` | **split**: `CoachClubTable` and `CoachVenueHistoryTable` re-presented (`coach-clubs`, `coach-venues`); `CoachBiggestWinLossTable` **reused**; the zero-game text kept verbatim | nullable win percentage; the biggest win/loss table is two text rows (a missing venue prints Classic's dash beside `n/r`: declared; its cells are excluded from the glyph key) |
+| `CoachOpponentRecordBody` | **reused** (with `CoachOpponentSelector` unchanged) | interactive state; its cells are excluded from parity and from the glyph key, and the dash it prints is declared |
+| `ClubComparisonView`, `CoachComparisonView`, `ClubCompareBusy` | **reused whole** (review 3.5) | the design adds only `<div class="ds-page" data-ds-page="...">`; exactly one `h1` |
+| `TableFilters`, `FilterErrors`, `Breadcrumbs`, `UnmatchedPlayer`, `JsonLd` | **reused** | passed as props or composed unchanged |
+| `SortableTable`, `ReorderableSections`, `CollapsibleTable`, `ExpandableTableFrame` | **not used** | no client sort or reorder state in a design page (declared, as in P2); the design's own disclosure and scroll region replace them |
+
+### 10.2 Club Archive era-hub rules as parity assertions (review 3.6 items 5-7; R7-388-08, -09)
+
+1. **Notices verbatim.** Every Classic `.notice` text on `/clubs/[slug]` (the "one era of a club that has also played as" sentence with
+   the era caption, each merger or folded sentence, the club note) and the `<clubRecordName> — whole club record` heading appear in
+   every design's text (generic notice check).
+2. **Eras group by `identitySlug`.** In Club Archive each era block is an element `data-ds-era="<identitySlug>"`; the `season-history`
+   rows inside it are exactly the page's `seasons` rows with that `identitySlug` (never grouped by year range: Kangaroos 1999-2007
+   lies inside North Melbourne's range), and every season row sits in exactly one era block.
+3. **Lineage-wide figures stay out of an era block.** No `club-totals`, `games-leaders`, `goalkicking-leaders`, `players`,
+   `premiership-players`, `brownlow-medallists`, `coach-records`, `club-records`, text list or crowd record is inside a
+   `[data-ds-era]`; they sit in one block headed `clubRecordName`. A `premierships` row may sit in an era block only when its year
+   is one of that era's seasons.
+4. **An era with no loaded rows** (the other identity on a historical page, a merger predecessor) shows its name, years and a link and
+   no `data-ds-row`.
+5. **`LineageStrip` agrees with the page rows.** The strip's step slugs equal `buildClubLineage(clubs, club.id)`; every `lineage` row
+   slug and every `relations` row slug is one of its steps. (A unit check renders the real primitive; the per-design check reads
+   `[data-ds-lineage] [data-ds-lineage-slug]`.)
+6. **No dash wording** in any design key, caption or note: `n/r` only (P2PR-01).
+
+### 10.3 Fixture coverage (kept in sync with `tests/site-design-parity/fixtures-*.ts`, S1b)
+
+28 P3 fixtures, each proved by the Classic self-test (null and zero sets, Brownlow text, headings, `expectedOrder`, anchors, notices):
+`seasons-index` full and empty; `season-year` 1964-full (null rank, null and `'0.0'` percentage, null and zero crowds, Winner and
+Ineligible marks, round blocks and finals ids), 1911-pre-brownlow (empty Brownlow block text), 2026-in-progress; `clubs-index` full and
+empty; `club-hub` western-bulldogs-current, footscray-era (two `identitySlug` values in the season rows), fitzroy-merged,
+university-folded, brisbane-lions-merged-from (two merger predecessors), no-record (win rate not recorded); `club-compare` compared,
+unselected, same, invalid, busy; `venues-index` full and empty; `venue` partial attendance (null and zero crowds, the "191 of 371"
+sentence shape), no-first-match, no-matches; `coaches-index` full; `coach` multi-club with `?opponent=` resolved, invalid, and
+zero-game; `coach-compare` selected, unselected, same, invalid. One declared carve-out: `venues-index` and `coaches-index` hold only a
+COUNT column typed `number` (`matches`, `games`), so no null cell can exist and their fixtures set `countsOnly` (the self-test then
+requires a zero cell but not a null cell). Per-design P3 cases stay `it.todo` until S2 flips a route to an object.

@@ -1,0 +1,2101 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T23:08:13.686Z",
+    "builds": {
+      "cand": {
+        "base": "http://127.0.0.1:3891",
+        "buildId": "ScmvBUjeC0jQc7BFepQ-1"
+      },
+      "base": {
+        "base": "http://127.0.0.1:3892",
+        "buildId": "TjcmQFCcmbXBHc3oSTtl9"
+      }
+    },
+    "fetch": [
+      {
+        "build": "cand",
+        "name": "seasons-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.364Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "seasons-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.563Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "seasons-year-min",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.633Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "seasons-year-min",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.710Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "seasons-empty",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.760Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "seasons-empty",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.798Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "seasons-from-redirect",
+        "status": 307,
+        "at": "2026-12-10T23:08:14.839Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "seasons-from-redirect",
+        "status": 307,
+        "at": "2026-12-10T23:08:14.884Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "season-1964",
+        "status": 200,
+        "at": "2026-12-10T23:08:14.941Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season-1964",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.001Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "season-1911",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.051Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season-1911",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.090Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "season-1999",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.150Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season-1999",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.226Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "clubs-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.298Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "clubs-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.364Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "club-fitzroy",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.444Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-fitzroy",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.569Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-footscray",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.719Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-footscray",
+        "status": 200,
+        "at": "2026-12-10T23:08:15.864Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-kangaroos",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.022Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-kangaroos",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.169Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.265Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.345Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-sydney",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.509Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-sydney",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.702Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "at": "2026-12-10T23:08:16.851Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.012Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-university",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.095Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-university",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.120Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-compare-landing",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.174Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "club-compare-landing",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.229Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "club-compare-unselected",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.262Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "club-compare-unselected",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.307Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "club-compare-compared",
+        "status": 200,
+        "at": "2026-12-10T23:08:17.981Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "club-compare-compared",
+        "status": 200,
+        "at": "2026-12-10T23:08:18.689Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "club-compare-same",
+        "status": 200,
+        "at": "2026-12-10T23:08:18.760Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "club-compare-same",
+        "status": 200,
+        "at": "2026-12-10T23:08:18.797Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "club-compare-invalid",
+        "status": 200,
+        "at": "2026-12-10T23:08:18.848Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "club-compare-invalid",
+        "status": 200,
+        "at": "2026-12-10T23:08:18.890Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "venues-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:18.963Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "venues-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.042Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "venues-empty",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.092Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "venues-empty",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.133Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "venue-mcg",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.173Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "venue-mcg",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.218Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "venue-toorak-park",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.251Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "venue-toorak-park",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.281Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "venue-corio-oval",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.313Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "venue-corio-oval",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.346Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "coaches-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.399Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "coaches-index",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.458Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "coach-dan-minogue",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.623Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-dan-minogue",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.767Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-dan-minogue-geelong",
+        "status": 200,
+        "at": "2026-12-10T23:08:19.947Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-dan-minogue-geelong",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.130Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-dan-minogue-unknown-opponent",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.254Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-dan-minogue-unknown-opponent",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.369Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.435Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.503Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-compare-landing",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.646Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-compare-landing",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.805Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-compare-unselected",
+        "status": 200,
+        "at": "2026-12-10T23:08:20.939Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-compare-unselected",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.075Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-compare-compared",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.309Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-compare-compared",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.559Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-compare-same",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.682Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-compare-same",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.794Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "coach-compare-invalid",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.879Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-compare-invalid",
+        "status": 200,
+        "at": "2026-12-10T23:08:21.994Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.031Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.063Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player-martin-leslie",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.253Z",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player-martin-leslie",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.441Z",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player-jack-dyer",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.475Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player-jack-dyer",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.511Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "matches-martin-leslie",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.676Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "matches-martin-leslie",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.841Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "matches-jack-dyer",
+        "status": 200,
+        "at": "2026-12-10T23:08:22.964Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "matches-jack-dyer",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.082Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "draft",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.177Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "draft",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.234Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "draft-1986",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.353Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "draft-1986",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.475Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "draft-1996",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.578Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "draft-1996",
+        "status": 200,
+        "at": "2026-12-10T23:08:23.681Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "unmatched",
+        "status": 404,
+        "at": "2026-12-10T23:08:23.721Z",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "unmatched",
+        "status": 404,
+        "at": "2026-12-10T23:08:23.755Z",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    ],
+    "blocked": [],
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "finishedAt": "2026-12-10T23:08:23.800Z"
+  },
+  "summary": {
+    "routes": 44,
+    "failing": 0,
+    "linkCountsCandBase": [
+      "0/0",
+      "5/5"
+    ]
+  },
+  "results": [
+    {
+      "name": "seasons-index",
+      "path": "/seasons",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "dffcc116bb29f5bf9954432449a2c9befe27b1e200627076a7b2d5baea728864",
+        "normSha256": "f7670148e83ea4fddd2506622eb3662b656d3270b6a73dd6a0fa26a364a6a769",
+        "bytes": 157609,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "4415265337b6217b866ad21b34706a909abc9abc3d2bc602b080bab414109dfe",
+        "normSha256": "f7670148e83ea4fddd2506622eb3662b656d3270b6a73dd6a0fa26a364a6a769",
+        "bytes": 157608,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "seasons-year-min",
+      "path": "/seasons?year_min=1990",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "a244356f6af33f30cf4d694e9969c1b9a31e6058aa2aef8bb1f1266bbf69dcb5",
+        "normSha256": "17d712e4c70baaf8c904521cd3fdd1881fb003ca63406e629a4772fa65ce0a8a",
+        "bytes": 69498,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "62e99d0ce52c8360d1fc88c09f40870653478e6b9230c071d1142e1ab3be2a38",
+        "normSha256": "17d712e4c70baaf8c904521cd3fdd1881fb003ca63406e629a4772fa65ce0a8a",
+        "bytes": 69497,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "seasons-empty",
+      "path": "/seasons?league=AFL&year_max=1950",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "439304e381ceec76f33c2e6bab1f4bd53421a6c77f88104b0e82ab403c1261de",
+        "normSha256": "de2a5c7e51641c05341a6c684dff4e244be9f0800eb9fcd59500ddbceefbbaed",
+        "bytes": 31953,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "820cc221f21347b5ed5f98ae2af87be0976f6c5fa54eea22a065b59a113b8413",
+        "normSha256": "de2a5c7e51641c05341a6c684dff4e244be9f0800eb9fcd59500ddbceefbbaed",
+        "bytes": 31952,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "seasons-from-redirect",
+      "path": "/seasons?from=1990",
+      "group": "p3",
+      "cand": {
+        "status": 307,
+        "location": "/seasons?year_min=1990",
+        "rawSha256": "00ea26a706a2f630dfe002b61f3889513432ae45356d64fe94f9e4cd0bf3e5b3",
+        "normSha256": "6526dc22006a037090f98a98e2978ad051b8e672727e0375697b9cda22f28f3e",
+        "bytes": 15035,
+        "stylesheetLinks": 0,
+        "fontPreloads": 0,
+        "scriptTags": 5
+      },
+      "base": {
+        "status": 307,
+        "location": "/seasons?year_min=1990",
+        "rawSha256": "08e5c0d360b160df6da643ecc37005154a68a8693b56ae229857963759a342b2",
+        "normSha256": "6526dc22006a037090f98a98e2978ad051b8e672727e0375697b9cda22f28f3e",
+        "bytes": 15034,
+        "stylesheetLinks": 0,
+        "fontPreloads": 0,
+        "scriptTags": 5
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "season-1964",
+      "path": "/seasons/1964",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "03b102e16900291969fc3323f1b67caaae53598d57e7e18494479bce1eaaea5d",
+        "normSha256": "7c343cd9373721124830817c095da0c8a253bf43a395f27bb44905318d85d005",
+        "bytes": 457245,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "77c4b2a7e137f7ad15c927cbcf8ee0795f3de232273e43d9e0cdbbf3c5f83ff5",
+        "normSha256": "7c343cd9373721124830817c095da0c8a253bf43a395f27bb44905318d85d005",
+        "bytes": 457201,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "season-1911",
+      "path": "/seasons/1911",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ea760c552a55b940bc7363a057b1fda50faf9036edbcc0ab9da70f501f41ea3f",
+        "normSha256": "44c236a35baefd4012680b68ac362aaa39b75a5b549942d58d094d76659cf417",
+        "bytes": 397490,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "fb6b70f139575d37d9a675f189e36b5eefe428915fe98f1db916d2ff2b494131",
+        "normSha256": "44c236a35baefd4012680b68ac362aaa39b75a5b549942d58d094d76659cf417",
+        "bytes": 397489,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "season-1999",
+      "path": "/seasons/1999",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "cdc95b8ac74b61734c2186a65bdc0d98a29043ac5a26045891cbbe9e85eb91d7",
+        "normSha256": "079943307e395de6f6b92c0bbe81c108ac44a59d7d1716129e42017bb660c2e3",
+        "bytes": 1045457,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "fffc655dbd1bb4c38e81b47aceca63890c7107e1d3141f9b44903c694ede06aa",
+        "normSha256": "079943307e395de6f6b92c0bbe81c108ac44a59d7d1716129e42017bb660c2e3",
+        "bytes": 1045456,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "clubs-index",
+      "path": "/clubs",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "4ed4bb00dcb4f5ef5ad53df53dba1f19d5623208a35c1497bcb55c9ce3dde002",
+        "normSha256": "efcce1e786cdb6b26c60c9135ce84589f225205a6057aca0e80a90615d4225cb",
+        "bytes": 30910,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "1d2bd922545d4d57b0758601259edf2823d4839a5e3e3fada000c03a5bd94060",
+        "normSha256": "efcce1e786cdb6b26c60c9135ce84589f225205a6057aca0e80a90615d4225cb",
+        "bytes": 30909,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "1008e4782604d1334a94a9befd5a0a0883c558e358b2b28cdcb2cc6995a33241",
+        "normSha256": "ea14680827bb0955239efcd7775daf147d25711eb099dd2fde02b96294861493",
+        "bytes": 1251263,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "e552585dab3f6b417042e6c690b085e87fec26392a7f301c5ef08342d6d8f928",
+        "normSha256": "ea14680827bb0955239efcd7775daf147d25711eb099dd2fde02b96294861493",
+        "bytes": 1251262,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-footscray",
+      "path": "/clubs/footscray",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "44b0bd8dfb868e9a9ae5c116988daeacb79064bc9f165276d3e8e00fc56a1cd4",
+        "normSha256": "88daa7ae6164c49196fdd8e49d8a5829d56a895262cc0562f83fc6f45280ec8f",
+        "bytes": 1106819,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "2331d9e56c6b70edb4c3d77c9f6677cc5e17c05a79c2253d8c4e9da2d400797b",
+        "normSha256": "88daa7ae6164c49196fdd8e49d8a5829d56a895262cc0562f83fc6f45280ec8f",
+        "bytes": 1106861,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b0ca078a3276a920f714b57c53e930d5fd43b339ff97e281cb899f68b4a1c7ad",
+        "normSha256": "4f6dc19eb3cb4e80fe0590fe4c5772e89fa58620b81c74e28fc9a80213c4c279",
+        "bytes": 1095491,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "0e12005770a1615c381ba7e8e043f6025582f61c556e2671cac424bf463045e5",
+        "normSha256": "4f6dc19eb3cb4e80fe0590fe4c5772e89fa58620b81c74e28fc9a80213c4c279",
+        "bytes": 1095490,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "281b586a8e40c2d19fea2ef08b9d819344ca9e1dc233424d530270480948f82b",
+        "normSha256": "59dc75d3f32720b804454e8e87eaa21d70884207cd08b69f6fd18063463b260b",
+        "bytes": 513802,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "2b0e30160170a071baa02903a252f9737a046d419609d74c1ceec15bcdfd340a",
+        "normSha256": "59dc75d3f32720b804454e8e87eaa21d70884207cd08b69f6fd18063463b260b",
+        "bytes": 513801,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-sydney",
+      "path": "/clubs/sydney",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ef6c7dd30c08284886cb75c11f8d15d9c954d16e6a396d8ada1011bc0df428a9",
+        "normSha256": "5a1fb5160e4fc32cf29469b117bbefdc5f398abd73d8d2e9439c76f208a84be6",
+        "bytes": 1596432,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "91664521669398ac5e15af807de9950860f20f3e9794a3cf22ebd04d5d70ec6b",
+        "normSha256": "5a1fb5160e4fc32cf29469b117bbefdc5f398abd73d8d2e9439c76f208a84be6",
+        "bytes": 1596474,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "dadf8972bb91c01959885f8dc36008feaf8f4bc034fc35ccaa45a1f8de51befe",
+        "normSha256": "81f79567992f46d0dc16d40ead139bb689747153f340b33b1ad09598698f5dc2",
+        "bytes": 1165093,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "cf2a49aa072ef7f45ad43d0d52e024e047e542a0c81abf506ff7703a938dbfbd",
+        "normSha256": "81f79567992f46d0dc16d40ead139bb689747153f340b33b1ad09598698f5dc2",
+        "bytes": 1165092,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-university",
+      "path": "/clubs/university",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "3e547f807efff4e5a969c03c3e6ee88fdf9caf0540e393f1941daff64b713f4b",
+        "normSha256": "212be9984088bc5f3202f4850e97bb899ae0c8aaeaadfa32e544cf5d06cae334",
+        "bytes": 185169,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "68a108a47292c8e6575f1273f82bc3ddba5e347148b95ccbe051934c38069b68",
+        "normSha256": "212be9984088bc5f3202f4850e97bb899ae0c8aaeaadfa32e544cf5d06cae334",
+        "bytes": 185168,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-compare-landing",
+      "path": "/clubs/compare",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "53c09767296571d61484df6b71ca6fa5eb68fcd09252ca8b269211b1f340bdc0",
+        "normSha256": "9e9aa3ed5415512472b30ef7af74f3fcab00c20f2958cdb621d666a9d9b47dfd",
+        "bytes": 29057,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b0dfaef080f349036918dad8fb5f8841467b0a389a04e51232c65c05075102e6",
+        "normSha256": "9e9aa3ed5415512472b30ef7af74f3fcab00c20f2958cdb621d666a9d9b47dfd",
+        "bytes": 29056,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-compare-unselected",
+      "path": "/clubs/compare?club1=carlton",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "81e930b6699c405c4b7ff2e0d55cd806420d4e011745c7ae70b3200bf2f4dc5e",
+        "normSha256": "6707acfc81c87b793fc71ccb9becda2a94fb24ed84046525c024ed33f8d969d1",
+        "bytes": 29124,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "fe25feea07e5614d0e7b6e70eaa8c515ff295428b6ec19917b5414c72fc9d5f5",
+        "normSha256": "6707acfc81c87b793fc71ccb9becda2a94fb24ed84046525c024ed33f8d969d1",
+        "bytes": 29123,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-compare-compared",
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "aa7b15e3f4fcc6930d95b06166787412c1986d2b1458898aef5f6ad62603de5e",
+        "normSha256": "2e83b794c9c43cbaba6dd2d74e806757cbaaca71142f15a9bc701815de02f7be",
+        "bytes": 554637,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8eab19ce641f3db328fea5275f256f3cb91ca0dabe39a7b96c4762091edb321d",
+        "normSha256": "2e83b794c9c43cbaba6dd2d74e806757cbaaca71142f15a9bc701815de02f7be",
+        "bytes": 554636,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-compare-same",
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "70cba8c085cdb89fc20939dbcc3b2a5cb6a7941c3144f1a10c604b3f4e74646b",
+        "normSha256": "19df58d23b8692c9a9ef020cd18da3737c8253bb8d8d2c325b1c7e8583243ff5",
+        "bytes": 29457,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "75a223bb89e5d5bd4ddfa65d8b0b403689dbebf38291974251e38d458459533b",
+        "normSha256": "19df58d23b8692c9a9ef020cd18da3737c8253bb8d8d2c325b1c7e8583243ff5",
+        "bytes": 29456,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "club-compare-invalid",
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "3b84d07a03dd29570cb06dad968ed12f87490a12183887b485750bd1fce840a8",
+        "normSha256": "e2137782dfcff84a954a30200365438a0ffb8cf1481c9fd8dff122c0ef26d35e",
+        "bytes": 29691,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "67643c61f6f88b21cf0bf99f555762efabe5fb9101ffac138f5707c050fe86fb",
+        "normSha256": "e2137782dfcff84a954a30200365438a0ffb8cf1481c9fd8dff122c0ef26d35e",
+        "bytes": 29690,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "venues-index",
+      "path": "/venues",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "00d030dde43271c8bf24b9b5f1c03c44e5f9e34a2ba985339d8bdf5ec6d5246a",
+        "normSha256": "22bad8544235e05a72d596ecb52395c2e825d6d490023b4b9a2a0e261bdd9e4a",
+        "bytes": 58567,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "088e64b7d080382684cc1dd3555eff000dc1a27c98717fc950414c4107b7d78d",
+        "normSha256": "22bad8544235e05a72d596ecb52395c2e825d6d490023b4b9a2a0e261bdd9e4a",
+        "bytes": 58566,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "venues-empty",
+      "path": "/venues?q=zzzzqx",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8114f5409e1b870dfaaedc9934c646b3eb179cb8877ef693fcf806a2db16d792",
+        "normSha256": "bfab6b88fdf8272fe374920a234f0d1f36bf5016383072a6e03fe5235357ae59",
+        "bytes": 27512,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "c80be2adaa4edb593bb48aeaeaaaa76bb1847f666244c8b58bedb0a992376642",
+        "normSha256": "bfab6b88fdf8272fe374920a234f0d1f36bf5016383072a6e03fe5235357ae59",
+        "bytes": 27511,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "7ceb826fd21d9c8b936d0592d39458638e20a5ccbd35c1f37c84fa772445e8a5",
+        "normSha256": "2f0fbaa88280bcef0103dffb16180a41874d168db41c688214d1f16ee83ba127",
+        "bytes": 88453,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "a0023dedf19bb87c34f05e24d6d81b4fcd39ac7ab543324e3e0b1595ab5b9c1f",
+        "normSha256": "2f0fbaa88280bcef0103dffb16180a41874d168db41c688214d1f16ee83ba127",
+        "bytes": 88452,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "5c454a62d103dc479cf69ed00f61a383030beac5eaa993fd0bda600b2405d562",
+        "normSha256": "9c8865f17cd5b2ca3f20afd81766b12e99201f177013f2582d5fe76087d68aa8",
+        "bytes": 64596,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "d970ec4f01fea4b42c20216b1fab140ac8f42d449adce0025c876106fef9c2c3",
+        "normSha256": "9c8865f17cd5b2ca3f20afd81766b12e99201f177013f2582d5fe76087d68aa8",
+        "bytes": 64595,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "839324cbb97373851907766a6ceddc797984755debe8a894a92cfb82dd660953",
+        "normSha256": "2c92e737aa97314e622a712c1b8872c70d56921348597da7659959c06ede556b",
+        "bytes": 67712,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "4e829a641489ba2277279b1826a04401338c7017ca902cef689bf1ea0fa987c9",
+        "normSha256": "2c92e737aa97314e622a712c1b8872c70d56921348597da7659959c06ede556b",
+        "bytes": 67711,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coaches-index",
+      "path": "/coaches",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "0ae57522de71baa2f27bf8a199931c28b1fa72a78655f82902ce5e44d83b2537",
+        "normSha256": "920bb0b89e0ace2c3a3b531124d1029a0c3a9ed8703353d44556b9bc7f82fc8a",
+        "bytes": 249302,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "bec774f8ad4deb79921e66e44a42378542bfbb39ceb6fe6c3cdf9e590d6ccf6e",
+        "normSha256": "920bb0b89e0ace2c3a3b531124d1029a0c3a9ed8703353d44556b9bc7f82fc8a",
+        "bytes": 249301,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-dan-minogue",
+      "path": "/coaches/dan-minogue-20",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9b6fa5d36d950a1afa1fad2c557dd4cb1367fe7e0b2974129f1749d5d86f41a7",
+        "normSha256": "cf7ef99b36eea3144e18c944b16b3af135facc0eb1e76796b98af9f36f2a4000",
+        "bytes": 71558,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9f6c2d72b55e3664bb333a040d970bdc4873b3a37014b652b9bcea4e672c0f92",
+        "normSha256": "cf7ef99b36eea3144e18c944b16b3af135facc0eb1e76796b98af9f36f2a4000",
+        "bytes": 71557,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-dan-minogue-geelong",
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "f4402ec070ed7698e900dae7473fb6330277f0123ff363def61a9473a6708c63",
+        "normSha256": "5cbc3ce8257f73dcddaf9591daa4e818cbef7199dfb565e50c595e1b304dbcf2",
+        "bytes": 89565,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b08234c5b2272ff06bccfe42064ba5f56c9809e8d0928cd5db186b5430407bdb",
+        "normSha256": "5cbc3ce8257f73dcddaf9591daa4e818cbef7199dfb565e50c595e1b304dbcf2",
+        "bytes": 89564,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-dan-minogue-unknown-opponent",
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8d795b0f59b96f113d9ed68b47378ca3ce6062c9206d8d062ab90480a0b9a8d8",
+        "normSha256": "77fc9c592c816dc3cb7540be5473a010fa59de29c7ebeeecb54375606875631c",
+        "bytes": 71845,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "6317401325dad47393c216080808d0ed5e16a3ebc277e00a882b1359f2124dc6",
+        "normSha256": "77fc9c592c816dc3cb7540be5473a010fa59de29c7ebeeecb54375606875631c",
+        "bytes": 71844,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9232f6f68bd948e16dcd33587ee54dc3f88b877653225c7cdb7250542c60b586",
+        "normSha256": "73c690e936fa49f0fd04a1f84563bdd3ba711721ea55bdc6f4d2b61c23433a56",
+        "bytes": 28587,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 13
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "1ca2fab0b64cf57d97ddbd2058637edaf02f3a79c80e72d349bb271f8a32a50d",
+        "normSha256": "73c690e936fa49f0fd04a1f84563bdd3ba711721ea55bdc6f4d2b61c23433a56",
+        "bytes": 28586,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 13
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-compare-landing",
+      "path": "/coaches/compare",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "04688abb60ef438ac1912866081eb7b24a12c9c1fce97c5b4933415bddfe488b",
+        "normSha256": "9b388b629967c147be349bb78a68d7844387d74537baa70d77b56db9003c91fc",
+        "bytes": 104290,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b1de60973bc16aca6f275d969a398c1a1df604d15917fea902c264bb74b329cd",
+        "normSha256": "9b388b629967c147be349bb78a68d7844387d74537baa70d77b56db9003c91fc",
+        "bytes": 104289,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-compare-unselected",
+      "path": "/coaches/compare?a=1",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "e94658f3988ffe65410cdc9a9c6548537ae06c4b98f25f83a63f8851e315ca38",
+        "normSha256": "b83f8f5ebec1d02e90c1ce65f039859798f4e141b3df8d250e89885af21ca617",
+        "bytes": 104317,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ba74088c772a0320cb80601e47f49b4ce8e0606dec79e04f9816f3ef5a9764d0",
+        "normSha256": "b83f8f5ebec1d02e90c1ce65f039859798f4e141b3df8d250e89885af21ca617",
+        "bytes": 104316,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-compare-compared",
+      "path": "/coaches/compare?a=1&b=3",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "c81b51e44dd86236d0478cd244d6fc088df5b56755f82c9c0cf762776922b9dd",
+        "normSha256": "23101adf103886c823faed8d279116cb457f7d3ada708ee6aa74cccac9fd2903",
+        "bytes": 203294,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "6a3ca21bf89b8eacc123c9c5f81771c1ce4335b5f0e87c19e9cbadd4fd5a9b17",
+        "normSha256": "23101adf103886c823faed8d279116cb457f7d3ada708ee6aa74cccac9fd2903",
+        "bytes": 203293,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-compare-same",
+      "path": "/coaches/compare?a=1&b=1",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "dc753f4f7cd7e481bd418027b99b2e63338f3930f50c416c1fed7ee3b4e698b1",
+        "normSha256": "ffc0b6f717e9c483b89c62ca7639b5f0d2f99a11277d1378a9f98d6dcd7e7a28",
+        "bytes": 104283,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "a7b742ad7f0d8b8024636c19c6eb4e4d19fda96dc4c3a767d384ddf855b0dd1d",
+        "normSha256": "ffc0b6f717e9c483b89c62ca7639b5f0d2f99a11277d1378a9f98d6dcd7e7a28",
+        "bytes": 104282,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "coach-compare-invalid",
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "group": "p3",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "37825e6d4b636f9affeaee243989d4d64f07b545e6b33fad01efe7de72f1849c",
+        "normSha256": "31bce0f316153f57d1eb8bbab03822ba631716a4e00884932c38cce411ab6626",
+        "bytes": 104288,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "4bd72ca2b7ec6d4c7dbb9add995f6ab4f5c443a6688a5bcd6c9b2d9c95e1b032",
+        "normSha256": "31bce0f316153f57d1eb8bbab03822ba631716a4e00884932c38cce411ab6626",
+        "bytes": 104287,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "home",
+      "path": "/",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "4da53b1b5f6159d0d9ec579d408385461ad200bcb4412a8e3e2c6767547c7705",
+        "normSha256": "98ce87b0914aca5e27e4aeb4407321db47878fb17b51c48bf623195f0b3cfa7e",
+        "bytes": 44486,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "55c7b4194b5e553b2313852eec2c5a4ac8c01d2d41972a9ade408b71a669c8ce",
+        "normSha256": "98ce87b0914aca5e27e4aeb4407321db47878fb17b51c48bf623195f0b3cfa7e",
+        "bytes": 44491,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "c409e4735a2b4ade94460dbdcbfb12f75cd173ba7b74e4c2bb58fa55c87d959b",
+        "normSha256": "2e1023f09ecb8d29cf71761a926d612a83afa6852ee949a44f087fc79b4d5108",
+        "bytes": 138281,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "573137bae0454ab8539e2b3de03f495d61361d1c6594610941d9223b07761024",
+        "normSha256": "2e1023f09ecb8d29cf71761a926d612a83afa6852ee949a44f087fc79b4d5108",
+        "bytes": 138280,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "436273e3559b215b391fb811a4373c4cb15f0d94afc5bcda3e2ebffa45b9d61c",
+        "normSha256": "0a3e7a69c1713e4e4775dc2b27d5256326c13c07ccbbe8fa5071f99965caca8f",
+        "bytes": 193319,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "672ed091be47bc2fddd85e0ba091ae310c3da11ef0158db10f6c60d5a55fbc12",
+        "normSha256": "0a3e7a69c1713e4e4775dc2b27d5256326c13c07ccbbe8fa5071f99965caca8f",
+        "bytes": 193318,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "matches-martin-leslie",
+      "path": "/players/martin-leslie-9175/matches",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "5db5d900747eb0a8b3df0fc61f1cbc3ff6cb0b0f3979dae3ffd6588667609d44",
+        "normSha256": "8d76127137ac1a92470464afb83fd9113027004c002fe15a54a67dd8fc559807",
+        "bytes": 209311,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8e80ceea4cf5d83987bdc2cf394ecf093bfbc99f9d4bceba38ae66c3a36f275c",
+        "normSha256": "8d76127137ac1a92470464afb83fd9113027004c002fe15a54a67dd8fc559807",
+        "bytes": 209310,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "matches-jack-dyer",
+      "path": "/players/jack-dyer-6244/matches",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "f07c68ed5e091b2c39f2e138ebe5ece00f280b53b5e0b757bed54117136a3792",
+        "normSha256": "593948f41a8767189fd2975efd53858f2fd5f65f1229f4d6139a47ebe3b07949",
+        "bytes": 210943,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "3b5627c8b20735a333f2bfb8bb14bf6c76c1f9f29a1779cb21fd477fc88ba3f7",
+        "normSha256": "593948f41a8767189fd2975efd53858f2fd5f65f1229f4d6139a47ebe3b07949",
+        "bytes": 210942,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "draft",
+      "path": "/draft",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "bb9a15292ff13328e45f629e41e7d1ad8ed72c7738be64286ad00a339790e261",
+        "normSha256": "286c03ff4d62411cc1b34c951c83a597b73685bd9be1bafe2ab94f252f4ad117",
+        "bytes": 43482,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "58d8cda7bc24cf3ede976ed68a1e9dc9984eed1052d929dd8b9f94372f442f19",
+        "normSha256": "286c03ff4d62411cc1b34c951c83a597b73685bd9be1bafe2ab94f252f4ad117",
+        "bytes": 43481,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 7
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "draft-1986",
+      "path": "/draft/1986",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "5e329c6fed439bcbce0b1c24aa97bfcf0a6fd25a021026c35ca1b7f43765a77d",
+        "normSha256": "29683f7631eec091ca46fefea9984cd0053154d919917fd8cf64e1608518aafe",
+        "bytes": 104476,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "22e1fc423e972b258245621064f803e2886a4d616e78a209aa7fe937bf7a9fcf",
+        "normSha256": "29683f7631eec091ca46fefea9984cd0053154d919917fd8cf64e1608518aafe",
+        "bytes": 104475,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "draft-1996",
+      "path": "/draft/1996",
+      "group": "p2",
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9e4199eafdb51ee9828bfb909ad522f27990adba63adb4357d7d0cb1ccb3de55",
+        "normSha256": "8e378362e99f23bbaa4ebb9944d2f7aaaabe29d763ec001603e26691047b0e23",
+        "bytes": 104194,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "528e6e834099a2757e13e178b4abb79be959813a3d7704504fbc59578bfefb80",
+        "normSha256": "8e378362e99f23bbaa4ebb9944d2f7aaaabe29d763ec001603e26691047b0e23",
+        "bytes": 104193,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 8
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    },
+    {
+      "name": "unmatched",
+      "path": "/afldb-design-check-404",
+      "group": "p2",
+      "cand": {
+        "status": 404,
+        "location": null,
+        "rawSha256": "c1dd27cda4e57ddeef092ef63d2b78d5124079c3b8500bf20960b8a78b93b4ef",
+        "normSha256": "9516066e985282a32e9c518498183491adf5923e4d2174be0f28dc08ba5c43cf",
+        "bytes": 23787,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11
+      },
+      "base": {
+        "status": 404,
+        "location": null,
+        "rawSha256": "0a9f52ecd44ca8c8b343bbcf3c37099c24fce76939544192e03732ae67bba5f1",
+        "normSha256": "9516066e985282a32e9c518498183491adf5923e4d2174be0f28dc08ba5c43cf",
+        "bytes": 23786,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "ok": true
+    }
+  ]
+}

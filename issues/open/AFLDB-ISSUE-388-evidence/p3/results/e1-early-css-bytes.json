@@ -1,0 +1,1568 @@
+{
+  "at": "2026-12-10T23:08:35.208Z",
+  "cand": {
+    "base": "http://127.0.0.1:3891",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/d759cfbaf1e91730.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 2543,
+        "decodedBytes": 24640,
+        "decodedSha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+      },
+      {
+        "href": "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5192,
+        "decodedBytes": 41762,
+        "decodedSha256": "27c67c09363de3f9f04e9f86562fa1683362cecf2f7b5cfc4050d9b34d5f076a"
+      },
+      {
+        "href": "/_next/static/[hashed]/a0bc94413bd55417.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5155,
+        "decodedBytes": 43748,
+        "decodedSha256": "0e9c0b2bc2e70e351e98d6cd840f65a2b027184944bdcccfa488677be9b4180f"
+      },
+      {
+        "href": "/_next/static/[hashed]/6e46b851418ef952.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5780,
+        "decodedBytes": 45862,
+        "decodedSha256": "5d07bb2c3716e57a6c1d305bc514a67a66713eb8780d702f01e1e1bc80de66ac"
+      },
+      {
+        "href": "/_next/static/[hashed]/eecc51a1432f7bb7.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 7753,
+        "decodedBytes": 36587,
+        "decodedSha256": "83a0ff2bd3e8637a956c612fbba2bcd6aea95f3642fba24858e6d7bb47e291c9"
+      }
+    ],
+    "totalTransferred": 26423,
+    "totalDecoded": 192599,
+    "routes": {
+      "/": {
+        "name": "home",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons": {
+        "name": "seasons-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons?year_min=1990": {
+        "name": "seasons-year-min",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons?league=AFL&year_max=1950": {
+        "name": "seasons-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons/1964": {
+        "name": "season-1964",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons/1911": {
+        "name": "season-1911",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons/1999": {
+        "name": "season-1999",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs": {
+        "name": "clubs-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/fitzroy": {
+        "name": "club-fitzroy",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/footscray": {
+        "name": "club-footscray",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/kangaroos": {
+        "name": "club-kangaroos",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/brisbane-lions": {
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/sydney": {
+        "name": "club-sydney",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/western-bulldogs": {
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/university": {
+        "name": "club-university",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare": {
+        "name": "club-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton": {
+        "name": "club-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=collingwood": {
+        "name": "club-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=carlton": {
+        "name": "club-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+        "name": "club-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues": {
+        "name": "venues-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues?q=zzzzqx": {
+        "name": "venues-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues/melbourne-cricket-ground": {
+        "name": "venue-mcg",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues/toorak-park": {
+        "name": "venue-toorak-park",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues/corio-oval": {
+        "name": "venue-corio-oval",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches": {
+        "name": "coaches-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/dan-minogue-20": {
+        "name": "coach-dan-minogue",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=geelong": {
+        "name": "coach-dan-minogue-geelong",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+        "name": "coach-dan-minogue-unknown-opponent",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/josh-carr-243": {
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare": {
+        "name": "coach-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1": {
+        "name": "coach-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1&b=3": {
+        "name": "coach-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1&b=1": {
+        "name": "coach-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1&b=2147483647": {
+        "name": "coach-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/martin-leslie-9175": {
+        "name": "player-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/jack-dyer-6244": {
+        "name": "player-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/martin-leslie-9175/matches": {
+        "name": "matches-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/jack-dyer-6244/matches": {
+        "name": "matches-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/draft": {
+        "name": "draft",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/draft/1986": {
+        "name": "draft-1986",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/draft/1996": {
+        "name": "draft-1996",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/afldb-design-check-404": {
+        "name": "unmatched",
+        "status": 404,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      }
+    }
+  },
+  "base": {
+    "base": "http://127.0.0.1:3892",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/d759cfbaf1e91730.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 2543,
+        "decodedBytes": 24640,
+        "decodedSha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+      },
+      {
+        "href": "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5192,
+        "decodedBytes": 41762,
+        "decodedSha256": "27c67c09363de3f9f04e9f86562fa1683362cecf2f7b5cfc4050d9b34d5f076a"
+      },
+      {
+        "href": "/_next/static/[hashed]/a0bc94413bd55417.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5155,
+        "decodedBytes": 43748,
+        "decodedSha256": "0e9c0b2bc2e70e351e98d6cd840f65a2b027184944bdcccfa488677be9b4180f"
+      },
+      {
+        "href": "/_next/static/[hashed]/6e46b851418ef952.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5780,
+        "decodedBytes": 45862,
+        "decodedSha256": "5d07bb2c3716e57a6c1d305bc514a67a66713eb8780d702f01e1e1bc80de66ac"
+      },
+      {
+        "href": "/_next/static/[hashed]/eecc51a1432f7bb7.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 7753,
+        "decodedBytes": 36587,
+        "decodedSha256": "83a0ff2bd3e8637a956c612fbba2bcd6aea95f3642fba24858e6d7bb47e291c9"
+      }
+    ],
+    "totalTransferred": 26423,
+    "totalDecoded": 192599,
+    "routes": {
+      "/": {
+        "name": "home",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons": {
+        "name": "seasons-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons?year_min=1990": {
+        "name": "seasons-year-min",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons?league=AFL&year_max=1950": {
+        "name": "seasons-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons/1964": {
+        "name": "season-1964",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons/1911": {
+        "name": "season-1911",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/seasons/1999": {
+        "name": "season-1999",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs": {
+        "name": "clubs-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/fitzroy": {
+        "name": "club-fitzroy",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/footscray": {
+        "name": "club-footscray",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/kangaroos": {
+        "name": "club-kangaroos",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/brisbane-lions": {
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/sydney": {
+        "name": "club-sydney",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/western-bulldogs": {
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/university": {
+        "name": "club-university",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare": {
+        "name": "club-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton": {
+        "name": "club-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=collingwood": {
+        "name": "club-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=carlton": {
+        "name": "club-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+        "name": "club-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues": {
+        "name": "venues-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues?q=zzzzqx": {
+        "name": "venues-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues/melbourne-cricket-ground": {
+        "name": "venue-mcg",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues/toorak-park": {
+        "name": "venue-toorak-park",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/venues/corio-oval": {
+        "name": "venue-corio-oval",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches": {
+        "name": "coaches-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/dan-minogue-20": {
+        "name": "coach-dan-minogue",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=geelong": {
+        "name": "coach-dan-minogue-geelong",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+        "name": "coach-dan-minogue-unknown-opponent",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/josh-carr-243": {
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare": {
+        "name": "coach-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1": {
+        "name": "coach-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1&b=3": {
+        "name": "coach-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1&b=1": {
+        "name": "coach-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/coaches/compare?a=1&b=2147483647": {
+        "name": "coach-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/martin-leslie-9175": {
+        "name": "player-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/jack-dyer-6244": {
+        "name": "player-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/martin-leslie-9175/matches": {
+        "name": "matches-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/players/jack-dyer-6244/matches": {
+        "name": "matches-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/draft": {
+        "name": "draft",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/draft/1986": {
+        "name": "draft-1986",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/draft/1996": {
+        "name": "draft-1996",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      },
+      "/afldb-design-check-404": {
+        "name": "unmatched",
+        "status": 404,
+        "stylesheetLinks": 5,
+        "totalTransferred": 26423,
+        "totalDecoded": 192599,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/34b4408ff0d9b2e3.css",
+          "/_next/static/[hashed]/a0bc94413bd55417.css",
+          "/_next/static/[hashed]/6e46b851418ef952.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ]
+      }
+    }
+  },
+  "addedTransferred": 0,
+  "addedDecoded": 0,
+  "perRouteLinks": [
+    {
+      "path": "/",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/seasons",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/seasons?year_min=1990",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/seasons?league=AFL&year_max=1950",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/seasons/1964",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/seasons/1911",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/seasons/1999",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/fitzroy",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/footscray",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/kangaroos",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/brisbane-lions",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/sydney",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/western-bulldogs",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/university",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/compare",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/compare?club1=carlton",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/venues",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/venues?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/venues/melbourne-cricket-ground",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/venues/toorak-park",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/venues/corio-oval",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/dan-minogue-20",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/josh-carr-243",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/compare",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/compare?a=1",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/compare?a=1&b=3",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/compare?a=1&b=1",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/players/martin-leslie-9175",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/players/jack-dyer-6244",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/players/martin-leslie-9175/matches",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/players/jack-dyer-6244/matches",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/draft",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/draft/1986",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/draft/1996",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    },
+    {
+      "path": "/afldb-design-check-404",
+      "cand": 5,
+      "base": 5,
+      "added": 0
+    }
+  ],
+  "routesWithAddedLinks": 0
+}

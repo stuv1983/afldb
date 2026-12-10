@@ -28,5 +28,16 @@ export const cases: DesignCases = {
     'player-matches': {},
     'draft-index': {},
     'draft-year': {},
+    // P3 (S2 flips each to an object when its presentation replaces the stub).
+    'seasons-index': 'todo',
+    'season-year': 'todo',
+    'clubs-index': 'todo',
+    'club-hub': 'todo',
+    'club-compare': 'todo',
+    'venues-index': 'todo',
+    'venue': 'todo',
+    'coaches-index': 'todo',
+    'coach': 'todo',
+    'coach-compare': 'todo',
   },
 };

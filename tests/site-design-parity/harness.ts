@@ -5,17 +5,24 @@ import { prerender } from 'react-dom/static';
 import type { PageDesign } from '@/components/site-design/pages/types';
 import { NOT_RECORDED } from '@/lib/format';
 
+import { COACH_FIXTURES } from './fixtures-coaches';
+import { CLUB_FIXTURES } from './fixtures-clubs';
+import { COMPARE_FIXTURES } from './fixtures-compare';
 import { DRAFT_INDEX_FULL, DRAFT_YEAR_EMPTY, DRAFT_YEAR_FULL, HOME_FULL, HOME_HIDDEN } from './fixtures-draft';
 import {
   PLAYER_MATCHES_EMPTY, PLAYER_MATCHES_FULL, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, cellRef,
 } from './fixtures-player';
+import { SEASON_FIXTURES } from './fixtures-seasons';
+import { VENUE_FIXTURES } from './fixtures-venues';
 import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from './html';
-import type { Cell, Extraction, Fixture, RouteCases, RouteId } from './model';
-import { nav, state } from './state';
+import { isP3Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
+import { anchorsOf, extractClassicP3, robotsOf } from './p3-classic';
+import { nav, resetP3, state } from './state';
 
 export const FIXTURES: Fixture[] = [
   HOME_FULL, HOME_HIDDEN, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, PLAYER_MATCHES_FULL, PLAYER_MATCHES_EMPTY,
   DRAFT_INDEX_FULL, DRAFT_YEAR_FULL, DRAFT_YEAR_EMPTY,
+  ...SEASON_FIXTURES, ...CLUB_FIXTURES, ...COMPARE_FIXTURES, ...VENUE_FIXTURES, ...COACH_FIXTURES,
 ];
 
 type Page = (props: unknown) => Promise<React.ReactNode>;
@@ -25,12 +32,23 @@ const PAGES: Record<RouteId, () => Promise<Page>> = {
   'player-matches': async () => (await import('@/app/players/[slug]/matches/page')).default as Page,
   'draft-index': async () => (await import('@/app/draft/page')).default as Page,
   'draft-year': async () => (await import('@/app/draft/[year]/page')).default as Page,
+  'seasons-index': async () => (await import('@/app/seasons/page')).default as Page,
+  'season-year': async () => (await import('@/app/seasons/[year]/page')).default as Page,
+  'clubs-index': async () => (await import('@/app/clubs/page')).default as Page,
+  'club-hub': async () => (await import('@/app/clubs/[slug]/page')).default as Page,
+  'club-compare': async () => (await import('@/app/clubs/compare/page')).default as Page,
+  'venues-index': async () => (await import('@/app/venues/page')).default as Page,
+  venue: async () => (await import('@/app/venues/[slug]/page')).default as Page,
+  'coaches-index': async () => (await import('@/app/coaches/page')).default as Page,
+  coach: async () => (await import('@/app/coaches/[slug]/page')).default as Page,
+  'coach-compare': async () => (await import('@/app/coaches/compare/page')).default as Page,
 };
 
 /** Invokes the page's default export under the mocked resolver and prerenders the tree (async components allowed). */
 export async function renderRoute(fixture: Fixture, design: 'classic' | PageDesign): Promise<string> {
   nav.notFound = 0;
   nav.redirects.length = 0;
+  resetP3();
   fixture.apply();
   state.design = design;
   const page = await PAGES[fixture.route]();
@@ -75,7 +93,8 @@ const hrefId = (cell: HNode, prefix: string): string => {
 /** The Classic render, reduced the way plan 12.1 defines: statistic cells by header position, whole-text detector. */
 export function extractClassic(html: string, fixture: Fixture): Extraction {
   const root = parseHtml(html);
-  const out: Extraction = { ...common(root), cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
+  if (isP3Route(fixture.route)) return extractClassicP3(root, fixture.route, common(root));
+  const out: Extraction = { ...common(root), ...EMPTY_P3, cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
   const tables = findAll(root, (n) => n.tag === 'table');
   const push = (table: string, row: string, col: string, text: string): void => {
     if (col === 'brownlowVotes') out.brownlow[`${table}|${row}`] = clean(text);
@@ -120,13 +139,28 @@ export function extractClassic(html: string, fixture: Fixture): Extraction {
   return out;
 }
 
+/** The P3-only fields of an extraction: empty for a P2 route. */
+const EMPTY_P3 = { shellTrail: [], order: {}, anchors: [], notices: [], textLists: {}, robots: [] };
+
 const variantOf = (n: HNode): string => closest(n, (p) => 'data-ds-variant' in p.attrs)?.attrs['data-ds-variant'] ?? '';
 
 /** A design render, reduced through the hook contract: `data-ds-table`, `data-ds-row`, `data-ds-col`, `data-not-recorded`. */
 export function extractDesign(html: string): Extraction {
   const root = parseHtml(html);
-  const out: Extraction = { ...common(root), cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
+  const out: Extraction = {
+    ...common(root), ...EMPTY_P3, cells: [], brownlow: {}, brownlowMarked: [], pageIds: [],
+    order: {}, anchors: anchorsOf(root), shellTrail: [], notices: [], textLists: {}, robots: robotsOf(root),
+  };
   out.pageIds = findAll(root, (n) => 'data-ds-page' in n.attrs).map((n) => n.attrs['data-ds-page']);
+  out.shellTrail = findAll(root, (n) => 'data-ds-page' in n.attrs && 'data-ds-shell-trail' in n.attrs).map((n) => n.attrs['data-ds-page']);
+  // Row order per `<variant>|<table>`: every `[data-ds-row]` under a `[data-ds-table]`, first occurrence only (a cell hook
+  // never repeats a row key within one table; the card and table variants are separate groups).
+  for (const row of findAll(root, (n) => 'data-ds-row' in n.attrs)) {
+    const table = closest(row, (p) => 'data-ds-table' in p.attrs);
+    if (!table) continue;
+    const bucket = (out.order[`${variantOf(row)}|${table.attrs['data-ds-table']}`] ??= []);
+    if (!bucket.includes(row.attrs['data-ds-row'])) bucket.push(row.attrs['data-ds-row']);
+  }
   for (const cell of findAll(root, (n) => 'data-ds-col' in n.attrs)) {
     const rowNode = closest(cell, (p) => 'data-ds-row' in p.attrs) ?? (('data-ds-row' in cell.attrs) ? cell : null);
     const tableNode = closest(cell, (p) => 'data-ds-table' in p.attrs);
