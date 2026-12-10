@@ -1,0 +1,1966 @@
+{
+  "at": "2026-12-10T22:45:35.413Z",
+  "db": "afldb_dev",
+  "season_1964": {
+    "season": {
+      "year": 1964,
+      "league": "VFL",
+      "status": "complete",
+      "is_complete": true,
+      "match_count": null,
+      "club_count": null
+    },
+    "route": "/seasons/1964",
+    "clubs": [
+      {
+        "club_id": 15,
+        "row_name": "Melbourne",
+        "slug": "melbourne",
+        "ladder_rank": 1,
+        "played": 18
+      },
+      {
+        "club_id": 5,
+        "row_name": "Collingwood",
+        "slug": "collingwood",
+        "ladder_rank": 2,
+        "played": 18
+      },
+      {
+        "club_id": 6,
+        "row_name": "Essendon",
+        "slug": "essendon",
+        "ladder_rank": 3,
+        "played": 18
+      },
+      {
+        "club_id": 10,
+        "row_name": "Geelong",
+        "slug": "geelong",
+        "ladder_rank": 4,
+        "played": 18
+      },
+      {
+        "club_id": 13,
+        "row_name": "Hawthorn",
+        "slug": "hawthorn",
+        "ladder_rank": 5,
+        "played": 18
+      },
+      {
+        "club_id": 20,
+        "row_name": "St Kilda",
+        "slug": "st-kilda",
+        "ladder_rank": 6,
+        "played": 18
+      },
+      {
+        "club_id": 8,
+        "row_name": "Footscray",
+        "slug": "footscray",
+        "ladder_rank": 7,
+        "played": 18
+      },
+      {
+        "club_id": 16,
+        "row_name": "North Melbourne",
+        "slug": "north-melbourne",
+        "ladder_rank": 8,
+        "played": 18
+      },
+      {
+        "club_id": 18,
+        "row_name": "Richmond",
+        "slug": "richmond",
+        "ladder_rank": 9,
+        "played": 18
+      },
+      {
+        "club_id": 4,
+        "row_name": "Carlton",
+        "slug": "carlton",
+        "ladder_rank": 10,
+        "played": 18
+      },
+      {
+        "club_id": 19,
+        "row_name": "South Melbourne",
+        "slug": "south-melbourne",
+        "ladder_rank": 11,
+        "played": 18
+      },
+      {
+        "club_id": 7,
+        "row_name": "Fitzroy",
+        "slug": "fitzroy",
+        "ladder_rank": 12,
+        "played": 18
+      }
+    ],
+    "historical_names": {
+      "footscray": [
+        {
+          "club_id": 8,
+          "row_name": "Footscray",
+          "slug": "footscray",
+          "ladder_rank": 7,
+          "played": 18
+        }
+      ],
+      "south_melbourne": [
+        {
+          "club_id": 19,
+          "row_name": "South Melbourne",
+          "slug": "south-melbourne",
+          "ladder_rank": 11,
+          "played": 18
+        }
+      ],
+      "fitzroy": [
+        {
+          "club_id": 7,
+          "row_name": "Fitzroy",
+          "slug": "fitzroy",
+          "ladder_rank": 12,
+          "played": 18
+        }
+      ],
+      "bulldogs_or_swans": []
+    }
+  },
+  "pre1924": {
+    "rule": "brownlow accepted rows = 0, ladder rows > 0, player_season_stats rows > 0; max total null cells, then latest year",
+    "pick": {
+      "year": 1911,
+      "league": "VFL",
+      "status": "complete",
+      "ladder_rows": 10,
+      "null_rank": 0,
+      "null_pct": 0,
+      "null_pts": 0,
+      "null_finals": 0,
+      "pss_rows": 359,
+      "null_goals": 0,
+      "null_kicks": 359,
+      "null_marks": 359,
+      "null_handballs": 359,
+      "null_disposals": 359,
+      "null_tackles": 359,
+      "match_rows": 93,
+      "null_att": 71,
+      "brownlow_accepted_rows": 0,
+      "route": "/seasons/1911",
+      "null_cells_total": 1795
+    },
+    "all": [
+      {
+        "year": 1897,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 284,
+        "null_goals": 0,
+        "null_kicks": 284,
+        "null_marks": 284,
+        "null_handballs": 284,
+        "null_disposals": 284,
+        "null_tackles": 284,
+        "match_rows": 62,
+        "null_att": 55,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1420
+      },
+      {
+        "year": 1898,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 307,
+        "null_goals": 0,
+        "null_kicks": 307,
+        "null_marks": 307,
+        "null_handballs": 307,
+        "null_disposals": 307,
+        "null_tackles": 307,
+        "match_rows": 70,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1535
+      },
+      {
+        "year": 1899,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 266,
+        "null_goals": 0,
+        "null_kicks": 266,
+        "null_marks": 266,
+        "null_handballs": 266,
+        "null_disposals": 266,
+        "null_tackles": 266,
+        "match_rows": 69,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1330
+      },
+      {
+        "year": 1900,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 263,
+        "null_goals": 0,
+        "null_kicks": 263,
+        "null_marks": 263,
+        "null_handballs": 263,
+        "null_disposals": 263,
+        "null_tackles": 263,
+        "match_rows": 70,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1315
+      },
+      {
+        "year": 1901,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 280,
+        "null_goals": 0,
+        "null_kicks": 280,
+        "null_marks": 280,
+        "null_handballs": 280,
+        "null_disposals": 280,
+        "null_tackles": 280,
+        "match_rows": 71,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1400
+      },
+      {
+        "year": 1902,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 298,
+        "null_goals": 0,
+        "null_kicks": 298,
+        "null_marks": 298,
+        "null_handballs": 298,
+        "null_disposals": 298,
+        "null_tackles": 298,
+        "match_rows": 72,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1490
+      },
+      {
+        "year": 1903,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 278,
+        "null_goals": 0,
+        "null_kicks": 278,
+        "null_marks": 278,
+        "null_handballs": 278,
+        "null_disposals": 278,
+        "null_tackles": 278,
+        "match_rows": 71,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1390
+      },
+      {
+        "year": 1904,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 268,
+        "null_goals": 0,
+        "null_kicks": 268,
+        "null_marks": 268,
+        "null_handballs": 268,
+        "null_disposals": 268,
+        "null_tackles": 268,
+        "match_rows": 71,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1340
+      },
+      {
+        "year": 1905,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 270,
+        "null_goals": 0,
+        "null_kicks": 270,
+        "null_marks": 270,
+        "null_handballs": 270,
+        "null_disposals": 270,
+        "null_tackles": 270,
+        "match_rows": 72,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1350
+      },
+      {
+        "year": 1906,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 291,
+        "null_goals": 0,
+        "null_kicks": 291,
+        "null_marks": 291,
+        "null_handballs": 291,
+        "null_disposals": 291,
+        "null_tackles": 291,
+        "match_rows": 71,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1455
+      },
+      {
+        "year": 1907,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 268,
+        "null_goals": 0,
+        "null_kicks": 268,
+        "null_marks": 268,
+        "null_handballs": 268,
+        "null_disposals": 268,
+        "null_tackles": 268,
+        "match_rows": 71,
+        "null_att": 68,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1340
+      },
+      {
+        "year": 1908,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 348,
+        "null_goals": 0,
+        "null_kicks": 348,
+        "null_marks": 348,
+        "null_handballs": 348,
+        "null_disposals": 348,
+        "null_tackles": 348,
+        "match_rows": 93,
+        "null_att": 87,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1740
+      },
+      {
+        "year": 1909,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 354,
+        "null_goals": 0,
+        "null_kicks": 354,
+        "null_marks": 354,
+        "null_handballs": 354,
+        "null_disposals": 354,
+        "null_tackles": 354,
+        "match_rows": 94,
+        "null_att": 81,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1770
+      },
+      {
+        "year": 1910,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 351,
+        "null_goals": 0,
+        "null_kicks": 351,
+        "null_marks": 351,
+        "null_handballs": 351,
+        "null_disposals": 351,
+        "null_tackles": 351,
+        "match_rows": 94,
+        "null_att": 80,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1755
+      },
+      {
+        "year": 1911,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 359,
+        "null_goals": 0,
+        "null_kicks": 359,
+        "null_marks": 359,
+        "null_handballs": 359,
+        "null_disposals": 359,
+        "null_tackles": 359,
+        "match_rows": 93,
+        "null_att": 71,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1795
+      },
+      {
+        "year": 1912,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 321,
+        "null_goals": 0,
+        "null_kicks": 321,
+        "null_marks": 321,
+        "null_handballs": 321,
+        "null_disposals": 321,
+        "null_tackles": 321,
+        "match_rows": 94,
+        "null_att": 72,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1605
+      },
+      {
+        "year": 1913,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 325,
+        "null_goals": 0,
+        "null_kicks": 325,
+        "null_marks": 325,
+        "null_handballs": 325,
+        "null_disposals": 325,
+        "null_tackles": 325,
+        "match_rows": 94,
+        "null_att": 72,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1625
+      },
+      {
+        "year": 1914,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 10,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 339,
+        "null_goals": 0,
+        "null_kicks": 339,
+        "null_marks": 339,
+        "null_handballs": 339,
+        "null_disposals": 339,
+        "null_tackles": 339,
+        "match_rows": 94,
+        "null_att": 71,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1695
+      },
+      {
+        "year": 1915,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 9,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 279,
+        "null_goals": 0,
+        "null_kicks": 279,
+        "null_marks": 279,
+        "null_handballs": 279,
+        "null_disposals": 279,
+        "null_tackles": 279,
+        "match_rows": 76,
+        "null_att": 64,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1395
+      },
+      {
+        "year": 1916,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 4,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 119,
+        "null_goals": 0,
+        "null_kicks": 119,
+        "null_marks": 119,
+        "null_handballs": 119,
+        "null_disposals": 119,
+        "null_tackles": 119,
+        "match_rows": 28,
+        "null_att": 24,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 595
+      },
+      {
+        "year": 1917,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 6,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 178,
+        "null_goals": 0,
+        "null_kicks": 178,
+        "null_marks": 178,
+        "null_handballs": 178,
+        "null_disposals": 178,
+        "null_tackles": 178,
+        "match_rows": 49,
+        "null_att": 45,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 890
+      },
+      {
+        "year": 1918,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 8,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 253,
+        "null_goals": 0,
+        "null_kicks": 253,
+        "null_marks": 253,
+        "null_handballs": 253,
+        "null_disposals": 253,
+        "null_tackles": 253,
+        "match_rows": 59,
+        "null_att": 56,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1265
+      },
+      {
+        "year": 1919,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 9,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 311,
+        "null_goals": 0,
+        "null_kicks": 311,
+        "null_marks": 311,
+        "null_handballs": 311,
+        "null_disposals": 311,
+        "null_tackles": 311,
+        "match_rows": 76,
+        "null_att": 65,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1555
+      },
+      {
+        "year": 1920,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 9,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 309,
+        "null_goals": 0,
+        "null_kicks": 309,
+        "null_marks": 309,
+        "null_handballs": 309,
+        "null_disposals": 309,
+        "null_tackles": 309,
+        "match_rows": 76,
+        "null_att": 62,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1545
+      },
+      {
+        "year": 1921,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 9,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 295,
+        "null_goals": 0,
+        "null_kicks": 295,
+        "null_marks": 295,
+        "null_handballs": 295,
+        "null_disposals": 295,
+        "null_tackles": 295,
+        "match_rows": 76,
+        "null_att": 0,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1475
+      },
+      {
+        "year": 1922,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 9,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 287,
+        "null_goals": 0,
+        "null_kicks": 287,
+        "null_marks": 287,
+        "null_handballs": 287,
+        "null_disposals": 287,
+        "null_tackles": 287,
+        "match_rows": 76,
+        "null_att": 0,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1435
+      },
+      {
+        "year": 1923,
+        "league": "VFL",
+        "status": "complete",
+        "ladder_rows": 9,
+        "null_rank": 0,
+        "null_pct": 0,
+        "null_pts": 0,
+        "null_finals": 0,
+        "pss_rows": 290,
+        "null_goals": 0,
+        "null_kicks": 290,
+        "null_marks": 290,
+        "null_handballs": 290,
+        "null_disposals": 290,
+        "null_tackles": 290,
+        "match_rows": 76,
+        "null_att": 0,
+        "brownlow_accepted_rows": 0,
+        "null_cells_total": 1450
+      }
+    ]
+  },
+  "in_progress": {
+    "seasons": [],
+    "status_counts": [
+      {
+        "status": "complete",
+        "seasons": 130,
+        "first_year": 1897,
+        "last_year": 2026
+      }
+    ]
+  },
+  "seasons_nullable_counts": {
+    "seasons": 130,
+    "match_count_null": 129,
+    "club_count_null": 129,
+    "first_match_count_null_year": 1897,
+    "last_match_count_null_year": 2025
+  },
+  "kangaroos_1999_2007": {
+    "rows": [
+      {
+        "season": 1999,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 2,
+        "played": 22,
+        "is_premier": true
+      },
+      {
+        "season": 2000,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 4,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2001,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 13,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2002,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 7,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2003,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 10,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2004,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 10,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2005,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 5,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2006,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 14,
+        "played": 22,
+        "is_premier": false
+      },
+      {
+        "season": 2007,
+        "club_id": 14,
+        "row_name": "Kangaroos",
+        "slug": "kangaroos",
+        "ladder_rank": 4,
+        "played": 22,
+        "is_premier": false
+      }
+    ],
+    "club_slug_seasons": {
+      "first_season": 1999,
+      "last_season": 2007,
+      "seasons": 9
+    },
+    "pick": {
+      "season": 1999,
+      "club_id": 14,
+      "row_name": "Kangaroos",
+      "slug": "kangaroos",
+      "ladder_rank": 2,
+      "played": 22,
+      "is_premier": true,
+      "route": "/seasons/1999"
+    }
+  },
+  "clubs": {
+    "requested": [
+      {
+        "requested": "fitzroy",
+        "exists": true,
+        "id": 7,
+        "slug": "fitzroy",
+        "name": "Fitzroy",
+        "first_season": 1897,
+        "last_season": 1996,
+        "current_identity_id": 7,
+        "current_identity_slug": "fitzroy",
+        "succession": "merged",
+        "is_current_afl_club": false,
+        "organization_id": 7,
+        "organization_slug": "fitzroy",
+        "organization_name": "Fitzroy",
+        "successor_relation": "merged_into",
+        "successor_slug": "brisbane-lions",
+        "successor_season": 1997,
+        "route": "/clubs/fitzroy"
+      },
+      {
+        "requested": "brisbane-lions",
+        "exists": true,
+        "id": 3,
+        "slug": "brisbane-lions",
+        "name": "Brisbane Lions",
+        "first_season": 1997,
+        "last_season": 2026,
+        "current_identity_id": 3,
+        "current_identity_slug": "brisbane-lions",
+        "succession": "current",
+        "is_current_afl_club": true,
+        "organization_id": 3,
+        "organization_slug": "brisbane-lions",
+        "organization_name": "Brisbane Lions",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/brisbane-lions"
+      },
+      {
+        "requested": "sydney",
+        "exists": true,
+        "id": 21,
+        "slug": "sydney",
+        "name": "Sydney",
+        "first_season": 1982,
+        "last_season": 2026,
+        "current_identity_id": 21,
+        "current_identity_slug": "sydney",
+        "succession": "current",
+        "is_current_afl_club": true,
+        "organization_id": 21,
+        "organization_slug": "sydney",
+        "organization_name": "Sydney",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/sydney"
+      },
+      {
+        "requested": "western-bulldogs",
+        "exists": true,
+        "id": 24,
+        "slug": "western-bulldogs",
+        "name": "Western Bulldogs",
+        "first_season": 1997,
+        "last_season": 2026,
+        "current_identity_id": 24,
+        "current_identity_slug": "western-bulldogs",
+        "succession": "current",
+        "is_current_afl_club": true,
+        "organization_id": 24,
+        "organization_slug": "western-bulldogs",
+        "organization_name": "Western Bulldogs",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/western-bulldogs"
+      },
+      {
+        "requested": "footscray",
+        "exists": true,
+        "id": 8,
+        "slug": "footscray",
+        "name": "Footscray",
+        "first_season": 1925,
+        "last_season": 1996,
+        "current_identity_id": 24,
+        "current_identity_slug": "western-bulldogs",
+        "succession": "renamed",
+        "is_current_afl_club": false,
+        "organization_id": 24,
+        "organization_slug": "western-bulldogs",
+        "organization_name": "Western Bulldogs",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/footscray"
+      },
+      {
+        "requested": "kangaroos",
+        "exists": true,
+        "id": 14,
+        "slug": "kangaroos",
+        "name": "Kangaroos",
+        "first_season": 1999,
+        "last_season": 2007,
+        "current_identity_id": 16,
+        "current_identity_slug": "north-melbourne",
+        "succession": "renamed",
+        "is_current_afl_club": false,
+        "organization_id": 16,
+        "organization_slug": "north-melbourne",
+        "organization_name": "North Melbourne",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/kangaroos"
+      },
+      {
+        "requested": "university",
+        "exists": true,
+        "id": 22,
+        "slug": "university",
+        "name": "University",
+        "first_season": 1908,
+        "last_season": 1914,
+        "current_identity_id": 22,
+        "current_identity_slug": "university",
+        "succession": "defunct",
+        "is_current_afl_club": false,
+        "organization_id": 22,
+        "organization_slug": "university",
+        "organization_name": "University",
+        "successor_relation": "folded",
+        "successor_slug": null,
+        "successor_season": 1915,
+        "route": "/clubs/university"
+      },
+      {
+        "requested": "south-melbourne",
+        "exists": true,
+        "id": 19,
+        "slug": "south-melbourne",
+        "name": "South Melbourne",
+        "first_season": 1897,
+        "last_season": 1981,
+        "current_identity_id": 21,
+        "current_identity_slug": "sydney",
+        "succession": "relocated",
+        "is_current_afl_club": false,
+        "organization_id": 21,
+        "organization_slug": "sydney",
+        "organization_name": "Sydney",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/south-melbourne"
+      },
+      {
+        "requested": "brisbane-bears",
+        "exists": true,
+        "id": 2,
+        "slug": "brisbane-bears",
+        "name": "Brisbane Bears",
+        "first_season": 1987,
+        "last_season": 1996,
+        "current_identity_id": 2,
+        "current_identity_slug": "brisbane-bears",
+        "succession": "merged",
+        "is_current_afl_club": false,
+        "organization_id": 2,
+        "organization_slug": "brisbane-bears",
+        "organization_name": "Brisbane Bears",
+        "successor_relation": "merged_into",
+        "successor_slug": "brisbane-lions",
+        "successor_season": 1997,
+        "route": "/clubs/brisbane-bears"
+      },
+      {
+        "requested": "north-melbourne",
+        "exists": true,
+        "id": 16,
+        "slug": "north-melbourne",
+        "name": "North Melbourne",
+        "first_season": 1925,
+        "last_season": 2026,
+        "current_identity_id": 16,
+        "current_identity_slug": "north-melbourne",
+        "succession": "current",
+        "is_current_afl_club": true,
+        "organization_id": 16,
+        "organization_slug": "north-melbourne",
+        "organization_name": "North Melbourne",
+        "successor_relation": null,
+        "successor_slug": null,
+        "successor_season": null,
+        "route": "/clubs/north-melbourne"
+      }
+    ],
+    "all_club_rows": [
+      {
+        "id": 1,
+        "slug": "adelaide",
+        "name": "Adelaide",
+        "first_season": 1991,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "adelaide",
+        "organization_slug": "adelaide"
+      },
+      {
+        "id": 2,
+        "slug": "brisbane-bears",
+        "name": "Brisbane Bears",
+        "first_season": 1987,
+        "last_season": 1996,
+        "succession": "merged",
+        "current_identity_slug": "brisbane-bears",
+        "organization_slug": "brisbane-bears"
+      },
+      {
+        "id": 3,
+        "slug": "brisbane-lions",
+        "name": "Brisbane Lions",
+        "first_season": 1997,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "brisbane-lions",
+        "organization_slug": "brisbane-lions"
+      },
+      {
+        "id": 4,
+        "slug": "carlton",
+        "name": "Carlton",
+        "first_season": 1897,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "carlton",
+        "organization_slug": "carlton"
+      },
+      {
+        "id": 5,
+        "slug": "collingwood",
+        "name": "Collingwood",
+        "first_season": 1897,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "collingwood",
+        "organization_slug": "collingwood"
+      },
+      {
+        "id": 6,
+        "slug": "essendon",
+        "name": "Essendon",
+        "first_season": 1897,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "essendon",
+        "organization_slug": "essendon"
+      },
+      {
+        "id": 7,
+        "slug": "fitzroy",
+        "name": "Fitzroy",
+        "first_season": 1897,
+        "last_season": 1996,
+        "succession": "merged",
+        "current_identity_slug": "fitzroy",
+        "organization_slug": "fitzroy"
+      },
+      {
+        "id": 8,
+        "slug": "footscray",
+        "name": "Footscray",
+        "first_season": 1925,
+        "last_season": 1996,
+        "succession": "renamed",
+        "current_identity_slug": "western-bulldogs",
+        "organization_slug": "western-bulldogs"
+      },
+      {
+        "id": 9,
+        "slug": "fremantle",
+        "name": "Fremantle",
+        "first_season": 1995,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "fremantle",
+        "organization_slug": "fremantle"
+      },
+      {
+        "id": 10,
+        "slug": "geelong",
+        "name": "Geelong",
+        "first_season": 1897,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "geelong",
+        "organization_slug": "geelong"
+      },
+      {
+        "id": 11,
+        "slug": "gold-coast",
+        "name": "Gold Coast",
+        "first_season": 2011,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "gold-coast",
+        "organization_slug": "gold-coast"
+      },
+      {
+        "id": 12,
+        "slug": "greater-western-sydney",
+        "name": "Greater Western Sydney",
+        "first_season": 2012,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "greater-western-sydney",
+        "organization_slug": "greater-western-sydney"
+      },
+      {
+        "id": 13,
+        "slug": "hawthorn",
+        "name": "Hawthorn",
+        "first_season": 1925,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "hawthorn",
+        "organization_slug": "hawthorn"
+      },
+      {
+        "id": 14,
+        "slug": "kangaroos",
+        "name": "Kangaroos",
+        "first_season": 1999,
+        "last_season": 2007,
+        "succession": "renamed",
+        "current_identity_slug": "north-melbourne",
+        "organization_slug": "north-melbourne"
+      },
+      {
+        "id": 15,
+        "slug": "melbourne",
+        "name": "Melbourne",
+        "first_season": 1897,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "melbourne",
+        "organization_slug": "melbourne"
+      },
+      {
+        "id": 16,
+        "slug": "north-melbourne",
+        "name": "North Melbourne",
+        "first_season": 1925,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "north-melbourne",
+        "organization_slug": "north-melbourne"
+      },
+      {
+        "id": 17,
+        "slug": "port-adelaide",
+        "name": "Port Adelaide",
+        "first_season": 1997,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "port-adelaide",
+        "organization_slug": "port-adelaide"
+      },
+      {
+        "id": 18,
+        "slug": "richmond",
+        "name": "Richmond",
+        "first_season": 1908,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "richmond",
+        "organization_slug": "richmond"
+      },
+      {
+        "id": 19,
+        "slug": "south-melbourne",
+        "name": "South Melbourne",
+        "first_season": 1897,
+        "last_season": 1981,
+        "succession": "relocated",
+        "current_identity_slug": "sydney",
+        "organization_slug": "sydney"
+      },
+      {
+        "id": 20,
+        "slug": "st-kilda",
+        "name": "St Kilda",
+        "first_season": 1897,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "st-kilda",
+        "organization_slug": "st-kilda"
+      },
+      {
+        "id": 21,
+        "slug": "sydney",
+        "name": "Sydney",
+        "first_season": 1982,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "sydney",
+        "organization_slug": "sydney"
+      },
+      {
+        "id": 22,
+        "slug": "university",
+        "name": "University",
+        "first_season": 1908,
+        "last_season": 1914,
+        "succession": "defunct",
+        "current_identity_slug": "university",
+        "organization_slug": "university"
+      },
+      {
+        "id": 23,
+        "slug": "west-coast",
+        "name": "West Coast",
+        "first_season": 1987,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "west-coast",
+        "organization_slug": "west-coast"
+      },
+      {
+        "id": 24,
+        "slug": "western-bulldogs",
+        "name": "Western Bulldogs",
+        "first_season": 1997,
+        "last_season": 2026,
+        "succession": "current",
+        "current_identity_slug": "western-bulldogs",
+        "organization_slug": "western-bulldogs"
+      }
+    ],
+    "organizations": [
+      {
+        "id": 1,
+        "slug": "adelaide",
+        "name": "Adelaide",
+        "first_season": 1991,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 3,
+        "slug": "brisbane-lions",
+        "name": "Brisbane Lions",
+        "first_season": 1997,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 4,
+        "slug": "carlton",
+        "name": "Carlton",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 5,
+        "slug": "collingwood",
+        "name": "Collingwood",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 6,
+        "slug": "essendon",
+        "name": "Essendon",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 9,
+        "slug": "fremantle",
+        "name": "Fremantle",
+        "first_season": 1995,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 10,
+        "slug": "geelong",
+        "name": "Geelong",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 11,
+        "slug": "gold-coast",
+        "name": "Gold Coast",
+        "first_season": 2011,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 12,
+        "slug": "greater-western-sydney",
+        "name": "Greater Western Sydney",
+        "first_season": 2012,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 13,
+        "slug": "hawthorn",
+        "name": "Hawthorn",
+        "first_season": 1925,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 15,
+        "slug": "melbourne",
+        "name": "Melbourne",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 16,
+        "slug": "north-melbourne",
+        "name": "North Melbourne",
+        "first_season": 1925,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 17,
+        "slug": "port-adelaide",
+        "name": "Port Adelaide",
+        "first_season": 1997,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 18,
+        "slug": "richmond",
+        "name": "Richmond",
+        "first_season": 1908,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 20,
+        "slug": "st-kilda",
+        "name": "St Kilda",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 21,
+        "slug": "sydney",
+        "name": "Sydney",
+        "first_season": 1897,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 23,
+        "slug": "west-coast",
+        "name": "West Coast",
+        "first_season": 1987,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 24,
+        "slug": "western-bulldogs",
+        "name": "Western Bulldogs",
+        "first_season": 1925,
+        "last_season": 2026,
+        "is_active": true
+      },
+      {
+        "id": 2,
+        "slug": "brisbane-bears",
+        "name": "Brisbane Bears",
+        "first_season": 1987,
+        "last_season": 1996,
+        "is_active": false
+      },
+      {
+        "id": 7,
+        "slug": "fitzroy",
+        "name": "Fitzroy",
+        "first_season": 1897,
+        "last_season": 1996,
+        "is_active": false
+      },
+      {
+        "id": 22,
+        "slug": "university",
+        "name": "University",
+        "first_season": 1908,
+        "last_season": 1914,
+        "is_active": false
+      }
+    ]
+  },
+  "venues": {
+    "totals": {
+      "venues": 52,
+      "max_matches": 3202,
+      "with_matches_ge_10000": 0
+    },
+    "long_history": [
+      {
+        "id": 26,
+        "slug": "melbourne-cricket-ground",
+        "canonical_name": "Melbourne Cricket Ground",
+        "state": null,
+        "first_season": 1897,
+        "last_season": 2026,
+        "matches": 3202,
+        "first_match_year": 1897,
+        "last_match_year": 2026,
+        "attendance_null": 119,
+        "attendance_recorded": 3083,
+        "route": "/venues/melbourne-cricket-ground",
+        "slug_parses": true
+      },
+      {
+        "id": 34,
+        "slug": "princes-park",
+        "canonical_name": "Princes Park",
+        "state": null,
+        "first_season": 1897,
+        "last_season": 2005,
+        "matches": 1277,
+        "first_match_year": 1897,
+        "last_match_year": 2005,
+        "attendance_null": 196,
+        "attendance_recorded": 1081,
+        "route": "/venues/princes-park",
+        "slug_parses": true
+      },
+      {
+        "id": 44,
+        "slug": "victoria-park",
+        "canonical_name": "Victoria Park",
+        "state": null,
+        "first_season": 1897,
+        "last_season": 1999,
+        "matches": 880,
+        "first_match_year": 1897,
+        "last_match_year": 1999,
+        "attendance_null": 201,
+        "attendance_recorded": 679,
+        "route": "/venues/victoria-park",
+        "slug_parses": true
+      },
+      {
+        "id": 23,
+        "slug": "junction-oval",
+        "canonical_name": "Junction Oval",
+        "state": null,
+        "first_season": 1897,
+        "last_season": 1984,
+        "matches": 734,
+        "first_match_year": 1897,
+        "last_match_year": 1984,
+        "attendance_null": 187,
+        "attendance_recorded": 547,
+        "route": "/venues/junction-oval",
+        "slug_parses": true
+      },
+      {
+        "id": 24,
+        "slug": "kardinia-park",
+        "canonical_name": "Kardinia Park",
+        "state": null,
+        "first_season": 1941,
+        "last_season": 2026,
+        "matches": 740,
+        "first_match_year": 1941,
+        "last_match_year": 2026,
+        "attendance_null": 7,
+        "attendance_recorded": 733,
+        "route": "/venues/kardinia-park",
+        "slug_parses": true
+      }
+    ],
+    "short_history": [
+      {
+        "id": 42,
+        "slug": "toorak-park",
+        "canonical_name": "Toorak Park",
+        "state": null,
+        "first_season": 1942,
+        "last_season": 1943,
+        "matches": 13,
+        "first_match_year": 1942,
+        "last_match_year": 1943,
+        "attendance_null": 0,
+        "attendance_recorded": 13,
+        "route": "/venues/toorak-park",
+        "slug_parses": true
+      },
+      {
+        "id": 12,
+        "slug": "coburg-oval",
+        "canonical_name": "Coburg Oval",
+        "state": null,
+        "first_season": 1965,
+        "last_season": 1965,
+        "matches": 9,
+        "first_match_year": 1965,
+        "last_match_year": 1965,
+        "attendance_null": 0,
+        "attendance_recorded": 9,
+        "route": "/venues/coburg-oval",
+        "slug_parses": true
+      },
+      {
+        "id": 51,
+        "slug": "yarraville-oval",
+        "canonical_name": "Yarraville Oval",
+        "state": null,
+        "first_season": 1942,
+        "last_season": 1942,
+        "matches": 7,
+        "first_match_year": 1942,
+        "last_match_year": 1942,
+        "attendance_null": 0,
+        "attendance_recorded": 7,
+        "route": "/venues/yarraville-oval",
+        "slug_parses": true
+      }
+    ],
+    "null_attendance": [
+      {
+        "id": 13,
+        "slug": "corio-oval",
+        "canonical_name": "Corio Oval",
+        "state": null,
+        "first_season": 1897,
+        "last_season": 1940,
+        "matches": 371,
+        "first_match_year": 1897,
+        "last_match_year": 1940,
+        "attendance_null": 191,
+        "attendance_recorded": 180,
+        "route": "/venues/corio-oval",
+        "slug_parses": true
+      },
+      {
+        "id": 15,
+        "slug": "east-melbourne",
+        "canonical_name": "East Melbourne",
+        "state": null,
+        "first_season": 1897,
+        "last_season": 1921,
+        "matches": 225,
+        "first_match_year": 1897,
+        "last_match_year": 1921,
+        "attendance_null": 214,
+        "attendance_recorded": 11,
+        "route": "/venues/east-melbourne",
+        "slug_parses": true
+      }
+    ]
+  },
+  "coaches": {
+    "totals": {
+      "coaches": 386,
+      "zero_games": 3,
+      "max_organizations": 5
+    },
+    "multi_club": [
+      {
+        "id": 20,
+        "display_name": "Dan Minogue",
+        "player_id": 3195,
+        "games": 359,
+        "club_rows": 5,
+        "organizations": 5,
+        "first_season": 1920,
+        "last_season": 1942,
+        "route": "/coaches/dan-minogue-20"
+      },
+      {
+        "id": 24,
+        "display_name": "John Northey",
+        "player_id": 7665,
+        "games": 315,
+        "club_rows": 5,
+        "organizations": 5,
+        "first_season": 1985,
+        "last_season": 1998,
+        "route": "/coaches/john-northey-24"
+      },
+      {
+        "id": 1,
+        "display_name": "Mick Malthouse",
+        "player_id": 9635,
+        "games": 718,
+        "club_rows": 4,
+        "organizations": 4,
+        "first_season": 1984,
+        "last_season": 2015,
+        "route": "/coaches/mick-malthouse-1"
+      },
+      {
+        "id": 5,
+        "display_name": "Tom Hafey",
+        "player_id": 12550,
+        "games": 522,
+        "club_rows": 4,
+        "organizations": 4,
+        "first_season": 1966,
+        "last_season": 1988,
+        "route": "/coaches/tom-hafey-5"
+      },
+      {
+        "id": 7,
+        "display_name": "Ron Barassi",
+        "player_id": 11243,
+        "games": 515,
+        "club_rows": 4,
+        "organizations": 4,
+        "first_season": 1964,
+        "last_season": 1995,
+        "route": "/coaches/ron-barassi-7"
+      }
+    ],
+    "zero_games": [
+      {
+        "id": 243,
+        "display_name": "Josh Carr",
+        "player_id": 7855,
+        "games": 0,
+        "club_rows": 0,
+        "organizations": 0,
+        "first_season": null,
+        "last_season": null,
+        "route": "/coaches/josh-carr-243"
+      },
+      {
+        "id": 293,
+        "display_name": "Josh Fraser",
+        "player_id": 7868,
+        "games": 0,
+        "club_rows": 0,
+        "organizations": 0,
+        "first_season": null,
+        "last_season": null,
+        "route": "/coaches/josh-fraser-293"
+      },
+      {
+        "id": 315,
+        "display_name": "Jim Adamson",
+        "player_id": 6962,
+        "games": 0,
+        "club_rows": 0,
+        "organizations": 0,
+        "first_season": null,
+        "last_season": null,
+        "route": "/coaches/jim-adamson-315"
+      }
+    ],
+    "opponent": {
+      "coach": "/coaches/dan-minogue-20",
+      "valid_with_meetings": [
+        {
+          "organization_slug": "geelong",
+          "organization_name": "Geelong",
+          "games": 38,
+          "url": "/coaches/dan-minogue-20?opponent=geelong"
+        },
+        {
+          "organization_slug": "collingwood",
+          "organization_name": "Collingwood",
+          "games": 37,
+          "url": "/coaches/dan-minogue-20?opponent=collingwood"
+        },
+        {
+          "organization_slug": "melbourne",
+          "organization_name": "Melbourne",
+          "games": 35,
+          "url": "/coaches/dan-minogue-20?opponent=melbourne"
+        }
+      ],
+      "valid_zero_meetings": [
+        {
+          "organization_slug": "adelaide",
+          "url": "/coaches/dan-minogue-20?opponent=adelaide"
+        },
+        {
+          "organization_slug": "brisbane-lions",
+          "url": "/coaches/dan-minogue-20?opponent=brisbane-lions"
+        },
+        {
+          "organization_slug": "fremantle",
+          "url": "/coaches/dan-minogue-20?opponent=fremantle"
+        }
+      ],
+      "invalid_parses_but_unknown": {
+        "url": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+        "organization_rows_with_that_slug": 0
+      },
+      "invalid_fails_parseSlug": {
+        "url": "/coaches/dan-minogue-20?opponent=Not%20A%20Club!",
+        "note": "parseSlug rejects spaces and punctuation"
+      }
+    }
+  },
+  "compare": {
+    "clubs": {
+      "top_pairs": [
+        {
+          "club1": "carlton",
+          "club2": "collingwood",
+          "meetings": 134
+        },
+        {
+          "club1": "carlton",
+          "club2": "essendon",
+          "meetings": 123
+        },
+        {
+          "club1": "collingwood",
+          "club2": "geelong",
+          "meetings": 123
+        },
+        {
+          "club1": "carlton",
+          "club2": "geelong",
+          "meetings": 122
+        },
+        {
+          "club1": "collingwood",
+          "club2": "st-kilda",
+          "meetings": 122
+        }
+      ],
+      "valid": "/clubs/compare?club1=carlton&club2=collingwood",
+      "same_subject": "/clubs/compare?club1=carlton&club2=carlton",
+      "invalid": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "invalid_organization_rows_with_that_slug": 0,
+      "half_pair_unselected": "/clubs/compare?club1=carlton",
+      "landing": "/clubs/compare",
+      "params": [
+        "club1",
+        "club2",
+        "matchType (all|home-and-away|finals)",
+        "era (decade first season)",
+        "page"
+      ]
+    },
+    "coaches": {
+      "top_pairs": [
+        {
+          "a_id": 1,
+          "a_name": "Mick Malthouse",
+          "b_id": 3,
+          "b_name": "Kevin Sheedy",
+          "meetings": 47
+        },
+        {
+          "a_id": 5,
+          "a_name": "Tom Hafey",
+          "b_id": 7,
+          "b_name": "Ron Barassi",
+          "meetings": 46
+        },
+        {
+          "a_id": 2,
+          "a_name": "Jock McHale",
+          "b_id": 18,
+          "b_name": "Frank Hughes",
+          "meetings": 43
+        },
+        {
+          "a_id": 3,
+          "a_name": "Kevin Sheedy",
+          "b_id": 6,
+          "b_name": "David Parkin",
+          "meetings": 41
+        },
+        {
+          "a_id": 2,
+          "a_name": "Jock McHale",
+          "b_id": 20,
+          "b_name": "Dan Minogue",
+          "meetings": 37
+        }
+      ],
+      "valid": "/coaches/compare?a=1&b=3",
+      "same_subject": "/coaches/compare?a=1&b=1",
+      "invalid": "/coaches/compare?a=1&b=2147483647",
+      "invalid_coach_rows_with_id_2147483647": 0,
+      "half_pair_unselected": "/coaches/compare?a=1",
+      "landing": "/coaches/compare",
+      "params": [
+        "a (coach id, 1..2147483647)",
+        "b (coach id)"
+      ]
+    }
+  },
+  "filters": {
+    "seasons": {
+      "legacy_from_redirect": {
+        "request": "/seasons?from=1990",
+        "target": "/seasons?year_min=1990",
+        "basis": "src/app/seasons/page.tsx:37-53 (redirect())",
+        "seasons_at_target": 37,
+        "seasons_total": 130
+      },
+      "empty": "/seasons?league=AFL&year_max=1950",
+      "empty_matching_seasons": 0,
+      "basis": "seasons.league CHECK IN (VFL, AFL); AFL began 1990 (migration 002); year_max field key per table-filters.ts:105",
+      "empty_alt_status_before_1950": {
+        "url": "/seasons?status=in_progress&year_max=1950",
+        "matching": 0
+      }
+    },
+    "venues": {
+      "empty": "/venues?q=zzzzqx",
+      "empty_matching_venues": 0,
+      "empty_alt": "/venues?matches_min=10000",
+      "venues_with_matches_ge_10000": 0,
+      "basis": "venueFilterFields q text + matches range (list-filters.ts:126-140)"
+    },
+    "coaches": {
+      "empty": null,
+      "basis": "CoachesPage() takes no searchParams and listCoaches() takes no filter (coaches/page.tsx:22-23)"
+    },
+    "clubs": {
+      "empty": null,
+      "basis": "ClubsPage() takes no searchParams and listClubs() is called with no filter (clubs/page.tsx:19-21)"
+    }
+  },
+  "cold": [
+    {
+      "route_slug": "tom-de-koning-12518",
+      "rn": 2013,
+      "games": 120,
+      "brownlow_votes": 8
+    },
+    {
+      "route_slug": "beau-waters-1063",
+      "rn": 2014,
+      "games": 120,
+      "brownlow_votes": 7
+    },
+    {
+      "route_slug": "arthur-edwards-783",
+      "rn": 2015,
+      "games": 120,
+      "brownlow_votes": 6
+    },
+    {
+      "route_slug": "doug-williams-3974",
+      "rn": 2016,
+      "games": 120,
+      "brownlow_votes": 5
+    },
+    {
+      "route_slug": "dick-abikhair-3726",
+      "rn": 2017,
+      "games": 120,
+      "brownlow_votes": 4
+    },
+    {
+      "route_slug": "mark-seaby-9132",
+      "rn": 2018,
+      "games": 120,
+      "brownlow_votes": 4
+    },
+    {
+      "route_slug": "mark-hutchings-9091",
+      "rn": 2019,
+      "games": 120,
+      "brownlow_votes": 2
+    },
+    {
+      "route_slug": "joe-poulter-7380",
+      "rn": 2020,
+      "games": 120,
+      "brownlow_votes": 2
+    },
+    {
+      "route_slug": "xavier-ellis-13240",
+      "rn": 2021,
+      "games": 120,
+      "brownlow_votes": 1
+    },
+    {
+      "route_slug": "norm-cockram-10031",
+      "rn": 2022,
+      "games": 120,
+      "brownlow_votes": 1
+    },
+    {
+      "route_slug": "lee-spurr-8461",
+      "rn": 2023,
+      "games": 120,
+      "brownlow_votes": 0
+    },
+    {
+      "route_slug": "ernie-walton-4247",
+      "rn": 2024,
+      "games": 120,
+      "brownlow_votes": 0
+    }
+  ]
+}

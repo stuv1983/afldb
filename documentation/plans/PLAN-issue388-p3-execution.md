@@ -61,14 +61,32 @@ Brownlow text verbatim (I-7), `LineageStrip` (I-8), the parity harness, the prop
 | Tests | `tests/site-design.test.ts` (page-diff static check, manifest, scope grammar), `tests/site-design-parity.test.ts` (parity per converted route: not-recorded cells, zero cells, Brownlow text), `tests/format.test.ts` (any new primitive), the capture spec's P3 passes |
 | Host kit | `issues/open/AFLDB-ISSUE-388-evidence/p3/tools/`, copied from `p2/tools/` and adapted. Keep the P2 fixes: `run.sh` shred, `dev-deploy-host.sh` fresh-workspace check, `isr-proof.cjs` loopback guard, `search-log-cleanup.cjs` |
 
-## 3. Instances (recorded in S4 before captures, read-only `afldb_dev`; slugs below are candidates until S4 confirms them)
+## 3. Instances (looked up 10 Dec 2026 22:45Z, read-only `afldb_dev`; `p3/instances.json`, R7-388-14)
 
-- `/seasons/1964` (ISR witness) and one pre-recording-era season with not-recorded cells.
-- `/clubs/fitzroy` (merged identity), `/clubs/brisbane-lions` (two predecessors), `/clubs/sydney` (relocation) and
-  `/clubs/western-bulldogs` (rename).
-- One venue with a long history and one with a short history.
-- One coach with several clubs and one cold coach slug.
-- `/clubs/compare` with two clubs; `/coaches/compare` with two coaches.
+| Route | Purpose |
+|---|---|
+| `/seasons`, `/seasons?from=1990` (redirects to `?year_min=1990`), `/seasons?league=AFL&year_max=1950` (empty) | Index, legacy redirect, empty filter |
+| `/seasons/1964` | ISR witness; historical row names Footscray (id 8), South Melbourne (19), Fitzroy (7); anchors `#round-5` |
+| `/seasons/1911` | Pre-1924: no Brownlow (empty block), null player statistics, 71 of 93 matches with NULL attendance |
+| `/seasons/1999` | Kangaroos (id 14) as the row name |
+| (none) | In-progress season: DEV has none (all 130 complete); covered by parity fixtures only, declared |
+| `/clubs` | Index (no filter, so no empty state) |
+| `/clubs/fitzroy` | ISR witness; merged into Brisbane Lions 1997 |
+| `/clubs/footscray`, `/clubs/kangaroos` | Historical identity (renamed): era caption and whole-club-record notice |
+| `/clubs/brisbane-lions`, `/clubs/sydney`, `/clubs/western-bulldogs` | Two predecessors; relocation; rename (current identities) |
+| `/clubs/university` | Folded 1915, no successor |
+| `/clubs/compare` with `?club1=carlton&club2=collingwood` (compared), `?club1=carlton` (unselected), `?club1=carlton&club2=carlton` (same), `?club1=carlton&club2=not-a-club-zz` (invalid) | Compare states (organisation slugs) |
+| `/venues`, `/venues?q=zzzzqx` (empty) | Index, empty filter |
+| `/venues/melbourne-cricket-ground` (1897-2026, 3,202 matches), `/venues/toorak-park` (1942-43, 13) | Long and short history |
+| `/venues/corio-oval` | 191 of 371 matches with NULL attendance |
+| `/coaches` | Index (no filter) |
+| `/coaches/dan-minogue-20`, `?opponent=geelong` (38 games), `?opponent=not-a-club-zz` (unknown) | Multi-club coach; opponent states |
+| `/coaches/josh-carr-243` | Zero-game coach |
+| `/coaches/compare` with `?a=1&b=3` (compared), none (unselected), `?a=1&b=1` (same), `?a=1&b=2147483647` (invalid) | Compare states |
+| Cold player slug (5.4 item 4) | First unused of `tom-de-koning-12518`, `beau-waters-1063`, `arthur-edwards-783`, ... (12 listed in `instances.json`) |
+
+DEV data note (instance lookup F-001, LOW, not P3 scope): `seasons.match_count` and `club_count` are NULL on DEV for
+1897-2025, so the season header and the `/seasons` Matches/Clubs columns print no number in Classic and in every design alike.
 
 ## 4. Visual evidence declaration (5.3)
 
