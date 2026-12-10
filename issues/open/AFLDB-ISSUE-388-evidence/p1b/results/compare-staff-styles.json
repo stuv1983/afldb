@@ -1,0 +1,372 @@
+{
+  "preview": {
+    "footy-record admin__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-settings__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-settings__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-settings__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-settings__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-settings__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-settings__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-settings__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-settings__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-settings__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-settings__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-settings__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-settings__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-settings__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-settings__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-settings__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-settings__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-settings__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-settings__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    }
+  },
+  "live": {
+    "footy-record beta__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-login__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record beta__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-login__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk beta__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-login__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk beta__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-login__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive beta__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-login__1440x900__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive beta__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-login__1440x900__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record beta__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-login__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record beta__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-login__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk beta__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-login__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk beta__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-login__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive beta__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-login__834x1112__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive beta__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-login__834x1112__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record beta__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-login__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record beta__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "footy-record admin-login__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk beta__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-login__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk beta__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "stats-desk admin-login__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive beta__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-login__390x844__light": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive beta__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    },
+    "club-archive admin-login__390x844__dark": {
+      "equal": true,
+      "wrapper": false,
+      "differences": []
+    }
+  },
+  "totals": {
+    "compared": 72,
+    "equal": 72,
+    "wrapperPresent": 0,
+    "missing": 0
+  }
+}

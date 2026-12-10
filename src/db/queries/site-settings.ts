@@ -5,6 +5,7 @@ import { cache } from 'react';
 import { authSql } from '@/db/authClient';
 import { sql } from '@/db/client';
 import { DEFAULT_SITE_FOOTER, type SiteFooter } from '@/lib/site-content';
+import type { GridNavAudience } from '@/lib/site-nav-model';
 import {
   DEFAULT_SITE_LAYOUT,
   DEFAULT_SITE_SETTINGS,
@@ -93,6 +94,24 @@ export async function getSiteLayout(): Promise<SiteLayout> {
     return (await getSiteSettings()).frontendLayout;
   } catch {
     return DEFAULT_SITE_LAYOUT;
+  }
+}
+
+/**
+ * Whether a non-Classic design shell may show the Grid Solver entry
+ * (AFLDB-ISSUE-388 3.7, D-388-2).
+ *
+ * `'public'` only when the stored audience is exactly public; any other
+ * audience, and ANY failure (`getSiteSettings` rethrows all but a missing
+ * table, and the root layout has no global-error boundary), is `'omit'`. Same
+ * cached row as `getSiteTheme`. Never reads the session: `requireAudience` on
+ * the page stays the only gate, so this is navigation chrome and nothing more.
+ */
+export async function getGridAudienceForNav(): Promise<GridNavAudience> {
+  try {
+    return (await getSiteSettings()).gridAudience === 'public' ? 'public' : 'omit';
+  } catch {
+    return 'omit';
   }
 }
 

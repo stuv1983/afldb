@@ -1,0 +1,24 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles (25.8s)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles (25.5s)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1016:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1019:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓   7 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles (24.8s)
+  ✓   8 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles (24.0s)
+  -   9 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  10 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1016:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1019:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓  13 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles (22.3s)
+  ✓  14 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1000:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles (22.3s)
+  -  15 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  16 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1008:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  17 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1016:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  18 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1019:9 › site design capture (P1a/P1b) › preset and layout equality runs
+
+  12 skipped
+  6 passed (2.5m)

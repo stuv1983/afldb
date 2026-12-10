@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Public design frame: rules shared by the three site designs
+   (AFLDB-ISSUE-388 plan 3.4 and 3.8; P1b R5-388-01, -02, -03).
+
+   Loaded once, by `src/components/site-design/shells.tsx`, and therefore
+   shipped inert on every route (plan 3.6 item 1). It does nothing unless a
+   `.site-design.ds-root[data-site-design]` wrapper is present, which the root
+   layout renders only for a non-Classic design on a PUBLIC path.
+
+   Rules for this file (enforced by tests/site-design.test.ts):
+   - every selector begins `.site-design.ds-root[data-site-design]` (0,3,0) or
+     `body:has(> .site-design.ds-root[data-site-design])` (0,3,1); nothing
+     else, no `:root`/`html`, no @import, no @font-face, no nesting;
+   - it declares NO custom property and has NO theme anchor. Tokens live only
+     in the three design files, so a frame rule never meets a design token
+     rule; it only READS tokens, which resolve against the design's values;
+   - no rule here depends on source order: Next does not guarantee the order of
+     the emitted stylesheets. A frame rule on `body` or below the wrapper has
+     specificity of at least (0,3,0) / (0,3,1), above every preset rule in
+     `themes.css` and `layouts.css` (at most 0,3,0, and 0,2,1 for `body`);
+     each design file's own rules are one class stronger still (0,4,0).
+
+   The values read below come from tokens each design declares on its wrapper
+   and on `body`: the classic token set plus --ds-text-size, --ds-text-leading,
+   --ds-heading-weight, --ds-heading-tracking and --ds-heading-leading.
+   ========================================================================== */
+
+/* `body` (outside the wrapper). Beats `:root[data-site-theme='data-dense'] body`
+   (font-size 13px, 0,2,1), the bare `body` rules in globals.css (0,0,1), its
+   640px band (font-size 14px) and the 52px tab-bar clearance, which Classic's
+   TabBar needs and a design shell does not (a design adds its own, one class
+   stronger, if it renders a fixed bottom bar). */
+body:has(> .site-design.ds-root[data-site-design]) {
+  margin: 0;
+  min-height: 100vh;
+  padding-bottom: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--ds-text-size);
+  line-height: var(--ds-text-leading);
+}
+
+/* The wrapper: the typography reset. Typography is inherited, so setting it
+   here is what keeps the Classic body's 15px / Plex Sans from reaching a
+   design's own markup. */
+.site-design.ds-root[data-site-design] {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--ds-text-size);
+  line-height: var(--ds-text-leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base element rules, so a Classic-fallback page body inside the wrapper (every
+   page until its own phase) reads the design: Classic's `h1`-`h4` rule sets
+   family from --font-serif but weight, tracking and leading as constants. */
+.site-design.ds-root[data-site-design] h1,
+.site-design.ds-root[data-site-design] h2,
+.site-design.ds-root[data-site-design] h3,
+.site-design.ds-root[data-site-design] h4 {
+  font-family: var(--font-serif);
+  font-weight: var(--ds-heading-weight);
+  letter-spacing: var(--ds-heading-tracking);
+  line-height: var(--ds-heading-leading);
+}
+
+/* One focus ring for every design (SPEC section 1: 3px, offset 2px, never
+   colour-only). Each design sets --focus; Footy Record's dark nav sets its own. */
+.site-design.ds-root[data-site-design] :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* `<main id="main" class="ds-main">`. Replaces Classic's `main` plus its inner
+   `.container`: the reading measure and gutter come from tokens, and the bare
+   `main { min-height; padding }` rule (0,0,1, and its 640px band) is out-ranked. */
+.site-design.ds-root[data-site-design] .ds-main {
+  max-width: var(--measure);
+  min-height: 72vh;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--gutter) 3.5rem;
+}
+
+@media (max-width: 640px) {
+  .site-design.ds-root[data-site-design] .ds-main {
+    padding: 1.25rem var(--gutter) 2.25rem;
+  }
+}
+
+/* The two preset rules that reach below `:root` (themes.css:50 and :178, both
+   0,3,0). The wrapper's own tokens already neutralise every preset token; these
+   undo the two non-token rules. Unused today by design markup; kept so a
+   Classic-fallback page that ever uses either class does not follow a preset. */
+.site-design.ds-root[data-site-design] .panel {
+  box-shadow: none;
+  border-color: var(--border);
+}
+
+.site-design.ds-root[data-site-design] .split {
+  /* themes.css:178 sets all four sides transparent; globals.css draws only the
+     top rule, so the other three return to their initial currentcolor (P1b-F4). */
+  border-color: currentcolor;
+  border-top-color: var(--border-strong);
+}

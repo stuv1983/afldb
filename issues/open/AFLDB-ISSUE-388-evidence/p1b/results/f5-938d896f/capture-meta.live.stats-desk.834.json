@@ -1,0 +1,300 @@
+{
+  "viewport": {
+    "width": 834,
+    "height": 1112
+  },
+  "mode": "live",
+  "design": "stats-desk",
+  "consent": "unanswered",
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:09.405Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "player__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:11.793Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "club__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:15.676Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "season__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:17.751Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "search-no-match__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:20.217Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "about__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:21.890Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "privacy__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:23.720Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "unmatched__834x1112__light.png": {
+      "status": 404,
+      "at": "2026-12-09T03:55:25.418Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "aflw__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:27.434Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "beta__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:29.030Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "admin-login__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:30.629Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "home__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:32.660Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "player__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:35.156Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "club__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:39.139Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "season__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:41.255Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "search-no-match__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:43.632Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "about__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:45.161Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "privacy__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:46.994Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "unmatched__834x1112__dark.png": {
+      "status": 404,
+      "at": "2026-12-09T03:55:48.653Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "aflw__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:50.681Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "beta__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:52.263Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    },
+    "admin-login__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T03:55:53.867Z",
+      "consoleErrors": [
+        "Connecting to 'http://10.0.40.100:8090/beta' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fabout' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked.",
+        "Connecting to 'http://10.0.40.100:8090/beta?from=%2Fprivacy' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": true
+    }
+  },
+  "skipped": {
+    "light": [
+      {
+        "name": "admin",
+        "reason": "admin route: live mode has no sign-in"
+      },
+      {
+        "name": "admin-settings",
+        "reason": "admin route: live mode has no sign-in"
+      }
+    ],
+    "dark": [
+      {
+        "name": "admin",
+        "reason": "admin route: live mode has no sign-in"
+      },
+      {
+        "name": "admin-settings",
+        "reason": "admin route: live mode has no sign-in"
+      }
+    ]
+  }
+}

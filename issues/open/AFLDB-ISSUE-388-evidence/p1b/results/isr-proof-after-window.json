@@ -1,0 +1,60 @@
+{
+  "startedAt": "2026-12-09T02:58:04.549Z",
+  "base": "http://localhost:3891",
+  "mode": "after-window",
+  "blocked": [],
+  "steps": {
+    "item3AfterWindow": {
+      "preview": {
+        "path": "/seasons/1964",
+        "status": 200,
+        "worker": "4",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "anyWitness": true,
+        "at": "2026-12-09T02:58:34.029Z"
+      },
+      "previewOk": true,
+      "anonSameWorker": {
+        "path": "/seasons/1964",
+        "status": 200,
+        "worker": "4",
+        "cache": "STALE",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "anyWitness": false,
+        "at": "2026-12-09T02:58:34.060Z"
+      },
+      "anonOk": true,
+      "onDiskWitness": false,
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796792313.097243
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-09T02:58:33.435Z"
+  },
+  "finishedAt": "2026-12-09T02:58:34.066Z"
+}

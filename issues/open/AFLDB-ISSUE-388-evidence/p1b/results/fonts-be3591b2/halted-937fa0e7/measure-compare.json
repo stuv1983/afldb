@@ -1,0 +1,6087 @@
+{
+ "before": "/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/p1b/out-fonts/measure-before.json",
+ "after": "/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/p1b/out-fonts/measure-after.json",
+ "abortedBefore": 0,
+ "abortedAfter": 0,
+ "designs": {
+  "footy-record": {
+   "rows": {
+    "before": 248,
+    "after": 263,
+    "matched": 248,
+    "equalFaceAndWidth": 225,
+    "onlyAfter": 15
+   },
+   "faceChanges": [
+    {
+     "key": "1440|/|header a|0",
+     "text": "Search",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/|header a|1",
+     "text": "Compare",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/|header a|2",
+     "note": "text differs",
+     "before": "AFLDB",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/|nav a|2",
+     "note": "text differs",
+     "before": "Seasons",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|0",
+     "text": "Search",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|1",
+     "text": "Compare",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|2",
+     "note": "text differs",
+     "before": "AFLDB",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/seasons/1964|nav a|2",
+     "note": "text differs",
+     "before": "Seasons",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|0",
+     "text": "Search",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|1",
+     "text": "Compare",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|2",
+     "note": "text differs",
+     "before": "AFLDB",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|nav a|2",
+     "note": "text differs",
+     "before": "Seasons",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|0",
+     "text": "Search",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|1",
+     "text": "Compare",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|2",
+     "note": "text differs",
+     "before": "AFLDB",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|nav a|2",
+     "note": "text differs",
+     "before": "Seasons",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/about|header a|0",
+     "text": "Search",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/about|header a|1",
+     "text": "Compare",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "1440|/about|header a|2",
+     "note": "text differs",
+     "before": "AFLDB",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/about|nav a|2",
+     "note": "text differs",
+     "before": "Seasons",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "390|/|h3|0",
+     "text": "Players",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "390|/|h3|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    },
+    {
+     "key": "390|/|h3|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Barlow Condensed 700 normal loaded"
+    }
+   ],
+   "widthChanges": [],
+   "counterfactual": [
+    {
+     "key": "1440|/|.ds-fr-motto|0",
+     "text": "The record of Australian football, season by season",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "18px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 450,
+     "old": 453,
+     "deltaPct": -0.66,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/seasons/1964|.ds-fr-motto|0",
+     "text": "The record of Australian football, season by season",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "18px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 450,
+     "old": 453,
+     "deltaPct": -0.66,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main caption|0",
+     "text": "“—” means the statistic was not recorded in that era.",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 307,
+     "old": 314,
+     "deltaPct": -2.23,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main caption|1",
+     "text": "Most recent 50 of 311 matches",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 178,
+     "old": 186,
+     "deltaPct": -4.3,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|.ds-fr-motto|0",
+     "text": "The record of Australian football, season by season",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "18px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 450,
+     "old": 453,
+     "deltaPct": -0.66,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main caption|0",
+     "text": "Fitzroy premierships, from the canonical Grand Final record",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 364,
+     "old": 368,
+     "deltaPct": -1.09,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main caption|1",
+     "text": "Fitzroy",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 43,
+     "old": 44,
+     "deltaPct": -2.27,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main caption|2",
+     "text": "Fitzroy",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 43,
+     "old": 44,
+     "deltaPct": -2.27,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/clubs/fitzroy|.ds-fr-motto|0",
+     "text": "The record of Australian football, season by season",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "18px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 450,
+     "old": 453,
+     "deltaPct": -0.66,
+     "measuredBefore": null
+    },
+    {
+     "key": "1440|/about|.ds-fr-motto|0",
+     "text": "The record of Australian football, season by season",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "18px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 450,
+     "old": 453,
+     "deltaPct": -0.66,
+     "measuredBefore": null
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main caption|0",
+     "text": "“—” means the statistic was not recorded in that era.",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 307,
+     "old": 314,
+     "deltaPct": -2.23,
+     "measuredBefore": null
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main caption|1",
+     "text": "Most recent 50 of 311 matches",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 178,
+     "old": 186,
+     "deltaPct": -4.3,
+     "measuredBefore": null
+    },
+    {
+     "key": "390|/clubs/fitzroy|main caption|0",
+     "text": "Fitzroy premierships, from the canonical Grand Final record",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 364,
+     "old": 368,
+     "deltaPct": -1.09,
+     "measuredBefore": null
+    },
+    {
+     "key": "390|/clubs/fitzroy|main caption|1",
+     "text": "Fitzroy",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 43,
+     "old": 44,
+     "deltaPct": -2.27,
+     "measuredBefore": null
+    },
+    {
+     "key": "390|/clubs/fitzroy|main caption|2",
+     "text": "Fitzroy",
+     "face": "Source Serif 4 400 normal loaded",
+     "size": "12.48px",
+     "oldFile": "597b6a5d799c44de-s.woff2",
+     "after": 43,
+     "old": 44,
+     "deltaPct": -2.27,
+     "measuredBefore": null
+    }
+   ],
+   "faceSummary": {
+    "before": {
+     "Barlow Condensed 700 normal loaded": 97,
+     "Barlow 400 normal loaded": 77,
+     "Barlow Fallback (no loaded 700 normal face covering the text)": 18,
+     "(system / none)": 31,
+     "Barlow Condensed 800 normal loaded": 10,
+     "Barlow Fallback (no loaded 400 normal face covering the text)": 14,
+     "Barlow Condensed Fallback (no loaded 700 normal face covering the text)": 1
+    },
+    "after": {
+     "Barlow Condensed 700 normal loaded": 115,
+     "Barlow 400 normal loaded": 77,
+     "Barlow Fallback (no loaded 700 normal face covering the text)": 18,
+     "Barlow Fallback (no loaded 400 normal face covering the text)": 14,
+     "(system / none)": 18,
+     "Source Serif 4 400 normal loaded": 15,
+     "Barlow Condensed 800 normal loaded": 5,
+     "Barlow Condensed Fallback (no loaded 700 normal face covering the text)": 1
+    }
+   },
+   "fontRequests": {
+    "before": [
+     "/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+     "/_next/static/media/437e5f23c97e320c-s.woff2",
+     "/_next/static/media/5611c55482296524-s.p.woff2",
+     "/_next/static/media/597b6a5d799c44de-s.woff2",
+     "/_next/static/media/5fb5c05ff73c0616-s.woff2",
+     "/_next/static/media/60c9b95e8d9e49be-s.woff2",
+     "/_next/static/media/61d96c4884191721-s.woff2",
+     "/_next/static/media/79f0f365efbf4f90-s.woff2",
+     "/_next/static/media/af5dd2b5d3f396f3-s.p.woff2",
+     "/_next/static/media/b0bb26939bb40fdb-s.woff2",
+     "/_next/static/media/cdec7fa3927eb560-s.p.woff2"
+    ],
+    "after": [
+     "/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+     "/_next/static/media/437e5f23c97e320c-s.woff2",
+     "/_next/static/media/55be1bbc47e60b37-s.woff2",
+     "/_next/static/media/5611c55482296524-s.p.woff2",
+     "/_next/static/media/5fb5c05ff73c0616-s.woff2",
+     "/_next/static/media/60c9b95e8d9e49be-s.woff2",
+     "/_next/static/media/61d96c4884191721-s.woff2",
+     "/_next/static/media/79f0f365efbf4f90-s.woff2",
+     "/_next/static/media/af5dd2b5d3f396f3-s.p.woff2",
+     "/_next/static/media/b0bb26939bb40fdb-s.woff2",
+     "/_next/static/media/cdec7fa3927eb560-s.p.woff2"
+    ]
+   },
+   "fontFaces": {
+    "before": [
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(82179190dde1591d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(f198ae9a2620d439-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(a850a10de48942a7-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(bfede01fd09039d8-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(d6e015f239232eb3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(55b35d87b6156eea-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(5fb5c05ff73c0616-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(8599be8653318abe-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(3352fdb488e19d84-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(437e5f23c97e320c-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(bd4099f982a70777-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(adc67d25e358ad72-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(79f0f365efbf4f90-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "130.73%/26.15%/0%/76.49%"
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(88e4012f2051f8b4-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(0be08cad6fae8421-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(61d96c4884191721-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(cd5242d34e82716d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(6662f7f4c6f2f062-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0bb26939bb40fdb-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7816b93d847886e9-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(ea06843a6d8e9ab3-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(60c9b95e8d9e49be-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "103.43%/20.69%/0%/96.68%"
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(f11ffaf03a80bc19-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b818b0ea116ed117-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(ed89fb4fc238c6bf-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(e115bc1b6e48400d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(fc9d3723ce3bfccb-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(597b6a5d799c44de-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(f11ffaf03a80bc19-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b818b0ea116ed117-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(ed89fb4fc238c6bf-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(e115bc1b6e48400d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(fc9d3723ce3bfccb-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(597b6a5d799c44de-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4 Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "87.87%/28.41%/0%/117.91%"
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(497cc904970d230e-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(a390c214d7c210dc-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(85d70573c02db263-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(5db66e7bd26fb33a-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(de929571fb1af9a0-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(666245a38dc13cf3-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "101.32%/27.18%/0%/101.17%"
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(73cb51aac9c97f90-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(279bb7a1be217873-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(9754fd1e347c437b-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c67326d545bf0a00-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(549c72aca63c3e8a-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(d9a2293b6b8212a5-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "76.16%/20.43%/0%/134.59%"
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(05ba3ff6b3078756-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(bde84f5436717993-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(d8fc89f1baf4fe9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(dbdc01c23a00f505-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(fdc0bab3d10b03c6-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(a79b36546e861154-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "82.44%/22.1%/0%/117.66%"
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "92.61%/23.58%/0%/104.31%"
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d76bee0872897641-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(111c93f1bc244164-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(459821db3ab9c520-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(828e2958d60bafae-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "58.08%/25.41%/0%/134.5%"
+     }
+    ],
+    "after": [
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "101.32%/27.18%/0%/101.17%"
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(82179190dde1591d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(f198ae9a2620d439-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(a850a10de48942a7-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(bfede01fd09039d8-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "76.16%/20.43%/0%/134.59%"
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(5fb5c05ff73c0616-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(437e5f23c97e320c-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(79f0f365efbf4f90-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "123.84%/24.77%/0%/80.75%"
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(61d96c4884191721-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0bb26939bb40fdb-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(60c9b95e8d9e49be-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "103.13%/20.63%/0%/96.96%"
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(55be1bbc47e60b37-s.woff2) format(\"woff2\")",
+      "range": "",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(cabf0239da373658-s.woff2) format(\"woff2\")",
+      "range": "",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4 Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "89.45%/28.93%/0%/115.81%"
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(5ac9cb1ffbe92518.woff2) format(\"woff2\")",
+      "range": "U+0, U+D, U+20-7E, U+A0-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(2958cf4a2c0eb5fc.woff2) format(\"woff2\")",
+      "range": "U+E3F, U+2032-2033, U+20…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(59038a4ed9868b43.woff2) format(\"woff2\")",
+      "range": "U+20-7E, U+A0-FF, U+131,…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(80be94e2e7e2442e.woff2) format(\"woff2\")",
+      "range": "U+3C0, U+E3F, U+2000-200…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(bde84f5436717993-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(dbdc01c23a00f505-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "82.51%/22.12%/0%/117.57%"
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(a79b36546e861154.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "94.14%/23.97%/0%/102.61%"
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(111c93f1bc244164-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(828e2958d60bafae-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "59.45%/26.01%/0%/131.41%"
+     }
+    ]
+   }
+  },
+  "stats-desk": {
+   "rows": {
+    "before": 251,
+    "after": 261,
+    "matched": 251,
+    "equalFaceAndWidth": 169,
+    "onlyAfter": 10
+   },
+   "faceChanges": [
+    {
+     "key": "1440|/|header a|1",
+     "text": "Search",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/|header a|2",
+     "text": "Compare",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|1",
+     "text": "Search",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|2",
+     "text": "Compare",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|1",
+     "text": "Search",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|2",
+     "text": "Compare",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main th|0",
+     "text": "Year",
+     "before": null,
+     "after": "IBM Plex Mono 600 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|1",
+     "text": "Search",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|2",
+     "text": "Compare",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|nav a|2",
+     "note": "text differs",
+     "before": "Players",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "1440|/about|header a|1",
+     "text": "Search",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/about|header a|2",
+     "text": "Compare",
+     "before": null,
+     "after": "IBM Plex Sans 500 normal loaded"
+    },
+    {
+     "key": "1440|/about|nav a|2",
+     "note": "text differs",
+     "before": "Players",
+     "after": "Grid Solver"
+    },
+    {
+     "key": "390|/|h3|0",
+     "text": "Players",
+     "before": null,
+     "after": "IBM Plex Sans 600 normal loaded"
+    },
+    {
+     "key": "390|/|h3|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "IBM Plex Sans 600 normal loaded"
+    },
+    {
+     "key": "390|/|h3|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "IBM Plex Sans 600 normal loaded"
+    },
+    {
+     "key": "390|/clubs/fitzroy|main th|0",
+     "text": "Year",
+     "before": null,
+     "after": "IBM Plex Mono 600 normal loaded"
+    }
+   ],
+   "widthChanges": [
+    {
+     "key": "1440|/|h1|0",
+     "text": "Every player. Every game. Since",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "52px",
+     "before": 772.95,
+     "after": 766.95,
+     "deltaPct": -0.78
+    },
+    {
+     "key": "1440|/|h2|0",
+     "text": "From the vault",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 137.61,
+     "after": 135.61,
+     "deltaPct": -1.45
+    },
+    {
+     "key": "1440|/|h2|1",
+     "text": "Record of the week",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 187.2,
+     "after": 178.2,
+     "deltaPct": -4.81
+    },
+    {
+     "key": "1440|/|h2|2",
+     "text": "Browse the record",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 177.31,
+     "after": 169.31,
+     "deltaPct": -4.51
+    },
+    {
+     "key": "1440|/|main p|2",
+     "text": "Most Finals Hosted",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "13px",
+     "before": 123,
+     "after": 117,
+     "deltaPct": -4.88
+    },
+    {
+     "key": "1440|/|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "1440|/seasons/1964|h2|0",
+     "text": "Matches",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 82.31,
+     "after": 77.31,
+     "deltaPct": -6.07
+    },
+    {
+     "key": "1440|/seasons/1964|h2|1",
+     "text": "Ladder after Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 163.41,
+     "after": 158.41,
+     "deltaPct": -3.06
+    },
+    {
+     "key": "1440|/seasons/1964|h2|2",
+     "text": "Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 62.45,
+     "after": 63.45,
+     "deltaPct": 1.6
+    },
+    {
+     "key": "1440|/seasons/1964|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h1|0",
+     "text": "Jack Dyer",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "before": 146.56,
+     "after": 147.56,
+     "deltaPct": 0.68
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h2|0",
+     "text": "Career & Biography",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 151.56,
+     "after": 145.56,
+     "deltaPct": -3.96
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h2|1",
+     "text": "Honours",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 65.45,
+     "after": 63.45,
+     "deltaPct": -3.06
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h2|2",
+     "text": "Season by season",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 138.73,
+     "after": 133.73,
+     "deltaPct": -3.6
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main li|0",
+     "text": "Australian Football Hall of Fame",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 224,
+     "after": 209,
+     "deltaPct": -6.7
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main li|1",
+     "text": "AFL/VFL Team of the Century",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 200,
+     "after": 188,
+     "deltaPct": -6
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main li|2",
+     "text": "Captain,",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 60,
+     "after": 58,
+     "deltaPct": -3.33
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main th|0",
+     "text": "Date of birth",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 90,
+     "after": 82,
+     "deltaPct": -8.89
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main th|1",
+     "text": "Height",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 46,
+     "after": 43,
+     "deltaPct": -6.52
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main th|2",
+     "text": "Weight",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 50,
+     "after": 47,
+     "deltaPct": -6
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h1|0",
+     "text": "Fitzroy",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "before": 101.89,
+     "after": 103.89,
+     "deltaPct": 1.96
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h2|0",
+     "text": "Premierships",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 102.05,
+     "after": 100.05,
+     "deltaPct": -1.96
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h2|1",
+     "text": "Club records",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 101.05,
+     "after": 94.05,
+     "deltaPct": -6.93
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h2|2",
+     "text": "Record crowds",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 116.97,
+     "after": 109.97,
+     "deltaPct": -5.98
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "1440|/about|h1|0",
+     "text": "About AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "before": 196.25,
+     "after": 197.25,
+     "deltaPct": 0.51
+    },
+    {
+     "key": "1440|/about|h2|0",
+     "text": "What this is",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 111.81,
+     "after": 110.81,
+     "deltaPct": -0.89
+    },
+    {
+     "key": "1440|/about|h2|1",
+     "text": "Where the data comes from",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 265.52,
+     "after": 255.52,
+     "deltaPct": -3.77
+    },
+    {
+     "key": "1440|/about|h2|2",
+     "text": "Get in touch",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 114.81,
+     "after": 112.81,
+     "deltaPct": -1.74
+    },
+    {
+     "key": "1440|/about|main li|0",
+     "text": "Wikipedia",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 69,
+     "after": 68,
+     "deltaPct": -1.45
+    },
+    {
+     "key": "1440|/about|main li|1",
+     "text": "DraftGuru",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 70,
+     "after": 66,
+     "deltaPct": -5.71
+    },
+    {
+     "key": "1440|/about|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "390|/|h1|0",
+     "text": "Every player. Every game. Since",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "30.4px",
+     "before": 446.31,
+     "after": 443.31,
+     "deltaPct": -0.67
+    },
+    {
+     "key": "390|/|h2|0",
+     "text": "From the vault",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 137.61,
+     "after": 135.61,
+     "deltaPct": -1.45
+    },
+    {
+     "key": "390|/|h2|1",
+     "text": "Record of the week",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 187.2,
+     "after": 178.2,
+     "deltaPct": -4.81
+    },
+    {
+     "key": "390|/|h2|2",
+     "text": "Browse the record",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 177.31,
+     "after": 169.31,
+     "deltaPct": -4.51
+    },
+    {
+     "key": "390|/|main p|2",
+     "text": "Most Finals Hosted",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "13px",
+     "before": 123,
+     "after": 117,
+     "deltaPct": -4.88
+    },
+    {
+     "key": "390|/|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "390|/seasons/1964|h2|0",
+     "text": "Matches",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 82.31,
+     "after": 77.31,
+     "deltaPct": -6.07
+    },
+    {
+     "key": "390|/seasons/1964|h2|1",
+     "text": "Ladder after Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 163.41,
+     "after": 158.41,
+     "deltaPct": -3.06
+    },
+    {
+     "key": "390|/seasons/1964|h2|2",
+     "text": "Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 62.45,
+     "after": 63.45,
+     "deltaPct": 1.6
+    },
+    {
+     "key": "390|/seasons/1964|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h1|0",
+     "text": "Jack Dyer",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "24px",
+     "before": 112.92,
+     "after": 110.92,
+     "deltaPct": -1.77
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h2|0",
+     "text": "Career & Biography",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 151.56,
+     "after": 145.56,
+     "deltaPct": -3.96
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h2|1",
+     "text": "Honours",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 65.45,
+     "after": 63.45,
+     "deltaPct": -3.06
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h2|2",
+     "text": "Season by season",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 138.73,
+     "after": 133.73,
+     "deltaPct": -3.6
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main li|0",
+     "text": "Australian Football Hall of Fame",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 224,
+     "after": 209,
+     "deltaPct": -6.7
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main li|1",
+     "text": "AFL/VFL Team of the Century",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 200,
+     "after": 188,
+     "deltaPct": -6
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main li|2",
+     "text": "Captain,",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 60,
+     "after": 58,
+     "deltaPct": -3.33
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main th|0",
+     "text": "Date of birth",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 90,
+     "after": 82,
+     "deltaPct": -8.89
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main th|1",
+     "text": "Height",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 46,
+     "after": 43,
+     "deltaPct": -6.52
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main th|2",
+     "text": "Weight",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 50,
+     "after": 47,
+     "deltaPct": -6
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "390|/clubs/fitzroy|h2|0",
+     "text": "Premierships",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 102.05,
+     "after": 100.05,
+     "deltaPct": -1.96
+    },
+    {
+     "key": "390|/clubs/fitzroy|h2|1",
+     "text": "Club records",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 101.05,
+     "after": 94.05,
+     "deltaPct": -6.93
+    },
+    {
+     "key": "390|/clubs/fitzroy|h2|2",
+     "text": "Record crowds",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "before": 116.97,
+     "after": 109.97,
+     "deltaPct": -5.98
+    },
+    {
+     "key": "390|/clubs/fitzroy|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    },
+    {
+     "key": "390|/about|h1|0",
+     "text": "About AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "24px",
+     "before": 150.69,
+     "after": 148.69,
+     "deltaPct": -1.33
+    },
+    {
+     "key": "390|/about|h2|0",
+     "text": "What this is",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 111.81,
+     "after": 110.81,
+     "deltaPct": -0.89
+    },
+    {
+     "key": "390|/about|h2|1",
+     "text": "Where the data comes from",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 265.52,
+     "after": 255.52,
+     "deltaPct": -3.77
+    },
+    {
+     "key": "390|/about|h2|2",
+     "text": "Get in touch",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 114.81,
+     "after": 112.81,
+     "deltaPct": -1.74
+    },
+    {
+     "key": "390|/about|main li|0",
+     "text": "Wikipedia",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 69,
+     "after": 68,
+     "deltaPct": -1.45
+    },
+    {
+     "key": "390|/about|main li|1",
+     "text": "DraftGuru",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "before": 70,
+     "after": 66,
+     "deltaPct": -5.71
+    },
+    {
+     "key": "390|/about|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "before": 65,
+     "after": 64,
+     "deltaPct": -1.54
+    }
+   ],
+   "counterfactual": [
+    {
+     "key": "1440|/|h1|0",
+     "text": "Every player. Every game. Since",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "52px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 766.95,
+     "old": 772.95,
+     "deltaPct": -0.78,
+     "measuredBefore": 772.95
+    },
+    {
+     "key": "1440|/|h2|0",
+     "text": "From the vault",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 135.61,
+     "old": 137.61,
+     "deltaPct": -1.45,
+     "measuredBefore": 137.61
+    },
+    {
+     "key": "1440|/|h2|1",
+     "text": "Record of the week",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 178.2,
+     "old": 187.2,
+     "deltaPct": -4.81,
+     "measuredBefore": 187.2
+    },
+    {
+     "key": "1440|/|h2|2",
+     "text": "Browse the record",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 169.31,
+     "old": 177.31,
+     "deltaPct": -4.51,
+     "measuredBefore": 177.31
+    },
+    {
+     "key": "1440|/|main p|2",
+     "text": "Most Finals Hosted",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "13px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 117,
+     "old": 123,
+     "deltaPct": -4.88,
+     "measuredBefore": 123
+    },
+    {
+     "key": "1440|/|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "1440|/seasons/1964|h1|0",
+     "text": "1964",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 75.38,
+     "old": 75.38,
+     "deltaPct": 0,
+     "measuredBefore": 75.38
+    },
+    {
+     "key": "1440|/seasons/1964|h2|0",
+     "text": "Matches",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 77.31,
+     "old": 82.31,
+     "deltaPct": -6.07,
+     "measuredBefore": 82.31
+    },
+    {
+     "key": "1440|/seasons/1964|h2|1",
+     "text": "Ladder after Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 158.41,
+     "old": 163.41,
+     "deltaPct": -3.06,
+     "measuredBefore": 163.41
+    },
+    {
+     "key": "1440|/seasons/1964|h2|2",
+     "text": "Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 63.45,
+     "old": 62.45,
+     "deltaPct": 1.6,
+     "measuredBefore": 62.45
+    },
+    {
+     "key": "1440|/seasons/1964|main th|0",
+     "text": "Pos",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 22.45,
+     "old": 22.45,
+     "deltaPct": 0,
+     "measuredBefore": 22.45
+    },
+    {
+     "key": "1440|/seasons/1964|main th|2",
+     "text": "P",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 7.48,
+     "old": 7.48,
+     "deltaPct": 0,
+     "measuredBefore": 7.48
+    },
+    {
+     "key": "1440|/seasons/1964|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "1440|/seasons/1964|button|2",
+     "text": "Pos",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 22.45,
+     "old": 22.45,
+     "deltaPct": 0,
+     "measuredBefore": 22.45
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h1|0",
+     "text": "Jack Dyer",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 147.56,
+     "old": 146.56,
+     "deltaPct": 0.68,
+     "measuredBefore": 146.56
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h2|0",
+     "text": "Career & Biography",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 145.56,
+     "old": 151.56,
+     "deltaPct": -3.96,
+     "measuredBefore": 151.56
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h2|1",
+     "text": "Honours",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 63.45,
+     "old": 65.45,
+     "deltaPct": -3.06,
+     "measuredBefore": 65.45
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|h2|2",
+     "text": "Season by season",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 133.73,
+     "old": 138.73,
+     "deltaPct": -3.6,
+     "measuredBefore": 138.73
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main li|0",
+     "text": "Australian Football Hall of Fame",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 209,
+     "old": 224,
+     "deltaPct": -6.7,
+     "measuredBefore": 224
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main li|1",
+     "text": "AFL/VFL Team of the Century",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 188,
+     "old": 200,
+     "deltaPct": -6,
+     "measuredBefore": 200
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main li|2",
+     "text": "Captain,",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 58,
+     "old": 60,
+     "deltaPct": -3.33,
+     "measuredBefore": 60
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main th|0",
+     "text": "Date of birth",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 82,
+     "old": 90,
+     "deltaPct": -8.89,
+     "measuredBefore": 90
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main th|1",
+     "text": "Height",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 43,
+     "old": 46,
+     "deltaPct": -6.52,
+     "measuredBefore": 46
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|main th|2",
+     "text": "Weight",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 47,
+     "old": 50,
+     "deltaPct": -6,
+     "measuredBefore": 50
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h1|0",
+     "text": "Fitzroy",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 103.89,
+     "old": 101.89,
+     "deltaPct": 1.96,
+     "measuredBefore": 101.89
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h2|0",
+     "text": "Premierships",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 100.05,
+     "old": 102.05,
+     "deltaPct": -1.96,
+     "measuredBefore": 102.05
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h2|1",
+     "text": "Club records",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 94.05,
+     "old": 101.05,
+     "deltaPct": -6.93,
+     "measuredBefore": 101.05
+    },
+    {
+     "key": "1440|/clubs/fitzroy|h2|2",
+     "text": "Record crowds",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 109.97,
+     "old": 116.97,
+     "deltaPct": -5.98,
+     "measuredBefore": 116.97
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main th|0",
+     "text": "Year",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 29.92,
+     "old": 29.92,
+     "deltaPct": 0,
+     "measuredBefore": 29.92
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main th|2",
+     "text": "Score",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 37.41,
+     "old": 37.41,
+     "deltaPct": 0,
+     "measuredBefore": 37.41
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "1440|/clubs/fitzroy|button|2",
+     "text": "Year",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 29.92,
+     "old": 29.92,
+     "deltaPct": 0,
+     "measuredBefore": 29.92
+    },
+    {
+     "key": "1440|/about|h1|0",
+     "text": "About AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "32px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 197.25,
+     "old": 196.25,
+     "deltaPct": 0.51,
+     "measuredBefore": 196.25
+    },
+    {
+     "key": "1440|/about|h2|0",
+     "text": "What this is",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 110.81,
+     "old": 111.81,
+     "deltaPct": -0.89,
+     "measuredBefore": 111.81
+    },
+    {
+     "key": "1440|/about|h2|1",
+     "text": "Where the data comes from",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 255.52,
+     "old": 265.52,
+     "deltaPct": -3.77,
+     "measuredBefore": 265.52
+    },
+    {
+     "key": "1440|/about|h2|2",
+     "text": "Get in touch",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 112.81,
+     "old": 114.81,
+     "deltaPct": -1.74,
+     "measuredBefore": 114.81
+    },
+    {
+     "key": "1440|/about|main li|0",
+     "text": "Wikipedia",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 68,
+     "old": 69,
+     "deltaPct": -1.45,
+     "measuredBefore": 69
+    },
+    {
+     "key": "1440|/about|main li|1",
+     "text": "DraftGuru",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 66,
+     "old": 70,
+     "deltaPct": -5.71,
+     "measuredBefore": 70
+    },
+    {
+     "key": "1440|/about|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "390|/|h1|0",
+     "text": "Every player. Every game. Since",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "30.4px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 443.31,
+     "old": 446.31,
+     "deltaPct": -0.67,
+     "measuredBefore": 446.31
+    },
+    {
+     "key": "390|/|h2|0",
+     "text": "From the vault",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 135.61,
+     "old": 137.61,
+     "deltaPct": -1.45,
+     "measuredBefore": 137.61
+    },
+    {
+     "key": "390|/|h2|1",
+     "text": "Record of the week",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 178.2,
+     "old": 187.2,
+     "deltaPct": -4.81,
+     "measuredBefore": 187.2
+    },
+    {
+     "key": "390|/|h2|2",
+     "text": "Browse the record",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 169.31,
+     "old": 177.31,
+     "deltaPct": -4.51,
+     "measuredBefore": 177.31
+    },
+    {
+     "key": "390|/|main p|2",
+     "text": "Most Finals Hosted",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "13px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 117,
+     "old": 123,
+     "deltaPct": -4.88,
+     "measuredBefore": 123
+    },
+    {
+     "key": "390|/|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "390|/seasons/1964|h1|0",
+     "text": "1964",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "24px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 55.53,
+     "old": 55.53,
+     "deltaPct": 0,
+     "measuredBefore": 55.53
+    },
+    {
+     "key": "390|/seasons/1964|h2|0",
+     "text": "Matches",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 77.31,
+     "old": 82.31,
+     "deltaPct": -6.07,
+     "measuredBefore": 82.31
+    },
+    {
+     "key": "390|/seasons/1964|h2|1",
+     "text": "Ladder after Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 158.41,
+     "old": 163.41,
+     "deltaPct": -3.06,
+     "measuredBefore": 163.41
+    },
+    {
+     "key": "390|/seasons/1964|h2|2",
+     "text": "Round 1",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 63.45,
+     "old": 62.45,
+     "deltaPct": 1.6,
+     "measuredBefore": 62.45
+    },
+    {
+     "key": "390|/seasons/1964|main th|0",
+     "text": "Pos",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 22.45,
+     "old": 22.45,
+     "deltaPct": 0,
+     "measuredBefore": 22.45
+    },
+    {
+     "key": "390|/seasons/1964|main th|2",
+     "text": "P",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 7.48,
+     "old": 7.48,
+     "deltaPct": 0,
+     "measuredBefore": 7.48
+    },
+    {
+     "key": "390|/seasons/1964|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "390|/seasons/1964|button|2",
+     "text": "Pos",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 22.45,
+     "old": 22.45,
+     "deltaPct": 0,
+     "measuredBefore": 22.45
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h1|0",
+     "text": "Jack Dyer",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "24px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 110.92,
+     "old": 112.92,
+     "deltaPct": -1.77,
+     "measuredBefore": 112.92
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h2|0",
+     "text": "Career & Biography",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 145.56,
+     "old": 151.56,
+     "deltaPct": -3.96,
+     "measuredBefore": 151.56
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h2|1",
+     "text": "Honours",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 63.45,
+     "old": 65.45,
+     "deltaPct": -3.06,
+     "measuredBefore": 65.45
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|h2|2",
+     "text": "Season by season",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 133.73,
+     "old": 138.73,
+     "deltaPct": -3.6,
+     "measuredBefore": 138.73
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main li|0",
+     "text": "Australian Football Hall of Fame",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 209,
+     "old": 224,
+     "deltaPct": -6.7,
+     "measuredBefore": 224
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main li|1",
+     "text": "AFL/VFL Team of the Century",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 188,
+     "old": 200,
+     "deltaPct": -6,
+     "measuredBefore": 200
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main li|2",
+     "text": "Captain,",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 58,
+     "old": 60,
+     "deltaPct": -3.33,
+     "measuredBefore": 60
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main th|0",
+     "text": "Date of birth",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 82,
+     "old": 90,
+     "deltaPct": -8.89,
+     "measuredBefore": 90
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main th|1",
+     "text": "Height",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 43,
+     "old": 46,
+     "deltaPct": -6.52,
+     "measuredBefore": 46
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|main th|2",
+     "text": "Weight",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 47,
+     "old": 50,
+     "deltaPct": -6,
+     "measuredBefore": 50
+    },
+    {
+     "key": "390|/players/jack-dyer-6244|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "390|/clubs/fitzroy|h1|0",
+     "text": "Fitzroy",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "24px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 78.17,
+     "old": 78.17,
+     "deltaPct": 0,
+     "measuredBefore": 78.17
+    },
+    {
+     "key": "390|/clubs/fitzroy|h2|0",
+     "text": "Premierships",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 100.05,
+     "old": 102.05,
+     "deltaPct": -1.96,
+     "measuredBefore": 102.05
+    },
+    {
+     "key": "390|/clubs/fitzroy|h2|1",
+     "text": "Club records",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 94.05,
+     "old": 101.05,
+     "deltaPct": -6.93,
+     "measuredBefore": 101.05
+    },
+    {
+     "key": "390|/clubs/fitzroy|h2|2",
+     "text": "Record crowds",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "16px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 109.97,
+     "old": 116.97,
+     "deltaPct": -5.98,
+     "measuredBefore": 116.97
+    },
+    {
+     "key": "390|/clubs/fitzroy|main th|0",
+     "text": "Year",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 29.92,
+     "old": 29.92,
+     "deltaPct": 0,
+     "measuredBefore": 29.92
+    },
+    {
+     "key": "390|/clubs/fitzroy|main th|2",
+     "text": "Score",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 37.41,
+     "old": 37.41,
+     "deltaPct": 0,
+     "measuredBefore": 37.41
+    },
+    {
+     "key": "390|/clubs/fitzroy|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    },
+    {
+     "key": "390|/clubs/fitzroy|button|2",
+     "text": "Year",
+     "face": "IBM Plex Mono 600 normal loaded",
+     "size": "12px",
+     "oldFile": "d9a2293b6b8212a5-s.woff2",
+     "after": 29.92,
+     "old": 29.92,
+     "deltaPct": 0,
+     "measuredBefore": 29.92
+    },
+    {
+     "key": "390|/about|h1|0",
+     "text": "About AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "24px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 148.69,
+     "old": 150.69,
+     "deltaPct": -1.33,
+     "measuredBefore": 150.69
+    },
+    {
+     "key": "390|/about|h2|0",
+     "text": "What this is",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 110.81,
+     "old": 111.81,
+     "deltaPct": -0.89,
+     "measuredBefore": 111.81
+    },
+    {
+     "key": "390|/about|h2|1",
+     "text": "Where the data comes from",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 255.52,
+     "old": 265.52,
+     "deltaPct": -3.77,
+     "measuredBefore": 265.52
+    },
+    {
+     "key": "390|/about|h2|2",
+     "text": "Get in touch",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 112.81,
+     "old": 114.81,
+     "deltaPct": -1.74,
+     "measuredBefore": 114.81
+    },
+    {
+     "key": "390|/about|main li|0",
+     "text": "Wikipedia",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 68,
+     "old": 69,
+     "deltaPct": -1.45,
+     "measuredBefore": 69
+    },
+    {
+     "key": "390|/about|main li|1",
+     "text": "DraftGuru",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "14px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 66,
+     "old": 70,
+     "deltaPct": -5.71,
+     "measuredBefore": 70
+    },
+    {
+     "key": "390|/about|header a|0",
+     "text": "AFLDB",
+     "face": "IBM Plex Sans 700 normal loaded",
+     "size": "20px",
+     "oldFile": "666245a38dc13cf3-s.woff2",
+     "after": 64,
+     "old": 65,
+     "deltaPct": -1.54,
+     "measuredBefore": 65
+    }
+   ],
+   "faceSummary": {
+    "before": {
+     "IBM Plex Sans 700 normal loaded": 68,
+     "IBM Plex Sans 600 normal loaded": 26,
+     "IBM Plex Sans 400 normal loaded": 79,
+     "(system / none)": 25,
+     "IBM Plex Sans 500 normal loaded": 20,
+     "IBM Plex Sans Fallback (no loaded 400 normal face covering the text)": 14,
+     "IBM Plex Mono 600 normal loaded": 10,
+     "IBM Plex Mono 400 normal loaded": 8,
+     "IBM Plex Sans Fallback (no loaded 500 normal face covering the text)": 1
+    },
+    "after": {
+     "IBM Plex Sans 700 normal loaded": 68,
+     "IBM Plex Sans 600 normal loaded": 29,
+     "IBM Plex Sans 400 normal loaded": 87,
+     "IBM Plex Sans 500 normal loaded": 32,
+     "IBM Plex Sans Fallback (no loaded 400 normal face covering the text)": 14,
+     "(system / none)": 10,
+     "IBM Plex Mono 600 normal loaded": 12,
+     "IBM Plex Mono 400 normal loaded": 8,
+     "IBM Plex Sans Fallback (no loaded 500 normal face covering the text)": 1
+    }
+   },
+   "fontRequests": {
+    "before": [
+     "/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+     "/_next/static/media/5611c55482296524-s.p.woff2",
+     "/_next/static/media/666245a38dc13cf3-s.woff2",
+     "/_next/static/media/af5dd2b5d3f396f3-s.p.woff2",
+     "/_next/static/media/cdec7fa3927eb560-s.p.woff2",
+     "/_next/static/media/d9a2293b6b8212a5-s.woff2"
+    ],
+    "after": [
+     "/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+     "/_next/static/media/5611c55482296524-s.p.woff2",
+     "/_next/static/media/59038a4ed9868b43.woff2",
+     "/_next/static/media/5ac9cb1ffbe92518.woff2",
+     "/_next/static/media/80be94e2e7e2442e.woff2",
+     "/_next/static/media/af5dd2b5d3f396f3-s.p.woff2",
+     "/_next/static/media/cdec7fa3927eb560-s.p.woff2"
+    ]
+   },
+   "fontFaces": {
+    "before": [
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(82179190dde1591d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(f198ae9a2620d439-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(a850a10de48942a7-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(bfede01fd09039d8-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(d6e015f239232eb3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(55b35d87b6156eea-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(5fb5c05ff73c0616-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(8599be8653318abe-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(3352fdb488e19d84-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(437e5f23c97e320c-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(bd4099f982a70777-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(adc67d25e358ad72-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(79f0f365efbf4f90-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "130.73%/26.15%/0%/76.49%"
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(88e4012f2051f8b4-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(0be08cad6fae8421-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(61d96c4884191721-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(cd5242d34e82716d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(6662f7f4c6f2f062-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0bb26939bb40fdb-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7816b93d847886e9-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(ea06843a6d8e9ab3-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(60c9b95e8d9e49be-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "103.43%/20.69%/0%/96.68%"
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(f11ffaf03a80bc19-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b818b0ea116ed117-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(ed89fb4fc238c6bf-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(e115bc1b6e48400d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(fc9d3723ce3bfccb-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(597b6a5d799c44de-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(f11ffaf03a80bc19-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b818b0ea116ed117-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(ed89fb4fc238c6bf-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(e115bc1b6e48400d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(fc9d3723ce3bfccb-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(597b6a5d799c44de-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4 Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "87.87%/28.41%/0%/117.91%"
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(497cc904970d230e-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(a390c214d7c210dc-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(85d70573c02db263-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(5db66e7bd26fb33a-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(de929571fb1af9a0-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(666245a38dc13cf3-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "101.32%/27.18%/0%/101.17%"
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(73cb51aac9c97f90-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(279bb7a1be217873-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(9754fd1e347c437b-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c67326d545bf0a00-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(549c72aca63c3e8a-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(d9a2293b6b8212a5-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "76.16%/20.43%/0%/134.59%"
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(05ba3ff6b3078756-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(bde84f5436717993-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(d8fc89f1baf4fe9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(dbdc01c23a00f505-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(fdc0bab3d10b03c6-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(a79b36546e861154-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "82.44%/22.1%/0%/117.66%"
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "92.61%/23.58%/0%/104.31%"
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d76bee0872897641-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(111c93f1bc244164-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(459821db3ab9c520-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(828e2958d60bafae-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "58.08%/25.41%/0%/134.5%"
+     }
+    ],
+    "after": [
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "101.32%/27.18%/0%/101.17%"
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(82179190dde1591d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(f198ae9a2620d439-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(a850a10de48942a7-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(bfede01fd09039d8-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "76.16%/20.43%/0%/134.59%"
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(5fb5c05ff73c0616-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(437e5f23c97e320c-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(79f0f365efbf4f90-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "123.84%/24.77%/0%/80.75%"
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(61d96c4884191721-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0bb26939bb40fdb-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(60c9b95e8d9e49be-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "103.13%/20.63%/0%/96.96%"
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(55be1bbc47e60b37-s.woff2) format(\"woff2\")",
+      "range": "",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(cabf0239da373658-s.woff2) format(\"woff2\")",
+      "range": "",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4 Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "89.45%/28.93%/0%/115.81%"
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(5ac9cb1ffbe92518.woff2) format(\"woff2\")",
+      "range": "U+0, U+D, U+20-7E, U+A0-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(2958cf4a2c0eb5fc.woff2) format(\"woff2\")",
+      "range": "U+E3F, U+2032-2033, U+20…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(59038a4ed9868b43.woff2) format(\"woff2\")",
+      "range": "U+20-7E, U+A0-FF, U+131,…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(80be94e2e7e2442e.woff2) format(\"woff2\")",
+      "range": "U+3C0, U+E3F, U+2000-200…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(bde84f5436717993-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(dbdc01c23a00f505-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "82.51%/22.12%/0%/117.57%"
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(a79b36546e861154.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "94.14%/23.97%/0%/102.61%"
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(111c93f1bc244164-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(828e2958d60bafae-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "59.45%/26.01%/0%/131.41%"
+     }
+    ]
+   }
+  },
+  "club-archive": {
+   "rows": {
+    "before": 246,
+    "after": 266,
+    "matched": 246,
+    "equalFaceAndWidth": 230,
+    "onlyAfter": 20
+   },
+   "faceChanges": [
+    {
+     "key": "1440|/|header a|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/|header a|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/seasons/1964|header a|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/players/jack-dyer-6244|header a|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|main th|0",
+     "text": "Year",
+     "before": null,
+     "after": "Courier Prime 400 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/clubs/fitzroy|header a|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/about|header a|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "1440|/about|header a|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Libre Caslon Text 400 normal loaded"
+    },
+    {
+     "key": "390|/|h3|0",
+     "text": "Players",
+     "before": null,
+     "after": "Libre Caslon Text 700 normal loaded"
+    },
+    {
+     "key": "390|/|h3|1",
+     "text": "Clubs",
+     "before": null,
+     "after": "Libre Caslon Text 700 normal loaded"
+    },
+    {
+     "key": "390|/|h3|2",
+     "text": "Seasons",
+     "before": null,
+     "after": "Libre Caslon Text 700 normal loaded"
+    },
+    {
+     "key": "390|/clubs/fitzroy|main th|0",
+     "text": "Year",
+     "before": null,
+     "after": "Courier Prime 400 normal loaded"
+    },
+    {
+     "key": "390|/clubs/fitzroy|main th|1",
+     "text": "Opponent",
+     "before": null,
+     "after": "Courier Prime 400 normal loaded"
+    }
+   ],
+   "widthChanges": [],
+   "counterfactual": [],
+   "faceSummary": {
+    "before": {
+     "Libre Caslon Text 400 normal loaded": 25,
+     "Libre Caslon Text 700 normal loaded": 50,
+     "Libre Franklin 400 normal loaded": 72,
+     "Libre Franklin Fallback (no loaded 700 normal face covering the text)": 18,
+     "(system / none)": 26,
+     "Libre Franklin Fallback (no loaded 400 normal face covering the text)": 14,
+     "Libre Franklin 600 normal loaded": 5,
+     "Libre Franklin 500 normal loaded": 2,
+     "Courier Prime 400 normal loaded": 34
+    },
+    "after": {
+     "Libre Caslon Text 400 normal loaded": 35,
+     "Libre Caslon Text 700 normal loaded": 53,
+     "Libre Franklin 400 normal loaded": 72,
+     "Libre Franklin Fallback (no loaded 700 normal face covering the text)": 18,
+     "Libre Franklin Fallback (no loaded 400 normal face covering the text)": 14,
+     "(system / none)": 10,
+     "Libre Franklin 600 normal loaded": 5,
+     "Libre Franklin 500 normal loaded": 2,
+     "Libre Caslon Text 400 italic loaded": 10,
+     "Courier Prime 400 normal loaded": 47
+    }
+   },
+   "fontRequests": {
+    "before": [
+     "/_next/static/media/111c93f1bc244164-s.woff2",
+     "/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+     "/_next/static/media/5611c55482296524-s.p.woff2",
+     "/_next/static/media/92daa4d0098aa288-s.woff2",
+     "/_next/static/media/a79b36546e861154-s.woff2",
+     "/_next/static/media/af5dd2b5d3f396f3-s.p.woff2",
+     "/_next/static/media/bde84f5436717993-s.woff2",
+     "/_next/static/media/cdec7fa3927eb560-s.p.woff2",
+     "/_next/static/media/dbdc01c23a00f505-s.woff2"
+    ],
+    "after": [
+     "/_next/static/media/111c93f1bc244164-s.woff2",
+     "/_next/static/media/26d4368bf94c0ec4-s.p.woff2",
+     "/_next/static/media/5611c55482296524-s.p.woff2",
+     "/_next/static/media/92daa4d0098aa288-s.woff2",
+     "/_next/static/media/a79b36546e861154.woff2",
+     "/_next/static/media/af5dd2b5d3f396f3-s.p.woff2",
+     "/_next/static/media/bde84f5436717993-s.woff2",
+     "/_next/static/media/cdec7fa3927eb560-s.p.woff2",
+     "/_next/static/media/dbdc01c23a00f505-s.woff2"
+    ]
+   },
+   "fontFaces": {
+    "before": [
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(82179190dde1591d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(f198ae9a2620d439-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(a850a10de48942a7-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(bfede01fd09039d8-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(d6e015f239232eb3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(55b35d87b6156eea-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(5fb5c05ff73c0616-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(8599be8653318abe-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(3352fdb488e19d84-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(437e5f23c97e320c-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(bd4099f982a70777-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(adc67d25e358ad72-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(79f0f365efbf4f90-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "130.73%/26.15%/0%/76.49%"
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(88e4012f2051f8b4-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(0be08cad6fae8421-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(61d96c4884191721-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(cd5242d34e82716d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(6662f7f4c6f2f062-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0bb26939bb40fdb-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7816b93d847886e9-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(ea06843a6d8e9ab3-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(60c9b95e8d9e49be-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "103.43%/20.69%/0%/96.68%"
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(f11ffaf03a80bc19-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b818b0ea116ed117-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(ed89fb4fc238c6bf-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(e115bc1b6e48400d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(fc9d3723ce3bfccb-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(597b6a5d799c44de-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(f11ffaf03a80bc19-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b818b0ea116ed117-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(ed89fb4fc238c6bf-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(e115bc1b6e48400d-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(fc9d3723ce3bfccb-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(597b6a5d799c44de-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4 Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "87.87%/28.41%/0%/117.91%"
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(497cc904970d230e-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(a390c214d7c210dc-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(85d70573c02db263-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(5db66e7bd26fb33a-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(de929571fb1af9a0-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(666245a38dc13cf3-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "101.32%/27.18%/0%/101.17%"
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(73cb51aac9c97f90-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(279bb7a1be217873-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(9754fd1e347c437b-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c67326d545bf0a00-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(549c72aca63c3e8a-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(d9a2293b6b8212a5-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "76.16%/20.43%/0%/134.59%"
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(05ba3ff6b3078756-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(bde84f5436717993-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(d8fc89f1baf4fe9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(dbdc01c23a00f505-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(fdc0bab3d10b03c6-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(a79b36546e861154-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "82.44%/22.1%/0%/117.66%"
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(09f6c2baa931b883-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(6b4fe0bff7871930-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(064ea76c844b54f3-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b0fde133b3c9bd9c-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "92.61%/23.58%/0%/104.31%"
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d76bee0872897641-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(111c93f1bc244164-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(459821db3ab9c520-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(828e2958d60bafae-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "58.08%/25.41%/0%/134.5%"
+     }
+    ],
+    "after": [
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+      "range": "U+370-377, U+37A-37F, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(2801417b65625cf5-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "101.32%/27.18%/0%/101.17%"
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(82179190dde1591d-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+      "range": "U+460-52F, U+1C80-1C8A, …",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(f198ae9a2620d439-s.woff2) format(\"woff2\")",
+      "range": "U+301, U+400-45F, U+490-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(a850a10de48942a7-s.woff2) format(\"woff2\")",
+      "range": "U+2000-2001, U+2004-2008…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(bfede01fd09039d8-s.woff2) format(\"woff2\")",
+      "range": "U+102-103, U+110-111, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+      "range": "U+100-2BA, U+2BD-2C5, U+…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "76.16%/20.43%/0%/134.59%"
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(5fb5c05ff73c0616-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(437e5f23c97e320c-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed\"",
+      "weight": "800",
+      "style": "normal",
+      "src": "url(79f0f365efbf4f90-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Condensed Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "123.84%/24.77%/0%/80.75%"
+     },
+     {
+      "family": "Barlow",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(61d96c4884191721-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(b0bb26939bb40fdb-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "Barlow",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(60c9b95e8d9e49be-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Barlow Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "103.13%/20.63%/0%/96.96%"
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(55be1bbc47e60b37-s.woff2) format(\"woff2\")",
+      "range": "",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(cabf0239da373658-s.woff2) format(\"woff2\")",
+      "range": "",
+      "fallback": ""
+     },
+     {
+      "family": "\"Source Serif 4 Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "89.45%/28.93%/0%/115.81%"
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(5ac9cb1ffbe92518.woff2) format(\"woff2\")",
+      "range": "U+0, U+D, U+20-7E, U+A0-…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Sans\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(2958cf4a2c0eb5fc.woff2) format(\"woff2\")",
+      "range": "U+E3F, U+2032-2033, U+20…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(59038a4ed9868b43.woff2) format(\"woff2\")",
+      "range": "U+20-7E, U+A0-FF, U+131,…",
+      "fallback": ""
+     },
+     {
+      "family": "\"IBM Plex Mono\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(80be94e2e7e2442e.woff2) format(\"woff2\")",
+      "range": "U+3C0, U+E3F, U+2000-200…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(bde84f5436717993-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(dbdc01c23a00f505-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Caslon Text Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Times New Roman\")",
+      "range": "",
+      "fallback": "82.51%/22.12%/0%/117.57%"
+     },
+     {
+      "family": "\"Libre Caslon Text\"",
+      "weight": "400",
+      "style": "italic",
+      "src": "url(a79b36546e861154.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin\"",
+      "weight": "600",
+      "style": "normal",
+      "src": "url(92daa4d0098aa288-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Libre Franklin Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "94.14%/23.97%/0%/102.61%"
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "url(111c93f1bc244164-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime\"",
+      "weight": "700",
+      "style": "normal",
+      "src": "url(828e2958d60bafae-s.woff2) format(\"woff2\")",
+      "range": "U+0-FF, U+131, U+152-153…",
+      "fallback": ""
+     },
+     {
+      "family": "\"Courier Prime Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": "local(\"Arial\")",
+      "range": "",
+      "fallback": "59.45%/26.01%/0%/131.41%"
+     }
+    ]
+   }
+  }
+ }
+}

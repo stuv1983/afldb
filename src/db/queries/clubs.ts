@@ -89,6 +89,33 @@ export async function listClubs(filters: ClubFilters = {}): Promise<ClubSummary[
   `;
 }
 
+/** What a design primitive shows of a club, by stable club id (AFLDB-ISSUE-388 3.9). */
+export type ClubIdentityFields = Pick<ClubSummary, 'id' | 'name' | 'abbreviation' | 'firstSeason' | 'lastSeason'>;
+
+/**
+ * Every club's identity fields keyed by stable club id, built from `listClubs()`
+ * once per request through React `cache`, so any number of `ClubIdentity`
+ * elements on a page share one query. Brisbane Bears and Brisbane Lions,
+ * Footscray and Western Bulldogs are separate rows with separate ids.
+ */
+export const getClubIdentityMap = cache(async function getClubIdentityMap(): Promise<
+  ReadonlyMap<number, ClubIdentityFields>
+> {
+  const clubs = await listClubs();
+  return new Map(
+    clubs.map((club): [number, ClubIdentityFields] => [
+      club.id,
+      {
+        id: club.id,
+        name: club.name,
+        abbreviation: club.abbreviation,
+        firstSeason: club.firstSeason,
+        lastSeason: club.lastSeason,
+      },
+    ]),
+  );
+});
+
 export async function getClubStates(): Promise<string[]> {
   const rows = await sql<{ state: string }[]>`
     SELECT DISTINCT home_state AS state FROM clubs

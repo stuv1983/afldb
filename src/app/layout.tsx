@@ -7,11 +7,18 @@ import { PreviewBanner } from '@/components/PreviewBanner';
 import { PrimaryNav, TabBar } from '@/components/SiteNav';
 import { SiteFrame } from '@/components/SiteFrame';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { getSiteFooter, getSiteLayout, getSiteTheme } from '@/db/queries/site-settings';
+import { renderDesignShell } from '@/components/site-design/shells';
+import {
+  getGridAudienceForNav,
+  getSiteFooter,
+  getSiteLayout,
+  getSiteTheme,
+} from '@/db/queries/site-settings';
 import { HEALTH_INIT_SCRIPT } from '@/lib/health-init-script';
 import { indexingEnabled } from '@/lib/indexing';
 import { siteUrl } from '@/lib/seo';
 import { getSiteDesignState } from '@/lib/site-design';
+import { designFontClass } from '@/lib/site-design-fonts';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import '@/styles/globals.css';
 import '@/styles/themes.css';
@@ -105,6 +112,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Only while Draft Mode is on, on every page including admin (plan 3.5):
   // a Classic page with Draft Mode off renders exactly what it did before.
   const banner = design.draftMode ? <PreviewBanner state={design} /> : null;
+  // AFLDB-ISSUE-388 P1b: read ONLY for a non-Classic design (plan 3.7, I-8), so a
+  // Classic render reads nothing new. Same cached settings row as getSiteTheme;
+  // any failure answers 'omit' and never reads the session.
+  const gridAudience = design.effective === 'classic' ? 'omit' : await getGridAudienceForNav();
   // The `sidebar` preset moves `PrimaryNav` out of the header and beside
   // `main` in a two-column shell (`src/styles/layouts.css`); every other
   // preset renders it in the header as before. This is the one difference
@@ -242,6 +253,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <TabBar />
             </>
           )}
+          // The design's shell and font classes (P1b): used on public paths only;
+          // the three Classic props above still serve staff paths.
+          fontClass={designFontClass(design.effective)}
+          shell={renderDesignShell({
+            design: design.effective,
+            footer,
+            gridAudience,
+            banner,
+          })}
         >
           {children}
         </SiteFrame>

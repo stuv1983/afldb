@@ -1,0 +1,418 @@
+{
+  "viewport": {
+    "width": 834,
+    "height": 1112
+  },
+  "mode": "preview",
+  "design": "stats-desk",
+  "consent": "declined",
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:04.046Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "player__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:06.495Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "club__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:10.579Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "season__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:12.878Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "search-no-match__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:15.252Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "about__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:16.954Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "privacy__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:18.866Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "unmatched__834x1112__light.png": {
+      "status": 404,
+      "at": "2026-12-09T04:41:20.523Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "aflw__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:22.637Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:25.127Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin-settings__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:27.434Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "home__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:29.599Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "player__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:32.155Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "club__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:36.426Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "season__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:38.681Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "search-no-match__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:40.983Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "about__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:42.622Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "privacy__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:44.541Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "unmatched__834x1112__dark.png": {
+      "status": 404,
+      "at": "2026-12-09T04:41:46.258Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "aflw__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:48.383Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:50.759Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin-settings__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T04:41:53.077Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "home__834x1112__light__tray-empty.png": {
+      "status": 200,
+      "at": "2026-12-09T04:43:21.400Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": "light"
+    },
+    "home__834x1112__light__tray-two.png": {
+      "status": 200,
+      "at": "2026-12-09T04:43:23.541Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": "light"
+    },
+    "home__834x1112__light__toggled.png": {
+      "status": 200,
+      "at": "2026-12-09T04:43:26.317Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": "dark",
+      "startedFrom": "light"
+    },
+    "home__834x1112__light__ended.png": {
+      "status": 200,
+      "at": "2026-12-09T04:43:29.885Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": "light"
+    }
+  },
+  "skipped": {
+    "light": [
+      {
+        "name": "beta",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      },
+      {
+        "name": "admin-login",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      }
+    ],
+    "dark": [
+      {
+        "name": "beta",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      },
+      {
+        "name": "admin-login",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      }
+    ]
+  },
+  "navParity": {
+    "/": {
+      "gridAudience": "omit",
+      "expected": [
+        "/players",
+        "/clubs",
+        "/seasons",
+        "/venues",
+        "/records",
+        "/coaches",
+        "/awards",
+        "/draft",
+        "/aflw",
+        "/search",
+        "/players/compare"
+      ],
+      "visible": [
+        "/",
+        "/aflw",
+        "/awards",
+        "/clubs",
+        "/coaches",
+        "/draft",
+        "/players",
+        "/players/compare",
+        "/records",
+        "/search",
+        "/seasons",
+        "/venues"
+      ],
+      "missing": [],
+      "gridSolverLinks": 0
+    },
+    "/aflw": {
+      "gridAudience": "omit",
+      "expected": [
+        "/aflw/players",
+        "/aflw/clubs",
+        "/aflw/seasons",
+        "/aflw/venues",
+        "/aflw/match-search",
+        "/",
+        "/search",
+        "/players/compare"
+      ],
+      "visible": [
+        "/",
+        "/aflw",
+        "/aflw/clubs",
+        "/aflw/match-search",
+        "/aflw/players",
+        "/aflw/seasons",
+        "/aflw/venues",
+        "/players/compare",
+        "/search"
+      ],
+      "missing": [],
+      "gridSolverLinks": 0
+    }
+  },
+  "currentLinkCloses": [
+    {
+      "route": "/players",
+      "toggle": "rail",
+      "href": "/players"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+ "1440|/": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 70,
+   "IBM Plex Sans|700|normal": 6,
+   "IBM Plex Sans|500|normal": 11,
+   "IBM Plex Sans|600|normal": 15,
+   "Arial|400|normal": 3,
+   "IBM Plex Mono|500|normal": 15,
+   "IBM Plex Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/players/jack-dyer-6244": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 341,
+   "IBM Plex Sans|700|normal": 31,
+   "IBM Plex Sans|500|normal": 15,
+   "IBM Plex Sans|600|normal": 56,
+   "Arial|400|normal": 3,
+   "IBM Plex Mono|500|normal": 6,
+   "IBM Plex Mono|600|normal": 61,
+   "IBM Plex Mono|400|normal": 769
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Mono|600|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "80be94e2e7e2442e.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/clubs/fitzroy": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 1906,
+   "IBM Plex Sans|700|normal": 37,
+   "IBM Plex Sans|500|normal": 19,
+   "IBM Plex Sans|600|normal": 53,
+   "Arial|400|normal": 3,
+   "IBM Plex Mono|500|normal": 6,
+   "IBM Plex Mono|600|normal": 78,
+   "IBM Plex Mono|400|normal": 5313
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Mono|600|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "80be94e2e7e2442e.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/seasons/1964": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 755,
+   "IBM Plex Sans|700|normal": 46,
+   "IBM Plex Sans|500|normal": 8,
+   "IBM Plex Sans|600|normal": 116,
+   "Arial|400|normal": 3,
+   "IBM Plex Mono|600|normal": 226,
+   "IBM Plex Mono|400|normal": 2296
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "80be94e2e7e2442e.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/search?q=zzqxv": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 42,
+   "IBM Plex Sans|700|normal": 3,
+   "IBM Plex Sans|500|normal": 6,
+   "IBM Plex Sans|600|normal": 6,
+   "Arial|400|normal": 3
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/about": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 55,
+   "IBM Plex Sans|700|normal": 7,
+   "IBM Plex Sans|500|normal": 5,
+   "IBM Plex Sans|600|normal": 5,
+   "Arial|400|normal": 3
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/privacy": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 58,
+   "IBM Plex Sans|700|normal": 6,
+   "IBM Plex Sans|500|normal": 5,
+   "IBM Plex Sans|600|normal": 9,
+   "Arial|400|normal": 3,
+   "monospace|400|normal": 3,
+   "IBM Plex Sans|400|italic": 1
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/afldb-design-check-404": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 41,
+   "IBM Plex Sans|700|normal": 2,
+   "IBM Plex Sans|500|normal": 6,
+   "IBM Plex Sans|600|normal": 5,
+   "Arial|400|normal": 3
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "1440|/aflw": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 62,
+   "IBM Plex Sans|700|normal": 5,
+   "IBM Plex Sans|500|normal": 11,
+   "IBM Plex Sans|600|normal": 11,
+   "Arial|400|normal": 3,
+   "IBM Plex Mono|500|normal": 15,
+   "IBM Plex Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 62,
+   "IBM Plex Sans|700|normal": 7,
+   "IBM Plex Sans|500|normal": 15,
+   "IBM Plex Sans|600|normal": 19,
+   "Arial|400|normal": 2,
+   "IBM Plex Mono|500|normal": 15,
+   "IBM Plex Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/players/jack-dyer-6244": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 332,
+   "IBM Plex Sans|700|normal": 32,
+   "IBM Plex Sans|500|normal": 19,
+   "IBM Plex Sans|600|normal": 61,
+   "Arial|400|normal": 2,
+   "IBM Plex Mono|500|normal": 6,
+   "IBM Plex Mono|600|normal": 61,
+   "IBM Plex Mono|400|normal": 769
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Mono|600|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "80be94e2e7e2442e.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/clubs/fitzroy": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 1897,
+   "IBM Plex Sans|700|normal": 38,
+   "IBM Plex Sans|500|normal": 23,
+   "IBM Plex Sans|600|normal": 58,
+   "Arial|400|normal": 2,
+   "IBM Plex Mono|500|normal": 6,
+   "IBM Plex Mono|600|normal": 78,
+   "IBM Plex Mono|400|normal": 5313
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Mono|600|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "80be94e2e7e2442e.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/seasons/1964": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 746,
+   "IBM Plex Sans|700|normal": 47,
+   "IBM Plex Sans|500|normal": 12,
+   "IBM Plex Sans|600|normal": 121,
+   "Arial|400|normal": 2,
+   "IBM Plex Mono|600|normal": 226,
+   "IBM Plex Mono|400|normal": 2296
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "59038a4ed9868b43.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "80be94e2e7e2442e.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/search?q=zzqxv": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 33,
+   "IBM Plex Sans|700|normal": 3,
+   "IBM Plex Sans|500|normal": 11,
+   "IBM Plex Sans|600|normal": 11,
+   "Arial|400|normal": 2
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/about": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 47,
+   "IBM Plex Sans|700|normal": 7,
+   "IBM Plex Sans|500|normal": 10,
+   "IBM Plex Sans|600|normal": 9,
+   "Arial|400|normal": 2
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/privacy": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 50,
+   "IBM Plex Sans|700|normal": 6,
+   "IBM Plex Sans|500|normal": 10,
+   "IBM Plex Sans|600|normal": 13,
+   "Arial|400|normal": 2,
+   "monospace|400|normal": 3,
+   "IBM Plex Sans|400|italic": 1
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/afldb-design-check-404": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 33,
+   "IBM Plex Sans|700|normal": 2,
+   "IBM Plex Sans|500|normal": 11,
+   "IBM Plex Sans|600|normal": 9,
+   "Arial|400|normal": 2
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ },
+ "390|/aflw": {
+  "design": "stats-desk",
+  "inside": {
+   "IBM Plex Sans|400|normal": 54,
+   "IBM Plex Sans|700|normal": 6,
+   "IBM Plex Sans|500|normal": 15,
+   "IBM Plex Sans|600|normal": 15,
+   "Arial|400|normal": 2,
+   "IBM Plex Mono|500|normal": 15,
+   "IBM Plex Mono|400|normal": 12
+  },
+  "outside": {
+   "IBM Plex Sans|400|normal": 2,
+   "IBM Plex Sans|500|normal": 2
+  },
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "IBM Plex Sans|700|normal"
+  ],
+  "fontFiles": [
+   "26d4368bf94c0ec4-s.p.woff2",
+   "5611c55482296524-s.p.woff2",
+   "5ac9cb1ffbe92518.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "cdec7fa3927eb560-s.p.woff2"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "currentLinkCloses": [
+    {
+      "route": "/search?q=carlton",
+      "toggle": "tools",
+      "href": "/search"
+    }
+  ]
+}

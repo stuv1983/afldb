@@ -1,0 +1,737 @@
+== S1 branch 2026-12-09T22:17:01Z
+fetch: From github.com-afldb-deploy:stuv1983/afldb
+fetch:    4f6750a7..f76904ad  main                 -> origin/main
+fetch:  * [new branch]        claude/issue-388-p1b -> origin/claude/issue-388-p1b
+branch 'dev-issue-388-p1b' set up to track 'origin/claude/issue-388-p1b'.
+dev-issue-388-p1b 82572c61e73ea6bf871d8d872967dcefcb5d0017 upstream=origin/claude/issue-388-p1b
+dev-v2-main 33b05485dd5b42bc8753e10efbd2d270142fd0c3 upstream=origin/main
+HEAD dev-v2-main 33b05485dd5b42bc8753e10efbd2d270142fd0c3
+porcelain lines: 11
+== S2 ws 2026-12-09T22:17:09Z
+pin 82572c61e73ea6bf871d8d872967dcefcb5d0017; archive tar sha256 506c17df0232b9cf5ec78b4a5be8c333bac5977beed383b4e2a36b1c18f17f69
+playwright 1.62.1
+co/.env present: no
+cdfcdcbdf5f9cfdfb7e1873391800a947843037d1a76f7b7a4c57532df8fc0b1  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/admin-sessions.cjs
+509f7a4bda95dbd848c983863827f7d5c5c43e1759eded09a3d79830883a2cdd  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/compare-styles.cjs
+1b7e29e2e798a78fe04c04dff16c7cb18f30d9deb8f61de8812884a158852c8f  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/counts.mjs
+b76aee6e1542c3521e742d8e58b045afe323eaeb92b7c7e833f5c7a5fbed42c7  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/dev-backup-verify.sh
+f61e8c4a82cb1bca449cb06eb67e2a5f98f0b56ddb5039fd047777ea21670fd9  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/dev-db-read.cjs
+2d1fa5ae1b7e03a44b55e1d5e65da22addb02edca8581010a60dbf17746856f6  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/dev-deploy-host.sh
+fca795596ad679fbfda240cafa3cd7b297c7ef72c0021c139f6d55e4867836ab  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/dev-e8.cjs
+fdf58fb029b5517cb84f1ae503e5c84ab507f76b80be0425eb95ae18c145552e  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/dev-html.cjs
+c3804f61fb53b477c6ea09cd417b8a65eeabcc5285f16aeac63af518446ede3e  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/dump-dev.cjs
+b592474302ee0a0cddf41ee744bdddf1abc620323c759336a31b9e7c2022a66a  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/normalise-html.cjs
+b1b7fe41353670a6c6f199a4827d5d3c5586bf67b018b7e0377007b8d22ef66c  /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/kit/restore.mjs
+== timers 2026-12-09T22:17:21Z
+2026-12-09T22:17:21Z
+afldb-settle-afl-api: Thu 2026-12-10 05:04:12 AEDT inactive  next: Fri 2026-12-11 05:11:01 AEDT
+afldb-settle-afltables:  inactive  next: 
+afldb-email-intake:  inactive  next: 
+afldb-settle-afl-api-brownlow: Thu 2026-12-10 09:15:15 AEDT inactive  next: Thu 2026-12-10 09:20:00 AEDT
+Thu 2026-12-10 09:20:00 AEDT       2min 38s Thu 2026-12-10 09:15:15 AEDT  2min 5s ago afldb-settle-afl-api-brownlow.timer afldb-settle-afl-api-brownlow.service
+Fri 2026-12-11 05:11:01 AEDT            19h Thu 2026-12-10 05:04:12 AEDT 4h 13min ago afldb-settle-afl-api.timer          afldb-settle-afl-api.service
+== dump 2026-12-09T22:17:22Z
+{"role":"afldb_backup","database":"afldb_dev","host":"loopback","exit":0,"seconds":12,"stderr":[]}
+; Archive created at 2026-12-10 09:17:21 AEDT
+ledger 119 119_draftguru_gate_app_read.sql
+40c0aa848d77b0d5a08d03795d7cffcc5cee054fbc20fb9e83d63a3f2ac13cf2  afldb_dev-20261209T221721Z.dump
+880321b0762cb01f956106cae580463505313eb4aa502b09a3647fab0a9c1967  live-counts.json
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+BACKUP-DUMPED
+== pg-up 55471 2026-12-09T22:17:40Z
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/pg/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+waiting for server to start.... done
+server started
+roles rc=0
+pg_ctl: server is running (PID: 3570891)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/pg/data"
+== verify 55471 2026-12-09T22:17:46Z
+create-db: afldb_v2_devbk20261209221721_test created and marked
+pg_restore exit=0 seconds=7 stderrLines=0
+same players live=13365 restored=13365
+same matches live=17056 restored=17056
+same player_match_stats live=695499 restored=695499
+same match_period_scores live=136448 restored=136448
+same draft_picks live=6810 restored=6810
+same draft_persons live=5057 restored=5057
+same data_overrides live=122 restored=122
+same data_edits live=8 restored=8
+same import_batches live=118 restored=118
+same site_settings live=17 restored=17
+same auth_users live=5 restored=5
+same venues live=52 restored=52
+same venue_name_spans live=null restored=null
+same fixtures live=3 restored=3
+same brownlow_round_votes live=330383 restored=330383
+same award_winners live=3715 restored=3715
+same staging.afl_api_match live=0 restored=0
+same staging.afl_api_brownlow_vote live=0 restored=0
+same ledger live=119/119_draftguru_gate_app_read.sql restored=119/119_draftguru_gate_app_read.sql
+-- schema step rehearsed on the backup copy
+  applied  112_derived_award_results.sql
+  applied  113_brownlow_eligibility_decisions.sql
+  applied  114_award_projections_and_curated_revisions.sql
+  applied  115_adjudication_supersession_fk_index.sql
+  applied  116_brownlow_correction_receipts.sql
+  applied  117_brownlow_provider_eligibility_unknown.sql
+  applied  118_fixtures_unconfirmed_participants.sql
+  applied  119_draftguru_gate_app_read.sql
+
+0 pending.
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55471/afldb_v2_devbk20261209221721_test)
+  119 migration file(s), 119 already applied
+
+Nothing to apply — schema is up to date.
+privileges rc=0
+Nothing to apply — schema is up to date.
+after migrate: ledger 119 119_draftguru_gate_app_read.sql
+verify database: afldb_v2_devbk20261209221721_test (left for inspection)
+BACKUP-VERIFIED
+== pg-down 55471 2026-12-09T22:18:03Z
+waiting for server to shut down.... done
+server stopped
+listeners on 55471: 0
+== envcopy 2026-12-09T22:18:06Z
+co/.env mode 600; equal to live: yes
+== artifact 2026-12-09T22:18:07Z
+bc6c4614fb0c9ad7e201948f295e5cc90d1d7775e853974d66f1f85cd0c8ef6d  dev-app-UvYubSGaeyAmWIKwJlR0I.tar
+entries 18210; bytes 836106240; env members 0
+archived BUILD_ID UvYubSGaeyAmWIKwJlR0I; serving UvYubSGaeyAmWIKwJlR0I
+== keys before 2026-12-09T22:18:21Z
+label before at 2026-12-09T22:18:19Z
+archived-manifest f056146e57c4
+live-manifest f056146e57c4
+previewinfo f056146e57c4 expireAt 2026-12-20T05:54:51.830Z mtime 2026-12-06T05:54:51.830Z
+live=previewinfo yes; archived=live yes
+live BUILD_ID UvYubSGaeyAmWIKwJlR0I
+== precheck 2026-12-09T22:18:24Z
+resolver --check: {"design":"classic","source":"db"}
+pinned resolver --check (exit-50 rehearsal): {"design":"classic","source":"env"}
+classic unchanged
+release: site design gate: site design unchanged: DEV serves classic; the build bakes classic (db)
+== design 2026-12-09T22:18:26Z
+{
+  "at": "2026-12-09T22:18:25.419Z",
+  "mode": "design",
+  "db": "afldb_dev",
+  "settings": {
+    "site.frontend_design": {
+      "present": false,
+      "value": null,
+      "updatedAt": null,
+      "updatedBy": null
+    },
+    "site.frontend_theme": {
+      "present": true,
+      "value": "\"modern\"",
+      "updatedAt": "2026-12-09T04:59:04.934Z",
+      "updatedBy": 4
+    },
+    "site.frontend_layout": {
+      "present": true,
+      "value": "\"sidebar\"",
+      "updatedAt": "2026-12-09T04:59:04.934Z",
+      "updatedBy": 4
+    }
+  },
+  "designAbsentOrClassic": true
+}
+== admin-check 2026-12-09T22:18:32Z
+{
+  "at": "2026-12-09T22:18:31.023Z",
+  "database": "afldb_dev",
+  "before": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 68,
+      "not_revoked": 0,
+      "active": 0
+    },
+    "audit": [
+      {
+        "action": "admin.login",
+        "n": 68
+      },
+      {
+        "action": "admin.logout",
+        "n": 4
+      },
+      {
+        "action": "settings.design_preview_ended",
+        "n": 12
+      },
+      {
+        "action": "settings.design_preview_started",
+        "n": 125
+      }
+    ]
+  },
+  "revoked": null,
+  "after": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 68,
+      "not_revoked": 0,
+      "active": 0
+    },
+    "audit": [
+      {
+        "action": "admin.login",
+        "n": 68
+      },
+      {
+        "action": "admin.logout",
+        "n": 4
+      },
+      {
+        "action": "settings.design_preview_ended",
+        "n": 12
+      },
+      {
+        "action": "settings.design_preview_started",
+        "n": 125
+      }
+    ]
+  }
+}
+== admin-reset 2026-12-09T22:18:32Z
+reset 2026-12-09T22:18:32Z rc=0
+ready lines: 1
+-rw------- admin.email
+-rw------- admin-reset.out
+-rw------- admin.secret
+-rw------- admin.totp
+== e8-mint UvYubSGaeyAmWIKwJlR0I 2026-12-09T22:18:38Z
+E8 mint: jar usable; positive control met; blocked 0
+{
+  "mode": "mint",
+  "at": "2026-12-09T22:18:36.897Z",
+  "base": "http://localhost:3100",
+  "design": "stats-desk",
+  "expectBuild": "UvYubSGaeyAmWIKwJlR0I",
+  "blocked": [],
+  "browser": "151.0.7922.34",
+  "insecureNote": 0,
+  "startControls": 4,
+  "startClickedAt": "2026-12-09T22:19:03.618Z",
+  "navigatedByForm": false,
+  "onHome": {
+    "url": "/",
+    "bannerActive": 1,
+    "designWitness": 1
+  },
+  "request": {
+    "status": 200,
+    "build": "UvYubSGaeyAmWIKwJlR0I",
+    "worker": "1",
+    "cache": "HIT",
+    "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "banner": true,
+    "bannerActive": true,
+    "bannerValue": "active",
+    "siteDesign": "stats-desk",
+    "classicHtmlMarker": true,
+    "classicHeaderMarker": true
+  },
+  "jar": [
+    {
+      "name": "afldb_consent",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax",
+      "session": true,
+      "expiresAt": null
+    },
+    {
+      "name": "afldb_admin",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax",
+      "session": false,
+      "expiresAt": "2026-12-10T10:19:02.797Z"
+    },
+    {
+      "name": "afldb_design_preview",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax",
+      "session": false,
+      "expiresAt": "2026-12-10T00:19:03.827Z"
+    },
+    {
+      "name": "__prerender_bypass",
+      "domain": "localhost",
+      "path": "/",
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "session": true,
+      "expiresAt": null
+    }
+  ],
+  "bypassIdHash12": "f056146e57c4",
+  "jarUsable": true,
+  "pass": true,
+  "finishedAt": "2026-12-09T22:19:08.032Z"
+}
+== archive-check 2026-12-09T22:19:21Z
+archive /mnt/ssd/afldb/workspaces/i388-p1b-dev-deploy-20261209T221654Z/dev-app-UvYubSGaeyAmWIKwJlR0I.tar bytes 836106240 sha256 bc6c4614fb0c9ad7e201948f295e5cc90d1d7775e853974d66f1f85cd0c8ef6d
+dev-app-UvYubSGaeyAmWIKwJlR0I.tar: OK
+archived BUILD_ID top=UvYubSGaeyAmWIKwJlR0I standalone=UvYubSGaeyAmWIKwJlR0I; live top=UvYubSGaeyAmWIKwJlR0I standalone=UvYubSGaeyAmWIKwJlR0I; expected UvYubSGaeyAmWIKwJlR0I
+live checkout dev-v2-main 33b05485dd5b42bc8753e10efbd2d270142fd0c3
+ARCHIVE CHECK PASS
+== state 2026-12-09T22:24:24Z
+2026-12-09T22:24:23Z
+branch dev-issue-388-p1b 82572c61e73ea6bf871d8d872967dcefcb5d0017 upstream origin/claude/issue-388-p1b
+BUILD_ID standalone=zwje8pHoft6oiSNPo04k6 top=zwje8pHoft6oiSNPo04k6; record {"design":"classic","source":"env","readAt":"2026-12-09T22:21:50.391Z"}
+MainPID=3588288 ExecMainStartTimestamp=Thu 2026-12-10 09:24:06 AEDT ActiveState=active SubState=running 
+porcelain: 11 lines
+health: {"status":"ok","database":"ok","latencyMs":2}
+      2 x-afldb-worker: 1 x-afldb-build: zwje8pHoft6oiSNPo04k6 
+      2 x-afldb-worker: 2 x-afldb-build: zwje8pHoft6oiSNPo04k6 
+      2 x-afldb-worker: 3 x-afldb-build: zwje8pHoft6oiSNPo04k6 
+      2 x-afldb-worker: 4 x-afldb-build: zwje8pHoft6oiSNPo04k6 
+== e8-replay zwje8pHoft6oiSNPo04k6 2026-12-09T22:24:25Z
+E8 replay: OBSERVED survived; blocked 0
+{
+  "mode": "replay",
+  "at": "2026-12-09T22:24:24.793Z",
+  "base": "http://localhost:3100",
+  "design": "stats-desk",
+  "expectBuild": "zwje8pHoft6oiSNPo04k6",
+  "blocked": [],
+  "bypassIdHash12": "f056146e57c4",
+  "cookiesSent": [
+    "__prerender_bypass",
+    "afldb_admin",
+    "afldb_consent",
+    "afldb_design_preview"
+  ],
+  "answers": [
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "2",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.169Z"
+    },
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "1",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.481Z"
+    },
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "4",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.778Z"
+    },
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "3",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.911Z"
+    }
+  ],
+  "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "outcome": "survived",
+  "bannerValues": [
+    "active"
+  ],
+  "siteDesigns": [
+    "stats-desk"
+  ],
+  "anomaly": false,
+  "finishedAt": "2026-12-09T22:24:25.911Z"
+}
+== keys after 2026-12-09T22:24:27Z
+label after at 2026-12-09T22:24:26Z
+archived-manifest f056146e57c4
+live-manifest f056146e57c4
+previewinfo f056146e57c4 expireAt 2026-12-20T05:54:51.830Z mtime 2026-12-06T05:54:51.830Z
+live=previewinfo yes; archived=live yes
+live BUILD_ID zwje8pHoft6oiSNPo04k6
+== sdcheck alan-ruthven-174 zwje8pHoft6oiSNPo04k6 2026-12-09T22:24:35Z
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/alan-ruthven-174 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+== html 2026-12-09T22:24:37Z
+{
+  "at": "2026-12-09T22:24:37.127Z",
+  "base": "http://localhost:3100",
+  "buildId": "zwje8pHoft6oiSNPo04k6",
+  "browser": {
+    "name": "chromium",
+    "version": "151.0.7922.34"
+  },
+  "reference": "p1b/results/fonts-be3591b2/e1/html-compare.json (cand)",
+  "routes": [
+    {
+      "name": "home",
+      "path": "/",
+      "audience": "public",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "1",
+      "bytes": 44158,
+      "rawSha256": "a49c8e59a3f26c7d31406cb500a5f3a0d3d77ce13e33161e11054a6838470ed5",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false,
+        "stylesheetLinks": 4
+      },
+      "classic": true,
+      "normSha256": "7922f51116fa2ef5dbad2f0dacf78b74a304cfc97280612b9c8190d8cf1208a6",
+      "candNormSha256": "7922f51116fa2ef5dbad2f0dacf78b74a304cfc97280612b9c8190d8cf1208a6",
+      "equalToP1bCandidate": true
+    },
+    {
+      "name": "about",
+      "path": "/about",
+      "audience": "public",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=31536000",
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "1",
+      "bytes": 26528,
+      "rawSha256": "0e75616dc19409dadf6fc60f3a8edbe8939263c29680685100540656c2c976ab",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false,
+        "stylesheetLinks": 4
+      },
+      "classic": true,
+      "normSha256": "413043a9e3e86c00d148f204c2dd7e24d0e913de14a65123bc8885a032cff672",
+      "candNormSha256": "413043a9e3e86c00d148f204c2dd7e24d0e913de14a65123bc8885a032cff672",
+      "equalToP1bCandidate": true
+    },
+    {
+      "name": "beta",
+      "path": "/beta",
+      "audience": "anon",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "1",
+      "bytes": 24885,
+      "rawSha256": "253907cf9ac5cbdd98f6397244dc3b52327d2315bee1eb29679a5233364c44e3",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false,
+        "stylesheetLinks": 4
+      },
+      "classic": true,
+      "normSha256": "43fe5dd1b23e928601c6b8d0256f31d62558f5c614399caca5eb216de5f2936c",
+      "candNormSha256": "43fe5dd1b23e928601c6b8d0256f31d62558f5c614399caca5eb216de5f2936c",
+      "equalToP1bCandidate": true
+    },
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "audience": "anon",
+      "expect": 200,
+      "status": 200,
+      "statusOk": true,
+      "cache": null,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "1",
+      "bytes": 24174,
+      "rawSha256": "a02e1df6bf5b1b6fce8fb6393a4de0c4822dddc46f713480beeb6bf2dbd50a3f",
+      "witness": {
+        "classicHtmlMarker": true,
+        "classicHeaderMarker": true,
+        "siteDesignMarker": null,
+        "previewBanner": false,
+        "stylesheetLinks": 4
+      },
+      "classic": true,
+      "normSha256": "e628252876c4366258373df548bcf3de7f220cf2a67a93d15c59e29b89ad0494",
+      "candNormSha256": "e628252876c4366258373df548bcf3de7f220cf2a67a93d15c59e29b89ad0494",
+      "equalToP1bCandidate": true
+    }
+  ],
+  "pass": true,
+  "infoAllEqualToP1bCandidate": true
+}
+== pw pw-suite AFLDB_E2E_PREVIEW_DESIGN=stats-desk -- --project=site-design-preview --reporter=list 2026-12-09T22:24:47Z
+
+Running 8 tests using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.4s)
+  ✓  2 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:325:7 › site design preview (P1a) › start (stats-desk): full load, banner active, preview document private and no-store, cookies recorded (1.7s)
+  ✓  3 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:359:7 › site design preview (P1a) › banner is also present on staff screens while Draft Mode is on, and they carry no design (972ms)
+  ✓  4 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:371:7 › site design preview (P1a) › Exit: full load, no banner, both cookies gone (1.0s)
+  ✓  5 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:388:7 › site design preview (P1a) › claim expiry: a valid forged claim keeps the preview, an expired one shows "ended" after reload (2.0s)
+  ✓  6 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:426:7 › site design preview (P1a) › soft navigation after Exit to a page viewed in preview shows no witness (5.4 item 5) (2.3s)
+  ✓  7 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:460:7 › site design preview (P1a) › cross-origin replay of the start Server Action is refused and sets no preview cookie (585ms)
+  ✓  8 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:530:7 › site design preview (P1a) › staff screens carry no design; unmatched /admin and /beta URLs 404 inside the Classic frame (2.5s)
+
+  8 passed (15.1s)
+== pw pw-signout AFLDB_E2E_PREVIEW_DESIGN=stats-desk -- --project=setup --reporter=list 2026-12-09T22:25:46Z
+
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.3s)
+
+  1 passed (2.3s)
+== pw pw-signout AFLDB_E2E_PREVIEW_DESIGN=stats-desk -- --project=site-design-signout --no-deps --reporter=list 2026-12-09T22:26:08Z
+
+Running 1 test using 1 worker
+
+  ✓  1 [site-design-signout] › tests/admin-nav/site-design-preview.spec.ts:570:7 › site design sign-out @signout › sign-out while previewing ends in a full load, clears both cookies, leaves no witness @signout (3.3s)
+
+  1 passed (4.4s)
+== design 2026-12-09T22:26:40Z
+{
+  "at": "2026-12-09T22:26:39.501Z",
+  "mode": "design",
+  "db": "afldb_dev",
+  "settings": {
+    "site.frontend_design": {
+      "present": false,
+      "value": null,
+      "updatedAt": null,
+      "updatedBy": null
+    },
+    "site.frontend_theme": {
+      "present": true,
+      "value": "\"modern\"",
+      "updatedAt": "2026-12-09T04:59:04.934Z",
+      "updatedBy": 4
+    },
+    "site.frontend_layout": {
+      "present": true,
+      "value": "\"sidebar\"",
+      "updatedAt": "2026-12-09T04:59:04.934Z",
+      "updatedBy": 4
+    }
+  },
+  "designAbsentOrClassic": true
+}
+== pw pw-classic (C4 classic) 2026-12-09T22:27:15Z
+
+Running 19 tests using 1 worker
+
+  ✓   1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.4s)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (6.9s)
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (6.9s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles (9.2s)
+  ✓   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles (8.6s)
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓   8 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (6.9s)
+  ✓   9 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (6.8s)
+  ✓  10 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles (9.0s)
+  ✓  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles (8.0s)
+  -  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  13 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓  14 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (6.7s)
+  ✓  15 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (6.7s)
+  ✓  16 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles (8.3s)
+  ✓  17 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles (7.1s)
+  -  18 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  19 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+
+  6 skipped
+  13 passed (1.6m)
+== pw pw-preview (C4 preview) 2026-12-09T22:29:17Z
+
+Running 7 tests using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.3s)
+  ✓  2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored light: screenshots and computed styles (5.2s)
+  ✓  3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored dark: screenshots and computed styles (3.8s)
+  ✓  4 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored light: screenshots and computed styles (4.8s)
+  ✓  5 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored dark: screenshots and computed styles (3.9s)
+  ✓  6 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored light: screenshots and computed styles (4.9s)
+  ✓  7 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [preview:stats-desk] routes, stored dark: screenshots and computed styles (3.7s)
+
+  7 passed (31.9s)
+== styles pw-classic 2026-12-09T22:30:12Z
+candVsP10: 0/78 equal; differing: about__1440x900__dark, about__1440x900__light, about__390x844__dark, about__390x844__light, about__834x1112__dark, about__834x1112__light, admin-login__1440x900__dark, admin-login__1440x900__light ...
+baseVsP10: 0/78 equal; differing: about__1440x900__dark, about__1440x900__light, about__390x844__dark, about__390x844__light, about__834x1112__dark, about__834x1112__light, admin-login__1440x900__dark, admin-login__1440x900__light ...
+candVsBase: 24/78 equal; differing: admin-settings__1440x900__dark, admin-settings__1440x900__light, admin-settings__390x844__dark, admin-settings__390x844__light, admin-settings__834x1112__dark, admin-settings__834x1112__light, admin__1440x900__dark, admin__1440x900__light ...
+bannerVsNoBanner: 0/24 equal; differing: home__1440x900__light, about__1440x900__light, admin-login__1440x900__light, beta__1440x900__light, home__1440x900__dark, about__1440x900__dark, admin-login__1440x900__dark, beta__1440x900__dark ...
+counts: {"baseline":78,"cand":24,"base":78,"candBanner":24}
+== revoke 2026-12-09T22:30:37Z
+{
+  "at": "2026-12-09T22:30:36.818Z",
+  "database": "afldb_dev",
+  "before": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 73,
+      "not_revoked": 4,
+      "active": 4
+    },
+    "audit": [
+      {
+        "action": "admin.login",
+        "n": 73
+      },
+      {
+        "action": "admin.logout",
+        "n": 5
+      },
+      {
+        "action": "settings.design_preview_ended",
+        "n": 15
+      },
+      {
+        "action": "settings.design_preview_started",
+        "n": 137
+      }
+    ]
+  },
+  "revoked": 4,
+  "after": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 73,
+      "not_revoked": 0,
+      "active": 0
+    },
+    "audit": [
+      {
+        "action": "admin.login",
+        "n": 73
+      },
+      {
+        "action": "admin.logout",
+        "n": 5
+      },
+      {
+        "action": "settings.design_preview_ended",
+        "n": 15
+      },
+      {
+        "action": "settings.design_preview_started",
+        "n": 137
+      }
+    ]
+  }
+}
+== search 2026-12-09T22:19:00Z 2026-12-09T22:30:38Z
+{
+  "at": "2026-12-09T22:30:37.402Z",
+  "mode": "search",
+  "db": "afldb_dev",
+  "tag": "afldb-issue388-p1b-dev",
+  "tagged": 0,
+  "since": "2026-12-09T22:19:00Z",
+  "allRowsSince": 0
+}
+== shred 2026-12-09T22:30:38Z
+secret dir removed
+saved browser state present: no
+== listeners 2026-12-09T22:30:39Z
+127.0.0.1:3100 users:(("node",pid=3588288,fd=25))
+chromium/playwright processes: 0

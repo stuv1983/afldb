@@ -1,0 +1,10 @@
+status 200 200 rows 542 557
+loaded A IBM Plex Mono|400|normal; IBM Plex Sans|400|normal; IBM Plex Sans|500|normal; IBM Plex Sans|600|normal; Newsreader|200 800|normal
+loaded B IBM Plex Mono|400|normal; IBM Plex Sans|400|normal; IBM Plex Sans|500|normal; IBM Plex Sans|600|normal; Newsreader|200 800|normal
+body/3/1/0/1/2/1 p section-note | 39 vs 58.5 p | "IBM Plex Sans" 400 13px | "IBM Plex Sans" 400 13px | "Live in this release: Classic (build -dNVMLsdl-asz" "Live in this release: Classic (build qDQD4WJ0ktgSk"
+body/3/1/0/1/2/6/0/1 button btn btn-secondary | 42 vs 0 input | "IBM Plex Sans" 500 13px | Arial 400 13.3333px | "Preview Classic" ""
+body/3/1/0/1/2/6/1/1 button btn btn-secondary | 42 vs 0 input | "IBM Plex Sans" 500 13px | Arial 400 13.3333px | "Preview Footy Record" ""
+body/3/1/0/1/2/6/2/1 button btn btn-secondary | 42 vs 0 input | "IBM Plex Sans" 500 13px | Arial 400 13.3333px | "Preview Stats Desk" ""
+body/3/1/0/1/2/6/3/1 button btn btn-secondary | 42 vs 0 input | "IBM Plex Sans" 500 13px | Arial 400 13.3333px | "Preview Club Archive" ""
+body/9 script  | 0 vs 0 next-route-announcer | "IBM Plex Sans" 400 14px | "IBM Plex Sans" 400 14px | "self.__next_f.push([1,\"1:\\\"$Sreact.fragment\\\"\\n4:I" ""
+differing rows 12 leaf 6 only-in-A 1

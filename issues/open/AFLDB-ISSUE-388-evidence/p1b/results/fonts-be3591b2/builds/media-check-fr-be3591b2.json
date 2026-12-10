@@ -1,0 +1,1229 @@
+{
+ "repo": "/mnt/ssd/afldb-i388-p1b-fr-20261209T0057Z/repo",
+ "buildId": "KxkEFb1s2UXlk9ui_y3bX",
+ "media": {
+  "total": 49,
+  "committed": 28,
+  "other": [
+   "11c4c3cba9a7e226-s.woff2",
+   "26d4368bf94c0ec4-s.p.woff2",
+   "2801417b65625cf5-s.woff2",
+   "28793f5c5e3d822d-s.woff2",
+   "36bf3e92c0d6f837-s.woff2",
+   "5611c55482296524-s.p.woff2",
+   "58f386aa6b1a2a92-s.woff2",
+   "665e920483964785-s.woff2",
+   "7088c2b12ccac062-s.woff2",
+   "7b19b489dc6743ba-s.woff2",
+   "82179190dde1591d-s.woff2",
+   "a850a10de48942a7-s.woff2",
+   "af5dd2b5d3f396f3-s.p.woff2",
+   "b3bf17a9041d9433-s.woff2",
+   "bfede01fd09039d8-s.woff2",
+   "c9c3823090ec8b55-s.woff2",
+   "cdec7fa3927eb560-s.p.woff2",
+   "d51fd126416ee4c8-s.woff2",
+   "dc4d8d7cae82600c-s.woff2",
+   "ef4d5661765d0e49-s.woff2",
+   "f198ae9a2620d439-s.woff2"
+  ]
+ },
+ "committedFilesEmitted": [
+  "barlow-condensed/barlow-condensed-latin-600-normal.woff2",
+  "barlow-condensed/barlow-condensed-latin-700-normal.woff2",
+  "barlow-condensed/barlow-condensed-latin-800-normal.woff2",
+  "barlow/barlow-latin-400-normal.woff2",
+  "barlow/barlow-latin-500-normal.woff2",
+  "barlow/barlow-latin-600-normal.woff2",
+  "courier-prime/courier-prime-latin-400-normal.woff2",
+  "courier-prime/courier-prime-latin-700-normal.woff2",
+  "ibm-plex-mono/IBMPlexMono-Medium-Latin1.woff2",
+  "ibm-plex-mono/IBMPlexMono-Medium-Pi.woff2",
+  "ibm-plex-mono/IBMPlexMono-Regular-Latin1.woff2",
+  "ibm-plex-mono/IBMPlexMono-Regular-Pi.woff2",
+  "ibm-plex-mono/IBMPlexMono-SemiBold-Latin1.woff2",
+  "ibm-plex-mono/IBMPlexMono-SemiBold-Pi.woff2",
+  "ibm-plex-sans/IBMPlexSans-Bold-Latin1.woff2",
+  "ibm-plex-sans/IBMPlexSans-Bold-Pi.woff2",
+  "ibm-plex-sans/IBMPlexSans-Medium-Latin1.woff2",
+  "ibm-plex-sans/IBMPlexSans-Medium-Pi.woff2",
+  "ibm-plex-sans/IBMPlexSans-Regular-Latin1.woff2",
+  "ibm-plex-sans/IBMPlexSans-Regular-Pi.woff2",
+  "ibm-plex-sans/IBMPlexSans-SemiBold-Latin1.woff2",
+  "ibm-plex-sans/IBMPlexSans-SemiBold-Pi.woff2",
+  "libre-caslon-text/libre-caslon-text-latin-400-italic.woff2",
+  "libre-caslon-text/libre-caslon-text-latin-400-normal.woff2",
+  "libre-caslon-text/libre-caslon-text-latin-700-normal.woff2",
+  "libre-franklin/libre-franklin-latin-wght-normal.woff2",
+  "source-serif-4/SourceSerif4SmText-Regular.ttf.woff2",
+  "source-serif-4/SourceSerif4SmText-Semibold.ttf.woff2"
+ ],
+ "committedFilesMissing": [],
+ "designFacesNotOnCommittedFile": [],
+ "committedFilesUnderClassicFamily": [],
+ "classicFamilies": [
+  "IBM Plex Mono 400 normal",
+  "IBM Plex Mono 500 normal",
+  "IBM Plex Sans 400 normal",
+  "IBM Plex Sans 500 normal",
+  "IBM Plex Sans 600 normal",
+  "Newsreader 200 800 normal"
+ ],
+ "fallbackFaces": [
+  "Newsreader Fallback: local(\"Times New Roman\") size-adjust 105.48%",
+  "IBM Plex Sans Fallback: local(\"Arial\") size-adjust 101.17%",
+  "IBM Plex Mono Fallback: local(\"Arial\") size-adjust 134.59%",
+  "Barlow Condensed Fallback: local(\"Arial\") size-adjust 80.75%",
+  "Barlow Fallback: local(\"Arial\") size-adjust 96.96%",
+  "Source Serif 4 Fallback: local(\"Times New Roman\") size-adjust 115.81%",
+  "AFLDB Stats Sans Fallback: local(\"Arial\") size-adjust 101.13%",
+  "AFLDB Stats Mono Fallback: local(\"Arial\") size-adjust 131.49%",
+  "Libre Caslon Text Fallback: local(\"Times New Roman\") size-adjust 117.57%",
+  "Libre Franklin Fallback: local(\"Arial\") size-adjust 102.61%",
+  "Courier Prime Fallback: local(\"Arial\") size-adjust 131.41%"
+ ],
+ "designFaces": [
+  "Barlow Condensed 600 normal -> barlow-condensed/barlow-condensed-latin-600-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Barlow Condensed 700 normal -> barlow-condensed/barlow-condensed-latin-700-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Barlow Condensed 800 normal -> barlow-condensed/barlow-condensed-latin-800-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Barlow 400 normal -> barlow/barlow-latin-400-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Barlow 500 normal -> barlow/barlow-latin-500-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Barlow 600 normal -> barlow/barlow-latin-600-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Source Serif 4 400 normal -> source-serif-4/SourceSerif4SmText-Regular.ttf.woff2 []",
+  "Source Serif 4 600 normal -> source-serif-4/SourceSerif4SmText-Semibold.ttf.woff2 []",
+  "AFLDB Stats Sans 400 normal -> ibm-plex-sans/IBMPlexSans-Regular-Latin1.woff2 [u+0000,u+000d,u+0020-007e,u+00]",
+  "AFLDB Stats Sans 500 normal -> ibm-plex-sans/IBMPlexSans-Medium-Latin1.woff2 [u+0000,u+000d,u+0020-007e,u+00]",
+  "AFLDB Stats Sans 600 normal -> ibm-plex-sans/IBMPlexSans-SemiBold-Latin1.woff2 [u+0000,u+000d,u+0020-007e,u+00]",
+  "AFLDB Stats Sans 700 normal -> ibm-plex-sans/IBMPlexSans-Bold-Latin1.woff2 [u+0000,u+000d,u+0020-007e,u+00]",
+  "AFLDB Stats Sans 400 normal -> ibm-plex-sans/IBMPlexSans-Regular-Pi.woff2 [u+0e3f,u+2032-2033,u+2070,u+20]",
+  "AFLDB Stats Sans 500 normal -> ibm-plex-sans/IBMPlexSans-Medium-Pi.woff2 [u+0e3f,u+2032-2033,u+2070,u+20]",
+  "AFLDB Stats Sans 600 normal -> ibm-plex-sans/IBMPlexSans-SemiBold-Pi.woff2 [u+0e3f,u+2032-2033,u+2070,u+20]",
+  "AFLDB Stats Sans 700 normal -> ibm-plex-sans/IBMPlexSans-Bold-Pi.woff2 [u+0e3f,u+2032-2033,u+2070,u+20]",
+  "AFLDB Stats Mono 400 normal -> ibm-plex-mono/IBMPlexMono-Regular-Latin1.woff2 [u+0020-007e,u+00a0-00ff,u+0131]",
+  "AFLDB Stats Mono 500 normal -> ibm-plex-mono/IBMPlexMono-Medium-Latin1.woff2 [u+0020-007e,u+00a0-00ff,u+0131]",
+  "AFLDB Stats Mono 600 normal -> ibm-plex-mono/IBMPlexMono-SemiBold-Latin1.woff2 [u+0020-007e,u+00a0-00ff,u+0131]",
+  "AFLDB Stats Mono 400 normal -> ibm-plex-mono/IBMPlexMono-Regular-Pi.woff2 [u+03c0,u+0e3f,u+2000-200d,u+20]",
+  "AFLDB Stats Mono 500 normal -> ibm-plex-mono/IBMPlexMono-Medium-Pi.woff2 [u+03c0,u+0e3f,u+2000-200d,u+20]",
+  "AFLDB Stats Mono 600 normal -> ibm-plex-mono/IBMPlexMono-SemiBold-Pi.woff2 [u+03c0,u+0e3f,u+2000-200d,u+20]",
+  "Libre Caslon Text 400 normal -> libre-caslon-text/libre-caslon-text-latin-400-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Libre Caslon Text 700 normal -> libre-caslon-text/libre-caslon-text-latin-700-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Libre Caslon Text 400 italic -> libre-caslon-text/libre-caslon-text-latin-400-italic.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Libre Franklin 400 normal -> libre-franklin/libre-franklin-latin-wght-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Libre Franklin 500 normal -> libre-franklin/libre-franklin-latin-wght-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Libre Franklin 600 normal -> libre-franklin/libre-franklin-latin-wght-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Courier Prime 400 normal -> courier-prime/courier-prime-latin-400-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]",
+  "Courier Prime 700 normal -> courier-prime/courier-prime-latin-700-normal.woff2 [u+00??,u+0131,u+0152-0153,u+02]"
+ ],
+ "mediaDetail": [
+  {
+   "file": "04da93c7080f068d.woff2",
+   "bytes": 9324,
+   "sha256": "3b52c2fd8715cb8526823a8d425ebc369b716c8232f5092cf38dce305b73676a",
+   "committed": "ibm-plex-sans/IBMPlexSans-Regular-Pi.woff2"
+  },
+  {
+   "file": "111c93f1bc244164-s.woff2",
+   "bytes": 11192,
+   "sha256": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
+   "committed": "courier-prime/courier-prime-latin-400-normal.woff2"
+  },
+  {
+   "file": "11c4c3cba9a7e226-s.woff2",
+   "bytes": 3972,
+   "sha256": "7aa405510f9da1e3b14fe24425d2b0f4123fbece19596bd9e50a76f5c85a7054",
+   "committed": null
+  },
+  {
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "bytes": 40240,
+   "sha256": "056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818",
+   "committed": null
+  },
+  {
+   "file": "2801417b65625cf5-s.woff2",
+   "bytes": 25868,
+   "sha256": "ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405",
+   "committed": null
+  },
+  {
+   "file": "28793f5c5e3d822d-s.woff2",
+   "bytes": 25408,
+   "sha256": "5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a",
+   "committed": null
+  },
+  {
+   "file": "2958cf4a2c0eb5fc.woff2",
+   "bytes": 9436,
+   "sha256": "bb7bce6ef43e051b949051fd5fc1cb669fdaa78f38452c6e90c0e49182c3332e",
+   "committed": "ibm-plex-sans/IBMPlexSans-Bold-Pi.woff2"
+  },
+  {
+   "file": "2eebb590c12a237a-s.woff2",
+   "bytes": 22736,
+   "sha256": "8251b7fc61b580c2f52550fa69b3c49fb94fc333815ad301ca6b1f6d15420f85",
+   "committed": "ibm-plex-sans/IBMPlexSans-SemiBold-Latin1.woff2"
+  },
+  {
+   "file": "36bf3e92c0d6f837-s.woff2",
+   "bytes": 8872,
+   "sha256": "ded8ac6ac2369f6cdc3b8f55b172e02bfcd3ab6b92744e40b477e2a978db03c2",
+   "committed": null
+  },
+  {
+   "file": "423ce9d9f483a10e-s.woff2",
+   "bytes": 17544,
+   "sha256": "e8993d946649b9d01abb1ed06d574b19d8ea3e66b5c3948602db335c44c18e56",
+   "committed": "ibm-plex-mono/IBMPlexMono-Regular-Latin1.woff2"
+  },
+  {
+   "file": "437e5f23c97e320c-s.woff2",
+   "bytes": 14888,
+   "sha256": "e3e520cb7468f2efd60bc2ce96694567c3312f4ef414fffbe605e3ad146b24e6",
+   "committed": "barlow-condensed/barlow-condensed-latin-700-normal.woff2"
+  },
+  {
+   "file": "55be1bbc47e60b37-s.woff2",
+   "bytes": 78116,
+   "sha256": "7319c123b0fff47c066dbdc4691b29cfc46899779634332bd79e5afe3afa8e1c",
+   "committed": "source-serif-4/SourceSerif4SmText-Regular.ttf.woff2"
+  },
+  {
+   "file": "5611c55482296524-s.p.woff2",
+   "bytes": 58152,
+   "sha256": "2a69ec1c0fb79a464de0e19957cdb3a65b5f626d85fffd164f9de557d3a64878",
+   "committed": null
+  },
+  {
+   "file": "58f386aa6b1a2a92-s.woff2",
+   "bytes": 4348,
+   "sha256": "c6f09ee0e0a24b7c85ecb2a601eb99332f65b1f6b37c31e0bbe73fb307625eca",
+   "committed": null
+  },
+  {
+   "file": "59038a4ed9868b43-s.woff2",
+   "bytes": 17872,
+   "sha256": "b7acd05041ab65f3b7039e218ddd893065e11a07e85ea85019473152a51b6b7d",
+   "committed": "ibm-plex-mono/IBMPlexMono-SemiBold-Latin1.woff2"
+  },
+  {
+   "file": "5ac9cb1ffbe92518-s.woff2",
+   "bytes": 21504,
+   "sha256": "098277f28ccff8b6128068edc357d59cb9cb3d4e3d15d77e7757c85ba1162c73",
+   "committed": "ibm-plex-sans/IBMPlexSans-Bold-Latin1.woff2"
+  },
+  {
+   "file": "5fb5c05ff73c0616-s.woff2",
+   "bytes": 14844,
+   "sha256": "5bc49d41f32810a114765314392332ce2acae2276635eee265a50319a12c1b49",
+   "committed": "barlow-condensed/barlow-condensed-latin-600-normal.woff2"
+  },
+  {
+   "file": "60c9b95e8d9e49be-s.woff2",
+   "bytes": 15832,
+   "sha256": "488b58098126c00b8fa77f4d58b0a4bc982e81e4c83323c1a73d9f1a67c15971",
+   "committed": "barlow/barlow-latin-600-normal.woff2"
+  },
+  {
+   "file": "61d96c4884191721-s.woff2",
+   "bytes": 15656,
+   "sha256": "7a686e76312866b7d506c103e51a829d4c96a0b4576835128d3b7b53801c095a",
+   "committed": "barlow/barlow-latin-400-normal.woff2"
+  },
+  {
+   "file": "665e920483964785-s.woff2",
+   "bytes": 36328,
+   "sha256": "fe52554ab1cd7dd9704db81572f45ef0eb122679c35bbbbc728baf701033b727",
+   "committed": null
+  },
+  {
+   "file": "7088c2b12ccac062-s.woff2",
+   "bytes": 11852,
+   "sha256": "a61f9c4ae3b99795bd673ff0204b8f4e9adad39931e1da9470f216099771db34",
+   "committed": null
+  },
+  {
+   "file": "721fbfdd69c5b7c9-s.woff2",
+   "bytes": 17868,
+   "sha256": "41201b658a328b9d00368215c2f1102770f80b15952ab82631e4006255e6365d",
+   "committed": "ibm-plex-mono/IBMPlexMono-Medium-Latin1.woff2"
+  },
+  {
+   "file": "79f0f365efbf4f90-s.woff2",
+   "bytes": 14764,
+   "sha256": "89eec21b1a1d6fd579d3e3c518901c5a6e3579e0e7a4f8b2f17b1473117bc30d",
+   "committed": "barlow-condensed/barlow-condensed-latin-800-normal.woff2"
+  },
+  {
+   "file": "7b19b489dc6743ba-s.woff2",
+   "bytes": 19684,
+   "sha256": "c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e",
+   "committed": null
+  },
+  {
+   "file": "80be94e2e7e2442e.woff2",
+   "bytes": 13872,
+   "sha256": "1637166246d386507b1351d59ddda93b732f781d06c0a6574e486104a00897b1",
+   "committed": "ibm-plex-mono/IBMPlexMono-SemiBold-Pi.woff2"
+  },
+  {
+   "file": "82179190dde1591d-s.woff2",
+   "bytes": 5472,
+   "sha256": "77eabc24c693d98b54dff97ca5052da0f7a24e69b797193a0b6a1ea094c56c92",
+   "committed": null
+  },
+  {
+   "file": "828e2958d60bafae-s.woff2",
+   "bytes": 11588,
+   "sha256": "06622415713b4150c18f4489db7c8850300d9f3e55051fc78ed33dca88c5ff08",
+   "committed": "courier-prime/courier-prime-latin-700-normal.woff2"
+  },
+  {
+   "file": "8bcb0c507a7ae89b.woff2",
+   "bytes": 9664,
+   "sha256": "1beaaee0bfa91cf0d77e4f0b43f9bf12a1364f7cc3af05fa14f857297f2552e6",
+   "committed": "ibm-plex-sans/IBMPlexSans-SemiBold-Pi.woff2"
+  },
+  {
+   "file": "92daa4d0098aa288-s.woff2",
+   "bytes": 29336,
+   "sha256": "d21d1545591ddfa2ce9c208879298e9086b1a8dba7c81d50b686c70a259e91e8",
+   "committed": "libre-franklin/libre-franklin-latin-wght-normal.woff2"
+  },
+  {
+   "file": "9f41718d150bc1ae.woff2",
+   "bytes": 13968,
+   "sha256": "92bd18415e8c43a2569f615e4e84a94b1b1c4e0377ba9d8f4d894bbf6ffcc39d",
+   "committed": "ibm-plex-mono/IBMPlexMono-Medium-Pi.woff2"
+  },
+  {
+   "file": "a41112ed912a3941.woff2",
+   "bytes": 13780,
+   "sha256": "b8002770aa636f544ba43e124da6a227301769754f295eae26e16475b469c767",
+   "committed": "ibm-plex-mono/IBMPlexMono-Regular-Pi.woff2"
+  },
+  {
+   "file": "a79b36546e861154.woff2",
+   "bytes": 19576,
+   "sha256": "33a3280b9c3adb725a9e4199a0ed10403eb0378f334cb6aea066dc2d4ba938a2",
+   "committed": "libre-caslon-text/libre-caslon-text-latin-400-italic.woff2"
+  },
+  {
+   "file": "a850a10de48942a7-s.woff2",
+   "bytes": 2892,
+   "sha256": "ca434d24cfdf35f0ee4c1fd8c7f7d77ac3e7ac8656423b14ba0bd4a80f9acd90",
+   "committed": null
+  },
+  {
+   "file": "a913b0e2a0a190ad-s.woff2",
+   "bytes": 21300,
+   "sha256": "bdb53f2af84b15e0a742428f5e199dacc3e6fd60776f0aebd9f700e2c97c960f",
+   "committed": "ibm-plex-sans/IBMPlexSans-Regular-Latin1.woff2"
+  },
+  {
+   "file": "ae2a60bf99189cd7.woff2",
+   "bytes": 9600,
+   "sha256": "61c22214682a80c430458cda6a1b7f8c32fd46bb2bc03b405fb50fa6fdd58a2c",
+   "committed": "ibm-plex-sans/IBMPlexSans-Medium-Pi.woff2"
+  },
+  {
+   "file": "af5dd2b5d3f396f3-s.p.woff2",
+   "bytes": 10056,
+   "sha256": "f17f51948d10b67d907393ccbac551912f2c2bd2c5af19be3aabe2f456f8fe54",
+   "committed": null
+  },
+  {
+   "file": "b0bb26939bb40fdb-s.woff2",
+   "bytes": 15640,
+   "sha256": "80e7dc5605dd451bb9b092d7f46704f08bf39d2866cb981aa8caddc016716aed",
+   "committed": "barlow/barlow-latin-500-normal.woff2"
+  },
+  {
+   "file": "b3bf17a9041d9433-s.woff2",
+   "bytes": 9612,
+   "sha256": "526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd",
+   "committed": null
+  },
+  {
+   "file": "b3d29e029a4be84c-s.woff2",
+   "bytes": 22304,
+   "sha256": "668a0d9eabbfac0925f431988f56222b8b989ad66a0a78e91bc5889f73fe274a",
+   "committed": "ibm-plex-sans/IBMPlexSans-Medium-Latin1.woff2"
+  },
+  {
+   "file": "bde84f5436717993-s.woff2",
+   "bytes": 16984,
+   "sha256": "1471d8a9f22ba5c42c597c2dc582030297027d3e4c3b59a55aec81678f80485b",
+   "committed": "libre-caslon-text/libre-caslon-text-latin-400-normal.woff2"
+  },
+  {
+   "file": "bfede01fd09039d8-s.woff2",
+   "bytes": 4004,
+   "sha256": "4010f58bc2759100ae409dbcb1b6490ab3ae8bf040d5787be29dd9cf7f10ea32",
+   "committed": null
+  },
+  {
+   "file": "c9c3823090ec8b55-s.woff2",
+   "bytes": 16296,
+   "sha256": "a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8",
+   "committed": null
+  },
+  {
+   "file": "cabf0239da373658-s.woff2",
+   "bytes": 81544,
+   "sha256": "208788afae313d15cc9a1ce4b66e8931585d3fcffbac136eb0b926d603b56b15",
+   "committed": "source-serif-4/SourceSerif4SmText-Semibold.ttf.woff2"
+  },
+  {
+   "file": "cdec7fa3927eb560-s.p.woff2",
+   "bytes": 10016,
+   "sha256": "52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c",
+   "committed": null
+  },
+  {
+   "file": "d51fd126416ee4c8-s.woff2",
+   "bytes": 8780,
+   "sha256": "e2318e4993a9cd4a2aad0eb1798c41d8bddec6ee7850f627e44653c15712a2b6",
+   "committed": null
+  },
+  {
+   "file": "dbdc01c23a00f505-s.woff2",
+   "bytes": 17292,
+   "sha256": "7dc7dc90fb6e140dcdfbfd85aae2bab1f368a448be129fecb953a8290501cef8",
+   "committed": "libre-caslon-text/libre-caslon-text-latin-700-normal.woff2"
+  },
+  {
+   "file": "dc4d8d7cae82600c-s.woff2",
+   "bytes": 2956,
+   "sha256": "5dfe096c2fc37fc780e3a061c753d1ad4aacf4749fee104d08713f4a167913a1",
+   "committed": null
+  },
+  {
+   "file": "ef4d5661765d0e49-s.woff2",
+   "bytes": 4336,
+   "sha256": "311098be73eac339128f0b5a6e33d72645b6f87488541fdf467c402152d297fd",
+   "committed": null
+  },
+  {
+   "file": "f198ae9a2620d439-s.woff2",
+   "bytes": 5464,
+   "sha256": "c9507256e987c507ba0f36631978e3d898933ecfabc893560fa4473d9ce19b97",
+   "committed": null
+  }
+ ],
+ "faces": [
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader",
+   "weight": "200 800",
+   "style": "normal",
+   "file": "7088c2b12ccac062-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0102-0103,u+0110-0111,u+0128",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader",
+   "weight": "200 800",
+   "style": "normal",
+   "file": "665e920483964785-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader",
+   "weight": "200 800",
+   "style": "normal",
+   "file": "5611c55482296524-s.p.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Times New Roman\")",
+   "range": "",
+   "sizeAdjust": "105.48%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "7b19b489dc6743ba-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "28793f5c5e3d822d-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0301,u+0400-045f,u+0490-0491",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "c9c3823090ec8b55-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0370-0377,u+037a-037f,u+0384",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "b3bf17a9041d9433-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0102-0103,u+0110-0111,u+0128",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "2801417b65625cf5-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "7b19b489dc6743ba-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "28793f5c5e3d822d-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0301,u+0400-045f,u+0490-0491",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "c9c3823090ec8b55-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0370-0377,u+037a-037f,u+0384",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "b3bf17a9041d9433-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0102-0103,u+0110-0111,u+0128",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "2801417b65625cf5-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "7b19b489dc6743ba-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "28793f5c5e3d822d-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0301,u+0400-045f,u+0490-0491",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "c9c3823090ec8b55-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0370-0377,u+037a-037f,u+0384",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "b3bf17a9041d9433-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0102-0103,u+0110-0111,u+0128",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "2801417b65625cf5-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "101.17%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "58f386aa6b1a2a92-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "82179190dde1591d-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0301,u+0400-045f,u+0490-0491",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "dc4d8d7cae82600c-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+2000-2001,u+2004-2008,u+200a",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "11c4c3cba9a7e226-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0102-0103,u+0110-0111,u+0128",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "d51fd126416ee4c8-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "cdec7fa3927eb560-s.p.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "ef4d5661765d0e49-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "f198ae9a2620d439-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0301,u+0400-045f,u+0490-0491",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "a850a10de48942a7-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+2000-2001,u+2004-2008,u+200a",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "bfede01fd09039d8-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0102-0103,u+0110-0111,u+0128",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "36bf3e92c0d6f837-s.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "af5dd2b5d3f396f3-s.p.woff2",
+   "committed": null,
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "134.59%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow Condensed",
+   "weight": "600",
+   "style": "normal",
+   "file": "5fb5c05ff73c0616-s.woff2",
+   "committed": "barlow-condensed/barlow-condensed-latin-600-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow Condensed",
+   "weight": "700",
+   "style": "normal",
+   "file": "437e5f23c97e320c-s.woff2",
+   "committed": "barlow-condensed/barlow-condensed-latin-700-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow Condensed",
+   "weight": "800",
+   "style": "normal",
+   "file": "79f0f365efbf4f90-s.woff2",
+   "committed": "barlow-condensed/barlow-condensed-latin-800-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow Condensed Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "80.75%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow",
+   "weight": "400",
+   "style": "normal",
+   "file": "61d96c4884191721-s.woff2",
+   "committed": "barlow/barlow-latin-400-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow",
+   "weight": "500",
+   "style": "normal",
+   "file": "b0bb26939bb40fdb-s.woff2",
+   "committed": "barlow/barlow-latin-500-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow",
+   "weight": "600",
+   "style": "normal",
+   "file": "60c9b95e8d9e49be-s.woff2",
+   "committed": "barlow/barlow-latin-600-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Barlow Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "96.96%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Source Serif 4",
+   "weight": "400",
+   "style": "normal",
+   "file": "55be1bbc47e60b37-s.woff2",
+   "committed": "source-serif-4/SourceSerif4SmText-Regular.ttf.woff2",
+   "local": null,
+   "range": "",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Source Serif 4",
+   "weight": "600",
+   "style": "normal",
+   "file": "cabf0239da373658-s.woff2",
+   "committed": "source-serif-4/SourceSerif4SmText-Semibold.ttf.woff2",
+   "local": null,
+   "range": "",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Source Serif 4 Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Times New Roman\")",
+   "range": "",
+   "sizeAdjust": "115.81%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "a913b0e2a0a190ad-s.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-Regular-Latin1.woff2",
+   "local": null,
+   "range": "u+0000,u+000d,u+0020-007e,u+00",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "b3d29e029a4be84c-s.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-Medium-Latin1.woff2",
+   "local": null,
+   "range": "u+0000,u+000d,u+0020-007e,u+00",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "2eebb590c12a237a-s.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-SemiBold-Latin1.woff2",
+   "local": null,
+   "range": "u+0000,u+000d,u+0020-007e,u+00",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "700",
+   "style": "normal",
+   "file": "5ac9cb1ffbe92518-s.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-Bold-Latin1.woff2",
+   "local": null,
+   "range": "u+0000,u+000d,u+0020-007e,u+00",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "101.13%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "400",
+   "style": "normal",
+   "file": "04da93c7080f068d.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-Regular-Pi.woff2",
+   "local": null,
+   "range": "u+0e3f,u+2032-2033,u+2070,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "500",
+   "style": "normal",
+   "file": "ae2a60bf99189cd7.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-Medium-Pi.woff2",
+   "local": null,
+   "range": "u+0e3f,u+2032-2033,u+2070,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "600",
+   "style": "normal",
+   "file": "8bcb0c507a7ae89b.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-SemiBold-Pi.woff2",
+   "local": null,
+   "range": "u+0e3f,u+2032-2033,u+2070,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Sans",
+   "weight": "700",
+   "style": "normal",
+   "file": "2958cf4a2c0eb5fc.woff2",
+   "committed": "ibm-plex-sans/IBMPlexSans-Bold-Pi.woff2",
+   "local": null,
+   "range": "u+0e3f,u+2032-2033,u+2070,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "423ce9d9f483a10e-s.woff2",
+   "committed": "ibm-plex-mono/IBMPlexMono-Regular-Latin1.woff2",
+   "local": null,
+   "range": "u+0020-007e,u+00a0-00ff,u+0131",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "721fbfdd69c5b7c9-s.woff2",
+   "committed": "ibm-plex-mono/IBMPlexMono-Medium-Latin1.woff2",
+   "local": null,
+   "range": "u+0020-007e,u+00a0-00ff,u+0131",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono",
+   "weight": "600",
+   "style": "normal",
+   "file": "59038a4ed9868b43-s.woff2",
+   "committed": "ibm-plex-mono/IBMPlexMono-SemiBold-Latin1.woff2",
+   "local": null,
+   "range": "u+0020-007e,u+00a0-00ff,u+0131",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "131.49%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono",
+   "weight": "400",
+   "style": "normal",
+   "file": "a41112ed912a3941.woff2",
+   "committed": "ibm-plex-mono/IBMPlexMono-Regular-Pi.woff2",
+   "local": null,
+   "range": "u+03c0,u+0e3f,u+2000-200d,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono",
+   "weight": "500",
+   "style": "normal",
+   "file": "9f41718d150bc1ae.woff2",
+   "committed": "ibm-plex-mono/IBMPlexMono-Medium-Pi.woff2",
+   "local": null,
+   "range": "u+03c0,u+0e3f,u+2000-200d,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "AFLDB Stats Mono",
+   "weight": "600",
+   "style": "normal",
+   "file": "80be94e2e7e2442e.woff2",
+   "committed": "ibm-plex-mono/IBMPlexMono-SemiBold-Pi.woff2",
+   "local": null,
+   "range": "u+03c0,u+0e3f,u+2000-200d,u+20",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Caslon Text",
+   "weight": "400",
+   "style": "normal",
+   "file": "bde84f5436717993-s.woff2",
+   "committed": "libre-caslon-text/libre-caslon-text-latin-400-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Caslon Text",
+   "weight": "700",
+   "style": "normal",
+   "file": "dbdc01c23a00f505-s.woff2",
+   "committed": "libre-caslon-text/libre-caslon-text-latin-700-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Caslon Text Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Times New Roman\")",
+   "range": "",
+   "sizeAdjust": "117.57%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Caslon Text",
+   "weight": "400",
+   "style": "italic",
+   "file": "a79b36546e861154.woff2",
+   "committed": "libre-caslon-text/libre-caslon-text-latin-400-italic.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Franklin",
+   "weight": "400",
+   "style": "normal",
+   "file": "92daa4d0098aa288-s.woff2",
+   "committed": "libre-franklin/libre-franklin-latin-wght-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Franklin",
+   "weight": "500",
+   "style": "normal",
+   "file": "92daa4d0098aa288-s.woff2",
+   "committed": "libre-franklin/libre-franklin-latin-wght-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Franklin",
+   "weight": "600",
+   "style": "normal",
+   "file": "92daa4d0098aa288-s.woff2",
+   "committed": "libre-franklin/libre-franklin-latin-wght-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Libre Franklin Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "102.61%"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Courier Prime",
+   "weight": "400",
+   "style": "normal",
+   "file": "111c93f1bc244164-s.woff2",
+   "committed": "courier-prime/courier-prime-latin-400-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Courier Prime",
+   "weight": "700",
+   "style": "normal",
+   "file": "828e2958d60bafae-s.woff2",
+   "committed": "courier-prime/courier-prime-latin-700-normal.woff2",
+   "local": null,
+   "range": "u+00??,u+0131,u+0152-0153,u+02",
+   "sizeAdjust": ""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Courier Prime Fallback",
+   "weight": "",
+   "style": "",
+   "file": null,
+   "committed": null,
+   "local": "local(\"Arial\")",
+   "range": "",
+   "sizeAdjust": "131.41%"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "/mnt/ssd/afldb-i388-p1b-ca-20261209T0057Z/p1b/net-trace-cold-be3591b2.jsonl": {
+  "records": 261,
+  "processes": 28,
+  "nonLoopback": {
+   "https.request fonts.googleapis.com": 7,
+   "connect fonts.googleapis.com": 7,
+   "dns fonts.googleapis.com": 7,
+   "https.request fonts.gstatic.com": 48,
+   "connect fonts.gstatic.com": 48,
+   "dns fonts.gstatic.com": 48
+  },
+  "googleFontsCss": [
+   "IBM Plex Mono:wght@400;500",
+   "IBM Plex Sans:wght@400;500;600",
+   "Newsreader:wght@200..800"
+  ],
+  "gstaticFamilies": [
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_q0uvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qQuvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qYuvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qcuvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qkuvUH78nk&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qouvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/s/ibmplexmono",
+   "/s/ibmplexsans",
+   "/s/newsreader"
+  ]
+ }
+}

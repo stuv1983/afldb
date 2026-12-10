@@ -1,0 +1,92 @@
+{
+  "mode": "replay",
+  "at": "2026-12-09T22:24:24.793Z",
+  "base": "http://localhost:3100",
+  "design": "stats-desk",
+  "expectBuild": "zwje8pHoft6oiSNPo04k6",
+  "blocked": [],
+  "bypassIdHash12": "f056146e57c4",
+  "cookiesSent": [
+    "__prerender_bypass",
+    "afldb_admin",
+    "afldb_consent",
+    "afldb_design_preview"
+  ],
+  "answers": [
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "2",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.169Z"
+    },
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "1",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.481Z"
+    },
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "4",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.778Z"
+    },
+    {
+      "status": 200,
+      "build": "zwje8pHoft6oiSNPo04k6",
+      "worker": "3",
+      "cache": "HIT",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "setCookie": [],
+      "banner": true,
+      "bannerActive": true,
+      "bannerValue": "active",
+      "siteDesign": "stats-desk",
+      "classicHtmlMarker": true,
+      "classicHeaderMarker": false,
+      "at": "2026-12-09T22:24:25.911Z"
+    }
+  ],
+  "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "outcome": "survived",
+  "bannerValues": [
+    "active"
+  ],
+  "siteDesigns": [
+    "stats-desk"
+  ],
+  "anomaly": false,
+  "finishedAt": "2026-12-09T22:24:25.911Z"
+}

@@ -1,0 +1,22 @@
+ISSUE-388 P1b-F5 diagnostic, 9 Dec 2026 ~02:25-02:30Z, candidate http://localhost:3891 (BUILD_ID ca7m--tDMlKsQpJxamfGO),
+Stats Desk preview, /seasons/1964, 1440x900, Chromium (Playwright 1.62.1). Tools: tools/font-diag.cjs (run 3 form).
+
+Run 1 (orders of attribute changes; each step waits 2 frames + fonts.ready + 1.5 s):
+[{"step":"initial","theme":"editorial","layout":"classic","w":"68.5625px","thText":"Pos","faces":5},{"step":"classic/classic","w":"67.8438px","newFaces":["IBM Plex Mono|600|normal|U+0-FF, U+13"]},{"step":"classic/sidebar","w":"67.8438px","newFaces":[]},{"step":"modern/classic","w":"67.8438px","newFaces":[]},{"step":"classic/classic","w":"67.8438px","newFaces":[]},{"tableLayout":"auto","tableWidth":"845.516px","cols":10}]
+[{"step":"initial","theme":"editorial","layout":"classic","w":"68.5625px","thText":"Pos","faces":5},{"step":"classic/sidebar","w":"67.8438px","newFaces":["IBM Plex Mono|600|normal|U+0-FF, U+13"]},{"step":"classic/classic","w":"67.8438px","newFaces":[]},{"tableLayout":"auto","tableWidth":"845.516px","cols":10}]
+blocked 0
+
+Run 2 (face states at first render, after networkidle + fonts.ready):
+IBM Plex Mono 400: latin (U+0-FF…) loaded; 5 other subsets unloaded
+IBM Plex Mono 500: all 6 subsets unloaded
+IBM Plex Mono 600: all 6 subsets unloaded
+first th: font-family "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, …; font-weight 600; document.fonts.check('600 12px "IBM Plex Mono"') = false
+
+Run 3 (stylesheets and resource timing at first render):
+4 stylesheets, all <link data-precedence="next">, no media, not disabled; sheet 1 holds all 109 @font-face rules
+(6 of them Plex Mono 600), sheets 2-4 none. Elements inside .ds-root computing to Plex Mono at weight 600: 248.
+Font and CSS resources all requested at 140-141 ms, one more at 222 ms.
+After one attribute change: the Plex Mono 600 latin face loads and the first th narrows 68.5625 -> 67.8438 px.
+
+Cross-check: the live (env-unready) Stats Desk build's anonymous captures read the same first-render width,
+68.5625 px (results/capture-meta.live.stats-desk.*.json; computed styles on the host).

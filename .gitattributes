@@ -88,3 +88,13 @@ docs/v2/evidence/remediation-20261114/qualification/iso-3aa82166/serve.out      
 docs/v2/evidence/remediation-20261114/qualification/iso-3aa82166/serve2.out     -text
 docs/v2/evidence/remediation-20261114/qualification/iso-3aa82166/serve3.out     -text
 docs/v2/evidence/remediation-20261114/qualification/visual/serve3.out           -text
+
+# AFLDB-ISSUE-388 P1b (plan 3.8) — self-hosted site design fonts and their licence texts, copied verbatim from
+# upstream and pinned by SHA-256 in src/lib/fonts/site-design/README.md (asserted by tests/site-design.test.ts).
+# One licence (Libre Franklin's OFL.txt) has CRLF line endings upstream; `-text` keeps every file's exact bytes.
+# The README one level up is ordinary text.
+src/lib/fonts/site-design/*/*  -text
+
+# AFLDB-ISSUE-388 P1b self-hosted fonts evidence — six captured build logs whose exact bytes (CR progress output)
+# are pinned by issues/open/AFLDB-ISSUE-388-evidence/p1b/SHA256SUMS; `-text` keeps them, as for remediation-20261114.
+issues/open/AFLDB-ISSUE-388-evidence/p1b/results/fonts-be3591b2/builds/*-build-output-*.log  -text

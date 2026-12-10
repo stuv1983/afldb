@@ -1,0 +1,678 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "mode": "preview",
+  "design": "footy-record",
+  "consent": "declined",
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:42.167Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "player__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:44.876Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "club__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:49.802Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "season__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:52.415Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "search-no-match__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:54.762Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "about__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:56.633Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "privacy__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:31:58.544Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "unmatched__1440x900__light.png": {
+      "status": 404,
+      "at": "2026-12-09T07:32:00.309Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "aflw__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:02.694Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:05.472Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin-settings__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:08.068Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "home__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:10.408Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "player__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:13.218Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "club__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:18.029Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "season__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:20.377Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "search-no-match__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:22.688Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "about__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:24.368Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "privacy__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:26.085Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "unmatched__1440x900__dark.png": {
+      "status": 404,
+      "at": "2026-12-09T07:32:27.868Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "aflw__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:30.126Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:32.861Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "admin-settings__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:32:35.430Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consentBannerShown": false,
+      "bannerPlacement": null
+    },
+    "home__1440x900__light__consent.png": {
+      "status": 200,
+      "at": "2026-12-09T07:34:42.381Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consent": "unanswered",
+      "bannerPlacement": {
+        "bannerBottom": 900,
+        "tabsTop": null,
+        "viewportBottom": 900,
+        "against": "viewport bottom"
+      },
+      "dataTheme": "light"
+    },
+    "home__1440x900__dark__consent.png": {
+      "status": 200,
+      "at": "2026-12-09T07:34:44.757Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "consent": "unanswered",
+      "bannerPlacement": {
+        "bannerBottom": 900,
+        "tabsTop": null,
+        "viewportBottom": 900,
+        "against": "viewport bottom"
+      },
+      "dataTheme": "dark"
+    },
+    "home__1440x900__light__toggled.png": {
+      "status": 200,
+      "at": "2026-12-09T07:34:52.287Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": "dark",
+      "startedFrom": "light"
+    },
+    "home__1440x900__unset__system-dark.png": {
+      "status": 200,
+      "at": "2026-12-09T07:34:54.676Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": null,
+      "colorScheme": "dark"
+    },
+    "home__1440x900__unset__system-light.png": {
+      "status": 200,
+      "at": "2026-12-09T07:34:56.938Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": null,
+      "colorScheme": "light"
+    },
+    "home__1440x900__light__ended.png": {
+      "status": 200,
+      "at": "2026-12-09T07:35:00.683Z",
+      "consoleErrors": [],
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "dataTheme": "light"
+    }
+  },
+  "skipped": {
+    "light": [
+      {
+        "name": "beta",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      },
+      {
+        "name": "admin-login",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      }
+    ],
+    "dark": [
+      {
+        "name": "beta",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      },
+      {
+        "name": "admin-login",
+        "reason": "anon route: a signed-in admin is redirected; covered by live mode"
+      }
+    ]
+  },
+  "navParity": {
+    "/": {
+      "gridAudience": "public",
+      "expected": [
+        "/players",
+        "/clubs",
+        "/seasons",
+        "/venues",
+        "/records",
+        "/coaches",
+        "/awards",
+        "/draft",
+        "/aflw",
+        "/search",
+        "/players/compare",
+        "/grid-solver"
+      ],
+      "visible": [
+        "/aflw",
+        "/awards",
+        "/clubs",
+        "/coaches",
+        "/draft",
+        "/grid-solver",
+        "/players",
+        "/players/compare",
+        "/records",
+        "/search",
+        "/seasons",
+        "/venues"
+      ],
+      "missing": [],
+      "gridSolverLinks": 2
+    },
+    "/aflw": {
+      "gridAudience": "public",
+      "expected": [
+        "/aflw/players",
+        "/aflw/clubs",
+        "/aflw/seasons",
+        "/aflw/venues",
+        "/aflw/match-search",
+        "/",
+        "/search",
+        "/players/compare",
+        "/grid-solver"
+      ],
+      "visible": [
+        "/",
+        "/aflw/clubs",
+        "/aflw/match-search",
+        "/aflw/players",
+        "/aflw/seasons",
+        "/aflw/venues",
+        "/grid-solver",
+        "/players/compare",
+        "/search"
+      ],
+      "missing": [],
+      "gridSolverLinks": 2
+    }
+  },
+  "presetLayoutEquality": {
+    "/ consent declined": {
+      "combinations": 10,
+      "missingRequired": [],
+      "fontsLoadedFirstCombination": [
+        {
+          "font": "normal 400 16px \"Times New Roman\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 700 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"ui-monospace\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 400 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 700 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 600 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"Arial\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 800 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"Source Serif 4\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 500 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 500 16px \"ui-monospace\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 400 16px \"ui-sans-serif\"",
+          "webFont": false,
+          "faces": 0
+        }
+      ],
+      "fontFailures": [],
+      "differences": [],
+      "differenceCount": 0,
+      "optionalPresent": {
+        "first .split": true,
+        "first .panel": false
+      }
+    },
+    "/seasons/1964 consent declined": {
+      "combinations": 10,
+      "missingRequired": [],
+      "fontsLoadedFirstCombination": [
+        {
+          "font": "normal 400 16px \"Times New Roman\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 700 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"ui-monospace\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 400 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 700 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 600 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"Arial\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 800 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"Source Serif 4\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 500 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"ui-sans-serif\"",
+          "webFont": false,
+          "faces": 0
+        }
+      ],
+      "fontFailures": [],
+      "differences": [],
+      "differenceCount": 0,
+      "optionalPresent": {
+        "first .split": false,
+        "first .panel": false
+      }
+    },
+    "/ consent unanswered": {
+      "combinations": 10,
+      "missingRequired": [],
+      "fontsLoadedFirstCombination": [
+        {
+          "font": "normal 400 16px \"Times New Roman\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 700 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"ui-monospace\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 400 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 700 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 600 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"Arial\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 800 16px \"Barlow Condensed\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 400 16px \"Source Serif 4\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 500 16px \"Barlow\"",
+          "webFont": true,
+          "faces": 1
+        },
+        {
+          "font": "normal 500 16px \"ui-monospace\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 400 16px \"ui-sans-serif\"",
+          "webFont": false,
+          "faces": 0
+        },
+        {
+          "font": "normal 700 16px \"Arial Narrow\"",
+          "webFont": false,
+          "faces": 0
+        }
+      ],
+      "fontFailures": [],
+      "differences": [],
+      "differenceCount": 0,
+      "optionalPresent": {
+        "first .split": true,
+        "first .panel": false
+      }
+    }
+  },
+  "backKeepsMenusClosed": [
+    {
+      "toggle": "more",
+      "via": "/match-search"
+    }
+  ]
+}

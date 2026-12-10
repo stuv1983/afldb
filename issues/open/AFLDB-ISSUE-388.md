@@ -12,7 +12,18 @@ section 5.1). P1a approved by the owner 8 Dec 2026. **Rev 7: P1a implemented (8 
 deployment-dependent ones PENDING owner approval (section 4 row; evidence `issues/open/AFLDB-ISSUE-388-evidence/p1a/`).
 P1a is not exited.** **Rev 8 (9 Dec 2026): the three "important" findings of the PR #41 review fixed (owner-approved),
 local commits on `claude/issue-388-p1a`; dispositions 7e.** **9 Dec 2026: P1a deployed to DEV (`63cfda76`, BUILD_ID
-`LPCOx097BYPjR0eN-kt7c`); every P1a criterion PASS; P1a COMPLETE (section 4 row). Next phase P1b.**
+`LPCOx097BYPjR0eN-kt7c`); every P1a criterion PASS; P1a COMPLETE (section 4 row). Next phase P1b.** **Rev 9 (9 Dec 2026): P1b implemented on
+local branch `claude/issue-388-p1b` (not pushed); loopback criteria per `issues/open/AFLDB-ISSUE-388-evidence/p1b/README.md`;
+P1b-F5 open (7f); PR, review, DEV deploy PENDING. P1b is not exited.** **Rev 10 (9 Dec 2026): the owner-chosen
+F5 fix (distinct self-hosted family names) does not remove the first-render miss; tried, reverted, F5 open (7f).**
+**Rev 11 (9 Dec 2026): owner accepted the swap as declared difference 3.6 (5); the equality check now loads fonts
+before measuring (`938d896f`); P1b-F5 resolved; every loopback criterion PASS; P1b READY FOR REVIEW (E6/E8 on DEV, E9
+and the owner eyeball PENDING). P1b is not exited.** **Rev 12 (9 Dec 2026): PR #45 review findings R1-R3 fixed with
+regression checks (7f); pushed to draft PR #45.** **Rev 13 (9 Dec 2026): design fonts self-hosted; Stats Desk under
+its own family names (F-001); every check re-run PASS.** **Rev 14 (10 Dec 2026): 3.5 "A new build" is an observation
+(owner option 1 on P1b DEV deploy review F-001). P1b deployed to DEV (`82572c61`, BUILD_ID `zwje8pHoft6oiSNPo04k6`); E6
+PASS on the DEV cluster; E8 observed the preview surviving the in-place redeploy (P1b-F6, production key reuse open).
+P1b is not exited (review, merge, owner eyeball PENDING).**
 
 ## Revision history
 
@@ -26,6 +37,12 @@ local commits on `claude/issue-388-p1a`; dispositions 7e.** **9 Dec 2026: P1a de
 | 6 | 8 Dec 2026 | P1.0 commit | REVIEWED | P1.0 executed (section 4 row, 5.1 record): Classic baseline of `ecebec07`, `SHA256SUMS` `8cc99251…d6c4`; normaliser frozen with R5 and R6 (render-varying content) and an email redaction step for committed HTML. No design change. |
 | 7 | 8 Dec 2026 | P1a records commit | REVIEWED | P1a implemented on `claude/issue-388-p1a` (local). Launch review of the P1a plan PASS-WITH-MED (`documentation/plans/PLAN-issue388-site-designs-REVIEW-p1a.md`); dispositions in 7d. Text changes only where implementation evidence required them: 3.2.2 (typegen exemption; config imports a dependency-free leaf), 4 (P1a row status). Design unchanged. |
 | 8 | 9 Dec 2026 | PR #41 fix commits | REVIEWED | Three PR #41 review findings fixed (owner-approved 9 Dec); fix plan reviewed PASS-WITH-MED (7e). 3.2.3: `adopt` records the checkout's resolver record. 3.2.4: the DEV build is pinned to the gated design, proven before the build (exit 50) and its record checked before the restart (exit 51; PR41-R1, after the main-session re-review). 3.5: preview refuses, visibly, on an origin that is not a secure context; known DEV limitation. |
+| 9 | 9 Dec 2026 | P1b records commit | REVIEWED (launch review of the P1b execution plan PASS-WITH-MED) | P1b implemented on `claude/issue-388-p1b` (local). R5-388-06 scope move written into section 4 (P1b row) and 5.2 (`format.test.ts` row); dispositions and P1b findings in 7f. Design unchanged. |
+| 10 | 9 Dec 2026 | F5 records commit | REVIEWED (no design change) | Owner-chosen P1b-F5 fix (self-hosted Stats Desk faces under distinct family names, `fc5aa9ad`) checked first and disproved; reverted (`455f15c2`). 7f P1b-F5 row records the result; F5 stays open. |
+| 11 | 9 Dec 2026 | F5 resolution commits | REVIEWED (owner decision, no design change) | Owner decision on P1b-F5: accept the swap. 3.6 gains declared difference (5) (design faces fetched on first use may reflow wrapper text once; not Classic). The capture spec's preset/layout equality loads every measured font before each measurement (`938d896f`). 7f P1b-F5 resolved. Every loopback criterion PASS; P1b ready for review. |
+| 12 | 9 Dec 2026 | PR #45 review-fix commits | REVIEWED (owner instruction "Fix the three review findings and push to PR #45"; no design change) | Three important PR #45 review findings fixed (`be7d70ba`) with browser and static regression checks (`062beab6`); 7f PR45-R1 to R3. Classic untouched. |
+| 13 | 9 Dec 2026 | `937fa0e7`, `be3591b2` and records | REVIEWED (owner instructions "Self-host the eight design font families and push to PR #45", "Use the upstream release files for Plex and Source Serif", "Give Stats Desk its own font family names") | 3.8: design fonts self-hosted with `next/font/local` (ISSUE-391 option (b) for the designs; Classic's three calls unchanged). F-001 (HIGH, found before push): a design face under a Classic family name leaked into Classic; Stats Desk moved to `AFLDB Stats Sans` / `AFLDB Stats Mono`; 3.6 gains the name rule and the E1 check that no Classic page requests a design font. F-002 (IBM hinting, Linux widths) declared in the evidence README. Every check re-run PASS. |
+| 14 | 10 Dec 2026 | P1b DEV deploy records commit | REVIEWED (afldb-reviewer amendment review PASS-WITH-MED, A-001..A-012 applied; owner decision 10 Dec "Proceed with option 1") | 3.5 "A new build" rewritten as an observation: in-place rebuilds reuse `previewModeId` until `.previewinfo` expires; production key reuse an open follow-up (citation corrected to `deploy/release.mjs:1432-1437, 1485-1525`). R-388-18 / R2-388-10 rows: E8 no longer a criterion. P1b deployed to DEV; E8 found the preview survives (7f P1b-F6). |
 
 ## 1. Request and decisions
 
@@ -273,10 +290,21 @@ and (C).
 - **Ending.** Exit, sign-out, claim expiry (2 h), admin session end, or capability loss: Draft Mode may remain,
   the resolver returns the live design, and the root layout renders a banner **whenever Draft Mode is
   enabled** ("Preview: <design>" or "Preview ended; you are seeing the live site uncached") with the Exit
-  button; the banner carries `data-preview-banner` as a stable witness. **A new build**: the old bypass cookie
-  no longer matches the build's secret, so Draft Mode is simply not enabled
-  (`next/dist/server/async-storage/draft-mode-provider.js:18-20`); the visitor is silently back on the live,
-  cached site, no banner shows, and both stale cookies are inert until Exit or expiry. Start and Exit finish
+  button; the banner carries `data-preview-banner` as a stable witness. **A new build (rev 14, owner decision
+  10 Dec 2026, option 1 on P1b DEV deploy review F-001; an observation, not a guarantee):** Draft Mode is
+  disabled after a rebuild only if the rebuild produces a different `previewModeId`
+  (`next/dist/server/async-storage/draft-mode-provider.js:18-20`). Next 16.3.1 does not guarantee that: it stores the
+  id in `<distDir>/cache/.previewinfo` and reuses it until its `expireAt` (14 days from when the key was generated,
+  not renewed on reuse; `next/dist/build/preview-key-utils.js:50-88`, `next/dist/build/index.js:736-740`; a build
+  with no persistent storage always gets a new id, `next/dist/server/cache-dir.js:18-24`), and the `cache/` folder survives
+  the build's clean (`:623-625`). So an **in-place** rebuild before `expireAt` keeps the same id. The old bypass cookie
+  stays valid, Draft Mode stays on, and the visitor keeps the banner (`active` until the 2 h claim expires, then
+  `ended`) and uncached responses until they choose Exit. Only a build with a different id (another distDir, an expired
+  `.previewinfo`, or a fresh cache) returns the visitor silently to the live cached site with no banner. In that case
+  both stale cookies are inert until Exit or expiry. E8 (R-388-18 / R2-388-10) records which case each redeploy
+  produced, using the before/after id hash prefixes; it is not a pass/fail criterion. Whether production release builds
+  can reuse the key is an **open follow-up**, not decided here (`release.mjs build` builds from a fresh `git archive`
+  workspace, `deploy/release.mjs:1432-1437, 1485-1525`; not verified on the host). Start and Exit finish
   with a full document load, because the root layout is reused across soft navigations (`layout.md:152-154`).
   The banner shows on admin pages too while Draft Mode is on: the only difference to the staff UI, declared.
 - **Never in the public cache.** A Draft Mode request computes no ISR cache key, so it neither reads, writes
@@ -293,6 +321,20 @@ route, LQ-1), recorded per phase; (2) two added route-table rows, `/admin/[...mi
 (compared by computed style of the listed elements, not DOM); (4) an unmatched `/admin/**` URL (signed in) or
 `/beta/**` URL now answers a dynamic 404 inside the Classic staff frame instead of the static not-found,
 captured once at P1a. Any other difference is a FAIL. Rendering behaviour is otherwise unchanged.
+
+(5) Added rev 11 (owner decision 9 Dec 2026, P1b-F5), a declared difference of the DESIGN frames, not of Classic:
+a design face declared with `preload: false` / `display: swap` is fetched on first use, so text inside the design
+wrapper may reflow once when it arrives. Seen on Stats Desk's Plex Mono 600 face (Chromium requests it only on the
+first style recalculation; first `th` on `/seasons/1964` 68.5625 → 67.8438 px) and applies to any similar design
+face. It does not apply to Classic, whose fonts and preloads are unchanged. The preset/layout equality check (5.3)
+explicitly loads every font the measured text uses before each measurement and fails if one does not load.
+Evidence: `issues/open/AFLDB-ISSUE-388-evidence/p1b/results/font-diag*.txt`.
+
+Rev 13 (F-001): "Classic gains no font" includes faces matched by name. A design `@font-face` under a family
+Classic loads makes Classic text at that weight use the design file (found at `937fa0e7`: Classic `th` 324.45 vs
+326.67 px under the `modern` theme, Stats Desk's 700 file requested on 5 Classic routes; latent since P1b with
+Google's file). Design faces therefore use only their own family names (3.8), and E1 adds a check that no Classic
+page requests a design font file (identified by SHA-256; evidence `p1b/results/fonts-be3591b2/e1/`).
 
 ### 3.7 Shells and navigation
 
@@ -320,7 +362,24 @@ captured once at P1a. Any other difference is a FAIL. Rendering behaviour is oth
   the system, a stored choice wins. Every design shell renders the existing `ThemeToggle` (same storage key).
   No dark reference exists; dark tokens derive from each light palette and are approved only by captures.
 - Six families (Barlow Condensed, Barlow, Source Serif 4, Libre Caslon Text, Libre Franklin, Courier Prime)
-  via `next/font/google`, all `preload: false` (build-time option, launch review Q-6), `display: 'swap'`.
+  plus Stats Desk's IBM Plex (until rev 13 only Sans 700 and Mono 600), all `preload: false` (build-time option, launch
+  review Q-6), `display: 'swap'`. **Rev 13: self-hosted for the designs** (owner, 9 Dec 2026: "Self-host the
+  eight design font families and push to PR #45"; "Use the upstream release files for Plex and Source Serif"):
+  `src/lib/site-design-fonts.ts` uses `next/font/local` only, so a design build downloads no font (ISSUE-391
+  option (b) for these families). Files in `src/lib/fonts/site-design/` with licence texts and a README (source,
+  SHA-256, licence, Reserved Font Name), pinned by `tests/site-design.test.ts`: the five families without a
+  Reserved Font Name are Google's latin subsets byte-identical; IBM Plex (RFN "Plex") uses IBM's own Latin1 and
+  Pi split files, Source Serif 4 (RFN "Source") Adobe's 4.005R SmText statics, both unmodified. **F-001 (owner,
+  9 Dec 2026: "Give Stats Desk its own font family names"):** every `@font-face` ships on every route, so a design
+  face may never use a family Classic loads (Classic text at that weight would match it). Stats Desk's faces are
+  therefore `AFLDB Stats Sans` (400/500/600/700) and `AFLDB Stats Mono` (400/500/600), every weight its wrapper
+  uses (italic synthesised, as on the board), variables `--font-ds-stats-sans` / `--font-ds-stats-mono`, and its
+  wrapper tokens read only those; the consent banner outside the wrapper keeps Classic's faces. The other
+  designs' family names, weights, styles and `--font-ds-*` variables are unchanged. `tests/site-design.test.ts`
+  fails if any design family or fallback name equals a family `layout.tsx` loads. Classic's three
+  `next/font/google` calls in `src/app/layout.tsx` are untouched (ISSUE-391 stays open for them). Measured
+  differences (IBM hinting on Linux Chromium, F-002; Source Serif optical size; fallback metrics; latin-only
+  ranges) are declared in the P1b evidence README, section "Self-hosted design fonts".
 
 ### 3.9 Presentations and shared primitives
 
@@ -349,7 +408,7 @@ boundary entries; no query file changes.
 | P0 | Records: this plan, ledger entry, index row | Re-review returns no CRIT/HIGH |
 | P1.0 | **Baseline before any code edit**, pinned to `ecebec07` (5.1), the frozen normaliser and its two-build control (5.1), and the **reference export**: the canvas boards exported as images plus a written token and component specification per design into `issues/open/AFLDB-ISSUE-388-evidence/reference/` (the main session or owner exports them; agents cannot open the canvas link), with a board-to-route-and-state map (5.3) | Artefacts tracked; no staff HTML and no `@` address in the evidence folder; `SHA256SUMS` hash recorded in this issue before the first P1a commit. **DONE 8 Dec 2026:** reference export `078ee8cf`; baseline `issues/open/AFLDB-ISSUE-388-evidence/baseline/`, its `SHA256SUMS` SHA-256 `8cc992510151b343f90de15813df93173cb198eadb081f9ede4d9af6db46d6c4` (record in 5.1) |
 | P1a | Plumbing, no visible change: setting, strict and lenient parsers, readiness, `saveSiteDesign`, build resolver, `next.config.ts` phase function, release record and gate, `sync-dev.ps1` gate, `site-design-check`, `getEffectiveSiteDesign`, preview and exit actions, banner, `SiteFrame` with Classic only, staff catch-alls, Playwright wiring (5.2), `docs/deployment.md` section | Route table and Classic DOM equal baseline; tests (5.2) pass; preview proven in a browser (5.5) with the banner as witness; 5.4 run with the banner witness; `site-design-check --expect classic` PASS on 4 DEV workers. **8 Dec 2026 (rev 7), loopback builds on the DEV host:** route table PASS (two declared rows); Classic DOM PASS (11/11 public routes equal to base and P1.0; `/admin` equal to base; `/admin/settings` attributed to the declared section); tests PASS (local vitest 357, Linux deploy-release 79/79, sync-dev static and remote 95/95, Playwright preview 8/8, sign-out, captures 78+78 plus base 78); 5.4 items 1-5 PASS incl. the after-window repeat; 5.5 PASS on the host through localhost (cookies recorded). **PENDING owner deployment approval:** `site-design-check --expect classic` on the 4 DEV workers, 5.5 against the DEV cluster, a real `sync-dev.ps1` gate run; R4-388-07 (no HTTPS on DEV) awaits owner confirmation. Evidence `issues/open/AFLDB-ISSUE-388-evidence/p1a/` (`SHA256SUMS`). **9 Dec 2026, DEV deploy of `63cfda76` (owner-approved route (a)): P1a COMPLETE.** The first execute halted after `git switch` (a workstation PowerShell redirection fault). The owner then said "Resume the deploy without output redirection". The resumed `sync-dev.ps1` run passed: assess READY, execute exit 0, BUILD_ID `LPCOx097BYPjR0eN-kt7c`, in-script `site-design-check` PASS. A separate `site-design-check --expect classic` on the 4 DEV workers passed. 5.5 passed against the DEV cluster through `http://localhost:3100` (preview 8/8, sign-out 1/1, Secure `__prerender_bypass` stored, 0 aborted). Ordinary sessions are Classic, with HTML equal to the P1a candidate. The stored design is unchanged (no row, so Classic). R4-388-07: DEV has no HTTPS; the owner accepts localhost for this phase (9 Dec). Record `p1a/ADDENDUM-20261209-dev-deploy.md` |
-| P1b | Three shells, design CSS (light and dark), fonts, primitives, `TOOL_NAV` | Classic equals baseline; captures PASS (5.3); CSS-scope and computed-style tests pass; 5.4 and 5.5 re-run with a non-Classic design incl. the cold route; live-path proof (5.6 items 1-3) for each design |
+| P1b | Three shells, design CSS (light and dark), fonts, primitives, `TOOL_NAV`. **Rev 9 (R5-388-06):** primitives shipped are `StatValue`, `ClubIdentity`, `RoundLabel`; `StatGroupSwitcher`, `PinnedColumnTable`, `SeasonCards` and `LineageStrip` move to P2 (P3 reuses `LineageStrip`); the Brownlow-in-each-design case moves to P4 | Classic equals baseline; captures PASS (5.3); CSS-scope and computed-style tests pass; 5.4 and 5.5 re-run with a non-Classic design incl. the cold route; live-path proof (5.6 items 1-3) for each design. **9 Dec 2026 (rev 9), loopback builds on the DEV host, branch `claude/issue-388-p1b` (local):** see `issues/open/AFLDB-ISSUE-388-evidence/p1b/README.md` for the criterion table (E1-E9); PR, review, DEV deploy and the owner's eyeball of dark, 834 and no-reference frames PENDING. **10 Dec 2026 (rev 14): DEV deploy through the gate PASS** (`82572c61`, BUILD_ID `zwje8pHoft6oiSNPo04k6`; C1-C4, E6 PASS on the DEV cluster; E8 an observation, P1b-F6; `issues/open/AFLDB-ISSUE-388-evidence/p1b/ADDENDUM-20261210-dev-deploy.md`). PR #45 review and merge and the owner's eyeball PENDING. **P1b is not exited.** |
 | P2 | `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft`, `/draft/[year]` | Journey search → profile → draft in each design; mobile season tables; not-recorded cells; live-path proof |
 | P3 | `/seasons`, `/seasons/[year]`, `/clubs`, `/clubs/[slug]` (Club Archive club/era hub), `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]`, `/coaches/compare` | Lineage shown; historical names by club id; live-path proof |
 | P4 | `/records`, `/records/[category]`, `/records/{after-the-siren,coaches,family,father-son,first-kick-goal}`, `/awards`, `/awards/[slug]`, `/awards/[slug]/[season]`, `/brownlow`, `/brownlow/[year]`, `/hall-of-fame`, `/honour-teams/[slug]` | Round asides consistent; every Brownlow absent-state keeps its text in every design; live-path proof |
@@ -416,7 +475,7 @@ hashes. The `/privacy` overflow seen in the baseline is tracked separately as AF
 | `tests/admin-settings-actions.test.ts` | "saveSiteDesign refuses an unready design on a direct request and writes nothing" (FormData `design=stats-desk`, no upsert, no audit); "refuses `design=garbage` and writes nothing"; classic saved and audited with `{ selected, previous, liveBuilt }`; no `revalidatePath`; capability checked first; "saveSiteSettings never writes site.frontend_design" |
 | `tests/site-design.test.ts` (new: no suite covers design resolution) | Resolver: Draft off returns built and reads no cookie; Draft on with no session, no capability, `mustChangePassword`, invalid, expired, other-admin or unknown-design claim → live; session read throws → live; valid claim → preview. Claim encoding round-trip and kind isolation. `isStaffPath` cases. Build resolver: db value, env, env-unready, unready refused, stored garbage fails, read error fails, absent row → classic. Coverage manifest complete; a ready design covers every route. CSS scope: every selector in `src/styles/designs/*.css` scoped; every class and every at-rule name (`@keyframes` and the like) it defines starts `ds-`. `TOOL_NAV`: Grid Solver only for `'public'`; `getGridAudienceForNav` failure → omit. Tray href builder uses numeric ids. **Presentation parity** (from P2, each converted route): render the Classic and each design presentation from one fixture holding null and zero statistics; same count and order of not-recorded cells and the same set of zero cells, in both directions |
 | `tests/auth.test.ts` | Policy covers `preview-actions.ts` (guarded) and lists `preview-exit-action.ts` and `admin/[...missing]/page.tsx` in `PRE_AUTH_BOUNDARIES` with reasons |
-| `tests/format.test.ts` | `StatValue` (null → not recorded, 0 → 0, hidden text); Brownlow states render their own text in each design; `ClubIdentity` by id keeps Bears and Lions distinct and renders a null era year as nothing |
+| `tests/format.test.ts` | `StatValue` (null → not recorded, 0 → 0, hidden text); Brownlow states render their own text in each design; `ClubIdentity` by id keeps Bears and Lions distinct and renders a null era year as nothing. **Rev 9 (R5-388-06):** P1b ships the `StatValue`, `ClubIdentity` and `RoundLabel` cases; the Brownlow-in-each-design case moves to P4 |
 | `tests/deploy-release.test.ts` | Witness parser (Classic positive markers, design marker, redirect = FAIL, wrong status = FAIL); caching verdict (HIT/STALE pass, missing or `private`/`no-store` FAIL); absent `siteDesign` (incl. an adopted release) reads `classic`; promote refuses an unaccepted change; build refuses `env-unready` |
 | `tests/e2e/responsive-nav.spec.ts` | Unchanged; stays the Classic parity check |
 | `tests/sync-dev-static.test.ps1`, `tests/sync-dev-remote.test.sh` | The design gate step precedes the build step; a refusal writes nothing; `env-unready` refused |
@@ -578,7 +637,7 @@ linking to `/players/compare`; D-388-5 accept per-worker effect with a restart a
 | R-388-15 | MED | Accepted: audits, records, operating note, CSS-only error/not-found, design to client only as a prop or the build constant, build per phase | Closure reconciliation; audit payload asserted |
 | R-388-16 | LOW | Accepted: separate `saveSiteDesign` (3.1) | `admin-settings-actions` "saveSiteSettings never writes site.frontend_design" |
 | R-388-17 | INFO | Accepted: section 2 corrected | Text only |
-| R-388-18 | INFO | Accepted, corrected by R2-388-10: after a new build no banner shows; the visitor is on the live cached site (3.5) | P1b redeploy: no banner, live witness, `x-nextjs-cache` present |
+| R-388-18 | INFO | Accepted, corrected by R2-388-10: after a new build no banner shows; the visitor is on the live cached site (3.5) | P1b redeploy: no banner, live witness, `x-nextjs-cache` present. Superseded by rev 14 (3.5, 10 Dec 2026): E8 is an observation, not a criterion |
 | Q-8 | (question) | Moot for live designs; preview start and exit use full loads | 5.4 item 5 |
 
 ### 7b. r2 review (R2-388-01 to R2-388-23)
@@ -594,7 +653,7 @@ linking to `/players/compare`; D-388-5 accept per-worker effect with a restart a
 | R2-388-07 | MED | Accepted: tracked text artefacts and hashes; same-day comparison for data routes (5.1) | Hash recorded before the first P1a commit |
 | R2-388-08 | MED | Accepted: projects and specs named (5.2) | Run lists each new project with a non-zero count |
 | R2-388-09 | MED | Accepted: 13 routes named; consent state; `html`/`body` in equality; no portals, `ds-` rule (3.4, 5.1, 5.3) | Capture spec checks; CSS-scope test |
-| R2-388-10 | MED | Accepted (3.5, R-388-18 row) | P1b redeploy observation |
+| R2-388-10 | MED | Accepted (3.5, R-388-18 row) | P1b redeploy observation (rev 14: not a criterion) |
 | R2-388-11 | MED | Owner decision D-388-9: option (a) APPROVED 8 Dec (section 6); production tracing on for the switch release | Switch-release record shows `AFLDB_TRACE_REQUESTS=on` before the restart and `site-design-check` output naming every worker 1..N |
 | R2-388-12 | MED | Accepted: readiness condition 3 (3.3) | Flip PR cites 5.6 evidence |
 | R2-388-13 | LOW | Accepted: CSS bytes of `/` recorded per phase | 5.1(d) per phase |
@@ -669,6 +728,35 @@ Fix plan reviewed by `afldb-reviewer` before any edit: PASS-WITH-MED, no CRIT/HI
 | F-006 | LOW | Accepted: the capture uses its own route guard (no black-hole proxy) allowing only the host under test | capture record |
 | F-007 | INFO | Recorded as the known limit in 3.2.3 | Text |
 | F-008 | INFO | Accepted: existing 388 entry updated; R4-388-07 stays pending owner confirmation, now with the limitation visible in the UI (confirmed by the owner 9 Dec 2026, see R4-388-07) | Records |
+
+### 7f. P1b launch review (R5-388-01 to R5-388-12; verdict PASS-WITH-MED) and P1b implementation findings
+
+Review artifact `documentation/plans/PLAN-issue388-site-designs-REVIEW-p1b.md`; execution plan with the full
+dispositions `documentation/plans/PLAN-issue388-p1b-execution.md` section 3b (returns persisted in
+`.phaneslight/returns/issue388-p1b-20261209/`).
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R5-388-01 | MED | Accepted: CSS-scope grammar parsed with `postcss` (optional theme anchor + the file's prefix, each selector of a list, `ds-*` plus a reasoned Classic allowlist, at-rule names `ds-`), one negative fixture per refusal | `tests/site-design.test.ts` scope block |
+| R5-388-02 | MED | Accepted: wrapper `site-design ds-root ds-<design>`; `frame.css` (0,3,0)/(0,3,1), design files (0,4,0)/(0,4,1); never rely on source order; the frame declares no tokens | specificity test |
+| R5-388-03 | MED | Accepted: element list per design frame defined; token completeness (every `:root` token redeclared by each wrapper, light and both dark paths) | static test; capture spec preset/layout equality |
+| R5-388-04 | MED | Accepted: criterion table E1-E9 (execution plan section 4); P1b reported "implemented; exit criteria PENDING" | p1b evidence README |
+| R5-388-05 | MED | Accepted: the owner's authorisation for this run recorded verbatim (execution plan section 3a) | — |
+| R5-388-06 | MED | Accepted: P1b row and the 5.2 `format.test.ts` row amended (rev 9): four primitives to P2, Brownlow case to P4; `StatValue` not-recorded only for null/undefined | `tests/format.test.ts` |
+| R5-388-07 | MED | Option B: `IBM_Plex_Sans` 700 and `IBM_Plex_Mono` 600, `preload: false`, own variables; Classic font calls untouched | fonts scan test; E1 (no new font preload) |
+| R5-388-08..11 | LOW | Declared in the p1b evidence README | — |
+| R5-388-12 | INFO | Records and `doc-index` done | — |
+| P1b-F1 | MED (open as ISSUE-391) | `next/font/google` build failure `Cannot read properties of null (reading '1')` (`next/dist/compiled/@next/font/dist/google/loader.js:122`): Google Fonts intermittently answers with extensionless `fonts.gstatic.com/l/font?kit=…` URLs; 3 failed builds in about 9 font-heavy builds on the DEV host (once in a Classic family). Fails closed; a retry builds. P1b's six families make it more likely | ISSUE-391; build logs in the p1b evidence |
+| P1b-F2 | MED (fixed, unmerged) | Starting a non-Classic preview did not navigate to `/`: the refresh swaps the root `<body>` subtree from the Classic frame to `SiteFrame`'s design branch, remounting the form before its effect ran. The navigation now happens inside the action wrapper | `61f8cfb8`; 5.4 item 3 and the preview suite with Stats Desk |
+| P1b-F4 | MED (fixed, unmerged) | Classic's minimal preset (`themes.css:178`, all four `.split` border colours) reached `.split` inside every design frame; `frame.css` now restores all four sides | `653bcac3`; capture spec preset/layout equality PASS for Footy Record and Club Archive |
+| P1b-F5 | MED (resolved by declared difference plus test, rev 11) | **Owner decision 9 Dec: "Accept the swap and make the equality check wait for fonts".** Declared difference 3.6 item 5; the capture spec's preset/layout sweep loads every font the measured text uses (enumerated from computed styles) before each measurement and fails on any font that does not load (`938d896f`, tests only). Re-run at `938d896f`: preset/layout equality PASS for all three designs, 76 passed / 0 failed / 27 skipped (`results/f5-938d896f/`). History: in Chromium, Stats Desk's IBM Plex Mono 600 face (`site-design-fonts.ts` `plexMono600`, same family name as Classic's 400/500 call, `preload: false`) is not requested at first render although 248 elements on `/seasons/1964` ask for weight 600; it loads on the first style recalculation, and the text reflows (first `th` 68.56 → 67.84 px). Reproduced on the env-unready Stats Desk build too. Mechanism inside Chromium not established. The owner-chosen fix (9 Dec: self-hosted faces under distinct family names, `fc5aa9ad`) was checked first and does NOT remove the miss (the 600 face of `AFLDB Stats Mono` is equally unrequested; `th` 68.5625 → 67.8438 px, 3 of 3 runs), so the shared family is not the cause; reverted in `455f15c2` | capture spec preset/layout equality PASS at `938d896f` (`results/f5-938d896f/pw-preview.log`; it failed for Stats Desk before, `results/pw-preview.log`); diagnostics `results/font-diag.txt`, `results/font-diag-fc5aa9ad.txt` |
+| PR45-R1 | Important (PR #45 review; fixed, unmerged) | Stats Desk's phone More panel and tablet Browse rail closed only when `usePathname()` changed, not on a link tap, so Search from `/search?q=…` or Players on `/players` left the panel over the page. Both now close on a tap on any link inside them (pathname, Escape, outside press and focus return unchanged) | `be7d70ba`; capture spec "menus close on a tap on the current page's link (R1)" at 390/834 (`062beab6`): FAILS on the pre-fix build, PASSES after (p1b README, review fixes) |
+| PR45-R2 | Important (PR #45 review; fixed, unmerged) | Club Archive's Tools drawer (`openAt`) survived a client navigation, so Back to the page it was opened on showed it open again with `aria-expanded=true`. Any pathname change now clears it (adjust state while rendering, no effect) | `be7d70ba`; capture spec "menus stay closed after a body link and Back (R2)" at 390/1440 (`062beab6`): FAILS before, PASSES after |
+| PR45-R3 | Important (PR #45 review; fixed, unmerged) | Club Archive's consent banner kept Classic's 640px-and-narrower lift (`globals.css:1937`, `bottom: var(--tabbar-height)`), 56 px above the viewport bottom with page content beneath, though the design has no tab bar. It now resets `bottom: 0` (as Footy Record). Missed earlier because no check measured the banner's position: the computed-style list has no `bottom`/`top`, and the 390 consent captures and the closure visual checklist checked presence and colours only. New checks: banner bottom edge = viewport bottom (or Stats Desk's tab-bar top where the tabs show) on every design capture with the banner, preview and live; static rule check in `tests/site-design.test.ts` | `be7d70ba`; checks `062beab6`: FAIL before (788 vs 844 px at 390, preview and live), PASS after |
+| F-001 (fonts) | HIGH (found before push; fixed, unmerged) | Stats Desk's design faces were declared under Classic's family names (`'IBM Plex Sans'` 700, `'IBM Plex Mono'` 600). Every `@font-face` ships on every route, so Classic text at those weights matched the design file (Classic computed style 70/78 at `937fa0e7` under the `modern` theme; latent since P1b with Google's file). Owner: "Give Stats Desk its own font family names". Stats Desk now uses `AFLDB Stats Sans` / `AFLDB Stats Mono` for every weight its wrapper uses; a test forbids any design name equal to a Classic family; E1 adds a no-design-font-request check (3.6) | `be3591b2`; E1 76/78 (2 explained: BUILD_ID wrap on `/admin/settings` 390), classic-font-check 0 requests on 22 pages, every check PASS (p1b README, "Self-hosted design fonts") |
+| F-002 (fonts) | Declared difference (owner view pending) | IBM's Plex files carry TrueType hinting; on Linux headless Chromium Stats Desk sans text widths change by -8.9% to +8.5% per row (per-route ranges in the p1b README); Windows Chromium widths equal. The new Linux widths are closer to the Windows/board widths than before | p1b README, declared difference 1 |
+| P1b-F3 | LOW | Consequence of P1b-F2: the preview Start forms take a client action, so without JavaScript they no longer post (server-rendered `action="javascript:…"`); staff-only, and without JavaScript the old form never navigated either. Within declared difference 3.6 item 3 | E1 `/admin/settings` (computed style equal to base) |
+| P1b-F6 | MED (open follow-up, rev 14) | In-place rebuilds reuse `previewModeId` from `<distDir>/cache/.previewinfo` until `expireAt` (`next/dist/build/preview-key-utils.js:50-88`). On DEV (10 Dec) the preview key hash prefix was `f056146e57c4` before and after the P1b build, and a Stats Desk preview minted on the old build stayed on after the redeploy: banner `active`, Stats Desk, `private, no-store`, workers 1-4 | 3.5 rewritten (rev 14). Production key reuse open, not decided (`release.mjs build` uses a fresh `git archive` workspace, `deploy/release.mjs:1432-1437, 1485-1525`; not verified on the host). `p1b/results/dev-e8-*.json` |
 
 ## 8. Risks
 

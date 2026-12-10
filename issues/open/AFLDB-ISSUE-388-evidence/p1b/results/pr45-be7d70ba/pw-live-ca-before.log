@@ -1,0 +1,74 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles (26.9s)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles (25.8s)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✓   7 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles (24.4s)
+  ✓   8 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles (24.4s)
+  -   9 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  10 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  ✘  13 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles (1.9s)
+  ✘  14 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles (1.9s)
+  -  15 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  16 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1227:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  17 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1235:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  18 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › preset and layout equality runs
+
+
+  1) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles 
+
+    Error: club-archive at 390 / light: consent banner bottom 788 px vs viewport bottom 844 px (R3)
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   56
+
+      862 |     Math.abs(m.bannerBottom! - target),
+      863 |     `${label}: consent banner bottom ${m.bannerBottom} px vs ${against} ${target} px (R3)`,
+    > 864 |   ).toBeLessThan(1);
+          |     ^
+      865 |   return { ...m, against };
+      866 | }
+      867 |
+        at expectConsentBannerPlacement (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:864:5)
+        at captureRoute (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:619:9)
+        at runPass (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:658:7)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1221:9
+
+    Error Context: test-results/site-design-capture-site-d-64419-enshots-and-computed-styles-capture-390/error-context.md
+
+  2) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles 
+
+    Error: club-archive at 390 / dark: consent banner bottom 788 px vs viewport bottom 844 px (R3)
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   56
+
+      862 |     Math.abs(m.bannerBottom! - target),
+      863 |     `${label}: consent banner bottom ${m.bannerBottom} px vs ${against} ${target} px (R3)`,
+    > 864 |   ).toBeLessThan(1);
+          |     ^
+      865 |   return { ...m, against };
+      866 | }
+      867 |
+        at expectConsentBannerPlacement (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:864:5)
+        at captureRoute (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:619:9)
+        at runPass (/mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:658:7)
+        at /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z/repo/tests/admin-nav/site-design-capture.spec.ts:1221:9
+
+    Error Context: test-results/site-design-capture-site-d-7c9a4-enshots-and-computed-styles-capture-390/error-context.md
+
+  2 failed
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored light: screenshots and computed styles 
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1219:11 › site design capture (P1a/P1b) › [live:club-archive] routes, stored dark: screenshots and computed styles 
+  12 skipped
+  4 passed (1.8m)

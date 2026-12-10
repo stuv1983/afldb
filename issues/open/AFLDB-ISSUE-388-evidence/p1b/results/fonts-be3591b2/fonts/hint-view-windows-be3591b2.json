@@ -1,0 +1,308 @@
+[
+ {
+  "label": "sans-400",
+  "weight": "400",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "sans-400.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 480.66
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 480.66
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 517.63
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 517.63
+   },
+   {
+    "face": "OLDF",
+    "size": 16,
+    "width": 591.58
+   },
+   {
+    "face": "NEWF",
+    "size": 16,
+    "width": 591.58
+   },
+   {
+    "face": "OLDF",
+    "size": 20,
+    "width": 739.47
+   },
+   {
+    "face": "NEWF",
+    "size": 20,
+    "width": 739.47
+   }
+  ]
+ },
+ {
+  "label": "sans-500",
+  "weight": "500",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "sans-500.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 487.91
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 488.13
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 525.44
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 525.67
+   },
+   {
+    "face": "OLDF",
+    "size": 16,
+    "width": 600.5
+   },
+   {
+    "face": "NEWF",
+    "size": 16,
+    "width": 600.78
+   },
+   {
+    "face": "OLDF",
+    "size": 20,
+    "width": 750.63
+   },
+   {
+    "face": "NEWF",
+    "size": 20,
+    "width": 750.97
+   }
+  ]
+ },
+ {
+  "label": "sans-600",
+  "weight": "600",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "sans-600.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 492.56
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 492.55
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 530.45
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 530.44
+   },
+   {
+    "face": "OLDF",
+    "size": 16,
+    "width": 606.23
+   },
+   {
+    "face": "NEWF",
+    "size": 16,
+    "width": 606.22
+   },
+   {
+    "face": "OLDF",
+    "size": 20,
+    "width": 757.78
+   },
+   {
+    "face": "NEWF",
+    "size": 20,
+    "width": 757.77
+   }
+  ]
+ },
+ {
+  "label": "sans-700",
+  "weight": "700",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "sans-700.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 497.47
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 497.47
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 535.73
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 535.73
+   },
+   {
+    "face": "OLDF",
+    "size": 16,
+    "width": 612.27
+   },
+   {
+    "face": "NEWF",
+    "size": 16,
+    "width": 612.27
+   },
+   {
+    "face": "OLDF",
+    "size": 20,
+    "width": 765.33
+   },
+   {
+    "face": "NEWF",
+    "size": 20,
+    "width": 765.33
+   }
+  ]
+ },
+ {
+  "label": "mono-400",
+  "weight": "400",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "mono-400.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 12,
+    "width": 547.2
+   },
+   {
+    "face": "NEWF",
+    "size": 12,
+    "width": 547.2
+   },
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 592.81
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 592.81
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 638.41
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 638.41
+   }
+  ]
+ },
+ {
+  "label": "mono-500",
+  "weight": "500",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "mono-500.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 12,
+    "width": 547.2
+   },
+   {
+    "face": "NEWF",
+    "size": 12,
+    "width": 547.2
+   },
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 592.81
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 592.81
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 638.41
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 638.41
+   }
+  ]
+ },
+ {
+  "label": "mono-600",
+  "weight": "600",
+  "text": "Matches Ladder after Round 1 Browse the record Most Finals Hosted 0123456789",
+  "png": "mono-600.png",
+  "widths": [
+   {
+    "face": "OLDF",
+    "size": 12,
+    "width": 547.2
+   },
+   {
+    "face": "NEWF",
+    "size": 12,
+    "width": 547.2
+   },
+   {
+    "face": "OLDF",
+    "size": 13,
+    "width": 592.81
+   },
+   {
+    "face": "NEWF",
+    "size": 13,
+    "width": 592.81
+   },
+   {
+    "face": "OLDF",
+    "size": 14,
+    "width": 638.41
+   },
+   {
+    "face": "NEWF",
+    "size": 14,
+    "width": 638.41
+   }
+  ]
+ }
+]

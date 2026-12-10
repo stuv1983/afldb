@@ -1,0 +1,59 @@
+cold traced rebuild /mnt/ssd/afldb-i388-p1b-ca-20261209T0057Z at be3591b2 (071327Z); warm cache kept as .next/cache/webpack-warm-be3591b2-071327Z
+=== /mnt/ssd/afldb-i388-p1b-ca-20261209T0057Z 937fa0e7 -> be3591b2 design=club-archive start 2026-12-09T07:13:28Z
+attempt 1: ISSUE-391 font kit URL; retrying
+build end 2026-12-09T07:16:16Z attempts 2 BUILD_ID 28fMec9sA81sLlt2L2itx record {"design":"club-archive","source":"env-unready","readAt":"2026-12-09T07:14:10.637Z"}
+route-table lines: 171
+size: 5.0G
+--- net-trace (Node requests)
+{
+ "/mnt/ssd/afldb-i388-p1b-ca-20261209T0057Z/p1b/net-trace-cold-be3591b2.jsonl": {
+  "records": 261,
+  "processes": 28,
+  "nonLoopback": {
+   "https.request fonts.googleapis.com": 7,
+   "connect fonts.googleapis.com": 7,
+   "dns fonts.googleapis.com": 7,
+   "https.request fonts.gstatic.com": 48,
+   "connect fonts.gstatic.com": 48,
+   "dns fonts.gstatic.com": 48
+  },
+  "googleFontsCss": [
+   "IBM Plex Mono:wght@400;500",
+   "IBM Plex Sans:wght@400;500;600",
+   "Newsreader:wght@200..800"
+  ],
+  "gstaticFamilies": [
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_q0uvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qQuvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qYuvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qcuvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qkuvUH78nk&skey=db4d85f0f9937532&v=v23",
+   "/l/font?kit=zYXZKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6lkRC4DJThoV7PXfFUPZ_qouvUH78nnU-g&skey=db4d85f0f9937532&v=v23",
+   "/s/ibmplexmono",
+   "/s/ibmplexsans",
+   "/s/newsreader"
+  ]
+ }
+}
+--- strace (all processes and threads)
+{
+ "processesOrThreads": 1290,
+ "inetConnects": 271,
+ "loopbackConnects": 101,
+ "unixConnects": 64,
+ "dnsNames": {
+  "fonts.googleapis.com": 7,
+  "fonts.gstatic.com": 48
+ },
+ "nonLoopbackTargets": {
+  "192.178.187.95 (address-selection probe, port 0)": 7,
+  "2404:6800:400b:c005::5f (address-selection probe, port 0)": 7,
+  "192.178.187.95:443": 7,
+  "2404:6800:400a:1009::5e (address-selection probe, port 0)": 48,
+  "192.178.188.94 (address-selection probe, port 0)": 4,
+  "142.251.119.94 (address-selection probe, port 0)": 44,
+  "192.178.188.94:443": 4,
+  "142.251.119.94:443": 44,
+  "loopback 127.0.0.1:5432": 46
+ }
+}

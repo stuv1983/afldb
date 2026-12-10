@@ -1,5 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
 
+import { formatClubIdentity, ClubIdentity } from '@/components/site-design/primitives/ClubIdentity';
+import { RoundLabel } from '@/components/site-design/primitives/RoundLabel';
+import { StatValue } from '@/components/site-design/primitives/StatValue';
+import type { ClubIdentityFields } from '@/db/queries/clubs';
 import {
   aflDbRoundAside,
   awardPath,
@@ -490,5 +495,122 @@ describe('coachProfilePath', () => {
     // The two identifier spaces are different tables; a coach page keyed by a
     // player id would silently address the wrong coach.
     expect(coachProfilePath({ slug: 'mick-malthouse', coachId: 3 })).toBe('/coaches/mick-malthouse-3');
+  });
+});
+
+// ---- AFLDB-ISSUE-388 P1b: site-design primitives (plan 3.9, 5.2) ----
+// The "Brownlow states render their own text in each design" case has no subject until a Brownlow
+// presentation exists: Brownlow-in-each-design case: P4 (R5-388-06). Brownlow figures never use StatValue.
+
+vi.mock('@/db/queries/clubs', () => {
+  const clubs: ClubIdentityFields[] = [
+    { id: 11, name: 'Brisbane Bears', abbreviation: 'BB', firstSeason: 1987, lastSeason: 1996 },
+    { id: 12, name: 'Brisbane Lions', abbreviation: 'BL', firstSeason: 1997, lastSeason: null },
+    { id: 13, name: 'Footscray', abbreviation: 'FOO', firstSeason: 1925, lastSeason: 1996 },
+    { id: 14, name: 'Western Bulldogs', abbreviation: 'WB', firstSeason: 1997, lastSeason: null },
+    { id: 15, name: 'Undated FC', abbreviation: 'UFC', firstSeason: null, lastSeason: null },
+  ];
+  return { getClubIdentityMap: async () => new Map(clubs.map((club) => [club.id, club])) };
+});
+
+describe('StatValue (not recorded versus zero)', () => {
+  it('null renders the formatStat glyph, hidden "not recorded" text and a data attribute', () => {
+    const html = renderToStaticMarkup(StatValue({ value: null }));
+    expect(html).toContain(NOT_RECORDED);
+    expect(html).toContain('<span class="visually-hidden">not recorded</span>');
+    expect(html).toContain('data-not-recorded');
+  });
+
+  it('undefined renders exactly as null does', () => {
+    expect(renderToStaticMarkup(StatValue({ value: undefined })))
+      .toBe(renderToStaticMarkup(StatValue({ value: null })));
+  });
+
+  it('0 renders "0" with no not-recorded marker or hidden text', () => {
+    const html = renderToStaticMarkup(StatValue({ value: 0 }));
+    expect(html).toBe('<span>0</span>');
+    expect(html).not.toContain('data-not-recorded');
+    expect(html).not.toContain('not recorded');
+    expect(html).not.toContain(NOT_RECORDED);
+  });
+
+  it('a recorded value renders the formatStat text with no marker, and passes className through', () => {
+    expect(renderToStaticMarkup(StatValue({ value: 1234 }))).toBe(`<span>${formatStat(1234)}</span>`);
+    expect(renderToStaticMarkup(StatValue({ value: 7, className: 'ds-num' }))).toBe('<span class="ds-num">7</span>');
+    expect(renderToStaticMarkup(StatValue({ value: 7, glyph: 'nr' }))).not.toContain('data-not-recorded');
+  });
+
+  it('each glyph variant shows its glyph over the same hidden text; the default is the Classic dash', () => {
+    const shown = (glyph?: 'dash' | 'nr' | 'not-rec') =>
+      renderToStaticMarkup(StatValue({ value: null, glyph }));
+    expect(shown()).toContain(`>${NOT_RECORDED}<`);
+    expect(shown('dash')).toContain(`>${NOT_RECORDED}<`);
+    expect(shown('nr')).toContain('>n/r<');
+    expect(shown('not-rec')).toContain('>not rec.<');
+    for (const glyph of ['dash', 'nr', 'not-rec'] as const) {
+      expect(shown(glyph)).toContain('<span class="visually-hidden">not recorded</span>');
+      expect(shown(glyph)).toContain('data-not-recorded');
+    }
+  });
+});
+
+describe('formatClubIdentity and ClubIdentity (by stable club id)', () => {
+  const bears: ClubIdentityFields = { id: 11, name: 'Brisbane Bears', abbreviation: 'BB', firstSeason: 1987, lastSeason: 1996 };
+  const lions: ClubIdentityFields = { id: 12, name: 'Brisbane Lions', abbreviation: 'BL', firstSeason: 1997, lastSeason: null };
+
+  it('Bears and Lions are distinct in every variant', () => {
+    expect(formatClubIdentity(bears, 'name')).toBe('Brisbane Bears');
+    expect(formatClubIdentity(lions, 'name')).toBe('Brisbane Lions');
+    expect(formatClubIdentity(bears, 'abbrev')).not.toBe(formatClubIdentity(lions, 'abbrev'));
+    expect(formatClubIdentity(bears, 'name-era')).toBe('Brisbane Bears (1987–1996)');
+  });
+
+  it('a null era year renders nothing: never "0" and never "null"', () => {
+    expect(formatClubIdentity(lions, 'name-era')).toBe('Brisbane Lions (from 1997)');
+    expect(formatClubIdentity({ ...lions, firstSeason: null, lastSeason: 1996 }, 'name-era')).toBe('Brisbane Lions (to 1996)');
+    const undated = { ...lions, firstSeason: null, lastSeason: null };
+    expect(formatClubIdentity(undated, 'name-era')).toBe('Brisbane Lions');
+    for (const club of [lions, undated, { ...lions, firstSeason: null }]) {
+      const text = formatClubIdentity(club, 'name-era');
+      expect(text).not.toMatch(/\b0\b|null|undefined|NaN/);
+    }
+  });
+
+  it('defaults to the name variant', () => {
+    expect(formatClubIdentity(bears)).toBe('Brisbane Bears');
+  });
+
+  it('the component resolves by id: Bears, Lions, Footscray and Western Bulldogs stay distinct', async () => {
+    const html = async (clubId: number, variant?: 'name' | 'abbrev' | 'name-era') =>
+      renderToStaticMarkup(await ClubIdentity({ clubId, variant }));
+    expect(await html(11)).toBe('<span>Brisbane Bears</span>');
+    expect(await html(12)).toBe('<span>Brisbane Lions</span>');
+    expect(await html(13)).toBe('<span>Footscray</span>');
+    expect(await html(14)).toBe('<span>Western Bulldogs</span>');
+    expect(await html(11, 'abbrev')).toBe('<abbr title="Brisbane Bears">BB</abbr>');
+    expect(await html(12, 'name-era')).toBe('<span>Brisbane Lions (from 1997)</span>');
+    expect(await html(15, 'name-era')).toBe('<span>Undated FC</span>');
+  });
+
+  it('an unknown club id renders nothing', async () => {
+    expect(renderToStaticMarkup(await ClubIdentity({ clubId: 999 }))).toBe('');
+  });
+});
+
+describe('RoundLabel', () => {
+  it('renders the source round verbatim with no aside when AFLDB agrees or cannot say', () => {
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 5 }))).toBe('5');
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: null }))).toBe('5');
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: 'Grand Final', matchRoundNumber: 27 }))).toBe('Grand Final');
+  });
+
+  it('adds the AFLDB round beside the source round where they differ (ISSUE-384)', () => {
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 6 })))
+      .toBe(`5 <span class="muted">(${aflDbRoundAside('5', 6)})</span>`);
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 6 }))).toContain('AFLDB Round 6');
+  });
+
+  it('a missing source round renders the not-recorded dash, never an invented round', () => {
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: null, matchRoundNumber: 4 }))).toBe(NOT_RECORDED);
   });
 });

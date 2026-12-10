@@ -19,6 +19,10 @@ type Props = {
   sidebarNav: ReactNode;
   /** Footer and TabBar, after `<main>`. */
   after: ReactNode;
+  /** The design's `next/font` variable classes (from the root layout; shells never import the fonts). */
+  fontClass: string;
+  /** The design shell's server-rendered halves: skip link, banner, header / footer, bottom bars. */
+  shell: { before: ReactNode; after: ReactNode };
   children: ReactNode;
 };
 
@@ -28,40 +32,56 @@ type Props = {
  * Rendered by the root layout ONLY when the effective design is not Classic
  * (a non-Classic live build, or a super admin's preview). Staff paths --
  * `/admin`, `/admin/**`, `/beta`, `/beta/**` -- get today's Classic chrome,
- * element for element; every other path gets the design wrapper
- * `<div class="site-design" data-site-design="…">`, whose rules are scoped to
- * it so they can never reach a staff document. `children` is placed exactly
- * once in either branch.
+ * element for element (`before`, `sidebarNav`, `after`); every other path gets
+ * the design wrapper, whose rules are scoped to it so they can never reach a
+ * staff document: `<div class="site-design ds-root ds-<design> <fonts>"
+ * data-site-design="…">` holding the design shell around `<main id="main">`.
+ * `children` is placed exactly once in either branch. Overlays render inside
+ * the wrapper; nothing portals to `<body>`.
  *
- * P1a has no design shells yet (plan R4-388-02, option A): the public wrapper
- * holds the Classic chrome, so the isolation mechanism is exercised now; P1b
- * adds each design's shell (server-rendered, passed in as props) in its place.
+ * `ds-root` and `ds-<design>` raise the specificity of the design CSS above
+ * every theme and layout preset (plan P1b R5-388-02), so no rule depends on
+ * the order Next emits stylesheets in.
  */
-export function SiteFrame({ design, before, sidebarLayout, sidebarNav, after, children }: Props) {
+export function SiteFrame({
+  design,
+  before,
+  sidebarLayout,
+  sidebarNav,
+  after,
+  fontClass,
+  shell,
+  children,
+}: Props) {
   const pathname = usePathname() ?? '/';
 
-  const classic = (
-    <>
-      {before}
-      {sidebarLayout ? (
-        <div className="container layout-shell">
-          <div className="layout-nav">{sidebarNav}</div>
-          <main id="main" className="layout-main">{children}</main>
-        </div>
-      ) : (
-        <main id="main">
-          <div className="container">{children}</div>
-        </main>
-      )}
-      {after}
-    </>
-  );
-
-  if (isStaffPath(pathname)) return classic;
+  if (isStaffPath(pathname)) {
+    return (
+      <>
+        {before}
+        {sidebarLayout ? (
+          <div className="container layout-shell">
+            <div className="layout-nav">{sidebarNav}</div>
+            <main id="main" className="layout-main">{children}</main>
+          </div>
+        ) : (
+          <main id="main">
+            <div className="container">{children}</div>
+          </main>
+        )}
+        {after}
+      </>
+    );
+  }
 
   return (
-    <div className="site-design" data-site-design={design}>
-      {classic}
+    <div
+      className={`site-design ds-root ds-${design} ${fontClass}`}
+      data-site-design={design}
+    >
+      {shell.before}
+      <main id="main" className="ds-main">{children}</main>
+      {shell.after}
     </div>
   );
 }

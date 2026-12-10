@@ -1,0 +1,82 @@
+// lib | Public route coverage manifest for non-Classic site designs
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+import type { SiteDesign } from '@/lib/site-design-names';
+
+/**
+ * AFLDB-ISSUE-388 plan 3.3: the public routes and, for each, the non-Classic
+ * designs that have their own presentation of it. A route absent from a design
+ * renders its Classic presentation inside the design frame.
+ *
+ * Keys are the route patterns of every public `src/app/**\/page.tsx` (the admin
+ * and beta trees are staff surfaces and keep today's UI, plan 3.4). A new public
+ * page must be added here: `tests/site-design.test.ts` compares these keys with
+ * the filesystem. Values are non-Classic designs only; Classic always covers
+ * every route.
+ *
+ * A design may be marked ready in `SITE_DESIGN_READINESS` only when
+ * `uncoveredRoutes(design)` is empty (plan 3.3 (1)). In P1b every value is
+ * empty: no design presents any page body yet.
+ */
+export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
+  '/': [],
+  '/about': [],
+  '/advanced-search': [],
+  '/aflw': [],
+  '/aflw/clubs': [],
+  '/aflw/clubs/[code]': [],
+  '/aflw/match-search': [],
+  '/aflw/matches/[key]': [],
+  '/aflw/players': [],
+  '/aflw/players/[slug]': [],
+  '/aflw/seasons': [],
+  '/aflw/seasons/[key]': [],
+  '/aflw/venues': [],
+  '/awards': [],
+  '/awards/[slug]': [],
+  '/awards/[slug]/[season]': [],
+  '/brownlow': [],
+  '/brownlow/[year]': [],
+  '/clubs': [],
+  '/clubs/[slug]': [],
+  '/clubs/compare': [],
+  '/coaches': [],
+  '/coaches/[slug]': [],
+  '/coaches/compare': [],
+  '/draft': [],
+  '/draft/[year]': [],
+  '/grid-solver': [],
+  '/hall-of-fame': [],
+  '/honour-teams/[slug]': [],
+  '/match-search': [],
+  '/matches/[id]': [],
+  '/players': [],
+  '/players/[slug]': [],
+  '/players/[slug]/matches': [],
+  '/players/compare': [],
+  '/privacy': [],
+  '/records': [],
+  '/records/[category]': [],
+  '/records/after-the-siren': [],
+  '/records/coaches': [],
+  '/records/family': [],
+  '/records/father-son': [],
+  '/records/first-kick-goal': [],
+  '/search': [],
+  '/search/qualifying-matches': [],
+  '/seasons': [],
+  '/seasons/[year]': [],
+  '/venues': [],
+  '/venues/[slug]': [],
+  '/venues/[slug]/matches': [],
+};
+
+/** Routes in `manifest` that `design` has no presentation for (sorted). Classic covers every route. */
+export function uncoveredRoutes(
+  design: SiteDesign,
+  manifest: Readonly<Record<string, readonly SiteDesign[]>> = SITE_DESIGN_COVERAGE,
+): string[] {
+  if (design === 'classic') return [];
+  return Object.keys(manifest)
+    .filter((route) => !manifest[route].includes(design))
+    .sort();
+}

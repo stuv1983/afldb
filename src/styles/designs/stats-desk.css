@@ -1,0 +1,1036 @@
+/* ==========================================================================
+   Stats Desk (AFLDB-ISSUE-388, P1b). "A research tool with a footy accent":
+   white page, green as the only colour, compact tables, monospaced figures.
+   Palette and type from
+   issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 3.
+
+   This file declares the complete token set, the body / consent-banner rules
+   and (step S3) the Stats Desk chrome: the wrapper's CSS grid (header, rail,
+   main, tray, footer areas), the tool bar, left rail, bottom tabs with their
+   More panel, the compare tray, and element rules for the Classic-fallback
+   page bodies inside `.ds-main` (tables, links, headings).
+
+   Breakpoints: 1024px and wider = desktop (rail left, tray right); 761-1023px =
+   tablet (rail is a collapsible panel under the bar, tray is a strip);
+   760px and narrower = phone (rail gone, bottom tabs + More panel).
+
+   Scope grammar (tests/site-design.test.ts, R5-388-01/-02/-03):
+   - prefix  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]  (0,4,0)
+   - body form  body:has(> <prefix>)  (0,4,1)
+   - dark: BOTH `:root[data-theme='dark'] <prefix>` and, inside
+     `@media (prefers-color-scheme: dark)`, `:root:not([data-theme='light'])
+     <prefix>`, the same three paths as Classic (globals.css:70-122);
+   - every class defined here starts `ds-`; Classic classes are only TARGETED
+     (`.consent-banner`), never defined;
+   - the tokens are declared on the wrapper, on `body` and on the consent
+     banner (a sibling of the wrapper that reads them), so no preset reaches any
+     of them. Font tokens use `var(--x, fallback)` so a missing variable class
+     never invalidates them.
+
+   Fonts (F-001, superseding R5-388-07 option B): every face inside the
+   wrapper comes from Stats Desk's own self-hosted families, `AFLDB Stats Sans`
+   (400/500/600/700, --font-ds-stats-sans) and `AFLDB Stats Mono`
+   (400/500/600, --font-ds-stats-mono), whose classes ride on this wrapper
+   (src/lib/site-design-fonts.ts). They are IBM Plex under names Classic never
+   uses, so no Classic text can match a Stats Desk face. --ds-font-sans-bold /
+   --ds-font-mono-semibold remain as names for the bold and semibold uses. The
+   body and consent-banner rule cannot see the wrapper's variables, so the
+   banner (400/500 only) stays on Classic's --font-plex-* faces.
+
+   The dark palette is DERIVED from the light one (no dark reference exists);
+   text pairs keep at least 4.5:1. It is approved by captures only.
+   ========================================================================== */
+
+/* Light tokens ---------------------------------------------------------- */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] {
+  --bg:            #ffffff;
+  --bg-subtle:     #f3f6f4;
+  --bg-raised:     #ffffff;
+  --bg-hover:      #e6efe9;
+  --border:        #e1e6e3;
+  --border-strong: #cfd8d3;
+
+  --text:          #1c2420;
+  --text-muted:    #4b5650;
+  --text-faint:    #5b6761;
+  --text-invert:   #ffffff;
+
+  --edge-shadow:   rgba(28, 36, 32, 0.24);
+
+  --accent:        #0d5a3c;
+  --accent-hover:  #083a27;
+  --accent-subtle: #dcebe3;
+  --focus:         #1f4fd6;
+
+  --win:           #1f6b3a;
+  --loss:          #a3321f;
+  --draw:          #7a5a00;
+
+  /* The tool bar and its controls (wrapper only: the consent banner never reads
+     them). The bar is the one dark-green surface; text on it is white. The focus
+     ring on it is #ffd24a (Footy Record's dark-nav precedent): the page's blue
+     focus ring would be 1.8:1 against the bar. */
+  --ds-bar:        #0b3d2a;
+  --ds-bar-text:   #ffffff;
+  --ds-bar-hover:  #104733;
+  --ds-bar-active: #14573d;
+  --ds-bar-line:   #8fb8a5;
+  --ds-bar-focus:  #ffd24a;
+
+  /* 4px inputs and rail items, 6px search, buttons and cards (SPEC section 3). */
+  --radius:        4px;
+  --radius-lg:     6px;
+  --radius-pill:   999px;
+
+  /* There is no serif in Stats Desk: Classic's heading rule (which reads
+     --font-serif) sets headings in AFLDB Stats Sans. */
+  --font-serif: var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans:  var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  var(--font-ds-stats-mono, ui-monospace), ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --ds-font-sans-bold: var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono-semibold: var(--font-ds-stats-mono, ui-monospace), ui-monospace, "SF Mono", Consolas, monospace;
+
+  --measure: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --anchor-offset: 5rem;
+  --header-h: 4.5rem;
+
+  --ds-text-size: 14px;
+  --ds-text-leading: 1.5;
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.005em;
+  --ds-heading-leading: 1.2;
+}
+
+/* The same tokens on `body` and on the consent banner. A separate rule from the
+   wrapper's: a browser without `:has()` drops this whole rule, and must not
+   take the wrapper's tokens with it. */
+body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]),
+body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > .consent-banner {
+  --bg:            #ffffff;
+  --bg-subtle:     #f3f6f4;
+  --bg-raised:     #ffffff;
+  --bg-hover:      #e6efe9;
+  --border:        #e1e6e3;
+  --border-strong: #cfd8d3;
+
+  --text:          #1c2420;
+  --text-muted:    #4b5650;
+  --text-faint:    #5b6761;
+  --text-invert:   #ffffff;
+
+  --edge-shadow:   rgba(28, 36, 32, 0.24);
+
+  --accent:        #0d5a3c;
+  --accent-hover:  #083a27;
+  --accent-subtle: #dcebe3;
+  --focus:         #1f4fd6;
+
+  --win:           #1f6b3a;
+  --loss:          #a3321f;
+  --draw:          #7a5a00;
+
+  --radius:        4px;
+  --radius-lg:     6px;
+  --radius-pill:   999px;
+
+  --font-serif: var(--font-plex-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans:  var(--font-plex-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:  var(--font-plex-mono, ui-monospace), ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --ds-font-sans-bold: var(--font-ds-stats-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono-semibold: var(--font-ds-stats-mono, ui-monospace), ui-monospace, "SF Mono", Consolas, monospace;
+
+  --measure: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --anchor-offset: 5rem;
+  --header-h: 4.5rem;
+
+  --ds-text-size: 14px;
+  --ds-text-leading: 1.5;
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.005em;
+  --ds-heading-leading: 1.2;
+}
+
+/* Dark tokens, system preference (nothing stored) ------------------------ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] {
+    --bg:            #0e1512;
+    --bg-subtle:     #141d19;
+    --bg-raised:     #18221d;
+    --bg-hover:      #1f2b25;
+    --border:        #26332c;
+    --border-strong: #3a4a42;
+    --edge-shadow:   rgba(230, 238, 233, 0.16);
+
+    --text:          #e6eee9;
+    --text-muted:    #b4c2ba;
+    --text-faint:    #92a39a;
+    --text-invert:   #0e1512;
+
+    --accent:        #4fbf8b;
+    --accent-hover:  #7fd6ac;
+    --accent-subtle: #143026;
+    --focus:         #7aa2ff;
+
+    --win:           #5fc28a;
+    --loss:          #e5806b;
+    --draw:          #d4b04a;
+
+    --ds-bar:        #0c2e21;
+    --ds-bar-text:   #ffffff;
+    --ds-bar-hover:  #123a2b;
+    --ds-bar-active: #164a35;
+    --ds-bar-line:   #8fb8a5;
+    --ds-bar-focus:  #ffd24a;
+  }
+
+  :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]),
+  :root:not([data-theme='light']) body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > .consent-banner {
+    --bg:            #0e1512;
+    --bg-subtle:     #141d19;
+    --bg-raised:     #18221d;
+    --bg-hover:      #1f2b25;
+    --border:        #26332c;
+    --border-strong: #3a4a42;
+    --edge-shadow:   rgba(230, 238, 233, 0.16);
+
+    --text:          #e6eee9;
+    --text-muted:    #b4c2ba;
+    --text-faint:    #92a39a;
+    --text-invert:   #0e1512;
+
+    --accent:        #4fbf8b;
+    --accent-hover:  #7fd6ac;
+    --accent-subtle: #143026;
+    --focus:         #7aa2ff;
+
+    --win:           #5fc28a;
+    --loss:          #e5806b;
+    --draw:          #d4b04a;
+  }
+}
+
+/* Dark tokens, stored choice (always wins) ------------------------------- */
+:root[data-theme='dark'] .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] {
+  --bg:            #0e1512;
+  --bg-subtle:     #141d19;
+  --bg-raised:     #18221d;
+  --bg-hover:      #1f2b25;
+  --border:        #26332c;
+  --border-strong: #3a4a42;
+  --edge-shadow:   rgba(230, 238, 233, 0.16);
+
+  --text:          #e6eee9;
+  --text-muted:    #b4c2ba;
+  --text-faint:    #92a39a;
+  --text-invert:   #0e1512;
+
+  --accent:        #4fbf8b;
+  --accent-hover:  #7fd6ac;
+  --accent-subtle: #143026;
+  --focus:         #7aa2ff;
+
+  --win:           #5fc28a;
+  --loss:          #e5806b;
+  --draw:          #d4b04a;
+
+  --ds-bar:        #0c2e21;
+  --ds-bar-text:   #ffffff;
+  --ds-bar-hover:  #123a2b;
+  --ds-bar-active: #164a35;
+  --ds-bar-line:   #8fb8a5;
+  --ds-bar-focus:  #ffd24a;
+}
+
+:root[data-theme='dark'] body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]),
+:root[data-theme='dark'] body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > .consent-banner {
+  --bg:            #0e1512;
+  --bg-subtle:     #141d19;
+  --bg-raised:     #18221d;
+  --bg-hover:      #1f2b25;
+  --border:        #26332c;
+  --border-strong: #3a4a42;
+  --edge-shadow:   rgba(230, 238, 233, 0.16);
+
+  --text:          #e6eee9;
+  --text-muted:    #b4c2ba;
+  --text-faint:    #92a39a;
+  --text-invert:   #0e1512;
+
+  --accent:        #4fbf8b;
+  --accent-hover:  #7fd6ac;
+  --accent-subtle: #143026;
+  --focus:         #7aa2ff;
+
+  --win:           #5fc28a;
+  --loss:          #e5806b;
+  --draw:          #d4b04a;
+}
+
+/* Body and consent banner (both outside the wrapper) --------------------- */
+body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The banner reads --bg, --text, --border-strong, --accent, --text-invert,
+   --radius and --font-sans, plus --measure and --gutter through `.container`;
+   all are redeclared above, so a theme preset cannot turn it blue or round.
+   The bottom tabs are 3.5rem plus the device's bottom inset, so --tabbar-height
+   says so (Classic's rule at globals.css:1938 reads it at 640px and narrower;
+   the phone band below sets `bottom` itself up to 760px, where the tabs end). */
+body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > .consent-banner {
+  font-family: var(--font-sans);
+}
+
+/* One value, read by the tabs, the More panel, the body clearance and the banner. */
+body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]),
+body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > .consent-banner {
+  --tabbar-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================================================
+   Wrapper grid. The frame renders: skip link, preview banner, tool bar, rail
+   (all `before`), `<main id="main" class="ds-main">`, then tray, footer, tabs,
+   More panel (`after`). Skip link, tabs and More panel are out of flow, so they
+   take no cell. Phone and tablet: one column; the rail row is empty (zero
+   height) unless the tablet panel is open.
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto auto;
+  grid-template-areas:
+    "banner"
+    "header"
+    "rail"
+    "main"
+    "tray"
+    "footer";
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] > .preview-banner {
+  grid-area: banner;
+}
+
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] {
+    grid-template-columns: 232px minmax(0, 1fr) 260px;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "banner banner banner"
+      "header header header"
+      "rail   main   tray"
+      "footer footer footer";
+  }
+}
+
+/* Phone only: keep the last lines of the page clear of the fixed tabs, and lift
+   the consent banner above them. */
+@media (max-width: 760px) {
+  body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) {
+    padding-bottom: var(--tabbar-height, 3.5rem);
+  }
+
+  body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > .consent-banner {
+    bottom: var(--tabbar-height, 3.5rem);
+  }
+}
+
+/* ==========================================================================
+   Tool bar (the header)
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-header {
+  grid-area: header;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand  theme"
+    "search search";
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 16px 12px;
+  background: var(--ds-bar);
+  color: var(--ds-bar-text);
+}
+
+/* The bar sits on dark green: the page's blue ring would not be seen on it. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-header :focus-visible {
+  outline-color: var(--ds-bar-focus);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-brand {
+  grid-area: brand;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ds-bar-text);
+  font-family: var(--ds-font-sans-bold);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-brand:hover {
+  color: var(--ds-bar-text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-brand svg {
+  display: block;
+  width: 30px;
+  height: 22px;
+  flex: none;
+}
+
+/* Phone: only the brand, the theme switch and the search row; tools and the
+   "How the data works" link live in the More panel. Tablet and desktop restore
+   them below. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-toggle,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tools,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-about {
+  display: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-theme {
+  grid-area: theme;
+  display: flex;
+  justify-self: end;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-theme .theme-toggle {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  color: var(--ds-bar-text);
+  border-color: var(--ds-bar-line);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-theme .theme-toggle:hover {
+  color: var(--ds-bar-text);
+  border-color: var(--ds-bar-text);
+  background: var(--ds-bar-hover);
+}
+
+/* The search form. A white field on the bar; 16px type on a phone so iOS does
+   not zoom the page on focus. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search {
+  grid-area: search;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ds-bar-line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search input:focus-visible {
+  border-color: var(--ds-bar-focus);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search-submit {
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--ds-bar-text);
+  color: var(--ds-bar);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search-submit:hover {
+  box-shadow: inset 0 0 0 2px var(--ds-bar-line);
+}
+
+/* Tool links and the tablet "Browse" button share the bar's control look. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tools {
+  gap: 4px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tool {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  color: var(--ds-bar-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tool:hover {
+  background: var(--ds-bar-hover);
+  color: var(--ds-bar-text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tool[aria-current='page'] {
+  background: var(--ds-bar-active);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--ds-bar-text);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-bar-button {
+  grid-area: toggle;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ds-bar-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ds-bar-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-bar-button:hover,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-bar-button[aria-expanded='true'] {
+  background: var(--ds-bar-hover);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-about {
+  grid-area: about;
+  justify-self: end;
+  color: var(--ds-bar-text);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-about:hover {
+  color: var(--ds-bar-text);
+  text-decoration-thickness: 2px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tools {
+  grid-area: tools;
+}
+
+/* Tablet: two rows. Row 1: brand, Browse button, search, theme. Row 2: tools
+   and the About link. (The areas reorder the bar visually; DOM order stays
+   brand, Browse, tools, search, About, theme.) */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-header {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand toggle search theme"
+      "tools tools  tools  about";
+    gap: 8px 16px;
+    padding: 10px 24px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-toggle,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-about {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tools {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search input,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search-submit {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-search input {
+    font-size: 15px;
+  }
+}
+
+/* Desktop: one 64px row: brand | tools | search | About | theme. */
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-header {
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand tools search about theme";
+    gap: 0 20px;
+    min-height: 64px;
+    padding: 0 24px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-toggle {
+    display: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-brand {
+    font-size: 20px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tools {
+    margin-left: 4px;
+  }
+}
+
+/* ==========================================================================
+   Left rail (BROWSE, COMPETITION). A sibling of <main>, never inside it.
+   `hidden` while closed: the desktop rule below keeps it on screen anyway.
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail {
+  grid-area: rail;
+  padding: 12px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 15px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-label {
+  margin: 0 12px 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-list + .ds-sd-rail-label {
+  margin-top: 18px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-link:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Current section: tint, weight and a bar, so it never rests on colour alone. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-link[aria-current] {
+  background: var(--bg-hover);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Tablet: an inline panel under the bar, groups side by side, only when opened. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-label {
+    margin: 0;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail-list + .ds-sd-rail-label {
+    margin: 0 0 0 12px;
+  }
+}
+
+/* Phone: no rail; the More panel carries the same list. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail {
+    display: none;
+  }
+}
+
+/* Desktop: always a left column, whatever the `hidden` attribute says. */
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-rail {
+    display: block;
+    padding: 20px 12px;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+    background: transparent;
+  }
+}
+
+/* ==========================================================================
+   Main column and Classic-fallback page bodies
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main {
+  grid-area: main;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 20px 16px 28px;
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main {
+    padding: 24px 24px 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main {
+    padding: 32px 40px 48px;
+  }
+}
+
+/* Headings at the true 700 face (SPEC: Plex Sans 700); the rest follow the
+   frame's --ds-heading-* tokens (600). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main h1,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main h2 {
+  font-family: var(--ds-font-sans-bold);
+  font-weight: 700;
+}
+
+/* Links in running text and tables are underlined (SPEC: links are green AND
+   underlined; never colour alone). Buttons and block links are left alone. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main p a:not(.btn),
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main li a:not(.btn),
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main td a:not(.btn),
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main th a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main p a:not(.btn):hover,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main li a:not(.btn):hover,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main td a:not(.btn):hover,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main th a:not(.btn):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Compact tables: 14px cells with 8x12 padding and a quiet uppercase head.
+   Figures: Classic's `td.num` / `th.num` rule (globals.css:514) already sets
+   right-aligned Plex Mono, and `--font-mono` is Plex Mono here, so no rule is
+   repeated (`num` is not an allowlisted class in the scope test). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main table {
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main th,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-main thead th {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom-color: var(--border);
+}
+
+/* ==========================================================================
+   Compare tray: right column on desktop, a compact strip below the page on
+   tablet and phone. Ids only (a name would need a lookup the shell does not make).
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray {
+  grid-area: tray;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-title {
+  margin: 0;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* The dashed "Nothing added yet" box is a desktop-column element only. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-empty {
+  display: none;
+  margin: 0;
+  padding: 18px 12px;
+  border: 1px dashed color-mix(in srgb, var(--text-muted) 55%, transparent);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-list li {
+  padding: 2px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  font-family: var(--ds-font-mono-semibold);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-clear {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-clear:hover {
+  background: var(--accent-subtle);
+}
+
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 20px 16px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-title {
+    font-size: 15px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-empty {
+    display: block;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tray {
+    padding: 12px 24px;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-footer {
+  grid-area: footer;
+  padding: 20px 16px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-footer p {
+  margin: 0 0 6px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-footer p:last-child {
+  margin-bottom: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-footer {
+    padding: 20px 24px 24px;
+  }
+}
+
+/* ==========================================================================
+   Phone: bottom tabs and the More panel (fixed to the viewport, inside the
+   wrapper). Hidden from 761px up.
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tabs,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tabs {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    box-sizing: border-box;
+    height: var(--tabbar-height, 3.5rem);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--border-strong);
+    background: var(--bg);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tab:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tab[aria-current='page'],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-tab[aria-expanded='true'] {
+    color: var(--accent);
+    font-family: var(--ds-font-sans-bold);
+    font-weight: 700;
+    box-shadow: inset 0 3px 0 var(--accent);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more:not([hidden]) {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--tabbar-height, 3.5rem);
+    z-index: 50;
+    max-height: calc(100vh - var(--tabbar-height, 3.5rem) - 3rem);
+    max-height: calc(100dvh - var(--tabbar-height, 3.5rem) - 3rem);
+    overflow-y: auto;
+    padding: 4px 0 8px;
+    border-top: 1px solid var(--border-strong);
+    background: var(--bg);
+    box-shadow: 0 -8px 24px var(--edge-shadow);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more-label {
+    margin: 14px 16px 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more-link:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-sd-more-link[aria-current] {
+    background: var(--bg-hover);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+}

@@ -1,0 +1,4 @@
+=== /mnt/ssd/afldb-i388-p1b-cand-20261209T0057Z be3591b2 -> be3591b2 design=db start 2026-12-09T07:16:39Z
+build end 2026-12-09T07:18:17Z attempts 1 BUILD_ID -dNVMLsdl-aszFaBmHvZH record {"design":"classic","source":"db","readAt":"2026-12-09T07:16:40.067Z"}
+route-table lines: 171
+size: 6.8G
