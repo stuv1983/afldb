@@ -19,8 +19,10 @@
 # afldb-issue388-p3 (servers run with AFLDB_NL_RUN_TAG=accept); no P3 pass uses /search, so the tagged row count stays 0.
 # Evidence lands in <cand workspace>/p3/out (phase outputs and logs); the capture specs write images and JSON there.
 # Capture env contract (kept from the P2 spec): AFLDB_E2E_P2=1 gate, AFLDB_E2E_DESIGN, AFLDB_E2E_CONSENT, AFLDB_E2E_CLASSIC_NR_FILE,
-# AFLDB_E2E_CAPTURE_ROUTES (JSON from routes.cjs capture). The P3 passes are assumed to be selected by the test-title tag
-# `[p3:` and to read the same variables; AFLDB_E2E_P3=1 is also exported. PW_GREP / PW_GREP_CLASSIC override the title filters.
+# AFLDB_E2E_CAPTURE_ROUTES (JSON from routes.cjs capture). The P3 passes (tests/admin-nav/site-design-capture-p3*.ts, registered
+# by the spec) are gated by AFLDB_E2E_P3=1 (exported below with the P2 gate), read the same variables, and are titled
+# `[p3:<design>] ...` and `[p3:classic] ...`: the pw-live filter `\[p3:` and the pw-classic filter `\[p[23]:classic` match them
+# as they stand. AFLDB_E2E_CONSENT=unanswered runs only the banner test. PW_GREP / PW_GREP_CLASSIC override the title filters.
 set -euo pipefail
 export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
 export NEXT_TELEMETRY_DISABLED=1
