@@ -6,6 +6,7 @@ Contract: `issues/open/AFLDB-ISSUE-388.md` rev 18: section 4 row P2, sections 3.
 (R5-388-06). Branch `claude/issue-388-p2` from `origin/main` `0fcf7e91` (worktree `D:\dev\afldb-issue-388`), local
 commits only. Preflight `--mode implementation --issue 388`: READY (0 blockers; 3 environment warnings, none relevant).
 This file says HOW P2 is executed and settles the points the issue plan leaves open. It does not redesign the plan.
+**Amended 10 Dec 2026 after the S0 launch review (PASS-WITH-MED): section 12 is binding and supersedes earlier text where they conflict.**
 Tier T3 (pages, primitives, shells, CSS, tests, host kit). The launch review (S0) comes before any code.
 
 ## 0. Scope
@@ -187,3 +188,185 @@ after an approved deploy. Pushing, PRs and merges are the owner's.
 - `SeasonCards` doubles the season markup on CA pages (hidden variant); HTML bytes recorded.
 - E4 writes tagged `nl_search_log` rows on `afldb_dev` (authorised as tagged test rows); count reported.
 - Context: the phase is large; the orchestrator hands off at a safe checkpoint near 150k with state in the issue plan.
+
+## 12. Launch review amendments (S0, 10 Dec 2026; binding, they supersede earlier text of this plan where they conflict)
+
+Review `documentation/plans/PLAN-issue388-site-designs-REVIEW-p2.md`: **PASS-WITH-MED** (0 CRIT, 0 HIGH, 15 MED, 3 LOW,
+2 INFO). Every MED is accepted and folded in below; dispositions in the issue plan section 7g. Return persisted in
+`.phaneslight/returns/issue388-p2-20261210/`.
+
+### 12.1 Tests and harness (R6-388-01, -02, -03, -04, -05, -11, -19)
+
+- **Parity home moves** to a new file `tests/site-design-parity.test.ts` (hoisted mocks of the resolver, query modules,
+  `@/db/client` and `next/navigation` would replace modules `tests/site-design.test.ts` tests for real; CLAUDE.md 10
+  allows a new file when the semantic home cannot host the mocks). Static checks, manifest, lineage and compare cases
+  stay in `tests/site-design.test.ts`. Mocks follow `tests/coach-profile-route.test.ts:46-97` (add `usePathname`).
+  Rendering: `react-dom/static` `prerender` (async children). Worker A's first act is a ten-line spike prerendering
+  `ClubIdentity` inside a parent; if it fails, presentations resolve the club maps once in their async entry and pass
+  plain values down (Classic JSX is never extracted).
+- `tests/coach-profile-route.test.ts` renders the player page and gains `vi.mock('@/lib/site-design', ...)` returning
+  `'classic'` (else `draftMode()` throws outside a request scope after the I-1 branch). Focused runs at S1, S2 and S5:
+  `npx vitest run tests/format.test.ts tests/site-design.test.ts tests/site-design-parity.test.ts
+  tests/coach-profile-route.test.ts tests/seo.test.ts`. One full DB-free `npx vitest run` before S6, recorded under E2.
+- **Parity definition (R6-388-03):** statistic cells per route are the nullable numeric fields: season rows `goals`,
+  `behinds`, `disposals`, `marks`, `tackles`, `hitouts`; match rows `goals` to `hitouts` and `careerGameNo`; career
+  `bestGoalsGame`, `bestDisposalsGame`, `disposals`; draft rows `draftAge`, `careerGames`. These and only these go
+  through `StatValue`. Identity is (row key, column key): designs carry `data-ds-row="<season|match id|pick id>"` on the
+  row and `data-ds-col="<key>"` on each statistic cell; Classic is read by header position. Both sides are sorted by
+  identity before comparing (Classic's season table is re-sorted on the client). Classic detector: whole cell text is
+  `NOT_RECORDED` (not recorded) or `0` (zero); nothing else counts. Variants (`data-ds-variant="table|cards"`) are
+  counted separately and each equals Classic. One fixture per route fills every conditional section (Brownlow table,
+  honours, draft history, family, coaching career, after-the-siren, a two-club season, an in-progress season, a
+  zero-game variant); the section-heading comparison then is not vacuous. A self-test proves the Classic side
+  reproduces the fixture's known null and zero sets.
+- **Brownlow (R6-388-04, amends I-7):** season Brownlow cells keep `formatBrownlow(...)`; per-match votes and the
+  career total, which carry no status, render the exact Classic text (`formatStat` / `formatNumber`) as plain text,
+  never `StatValue`, never `data-not-recorded`. Parity excludes Brownlow columns and asserts their text equals Classic's
+  for a fixture season in each state (`complete` with votes, `complete` with null, `pending` in a complete and an
+  in-progress season, `not_applicable`, `not_collected`). The "never via `StatValue`" test covers the match log and
+  career strip too.
+- **Non-statistic absences** keep Classic's own words (date of birth, height, weight "Not recorded"; origin club,
+  signing; a null season club prints Classic's dash; a draft row with no club slug prints `clubNameRaw`).
+- **Page-diff check replaced (R6-388-05, amends I-14):** (a) retained invariant test in `tests/site-design.test.ts`,
+  comments stripped: each of the five `page.tsx` has exactly one `await getEffectiveSiteDesign()` and one
+  `if (design !== 'classic') return`, after the last `notFound(`/`permanentRedirect(`/`redirectPastEnd(` and before
+  the Classic `return (`; identifiers from `@/components/site-design/` only inside that return; no `cookies(`,
+  `headers(`, `draftMode(`; no `searchParams` in `/` and `/players/[slug]`. The same scan over
+  `src/components/site-design/**` and `src/lib/club-lineage.ts` refuses `cookies(`, `headers(`, `draftMode(`,
+  `useSearchParams(`, `searchParams` (the cached clubs read is the one data exception 3.9 grants). (b) one-time evidence
+  `git diff 0fcf7e91 -- <five files>` in `p2/results/`, rule: zero deleted lines, added lines are imports plus one
+  contiguous block. **Insertion points:** `/` after `src/app/page.tsx:84`; `/players/[slug]` after `:230`;
+  `/players/[slug]/matches` after `:88`; `/draft` after `:33`; `/draft/[year]` after `:168` (line numbers at `0fcf7e91`).
+- **Step order (R6-388-11, amends S1/S2):** S1 owns every shared file: `tests/site-design-parity.test.ts`, the Classic
+  class allowlist in `tests/site-design.test.ts`, `pages/types.ts`, `ClubIdentity.tsx`, the four primitives, the
+  clubs/lineage helpers, `frame.css`. S2 workers own only their design's `pages/*`, design CSS, shell header and a
+  per-design parity case module `tests/site-design-parity/<design>.ts` imported by the parity file; a route still on a
+  stub is `it.todo`, not red. A worker needing a shared-file change escalates to the orchestrator. The coverage
+  manifest gains a design's five routes when that design lands (orchestrator, end of S2). **E1-early:** straight after
+  S1, one base and one candidate Classic build on the host and the Classic HTML comparison of the five P2 routes
+  (client primitives now imported by the pages); an added script element is not a declared difference and stops S2.
+- **Hook contract (S1 fixes it; S3 and E5/E6/E8 select on it):** FR scroll region `[data-ds-scroll]` (focusable, named)
+  and pinned cell `[data-ds-pin]`; SD group control `[data-ds-groups]` with radio inputs `value=<group>` and stat cells
+  `[data-ds-group-of]`; CA `[data-ds-variant]`; `[data-ds-row]`, `[data-ds-col]`; page body `[data-ds-page="<route-id>"]`
+  on each presentation root (E8 page-body witness); home search form `[data-ds-home-search]`; SD add-to-compare
+  `[data-ds-compare-add]`.
+
+### 12.2 Data, clubs and lineage (R6-388-06 = ruling I-5, R6-388-07, -08, -16, -17)
+
+- **I-5 accepted with conditions.** A derived, SQL-free lookup in `clubs.ts` is inside 3.9/3.10 (3.10's "no query file
+  changes" read with 3.9: no SQL, signature or result-shape change). (1) One `cache`d no-argument reader of
+  `listClubs()` (`getAllClubsCached`), from which the id map, the slug lookup and the lineage input are derived;
+  `getClubIdentityMap` keeps its signature and is derived from it. (2) The slug form resolves slug → id and delegates to
+  the existing by-id path. (3) Only a row field is passed, never a user filter value. (4) Fallbacks are Classic's (row
+  `clubName`; `clubNameRaw` on a draft row with no slug; the dash on a season row with no club). (5) The match log has
+  no club slug or id and prints the row's `clubName` as Classic. (6) Issue 3.9 gains the slug wording (rev 19) and the
+  phase report states the reading. `tests/format.test.ts:505-513` module mock gains the new exports.
+- **Lineage helper (R6-388-07):** `src/lib/club-lineage.ts` (pure). Shapes: rename = same organisation
+  (`currentIdentityId`), merger/relocation = organisation relation; labelled differently in text, not by arrow alone.
+  The current identity is last; an identity whose span lies inside the current one's (Kangaroos 1999-2007 inside North
+  Melbourne) is an interim name, never a successor. Multiple predecessors (Bears and Fitzroy → Lions) are held as one
+  list of steps with a `kind` per step. At most one successor (the query takes the first relation). `successorSlug` is an
+  organisation slug: matched to the club that is its own current identity with that slug; no match omits the link. A
+  null year renders nothing. Fixtures from DEV rows (`p2/instances.json`): Bears(2)/Fitzroy(7) → Lions(3) merged 1997;
+  Footscray(8) → Western Bulldogs(24) renamed; South Melbourne(19) → Sydney(21) relocated (current identity, no relation
+  row); Kangaroos(14) interim of North Melbourne(16); University(22) folded 1915, no successor.
+- **R6-388-08:** struck "rounds through `RoundLabel`" for the match log; match rows keep
+  `formatRoundShort(m.roundType, m.roundNumber)` as Classic.
+- **R6-388-16 (LOW, accepted):** one shared compare store module (`src/components/site-design/stats-desk/compare-store.ts`,
+  S1) used by `CompareTray.tsx` and `AddToCompare.tsx` (same `afldb-compare` key, a same-document subscribe; adding a
+  third id drops the older one). `CompareTray.tsx` joins the file list (S1).
+- **R6-388-17 (LOW, accepted):** FR's club colour band has no data source: dropped, declared under I-3.
+
+### 12.3 Phone patterns (R6-388-09 = ruling I-6)
+
+- FR `PinnedColumnTable`: scroll wrapper `tabindex="0"`, `role="region"`, `aria-label`; season cell is a row header
+  (`th scope="row"`); group headings `scope="colgroup"`; pinned cell opaque background.
+- SD `StatGroupSwitcher`: **no client JavaScript**: the control is a radio group (server-rendered, first group
+  `checked`), and design CSS hides the other groups' columns below the tablet breakpoint with `:has(:checked)`; works
+  without JavaScript and needs no storage read. Above the breakpoint the control is `display: none`. A visible caption
+  names the group shown. If the CSS scope grammar refuses `:has(...)`/`input` selectors, worker A extends the grammar's
+  reasoned allowlist in S1 with a negative fixture (shared file, S1 only).
+- CA `SeasonCards`: one media query with a default (cards are the default; `@media (min-width: <bp>)` swaps), so no
+  width hides both; ids unique across the two markups; the key under whichever variant shows; the hidden variant is
+  `display: none`.
+- Match log (16 columns) and draft table: every design wraps them in the design's focusable named scroll region (FR may
+  pin the first column); the page itself never scrolls sideways.
+- E5/E6 measure the visible variant and assert the other is `display: none`; E5's overflow check covers every P2 frame.
+
+### 12.4 Prop contract (R6-388-10; `src/components/site-design/pages/types.ts`, S1)
+
+- `/`: `visible` (ordered section ids from `visibleHomeSections`), record definition, search placeholders, interval,
+  animation, plus the loaded section data; a design renders only sections in `visible` (hidden ones were not loaded).
+- `/draft`: `settings.pageIntros.draft` plus the loaded data.
+- `/players/[slug]`: the lede string (result of the page's private `careerSentence`, computed in the page and passed;
+  not moved or exported), `stillPlaying`, `partialDisposals`, `captaincyByClub`, `coachingCareerPath`, the
+  `playerSchema` object, the breadcrumb items, plus the loaded data.
+- Every design renders the existing `Breadcrumbs` component with the same items (visible trail and JSON-LD equal to
+  Classic by construction). Club Archive shows one trail: `club-archive.css` hides the shell's section trail
+  `[data-ds-trail]` when the frame contains `[data-ds-page]` (CSS only; no shell change).
+- The reader's section order (`ReorderableSections`): not offered in the designs in P2; declared dropped.
+- Classic components reused inside a design (`Pagination`, `TableFilters`, `DraftCategoryNav`, `RouteSortHeader`,
+  `FilterErrors`, the family, coaching and after-the-siren cards) are styled through tokens and `ds-` wrappers; the
+  Classic class allowlist is S1's.
+
+### 12.5 Instances and visual declaration (R6-388-14; amends I-15 and section 5)
+
+Looked up 10 Dec 2026 by a read-only `afldb_dev` query (`p2/tools/dev-instances.cjs`, output `p2/instances.json`):
+Martin Leslie = `/players/martin-leslie-9175` (1986 National pick 1, `brisbane-bears`); `/players/jack-dyer-6244`;
+`/draft/1986` (71 picks, 39 unlinked: the nullable instance); first Brisbane Lions draft year **1996** (`/draft/1996`,
+the lineage case). Cold slugs (outside the prebuilt 500, never used in P1b or the DEV deploy): 5.4 item 4 on the
+candidate `maurie-sheahan-9360`; `site-design-check` on-demand slugs fr `chris-dawes-2756`, sd `percy-scown-10426`,
+ca `ryan-schoenmakers-11592`, cand `tom-morrow-12622`; spares `george-bell-4869`, `jim-thoms-7199`. `/` and `/draft`
+show counts with no nullable statistic: no pre-recording-era instance (not applicable).
+
+States added: a season row in each Brownlow absent state DEV has (Jack Dyer's war years; a current player's pending
+text if present); the match log empty state (`?season=` with no matches); `/draft/1986` in a category view, the
+Father-Son view and a filter with no result, at 1440 and 390. Checklist for no-reference frames: the 6a-4 criteria as
+accepted by the owner (issue section 6a); boarded frames compare layout, type and colour, not SAMPLE figures or
+elements dropped under I-3. Placeholder copy (V-4): width or padding first; a shorter string is a recorded difference
+from `SPEC.md:46`/`:80`. CA at 390: the visible label above the input already carries the prompt
+(`club-archive.css:735-738`); V-2 is fixed by a visible submit button, and the placeholder stays hidden where the label
+shows the same words (recorded). **E9 measures `getComputedStyle(input, '::placeholder')`** (font, letter spacing, text
+transform). E3/E5: no page-level horizontal scroll and no hydration error on every P2 frame, including after a group
+switch and an add to compare.
+
+### 12.6 Host steps, authorisation and S4b (R6-388-12 = ruling I-16, R6-388-13)
+
+- **Scope reading (R6-388-13).** The owner's verbatim authorisation (section 10) plus the launch brief's operating
+  lines for this task, quoted: "Disposable workspaces only: `/mnt/ssd/afldb-i388-p2-<label>-<UTC>`, refuse an existing
+  path; ship commits as a git bundle; `npm ci --include=dev`; copy the live checkout's `.env` 0600 read-only." and "At
+  the end stop your servers and delete your workspaces (authorised), and record the deletion." `.env` source after
+  ISSUE-392: `/home/arm/projects/afldb/.env` (the `afldb.service` `EnvironmentFile=`, checked read-only 10 Dec).
+  `npm run lint:gate` is read as a workstation test. Playwright runs inside the disposable workspaces against loopback
+  servers. `doc-index` (a phaneslight script writing `documentation/` indexes) is not named: proposed to the owner,
+  PENDING. Anything else not covered is proposed and its criterion PENDING.
+- **S4b (ruling I-16).** (1) The `p2/tools` credential reset refuses unless a read-only census immediately before shows
+  id 21 enabled; it never runs before the owner's reactivation, after the deactivation, or during S4a. (2) The S4b
+  request to the owner lists every write for approval at the time: password and TOTP reset of id 21 (the tool rewrites
+  role `super_admin`), session rows, `admin.login` and `settings.design_preview_started`/`_ended` audit rows, session
+  revocation. (3) Census three times: after reactivation (enabled, 0 active), after revocation (0 active, 0 not revoked,
+  audit counts), after the owner's deactivation. (4) Secret files (password, TOTP secret, reset output, browser state
+  `tests/admin-nav/.auth/state.json`, any trace/video/HAR of the signed-in run): 0600 in the workspace, never printed,
+  never in `reports/ui-evidence` or evidence; removed and checked absent before the workspace is deleted. (5) Abort
+  path: any failure still revokes, censuses and asks the owner to deactivate. (6) Cold slug per 12.5. (7) 5.4 item 3
+  repeats after the 3600 s window, so the account stays enabled over an hour: the request says so. The candidate
+  cluster stays up until S4b ends; workspaces are deleted after S4b.
+
+### 12.7 Criteria state (R6-388-15, -18, -20)
+
+| # | State in this run |
+|---|---|
+| E1 | RUN (E1-early after S1; full at S4a) |
+| E2 | RUN |
+| E3 | RUN on loopback design builds |
+| E4 | RUN (tagged rows counted, not deleted) |
+| E5 | RUN |
+| E6 | RUN (unit + loopback) |
+| E7 | RUN on loopback builds; DEV cluster PENDING (owner DEV window) |
+| E8 | RUN on the loopback candidate after the owner reactivates admin 21; DEV cluster PENDING |
+| E9 | RUN |
+| E10 | PENDING (closure RUN; push, PR, review, merge, DEV deploy and the **owner eyeball of the no-reference frames** are the owner's) |
+
+P2 is reported "implemented; exit criteria PENDING". Declared in the evidence README (R6-388-18): the journey passes
+through the Classic-bodied `/search`; the tray lists "Player #id". Records add (R6-388-20) the 3.9 slug wording and a
+tool for 5.6 item 5 (`p2/tools/seo-compare.cjs`: `<title>`, canonical, robots, `h1`, JSON-LD).
