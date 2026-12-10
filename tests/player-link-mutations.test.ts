@@ -56,6 +56,7 @@ import {
   resolveLinkFromSuggestion,
 } from '@/db/queries/player-links';
 import { createPlayer, validateNewPlayerFacts } from '@/db/queries/players';
+import { openingRoundVerdict, type SeasonRoundShape } from '@/lib/ingest/resolve-names';
 import type {
   AflApiCandidateIdentityRow,
   AflApiForwardIdentityResult,
@@ -563,17 +564,28 @@ describe('22Under22 award-winner resolution', () => {
     ]);
   });
 
+  /** A complete 2024+ season with an Opening Round: 5 short-round-1 games, a full round 2, later rounds. */
+  const OPENING_ROUND_SEASON = { round1: 5, round2: 9, later: 189 };
+
   /**
    * A first-kick-goal link transaction. `games` maps an AFLDB round_code to the player's match id in
-   * that round; `openingRound` is the season's short-round-1 shape.
+   * that round; `openingRound` is the pre-2024 short-round-1 test's answer; `shape` answers the 2024+
+   * round-shape query (AFLDB-ISSUE-384 A-01).
    */
-  function firstKickLink(season: number, roundRaw: string, games: Record<string, number>, openingRound: boolean) {
+  function firstKickLink(
+    season: number,
+    roundRaw: string,
+    games: Record<string, number>,
+    openingRound: boolean,
+    shape: SeasonRoundShape = OPENING_ROUND_SEASON,
+  ) {
     return fakeTransaction((text, values) => {
       if (text.startsWith('SELECT link_status_value::text')) return [{ status: 'unmatched' }];
       if (text.startsWith('SELECT season, round_raw AS "roundRaw" FROM player_achievements')) {
         return [{ season, roundRaw }];
       }
       if (text.startsWith('SELECT COALESCE(')) return [{ hasOpeningRound: openingRound }];
+      if (text.startsWith('SELECT count(*) FILTER')) return [shape];
       if (text.startsWith('SELECT pms.match_id')) {
         const matchId = games[String(values[2])];
         return matchId === undefined ? [] : [{ matchId }];
@@ -627,6 +639,37 @@ describe('22Under22 award-winner resolution', () => {
     expect(await linkedMatchId(seen)).toEqual([null, 332]);
   });
 
+  it('derives no match while round 2 is partly loaded, instead of the Opening Round game (AFLDB-ISSUE-384 A-01)', async () => {
+    // A live 2027 season: the 5-game Opening Round is loaded, round 2 has 3 games so far, nothing later.
+    // The old test (round 1 < round 2) was false here, so the source's round 1 fell back to the exact
+    // round and took the player's Opening Round game (900). Undecided now: no match until a later round loads.
+    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 3, later: 0 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 340, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([null, 340]);
+    expect(seen.some((query) => query.text.startsWith('SELECT COALESCE('))).toBe(false);
+  });
+
+  it('takes round 2 once round 2 outnumbers the Opening Round, even with nothing later loaded (A-01)', async () => {
+    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 9, later: 0 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 341, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([901, 341]);
+  });
+
+  it('keeps the exact round in a 2024+ season with a full round 1 once a later round is loaded (A-01)', async () => {
+    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 9, round2: 9, later: 9 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 342, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([900, 342]);
+  });
+
   it('leaves match_id alone when it links a row of another table', async () => {
     const { tx, seen } = fakeTransaction((text) => (
       text.startsWith('SELECT link_status_value::text') ? [{ status: 'unmatched' }] : []
@@ -636,6 +679,33 @@ describe('22Under22 award-winner resolution', () => {
     await resolveLink({ targetTable: 'award_winners', targetId: 412, playerId: 77, adminUserId: 5, note: 'x' });
 
     expect(seen.some((query) => query.text.includes('match_id'))).toBe(false);
+  });
+});
+
+describe('openingRoundVerdict (AFLDB-ISSUE-384 follow-up A-01)', () => {
+  it('reads an Opening Round only while round 1 is shorter than round 2', () => {
+    expect(openingRoundVerdict({ round1: 4, round2: 9, later: 180 })).toBe('opening-round'); // 2024
+    expect(openingRoundVerdict({ round1: 5, round2: 9, later: 0 })).toBe('opening-round');
+    expect(openingRoundVerdict({ round1: 5, round2: 10, later: 0 })).toBe('opening-round');
+  });
+
+  it('is undecided while nothing after round 2 is loaded and round 2 does not outnumber round 1', () => {
+    expect(openingRoundVerdict({ round1: 5, round2: 3, later: 0 })).toBe('undecided'); // A-01
+    expect(openingRoundVerdict({ round1: 5, round2: 5, later: 0 })).toBe('undecided');
+    expect(openingRoundVerdict({ round1: 5, round2: 0, later: 0 })).toBe('undecided');
+    expect(openingRoundVerdict({ round1: 0, round2: 0, later: 0 })).toBe('undecided');
+  });
+
+  it('reads no Opening Round once a later round is loaded and round 1 is not shorter', () => {
+    expect(openingRoundVerdict({ round1: 9, round2: 9, later: 9 })).toBe('no-opening-round');
+    expect(openingRoundVerdict({ round1: 9, round2: 4, later: 1 })).toBe('no-opening-round');
+  });
+
+  it('refuses counts that are not integers, such as int8 strings from postgres.js', () => {
+    // '5' < '10' is false as text, which would miss an Opening Round once a round has 10 games.
+    expect(() => openingRoundVerdict({ round1: '5', round2: '10', later: '0' } as unknown as SeasonRoundShape)).toThrow(TypeError);
+    expect(() => openingRoundVerdict({ round1: 5, round2: 9.5, later: 0 })).toThrow(TypeError);
+    expect(() => openingRoundVerdict({ round1: -1, round2: 9, later: 0 })).toThrow(TypeError);
   });
 });
 

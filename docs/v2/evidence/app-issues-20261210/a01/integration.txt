@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i391-a01-20261210T0458Z/repo
+
+ ↓ tests/integration/first-kick-goal-reload-links.test.ts (23 tests | 23 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  23 skipped (23)
+   Start at  16:01:43
+   Duration  1.65s (transform 944ms, setup 253ms, import 1.03s, tests 0ms, environment 0ms)
+
