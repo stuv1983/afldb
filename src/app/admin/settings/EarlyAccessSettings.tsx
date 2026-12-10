@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 
 import { AdminSection } from '@/app/admin/AdminSection';
@@ -127,7 +128,7 @@ export function EarlyAccessSettings({
       <p className="section-note">
         The form behind the “Request early access” button on{' '}
         <code>afldb.com</code>. A request never admits anybody by itself — it queues a
-        row for review at <a href="/admin/access">Access</a>, where approving it
+        row for review at <Link href="/admin/access">Access</Link>, where approving it
         allowlists the email through the normal path.
       </p>
 

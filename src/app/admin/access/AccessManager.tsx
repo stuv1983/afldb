@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
 import { CollapsibleTable } from '@/components/CollapsibleTable';
@@ -129,7 +130,7 @@ export function AccessManager({
           Visitors who asked for access — from the beta page, or from the early-access
           form on afldb.com — rather than using a code or an allowlisted email.
           Approving allowlists the email immediately. The questions that form asks are
-          set in <a href="/admin/settings">Site settings</a>.
+          set in <Link href="/admin/settings">Site settings</Link>.
         </p>
 
         {approveState.message && <p className="notice">{approveState.message}</p>}

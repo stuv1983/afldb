@@ -76,6 +76,7 @@ function Result({ state }: { state: LifecycleState }) {
       {(state.code === 'stale' || state.code === 'conflict') && (
         <>
           {' '}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full document reload is the point: it discards this stale form state */}
           <a href="/admin/admins">Reload the page →</a>
         </>
       )}

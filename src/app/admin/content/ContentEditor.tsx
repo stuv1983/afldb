@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
 import { AdminSection } from '@/app/admin/AdminSection';
@@ -386,7 +387,7 @@ export function ContentEditor({
         <p className="section-note">
           The top of <code>afldb.com</code>. The button’s wording is set here; whether it
           appears at all, and what it asks, live on{' '}
-          <a href="/admin/settings">Settings</a> — the button is drawn only while the
+          <Link href="/admin/settings">Settings</Link> — the button is drawn only while the
           early-access form is open.
         </p>
 

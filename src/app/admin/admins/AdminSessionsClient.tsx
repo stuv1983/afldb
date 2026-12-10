@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
 import { revokeSession, type AdminSessionState } from '@/app/admin/admins/actions';
@@ -87,7 +88,7 @@ function PasswordReset({ admin, isSelf }: { admin: Admin; isSelf: boolean }) {
   if (isSelf) {
     return (
       <p className="muted" style={{ fontSize: '0.8125rem', margin: '0.5rem 0 0' }}>
-        This is your own account. <a href="/admin/password">Change your password →</a>
+        This is your own account. <Link href="/admin/password">Change your password →</Link>
       </p>
     );
   }
