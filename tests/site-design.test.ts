@@ -476,10 +476,15 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
-  it('P2 (ISSUE-388): the five P2 routes list all three designs, no other route lists any, and no design is ready', async () => {
+  it('P2 and P3 (ISSUE-388): the fifteen converted routes list all three designs, no other route lists any, and no design is ready', async () => {
     const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
+    const P3 = [
+      '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
+      '/venues', '/venues/[slug]', '/coaches', '/coaches/[slug]', '/coaches/compare',
+    ];
+    const converted = [...P2, ...P3];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
-      expect([...designs].sort(), route).toEqual(P2.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : []);
+      expect([...designs].sort(), route).toEqual(converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : []);
     }
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
     for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);
@@ -1015,6 +1020,27 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     for (const hit of hits) expect(hit.media, hit.selector).toBe('(min-width: 1000px)');
     expect(hits.find((h) => h.selector.endsWith('.ds-table'))?.decls['min-width']).toBe('0');
     expect(hits.find((h) => h.selector.endsWith("td[data-ds-col='originClub']"))?.decls['white-space']).toBe('normal');
+  });
+
+  it('Footy Record releases every P3 `.ds-fr-fit` table only at 1000 px and wider (P3-I-9, P2-F11)', () => {
+    // The P3 tables share one fit class; at 390 and 834 they keep max-content and scroll in their region (I-6).
+    const hits: { selector: string; media: string | null; decls: Record<string, string> }[] = [];
+    parseCss(sdCss('footy-record')).walkRules((rule) => {
+      if (!rule.selector.includes('.ds-fr-fit')) return;
+      const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+      const media = parent?.type === 'atrule' && parent.name === 'media' ? (parent.params ?? null) : null;
+      const decls: Record<string, string> = {};
+      rule.walkDecls((d) => {
+        decls[d.prop] = d.value;
+      });
+      hits.push({ selector: sdNorm(rule.selector), media, decls });
+    });
+    expect(hits.length).toBeGreaterThanOrEqual(3);
+    for (const hit of hits) expect(hit.media, hit.selector).toBe('(min-width: 1000px)');
+    expect(hits.find((h) => h.selector.endsWith('.ds-fr-fit .ds-table'))?.decls['min-width']).toBe('0');
+    const wrap = hits.find((h) => h.selector.includes(".ds-fr-fit .ds-table tbody th[scope='row']"));
+    expect(wrap?.selector).toContain('.ds-fr-fit .ds-table td');
+    expect(wrap?.decls['white-space']).toBe('normal');
   });
 
   // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a
