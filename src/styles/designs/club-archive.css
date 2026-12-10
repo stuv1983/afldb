@@ -871,8 +871,10 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
    ========================================================================== */
 
 /* One trail (plan 12.4): the page renders its own Breadcrumbs, so the shell's
-   section trail is hidden whenever the frame holds a page presentation. */
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"]:has([data-ds-page]) [data-ds-trail] {
+   section trail is hidden whenever the frame holds a page presentation that
+   renders its own. A root carrying `data-ds-shell-trail` (the six index pages,
+   R7-388-11) keeps the shell trail visible, because it renders none. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"]:has([data-ds-page]:not([data-ds-shell-trail])) [data-ds-trail] {
   display: none;
 }
 
@@ -1812,4 +1814,153 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-empty h2 {
   margin: 0 0 0.5rem;
   font-size: 1.35rem;
+}
+
+/* ==========================================================================
+   P3 pages (AFLDB-ISSUE-388): season, club hub (eras), venue, coach.
+   ========================================================================== */
+
+/* Round blocks on a season page (V-3, E9). The block carries Classic's anchor id; its
+   disclosures are SUB-blocks, so their `h2` is set below the section heading scale
+   (a more specific selector than the section `h2` rule above). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-round {
+  margin: 0 0 0.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-round:target {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure {
+  margin: 0 0 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure > summary::before {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure[open] > summary::before {
+  content: "\2212";
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-section .ds-ca-disclosure h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-disclosure-body {
+  padding: 0.25rem 0.8rem 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Side-by-side leaderboards drop to one column on a phone. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2.5rem;
+}
+
+@media (min-width: 1100px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-subhead {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-classic-table {
+  max-width: 100%;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+}
+
+/* Club hub: era blocks (one per identity) then the whole club record. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-eras {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-era-block {
+  min-width: 0;
+  padding: 0.9rem 1rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--ds-ca-rule);
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-era-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin: 0 0 0.6rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-era-head h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-era-years {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-era-link {
+  margin: 0 0 0.6rem;
+  font-size: 15px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-whole {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 3px double var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-whole-heading {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Venue, coach and club figure strips with a free-text value (W-L-D). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figure-wide dd {
+  font-size: 1.25rem;
 }
