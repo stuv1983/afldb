@@ -1,0 +1,198 @@
+{
+ "privacy": [
+  {
+   "viewport": "1440x900",
+   "theme": "light",
+   "status": 200,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "inTableWrap": true,
+   "build": null,
+   "pageOverflow": false,
+   "shot": "privacy-1440x900-light.png",
+   "ok": true
+  },
+  {
+   "viewport": "1440x900",
+   "theme": "dark",
+   "status": 200,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "inTableWrap": true,
+   "build": null,
+   "pageOverflow": false,
+   "shot": "privacy-1440x900-dark.png",
+   "ok": true
+  },
+  {
+   "viewport": "834x1112",
+   "theme": "light",
+   "status": 200,
+   "scrollWidth": 834,
+   "clientWidth": 834,
+   "inTableWrap": true,
+   "build": null,
+   "pageOverflow": false,
+   "shot": "privacy-834x1112-light.png",
+   "ok": true
+  },
+  {
+   "viewport": "834x1112",
+   "theme": "dark",
+   "status": 200,
+   "scrollWidth": 834,
+   "clientWidth": 834,
+   "inTableWrap": true,
+   "build": null,
+   "pageOverflow": false,
+   "shot": "privacy-834x1112-dark.png",
+   "ok": true
+  },
+  {
+   "viewport": "390x844",
+   "theme": "light",
+   "status": 200,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "inTableWrap": true,
+   "build": null,
+   "pageOverflow": false,
+   "shot": "privacy-390x844-light.png",
+   "ok": true
+  },
+  {
+   "viewport": "390x844",
+   "theme": "dark",
+   "status": 200,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "inTableWrap": true,
+   "build": null,
+   "pageOverflow": false,
+   "shot": "privacy-390x844-dark.png",
+   "ok": true
+  }
+ ],
+ "fonts": [
+  {
+   "route": "/",
+   "status": 200,
+   "googleInHtml": false,
+   "preloads": [
+    {
+     "href": "/_next/static/media/26d4368bf94c0ec4.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 40240
+    },
+    {
+     "href": "/_next/static/media/5611c55482296524.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 58152
+    },
+    {
+     "href": "/_next/static/media/af5dd2b5d3f396f3.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 10056
+    },
+    {
+     "href": "/_next/static/media/cdec7fa3927eb560.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 10016
+    }
+   ],
+   "ok": true
+  },
+  {
+   "route": "/privacy",
+   "status": 200,
+   "googleInHtml": false,
+   "preloads": [
+    {
+     "href": "/_next/static/media/26d4368bf94c0ec4.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 40240
+    },
+    {
+     "href": "/_next/static/media/5611c55482296524.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 58152
+    },
+    {
+     "href": "/_next/static/media/af5dd2b5d3f396f3.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 10056
+    },
+    {
+     "href": "/_next/static/media/cdec7fa3927eb560.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 10016
+    }
+   ],
+   "ok": true
+  },
+  {
+   "route": "/seasons/1964",
+   "status": 200,
+   "googleInHtml": false,
+   "preloads": [
+    {
+     "href": "/_next/static/media/26d4368bf94c0ec4.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 40240
+    },
+    {
+     "href": "/_next/static/media/5611c55482296524.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 58152
+    },
+    {
+     "href": "/_next/static/media/af5dd2b5d3f396f3.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 10056
+    },
+    {
+     "href": "/_next/static/media/cdec7fa3927eb560.p.woff2",
+     "status": 200,
+     "media": true,
+     "bytes": 10016
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "aborted": [],
+ "stylesheets": [
+  {
+   "url": "/_next/static/css/d759cfbaf1e91730.css",
+   "google": false,
+   "fontFaces": 71
+  },
+  {
+   "url": "/_next/static/css/069f0393e518e67f.css",
+   "google": false,
+   "fontFaces": 0
+  },
+  {
+   "url": "/_next/static/css/bd250629c9d1ba47.css",
+   "google": false,
+   "fontFaces": 3
+  },
+  {
+   "url": "/_next/static/css/eecc51a1432f7bb7.css",
+   "google": false,
+   "fontFaces": 0
+  }
+ ],
+ "verdict": "PASS"
+}
