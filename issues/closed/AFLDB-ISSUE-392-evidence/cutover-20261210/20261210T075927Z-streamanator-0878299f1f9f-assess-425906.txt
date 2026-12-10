@@ -1,0 +1,39 @@
+# AFLDB deploy gate (AFLDB-ISSUE-339) phase=assess utc=20261210T075927Z host=streamanator dir=/home/arm/projects/afldb head=0878299f1f9fc7878d4852b5e53c9dc8384bed94
+INFO phase -- assess
+INFO planned mutation steps -- none (assessment)
+PASS expected host -- streamanator
+PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+PASS expected origin -- git@github.com-afldb-deploy:stuv1983/afldb.git
+PASS working tree holds only permitted operational files -- exact allowlist
+PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+PASS expected upstream -- origin/main at 4bd63b47
+PASS target revision -- 4bd63b4738525035af8a99d2291ca4487067b09a on dev-v2-main; 0 commit(s) behind the published tip of origin/main
+INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+PASS migration set is one db:migrate accepts -- 119 well-formed, unique-numbered name(s), the same set as origin/main
+INFO checkout change outside src/db/migrations -- 72 file(s)
+PASS required configuration present in .env (names only) -- 9 name(s)
+PASS free disk space -- 74 GiB >= 10 GiB
+PASS available memory -- 27057 MiB >= 3300 MiB
+PASS runtime matches the service -- build and service both v22.23.2
+PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+PREP approval window -- opens 2026-12-10T08:00:00Z
+PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+PASS approved migration transition -- 119 -> 119
+PASS verified database backup -- /mnt/ssd/afldb/workspaces/integration-dev-deploy-20261210T064809Z/backup-20261210T070054Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-10T07:01:06Z)
+PASS release tool from the pinned commit -- 4bd63b4738525035af8a99d2291ca4487067b09a (never the working tree)
+PASS release route state -- MainPID 416614 runs current 0878299f1f9f-j4b8alNTzPzBIgtNwxeeP
+PASS current release was verified -- 0878299f1f9f-j4b8alNTzPzBIgtNwxeeP: status-pass after its promote, rollback or adopt
+PASS current release verifies -- release: VERIFY PASS 0878299f1f9f-j4b8alNTzPzBIgtNwxeeP (revision 0878299f1f9fc7878d4852b5e53c9dc8384bed94, BUILD_ID j4b8alNTzPzBIgtNwxeeP, 13066 files)
+PASS release host gate -- release: HOST GATE PASS
+PASS free space on the release root -- 74 GiB >= 10 GiB
+PASS .env leaves the build to the gate and traces requests (names only) -- util.parseEnv
+PASS release script at the pinned commit -- AFLDB_RR_API=1
+PASS release-route files unmodified in the checkout -- release.mjs, env-in-standalone.mjs, sync-dev-release.sh
+INFO retained releases -- 1 release(s), 845M; builds/ 8.0K (manual retention)
+PASS route tripwire -- .afldb-release-route present, untracked and not ignored
+INFO gate result -- PREPARATION REQUIRED: 1 item(s); nothing was changed
+RESULT exit=41 utc=2026-12-10T07:59:38Z head=0878299f1f9fc7878d4852b5e53c9dc8384bed94

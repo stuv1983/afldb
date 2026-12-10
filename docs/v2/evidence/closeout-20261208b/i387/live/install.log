@@ -1,0 +1,48 @@
+== 2026-12-10T07:24:13Z ISSUE-387 install (revision 2), run 20261210T072413Z, target /home/arm/afldb-ops
+== step 0: install gate
+PASS G1 installed kit is the old kit (c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896)
+PASS G2 pull run 2026-12-09T16:10:02Z-3170706 END rc=0 at 2026-12-09T16:10:09Z
+PASS G3 dump=afldb_prod-20261209-033155.dump sha256=c5edc65ca55e
+PASS G4 newest good pull 2026-12-09T16:10:09Z, 15 h old
+PASS G5 last settle line 7 min old: 2026-12-10T07:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+PASS G6 minute :24
+INFO 352: 8 Dec dump backfilled (dump=afldb_prod-20261208-022345.dump)
+INFO alarms.log entries after 2026-12-07T23:33:13Z: 0 (each one needs reading before install)
+VERDICT GO
+== before: hashes of the files and crontab
+c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  /home/arm/afldb-ops/afldb-settle-check.sh
+7162ff9ff384ab625172d96871c7ca6d8e2323a6ee20fd7dc84273c46d39ae7b  /home/arm/afldb-ops/state/settle-check.log
+322fa71c800c7de6726b22b2521e7ed65d3325dda272224d02db4c9cc7520da3  /home/arm/afldb-ops/state/offhost-pull.log
+330f4691098f7f65b4f45e63141da0eaf5080cb5b548ca15fc4c3c6324efd3e1  /home/arm/afldb-ops/state/alarms.log
+f58f19b2f4d9981970ce64f99e284f0d6fe8438a6a7f43cb4e56c568e3ec5a31  crontab
+== step 1: preconditions (read-only)
+PASS installed file = old kit c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700; no pre-387 copy; crontab line present
+== step 2: deliberate-test rig and the staged replacement (the installed file is not touched)
+PASS rig /mnt/ssd/afldb/workspaces/i387-install-test-20261210T072413Z: stub ssh first on PATH, one seed line 3 h old, pull log copied
+PASS staged replacement sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+== step 3: backup the old kit as state/afldb-settle-check.sh.pre-387
+PASS pre-387 copy = c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896, owner arm:arm, mode 700
+== step 4: replace by one rename
+PASS installed sha = 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56, owner arm:arm, mode 700
+PASS crontab unchanged
+== step 5: deliberate test through /home/arm/afldb-ops/alarm-email.sh (temp state /mnt/ssd/afldb/workspaces/i387-install-test-20261210T072413Z, stub ssh; no production contact)
+alarm-email: sent to MAIL_TO via smtp://smtp-relay.brevo.com
+deliberate test exit 1 (want 1)
+-- temp settle-catchup.log:
+2026-12-10T07:24:13Z previous settle check ran at 2026-12-10T04:24:13Z, 180 min ago (limit 120 min): hourly runs were missed
+-- temp alarms.log:
+AFLDB monitor gap detected at 2026-12-10T07:24:13Z (from streamanator)
+previous settle check ran at 2026-12-10T04:24:13Z, 180 min ago (limit 120 min): hourly runs were missed
+---
+PASS deliberate test: exit 1, gap finding recorded, alarm command returned success
+== after: hashes (settle-check.log/offhost-pull.log may change only if a cron run fell in between)
+8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56  /home/arm/afldb-ops/afldb-settle-check.sh
+7162ff9ff384ab625172d96871c7ca6d8e2323a6ee20fd7dc84273c46d39ae7b  /home/arm/afldb-ops/state/settle-check.log
+322fa71c800c7de6726b22b2521e7ed65d3325dda272224d02db4c9cc7520da3  /home/arm/afldb-ops/state/offhost-pull.log
+330f4691098f7f65b4f45e63141da0eaf5080cb5b548ca15fc4c3c6324efd3e1  /home/arm/afldb-ops/state/alarms.log
+f58f19b2f4d9981970ce64f99e284f0d6fe8438a6a7f43cb4e56c568e3ec5a31  -
+RESULT INSTALLED and tested. Owner: confirm the email 'AFLDB monitor gap detected ...' arrived; then /mnt/ssd/afldb/workspaces/i387-install-test-20261210T072413Z is removed
+INSTALLED NOW: /home/arm/afldb-ops/afldb-settle-check.sh is the NEW reviewed script, sha256 8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56; owner and mode arm:arm 700
+BACKUP: /home/arm/afldb-ops/state/afldb-settle-check.sh.pre-387 sha256 c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896 (the old kit)
+== done 2026-12-10T07:24:16Z EXIT 0
+INSTALLER_EXIT=0
