@@ -1,0 +1,18 @@
+/mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root:
+total 24
+drwxrwxr-x 4 arm arm 4096 Dec 10 16:52 .
+drwx------ 5 arm arm 4096 Dec 10 16:30 ..
+drwxrwxr-x 7 arm arm 4096 Dec 10 16:45 builds
+lrwxrwxrwx 1 arm arm   43 Dec 10 16:52 current -> releases/e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW
+-rw-rw-r-- 1 arm arm 6015 Dec 10 16:52 events.log
+lrwxrwxrwx 1 arm arm   43 Dec 10 16:52 previous -> releases/e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N
+drwxrwxr-x 6 arm arm 4096 Dec 10 16:51 releases
+
+/mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/releases:
+total 24
+drwxrwxr-x 6 arm arm 4096 Dec 10 16:51 .
+drwxrwxr-x 4 arm arm 4096 Dec 10 16:52 ..
+drwxrwxr-x 4 arm arm 4096 Dec 10 16:51 e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N
+drwxrwxr-x 4 arm arm 4096 Dec 10 16:38 e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW
+drwxrwxr-x 4 arm arm 4096 Dec 10 16:45 e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E
+drwxrwxr-x 4 arm arm 4096 Dec 10 16:30 f9fe28374208-pyExLe7aJwhDWwXhTn2e4

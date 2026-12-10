@@ -1,0 +1,15 @@
+release: ledger: database ledger head not supplied (--ledger-head): compatibility NOT checked
+release: host gate (host, rollback):
+release:   next apt-daily-upgrade in 827 min
+release:   afldb-i392-rh inactive MainPID=- InvocationID=- NRestarts=0 ActiveEnter=-
+release:   postgresql@16-main.service active MainPID=3435858 InvocationID=f5bc2ca2471e4126955fef724ac3cc3e NRestarts=0 ActiveEnter=2026-12-09T20:04:19.000Z
+release:   WARNING reboot pending (0 kernel package(s)); a reboot is a separate owner operation (docs/deployment.md §3a)
+release:   WARNING needrestart hold missing for afldb and postgresql: an unattended upgrade restarts it
+release: site design: classic -> classic
+release: ROLLED BACK to f9fe28374208-pyExLe7aJwhDWwXhTn2e4 (no rebuild); previous is now 2dcb828fc308-I6nXnVgisQl2_Vrv7Jgb4.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect f9fe28374208-pyExLe7aJwhDWwXhTn2e4 --root /mnt/ssd/afldb-i392-rehearsal-20261210T055722Z/root
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[deploy] restart method: respawn (SIGTERM to MainPID; systemd Restart=always)
+[deploy] systemd respawned the service: 236465 -> 236821

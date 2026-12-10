@@ -1,0 +1,34 @@
+[deploy] pre-run release: e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW (MainPID 29046)
+release: admission: MemAvailable 26150 MB of 32018 MB, swap 8191 MB, free disk 436.0 GB
+release: workspace /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/20261210T054518Z-e0a56d47018b-7554a0
+release: npm ci: 14 s, min MemAvailable 24851 MB, peak RSS 913 MB
+release: build: 340 s, min MemAvailable 23183 MB, peak RSS 2137 MB
+release: site design baked: classic (source env)
+release: candidate e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N passed V1-V5; boot smoke on 127.0.0.1:3196
+release: smoke: health ok, _buildManifest.js 200, /_next/static/css/069f0393e518e67f.css 200, pages {"/":"200 HIT"} (beta claim)
+release: RELEASE READY e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N (13045 files, manifest 3c821acd7475…) at /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/releases/e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N; site design classic (env)
+release: next: node deploy/release.mjs promote e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N --attended --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root
+release: VERIFY PASS e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N (revision e0a56d47018b33fa67a867530435ddf7734fdfe6, BUILD_ID Ee7C5kNrDc_ub1uo4Hu6N, 13045 files)
+[deploy] built BUILD_ID: Ee7C5kNrDc_ub1uo4Hu6N (release e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N)
+[preflight] PASS approval window -- open until 2026-12-10T09:30:20Z
+[preflight] PASS pre-restart revalidation -- no running job or due writer timer; approval window open
+[deploy] promoting e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N
+release: site design: serving classic (env), candidate classic (env)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1179 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N; previous e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[deploy] restart method: respawn (SIGTERM to MainPID; systemd Restart=always)
+[deploy] systemd respawned the service: 29046 -> 102064
+[deploy] TEST FAULT after-restart (D-392-8)
+[deploy] post-switch failure (cause after-restart) after promoting e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N; recovering
+[deploy] the migration ledger changed in this run, or could not be read: no automatic rollback
+[deploy] RECOVERY INCOMPLETE (55): cause after-restart; DEV was not fully rolled back. Run, in this order:
+[deploy] do not restart before the rollback: current names an unverified release
+[deploy]   1. decide the target (a migration ran in this run, or the ledger could not be read: docs/deployment.md §11 and the ISSUE-257 guard), then: node deploy/release.mjs rollback --attended --to e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW --ledger-head <name> --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root
+[deploy]   2. node deploy/release.mjs status --expect <the id that should serve> --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root

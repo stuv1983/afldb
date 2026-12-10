@@ -1,0 +1,4 @@
+release: current  f9fe28374208-pyExLe7aJwhDWwXhTn2e4 revision f9fe28374208924283008b5eed6315b16af9cb55 BUILD_ID pyExLe7aJwhDWwXhTn2e4 development
+release: previous 2dcb828fc308-I6nXnVgisQl2_Vrv7Jgb4 revision 2dcb828fc3084279eff1007861bcb216a059612c BUILD_ID I6nXnVgisQl2_Vrv7Jgb4
+release: design   classic (source env)
+release: STATUS PASS f9fe28374208-pyExLe7aJwhDWwXhTn2e4

@@ -1,0 +1,40 @@
+[deploy] pre-run release: f9fe28374208-pyExLe7aJwhDWwXhTn2e4 (MainPID 4164241)
+release: admission: MemAvailable 26143 MB of 32018 MB, swap 8191 MB, free disk 438.2 GB
+release: workspace /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/20261210T053204Z-e0a56d47018b-a2053d
+release: npm ci: 14 s, min MemAvailable 24826 MB, peak RSS 898 MB
+release: build: 331 s, min MemAvailable 23213 MB, peak RSS 2158 MB
+release: site design baked: classic (source env)
+release: candidate e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW passed V1-V5; boot smoke on 127.0.0.1:3196
+release: smoke: health ok, _buildManifest.js 200, /_next/static/css/069f0393e518e67f.css 200, pages {"/":"200 HIT"} (beta claim)
+release: RELEASE READY e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW (13045 files, manifest aa558e5712ed…) at /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/releases/e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW; site design classic (env)
+release: next: node deploy/release.mjs promote e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW --attended --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root
+release: VERIFY PASS e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW (revision e0a56d47018b33fa67a867530435ddf7734fdfe6, BUILD_ID lgfDZVHY2y6NUEVOGWZBW, 13045 files)
+[deploy] built BUILD_ID: lgfDZVHY2y6NUEVOGWZBW (release e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW)
+[preflight] PASS approval window -- open until 2026-12-10T09:30:20Z
+[preflight] PASS pre-restart revalidation -- no running job or due writer timer; approval window open
+[deploy] promoting e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW
+release: site design: serving classic (env), candidate classic (env)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1192 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW; previous f9fe28374208-pyExLe7aJwhDWwXhTn2e4. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[deploy] restart method: respawn (SIGTERM to MainPID; systemd Restart=always)
+[deploy] systemd respawned the service: 4164241 -> 29046
+[deploy] readiness pending (1s/120s): curl exit 7: curl: (7) Failed to connect to 127.0.0.1 port 3195 after 0 ms: Couldn't connect to server 
+[deploy] health ready after 3s and 2 probe(s): {"status":"ok","database":"ok","latencyMs":29}
+[deploy] live BUILD_ID: lgfDZVHY2y6NUEVOGWZBW
+release: current  e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW revision e0a56d47018b33fa67a867530435ddf7734fdfe6 BUILD_ID lgfDZVHY2y6NUEVOGWZBW development
+release: previous f9fe28374208-pyExLe7aJwhDWwXhTn2e4 revision f9fe28374208924283008b5eed6315b16af9cb55 BUILD_ID pyExLe7aJwhDWwXhTn2e4
+release: design   classic (source env)
+release: process  29046 runs in /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/releases/e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW
+release: health   200 status=ok database=ok
+release: build    /_next/static/lgfDZVHY2y6NUEVOGWZBW/_buildManifest.js 200
+release: build    /_next/static/pyExLe7aJwhDWwXhTn2e4/_buildManifest.js 404 (previous; expect 404)
+release: STATUS PASS e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW
+[deploy] site-design-check not run: no -SiteDesignPlayer (the design is unchanged: classic)
+[deploy] DEPLOYED e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW (BUILD_ID lgfDZVHY2y6NUEVOGWZBW); previous f9fe28374208-pyExLe7aJwhDWwXhTn2e4
