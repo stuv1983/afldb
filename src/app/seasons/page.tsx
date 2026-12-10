@@ -5,12 +5,14 @@ import { redirect } from 'next/navigation';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { SortableTable } from '@/components/SortableTable';
+import { SeasonsIndexDesign } from '@/components/site-design/pages/SeasonsIndexDesign';
 import { TableFilters } from '@/components/TableFilters';
 import { getClubOptions } from '@/db/queries/advanced-search';
 import { getSeasonLeagues, listSeasons } from '@/db/queries/seasons';
 import { clubPath, formatNumber, seasonPath } from '@/lib/format';
 import { firstValue, parseSeason } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { clubOptions, seasonFilterFields } from '@/search/list-filters';
 import {
   describeFilters,
@@ -69,6 +71,17 @@ export default async function SeasonsPage({
 
   const filters = (
     <TableFilters action="/seasons" anchor="seasons" fields={fields} values={values} />
+  );
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <SeasonsIndexDesign
+      design={design}
+      seasons={seasons}
+      described={described}
+      errors={values.errors}
+      filters={filters}
+    />
   );
 
   return (

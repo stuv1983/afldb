@@ -1,0 +1,419 @@
+# ISSUE-388 P3 S1a page diff vs 8ef7c1af (R7-388-02): deleted lines = 0; rule: zero deleted lines, imports plus one contiguous block per page
+48	0	src/app/clubs/[slug]/page.tsx
+6	0	src/app/clubs/compare/page.tsx
+7	0	src/app/clubs/page.tsx
+29	0	src/app/coaches/[slug]/page.tsx
+6	0	src/app/coaches/compare/page.tsx
+7	0	src/app/coaches/page.tsx
+31	0	src/app/seasons/[year]/page.tsx
+13	0	src/app/seasons/page.tsx
+21	0	src/app/venues/[slug]/page.tsx
+13	0	src/app/venues/page.tsx
+diff --git a/src/app/clubs/[slug]/page.tsx b/src/app/clubs/[slug]/page.tsx
+index c2930a3a..5b8369d4 100644
+--- a/src/app/clubs/[slug]/page.tsx
++++ b/src/app/clubs/[slug]/page.tsx
+@@ -14,6 +14,7 @@ import { ClubPremiershipPlayers } from '@/components/ClubPremiershipPlayers';
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
+ import { JsonLd } from '@/components/JsonLd';
+ import { ReorderableSections } from '@/components/ReorderableSections';
++import { ClubHubDesign } from '@/components/site-design/pages/ClubHubDesign';
+ import { SortableTable } from '@/components/SortableTable';
+ import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
+ import {
+@@ -53,6 +54,7 @@ import {
+ } from '@/lib/format';
+ import { parseSlug } from '@/lib/params';
+ import { notFoundMetadata, pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ import { clubSchema } from '@/lib/structured-data';
+ 
+ export const revalidate = 86400;
+@@ -154,6 +156,52 @@ export default async function ClubPage({
+   // reader arrived at.
+   const clubRecordName = club.currentIdentityName;
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <ClubHubDesign
++      design={design}
++      club={club}
++      isContinuing={isContinuing}
++      showsCurrentLeadership={showsCurrentLeadership}
++      winRate={winRate}
++      otherEras={otherEras}
++      hasLineage={hasLineage}
++      clubRecordName={clubRecordName}
++      totals={totals}
++      eraTotals={eraTotals}
++      seasons={seasons}
++      leaders={leaders}
++      goalkickers={goalkickers}
++      lineage={lineage}
++      relations={relations}
++      bestAndFairest={bestAndFairest}
++      captains={captains}
++      coachRecords={coachRecords}
++      premierships={premierships}
++      matchRecords={matchRecords}
++      crowdRecords={crowdRecords}
++      clubPlayers={clubPlayers}
++      premiershipPlayers={premiershipPlayers}
++      brownlowMedallists={brownlowMedallists}
++      honours={honours}
++      currentLeadership={currentLeadership}
++      clubSchema={clubSchema({
++        name: club.name,
++        path: clubPath(club.slug),
++        description:
++          `${club.name} VFL/AFL record: seasons, premierships, games and `
++          + 'goalkicking leaders.',
++        foundedSeason: club.firstSeason,
++        dissolvedSeason: club.isCurrent ? null : club.lastSeason,
++        alternateNames: otherEras.map((era) => era.name),
++      })}
++      breadcrumbs={[
++        { label: 'Clubs', href: '/clubs' },
++        { label: club.name },
++      ]}
++    />
++  );
++
+   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
+ 
+   if (premierships.length > 0) {
+diff --git a/src/app/clubs/compare/page.tsx b/src/app/clubs/compare/page.tsx
+index 09b2e223..d0dd5c73 100644
+--- a/src/app/clubs/compare/page.tsx
++++ b/src/app/clubs/compare/page.tsx
+@@ -1,7 +1,9 @@
+ import type { Metadata } from 'next';
+ 
+ import { ClubComparisonView } from '@/components/ClubComparisonView';
++import { ClubCompareDesign } from '@/components/site-design/pages/ClubCompareDesign';
+ import { pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ import { ClubCompareBusy } from './busy';
+ import { resolveClubComparisonMetadata, resolveClubComparisonState } from './state';
+@@ -39,6 +41,10 @@ export default async function ClubComparePage(
+   { searchParams }: { searchParams: SearchParams },
+ ) {
+   const state = await resolveClubComparisonState(await searchParams);
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <ClubCompareDesign design={design} state={state} />
++  );
+   if (state.kind === 'busy') return <ClubCompareBusy state={state} />;
+   return <ClubComparisonView state={state} />;
+ }
+diff --git a/src/app/clubs/page.tsx b/src/app/clubs/page.tsx
+index 98644924..763c14de 100644
+--- a/src/app/clubs/page.tsx
++++ b/src/app/clubs/page.tsx
+@@ -1,10 +1,12 @@
+ import type { Metadata } from 'next';
+ import Link from 'next/link';
+ 
++import { ClubsIndexDesign } from '@/components/site-design/pages/ClubsIndexDesign';
+ import { listClubs } from '@/db/queries/clubs';
+ import { getSiteSettings } from '@/db/queries/site-settings';
+ import { clubPath, formatSpan } from '@/lib/format';
+ import { pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ export const dynamic = 'force-dynamic';
+ 
+@@ -20,6 +22,11 @@ export default async function ClubsPage() {
+   const settings = await getSiteSettings();
+   const clubs = await listClubs();
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <ClubsIndexDesign design={design} clubs={clubs} intro={settings.pageIntros.clubs} />
++  );
++
+   return (
+     <>
+       <div className="page-header">
+diff --git a/src/app/coaches/[slug]/page.tsx b/src/app/coaches/[slug]/page.tsx
+index 8d235e1d..a99e683c 100644
+--- a/src/app/coaches/[slug]/page.tsx
++++ b/src/app/coaches/[slug]/page.tsx
+@@ -7,6 +7,7 @@ import { CoachCareerBody, CoachOpponentRecordBody } from '@/components/CoachCare
+ import { CoachOpponentSelector } from '@/components/CoachOpponentSelector';
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
+ import { JsonLd } from '@/components/JsonLd';
++import { CoachDesign } from '@/components/site-design/pages/CoachDesign';
+ import { getComparisonOrganizations, type ComparisonOrganization } from '@/db/queries/club-comparison';
+ import type { CoachCareer } from '@/db/queries/coaches';
+ import { getCoach, getCoachCareer } from '@/db/queries/coaches';
+@@ -23,6 +24,7 @@ import { coachComparePath } from '@/lib/coach-comparison-url';
+ import { resolveCoachOpponentSelection, type CoachOpponentSelection } from '@/lib/coach-opponent-history';
+ import { firstValue } from '@/lib/params';
+ import { notFoundMetadata, pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ import { coachSlug } from '@/lib/slugs';
+ import { coachSchema } from '@/lib/structured-data';
+ 
+@@ -146,6 +148,33 @@ export default async function CoachPage({
+     ? playerPath(coach.playerSlug, coach.playerId)
+     : null;
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <CoachDesign
++      design={design}
++      coach={coach}
++      career={career}
++      opponent={opponent}
++      organizations={organizations}
++      selection={selection}
++      path={path}
++      playingCareerPath={playingCareerPath}
++      description={coachDescription(coach.displayName, career)}
++      coachSchema={coachSchema({
++        name: coach.displayName,
++        path,
++        description: coachDescription(coach.displayName, career),
++        dob: coach.dob,
++        clubs: career.clubs.map((c) => ({ name: c.clubName, slug: c.clubSlug })),
++        sameAsPath: playingCareerPath,
++      })}
++      breadcrumbs={[
++        { label: 'Coaches', href: '/coaches' },
++        { label: coach.displayName },
++      ]}
++    />
++  );
++
+   return (
+     <>
+       <Breadcrumbs items={[
+diff --git a/src/app/coaches/compare/page.tsx b/src/app/coaches/compare/page.tsx
+index 5ccf189f..bd6be6b2 100644
+--- a/src/app/coaches/compare/page.tsx
++++ b/src/app/coaches/compare/page.tsx
+@@ -1,7 +1,9 @@
+ import type { Metadata } from 'next';
+ 
+ import { CoachComparisonView } from '@/components/CoachComparisonView';
++import { CoachCompareDesign } from '@/components/site-design/pages/CoachCompareDesign';
+ import { pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ import { resolveCoachCompareMetadata, resolveCoachCompareState } from './state';
+ 
+@@ -37,5 +39,9 @@ export default async function CoachComparePage(
+   { searchParams }: { searchParams: SearchParams },
+ ) {
+   const state = await resolveCoachCompareState(await searchParams);
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <CoachCompareDesign design={design} state={state} />
++  );
+   return <CoachComparisonView state={state} />;
+ }
+diff --git a/src/app/coaches/page.tsx b/src/app/coaches/page.tsx
+index 969399ca..beb02774 100644
+--- a/src/app/coaches/page.tsx
++++ b/src/app/coaches/page.tsx
+@@ -3,10 +3,12 @@ import Link from 'next/link';
+ 
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
+ import { ExpandableTableFrame } from '@/components/ExpandableTableFrame';
++import { CoachesIndexDesign } from '@/components/site-design/pages/CoachesIndexDesign';
+ import { SortableTable } from '@/components/SortableTable';
+ import { listCoaches } from '@/db/queries/coaches';
+ import { coachProfilePath, formatNumber, formatSpan } from '@/lib/format';
+ import { pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ import { coachSlug } from '@/lib/slugs';
+ 
+ export const revalidate = 3600;
+@@ -22,6 +24,11 @@ export const metadata: Metadata = pageMetadata({
+ export default async function CoachesPage() {
+   const coaches = await listCoaches();
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <CoachesIndexDesign design={design} coaches={coaches} />
++  );
++
+   return (
+     <>
+       <div className="page-header">
+diff --git a/src/app/seasons/[year]/page.tsx b/src/app/seasons/[year]/page.tsx
+index 5ed23cb2..c3383217 100644
+--- a/src/app/seasons/[year]/page.tsx
++++ b/src/app/seasons/[year]/page.tsx
+@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
+ import { ReorderableSections } from '@/components/ReorderableSections';
+ import { SortableTable } from '@/components/SortableTable';
++import { SeasonYearDesign } from '@/components/site-design/pages/SeasonYearDesign';
+ import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
+ import {
+   getAward,
+@@ -42,6 +43,7 @@ import {
+ } from '@/lib/format';
+ import { parseSeason } from '@/lib/params';
+ import { notFoundMetadata, pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ export const revalidate = 3600;
+ 
+@@ -146,6 +148,35 @@ export default async function SeasonPage({
+     roundVotesByRound.get(row.roundNumber)!.push(row);
+   }
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <SeasonYearDesign
++      design={design}
++      season={season}
++      ladder={ladder}
++      goalkickers={goalkickers}
++      brownlow={brownlow}
++      topMarks={topMarks}
++      topKicks={topKicks}
++      topHandballs={topHandballs}
++      topDisposals={topDisposals}
++      topTackles={topTackles}
++      allAustralianTeam={allAustralianTeam}
++      bestAndFairest={bestAndFairest}
++      risingStarWinner={risingStarWinner}
++      hallOfFame={hallOfFame}
++      rounds={rounds}
++      roundLadderByRound={roundLadderByRound}
++      roundVotesByRound={roundVotesByRound}
++      prev={prev}
++      next={next}
++      breadcrumbs={[
++        { label: 'Seasons', href: '/seasons' },
++        { label: `${season.year} ${season.league}` },
++      ]}
++    />
++  );
++
+   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
+ 
+   sections.push({
+diff --git a/src/app/seasons/page.tsx b/src/app/seasons/page.tsx
+index 82dbe920..5c7e7f87 100644
+--- a/src/app/seasons/page.tsx
++++ b/src/app/seasons/page.tsx
+@@ -5,12 +5,14 @@ import { redirect } from 'next/navigation';
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
+ import { FilterErrors } from '@/components/FilterErrors';
+ import { SortableTable } from '@/components/SortableTable';
++import { SeasonsIndexDesign } from '@/components/site-design/pages/SeasonsIndexDesign';
+ import { TableFilters } from '@/components/TableFilters';
+ import { getClubOptions } from '@/db/queries/advanced-search';
+ import { getSeasonLeagues, listSeasons } from '@/db/queries/seasons';
+ import { clubPath, formatNumber, seasonPath } from '@/lib/format';
+ import { firstValue, parseSeason } from '@/lib/params';
+ import { pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ import { clubOptions, seasonFilterFields } from '@/search/list-filters';
+ import {
+   describeFilters,
+@@ -71,6 +73,17 @@ export default async function SeasonsPage({
+     <TableFilters action="/seasons" anchor="seasons" fields={fields} values={values} />
+   );
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <SeasonsIndexDesign
++      design={design}
++      seasons={seasons}
++      described={described}
++      errors={values.errors}
++      filters={filters}
++    />
++  );
++
+   return (
+     <>
+       <div className="page-header">
+diff --git a/src/app/venues/[slug]/page.tsx b/src/app/venues/[slug]/page.tsx
+index 9dedaafb..31460810 100644
+--- a/src/app/venues/[slug]/page.tsx
++++ b/src/app/venues/[slug]/page.tsx
+@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
+ 
+ import { Breadcrumbs } from '@/components/Breadcrumbs';
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
++import { VenueDesign } from '@/components/site-design/pages/VenueDesign';
+ import { VenueClubRecords } from '@/components/VenueClubRecords';
+ import { VenuePlayerLeaders } from '@/components/VenuePlayerLeaders';
+ import { VenueRecords } from '@/components/VenueRecords';
+@@ -28,6 +29,7 @@ import {
+ } from '@/lib/format';
+ import { parseSlug } from '@/lib/params';
+ import { notFoundMetadata, pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ export const revalidate = 86400;
+ 
+@@ -131,6 +133,25 @@ export default async function VenuePage({
+ 
+   const matchesPath = `${venuePath(venue.slug)}/matches`;
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <VenueDesign
++      design={design}
++      venue={venue}
++      overview={overview}
++      clubRecords={clubRecords}
++      records={records}
++      leaders={leaders}
++      preview={preview}
++      previewMatches={PREVIEW_MATCHES}
++      matchesPath={matchesPath}
++      breadcrumbs={[
++        { label: 'Venues', href: '/venues' },
++        { label: venue.canonicalName },
++      ]}
++    />
++  );
++
+   return (
+     <>
+       <Breadcrumbs items={[
+diff --git a/src/app/venues/page.tsx b/src/app/venues/page.tsx
+index b45b5de0..659c74a6 100644
+--- a/src/app/venues/page.tsx
++++ b/src/app/venues/page.tsx
+@@ -4,10 +4,12 @@ import Link from 'next/link';
+ import { CollapsibleTable } from '@/components/CollapsibleTable';
+ import { FilterErrors } from '@/components/FilterErrors';
+ import { SortableTable } from '@/components/SortableTable';
++import { VenuesIndexDesign } from '@/components/site-design/pages/VenuesIndexDesign';
+ import { TableFilters } from '@/components/TableFilters';
+ import { getVenueStates, listVenues } from '@/db/queries/venues';
+ import { formatNumber, formatSpan, venuePath } from '@/lib/format';
+ import { pageMetadata } from '@/lib/seo';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ import { venueFilterFields } from '@/search/list-filters';
+ import { describeFilters, optionsFrom, parseFilterValues } from '@/search/table-filters';
+ 
+@@ -42,6 +44,17 @@ export default async function VenuesPage({
+     <TableFilters action="/venues" anchor="venues" fields={fields} values={values} />
+   );
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <VenuesIndexDesign
++      design={design}
++      venues={venues}
++      described={described}
++      errors={values.errors}
++      filters={filters}
++    />
++  );
++
+   return (
+     <>
+       <div className="page-header">

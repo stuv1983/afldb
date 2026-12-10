@@ -14,6 +14,7 @@ import { ClubPremiershipPlayers } from '@/components/ClubPremiershipPlayers';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { JsonLd } from '@/components/JsonLd';
 import { ReorderableSections } from '@/components/ReorderableSections';
+import { ClubHubDesign } from '@/components/site-design/pages/ClubHubDesign';
 import { SortableTable } from '@/components/SortableTable';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
 import {
@@ -53,6 +54,7 @@ import {
 } from '@/lib/format';
 import { parseSlug } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { clubSchema } from '@/lib/structured-data';
 
 export const revalidate = 86400;
@@ -153,6 +155,52 @@ export default async function ClubPage({
   // The whole club is named for its present identity, whichever era the
   // reader arrived at.
   const clubRecordName = club.currentIdentityName;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <ClubHubDesign
+      design={design}
+      club={club}
+      isContinuing={isContinuing}
+      showsCurrentLeadership={showsCurrentLeadership}
+      winRate={winRate}
+      otherEras={otherEras}
+      hasLineage={hasLineage}
+      clubRecordName={clubRecordName}
+      totals={totals}
+      eraTotals={eraTotals}
+      seasons={seasons}
+      leaders={leaders}
+      goalkickers={goalkickers}
+      lineage={lineage}
+      relations={relations}
+      bestAndFairest={bestAndFairest}
+      captains={captains}
+      coachRecords={coachRecords}
+      premierships={premierships}
+      matchRecords={matchRecords}
+      crowdRecords={crowdRecords}
+      clubPlayers={clubPlayers}
+      premiershipPlayers={premiershipPlayers}
+      brownlowMedallists={brownlowMedallists}
+      honours={honours}
+      currentLeadership={currentLeadership}
+      clubSchema={clubSchema({
+        name: club.name,
+        path: clubPath(club.slug),
+        description:
+          `${club.name} VFL/AFL record: seasons, premierships, games and `
+          + 'goalkicking leaders.',
+        foundedSeason: club.firstSeason,
+        dissolvedSeason: club.isCurrent ? null : club.lastSeason,
+        alternateNames: otherEras.map((era) => era.name),
+      })}
+      breadcrumbs={[
+        { label: 'Clubs', href: '/clubs' },
+        { label: club.name },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

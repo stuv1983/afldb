@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { SortableTable } from '@/components/SortableTable';
+import { SeasonYearDesign } from '@/components/site-design/pages/SeasonYearDesign';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
 import {
   getAward,
@@ -42,6 +43,7 @@ import {
 } from '@/lib/format';
 import { parseSeason } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const revalidate = 3600;
 
@@ -145,6 +147,35 @@ export default async function SeasonPage({
     if (!roundVotesByRound.has(row.roundNumber)) roundVotesByRound.set(row.roundNumber, []);
     roundVotesByRound.get(row.roundNumber)!.push(row);
   }
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <SeasonYearDesign
+      design={design}
+      season={season}
+      ladder={ladder}
+      goalkickers={goalkickers}
+      brownlow={brownlow}
+      topMarks={topMarks}
+      topKicks={topKicks}
+      topHandballs={topHandballs}
+      topDisposals={topDisposals}
+      topTackles={topTackles}
+      allAustralianTeam={allAustralianTeam}
+      bestAndFairest={bestAndFairest}
+      risingStarWinner={risingStarWinner}
+      hallOfFame={hallOfFame}
+      rounds={rounds}
+      roundLadderByRound={roundLadderByRound}
+      roundVotesByRound={roundVotesByRound}
+      prev={prev}
+      next={next}
+      breadcrumbs={[
+        { label: 'Seasons', href: '/seasons' },
+        { label: `${season.year} ${season.league}` },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

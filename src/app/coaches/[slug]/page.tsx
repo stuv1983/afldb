@@ -7,6 +7,7 @@ import { CoachCareerBody, CoachOpponentRecordBody } from '@/components/CoachCare
 import { CoachOpponentSelector } from '@/components/CoachOpponentSelector';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { JsonLd } from '@/components/JsonLd';
+import { CoachDesign } from '@/components/site-design/pages/CoachDesign';
 import { getComparisonOrganizations, type ComparisonOrganization } from '@/db/queries/club-comparison';
 import type { CoachCareer } from '@/db/queries/coaches';
 import { getCoach, getCoachCareer } from '@/db/queries/coaches';
@@ -23,6 +24,7 @@ import { coachComparePath } from '@/lib/coach-comparison-url';
 import { resolveCoachOpponentSelection, type CoachOpponentSelection } from '@/lib/coach-opponent-history';
 import { firstValue } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { coachSlug } from '@/lib/slugs';
 import { coachSchema } from '@/lib/structured-data';
 
@@ -145,6 +147,33 @@ export default async function CoachPage({
   const playingCareerPath = coach.playerId !== null && coach.playerSlug !== null
     ? playerPath(coach.playerSlug, coach.playerId)
     : null;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <CoachDesign
+      design={design}
+      coach={coach}
+      career={career}
+      opponent={opponent}
+      organizations={organizations}
+      selection={selection}
+      path={path}
+      playingCareerPath={playingCareerPath}
+      description={coachDescription(coach.displayName, career)}
+      coachSchema={coachSchema({
+        name: coach.displayName,
+        path,
+        description: coachDescription(coach.displayName, career),
+        dob: coach.dob,
+        clubs: career.clubs.map((c) => ({ name: c.clubName, slug: c.clubSlug })),
+        sameAsPath: playingCareerPath,
+      })}
+      breadcrumbs={[
+        { label: 'Coaches', href: '/coaches' },
+        { label: coach.displayName },
+      ]}
+    />
+  );
 
   return (
     <>

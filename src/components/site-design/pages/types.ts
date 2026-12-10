@@ -1,15 +1,65 @@
-// components | Shared prop types for the five P2 site design page presentations
+// components | Shared prop types for the P2 and P3 site design page presentations
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import type { ReactNode } from 'react';
 
+import type { ClubComparisonRouteState } from '@/app/clubs/compare/state';
+import type { CoachCompareRouteState } from '@/app/coaches/compare/state';
 import type { Crumb } from '@/components/Breadcrumbs';
 import type { PlayerAfterSirenEvent } from '@/db/queries/after-siren';
-import type { getPlayerHonours } from '@/db/queries/awards';
+import type {
+  getAwardSeason,
+  getClubBestAndFairest,
+  getClubBrownlowMedallists,
+  getClubCaptains,
+  getClubHonours,
+  getHallOfFameInductees,
+  getNominationsBySeason,
+  getPlayerHonours,
+  getSeasonBestAndFairest,
+} from '@/db/queries/awards';
 import type { ComparisonOrganization } from '@/db/queries/club-comparison';
-import type { CoachCareer } from '@/db/queries/coaches';
+import type { ClubCurrentLeadership } from '@/db/queries/club-leadership';
+import type {
+  ClubCrowdRecordRow,
+  ClubMatchRecordRow,
+  ClubPlayerRow,
+  ClubPremiershipPlayerRow,
+  ClubPremiershipRow,
+  ClubLineageRow,
+  ClubRelationRow,
+  ClubSeasonRow,
+  ClubSummary,
+  ClubTotals,
+  getClub,
+  getClubGoalkickers,
+  getClubLeaders,
+} from '@/db/queries/clubs';
+import type {
+  ClubCoachRecordRow,
+  CoachCareer,
+  CoachIdentity,
+  CoachIndexRow,
+} from '@/db/queries/coaches';
 import type { DraftPickRow, PlayerDraftHistoryRow } from '@/db/queries/draft';
 import type { HomeRecordResult } from '@/db/queries/home-records';
-import type { VaultMeeting } from '@/db/queries/matches';
+import type { getSeasonMatches, VaultMeeting } from '@/db/queries/matches';
+import type { RoundLadderRow, RoundVoteRow } from '@/db/queries/rounds';
+import type {
+  getSeason,
+  getSeasonBrownlow,
+  getSeasonGoalkickers,
+  getSeasonTopStats,
+  LadderRow,
+  SeasonSummary,
+} from '@/db/queries/seasons';
+import type {
+  getVenueMatches,
+  VenueClubRecordRow,
+  VenueOverview,
+  VenuePlayerLeaders,
+  VenueRecords,
+  VenueSummary,
+} from '@/db/queries/venues';
 import type {
   getPlayerBrownlow,
   PlayerClubStint,
@@ -18,6 +68,7 @@ import type {
   PlayerProfile,
   PlayerSeasonRow,
 } from '@/db/queries/players';
+import type { CoachOpponentSelection } from '@/lib/coach-opponent-history';
 import type { DraftView } from '@/lib/draft-categories';
 import type { HomeRecordDefinition } from '@/lib/home-records';
 import type { SiteDesign } from '@/lib/site-design-names';
@@ -188,4 +239,163 @@ export type DraftYearDesignProps = WithDesign & {
   /** The page's private Selection cell text per pick id. */
   selectionTexts: Record<number, string>;
   breadcrumbs: Crumb[];
+};
+
+// ---- P3 (AFLDB-ISSUE-388, plan P3 8.1-8.3, review 3.2-3.7) ----
+
+/** What a query function resolves to, with each row list as a plain array. */
+type Loaded<F extends (...args: never[]) => Promise<unknown>> = Plain<Awaited<ReturnType<F>>>;
+type Row<F extends (...args: never[]) => Promise<unknown>> = Loaded<F> extends readonly (infer U)[] ? U : never;
+
+/** `/seasons`. `filters` is the page's own `TableFilters` element; `errors` is `values.errors`. */
+export type SeasonsIndexDesignProps = WithDesign & {
+  seasons: SeasonSummary[];
+  /** Human descriptions of the active filters. */
+  described: string[];
+  errors: string[];
+  filters: ReactNode;
+};
+
+/** One match of a season, as `getSeasonMatches` returns it. */
+export type SeasonMatchRow = Row<typeof getSeasonMatches>;
+
+/** `/seasons/[year]`. Classic's default section order is Matches first, then Ladder, Goalkickers and Brownlow, Awards. */
+export type SeasonYearDesignProps = WithDesign & {
+  season: NonNullable<Loaded<typeof getSeason>>;
+  ladder: LadderRow[];
+  goalkickers: Loaded<typeof getSeasonGoalkickers>;
+  /** Empty when no votes are recorded; Classic words the empty block by `season.year`. */
+  brownlow: Loaded<typeof getSeasonBrownlow>;
+  topMarks: Loaded<typeof getSeasonTopStats>;
+  topKicks: Loaded<typeof getSeasonTopStats>;
+  topHandballs: Loaded<typeof getSeasonTopStats>;
+  topDisposals: Loaded<typeof getSeasonTopStats>;
+  topTackles: Loaded<typeof getSeasonTopStats>;
+  allAustralianTeam: Loaded<typeof getAwardSeason>;
+  bestAndFairest: Loaded<typeof getSeasonBestAndFairest>;
+  risingStarWinner: Row<typeof getNominationsBySeason> | null;
+  hallOfFame: Loaded<typeof getHallOfFameInductees>;
+  /** Matches grouped by `formatRound(...)` in chronological order (Classic's round blocks). */
+  rounds: Map<string, SeasonMatchRow[]>;
+  roundLadderByRound: Map<number, RoundLadderRow[]>;
+  roundVotesByRound: Map<number, RoundVoteRow[]>;
+  /** The adjacent seasons, or null at either end of the record. */
+  prev: number | null;
+  next: number | null;
+  breadcrumbs: Crumb[];
+};
+
+/** `/clubs`. `intro` is `settings.pageIntros.clubs`; empty means none. */
+export type ClubsIndexDesignProps = WithDesign & {
+  clubs: ClubSummary[];
+  intro: string;
+};
+
+/**
+ * `/clubs/[slug]`: the club (era) hub. `isContinuing`, `showsCurrentLeadership`, `winRate`,
+ * `otherEras`, `hasLineage` and `clubRecordName` are the page's own derived values. A design
+ * says what the page rows say: lineage and relations are never inferred from name or year.
+ */
+export type ClubHubDesignProps = WithDesign & {
+  club: NonNullable<Loaded<typeof getClub>>;
+  isContinuing: boolean;
+  showsCurrentLeadership: boolean;
+  /** Percentage 0-100, or null with no matches played (never 0). */
+  winRate: number | null;
+  /** The lineage rows other than this identity. */
+  otherEras: ClubLineageRow[];
+  hasLineage: boolean;
+  /** The whole club is named for its present identity, whichever era the reader arrived at. */
+  clubRecordName: string;
+  totals: ClubTotals;
+  eraTotals: ClubTotals;
+  seasons: ClubSeasonRow[];
+  leaders: Loaded<typeof getClubLeaders>;
+  goalkickers: Loaded<typeof getClubGoalkickers>;
+  lineage: ClubLineageRow[];
+  relations: ClubRelationRow[];
+  bestAndFairest: Loaded<typeof getClubBestAndFairest>;
+  captains: Loaded<typeof getClubCaptains>;
+  coachRecords: ClubCoachRecordRow[];
+  premierships: ClubPremiershipRow[];
+  matchRecords: ClubMatchRecordRow[];
+  crowdRecords: { records: ClubCrowdRecordRow[]; top: ClubCrowdRecordRow[] };
+  clubPlayers: ClubPlayerRow[];
+  premiershipPlayers: ClubPremiershipPlayerRow[];
+  brownlowMedallists: Loaded<typeof getClubBrownlowMedallists>;
+  honours: Loaded<typeof getClubHonours>;
+  /** Null unless `showsCurrentLeadership`. */
+  currentLeadership: ClubCurrentLeadership | null;
+  /** The `SportsTeam` JSON-LD object Classic builds inside its JSX, built by the page's design branch from the same inputs. */
+  clubSchema: object;
+  breadcrumbs: Crumb[];
+};
+
+/** `/clubs/compare`. The page resolves state on the server; the design wraps the same view (review 3.5). */
+export type ClubCompareDesignProps = WithDesign & {
+  state: ClubComparisonRouteState;
+};
+
+/** `/venues`. */
+export type VenuesIndexDesignProps = WithDesign & {
+  venues: VenueSummary[];
+  described: string[];
+  errors: string[];
+  filters: ReactNode;
+};
+
+/** The venue row the page loads inline (`getVenue` in the page). */
+export type VenuePageRow = {
+  id: number;
+  slug: string;
+  canonicalName: string;
+  legacyName: string | null;
+  firstSeason: number | null;
+  lastSeason: number | null;
+};
+
+/** `/venues/[slug]`. */
+export type VenueDesignProps = WithDesign & {
+  venue: VenuePageRow;
+  overview: VenueOverview;
+  clubRecords: VenueClubRecordRow[];
+  records: VenueRecords;
+  leaders: VenuePlayerLeaders;
+  /** The most recent matches (`PREVIEW_MATCHES` of them); `total` is the whole log. */
+  preview: Awaited<ReturnType<typeof getVenueMatches>>;
+  /** The page's `PREVIEW_MATCHES` constant. */
+  previewMatches: number;
+  /** The full match history path, `/venues/<slug>/matches`. */
+  matchesPath: string;
+  breadcrumbs: Crumb[];
+};
+
+/** `/coaches`. */
+export type CoachesIndexDesignProps = WithDesign & {
+  coaches: CoachIndexRow[];
+};
+
+/** `/coaches/[slug]`: the page's already-parsed `?opponent=` state, never a new read. */
+export type CoachDesignProps = WithDesign & {
+  coach: CoachIdentity;
+  career: CoachCareer;
+  /** The raw `opponent` value the page parsed, or undefined. */
+  opponent: string | undefined;
+  /** Empty for a zero-game coach (the page does not load them). */
+  organizations: ComparisonOrganization[];
+  selection: CoachOpponentSelection;
+  /** The canonical coach path, the opponent selector's base path. */
+  path: string;
+  /** The player-linked page, or null. */
+  playingCareerPath: string | null;
+  /** The page's `coachDescription(...)` text, computed in the page and passed as is. */
+  description: string;
+  /** The `Person` JSON-LD object Classic builds inside its JSX, built by the page's design branch from the same inputs. */
+  coachSchema: object;
+  breadcrumbs: Crumb[];
+};
+
+/** `/coaches/compare`. */
+export type CoachCompareDesignProps = WithDesign & {
+  state: CoachCompareRouteState;
 };

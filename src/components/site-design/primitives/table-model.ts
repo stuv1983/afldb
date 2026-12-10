@@ -7,6 +7,8 @@ import type { ReactNode } from 'react';
  *
  * - `stat`: a nullable number. It ALWAYS renders through `StatValue`, so only `null` or
  *   `undefined` is "not recorded" and `0` prints `0`.
+ * - `stat` with `source` and `format`: a nullable non-number source printed through Classic's
+ *   own formatter; null/undefined (tested before any conversion) is not recorded, nothing else.
  * - `text`: any other cell; `render(row)` is printed verbatim.
  * - `brownlow`: a Brownlow cell. `render(row)` returns exactly the text Classic prints
  *   (`formatBrownlow` for a season, `formatStat` / `formatNumber` for a match or career
@@ -40,6 +42,25 @@ export type DsStatColumn<Row> = DsColumnBase & {
   kind: 'stat';
   value: (row: Row) => number | null | undefined;
   render?: undefined;
+  source?: undefined;
+  format?: undefined;
+};
+
+/**
+ * A statistic whose source is nullable but is not a plain number (a percentage held as
+ * `string | null`, a win percentage, an average), which Classic prints through its own
+ * formatter. `source(row)` is tested for `null` / `undefined` BEFORE any conversion: only
+ * those are "not recorded" (data-not-recorded plus the design glyph), so `'0.0'` and `0`
+ * print their text. Any other value prints exactly `format(source)` (Classic's text).
+ * Same hooks as `stat`: `data-ds-kind="stat"`.
+ */
+export type DsFormattedStatColumn<Row> = DsColumnBase & {
+  kind: 'stat';
+  source: (row: Row) => number | string | null | undefined;
+  /** Classic's formatter for the cell (for example `formatPercentage`); never given a null. */
+  format: (value: number | string) => string;
+  value?: undefined;
+  render?: undefined;
 };
 
 export type DsTextColumn<Row> = DsColumnBase & {
@@ -48,7 +69,7 @@ export type DsTextColumn<Row> = DsColumnBase & {
   value?: undefined;
 };
 
-export type DsColumn<Row> = DsStatColumn<Row> | DsTextColumn<Row>;
+export type DsColumn<Row> = DsStatColumn<Row> | DsFormattedStatColumn<Row> | DsTextColumn<Row>;
 
 /** Stable identity of a row (season, match id, pick id): the `data-ds-row` value. */
 export type DsRowKey<Row> = (row: Row, index: number) => string | number;

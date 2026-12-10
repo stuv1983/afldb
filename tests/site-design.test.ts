@@ -1017,6 +1017,49 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(hits.find((h) => h.selector.endsWith("td[data-ds-col='originClub']"))?.decls['white-space']).toBe('normal');
   });
 
+  // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a
+  // card that is not itself positioned lets it escape and widen the page. Each design CSS file must therefore set
+  // `position: relative` on every rule that makes a scroll region and on the season card container.
+  const sdScrollPositionDefects = (css: string): string[] => {
+    const defects: string[] = [];
+    let regions = 0;
+    let cards = 0;
+    parseCss(css).walkRules((rule) => {
+      const decls: Record<string, string> = {};
+      rule.walkDecls((d) => {
+        decls[d.prop] = d.value.trim();
+      });
+      const selectors = rule.selectors.map((sel) => sdNorm(sel));
+      const makesRegion = /^(auto|scroll)$/.test(decls['overflow-x'] ?? decls.overflow ?? '')
+        && selectors.some((sel) => /\.ds-table-scroll|\.ds-pinned-scroll|\[data-ds-scroll\b/.test(sel));
+      const isCard = selectors.some((sel) => /(?:^|\s)\.ds-season-card$/.test(sel));
+      if (makesRegion) regions += 1;
+      if (isCard) cards += 1;
+      if ((makesRegion || isCard) && decls.position !== 'relative') {
+        defects.push(`line ${rule.source?.start?.line ?? '?'}: ${selectors.join(', ')} (${makesRegion ? 'scroll region' : 'card'}) lacks position: relative`);
+      }
+    });
+    if (regions === 0) defects.push('no rule makes the table scroll region');
+    if (cards === 0 && css.includes('.ds-season-card')) defects.push('no rule styles the season card container');
+    return defects;
+  };
+
+  it.each(SD_DESIGNS)('%s.css gives every scroll region and card container position: relative (P2-F6)', (file) => {
+    expect(sdScrollPositionDefects(sdCss(file))).toEqual([]);
+  });
+
+  it('the scroll-region position check flags a region and a card without position: relative, and passes with it', () => {
+    const p = sdPrefix('stats-desk');
+    const bad = `${p} .ds-table-scroll { overflow-x: auto; }\n${p} .ds-season-card { margin: 0; }`;
+    expect(sdScrollPositionDefects(bad)).toEqual([
+      expect.stringContaining('.ds-table-scroll'),
+      expect.stringContaining('.ds-season-card'),
+    ]);
+    const good = `${p} .ds-table-scroll { position: relative; overflow-x: auto; }\n${p} .ds-season-card { position: relative; }`;
+    expect(sdScrollPositionDefects(good)).toEqual([]);
+    expect(sdScrollPositionDefects(`${p} [data-ds-scroll] { overflow: auto; }`)).toEqual([expect.stringContaining('[data-ds-scroll]')]);
+  });
+
   it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {
     const p = sdPrefix('stats-desk');
     const css = [
@@ -1601,7 +1644,7 @@ describe('Classic fonts module (AFLDB-ISSUE-391)', () => {
 });
 // ---- END P1b CSS scope and token cases ----
 
-// ---- P2 page branch invariants (AFLDB-ISSUE-388 P2, plan 12.1 (a), R6-388-05) ----
+// ---- Page branch invariants (AFLDB-ISSUE-388 P2 plan 12.1 (a), R6-388-05; P3 review 3.2, R7-388-02) ----
 // Retained static guard, no Git and no baseline copy: each converted page may only gain the resolver call and ONE
 // conditional return to its design presentation, after its data loading and redirects and before the Classic return.
 // Presentation modules read no cookie, header, Draft Mode or search parameter. Comments are stripped before matching.
@@ -1612,8 +1655,39 @@ const P2_PAGES = [
   'src/app/draft/page.tsx',
   'src/app/draft/[year]/page.tsx',
 ] as const;
-const P2_NO_GUARD: readonly string[] = ['src/app/page.tsx', 'src/app/draft/page.tsx'];
-const P2_NO_SEARCH_PARAMS: readonly string[] = ['src/app/page.tsx', 'src/app/players/[slug]/page.tsx'];
+const P3_PAGES = [
+  'src/app/seasons/page.tsx',
+  'src/app/seasons/[year]/page.tsx',
+  'src/app/clubs/page.tsx',
+  'src/app/clubs/[slug]/page.tsx',
+  'src/app/clubs/compare/page.tsx',
+  'src/app/venues/page.tsx',
+  'src/app/venues/[slug]/page.tsx',
+  'src/app/coaches/page.tsx',
+  'src/app/coaches/[slug]/page.tsx',
+  'src/app/coaches/compare/page.tsx',
+] as const;
+const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES];
+// Pages with no notFound/redirect guard to follow (the branch follows the last data statement).
+const NO_GUARD_PAGES: readonly string[] = [
+  'src/app/page.tsx',
+  'src/app/draft/page.tsx',
+  'src/app/clubs/page.tsx',
+  'src/app/venues/page.tsx',
+  'src/app/coaches/page.tsx',
+  'src/app/clubs/compare/page.tsx',
+  'src/app/coaches/compare/page.tsx',
+];
+// Routes that are static or ISR, or have no query state, and so must never gain a search parameter read.
+const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
+  'src/app/page.tsx',
+  'src/app/players/[slug]/page.tsx',
+  'src/app/seasons/[year]/page.tsx',
+  'src/app/clubs/page.tsx',
+  'src/app/clubs/[slug]/page.tsx',
+  'src/app/venues/[slug]/page.tsx',
+  'src/app/coaches/page.tsx',
+];
 
 const p2Strip = (text: string): string => text
   .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -1629,8 +1703,13 @@ function p2WalkSources(dir: string): string[] {
   return out;
 }
 
-describe('P2 page branch invariants (plan 12.1 (a))', () => {
-  for (const rel of P2_PAGES) {
+describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2)', () => {
+  it('covers the five P2 and the ten P3 pages', () => {
+    expect(BRANCH_PAGES).toHaveLength(15);
+    for (const rel of [...NO_GUARD_PAGES, ...NO_SEARCH_PARAMS_PAGES]) expect(BRANCH_PAGES).toContain(rel);
+  });
+
+  for (const rel of BRANCH_PAGES) {
     describe(rel, () => {
       const src = p2Strip(sdRead(rel));
       const branch = src.search(/if \(design !== 'classic'\) return/);
@@ -1642,12 +1721,13 @@ describe('P2 page branch invariants (plan 12.1 (a))', () => {
         expect(branchEnd).toBeGreaterThan(branch);
       });
 
-      it('branches after the last notFound/permanentRedirect/redirectPastEnd and before the Classic return', () => {
+      it('branches after the last notFound/redirect and before the Classic return', () => {
         let lastGuard = -1;
-        for (const m of src.matchAll(/\b(?:notFound|permanentRedirect|redirectPastEnd)\(/g)) lastGuard = m.index ?? -1;
-        // `/` and `/draft` have no guard to follow; the other three each have at least one.
-        if (!P2_NO_GUARD.includes(rel)) expect(lastGuard).toBeGreaterThan(-1);
-        const classicReturn = [...src.matchAll(/^ {2}return \(/gm)].at(-1)?.index ?? -1;
+        for (const m of src.matchAll(/\b(?:notFound|permanentRedirect|redirectPastEnd|redirect)\(/g)) lastGuard = m.index ?? -1;
+        // The pages in NO_GUARD_PAGES have no guard to follow; every other page has at least one.
+        if (!NO_GUARD_PAGES.includes(rel)) expect(lastGuard).toBeGreaterThan(-1);
+        // The Classic return is the last two-space `return` followed by `(` or `<` (a compare page returns an element).
+        const classicReturn = [...src.matchAll(/^ {2}return [(<]/gm)].at(-1)?.index ?? -1;
         expect(branch).toBeGreaterThan(lastGuard);
         expect(classicReturn).toBeGreaterThan(branchEnd);
       });
@@ -1669,10 +1749,18 @@ describe('P2 page branch invariants (plan 12.1 (a))', () => {
 
       it('reads no cookie, header or Draft Mode, and no search parameter where the route has none', () => {
         for (const token of ['cookies(', 'headers(', 'draftMode(']) expect(src.includes(token), token).toBe(false);
-        if (P2_NO_SEARCH_PARAMS.includes(rel)) expect(src.includes('searchParams')).toBe(false);
+        if (NO_SEARCH_PARAMS_PAGES.includes(rel)) expect(src.includes('searchParams')).toBe(false);
       });
     });
   }
+
+  it('/clubs/compare branches before the busy return, so the design handles both states (review 3.5)', () => {
+    const src = p2Strip(sdRead('src/app/clubs/compare/page.tsx'));
+    const branch = src.search(/if \(design !== 'classic'\) return/);
+    const busy = src.search(/state\.kind === 'busy'/);
+    expect(branch).toBeGreaterThan(-1);
+    expect(busy).toBeGreaterThan(branch);
+  });
 
   it('refuses request-scoped reads in every design presentation module and the lineage helper', () => {
     const files = [
@@ -1680,6 +1768,13 @@ describe('P2 page branch invariants (plan 12.1 (a))', () => {
       ...(sfs.existsSync(spath.join(SD_ROOT, 'src/lib/club-lineage.ts')) ? ['src/lib/club-lineage.ts'] : []),
     ];
     expect(files.length).toBeGreaterThan(20);
+    // The ten P3 dispatchers and the presentations of every design for them are scanned like the P2 ones.
+    for (const route of ['SeasonsIndex', 'SeasonYear', 'ClubsIndex', 'ClubHub', 'ClubCompare', 'VenuesIndex', 'Venue', 'CoachesIndex', 'Coach', 'CoachCompare']) {
+      expect(files, route).toContain(`src/components/site-design/pages/${route}Design.tsx`);
+      for (const design of ['footy-record', 'stats-desk', 'club-archive']) {
+        expect(files, `${design} ${route}`).toContain(`src/components/site-design/${design}/pages/${route}.tsx`);
+      }
+    }
     for (const rel of files) {
       const src = p2Strip(sdRead(rel));
       for (const token of ['cookies(', 'headers(', 'draftMode(', 'useSearchParams(', 'searchParams']) {
@@ -1688,4 +1783,4 @@ describe('P2 page branch invariants (plan 12.1 (a))', () => {
     }
   });
 });
-// ---- END P2 page branch invariants ----
+// ---- END page branch invariants ----

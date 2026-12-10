@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import { CoachComparisonView } from '@/components/CoachComparisonView';
+import { CoachCompareDesign } from '@/components/site-design/pages/CoachCompareDesign';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 import { resolveCoachCompareMetadata, resolveCoachCompareState } from './state';
 
@@ -37,5 +39,9 @@ export default async function CoachComparePage(
   { searchParams }: { searchParams: SearchParams },
 ) {
   const state = await resolveCoachCompareState(await searchParams);
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <CoachCompareDesign design={design} state={state} />
+  );
   return <CoachComparisonView state={state} />;
 }
