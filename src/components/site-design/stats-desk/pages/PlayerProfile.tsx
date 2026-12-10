@@ -101,7 +101,7 @@ export function StatsDeskPlayerProfile({
         <p className="ds-notice">
           Detailed statistics such as disposals were not recorded for the whole of this
           player’s career. Totals cover only the games in which each statistic was
-          collected; “—” means the statistic was not recorded, not zero.
+          collected; “n/r” means the statistic was not recorded, not zero.
         </p>
       )}
 
@@ -112,7 +112,7 @@ export function StatsDeskPlayerProfile({
               <StatGroupSwitcher
                 id="seasons"
                 columns={SEASON_COLUMNS}
-                rows={seasons}
+                rows={[...seasons].sort((a, b) => b.season - a.season)}
                 rowKey={(s) => s.season}
                 ariaLabel="Season by season statistics"
                 glyph="nr"

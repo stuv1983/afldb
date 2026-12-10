@@ -168,7 +168,7 @@ export function FootyRecordPlayerProfile({
         <p className="ds-fr-notice">
           Detailed statistics such as disposals were not recorded for the whole of this
           player’s career. Totals cover only the games in which each statistic was
-          collected; “—” means the statistic was not recorded, not zero.
+          collected; “n/r” means the statistic was not recorded, not zero.
         </p>
       )}
 

@@ -25,6 +25,8 @@ const AFTER = process.argv.includes('--after-window');
 const req = createRequire(path.join(cfg.repo, 'package.json'));
 const { chromium } = req('@playwright/test');
 const BASE = cfg.base;
+// P2PR-03 (11 Dec 2026): every request of this tool carries a beta or admin cookie, so the base itself must be loopback.
+if (!['127.0.0.1', 'localhost'].includes(new URL(BASE).hostname)) throw new Error('refuse: cfg.base is not loopback');
 // cfg.isrDir (DEV cluster run, 11 Dec 2026): the serving release's server/app directory when the server is not the repo's own
 // standalone build (the DEV release route serves from a release directory, not from a checkout).
 const ISR_DIR = cfg.isrDir || path.join(cfg.repo, '.next/standalone/.next/server/app');

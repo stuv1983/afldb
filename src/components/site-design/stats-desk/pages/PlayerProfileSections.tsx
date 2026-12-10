@@ -173,7 +173,7 @@ export function ClubStints({ clubs }: { clubs: PlayerProfileDesignProps['clubs']
         </>
       }
     >
-      {clubs.map((c) => (
+      {[...clubs].sort((a, b) => b.firstSeason - a.firstSeason).map((c) => (
         <tr key={c.clubId}>
           <td><Link href={clubPath(c.clubSlug)}>{c.clubName}</Link></td>
           <td data-ds-align="end">{formatSpan(c.firstSeason, c.lastSeason)}</td>

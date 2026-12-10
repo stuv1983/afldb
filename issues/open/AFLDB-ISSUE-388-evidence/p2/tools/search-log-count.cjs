@@ -6,13 +6,16 @@
 // owner approval), so this script has no delete path: the session is set read-only and every statement is a SELECT.
 // Read-only, owner role as in P1a (AFLDB_OWNER_DATABASE_URL from the workspace .env; never printed). Asserts afldb_dev.
 // Prints counts only. The earlier phases' tags are counted for context.
-// Usage: node search-log-count.cjs <workspace-repo>
+// Usage: node search-log-count.cjs <workspace-repo> [<since-iso>]
+//   <since-iso> (DEV cluster run, 11 Dec 2026): also counts ALL rows with at >= since, any tag (the DEV service does not
+//   accept run tags, so a /search render there is logged untagged).
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 
 const repo = process.argv[2];
 const TAG = 'afldb-issue388-p2';
+const SINCE = process.argv[3] || null;
 const postgres = createRequire(path.join(repo, 'package.json'))('postgres');
 
 function readEnv(file) {
@@ -38,7 +41,8 @@ async function main() {
     const [{ n }] = await sql`SELECT count(*)::int AS n FROM nl_search_log WHERE run_tag = ${TAG}`;
     const [{ m }] = await sql`SELECT count(*)::int AS m FROM nl_search_log WHERE run_tag = 'afldb-issue388-p1a'`;
     const [{ k }] = await sql`SELECT count(*)::int AS k FROM nl_search_log WHERE run_tag = 'afldb-issue388-p1b'`;
-    console.log(JSON.stringify({ at: new Date().toISOString(), db, tag: TAG, count: n, p1aTagCount: m, p1bTagCount: k }));
+    const since = SINCE ? (await sql`SELECT count(*)::int AS s FROM nl_search_log WHERE at >= ${SINCE}::timestamptz`)[0].s : null;
+    console.log(JSON.stringify({ at: new Date().toISOString(), db, tag: TAG, count: n, p1aTagCount: m, p1bTagCount: k, since: SINCE, sinceCount: since }));
   } finally {
     await sql.end({ timeout: 5 });
   }

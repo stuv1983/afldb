@@ -128,7 +128,7 @@ export function FootyRecordPlayerMatches({
           <FrTableFrame
             ariaLabel={`${player.displayName} match log`}
             dataTable="matches"
-            caption="“—” means the statistic was not recorded in that era."
+            caption="“n/r” means the statistic was not recorded in that era."
             pinFirstColumn
           >
             <thead>
