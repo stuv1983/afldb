@@ -19,6 +19,8 @@ import {
   homeSection, homeSectionRows, visibleHomeSections, type HomeSectionId,
 } from '@/lib/site-settings';
 import { websiteSchema } from '@/lib/structured-data';
+import { HomeDesign } from '@/components/site-design/pages/HomeDesign';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 // Historical data changes only when an import runs. The one exception is
 // "From the vault", which is deliberately random: this window is also how
@@ -82,6 +84,22 @@ export default async function HomePage() {
       ? getHomeRecord(record.value, 5)
       : Promise.resolve({ definition: record, rows: [] }),
   ]);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <HomeDesign
+      design={design}
+      visible={visible}
+      record={record}
+      overview={overview}
+      vault={vault}
+      homeRecord={homeRecord}
+      searchPlaceholders={settings.searchPlaceholdersAfl}
+      searchInterval={settings.searchPlaceholderInterval}
+      searchAnimation={settings.searchPlaceholderAnimation}
+      websiteSchema={websiteSchema(HOME_DESCRIPTION)}
+    />
+  );
 
   const sections: Record<HomeSectionId, React.ReactNode> = {
     stats: (

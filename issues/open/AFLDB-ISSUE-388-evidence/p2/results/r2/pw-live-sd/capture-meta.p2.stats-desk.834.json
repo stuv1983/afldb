@@ -1,0 +1,275 @@
+{
+  "viewport": {
+    "width": 834,
+    "height": 1112
+  },
+  "design": "stats-desk",
+  "consent": "unanswered",
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:23.210Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "player-martin-leslie__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:25.647Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "player-jack-dyer__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:28.388Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "matches-martin-leslie__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:31.560Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "matches-jack-dyer__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:35.054Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "draft__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:37.202Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "draft-1986__834x1112__light.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:39.931Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "unmatched__834x1112__light.png": {
+      "status": 404,
+      "at": "2026-12-10T11:42:41.603Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "home__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:43.748Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "player-martin-leslie__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:46.343Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "player-jack-dyer__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:49.128Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "matches-martin-leslie__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:52.142Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "matches-jack-dyer__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:55.488Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "draft__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:57.512Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "draft-1986__834x1112__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T11:42:59.912Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "unmatched__834x1112__dark.png": {
+      "status": 404,
+      "at": "2026-12-10T11:43:01.540Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "matches-martin-leslie__834x1112__light__empty-season-1900.png": {
+      "status": 200,
+      "at": "2026-12-10T11:43:03.417Z",
+      "overflow": {
+        "scrollWidth": 834,
+        "innerWidth": 834
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "path": "/players/martin-leslie-9175/matches?season=1900"
+    }
+  }
+}

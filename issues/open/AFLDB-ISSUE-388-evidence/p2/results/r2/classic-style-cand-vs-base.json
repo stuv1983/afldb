@@ -1,0 +1,8 @@
+{
+  "note": "Classic computed style, P2 routes (9 routes x 3 widths x 2 schemes), candidate vs same-day base, key set = union of the capture keys of both builds (compare-styles.cjs keys on the 78 P1b baseline captures and is not used for P2). Computed in the workstation from pw-classic-cand/ and pw-classic-base/ computed-style.<w>.json with the same diff() as compare-styles.cjs.",
+  "candKeys": 54,
+  "baseKeys": 54,
+  "keys": 54,
+  "equal": 54,
+  "differing": []
+}

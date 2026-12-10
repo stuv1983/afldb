@@ -9,7 +9,9 @@ import {
   test,
   type Browser,
   type BrowserContext,
+  type Locator,
   type Page,
+  type Request as PwRequest,
 } from '@playwright/test';
 
 import {
@@ -76,6 +78,9 @@ import { SITE_LAYOUTS, SITE_THEMES } from '../../src/lib/site-settings';
  *
  * Every context declines (or leaves unanswered) the consent banner, keeps the loopback route guard
  * and the run-tag header, and never sends a request off loopback.
+ *
+ * P2 (plan 12.1, 12.5): a separate opt-in block at the end of this file (`site design capture P2`), driven by
+ * AFLDB_E2E_P2=1 and AFLDB_E2E_DESIGN; its own header comment lists its environment and outputs. Nothing above changes.
  */
 
 const STATE_PATH = resolve('tests/admin-nav/.auth/state.json');
@@ -1295,4 +1300,972 @@ test.describe('site design capture (P1a/P1b)', () => {
       });
     }
   }
+});
+
+// ---------------------------------------------------------------------------
+// P2 passes (AFLDB-ISSUE-388 P2; plan 4, 5, 7 E3-E9, 12.1, 12.3, 12.5, 12.8)
+// ---------------------------------------------------------------------------
+//
+// Opt-in: nothing below runs, and only one skipped placeholder is listed, unless AFLDB_E2E_P2=1. The P2 passes are
+// independent of AFLDB_E2E_CAPTURE_MODE (they never sign in and never use the preview): run them against a loopback
+// design build (AFLDB_E2E_DESIGN=footy-record|stats-desk|club-archive) with `--no-deps --grep "\[p2:"`, or, for the
+// Classic candidate, AFLDB_E2E_DESIGN=classic (writes the Classic not-recorded file, E6). The Classic route frames
+// themselves come from the unchanged Classic mode above (AFLDB_E2E_CAPTURE_MODE unset).
+//
+//   AFLDB_E2E_P2=1                   turns the P2 passes on
+//   AFLDB_E2E_DESIGN                 footy-record | stats-desk | club-archive | classic (required with P2)
+//   AFLDB_E2E_CLASSIC_NR_FILE        classic: where the Classic season-table not-recorded and zero cells are written;
+//                                    design: the file they are compared with (E6)
+//   AFLDB_E2E_CAPTURE_ROUTES         the P2 route list (name, path, audience public, expect; optional widths); the state
+//                                    tests find routes by name (home, player-martin-leslie, player-jack-dyer,
+//                                    matches-martin-leslie, matches-jack-dyer, draft, draft-1986, draft-1996, unmatched)
+//                                    and fall back to the plan 12.5 instances
+//   AFLDB_E2E_CONSENT                (default here: unanswered, plan 5.6 item 3)
+//   AFLDB_E2E_RUN_TAG                required by the journey: every request must carry it
+//   AFLDB_E2E_CA_BREAKPOINT          optional: the Club Archive season-variant breakpoint in px (else read from the CSS)
+//
+// Outputs under AFLDB_E2E_EVIDENCE_DIR (<d> the design, <w> the viewport width):
+//   images/p2/<d>/<name>__<w>x<h>__<light|dark|unset>[__<state>].png
+//   capture-meta.p2.<d>.<w>.json   per frame: status, overflow numbers, hydration verdict, page errors, console errors
+//   p2-checks.<d>.<w>.json         sections e4 (journey), e5 (mobile season tables), e6 (not recorded), e9 (placeholder
+//                                  fit), compare (add to compare), v1 (observation only), classicNr
+// Every P2 frame on a design build also asserts: no page-level horizontal scroll (documentElement.scrollWidth <=
+// innerWidth) and no pageerror, hydration console error or RECOVERABLE_HYDRATION_ERROR health event. Assertions are
+// soft, so a failing frame still produces its evidence and the remaining frames still run.
+
+type P2Route = CaptureRoute & { widths?: number[] };
+
+const P2 = process.env.AFLDB_E2E_P2 === '1';
+const P2_DESIGN: string = P2 ? readP2Design() : 'unset';
+const P2_CONSENT: Consent = readP2Consent();
+const P2_ALL_WIDTHS = [1440, 834, 390];
+const NR_DASH = '—'; // src/lib/format.ts NOT_RECORDED (not imported: the path alias does not resolve under Playwright)
+const SEASON_STAT_COLS = ['goals', 'behinds', 'disposals', 'marks', 'tackles', 'hitouts'] as const;
+
+function readP2Design(): string {
+  const raw = process.env.AFLDB_E2E_DESIGN;
+  if (raw === 'classic') return 'classic';
+  if (!raw) throw new Error('AFLDB_E2E_DESIGN is required with AFLDB_E2E_P2=1 (footy-record, stats-desk, club-archive or classic)');
+  return readDesign(raw, 'AFLDB_E2E_DESIGN');
+}
+
+function readP2Consent(): Consent {
+  const raw = process.env.AFLDB_E2E_CONSENT ?? 'unanswered';
+  if (raw !== 'declined' && raw !== 'unanswered') {
+    throw new Error(`AFLDB_E2E_CONSENT must be declined or unanswered (got "${raw}")`);
+  }
+  return raw;
+}
+
+const P2_NAMED: Record<string, P2Route> = {
+  home: { name: 'home', path: '/', audience: 'public', expect: 200 },
+  'player-martin-leslie': { name: 'player-martin-leslie', path: '/players/martin-leslie-9175', audience: 'public', expect: 200 },
+  'player-jack-dyer': { name: 'player-jack-dyer', path: '/players/jack-dyer-6244', audience: 'public', expect: 200 },
+  'matches-martin-leslie': { name: 'matches-martin-leslie', path: '/players/martin-leslie-9175/matches', audience: 'public', expect: 200 },
+  'matches-jack-dyer': { name: 'matches-jack-dyer', path: '/players/jack-dyer-6244/matches', audience: 'public', expect: 200 },
+  draft: { name: 'draft', path: '/draft', audience: 'public', expect: 200 },
+  'draft-1986': { name: 'draft-1986', path: '/draft/1986', audience: 'public', expect: 200 },
+  'draft-1996': { name: 'draft-1996', path: '/draft/1996', audience: 'public', expect: 200, widths: [1440, 390] },
+  unmatched: { name: 'unmatched', path: '/afldb-design-check-404', audience: 'public', expect: 404 },
+};
+
+function p2Routes(): P2Route[] {
+  return process.env.AFLDB_E2E_CAPTURE_ROUTES ? (readRoutes() as P2Route[]) : Object.values(P2_NAMED);
+}
+
+function p2Route(name: string): P2Route {
+  return p2Routes().find((r) => r.name === name) ?? P2_NAMED[name];
+}
+
+/** The widths a route is captured at (plan 5: the first Lions draft year at 1440 and 390 only). */
+function p2Widths(route: P2Route): number[] {
+  return route.widths ?? (route.name === 'draft-1996' ? [1440, 390] : P2_ALL_WIDTHS);
+}
+
+/** The `data-ds-page` id a design presentation of this path carries, or null (404, /search). */
+function p2PageId(path: string): string | null {
+  const p = path.split('?')[0];
+  if (p === '/') return 'home';
+  if (/^\/players\/[^/]+\/matches$/.test(p)) return 'player-matches';
+  if (/^\/players\/[^/]+$/.test(p)) return 'player-profile';
+  if (p === '/draft') return 'draft-index';
+  if (/^\/draft\/\d{4}$/.test(p)) return 'draft-year';
+  return null;
+}
+
+const playerIdOf = (path: string): number => Number(/-(\d+)(?:\/|$)/.exec(path.split('?')[0])?.[1]);
+const slugOf = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+async function p2Ctx(browser: Browser, theme: Theme | null, opts: CtxOpts = {}): Promise<BrowserContext> {
+  const ctx = await newCtx(browser, 'public', theme, undefined, { consent: P2_CONSENT, ...opts });
+  if (MODE === 'classic') await installHealthSink(ctx); // newCtx installs it only outside classic mode
+  return ctx;
+}
+
+async function p2WithCtx<T>(browser: Browser, theme: Theme | null, opts: CtxOpts, fn: (ctx: BrowserContext) => Promise<T>): Promise<T> {
+  const ctx = await p2Ctx(browser, theme, opts);
+  try {
+    return await fn(ctx);
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** Open a route and settle; returns the page, its probe and the status. */
+async function p2Open(ctx: BrowserContext, route: { path: string; expect: number }, label = route.path) {
+  const page = await ctx.newPage();
+  const probe = watch(page);
+  const response = await page.goto(route.path, { waitUntil: 'load' });
+  const status = response?.status() ?? 0;
+  expect(status, `${label} status`).toBe(route.expect);
+  await settle(page);
+  await waitForConsentBanner(page, P2_CONSENT);
+  return { page, probe, status };
+}
+
+async function p2ExpectFrame(page: Page, path: string): Promise<void> {
+  const label = `${path} [p2:${P2_DESIGN}]`;
+  await expect.soft(page.locator('[data-preview-banner]'), `${label} banner`).toHaveCount(0);
+  await expect.soft(page.locator(`[data-site-design="${P2_DESIGN}"]`), `${label} wrapper`).toHaveCount(1);
+  await expect.soft(page.locator('[data-site-design]'), `${label} any wrapper`).toHaveCount(1);
+  await expect.soft(page.locator('.site-design'), `${label} .site-design`).toHaveCount(1);
+  const id = p2PageId(path);
+  if (id) {
+    await expect.soft(page.locator('[data-ds-page]'), `${label} page-body witnesses`).toHaveCount(1);
+    await expect.soft(page.locator(`[data-ds-page="${id}"]`), `${label} page-body witness ${id}`).toHaveCount(1);
+  } else {
+    await expect.soft(page.locator('[data-ds-page]'), `${label} page-body witnesses (none expected)`).toHaveCount(0);
+  }
+}
+
+function p2Record(section: string, key: string, value: unknown): void {
+  const vp = viewport();
+  mergeJson(`p2-checks.${P2_DESIGN}.${vp.width}.json`, (json) => {
+    const sec = (json[section] ?? {}) as Record<string, unknown>;
+    sec[key] = value;
+    json[section] = sec;
+  });
+}
+
+/** Overflow and error hygiene for the page as it stands (plan 12.5: every P2 frame, also after a switch or an add). */
+async function p2Check(page: Page, probe: Probe, label: string) {
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  const verdict = hydrationVerdict(probe);
+  const pageErrors = probe.errors.filter((e) => e.startsWith('pageerror:'));
+  expect.soft(overflow.scrollWidth <= overflow.innerWidth, `${label}: page-level horizontal scroll (${JSON.stringify(overflow)})`).toBe(true);
+  expect.soft(verdict.failed, `${label}: hydration ${JSON.stringify(verdict)}`).toBe(false);
+  expect.soft(pageErrors, `${label}: page errors`).toEqual([]);
+  return { overflow, hydration: verdict, pageErrors };
+}
+
+type P2Shot = { name: string; themeLabel: string; state?: string };
+
+/** Screenshot, hygiene numbers and meta for the page as it stands. */
+async function p2Snap(page: Page, shot: P2Shot, probe: Probe, status: number, extra: Record<string, unknown> = {}): Promise<void> {
+  const vp = viewport();
+  const dir = evidenceDir();
+  const key = `${shot.name}__${vp.width}x${vp.height}__${shot.themeLabel}${shot.state ? `__${shot.state}` : ''}`;
+  const image = join('images', 'p2', P2_DESIGN, `${key}.png`);
+  mkdirSync(join(dir, dirname(image)), { recursive: true });
+  expect.soft(await page.evaluate(COUNT_STRAY), `${key}: elements with a ds- class outside .site-design`).toBe(0);
+  const check = await p2Check(page, probe, key);
+  await page.screenshot({ path: join(dir, image), fullPage: true, animations: 'disabled', caret: 'hide' });
+  mergeJson(`capture-meta.p2.${P2_DESIGN}.${vp.width}.json`, (json) => {
+    json.viewport = vp;
+    json.design = P2_DESIGN;
+    json.consent = P2_CONSENT;
+    json.aborted = { count: aborted.length, hosts: [...new Set(aborted)].sort() };
+    json.idleTimeouts = idleTimeouts;
+    const captures = (json.captures ?? {}) as Record<string, unknown>;
+    captures[`${key}.png`] = {
+      status,
+      at: new Date().toISOString(),
+      ...check,
+      consoleErrors: probe.errors,
+      ...extra,
+    };
+    json.captures = captures;
+  });
+}
+
+const designOnly = () => test.skip(P2_DESIGN === 'classic', 'AFLDB_E2E_DESIGN is classic: this pass needs a design build');
+const onlyWidths = (...widths: number[]) =>
+  test.skip(!widths.includes(viewport().width), `captured at ${widths.join(' and ')} only`);
+
+// --- E3: route frames ---------------------------------------------------------------------------------------------
+
+async function p2RoutesPass(browser: Browser, theme: Theme): Promise<void> {
+  const width = viewport().width;
+  await p2WithCtx(browser, theme, {}, async (ctx) => {
+    for (const route of p2Routes()) {
+      if (route.audience !== 'public' || !p2Widths(route).includes(width)) continue;
+      const { page, probe, status } = await p2Open(ctx, route);
+      try {
+        expect.soft(await page.evaluate(() => document.documentElement.dataset.theme ?? null), `${route.path} <html data-theme>`).toBe(theme);
+        await p2ExpectFrame(page, route.path);
+        await p2Snap(page, { name: route.name, themeLabel: theme }, probe, status);
+      } finally {
+        await page.close();
+      }
+    }
+  });
+}
+
+async function p2SystemPass(browser: Browser, scheme: 'dark' | 'light'): Promise<void> {
+  const home = p2Route('home');
+  await p2WithCtx(browser, null, { colorScheme: scheme }, async (ctx) => {
+    const { page, probe, status } = await p2Open(ctx, home);
+    expect(await page.evaluate(() => window.matchMedia('(prefers-color-scheme: dark)').matches), `prefers-color-scheme dark for system-${scheme}`).toBe(scheme === 'dark');
+    expect(await page.evaluate(() => localStorage.getItem('afldb-theme')), 'no stored theme').toBeNull();
+    await p2ExpectFrame(page, home.path);
+    await p2Snap(page, { name: home.name, themeLabel: 'unset', state: `system-${scheme}` }, probe, status, { colorScheme: scheme });
+  });
+}
+
+// --- Season-table reader (E5, E6) -----------------------------------------------------------------------------------
+
+type SeasonCell = { variant: string; row: string; col: string; kind: string; group: string | null; visible: boolean; notRecorded: boolean; zero: boolean };
+type SeasonHead = { key: string; group: string | null; visible: boolean; text: string };
+type SeasonRead = {
+  cells: SeasonCell[];
+  heads: SeasonHead[];
+  rows: Array<{ variant: string; row: string; visible: boolean }>;
+  variants: Array<{ variant: string; display: string; visible: boolean }>;
+};
+
+/** The season table of a design presentation, through the plan 12.8 hook contract. `visible` = has a box. */
+async function readSeasons(page: Page): Promise<SeasonRead> {
+  return page.evaluate(() => {
+    const SEL = '[data-ds-table="seasons"]';
+    const vis = (el: Element) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const inSeasons = (el: Element) => el.closest(SEL) !== null;
+    const variantOf = (el: Element) => el.closest('[data-ds-variant]')?.getAttribute('data-ds-variant') ?? '';
+    const text = (el: Element) => {
+      const clone = el.cloneNode(true) as Element;
+      clone.querySelectorAll('.visually-hidden').forEach((n) => n.remove());
+      return (clone.textContent ?? '').trim();
+    };
+    const cells = Array.from(document.querySelectorAll('[data-ds-col]')).filter(inSeasons).map((el) => ({
+      variant: variantOf(el),
+      row: el.closest('[data-ds-row]')?.getAttribute('data-ds-row') ?? '',
+      col: el.getAttribute('data-ds-col') ?? '',
+      kind: el.getAttribute('data-ds-kind') ?? '',
+      group: el.getAttribute('data-ds-group-of'),
+      visible: vis(el),
+      notRecorded: el.hasAttribute('data-not-recorded') || el.querySelector('[data-not-recorded]') !== null,
+      zero: text(el) === '0',
+    }));
+    const heads = Array.from(document.querySelectorAll('[data-ds-head]')).filter(inSeasons).map((el) => ({
+      key: el.getAttribute('data-ds-head') ?? '',
+      group: el.getAttribute('data-ds-group-of'),
+      visible: vis(el),
+      text: text(el),
+    }));
+    const rows = Array.from(document.querySelectorAll('[data-ds-row]')).filter(inSeasons).map((el) => ({
+      variant: variantOf(el),
+      row: el.getAttribute('data-ds-row') ?? '',
+      visible: vis(el),
+    }));
+    const variants = Array.from(document.querySelectorAll('[data-ds-variant]'))
+      .filter((el) => inSeasons(el) || el.querySelector(SEL) !== null)
+      .map((el) => ({ variant: el.getAttribute('data-ds-variant') ?? '', display: getComputedStyle(el).display, visible: vis(el) }));
+    return { cells, heads, rows, variants };
+  });
+}
+
+/** Identity of a season cell: the leading year of the row id (a two-club season shares it) and the column. */
+const cellId = (c: { row: string; col: string }) => `${/^\d{4}/.exec(c.row)?.[0] ?? c.row}|${c.col}`;
+
+/** The design's statistic cells that have a box (the visible variant only), as sorted identities. */
+function designSets(read: SeasonRead) {
+  const stat = read.cells.filter((c) => c.kind === 'stat' && c.visible && (SEASON_STAT_COLS as readonly string[]).includes(c.col));
+  return {
+    notRecorded: stat.filter((c) => c.notRecorded).map(cellId).sort(),
+    zero: stat.filter((c) => c.zero && !c.notRecorded).map(cellId).sort(),
+    cellCount: stat.length,
+  };
+}
+
+// --- E5: mobile season tables -----------------------------------------------------------------------------------
+
+const P2_PROFILES = ['player-martin-leslie', 'player-jack-dyer'];
+
+async function e5FootyRecord(page: Page, probe: Probe, status: number, route: P2Route, frame: boolean): Promise<void> {
+  // `data-ds-table="seasons"` may sit on the region, inside it, or on a wrapper around it (plan 12.8 fixes only the ancestry of cells).
+  const region = page.locator(
+    '[data-ds-scroll]:has([data-ds-table="seasons"]), [data-ds-scroll][data-ds-table="seasons"], [data-ds-table="seasons"] [data-ds-scroll]',
+  ).first();
+  await expect(region, `${route.name}: season scroll region`).toBeVisible();
+  const pin = region.locator('[data-ds-row] [data-ds-pin]').first();
+  await expect(pin, `${route.name}: pinned season cell`).toBeVisible();
+  const metrics = await region.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, scrollLeft: el.scrollLeft }));
+  expect(metrics.scrollWidth, `${route.name}: the season table must overflow its region at 390 (nothing to pin otherwise)`).toBeGreaterThan(metrics.clientWidth);
+  const regionBox = (await region.boundingBox())!;
+  const before = (await pin.boundingBox())!;
+  const firstUnpinned = region.locator('[data-ds-row] [data-ds-col]:not([data-ds-pin])').first();
+  const unpinnedBefore = (await firstUnpinned.boundingBox())!;
+  await region.evaluate((el) => { el.scrollLeft = Math.min(el.scrollWidth - el.clientWidth, 240); });
+  await page.waitForTimeout(250);
+  const scrolled = await region.evaluate((el) => el.scrollLeft);
+  const after = (await pin.boundingBox())!;
+  const unpinnedAfter = (await firstUnpinned.boundingBox())!;
+  expect.soft(scrolled, `${route.name}: scrollLeft moved`).toBeGreaterThan(0);
+  expect.soft(unpinnedAfter.x, `${route.name}: an unpinned cell moved left`).toBeLessThan(unpinnedBefore.x);
+  expect.soft(Math.abs(after.x - before.x), `${route.name}: pinned season cell left edge before ${before.x} after ${after.x}`).toBeLessThanOrEqual(0.5);
+  expect.soft(Math.abs(after.x - regionBox.x), `${route.name}: pinned cell against the region's left edge`).toBeLessThanOrEqual(1);
+  p2Record('e5', route.name, { design: 'footy-record', ...metrics, scrolledTo: scrolled, pinLeftBefore: before.x, pinLeftAfter: after.x, regionLeft: regionBox.x });
+  if (frame) await p2Snap(page, { name: route.name, themeLabel: 'light', state: 'season-scrolled' }, probe, status);
+  else await p2Check(page, probe, `${route.name} after scroll`);
+}
+
+async function e5StatsDesk(page: Page, probe: Probe, status: number, route: P2Route, frame: boolean): Promise<void> {
+  const control = page.locator('[data-ds-groups]').first();
+  await expect(control, `${route.name}: group control visible at 390`).toBeVisible();
+  const radios = control.locator('input[type="radio"]');
+  const labels = control.locator('label:has(input[type="radio"])');
+  const values = await radios.evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+  expect(values.length, `${route.name}: at least two stat groups`).toBeGreaterThan(1);
+  expect(await labels.count(), `${route.name}: one label per radio`).toBe(values.length);
+  const out: Record<string, unknown> = {};
+  for (let i = 0; i < values.length; i += 1) {
+    await labels.nth(i).click();
+    await page.waitForTimeout(150);
+    const checked = await radios.evaluateAll((els) => els.filter((e) => (e as HTMLInputElement).checked).map((e) => (e as HTMLInputElement).value));
+    expect.soft(checked, `${route.name}: checked radio after selecting ${values[i]}`).toEqual([values[i]]);
+    const read = await readSeasons(page);
+    const label = `${route.name} group ${values[i]}`;
+    const groupInfo: Record<string, { cells: number; visible: number }> = {};
+    for (const g of values) {
+      const cs = read.cells.filter((c) => c.group === g);
+      groupInfo[g] = { cells: cs.length, visible: cs.filter((c) => c.visible).length };
+      if (g === values[i]) {
+        expect.soft(cs.length, `${label}: the selected group has cells`).toBeGreaterThan(0);
+        expect.soft(groupInfo[g].visible, `${label}: every cell of the selected group is visible`).toBe(cs.length);
+      } else {
+        expect.soft(groupInfo[g].visible, `${label}: no cell of group ${g} is visible`).toBe(0);
+      }
+    }
+    const plain = read.cells.filter((c) => c.group === null);
+    const plainCols = [...new Set(plain.map((c) => c.col))];
+    const plainHeads = read.heads.filter((h) => h.group === null);
+    expect.soft(plainCols.length, `${label}: ungrouped columns (Season and Club): ${plainCols.join(',')}`).toBeGreaterThanOrEqual(2);
+    expect.soft(plain.every((c) => c.visible), `${label}: every ungrouped cell visible`).toBe(true);
+    expect.soft(plainHeads.every((h) => h.visible), `${label}: every ungrouped header visible`).toBe(true);
+    expect.soft(plainHeads.some((h) => /season/i.test(h.text)) && plainHeads.some((h) => /club/i.test(h.text)), `${label}: Season and Club headers always shown`).toBe(true);
+    out[values[i]] = { groups: groupInfo, ungroupedColumns: plainCols, ungroupedHeads: plainHeads.map((h) => h.text) };
+    if (frame) await p2Snap(page, { name: route.name, themeLabel: 'light', state: `group-${slugOf(values[i])}` }, probe, status);
+    else await p2Check(page, probe, label);
+  }
+  p2Record('e5', route.name, { design: 'stats-desk', groups: out });
+}
+
+/** The pixel width at which the season variants swap, from the stylesheets (`AFLDB_E2E_CA_BREAKPOINT` overrides). */
+async function caBreakpoints(page: Page): Promise<number[]> {
+  const fixed = Number(process.env.AFLDB_E2E_CA_BREAKPOINT);
+  if (Number.isFinite(fixed) && fixed > 0) return [fixed];
+  return page.evaluate(() => {
+    const found = new Set<number>();
+    const walk = (list: CSSRuleList) => {
+      for (const rule of Array.from(list)) {
+        if (rule instanceof CSSMediaRule && /data-ds-variant/.test(rule.cssText)) {
+          const min = /\(\s*min-width:\s*([\d.]+)px\s*\)/.exec(rule.media.mediaText);
+          const max = /\(\s*max-width:\s*([\d.]+)px\s*\)/.exec(rule.media.mediaText);
+          if (min) found.add(Number(min[1]));
+          if (max) found.add(Number(max[1]) + 1);
+        }
+        const inner = (rule as CSSGroupingRule).cssRules;
+        if (inner) walk(inner);
+      }
+    };
+    for (const sheet of Array.from(document.styleSheets)) {
+      try { walk(sheet.cssRules); } catch { /* cross-origin sheet */ }
+    }
+    return [...found].sort((a, b) => a - b);
+  });
+}
+
+async function e5ClubArchive(page: Page, probe: Probe, status: number, route: P2Route, frame: boolean): Promise<void> {
+  const read = await readSeasons(page);
+  const tableRows = read.rows.filter((r) => r.variant === 'table');
+  const cardRows = read.rows.filter((r) => r.variant === 'cards');
+  const variant = (v: string) => read.variants.find((x) => x.variant === v);
+  expect.soft(tableRows.length, `${route.name}: season rows in the table variant`).toBeGreaterThan(0);
+  expect.soft(cardRows.filter((r) => r.visible).length, `${route.name}: visible cards = season rows (${tableRows.length})`).toBe(tableRows.length);
+  expect.soft(variant('table')?.display, `${route.name}: the table variant is display:none at 390`).toBe('none');
+  expect.soft(tableRows.some((r) => r.visible), `${route.name}: no table row has a box at 390`).toBe(false);
+  expect.soft(variant('cards')?.visible, `${route.name}: the cards variant has a box at 390`).toBe(true);
+  const original = page.viewportSize()!;
+  const probes: Array<{ breakpoint: number; width: number; variantsWithABox: string[] }> = [];
+  const breakpoints = await caBreakpoints(page);
+  expect.soft(breakpoints.length, `${route.name}: a season-variant media query was found in the stylesheets`).toBeGreaterThan(0);
+  try {
+    for (const bp of breakpoints) {
+      for (const width of [bp - 1, bp, bp + 1]) {
+        await page.setViewportSize({ width, height: original.height });
+        await page.waitForTimeout(200);
+        const r = await readSeasons(page);
+        const boxed = [...new Set(r.variants.filter((v) => v.visible).map((v) => v.variant))].sort();
+        probes.push({ breakpoint: bp, width, variantsWithABox: boxed });
+        expect.soft(boxed.length, `${route.name}: exactly one season variant has a box at ${width}px (breakpoint ${bp}): ${boxed.join(',') || 'none'}`).toBe(1);
+      }
+    }
+  } finally {
+    await page.setViewportSize(original);
+    await page.waitForTimeout(200);
+  }
+  p2Record('e5', route.name, {
+    design: 'club-archive', tableRows: tableRows.length, visibleCards: cardRows.filter((r) => r.visible).length,
+    tableDisplay: variant('table')?.display ?? null, breakpoints, probes,
+  });
+  if (frame) await p2Snap(page, { name: route.name, themeLabel: 'light', state: 'season-cards' }, probe, status);
+  else await p2Check(page, probe, `${route.name} season cards`);
+}
+
+// --- E6: not-recorded cells against Classic ---------------------------------------------------------------------
+
+type ClassicNr = { route: string; rows: number; columns: string[]; notRecorded: string[]; zero: string[]; at: string };
+
+/** Classic's season table, read by header position (G, B, D, M, T, HO), whole-cell text `—` or `0` only. */
+async function readClassicSeasonCells(page: Page): Promise<{ rows: number; columns: string[]; notRecorded: string[]; zero: string[] } | null> {
+  return page.evaluate(([dash, cols]) => {
+    const clean = (s: string | null) => (s ?? '').replace(/[↑↓↕]/g, '').replace(/\s+/g, ' ').trim();
+    const heads = (t: Element) => Array.from(t.querySelectorAll('thead th')).map((h) => clean(h.textContent));
+    const table = Array.from(document.querySelectorAll('table')).find((t) => {
+      const h = heads(t);
+      return h[0] === 'Season' && h.includes('GM') && h.includes('HO');
+    });
+    if (!table) return null;
+    const h = heads(table);
+    const positions: Record<string, number> = { goals: h.indexOf('G'), behinds: h.indexOf('B'), disposals: h.indexOf('D'), marks: h.indexOf('M'), tackles: h.indexOf('T'), hitouts: h.indexOf('HO') };
+    const notRecorded: string[] = [];
+    const zero: string[] = [];
+    let rows = 0;
+    for (const tr of Array.from(table.querySelectorAll('tbody tr'))) {
+      const cells = Array.from(tr.children);
+      const year = /^\d{4}/.exec(clean(cells[0]?.textContent ?? ''))?.[0];
+      if (!year) continue;
+      rows += 1;
+      for (const col of cols) {
+        const text = clean(cells[positions[col]]?.textContent ?? null);
+        if (text === dash) notRecorded.push(`${year}|${col}`);
+        else if (text === '0') zero.push(`${year}|${col}`);
+      }
+    }
+    return { rows, columns: h, notRecorded: notRecorded.sort(), zero: zero.sort() };
+  }, [NR_DASH, [...SEASON_STAT_COLS]] as const);
+}
+
+function classicNrFile(): string {
+  const file = process.env.AFLDB_E2E_CLASSIC_NR_FILE;
+  expect(file, 'AFLDB_E2E_CLASSIC_NR_FILE is not set').toBeTruthy();
+  return file!;
+}
+
+// --- E9 / V-1 ----------------------------------------------------------------------------------------------------
+
+type PlaceholderFit = {
+  placeholder: string; text: string; font: string; letterSpacing: number; textTransform: string; textWidth: number;
+  contentWidth: number; boxWidth: number; fits: boolean; placeholderColor: string; placeholderOpacity: string;
+  /** Fit of the measured text alone; `fits` is also true for the accepted hidden-placeholder-plus-visible-label case. */
+  measuredFits: boolean;
+  /** True only when the ::placeholder colour is fully transparent AND a visible label carries the same words. */
+  placeholderHidden: boolean;
+  labelText: string | null;
+};
+
+/** Placeholder text width (canvas measureText with the ::placeholder font) against the input's content box. */
+async function measurePlaceholder(input: Locator): Promise<PlaceholderFit> {
+  return input.evaluate((el) => {
+    const input = el as HTMLInputElement;
+    const ph = getComputedStyle(input, '::placeholder');
+    const cs = getComputedStyle(input);
+    const font = `${ph.fontStyle} ${ph.fontWeight} ${ph.fontSize} ${ph.fontFamily}`;
+    const letterSpacing = ph.letterSpacing === 'normal' ? 0 : parseFloat(ph.letterSpacing) || 0;
+    const transform = ph.textTransform;
+    let text = input.placeholder;
+    if (transform === 'uppercase') text = text.toUpperCase();
+    else if (transform === 'lowercase') text = text.toLowerCase();
+    else if (transform === 'capitalize') text = text.replace(/\b(\p{L})/gu, (c) => c.toUpperCase());
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    ctx.font = font;
+    const textWidth = ctx.measureText(text).width + letterSpacing * Array.from(text).length;
+    const contentWidth = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const measuredFits = textWidth <= contentWidth;
+
+    // Club Archive at 390 hides the header placeholder on purpose (color: transparent) because a visible label above the
+    // input carries the same words (club-archive.css; plan 12.5). Accept exactly that: a fully transparent ::placeholder
+    // colour AND a visible associated label whose normalised text equals the placeholder. Anything else is measured as before.
+    const alphaOf = (color: string): number | null => {
+      const c = color.trim().toLowerCase();
+      if (c === 'transparent') return 0;
+      const slash = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c);
+      if (slash) return parseFloat(slash[1]) / (slash[2] ? 100 : 1);
+      const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c);
+      if (legacy) return parseFloat(legacy[1]) / (legacy[2] ? 100 : 1);
+      return null;
+    };
+    const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+    const isVisible = (e: Element) => {
+      const r = e.getBoundingClientRect();
+      const s = getComputedStyle(e);
+      return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0;
+    };
+    const labels: Element[] = Array.from(input.labels ?? []);
+    for (const id of (input.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)) {
+      const target = document.getElementById(id);
+      if (target) labels.push(target);
+    }
+    const placeholderNorm = norm(input.placeholder);
+    const matching = placeholderNorm ? labels.find((l) => isVisible(l) && norm(l.textContent ?? '') === placeholderNorm) : undefined;
+    const placeholderHidden = alphaOf(ph.color) === 0 && matching !== undefined;
+    return {
+      placeholder: input.placeholder, text, font, letterSpacing, textTransform: transform, textWidth, contentWidth,
+      boxWidth: input.getBoundingClientRect().width, fits: measuredFits || placeholderHidden, measuredFits,
+      placeholderColor: ph.color, placeholderOpacity: ph.opacity,
+      placeholderHidden, labelText: placeholderHidden ? (matching!.textContent ?? '').replace(/\s+/g, ' ').trim() : null,
+    };
+  });
+}
+
+/** The header search input, opening any visible menu toggle when it sits behind one. */
+async function headerSearchInput(page: Page): Promise<{ input: Locator; opened: string[] }> {
+  const input = page.locator('form[data-ds-search] input[name="q"]:visible').first();
+  if ((await input.count()) > 0) return { input, opened: [] };
+  const opened: string[] = [];
+  for (const name of await visibleToggleNames(page)) {
+    await openToggle(page, name);
+    opened.push(name);
+    if ((await input.count()) > 0) break;
+  }
+  return { input, opened };
+}
+
+const homeSearchInput = (page: Page) => page.locator('input[data-ds-home-search], [data-ds-home-search] input[name="q"], [data-ds-home-search] input').first();
+
+/** Every distinct placeholder the home input shows over about ten seconds (it may rotate), each measured when shown. */
+async function sampleHomePlaceholders(input: Locator, page: Page): Promise<PlaceholderFit[]> {
+  const seen = new Map<string, PlaceholderFit>();
+  for (let i = 0; i < 25; i += 1) {
+    const current = await input.getAttribute('placeholder');
+    if (current !== null && !seen.has(current)) seen.set(current, await measurePlaceholder(input));
+    await page.waitForTimeout(400);
+  }
+  return [...seen.values()];
+}
+
+async function p2E9(browser: Browser): Promise<void> {
+  const vp = viewport();
+  const home = p2Route('home');
+  await p2WithCtx(browser, 'light', {}, async (ctx) => {
+    const { page, probe, status } = await p2Open(ctx, home);
+    await p2ExpectFrame(page, home.path);
+    const result: Record<string, unknown> = {};
+
+    const { input: header, opened } = await headerSearchInput(page);
+    await expect(header, `${P2_DESIGN} ${vp.width}: header search input visible`).toBeVisible();
+    const fit = await measurePlaceholder(header);
+    const form = header.locator('xpath=ancestor::form[1]');
+    const submit = form.locator('button[type="submit"]:visible, input[type="submit"]:visible').first();
+    const submitBox = (await submit.count()) > 0 ? await submit.boundingBox() : null;
+    const submitVisible = submitBox !== null && submitBox.width > 0 && submitBox.height > 0;
+    result.header = { ...fit, openedToggles: opened, submitVisible };
+    expect.soft(fit.fits, `${P2_DESIGN} ${vp.width}: header placeholder "${fit.text}" ${fit.textWidth.toFixed(1)}px in ${fit.contentWidth.toFixed(1)}px`).toBe(true);
+
+    const homeInput = homeSearchInput(page);
+    if ((await homeInput.count()) > 0 && (await homeInput.isVisible())) {
+      const samples = await sampleHomePlaceholders(homeInput, page);
+      result.home = samples;
+      for (const s of samples) {
+        expect.soft(s.fits, `${P2_DESIGN} ${vp.width}: home placeholder "${s.text}" ${s.textWidth.toFixed(1)}px in ${s.contentWidth.toFixed(1)}px`).toBe(true);
+      }
+      expect.soft(samples.length, `${P2_DESIGN} ${vp.width}: the home input has a placeholder to measure`).toBeGreaterThan(0);
+    } else {
+      result.home = null;
+      expect.soft(false, `${P2_DESIGN} ${vp.width}: [data-ds-home-search] input is not visible on /`).toBe(true);
+    }
+
+    if (vp.width === 390 || (P2_DESIGN === 'club-archive' && vp.width === 1440)) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await header.focus();
+      await p2Snap(page, { name: home.name, themeLabel: 'light', state: 'header-search' }, probe, status, { headerSearch: result.header });
+    }
+
+    if (P2_DESIGN === 'club-archive' && vp.width === 390) {
+      expect.soft(submitVisible, 'club-archive 390: header search shows a visible submit button (V-2)').toBe(true);
+      await header.fill('martin');
+      await Promise.all([
+        page.waitForURL((u) => u.pathname === '/search' && u.searchParams.get('q') === 'martin', { timeout: 30_000 }),
+        header.press('Enter'),
+      ]);
+      result.enterSubmits = new URL(page.url()).pathname + new URL(page.url()).search;
+    }
+    p2Record('e9', 'search-placeholders', result);
+  });
+}
+
+type V1Label = {
+  text: string; fontFamily: string; fontSize: string; fontWeight: string; letterSpacing: string;
+  glyphAdvances: Array<{ glyph: string; advance: number }>; sumOfAdvances: number; kernedText: number; renderedWidth: number;
+};
+
+/** Observation only (V-1, I-12): Stats Desk small upper-case labels, per-glyph advance widths. Never fails a run. */
+async function p2V1(browser: Browser): Promise<void> {
+  const home = p2Route('home');
+  await p2WithCtx(browser, 'light', {}, async (ctx) => {
+    const { page } = await p2Open(ctx, home);
+    const labels: V1Label[] = await page.evaluate(() => {
+      const root = document.querySelector('.site-design') ?? document.body;
+      const canvas = document.createElement('canvas').getContext('2d')!;
+      const out: V1Label[] = [];
+      for (const el of Array.from(root.querySelectorAll('*'))) {
+        if (out.length >= 60) break;
+        if (!Array.from(el.childNodes).some((n) => n.nodeType === 3 && (n.nodeValue ?? '').trim())) continue;
+        const cs = getComputedStyle(el);
+        const px = parseFloat(cs.fontSize);
+        const text = (el.textContent ?? '').trim();
+        if (cs.textTransform !== 'uppercase' || !(px > 0) || px > 12 || !text || text.length > 40) continue;
+        canvas.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const upper = text.toUpperCase();
+        const spacing = cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) || 0;
+        const glyphs = Array.from(upper).map((glyph) => ({ glyph, advance: canvas.measureText(glyph).width }));
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        out.push({
+          text: upper, fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing,
+          glyphAdvances: glyphs, sumOfAdvances: glyphs.reduce((s, g) => s + g.advance, 0) + spacing * glyphs.length,
+          kernedText: canvas.measureText(upper).width + spacing * glyphs.length, renderedWidth: range.getBoundingClientRect().width,
+        });
+      }
+      return out;
+    });
+    p2Record('v1', 'sd-small-uppercase-labels-home-1440', { observation: 'not pass/fail (F-002 accepted)', count: labels.length, labels });
+  });
+}
+
+// --- E4 journey, states, compare --------------------------------------------------------------------------------
+
+/** Requests of one page, kept so their full headers can be read once the journey ends. */
+function trackRequests(page: Page) {
+  const reqs: PwRequest[] = [];
+  page.on('request', (r) => reqs.push(r));
+  return reqs;
+}
+
+async function summariseRequests(reqs: PwRequest[], baseURL: string) {
+  const tag = process.env.AFLDB_E2E_RUN_TAG;
+  const origin = new URL(baseURL).origin;
+  const missingTag: string[] = [];
+  let searchDocuments = 0;
+  let searchOther = 0;
+  let total = 0;
+  for (const r of reqs) {
+    const u = new URL(r.url());
+    if (u.origin !== origin) continue;
+    total += 1;
+    if ((await r.allHeaders())['x-afldb-run-tag'] !== tag) missingTag.push(u.pathname);
+    if (u.pathname === '/search') {
+      if (r.isNavigationRequest()) searchDocuments += 1;
+      else searchOther += 1;
+    }
+  }
+  return { runTag: tag ?? null, total, missingTag, searchDocuments, searchOther };
+}
+
+async function p2Journey(browser: Browser, via: 'home' | 'header'): Promise<void> {
+  const vp = viewport();
+  const tag = process.env.AFLDB_E2E_RUN_TAG;
+  expect(tag, 'AFLDB_E2E_RUN_TAG must be set so every journey request carries the run tag').toBeTruthy();
+  const martin = p2Route('player-martin-leslie');
+  const draft = p2Route('draft-1986');
+  const baseURL = test.info().project.use.baseURL!;
+  await p2WithCtx(browser, 'light', {}, async (ctx) => {
+    const page = await ctx.newPage();
+    const probe = watch(page);
+    const reqs = trackRequests(page);
+    const steps: Array<Record<string, unknown>> = [];
+    const frame = async (state: string, status: number) => {
+      await settle(page);
+      await p2Snap(page, { name: `journey-${via}`, themeLabel: 'light', state }, probe, status);
+    };
+
+    const start = await page.goto('/', { waitUntil: 'load' });
+    expect(start?.status(), '/ status').toBe(200);
+    await settle(page);
+    await waitForConsentBanner(page, P2_CONSENT);
+    await p2ExpectFrame(page, '/');
+    let input: Locator;
+    if (via === 'home') {
+      input = homeSearchInput(page);
+    } else {
+      input = (await headerSearchInput(page)).input;
+    }
+    await expect(input, `${via} search input visible`).toBeVisible();
+    await input.fill('Martin Leslie');
+    const searchSeen = page.waitForResponse((r) => new URL(r.url()).pathname === '/search', { timeout: 60_000 }).catch(() => null);
+    const toSearch = page.waitForURL((u) => u.pathname === '/search', { timeout: 60_000 });
+    // /search pre-fills its SearchBox from ?q=, which fetches /api/search/autocomplete on mount and opens the suggestion
+    // list (SearchBox.tsx: role="listbox", position absolute, z-index 30) over the results table. A real user dismisses it
+    // with Escape from the input or a click outside; the journey does the same, deterministically, before following the
+    // result. The wait is for the autocomplete response made FROM /search (not the home page's own fetch while typing).
+    const suggestSeen = page.waitForResponse((r) => {
+      const u = new URL(r.url());
+      return u.pathname === '/api/search/autocomplete' && new URL(r.frame().url()).pathname === '/search';
+    }, { timeout: 30_000 }).catch(() => null);
+    await input.press('Enter');
+    await toSearch;
+    const searchResponse = await searchSeen;
+    steps.push({ step: 'search', url: new URL(page.url()).pathname + new URL(page.url()).search, status: searchResponse?.status() ?? null });
+
+    await suggestSeen;
+    const suggestionList = page.getByRole('listbox', { name: 'Search suggestions' });
+    const suggestionsOpened = await suggestionList.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false);
+    if (suggestionsOpened) {
+      const searchBoxInput = page.locator('#main input[role="combobox"][name="q"]').first();
+      await searchBoxInput.focus();
+      await searchBoxInput.press('Escape');
+    }
+    await expect(suggestionList, `${via}: the search suggestion list is dismissed before a result is followed`).toBeHidden();
+    steps.push({ step: 'suggestions-dismissed', suggestionsOpened });
+    await frame('search', searchResponse?.status() ?? 200);
+
+    // Scoped to the results region (<main id="main">), never the header, and never forced: Playwright's hit-target check
+    // fails the click if anything still overlays the link.
+    const playerLink = page.locator('#main').locator(`a[href="${martin.path}"]`).first();
+    await expect(playerLink, `a search result links to ${martin.path}`).toBeVisible();
+    const toProfile = page.waitForURL((u) => u.pathname === martin.path, { timeout: 60_000 });
+    await playerLink.click();
+    await toProfile;
+    await expect(page.locator('[data-ds-page="player-profile"]'), 'profile page body').toHaveCount(1);
+    steps.push({ step: 'profile', url: new URL(page.url()).pathname });
+    await frame('profile', 200);
+
+    const draftLink = page.locator('[data-ds-page="player-profile"] a[href^="/draft/1986"]').first();
+    await expect(draftLink, "the profile's draft-year link to /draft/1986").toBeVisible();
+    const toDraft = page.waitForURL((u) => u.pathname === draft.path, { timeout: 60_000 });
+    await draftLink.click();
+    await toDraft;
+    await expect(page.locator('[data-ds-page="draft-year"]'), 'draft year page body').toHaveCount(1);
+    const pickRow = page.locator('[data-ds-row]').filter({ has: page.locator(`a[href^="${martin.path}"]`) }).first();
+    await expect(pickRow, 'the Martin Leslie pick row on /draft/1986').toBeVisible();
+    await pickRow.scrollIntoViewIfNeeded();
+    steps.push({ step: 'draft-pick-row', url: new URL(page.url()).pathname, rowId: await pickRow.getAttribute('data-ds-row') });
+    await frame('draft', 200);
+
+    const summary = await summariseRequests(reqs, baseURL);
+    expect.soft(summary.missingTag, `every request carries x-afldb-run-tag: ${tag}`).toEqual([]);
+    expect.soft(summary.searchDocuments, '/search document renders the journey caused').toBeGreaterThanOrEqual(1);
+    p2Record('e4', `${via}-${vp.width}`, { steps, requests: summary, hydration: hydrationVerdict(probe) });
+    await page.close();
+  });
+}
+
+async function p2States(browser: Browser, states: Array<{ name: string; path: string; state: string }>, route: P2Route): Promise<void> {
+  await p2WithCtx(browser, 'light', {}, async (ctx) => {
+    for (const s of states) {
+      const { page, probe, status } = await p2Open(ctx, { path: s.path, expect: route.expect }, s.path);
+      try {
+        await p2ExpectFrame(page, s.path);
+        await p2Snap(page, { name: s.name, themeLabel: 'light', state: s.state }, probe, status, { path: s.path });
+      } finally {
+        await page.close();
+      }
+    }
+  });
+}
+
+async function p2Toggled(browser: Browser): Promise<void> {
+  const martin = p2Route('player-martin-leslie');
+  await p2WithCtx(browser, 'light', {}, async (ctx) => {
+    const { page, probe, status } = await p2Open(ctx, martin);
+    let toggle = page.locator('.site-design .theme-toggle:visible').first();
+    if ((await toggle.count()) === 0) {
+      for (const name of await visibleToggleNames(page)) await openToggle(page, name);
+      toggle = page.locator('.site-design .theme-toggle:visible').first();
+    }
+    expect(await toggle.count(), '.theme-toggle inside the wrapper').toBe(1);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await toggle.click({ timeout: 5_000 });
+    await expect(page.locator('html'), '<html data-theme> flipped by the toggle').toHaveAttribute('data-theme', 'dark');
+    await page.waitForTimeout(500);
+    await p2Snap(page, { name: martin.name, themeLabel: 'light', state: 'toggled' }, probe, status, { startedFrom: 'light' });
+  });
+}
+
+async function p2Compare(browser: Browser): Promise<void> {
+  const martin = p2Route('player-martin-leslie');
+  const jack = p2Route('player-jack-dyer');
+  const ids = [playerIdOf(martin.path), playerIdOf(jack.path)];
+  await p2WithCtx(browser, 'light', {}, async (ctx) => {
+    const first = await p2Open(ctx, martin);
+    const add1 = first.page.locator('[data-ds-compare-add]');
+    await expect(add1, 'one add-to-compare control on the profile').toHaveCount(1);
+    await expect(first.page.locator('[data-ds-compare-count="0"]'), 'tray count 0 before any add').toHaveCount(1);
+    await add1.click();
+    await expect(first.page.locator('[data-ds-compare-count="1"]'), 'tray count 1 after the first add').toHaveCount(1);
+    await p2Snap(first.page, { name: martin.name, themeLabel: 'light', state: 'compare-1' }, first.probe, first.status, { trayCount: 1 });
+    await first.page.close();
+
+    const second = await p2Open(ctx, jack);
+    const add2 = second.page.locator('[data-ds-compare-add]');
+    await expect(add2, 'one add-to-compare control on the second profile').toHaveCount(1);
+    await expect(second.page.locator('[data-ds-compare-count="1"]'), 'tray still holds one player on the next page').toHaveCount(1);
+    await add2.click();
+    await expect(second.page.locator('[data-ds-compare-count="2"]'), 'tray count 2 after the second add').toHaveCount(1);
+    const href = (await second.page.locator('a[data-ds-compare-link]').getAttribute('href')) ?? '';
+    const url = new URL(href, 'http://loopback.invalid');
+    expect.soft([url.searchParams.get('a'), url.searchParams.get('b')].map(Number).sort(), `tray link ${href}`).toEqual([...ids].sort());
+    await p2Snap(second.page, { name: jack.name, themeLabel: 'light', state: 'compare-2' }, second.probe, second.status, { trayCount: 2, href });
+    p2Record('compare', `trays-${viewport().width}`, { ids, href });
+    await second.page.close();
+  });
+}
+
+// ---------------------------------------------------------------------------
+// P2 specs
+// ---------------------------------------------------------------------------
+
+test.describe('site design capture P2 (ISSUE-388)', () => {
+  if (!P2) {
+    test('[p2] passes need AFLDB_E2E_P2=1', async () => {
+      test.skip(true, 'AFLDB_E2E_P2 is not 1');
+    });
+    return;
+  }
+  const tag = `[p2:${P2_DESIGN}] `;
+
+  // Classic candidate: the Classic side of E6 (the Classic route frames come from the unchanged Classic mode).
+  test(`${tag}classic season-table not-recorded and zero cells (E6, Jack Dyer)`, async ({ browser }) => {
+    test.skip(P2_DESIGN !== 'classic', 'AFLDB_E2E_DESIGN is not classic');
+    onlyWidths(1440);
+    const jack = p2Route('player-jack-dyer');
+    await p2WithCtx(browser, 'light', {}, async (ctx) => {
+      const { page } = await p2Open(ctx, jack);
+      await expect(page.locator('[data-site-design]'), 'Classic: no design wrapper').toHaveCount(0);
+      const read = await readClassicSeasonCells(page);
+      expect(read, 'the Classic season table (headers Season, GM, ..., HO)').not.toBeNull();
+      const out: ClassicNr = { route: jack.path, rows: read!.rows, columns: read!.columns, notRecorded: read!.notRecorded, zero: read!.zero, at: new Date().toISOString() };
+      const file = classicNrFile();
+      mkdirSync(dirname(resolve(file)), { recursive: true });
+      writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);
+      expect(out.rows, 'Classic season rows read').toBeGreaterThan(0);
+      p2Record('classicNr', jack.name, { rows: out.rows, notRecordedCells: out.notRecorded.length, zeroCells: out.zero.length });
+    });
+  });
+
+  for (const theme of THEMES) {
+    test(`${tag}routes, stored ${theme}: screenshots`, async ({ browser }) => {
+      designOnly();
+      await p2RoutesPass(browser, theme);
+    });
+  }
+
+  for (const scheme of ['dark', 'light'] as const) {
+    test(`${tag}state system-${scheme} on /`, async ({ browser }) => {
+      designOnly();
+      onlyWidths(390, 1440);
+      await p2SystemPass(browser, scheme);
+    });
+  }
+
+  test(`${tag}state theme toggled on Martin Leslie`, async ({ browser }) => {
+    designOnly();
+    onlyWidths(390);
+    await p2Toggled(browser);
+  });
+
+  test(`${tag}state match-log empty (a season with no matches)`, async ({ browser }) => {
+    designOnly();
+    const route = p2Route('matches-martin-leslie');
+    await p2States(browser, [{ name: route.name, path: `${route.path}?season=1900`, state: 'empty-season-1900' }], route);
+  });
+
+  test(`${tag}states /draft/1986: category, Father-Son, no-result filter`, async ({ browser }) => {
+    designOnly();
+    onlyWidths(1440, 390);
+    const route = p2Route('draft-1986');
+    await p2States(browser, [
+      { name: route.name, path: `${route.path}?view=national`, state: 'view-national' },
+      { name: route.name, path: `${route.path}?view=father-son`, state: 'view-father-son' },
+      { name: route.name, path: `${route.path}?q=zzzzqxv`, state: 'filter-no-result' },
+    ], route);
+  });
+
+  test(`${tag}E4 journey from the home search box to the draft pick row`, async ({ browser }) => {
+    designOnly();
+    onlyWidths(1440, 390);
+    await p2Journey(browser, 'home');
+  });
+
+  test(`${tag}E4 journey from the header search to the draft pick row`, async ({ browser }) => {
+    designOnly();
+    onlyWidths(1440, 390);
+    await p2Journey(browser, 'header');
+  });
+
+  test(`${tag}E5 mobile season tables, Martin Leslie and Jack Dyer`, async ({ browser }) => {
+    designOnly();
+    onlyWidths(390);
+    await p2WithCtx(browser, 'light', {}, async (ctx) => {
+      for (const name of P2_PROFILES) {
+        const route = p2Route(name);
+        const { page, probe, status } = await p2Open(ctx, route);
+        try {
+          await p2ExpectFrame(page, route.path);
+          const frame = name === 'player-martin-leslie';
+          if (P2_DESIGN === 'footy-record') await e5FootyRecord(page, probe, status, route, frame);
+          else if (P2_DESIGN === 'stats-desk') await e5StatsDesk(page, probe, status, route, frame);
+          else await e5ClubArchive(page, probe, status, route, frame);
+        } finally {
+          await page.close();
+        }
+      }
+    });
+  });
+
+  test(`${tag}E6 not-recorded cells equal Classic (Jack Dyer)`, async ({ browser }) => {
+    designOnly();
+    const width = viewport().width;
+    test.skip(width === 834 || (width === 390 && P2_DESIGN === 'stats-desk'), 'E6 runs at 1440 (390 too for footy-record and club-archive, whose phone tables hold every column)');
+    const classic = JSON.parse(readFileSync(classicNrFile(), 'utf8')) as ClassicNr;
+    const jack = p2Route('player-jack-dyer');
+    await p2WithCtx(browser, 'light', {}, async (ctx) => {
+      const { page, probe, status } = await p2Open(ctx, jack);
+      await p2ExpectFrame(page, jack.path);
+      const read = await readSeasons(page);
+      const sets = designSets(read);
+      const hidden = read.variants.filter((v) => !v.visible);
+      expect.soft(hidden.every((v) => v.display === 'none'), `${jack.path}: a variant with no box is display:none (${JSON.stringify(hidden)})`).toBe(true);
+      expect.soft(sets.cellCount, 'season statistic cells with a box').toBe(classic.rows * SEASON_STAT_COLS.length);
+      expect.soft(sets.notRecorded, 'not-recorded cells by (season, column) equal Classic').toEqual(classic.notRecorded);
+      expect.soft(sets.zero, 'zero cells by (season, column) equal Classic').toEqual(classic.zero);
+      const key = page.locator('[data-ds-nr-key]:visible');
+      expect.soft(await key.count(), 'the not-recorded key shows under the visible table').toBeGreaterThanOrEqual(1);
+      p2Record('e6', `${jack.name}-${width}`, {
+        classic: { rows: classic.rows, notRecorded: classic.notRecorded.length, zero: classic.zero.length },
+        design: { cells: sets.cellCount, notRecorded: sets.notRecorded.length, zero: sets.zero.length },
+        variants: read.variants, keyCount: await key.count(),
+      });
+      await p2Snap(page, { name: jack.name, themeLabel: 'light', state: 'not-recorded' }, probe, status, { notRecorded: sets.notRecorded.length, zero: sets.zero.length });
+    });
+  });
+
+  test(`${tag}SD add to compare: tray 1 then 2`, async ({ browser }) => {
+    test.skip(P2_DESIGN !== 'stats-desk', 'Stats Desk only (plan I-9)');
+    onlyWidths(390, 1440);
+    await p2Compare(browser);
+  });
+
+  test(`${tag}E9 placeholder fit, CA 390 submit (V-2, V-4)`, async ({ browser }) => {
+    designOnly();
+    await p2E9(browser);
+  });
+
+  test(`${tag}V-1 observation: SD upper-case label glyph advances on / (1440)`, async ({ browser }) => {
+    test.skip(P2_DESIGN !== 'stats-desk', 'Stats Desk only');
+    onlyWidths(1440);
+    await p2V1(browser);
+  });
 });

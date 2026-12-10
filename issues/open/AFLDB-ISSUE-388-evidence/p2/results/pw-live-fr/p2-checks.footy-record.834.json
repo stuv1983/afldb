@@ -1,0 +1,36 @@
+{
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Find a player or ask a question",
+        "text": "Find a player or ask a question",
+        "font": "normal 400 18px Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 232,
+        "contentWidth": 284,
+        "boxWidth": 303.515625,
+        "fits": true,
+        "placeholderColor": "rgb(90, 84, 74)",
+        "placeholderOpacity": "1",
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Find a player or ask a question",
+          "text": "Find a player or ask a question",
+          "font": "normal 400 18px Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 232,
+          "contentWidth": 540,
+          "boxWidth": 559.890625,
+          "fits": true,
+          "placeholderColor": "rgb(90, 84, 74)",
+          "placeholderOpacity": "1"
+        }
+      ]
+    }
+  }
+}

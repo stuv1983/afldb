@@ -50,6 +50,27 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
+// The player page resolves the site design after its data loading
+// (AFLDB-ISSUE-388 P2); draftMode() throws outside a request scope, so the
+// resolver is pinned to Classic, which is what this suite renders.
+vi.mock('@/lib/site-design', () => ({
+  getEffectiveSiteDesign: async () => 'classic' as const,
+}));
+
+// The page module statically imports the design presentations (ISSUE-388 P2), whose ClubIdentity reaches
+// @/db/queries/clubs and so @/db/client at import. The Classic branch never calls them.
+vi.mock('@/db/queries/clubs', () => ({
+  getAllClubsCached: async () => [],
+  getClubIdentityMap: async () => new Map(),
+  getClubIdBySlugMap: async () => new Map(),
+}));
+vi.mock('@/db/client', () => ({
+  sql: () => {
+    throw new Error('unexpected database call in coach-profile-route test');
+  },
+}));
+vi.mock('@/db/authClient', () => ({ authSql: vi.fn() }));
+
 vi.mock('@/db/queries/coaches', () => ({
   getCoach: async (id: number) => (data.coach?.id === id ? data.coach : null),
   getCoachCareer: async (coachId: number) => career(coachId),

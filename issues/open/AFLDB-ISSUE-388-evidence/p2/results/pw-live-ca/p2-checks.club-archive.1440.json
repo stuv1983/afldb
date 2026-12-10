@@ -1,0 +1,63 @@
+{
+  "e6": {
+    "player-jack-dyer-1440": {
+      "classic": {
+        "rows": 19,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "design": {
+        "cells": 114,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "variants": [
+        {
+          "variant": "table",
+          "display": "block",
+          "visible": true
+        },
+        {
+          "variant": "cards",
+          "display": "none",
+          "visible": false
+        }
+      ],
+      "keyCount": 2
+    }
+  },
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Find a club, person or season",
+        "text": "Find a club, person or season",
+        "font": "normal 400 16px \"Libre Franklin\", \"Libre Franklin Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 219,
+        "contentWidth": 390,
+        "boxWidth": 420,
+        "fits": true,
+        "placeholderColor": "rgb(107, 90, 64)",
+        "placeholderOpacity": "1",
+        "openedToggles": [],
+        "submitVisible": false
+      },
+      "home": [
+        {
+          "placeholder": "Search players, clubs, venues, seasons…",
+          "text": "Search players, clubs, venues, seasons…",
+          "font": "normal 400 17px \"Libre Franklin\", \"Libre Franklin Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 320,
+          "contentWidth": 512,
+          "boxWidth": 537.8125,
+          "fits": true,
+          "placeholderColor": "rgb(107, 90, 64)",
+          "placeholderOpacity": "1"
+        }
+      ]
+    }
+  }
+}

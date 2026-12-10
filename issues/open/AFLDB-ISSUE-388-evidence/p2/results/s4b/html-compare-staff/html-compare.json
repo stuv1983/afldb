@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T11:59:05.713Z",
+    "builds": {
+      "cand": {
+        "base": "http://localhost:3891",
+        "buildId": "K_sKmxamlXNh-TyOppDcZ"
+      },
+      "base": {
+        "base": "http://localhost:3892",
+        "buildId": "oSorVZEp_ovUyfcMLyBi0"
+      }
+    },
+    "logins": [
+      {
+        "build": "cand",
+        "at": "2026-12-10T11:59:32.920Z",
+        "landed": "/admin"
+      },
+      {
+        "build": "base",
+        "at": "2026-12-10T12:00:02.675Z",
+        "landed": "/admin"
+      }
+    ],
+    "fetch": [
+      {
+        "build": "cand",
+        "name": "admin",
+        "status": 200,
+        "at": "2026-12-10T12:00:03.448Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "admin",
+        "status": 200,
+        "at": "2026-12-10T12:00:04.071Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "admin-settings",
+        "status": 200,
+        "at": "2026-12-10T12:00:04.148Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "admin-settings",
+        "status": 200,
+        "at": "2026-12-10T12:00:04.320Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    ],
+    "blocked": [],
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "searchRenders": 0,
+    "finishedAt": "2026-12-10T12:00:04.376Z"
+  },
+  "results": [
+    {
+      "name": "admin",
+      "path": "/admin",
+      "audience": "admin",
+      "cand": {
+        "status": 200,
+        "rawSha256": "047fbda77890c13f0da629ac32aee5eb828216c131f562e48a7e8c4eeab161bc",
+        "normSha256": "541ac8b8aabe3a9af064d65716272d2c53a71614b8fa5eca7cf31564960029be",
+        "bytes": 58420,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "ba67a8a4825f6fc60852f51f9b9e08027393d42b0bfaf9176bdf44f9290448d9",
+        "normSha256": "f398fed816925251e9ee941f2d37f59845b39670c08223b0d984e4ea46b27384",
+        "bytes": 58087,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": false,
+      "addedStylesheetLinks": 1,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "p10NormSha256": "4be983607b05ff7687b00c6e861466151d565875d04a003865681e524794d33b",
+      "equalCandP10Hash": false,
+      "equalBaseP10Hash": false
+    },
+    {
+      "name": "admin-settings",
+      "path": "/admin/settings",
+      "audience": "admin",
+      "cand": {
+        "status": 200,
+        "rawSha256": "040f23f3a1d3701cee1d8ffbe8a3434ac8b0859998865f9172d3f1dc9fd0016a",
+        "normSha256": "1a3b953566d085cc4aa78f840dd8dff656c6021a790618f8baa42487c9712739",
+        "bytes": 69148,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "61611e3c861123f5403bf565b4926c9c7340ab3207e8c52333f3c7eb0e8fc9f6",
+        "normSha256": "33f1a61cb1502cb988c2a6defd78a12bc224219d77db18a8094b87b14924d46e",
+        "bytes": 68815,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": false,
+      "addedStylesheetLinks": 1,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "p10NormSha256": "ddb154f7d7ce715ef4909a9e196c0e396dfea8108edf9577ae72066a4ff8a326",
+      "equalCandP10Hash": false,
+      "equalBaseP10Hash": false
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T09:38:37.570Z",
+    "builds": {
+      "cand": {
+        "base": "http://localhost:3891",
+        "buildId": "hCQlvxCIJ4cN_A2ZK1ODs"
+      },
+      "base": {
+        "base": "http://localhost:3892",
+        "buildId": "oSorVZEp_ovUyfcMLyBi0"
+      }
+    },
+    "logins": [],
+    "fetch": [
+      {
+        "build": "cand",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-10T09:38:38.361Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-10T09:38:38.715Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player",
+        "status": 200,
+        "at": "2026-12-10T09:38:38.771Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player",
+        "status": 200,
+        "at": "2026-12-10T09:38:38.838Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player-leslie",
+        "status": 200,
+        "at": "2026-12-10T09:38:39.379Z",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player-leslie",
+        "status": 200,
+        "at": "2026-12-10T09:38:39.714Z",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "matches-dyer",
+        "status": 200,
+        "at": "2026-12-10T09:38:39.894Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "matches-dyer",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.058Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "matches-leslie",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.206Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "matches-leslie",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.352Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "draft",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.452Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "draft",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.540Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "draft-1986",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.676Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "draft-1986",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.814Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "draft-1996",
+        "status": 200,
+        "at": "2026-12-10T09:38:40.903Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "draft-1996",
+        "status": 200,
+        "at": "2026-12-10T09:38:41.011Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    ],
+    "blocked": [],
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "searchRenders": 0,
+    "finishedAt": "2026-12-10T09:38:41.072Z"
+  },
+  "results": [
+    {
+      "name": "home",
+      "path": "/",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "73873971abb685a00d1108214ae53cd8f8286d60d99ca5c87b20bd697aebeea9",
+        "normSha256": "c2f6f12a10f3b6aab28815a9f460f45d5db3ceb9cf3ee312d266272f4268dca3",
+        "bytes": 44150,
+        "stylesheetLinks": 4,
+        "fontPreloads": 4
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "0e1794ead0acf0cf550c18cd5096a62960e2d9e9789c4b7bb545fc487954c834",
+        "normSha256": "c2f6f12a10f3b6aab28815a9f460f45d5db3ceb9cf3ee312d266272f4268dca3",
+        "bytes": 44156,
+        "stylesheetLinks": 4,
+        "fontPreloads": 4
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "p10StylesheetLinks": 1,
+      "equalCandP10": false,
+      "equalBaseP10": false
+    },
+    {
+      "name": "player",
+      "path": "/players/jack-dyer-6244",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "313a69877f6ed3706bf1dde6e3200e078fdeb4c462c5caca51e92018d3c8cb34",
+        "normSha256": "f2f3db52cf248a70d85acaaae7fe8d835b120c808f2f62ea9eb8f6614a1ecea3",
+        "bytes": 192987,
+        "stylesheetLinks": 4,
+        "fontPreloads": 4
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "3d92a96fd41c3dda388a4698054c5a736c4c74d45c3726c1cd799278757308be",
+        "normSha256": "f2f3db52cf248a70d85acaaae7fe8d835b120c808f2f62ea9eb8f6614a1ecea3",
+        "bytes": 192987,
+        "stylesheetLinks": 4,
+        "fontPreloads": 4
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "p10StylesheetLinks": 1,
+      "equalCandP10": false,
+      "equalBaseP10": false
+    },
+    {
+      "name": "player-leslie",
+      "path": "/players/martin-leslie-9175",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "859380b93100eaf6dc4bc84135cd6e4e2a396fbbc479421d19fffda9d4617b61",
+        "normSha256": "07bb294c97dc06393ed5275fd4e4bf1ec5ab9940afbe78796525834bade183a8",
+        "bytes": 137906,
+        "stylesheetLinks": 4,
+        "fontPreloads": 4
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "55288f5984635c7af3e6f4b9ef25e862b5204324b15491bc5af524d9f9ea7a52",
+        "normSha256": "07bb294c97dc06393ed5275fd4e4bf1ec5ab9940afbe78796525834bade183a8",
+        "bytes": 137949,
+        "stylesheetLinks": 4,
+        "fontPreloads": 4
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": null,
+      "equalBaseP10": null
+    },
+    {
+      "name": "matches-dyer",
+      "path": "/players/jack-dyer-6244/matches",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "03f02c7b58132d6e57615df44b4aea86549b6ff09b290cf34dd8b46059999452",
+        "normSha256": "aa76b20b7459eda007873c31ce181aeb66a637dfff679642cfa0feb5b4e8eda8",
+        "bytes": 210611,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "55ba1a12688c5997b283181118c891556c8f9bc84bd5c46c9a6b77d43a49627f",
+        "normSha256": "aa76b20b7459eda007873c31ce181aeb66a637dfff679642cfa0feb5b4e8eda8",
+        "bytes": 210611,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": null,
+      "equalBaseP10": null
+    },
+    {
+      "name": "matches-leslie",
+      "path": "/players/martin-leslie-9175/matches",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "a979d2e0db29400bfedddbb1c6c37f8754c127c0a50edfef8a697cd3b5109480",
+        "normSha256": "de52ffc4d59db8c65f151c5b11ac56b9b649e4f8a3dc148e0bae288802e574c0",
+        "bytes": 208979,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "fceb1a85fbf123c2ef98251100b2d1f85bea0820dfa7e181c35c9b4f35cb442c",
+        "normSha256": "de52ffc4d59db8c65f151c5b11ac56b9b649e4f8a3dc148e0bae288802e574c0",
+        "bytes": 208979,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": null,
+      "equalBaseP10": null
+    },
+    {
+      "name": "draft",
+      "path": "/draft",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "e88ac8b646f325f962eadbe2fd69b66bf5b24902f433b525c23035bf8d7ef499",
+        "normSha256": "955c1231b0b6cadaf59949e37f7a518845fdbcf5da73826a191369de9ad2f347",
+        "bytes": 43150,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "57838a07ee6989c39302a16383ab5c7e41a2db0bf054f9ed6bfd1300dabe7282",
+        "normSha256": "955c1231b0b6cadaf59949e37f7a518845fdbcf5da73826a191369de9ad2f347",
+        "bytes": 43150,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": null,
+      "equalBaseP10": null
+    },
+    {
+      "name": "draft-1986",
+      "path": "/draft/1986",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "67986a5439c44730fe45ff6db1023e498d06e3f15d2815dd0c5f4625abd386c9",
+        "normSha256": "7bbc9702b7152fb237523e48ac6aa1f9eb2d8e358f89269eeffa028289d5e36a",
+        "bytes": 104144,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "ff40677104e4a1d7d4fdd2dfc42cd6583f3784cb82dc3352e3a2e02803a9f25c",
+        "normSha256": "7bbc9702b7152fb237523e48ac6aa1f9eb2d8e358f89269eeffa028289d5e36a",
+        "bytes": 104144,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": null,
+      "equalBaseP10": null
+    },
+    {
+      "name": "draft-1996",
+      "path": "/draft/1996",
+      "audience": "public",
+      "cand": {
+        "status": 200,
+        "rawSha256": "2f8102415a1d8b0022a0309c20879d7e6679c45aad676b5d42b3578fc115f085",
+        "normSha256": "7eafe62656ebdf6c14b98e147695c2dee38a639c24e9ecd8c82053a1f5d51600",
+        "bytes": 103862,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "base": {
+        "status": 200,
+        "rawSha256": "5b188fa873777e028584f18b6a74ffb65bd1b4944273e331e68832b6dd330764",
+        "normSha256": "7eafe62656ebdf6c14b98e147695c2dee38a639c24e9ecd8c82053a1f5d51600",
+        "bytes": 103862,
+        "stylesheetLinks": 4,
+        "fontPreloads": 0
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "equalCandBase": true,
+      "firstDiff": null,
+      "equalCandP10": null,
+      "equalBaseP10": null
+    }
+  ]
+}

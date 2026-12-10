@@ -1,0 +1,1048 @@
+{
+ "buildId": "H0nUxX9Ze5bAwF2OYBvB-",
+ "designMediaFiles": [
+  "04da93c7080f068d.woff2",
+  "111c93f1bc244164-s.woff2",
+  "2958cf4a2c0eb5fc.woff2",
+  "2eebb590c12a237a-s.woff2",
+  "423ce9d9f483a10e-s.woff2",
+  "437e5f23c97e320c-s.woff2",
+  "55be1bbc47e60b37-s.woff2",
+  "59038a4ed9868b43-s.woff2",
+  "5ac9cb1ffbe92518-s.woff2",
+  "5fb5c05ff73c0616-s.woff2",
+  "60c9b95e8d9e49be-s.woff2",
+  "61d96c4884191721-s.woff2",
+  "721fbfdd69c5b7c9-s.woff2",
+  "79f0f365efbf4f90-s.woff2",
+  "80be94e2e7e2442e.woff2",
+  "828e2958d60bafae-s.woff2",
+  "8bcb0c507a7ae89b.woff2",
+  "92daa4d0098aa288-s.woff2",
+  "9f41718d150bc1ae.woff2",
+  "a41112ed912a3941.woff2",
+  "a79b36546e861154.woff2",
+  "a913b0e2a0a190ad-s.woff2",
+  "ae2a60bf99189cd7.woff2",
+  "b0bb26939bb40fdb-s.woff2",
+  "b3d29e029a4be84c-s.woff2",
+  "bde84f5436717993-s.woff2",
+  "cabf0239da373658-s.woff2",
+  "dbdc01c23a00f505-s.woff2"
+ ],
+ "pages": {
+  "1440|/": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 43,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 13,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 17,
+    "Newsreader|500|normal": 14,
+    "IBM Plex Mono|500|normal": 15,
+    "IBM Plex Sans|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/players/jack-dyer-6244": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 315,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 770,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 41,
+    "Newsreader|500|normal": 3,
+    "IBM Plex Mono|500|normal": 67,
+    "IBM Plex Sans|650|normal": 6,
+    "IBM Plex Sans|700|normal": 23,
+    "IBM Plex Sans|600|normal": 28
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/clubs/fitzroy": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 1880,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 5314,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 72,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Mono|500|normal": 84,
+    "IBM Plex Sans|650|normal": 12,
+    "IBM Plex Sans|700|normal": 23
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/seasons/1964": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 729,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 2297,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 124,
+    "Newsreader|500|normal": 2,
+    "IBM Plex Sans|650|normal": 42,
+    "IBM Plex Mono|500|normal": 226,
+    "IBM Plex Sans|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/search?q=zzqxv": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 15,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 13,
+    "Newsreader|500|normal": 2
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/about": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 28,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 11,
+    "Newsreader|500|normal": 4,
+    "IBM Plex Sans|700|normal": 2
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/privacy": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 31,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 15,
+    "Newsreader|500|normal": 5,
+    "monospace|400|normal": 3,
+    "IBM Plex Sans|400|italic": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/afldb-design-check-404": {
+   "status": 404,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 14,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 12,
+    "Newsreader|500|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/aflw": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 41,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 13,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 14,
+    "Newsreader|500|normal": 10,
+    "IBM Plex Mono|500|normal": 15
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/beta": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 43,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 13,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 17,
+    "Newsreader|500|normal": 14,
+    "IBM Plex Mono|500|normal": 15,
+    "IBM Plex Sans|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/admin/login": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 14,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 15,
+    "Newsreader|500|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/players/martin-leslie-9175": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 249,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 520,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 38,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Mono|500|normal": 41,
+    "IBM Plex Sans|650|normal": 6,
+    "IBM Plex Sans|700|normal": 13,
+    "IBM Plex Sans|600|normal": 16
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/players/jack-dyer-6244/matches": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 463,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1103,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 22,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Mono|500|normal": 22,
+    "IBM Plex Sans|600|normal": 59
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/players/martin-leslie-9175/matches": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 496,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1103,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 22,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Mono|500|normal": 22,
+    "IBM Plex Sans|600|normal": 26
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/draft": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 56,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 11,
+    "Newsreader|500|normal": 43
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/draft/1986": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 309,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 110,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 31,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|600|normal": 1,
+    "IBM Plex Mono|600|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Sans|550|normal": 1,
+    "IBM Plex Mono|500|normal": 4,
+    "IBM Plex Sans|700|normal": 1,
+    "IBM Plex Mono|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "1440|/draft/1996": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 309,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 110,
+    "Arial|400|normal": 3,
+    "IBM Plex Sans|500|normal": 31,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|600|normal": 1,
+    "IBM Plex Mono|600|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Sans|550|normal": 1,
+    "IBM Plex Mono|500|normal": 4,
+    "IBM Plex Sans|700|normal": 1,
+    "IBM Plex Mono|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 39,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 13,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 22,
+    "Newsreader|500|normal": 14,
+    "IBM Plex Mono|500|normal": 15,
+    "IBM Plex Sans|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/players/jack-dyer-6244": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 311,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 770,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 46,
+    "Newsreader|500|normal": 3,
+    "IBM Plex Mono|500|normal": 67,
+    "IBM Plex Sans|650|normal": 6,
+    "IBM Plex Sans|700|normal": 23,
+    "IBM Plex Sans|600|normal": 28
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/clubs/fitzroy": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 1876,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 5314,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 77,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Mono|500|normal": 84,
+    "IBM Plex Sans|650|normal": 12,
+    "IBM Plex Sans|700|normal": 23
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/seasons/1964": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 725,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 2297,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 129,
+    "Newsreader|500|normal": 2,
+    "IBM Plex Sans|650|normal": 42,
+    "IBM Plex Mono|500|normal": 226,
+    "IBM Plex Sans|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/search?q=zzqxv": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 11,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 18,
+    "Newsreader|500|normal": 2
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/about": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 24,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 16,
+    "Newsreader|500|normal": 4,
+    "IBM Plex Sans|700|normal": 2
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/privacy": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 27,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 20,
+    "Newsreader|500|normal": 5,
+    "monospace|400|normal": 3,
+    "IBM Plex Sans|400|italic": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/afldb-design-check-404": {
+   "status": 404,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 10,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 17,
+    "Newsreader|500|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/aflw": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 37,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 13,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 19,
+    "Newsreader|500|normal": 10,
+    "IBM Plex Mono|500|normal": 15
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/beta": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 39,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 13,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 22,
+    "Newsreader|500|normal": 14,
+    "IBM Plex Mono|500|normal": 15,
+    "IBM Plex Sans|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/admin/login": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 10,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 20,
+    "Newsreader|500|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/players/martin-leslie-9175": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 245,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 520,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 43,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Mono|500|normal": 41,
+    "IBM Plex Sans|650|normal": 6,
+    "IBM Plex Sans|700|normal": 13,
+    "IBM Plex Sans|600|normal": 16
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/players/jack-dyer-6244/matches": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 459,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1103,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 27,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Mono|500|normal": 22,
+    "IBM Plex Sans|600|normal": 59
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/players/martin-leslie-9175/matches": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 492,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1103,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 27,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Mono|500|normal": 22,
+    "IBM Plex Sans|600|normal": 26
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/draft": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 52,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 1,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 16,
+    "Newsreader|500|normal": 43
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/draft/1986": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 305,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 110,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 36,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|600|normal": 1,
+    "IBM Plex Mono|600|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Sans|550|normal": 1,
+    "IBM Plex Mono|500|normal": 4,
+    "IBM Plex Sans|700|normal": 1,
+    "IBM Plex Mono|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  },
+  "390|/draft/1996": {
+   "status": 200,
+   "design": "classic",
+   "theme": "data-dense",
+   "asked": {
+    "IBM Plex Sans|400|normal": 305,
+    "Newsreader|600|normal": 1,
+    "IBM Plex Mono|400|normal": 110,
+    "Arial|400|normal": 2,
+    "IBM Plex Sans|500|normal": 36,
+    "Newsreader|500|normal": 1,
+    "IBM Plex Sans|600|normal": 1,
+    "IBM Plex Mono|600|normal": 1,
+    "IBM Plex Sans|650|normal": 1,
+    "IBM Plex Sans|550|normal": 1,
+    "IBM Plex Mono|500|normal": 4,
+    "IBM Plex Sans|700|normal": 1,
+    "IBM Plex Mono|700|normal": 1
+   },
+   "loaded": [
+    "IBM Plex Mono|400|normal",
+    "IBM Plex Mono|500|normal",
+    "IBM Plex Sans|400|normal",
+    "IBM Plex Sans|500|normal",
+    "IBM Plex Sans|600|normal",
+    "Newsreader|200 800|normal"
+   ],
+   "mediaRequests": [
+    "26d4368bf94c0ec4.p.woff2",
+    "5611c55482296524.p.woff2",
+    "af5dd2b5d3f396f3.p.woff2",
+    "cdec7fa3927eb560.p.woff2"
+   ],
+   "designFileRequests": []
+  }
+ },
+ "violations": []
+}

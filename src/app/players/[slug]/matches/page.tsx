@@ -19,6 +19,8 @@ import {
 } from '@/lib/format';
 import { firstValue, parsePage, parseSeason } from '@/lib/params';
 import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { PlayerMatchesDesign } from '@/components/site-design/pages/PlayerMatchesDesign';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 // Paging lives here rather than on the profile so that the profile
 // itself stays free of searchParams and can be served from the full
@@ -86,6 +88,26 @@ export default async function PlayerMatchesPage({
   });
 
   const profilePath = playerPath(player.slug, player.id);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <PlayerMatchesDesign
+      design={design}
+      player={player}
+      matches={matches}
+      page={page}
+      pageSize={PAGE_SIZE}
+      season={seasonFilter}
+      sort={sort}
+      dir={dir}
+      profilePath={profilePath}
+      breadcrumbs={[
+        { label: 'Players', href: '/players' },
+        { label: player.displayName, href: profilePath },
+        { label: 'Match log' },
+      ]}
+    />
+  );
 
   return (
     <>

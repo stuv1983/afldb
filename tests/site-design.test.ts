@@ -476,6 +476,15 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
+  it('P2 (ISSUE-388): the five P2 routes list all three designs, no other route lists any, and no design is ready', async () => {
+    const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
+    for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
+      expect([...designs].sort(), route).toEqual(P2.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : []);
+    }
+    const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
+    for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);
+  });
+
   it('every value holds only known, non-Classic designs', () => {
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       for (const design of designs) expect(NON_CLASSIC, `${route} ${design}`).toContain(design);
@@ -946,9 +955,66 @@ function sdCheckCss(css: string, file: SdFile): string[] {
   return out;
 }
 
+/**
+ * P2-F5: a `ds-*` page class glued straight onto the wrapper attribute selector
+ * (`...[data-site-design="stats-desk"].ds-page`) can never match, because every page
+ * class lives on a DESCENDANT of the wrapper. The design-level wrapper classes
+ * (`site-design`, `ds-root`, `ds-<design>`) come BEFORE the attribute and never trip this.
+ * Returns `line N: <selector text>` for each offender, so a failure names the rule.
+ */
+function sdCompoundedPageClasses(css: string): string[] {
+  const out: string[] = [];
+  parseCss(css).walkRules((rule) => {
+    const startLine = rule.source?.start?.line ?? 0;
+    for (const match of rule.selector.matchAll(/\[data-site-design(?:=(?:"[^"]*"|'[^']*'))?\]\.ds-[\w-]*/g)) {
+      const line = startLine + (rule.selector.slice(0, match.index).match(/\n/g)?.length ?? 0);
+      out.push(`line ${line}: ${match[0]}`);
+    }
+  });
+  return out;
+}
+
 describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   it.each(['frame', ...SD_DESIGNS] as SdFile[])('%s.css obeys the scope grammar', (file) => {
     expect(sdCheckCss(sdCss(file), file)).toEqual([]);
+  });
+
+  it.each(['frame', ...SD_DESIGNS] as SdFile[])(
+    '%s.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5)',
+    (file) => {
+      expect(sdCompoundedPageClasses(sdCss(file)), `${file}.css: ds-* glued to the wrapper (needs a descendant space)`).toEqual([]);
+    },
+  );
+
+  it('the compounded-page-class check flags the P2-F5 pattern and spares wrapper-level classes', () => {
+    const p = sdPrefix('stats-desk');
+    const bad = `${p}.ds-page .ds-table { color: red; }\n${p} .ds-ok,\n${p}.ds-main a { color: red; }`;
+    expect(sdCompoundedPageClasses(bad)).toEqual([
+      `line 1: [data-site-design="stats-desk"].ds-page`,
+      `line 3: [data-site-design="stats-desk"].ds-main`,
+    ]);
+    expect(sdCompoundedPageClasses(`${sdPrefix('stats-desk')} .ds-page { color: red; }\nbody:has(> ${p}) > .consent-banner { color: red; }`)).toEqual([]);
+    expect(sdCompoundedPageClasses(`${SD_FRAME_PREFIX}.ds-page { color: red; }`)).toEqual([`line 1: [data-site-design].ds-page`]);
+  });
+
+  it('Footy Record releases the draft picks table from max-content and wraps "Drafted from" only at 1000 px and wider (P2-F11)', () => {
+    // Phone (390) and tablet (834) keep the max-content table scrolling in its region (ruling I-6), so every rule
+    // aimed at the picks table must sit inside the desktop media query.
+    const hits: { selector: string; media: string | null; decls: Record<string, string> }[] = [];
+    parseCss(sdCss('footy-record')).walkRules((rule) => {
+      if (!rule.selector.includes("[data-ds-table='picks']")) return;
+      const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+      const media = parent?.type === 'atrule' && parent.name === 'media' ? (parent.params ?? null) : null;
+      const decls: Record<string, string> = {};
+      rule.walkDecls((d) => {
+        decls[d.prop] = d.value;
+      });
+      hits.push({ selector: sdNorm(rule.selector), media, decls });
+    });
+    expect(hits.length).toBe(2);
+    for (const hit of hits) expect(hit.media, hit.selector).toBe('(min-width: 1000px)');
+    expect(hits.find((h) => h.selector.endsWith('.ds-table'))?.decls['min-width']).toBe('0');
+    expect(hits.find((h) => h.selector.endsWith("td[data-ds-col='originClub']"))?.decls['white-space']).toBe('normal');
   });
 
   it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {
@@ -1534,3 +1600,92 @@ describe('Classic fonts module (AFLDB-ISSUE-391)', () => {
   });
 });
 // ---- END P1b CSS scope and token cases ----
+
+// ---- P2 page branch invariants (AFLDB-ISSUE-388 P2, plan 12.1 (a), R6-388-05) ----
+// Retained static guard, no Git and no baseline copy: each converted page may only gain the resolver call and ONE
+// conditional return to its design presentation, after its data loading and redirects and before the Classic return.
+// Presentation modules read no cookie, header, Draft Mode or search parameter. Comments are stripped before matching.
+const P2_PAGES = [
+  'src/app/page.tsx',
+  'src/app/players/[slug]/page.tsx',
+  'src/app/players/[slug]/matches/page.tsx',
+  'src/app/draft/page.tsx',
+  'src/app/draft/[year]/page.tsx',
+] as const;
+const P2_NO_GUARD: readonly string[] = ['src/app/page.tsx', 'src/app/draft/page.tsx'];
+const P2_NO_SEARCH_PARAMS: readonly string[] = ['src/app/page.tsx', 'src/app/players/[slug]/page.tsx'];
+
+const p2Strip = (text: string): string => text
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+
+function p2WalkSources(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of sfs.readdirSync(spath.join(SD_ROOT, dir), { withFileTypes: true })) {
+    const rel = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) out.push(...p2WalkSources(rel));
+    else if (/\.(ts|tsx)$/.test(entry.name)) out.push(rel);
+  }
+  return out;
+}
+
+describe('P2 page branch invariants (plan 12.1 (a))', () => {
+  for (const rel of P2_PAGES) {
+    describe(rel, () => {
+      const src = p2Strip(sdRead(rel));
+      const branch = src.search(/if \(design !== 'classic'\) return/);
+      const branchEnd = branch < 0 ? -1 : src.indexOf('\n  );', branch);
+
+      it('resolves the design exactly once and branches exactly once', () => {
+        expect(src.match(/await\s+getEffectiveSiteDesign\(\)/g) ?? []).toHaveLength(1);
+        expect(src.match(/if \(design !== 'classic'\) return/g) ?? []).toHaveLength(1);
+        expect(branchEnd).toBeGreaterThan(branch);
+      });
+
+      it('branches after the last notFound/permanentRedirect/redirectPastEnd and before the Classic return', () => {
+        let lastGuard = -1;
+        for (const m of src.matchAll(/\b(?:notFound|permanentRedirect|redirectPastEnd)\(/g)) lastGuard = m.index ?? -1;
+        // `/` and `/draft` have no guard to follow; the other three each have at least one.
+        if (!P2_NO_GUARD.includes(rel)) expect(lastGuard).toBeGreaterThan(-1);
+        const classicReturn = [...src.matchAll(/^ {2}return \(/gm)].at(-1)?.index ?? -1;
+        expect(branch).toBeGreaterThan(lastGuard);
+        expect(classicReturn).toBeGreaterThan(branchEnd);
+      });
+
+      it('uses site-design components only inside the conditional return', () => {
+        const names = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*'@\/components\/site-design\/[^']*';?/g)]
+          .flatMap((m) => m[1].split(',').map((n) => n.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop() ?? ''))
+          .filter(Boolean);
+        expect(names.length).toBeGreaterThan(0);
+        const body = src.replace(/import[^;]*;/g, (imp) => ' '.repeat(imp.length));
+        for (const name of names) {
+          const at = [...body.matchAll(new RegExp(`\\b${name}\\b`, 'g'))].map((m) => m.index ?? -1);
+          expect(at.length, name).toBeGreaterThan(0);
+          for (const index of at) {
+            expect(index > branch && index < branchEnd, `${name} outside the conditional return`).toBe(true);
+          }
+        }
+      });
+
+      it('reads no cookie, header or Draft Mode, and no search parameter where the route has none', () => {
+        for (const token of ['cookies(', 'headers(', 'draftMode(']) expect(src.includes(token), token).toBe(false);
+        if (P2_NO_SEARCH_PARAMS.includes(rel)) expect(src.includes('searchParams')).toBe(false);
+      });
+    });
+  }
+
+  it('refuses request-scoped reads in every design presentation module and the lineage helper', () => {
+    const files = [
+      ...p2WalkSources('src/components/site-design'),
+      ...(sfs.existsSync(spath.join(SD_ROOT, 'src/lib/club-lineage.ts')) ? ['src/lib/club-lineage.ts'] : []),
+    ];
+    expect(files.length).toBeGreaterThan(20);
+    for (const rel of files) {
+      const src = p2Strip(sdRead(rel));
+      for (const token of ['cookies(', 'headers(', 'draftMode(', 'useSearchParams(', 'searchParams']) {
+        expect(src.includes(token), `${rel} contains ${token}`).toBe(false);
+      }
+    }
+  });
+});
+// ---- END P2 page branch invariants ----

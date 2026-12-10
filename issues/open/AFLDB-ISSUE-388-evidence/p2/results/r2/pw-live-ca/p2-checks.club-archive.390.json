@@ -1,0 +1,206 @@
+{
+  "e4": {
+    "home-390": {
+      "steps": [
+        {
+          "step": "search",
+          "url": "/search?q=Martin+Leslie",
+          "status": 200
+        },
+        {
+          "step": "suggestions-dismissed",
+          "suggestionsOpened": true
+        },
+        {
+          "step": "profile",
+          "url": "/players/martin-leslie-9175"
+        },
+        {
+          "step": "draft-pick-row",
+          "url": "/draft/1986",
+          "rowId": "55"
+        }
+      ],
+      "requests": {
+        "runTag": "afldb-issue388-p2",
+        "total": 129,
+        "missingTag": [],
+        "searchDocuments": 1,
+        "searchOther": 4
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      }
+    },
+    "header-390": {
+      "steps": [
+        {
+          "step": "search",
+          "url": "/search?q=Martin+Leslie",
+          "status": 200
+        },
+        {
+          "step": "suggestions-dismissed",
+          "suggestionsOpened": true
+        },
+        {
+          "step": "profile",
+          "url": "/players/martin-leslie-9175"
+        },
+        {
+          "step": "draft-pick-row",
+          "url": "/draft/1986",
+          "rowId": "55"
+        }
+      ],
+      "requests": {
+        "runTag": "afldb-issue388-p2",
+        "total": 130,
+        "missingTag": [],
+        "searchDocuments": 1,
+        "searchOther": 4
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      }
+    }
+  },
+  "e5": {
+    "player-martin-leslie": {
+      "design": "club-archive",
+      "tableRows": 7,
+      "visibleCards": 7,
+      "tableDisplay": "none",
+      "breakpoints": [
+        900
+      ],
+      "probes": [
+        {
+          "breakpoint": 900,
+          "width": 899,
+          "variantsWithABox": [
+            "cards"
+          ]
+        },
+        {
+          "breakpoint": 900,
+          "width": 900,
+          "variantsWithABox": [
+            "table"
+          ]
+        },
+        {
+          "breakpoint": 900,
+          "width": 901,
+          "variantsWithABox": [
+            "table"
+          ]
+        }
+      ]
+    },
+    "player-jack-dyer": {
+      "design": "club-archive",
+      "tableRows": 19,
+      "visibleCards": 19,
+      "tableDisplay": "none",
+      "breakpoints": [
+        900
+      ],
+      "probes": [
+        {
+          "breakpoint": 900,
+          "width": 899,
+          "variantsWithABox": [
+            "cards"
+          ]
+        },
+        {
+          "breakpoint": 900,
+          "width": 900,
+          "variantsWithABox": [
+            "table"
+          ]
+        },
+        {
+          "breakpoint": 900,
+          "width": 901,
+          "variantsWithABox": [
+            "table"
+          ]
+        }
+      ]
+    }
+  },
+  "e6": {
+    "player-jack-dyer-390": {
+      "classic": {
+        "rows": 19,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "design": {
+        "cells": 114,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "variants": [
+        {
+          "variant": "table",
+          "display": "none",
+          "visible": false
+        },
+        {
+          "variant": "cards",
+          "display": "block",
+          "visible": true
+        }
+      ],
+      "keyCount": 2
+    }
+  },
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Find a club, person or season",
+        "text": "Find a club, person or season",
+        "font": "normal 400 17px \"Libre Franklin\", \"Libre Franklin Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 231,
+        "contentWidth": 233,
+        "boxWidth": 259,
+        "fits": true,
+        "measuredFits": true,
+        "placeholderColor": "rgba(0, 0, 0, 0)",
+        "placeholderOpacity": "1",
+        "placeholderHidden": true,
+        "labelText": "Find a club, person or season",
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Name, club, season",
+          "text": "Name, club, season",
+          "font": "normal 400 17px \"Libre Franklin\", \"Libre Franklin Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 153,
+          "contentWidth": 230,
+          "boxWidth": 255.8125,
+          "fits": true,
+          "measuredFits": true,
+          "placeholderColor": "rgb(107, 90, 64)",
+          "placeholderOpacity": "1",
+          "placeholderHidden": false,
+          "labelText": null
+        }
+      ],
+      "enterSubmits": "/search?q=martin"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Find a club, person or season",
+        "text": "Find a club, person or season",
+        "font": "normal 400 16px \"Libre Franklin\", \"Libre Franklin Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 219,
+        "contentWidth": 390,
+        "boxWidth": 420,
+        "fits": true,
+        "measuredFits": true,
+        "placeholderColor": "rgb(107, 90, 64)",
+        "placeholderOpacity": "1",
+        "placeholderHidden": false,
+        "labelText": null,
+        "openedToggles": [],
+        "submitVisible": false
+      },
+      "home": [
+        {
+          "placeholder": "Name, club, season",
+          "text": "Name, club, season",
+          "font": "normal 400 17px \"Libre Franklin\", \"Libre Franklin Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 153,
+          "contentWidth": 512,
+          "boxWidth": 537.8125,
+          "fits": true,
+          "measuredFits": true,
+          "placeholderColor": "rgb(107, 90, 64)",
+          "placeholderOpacity": "1",
+          "placeholderHidden": false,
+          "labelText": null
+        }
+      ]
+    }
+  }
+}

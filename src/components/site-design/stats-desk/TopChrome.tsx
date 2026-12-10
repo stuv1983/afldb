@@ -93,7 +93,7 @@ export function TopChrome({ tools }: { tools: NavItem[] }) {
             name="q"
             type="search"
             autoComplete="off"
-            placeholder="Search players, clubs, seasons or ask a question"
+            placeholder="Search or ask a question"
           />
           <button type="submit" className="ds-sd-search-submit">Search</button>
         </form>

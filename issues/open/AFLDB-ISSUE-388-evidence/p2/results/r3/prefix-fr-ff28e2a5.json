@@ -1,0 +1,1657 @@
+{
+ "design": "footy-record",
+ "url": "http://127.0.0.1:3896",
+ "runAt": "2026-12-10T12:27:04.603Z",
+ "frames": {
+  "1440|/draft/1986": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 1440,
+   "docScrollWidth": 1440,
+   "bodyScrollWidth": 1440,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "1986 draft selections",
+     "dsTable": "picks",
+     "scrollWidth": 1223,
+     "clientWidth": 1116,
+     "fits": false,
+     "rect": {
+      "left": 162,
+      "right": 1278,
+      "width": 1116,
+      "top": 855.7,
+      "height": 2081.5
+     },
+     "tableWidth": 1223.1,
+     "heads": [
+      {
+       "text": "Selection↕",
+       "left": 162,
+       "right": 299,
+       "insideRegion": true
+      },
+      {
+       "text": "Player↕",
+       "left": 299,
+       "right": 459,
+       "insideRegion": true
+      },
+      {
+       "text": "Club",
+       "left": 459,
+       "right": 705.4,
+       "insideRegion": true
+      },
+      {
+       "text": "Drafted from",
+       "left": 705.4,
+       "right": 1071.4,
+       "insideRegion": true
+      },
+      {
+       "text": "Signing",
+       "left": 1071.4,
+       "right": 1231.4,
+       "insideRegion": true
+      },
+      {
+       "text": "Age↕",
+       "left": 1231.4,
+       "right": 1298.5,
+       "insideRegion": false
+      },
+      {
+       "text": "Games↕",
+       "left": 1298.5,
+       "right": 1385.1,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": "normal",
+    "player": "normal",
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "1440|/players/martin-leslie-9175": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 1440,
+   "docScrollWidth": 1440,
+   "bodyScrollWidth": 1440,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "Season by season statistics",
+     "dsTable": "seasons",
+     "scrollWidth": 1116,
+     "clientWidth": 1116,
+     "fits": true,
+     "rect": {
+      "left": 162,
+      "right": 1278,
+      "width": 1116,
+      "top": 933.9,
+      "height": 352.2
+     },
+     "tableWidth": 1116,
+     "heads": [
+      {
+       "text": "Season",
+       "left": 162,
+       "right": 292.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Club",
+       "left": 292.2,
+       "right": 562.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Scoring",
+       "left": 562.2,
+       "right": 863.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Ball use",
+       "left": 863.8,
+       "right": 1089.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Ruck & votes",
+       "left": 1089.8,
+       "right": 1278,
+       "insideRegion": true
+      },
+      {
+       "text": "GM",
+       "left": 562.2,
+       "right": 635.4,
+       "insideRegion": true
+      },
+      {
+       "text": "W–L–D",
+       "left": 635.4,
+       "right": 751.8,
+       "insideRegion": true
+      },
+      {
+       "text": "G",
+       "left": 751.8,
+       "right": 807.8,
+       "insideRegion": true
+      },
+      {
+       "text": "B",
+       "left": 807.8,
+       "right": 863.8,
+       "insideRegion": true
+      },
+      {
+       "text": "D",
+       "left": 863.8,
+       "right": 943.1,
+       "insideRegion": true
+      },
+      {
+       "text": "M",
+       "left": 943.1,
+       "right": 1022.4,
+       "insideRegion": true
+      },
+      {
+       "text": "T",
+       "left": 1022.4,
+       "right": 1089.8,
+       "insideRegion": true
+      },
+      {
+       "text": "HO",
+       "left": 1089.8,
+       "right": 1185,
+       "insideRegion": true
+      },
+      {
+       "text": "BV",
+       "left": 1185,
+       "right": 1278,
+       "insideRegion": true
+      }
+     ]
+    },
+    {
+     "label": "Draft and recruitment",
+     "dsTable": null,
+     "scrollWidth": 1116,
+     "clientWidth": 1116,
+     "fits": true,
+     "rect": {
+      "left": 162,
+      "right": 1278,
+      "width": 1116,
+      "top": 1838.4,
+      "height": 82.9
+     },
+     "tableWidth": 1116,
+     "heads": [
+      {
+       "text": "Year",
+       "left": 162,
+       "right": 239.9,
+       "insideRegion": true
+      },
+      {
+       "text": "Selection",
+       "left": 239.9,
+       "right": 505.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Drafted to",
+       "left": 505.2,
+       "right": 660,
+       "insideRegion": true
+      },
+      {
+       "text": "Recruited from",
+       "left": 660,
+       "right": 956.3,
+       "insideRegion": true
+      },
+      {
+       "text": "Draft age",
+       "left": 956.3,
+       "right": 1088.1,
+       "insideRegion": true
+      },
+      {
+       "text": "Notes / details",
+       "left": 1088.1,
+       "right": 1278,
+       "insideRegion": true
+      }
+     ]
+    },
+    {
+     "label": "Brownlow Medal votes by season",
+     "dsTable": null,
+     "scrollWidth": 1116,
+     "clientWidth": 1116,
+     "fits": true,
+     "rect": {
+      "left": 162,
+      "right": 1278,
+      "width": 1116,
+      "top": 2057.2,
+      "height": 121.6
+     },
+     "tableWidth": 1116,
+     "heads": [
+      {
+       "text": "Season",
+       "left": 162,
+       "right": 468.4,
+       "insideRegion": true
+      },
+      {
+       "text": "Votes",
+       "left": 468.4,
+       "right": 738.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Rank",
+       "left": 738.2,
+       "right": 975.6,
+       "insideRegion": true
+      },
+      {
+       "text": "Result",
+       "left": 975.6,
+       "right": 1278,
+       "insideRegion": true
+      }
+     ]
+    },
+    {
+     "label": "Match log",
+     "dsTable": "matches",
+     "scrollWidth": 1116,
+     "clientWidth": 1116,
+     "fits": true,
+     "rect": {
+      "left": 162,
+      "right": 1278,
+      "width": 1116,
+      "top": 2279.4,
+      "height": 2240.7
+     },
+     "tableWidth": 1116,
+     "heads": [
+      {
+       "text": "Date",
+       "left": 162,
+       "right": 330.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Rd",
+       "left": 330.8,
+       "right": 454.5,
+       "insideRegion": true
+      },
+      {
+       "text": "Opponent",
+       "left": 454.5,
+       "right": 639.9,
+       "insideRegion": true
+      },
+      {
+       "text": "Res",
+       "left": 639.9,
+       "right": 716.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Score",
+       "left": 716.2,
+       "right": 830.8,
+       "insideRegion": true
+      },
+      {
+       "text": "G",
+       "left": 830.8,
+       "right": 880.8,
+       "insideRegion": true
+      },
+      {
+       "text": "B",
+       "left": 880.8,
+       "right": 930.9,
+       "insideRegion": true
+      },
+      {
+       "text": "K",
+       "left": 930.9,
+       "right": 989.7,
+       "insideRegion": true
+      },
+      {
+       "text": "HB",
+       "left": 989.7,
+       "right": 1053.6,
+       "insideRegion": true
+      },
+      {
+       "text": "D",
+       "left": 1053.6,
+       "right": 1113.9,
+       "insideRegion": true
+      },
+      {
+       "text": "M",
+       "left": 1113.9,
+       "right": 1165.5,
+       "insideRegion": true
+      },
+      {
+       "text": "T",
+       "left": 1165.5,
+       "right": 1215.5,
+       "insideRegion": true
+      },
+      {
+       "text": "BV",
+       "left": 1215.5,
+       "right": 1278,
+       "insideRegion": true
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": null,
+    "player": null,
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "1440|/players/jack-dyer-6244/matches": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 1440,
+   "docScrollWidth": 1440,
+   "bodyScrollWidth": 1440,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "Jack Dyer match log",
+     "dsTable": "matches",
+     "scrollWidth": 1155,
+     "clientWidth": 1116,
+     "fits": false,
+     "rect": {
+      "left": 162,
+      "right": 1278,
+      "width": 1116,
+      "top": 599.6,
+      "height": 4407.9
+     },
+     "tableWidth": 1155.1,
+     "heads": [
+      {
+       "text": "Date↕",
+       "left": 162,
+       "right": 276,
+       "insideRegion": true
+      },
+      {
+       "text": "#↑",
+       "left": 276,
+       "right": 328.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Rd↕",
+       "left": 328.7,
+       "right": 410.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Club↕",
+       "left": 410.7,
+       "right": 570.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Opponent↕",
+       "left": 570.7,
+       "right": 695.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Res",
+       "left": 695.7,
+       "right": 746.3,
+       "insideRegion": true
+      },
+      {
+       "text": "Score↕",
+       "left": 746.3,
+       "right": 832.9,
+       "insideRegion": true
+      },
+      {
+       "text": "G↕",
+       "left": 832.9,
+       "right": 883.6,
+       "insideRegion": true
+      },
+      {
+       "text": "B↕",
+       "left": 883.6,
+       "right": 934.3,
+       "insideRegion": true
+      },
+      {
+       "text": "K↕",
+       "left": 934.3,
+       "right": 985.1,
+       "insideRegion": true
+      },
+      {
+       "text": "HB↕",
+       "left": 985.1,
+       "right": 1045,
+       "insideRegion": true
+      },
+      {
+       "text": "D↕",
+       "left": 1045,
+       "right": 1095.8,
+       "insideRegion": true
+      },
+      {
+       "text": "M↕",
+       "left": 1095.8,
+       "right": 1147.5,
+       "insideRegion": true
+      },
+      {
+       "text": "T↕",
+       "left": 1147.5,
+       "right": 1198.2,
+       "insideRegion": true
+      },
+      {
+       "text": "HO↕",
+       "left": 1198.2,
+       "right": 1258.2,
+       "insideRegion": true
+      },
+      {
+       "text": "BV↕",
+       "left": 1258.2,
+       "right": 1317.1,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": null,
+    "player": null,
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "834|/draft/1986": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 834,
+   "docScrollWidth": 834,
+   "bodyScrollWidth": 834,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "1986 draft selections",
+     "dsTable": "picks",
+     "scrollWidth": 1223,
+     "clientWidth": 784,
+     "fits": false,
+     "rect": {
+      "left": 25,
+      "right": 809,
+      "width": 784,
+      "top": 805.3,
+      "height": 2081.5
+     },
+     "tableWidth": 1223.1,
+     "heads": [
+      {
+       "text": "Selection↕",
+       "left": 25,
+       "right": 162,
+       "insideRegion": true
+      },
+      {
+       "text": "Player↕",
+       "left": 162,
+       "right": 322,
+       "insideRegion": true
+      },
+      {
+       "text": "Club",
+       "left": 322,
+       "right": 568.4,
+       "insideRegion": true
+      },
+      {
+       "text": "Drafted from",
+       "left": 568.4,
+       "right": 934.4,
+       "insideRegion": false
+      },
+      {
+       "text": "Signing",
+       "left": 934.4,
+       "right": 1094.4,
+       "insideRegion": false
+      },
+      {
+       "text": "Age↕",
+       "left": 1094.4,
+       "right": 1161.5,
+       "insideRegion": false
+      },
+      {
+       "text": "Games↕",
+       "left": 1161.5,
+       "right": 1248.1,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": "normal",
+    "player": "normal",
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "834|/players/martin-leslie-9175": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 834,
+   "docScrollWidth": 834,
+   "bodyScrollWidth": 834,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "Season by season statistics",
+     "dsTable": "seasons",
+     "scrollWidth": 784,
+     "clientWidth": 784,
+     "fits": true,
+     "rect": {
+      "left": 25,
+      "right": 809,
+      "width": 784,
+      "top": 924,
+      "height": 352.2
+     },
+     "tableWidth": 784,
+     "heads": [
+      {
+       "text": "Season",
+       "left": 25,
+       "right": 116.5,
+       "insideRegion": true
+      },
+      {
+       "text": "Club",
+       "left": 116.5,
+       "right": 306.1,
+       "insideRegion": true
+      },
+      {
+       "text": "Scoring",
+       "left": 306.1,
+       "right": 518,
+       "insideRegion": true
+      },
+      {
+       "text": "Ball use",
+       "left": 518,
+       "right": 676.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Ruck & votes",
+       "left": 676.8,
+       "right": 809,
+       "insideRegion": true
+      },
+      {
+       "text": "GM",
+       "left": 306.1,
+       "right": 357.5,
+       "insideRegion": true
+      },
+      {
+       "text": "W–L–D",
+       "left": 357.5,
+       "right": 439.3,
+       "insideRegion": true
+      },
+      {
+       "text": "G",
+       "left": 439.3,
+       "right": 478.7,
+       "insideRegion": true
+      },
+      {
+       "text": "B",
+       "left": 478.7,
+       "right": 518,
+       "insideRegion": true
+      },
+      {
+       "text": "D",
+       "left": 518,
+       "right": 573.7,
+       "insideRegion": true
+      },
+      {
+       "text": "M",
+       "left": 573.7,
+       "right": 629.4,
+       "insideRegion": true
+      },
+      {
+       "text": "T",
+       "left": 629.4,
+       "right": 676.8,
+       "insideRegion": true
+      },
+      {
+       "text": "HO",
+       "left": 676.8,
+       "right": 743.6,
+       "insideRegion": true
+      },
+      {
+       "text": "BV",
+       "left": 743.6,
+       "right": 809,
+       "insideRegion": true
+      }
+     ]
+    },
+    {
+     "label": "Draft and recruitment",
+     "dsTable": null,
+     "scrollWidth": 829,
+     "clientWidth": 784,
+     "fits": false,
+     "rect": {
+      "left": 25,
+      "right": 809,
+      "width": 784,
+      "top": 2029.6,
+      "height": 82.9
+     },
+     "tableWidth": 828.6,
+     "heads": [
+      {
+       "text": "Year",
+       "left": 25,
+       "right": 82.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Selection",
+       "left": 82.8,
+       "right": 279.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Drafted to",
+       "left": 279.8,
+       "right": 394.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Recruited from",
+       "left": 394.8,
+       "right": 614.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Draft age",
+       "left": 614.8,
+       "right": 712.6,
+       "insideRegion": true
+      },
+      {
+       "text": "Notes / details",
+       "left": 712.6,
+       "right": 853.6,
+       "insideRegion": false
+      }
+     ]
+    },
+    {
+     "label": "Brownlow Medal votes by season",
+     "dsTable": null,
+     "scrollWidth": 784,
+     "clientWidth": 784,
+     "fits": true,
+     "rect": {
+      "left": 25,
+      "right": 809,
+      "width": 784,
+      "top": 2241.8,
+      "height": 121.6
+     },
+     "tableWidth": 784,
+     "heads": [
+      {
+       "text": "Season",
+       "left": 25,
+       "right": 240.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Votes",
+       "left": 240.2,
+       "right": 429.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Rank",
+       "left": 429.8,
+       "right": 596.5,
+       "insideRegion": true
+      },
+      {
+       "text": "Result",
+       "left": 596.5,
+       "right": 809,
+       "insideRegion": true
+      }
+     ]
+    },
+    {
+     "label": "Match log",
+     "dsTable": "matches",
+     "scrollWidth": 784,
+     "clientWidth": 784,
+     "fits": true,
+     "rect": {
+      "left": 25,
+      "right": 809,
+      "width": 784,
+      "top": 2457.4,
+      "height": 2240.7
+     },
+     "tableWidth": 784,
+     "heads": [
+      {
+       "text": "Date",
+       "left": 25,
+       "right": 143.6,
+       "insideRegion": true
+      },
+      {
+       "text": "Rd",
+       "left": 143.6,
+       "right": 230.5,
+       "insideRegion": true
+      },
+      {
+       "text": "Opponent",
+       "left": 230.5,
+       "right": 360.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Res",
+       "left": 360.7,
+       "right": 414.3,
+       "insideRegion": true
+      },
+      {
+       "text": "Score",
+       "left": 414.3,
+       "right": 494.8,
+       "insideRegion": true
+      },
+      {
+       "text": "G",
+       "left": 494.8,
+       "right": 530,
+       "insideRegion": true
+      },
+      {
+       "text": "B",
+       "left": 530,
+       "right": 565.1,
+       "insideRegion": true
+      },
+      {
+       "text": "K",
+       "left": 565.1,
+       "right": 606.4,
+       "insideRegion": true
+      },
+      {
+       "text": "HB",
+       "left": 606.4,
+       "right": 651.3,
+       "insideRegion": true
+      },
+      {
+       "text": "D",
+       "left": 651.3,
+       "right": 693.7,
+       "insideRegion": true
+      },
+      {
+       "text": "M",
+       "left": 693.7,
+       "right": 729.9,
+       "insideRegion": true
+      },
+      {
+       "text": "T",
+       "left": 729.9,
+       "right": 765.1,
+       "insideRegion": true
+      },
+      {
+       "text": "BV",
+       "left": 765.1,
+       "right": 809,
+       "insideRegion": true
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": null,
+    "player": null,
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "834|/players/jack-dyer-6244/matches": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 834,
+   "docScrollWidth": 834,
+   "bodyScrollWidth": 834,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "Jack Dyer match log",
+     "dsTable": "matches",
+     "scrollWidth": 1155,
+     "clientWidth": 784,
+     "fits": false,
+     "rect": {
+      "left": 25,
+      "right": 809,
+      "width": 784,
+      "top": 561.7,
+      "height": 4407.9
+     },
+     "tableWidth": 1155.1,
+     "heads": [
+      {
+       "text": "Date↕",
+       "left": 25,
+       "right": 139,
+       "insideRegion": true
+      },
+      {
+       "text": "#↑",
+       "left": 139,
+       "right": 191.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Rd↕",
+       "left": 191.8,
+       "right": 273.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Club↕",
+       "left": 273.8,
+       "right": 433.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Opponent↕",
+       "left": 433.8,
+       "right": 558.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Res",
+       "left": 558.8,
+       "right": 609.4,
+       "insideRegion": true
+      },
+      {
+       "text": "Score↕",
+       "left": 609.4,
+       "right": 695.9,
+       "insideRegion": true
+      },
+      {
+       "text": "G↕",
+       "left": 695.9,
+       "right": 746.6,
+       "insideRegion": true
+      },
+      {
+       "text": "B↕",
+       "left": 746.6,
+       "right": 797.4,
+       "insideRegion": true
+      },
+      {
+       "text": "K↕",
+       "left": 797.4,
+       "right": 848.1,
+       "insideRegion": false
+      },
+      {
+       "text": "HB↕",
+       "left": 848.1,
+       "right": 908,
+       "insideRegion": false
+      },
+      {
+       "text": "D↕",
+       "left": 908,
+       "right": 958.8,
+       "insideRegion": false
+      },
+      {
+       "text": "M↕",
+       "left": 958.8,
+       "right": 1010.5,
+       "insideRegion": false
+      },
+      {
+       "text": "T↕",
+       "left": 1010.5,
+       "right": 1061.2,
+       "insideRegion": false
+      },
+      {
+       "text": "HO↕",
+       "left": 1061.2,
+       "right": 1121.2,
+       "insideRegion": false
+      },
+      {
+       "text": "BV↕",
+       "left": 1121.2,
+       "right": 1180.1,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": null,
+    "player": null,
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "390|/draft/1986": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 390,
+   "docScrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "1986 draft selections",
+     "dsTable": "picks",
+     "scrollWidth": 1223,
+     "clientWidth": 358,
+     "fits": false,
+     "rect": {
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "top": 935.3,
+      "height": 2081.5
+     },
+     "tableWidth": 1223.1,
+     "heads": [
+      {
+       "text": "Selection↕",
+       "left": 16,
+       "right": 153,
+       "insideRegion": true
+      },
+      {
+       "text": "Player↕",
+       "left": 153,
+       "right": 313,
+       "insideRegion": true
+      },
+      {
+       "text": "Club",
+       "left": 313,
+       "right": 559.4,
+       "insideRegion": false
+      },
+      {
+       "text": "Drafted from",
+       "left": 559.4,
+       "right": 925.4,
+       "insideRegion": false
+      },
+      {
+       "text": "Signing",
+       "left": 925.4,
+       "right": 1085.4,
+       "insideRegion": false
+      },
+      {
+       "text": "Age↕",
+       "left": 1085.4,
+       "right": 1152.5,
+       "insideRegion": false
+      },
+      {
+       "text": "Games↕",
+       "left": 1152.5,
+       "right": 1239.1,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": "normal",
+    "player": "normal",
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "390|/players/martin-leslie-9175": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 390,
+   "docScrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "Season by season statistics",
+     "dsTable": "seasons",
+     "scrollWidth": 662,
+     "clientWidth": 358,
+     "fits": false,
+     "rect": {
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "top": 1074.8,
+      "height": 352.2
+     },
+     "tableWidth": 661.5,
+     "heads": [
+      {
+       "text": "Season",
+       "left": 16,
+       "right": 93.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Club",
+       "left": 93.2,
+       "right": 253.2,
+       "insideRegion": true
+      },
+      {
+       "text": "Scoring",
+       "left": 253.2,
+       "right": 432,
+       "insideRegion": false
+      },
+      {
+       "text": "Ball use",
+       "left": 432,
+       "right": 566,
+       "insideRegion": false
+      },
+      {
+       "text": "Ruck & votes",
+       "left": 566,
+       "right": 677.5,
+       "insideRegion": false
+      },
+      {
+       "text": "GM",
+       "left": 253.2,
+       "right": 296.6,
+       "insideRegion": true
+      },
+      {
+       "text": "W–L–D",
+       "left": 296.6,
+       "right": 365.6,
+       "insideRegion": true
+      },
+      {
+       "text": "G",
+       "left": 365.6,
+       "right": 398.8,
+       "insideRegion": false
+      },
+      {
+       "text": "B",
+       "left": 398.8,
+       "right": 432,
+       "insideRegion": false
+      },
+      {
+       "text": "D",
+       "left": 432,
+       "right": 479,
+       "insideRegion": false
+      },
+      {
+       "text": "M",
+       "left": 479,
+       "right": 526,
+       "insideRegion": false
+      },
+      {
+       "text": "T",
+       "left": 526,
+       "right": 566,
+       "insideRegion": false
+      },
+      {
+       "text": "HO",
+       "left": 566,
+       "right": 622.4,
+       "insideRegion": false
+      },
+      {
+       "text": "BV",
+       "left": 622.4,
+       "right": 677.5,
+       "insideRegion": false
+      }
+     ]
+    },
+    {
+     "label": "Draft and recruitment",
+     "dsTable": null,
+     "scrollWidth": 829,
+     "clientWidth": 358,
+     "fits": false,
+     "rect": {
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "top": 2164.4,
+      "height": 82.9
+     },
+     "tableWidth": 828.6,
+     "heads": [
+      {
+       "text": "Year",
+       "left": 16,
+       "right": 73.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Selection",
+       "left": 73.8,
+       "right": 270.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Drafted to",
+       "left": 270.8,
+       "right": 385.8,
+       "insideRegion": false
+      },
+      {
+       "text": "Recruited from",
+       "left": 385.8,
+       "right": 605.8,
+       "insideRegion": false
+      },
+      {
+       "text": "Draft age",
+       "left": 605.8,
+       "right": 703.6,
+       "insideRegion": false
+      },
+      {
+       "text": "Notes / details",
+       "left": 703.6,
+       "right": 844.6,
+       "insideRegion": false
+      }
+     ]
+    },
+    {
+     "label": "Brownlow Medal votes by season",
+     "dsTable": null,
+     "scrollWidth": 358,
+     "clientWidth": 358,
+     "fits": true,
+     "rect": {
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "top": 2394.4,
+      "height": 121.6
+     },
+     "tableWidth": 358,
+     "heads": [
+      {
+       "text": "Season",
+       "left": 16,
+       "right": 114.3,
+       "insideRegion": true
+      },
+      {
+       "text": "Votes",
+       "left": 114.3,
+       "right": 200.8,
+       "insideRegion": true
+      },
+      {
+       "text": "Rank",
+       "left": 200.8,
+       "right": 277,
+       "insideRegion": true
+      },
+      {
+       "text": "Result",
+       "left": 277,
+       "right": 374,
+       "insideRegion": true
+      }
+     ]
+    },
+    {
+     "label": "Match log",
+     "dsTable": "matches",
+     "scrollWidth": 740,
+     "clientWidth": 358,
+     "fits": false,
+     "rect": {
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "top": 2604.6,
+      "height": 2240.7
+     },
+     "tableWidth": 740.2,
+     "heads": [
+      {
+       "text": "Date",
+       "left": 16,
+       "right": 128,
+       "insideRegion": true
+      },
+      {
+       "text": "Rd",
+       "left": 128,
+       "right": 210,
+       "insideRegion": true
+      },
+      {
+       "text": "Opponent",
+       "left": 210,
+       "right": 333,
+       "insideRegion": true
+      },
+      {
+       "text": "Res",
+       "left": 333,
+       "right": 383.6,
+       "insideRegion": false
+      },
+      {
+       "text": "Score",
+       "left": 383.6,
+       "right": 459.6,
+       "insideRegion": false
+      },
+      {
+       "text": "G",
+       "left": 459.6,
+       "right": 492.8,
+       "insideRegion": false
+      },
+      {
+       "text": "B",
+       "left": 492.8,
+       "right": 526,
+       "insideRegion": false
+      },
+      {
+       "text": "K",
+       "left": 526,
+       "right": 565,
+       "insideRegion": false
+      },
+      {
+       "text": "HB",
+       "left": 565,
+       "right": 607.4,
+       "insideRegion": false
+      },
+      {
+       "text": "D",
+       "left": 607.4,
+       "right": 647.4,
+       "insideRegion": false
+      },
+      {
+       "text": "M",
+       "left": 647.4,
+       "right": 681.6,
+       "insideRegion": false
+      },
+      {
+       "text": "T",
+       "left": 681.6,
+       "right": 714.8,
+       "insideRegion": false
+      },
+      {
+       "text": "BV",
+       "left": 714.8,
+       "right": 756.2,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": null,
+    "player": null,
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  },
+  "390|/players/jack-dyer-6244/matches": {
+   "status": 200,
+   "design": "footy-record",
+   "innerWidth": 390,
+   "docScrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "docFits": true,
+   "captionCountSiteDesign": 1,
+   "captionCountDocument": 1,
+   "noteCount": 0,
+   "notes": [],
+   "regions": [
+    {
+     "label": "Jack Dyer match log",
+     "dsTable": "matches",
+     "scrollWidth": 1155,
+     "clientWidth": 358,
+     "fits": false,
+     "rect": {
+      "left": 16,
+      "right": 374,
+      "width": 358,
+      "top": 500.4,
+      "height": 4407.9
+     },
+     "tableWidth": 1155.1,
+     "heads": [
+      {
+       "text": "Date↕",
+       "left": 16,
+       "right": 130,
+       "insideRegion": true
+      },
+      {
+       "text": "#↑",
+       "left": 130,
+       "right": 182.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Rd↕",
+       "left": 182.7,
+       "right": 264.7,
+       "insideRegion": true
+      },
+      {
+       "text": "Club↕",
+       "left": 264.7,
+       "right": 424.7,
+       "insideRegion": false
+      },
+      {
+       "text": "Opponent↕",
+       "left": 424.7,
+       "right": 549.7,
+       "insideRegion": false
+      },
+      {
+       "text": "Res",
+       "left": 549.7,
+       "right": 600.3,
+       "insideRegion": false
+      },
+      {
+       "text": "Score↕",
+       "left": 600.3,
+       "right": 686.9,
+       "insideRegion": false
+      },
+      {
+       "text": "G↕",
+       "left": 686.9,
+       "right": 737.6,
+       "insideRegion": false
+      },
+      {
+       "text": "B↕",
+       "left": 737.6,
+       "right": 788.3,
+       "insideRegion": false
+      },
+      {
+       "text": "K↕",
+       "left": 788.3,
+       "right": 839.1,
+       "insideRegion": false
+      },
+      {
+       "text": "HB↕",
+       "left": 839.1,
+       "right": 899,
+       "insideRegion": false
+      },
+      {
+       "text": "D↕",
+       "left": 899,
+       "right": 949.8,
+       "insideRegion": false
+      },
+      {
+       "text": "M↕",
+       "left": 949.8,
+       "right": 1001.5,
+       "insideRegion": false
+      },
+      {
+       "text": "T↕",
+       "left": 1001.5,
+       "right": 1052.2,
+       "insideRegion": false
+      },
+      {
+       "text": "HO↕",
+       "left": 1052.2,
+       "right": 1112.2,
+       "insideRegion": false
+      },
+      {
+       "text": "BV↕",
+       "left": 1112.2,
+       "right": 1171.1,
+       "insideRegion": false
+      }
+     ]
+    }
+   ],
+   "originWhiteSpace": null,
+   "whiteSpaceByCol": {
+    "origin": null,
+    "signing": null,
+    "player": null,
+    "club": "normal"
+   },
+   "accessibility": {
+    "figures": [],
+    "noteOccurrences": []
+   },
+   "bodyTreeNoteLines": []
+  }
+ },
+ "verdicts": {
+  "designMatches": true,
+  "allStatus200": true,
+  "item1_noteNotClipped": true,
+  "item1_draftHasNote": false,
+  "item2_zeroCaption": false,
+  "item3_picksFit1440": false,
+  "item3_headsInside1440": false,
+  "item3_numbers": {
+   "390": {
+    "scrollWidth": 1223,
+    "clientWidth": 358
+   },
+   "834": {
+    "scrollWidth": 1223,
+    "clientWidth": 784
+   },
+   "1440": {
+    "scrollWidth": 1223,
+    "clientWidth": 1116
+   }
+  },
+  "item5_origin": {
+   "390": null,
+   "834": null,
+   "1440": null
+  },
+  "item6_docFits": true,
+  "item7_figureNamedAndOnce": false
+ }
+}

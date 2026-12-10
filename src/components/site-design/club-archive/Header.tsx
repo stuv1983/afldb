@@ -16,7 +16,8 @@ const SEARCH_ID = 'ds-ca-q';
 /**
  * The Club Archive header (AFLDB-ISSUE-388 plan 3.7, P1b plan section 2a).
  *
- * The wordmark, the search form (GET /search, `q`), the existing theme toggle
+ * The wordmark, the search form (GET /search, `q`, with a submit button that
+ * is visible on narrow screens), the existing theme toggle
  * and the "Tools" button sit in one bar. The Tools button opens a drawer
  * inside the wrapper (never a portal) holding the tool links; Escape closes it
  * and returns focus to the button. The archive nav sits under the bar on wide
@@ -75,14 +76,18 @@ export function ClubArchiveHeader({ tools }: { tools: NavItem[] }) {
               data-ds-search
             >
               <label className="ds-ca-search-label" htmlFor={SEARCH_ID}>Find a club, person or season</label>
-              <input
-                id={SEARCH_ID}
-                className="ds-ca-search-input"
-                type="search"
-                name="q"
-                autoComplete="off"
-                placeholder="Find a club, person or season"
-              />
+              <div className="ds-ca-search-field">
+                <input
+                  id={SEARCH_ID}
+                  className="ds-ca-search-input"
+                  type="search"
+                  name="q"
+                  autoComplete="off"
+                  placeholder="Find a club, person or season"
+                />
+                {/* Visible on narrow screens only (CSS): a native submit, so it works without JavaScript; Enter submits at every width. */}
+                <button type="submit" className="ds-ca-search-submit">Search</button>
+              </div>
             </form>
             <ThemeToggle />
             <button

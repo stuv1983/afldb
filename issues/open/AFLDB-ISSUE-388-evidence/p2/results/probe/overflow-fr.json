@@ -1,0 +1,2501 @@
+{
+ "390|/players/jack-dyer-6244": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 734,
+  "bodyScrollWidth": 390,
+  "escapeCount": 395,
+  "top": [
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 734,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 734,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=tackles",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 42,
+      "right": 746,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4866"
+      ],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 734,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 734,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=tackles",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 42,
+      "right": 746,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4858"
+      ],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 734,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 734,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=tackles",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 42,
+      "right": 746,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4836"
+      ],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 734,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 734,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=tackles",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 42,
+      "right": 746,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4818"
+      ],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 772,
+      "right": 788,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ]
+ },
+ "390|/players/jack-dyer-6244/matches": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 1100,
+  "bodyScrollWidth": 390,
+  "escapeCount": 700,
+  "top": [
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1100,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1100,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1112,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4866"
+      ],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1100,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1100,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1112,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4858"
+      ],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1100,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1100,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1112,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4836"
+      ],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1100,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1100,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1112,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4818"
+      ],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1171,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ]
+ },
+ "390|/draft/1986": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 1227,
+  "bodyScrollWidth": 390,
+  "escapeCount": 26,
+  "top": [
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1227,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1227,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=56"
+      ],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1227,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1227,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=58"
+      ],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1227,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1227,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=59"
+      ],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1227,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1227,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=61"
+      ],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1223,
+      "right": 1239,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ]
+ },
+ "1440|/draft/1996": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1530,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 5,
+  "top": [
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1530,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1530,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=1991"
+      ],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1530,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1530,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=1996"
+      ],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1530,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1530,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=2018"
+      ],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1530,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1530,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=careerGames",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 87,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=2019"
+      ],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table",
+      "ds": [],
+      "w": 1380,
+      "right": 1542,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=picks"
+      ],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 1116,
+      "right": 1278,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ]
+ },
+ "834|/players/jack-dyer-6244/matches": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 1109,
+  "bodyScrollWidth": 834,
+  "escapeCount": 600,
+  "top": [
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1109,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1109,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1121,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4866"
+      ],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1109,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1109,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1121,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4858"
+      ],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1109,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1109,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1121,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4836"
+      ],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "span",
+     "cls": "visually-hidden",
+     "ds": [],
+     "w": 1,
+     "right": 1109,
+     "ox": "hidden",
+     "display": "block",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "absolute"
+    },
+    "chain": [
+     {
+      "tag": "span",
+      "cls": "",
+      "ds": [],
+      "w": 18,
+      "right": 1109,
+      "ox": "visible",
+      "display": "inline",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "td",
+      "cls": "",
+      "ds": [
+       "data-ds-col=hitouts",
+       "data-ds-kind=stat",
+       "data-ds-align=end"
+      ],
+      "w": 60,
+      "right": 1121,
+      "ox": "visible",
+      "display": "table-cell",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [
+       "data-ds-row=4818"
+      ],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "ds-table ds-pinned-table",
+      "ds": [],
+      "w": 1155,
+      "right": 1180,
+      "ox": "visible",
+      "display": "table",
+      "minW": "max-content",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-scroll ds-pinned-scroll",
+      "ds": [
+       "data-ds-scroll="
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "100%",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "ds-table-block",
+      "ds": [
+       "data-ds-table=matches"
+      ],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "ds-fr-section",
+      "ds": [],
+      "w": 784,
+      "right": 809,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ]
+ },
+ "390|/players/martin-leslie-9175": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ }
+}

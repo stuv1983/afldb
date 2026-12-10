@@ -1,0 +1,231 @@
+// tests | Classic versus design presentation parity for the five P2 routes
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+/**
+ * AFLDB-ISSUE-388 P2, plan 12.1: presentation parity. Each page's default export is invoked with its query modules,
+ * `@/db/client`, `next/navigation`, `@/db/queries/site-settings` and `@/lib/site-design` mocked, and the tree is
+ * prerendered with `react-dom/static` (async components). The Classic render is reduced by header position and a
+ * whole-text detector; a design render is reduced through `data-ds-table` / `data-ds-row` / `data-ds-col` and
+ * `data-not-recorded`. A design must show the same not-recorded set and the same zero set as Classic.
+ *
+ * The Classic self-test proves the Classic side reproduces each fixture's known null and zero cells. Per-design cases
+ * are `it.todo` while a route is still a stub (`tests/site-design-parity/<design>.ts`); the stub contract (one `h1`,
+ * the Classic JSON-LD in the same order, the page root id) holds from S1 and stays required.
+ */
+import { describe, expect, it, vi } from 'vitest';
+
+import { cases as clubArchive } from './site-design-parity/club-archive';
+import { cases as footyRecord } from './site-design-parity/footy-record';
+import {
+  FIXTURES, expectedHeadings, extractClassic, extractDesign, refs, renderRoute,
+} from './site-design-parity/harness';
+import { ROUTE_IDS, type DesignCases } from './site-design-parity/model';
+import { cases as statsDesk } from './site-design-parity/stats-desk';
+
+vi.mock('@/lib/site-design', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getEffectiveSiteDesign: async () => state.design };
+});
+
+// `/` runs one inline overview query through the pool: `sql` answers with the overview row.
+vi.mock('@/db/client', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { sql: async () => [state.overview] };
+});
+vi.mock('@/db/authClient', () => ({ authSql: vi.fn() }));
+
+vi.mock('@/db/queries/site-settings', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getSiteSettings: async () => state.settings };
+});
+
+// notFound()/permanentRedirect() throw in Next; the throw is what stops a page, so it is reproduced. The client hooks
+// are stubbed because client components (search box, opponent selector, table filters) read them.
+vi.mock('next/navigation', async () => {
+  const { nav } = await import('./site-design-parity/state');
+  return {
+    notFound: () => { nav.notFound += 1; throw new Error('NEXT_NOT_FOUND'); },
+    permanentRedirect: (url: string) => { nav.redirects.push(url); throw new Error('NEXT_REDIRECT'); },
+    redirect: (url: string) => { nav.redirects.push(url); throw new Error('NEXT_REDIRECT'); },
+    useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
+    useSearchParams: () => new URLSearchParams(),
+    usePathname: () => '/',
+  };
+});
+
+vi.mock('@/app/player-link-suggestion-action', () => ({ submitPlayerLinkSuggestion: vi.fn() }));
+
+vi.mock('@/db/queries/matches', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getVaultMeetings: async () => state.vault };
+});
+vi.mock('@/db/queries/home-records', async () => {
+  const { state } = await import('./site-design-parity/state');
+  const { getHomeRecordDefinition } = await import('@/lib/home-records');
+  return {
+    getHomeRecord: async (value: unknown) => ({ definition: getHomeRecordDefinition(value), rows: state.homeRows }),
+  };
+});
+
+vi.mock('@/db/queries/players', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    getPlayer: async (id: number) => (state.player?.id === id ? state.player : null),
+    getPlayerClubs: async () => state.clubs,
+    getPlayerSeasons: async () => state.seasons,
+    getPlayerBrownlow: async () => state.brownlow,
+    getPlayerMatches: async () => state.matches,
+    getPlayerFamily: async () => state.family,
+    listMostViewedPlayers: async () => [],
+  };
+});
+vi.mock('@/db/queries/awards', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getPlayerHonours: async () => state.honours };
+});
+vi.mock('@/db/queries/after-siren', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getPlayerAfterSirenEvents: async () => state.afterSirenEvents };
+});
+vi.mock('@/db/queries/coaches', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    getCoach: async (id: number) => ({ id, displayName: 'Test Player', dob: null, playerId: 900, playerSlug: 'test-player' }),
+    getPlayerCoachingCareer: async () => state.coachingCareer,
+  };
+});
+vi.mock('@/db/queries/club-comparison', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getComparisonOrganizations: async () => state.coachOrganizations };
+});
+
+// The draft query module keeps its pure helpers (`isDraftSort`, ...) and replaces only the reads.
+vi.mock('@/db/queries/draft', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/draft')>()),
+    getDraftCategoryCounts: async () => state.draftCounts,
+    getDraftYears: async () => state.draftYears,
+    listDraftPicks: async () => ({ rows: state.draftRows, total: state.draftTotal }),
+    getPlayerDraftHistory: async () => state.draftHistory,
+  };
+});
+vi.mock('@/db/queries/advanced-search', () => ({
+  getClubOptions: async () => [{ slug: 'carlton', name: 'Carlton', isCurrent: true }],
+}));
+
+describe('Classic self-test: the Classic render reproduces each fixture\'s known null and zero sets (plan 12.1)', () => {
+  for (const fixture of FIXTURES) {
+    it(`${fixture.route} / ${fixture.key}`, async () => {
+      const classic = extractClassic(await renderRoute(fixture, 'classic'), fixture);
+
+      expect(refs(classic.cells, 'null')).toEqual(fixture.expected.nulls);
+      expect(refs(classic.cells, 'zero')).toEqual(fixture.expected.zeros);
+      expect(classic.brownlow).toEqual(fixture.brownlowText);
+      expect(classic.h1).toHaveLength(1);
+      for (const heading of fixture.headings) expect(classic.headings, heading).toContain(heading);
+      // A fixture holding statistics must hold both kinds, or the comparison below proves nothing.
+      if (fixture.expected.nulls.length + fixture.expected.zeros.length > 0) {
+        expect(fixture.expected.nulls.length).toBeGreaterThan(0);
+        expect(fixture.expected.zeros.length).toBeGreaterThan(0);
+      }
+    });
+  }
+
+  it('reads the zero-versus-null rule from the whole cell text', () => {
+    const profile = FIXTURES.find((f) => f.route === 'player-profile' && f.key === 'full')!;
+    expect(profile.expected.zeros).toContain('seasons|1990|goals');
+    expect(profile.expected.nulls).toContain('seasons|1990|marks');
+    expect(profile.expected.nulls).not.toContain('seasons|1990|goals');
+  });
+
+  it('reads a design render through the hook contract, per variant, with Brownlow kept apart', () => {
+    const cell = (col: string, inner: string) => `<td data-ds-col="${col}">${inner}</td>`;
+    const notRecorded = '<span data-not-recorded=""><span aria-hidden="true">n/r</span><span class="visually-hidden">not recorded</span></span>';
+    const html = '<div data-ds-page="player-profile"><h1>A &amp; B</h1>'
+      + ['table', 'cards'].map((variant) => `<div data-ds-variant="${variant}" data-ds-table="seasons">`
+        + `<div data-ds-row="1990">${cell('goals', notRecorded)}${cell('behinds', '0')}${cell('disposals', '12')}`
+        + `${cell('brownlowVotes', 'No medal')}</div></div>`).join('')
+      + '</div>';
+    const read = extractDesign(html);
+
+    expect(read.h1).toEqual(['A & B']);
+    expect(read.pageIds).toEqual(['player-profile']);
+    expect(refs(read.cells, 'null', 'table')).toEqual(['seasons|1990|goals']);
+    expect(refs(read.cells, 'zero', 'cards')).toEqual(['seasons|1990|behinds']);
+    expect(refs(read.cells, 'null')).toHaveLength(2);
+    expect(read.brownlow['seasons|1990']).toBe('No medal');
+    expect(read.brownlowMarked).toEqual([]);
+  });
+});
+
+const DESIGNS: DesignCases[] = [footyRecord, statsDesk, clubArchive];
+
+describe('design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)', () => {
+  for (const { design } of DESIGNS) {
+    for (const fixture of FIXTURES) {
+      it(`${design} / ${fixture.route} / ${fixture.key}`, async () => {
+        const classic = extractClassic(await renderRoute(fixture, 'classic'), fixture);
+        const rendered = extractDesign(await renderRoute(fixture, design));
+
+        expect(rendered.pageIds).toEqual([fixture.route]);
+        expect(rendered.h1).toEqual(classic.h1);
+        expect(rendered.jsonLd).toEqual(classic.jsonLd);
+        expect(rendered.brownlowMarked).toEqual([]);
+      });
+    }
+  }
+});
+
+for (const { design, routes } of DESIGNS) {
+  describe(`design parity with Classic: ${design}`, () => {
+    for (const route of ROUTE_IDS) {
+      const declared = routes[route];
+      if (declared === 'todo') {
+        it.todo(`${route}: statistic cells, Brownlow text, section headings equal Classic`);
+        continue;
+      }
+      for (const fixture of FIXTURES.filter((f) => f.route === route)) {
+        it(`${route} / ${fixture.key}`, async () => {
+          const classic = extractClassic(await renderRoute(fixture, 'classic'), fixture);
+          const rendered = extractDesign(await renderRoute(fixture, design));
+
+          const variants = [...new Set(rendered.cells.map((c) => c.variant))].sort();
+          if (!declared.variants) {
+            expect(variants).toEqual(variants.length ? [''] : []);
+            for (const variant of variants.length ? variants : ['']) {
+              expect(refs(rendered.cells, 'null', variant), `not recorded (${variant || 'table'})`).toEqual(refs(classic.cells, 'null'));
+              expect(refs(rendered.cells, 'zero', variant), `zero (${variant || 'table'})`).toEqual(refs(classic.cells, 'zero'));
+            }
+          } else {
+            // Per-table variants (orchestrator fix of S2-D F-D01, plan 12.1 "variants counted separately"): only some
+            // tables (e.g. Club Archive's season record) carry variants; the others sit in the '' group. Each group is
+            // compared with Classic restricted to the tables that group renders, and together the groups must cover
+            // every Classic table. Every declared variant must render whenever Classic has cells in a variant table.
+            const named = variants.filter((v) => v !== '');
+            expect(named.every((v) => declared.variants!.includes(v)), `undeclared variant in ${named}`).toBe(true);
+            const variantTables = new Set(rendered.cells.filter((c) => c.variant !== '').map((c) => c.table));
+            const classicTables = new Set(classic.cells.map((c) => c.table));
+            if ([...variantTables].some((t) => classicTables.has(t)) || named.length > 0) {
+              expect(named.sort()).toEqual([...declared.variants].sort());
+            }
+            const covered = new Set<string>();
+            for (const variant of variants) {
+              const tables = new Set(rendered.cells.filter((c) => c.variant === variant).map((c) => c.table));
+              tables.forEach((t) => covered.add(t));
+              const only = (r: string[]) => r.filter((ref) => tables.has(ref.split('|')[0]));
+              expect(refs(rendered.cells, 'null', variant), `not recorded (${variant || 'plain'})`).toEqual(only(refs(classic.cells, 'null')));
+              expect(refs(rendered.cells, 'zero', variant), `zero (${variant || 'plain'})`).toEqual(only(refs(classic.cells, 'zero')));
+            }
+            expect([...classicTables].filter((t) => !covered.has(t)), 'Classic tables the design does not render').toEqual([]);
+          }
+          for (const [key, text] of Object.entries(classic.brownlow)) {
+            expect(rendered.brownlow[key], `Brownlow text ${key}`).toBe(text);
+          }
+          for (const heading of expectedHeadings(classic.headings, declared)) {
+            expect(rendered.headings, heading).toContain(heading);
+          }
+        });
+      }
+    }
+  });
+}

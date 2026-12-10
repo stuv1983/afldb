@@ -1,0 +1,216 @@
+diff --git a/src/app/draft/[year]/page.tsx b/src/app/draft/[year]/page.tsx
+index 2339c141..14467b49 100644
+--- a/src/app/draft/[year]/page.tsx
++++ b/src/app/draft/[year]/page.tsx
+@@ -41,6 +41,8 @@ import {
+   filterQueryParams,
+   parseFilterValues,
+ } from '@/search/table-filters';
++import { DraftYearDesign } from '@/components/site-design/pages/DraftYearDesign';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ export const dynamic = 'force-dynamic';
+ 
+@@ -167,6 +169,42 @@ export default async function DraftYearPage({
+     />
+   );
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <DraftYearDesign
++      design={design}
++      year={year}
++      yearNumber={yearNumber}
++      rows={rows}
++      total={total}
++      page={page}
++      pageSize={DEFAULT_PAGE_SIZE}
++      view={view}
++      sort={sort}
++      dir={dir}
++      counts={counts}
++      fatherSonCount={fatherSonCount}
++      allCount={allCount}
++      categoriesPresent={categoriesPresent}
++      viewTitle={viewTitle}
++      grouped={grouped}
++      basePath={basePath}
++      listParams={listParams}
++      navParams={{ ...filterParams, ...sortParams }}
++      described={described}
++      prev={prev}
++      next={next}
++      fields={fields}
++      values={values}
++      filters={filters}
++      selectionTexts={Object.fromEntries(rows.map((pick) => [pick.id, selectionCell(pick, view)]))}
++      breadcrumbs={[
++        { label: 'Draft', href: '/draft' },
++        { label: year },
++      ]}
++    />
++  );
++
+   return (
+     <>
+       <Breadcrumbs items={[
+diff --git a/src/app/draft/page.tsx b/src/app/draft/page.tsx
+index 99d5f307..c9bbd9ef 100644
+--- a/src/app/draft/page.tsx
++++ b/src/app/draft/page.tsx
+@@ -6,6 +6,8 @@ import { getSiteSettings } from '@/db/queries/site-settings';
+ import { DRAFT_CATEGORIES, FATHER_SON_LABEL } from '@/lib/draft-categories';
+ import { formatNumber } from '@/lib/format';
+ import { pageMetadata } from '@/lib/seo';
++import { DraftIndexDesign } from '@/components/site-design/pages/DraftIndexDesign';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ export const dynamic = 'force-dynamic';
+ 
+@@ -32,6 +34,11 @@ export default async function DraftPage() {
+   }
+   const years = [...byYear.values()].sort((a, b) => b.year - a.year);
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <DraftIndexDesign design={design} intro={settings.pageIntros.draft} years={years} />
++  );
++
+   return (
+     <>
+       <div className="page-header">
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index f5883194..8f4c8379 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -19,6 +19,8 @@ import {
+   homeSection, homeSectionRows, visibleHomeSections, type HomeSectionId,
+ } from '@/lib/site-settings';
+ import { websiteSchema } from '@/lib/structured-data';
++import { HomeDesign } from '@/components/site-design/pages/HomeDesign';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ // Historical data changes only when an import runs. The one exception is
+ // "From the vault", which is deliberately random: this window is also how
+@@ -83,6 +85,22 @@ export default async function HomePage() {
+       : Promise.resolve({ definition: record, rows: [] }),
+   ]);
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <HomeDesign
++      design={design}
++      visible={visible}
++      record={record}
++      overview={overview}
++      vault={vault}
++      homeRecord={homeRecord}
++      searchPlaceholders={settings.searchPlaceholdersAfl}
++      searchInterval={settings.searchPlaceholderInterval}
++      searchAnimation={settings.searchPlaceholderAnimation}
++      websiteSchema={websiteSchema(HOME_DESCRIPTION)}
++    />
++  );
++
+   const sections: Record<HomeSectionId, React.ReactNode> = {
+     stats: (
+       <div className="stat-strip">
+diff --git a/src/app/players/[slug]/matches/page.tsx b/src/app/players/[slug]/matches/page.tsx
+index ff68e4d9..0fba2012 100644
+--- a/src/app/players/[slug]/matches/page.tsx
++++ b/src/app/players/[slug]/matches/page.tsx
+@@ -19,6 +19,8 @@ import {
+ } from '@/lib/format';
+ import { firstValue, parsePage, parseSeason } from '@/lib/params';
+ import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
++import { PlayerMatchesDesign } from '@/components/site-design/pages/PlayerMatchesDesign';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ // Paging lives here rather than on the profile so that the profile
+ // itself stays free of searchParams and can be served from the full
+@@ -87,6 +89,26 @@ export default async function PlayerMatchesPage({
+ 
+   const profilePath = playerPath(player.slug, player.id);
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <PlayerMatchesDesign
++      design={design}
++      player={player}
++      matches={matches}
++      page={page}
++      pageSize={PAGE_SIZE}
++      season={seasonFilter}
++      sort={sort}
++      dir={dir}
++      profilePath={profilePath}
++      breadcrumbs={[
++        { label: 'Players', href: '/players' },
++        { label: player.displayName, href: profilePath },
++        { label: 'Match log' },
++      ]}
++    />
++  );
++
+   return (
+     <>
+       <Breadcrumbs items={[
+diff --git a/src/app/players/[slug]/page.tsx b/src/app/players/[slug]/page.tsx
+index b944accb..5b597719 100644
+--- a/src/app/players/[slug]/page.tsx
++++ b/src/app/players/[slug]/page.tsx
+@@ -49,6 +49,8 @@ import {
+ import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+ import { coachSlug, honourTeamSlug } from '@/lib/slugs';
+ import { playerSchema } from '@/lib/structured-data';
++import { PlayerProfileDesign } from '@/components/site-design/pages/PlayerProfileDesign';
++import { getEffectiveSiteDesign } from '@/lib/site-design';
+ 
+ // Player careers are historical and change only when an import runs.
+ // This page deliberately reads no searchParams: doing so would force
+@@ -229,6 +231,45 @@ export default async function PlayerPage({
+   const partialDisposals =
+     player.disposals !== null && player.disposalsRecordedGames < player.games;
+ 
++  const design = await getEffectiveSiteDesign();
++  if (design !== 'classic') return (
++    <PlayerProfileDesign
++      design={design}
++      player={player}
++      clubs={clubs}
++      seasons={seasons}
++      brownlow={brownlow}
++      matches={matches}
++      matchPageSize={MATCH_PAGE_SIZE}
++      honours={honours}
++      draftHistory={draftHistory}
++      family={family}
++      coachingCareer={coachingCareer}
++      coachOrganizations={coachOrganizations}
++      afterSirenEvents={afterSirenEvents}
++      lede={careerSentence(player)}
++      stillPlaying={stillPlaying}
++      partialDisposals={partialDisposals}
++      captaincyByClub={captaincyByClub}
++      coachingCareerPath={coachingCareerPath}
++      playerSchema={playerSchema({
++        name: player.displayName,
++        path: playerPath(player.slug, player.id),
++        dob: player.dob,
++        dobDisputed: player.dobDisputed,
++        debutSeason: player.debutSeason,
++        finalSeason: player.finalSeason,
++        clubs: clubs.map((c) => ({ name: c.clubName, slug: c.clubSlug })),
++        description: careerSentence(player),
++      })}
++      breadcrumbs={[
++        { label: 'Players', href: '/players' },
++        { label: player.displayName },
++      ]}
++      draftNotes={Object.fromEntries(draftHistory.map((d) => [d.id, draftNotes(d)]))}
++    />
++  );
++
+   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
+ 
+   sections.push({

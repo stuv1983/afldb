@@ -398,6 +398,37 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   opacity: 1;
 }
 
+/* V-4: a placeholder that ever meets the edge of its field ends in an ellipsis, never a cut
+   letter (the field is `width: 100%` of a 420px form on wide screens). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-input {
+  text-overflow: ellipsis;
+}
+
+/* V-2: the field row holds the input and, on narrow screens only, a visible submit button.
+   Wide screens show the input alone (Enter submits, no JavaScript needed). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-field {
+  display: block;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-submit {
+  display: none;
+}
+
+/* P2-F8 (V-2/V-4): on a tablet the wordmark, tagline, search, theme toggle and Tools button
+   cannot share one row without squeezing the field (834px: a 229px box for a 219px placeholder).
+   Between the phone layout (760px and below) and 1024px the actions drop to a row of their own,
+   right-aligned as before, so the field keeps its full 420px and the same placeholder fits. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar {
+    flex-wrap: wrap;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions {
+    flex: 1 1 100%;
+  }
+}
+
 /* The existing ThemeToggle, enlarged to a 44px target and drawn in ink. */
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-actions .theme-toggle {
   flex: 0 0 44px;
@@ -732,9 +763,44 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     font-size: 17px;
   }
 
-  /* The visible label is the prompt here; an echoing placeholder is redundant. */
+  /* The visible label is the prompt here; an echoing placeholder is redundant (V-2: the label
+     carries the same words, so the placeholder stays hidden and the submit button is visible). */
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-input::placeholder {
     color: transparent;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-field {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-field .ds-ca-search-input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-submit {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 88px;
+    height: 48px;
+    padding: 0 16px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ds-ca-chrome-ink);
+    background: var(--ds-ca-chrome-bg);
+    border: 1px solid var(--ds-ca-rule);
+    border-radius: 0;
+    cursor: pointer;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-search-submit:hover {
+    box-shadow: inset 0 0 0 1px var(--ds-ca-chrome-ink);
   }
 
   /* The archive nav moves into the drawer, which becomes a full-width ink panel. */
@@ -786,4 +852,964 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-trail-list {
     font-size: 12px;
   }
+}
+
+/* ==========================================================================
+   Page bodies (AFLDB-ISSUE-388 P2, plan 12.1-12.5): the five public pages that
+   have a Club Archive presentation. Markup comes from
+   src/components/site-design/club-archive/pages/ and the shared primitives; every
+   class is `ds-`. Specificity: each rule below is at least (0,4,0); where it must
+   beat an element rule above (`.ds-main h2`, `.ds-main thead th`, `.ds-main p a`)
+   it carries an extra class so no rule relies on source order.
+
+   Statistics: a hatched "not rec." cell (`[data-not-recorded]`, StatValue) and a
+   key under each table; a recorded zero is plain ink.
+
+   Season record (SeasonCards, plan 12.3): ONE media query with a default. Cards
+   are the default and the table is `display: none`; from 900px the table shows
+   and the cards are `display: none`. Neither width hides both.
+   ========================================================================== */
+
+/* One trail (plan 12.4): the page renders its own Breadcrumbs, so the shell's
+   section trail is hidden whenever the frame holds a page presentation. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"]:has([data-ds-page]) [data-ds-trail] {
+  display: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page {
+  display: block;
+  min-width: 0;
+}
+
+/* Breadcrumbs (the Classic component, so the trail and its JSON-LD are Classic's). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-crumbs {
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-crumbs nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.45rem;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-crumbs nav > span {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-crumbs nav a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-crumbs nav a:hover {
+  color: var(--accent-hover);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-crumbs nav [aria-current="page"] {
+  color: var(--text);
+}
+
+/* Page head: a catalogue line, the title, a lede. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-head {
+  max-width: 52rem;
+  margin: 0 0 2rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-kicker {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-head h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-clubline {
+  margin: 0 0 0.9rem;
+  font-size: 17px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-lede {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-lede-small {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-prewrap {
+  white-space: pre-wrap;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-links {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Buttons (a link or a button; ink, or quiet for navigation). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-ca-chrome-ink);
+  text-decoration: none;
+  background: var(--ds-ca-chrome-bg);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-button:hover {
+  color: var(--ds-ca-chrome-ink);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--ds-ca-chrome-ink);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-button.ds-ca-button-quiet {
+  font-size: 15px;
+  color: var(--text);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-button.ds-ca-button-quiet:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+  box-shadow: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-more {
+  margin: 1rem 0 0;
+}
+
+/* Home: the page's own search, the "Try" links, the figures strip, the split row. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-hero {
+  max-width: 56rem;
+  margin-bottom: 2.5rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-home-search {
+  max-width: 40rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-field-label {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-home-field {
+  display: flex;
+  gap: 8px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-home-input {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  background: var(--ds-ca-input);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-home-input::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-home-field .ds-ca-button {
+  flex: 0 0 auto;
+  min-width: 88px;
+  height: 48px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  font-size: 15px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-try-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-split > div {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3rem;
+  }
+}
+
+/* Figures strip: labelled totals (home counts, a player's career). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1px;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figure {
+  min-width: 0;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figure dt {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figure dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figure .ds-ca-figure-note {
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-notice {
+  max-width: 52rem;
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 15px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+}
+
+/* Sections: an ink rule over an `h2` and a mono note. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-section {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.9rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-section h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-section-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-classic {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ds-ca-rule);
+}
+
+/* Biography facts and ruled lists. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0 2rem;
+  max-width: 62rem;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fact {
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fact.ds-ca-fact-wide {
+  grid-column: 1 / -1;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fact dt {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fact-note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-list {
+  max-width: 62rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Catalogue cards (a club, a draft, a browse destination, a draft year). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-filed {
+  margin: 0 0 2rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-cards.ds-ca-cards-wide {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] a.ds-ca-card:hover {
+  color: var(--text);
+  text-decoration: none;
+  border-color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-card .ds-ca-card-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-card .ds-ca-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-card .ds-ca-card-meta {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* Ledger rows (home: "From the vault"). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ledger-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ledger-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fixture {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ledger-note,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-when {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ledger-figures {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-score {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small marks: an absent non-statistic value, a muted word, a badge, a club era. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-absent {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-muted {
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0 0.4em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid currentcolor;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-era {
+  margin-left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+/* Statistic tables: a focusable scroll region around a catalogue table. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-table-block {
+  max-width: 100%;
+  margin: 0 0 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-table-scroll {
+  /* The containing block for the absolutely positioned `.visually-hidden` "not recorded"
+     text in the cells; without it that text escapes the scroll region and widens the page (P2-F6). */
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A table's visible note sits above its scroll region, in a <figure>, so a table wider than the region can never
+   clip it (P2-F001). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-table-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-table-figure .ds-table-note {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* Above the phone breakpoint the long text columns wrap, so a wide text table fits its region (P2-F001). Numeric
+   columns and the header cells stay nowrap; on a phone the region scrolls instead (ruling I-6). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table td[data-ds-col="player"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table td[data-ds-col="club"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table td[data-ds-col="origin"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table td[data-ds-col="signing"] {
+    white-space: normal;
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table thead th {
+  padding: 0.6rem 0.8rem;
+  text-align: start;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table td,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table tbody th {
+  padding: 0.55rem 0.8rem;
+  text-align: start;
+  vertical-align: baseline;
+  font-weight: 400;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table [data-ds-align="end"],
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table .ds-ca-num {
+  text-align: end;
+}
+
+/* `RouteSortHeader` sets `all: unset` inline on its link, which also removes the focus ring. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-table thead th a:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-table tr.ds-ca-group th {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-count {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Not recorded: a hatched mono cell, in every table, card and figure. Never a zero. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page [data-not-recorded] {
+  display: inline-block;
+  min-width: 2.4em;
+  padding: 0 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.8125em;
+  font-weight: 400;
+  text-align: center;
+  color: var(--text-muted);
+  background: repeating-linear-gradient(45deg, var(--ds-ca-hatch-a) 0 10px, var(--ds-ca-hatch-b) 10px 20px);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-nr-key {
+  margin: 0.6rem 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-nr-key-glyph {
+  display: inline-block;
+  padding: 0 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: repeating-linear-gradient(45deg, var(--ds-ca-hatch-a) 0 10px, var(--ds-ca-hatch-b) 10px 20px);
+}
+
+/* Season record: cards by default, the table from 900px (ONE media query, plan 12.3). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-variant[data-ds-variant="table"] {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-variant[data-ds-variant="table"] {
+    display: block;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-variant[data-ds-variant="cards"] {
+    display: none;
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-card {
+  position: relative; /* contains the `.visually-hidden` "not recorded" text (P2-F6) */
+  margin: 0 0 12px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-card .ds-season-card-title {
+  margin: 0;
+  padding: 10px 14px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ds-ca-chrome-ink);
+  background: var(--ds-ca-chrome-bg);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-card-title a {
+  color: var(--ds-ca-chrome-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-season-card-title a:focus-visible {
+  outline-color: var(--ds-ca-chrome-ink);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-card-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  background: var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-card-pair {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 14px 10px;
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-card-pair:has([data-ds-col="club"]) {
+  grid-column: 1 / -1;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-card-pair .ds-card-label {
+  margin: 0 0 0.15rem;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-card-pair .ds-card-value {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-card-pair .ds-card-value[data-ds-kind="brownlow"] {
+  font-size: 1rem;
+}
+
+/* Lineage strip: one boxed step per club name, the clubs with picks in view drawn heavy. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-lineage-panel {
+  margin: 0 0 1.75rem;
+  padding: 16px 20px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem 2.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  box-sizing: border-box;
+  min-width: 11rem;
+  max-width: 100%;
+  padding: 0.7rem 1rem;
+  background: var(--bg);
+  border: 1px dashed var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-step[aria-current="true"] {
+  padding: calc(0.7rem - 1px) calc(1rem - 1px);
+  background: var(--bg-raised);
+  border: 2px solid var(--text);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-step + .ds-lineage-step::before {
+  content: "\2192";
+  content: "\2192" / "";
+  position: absolute;
+  top: 50%;
+  left: -1.7rem;
+  width: 1.2rem;
+  font-family: var(--font-mono);
+  text-align: center;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-era,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage {
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-lineage-step + .ds-lineage-step::before {
+    content: "\2193";
+    content: "\2193" / "";
+    top: -1.6rem;
+    left: 1rem;
+    transform: none;
+  }
+}
+
+/* Draft year: year navigation, category tabs (the Classic nav, restyled), filters, pager, empty state. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-year-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.25rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs {
+  margin: 0 0 1.25rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs nav > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs nav > div > span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  font-size: 15px;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs nav a:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs nav a[aria-current="page"] {
+  color: var(--ds-ca-chrome-ink);
+  background: var(--ds-ca-chrome-bg);
+  border-color: var(--ds-ca-chrome-bg);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-tabs nav a span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-filters {
+  margin: 0 0 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-filters details {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-filters summary {
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-filters input:not([type="checkbox"]):not([type="radio"]),
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-filters select {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--ds-ca-input);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pager nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 1rem 0 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pager .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pager a.btn:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pager .btn[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  background: var(--bg-raised);
+  border: 1px dashed var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-ca-empty h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
 }

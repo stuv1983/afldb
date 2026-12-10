@@ -1,10 +1,28 @@
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { prerender } from 'react-dom/static';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { formatClubIdentity, ClubIdentity } from '@/components/site-design/primitives/ClubIdentity';
+import { DsStatTable } from '@/components/site-design/primitives/DsStatTable';
+import { LineageStrip } from '@/components/site-design/primitives/LineageStrip';
+import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
+import { PinnedColumnTable } from '@/components/site-design/primitives/PinnedColumnTable';
 import { RoundLabel } from '@/components/site-design/primitives/RoundLabel';
-import { StatValue } from '@/components/site-design/primitives/StatValue';
+import { SeasonCards } from '@/components/site-design/primitives/SeasonCards';
+import { StatGroupSwitcher } from '@/components/site-design/primitives/StatGroupSwitcher';
+import { StatValue, type StatGlyph } from '@/components/site-design/primitives/StatValue';
+import type { DsColumn } from '@/components/site-design/primitives/table-model';
+import {
+  addToCompare,
+  clearCompare,
+  compareIdsAfterAdd,
+  getCompareServerSnapshot,
+  getCompareSnapshot,
+  subscribeCompare,
+} from '@/components/site-design/stats-desk/compare-store';
 import type { ClubIdentityFields } from '@/db/queries/clubs';
+import { buildClubLineage, hasClubLineage, type LineageClub } from '@/lib/club-lineage';
 import {
   aflDbRoundAside,
   awardPath,
@@ -26,6 +44,7 @@ import {
   playerPath,
   shouldShowUnmatched,
 } from '@/lib/format';
+import { COMPARE_TRAY_STORAGE_KEY, parseCompareTray } from '@/lib/site-nav-model';
 import {
   isOversizedCanonicalId,
   MAX_INT4_ID,
@@ -510,7 +529,18 @@ vi.mock('@/db/queries/clubs', () => {
     { id: 14, name: 'Western Bulldogs', abbreviation: 'WB', firstSeason: 1997, lastSeason: null },
     { id: 15, name: 'Undated FC', abbreviation: 'UFC', firstSeason: null, lastSeason: null },
   ];
-  return { getClubIdentityMap: async () => new Map(clubs.map((club) => [club.id, club])) };
+  const slugs: Record<number, string> = {
+    11: 'brisbane-bears',
+    12: 'brisbane-lions',
+    13: 'footscray',
+    14: 'western-bulldogs',
+    15: 'undated-fc',
+  };
+  return {
+    getAllClubsCached: async () => [],
+    getClubIdentityMap: async () => new Map(clubs.map((club) => [club.id, club])),
+    getClubIdBySlugMap: async () => new Map(clubs.map((club): [string, number] => [slugs[club.id], club.id])),
+  };
 });
 
 describe('StatValue (not recorded versus zero)', () => {
@@ -612,5 +642,394 @@ describe('RoundLabel', () => {
 
   it('a missing source round renders the not-recorded dash, never an invented round', () => {
     expect(renderToStaticMarkup(RoundLabel({ roundRaw: null, matchRoundNumber: 4 }))).toBe(NOT_RECORDED);
+  });
+});
+
+// ---- AFLDB-ISSUE-388 P2 S1 A1: ClubIdentity by slug, table primitives, lineage, compare store ----
+
+describe('ClubIdentity by slug (plan I-5)', () => {
+  const byId = async (clubId: number) => renderToStaticMarkup(await ClubIdentity({ clubId }));
+  const bySlug = async (clubSlug: string | null, fallback: string | null, variant?: 'name' | 'abbrev' | 'name-era') =>
+    renderToStaticMarkup(await ClubIdentity({ clubSlug, fallback, variant }));
+
+  it('a known slug renders exactly what the by-id path renders', async () => {
+    expect(await bySlug('brisbane-bears', 'ignored')).toBe(await byId(11));
+    expect(await bySlug('brisbane-lions', null)).toBe(await byId(12));
+    expect(await bySlug('footscray', null)).toBe('<span>Footscray</span>');
+    expect(await bySlug('western-bulldogs', null)).toBe('<span>Western Bulldogs</span>');
+    expect(await bySlug('brisbane-bears', null, 'abbrev')).toBe('<abbr title="Brisbane Bears">BB</abbr>');
+    expect(await bySlug('brisbane-lions', null, 'name-era')).toBe('<span>Brisbane Lions (from 1997)</span>');
+  });
+
+  it('Bears and Lions, Footscray and Western Bulldogs stay distinct by slug', async () => {
+    const rendered = await Promise.all(
+      ['brisbane-bears', 'brisbane-lions', 'footscray', 'western-bulldogs'].map((slug) => bySlug(slug, null)),
+    );
+    expect(new Set(rendered).size).toBe(4);
+  });
+
+  it('an unknown slug renders the fallback text, never a guessed name', async () => {
+    expect(await bySlug('no-such-club', 'Old Name FC')).toBe('<span>Old Name FC</span>');
+    expect(await bySlug(null, 'Row Club Name')).toBe('<span>Row Club Name</span>');
+  });
+
+  it('an unknown or null slug with a null fallback renders nothing', async () => {
+    expect(await bySlug('no-such-club', null)).toBe('');
+    expect(await bySlug(null, null)).toBe('');
+  });
+
+  it('SPIKE: react-dom/static prerender renders a parent containing the async ClubIdentity', async () => {
+    // Worker A2's parity harness depends on this: presentations with an async ClubIdentity
+    // child render under `prerender` in this vitest setup (server-only stubbed).
+    async function Parent() {
+      await Promise.resolve();
+      return createElement(
+        'p',
+        null,
+        createElement(ClubIdentity, { clubId: 11 }),
+        createElement(ClubIdentity, { clubSlug: 'footscray', fallback: null, variant: 'abbrev' }),
+        createElement(ClubIdentity, { clubSlug: 'gone', fallback: 'Row Name' }),
+      );
+    }
+    const { prelude } = await prerender(createElement(Parent));
+    const reader = prelude.getReader();
+    const decoder = new TextDecoder();
+    let html = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      html += decoder.decode(value, { stream: true });
+    }
+    expect(html).toBe('<p><span>Brisbane Bears</span><abbr title="Footscray">FOO</abbr><span>Row Name</span></p>');
+  });
+});
+
+describe('design table primitives (plan 12.1, 12.3)', () => {
+  type Row = { season: number; club: string; goals: number | null; behinds: number | null; disposals: number | null; votes: string };
+  const rows: Row[] = [
+    { season: 2019, club: 'Richmond', goals: 0, behinds: null, disposals: 25, votes: '12' },
+    { season: 2020, club: 'Richmond', goals: null, behinds: 3, disposals: 0, votes: 'Not collected' },
+  ];
+  const columns: DsColumn<Row>[] = [
+    { key: 'season', label: 'Season', kind: 'text', render: (r) => r.season, rowHeader: true },
+    { key: 'club', label: 'Club', kind: 'text', render: (r) => r.club },
+    { key: 'goals', label: 'Goals', abbr: 'G', group: 'Scoring', kind: 'stat', value: (r) => r.goals },
+    { key: 'behinds', label: 'Behinds', abbr: 'B', group: 'Scoring', kind: 'stat', value: (r) => r.behinds },
+    { key: 'disposals', label: 'Disposals', abbr: 'D', group: 'Ball use', kind: 'stat', value: (r) => r.disposals },
+    { key: 'votes', label: 'Brownlow votes', group: 'Ruck & votes', kind: 'brownlow', render: (r) => r.votes },
+  ];
+  const common = { columns, rows, rowKey: (r: Row) => r.season, ariaLabel: 'Season table', glyph: 'nr' as StatGlyph };
+
+  const rowHtml = (html: string, key: number) =>
+    new RegExp(`<tr[^>]*data-ds-row="${key}"[^>]*>([\\s\\S]*?)</tr>`).exec(html)![1];
+  const cellHtml = (row: string, key: string) =>
+    new RegExp(`<(td|th)\\b[^>]*data-ds-col="${key}"[^>]*>([\\s\\S]*?)</\\1>`).exec(row)![2];
+
+  it('NotRecordedKey names the same visible glyph StatValue shows, and carries no not-recorded marker', () => {
+    for (const glyph of ['dash', 'nr', 'not-rec'] as const) {
+      const shown = /aria-hidden="true">([^<]*)</.exec(renderToStaticMarkup(StatValue({ value: null, glyph })))![1];
+      const key = renderToStaticMarkup(NotRecordedKey({ glyph }));
+      expect(key).toContain(`<span class="ds-nr-key-glyph">${shown}</span> means not recorded`);
+      expect(key).not.toContain('data-not-recorded');
+    }
+  });
+
+  it('DsStatTable is a focusable named scroll region; stat cells use StatValue, 0 prints 0', () => {
+    const html = renderToStaticMarkup(DsStatTable(common));
+    expect(html).toContain('role="region"');
+    expect(html).toContain('tabindex="0"');
+    expect(html).toContain('aria-label="Season table"');
+    expect(html).toContain('data-ds-scroll=""');
+    expect(html).toContain('data-ds-nr-key');
+    const r2019 = rowHtml(html, 2019);
+    expect(cellHtml(r2019, 'goals')).toBe('<span>0</span>');
+    expect(cellHtml(r2019, 'behinds')).toContain('data-not-recorded');
+    expect(cellHtml(r2019, 'behinds')).toContain('>n/r<');
+    expect(cellHtml(r2019, 'behinds')).toContain('<span class="visually-hidden">not recorded</span>');
+    const r2020 = rowHtml(html, 2020);
+    expect(cellHtml(r2020, 'disposals')).toBe('<span>0</span>');
+    expect(cellHtml(r2020, 'goals')).toContain('data-not-recorded');
+    expect(cellHtml(r2020, 'season')).toBe('2020');
+    expect((html.match(/data-ds-row="/g) ?? []).length).toBe(2);
+  });
+
+  it('a table note sits outside the scroll region as a figcaption, so a wide table can never clip it (P2-F001)', () => {
+    const note = 'Each pick number belongs to its own draft.';
+    const html = renderToStaticMarkup(DsStatTable({ ...common, caption: note }));
+    expect(html).not.toContain('<caption');
+    expect(html.split(note).length - 1).toBe(1);
+    expect(html).toContain(`<figure class="ds-table-figure"><figcaption class="ds-table-note">${note}</figcaption><div class="ds-table-scroll"`);
+    expect(html.indexOf(note)).toBeLessThan(html.indexOf('data-ds-scroll'));
+    const bare = renderToStaticMarkup(DsStatTable(common));
+    expect(bare).not.toContain('<figure');
+    expect(bare).not.toContain('figcaption');
+  });
+
+  it('a Brownlow cell prints its text verbatim and never goes through StatValue', () => {
+    const html = renderToStaticMarkup(DsStatTable(common));
+    expect(cellHtml(rowHtml(html, 2019), 'votes')).toBe('12');
+    const none = cellHtml(rowHtml(html, 2020), 'votes');
+    expect(none).toBe('Not collected');
+    expect(none).not.toContain('data-not-recorded');
+    expect(none).not.toContain('visually-hidden');
+    expect(html).toContain('data-ds-kind="brownlow"');
+  });
+
+  it('PinnedColumnTable: pinned row header, and the group colspans plus spanning cells equal the column count', () => {
+    const html = renderToStaticMarkup(PinnedColumnTable(common));
+    const body = rowHtml(html, 2019);
+    expect(body).toMatch(/<th scope="row"[^>]*data-ds-pin=""[^>]*data-ds-col="season"|<th scope="row"[^>]*data-ds-col="season"[^>]*data-ds-pin=""/);
+    expect((html.match(/data-ds-pin=/g) ?? []).length).toBe(1 + rows.length); // the head cell + one pinned cell per body row
+    expect(html).toContain('ds-pinned-table');
+    const head = /<thead>([\s\S]*?)<\/thead>/.exec(html)![1];
+    const groupRow = /<tr>([\s\S]*?)<\/tr>/.exec(head)![1];
+    const groupSpans = [...groupRow.matchAll(/<th scope="colgroup" colSpan="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(groupSpans).toEqual([2, 1, 1]);
+    const spanning = (groupRow.match(/rowSpan="2"/g) ?? []).length;
+    expect(groupSpans.reduce((a, b) => a + b, 0) + spanning).toBe(columns.length);
+    expect(groupRow).toContain('data-ds-group-head="Scoring"');
+    const bodyHeads = [...html.matchAll(/<th scope="row"/g)].length;
+    expect(bodyHeads).toBe(rows.length);
+  });
+
+  it('StatGroupSwitcher: no client JS, one table, first radio checked, a unique name per instance', () => {
+    const html = renderToStaticMarkup(StatGroupSwitcher({ ...common, id: 'a' }));
+    expect(html).toContain('data-ds-groups=""');
+    const radios = [...html.matchAll(/<input[^>]*type="radio"[^>]*>/g)].map((m) => m[0]);
+    expect(radios).toHaveLength(3);
+    expect(radios.map((r) => /value="([^"]*)"/.exec(r)![1])).toEqual(['Scoring', 'Ball use', 'Ruck & votes'].map((g) => g.replace('&', '&amp;')));
+    expect(radios.map((r) => r.includes('checked=""'))).toEqual([true, false, false]);
+    expect(new Set(radios.map((r) => /name="([^"]*)"/.exec(r)![1])).size).toBe(1);
+    expect(html.match(/<table\b/g)).toHaveLength(1);
+    expect(html).not.toContain('<script');
+    const other = renderToStaticMarkup(StatGroupSwitcher({ ...common, id: 'b' }));
+    expect(/name="([^"]*)"/.exec(other)![1]).not.toBe(/name="([^"]*)"/.exec(html)![1]);
+    expect((html.match(/data-ds-group-caption="/g) ?? []).length).toBe(3);
+  });
+
+  it('StatGroupSwitcher: Season and Club carry no group, every stat column sits in exactly one group', () => {
+    const html = renderToStaticMarkup(StatGroupSwitcher({ ...common, id: 'a' }));
+    const groupsByColumn = new Map<string, Set<string>>();
+    for (const m of html.matchAll(/<(?:td|th)\b[^>]*>/g)) {
+      const col = /data-ds-(?:col|head)="([^"]*)"/.exec(m[0])?.[1];
+      if (col === undefined) continue;
+      const group = /data-ds-group-of="([^"]*)"/.exec(m[0])?.[1];
+      const set = groupsByColumn.get(col) ?? new Set<string>();
+      if (group !== undefined) set.add(group);
+      groupsByColumn.set(col, set);
+    }
+    expect([...groupsByColumn.get('season')!]).toEqual([]);
+    expect([...groupsByColumn.get('club')!]).toEqual([]);
+    for (const column of columns.filter((c) => c.kind === 'stat')) {
+      expect([...groupsByColumn.get(column.key)!], column.key).toEqual([column.group]);
+    }
+    // The Brownlow column is grouped too, and never rendered through StatValue.
+    const votes = cellHtml(rowHtml(html, 2020), 'votes');
+    expect(votes).toBe('Not collected');
+  });
+
+  it('SeasonCards: one card per row, both variants present, null shows "not rec." with hidden text, 0 prints 0, ids unique', () => {
+    const html = renderToStaticMarkup(SeasonCards({ ...common, glyph: 'not-rec', id: 'sc' }));
+    const cardsAt = html.indexOf('data-ds-variant="cards"');
+    const tableAt = html.indexOf('data-ds-variant="table"');
+    expect(tableAt).toBeGreaterThanOrEqual(0);
+    expect(cardsAt).toBeGreaterThan(tableAt);
+    const tableHtml = html.slice(tableAt, cardsAt);
+    const cardsHtml = html.slice(cardsAt);
+    expect((cardsHtml.match(/<article\b/g) ?? []).length).toBe(rows.length);
+    expect(cardsHtml).toContain('<dl class="ds-card-pairs">');
+    for (const part of [tableHtml, cardsHtml]) {
+      // goals 2020 and behinds 2019 are null; nothing else is.
+      expect((part.match(/data-not-recorded/g) ?? []).length).toBe(2);
+      expect((part.match(/aria-hidden="true">not rec\.</g) ?? []).length).toBe(2);
+      expect((part.match(/<span class="visually-hidden">not recorded<\/span>/g) ?? []).length).toBe(2);
+      expect(part).toContain('<span>0</span>');
+      expect(part).toContain('data-ds-nr-key');
+    }
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
+    const card2020 = /<article[^>]*data-ds-row="2020"[^>]*>([\s\S]*?)<\/article>/.exec(cardsHtml)![1];
+    expect(card2020).toMatch(/<dd[^>]*data-ds-col="disposals"[^>]*><span>0<\/span><\/dd>/);
+    expect(card2020).toMatch(/<dd[^>]*data-ds-col="votes"[^>]*>Not collected<\/dd>/);
+  });
+});
+
+describe('buildClubLineage and LineageStrip (plan I-8, 12.2)', () => {
+  const club = (
+    id: number,
+    slug: string,
+    name: string,
+    firstSeason: number | null,
+    lastSeason: number | null,
+    currentIdentityId: number,
+    succession: string,
+    successorRelation: string | null = null,
+    successorSlug: string | null = null,
+  ): LineageClub => ({
+    id, slug, name, firstSeason, lastSeason, currentIdentityId, succession, successorRelation, successorSlug,
+  });
+  const clubs: LineageClub[] = [
+    club(2, 'brisbane-bears', 'Brisbane Bears', 1987, 1996, 2, 'merged', 'merged_into', 'brisbane-lions'),
+    club(3, 'brisbane-lions', 'Brisbane Lions', 1997, 2026, 3, 'current'),
+    club(7, 'fitzroy', 'Fitzroy', 1897, 1996, 7, 'merged', 'merged_into', 'brisbane-lions'),
+    club(8, 'footscray', 'Footscray', 1925, 1996, 24, 'renamed'),
+    club(14, 'kangaroos', 'Kangaroos', 1999, 2007, 16, 'renamed'),
+    club(16, 'north-melbourne', 'North Melbourne', 1925, 2026, 16, 'current'),
+    club(19, 'south-melbourne', 'South Melbourne', 1897, 1981, 21, 'relocated'),
+    club(21, 'sydney', 'Sydney', 1982, 2026, 21, 'current'),
+    club(22, 'university', 'University', 1908, 1914, 22, 'defunct', 'folded', null),
+    club(24, 'western-bulldogs', 'Western Bulldogs', 1997, 2026, 24, 'current'),
+  ];
+  const trail = (id: number, source: readonly LineageClub[] = clubs) =>
+    buildClubLineage(source, id).map((step) => `${step.clubSlug}:${step.kind}`);
+
+  it('Bears and Fitzroy lead to Lions, the same list from any of the three', () => {
+    const expected = ['fitzroy:merger', 'brisbane-bears:merger', 'brisbane-lions:current'];
+    expect(trail(2)).toEqual(expected);
+    expect(trail(3)).toEqual(expected);
+    expect(trail(7)).toEqual(expected);
+    const fromBears = buildClubLineage(clubs, 2);
+    expect(fromBears.map((s) => s.subject)).toEqual([false, true, false]);
+    expect(fromBears.map((s) => s.current)).toEqual([false, false, true]);
+    expect(fromBears.map((s) => s.clubId)).toEqual([7, 2, 3]);
+  });
+
+  it('Footscray renames to Western Bulldogs; the two stay distinct ids and never join Bears or Lions', () => {
+    expect(trail(8)).toEqual(['footscray:rename', 'western-bulldogs:current']);
+    expect(trail(24)).toEqual(['footscray:rename', 'western-bulldogs:current']);
+    expect(trail(8).join()).not.toContain('brisbane');
+    expect(trail(2).join()).not.toContain('bulldogs');
+  });
+
+  it('South Melbourne relocates to Sydney, which is its own current identity', () => {
+    expect(trail(19)).toEqual(['south-melbourne:relocation', 'sydney:current']);
+    expect(trail(21)).toEqual(['south-melbourne:relocation', 'sydney:current']);
+  });
+
+  it('Kangaroos is an interim name inside North Melbourne, never a successor: current stays last', () => {
+    expect(trail(14)).toEqual(['kangaroos:interim', 'north-melbourne:current']);
+    expect(trail(16)).toEqual(['kangaroos:interim', 'north-melbourne:current']);
+  });
+
+  it('University has no successor: a single step that says it folded, and no lineage to show', () => {
+    const steps = buildClubLineage(clubs, 22);
+    expect(steps.map((s) => `${s.clubSlug}:${s.kind}`)).toEqual(['university:defunct']);
+    expect(hasClubLineage(steps)).toBe(false);
+    expect(renderToStaticMarkup(LineageStrip({ steps }))).toBe('');
+  });
+
+  it('an unknown club is an empty lineage', () => {
+    expect(buildClubLineage(clubs, 999)).toEqual([]);
+  });
+
+  it('a successorSlug that is not a club that is its own current identity omits the link', () => {
+    // 'footscray' is an identity whose current identity is another club; 'no-such-club' is no club.
+    for (const successorSlug of ['footscray', 'no-such-club']) {
+      const orphan = club(30, 'orphan', 'Orphan', 1900, 1910, 30, 'merged', 'merged_into', successorSlug);
+      expect(trail(30, [...clubs, orphan])).toEqual(['orphan:merger']);
+    }
+  });
+
+  it('null years stay null and sort last among earlier names', () => {
+    const undated = club(31, 'undated', 'Undated', null, null, 24, 'renamed');
+    const steps = buildClubLineage([...clubs, undated], 24);
+    expect(steps.map((s) => s.clubSlug)).toEqual(['footscray', 'undated', 'western-bulldogs']);
+    expect(steps[1].firstSeason).toBeNull();
+    expect(steps[1].lastSeason).toBeNull();
+  });
+
+  it('LineageStrip: ordered trail, a text label per kind, the subject marked, null years render nothing', () => {
+    const html = renderToStaticMarkup(LineageStrip({ steps: buildClubLineage(clubs, 2) }));
+    const at = (text: string) => html.indexOf(text);
+    expect(at('Fitzroy')).toBeGreaterThanOrEqual(0);
+    expect(at('Fitzroy')).toBeLessThan(at('Brisbane Bears'));
+    expect(at('Brisbane Bears')).toBeLessThan(at('Brisbane Lions'));
+    expect(html).toContain('<span class="ds-lineage-kind">merged</span>');
+    expect(html).toContain('<span class="ds-lineage-kind">current</span>');
+    expect(html).toContain('<span class="ds-lineage-era">1987–1996</span>');
+    expect(html).toContain('<span class="ds-lineage-era">1897–1996</span>');
+    expect(html).toContain('<span class="ds-lineage-era">1997–2026</span>');
+    expect((html.match(/aria-current="true"/g) ?? []).length).toBe(1);
+    expect(/<li[^>]*aria-current="true"[^>]*>[\s\S]*?Brisbane Bears/.test(html)).toBe(true);
+
+    const withNulls = renderToStaticMarkup(
+      LineageStrip({
+        steps: [
+          { clubId: 1, clubSlug: 'a', name: 'Alpha', firstSeason: null, lastSeason: null, kind: 'rename', current: false, subject: false },
+          { clubId: 2, clubSlug: 'b', name: 'Beta', firstSeason: null, lastSeason: 1996, kind: 'rename', current: false, subject: false },
+          { clubId: 3, clubSlug: 'c', name: 'Gamma', firstSeason: 1997, lastSeason: null, kind: 'current', current: true, subject: true },
+        ],
+      }),
+    );
+    expect(withNulls.match(/ds-lineage-era/g)).toHaveLength(2);
+    expect(withNulls).toContain('<span class="ds-lineage-era">to 1996</span>');
+    expect(withNulls).toContain('<span class="ds-lineage-era">from 1997</span>');
+    expect(withNulls).not.toMatch(/\b0\b|null|undefined|NaN/);
+  });
+});
+
+describe('compare store (plan I-9, 12.2)', () => {
+  function stubBrowser(initial?: string) {
+    const store = new Map<string, string>();
+    if (initial !== undefined) store.set(COMPARE_TRAY_STORAGE_KEY, initial);
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => void store.set(key, value),
+        removeItem: (key: string) => void store.delete(key),
+      },
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+    return store;
+  }
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps the tray key and the numeric-ids-only, at-most-two contract of parseCompareTray', () => {
+    expect(COMPARE_TRAY_STORAGE_KEY).toBe('afldb-compare');
+    expect(compareIdsAfterAdd([], 5)).toEqual([5]);
+    expect(compareIdsAfterAdd([5], 7)).toEqual([5, 7]);
+  });
+
+  it('adding a third id drops the OLDER one', () => {
+    expect(compareIdsAfterAdd([5, 7], 9)).toEqual([7, 9]);
+    expect(compareIdsAfterAdd([7, 9], 5)).toEqual([9, 5]);
+  });
+
+  it('an id already in the tray stays where it is; non-numeric or non-canonical values change nothing', () => {
+    expect(compareIdsAfterAdd([5, 7], 5)).toEqual([5, 7]);
+    for (const bad of ['5', 'abc', 0, -3, 1.5, NaN, null, undefined, {}, 2_147_483_648]) {
+      expect(compareIdsAfterAdd([5], bad), String(bad)).toEqual([5]);
+    }
+  });
+
+  it('addToCompare writes the shared key, parses back through parseCompareTray, and notifies subscribers', () => {
+    const store = stubBrowser();
+    const listener = vi.fn();
+    const unsubscribe = subscribeCompare(listener);
+    expect(getCompareSnapshot()).toBeNull();
+    expect(addToCompare(5)).toEqual([5]);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(addToCompare(7)).toEqual([5, 7]);
+    expect(addToCompare(9)).toEqual([7, 9]);
+    expect(store.get(COMPARE_TRAY_STORAGE_KEY)).toBe('[7,9]');
+    expect(parseCompareTray(getCompareSnapshot())).toEqual([7, 9]);
+    expect(listener).toHaveBeenCalledTimes(3);
+    clearCompare();
+    expect(store.has(COMPARE_TRAY_STORAGE_KEY)).toBe(false);
+    expect(listener).toHaveBeenCalledTimes(4);
+    unsubscribe();
+    addToCompare(1);
+    expect(listener).toHaveBeenCalledTimes(4);
+  });
+
+  it('a stored garbage value is replaced, not merged; the server snapshot never reads storage', () => {
+    const store = stubBrowser('not json');
+    expect(addToCompare(3)).toEqual([3]);
+    expect(store.get(COMPARE_TRAY_STORAGE_KEY)).toBe('[3]');
+    expect(getCompareServerSnapshot()).toBeNull();
   });
 });

@@ -1,0 +1,2644 @@
+{
+  "at": "2026-12-10T11:51:35.160Z",
+  "runTag": "afldb-issue388-p2",
+  "failures": 0,
+  "results": [
+    {
+      "route": "home",
+      "path": "/",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      }
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      }
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-martin-leslie",
+      "path": "/players/martin-leslie-9175/matches",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-martin-leslie",
+      "path": "/players/martin-leslie-9175/matches",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-martin-leslie",
+      "path": "/players/martin-leslie-9175/matches",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-jack-dyer",
+      "path": "/players/jack-dyer-6244/matches",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-jack-dyer",
+      "path": "/players/jack-dyer-6244/matches",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-jack-dyer",
+      "path": "/players/jack-dyer-6244/matches",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft",
+      "path": "/draft",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "draft",
+      "path": "/draft",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "draft",
+      "path": "/draft",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "draft-1986",
+      "path": "/draft/1986",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft-1986",
+      "path": "/draft/1986",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft-1986",
+      "path": "/draft/1986",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft-1996",
+      "path": "/draft/1996",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 200,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft-1996",
+      "path": "/draft/1996",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 200,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft-1996",
+      "path": "/draft/1996",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 200,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "unmatched",
+      "path": "/afldb-design-check-404",
+      "design": "footy-record",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "footy-record": {
+        "status": 404,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 404,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "unmatched",
+      "path": "/afldb-design-check-404",
+      "design": "stats-desk",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "stats-desk": {
+        "status": 404,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 404,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "unmatched",
+      "path": "/afldb-design-check-404",
+      "design": "club-archive",
+      "equal": {
+        "status": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "club-archive": {
+        "status": 404,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 404,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      }
+    }
+  ]
+}

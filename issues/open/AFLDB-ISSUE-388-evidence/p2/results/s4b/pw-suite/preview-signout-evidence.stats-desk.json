@@ -1,0 +1,27 @@
+{
+  "signOut": {
+    "design": "stats-desk",
+    "baseURL": "http://localhost:3891",
+    "host": "localhost:3891",
+    "pageUrl": "http://localhost:3891/",
+    "buildId": "K_sKmxamlXNh-TyOppDcZ",
+    "browser": {
+      "name": "chromium",
+      "version": "151.0.7922.34"
+    },
+    "afldbEnv": "development",
+    "loopbackOnly": true,
+    "landedOn": "/admin/login",
+    "cookiesCleared": true,
+    "linkNavigationWasSoft": true,
+    "witnessAbsent": true
+  },
+  "guard": {
+    "allowedHosts": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "abortedRequests": 0,
+    "abortedHosts": []
+  }
+}

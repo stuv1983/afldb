@@ -507,7 +507,11 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   outline-color: var(--ds-fr-bar-focus);
 }
 
-/* The search form: a labelled input with an ink submit button. */
+/* The search form: a labelled input with an ink submit button. The input and button
+   padding is kept small on purpose (V-4): at 390 the placeholder "Find a player or ask a
+   question" must fit whole beside the button. Width and padding are tried before copy,
+   and the phone input text is one step smaller (17px; the tablet and desktop 18px stays),
+   because padding alone leaves under 10px of slack at 390. The copy is unchanged. */
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search {
   grid-column: 1 / -1;
   display: flex;
@@ -542,9 +546,9 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   width: auto;
   height: 3.125rem;
   min-height: 0;
-  padding: 0 0.875rem;
+  padding: 0 0.5rem;
   font-family: var(--font-sans);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   color: var(--text);
   background: var(--bg-raised);
   border: 2px solid var(--text);
@@ -561,7 +565,7 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-go {
   flex: 0 0 auto;
   margin-left: -2px;
-  padding: 0 1.1rem;
+  padding: 0 0.65rem;
   font-family: var(--font-serif);
   font-size: 1.125rem;
   font-weight: 700;
@@ -647,6 +651,7 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row input {
     height: 3.25rem;
+    font-size: 1.125rem;
   }
 
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar {
@@ -846,4 +851,945 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border-width: 2px;
+}
+
+/* ==========================================================================
+   Page presentations (AFLDB-ISSUE-388 P2): home, player profile, player match
+   log, draft index, draft year. Every rule starts with the wrapper prefix and
+   `.ds-page` (0,5,0), so it out-ranks the page-body element rules above
+   (`.ds-main h1` is 0,5,1 only for the properties it sets; the heading and
+   link rules here carry one more class) without relying on source order.
+   Colours come only from the tokens, so the two dark paths follow the same
+   rules; the hatched not-recorded cell and the opaque pinned cells read
+   `--bg`, `--bg-subtle` and `--border-strong`.
+   ========================================================================== */
+
+/* Masthead of a page: kicker, display heading, editorial standfirst ---------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-masthead {
+  padding-bottom: 1rem;
+  border-bottom: 4px double var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-kicker {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-kicker a {
+  color: inherit;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-masthead h1,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-masthead-compact h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-lede {
+  max-width: 46rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--ds-font-editorial);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-prewrap {
+  white-space: pre-wrap;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-links {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-muted {
+  color: var(--text-faint);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-notice {
+  max-width: 46rem;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--accent);
+}
+
+/* Sections: a heavy ink rule, a condensed heading -------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-section {
+  margin-top: 2.25rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-section > h2,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-section-head h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-section-count {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-section-note {
+  max-width: 46rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-empty {
+  margin-top: 1rem;
+  padding: 1rem 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-empty h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-more {
+  margin: 1rem 0 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-embed {
+  margin-top: 2.25rem;
+}
+
+/* Small marks: flags, result letters, the lettered club tag ---------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-flag {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-muted);
+  border: 1px solid currentColor;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-flag-warn {
+  color: var(--loss);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-result {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-result[data-outcome='W'] {
+  color: var(--win);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-result[data-outcome='L'] {
+  color: var(--loss);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-result[data-outcome='D'] {
+  color: var(--draw);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-club {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-tag {
+  display: inline-block;
+  min-width: 1.9rem;
+  margin-right: 0.5rem;
+  padding: 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-tag:empty {
+  display: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-tag abbr {
+  text-decoration: none;
+}
+
+/* Career figures: big condensed numbers over small labels ------------------ */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-career {
+  margin-top: 1.25rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 3px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 0.6rem 0.75rem 0.7rem 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures dt {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures dd.ds-fr-figure-note {
+  order: 2;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures dd [data-not-recorded] {
+  font-size: 1.5rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-figures {
+  margin-top: 1.5rem;
+}
+
+/* On-this-page links -------------------------------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-jump-label {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Biography facts and honours ---------------------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-facts {
+  margin: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-facts > div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-facts dt {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-facts dd {
+  margin: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-fact-note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-honours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-honours li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2.5rem;
+}
+
+/* Tables: ruled, condensed head, hatched not-recorded cells ------------------ */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-block {
+  margin-top: 0.5rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-scroll {
+  /* The containing block for the absolutely positioned `.visually-hidden` "not recorded"
+     text in the cells; without it that text escapes the scroll region and widens the page (P2-F6). */
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table th,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: baseline;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+/* A table's visible note sits above its scroll region, in a <figure>, so a table wider than the region can never
+   clip it (P2-F001). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-note {
+  padding: 0 0 0.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  white-space: normal;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table thead th {
+  vertical-align: bottom;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-top: 3px solid var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table thead th[data-ds-group-head] {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  border-top: 3px solid var(--text);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table thead tr + tr th {
+  border-top: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table thead th abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table [data-ds-align='end'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table .ds-th-end {
+  text-align: right;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table [data-ds-align='center'] {
+  text-align: center;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table tbody tr:hover td,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table tbody tr:hover th[scope='row'] {
+  background: var(--bg-subtle);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table tbody th[scope='row'] {
+  font-weight: 600;
+  text-align: left;
+}
+
+/* A statistic that was never recorded: hatched cell, quiet glyph. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table td:has([data-not-recorded]),
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures dd:has([data-not-recorded]) {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--border) 4px 5px);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page [data-not-recorded] {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-nr-key {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-nr-key-glyph {
+  display: inline-block;
+  padding: 0 0.45rem;
+  color: var(--text-faint);
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--border) 4px 5px);
+}
+
+/* Footy Record's pinned first column. The scroll region is the focusable named
+   stop; the pinned cells are opaque so scrolling cells never show through, and
+   the head corner sits above them. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-pinned-table {
+  border-collapse: separate;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-pinned-table [data-ds-pin],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-pinned-table .ds-th-pin {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg);
+  box-shadow: 1px 0 0 var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-pinned-table thead [data-ds-pin],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-pinned-table thead .ds-th-pin {
+  z-index: 3;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-pinned-table tbody tr:hover [data-ds-pin] {
+  background: var(--bg-subtle);
+}
+
+/* Sort links keep a focus ring although Classic's sort control sets `all: unset` inline. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table th a:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table th a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table th a:hover {
+  color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-plain td {
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-plain td[data-ds-align='end'] {
+  white-space: nowrap;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table td[data-ds-col='player'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table td[data-ds-col='club'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table td[data-ds-col='signing'] {
+  min-width: 10rem;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-group-row th {
+  padding-top: 0.9rem;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg-subtle);
+  border-top: 2px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-group-count {
+  margin-left: 0.6rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Home ----------------------------------------------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-hero {
+  padding-bottom: 1.5rem;
+  border-bottom: 4px double var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 40rem;
+  margin: 1.25rem 0 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-label {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-row {
+  display: flex;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 3.25rem;
+  min-height: 0;
+  padding: 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  color: var(--text);
+  background: var(--bg-raised);
+  border: 2px solid var(--text);
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-row input::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-go,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-button {
+  flex: 0 0 auto;
+  padding: 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--text);
+  border: 2px solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-go {
+  margin-left: -2px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-go:hover,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-button:hover {
+  color: var(--text-invert);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-button-quiet {
+  color: var(--text);
+  background: transparent;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-try-label {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-try ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-chip {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-chip:hover {
+  color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 2rem;
+  border-top: 3px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-panel {
+  margin-top: 2rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-row .ds-fr-panel {
+  margin-top: 1.25rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-panel h2,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-panel-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-panel-lede,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-record section > p:first-of-type {
+  max-width: 40rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--ds-font-editorial);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger-main,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger-figures {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger-figures {
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger-note,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger-when {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-ledger-score {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-record a {
+  color: var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.7rem 0;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse-link:hover .ds-fr-browse-label {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse-label {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse-meta {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* Draft index and draft year --------------------------------------------------- */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-year-link {
+  display: block;
+  padding: 0.6rem 0 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-year-link h3 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-year-link:hover h3 {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-year-counts {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-draft-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-years-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-years-nav span[aria-disabled='true'] {
+  color: var(--text-faint);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-categories {
+  margin-top: 1rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-categories a {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--text);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-categories a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-categories a[aria-current='page'] {
+  color: var(--bg);
+  background: var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-filters {
+  margin: 0.5rem 0 1rem;
+}
+
+/* Two columns and the desktop scale ------------------------------------------- */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-search-row input {
+    font-size: 1.125rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures > div {
+    padding-right: 1rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-figures dd {
+    font-size: 2.75rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-draft-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-pair {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-col + .ds-fr-home-col {
+    padding-left: 2rem;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-home-col:first-child {
+    padding-right: 2rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Desktop draft picks (P2-F11): the table is no longer held at its max-content width and the "Drafted from" cell
+     wraps like Player, Club and Signing, so Age and Games sit inside the region. Below 1000 px (phone and tablet)
+     the table keeps its max-content width and scrolls in its region (ruling I-6). */
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page [data-ds-table='picks'] .ds-table {
+    min-width: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page [data-ds-table='picks'] .ds-table td[data-ds-col='originClub'] {
+    min-width: 10rem;
+    white-space: normal;
+  }
 }

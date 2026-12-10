@@ -6,6 +6,8 @@ import { getSiteSettings } from '@/db/queries/site-settings';
 import { DRAFT_CATEGORIES, FATHER_SON_LABEL } from '@/lib/draft-categories';
 import { formatNumber } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { DraftIndexDesign } from '@/components/site-design/pages/DraftIndexDesign';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,6 +33,11 @@ export default async function DraftPage() {
     byYear.set(c.draftYear, summary);
   }
   const years = [...byYear.values()].sort((a, b) => b.year - a.year);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <DraftIndexDesign design={design} intro={settings.pageIntros.draft} years={years} />
+  );
 
   return (
     <>

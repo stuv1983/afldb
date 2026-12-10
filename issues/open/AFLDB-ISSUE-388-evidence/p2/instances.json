@@ -1,0 +1,215 @@
+{
+  "at": "2026-12-10T09:13:52.960Z",
+  "db": "afldb_dev",
+  "leslie": [
+    {
+      "id": 9175,
+      "slug": "martin-leslie",
+      "route_slug": "martin-leslie-9175",
+      "draft_year": 1986,
+      "draft_type": "National",
+      "pick_number": 1,
+      "club_slug": "brisbane-bears"
+    }
+  ],
+  "dyer": [
+    {
+      "id": 6244,
+      "slug": "jack-dyer"
+    }
+  ],
+  "d1986": [
+    {
+      "picks": 71,
+      "unlinked": 39,
+      "no_club": 0
+    }
+  ],
+  "clubs": [
+    {
+      "id": 2,
+      "slug": "brisbane-bears",
+      "name": "Brisbane Bears",
+      "first_season": 1987,
+      "last_season": 1996,
+      "current_identity_id": 2,
+      "current_slug": "brisbane-bears",
+      "succession": "merged"
+    },
+    {
+      "id": 3,
+      "slug": "brisbane-lions",
+      "name": "Brisbane Lions",
+      "first_season": 1997,
+      "last_season": 2026,
+      "current_identity_id": 3,
+      "current_slug": "brisbane-lions",
+      "succession": "current"
+    },
+    {
+      "id": 7,
+      "slug": "fitzroy",
+      "name": "Fitzroy",
+      "first_season": 1897,
+      "last_season": 1996,
+      "current_identity_id": 7,
+      "current_slug": "fitzroy",
+      "succession": "merged"
+    },
+    {
+      "id": 8,
+      "slug": "footscray",
+      "name": "Footscray",
+      "first_season": 1925,
+      "last_season": 1996,
+      "current_identity_id": 24,
+      "current_slug": "western-bulldogs",
+      "succession": "renamed"
+    },
+    {
+      "id": 12,
+      "slug": "greater-western-sydney",
+      "name": "Greater Western Sydney",
+      "first_season": 2012,
+      "last_season": 2026,
+      "current_identity_id": 12,
+      "current_slug": "greater-western-sydney",
+      "succession": "current"
+    },
+    {
+      "id": 14,
+      "slug": "kangaroos",
+      "name": "Kangaroos",
+      "first_season": 1999,
+      "last_season": 2007,
+      "current_identity_id": 16,
+      "current_slug": "north-melbourne",
+      "succession": "renamed"
+    },
+    {
+      "id": 16,
+      "slug": "north-melbourne",
+      "name": "North Melbourne",
+      "first_season": 1925,
+      "last_season": 2026,
+      "current_identity_id": 16,
+      "current_slug": "north-melbourne",
+      "succession": "current"
+    },
+    {
+      "id": 19,
+      "slug": "south-melbourne",
+      "name": "South Melbourne",
+      "first_season": 1897,
+      "last_season": 1981,
+      "current_identity_id": 21,
+      "current_slug": "sydney",
+      "succession": "relocated"
+    },
+    {
+      "id": 21,
+      "slug": "sydney",
+      "name": "Sydney",
+      "first_season": 1982,
+      "last_season": 2026,
+      "current_identity_id": 21,
+      "current_slug": "sydney",
+      "succession": "current"
+    },
+    {
+      "id": 22,
+      "slug": "university",
+      "name": "University",
+      "first_season": 1908,
+      "last_season": 1914,
+      "current_identity_id": 22,
+      "current_slug": "university",
+      "succession": "defunct"
+    },
+    {
+      "id": 24,
+      "slug": "western-bulldogs",
+      "name": "Western Bulldogs",
+      "first_season": 1997,
+      "last_season": 2026,
+      "current_identity_id": 24,
+      "current_slug": "western-bulldogs",
+      "succession": "current"
+    }
+  ],
+  "relations": [
+    {
+      "from_org": "university",
+      "relation": "folded",
+      "to_org": null,
+      "effective_season": 1915
+    },
+    {
+      "from_org": "brisbane-bears",
+      "relation": "merged_into",
+      "to_org": "brisbane-lions",
+      "effective_season": 1997
+    },
+    {
+      "from_org": "fitzroy",
+      "relation": "merged_into",
+      "to_org": "brisbane-lions",
+      "effective_season": 1997
+    }
+  ],
+  "lionsFirstDraftYear": [
+    {
+      "first_year": 1996
+    }
+  ],
+  "cold": [
+    {
+      "route_slug": "alex-witherden-359",
+      "rn": "2001"
+    },
+    {
+      "route_slug": "maurie-sheahan-9360",
+      "rn": "2002"
+    },
+    {
+      "route_slug": "don-gross-3851",
+      "rn": "2003"
+    },
+    {
+      "route_slug": "chris-dawes-2756",
+      "rn": "2004"
+    },
+    {
+      "route_slug": "percy-scown-10426",
+      "rn": "2005"
+    },
+    {
+      "route_slug": "ryan-schoenmakers-11592",
+      "rn": "2006"
+    },
+    {
+      "route_slug": "tom-morrow-12622",
+      "rn": "2007"
+    },
+    {
+      "route_slug": "george-bell-4869",
+      "rn": "2008"
+    },
+    {
+      "route_slug": "orazio-fantasia-10131",
+      "rn": "2009"
+    },
+    {
+      "route_slug": "oscar-allen-10138",
+      "rn": "2010"
+    },
+    {
+      "route_slug": "steven-lawrence-12092",
+      "rn": "2011"
+    },
+    {
+      "route_slug": "jim-thoms-7199",
+      "rn": "2012"
+    }
+  ]
+}

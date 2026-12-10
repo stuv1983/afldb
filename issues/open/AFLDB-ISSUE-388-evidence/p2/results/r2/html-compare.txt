@@ -1,0 +1,18 @@
+home             cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+player           cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+club             cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+season           cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+search-no-match  cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:false baseP10:false
+about            cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+privacy          cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+unmatched        cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+aflw             cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:false baseP10:false
+beta             cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:false baseP10:false
+admin-login      cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:false baseP10:false
+player-leslie    cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:4/4 candP10:null baseP10:null
+matches-dyer     cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:null baseP10:null
+matches-leslie   cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:null baseP10:null
+draft            cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:null baseP10:null
+draft-1986       cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:null baseP10:null
+draft-1996       cand=base(declared links removed):true exact:false links cand/base:5/4 fontPreload cand/base:0/0 candP10:null baseP10:null
+search renders: 2; blocked: 0
