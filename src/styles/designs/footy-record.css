@@ -1780,4 +1780,16 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-browse {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  /* Desktop draft picks (P2-F11): the table is no longer held at its max-content width and the "Drafted from" cell
+     wraps like Player, Club and Signing, so Age and Games sit inside the region. Below 1000 px (phone and tablet)
+     the table keeps its max-content width and scrolls in its region (ruling I-6). */
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page [data-ds-table='picks'] .ds-table {
+    min-width: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page [data-ds-table='picks'] .ds-table td[data-ds-col='originClub'] {
+    min-width: 10rem;
+    white-space: normal;
+  }
 }

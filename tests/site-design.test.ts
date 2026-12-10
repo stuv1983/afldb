@@ -997,6 +997,26 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(sdCompoundedPageClasses(`${SD_FRAME_PREFIX}.ds-page { color: red; }`)).toEqual([`line 1: [data-site-design].ds-page`]);
   });
 
+  it('Footy Record releases the draft picks table from max-content and wraps "Drafted from" only at 1000 px and wider (P2-F11)', () => {
+    // Phone (390) and tablet (834) keep the max-content table scrolling in its region (ruling I-6), so every rule
+    // aimed at the picks table must sit inside the desktop media query.
+    const hits: { selector: string; media: string | null; decls: Record<string, string> }[] = [];
+    parseCss(sdCss('footy-record')).walkRules((rule) => {
+      if (!rule.selector.includes("[data-ds-table='picks']")) return;
+      const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+      const media = parent?.type === 'atrule' && parent.name === 'media' ? (parent.params ?? null) : null;
+      const decls: Record<string, string> = {};
+      rule.walkDecls((d) => {
+        decls[d.prop] = d.value;
+      });
+      hits.push({ selector: sdNorm(rule.selector), media, decls });
+    });
+    expect(hits.length).toBe(2);
+    for (const hit of hits) expect(hit.media, hit.selector).toBe('(min-width: 1000px)');
+    expect(hits.find((h) => h.selector.endsWith('.ds-table'))?.decls['min-width']).toBe('0');
+    expect(hits.find((h) => h.selector.endsWith("td[data-ds-col='originClub']"))?.decls['white-space']).toBe('normal');
+  });
+
   it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {
     const p = sdPrefix('stats-desk');
     const css = [

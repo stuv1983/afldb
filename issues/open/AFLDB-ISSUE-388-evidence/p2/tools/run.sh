@@ -153,7 +153,12 @@ case "$PHASE" in
     bad=0
     [ ! -e "$S" ] && echo "secret dir: absent" || { echo "secret dir: PRESENT"; bad=1; }
     [ ! -e "$C/repo/tests/admin-nav/.auth/state.json" ] && echo "browser state: absent" || { echo "browser state: PRESENT"; bad=1; }
-    leftovers="$(find "$OUT" "$C/repo/test-results" -type f \( -name '*.har' -o -name '*.webm' -o -name 'trace*.zip' -o -name 'state.json' -o -name 'admin.*' \) 2>/dev/null | wc -l)"
+    # P2-F12: search only directories that still exist (test-results was just removed; find on it exits 1 under pipefail)
+    dirs=(); for d in "$OUT" "$C/repo/test-results"; do [ -d "$d" ] && dirs+=("$d"); done
+    leftovers=0
+    if [ "${#dirs[@]}" -gt 0 ]; then
+      leftovers="$(find "${dirs[@]}" -type f \( -name '*.har' -o -name '*.webm' -o -name 'trace*.zip' -o -name 'state.json' -o -name 'admin.*' \) | wc -l)"
+    fi
     echo "trace, video, HAR, state or admin.* files left under out/: $leftovers"; [ "$leftovers" = 0 ] || bad=1
     exit "$bad" ;;
   *) echo "unknown phase $PHASE"; exit 2 ;;
