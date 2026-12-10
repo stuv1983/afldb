@@ -111,6 +111,12 @@ No `/mnt/ssd/afldb-i388-*` path remains. The shared `/tmp/playwright-transform-c
 cleanup. Evidence copied to `results/dev/`: driver outputs and the workstation execute console; the isolated cluster's role
 listing is excluded.
 
+## Admin 21 deactivation (owner, after E8)
+
+The owner deactivated admin 21 through `/admin/admins`: audit row `admin.deactivated` at 22:11:59.767Z, actor the owner's
+account, target id 21, reason recorded. Read-only census afterwards (`results/dev/admin21-census-after-deactivation.json`,
+`--expect after-deactivation`): PASS; disabled, 83 sessions, 0 not revoked, 0 active; audit rows kept.
+
 ## Not done here
 
 Production; the D-R1b CAND6 re-pin; ISSUE-332 G0b; ISSUE-351; any readiness flip or design save.
