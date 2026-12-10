@@ -1,0 +1,44 @@
+/* styles | Classic font fallback faces copied verbatim from next font google
+   Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain. */
+
+/* ==========================================================================
+   AFLDB-ISSUE-391. Classic's three families are self-hosted with next/font/local
+   (src/lib/classic-fonts.ts), whose own fallback metrics are computed from the
+   font file and differ from the ones next/font/google used (for example
+   IBM Plex Sans size-adjust 101.13% against 101.17%). So that Classic renders
+   exactly as before, including before a web font has loaded, every Classic
+   call sets `adjustFontFallback: false` and names these faces as its
+   fallback, and the faces below repeat next/font/google's values for these
+   families unchanged (Next.js 16.3.1, get-fallback-font-override-metrics,
+   the same values the earlier builds emitted). Do not rename them: the
+   `--font-newsreader`, `--font-plex-sans` and `--font-plex-mono` values read
+   `'<family>', '<family> Fallback'`. No site design uses these names
+   (tests/site-design.test.ts, F-001).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local("Times New Roman");
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  line-gap-override: 0.00%;
+  size-adjust: 105.48%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  src: local("Arial");
+  ascent-override: 101.32%;
+  descent-override: 27.18%;
+  line-gap-override: 0.00%;
+  size-adjust: 101.17%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  src: local("Arial");
+  ascent-override: 76.16%;
+  descent-override: 20.43%;
+  line-gap-override: 0.00%;
+  size-adjust: 134.59%;
+}

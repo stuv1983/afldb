@@ -4,9 +4,9 @@
 # Site design fonts (AFLDB-ISSUE-388 P1b, plan 3.8)
 
 `src/lib/site-design-fonts.ts` declares these files with `next/font/local`, so building a site
-design downloads nothing (ISSUE-391 no longer applies to these eight families). Classic's three
-calls (Newsreader, IBM Plex Sans, IBM Plex Mono in `src/app/layout.tsx`) are unchanged and still
-use `next/font/google`; ISSUE-391 stays open for them.
+design downloads nothing (ISSUE-391 no longer applies to these eight families). Since ISSUE-391
+Classic's three families (Newsreader, IBM Plex Sans, IBM Plex Mono) are self-hosted the same way, in
+`src/lib/classic-fonts.ts` with their files in `../classic/`; no build downloads a font.
 
 Every file is either a **byte-identical Google subset** (the exact latin-subset file the previous
 `next/font/google` build downloaded) or an **unmodified upstream** release file. No file was edited,
