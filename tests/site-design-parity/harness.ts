@@ -1,0 +1,159 @@
+// tests | Render and extraction harness for the site design parity suite
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+import { prerender } from 'react-dom/static';
+
+import type { PageDesign } from '@/components/site-design/pages/types';
+import { NOT_RECORDED } from '@/lib/format';
+
+import { DRAFT_INDEX_FULL, DRAFT_YEAR_EMPTY, DRAFT_YEAR_FULL, HOME_FULL, HOME_HIDDEN } from './fixtures-draft';
+import {
+  PLAYER_MATCHES_EMPTY, PLAYER_MATCHES_FULL, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, cellRef,
+} from './fixtures-player';
+import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from './html';
+import type { Cell, Extraction, Fixture, RouteCases, RouteId } from './model';
+import { nav, state } from './state';
+
+export const FIXTURES: Fixture[] = [
+  HOME_FULL, HOME_HIDDEN, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, PLAYER_MATCHES_FULL, PLAYER_MATCHES_EMPTY,
+  DRAFT_INDEX_FULL, DRAFT_YEAR_FULL, DRAFT_YEAR_EMPTY,
+];
+
+type Page = (props: unknown) => Promise<React.ReactNode>;
+const PAGES: Record<RouteId, () => Promise<Page>> = {
+  home: async () => (await import('@/app/page')).default as Page,
+  'player-profile': async () => (await import('@/app/players/[slug]/page')).default as Page,
+  'player-matches': async () => (await import('@/app/players/[slug]/matches/page')).default as Page,
+  'draft-index': async () => (await import('@/app/draft/page')).default as Page,
+  'draft-year': async () => (await import('@/app/draft/[year]/page')).default as Page,
+};
+
+/** Invokes the page's default export under the mocked resolver and prerenders the tree (async components allowed). */
+export async function renderRoute(fixture: Fixture, design: 'classic' | PageDesign): Promise<string> {
+  nav.notFound = 0;
+  nav.redirects.length = 0;
+  fixture.apply();
+  state.design = design;
+  const page = await PAGES[fixture.route]();
+  const { prelude } = await prerender(await page(fixture.props()));
+  return new Response(prelude).text();
+}
+
+/** Column keys by header label, read by position on the Classic side. */
+const COL_BY_LABEL: Record<string, string> = {
+  G: 'goals', B: 'behinds', K: 'kicks', HB: 'handballs', D: 'disposals', M: 'marks', T: 'tackles', HO: 'hitouts',
+  '#': 'careerGameNo', Age: 'draftAge', Games: 'careerGames', BV: 'brownlowVotes',
+};
+const headerKey = (text: string): string | undefined => COL_BY_LABEL[text.replace(/[^A-Za-z#]/g, '')];
+
+const kindOf = (text: string): Cell['kind'] => {
+  const t = clean(text);
+  return t === NOT_RECORDED ? 'null' : t === '0' ? 'zero' : 'value';
+};
+
+const jsonLdOf = (root: HNode): unknown[] => findAll(root, (n) => n.tag === 'script' && n.attrs.type === 'application/ld+json')
+  .map((s) => JSON.parse(textOf(s)) as unknown);
+
+const common = (root: HNode): Pick<Extraction, 'h1' | 'jsonLd' | 'headings'> => ({
+  h1: findAll(root, (n) => n.tag === 'h1').map((n) => clean(textOf(n))),
+  jsonLd: jsonLdOf(root),
+  headings: findAll(root, (n) => n.tag === 'h2').map((n) => clean(textOf(n))),
+});
+
+const rowsOf = (table: HNode): HNode[] => findAll(table, (n) => n.tag === 'tr' && closest(n, (p) => p.tag === 'tbody') !== null)
+  .filter((tr) => !hasClass(tr, 'draft-group'));
+const cellsOf = (tr: HNode): HNode[] => tr.children.filter((c): c is HNode => typeof c !== 'string' && (c.tag === 'td' || c.tag === 'th'));
+const headersOf = (table: HNode): string[] => {
+  const head = findFirst(table, (n) => n.tag === 'thead');
+  const tr = head && findFirst(head, (n) => n.tag === 'tr');
+  return tr ? cellsOf(tr).map((c) => clean(textOf(c))) : [];
+};
+const hrefId = (cell: HNode, prefix: string): string => {
+  const href = findFirst(cell, (n) => n.tag === 'a')?.attrs.href ?? '';
+  return href.startsWith(prefix) ? href.slice(prefix.length) : href;
+};
+
+/** The Classic render, reduced the way plan 12.1 defines: statistic cells by header position, whole-text detector. */
+export function extractClassic(html: string, fixture: Fixture): Extraction {
+  const root = parseHtml(html);
+  const out: Extraction = { ...common(root), cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
+  const tables = findAll(root, (n) => n.tag === 'table');
+  const push = (table: string, row: string, col: string, text: string): void => {
+    if (col === 'brownlowVotes') out.brownlow[`${table}|${row}`] = clean(text);
+    else out.cells.push({ table, row, col, kind: kindOf(text), variant: '' });
+  };
+
+  for (const table of tables) {
+    const headers = headersOf(table);
+    const has = (label: string): boolean => headers.some((h) => clean(h).replace(/[^A-Za-z#]/g, '') === label);
+    let name: 'seasons' | 'matches' | 'picks' | null = null;
+    if (has('Season') && has('GM')) name = 'seasons';
+    else if ((has('Opponent') && has('Score')) || has('#')) name = 'matches';
+    else if (hasClass(table, 'draft-table')) name = 'picks';
+    if (!name) continue;
+    const keys = fixture.rowKeys?.() ?? [];
+    rowsOf(table).forEach((tr, i) => {
+      const cells = cellsOf(tr);
+      const row = name === 'seasons' ? clean(textOf(findFirst(cells[0], (n) => n.tag === 'a') ?? cells[0]))
+        : name === 'matches' ? hrefId(cells[headers.some((h) => headerKey(h) === 'careerGameNo') ? 1 : 0], '/matches/') : (keys[i] ?? String(i));
+      cells.forEach((cell, c) => {
+        const col = headerKey(headers[c] ?? '');
+        if (col) push(name, row, col, textOf(cell));
+      });
+    });
+  }
+
+  // The career strip: best games live in the biography table, the career disposals and Brownlow in the stat strip.
+  for (const th of findAll(root, (n) => n.tag === 'th' && n.attrs.scope === 'row' && n.parent !== null)) {
+    const label = clean(textOf(th));
+    const col = label === 'Best game (goals)' ? 'bestGoalsGame' : label === 'Best game (disposals)' ? 'bestDisposalsGame' : null;
+    if (!col) continue;
+    const siblings = cellsOf(th.parent!);
+    push('career', 'career', col, textOf(siblings[siblings.indexOf(th) + 1]));
+  }
+  for (const stat of findAll(root, (n) => n.tag === 'div' && hasClass(n, 'stat'))) {
+    const label = clean(textOf(findFirst(stat, (n) => hasClass(n, 'label')) ?? stat));
+    const value = findFirst(stat, (n) => hasClass(n, 'value'));
+    if (!value) continue;
+    if (label === 'Disposals') push('career', 'career', 'disposals', textOf(value));
+    if (label === 'Brownlow votes') push('career', 'career', 'brownlowVotes', textOf(value));
+  }
+  return out;
+}
+
+const variantOf = (n: HNode): string => closest(n, (p) => 'data-ds-variant' in p.attrs)?.attrs['data-ds-variant'] ?? '';
+
+/** A design render, reduced through the hook contract: `data-ds-table`, `data-ds-row`, `data-ds-col`, `data-not-recorded`. */
+export function extractDesign(html: string): Extraction {
+  const root = parseHtml(html);
+  const out: Extraction = { ...common(root), cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
+  out.pageIds = findAll(root, (n) => 'data-ds-page' in n.attrs).map((n) => n.attrs['data-ds-page']);
+  for (const cell of findAll(root, (n) => 'data-ds-col' in n.attrs)) {
+    const rowNode = closest(cell, (p) => 'data-ds-row' in p.attrs) ?? (('data-ds-row' in cell.attrs) ? cell : null);
+    const tableNode = closest(cell, (p) => 'data-ds-table' in p.attrs);
+    if (!rowNode || !tableNode) throw new Error(`a [data-ds-col] cell sits outside a [data-ds-row] / [data-ds-table]: ${cell.attrs['data-ds-col']}`);
+    const col = cell.attrs['data-ds-col'];
+    const table = tableNode.attrs['data-ds-table'];
+    const row = rowNode.attrs['data-ds-row'];
+    const marked = 'data-not-recorded' in cell.attrs || findFirst(cell, (n) => 'data-not-recorded' in n.attrs) !== undefined;
+    if (col === 'brownlowVotes') {
+      out.brownlow[`${table}|${row}`] = clean(textOf(cell, { skipHidden: true }));
+      if (marked) out.brownlowMarked.push(`${table}|${row}`);
+      continue;
+    }
+    const kind: Cell['kind'] = marked ? 'null' : clean(textOf(cell, { skipHidden: true })) === '0' ? 'zero' : 'value';
+    out.cells.push({ table, row, col, kind, variant: variantOf(cell) });
+  }
+  return out;
+}
+
+/** Cells of one kind as sorted `table|row|col`, optionally for one variant. */
+export const refs = (cells: Cell[], kind: Cell['kind'], variant?: string): string[] => cells
+  .filter((c) => c.kind === kind && (variant === undefined || c.variant === variant))
+  .map(cellRef).sort();
+
+/** The heading list a design must cover: Classic's, minus declared omissions, with declared renames applied. */
+export function expectedHeadings(classic: string[], cases: Exclude<RouteCases, 'todo'>): string[] {
+  return classic
+    .filter((h) => !(cases.omittedHeadings ?? []).includes(h))
+    .map((h) => cases.renamedHeadings?.[h] ?? h);
+}

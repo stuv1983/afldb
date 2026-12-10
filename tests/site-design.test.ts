@@ -1534,3 +1534,92 @@ describe('Classic fonts module (AFLDB-ISSUE-391)', () => {
   });
 });
 // ---- END P1b CSS scope and token cases ----
+
+// ---- P2 page branch invariants (AFLDB-ISSUE-388 P2, plan 12.1 (a), R6-388-05) ----
+// Retained static guard, no Git and no baseline copy: each converted page may only gain the resolver call and ONE
+// conditional return to its design presentation, after its data loading and redirects and before the Classic return.
+// Presentation modules read no cookie, header, Draft Mode or search parameter. Comments are stripped before matching.
+const P2_PAGES = [
+  'src/app/page.tsx',
+  'src/app/players/[slug]/page.tsx',
+  'src/app/players/[slug]/matches/page.tsx',
+  'src/app/draft/page.tsx',
+  'src/app/draft/[year]/page.tsx',
+] as const;
+const P2_NO_GUARD: readonly string[] = ['src/app/page.tsx', 'src/app/draft/page.tsx'];
+const P2_NO_SEARCH_PARAMS: readonly string[] = ['src/app/page.tsx', 'src/app/players/[slug]/page.tsx'];
+
+const p2Strip = (text: string): string => text
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+
+function p2WalkSources(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of sfs.readdirSync(spath.join(SD_ROOT, dir), { withFileTypes: true })) {
+    const rel = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) out.push(...p2WalkSources(rel));
+    else if (/\.(ts|tsx)$/.test(entry.name)) out.push(rel);
+  }
+  return out;
+}
+
+describe('P2 page branch invariants (plan 12.1 (a))', () => {
+  for (const rel of P2_PAGES) {
+    describe(rel, () => {
+      const src = p2Strip(sdRead(rel));
+      const branch = src.search(/if \(design !== 'classic'\) return/);
+      const branchEnd = branch < 0 ? -1 : src.indexOf('\n  );', branch);
+
+      it('resolves the design exactly once and branches exactly once', () => {
+        expect(src.match(/await\s+getEffectiveSiteDesign\(\)/g) ?? []).toHaveLength(1);
+        expect(src.match(/if \(design !== 'classic'\) return/g) ?? []).toHaveLength(1);
+        expect(branchEnd).toBeGreaterThan(branch);
+      });
+
+      it('branches after the last notFound/permanentRedirect/redirectPastEnd and before the Classic return', () => {
+        let lastGuard = -1;
+        for (const m of src.matchAll(/\b(?:notFound|permanentRedirect|redirectPastEnd)\(/g)) lastGuard = m.index ?? -1;
+        // `/` and `/draft` have no guard to follow; the other three each have at least one.
+        if (!P2_NO_GUARD.includes(rel)) expect(lastGuard).toBeGreaterThan(-1);
+        const classicReturn = [...src.matchAll(/^ {2}return \(/gm)].at(-1)?.index ?? -1;
+        expect(branch).toBeGreaterThan(lastGuard);
+        expect(classicReturn).toBeGreaterThan(branchEnd);
+      });
+
+      it('uses site-design components only inside the conditional return', () => {
+        const names = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*'@\/components\/site-design\/[^']*';?/g)]
+          .flatMap((m) => m[1].split(',').map((n) => n.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop() ?? ''))
+          .filter(Boolean);
+        expect(names.length).toBeGreaterThan(0);
+        const body = src.replace(/import[^;]*;/g, (imp) => ' '.repeat(imp.length));
+        for (const name of names) {
+          const at = [...body.matchAll(new RegExp(`\\b${name}\\b`, 'g'))].map((m) => m.index ?? -1);
+          expect(at.length, name).toBeGreaterThan(0);
+          for (const index of at) {
+            expect(index > branch && index < branchEnd, `${name} outside the conditional return`).toBe(true);
+          }
+        }
+      });
+
+      it('reads no cookie, header or Draft Mode, and no search parameter where the route has none', () => {
+        for (const token of ['cookies(', 'headers(', 'draftMode(']) expect(src.includes(token), token).toBe(false);
+        if (P2_NO_SEARCH_PARAMS.includes(rel)) expect(src.includes('searchParams')).toBe(false);
+      });
+    });
+  }
+
+  it('refuses request-scoped reads in every design presentation module and the lineage helper', () => {
+    const files = [
+      ...p2WalkSources('src/components/site-design'),
+      ...(sfs.existsSync(spath.join(SD_ROOT, 'src/lib/club-lineage.ts')) ? ['src/lib/club-lineage.ts'] : []),
+    ];
+    expect(files.length).toBeGreaterThan(20);
+    for (const rel of files) {
+      const src = p2Strip(sdRead(rel));
+      for (const token of ['cookies(', 'headers(', 'draftMode(', 'useSearchParams(', 'searchParams']) {
+        expect(src.includes(token), `${rel} contains ${token}`).toBe(false);
+      }
+    }
+  });
+});
+// ---- END P2 page branch invariants ----

@@ -41,6 +41,8 @@ import {
   filterQueryParams,
   parseFilterValues,
 } from '@/search/table-filters';
+import { DraftYearDesign } from '@/components/site-design/pages/DraftYearDesign';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const dynamic = 'force-dynamic';
 
@@ -164,6 +166,42 @@ export default async function DraftYearPage({
       fields={fields}
       values={values}
       hidden={{ ...sortParams, ...(viewParam ? { view: viewParam } : {}) }}
+    />
+  );
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <DraftYearDesign
+      design={design}
+      year={year}
+      yearNumber={yearNumber}
+      rows={rows}
+      total={total}
+      page={page}
+      pageSize={DEFAULT_PAGE_SIZE}
+      view={view}
+      sort={sort}
+      dir={dir}
+      counts={counts}
+      fatherSonCount={fatherSonCount}
+      allCount={allCount}
+      categoriesPresent={categoriesPresent}
+      viewTitle={viewTitle}
+      grouped={grouped}
+      basePath={basePath}
+      listParams={listParams}
+      navParams={{ ...filterParams, ...sortParams }}
+      described={described}
+      prev={prev}
+      next={next}
+      fields={fields}
+      values={values}
+      filters={filters}
+      selectionTexts={Object.fromEntries(rows.map((pick) => [pick.id, selectionCell(pick, view)]))}
+      breadcrumbs={[
+        { label: 'Draft', href: '/draft' },
+        { label: year },
+      ]}
     />
   );
 

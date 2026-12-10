@@ -370,3 +370,13 @@ switch and an add to compare.
 P2 is reported "implemented; exit criteria PENDING". Declared in the evidence README (R6-388-18): the journey passes
 through the Classic-bodied `/search`; the tray lists "Player #id". Records add (R6-388-20) the 3.9 slug wording and a
 tool for 5.6 item 5 (`p2/tools/seo-compare.cjs`: `<title>`, canonical, robots, `h1`, JSON-LD).
+
+### 12.8 S1 outcome notes (orchestrator, 10 Dec 2026)
+
+- Hook contract as built (supersedes 12.1's list where they differ): statistic cells are `[data-ds-col="<key>"]`
+  with `data-ds-kind="stat"` inside `[data-ds-row]` inside `[data-ds-table="seasons|matches|career|picks"]`;
+  Brownlow cells `data-ds-col="brownlowVotes"`; SD group control is `[data-ds-groups]` radios with cells
+  `[data-ds-group-of]`; FR scroll region `[data-ds-scroll]` with `[data-ds-pin]`; CA `[data-ds-variant="table|cards"]`;
+  page root `[data-ds-page="home|player-profile|player-matches|draft-index|draft-year"]`; `[data-ds-compare-add]`.
+- `prerender` spike PASS (both S1 workers). Lineage and compare-store tests live in `tests/format.test.ts` with the
+  primitives (two parallel workers could not share `tests/site-design.test.ts`).

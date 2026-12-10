@@ -50,6 +50,13 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
+// The player page resolves the site design after its data loading
+// (AFLDB-ISSUE-388 P2); draftMode() throws outside a request scope, so the
+// resolver is pinned to Classic, which is what this suite renders.
+vi.mock('@/lib/site-design', () => ({
+  getEffectiveSiteDesign: async () => 'classic' as const,
+}));
+
 vi.mock('@/db/queries/coaches', () => ({
   getCoach: async (id: number) => (data.coach?.id === id ? data.coach : null),
   getCoachCareer: async (coachId: number) => career(coachId),

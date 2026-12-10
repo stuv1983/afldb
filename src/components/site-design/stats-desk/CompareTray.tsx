@@ -5,64 +5,40 @@
 import Link from 'next/link';
 import { useMemo, useRef, useSyncExternalStore } from 'react';
 
-import { COMPARE_TRAY_STORAGE_KEY, compareTrayHref, parseCompareTray } from '@/lib/site-nav-model';
+import { compareTrayHref, parseCompareTray } from '@/lib/site-nav-model';
 
-// ---- the browser store behind the tray ----
-// `useSyncExternalStore` renders `serverSnapshot` (nothing stored) on the server
-// AND during hydration, then reads `localStorage` once hydration is done, so the
-// server HTML and the first client render always agree (R5-388-09 / D-388-4).
+import {
+  clearCompare,
+  getCompareServerSnapshot,
+  getCompareSnapshot,
+  subscribeCompare,
+} from './compare-store';
 
-const listeners = new Set<() => void>();
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  window.addEventListener('storage', listener);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', listener);
-  };
-}
-
-function clientSnapshot(): string | null {
-  try {
-    return window.localStorage.getItem(COMPARE_TRAY_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function serverSnapshot(): string | null {
-  return null;
-}
-
-function clearStoredTray(): void {
-  try {
-    window.localStorage.removeItem(COMPARE_TRAY_STORAGE_KEY);
-  } catch {
-    // Storage unavailable: nothing was stored, nothing to clear.
-  }
-  listeners.forEach((listener) => listener());
-}
+// The browser store behind the tray is `compare-store.ts`, shared with the "Add to
+// compare" control. `useSyncExternalStore` renders the server snapshot (nothing stored)
+// on the server AND during hydration, then reads `localStorage` once hydration is done,
+// so the server HTML and the first client render always agree (R5-388-09 / D-388-4).
 
 /**
  * The Stats Desk compare tray (AFLDB-ISSUE-388 D-388-4; plan P1b I-7).
  *
  * Players only, at most two numeric ids (the compare page takes `a` and `b`),
  * kept in `localStorage['afldb-compare']` and parsed by the model's
- * `parseCompareTray`. Server render and first paint are the empty state. P1b has
- * no "add" control (profiles come in P2), so the tray shows ids only: a name
- * would need a data lookup this shell does not make, hence "Player #<id>".
+ * `parseCompareTray`, written by the profile's "Add to compare" control through the
+ * shared `compare-store`. Server render and first paint are the empty state. The tray
+ * shows ids only: a name would need a data lookup this shell does not make, hence
+ * "Player #<id>".
  *
  * Right-hand column on desktop; a compact strip below the page on tablet and phone.
  */
 export function CompareTray() {
-  const raw = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  const raw = useSyncExternalStore(subscribeCompare, getCompareSnapshot, getCompareServerSnapshot);
   const ids = useMemo(() => parseCompareTray(raw), [raw]);
   const href = compareTrayHref(ids);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   function clear() {
-    clearStoredTray();
+    clearCompare();
     // The button is about to unmount; keep keyboard focus inside the tray.
     titleRef.current?.focus();
   }

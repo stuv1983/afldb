@@ -49,6 +49,8 @@ import {
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
 import { coachSlug, honourTeamSlug } from '@/lib/slugs';
 import { playerSchema } from '@/lib/structured-data';
+import { PlayerProfileDesign } from '@/components/site-design/pages/PlayerProfileDesign';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 // Player careers are historical and change only when an import runs.
 // This page deliberately reads no searchParams: doing so would force
@@ -228,6 +230,45 @@ export default async function PlayerPage({
   // meaningful alongside the number of games in which it was recorded.
   const partialDisposals =
     player.disposals !== null && player.disposalsRecordedGames < player.games;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <PlayerProfileDesign
+      design={design}
+      player={player}
+      clubs={clubs}
+      seasons={seasons}
+      brownlow={brownlow}
+      matches={matches}
+      matchPageSize={MATCH_PAGE_SIZE}
+      honours={honours}
+      draftHistory={draftHistory}
+      family={family}
+      coachingCareer={coachingCareer}
+      coachOrganizations={coachOrganizations}
+      afterSirenEvents={afterSirenEvents}
+      lede={careerSentence(player)}
+      stillPlaying={stillPlaying}
+      partialDisposals={partialDisposals}
+      captaincyByClub={captaincyByClub}
+      coachingCareerPath={coachingCareerPath}
+      playerSchema={playerSchema({
+        name: player.displayName,
+        path: playerPath(player.slug, player.id),
+        dob: player.dob,
+        dobDisputed: player.dobDisputed,
+        debutSeason: player.debutSeason,
+        finalSeason: player.finalSeason,
+        clubs: clubs.map((c) => ({ name: c.clubName, slug: c.clubSlug })),
+        description: careerSentence(player),
+      })}
+      breadcrumbs={[
+        { label: 'Players', href: '/players' },
+        { label: player.displayName },
+      ]}
+      draftNotes={Object.fromEntries(draftHistory.map((d) => [d.id, draftNotes(d)]))}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

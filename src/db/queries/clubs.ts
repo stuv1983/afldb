@@ -89,19 +89,31 @@ export async function listClubs(filters: ClubFilters = {}): Promise<ClubSummary[
   `;
 }
 
+/**
+ * Every club, unfiltered, from `listClubs()` once per request through React
+ * `cache` (AFLDB-ISSUE-388 3.9, plan I-5). The one base the design primitives
+ * derive from: the id map, the slug lookup and the lineage helper's input all
+ * share this single query. No filter value ever reaches it.
+ */
+export const getAllClubsCached = cache(async function getAllClubsCached(): Promise<
+  readonly ClubSummary[]
+> {
+  return listClubs();
+});
+
 /** What a design primitive shows of a club, by stable club id (AFLDB-ISSUE-388 3.9). */
 export type ClubIdentityFields = Pick<ClubSummary, 'id' | 'name' | 'abbreviation' | 'firstSeason' | 'lastSeason'>;
 
 /**
- * Every club's identity fields keyed by stable club id, built from `listClubs()`
- * once per request through React `cache`, so any number of `ClubIdentity`
- * elements on a page share one query. Brisbane Bears and Brisbane Lions,
- * Footscray and Western Bulldogs are separate rows with separate ids.
+ * Every club's identity fields keyed by stable club id, derived from
+ * `getAllClubsCached()`, so any number of `ClubIdentity` elements on a page share
+ * one query. Brisbane Bears and Brisbane Lions, Footscray and Western Bulldogs
+ * are separate rows with separate ids.
  */
 export const getClubIdentityMap = cache(async function getClubIdentityMap(): Promise<
   ReadonlyMap<number, ClubIdentityFields>
 > {
-  const clubs = await listClubs();
+  const clubs = await getAllClubsCached();
   return new Map(
     clubs.map((club): [number, ClubIdentityFields] => [
       club.id,
@@ -114,6 +126,19 @@ export const getClubIdentityMap = cache(async function getClubIdentityMap(): Pro
       },
     ]),
   );
+});
+
+/**
+ * Club slug to stable club id, derived from `getAllClubsCached()`. Rows that
+ * carry a `clubSlug` but no id (draft picks, player seasons) resolve to an id
+ * here and then take the by-id path. `clubs.slug` is UNIQUE, so the mapping is
+ * one to one; a slug that is not a club simply is not in the map.
+ */
+export const getClubIdBySlugMap = cache(async function getClubIdBySlugMap(): Promise<
+  ReadonlyMap<string, number>
+> {
+  const clubs = await getAllClubsCached();
+  return new Map(clubs.map((club): [string, number] => [club.slug, club.id]));
 });
 
 export async function getClubStates(): Promise<string[]> {
