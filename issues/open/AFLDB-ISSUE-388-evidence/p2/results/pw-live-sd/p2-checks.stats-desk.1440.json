@@ -1,0 +1,161 @@
+{
+  "e6": {
+    "player-jack-dyer-1440": {
+      "classic": {
+        "rows": 19,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "design": {
+        "cells": 114,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "variants": [],
+      "keyCount": 3
+    }
+  },
+  "compare": {
+    "trays-1440": {
+      "ids": [
+        9175,
+        6244
+      ],
+      "href": "/players/compare?a=9175&b=6244"
+    }
+  },
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Search or ask a question",
+        "text": "Search or ask a question",
+        "font": "normal 400 15px \"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 168,
+        "contentWidth": 524,
+        "boxWidth": 550,
+        "fits": true,
+        "placeholderColor": "rgb(75, 86, 80)",
+        "placeholderOpacity": "1",
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Search or ask a question",
+          "text": "Search or ask a question",
+          "font": "normal 400 14px \"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 152,
+          "contentWidth": 843.5999999999999,
+          "boxWidth": 868,
+          "fits": true,
+          "placeholderColor": "rgb(117, 117, 117)",
+          "placeholderOpacity": "1"
+        }
+      ]
+    }
+  },
+  "v1": {
+    "sd-small-uppercase-labels-home-1440": {
+      "observation": "not pass/fail (F-002 accepted)",
+      "count": 2,
+      "labels": [
+        {
+          "text": "BROWSE",
+          "fontFamily": "\"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "600",
+          "letterSpacing": "0.72px",
+          "glyphAdvances": [
+            {
+              "glyph": "B",
+              "advance": 8
+            },
+            {
+              "glyph": "R",
+              "advance": 8
+            },
+            {
+              "glyph": "O",
+              "advance": 9
+            },
+            {
+              "glyph": "W",
+              "advance": 11
+            },
+            {
+              "glyph": "S",
+              "advance": 7
+            },
+            {
+              "glyph": "E",
+              "advance": 7
+            }
+          ],
+          "sumOfAdvances": 54.32,
+          "kernedText": 54.32,
+          "renderedWidth": 54.328125
+        },
+        {
+          "text": "COMPETITION",
+          "fontFamily": "\"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "600",
+          "letterSpacing": "0.72px",
+          "glyphAdvances": [
+            {
+              "glyph": "C",
+              "advance": 8
+            },
+            {
+              "glyph": "O",
+              "advance": 9
+            },
+            {
+              "glyph": "M",
+              "advance": 10
+            },
+            {
+              "glyph": "P",
+              "advance": 8
+            },
+            {
+              "glyph": "E",
+              "advance": 7
+            },
+            {
+              "glyph": "T",
+              "advance": 7
+            },
+            {
+              "glyph": "I",
+              "advance": 5
+            },
+            {
+              "glyph": "T",
+              "advance": 7
+            },
+            {
+              "glyph": "I",
+              "advance": 5
+            },
+            {
+              "glyph": "O",
+              "advance": 9
+            },
+            {
+              "glyph": "N",
+              "advance": 9
+            }
+          ],
+          "sumOfAdvances": 91.92,
+          "kernedText": 91.92,
+          "renderedWidth": 91.921875
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+== afldb-i388-p2-cand-20261210T0952Z vs base
+IDENTICAL
+== afldb-i388-p2-fr-20261210T0952Z vs base
+IDENTICAL
+== afldb-i388-p2-sd-20261210T0952Z vs base
+IDENTICAL
+== afldb-i388-p2-ca-20261210T0952Z vs base
+IDENTICAL

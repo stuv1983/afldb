@@ -1,0 +1,34 @@
+{
+ "buildId": "H0nUxX9Ze5bAwF2OYBvB-",
+ "designMediaFiles": 28,
+ "pages": 34,
+ "themes": [
+  "data-dense"
+ ],
+ "asked": {
+  "IBM Plex Sans|400|normal": 10002,
+  "Newsreader|600|normal": 34,
+  "IBM Plex Mono|400|normal": 22744,
+  "Arial|400|normal": 85,
+  "IBM Plex Sans|500|normal": 1097,
+  "Newsreader|500|normal": 210,
+  "IBM Plex Mono|500|normal": 1030,
+  "IBM Plex Sans|700|normal": 132,
+  "IBM Plex Sans|650|normal": 140,
+  "IBM Plex Sans|600|normal": 262,
+  "monospace|400|normal": 6,
+  "IBM Plex Sans|400|italic": 2,
+  "IBM Plex Mono|600|normal": 4,
+  "IBM Plex Sans|550|normal": 4,
+  "IBM Plex Mono|700|normal": 4
+ },
+ "loaded": [
+  "IBM Plex Mono|400|normal",
+  "IBM Plex Mono|500|normal",
+  "IBM Plex Sans|400|normal",
+  "IBM Plex Sans|500|normal",
+  "IBM Plex Sans|600|normal",
+  "Newsreader|200 800|normal"
+ ],
+ "violations": []
+}

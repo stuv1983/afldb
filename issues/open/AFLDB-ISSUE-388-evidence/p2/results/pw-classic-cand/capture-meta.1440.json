@@ -1,0 +1,107 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "aborted": {
+    "count": 0,
+    "hosts": []
+  },
+  "idleTimeouts": 0,
+  "captures": {
+    "home__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:20.721Z",
+      "consoleErrors": []
+    },
+    "player-martin-leslie__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:23.062Z",
+      "consoleErrors": []
+    },
+    "player-jack-dyer__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:25.502Z",
+      "consoleErrors": []
+    },
+    "matches-martin-leslie__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:28.731Z",
+      "consoleErrors": []
+    },
+    "matches-jack-dyer__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:31.837Z",
+      "consoleErrors": []
+    },
+    "draft__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:33.865Z",
+      "consoleErrors": []
+    },
+    "draft-1986__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:36.509Z",
+      "consoleErrors": []
+    },
+    "draft-1996__1440x900__light.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:39.225Z",
+      "consoleErrors": []
+    },
+    "unmatched__1440x900__light.png": {
+      "status": 404,
+      "at": "2026-12-10T10:07:40.808Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "home__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:42.905Z",
+      "consoleErrors": []
+    },
+    "player-martin-leslie__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:45.174Z",
+      "consoleErrors": []
+    },
+    "player-jack-dyer__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:47.671Z",
+      "consoleErrors": []
+    },
+    "matches-martin-leslie__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:50.592Z",
+      "consoleErrors": []
+    },
+    "matches-jack-dyer__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:53.466Z",
+      "consoleErrors": []
+    },
+    "draft__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:55.302Z",
+      "consoleErrors": []
+    },
+    "draft-1986__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:07:57.709Z",
+      "consoleErrors": []
+    },
+    "draft-1996__1440x900__dark.png": {
+      "status": 200,
+      "at": "2026-12-10T10:08:00.169Z",
+      "consoleErrors": []
+    },
+    "unmatched__1440x900__dark.png": {
+      "status": 404,
+      "at": "2026-12-10T10:08:01.837Z",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  }
+}

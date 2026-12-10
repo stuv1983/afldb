@@ -1,0 +1,74 @@
+{
+  "e5": {
+    "player-martin-leslie": {
+      "design": "footy-record",
+      "scrollWidth": 662,
+      "clientWidth": 358,
+      "scrollLeft": 0,
+      "scrolledTo": 240,
+      "pinLeftBefore": 16,
+      "pinLeftAfter": 16,
+      "regionLeft": 16
+    },
+    "player-jack-dyer": {
+      "design": "footy-record",
+      "scrollWidth": 686,
+      "clientWidth": 358,
+      "scrollLeft": 0,
+      "scrolledTo": 240,
+      "pinLeftBefore": 16,
+      "pinLeftAfter": 16,
+      "regionLeft": 16
+    }
+  },
+  "e6": {
+    "player-jack-dyer-390": {
+      "classic": {
+        "rows": 19,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "design": {
+        "cells": 114,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "variants": [],
+      "keyCount": 2
+    }
+  },
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Find a player or ask a question",
+        "text": "Find a player or ask a question",
+        "font": "normal 400 17px Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 220,
+        "contentWidth": 258,
+        "boxWidth": 277.890625,
+        "fits": true,
+        "placeholderColor": "rgb(90, 84, 74)",
+        "placeholderOpacity": "1",
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Find a player or ask a question",
+          "text": "Find a player or ask a question",
+          "font": "normal 400 17px Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 220,
+          "contentWidth": 258,
+          "boxWidth": 277.890625,
+          "fits": true,
+          "placeholderColor": "rgb(90, 84, 74)",
+          "placeholderOpacity": "1"
+        }
+      ]
+    }
+  }
+}

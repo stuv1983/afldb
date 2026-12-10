@@ -1,0 +1,6 @@
+{
+ "note": "Classic computed style, P2 routes (9 routes x 3 widths x 2 schemes), candidate vs same-day base. compare-styles.cjs was not used: its key set is the 78 P1b baseline captures, so it reports 12/78 for these 54.",
+ "keys": 54,
+ "equal": 54,
+ "differing": []
+}
