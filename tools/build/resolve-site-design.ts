@@ -43,6 +43,7 @@ import {
   DEFAULT_SITE_DESIGN,
   SETTING_KEYS,
   SITE_DESIGN_READINESS,
+  fromStore,
   isSiteDesign,
   type SiteDesign,
 } from '../../src/lib/site-settings';
@@ -192,6 +193,18 @@ export async function runResolver(opts: RunResolverOptions): Promise<number> {
   return 0;
 }
 
+/**
+ * Decodes the stored row's `value::text` exactly as the app's read path does (AFLDB-ISSUE-393): the
+ * driver's one jsonb parse (here JSON.parse of the text), then `fromStore` from src/lib/site-settings.ts.
+ * The admin writers store the selection double-encoded (`"\"classic\""`), so a single parse yields the
+ * string `"classic"` with its quotes; `fromStore` takes that second step, and leaves a single-encoded
+ * value as it is. Malformed text throws (a refusal upstream); anything that decodes to a non-design is
+ * refused by `resolveSiteDesign`.
+ */
+export function decodeStoredSiteDesign(text: string): unknown {
+  return fromStore(JSON.parse(text) as unknown);
+}
+
 /** The real reader: its own read-only, single-connection query against DATABASE_URL. */
 async function readStoredFromDatabase(dsn: string | undefined): Promise<unknown> {
   if (!dsn) {
@@ -202,13 +215,13 @@ async function readStoredFromDatabase(dsn: string | undefined): Promise<unknown>
   const { default: postgres } = await import('postgres');
   const sql = postgres(dsn, { max: 1, connect_timeout: 10, onnotice: () => {} });
   try {
-    // ::text so the value arrives as JSON text on every client configuration (the app's own
-    // reader meets jsonb as raw text, src/db/queries/site-content.ts), then parse it once here.
+    // ::text so the value arrives as JSON text whatever the client's jsonb parser does, then decode it
+    // the way the app does (AFLDB-ISSUE-393: the stored row is double-encoded; see decodeStoredSiteDesign).
     const rows = await sql<{ value: string }[]>`
       SELECT value::text AS value FROM site_settings WHERE key = ${SETTING_KEYS.frontendDesign}
     `;
     if (rows.length === 0) return undefined;
-    return JSON.parse(rows[0].value) as unknown;
+    return decodeStoredSiteDesign(rows[0].value);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(redactSecret(message, dsn));

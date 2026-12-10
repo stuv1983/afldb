@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-393: build site-design resolver reads a saved design (10 December 2026; PR #54)
+
+- The build's site-design step (`tools/build/resolve-site-design.ts`) now decodes the stored `site.frontend_design` exactly as the site does. Admin saves store settings with an extra layer of JSON encoding, so after any design save the resolver read `"classic"` with its quotes, refused it, and every gated DEV deploy and release build stopped before building. Unknown, unready or malformed stored values are still refused; stored data and the admin writers are unchanged. (AFLDB-ISSUE-393.)
+
 ### ISSUE-389 and ISSUE-384 A-01 (10 December 2026; PRs #51 and #50; not merged or deployed)
 
 - `/privacy`: the cookie table now scrolls inside its own wrapper and its descriptions wrap, so the page no longer scrolls sideways at any width (before: about 2,190 px wide on a 1440 px screen and 1,900 px on a phone). No other page changes. (AFLDB-ISSUE-389, PR #51.)

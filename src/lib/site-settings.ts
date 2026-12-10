@@ -723,8 +723,14 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
  * setting whose legitimate value is a string of digits or the word `null`;
  * none of the keys here has one, and every value is allowlisted downstream
  * regardless.
+ *
+ * AFLDB-ISSUE-393: the admin writers bind `${JSON.stringify(value)}::jsonb`,
+ * and postgres.js serialises a jsonb parameter with JSON.stringify again, so
+ * every saved row is stored double-encoded (`"\"classic\""`); the driver's
+ * jsonb parse plus this step is what decodes it. Exported so the build
+ * resolver (tools/build/resolve-site-design.ts) decodes exactly the same way.
  */
-function fromStore(value: unknown): unknown {
+export function fromStore(value: unknown): unknown {
   if (typeof value !== 'string') return value;
   try {
     return JSON.parse(value);
