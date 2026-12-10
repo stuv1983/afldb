@@ -1,0 +1,23 @@
+[deploy] pre-run release: e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW (MainPID 29046)
+release: admission: MemAvailable 26099 MB of 32018 MB, swap 8191 MB, free disk 436.8 GB
+release: workspace /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/20261210T053845Z-e0a56d47018b-e4719a
+release: npm ci: 14 s, min MemAvailable 24843 MB, peak RSS 947 MB
+release: build: 341 s, min MemAvailable 23191 MB, peak RSS 2116 MB
+release: site design baked: classic (source env)
+release: candidate e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E passed V1-V5; boot smoke on 127.0.0.1:3196
+release: smoke: health ok, _buildManifest.js 200, /_next/static/css/069f0393e518e67f.css 200, pages {"/":"200 HIT"} (beta claim)
+release: RELEASE READY e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E (13045 files, manifest 336b8a031ccf…) at /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/releases/e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E; site design classic (env)
+release: next: node deploy/release.mjs promote e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E --attended --root /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root
+release: VERIFY PASS e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E (revision e0a56d47018b33fa67a867530435ddf7734fdfe6, BUILD_ID QcM7DsPXz0DBMLyO7ee9E, 13045 files)
+[deploy] built BUILD_ID: QcM7DsPXz0DBMLyO7ee9E (release e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E)
+[preflight] PASS approval window -- open until 2026-12-10T09:30:20Z
+[preflight] PASS pre-restart revalidation -- no running job or due writer timer; approval window open
+[deploy] promoting e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E
+release: site design: serving classic (env), candidate classic (env)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1185 min
+release:   needrestart holds afldb and postgresql
+release:   REFUSE apt is running now (apt-daily-upgrade.service): a restart could land during the activation window
+release: REFUSED: host gate refused promote: apt is running now (apt-daily-upgrade.service): a restart could land during the activation window. Wait, or pass --skip-host-gate "<reason>" (recorded)
+[deploy] PROMOTE REFUSED (53): nothing was switched; DEV still serves e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW; candidate e0a56d47018b-QcM7DsPXz0DBMLyO7ee9E is retained

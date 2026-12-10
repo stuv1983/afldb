@@ -1,0 +1,8 @@
+[deploy] pre-run release: f9fe28374208-pyExLe7aJwhDWwXhTn2e4 (MainPID 4143688)
+release: admission: MemAvailable 25928 MB of 32018 MB, swap 8191 MB, free disk 438.7 GB
+release: workspace /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/20261210T053039Z-e0a56d47018b-fa4767
+release: npm ci: 14 s, min MemAvailable 25223 MB, peak RSS 888 MB
+release: build: 42 s, min MemAvailable 24197 MB, peak RSS 2164 MB
+release: BUILD FAILED; nothing was promoted and no release changed. Workspace kept for inspection: /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/20261210T053039Z-e0a56d47018b-fa4767
+release: REFUSED: build: exit 1; see /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/20261210T053039Z-e0a56d47018b-fa4767/build.log
+[deploy] BUILD FAILED (52, exit 1): nothing was switched; DEV still serves f9fe28374208-pyExLe7aJwhDWwXhTn2e4. Build logs: /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/builds/

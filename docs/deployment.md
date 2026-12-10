@@ -62,15 +62,9 @@ npm run preflight -- --mode deploy --environment dev \
 From a workstation add `--ssh-host streamanator`; on the host itself omit it. The preflight
 does not fetch, migrate, deploy, restart, or print a DSN. Resolve every `FAIL` before continuing.
 
-```bash
-cd ~/projects/afldb
-git pull
-
-npm ci                       # or npm install
-npm run db:migrate           # apply any pending migrations
-npm run build                # production build + standalone preparation
-sudo systemctl restart afldb
-```
+On DEV, never build in the serving checkout by hand: `npm run build` there deletes the live `.next/standalone` first
+(AFLDB-ISSUE-329). DEV deploys only through `deploy/sync-dev.ps1` below, which builds a release outside the serving tree
+(AFLDB-ISSUE-392, the "DEV release route" subsection).
 
 The migration runner repeats the collision/base guard immediately before any shared DEV/PROD
 apply. An unmerged migration belongs on `afldb_test`; a conscious DEV-only exception requires
@@ -85,6 +79,59 @@ powershell -ExecutionPolicy Bypass -File .\deploy\sync-dev.ps1
 
 Use `-WhatIf` to print the target without touching the server, and
 `-SkipMigrate`, `-SkipBuild` or `-SkipRestart` for narrower maintenance runs.
+
+**Never redirect `sync-dev.ps1`'s output inside PowerShell** (`*>`, `2>&1`, `| Tee-Object`, `| Out-File`). Run it
+interactively, or as a child process (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File …`) captured outside
+PowerShell. Until AFLDB-ISSUE-390, Windows PowerShell 5.1 turned the first `ssh` stderr line (Git's progress) into a
+terminating error under redirection and stopped the deploy mid-run; the native `ssh` call now runs under `Continue` and
+the remote exit status decides the result (`tests/sync-dev-static.test.ps1` proves it with a native stand-in), but the
+rule stays, because a halted workstation leaves the remote script to die with the SSH session.
+
+**DEV release route (AFLDB-ISSUE-392).** DEV serves `/home/arm/afldb-releases/current`, built and switched by
+`deploy/release.mjs` as production is (§3a). A run that builds never touches the serving tree:
+
+1. the gate (below) adds the release-route checks;
+2. after the fast-forward, `npm ci`, migrations and parity, and the site design gate (§3b), the payload loads
+   `deploy/sync-dev-release.sh` from the **committed blob at the pin** (never the working tree; 56 if it cannot);
+3. it checks the service runs the release `current` names (57), builds the candidate with
+   `release.mjs build --afldb-env development` (52: nothing switched), checks its baked design and `verify` (51), revalidates
+   (45), prints `promoting <id>` and promotes (53: refused, nothing switched);
+4. it restarts (respawn, or `-RestartMethod auto`'s non-interactive privileged restart when available), waits for readiness
+   on the new BUILD_ID, runs `status --expect <id>` and the site-design-check;
+5. a failure after the promote is recovered automatically: with no migration in this run (the ledger read at the gate is
+   unchanged) DEV is rolled back to the pre-run release, restarted when needed, and verified with `status --expect` (**54**,
+   the cause printed); otherwise it stops with the commands for the state found, in order (**55**).
+
+Switch rules: a building run refuses `-SkipRestart` and `-SkipHealth` (a promote is always followed, in the same run, by a
+restart and every check). `-SkipBuild` with a restart restarts `current`, checks readiness and runs `status --expect
+<current>` (58 if that fails; nothing is built, promoted or rolled back). `-SkipBuild -SkipRestart` is the migration-only
+route below, unchanged and exempt from the route checks. A building run defaults `-MinMemAvailableMiB` to 3300 (the release
+build's own admission). `-ReleaseRoot` names the release root (default `/home/arm/afldb-releases`).
+
+Exit codes added or redefined by the route: **51** candidate design or verify failed (not promoted; serving unchanged);
+**52** build failed, refused or interrupted (nothing switched); **53** promote refused (nothing switched); **54** rolled back
+and verified (see the printed cause; `previous` now names the failed release, so never run a bare `rollback`); **55** not
+fully rolled back (run the printed commands in order); **56** release script not loadable; **57** service not on `current`;
+**58** `-SkipBuild` restart, then `status` failed. In a building run 21–28 and 49 are printed as the *cause* of a 54 or 55;
+in a `-SkipBuild` run they keep their meaning. A new release that crash-loops into `StartLimitBurst` during recovery ends
+55 by design: the unit is `failed` and needs the owner's start.
+
+- **Rerun after 52.** The checkout and migrations had advanced. If the run applied migrations N→M, rerun with
+  `-ExpectedLedgerBefore M -ExpectedLedgerAfter M` (or omit both) and a fresh verified backup. Better: apply migrations
+  first through the migration-only run, then deploy with nothing pending.
+- **No MainPID.** When the gate reports `release route state -- no MainPID: owner restart required`, the unit is stopped
+  or `failed` and arm cannot start it: the owner runs `sudo systemctl reset-failed afldb && sudo systemctl start afldb`,
+  then, as arm, `node deploy/release.mjs status --expect <current id>`; then rerun.
+- **Restart pending / current never verified.** An earlier run died after its promote, or ended 55. Follow the gate line:
+  `status`, then a respawn and `status --expect`, or `rollback --attended --to <a verified id>`, a restart and `status
+  --expect`.
+- **Route tripwire.** `/home/arm/projects/afldb/.afldb-release-route` (untracked, never ignored) marks a DEV on the route.
+  It is created at installation (runbook L2) and removed first in a back-out. A pre-392 `sync-dev.ps1` FAILs its gate on
+  the unknown file, so it can never build in place on a route DEV. `-AllowDirtyServer` would bypass that classification:
+  never use it with a pre-392 script. The gate FAILs if the marker is ignored, tracked at the pin, or absent while the
+  service runs under the release root.
+- **Retention is manual** (D-392-5): the gate prints the retained releases and `builds/` sizes. Delete old releases and
+  failed build workspaces by hand, never `current` or `previous`.
 
 **Deploy gate (AFLDB-ISSUE-339).** Every run first executes `afldb_deploy_gate` on the host, after
 `git fetch` and before any checkout change, install, migration, build or restart. The gate reports
@@ -170,8 +217,9 @@ powershell -ExecutionPolicy Bypass -File .\deploy\sync-dev.ps1 -Issue107Gate
 ```
 
 That mode refuses skipped install/build/restart/health steps, enforces Node >=20.9, checks the
-development 4-worker/10-connection-pool controls after the systemd restart, and fails unless
-`.next/standalone/.next/BUILD_ID` equals the live `x-afldb-build` response header.
+development 4-worker/10-connection-pool controls after the systemd restart, and fails unless the
+candidate release's BUILD_ID (`release.json`) equals the live `x-afldb-build` response header (a
+failure there is recovered as cause `issue107-controls` or a readiness cause, 54 or 55).
 
 Three things about the remote side are worth knowing, because each was a silent failure before
 it was fixed:
@@ -188,7 +236,9 @@ it was fixed:
   `sudo -n systemctl restart afldb` cannot work over SSH and plain `systemctl restart` returns
   *Interactive authentication required*. The unit runs as `arm` with `Restart=always`, so the
   script terminates `MainPID` and lets **systemd** respawn the service from the unit, proving it
-  by a changed `MainPID`. systemd is not bypassed and `.env` is re-read.
+  by a changed `MainPID` (and, for the status audit, the new `InvocationID`). systemd is not
+  bypassed and `.env` is re-read. On the release route the respawn signals only a MainPID whose
+  working directory is under the release root.
 
 Build steps inside the remote script must be written as **single-quoted** PowerShell strings.
 A double-quoted one expands `$(…)` on the workstation, so a step meant to report the server's
@@ -207,14 +257,15 @@ is therefore not expected to be byte-for-byte identical. AFLDB retains its inten
 validate route semantics, console/hydration health and build identity rather than treating a
 different `.rsc`/segment layout as a regression by itself.
 
-## 3a. Production release route (`AFLDB-ISSUE-329`; installed 2026-10-31)
+## 3a. Production and DEV release route (`AFLDB-ISSUE-329`; production since 2026-10-31; DEV by `AFLDB-ISSUE-392`)
 
 `npm run build` in the serving checkout deletes the live `.next/standalone` before it compiles
 (`next build`'s clean step), so a failed or interrupted in-place build takes every asset of the
 running site with it. That happened on 2026-10-31 (AFLDB-ISSUE-329). The release route builds
-somewhere else and only switches in a validated, finished release. It is **production only**, and
-it has governed production builds since its installation on 2026-10-31 (`issues/closed/AFLDB-ISSUE-329.md` §10). DEV keeps
-the in-place route above.
+somewhere else and only switches in a validated, finished release. It has governed production builds since its installation
+on 2026-10-31 (`issues/closed/AFLDB-ISSUE-329.md` §10), and DEV builds once AFLDB-ISSUE-392 is installed on DEV (runbook
+`issues/open/AFLDB-ISSUE-392.md` §6), driven by `deploy/sync-dev.ps1` (§3, "DEV release route"). The block below is the
+production procedure.
 
 ```bash
 # as arm, from the serving checkout, with the unit's pinned Node first on PATH
@@ -241,6 +292,15 @@ this block, §11 Rollback, `docs/production-cutover.md` (release step), and any 
 2026-11-14 (those keep their historical text; a new packet copies this block). `deploy/post-install-check.sh` and
 `status` are unchanged callers. `--skip-host-gate "<reason>"` bypasses the host gate only (recorded in `events.log`).
 `rollback` never refuses on host state (the emergency path stays open); it warns.
+
+**DEV exception (AFLDB-ISSUE-392, D-392-2).** On DEV only, `deploy/sync-dev-release.sh` passes `--attended` to `promote` and
+to its automatic `rollback`: the operator's `-Phase execute` run is the attended sitting, the approval window is enforced
+before the promote (45), a building run must restart and check in the same run, and the restart follows within seconds. In
+unit mode the script also passes `--confirm-restart-invocation <InvocationID>` to `status`, naming only the restart it made
+itself (read back from systemd after the respawn); a recovery that found the service already running the pre-run release
+passes none. Residual: if the session dies between the promote and `status`, the window stays open and unattended; the next
+run's gate stops on route state or current-verified until that is resolved. Production is unchanged: no scripted caller
+carries `--attended` there.
 
 **What `--attended` protects, and what it cannot** (rehearsed: `docs/v2/evidence/remediation-20261114/run2/ops/README.md` §1).
 It is a plain boolean checked first (`requireAttended`), before the lock, the verification and any link move: a bare or
@@ -403,23 +463,22 @@ and each cached path is asked twice. `--expect-build` compares `x-afldb-build` w
 `AFLDB_TRACE_REQUESTS=on` on production so the same every-worker rule applies there (plan D-388-9 option a).
 
 **DEV (`deploy/sync-dev.ps1`).** For a run that builds, a gate step runs **after** the fast-forward, `npm ci` and the migrations
-(it needs the new revision and its `node_modules`) and **before** `npm run build`. It runs the resolver with `--check` (prints
+(it needs the new revision and its `node_modules`) and **before** the release build. It runs the resolver with `--check` (prints
 `{"design","source"}`, writes nothing), then `release.mjs site-design-gate` reads the design DEV is **serving** from the running
 service (`/` with the minted claim), never from a build record. It refuses (exit 48) when the serving design is unreachable or
 ambiguous, or differs from the resolved one, **unless** `-AcceptSiteDesign <the resolved design>` is given (an unreachable
 serving design proceeds only on that acceptance); `env-unready` is refused always; an accepted change also needs
 `-SiteDesignPlayer`. "Writes nothing" is true of the gate and of the build it stops; the fast-forward, install and migrations
-before it have run. The build then runs as `AFLDB_SITE_DESIGN=<gated design> npm run build`, so it bakes exactly the design
-the gate passed (the resolver reads no database selection; readiness still applies), and a selection saved during the build
-cannot reach it. Because `next build` replaces `.next/standalone` **in place**, and `deploy/server-cluster.mjs` loads every
-worker, including one re-forked after a crash, from that tree, the pinned resolution is proven first with `--check` (it must
-be `{"design":"<gated>","source":"env"}`): otherwise exit 50, nothing built or written. After the build, the
-`site-design.build.json` it wrote must name the gated design; otherwise exit 51 with no restart, but the in-place tree is
-already replaced, so DEV is in a mixed state (running workers on the old build, any re-forked worker on the new one) and must
-be rebuilt or restored at once. After the restart and readiness, `site-design-check --expect <resolved> --workers <-SiteDesignWorkers,
-default 4>` runs with `-SiteDesignSeason` (1964), `-SiteDesignClub` (fitzroy) and `-SiteDesignPlayer` (a slug-id outside the
-prebuilt 500: those depend on view counts, so there is no safe default); a failure exits 49. DEV needs
-`AFLDB_TRACE_REQUESTS=on` (3, ISSUE-107). Without `-SiteDesignPlayer` an unchanged design skips the check and says so.
+before it have run. The release build then runs with `AFLDB_SITE_DESIGN=<gated design>` (AFLDB-ISSUE-392: `release.mjs build`
+outside the serving tree, never `npm run build` in place), so it bakes exactly the design the gate passed (the resolver reads
+no database selection; readiness still applies), and a selection saved during the build cannot reach it. The pinned
+resolution is proven first with `--check` (it must be `{"design":"<gated>","source":"env"}`): otherwise exit 50, nothing
+built. The candidate's `release.json` must then name the gated design, and the candidate must `verify`; otherwise exit 51:
+the candidate is not promoted and DEV keeps serving the pre-run release unchanged. After the promote, restart, readiness and
+`status`, `site-design-check --expect <resolved> --workers <-SiteDesignWorkers, default 4>` runs with `-SiteDesignSeason`
+(1964), `-SiteDesignClub` (fitzroy) and `-SiteDesignPlayer` (a slug-id outside the prebuilt 500: those depend on view counts,
+so there is no safe default); a failure is recovered with cause 49 (54 or 55). A building run needs `AFLDB_TRACE_REQUESTS=on`
+in `.env` (the gate refuses without it). Without `-SiteDesignPlayer` an unchanged design skips the check and says so.
 
 **Preview needs a secure context.** In a production build Next always sets the Draft Mode cookie `Secure; SameSite=None`, so a
 browser stores it only over HTTPS or on `localhost`/loopback. On any other plain-HTTP origin (DEV's LAN address
@@ -1818,6 +1877,14 @@ On a host that uses the release route (§3a), roll back with `node deploy/releas
 rebuilds nothing. The in-place commands below rebuild
 in the serving checkout: they take the live assets down while they run, and a failed run leaves the
 site broken (AFLDB-ISSUE-329).
+
+**DEV on the release route (AFLDB-ISSUE-392).** As arm, from the serving checkout with the unit's Node first on PATH:
+`node deploy/release.mjs rollback --attended --to <a verified id> [--ledger-head <name>] --root /home/arm/afldb-releases`,
+then a respawn (or the owner's restart) and `status --expect <that id>`. Always name the target with `--to`: after an
+automatic rollback (exit 54) `previous` names the **failed** release, kept for inspection, so a bare `rollback` would switch
+to it. A migration that ran in the failed run blocks the automatic rollback (55): decide the target against the ledger
+first (the ISSUE-257 guard below applies). Never use the in-place commands below on a route DEV: the pre-392 `sync-dev.ps1`
+refuses while `.afldb-release-route` exists, and a manual `npm run build` in the checkout changes nothing that serves.
 
 ```bash
 cd ~/projects/afldb

@@ -1,0 +1,8 @@
+PASS BUILD_ID pyExLe7aJwhDWwXhTn2e4: 220 static files, 0 bad; manifest 200; health ok 2; workers 1,2; wrong build 0
+release: current  f9fe28374208-pyExLe7aJwhDWwXhTn2e4 revision f9fe28374208924283008b5eed6315b16af9cb55 BUILD_ID pyExLe7aJwhDWwXhTn2e4 development
+release: previous (none)
+release: design   classic (source env)
+release: process  4143688 runs in /mnt/ssd/afldb-i392-rehearsal-20261210T052842Z/root/releases/f9fe28374208-pyExLe7aJwhDWwXhTn2e4
+release: health   200 status=ok database=ok
+release: build    /_next/static/pyExLe7aJwhDWwXhTn2e4/_buildManifest.js 200
+release: STATUS PASS f9fe28374208-pyExLe7aJwhDWwXhTn2e4

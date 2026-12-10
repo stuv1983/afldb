@@ -1,0 +1,4 @@
+release: current  e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW revision e0a56d47018b33fa67a867530435ddf7734fdfe6 BUILD_ID lgfDZVHY2y6NUEVOGWZBW development
+release: previous e0a56d47018b-Ee7C5kNrDc_ub1uo4Hu6N revision e0a56d47018b33fa67a867530435ddf7734fdfe6 BUILD_ID Ee7C5kNrDc_ub1uo4Hu6N
+release: design   classic (source env)
+release: STATUS PASS e0a56d47018b-lgfDZVHY2y6NUEVOGWZBW
