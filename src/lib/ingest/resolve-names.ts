@@ -117,6 +117,41 @@ export async function resolvePlayer(
  */
 export const OPENING_ROUND_FIRST_SEASON = 2024;
 
+/**
+ * The shape of a season's early rounds, as loaded: non-final matches in round
+ * `1`, in round `2`, and in any later home-and-away round.
+ */
+export type SeasonRoundShape = { round1: number; round2: number; later: number };
+
+/**
+ * AFLDB-ISSUE-384 follow-up A-01: whether a season from
+ * {@link OPENING_ROUND_FIRST_SEASON} has an Opening Round, decided only when
+ * the loaded rounds can tell.
+ *
+ * - `opening-round`: round 1 is shorter than round 2 (today's test, unchanged:
+ *   four or five games against nine).
+ * - `no-opening-round`: round 1 is not shorter than round 2 AND a later round
+ *   has started, so round 2 is no longer loading and the comparison is real.
+ * - `undecided`: nothing after round 2 is loaded yet. While round 2 is only
+ *   partly loaded in a live season, a five-game Opening Round can outnumber it,
+ *   and the old test then fell back to the exact round and linked the Opening
+ *   Round game. The caller derives no match until a later round is loaded.
+ *
+ * Counts must be numbers: a count that reaches JavaScript as a string
+ * (`int8` through postgres.js) would compare as text ('5' < '10' is false).
+ */
+export function openingRoundVerdict(shape: SeasonRoundShape): 'opening-round' | 'no-opening-round' | 'undecided' {
+  for (const key of ['round1', 'round2', 'later'] as const) {
+    const value = shape[key];
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+      throw new TypeError(`openingRoundVerdict: ${key} must be a non-negative integer, got ${JSON.stringify(value)}`);
+    }
+  }
+  if (shape.round1 > 0 && shape.round1 < shape.round2) return 'opening-round';
+  if (shape.later > 0) return 'no-opening-round';
+  return 'undecided';
+}
+
 export async function findMatchForRound(
   sql: ReadSql,
   playerId: number,
@@ -157,15 +192,28 @@ export async function findMatchForRound(
     return matchId === null ? null : { matchId, viaOpeningRoundOffset: true };
   };
 
-  if (numeric && season >= OPENING_ROUND_FIRST_SEASON && await hasOpeningRound()) {
-    return shifted();
+  // From 2024 the season's shape decides, and only once it can be told
+  // (A-01): an Opening Round means N+1 only; no Opening Round means the exact
+  // round only; an undecided shape derives nothing rather than a wrong game.
+  if (numeric && season >= OPENING_ROUND_FIRST_SEASON) {
+    const [shape] = await sql<SeasonRoundShape[]>`
+      SELECT count(*) FILTER (WHERE round_code = '1')::int AS "round1",
+             count(*) FILTER (WHERE round_code = '2')::int AS "round2",
+             count(*) FILTER (WHERE round_number > 2)::int AS "later"
+        FROM matches WHERE season = ${season} AND NOT is_final
+    `;
+    const verdict = openingRoundVerdict(shape ?? { round1: 0, round2: 0, later: 0 });
+    if (verdict === 'opening-round') return shifted();
+    if (verdict === 'undecided') return null;
+    const exact = await gameInRound(round);
+    return exact === null ? null : { matchId: exact, viaOpeningRoundOffset: false };
   }
 
   const exact = await gameInRound(round.toUpperCase());
   if (exact !== null) return { matchId: exact, viaOpeningRoundOffset: false };
 
   // Before 2024 the offset is only a fallback, tried when the exact round
-  // finds nothing in a season with a short round 1.
+  // finds nothing in a season with a short round 1 (unchanged by A-01).
   if (!numeric || !(await hasOpeningRound())) return null;
   return shifted();
 }

@@ -1,0 +1,51 @@
+// ISSUE-384 A-01 read-only check (evidence tooling, copied into a disposable workspace, never committed to src).
+// Against afldb_test (asserted): the 2024+ shape query runs (::int counts reach JS as numbers), each complete season
+// reads 'opening-round', and findMatchForRound reproduces the stored match_id of every linked 2024+ first-kick-goal
+// row. Reads only; one connection; no writes.
+import postgres from 'postgres';
+import { expect, it } from 'vitest';
+
+import { findMatchForRound, openingRoundVerdict } from '@/lib/ingest/resolve-names';
+
+const dev = process.env.A01_DSN === 'dev';
+const dsn = (dev ? process.env.A01_DEV_DSN : process.env.AFLDB_TEST_DATABASE_URL) ?? '';
+
+it('A-01 read-only: shape, verdicts and stored links for 2024+ seasons on afldb_test', async () => {
+  expect(new URL(dsn).pathname).toBe(dev ? '/afldb_dev' : '/afldb_test');
+  const sql = postgres(dsn, { max: 1 });
+  try {
+    await sql`SET default_transaction_read_only = on`;
+    const out: Record<string, unknown> = {};
+    for (const season of [2024, 2025, 2026]) {
+      const [shape] = await sql<{ round1: number; round2: number; later: number }[]>`
+        SELECT count(*) FILTER (WHERE round_code = '1')::int AS "round1",
+               count(*) FILTER (WHERE round_code = '2')::int AS "round2",
+               count(*) FILTER (WHERE round_number > 2)::int AS "later"
+          FROM matches WHERE season = ${season} AND NOT is_final`;
+      expect(typeof shape.round1).toBe('number');
+      out[season] = { ...shape, verdict: openingRoundVerdict(shape) };
+    }
+    console.log('SHAPES', JSON.stringify(out));
+    for (const season of [2024, 2025, 2026].filter((s) => (out[s] as { later: number }).later > 0)) {
+      expect((out[season] as { verdict: string }).verdict, String(season)).toBe('opening-round');
+    }
+    const rows = await sql<{ id: number; srid: string; playerId: number; season: number; roundRaw: string; matchId: number | null }[]>`
+      SELECT id, source_record_id AS srid, player_id AS "playerId", season, round_raw AS "roundRaw", match_id AS "matchId"
+        FROM player_achievements
+       WHERE achievement_type = 'first_kick_goal' AND player_id IS NOT NULL AND season >= 2024
+       ORDER BY id`;
+    const mismatches: unknown[] = [];
+    for (const row of rows) {
+      const found = await findMatchForRound(sql, row.playerId, row.season, row.roundRaw);
+      if ((found?.matchId ?? null) !== row.matchId) mismatches.push({ ...row, derived: found?.matchId ?? null });
+    }
+    out.rows = rows.length;
+    out.mismatches = mismatches;
+    out.fkg320 = rows.find((r) => r.srid === 'fkg-320') ?? null;
+    console.log('RESULT', JSON.stringify(out));
+    expect(rows.length).toBeGreaterThan(0);
+    expect(mismatches).toEqual([]);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}, 120_000);
