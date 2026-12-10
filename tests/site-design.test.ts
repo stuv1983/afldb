@@ -955,9 +955,46 @@ function sdCheckCss(css: string, file: SdFile): string[] {
   return out;
 }
 
+/**
+ * P2-F5: a `ds-*` page class glued straight onto the wrapper attribute selector
+ * (`...[data-site-design="stats-desk"].ds-page`) can never match, because every page
+ * class lives on a DESCENDANT of the wrapper. The design-level wrapper classes
+ * (`site-design`, `ds-root`, `ds-<design>`) come BEFORE the attribute and never trip this.
+ * Returns `line N: <selector text>` for each offender, so a failure names the rule.
+ */
+function sdCompoundedPageClasses(css: string): string[] {
+  const out: string[] = [];
+  parseCss(css).walkRules((rule) => {
+    const startLine = rule.source?.start?.line ?? 0;
+    for (const match of rule.selector.matchAll(/\[data-site-design(?:=(?:"[^"]*"|'[^']*'))?\]\.ds-[\w-]*/g)) {
+      const line = startLine + (rule.selector.slice(0, match.index).match(/\n/g)?.length ?? 0);
+      out.push(`line ${line}: ${match[0]}`);
+    }
+  });
+  return out;
+}
+
 describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   it.each(['frame', ...SD_DESIGNS] as SdFile[])('%s.css obeys the scope grammar', (file) => {
     expect(sdCheckCss(sdCss(file), file)).toEqual([]);
+  });
+
+  it.each(['frame', ...SD_DESIGNS] as SdFile[])(
+    '%s.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5)',
+    (file) => {
+      expect(sdCompoundedPageClasses(sdCss(file)), `${file}.css: ds-* glued to the wrapper (needs a descendant space)`).toEqual([]);
+    },
+  );
+
+  it('the compounded-page-class check flags the P2-F5 pattern and spares wrapper-level classes', () => {
+    const p = sdPrefix('stats-desk');
+    const bad = `${p}.ds-page .ds-table { color: red; }\n${p} .ds-ok,\n${p}.ds-main a { color: red; }`;
+    expect(sdCompoundedPageClasses(bad)).toEqual([
+      `line 1: [data-site-design="stats-desk"].ds-page`,
+      `line 3: [data-site-design="stats-desk"].ds-main`,
+    ]);
+    expect(sdCompoundedPageClasses(`${sdPrefix('stats-desk')} .ds-page { color: red; }\nbody:has(> ${p}) > .consent-banner { color: red; }`)).toEqual([]);
+    expect(sdCompoundedPageClasses(`${SD_FRAME_PREFIX}.ds-page { color: red; }`)).toEqual([`line 1: [data-site-design].ds-page`]);
   });
 
   it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {

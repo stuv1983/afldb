@@ -1193,6 +1193,9 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 }
 
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-scroll {
+  /* The containing block for the absolutely positioned `.visually-hidden` "not recorded"
+     text in the cells; without it that text escapes the scroll region and widens the page (P2-F6). */
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

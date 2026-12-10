@@ -14,14 +14,23 @@ import { BROWSE_SECTIONS } from '@/lib/site-nav-model';
 const SEARCH_ID = 'ds-ca-home-q';
 
 /**
+ * The home field's placeholder: the design's own short prompt, the same string at every width.
+ * The visible label above the field already reads "Find a club, person or season", so the
+ * placeholder is a terse echo that fits a 320px phone's field (about 18 characters at 17px) and
+ * never needs an ellipsis. The admin-configured `searchPlaceholders` are not used here (P2-F8).
+ */
+const HOME_PLACEHOLDER = 'Name, club, season';
+
+/**
  * `/` in the Club Archive design (AFLDB-ISSUE-388 P2). Every Classic section appears, in the
  * Classic order and only when it is in `visible` (a hidden section was never loaded): the
  * figures strip, "From the vault", "Record of the week" and "Browse the record". The hero is
  * a catalogue line, the Classic `h1` and sentence, and the page's own search form (GET
  * `/search`, `q`, a visible submit button, no JavaScript needed).
  *
- * Dropped (declared): the rotating placeholder and its animation (the field shows the first
- * configured placeholder, static), the autofocus, the board's "Clubs of today" and "Former
+ * Dropped (declared): the rotating placeholder and its animation and the admin-configured
+ * placeholder strings (the field shows the design's own static short prompt, `HOME_PLACEHOLDER`,
+ * because a configured string is too long for a phone's field: P2-F8), the autofocus, the board's "Clubs of today" and "Former
  * clubs" lists and its catalogue cards (no such data reaches the page: plan I-3), the
  * photograph plate (I-10) and the "AFLDB Round" tag (the data carries no second round number).
  */
@@ -30,7 +39,6 @@ export function ClubArchiveHome({
   overview,
   vault,
   homeRecord,
-  searchPlaceholders,
   websiteSchema,
 }: HomeDesignProps) {
   const sections: Record<HomeSectionId, ReactNode> = {
@@ -142,7 +150,7 @@ export function ClubArchiveHome({
               type="search"
               name="q"
               autoComplete="off"
-              placeholder={searchPlaceholders[0]}
+              placeholder={HOME_PLACEHOLDER}
             />
             <button type="submit" className="ds-ca-button">Search</button>
           </div>

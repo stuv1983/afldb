@@ -1769,6 +1769,11 @@ function classicNrFile(): string {
 type PlaceholderFit = {
   placeholder: string; text: string; font: string; letterSpacing: number; textTransform: string; textWidth: number;
   contentWidth: number; boxWidth: number; fits: boolean; placeholderColor: string; placeholderOpacity: string;
+  /** Fit of the measured text alone; `fits` is also true for the accepted hidden-placeholder-plus-visible-label case. */
+  measuredFits: boolean;
+  /** True only when the ::placeholder colour is fully transparent AND a visible label carries the same words. */
+  placeholderHidden: boolean;
+  labelText: string | null;
 };
 
 /** Placeholder text width (canvas measureText with the ::placeholder font) against the input's content box. */
@@ -1788,10 +1793,39 @@ async function measurePlaceholder(input: Locator): Promise<PlaceholderFit> {
     ctx.font = font;
     const textWidth = ctx.measureText(text).width + letterSpacing * Array.from(text).length;
     const contentWidth = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const measuredFits = textWidth <= contentWidth;
+
+    // Club Archive at 390 hides the header placeholder on purpose (color: transparent) because a visible label above the
+    // input carries the same words (club-archive.css; plan 12.5). Accept exactly that: a fully transparent ::placeholder
+    // colour AND a visible associated label whose normalised text equals the placeholder. Anything else is measured as before.
+    const alphaOf = (color: string): number | null => {
+      const c = color.trim().toLowerCase();
+      if (c === 'transparent') return 0;
+      const slash = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c);
+      if (slash) return parseFloat(slash[1]) / (slash[2] ? 100 : 1);
+      const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c);
+      if (legacy) return parseFloat(legacy[1]) / (legacy[2] ? 100 : 1);
+      return null;
+    };
+    const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+    const isVisible = (e: Element) => {
+      const r = e.getBoundingClientRect();
+      const s = getComputedStyle(e);
+      return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && parseFloat(s.opacity) > 0;
+    };
+    const labels: Element[] = Array.from(input.labels ?? []);
+    for (const id of (input.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)) {
+      const target = document.getElementById(id);
+      if (target) labels.push(target);
+    }
+    const placeholderNorm = norm(input.placeholder);
+    const matching = placeholderNorm ? labels.find((l) => isVisible(l) && norm(l.textContent ?? '') === placeholderNorm) : undefined;
+    const placeholderHidden = alphaOf(ph.color) === 0 && matching !== undefined;
     return {
       placeholder: input.placeholder, text, font, letterSpacing, textTransform: transform, textWidth, contentWidth,
-      boxWidth: input.getBoundingClientRect().width, fits: textWidth <= contentWidth,
+      boxWidth: input.getBoundingClientRect().width, fits: measuredFits || placeholderHidden, measuredFits,
       placeholderColor: ph.color, placeholderOpacity: ph.opacity,
+      placeholderHidden, labelText: placeholderHidden ? (matching!.textContent ?? '').replace(/\s+/g, ' ').trim() : null,
     };
   });
 }
@@ -1972,13 +2006,34 @@ async function p2Journey(browser: Browser, via: 'home' | 'header'): Promise<void
     await input.fill('Martin Leslie');
     const searchSeen = page.waitForResponse((r) => new URL(r.url()).pathname === '/search', { timeout: 60_000 }).catch(() => null);
     const toSearch = page.waitForURL((u) => u.pathname === '/search', { timeout: 60_000 });
+    // /search pre-fills its SearchBox from ?q=, which fetches /api/search/autocomplete on mount and opens the suggestion
+    // list (SearchBox.tsx: role="listbox", position absolute, z-index 30) over the results table. A real user dismisses it
+    // with Escape from the input or a click outside; the journey does the same, deterministically, before following the
+    // result. The wait is for the autocomplete response made FROM /search (not the home page's own fetch while typing).
+    const suggestSeen = page.waitForResponse((r) => {
+      const u = new URL(r.url());
+      return u.pathname === '/api/search/autocomplete' && new URL(r.frame().url()).pathname === '/search';
+    }, { timeout: 30_000 }).catch(() => null);
     await input.press('Enter');
     await toSearch;
     const searchResponse = await searchSeen;
     steps.push({ step: 'search', url: new URL(page.url()).pathname + new URL(page.url()).search, status: searchResponse?.status() ?? null });
+
+    await suggestSeen;
+    const suggestionList = page.getByRole('listbox', { name: 'Search suggestions' });
+    const suggestionsOpened = await suggestionList.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false);
+    if (suggestionsOpened) {
+      const searchBoxInput = page.locator('#main input[role="combobox"][name="q"]').first();
+      await searchBoxInput.focus();
+      await searchBoxInput.press('Escape');
+    }
+    await expect(suggestionList, `${via}: the search suggestion list is dismissed before a result is followed`).toBeHidden();
+    steps.push({ step: 'suggestions-dismissed', suggestionsOpened });
     await frame('search', searchResponse?.status() ?? 200);
 
-    const playerLink = page.locator(`a[href="${martin.path}"]`).first();
+    // Scoped to the results region (<main id="main">), never the header, and never forced: Playwright's hit-target check
+    // fails the click if anything still overlays the link.
+    const playerLink = page.locator('#main').locator(`a[href="${martin.path}"]`).first();
     await expect(playerLink, `a search result links to ${martin.path}`).toBeVisible();
     const toProfile = page.waitForURL((u) => u.pathname === martin.path, { timeout: 60_000 });
     await playerLink.click();
