@@ -1,0 +1,48 @@
+'use strict';
+// ISSUE-391: from a next/font/google build, list Classic's @font-face rules (family, weight, style, unicode-range,
+// file) and the fallback faces, and copy each Classic font file under a descriptive name into <dest>.
+// Usage: node extract.cjs <repo> <dest-dir> <out.json>
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const [repo, dest, out] = process.argv.slice(2);
+const CLASSIC = ['Newsreader', 'IBM Plex Sans', 'IBM Plex Mono'];
+const media = path.join(repo, '.next/static/media');
+const cssDir = path.join(repo, '.next/static/css');
+const seen = new Map(); const fallbacks = []; const rules = [];
+for (const c of fs.readdirSync(cssDir).filter((f) => f.endsWith('.css')).sort()) {
+  const css = fs.readFileSync(path.join(cssDir, c), 'utf8');
+  for (const m of css.matchAll(/(?:\/\*\s*([\w-]+)\s*\*\/\s*)?@font-face\{([^}]*)\}/g)) {
+    const decl = {};
+    for (const part of m[2].split(';')) { const i = part.indexOf(':'); if (i >= 0) decl[part.slice(0, i).trim()] = part.slice(i + 1).trim(); }
+    const family = (decl['font-family'] || '').replace(/["']/g, '');
+    const base = family.replace(/ Fallback$/, '');
+    if (!CLASSIC.includes(base)) continue;
+    if (/local\(/.test(decl.src || '')) { fallbacks.push({ css: c, raw: `@font-face{${m[2]}}` }); continue; }
+    const file = (/\/media\/([^)"']+)/.exec(decl.src) || [])[1];
+    const key = `${family}|${decl['font-weight']}|${decl['font-style']}|${decl['unicode-range']}|${file}`;
+    if (seen.has(key)) continue;
+    rules.push({ css: c, family, weight: decl['font-weight'], style: decl['font-style'], display: decl['font-display'],
+      range: decl['unicode-range'], file, src: decl.src, other: Object.keys(decl).filter((k) => !['font-family', 'font-weight', 'font-style', 'font-display', 'unicode-range', 'src'].includes(k)) });
+    seen.set(key, true);
+  }
+}
+fs.mkdirSync(dest, { recursive: true });
+const files = {};
+for (const r of rules) {
+  const p = path.join(media, r.file);
+  const h = crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+  r.sha256 = h; r.bytes = fs.statSync(p).size;
+  if (!files[h]) { fs.copyFileSync(p, path.join(dest, r.file)); files[h] = r.file; }
+}
+const varRules = [];
+for (const c of fs.readdirSync(cssDir).filter((f) => f.endsWith('.css'))) {
+  const css = fs.readFileSync(path.join(cssDir, c), 'utf8');
+  for (const m of css.matchAll(/\.([\w-]+)\{(--font-(?:newsreader|plex-sans|plex-mono)[^}]*)\}/g)) varRules.push({ css: c, cls: m[1], body: m[2] });
+  for (const m of css.matchAll(/\.([\w-]+)\{(font-family:[^}]*(?:Newsreader|IBM Plex)[^}]*)\}/g)) varRules.push({ css: c, cls: m[1], body: m[2] });
+}
+fs.writeFileSync(out, JSON.stringify({ rules, fallbacks, varRules, distinctFiles: Object.keys(files).length }, null, 1));
+console.log(`rules ${rules.length}, distinct files ${Object.keys(files).length}, fallbacks ${fallbacks.length}, var rules ${varRules.length}`);
+for (const r of rules) console.log(`${r.family} | ${r.weight} | ${r.style} | ${r.file} (${r.bytes}) | ${String(r.range).slice(0, 60)}`);
+for (const f of fallbacks) console.log(f.raw);
+for (const v of varRules) console.log(`.${v.cls}{${v.body}}`);

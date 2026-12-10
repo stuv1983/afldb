@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# ISSUE-391: build ONE new disposable workspace on the DEV host from `git archive` of a pushed commit.
+# Usage: bash build.sh <kit> <label> <stamp> <sha> [traced]
+#   traced: the build runs with net-trace.cjs preloaded and NEXT_FONT_GOOGLE_MOCKED_RESPONSES pointing at a
+#   mock that answers every Google CSS request with an extensionless URL (the ISSUE-391 failure), so a build
+#   that consults next/font/google at all fails, and every outbound request is logged.
+# Refuses an existing workspace. Reads the live checkout's .env (copy 0600), never writes to it. Loopback only.
+set -euo pipefail
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
+export NEXT_TELEMETRY_DISABLED=1
+# Design pinned explicitly: since 2026-12-10T04:56Z the afldb_dev site_settings rows are double-encoded
+# (site.frontend_design reads as a quoted string), which resolve-site-design refuses. Classic either way.
+export AFLDB_SITE_DESIGN=classic
+K="$1"; LABEL="$2"; STAMP="$3"; SHA="$4"; MODE="${5:-}"
+case "$LABEL" in base|cand|p389|a01) ;; *) echo "REFUSE label $LABEL"; exit 4 ;; esac
+W="/mnt/ssd/afldb-i391-$LABEL-$STAMP"
+if [ -e "$W" ]; then echo "REFUSE: $W exists"; exit 4; fi
+mkdir -m 700 "$W" "$W/out"
+echo "=== $W start $(date -u +%FT%TZ)"
+git clone --quiet --bare git@github.com-afldb-deploy:stuv1983/afldb.git "$W/git"
+mkdir "$W/repo"
+if [ -n "${BUNDLE:-}" ]; then git -C "$W/git" fetch --quiet "$BUNDLE" "claude/issue-391-classic-fonts:refs/heads/i391"; fi
+git -C "$W/git" archive "$SHA" | tar -x -C "$W/repo"
+echo "archive of $(git -C "$W/git" rev-parse "$SHA^{commit}")"
+rm -rf "$W/git"
+cd "$W/repo"
+install -m 600 /home/arm/projects/afldb/.env .env
+echo "npm ci start $(date -u +%FT%TZ)"
+npm ci --include=dev --no-audit --no-fund > "$W/out/npm-ci.log" 2>&1
+echo "build start $(date -u +%FT%TZ) mode=${MODE:-plain}"
+set +e
+if [ "$MODE" = traced ]; then
+  AFLDB_NET_TRACE="$W/out/net-trace-build1.jsonl" NODE_OPTIONS="--require $K/net-trace.cjs" \
+    NEXT_FONT_GOOGLE_MOCKED_RESPONSES="$K/font-mock.cjs" npm run build > "$W/out/build1.log" 2>&1
+else
+  npm run build > "$W/out/build1.log" 2>&1
+fi
+rc=$?
+set -e
+echo "build end $(date -u +%FT%TZ) rc=$rc"
+if [ "$rc" != 0 ]; then grep -n -m3 -i "error" "$W/out/build1.log" | cut -c1-240; exit "$rc"; fi
+echo "BUILD_ID $(cat .next/standalone/.next/BUILD_ID)"
+awk '/^Route \(app\)/,/^$/' "$W/out/build1.log" > "$W/out/route-table.txt"
+echo "route-table lines: $(wc -l < "$W/out/route-table.txt")"
+du -sh "$W" | cut -f1 | sed 's/^/size: /'
+echo "DONE $(date -u +%FT%TZ)"
