@@ -105,10 +105,10 @@ case "$PHASE" in
     pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log"
     pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" AFLDB_E2E_P2=1 AFLDB_E2E_DESIGN=classic AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps --project=capture-1440 --grep '\[p2:classic' 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
-  pw-live) d="$ARG"; W="${WS[$d]:?pw-live needs fr, sd or ca}"   # E3-E6, E9 and 5.6 item 3: anonymous, consent unanswered, env-unready build
+  pw-live) d="$ARG"; W="${WS[$d]:?pw-live needs fr, sd or ca}"   # E3-E6, E9 and 5.6 item 3: anonymous, consent unanswered (PW_CONSENT=declined + PW_TAG: review pass with no banner), env-unready build
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (E6 needs the Classic not-recorded file)"; exit 4; }
     S_="${PW_TAG:+-$PW_TAG}"
-    pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=unanswered AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
+    pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT="${PW_CONSENT:-unanswered}" AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep '\[p2:' 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;
   seo) # 5.6 item 5: title, canonical, robots, h1 and JSON-LD of every P2 route, each design vs the Classic candidate
     C_="$C" PC_="$PC" OUT_="$OUT" TAG_="$TAG" P3_="${PORT[fr]}" P4_="${PORT[sd]}" P5_="${PORT[ca]}" ROUTES_="$(routes_json | tr -d '\n')" node -e '

@@ -25,7 +25,9 @@ const AFTER = process.argv.includes('--after-window');
 const req = createRequire(path.join(cfg.repo, 'package.json'));
 const { chromium } = req('@playwright/test');
 const BASE = cfg.base;
-const ISR_DIR = path.join(cfg.repo, '.next/standalone/.next/server/app');
+// cfg.isrDir (DEV cluster run, 11 Dec 2026): the serving release's server/app directory when the server is not the repo's own
+// standalone build (the DEV release route serves from a release directory, not from a checkout).
+const ISR_DIR = cfg.isrDir || path.join(cfg.repo, '.next/standalone/.next/server/app');
 const OUT = cfg.out;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const DESIGN = cfg.design || 'stats-desk';
