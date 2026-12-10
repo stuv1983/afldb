@@ -26,6 +26,19 @@ commit.
 
 - The native `ssh` call now runs under `$ErrorActionPreference = 'Continue'`, so Windows PowerShell 5.1 no longer turns ssh's first stderr line into a terminating error when the caller redirects the script's streams; the remote exit status decides the result. A static test runs a native stand-in under `*>` and requires its real status. `docs/deployment.md` §3 keeps the "do not redirect" rule.
 
+### ISSUE-391: Classic's fonts are shipped with the site (10 December 2026)
+
+- Classic's three font families (Newsreader, IBM Plex Sans, IBM Plex Mono) now come from files in the repository (`next/font/local`, `src/lib/fonts/classic/`, with each family's OFL licence text and a README of sources and SHA-256) instead of being downloaded from Google Fonts at build time, so a build no longer fails intermittently on Google's extensionless font URLs. The files are byte-identical to the ones Google served (the IBM Plex files are Google's subsets, published as-is by owner decision F-101 = A), and Classic pages render identically. (AFLDB-ISSUE-391.)
+
+### ISSUE-393: build site-design resolver reads a saved design (10 December 2026; PR #54)
+
+- The build's site-design step (`tools/build/resolve-site-design.ts`) now decodes the stored `site.frontend_design` exactly as the site does. Admin saves store settings with an extra layer of JSON encoding, so after any design save the resolver read `"classic"` with its quotes, refused it, and every gated DEV deploy and release build stopped before building. Unknown, unready or malformed stored values are still refused; stored data and the admin writers are unchanged. (AFLDB-ISSUE-393.)
+
+### ISSUE-389 and ISSUE-384 A-01 (10 December 2026; PRs #51 and #50; not merged or deployed)
+
+- `/privacy`: the cookie table now scrolls inside its own wrapper and its descriptions wrap, so the page no longer scrolls sideways at any width (before: about 2,190 px wide on a 1440 px screen and 1,900 px on a phone). No other page changes. (AFLDB-ISSUE-389, PR #51.)
+- First-kick-goal links: for 2024 onwards, a row whose season is still loading round 2 is left unlinked (and retried on the next reload) instead of being linked by a guess about the Opening Round; complete seasons link as before. (AFLDB-ISSUE-384 follow-up A-01, PR #50.)
+
 ### ISSUE-388 P1b: the three design frames, fonts and primitives (9 December 2026; branch `claude/issue-388-p1b`, draft PR #45; not merged or deployed)
 
 - Footy Record, Stats Desk and Club Archive now each have a site frame (header, navigation, footer; Stats Desk adds a side rail and a compare tray), light and dark styles scoped to a `.site-design` wrapper, and their fonts (loaded without preload, so a design's text may shift once when a font arrives on first use; Classic's fonts are unchanged). Pages keep their current content inside the frame until their own phase. Staff screens, `/admin/login` and `/beta` keep the Classic frame in every design.

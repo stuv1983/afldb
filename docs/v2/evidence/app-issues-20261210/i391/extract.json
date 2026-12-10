@@ -1,0 +1,516 @@
+{
+ "rules": [
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader",
+   "weight": "200 800",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab",
+   "file": "7088c2b12ccac062-s.woff2",
+   "src": "url(/_next/static/media/7088c2b12ccac062-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "a61f9c4ae3b99795bd673ff0204b8f4e9adad39931e1da9470f216099771db34",
+   "bytes": 11852
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader",
+   "weight": "200 800",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff",
+   "file": "665e920483964785-s.woff2",
+   "src": "url(/_next/static/media/665e920483964785-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "fe52554ab1cd7dd9704db81572f45ef0eb122679c35bbbbc728baf701033b727",
+   "bytes": 36328
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "Newsreader",
+   "weight": "200 800",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd",
+   "file": "5611c55482296524-s.p.woff2",
+   "src": "url(/_next/static/media/5611c55482296524-s.p.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "2a69ec1c0fb79a464de0e19957cdb3a65b5f626d85fffd164f9de557d3a64878",
+   "bytes": 58152
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f",
+   "file": "7b19b489dc6743ba-s.woff2",
+   "src": "url(/_next/static/media/7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e",
+   "bytes": 19684
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116",
+   "file": "28793f5c5e3d822d-s.woff2",
+   "src": "url(/_next/static/media/28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a",
+   "bytes": 25408
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0370-0377,u+037a-037f,u+0384-038a,u+038c,u+038e-03a1,u+03a3-03ff",
+   "file": "c9c3823090ec8b55-s.woff2",
+   "src": "url(/_next/static/media/c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8",
+   "bytes": 16296
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab",
+   "file": "b3bf17a9041d9433-s.woff2",
+   "src": "url(/_next/static/media/b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd",
+   "bytes": 9612
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff",
+   "file": "2801417b65625cf5-s.woff2",
+   "src": "url(/_next/static/media/2801417b65625cf5-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405",
+   "bytes": 25868
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd",
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "src": "url(/_next/static/media/26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818",
+   "bytes": 40240
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f",
+   "file": "7b19b489dc6743ba-s.woff2",
+   "src": "url(/_next/static/media/7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e",
+   "bytes": 19684
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116",
+   "file": "28793f5c5e3d822d-s.woff2",
+   "src": "url(/_next/static/media/28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a",
+   "bytes": 25408
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0370-0377,u+037a-037f,u+0384-038a,u+038c,u+038e-03a1,u+03a3-03ff",
+   "file": "c9c3823090ec8b55-s.woff2",
+   "src": "url(/_next/static/media/c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8",
+   "bytes": 16296
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab",
+   "file": "b3bf17a9041d9433-s.woff2",
+   "src": "url(/_next/static/media/b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd",
+   "bytes": 9612
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff",
+   "file": "2801417b65625cf5-s.woff2",
+   "src": "url(/_next/static/media/2801417b65625cf5-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405",
+   "bytes": 25868
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd",
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "src": "url(/_next/static/media/26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818",
+   "bytes": 40240
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f",
+   "file": "7b19b489dc6743ba-s.woff2",
+   "src": "url(/_next/static/media/7b19b489dc6743ba-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e",
+   "bytes": 19684
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116",
+   "file": "28793f5c5e3d822d-s.woff2",
+   "src": "url(/_next/static/media/28793f5c5e3d822d-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a",
+   "bytes": 25408
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0370-0377,u+037a-037f,u+0384-038a,u+038c,u+038e-03a1,u+03a3-03ff",
+   "file": "c9c3823090ec8b55-s.woff2",
+   "src": "url(/_next/static/media/c9c3823090ec8b55-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8",
+   "bytes": 16296
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab",
+   "file": "b3bf17a9041d9433-s.woff2",
+   "src": "url(/_next/static/media/b3bf17a9041d9433-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd",
+   "bytes": 9612
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff",
+   "file": "2801417b65625cf5-s.woff2",
+   "src": "url(/_next/static/media/2801417b65625cf5-s.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405",
+   "bytes": 25868
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Sans",
+   "weight": "600",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd",
+   "file": "26d4368bf94c0ec4-s.p.woff2",
+   "src": "url(/_next/static/media/26d4368bf94c0ec4-s.p.woff2) format(\"woff2\")",
+   "other": [
+    "font-stretch"
+   ],
+   "sha256": "056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818",
+   "bytes": 40240
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f",
+   "file": "58f386aa6b1a2a92-s.woff2",
+   "src": "url(/_next/static/media/58f386aa6b1a2a92-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "c6f09ee0e0a24b7c85ecb2a601eb99332f65b1f6b37c31e0bbe73fb307625eca",
+   "bytes": 4348
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116",
+   "file": "82179190dde1591d-s.woff2",
+   "src": "url(/_next/static/media/82179190dde1591d-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "77eabc24c693d98b54dff97ca5052da0f7a24e69b797193a0b6a1ea094c56c92",
+   "bytes": 5472
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+2000-2001,u+2004-2008,u+200a,u+23b8-23bd,u+2500-259f",
+   "file": "dc4d8d7cae82600c-s.woff2",
+   "src": "url(/_next/static/media/dc4d8d7cae82600c-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "5dfe096c2fc37fc780e3a061c753d1ad4aacf4749fee104d08713f4a167913a1",
+   "bytes": 2956
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab",
+   "file": "11c4c3cba9a7e226-s.woff2",
+   "src": "url(/_next/static/media/11c4c3cba9a7e226-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "7aa405510f9da1e3b14fe24425d2b0f4123fbece19596bd9e50a76f5c85a7054",
+   "bytes": 3972
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff",
+   "file": "d51fd126416ee4c8-s.woff2",
+   "src": "url(/_next/static/media/d51fd126416ee4c8-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "e2318e4993a9cd4a2aad0eb1798c41d8bddec6ee7850f627e44653c15712a2b6",
+   "bytes": 8780
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "400",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd",
+   "file": "cdec7fa3927eb560-s.p.woff2",
+   "src": "url(/_next/static/media/cdec7fa3927eb560-s.p.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c",
+   "bytes": 10016
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f",
+   "file": "ef4d5661765d0e49-s.woff2",
+   "src": "url(/_next/static/media/ef4d5661765d0e49-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "311098be73eac339128f0b5a6e33d72645b6f87488541fdf467c402152d297fd",
+   "bytes": 4336
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116",
+   "file": "f198ae9a2620d439-s.woff2",
+   "src": "url(/_next/static/media/f198ae9a2620d439-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "c9507256e987c507ba0f36631978e3d898933ecfabc893560fa4473d9ce19b97",
+   "bytes": 5464
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+2000-2001,u+2004-2008,u+200a,u+23b8-23bd,u+2500-259f",
+   "file": "a850a10de48942a7-s.woff2",
+   "src": "url(/_next/static/media/a850a10de48942a7-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "ca434d24cfdf35f0ee4c1fd8c7f7d77ac3e7ac8656423b14ba0bd4a80f9acd90",
+   "bytes": 2892
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab",
+   "file": "bfede01fd09039d8-s.woff2",
+   "src": "url(/_next/static/media/bfede01fd09039d8-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "4010f58bc2759100ae409dbcb1b6490ab3ae8bf040d5787be29dd9cf7f10ea32",
+   "bytes": 4004
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff",
+   "file": "36bf3e92c0d6f837-s.woff2",
+   "src": "url(/_next/static/media/36bf3e92c0d6f837-s.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "ded8ac6ac2369f6cdc3b8f55b172e02bfcd3ab6b92744e40b477e2a978db03c2",
+   "bytes": 8872
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "family": "IBM Plex Mono",
+   "weight": "500",
+   "style": "normal",
+   "display": "swap",
+   "range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd",
+   "file": "af5dd2b5d3f396f3-s.p.woff2",
+   "src": "url(/_next/static/media/af5dd2b5d3f396f3-s.p.woff2) format(\"woff2\")",
+   "other": [],
+   "sha256": "f17f51948d10b67d907393ccbac551912f2c2bd2c5af19be3aabe2f456f8fe54",
+   "bytes": 10056
+  }
+ ],
+ "fallbacks": [
+  {
+   "css": "42101d349ee227b9.css",
+   "raw": "@font-face{font-family:Newsreader Fallback;src:local(\"Times New Roman\");ascent-override:69.68%;descent-override:25.12%;line-gap-override:0.00%;size-adjust:105.48%}"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "raw": "@font-face{font-family:IBM Plex Sans Fallback;src:local(\"Arial\");ascent-override:101.32%;descent-override:27.18%;line-gap-override:0.00%;size-adjust:101.17%}"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "raw": "@font-face{font-family:IBM Plex Mono Fallback;src:local(\"Arial\");ascent-override:76.16%;descent-override:20.43%;line-gap-override:0.00%;size-adjust:134.59%}"
+  }
+ ],
+ "varRules": [
+  {
+   "css": "42101d349ee227b9.css",
+   "cls": "__variable_804dcf",
+   "body": "--font-newsreader:\"Newsreader\",\"Newsreader Fallback\""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "cls": "__variable_987bfa",
+   "body": "--font-plex-sans:\"IBM Plex Sans\",\"IBM Plex Sans Fallback\""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "cls": "__variable_30a8c4",
+   "body": "--font-plex-mono:\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "cls": "__className_804dcf",
+   "body": "font-family:Newsreader,Newsreader Fallback;font-style:normal"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "cls": "__className_987bfa",
+   "body": "font-family:IBM Plex Sans,IBM Plex Sans Fallback;font-style:normal"
+  },
+  {
+   "css": "42101d349ee227b9.css",
+   "cls": "__className_30a8c4",
+   "body": "font-family:IBM Plex Mono,IBM Plex Mono Fallback;font-style:normal"
+  }
+ ],
+ "distinctFiles": 21
+}

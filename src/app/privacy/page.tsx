@@ -35,43 +35,47 @@ export default function PrivacyPage() {
 
       <section className="section">
         <h2>Cookies</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Cookie</th>
-              <th scope="col">Purpose</th>
-              <th scope="col">Lasts</th>
-              <th scope="col">Needs consent</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>nl_sid</code></td>
-              <td>
-                Links the searches made in one visit, so we can tell when the search engine
-                misread a question and you had to rephrase it. A random number. Not derived from
-                your address, your device or any account.
-              </td>
-              <td>30 minutes</td>
-              <td>Yes — set only if you accept</td>
-            </tr>
-            <tr>
-              <td><code>afldb_consent</code></td>
-              <td>Remembers the answer you gave the banner, so it stops asking.</td>
-              <td>1 year</td>
-              <td>No — it exists to honour your choice</td>
-            </tr>
-            <tr>
-              <td>Session and access cookies</td>
-              <td>
-                Keep an administrator logged in, and remember that a beta code was accepted.
-                Only set if you use those things.
-              </td>
-              <td>Session</td>
-              <td>No — the site cannot do what you asked without them</td>
-            </tr>
-          </tbody>
-        </table>
+        {/* AFLDB-ISSUE-389: the table scrolls inside .table-wrap, never the page, and its
+            prose cells wrap (td.wide), so the cookie descriptions read without sideways scrolling. */}
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Cookie</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Lasts</th>
+                <th scope="col">Needs consent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>nl_sid</code></td>
+                <td className="wide">
+                  Links the searches made in one visit, so we can tell when the search engine
+                  misread a question and you had to rephrase it. A random number. Not derived from
+                  your address, your device or any account.
+                </td>
+                <td>30 minutes</td>
+                <td className="wide">Yes — set only if you accept</td>
+              </tr>
+              <tr>
+                <td><code>afldb_consent</code></td>
+                <td className="wide">Remembers the answer you gave the banner, so it stops asking.</td>
+                <td>1 year</td>
+                <td className="wide">No — it exists to honour your choice</td>
+              </tr>
+              <tr>
+                <td>Session and access cookies</td>
+                <td className="wide">
+                  Keep an administrator logged in, and remember that a beta code was accepted.
+                  Only set if you use those things.
+                </td>
+                <td>Session</td>
+                <td className="wide">No — the site cannot do what you asked without them</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="section">

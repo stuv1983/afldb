@@ -1,0 +1,16 @@
+# ISSUE-391 criterion 6: font preload targets of GET /beta on both builds (Link response header, as="font"),
+# each resolved to .next/static/media/<file> in its workspace and hashed (first 16 hex of SHA-256), with the
+# file-name marker. Command output captured verbatim on the DEV host, 10 Dec 2026 (base :3392 = 804da834,
+# cand :3391 = 0a10d342 build 1). "/" answered 307 (DEV beta gate) and has no preload; /beta is the public page.
+# Per SHA: one row from base (named "*-s.p.*", Next's size-adjust marker) and one from cand ("*.p.*").
+      1 /beta 056e4e2459f57a00 -s.
+      1 /beta 056e4e2459f57a00 .p.
+      1 /beta 2a69ec1c0fb79a46 -s.
+      1 /beta 2a69ec1c0fb79a46 .p.
+      1 /beta 52de70091213c9ea -s.
+      1 /beta 52de70091213c9ea .p.
+      1 /beta f17f51948d10b67d -s.
+      1 /beta f17f51948d10b67d .p.
+# 056e4e24… = ibm-plex-sans-latin-wght-normal.woff2, 2a69ec1c… = newsreader-latin-wght-normal.woff2,
+# 52de7009… = ibm-plex-mono-latin-400-normal.woff2, f17f5194… = ibm-plex-mono-latin-500-normal.woff2
+# (src/lib/fonts/classic/README.md sha256 block). Both builds also emit <meta name="next-size-adjust" content="">.

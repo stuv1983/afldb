@@ -95,6 +95,10 @@ docs/v2/evidence/remediation-20261114/qualification/visual/serve3.out           
 # The README one level up is ordinary text.
 src/lib/fonts/site-design/*/*  -text
 
+# AFLDB-ISSUE-391 — Classic's self-hosted font files and their licence texts, byte-identical to their sources and
+# pinned by SHA-256 in src/lib/fonts/classic/README.md (asserted by tests/site-design.test.ts).
+src/lib/fonts/classic/*/*  -text
+
 # AFLDB-ISSUE-388 P1b self-hosted fonts evidence — six captured build logs whose exact bytes (CR progress output)
 # are pinned by issues/open/AFLDB-ISSUE-388-evidence/p1b/SHA256SUMS; `-text` keeps them, as for remediation-20261114.
 issues/open/AFLDB-ISSUE-388-evidence/p1b/results/fonts-be3591b2/builds/*-build-output-*.log  -text

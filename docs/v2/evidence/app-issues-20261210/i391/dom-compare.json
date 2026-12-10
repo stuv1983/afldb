@@ -1,0 +1,187 @@
+{
+ "at": "2026-12-10T05:18:51.643Z",
+ "routes": [
+  {
+   "name": "home",
+   "path": "/",
+   "base": {
+    "status": 200,
+    "normSha256": "aa06ae70b7df89234508a4294947c0cab7ac152863b8eabe34dae0a8333f278d",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "aa06ae70b7df89234508a4294947c0cab7ac152863b8eabe34dae0a8333f278d",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "player",
+   "path": "/players/jack-dyer-6244",
+   "base": {
+    "status": 200,
+    "normSha256": "63ea6d21f08a80a1fa5bf8de3aa0ff2aa909cd06077cedc7935dbb34e52d7e22",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "63ea6d21f08a80a1fa5bf8de3aa0ff2aa909cd06077cedc7935dbb34e52d7e22",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "club",
+   "path": "/clubs/fitzroy",
+   "base": {
+    "status": 200,
+    "normSha256": "601156aa9ed95e55f71aff313b822ad494d2ca209e743501278363fa3dcb6371",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "601156aa9ed95e55f71aff313b822ad494d2ca209e743501278363fa3dcb6371",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "season",
+   "path": "/seasons/1964",
+   "base": {
+    "status": 200,
+    "normSha256": "9b1d89ae0e1317d4212085c349a236c22337e0d0e510286273a3899a75e1ce0d",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "9b1d89ae0e1317d4212085c349a236c22337e0d0e510286273a3899a75e1ce0d",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "about",
+   "path": "/about",
+   "base": {
+    "status": 200,
+    "normSha256": "03d6fd8af7b05e3815dac39263508fc742d098eb01e028227925c0aad209775a",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "03d6fd8af7b05e3815dac39263508fc742d098eb01e028227925c0aad209775a",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "privacy",
+   "path": "/privacy",
+   "base": {
+    "status": 200,
+    "normSha256": "73076d5a36cb72766e714b33e4dc4b6df2cb935a63becd2f202ecb552155422b",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "73076d5a36cb72766e714b33e4dc4b6df2cb935a63becd2f202ecb552155422b",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "unmatched",
+   "path": "/afldb-design-check-404",
+   "base": {
+    "status": 404,
+    "normSha256": "4b307c90b100d2ca03984c388a26bc2c875534a452558675b2e5eb455e65eb8a",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 404,
+    "normSha256": "4b307c90b100d2ca03984c388a26bc2c875534a452558675b2e5eb455e65eb8a",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "aflw",
+   "path": "/aflw",
+   "base": {
+    "status": 200,
+    "normSha256": "b256bdb71b6641611eaa19e55b6c7df6c00b949f869b65c2efc07f823a0933c1",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "b256bdb71b6641611eaa19e55b6c7df6c00b949f869b65c2efc07f823a0933c1",
+    "fontVariableTokens": 3,
+    "fontPreloads": 4
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "beta",
+   "path": "/beta",
+   "base": {
+    "status": 200,
+    "normSha256": "cb768c281f633b6c4d5ce16d048433a81255d4c89dd399d72350a04410002fb1",
+    "fontVariableTokens": 3,
+    "fontPreloads": 0
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "cb768c281f633b6c4d5ce16d048433a81255d4c89dd399d72350a04410002fb1",
+    "fontVariableTokens": 3,
+    "fontPreloads": 0
+   },
+   "equal": true,
+   "firstDiff": null
+  },
+  {
+   "name": "admin-login",
+   "path": "/admin/login",
+   "base": {
+    "status": 200,
+    "normSha256": "f78024bc26c7f59ba2f3f210148f0a164ea2cdf943ed1d24f13661df28dce070",
+    "fontVariableTokens": 3,
+    "fontPreloads": 0
+   },
+   "cand": {
+    "status": 200,
+    "normSha256": "f78024bc26c7f59ba2f3f210148f0a164ea2cdf943ed1d24f13661df28dce070",
+    "fontVariableTokens": 3,
+    "fontPreloads": 0
+   },
+   "equal": true,
+   "firstDiff": null
+  }
+ ],
+ "equalRoutes": 10,
+ "totalRoutes": 10
+}

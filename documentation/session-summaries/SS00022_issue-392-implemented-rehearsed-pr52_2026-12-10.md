@@ -7,7 +7,7 @@
      Consumers: NEVER bulk-read documentation folders, read _index.md first, load only what you need.
      Audit: `phaneslight doc-check`. -->
 
-# SS00021 — ISSUE-392 implemented, DEV-host rehearsal R0–R4 PASS, PR #52; ISSUE-390 resolved (2026-12-10)
+# SS00022 — ISSUE-392 implemented, DEV-host rehearsal R0–R4 PASS, PR #52; ISSUE-390 resolved (2026-12-10)
 
 Orchestrator run `i392-impl-20261210`. Owner (10 Dec): "Amend the runbook to rev 7 ... Proceed directly to
 implementation, using the existing orchestrator launch review." Runbook `issues/open/AFLDB-ISSUE-392.md` rev 7.2.

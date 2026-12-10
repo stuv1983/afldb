@@ -1,0 +1,60 @@
+'use strict';
+// ISSUE-391: compare the web-font surface of two builds (base = next/font/google, cand = next/font/local).
+// Every @font-face in .next/static/css, with its file replaced by the file's SHA-256 (so the hashed media name
+// does not matter); every --font-* custom property value; and the font preload links of one served page, also by
+// file SHA-256. Usage: node faces.cjs <base-repo> <cand-repo> <base-url> <cand-url> <out.json>
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const [baseRepo, candRepo, baseUrl, candUrl, out] = process.argv.slice(2);
+const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+
+function surface(repo) {
+  const media = path.join(repo, '.next/static/media');
+  const shaOf = (file) => (fs.existsSync(path.join(media, file)) ? sha(path.join(media, file)) : `MISSING:${file}`);
+  const cssDir = path.join(repo, '.next/static/css');
+  const faces = new Set(); const vars = new Set();
+  for (const c of fs.readdirSync(cssDir).filter((f) => f.endsWith('.css'))) {
+    const css = fs.readFileSync(path.join(cssDir, c), 'utf8');
+    for (const m of css.matchAll(/@font-face\{([^}]*)\}/g)) {
+      const decl = {};
+      for (const part of m[1].split(';')) {
+        const i = part.indexOf(':'); if (i < 0) continue;
+        decl[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+      }
+      if (decl.src) decl.src = decl.src.replace(/url\([^)]*\/media\/([^)"']+)\)/g, (_, f) => `url(sha256:${shaOf(f)})`);
+      decl['font-family'] = (decl['font-family'] || '').replace(/["']/g, '');
+      faces.add(JSON.stringify(Object.fromEntries(Object.entries(decl).sort())));
+    }
+    for (const m of css.matchAll(/(--font-[\w-]+):([^;}]*)/g)) vars.add(`${m[1]}: ${m[2].trim()}`);
+  }
+  return { faces: [...faces].sort(), vars: [...vars].sort(), mediaFiles: fs.readdirSync(media).filter((f) => /\.woff2?$/.test(f)).length };
+}
+
+async function preloads(repo, url) {
+  const media = path.join(repo, '.next/static/media');
+  const html = await (await fetch(url, { headers: { cookie: '' } })).text();
+  const links = [...html.matchAll(/<link[^>]*rel="preload"[^>]*>/g)].map((m) => m[0]).filter((l) => /as="font"/.test(l));
+  return links.map((l) => l.replace(/href="[^"]*\/media\/([^"]+)"/, (_, f) => `href="sha256:${fs.existsSync(path.join(media, f)) ? sha(path.join(media, f)) : 'MISSING'}"`)).sort();
+}
+
+(async () => {
+  const a = surface(baseRepo); const b = surface(candRepo);
+  const only = (x, y) => x.filter((v) => !y.includes(v));
+  const result = {
+    base: { faces: a.faces.length, vars: a.vars.length, mediaFiles: a.mediaFiles },
+    cand: { faces: b.faces.length, vars: b.vars.length, mediaFiles: b.mediaFiles },
+    facesOnlyInBase: only(a.faces, b.faces).map((f) => JSON.parse(f)),
+    facesOnlyInCand: only(b.faces, a.faces).map((f) => JSON.parse(f)),
+    varsOnlyInBase: only(a.vars, b.vars),
+    varsOnlyInCand: only(b.vars, a.vars),
+  };
+  if (baseUrl && candUrl) {
+    const pa = await preloads(baseRepo, baseUrl); const pb = await preloads(candRepo, candUrl);
+    result.preloads = { base: pa, cand: pb, equal: JSON.stringify(pa) === JSON.stringify(pb) };
+  }
+  result.facesEqual = result.facesOnlyInBase.length === 0 && result.facesOnlyInCand.length === 0;
+  result.varsEqual = result.varsOnlyInBase.length === 0 && result.varsOnlyInCand.length === 0;
+  fs.writeFileSync(out, JSON.stringify({ ...result, baseFaces: a.faces.map((f) => JSON.parse(f)), baseVars: a.vars }, null, 1));
+  console.log(JSON.stringify(result, null, 1));
+})();

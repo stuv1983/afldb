@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
 import Link from 'next/link';
 
 import { ConsentBanner } from '@/components/ConsentBanner';
@@ -14,6 +13,7 @@ import {
   getSiteLayout,
   getSiteTheme,
 } from '@/db/queries/site-settings';
+import { classicFontClass } from '@/lib/classic-fonts';
 import { HEALTH_INIT_SCRIPT } from '@/lib/health-init-script';
 import { indexingEnabled } from '@/lib/indexing';
 import { siteUrl } from '@/lib/seo';
@@ -25,32 +25,6 @@ import '@/styles/themes.css';
 import '@/styles/layouts.css';
 
 const baseUrl = siteUrl();
-
-/**
- * Fonts are self-hosted by `next/font`, which matters twice over: the
- * Content-Security-Policy allows `font-src 'self'` only, so a Google Fonts
- * CDN link would simply be blocked, and the files are subset and preloaded
- * rather than fetched from a third party at runtime.
- */
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-newsreader',
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-plex-sans',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-plex-mono',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -99,7 +73,10 @@ export const metadata: Metadata = {
  * throw is a site that has no error page either.
  */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = `${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`;
+  // Classic's fonts are self-hosted from the repository with next/font/local
+  // (src/lib/classic-fonts.ts, AFLDB-ISSUE-391): the Content-Security-Policy
+  // allows `font-src 'self'` only, and no build downloads a font.
+  const fonts = classicFontClass;
   const [footer, siteTheme, siteLayout, design] = await Promise.all([
     getSiteFooter(),
     getSiteTheme(),

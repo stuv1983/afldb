@@ -26,8 +26,8 @@
  *   is fetched only when a design's wrapper actually uses it.
  * - Each call declares its own `--font-ds-*` variable; the variable classes are
  *   put on the design WRAPPER (never `<html>`) by `designFontClass`.
- * - Classic's three font calls stay in `src/app/layout.tsx` on
- *   `next/font/google`, untouched (ISSUE-391 stays open for them). Stats Desk
+ * - Classic's three families are self-hosted separately in
+ *   `src/lib/classic-fonts.ts` (ISSUE-391), under their own names. Stats Desk
  *   no longer reads Classic's `--font-plex-*` inside its wrapper; only its
  *   consent banner (outside the wrapper, 400/500) still does.
  * - `next/font` requires literal arguments, so the unicode ranges are repeated
