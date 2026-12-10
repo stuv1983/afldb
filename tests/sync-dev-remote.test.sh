@@ -1359,7 +1359,9 @@ test_392_55_after_a_migration_no_rollback() {
   E2E_MIGRATE=1 E2E_PREP=p_bad_health rr_run "$(g_exec)"
   (( RR_RC == 55 )) && [[ "$(e2e_current)" != "$(e2e_id0)" ]] && ! e2e_events | grep -q '"op":"rollback' \
     && grep -q 'PASS post-migration parity' "$E2E/out" && grep -q 'the migration ledger changed in this run' "$E2E/out" \
-    && order_ok 'do not restart before the rollback' "rollback --attended --to $(e2e_id0) --ledger-head" 'status --expect <the id' && rr_result 55 && ok=0
+    && order_ok 'do not restart before the rollback' "rollback --attended --to $(e2e_id0) --ledger-head" \
+         '[0-9]\. once current names the release that should serve: MainPID [0-9]+ runs .*releases/.*NEWBUILD.*kill [0-9]+' 'status --expect <the id' \
+    && rr_result 55 && ok=0
   rr_done $ok
 }
 test_392_55_unit_failed_after_the_link_rollback() {
@@ -1367,7 +1369,7 @@ test_392_55_unit_failed_after_the_link_rollback() {
   AFLDB_RR_FAULT=after-restart STUB_AFTER_ROLLBACK=failed rr_run "$(g_exec)" "${NOMIG[@]}"
   (( RR_RC == 55 )) && [[ "$(e2e_current)" == "$(e2e_id0)" ]] \
     && order_ok 'RECOVERY INCOMPLETE \(55\)' '[0-9]\. owner: sudo systemctl reset-failed afldb && sudo systemctl start afldb' 'status --expect <the id' \
-    && ! grep -q 'do not restart before the rollback' "$E2E/out" && ok=0
+    && ! grep -q 'do not restart before the rollback' "$E2E/out" && ! grep -q 'once current names the release' "$E2E/out" && ok=0
   rr_done $ok
 }
 test_392_55_crash_loop_during_recovery() {
@@ -1383,7 +1385,8 @@ test_392_55_promote_partial() {
   (( RR_RC == 55 )) && [[ -d "$E2E/rr/events.log" && "$(e2e_current)" != "$(e2e_id0)" ]] && kill -0 "$pid0" 2>/dev/null \
     && [[ "$(cat "$E2E/svc/pid")" == "$pid0" ]] && grep -q 'cause promote-partial' "$E2E/out" \
     && grep -q '^release: RELEASE READY ' "$E2E/out" && ! grep -q '^release: PROMOTED' "$E2E/out" \
-    && order_ok 'do not restart before the rollback' '1\. free disk space' "2\. node deploy/release.mjs rollback --attended --to $(e2e_id0) --root" '3\. node deploy/release.mjs status --expect' && ok=0
+    && order_ok 'do not restart before the rollback' '1\. free disk space' "2\. node deploy/release.mjs rollback --attended --to $(e2e_id0) --root" '3\. node deploy/release.mjs status --expect' \
+    && ! grep -q 'once current names the release' "$E2E/out" && ok=0
   rr_done $ok
 }
 # Other outcomes before any switch.

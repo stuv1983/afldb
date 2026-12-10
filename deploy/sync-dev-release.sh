@@ -170,7 +170,7 @@ afldb_rr_design_check() {
 
 # The commands for an incomplete recovery (55), in the order they must run, for the state found now (runbook §2.3 8.3).
 afldb_rr_print_55() {
-  local cause="$1" n=1 cur state
+  local cause="$1" n=1 cur state pid pre_dir cwd
   cur="$(afldb_rr_current_id)" || cur=''
   echo "[deploy] RECOVERY INCOMPLETE (55): cause $cause; DEV was not fully rolled back. Run, in this order:" >&2
   if [[ "$cur" != "$AFLDB_RR_PRE_ID" ]]; then
@@ -196,6 +196,17 @@ afldb_rr_print_55() {
       printf '[deploy]   %s. owner: sudo systemctl reset-failed %s && sudo systemctl start %s\n' "$n" "$AFLDB_PF_SERVICE" "$AFLDB_PF_SERVICE" >&2
     fi
     n=$((n + 1))
+  else
+    # Rehearsal R3b (10 Dec): a running service stays on the failed release after the link rollback, so status would FAIL
+    # until it is respawned on current. Only when its MainPID is not already in the pre-run release.
+    pid="$(afldb_rr_mainpid)" || pid=0
+    pre_dir="$(afldb_rr_release_dir "$AFLDB_RR_PRE_ID")" || pre_dir=''
+    cwd=''
+    if (( pid > 0 )); then cwd="$(afldb_rr_pid_cwd "$pid")" || cwd=''; fi
+    if (( pid > 0 )) && [[ -z "$pre_dir" || "$cwd" != "$pre_dir" ]]; then
+      echo "[deploy]   $n. once current names the release that should serve: MainPID $pid runs ${cwd:-?}; if that is not current, respawn it: kill $pid (systemd Restart=always starts it in current), then wait for a new MainPID" >&2
+      n=$((n + 1))
+    fi
   fi
   echo "[deploy]   $n. node deploy/release.mjs status --expect <the id that should serve> --root $AFLDB_RR_ROOT" >&2
   return 0
