@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# ISSUE-391: a COLD traced rebuild of an existing i391 workspace (the whole .next, cache included, is removed first,
+# so every next/font loader runs again). Same trace and failing Google mock as build.sh `traced`.
+# Usage: bash rebuild.sh <kit> <workspace> <n>
+set -euo pipefail
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
+export NEXT_TELEMETRY_DISABLED=1
+# Design pinned explicitly: since 2026-12-10T04:56Z the afldb_dev site_settings rows are double-encoded
+# (site.frontend_design reads as a quoted string), which resolve-site-design refuses. Classic either way.
+export AFLDB_SITE_DESIGN=classic
+K="$1"; W="$2"; N="$3"
+case "$W" in /mnt/ssd/afldb-i391-*) ;; *) echo "REFUSE $W"; exit 4 ;; esac
+cd "$W/repo"
+rm -rf .next site-design.build.json
+echo "cold rebuild $N start $(date -u +%FT%TZ)"
+set +e
+AFLDB_NET_TRACE="$W/out/net-trace-build$N.jsonl" NODE_OPTIONS="--require $K/net-trace.cjs" \
+  NEXT_FONT_GOOGLE_MOCKED_RESPONSES="$K/font-mock.cjs" npm run build > "$W/out/build$N.log" 2>&1
+rc=$?
+set -e
+echo "cold rebuild $N end $(date -u +%FT%TZ) rc=$rc BUILD_ID $(cat .next/standalone/.next/BUILD_ID 2>/dev/null || echo none)"
+node "$K/net-trace-sum.cjs" "$W/out/net-trace-build$N.jsonl" > "$W/out/net-trace-build$N.sum.json"
+node -e 'const s=Object.values(require(process.argv[1]))[0];console.log("trace records",s.records,"processes",s.processes,"googleFontsCss",JSON.stringify(s.googleFontsCss),"gstatic",JSON.stringify(s.gstaticFamilies),"nonLoopback",JSON.stringify(s.nonLoopback))' "$W/out/net-trace-build$N.sum.json"
+exit "$rc"

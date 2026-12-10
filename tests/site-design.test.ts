@@ -1338,18 +1338,17 @@ describe('P1b design fonts module (LQ5-1)', () => {
     expect(text).toContain('export function designFontClass(design: Exclude<SiteDesign, \'classic\'>): string');
   });
 
-  it('imports only next/font/local (Classic keeps next/font/google in src/app/layout.tsx; ISSUE-391)', () => {
+  it('imports only next/font/local (Classic is self-hosted too since ISSUE-391)', () => {
     const imports = [...sdRead('src/lib/site-design-fonts.ts').matchAll(/^import\s[^;]*?from\s*'([^']+)';/gm)].map((m) => m[1]);
     expect(imports).toEqual(['next/font/local', '@/lib/site-settings']);
     expect(sdRead('src/lib/site-design-fonts.ts')).not.toMatch(/(?:\bfrom|\bimport|\brequire)\s*\(?\s*['"]next\/font\/google['"]/);
-    expect(sdRead('src/app/layout.tsx')).toMatch(/from 'next\/font\/google'/);
+    expect(sdRead('src/app/layout.tsx')).not.toMatch(/next\/font\/google/);
   });
 
   it('no design @font-face uses a Classic family name, so Classic text can never match a design face (F-001)', () => {
-    // Classic's families are the next/font/google loaders src/app/layout.tsx imports (IBM_Plex_Sans -> 'IBM Plex Sans').
-    const layoutImport = /^import\s*\{([^}]*)\}\s*from\s*'next\/font\/google';/m.exec(sdRead('src/app/layout.tsx'));
-    expect(layoutImport, 'layout.tsx imports its Classic fonts from next/font/google').not.toBeNull();
-    const classic = layoutImport![1].split(',').map((name) => name.trim().replace(/_/g, ' ')).filter(Boolean);
+    // Classic's families are the ones src/lib/classic-fonts.ts declares (ISSUE-391; before it, layout.tsx's
+    // next/font/google loaders of the same names).
+    const classic = [...new Set([...sdRead('src/lib/classic-fonts.ts').matchAll(/\{\s*prop:\s*'font-family',\s*value:\s*"'([^']+)'"\s*\}/g)].map((m) => m[1]))];
     expect(classic.sort()).toEqual(['IBM Plex Mono', 'IBM Plex Sans', 'Newsreader']);
     const text = sdRead('src/lib/site-design-fonts.ts');
     const declared = [...text.matchAll(/\{\s*prop:\s*'font-family',\s*value:\s*"'([^']+)'"\s*\}/g)].map((m) => m[1]);
@@ -1420,6 +1419,117 @@ describe('P1b design fonts module (LQ5-1)', () => {
     expect(new Set(referenced)).toEqual(new Set(onDisk.filter((f) => f.endsWith('.woff2'))));
     for (const sub of new Set(onDisk.map((f) => f.split('/')[0]))) {
       expect(onDisk.some((f) => f.startsWith(`${sub}/`) && /^(OFL\.txt|LICENSE\.(txt|md))$/.test(f.split('/')[1])), sub).toBe(true);
+    }
+  });
+});
+
+// ---- Classic fonts self-hosted (AFLDB-ISSUE-391) ----
+describe('Classic fonts module (AFLDB-ISSUE-391)', () => {
+  const MODULE = 'src/lib/classic-fonts.ts';
+  const DIR = 'src/lib/fonts/classic';
+  const LATIN_RANGE = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+  // [family, Google subsets in Google's CSS order, faces per call, variable]
+  const FAMILIES: Array<[string, string[], string, string]> = [
+    ['Newsreader', ['vietnamese', 'latin-ext', 'latin'], '200 800 normal', '--font-newsreader'],
+    ['IBM Plex Sans', ['cyrillic-ext', 'cyrillic', 'greek', 'vietnamese', 'latin-ext', 'latin'], '400 normal,500 normal,600 normal', '--font-plex-sans'],
+    ['IBM Plex Mono', ['cyrillic-ext', 'cyrillic', 'symbols2', 'vietnamese', 'latin-ext', 'latin'], '400 normal,500 normal', '--font-plex-mono'],
+  ];
+  const calls = (): Array<[string, string, string]> =>
+    [...sdRead(MODULE).matchAll(/const\s+(\w+)\s*=\s*([A-Za-z_]\w*)\(\{([\s\S]*?)\n\}\);/g)].map((m) => [m[1], m[2], m[3]]);
+
+  it('is imported only by src/app/layout.tsx, which uses its class string and no Google font loader', () => {
+    const importers: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of sfs.readdirSync(spath.join(SD_ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) walk(rel);
+        else if (/\.(?:ts|tsx|js|jsx|mjs)$/.test(entry.name)) {
+          const text = sdRead(rel);
+          if (/['"]@\/lib\/classic-fonts['"]/.test(text)) importers.push(rel);
+          expect(text, rel).not.toMatch(/(?:\bfrom|\bimport|\brequire)\s*\(?\s*['"]next\/font\/google['"]/);
+        }
+      }
+    };
+    walk('src');
+    expect(importers).toEqual(['src/app/layout.tsx']);
+    const layout = sdRead('src/app/layout.tsx');
+    expect(layout).toContain("import { classicFontClass } from '@/lib/classic-fonts';");
+    expect(layout).toMatch(/const fonts = classicFontClass;/);
+    const imports = [...sdRead(MODULE).matchAll(/^import\s[^;]*?['"]([^'"]+)['"];/gm)].map((m) => m[1]);
+    expect(imports).toEqual(['next/font/local', '@/styles/classic-font-fallbacks.css']);
+  });
+
+  it('declares one next/font/local call per family and Google subset, with Google\'s faces, preloads and fallback', () => {
+    const all = calls();
+    expect(all.map(([, loader]) => loader)).toEqual(all.map(() => 'localFont'));
+    const expected = FAMILIES.flatMap(([family, subsets, faces, variable]) => subsets.map((subset) => ({ family, subset, faces, variable })));
+    expect(all.length).toBe(expected.length); // 15
+    all.forEach(([name, , body], i) => {
+      const { family, subset, faces, variable } = expected[i];
+      const label = `${name} (${family} ${subset})`;
+      expect(/\{\s*prop:\s*'font-family',\s*value:\s*"'([^']+)'"\s*\}/.exec(body)?.[1], label).toBe(family);
+      expect([...body.matchAll(/weight:\s*'([\d ]+)',\s*style:\s*'(normal|italic)'/g)].map((m) => `${m[1]} ${m[2]}`).join(','), label).toBe(faces);
+      expect(body, label).toMatch(/display:\s*'swap'/);
+      expect(body, label).toMatch(/adjustFontFallback:\s*false/);
+      expect(body, label).toContain(`fallback: ["'${family} Fallback'"]`);
+      expect(body, label).toMatch(/\{\s*prop:\s*'unicode-range',\s*value:\s*'U\+[0-9A-F]/);
+      expect(body.includes(`font-stretch', value: '100%'`), label).toBe(family === 'IBM Plex Sans');
+      const latin = subset === 'latin';
+      expect(body, label).toMatch(latin ? /preload:\s*true/ : /preload:\s*false/);
+      expect(/variable:\s*'(--font-[\w-]+)'/.exec(body)?.[1] ?? null, label).toBe(latin ? variable : null);
+      if (latin) expect(body, label).toContain(`{ prop: 'unicode-range', value: '${LATIN_RANGE}' }`);
+      for (const m of body.matchAll(/path:\s*'\.\/fonts\/classic\/([^']+)'/g)) expect(m[1], label).toContain(`-${subset}-`);
+    });
+  });
+
+  it('builds the <html> class from EVERY call (none tree-shaken, review F-103) but keeps only the latin variables', () => {
+    const text = sdRead(MODULE);
+    const names = calls().map(([name]) => name);
+    const all = /const ALL = \[([\s\S]*?)\];/.exec(text);
+    expect(all).not.toBeNull();
+    expect(all![1].split(',').map((n) => n.trim()).filter(Boolean)).toEqual(names);
+    expect(text).toContain('const LATIN: readonly object[] = [newsreaderLatin, plexSansLatin, plexMonoLatin];');
+    expect(text).toMatch(/export const classicFontClass: string = ALL\s*\.filter\(\(font\) => LATIN\.includes\(font\)\)\s*\.map\(\(font\) => \('variable' in font \? font\.variable : ''\)\)\s*\.join\(' '\);/);
+  });
+
+  it('ships the three fallback faces with next/font/google\'s metrics for these families', () => {
+    const css = sdRead('src/styles/classic-font-fallbacks.css');
+    const faces = [...css.matchAll(/@font-face \{([^}]*)\}/g)].map((m) => m[1].replace(/\s+/g, ' ').trim());
+    expect(faces).toEqual([
+      "font-family: 'Newsreader Fallback'; src: local(\"Times New Roman\"); ascent-override: 69.68%; descent-override: 25.12%; line-gap-override: 0.00%; size-adjust: 105.48%;",
+      "font-family: 'IBM Plex Sans Fallback'; src: local(\"Arial\"); ascent-override: 101.32%; descent-override: 27.18%; line-gap-override: 0.00%; size-adjust: 101.17%;",
+      "font-family: 'IBM Plex Mono Fallback'; src: local(\"Arial\"); ascent-override: 76.16%; descent-override: 20.43%; line-gap-override: 0.00%; size-adjust: 134.59%;",
+    ]);
+    // No // line comment: CSS has none, and one would swallow the first rule.
+    expect(css).not.toMatch(/^\/\//m);
+  });
+
+  it('every referenced font file exists and every file in the folder matches the README SHA-256 list', () => {
+    const readme = sdRead(`${DIR}/README.md`);
+    const block = /```sha256\n([\s\S]*?)```/.exec(readme);
+    expect(block, 'README.md has a sha256 block').not.toBeNull();
+    const listed = new Map(block![1].trim().split('\n').map((line) => {
+      const m = /^([0-9a-f]{64}) {2}(\S+)$/.exec(line);
+      expect(m, line).not.toBeNull();
+      return [m![2], m![1]] as [string, string];
+    }));
+    const onDisk: string[] = [];
+    for (const sub of sfs.readdirSync(spath.join(SD_ROOT, DIR), { withFileTypes: true })) {
+      if (!sub.isDirectory()) continue;
+      for (const file of sfs.readdirSync(spath.join(SD_ROOT, DIR, sub.name))) onDisk.push(`${sub.name}/${file}`);
+    }
+    expect([...listed.keys()].sort()).toEqual(onDisk.sort());
+    for (const [rel, sha] of listed) {
+      const bytes = sfs.readFileSync(spath.join(SD_ROOT, DIR, rel));
+      expect(createHash('sha256').update(bytes).digest('hex'), rel).toBe(sha);
+      if (rel.endsWith('.woff2')) expect(bytes.subarray(0, 4).toString('latin1'), rel).toBe('wOF2');
+    }
+    const referenced = [...sdRead(MODULE).matchAll(/path:\s*'\.\/fonts\/classic\/([^']+)'/g)].map((m) => m[1]);
+    expect(referenced.length).toBe(33); // 21 files; each IBM Plex Sans file is declared for 400, 500 and 600
+    expect(new Set(referenced)).toEqual(new Set(onDisk.filter((file) => file.endsWith('.woff2'))));
+    expect(new Set(referenced).size).toBe(21);
+    for (const sub of new Set(onDisk.map((file) => file.split('/')[0]))) {
+      expect(onDisk.includes(`${sub}/OFL.txt`), sub).toBe(true);
     }
   });
 });

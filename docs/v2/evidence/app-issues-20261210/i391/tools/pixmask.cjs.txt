@@ -1,0 +1,33 @@
+'use strict';
+// ISSUE-391: like pix.cjs, but the "From the vault" section (R5 random content; boxes measured on the base build by
+// vaultbox.cjs, page coordinates) is masked on home and aflw. Reports pixels differing OUTSIDE the mask and their row
+// bands. Usage: node pixmask.cjs <repo-with-pngjs> <base-cap-dir> <cand-cap-dir> <vaultbox.json> <out.json>
+const fs = require('node:fs'); const path = require('node:path'); const { createRequire } = require('node:module');
+const [repo, a, b, vb, out] = process.argv.slice(2);
+const { PNG } = createRequire(path.join(repo, 'package.json'))('pngjs');
+const boxes = {}; for (const r of JSON.parse(fs.readFileSync(vb, 'utf8'))) boxes[`${r.route === '/' ? 'home' : r.route.slice(1)}__${r.viewport}__${r.theme}`] = r.vault;
+const files = fs.readdirSync(path.join(a, 'images')).filter((f) => f.endsWith('.png')).sort();
+const res = { equal: 0, equalOutsideMask: 0, differ: 0, images: [] };
+for (const f of files) {
+  const A = PNG.sync.read(fs.readFileSync(path.join(a, 'images', f))); const B = PNG.sync.read(fs.readFileSync(path.join(b, 'images', f)));
+  const box = boxes[f.replace(/\.png$/, '')] || null;
+  const rec = { f, mask: box };
+  if (A.width !== B.width || A.height !== B.height) { rec.sizeDiffers = [`${A.width}x${A.height}`, `${B.width}x${B.height}`]; res.differ += 1; res.images.push(rec); continue; }
+  let inside = 0; let outside = 0; const bands = []; let cur = null;
+  for (let y = 0; y < A.height; y += 1) {
+    let rowOut = false;
+    for (let x = 0; x < A.width; x += 1) {
+      const i = (y * A.width + x) * 4;
+      if (A.data[i] !== B.data[i] || A.data[i + 1] !== B.data[i + 1] || A.data[i + 2] !== B.data[i + 2] || A.data[i + 3] !== B.data[i + 3]) {
+        if (box && y >= box[0] && y < box[1]) inside += 1; else { outside += 1; rowOut = true; }
+      }
+    }
+    if (rowOut) { if (cur && cur[1] === y - 1) cur[1] = y; else { cur = [y, y]; bands.push(cur); } }
+  }
+  rec.insideMask = inside; rec.outsideMask = outside; if (bands.length) rec.bands = bands;
+  if (inside + outside === 0) res.equal += 1; else if (outside === 0) res.equalOutsideMask += 1; else res.differ += 1;
+  res.images.push(rec);
+}
+fs.writeFileSync(out, JSON.stringify(res, null, 1));
+console.log(`identical ${res.equal}, identical outside the vault mask ${res.equalOutsideMask}, differ ${res.differ} (of ${files.length})`);
+for (const r of res.images.filter((x) => x.outsideMask || x.sizeDiffers)) console.log(JSON.stringify(r));

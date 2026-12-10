@@ -1,0 +1,49 @@
+'use strict';
+// ISSUE-391 (review F-102): the computed --font-newsreader / --font-plex-sans / --font-plex-mono values on <html>, the
+// <html> class token count and the faces document.fonts reports LOADED after load, per route, viewport and scheme,
+// for one loopback build. Usage: node fontprobe.cjs <repo> <base-url> <out.json>
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { createRequire } = require('node:module');
+const [repo, base, out] = process.argv.slice(2);
+const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
+const env = {};
+for (const line of fs.readFileSync(path.join(repo, '.env'), 'utf8').split('\n')) {
+  const t = line.trim(); if (!t || t.startsWith('#') || !t.includes('=')) continue;
+  const i = t.indexOf('='); let v = t.slice(i + 1).trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+  env[t.slice(0, i).trim()] = v;
+}
+const b64u = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const payload = Buffer.from(JSON.stringify({ v: 1, kind: 'beta', sub: 'probe', exp: Math.floor(Date.now() / 1000) + 3600, epoch: Number(env.AFLDB_BETA_EPOCH || 1) }));
+const beta = `${b64u(payload)}.${b64u(crypto.createHmac('sha256', env.AFLDB_SESSION_SECRET).update(payload).digest())}`;
+const ROUTES = ['/', '/players/jack-dyer-6244', '/clubs/fitzroy', '/seasons/1964', '/about', '/privacy', '/aflw', '/beta'];
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const rows = [];
+  for (const [w, h] of [[1440, 900], [834, 1112], [390, 844]]) {
+    for (const theme of ['light', 'dark']) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, colorScheme: theme });
+      await ctx.addCookies([{ name: 'afldb_consent', value: 'declined', url: base }, { name: 'afldb_beta', value: beta, url: base }]);
+      await ctx.addInitScript((t) => { try { localStorage.setItem('afldb-theme', t); } catch { /* ignore */ } }, theme);
+      await ctx.route('**/*', (r) => (/^(127\.0\.0\.1|localhost)$/.test(new URL(r.request().url()).hostname) ? r.continue() : r.abort()));
+      const page = await ctx.newPage();
+      for (const route of ROUTES) {
+        const resp = await page.goto(base + route, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const m = await page.evaluate(() => {
+          const cs = getComputedStyle(document.documentElement);
+          return { vars: ['--font-newsreader', '--font-plex-sans', '--font-plex-mono'].map((v) => cs.getPropertyValue(v).trim()),
+            tokens: [...document.documentElement.classList].filter((c) => /__variable/.test(c)).length,
+            loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family}|${f.weight}|${f.style}|${f.unicodeRange.length}`).sort() };
+        });
+        rows.push({ viewport: `${w}x${h}`, theme, route, status: resp.status(), ...m });
+      }
+      await ctx.close();
+    }
+  }
+  await browser.close();
+  fs.writeFileSync(out, JSON.stringify(rows, null, 1));
+  for (const r of rows) console.log(`${r.viewport} ${r.theme} ${r.route} ${r.status} tokens ${r.tokens} loaded ${r.loaded.length} ${JSON.stringify(r.vars)}`);
+})().catch((e) => { console.error(e.message); process.exit(1); });

@@ -1,0 +1,926 @@
+[
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/players/jack-dyer-6244",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/clubs/fitzroy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/seasons/1964",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/about",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/privacy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/aflw",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "light",
+  "route": "/beta",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/players/jack-dyer-6244",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/clubs/fitzroy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/seasons/1964",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/about",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/privacy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/aflw",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "1440x900",
+  "theme": "dark",
+  "route": "/beta",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/players/jack-dyer-6244",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/clubs/fitzroy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/seasons/1964",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/about",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/privacy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/aflw",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "light",
+  "route": "/beta",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/players/jack-dyer-6244",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/clubs/fitzroy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/seasons/1964",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/about",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/privacy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/aflw",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "834x1112",
+  "theme": "dark",
+  "route": "/beta",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/players/jack-dyer-6244",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/clubs/fitzroy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/seasons/1964",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/about",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/privacy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/aflw",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "light",
+  "route": "/beta",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/players/jack-dyer-6244",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/clubs/fitzroy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/seasons/1964",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/about",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/privacy",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/aflw",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ },
+ {
+  "viewport": "390x844",
+  "theme": "dark",
+  "route": "/beta",
+  "status": 200,
+  "vars": [
+   "\"Newsreader\",\"Newsreader Fallback\"",
+   "\"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+   "\"IBM Plex Mono\",\"IBM Plex Mono Fallback\""
+  ],
+  "tokens": 3,
+  "loaded": [
+   "IBM Plex Mono|400|normal|154",
+   "IBM Plex Mono|500|normal|154",
+   "IBM Plex Sans|400|normal|154",
+   "IBM Plex Sans|500|normal|154",
+   "IBM Plex Sans|600|normal|154",
+   "Newsreader|200 800|normal|154"
+  ]
+ }
+]

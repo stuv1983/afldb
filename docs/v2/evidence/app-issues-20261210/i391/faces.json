@@ -1,0 +1,663 @@
+{
+ "base": {
+  "faces": 74,
+  "vars": 28,
+  "mediaFiles": 49
+ },
+ "cand": {
+  "faces": 74,
+  "vars": 28,
+  "mediaFiles": 49
+ },
+ "facesOnlyInBase": [],
+ "facesOnlyInCand": [],
+ "varsOnlyInBase": [],
+ "varsOnlyInCand": [],
+ "preloads": {
+  "base": [],
+  "cand": [],
+  "equal": true
+ },
+ "facesEqual": true,
+ "varsEqual": true,
+ "baseFaces": [
+  {
+   "ascent-override": "101.32%",
+   "descent-override": "27.18%",
+   "font-family": "IBM Plex Sans Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "101.17%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "101.35%",
+   "descent-override": "27.19%",
+   "font-family": "AFLDB Stats Sans Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "101.13%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "103.13%",
+   "descent-override": "20.63%",
+   "font-family": "Barlow Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "96.96%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "123.84%",
+   "descent-override": "24.77%",
+   "font-family": "Barlow Condensed Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "80.75%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "59.45%",
+   "descent-override": "26.01%",
+   "font-family": "Courier Prime Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "131.41%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "69.68%",
+   "descent-override": "25.12%",
+   "font-family": "Newsreader Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "105.48%",
+   "src": "local(\"Times New Roman\")"
+  },
+  {
+   "ascent-override": "76.16%",
+   "descent-override": "20.43%",
+   "font-family": "IBM Plex Mono Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "134.59%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "77.95%",
+   "descent-override": "20.91%",
+   "font-family": "AFLDB Stats Mono Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "131.49%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "ascent-override": "82.51%",
+   "descent-override": "22.12%",
+   "font-family": "Libre Caslon Text Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "117.57%",
+   "src": "local(\"Times New Roman\")"
+  },
+  {
+   "ascent-override": "89.45%",
+   "descent-override": "28.93%",
+   "font-family": "Source Serif 4 Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "115.81%",
+   "src": "local(\"Times New Roman\")"
+  },
+  {
+   "ascent-override": "94.14%",
+   "descent-override": "23.97%",
+   "font-family": "Libre Franklin Fallback",
+   "line-gap-override": "0.00%",
+   "size-adjust": "102.61%",
+   "src": "local(\"Arial\")"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:b8002770aa636f544ba43e124da6a227301769754f295eae26e16475b469c767) format(\"woff2\")",
+   "unicode-range": "u+03c0,u+0e3f,u+2000-200d,u+2010-2012,u+2015,u+2028-2029,u+202f,u+2032-2033,u+203e,u+205f,u+2070,u+2074-2079,u+2080-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+2215,u+2219-221a,u+221e,u+222b,u+2236,u+2248,u+2260,u+2264-2265,u+2400-2421,u+2500-259f,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+3000,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:e8993d946649b9d01abb1ed06d574b19d8ea3e66b5c3948602db335c44c18e56) format(\"woff2\")",
+   "unicode-range": "u+0020-007e,u+00a0-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:41201b658a328b9d00368215c2f1102770f80b15952ab82631e4006255e6365d) format(\"woff2\")",
+   "unicode-range": "u+0020-007e,u+00a0-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:92bd18415e8c43a2569f615e4e84a94b1b1c4e0377ba9d8f4d894bbf6ffcc39d) format(\"woff2\")",
+   "unicode-range": "u+03c0,u+0e3f,u+2000-200d,u+2010-2012,u+2015,u+2028-2029,u+202f,u+2032-2033,u+203e,u+205f,u+2070,u+2074-2079,u+2080-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+2215,u+2219-221a,u+221e,u+222b,u+2236,u+2248,u+2260,u+2264-2265,u+2400-2421,u+2500-259f,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+3000,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Mono",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:1637166246d386507b1351d59ddda93b732f781d06c0a6574e486104a00897b1) format(\"woff2\")",
+   "unicode-range": "u+03c0,u+0e3f,u+2000-200d,u+2010-2012,u+2015,u+2028-2029,u+202f,u+2032-2033,u+203e,u+205f,u+2070,u+2074-2079,u+2080-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+2215,u+2219-221a,u+221e,u+222b,u+2236,u+2248,u+2260,u+2264-2265,u+2400-2421,u+2500-259f,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+3000,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Mono",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:b7acd05041ab65f3b7039e218ddd893065e11a07e85ea85019473152a51b6b7d) format(\"woff2\")",
+   "unicode-range": "u+0020-007e,u+00a0-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:3b52c2fd8715cb8526823a8d425ebc369b716c8232f5092cf38dce305b73676a) format(\"woff2\")",
+   "unicode-range": "u+0e3f,u+2032-2033,u+2070,u+2075-2079,u+2080-2081,u+2083,u+2085-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+221a,u+221e,u+222b,u+2248,u+2260,u+2264-2265,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+ebe1-ebe7,u+ece0,u+efcc"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:bdb53f2af84b15e0a742428f5e199dacc3e6fd60776f0aebd9f700e2c97c960f) format(\"woff2\")",
+   "unicode-range": "u+0000,u+000d,u+0020-007e,u+00a0-00a3,u+00a4-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+2074,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:61c22214682a80c430458cda6a1b7f8c32fd46bb2bc03b405fb50fa6fdd58a2c) format(\"woff2\")",
+   "unicode-range": "u+0e3f,u+2032-2033,u+2070,u+2075-2079,u+2080-2081,u+2083,u+2085-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+221a,u+221e,u+222b,u+2248,u+2260,u+2264-2265,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+ebe1-ebe7,u+ece0,u+efcc"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:668a0d9eabbfac0925f431988f56222b8b989ad66a0a78e91bc5889f73fe274a) format(\"woff2\")",
+   "unicode-range": "u+0000,u+000d,u+0020-007e,u+00a0-00a3,u+00a4-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+2074,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:1beaaee0bfa91cf0d77e4f0b43f9bf12a1364f7cc3af05fa14f857297f2552e6) format(\"woff2\")",
+   "unicode-range": "u+0e3f,u+2032-2033,u+2070,u+2075-2079,u+2080-2081,u+2083,u+2085-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+221a,u+221e,u+222b,u+2248,u+2260,u+2264-2265,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+ebe1-ebe7,u+ece0,u+efcc"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:8251b7fc61b580c2f52550fa69b3c49fb94fc333815ad301ca6b1f6d15420f85) format(\"woff2\")",
+   "unicode-range": "u+0000,u+000d,u+0020-007e,u+00a0-00a3,u+00a4-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+2074,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "700",
+   "src": "url(sha256:098277f28ccff8b6128068edc357d59cb9cb3d4e3d15d77e7757c85ba1162c73) format(\"woff2\")",
+   "unicode-range": "u+0000,u+000d,u+0020-007e,u+00a0-00a3,u+00a4-00ff,u+0131,u+0152-0153,u+02c6,u+02da,u+02dc,u+2013-2014,u+2018-201a,u+201c-201e,u+2020-2022,u+2026,u+2030,u+2039-203a,u+2044,u+2074,u+20ac,u+2122,u+2212,u+fb01-fb02"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "AFLDB Stats Sans",
+   "font-style": "normal",
+   "font-weight": "700",
+   "src": "url(sha256:bb7bce6ef43e051b949051fd5fc1cb669fdaa78f38452c6e90c0e49182c3332e) format(\"woff2\")",
+   "unicode-range": "u+0e3f,u+2032-2033,u+2070,u+2075-2079,u+2080-2081,u+2083,u+2085-2089,u+2113,u+2116,u+2126,u+212e,u+2150-2151,u+2153-215e,u+2190-2199,u+21a9-21aa,u+21b0-21b3,u+21b6-21b7,u+21ba-21bb,u+21c4,u+21c6,u+2202,u+2206,u+220f,u+2211,u+221a,u+221e,u+222b,u+2248,u+2260,u+2264-2265,u+25ca,u+2713,u+274c,u+2b0e-2b11,u+ebe1-ebe7,u+ece0,u+efcc"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Barlow Condensed",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:5bc49d41f32810a114765314392332ce2acae2276635eee265a50319a12c1b49) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Barlow Condensed",
+   "font-style": "normal",
+   "font-weight": "700",
+   "src": "url(sha256:e3e520cb7468f2efd60bc2ce96694567c3312f4ef414fffbe605e3ad146b24e6) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Barlow Condensed",
+   "font-style": "normal",
+   "font-weight": "800",
+   "src": "url(sha256:89eec21b1a1d6fd579d3e3c518901c5a6e3579e0e7a4f8b2f17b1473117bc30d) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Barlow",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:7a686e76312866b7d506c103e51a829d4c96a0b4576835128d3b7b53801c095a) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Barlow",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:80e7dc5605dd451bb9b092d7f46704f08bf39d2866cb981aa8caddc016716aed) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Barlow",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:488b58098126c00b8fa77f4d58b0a4bc982e81e4c83323c1a73d9f1a67c15971) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Courier Prime",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Courier Prime",
+   "font-style": "normal",
+   "font-weight": "700",
+   "src": "url(sha256:06622415713b4150c18f4489db7c8850300d9f3e55051fc78ed33dca88c5ff08) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:5dfe096c2fc37fc780e3a061c753d1ad4aacf4749fee104d08713f4a167913a1) format(\"woff2\")",
+   "unicode-range": "u+2000-2001,u+2004-2008,u+200a,u+23b8-23bd,u+2500-259f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:77eabc24c693d98b54dff97ca5052da0f7a24e69b797193a0b6a1ea094c56c92) format(\"woff2\")",
+   "unicode-range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:7aa405510f9da1e3b14fe24425d2b0f4123fbece19596bd9e50a76f5c85a7054) format(\"woff2\")",
+   "unicode-range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:c6f09ee0e0a24b7c85ecb2a601eb99332f65b1f6b37c31e0bbe73fb307625eca) format(\"woff2\")",
+   "unicode-range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:e2318e4993a9cd4a2aad0eb1798c41d8bddec6ee7850f627e44653c15712a2b6) format(\"woff2\")",
+   "unicode-range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:311098be73eac339128f0b5a6e33d72645b6f87488541fdf467c402152d297fd) format(\"woff2\")",
+   "unicode-range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:4010f58bc2759100ae409dbcb1b6490ab3ae8bf040d5787be29dd9cf7f10ea32) format(\"woff2\")",
+   "unicode-range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:c9507256e987c507ba0f36631978e3d898933ecfabc893560fa4473d9ce19b97) format(\"woff2\")",
+   "unicode-range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:ca434d24cfdf35f0ee4c1fd8c7f7d77ac3e7ac8656423b14ba0bd4a80f9acd90) format(\"woff2\")",
+   "unicode-range": "u+2000-2001,u+2004-2008,u+200a,u+23b8-23bd,u+2500-259f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:ded8ac6ac2369f6cdc3b8f55b172e02bfcd3ab6b92744e40b477e2a978db03c2) format(\"woff2\")",
+   "unicode-range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Mono",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:f17f51948d10b67d907393ccbac551912f2c2bd2c5af19be3aabe2f456f8fe54) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd) format(\"woff2\")",
+   "unicode-range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a) format(\"woff2\")",
+   "unicode-range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8) format(\"woff2\")",
+   "unicode-range": "u+0370-0377,u+037a-037f,u+0384-038a,u+038c,u+038e-03a1,u+03a3-03ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405) format(\"woff2\")",
+   "unicode-range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e) format(\"woff2\")",
+   "unicode-range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd) format(\"woff2\")",
+   "unicode-range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a) format(\"woff2\")",
+   "unicode-range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8) format(\"woff2\")",
+   "unicode-range": "u+0370-0377,u+037a-037f,u+0384-038a,u+038c,u+038e-03a1,u+03a3-03ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405) format(\"woff2\")",
+   "unicode-range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e) format(\"woff2\")",
+   "unicode-range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:526a4dd36c3af41f73a623e852302d8947d7fd4c00ee3026d82ef1f24a412fcd) format(\"woff2\")",
+   "unicode-range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:5bac72520e0a9a5669e08b15fa1e15be6f4da74aa0b2d4315a97c11e1465120a) format(\"woff2\")",
+   "unicode-range": "u+0301,u+0400-045f,u+0490-0491,u+04b0-04b1,u+2116"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:a29d4e6345cdb7e2b6daabf4961a6dcafcbc7ed1eac26186ca4a004cd32d64d8) format(\"woff2\")",
+   "unicode-range": "u+0370-0377,u+037a-037f,u+0384-038a,u+038c,u+038e-03a1,u+03a3-03ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405) format(\"woff2\")",
+   "unicode-range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "IBM Plex Sans",
+   "font-stretch": "100%",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:c01b3de8c8058462caadd044a6b874a9f4d7098d7d71d6c70e6a278096b8640e) format(\"woff2\")",
+   "unicode-range": "u+0460-052f,u+1c80-1c8a,u+20b4,u+2de0-2dff,u+a640-a69f,u+fe2e-fe2f"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Libre Caslon Text",
+   "font-style": "italic",
+   "font-weight": "400",
+   "src": "url(sha256:33a3280b9c3adb725a9e4199a0ed10403eb0378f334cb6aea066dc2d4ba938a2) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Libre Caslon Text",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:1471d8a9f22ba5c42c597c2dc582030297027d3e4c3b59a55aec81678f80485b) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Libre Caslon Text",
+   "font-style": "normal",
+   "font-weight": "700",
+   "src": "url(sha256:7dc7dc90fb6e140dcdfbfd85aae2bab1f368a448be129fecb953a8290501cef8) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Libre Franklin",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:d21d1545591ddfa2ce9c208879298e9086b1a8dba7c81d50b686c70a259e91e8) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Libre Franklin",
+   "font-style": "normal",
+   "font-weight": "500",
+   "src": "url(sha256:d21d1545591ddfa2ce9c208879298e9086b1a8dba7c81d50b686c70a259e91e8) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Libre Franklin",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:d21d1545591ddfa2ce9c208879298e9086b1a8dba7c81d50b686c70a259e91e8) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Newsreader",
+   "font-style": "normal",
+   "font-weight": "200 800",
+   "src": "url(sha256:2a69ec1c0fb79a464de0e19957cdb3a65b5f626d85fffd164f9de557d3a64878) format(\"woff2\")",
+   "unicode-range": "u+00??,u+0131,u+0152-0153,u+02bb-02bc,u+02c6,u+02da,u+02dc,u+0304,u+0308,u+0329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Newsreader",
+   "font-style": "normal",
+   "font-weight": "200 800",
+   "src": "url(sha256:a61f9c4ae3b99795bd673ff0204b8f4e9adad39931e1da9470f216099771db34) format(\"woff2\")",
+   "unicode-range": "u+0102-0103,u+0110-0111,u+0128-0129,u+0168-0169,u+01a0-01a1,u+01af-01b0,u+0300-0301,u+0303-0304,u+0308-0309,u+0323,u+0329,u+1ea0-1ef9,u+20ab"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Newsreader",
+   "font-style": "normal",
+   "font-weight": "200 800",
+   "src": "url(sha256:fe52554ab1cd7dd9704db81572f45ef0eb122679c35bbbbc728baf701033b727) format(\"woff2\")",
+   "unicode-range": "u+0100-02ba,u+02bd-02c5,u+02c7-02cc,u+02ce-02d7,u+02dd-02ff,u+0304,u+0308,u+0329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Source Serif 4",
+   "font-style": "normal",
+   "font-weight": "400",
+   "src": "url(sha256:7319c123b0fff47c066dbdc4691b29cfc46899779634332bd79e5afe3afa8e1c) format(\"woff2\")"
+  },
+  {
+   "font-display": "swap",
+   "font-family": "Source Serif 4",
+   "font-style": "normal",
+   "font-weight": "600",
+   "src": "url(sha256:208788afae313d15cc9a1ce4b66e8931585d3fcffbac136eb0b926d603b56b15) format(\"woff2\")"
+  }
+ ],
+ "baseVars": [
+  "--font-ds-barlow-condensed: \"Barlow Condensed\",\"Barlow Condensed Fallback\"",
+  "--font-ds-barlow: \"Barlow\",\"Barlow Fallback\"",
+  "--font-ds-caslon-italic: \"Libre Caslon Text\",\"Libre Caslon Text Fallback\"",
+  "--font-ds-caslon: \"Libre Caslon Text\",\"Libre Caslon Text Fallback\"",
+  "--font-ds-courier-prime: \"Courier Prime\",\"Courier Prime Fallback\"",
+  "--font-ds-libre-franklin: \"Libre Franklin\",\"Libre Franklin Fallback\"",
+  "--font-ds-source-serif: \"Source Serif 4\",\"Source Serif 4 Fallback\"",
+  "--font-ds-stats-mono: \"AFLDB Stats Mono\",\"AFLDB Stats Mono Fallback\"",
+  "--font-ds-stats-sans: \"AFLDB Stats Sans\",\"AFLDB Stats Sans Fallback\"",
+  "--font-mono: ui-monospace,\"SF Mono\",SFMono-Regular,\"Cascadia Mono\",Consolas,monospace",
+  "--font-mono: var(--font-ds-courier-prime,\"Courier New\"),\"Courier New\",Courier,ui-monospace,monospace",
+  "--font-mono: var(--font-ds-stats-mono,ui-monospace),ui-monospace,\"SF Mono\",SFMono-Regular,\"Cascadia Mono\",Consolas,monospace",
+  "--font-mono: var(--font-plex-mono),ui-monospace,\"SF Mono\",SFMono-Regular,\"Cascadia Mono\",Consolas,monospace",
+  "--font-mono: var(--font-plex-mono,ui-monospace),ui-monospace,\"SF Mono\",SFMono-Regular,\"Cascadia Mono\",Consolas,monospace",
+  "--font-newsreader: \"Newsreader\",\"Newsreader Fallback\"",
+  "--font-plex-mono: \"IBM Plex Mono\",\"IBM Plex Mono Fallback\"",
+  "--font-plex-sans: \"IBM Plex Sans\",\"IBM Plex Sans Fallback\"",
+  "--font-sans: var(--font-ds-barlow,ui-sans-serif),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+  "--font-sans: var(--font-ds-libre-franklin,ui-sans-serif),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+  "--font-sans: var(--font-ds-stats-sans,ui-sans-serif),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+  "--font-sans: var(--font-plex-sans),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+  "--font-sans: var(--font-plex-sans,ui-sans-serif),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+  "--font-sans: var(--font-serif)",
+  "--font-serif: var(--font-ds-barlow-condensed,\"Arial Narrow\"),\"Arial Narrow\",\"Helvetica Neue\",Arial,sans-serif",
+  "--font-serif: var(--font-ds-caslon,\"Libre Caslon Text\"),\"Libre Caslon Text\",Georgia,\"Times New Roman\",serif",
+  "--font-serif: var(--font-ds-stats-sans,ui-sans-serif),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+  "--font-serif: var(--font-newsreader),Georgia,\"Times New Roman\",serif",
+  "--font-serif: var(--font-plex-sans,ui-sans-serif),ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif"
+ ]
+}
