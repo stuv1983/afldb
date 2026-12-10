@@ -37,12 +37,25 @@ checkout, `afldb_dev`, temporary admin id 21 and the 358 `nl_search_log` rows ta
 
 DEV after: `dev-v2-main` at `f9fe2837`, BUILD_ID `pyExLe7aJwhDWwXhTn2e4`, healthy.
 
+**Source of the host facts above:** the deletion session's notes. Not re-checked when this record was written: the
+470G "before" figure, the absence of the nine directories, and the presence of the gate records. (The 435G figure
+was seen again at 02:09Z on 10 Dec, at the start of the ISSUE-391 rehearsal.) One read-only check confirms the last
+two: `ls -d /mnt/ssd/afldb-i388-* /mnt/ssd/afldb/workspaces/i388-* 2>&1; ls /mnt/ssd/afldb/records/deploy-preflight/
+| grep -c -E '20261209T2219|20261210T00(09|10)'` (expect "No such file" for each path, and 4).
+
 ## DEV now has no ready rollback archive
 
 The gate archives the build it replaces, so no archive of the serving build `pyExLe7aJwhDWwXhTn2e4` was ever made. The
 only two archives from the P1b runs (`UvYubSGaeyAmWIKwJlR0I`, `zwje8pHoft6oiSNPo04k6`) and both verified backups were
-in the deleted workspaces. The 9 Dec P1a backup and archives were already deleted (issues.md, 9 Dec "Cleanup"). **Any
-DEV rollback, and the next DEV deploy, needs a fresh verified backup and a fresh archive of the serving build first.**
+in the deleted workspaces. The 9 Dec P1a backup and archives were already deleted (issues.md, 9 Dec "Cleanup").
+
+The deleted archives were the recovery copies of the older builds (`UvYub…` at `33b05485`, `zwje8…` at `82572c61`),
+which DEV no longer serves. Two consequences:
+
+- **Rolling the current build back** to an older revision now means rebuilding that revision (with a fresh verified
+  backup first); there is no archive to restore.
+- **Protecting the next DEV deploy:** before it, take a fresh verified backup and a fresh archive of the serving build
+  `pyExLe7aJwhDWwXhTn2e4`. That archive is what a rollback from the next deploy would restore.
 
 ## Verification status of the evidence manifests (re-checked 10 Dec 2026 from `D:\dev\afldb-issue-388` at `4e8ea4f0`)
 
