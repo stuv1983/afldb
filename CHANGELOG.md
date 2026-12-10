@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### Lint ratchet back to its ceiling (10 December 2026; completion run b)
+
+- `tests/workflow-preflight.test.ts` (the committed lint baseline may hold at most 338 errors in 43 files) had failed on `main` since `ee16c658` (ISSUE-388 P1a), which raised the baseline to 343 in 48. Cause: P1a's staff catch-all `src/app/admin/[...missing]/page.tsx` makes `@next/next/no-html-link-for-pages` treat every literal `<a href="/admin/...">` as a page link (the rule turns `[...missing]` into a wildcard over `/admin/`), so five existing admin links became errors without being edited. Four now use `next/link` (`AccessManager`, `AdminSessionsClient`, `ContentEditor`, `EarlyAccessSettings`; same rendered `<a href>`, client-side navigation). `LifecycleControls`' "Reload the page" keeps a plain `<a>` with a one-line, reasoned disable, because a full document load that discards the stale form state is its purpose. The baseline is back to 338 in 43 (`lint:gate -- --update` on the DEV host); no rule or ceiling changed.
+
 ### ISSUE-392: DEV deploys through the release route (10 December 2026; PR #52, merged; not installed on DEV)
 
 - `deploy/sync-dev.ps1` no longer builds in DEV's serving checkout. A run that builds now loads `deploy/sync-dev-release.sh` from the committed blob at the pin and builds a release outside the serving tree with `release.mjs build --afldb-env development`, checks its design and `verify`, promotes it, restarts and runs readiness, `status --expect` and the site-design-check. A failed or interrupted build changes nothing that serves (52).
