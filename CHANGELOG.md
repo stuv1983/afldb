@@ -15,9 +15,16 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-388 P2: design presentations of the home, player, match-log and draft pages (10 December 2026; branch `claude/issue-388-p2`, local commits; not merged or deployed)
+### ISSUE-388 P2: design presentations of the home, player, match-log and draft pages (10-11 December 2026; PR #59 merged as `ae697d89`, deployed to DEV)
 
-- `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft` and `/draft/[year]` now have Footy Record, Stats Desk and Club Archive presentations (phone season-table patterns: Footy Record pinned season column, Stats Desk stat-group switcher, Club Archive season cards; not-recorded cells keep NULL-versus-zero semantics; club lineage strip on draft pages; Stats Desk add-to-compare). Classic is unchanged (page branches add lines only; route tables, HTML and computed style equal to base). No design is ready, so none is selectable as the live design yet; they are visible only through the admin preview and loopback proof builds.
+- `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft` and `/draft/[year]` now have Footy Record, Stats Desk and Club Archive presentations:
+  - phone season-table patterns: a pinned season column in Footy Record, a stat-group switcher in Stats Desk and season cards in Club Archive;
+  - not-recorded cells keep NULL-versus-zero semantics and are captioned `n/r`;
+  - a club lineage strip on draft pages;
+  - Stats Desk lists seasons and clubs newest first, as Classic does, and adds an add-to-compare control.
+- Footy Record's desktop draft table fits its region at 1440 px; on tablet and phone it scrolls inside its region.
+- Classic is unchanged: page branches add lines only, and route tables, HTML and computed style equal the base.
+- No design is ready, so none is selectable as the live design yet; the designs are visible only through the admin preview. DEV serves Classic from release `ae697d89dfce-quBzYmYJ1tc3uAegbuIYV`. Production is unchanged.
 
 ### Lint ratchet back to its ceiling (10 December 2026; completion run b)
 

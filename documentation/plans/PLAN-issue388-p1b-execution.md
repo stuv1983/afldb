@@ -1,4 +1,4 @@
-<!-- DOC: Execution plan for AFLDB-ISSUE-388 phase P1b: shells, design CSS, fonts, primitives, TOOL_NAV, verification -->
+<!-- DOC | Execution plan for AFLDB-ISSUE-388 phase P1b: shells, design CSS, fonts, primitives, TOOL_NAV, verification -->
 <!-- DOC-DATE: 2026-12-09 -->
 # AFLDB-ISSUE-388 P1b execution plan (afldb-orchestrator, 9 Dec 2026)
 

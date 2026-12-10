@@ -1,0 +1,9 @@
+release: site design check: expect stats-desk, workers: 4, 7 paths
+release: PASS / status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/percy-scown-10426 status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=stats-desk cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS stats-desk

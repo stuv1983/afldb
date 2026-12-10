@@ -1,4 +1,4 @@
-<!-- DOC: Plan review at launch of AFLDB-ISSUE-388 phase P1b: execution plan interpretations I-1 to I-10 and P1b readiness -->
+<!-- DOC | Plan review at launch of AFLDB-ISSUE-388 phase P1b: execution plan interpretations I-1 to I-10 and P1b readiness -->
 <!-- DOC-DATE: 2026-12-09 -->
 # REVIEW p1b: AFLDB-ISSUE-388 site designs, plan rev 8, phase P1b launch (afldb-reviewer, 9 Dec 2026)
 

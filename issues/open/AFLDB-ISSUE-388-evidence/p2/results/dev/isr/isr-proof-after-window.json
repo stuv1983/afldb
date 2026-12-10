@@ -1,0 +1,170 @@
+{
+  "startedAt": "2026-12-10T22:04:04.139Z",
+  "base": "http://localhost:3100",
+  "mode": "after-window",
+  "blocked": [],
+  "steps": {
+    "item3AfterWindow": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "3",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": null,
+          "expectedPageId": null,
+          "anyWitness": true,
+          "at": "2026-12-10T22:04:34.297Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "3",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": null,
+            "anyWitness": false,
+            "at": "2026-12-10T22:04:34.330Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "3",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": null,
+            "anyWitness": false,
+            "at": "2026-12-10T22:04:34.448Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/": {
+        "preview": {
+          "path": "/",
+          "status": 200,
+          "worker": "3",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "home",
+          "expectedPageId": "home",
+          "anyWitness": true,
+          "at": "2026-12-10T22:04:34.614Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/",
+            "status": 200,
+            "worker": "3",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "home",
+            "anyWitness": false,
+            "at": "2026-12-10T22:04:34.633Z"
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "worker": "3",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "home",
+            "anyWitness": false,
+            "at": "2026-12-10T22:04:34.648Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/players/martin-leslie-9175": {
+        "preview": {
+          "path": "/players/martin-leslie-9175",
+          "status": 200,
+          "worker": "3",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "player-profile",
+          "expectedPageId": "player-profile",
+          "anyWitness": true,
+          "at": "2026-12-10T22:04:34.795Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/players/martin-leslie-9175",
+            "status": 200,
+            "worker": "3",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "player-profile",
+            "anyWitness": false,
+            "at": "2026-12-10T22:04:34.815Z"
+          },
+          {
+            "path": "/players/martin-leslie-9175",
+            "status": 200,
+            "worker": "3",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "player-profile",
+            "anyWitness": false,
+            "at": "2026-12-10T22:04:34.845Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796947473.200201
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-10T22:04:33.655Z"
+  },
+  "finishedAt": "2026-12-10T22:04:34.847Z"
+}

@@ -1,0 +1,128 @@
+{
+  "e4": {
+    "home-1440": {
+      "steps": [
+        {
+          "step": "search",
+          "url": "/search?q=Martin+Leslie",
+          "status": 200
+        },
+        {
+          "step": "suggestions-dismissed",
+          "suggestionsOpened": true
+        },
+        {
+          "step": "profile",
+          "url": "/players/martin-leslie-9175"
+        },
+        {
+          "step": "draft-pick-row",
+          "url": "/draft/1986",
+          "rowId": "55"
+        }
+      ],
+      "requests": {
+        "runTag": "afldb-issue388-p2",
+        "total": 156,
+        "missingTag": [],
+        "searchDocuments": 1,
+        "searchOther": 4
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      }
+    },
+    "header-1440": {
+      "steps": [
+        {
+          "step": "search",
+          "url": "/search?q=Martin+Leslie",
+          "status": 200
+        },
+        {
+          "step": "suggestions-dismissed",
+          "suggestionsOpened": true
+        },
+        {
+          "step": "profile",
+          "url": "/players/martin-leslie-9175"
+        },
+        {
+          "step": "draft-pick-row",
+          "url": "/draft/1986",
+          "rowId": "55"
+        }
+      ],
+      "requests": {
+        "runTag": "afldb-issue388-p2",
+        "total": 156,
+        "missingTag": [],
+        "searchDocuments": 1,
+        "searchOther": 4
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      }
+    }
+  },
+  "e6": {
+    "player-jack-dyer-1440": {
+      "classic": {
+        "rows": 19,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "design": {
+        "cells": 114,
+        "notRecorded": 95,
+        "zero": 0
+      },
+      "variants": [],
+      "keyCount": 2
+    }
+  },
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Find a player or ask a question",
+        "text": "Find a player or ask a question",
+        "font": "normal 400 18px Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 232,
+        "contentWidth": 420,
+        "boxWidth": 439.890625,
+        "fits": true,
+        "measuredFits": true,
+        "placeholderColor": "rgb(90, 84, 74)",
+        "placeholderOpacity": "1",
+        "placeholderHidden": false,
+        "labelText": null,
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Find a player or ask a question",
+          "text": "Find a player or ask a question",
+          "font": "normal 400 18px Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 232,
+          "contentWidth": 540,
+          "boxWidth": 559.890625,
+          "fits": true,
+          "measuredFits": true,
+          "placeholderColor": "rgb(90, 84, 74)",
+          "placeholderOpacity": "1",
+          "placeholderHidden": false,
+          "labelText": null
+        }
+      ]
+    }
+  }
+}

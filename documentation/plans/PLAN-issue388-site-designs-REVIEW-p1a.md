@@ -1,4 +1,4 @@
-<!-- DOC: Plan review at launch of AFLDB-ISSUE-388 phase P1a: plan rev 3 to rev 6 delta and P1a readiness -->
+<!-- DOC | Plan review at launch of AFLDB-ISSUE-388 phase P1a: plan rev 3 to rev 6 delta and P1a readiness -->
 <!-- DOC-DATE: 2026-12-08 -->
 # REVIEW p1a: AFLDB-ISSUE-388 site designs, plan rev 6, phase P1a launch (afldb-reviewer, 8 Dec 2026)
 

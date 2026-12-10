@@ -1,0 +1,10 @@
+home                   dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 1/1
+player-martin-leslie   dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 2/2
+player-jack-dyer       dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 2/2
+matches-martin-leslie  dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 1/1
+matches-jack-dyer      dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 1/1
+draft                  dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 0/0
+draft-1986             dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 1/1
+draft-1996             dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 1/1
+unmatched              dev-classic   EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true h1x1 jsonLd 0/0
+seo-compare: 9 comparisons, 0 different

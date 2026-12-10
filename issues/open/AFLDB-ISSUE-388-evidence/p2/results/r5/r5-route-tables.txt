@@ -1,0 +1,4 @@
+== diff base vs fr (r5)
+IDENTICAL
+== diff base vs sd (r5)
+IDENTICAL

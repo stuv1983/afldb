@@ -1,0 +1,357 @@
+{
+  "e4": {
+    "home-390": {
+      "steps": [
+        {
+          "step": "search",
+          "url": "/search?q=Martin+Leslie",
+          "status": 200
+        },
+        {
+          "step": "suggestions-dismissed",
+          "suggestionsOpened": true
+        },
+        {
+          "step": "profile",
+          "url": "/players/martin-leslie-9175"
+        },
+        {
+          "step": "draft-pick-row",
+          "url": "/draft/1986",
+          "rowId": "55"
+        }
+      ],
+      "requests": {
+        "runTag": "afldb-issue388-p2",
+        "total": 149,
+        "missingTag": [],
+        "searchDocuments": 1,
+        "searchOther": 4
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      }
+    },
+    "header-390": {
+      "steps": [
+        {
+          "step": "search",
+          "url": "/search?q=Martin+Leslie",
+          "status": 200
+        },
+        {
+          "step": "suggestions-dismissed",
+          "suggestionsOpened": true
+        },
+        {
+          "step": "profile",
+          "url": "/players/martin-leslie-9175"
+        },
+        {
+          "step": "draft-pick-row",
+          "url": "/draft/1986",
+          "rowId": "55"
+        }
+      ],
+      "requests": {
+        "runTag": "afldb-issue388-p2",
+        "total": 149,
+        "missingTag": [],
+        "searchDocuments": 1,
+        "searchOther": 4
+      },
+      "hydration": {
+        "consoleMatches": [],
+        "healthEvents": [],
+        "failed": false
+      }
+    }
+  },
+  "e5": {
+    "player-martin-leslie": {
+      "design": "stats-desk",
+      "groups": {
+        "Games": {
+          "groups": {
+            "Games": {
+              "cells": 14,
+              "visible": 14
+            },
+            "Scoring": {
+              "cells": 14,
+              "visible": 0
+            },
+            "Ball use": {
+              "cells": 21,
+              "visible": 0
+            },
+            "Ruck and votes": {
+              "cells": 14,
+              "visible": 0
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        },
+        "Scoring": {
+          "groups": {
+            "Games": {
+              "cells": 14,
+              "visible": 0
+            },
+            "Scoring": {
+              "cells": 14,
+              "visible": 14
+            },
+            "Ball use": {
+              "cells": 21,
+              "visible": 0
+            },
+            "Ruck and votes": {
+              "cells": 14,
+              "visible": 0
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        },
+        "Ball use": {
+          "groups": {
+            "Games": {
+              "cells": 14,
+              "visible": 0
+            },
+            "Scoring": {
+              "cells": 14,
+              "visible": 0
+            },
+            "Ball use": {
+              "cells": 21,
+              "visible": 21
+            },
+            "Ruck and votes": {
+              "cells": 14,
+              "visible": 0
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        },
+        "Ruck and votes": {
+          "groups": {
+            "Games": {
+              "cells": 14,
+              "visible": 0
+            },
+            "Scoring": {
+              "cells": 14,
+              "visible": 0
+            },
+            "Ball use": {
+              "cells": 21,
+              "visible": 0
+            },
+            "Ruck and votes": {
+              "cells": 14,
+              "visible": 14
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        }
+      }
+    },
+    "player-jack-dyer": {
+      "design": "stats-desk",
+      "groups": {
+        "Games": {
+          "groups": {
+            "Games": {
+              "cells": 38,
+              "visible": 38
+            },
+            "Scoring": {
+              "cells": 38,
+              "visible": 0
+            },
+            "Ball use": {
+              "cells": 57,
+              "visible": 0
+            },
+            "Ruck and votes": {
+              "cells": 38,
+              "visible": 0
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        },
+        "Scoring": {
+          "groups": {
+            "Games": {
+              "cells": 38,
+              "visible": 0
+            },
+            "Scoring": {
+              "cells": 38,
+              "visible": 38
+            },
+            "Ball use": {
+              "cells": 57,
+              "visible": 0
+            },
+            "Ruck and votes": {
+              "cells": 38,
+              "visible": 0
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        },
+        "Ball use": {
+          "groups": {
+            "Games": {
+              "cells": 38,
+              "visible": 0
+            },
+            "Scoring": {
+              "cells": 38,
+              "visible": 0
+            },
+            "Ball use": {
+              "cells": 57,
+              "visible": 57
+            },
+            "Ruck and votes": {
+              "cells": 38,
+              "visible": 0
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        },
+        "Ruck and votes": {
+          "groups": {
+            "Games": {
+              "cells": 38,
+              "visible": 0
+            },
+            "Scoring": {
+              "cells": 38,
+              "visible": 0
+            },
+            "Ball use": {
+              "cells": 57,
+              "visible": 0
+            },
+            "Ruck and votes": {
+              "cells": 38,
+              "visible": 38
+            }
+          },
+          "ungroupedColumns": [
+            "season",
+            "club"
+          ],
+          "ungroupedHeads": [
+            "Season",
+            "Club"
+          ]
+        }
+      }
+    }
+  },
+  "compare": {
+    "trays-390": {
+      "ids": [
+        9175,
+        6244
+      ],
+      "href": "/players/compare?a=9175&b=6244"
+    }
+  },
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Search or ask a question",
+        "text": "Search or ask a question",
+        "font": "normal 400 16px \"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 178,
+        "contentWidth": 242,
+        "boxWidth": 268,
+        "fits": true,
+        "measuredFits": true,
+        "placeholderColor": "rgb(75, 86, 80)",
+        "placeholderOpacity": "1",
+        "placeholderHidden": false,
+        "labelText": null,
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Search or ask a question",
+          "text": "Search or ask a question",
+          "font": "normal 400 16px \"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 178,
+          "contentWidth": 202,
+          "boxWidth": 230,
+          "fits": true,
+          "measuredFits": true,
+          "placeholderColor": "rgb(75, 86, 80)",
+          "placeholderOpacity": "1",
+          "placeholderHidden": false,
+          "labelText": null
+        }
+      ]
+    }
+  }
+}
