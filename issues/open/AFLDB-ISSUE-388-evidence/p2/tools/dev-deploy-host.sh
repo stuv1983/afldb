@@ -43,7 +43,7 @@ mkdir -p "$O"
 case "$PHASE" in
   ws)
     SHA="${1:?merged sha}"
-    [ "$(ls -A "$W" | tr '\n' ' ')" = "kit " ] || { echo "REFUSE: $W is not a fresh workspace"; exit 4; }
+    [ "$(ls -A "$W" | grep -vx out | tr '\n' ' ')" = "kit " ] || { echo "REFUSE: $W is not a fresh workspace"; exit 4; }  # out/ is made above
     git clone --quiet --no-checkout git@github.com-afldb-deploy:stuv1983/afldb.git "$CO"
     git -C "$CO" -c advice.detachedHead=false checkout --quiet --detach "$SHA"
     test "$(git -C "$CO" rev-parse HEAD)" = "$SHA"; echo "co HEAD $SHA"

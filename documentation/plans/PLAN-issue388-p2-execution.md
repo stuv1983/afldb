@@ -1,4 +1,4 @@
-<!-- DOC: Execution plan for AFLDB-ISSUE-388 phase P2: home, player profile, match log and draft pages in three designs -->
+<!-- DOC | Execution plan for AFLDB-ISSUE-388 phase P2: home, player profile, match log and draft pages in three designs -->
 <!-- DOC-DATE: 2026-12-10 -->
 # AFLDB-ISSUE-388 P2 execution plan (main session, 10 Dec 2026; issue plan rev 18)
 

@@ -1,0 +1,367 @@
+{
+  "at": "2026-12-10T20:08:37.222Z",
+  "base": "http://127.0.0.1:3893",
+  "blocked": [],
+  "widths": {
+    "390": {
+      "/draft/1986": {
+        "finalPath": "/draft/1986",
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "region": {
+          "scrollWidth": 1223,
+          "clientWidth": 358,
+          "left": 16,
+          "right": 374,
+          "fits": false
+        },
+        "tableWidth": 1223.0625,
+        "headers": [
+          {
+            "text": "Selection↕",
+            "left": 16,
+            "right": 153,
+            "insideRegion": true
+          },
+          {
+            "text": "Player↕",
+            "left": 153,
+            "right": 313,
+            "insideRegion": true
+          },
+          {
+            "text": "Club",
+            "left": 313,
+            "right": 559.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Drafted from",
+            "left": 559.4,
+            "right": 925.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Signing",
+            "left": 925.4,
+            "right": 1085.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Age↕",
+            "left": 1085.4,
+            "right": 1152.5,
+            "insideRegion": false
+          },
+          {
+            "text": "Games↕",
+            "left": 1152.5,
+            "right": 1239.1,
+            "insideRegion": false
+          }
+        ],
+        "status": 200,
+        "pageOverflow": false
+      },
+      "/draft/1996": {
+        "finalPath": "/draft/1996",
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "region": {
+          "scrollWidth": 1380,
+          "clientWidth": 358,
+          "left": 16,
+          "right": 374,
+          "fits": false
+        },
+        "tableWidth": 1380.0625,
+        "headers": [
+          {
+            "text": "Selection↕",
+            "left": 16,
+            "right": 153,
+            "insideRegion": true
+          },
+          {
+            "text": "Player↕",
+            "left": 153,
+            "right": 313,
+            "insideRegion": true
+          },
+          {
+            "text": "Club",
+            "left": 313,
+            "right": 559.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Drafted from",
+            "left": 559.4,
+            "right": 1082.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Signing",
+            "left": 1082.4,
+            "right": 1242.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Age↕",
+            "left": 1242.4,
+            "right": 1309.5,
+            "insideRegion": false
+          },
+          {
+            "text": "Games↕",
+            "left": 1309.5,
+            "right": 1396.1,
+            "insideRegion": false
+          }
+        ],
+        "status": 200,
+        "pageOverflow": false
+      }
+    },
+    "834": {
+      "/draft/1986": {
+        "finalPath": "/draft/1986",
+        "scrollWidth": 834,
+        "innerWidth": 834,
+        "region": {
+          "scrollWidth": 1223,
+          "clientWidth": 784,
+          "left": 25.015625,
+          "right": 808.984375,
+          "fits": false
+        },
+        "tableWidth": 1223.0625,
+        "headers": [
+          {
+            "text": "Selection↕",
+            "left": 25,
+            "right": 162,
+            "insideRegion": true
+          },
+          {
+            "text": "Player↕",
+            "left": 162,
+            "right": 322,
+            "insideRegion": true
+          },
+          {
+            "text": "Club",
+            "left": 322,
+            "right": 568.4,
+            "insideRegion": true
+          },
+          {
+            "text": "Drafted from",
+            "left": 568.4,
+            "right": 934.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Signing",
+            "left": 934.4,
+            "right": 1094.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Age↕",
+            "left": 1094.4,
+            "right": 1161.5,
+            "insideRegion": false
+          },
+          {
+            "text": "Games↕",
+            "left": 1161.5,
+            "right": 1248.1,
+            "insideRegion": false
+          }
+        ],
+        "status": 200,
+        "pageOverflow": false
+      },
+      "/draft/1996": {
+        "finalPath": "/draft/1996",
+        "scrollWidth": 834,
+        "innerWidth": 834,
+        "region": {
+          "scrollWidth": 1380,
+          "clientWidth": 784,
+          "left": 25.015625,
+          "right": 808.984375,
+          "fits": false
+        },
+        "tableWidth": 1380.0625,
+        "headers": [
+          {
+            "text": "Selection↕",
+            "left": 25,
+            "right": 162,
+            "insideRegion": true
+          },
+          {
+            "text": "Player↕",
+            "left": 162,
+            "right": 322,
+            "insideRegion": true
+          },
+          {
+            "text": "Club",
+            "left": 322,
+            "right": 568.4,
+            "insideRegion": true
+          },
+          {
+            "text": "Drafted from",
+            "left": 568.4,
+            "right": 1091.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Signing",
+            "left": 1091.4,
+            "right": 1251.4,
+            "insideRegion": false
+          },
+          {
+            "text": "Age↕",
+            "left": 1251.4,
+            "right": 1318.5,
+            "insideRegion": false
+          },
+          {
+            "text": "Games↕",
+            "left": 1318.5,
+            "right": 1405.1,
+            "insideRegion": false
+          }
+        ],
+        "status": 200,
+        "pageOverflow": false
+      }
+    },
+    "1440": {
+      "/draft/1986": {
+        "finalPath": "/draft/1986",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "region": {
+          "scrollWidth": 1116,
+          "clientWidth": 1116,
+          "left": 162,
+          "right": 1278,
+          "fits": true
+        },
+        "tableWidth": 1116,
+        "headers": [
+          {
+            "text": "Selection↕",
+            "left": 162,
+            "right": 299,
+            "insideRegion": true
+          },
+          {
+            "text": "Player↕",
+            "left": 299,
+            "right": 459,
+            "insideRegion": true
+          },
+          {
+            "text": "Club",
+            "left": 459,
+            "right": 673.8,
+            "insideRegion": true
+          },
+          {
+            "text": "Drafted from",
+            "left": 673.8,
+            "right": 964.3,
+            "insideRegion": true
+          },
+          {
+            "text": "Signing",
+            "left": 964.3,
+            "right": 1124.3,
+            "insideRegion": true
+          },
+          {
+            "text": "Age↕",
+            "left": 1124.3,
+            "right": 1191.5,
+            "insideRegion": true
+          },
+          {
+            "text": "Games↕",
+            "left": 1191.5,
+            "right": 1278,
+            "insideRegion": true
+          }
+        ],
+        "status": 200,
+        "pageOverflow": false
+      },
+      "/draft/1996": {
+        "finalPath": "/draft/1996",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "region": {
+          "scrollWidth": 1116,
+          "clientWidth": 1116,
+          "left": 162,
+          "right": 1278,
+          "fits": true
+        },
+        "tableWidth": 1116,
+        "headers": [
+          {
+            "text": "Selection↕",
+            "left": 162,
+            "right": 299,
+            "insideRegion": true
+          },
+          {
+            "text": "Player↕",
+            "left": 299,
+            "right": 459,
+            "insideRegion": true
+          },
+          {
+            "text": "Club",
+            "left": 459,
+            "right": 654.6,
+            "insideRegion": true
+          },
+          {
+            "text": "Drafted from",
+            "left": 654.6,
+            "right": 964.3,
+            "insideRegion": true
+          },
+          {
+            "text": "Signing",
+            "left": 964.3,
+            "right": 1124.3,
+            "insideRegion": true
+          },
+          {
+            "text": "Age↕",
+            "left": 1124.3,
+            "right": 1191.5,
+            "insideRegion": true
+          },
+          {
+            "text": "Games↕",
+            "left": 1191.5,
+            "right": 1278,
+            "insideRegion": true
+          }
+        ],
+        "status": 200,
+        "pageOverflow": false
+      }
+    }
+  }
+}

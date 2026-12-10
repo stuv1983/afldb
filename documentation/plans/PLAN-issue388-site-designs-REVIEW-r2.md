@@ -1,4 +1,4 @@
-<!-- DOC: Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2 -->
+<!-- DOC | Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2 -->
 <!-- DOC-DATE: 2026-12-08 -->
 # REVIEW r2: AFLDB-ISSUE-388 site designs, plan rev 2 (afldb-reviewer, 8 Dec 2026)
 

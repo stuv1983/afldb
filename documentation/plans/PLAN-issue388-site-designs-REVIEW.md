@@ -1,4 +1,4 @@
-<!-- DOC: Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs -->
+<!-- DOC | Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs -->
 <!-- DOC-DATE: 2026-12-08 -->
 # REVIEW: AFLDB-ISSUE-388 site designs (launch plan review, afldb-reviewer, 8 Dec 2026)
 

@@ -1,0 +1,42 @@
+{
+  "e9": {
+    "search-placeholders": {
+      "header": {
+        "placeholder": "Search or ask a question",
+        "text": "Search or ask a question",
+        "font": "normal 400 15px \"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "letterSpacing": 0,
+        "textTransform": "none",
+        "textWidth": 168,
+        "contentWidth": 320,
+        "boxWidth": 346,
+        "fits": true,
+        "measuredFits": true,
+        "placeholderColor": "rgb(75, 86, 80)",
+        "placeholderOpacity": "1",
+        "placeholderHidden": false,
+        "labelText": null,
+        "openedToggles": [],
+        "submitVisible": true
+      },
+      "home": [
+        {
+          "placeholder": "Search or ask a question",
+          "text": "Search or ask a question",
+          "font": "normal 400 16px \"AFLDB Stats Sans\", \"AFLDB Stats Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "letterSpacing": 0,
+          "textTransform": "none",
+          "textWidth": 178,
+          "contentWidth": 614,
+          "boxWidth": 642,
+          "fits": true,
+          "measuredFits": true,
+          "placeholderColor": "rgb(75, 86, 80)",
+          "placeholderOpacity": "1",
+          "placeholderHidden": false,
+          "labelText": null
+        }
+      ]
+    }
+  }
+}
