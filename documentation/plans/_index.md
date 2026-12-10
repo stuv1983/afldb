@@ -11,6 +11,7 @@
 - PLAN-issue388-p1b-execution.md : AFLDB-ISSUE-388 P1b execution plan (afldb-orchestrator, 9 Dec 2026)
 - PLAN-issue388-p1b-dev-deploy.md : Deploy plan for ISSUE-388 P1b revision to DEV through the sync-dev gate with E6 and E8
 - PLAN-issue388-p1a-dev-deploy.md : Deploy plan for ISSUE-388 P1a revision to DEV through the sync-dev gate with three pending checks
+- PLAN-issue388-dev-return-main-20261210.md : Plan to move DEV back to dev-v2-main at f9fe2837 through the sync-dev gate
 - PLAN-issue333-o2-20261104.md : Execution plan for ISSUE-333 (O1) narrow coach-assignment insert and O2 guarded resolution of 36 converged findings.
 - PLAN-backlog-20261122e.md : PLAN: backlog run 22 Nov 2026 (e), owner decisions round 4 (R6 approved, R5, ISSUE-348, R2, C-F-001, handoff refresh)
 - PLAN-backlog-20261122e-REVIEW.md : REVIEW: PLAN-backlog-20261122e (launch plan review, afldb-reviewer, 22 Nov 2026)
