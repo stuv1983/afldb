@@ -1,0 +1,584 @@
+[afldb] primary 3832916 starting 2 worker(s)
+[afldb] serving build pyExLe7aJwhDWwXhTn2e4 release in-place revision unknown
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3195
+- Network:       http://127.0.0.1:3195
+✓ Ready in 0ms
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3195
+- Network:       http://127.0.0.1:3195
+✓ Ready in 0ms
+✓ Running next.config took 6ms
+✓ Running next.config took 6ms
+[trace] ts=2026-12-10T02:09:24.155Z worker=2 pid=3832927 rid=c4f4caf7-6451-49ba-bb44-ec0140a829ba build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=256 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:09:24.506Z worker=1 pid=3832926 rid=bca51ab8-9c1a-4bd0-821c-bcc54f2036dd build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=256 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:09:24.785Z worker=2 pid=3832927 rid=af37412b-e6fb-4a96-9edd-2156d3deda2e build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=8 method=GET route=/
+[trace] ts=2026-12-10T02:09:24.818Z worker=1 pid=3832926 rid=4225a755-381d-4337-b525-b5b4895c67e4 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=8 method=GET route=/seasons/:x
+[trace] ts=2026-12-10T02:09:24.849Z worker=2 pid=3832927 rid=b367454a-97d1-43ee-b2e8-9151603dcbc7 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=8 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.866Z worker=1 pid=3832926 rid=09c42aed-52d8-4a9d-a477-a37883ac7563 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=8 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.883Z worker=2 pid=3832927 rid=3368e1a9-e388-47dc-b1d0-a33f2c0f2d1e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.897Z worker=1 pid=3832926 rid=c2b96327-e001-49d7-bc6e-4e274435b2e3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.911Z worker=2 pid=3832927 rid=907df460-1a86-44d0-b89c-e71af28bf1ad build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.926Z worker=1 pid=3832926 rid=2b9032c6-676f-4558-9c16-bb3e6478ed29 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.939Z worker=2 pid=3832927 rid=c09f3e18-7204-4d2e-bd96-b96ea5e917d4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.954Z worker=1 pid=3832926 rid=2219b616-2cb4-486e-89a7-39294ff65754 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.967Z worker=2 pid=3832927 rid=904c941f-75b2-409c-82a4-3367f60d7373 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=8 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:24.987Z worker=1 pid=3832926 rid=9e973d2a-5348-4d10-bad9-2a7806344ac4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.000Z worker=2 pid=3832927 rid=1b3c76d2-f60c-4a9b-b5f8-f4c6103e7c7f build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.012Z worker=1 pid=3832926 rid=e4b83d91-89c8-45b3-b07f-916a9ffa2853 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.025Z worker=2 pid=3832927 rid=ee371187-bbd8-4323-893d-b18cd25c44fa build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.038Z worker=1 pid=3832926 rid=89b3c599-ac67-43d7-b947-4d6a2853293d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.052Z worker=2 pid=3832927 rid=73b0cd8d-f5a1-4ce7-bb3b-ef10cd014c85 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.065Z worker=1 pid=3832926 rid=c8c91c42-0ce2-4b27-abbf-fd430a82fec6 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=8 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.083Z worker=2 pid=3832927 rid=308edd49-3277-4a54-a8cf-ce8720d1b128 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.097Z worker=1 pid=3832926 rid=3d47fa40-a509-467b-a455-68a3097e91e3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.111Z worker=2 pid=3832927 rid=ab07879f-65a3-4fc1-9b58-3c236d7c87ad build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.123Z worker=1 pid=3832926 rid=1ca63281-e94f-4b4f-b0c6-c054c04eb509 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.134Z worker=2 pid=3832927 rid=b6fc7935-c906-44d7-90ca-5c5bdf281402 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.146Z worker=1 pid=3832926 rid=d3b6e467-3821-45a2-9dd4-998f4739b4b6 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.158Z worker=2 pid=3832927 rid=7734b358-33d4-4932-a007-592ea2ea1ee6 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.170Z worker=1 pid=3832926 rid=2107b56f-f19d-46f7-a970-0a3094741212 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.182Z worker=2 pid=3832927 rid=425b923e-94a2-4ce7-953e-df8f3e655fd7 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.194Z worker=1 pid=3832926 rid=244b7400-cd1e-4787-b52d-92d734149485 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.206Z worker=2 pid=3832927 rid=b7867226-bd81-4e38-89db-3bb9e142a169 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.217Z worker=1 pid=3832926 rid=154285f5-5635-4bd7-be64-e480a27c765d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.228Z worker=2 pid=3832927 rid=18971d70-ab70-488d-a887-dfa37a42ebc8 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.240Z worker=1 pid=3832926 rid=8d4f9e34-14f3-42b4-908d-a50bd68aa1ec build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.251Z worker=2 pid=3832927 rid=41090589-22ce-4c2e-be0a-8c4dfe9666cd build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.263Z worker=1 pid=3832926 rid=6c5991e6-676c-4f8d-ab41-5a2d32a34736 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.274Z worker=2 pid=3832927 rid=ef2ae606-82ab-4787-b3bd-2dd9bd77f24b build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.285Z worker=1 pid=3832926 rid=fc1f3648-b519-49ea-9622-120fa68c7639 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.296Z worker=2 pid=3832927 rid=d25e9a96-eea4-4e68-bde1-5b78caf555bf build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.308Z worker=1 pid=3832926 rid=2f4fbf00-7bfd-4854-91cd-a918e4e98d0c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.318Z worker=2 pid=3832927 rid=82d6f217-18d9-4540-960c-b5e2ea308b12 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.328Z worker=1 pid=3832926 rid=aa52a102-db3a-4ff7-9d51-eb22653515cc build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.338Z worker=2 pid=3832927 rid=a860c0fd-01d0-43ec-a994-49319b153731 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.348Z worker=1 pid=3832926 rid=5f31cf25-214c-408d-bc3c-5d2cfed9d3a8 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.358Z worker=2 pid=3832927 rid=78116a63-f148-483f-9e15-6b6d49b1d134 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.368Z worker=1 pid=3832926 rid=e4688085-7ecb-4039-b3d9-f4cdbadfe27c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.378Z worker=2 pid=3832927 rid=ef4943c7-9a88-4d5d-8824-29ffce78a59b build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.388Z worker=1 pid=3832926 rid=8716cddc-74b8-42e6-8b72-ad13ff291f8e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.398Z worker=2 pid=3832927 rid=84383be9-55bc-4093-93a6-6f42e61ea720 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.410Z worker=1 pid=3832926 rid=4553c7b2-8de5-4bfc-9a72-03c9c077bee4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.421Z worker=2 pid=3832927 rid=add86aab-10ab-43a1-95b2-2a0f8c61e5cb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.432Z worker=1 pid=3832926 rid=a8c4a066-5be6-4fa3-a5bb-63e8635a2f56 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.443Z worker=2 pid=3832927 rid=1c34b3ea-b010-441d-b749-cf1a3f92bf06 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.455Z worker=1 pid=3832926 rid=505496de-680c-4cf7-8df4-54e248e9c4fa build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.468Z worker=2 pid=3832927 rid=139c1835-589a-4366-92bf-84e91fc53389 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.482Z worker=1 pid=3832926 rid=0a62ad29-b9b6-4989-b2e3-d351e8af806d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.496Z worker=2 pid=3832927 rid=63932567-0866-49e5-9a22-47d107facdb5 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.507Z worker=1 pid=3832926 rid=d5c0fefc-af22-4ff5-854a-079321472d49 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.518Z worker=2 pid=3832927 rid=373e5cb8-f9a4-4d89-ad7b-d83c1e425d96 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.530Z worker=1 pid=3832926 rid=6d6c0c31-4076-4fd9-b308-43582374e5e3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.543Z worker=2 pid=3832927 rid=0934818b-74a5-4c17-81e7-c75dfeb1b95e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.554Z worker=1 pid=3832926 rid=abcc9057-9709-40cc-af70-13b990235d7f build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.565Z worker=2 pid=3832927 rid=91a3b4fb-a0dc-4275-b83d-6c0fe05390f3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.577Z worker=1 pid=3832926 rid=95bb1e9e-428b-4219-9e1e-d9a014b48df6 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.589Z worker=2 pid=3832927 rid=3c7b7163-99b8-44d7-9989-4f167b537810 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:25.601Z worker=1 pid=3832926 rid=494f92b9-0013-4865-a167-c6aeb9401a65 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.611Z worker=2 pid=3832927 rid=8d292d92-4759-46ca-9e00-14198a9685e3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.623Z worker=1 pid=3832926 rid=a93a1288-ed3e-4a16-94ce-5422fa4150d7 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.634Z worker=2 pid=3832927 rid=c50b9260-1f61-4d6b-90d4-fababa27507b build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.646Z worker=1 pid=3832926 rid=6169a1ee-4d2d-4809-b946-0f93aea64844 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.657Z worker=2 pid=3832927 rid=7ad929bc-b3f0-481c-8c35-162881280367 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.669Z worker=1 pid=3832926 rid=cf5ebfb8-16e3-4565-998b-f41c7f96185f build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.680Z worker=2 pid=3832927 rid=2739df5e-fc56-4581-b9f2-26a1ec7af78a build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.691Z worker=1 pid=3832926 rid=921d86b6-abcf-43b7-9245-bea1f462022d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.703Z worker=2 pid=3832927 rid=8d6f09af-43e4-498b-a07c-c3157aedac44 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.714Z worker=1 pid=3832926 rid=76a9ca73-ac58-4b24-b871-5a0a7a7cfed7 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.725Z worker=2 pid=3832927 rid=38ce63c8-f2fa-4505-a2a4-2f5fcb460d78 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.736Z worker=1 pid=3832926 rid=0ed89eb9-791a-49c9-8d91-da1c548eda92 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.748Z worker=2 pid=3832927 rid=8242c490-f413-4521-9e56-afbb6850035c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.760Z worker=1 pid=3832926 rid=374f580e-7042-40cc-80a0-9072698d291c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.771Z worker=2 pid=3832927 rid=2cecfce6-2f38-4dcc-bbe5-86a3115beb16 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.783Z worker=1 pid=3832926 rid=0d8a60e2-46a0-49af-a0d2-711883723c6c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.794Z worker=2 pid=3832927 rid=86d90122-ac42-41c6-b9cf-a94cec774821 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.806Z worker=1 pid=3832926 rid=e1236070-09db-4f4b-9216-d25b5d833bfe build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.817Z worker=2 pid=3832927 rid=23462948-dc5e-46a5-a7fb-a1f977c01f57 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.828Z worker=1 pid=3832926 rid=2696de2a-c9a9-4bc1-af4a-303dd24e133d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.840Z worker=2 pid=3832927 rid=95c708dc-82b4-48c7-9203-1408f8e4f0b9 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.851Z worker=1 pid=3832926 rid=db93184a-8767-46c1-a993-fe3fad559fcc build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.863Z worker=2 pid=3832927 rid=9c6241f6-7307-4b8f-85cb-68d838f076db build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.873Z worker=1 pid=3832926 rid=484aa1f7-f814-4c59-a05b-abacd0c341cb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.885Z worker=2 pid=3832927 rid=322899e4-540d-4c23-94ab-dcb39a569943 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.897Z worker=1 pid=3832926 rid=a26c9de6-9463-4d83-b60f-9a7ee84e4891 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.908Z worker=2 pid=3832927 rid=196e7d2e-c058-4502-bd4f-9263f240a497 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.919Z worker=1 pid=3832926 rid=dd502e77-13e8-4d12-a6d5-c68e121c8498 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.931Z worker=2 pid=3832927 rid=e8f7980a-41c5-4115-8630-e5e7c3e8f81e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.941Z worker=1 pid=3832926 rid=9aa0482e-ace6-4ea8-b3c7-ff01a8d57310 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.953Z worker=2 pid=3832927 rid=4fb9c221-db41-4a18-900d-42deb69eac18 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.964Z worker=1 pid=3832926 rid=89d60fda-6cc0-4c99-9754-b2cf0a800f63 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.975Z worker=2 pid=3832927 rid=9e91ce0e-e797-4cf6-8fe0-00058466e0b3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.986Z worker=1 pid=3832926 rid=e374c8f4-927f-454b-9313-80d073026425 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:25.997Z worker=2 pid=3832927 rid=cdd51c65-a643-4a64-a15a-225147bf4341 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.008Z worker=1 pid=3832926 rid=6134cb3b-b8bd-43c9-b902-a7efe9ded1f9 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.020Z worker=2 pid=3832927 rid=2f06a526-ca50-4bdf-a4c9-f068245a0fc5 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.031Z worker=1 pid=3832926 rid=d88029b6-2594-4a75-b2df-2569a3b2da8a build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.041Z worker=2 pid=3832927 rid=a51741a8-18ff-4aeb-a64d-3670bd316c97 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.053Z worker=1 pid=3832926 rid=0d8b13d4-f939-4e59-a5f3-44526ed9cd34 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.066Z worker=2 pid=3832927 rid=879d79b1-4d56-44b7-a15a-ed41f2043481 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.077Z worker=1 pid=3832926 rid=64cead76-2e10-464c-a911-5e6965d7c584 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.089Z worker=2 pid=3832927 rid=bf93fe6c-cee7-45e9-9732-f3270833d2eb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.101Z worker=1 pid=3832926 rid=a6990c1f-6016-429a-af16-634aab6e3d13 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.113Z worker=2 pid=3832927 rid=48b09b00-2a89-490b-b956-c7981f3679c4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.123Z worker=1 pid=3832926 rid=a13a2c04-c719-4ce1-8715-345930e21c77 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.134Z worker=2 pid=3832927 rid=86b3cc8c-ec14-46f7-9eab-d6614a50bb36 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.144Z worker=1 pid=3832926 rid=57a84df8-7413-4b44-ac7a-8eba207ae359 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.154Z worker=2 pid=3832927 rid=12ab02ed-25e8-4a09-a80b-1774810e688f build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.165Z worker=1 pid=3832926 rid=741e2e77-2527-40b1-a627-9775f4aca2ee build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.176Z worker=2 pid=3832927 rid=e5d08d8d-fb7a-45ba-bdf8-46c0c083e64e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.186Z worker=1 pid=3832926 rid=84d4e666-d48c-4cfa-8ff1-781a14568c4d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.196Z worker=2 pid=3832927 rid=d98ec722-27a3-4f78-ae12-c685785fab3c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.207Z worker=1 pid=3832926 rid=3f3d6d8d-9577-4c4f-bfc3-7746bd3da419 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.217Z worker=2 pid=3832927 rid=b538cb02-3e93-4340-9881-1d1e99769011 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.226Z worker=1 pid=3832926 rid=5fb51144-1a78-46fc-b625-e5013e7b0f12 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.237Z worker=2 pid=3832927 rid=ed81d5f2-7698-4718-bb1c-30491363bacf build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.248Z worker=1 pid=3832926 rid=033e0080-6c72-4c18-967b-f513dfa524ba build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.260Z worker=2 pid=3832927 rid=05280a94-2065-4475-ad81-8d4468069333 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.271Z worker=1 pid=3832926 rid=6076421c-6540-4971-a38c-eb443d0a5e2d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.282Z worker=2 pid=3832927 rid=8119e925-ef08-4a63-a06c-04755a2cc23c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.293Z worker=1 pid=3832926 rid=74129b22-0444-43f5-86bc-be4d94deb6dd build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.303Z worker=2 pid=3832927 rid=27183504-c464-4fe6-8bb0-d17033123f74 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.314Z worker=1 pid=3832926 rid=9bf9ff93-ac3b-4fcd-8889-8d2ac406b466 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.325Z worker=2 pid=3832927 rid=1f5bd5e8-bb28-4af9-a969-16cf8a09ff04 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.336Z worker=1 pid=3832926 rid=0a4e4711-147c-4993-b10d-3a74a6194283 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.347Z worker=2 pid=3832927 rid=550dd5bf-16da-4b42-b985-cd62700e905c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.359Z worker=1 pid=3832926 rid=b221cba9-1f8b-4529-a171-5f5935dea5b1 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.370Z worker=2 pid=3832927 rid=e35ca1b9-fa8a-4bfc-9316-559a525d6371 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.382Z worker=1 pid=3832926 rid=90753a24-1823-4b5f-ad7c-90ab042536ad build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.393Z worker=2 pid=3832927 rid=d21a404a-edb9-4133-b333-6ec9e05bfc67 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.404Z worker=1 pid=3832926 rid=8f2b8923-2a09-4fcb-8f84-db97a650a735 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.415Z worker=2 pid=3832927 rid=b71db519-be4b-4e68-b991-73f39297cbe4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.426Z worker=1 pid=3832926 rid=b2f87ec1-8e0e-48c3-829c-c57e105e3418 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.437Z worker=2 pid=3832927 rid=17dd930c-6bfb-403b-a337-16e3af7217d1 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.448Z worker=1 pid=3832926 rid=76d97139-6eac-444a-bf58-a4a1eebd020e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.460Z worker=2 pid=3832927 rid=d9c5e07e-50e1-4427-b08f-075313ff1322 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.472Z worker=1 pid=3832926 rid=0267763e-e722-4d88-a70e-3e41f7ee06d3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.484Z worker=2 pid=3832927 rid=085a21af-e6ac-4f75-a366-93ac813848c0 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.496Z worker=1 pid=3832926 rid=0721abfe-ab1c-4f91-b4c5-95dfdffdaa71 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.507Z worker=2 pid=3832927 rid=4e8031c3-be59-4c2a-b4f2-30cd3a414f3d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.518Z worker=1 pid=3832926 rid=797b37d3-d39d-4d19-8af0-19c95e893918 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.528Z worker=2 pid=3832927 rid=49970162-317e-4de2-a5a4-f04750729e74 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.538Z worker=1 pid=3832926 rid=fe41bde2-4a54-4a0b-9d0e-029ba2283f54 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.548Z worker=2 pid=3832927 rid=fda68e8b-630c-4d3a-8a8d-f64d629ab430 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.559Z worker=1 pid=3832926 rid=1885cbf8-7d27-42b6-b429-32116222b334 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.570Z worker=2 pid=3832927 rid=c4272f7d-f2bb-46bf-beed-37a9a7000b3d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.580Z worker=1 pid=3832926 rid=5ad37e22-1fb2-42da-b2d0-bbc42a741260 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.591Z worker=2 pid=3832927 rid=3f5a133e-cb2e-4b35-86cf-bfcd41ffcb95 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.601Z worker=1 pid=3832926 rid=a0b060e4-41c3-4321-814a-265de4c7225c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.612Z worker=2 pid=3832927 rid=5a212a70-460d-4dfa-a434-4a53cb20bc63 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.624Z worker=1 pid=3832926 rid=5fc08693-580b-46b5-8980-3c31d79b2728 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.635Z worker=2 pid=3832927 rid=713dbd34-3011-432d-9cf0-88f6d19bf805 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.647Z worker=1 pid=3832926 rid=74405c2d-f3dd-4fe2-9586-6e40bb2a8564 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.658Z worker=2 pid=3832927 rid=d1425f34-c8fd-496f-8a63-650ce6f1667d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.669Z worker=1 pid=3832926 rid=4f779c2a-bcbf-4ec9-846b-5ccdd39cb1ec build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.680Z worker=2 pid=3832927 rid=7e72219a-bb57-467a-a2f9-1771ecd26618 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.693Z worker=1 pid=3832926 rid=a7cd60a2-3e7a-427e-8bd1-7f68b8d995e7 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.703Z worker=2 pid=3832927 rid=c5167d8a-d17b-41a5-a76a-8430ad737331 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.714Z worker=1 pid=3832926 rid=083d44e9-fe7c-4170-935d-893bf7572c58 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.726Z worker=2 pid=3832927 rid=e5de14d6-0c10-400a-9d69-ee21b1952bd4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.738Z worker=1 pid=3832926 rid=5b515f64-eca3-4c8c-ae33-61c585b2fe20 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.748Z worker=2 pid=3832927 rid=c01b2531-7539-4be5-a12e-e66a1d696d69 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.760Z worker=1 pid=3832926 rid=950de614-72eb-463b-858f-f7cf6cea876f build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.772Z worker=2 pid=3832927 rid=717ae1c7-98b9-40c1-a4b0-c34290b4b3ef build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.783Z worker=1 pid=3832926 rid=5065bfa8-2d94-4032-b334-609a9f975bfc build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.794Z worker=2 pid=3832927 rid=0569f3d4-509b-4404-be10-4b2e412bd184 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.805Z worker=1 pid=3832926 rid=2ce0f4b3-91c6-4569-a83f-f951f6a0a1e1 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.815Z worker=2 pid=3832927 rid=925e27a1-c787-4152-a18d-1c32e2b054d3 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.826Z worker=1 pid=3832926 rid=c2aedd3f-204c-43c7-b930-ef2ad2694911 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.841Z worker=2 pid=3832927 rid=253d33e4-39c7-46f3-9c37-53d7a4200f71 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.851Z worker=1 pid=3832926 rid=3af48c56-d6b0-4feb-9c14-298e2e2e8620 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.863Z worker=2 pid=3832927 rid=381fc4f8-c5a1-4a6f-bd12-23e969c80e02 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.874Z worker=1 pid=3832926 rid=f0137f7b-79d0-44c5-8a0b-46059ba8f78c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.887Z worker=2 pid=3832927 rid=55485d5c-a9df-4fe1-a4a6-c09e424471dc build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.897Z worker=1 pid=3832926 rid=de3aa128-8037-4cab-82d0-31e801db0d37 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.909Z worker=2 pid=3832927 rid=e9ffb82d-59b9-4dc1-8fba-f7bc1a692e17 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.919Z worker=1 pid=3832926 rid=6494f25c-0122-44ce-bfb9-89b5a0ed1232 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.929Z worker=2 pid=3832927 rid=4d6a0f9e-61d3-460e-a7db-b5fdba904697 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.939Z worker=1 pid=3832926 rid=0ebd837f-c94e-4dbd-973e-6bcd3258f488 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.949Z worker=2 pid=3832927 rid=df572de7-fd8b-41b0-bf7f-aa3d7755dedd build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.959Z worker=1 pid=3832926 rid=e3c57274-0d32-4d42-89a2-889051349c95 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.969Z worker=2 pid=3832927 rid=0ffc32e1-36c0-4870-9b94-7a5e66207b88 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.979Z worker=1 pid=3832926 rid=2859cfa2-b2a0-493c-a1c6-7c0026887602 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.989Z worker=2 pid=3832927 rid=87ce8c2c-c029-4ccd-acf6-834f05350844 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:26.999Z worker=1 pid=3832926 rid=16117f22-8f24-4fe0-b56d-a6234c5b14b7 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.009Z worker=2 pid=3832927 rid=018e36fb-0dda-4ada-8097-0a5f452659d8 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.020Z worker=1 pid=3832926 rid=c8c3e7ba-d76b-4924-b6b4-725463c4ec21 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.031Z worker=2 pid=3832927 rid=b5836ba2-097b-4f99-95d5-cf0002c694df build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.041Z worker=1 pid=3832926 rid=bb47e2bb-bf5c-4bf1-823c-8b200e137738 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.052Z worker=2 pid=3832927 rid=00cffbc7-91f0-4090-8f04-977d74d9ecbb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.062Z worker=1 pid=3832926 rid=2687e8be-6e14-4282-be11-abf37c71b4bc build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.072Z worker=2 pid=3832927 rid=66c54962-1b28-487f-9a17-24a3eee9f575 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.084Z worker=1 pid=3832926 rid=7bcbf914-5bb8-4465-bd42-3edcba0b1d5e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.095Z worker=2 pid=3832927 rid=20bdc787-7916-4e20-93d9-7c5836eb0449 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.106Z worker=1 pid=3832926 rid=3218cc54-782a-42e8-a8ee-22e7a7d13c41 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.117Z worker=2 pid=3832927 rid=05e0a0f0-6fa8-47a8-a19b-03616bc36d5b build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.128Z worker=1 pid=3832926 rid=b9ccf66f-f8fa-4339-836e-9773eed8caae build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.138Z worker=2 pid=3832927 rid=3fee0cf5-335f-468d-8e76-08525399e936 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.150Z worker=1 pid=3832926 rid=72de750b-1218-400e-9979-db7cfcf8c956 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.160Z worker=2 pid=3832927 rid=2a04d9c6-5fec-4b2f-854e-e70977254288 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.171Z worker=1 pid=3832926 rid=1b69f522-ae73-4bd3-82eb-9094acf95c11 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.182Z worker=2 pid=3832927 rid=1637dd32-595c-4327-ab88-be44c4668dde build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.192Z worker=1 pid=3832926 rid=2fed7b12-e18e-4052-90e7-535af351885c build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.203Z worker=2 pid=3832927 rid=10f2e966-43d3-4d38-a6ef-f5260978a473 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.214Z worker=1 pid=3832926 rid=2e4e7ac8-1f3c-454c-8379-9b62ae0672f4 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.226Z worker=2 pid=3832927 rid=80716a4a-e97c-44b2-a6bb-91ea326cb244 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.236Z worker=1 pid=3832926 rid=c5f845d0-c625-4db8-8911-ca69771301f5 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:09:27.247Z worker=2 pid=3832927 rid=2e482bd1-988b-4aad-a735-3e92737db701 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.257Z worker=1 pid=3832926 rid=d4211a0c-d066-4285-93d7-14eaed38e2eb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.268Z worker=2 pid=3832927 rid=8cb0df2e-d312-4ce4-b051-b5a022ae72db build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.279Z worker=1 pid=3832926 rid=f385a066-31c3-4cda-8b33-f0e33ffc894d build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.291Z worker=2 pid=3832927 rid=8f55db9f-fa7f-4d98-bc51-28782873b1cb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.302Z worker=1 pid=3832926 rid=fc8615c6-691b-4195-8790-38883950655e build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.313Z worker=2 pid=3832927 rid=baef4a0e-845e-4835-ac99-3d13199609cb build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.324Z worker=1 pid=3832926 rid=bc605287-3211-47e7-81e2-04521e4af471 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.335Z worker=2 pid=3832927 rid=ddf0f42e-282b-4ea1-80e8-9156fe5aa3c2 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.346Z worker=1 pid=3832926 rid=5c4e57c5-a148-4a4e-ac4c-b49365b1c515 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=1 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:09:27.356Z worker=2 pid=3832927 rid=6ac0709e-1c8a-4723-93fe-02c9131b1539 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.372Z worker=1 pid=3832926 rid=fac8c317-1c91-4432-aefe-6be8c5421e9a build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=8 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.389Z worker=2 pid=3832927 rid=7a05c3a4-89b7-4d7c-ac20-fad2cccf1f84 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.405Z worker=1 pid=3832926 rid=258010e2-ee78-401d-8a54-f68bbb9f4cf3 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=8 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.421Z worker=2 pid=3832927 rid=c3d2fee2-8f66-4276-b492-f5c6f5683270 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.437Z worker=1 pid=3832926 rid=85b9eceb-ff25-482b-be1a-6bc2ca813b25 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.452Z worker=2 pid=3832927 rid=861f4e45-726f-4c38-b89e-6084e77cf903 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=6 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.466Z worker=1 pid=3832926 rid=71b00cc1-cdb8-41a4-ac33-87d95735c42a build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=6 method=GET route=/:x
+[trace] ts=2026-12-10T02:09:27.480Z worker=2 pid=3832927 rid=49ca7096-d9ff-4952-b4e5-1372a78e7d9b build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=6 method=GET route=/:x/:x
+[trace] ts=2026-12-10T02:09:27.495Z worker=1 pid=3832926 rid=1c6b2155-f64d-4c5a-8cbc-c0bf7fe74625 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=5 method=GET route=/:x/:x
+[trace] ts=2026-12-10T02:09:27.509Z worker=2 pid=3832927 rid=f70b9aad-0e1b-49e6-a0fb-af416ff160ac build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x/:x
+[trace] ts=2026-12-10T02:09:27.525Z worker=1 pid=3832926 rid=d7cc94a9-ce2d-46a8-903b-8d46730c55da build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=8 method=GET route=/:x/:x
+[afldb] worker 3832926 (id 1) exited (SIGKILL); restarting in 1000ms
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3195
+- Network:       http://127.0.0.1:3195
+✓ Ready in 0ms
+✓ Running next.config took 7ms
+[trace] ts=2026-12-10T02:09:31.628Z worker=2 pid=3832927 rid=a33bde00-aa30-4b3a-880f-57800f8c2b64 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=14 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:09:31.670Z worker=1 pid=3833299 rid=04f8c2f8-b6eb-4db1-900e-deb0c0f34cf5 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=259 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:09:31.952Z worker=2 pid=3832927 rid=07415689-20a6-43f7-8a2b-8264fbd64713 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=9 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:09:31.983Z worker=1 pid=3833299 rid=bdb870fb-89d2-4bab-bc8b-392bfbea84da build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=16 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:10:12.858Z worker=2 pid=3832927 rid=ff15340f-9dbe-485f-be5e-b694b0ac54a9 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=30 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:10:12.912Z worker=1 pid=3833299 rid=48a5113e-99f1-47cc-9f5a-4ef62c57b063 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=9 method=GET route=/
+[trace] ts=2026-12-10T02:10:12.944Z worker=2 pid=3832927 rid=1b55a852-7c31-41fa-ae9e-cfee784709ba build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=5 method=GET route=/seasons/:x
+[trace] ts=2026-12-10T02:10:12.972Z worker=1 pid=3833299 rid=9d14852b-05d8-4d9d-ac29-c186593d0909 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=12 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:12.993Z worker=2 pid=3832927 rid=6f8bc8ee-5f54-4dc4-8711-457e483471ee build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=9 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.012Z worker=1 pid=3833299 rid=c8fa5447-21d8-448f-b85d-d1aef1429ac9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=6 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.027Z worker=2 pid=3832927 rid=146fd53b-4a8a-4cc1-acb5-fe5b8f4a91c3 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.042Z worker=1 pid=3833299 rid=bf3a5c1e-543d-4f73-bf05-e595965cecf0 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=6 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.058Z worker=2 pid=3832927 rid=aac0c973-0bc4-4753-a6d8-7a9c9cc4fcb9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.072Z worker=1 pid=3833299 rid=7a8ed1cc-0905-4065-a46a-382f6427e17b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.087Z worker=2 pid=3832927 rid=f9adafa1-f173-4565-91fd-185804b3a235 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.100Z worker=1 pid=3833299 rid=9ef66275-a0d4-4eee-8934-8cda3fd2fd45 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=5 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.115Z worker=2 pid=3832927 rid=0765b622-35cf-4b61-86be-bce6a98b4ee2 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.128Z worker=1 pid=3833299 rid=8f1af09c-3605-41c8-9f39-73ac0e9ef03b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=6 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.142Z worker=2 pid=3832927 rid=b528884d-122c-4320-b78c-71aff84c8967 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.155Z worker=1 pid=3833299 rid=7e6a80d4-3d5e-4c73-9110-1426bfdb5c2c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.168Z worker=2 pid=3832927 rid=89f35eb3-b051-43d0-bcaf-ab27878362a0 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.181Z worker=1 pid=3833299 rid=2e05f6d4-d1e6-41d6-b245-26708b5e3e9e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.193Z worker=2 pid=3832927 rid=f7d0fc25-85b6-4dae-a91a-411a9fd18ddd build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.205Z worker=1 pid=3833299 rid=0de66bf4-cb8d-4d35-b240-a0a2a4a7bc07 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.218Z worker=2 pid=3832927 rid=26c07098-209d-4299-be71-aa3bb545ab9e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.232Z worker=1 pid=3833299 rid=783b3df0-f97b-4773-99d4-8c09076b41f9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.245Z worker=2 pid=3832927 rid=38605dd2-622c-4068-87ef-b221e11eda92 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.257Z worker=1 pid=3833299 rid=c51fad94-f61f-4e85-8e86-4f9390856a41 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.269Z worker=2 pid=3832927 rid=cd130bac-f1eb-4bae-b508-88eaf2f4b119 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.282Z worker=1 pid=3833299 rid=c6e51ba2-d791-4430-975c-02f78cea2239 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.294Z worker=2 pid=3832927 rid=51e84360-59da-4c9d-85d9-d4c3d292dc3a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.306Z worker=1 pid=3833299 rid=9ceae1bf-99ec-4d1f-b5b7-15d93665714a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.318Z worker=2 pid=3832927 rid=13e549d9-4adc-4c84-ac21-11d14250ca12 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.330Z worker=1 pid=3833299 rid=c0d6e60c-2f49-4775-b104-263f5fcbc1fe build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.341Z worker=2 pid=3832927 rid=b8c9dbf7-0ac6-4c94-ad17-22357a36642e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.353Z worker=1 pid=3833299 rid=e931036f-d8ce-421c-a1fd-dd181a0c08c8 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.365Z worker=2 pid=3832927 rid=9a46962a-2802-47aa-aaf7-5f50ec1f0623 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.377Z worker=1 pid=3833299 rid=8340c409-fc97-439e-9be6-7392f3803042 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.389Z worker=2 pid=3832927 rid=4cd3ee19-9fe5-4feb-8b9d-0c4de59dd198 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.402Z worker=1 pid=3833299 rid=915e9008-6837-41c5-94f6-e116a90eed7b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.414Z worker=2 pid=3832927 rid=9151e24b-b114-491b-ad67-4ca0ca84c98a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.426Z worker=1 pid=3833299 rid=fe08df13-127c-4c1b-ae5c-9f62fedcd641 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.438Z worker=2 pid=3832927 rid=dce9f882-f6c3-4ce0-9a57-bcd9ad37274d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.450Z worker=1 pid=3833299 rid=5128bd87-2ce9-447b-8ee0-dcc289978fff build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.462Z worker=2 pid=3832927 rid=e78f1cd6-483f-49a6-a130-af13c20b3684 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.474Z worker=1 pid=3833299 rid=286ca5bb-90c3-4239-bfcb-ce0533aa3a3a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.486Z worker=2 pid=3832927 rid=82391db7-e40f-4b85-bc53-d32dbf2a2b52 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.499Z worker=1 pid=3833299 rid=a0b6f2ec-a041-4b79-934e-73757c260606 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.511Z worker=2 pid=3832927 rid=a2f3dbe1-e740-467f-b298-eab66e8259e9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.522Z worker=1 pid=3833299 rid=628cabdc-6d3a-466a-a74d-696dc0d09242 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.534Z worker=2 pid=3832927 rid=c6f73c79-522d-4141-a333-05062c84ecce build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.545Z worker=1 pid=3833299 rid=eb708259-6ac2-491c-94ff-ba6d18c26fb0 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.556Z worker=2 pid=3832927 rid=b80ebced-83a8-4b9a-932e-0d8c809a7e8a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.568Z worker=1 pid=3833299 rid=7bfbac75-faba-440c-89b2-a41ddb466c24 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.580Z worker=2 pid=3832927 rid=b93895ad-e254-4224-a03d-789dead5194e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.592Z worker=1 pid=3833299 rid=0ead7193-f6df-46ad-a3cb-81e266b2863d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.604Z worker=2 pid=3832927 rid=f5549885-2a61-440b-a99b-454cfa8e2b93 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.616Z worker=1 pid=3833299 rid=52e20244-ec8d-44a7-95e5-d1d21712db26 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.628Z worker=2 pid=3832927 rid=505f40c6-dd6a-40a0-ada2-fee8ce3c935b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.640Z worker=1 pid=3833299 rid=3682a557-6c5c-4d21-ad6b-f76704901923 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.652Z worker=2 pid=3832927 rid=8d292a24-2f3b-463d-a585-67b1adeece1c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.663Z worker=1 pid=3833299 rid=138aa891-0ebc-4a05-b224-335172da3264 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.674Z worker=2 pid=3832927 rid=3032d7c4-fbd4-4992-a6d1-abd0793b4c5d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.685Z worker=1 pid=3833299 rid=ecb98913-48bd-4ced-bdf5-db08b5d57785 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.696Z worker=2 pid=3832927 rid=fb31cd46-4f45-48df-8f23-2fdbddab527a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.708Z worker=1 pid=3833299 rid=f5e54aad-7bb7-4e26-afeb-97030b905f3f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.719Z worker=2 pid=3832927 rid=ba54cac1-e282-487c-822f-f2f6cb03ec15 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.730Z worker=1 pid=3833299 rid=7f1a754e-59fc-465e-b392-087712d3e47c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:13.743Z worker=2 pid=3832927 rid=d0a3f943-4125-48a9-a57f-ffafd4a1d092 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.754Z worker=1 pid=3833299 rid=6904c72e-cb72-4b9e-92df-2c784ec9626e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.765Z worker=2 pid=3832927 rid=0728d20a-4d30-4f11-ab29-29832e0e2d74 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.778Z worker=1 pid=3833299 rid=5c523113-736c-498c-84bb-2b572cdd3907 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.789Z worker=2 pid=3832927 rid=1739284e-38d1-4376-aa4e-db9d94279399 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.800Z worker=1 pid=3833299 rid=1a0065bc-f60f-43ba-9479-dbc65f09f165 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.811Z worker=2 pid=3832927 rid=04f9f70e-0488-4347-a0a5-81c5aa67a539 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.825Z worker=1 pid=3833299 rid=56f091ee-8fde-464b-8221-567e9fc7f112 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.836Z worker=2 pid=3832927 rid=84e050fc-da2c-4a20-9e79-a6c7f59fb705 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.848Z worker=1 pid=3833299 rid=972fbf82-775e-4df2-8bd6-d3bb07331887 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.860Z worker=2 pid=3832927 rid=902e14bb-5248-439f-8966-d3d7d0534ae5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.872Z worker=1 pid=3833299 rid=98d6ee02-116c-4a58-831b-cf624c4900a7 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.884Z worker=2 pid=3832927 rid=2170b5f8-4ed9-42f7-9752-323fd700e400 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.896Z worker=1 pid=3833299 rid=092278d2-faa5-4a53-8ddc-8bfdb4bedaf2 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.907Z worker=2 pid=3832927 rid=cd570144-3632-4f38-8143-99054d018f32 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.918Z worker=1 pid=3833299 rid=56c36378-b01c-4824-9c8b-d44249be4b9e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.929Z worker=2 pid=3832927 rid=4c2b397d-92f3-425b-b433-1f266f883c56 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.939Z worker=1 pid=3833299 rid=4f93d1d9-c287-4f51-bf44-8b76e230efb7 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.951Z worker=2 pid=3832927 rid=f530d193-855c-4545-a149-942ca6424588 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.961Z worker=1 pid=3833299 rid=e3a6b2cb-c90d-4542-83e0-5be8997e9de3 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.974Z worker=2 pid=3832927 rid=2c6cfec2-cab3-45c1-9002-d1067acd373d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.985Z worker=1 pid=3833299 rid=3ef27ec9-7485-414e-9d13-383befb43efe build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:13.996Z worker=2 pid=3832927 rid=9c971e3d-b364-4206-b2b8-4b1d83d23391 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.008Z worker=1 pid=3833299 rid=10075f0c-ff88-4224-8e22-181d2117ad52 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.019Z worker=2 pid=3832927 rid=067c76f7-9f41-42a3-b19a-c738a39feefe build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.032Z worker=1 pid=3833299 rid=e2eb4aaa-3e3d-413e-ac65-e45eefd8da21 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.044Z worker=2 pid=3832927 rid=c8f2baab-9a30-4e17-9655-95f89c53f00c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.055Z worker=1 pid=3833299 rid=d9a3613b-58d4-427c-a54c-4b8f041450d8 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.068Z worker=2 pid=3832927 rid=d1c55501-5023-4012-bff1-cf8cde6c87f5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.079Z worker=1 pid=3833299 rid=82a74bf9-8fd9-471b-be76-5af42ea1be19 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.092Z worker=2 pid=3832927 rid=cb6ea239-4f99-4c86-b8ce-4316c84e4036 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.103Z worker=1 pid=3833299 rid=33a1eebb-1001-400c-964b-6c4eaf2f6e1a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.115Z worker=2 pid=3832927 rid=fc0f7dc4-d8c5-4082-b448-a3d212b99f8c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.126Z worker=1 pid=3833299 rid=23239977-603f-4261-9791-b7aa1cc5ffc3 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.139Z worker=2 pid=3832927 rid=61af84c1-d321-4b40-9830-a083da68653f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.151Z worker=1 pid=3833299 rid=8cb574ac-4bca-4d56-9425-d6c0739414af build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.163Z worker=2 pid=3832927 rid=6388d7bf-22c3-4ba7-af31-37cb15b4b924 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.174Z worker=1 pid=3833299 rid=4a3259b9-90f4-4aa0-9cce-bd21da1f3a14 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.185Z worker=2 pid=3832927 rid=181c078b-1056-41c1-b15a-9947b2bce5c6 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.197Z worker=1 pid=3833299 rid=ff4b973e-a1e1-495a-a43a-24ef04d5e8f9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.210Z worker=2 pid=3832927 rid=e537601f-6aa2-48bf-841b-5b7d0b88e570 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.221Z worker=1 pid=3833299 rid=7ff25fcf-c861-4c97-9d18-882e6b802245 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.232Z worker=2 pid=3832927 rid=272a3e50-93e9-42f4-8c0a-e40aaaec784d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.243Z worker=1 pid=3833299 rid=71e7591b-8c77-453d-a647-dcffa64df9a5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.256Z worker=2 pid=3832927 rid=0cc9b235-5d1b-4c92-8342-80fcc989de38 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.268Z worker=1 pid=3833299 rid=7d73adff-35e1-465b-bd3b-cca7a4d40178 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.280Z worker=2 pid=3832927 rid=f4f77047-ea61-415f-9075-6616f6bb8303 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.292Z worker=1 pid=3833299 rid=b441bfee-dca8-4377-8d1b-a1465a64819b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.304Z worker=2 pid=3832927 rid=e425228c-e112-4e4a-a088-05e461c8ea9a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.316Z worker=1 pid=3833299 rid=ba90ba5a-fa1c-48a5-b8c2-295427fc9765 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.327Z worker=2 pid=3832927 rid=d18c7a60-c884-4695-9e15-dfc1db27676b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.339Z worker=1 pid=3833299 rid=30fd50af-8607-46aa-bda2-721e9726156f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.351Z worker=2 pid=3832927 rid=a662bb86-af2e-4773-9cc7-052696d7a32b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.362Z worker=1 pid=3833299 rid=97fb294a-36b8-4a7a-b70c-f308faebc3a3 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.374Z worker=2 pid=3832927 rid=0efd328e-afd8-4a36-8499-5da226299a3f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.386Z worker=1 pid=3833299 rid=992ea089-62c0-4a15-a546-4c09313b2a15 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.398Z worker=2 pid=3832927 rid=7fc0b981-3236-429f-951f-85aea38b6a41 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.410Z worker=1 pid=3833299 rid=802aa652-dc30-436e-9a6a-a4e24070bc46 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.422Z worker=2 pid=3832927 rid=de18523a-d0c2-44a0-bc80-2e9bfca44fac build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.433Z worker=1 pid=3833299 rid=1236d2d3-0ff6-4fe4-9129-13414528d821 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.445Z worker=2 pid=3832927 rid=a4a8cdfc-1e3f-464b-8adc-c40a426fcb3f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.457Z worker=1 pid=3833299 rid=db2244ab-c068-4d26-8610-79f49c77df3a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.468Z worker=2 pid=3832927 rid=56c9aa0c-f6d5-4524-aade-c2e087eeb600 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.480Z worker=1 pid=3833299 rid=2ab722ec-72cd-4c54-874e-c4761be0c612 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.493Z worker=2 pid=3832927 rid=47c1c708-3bd0-49ba-8d09-1e3725146a82 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.505Z worker=1 pid=3833299 rid=34446340-23be-4874-b020-433f932487cc build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.516Z worker=2 pid=3832927 rid=1a121dd7-635e-46c4-9e00-c70f98cc19c1 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.529Z worker=1 pid=3833299 rid=5e4ae03e-a22c-4f89-a89f-144d0fca627a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.541Z worker=2 pid=3832927 rid=220d2c8d-4180-444a-aa5d-d78d74bbf47d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.553Z worker=1 pid=3833299 rid=d4b071d9-d886-4259-b58f-56b7336c96fc build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.566Z worker=2 pid=3832927 rid=37ee1a91-1466-4418-b79b-52cf25b9e572 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.578Z worker=1 pid=3833299 rid=b0408175-eab9-4e18-bfce-54f1a83d2aba build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.590Z worker=2 pid=3832927 rid=3b2bc161-fb57-4ebf-92fe-6844ad721e3b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.602Z worker=1 pid=3833299 rid=1de09b84-8384-47de-aa91-f242efe78db6 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.614Z worker=2 pid=3832927 rid=bb9a65bb-4f67-43c1-97bc-fc2d0fe5bbd5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.626Z worker=1 pid=3833299 rid=957fb18b-0262-46c6-9567-07573ff84eaf build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.637Z worker=2 pid=3832927 rid=5e5a05de-305a-46fc-a398-140391661c24 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.649Z worker=1 pid=3833299 rid=c78d9276-868b-4270-b6a6-52d7c53f51fc build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.660Z worker=2 pid=3832927 rid=aab0760d-b279-4c22-93d7-fe215abc4f21 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.672Z worker=1 pid=3833299 rid=c1a9e23f-2e49-46ff-bcc9-7daa3a5090ff build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.684Z worker=2 pid=3832927 rid=f205e40b-5c62-4f9e-93dd-e831ba2186b9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.696Z worker=1 pid=3833299 rid=b42eded8-7c3a-41c0-b996-cc9ab56d0768 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.708Z worker=2 pid=3832927 rid=51cd79a4-0dbf-4237-8f71-7a9be18d40c9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.721Z worker=1 pid=3833299 rid=16ab9c7f-37ee-48c5-982b-80100a7b67c5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.733Z worker=2 pid=3832927 rid=c14c4e53-506b-4bc2-95e8-860fe1650380 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.746Z worker=1 pid=3833299 rid=a39ba97a-b00f-4a88-9229-b38e5a62b36d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.757Z worker=2 pid=3832927 rid=4c3b5232-0596-4f55-affb-a3c9a141a891 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.769Z worker=1 pid=3833299 rid=4ef8d1cf-a8d9-44b5-a44f-23ce78213087 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.781Z worker=2 pid=3832927 rid=60d89f24-38e2-43a1-99c2-7c51b4a76db7 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.793Z worker=1 pid=3833299 rid=29be935b-94fd-49a0-a121-b1eba4125bb1 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.806Z worker=2 pid=3832927 rid=5e4c5cd5-f9d4-4363-9fff-a8668dce0bd5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.817Z worker=1 pid=3833299 rid=43f7ac1a-cb18-4353-8593-9be6dfe141fd build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.829Z worker=2 pid=3832927 rid=aa236366-99a7-4b20-928b-004bc5ed3995 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.840Z worker=1 pid=3833299 rid=c1248368-0b11-4532-bc69-86d51ec0a2a4 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.852Z worker=2 pid=3832927 rid=3837d8e5-b1b4-4852-b794-40abb59f1fed build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.864Z worker=1 pid=3833299 rid=648245c8-6a53-4b41-abd6-4140d2944792 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.875Z worker=2 pid=3832927 rid=70200ea5-05c8-422e-a1d6-8ecadb667c13 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.887Z worker=1 pid=3833299 rid=384d6540-5606-4c7f-bd39-45ed5d3e2135 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.899Z worker=2 pid=3832927 rid=3adbbde3-8381-4108-a169-90ce9e235b19 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.911Z worker=1 pid=3833299 rid=f9223386-7e7f-43d3-888c-4b2d7cf2610e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.922Z worker=2 pid=3832927 rid=8016becd-c120-470c-bf96-0a9b17c8f0d9 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.934Z worker=1 pid=3833299 rid=c410dec7-1631-423c-b466-fda5c40b8252 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.946Z worker=2 pid=3832927 rid=f5f1860e-7250-4169-9e2a-21f252920b16 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.958Z worker=1 pid=3833299 rid=0987d0d3-ef34-4952-938b-6fd0422ebf31 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.970Z worker=2 pid=3832927 rid=1ca2428c-5ea0-4f78-890f-7eafef22a07d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.982Z worker=1 pid=3833299 rid=47a5076f-a835-41e3-8c2f-406cf55a971c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:14.994Z worker=2 pid=3832927 rid=a20af182-1fe9-4307-b48e-94d45dee130a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.007Z worker=1 pid=3833299 rid=e1d35572-e843-4448-8c0f-71beb63d421f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.020Z worker=2 pid=3832927 rid=c1d618a4-9cd1-4b64-9dab-248e097ae917 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.031Z worker=1 pid=3833299 rid=57412d1d-54db-43ac-bced-2cd87cb4672e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.042Z worker=2 pid=3832927 rid=67e933f0-1a42-4f7b-8487-bce16b39aade build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.054Z worker=1 pid=3833299 rid=699644ac-5901-492e-a32d-0b00786d71d6 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.065Z worker=2 pid=3832927 rid=0602c6d9-c68e-46d2-a028-68f7409e1488 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.077Z worker=1 pid=3833299 rid=c8d5ed6a-4985-44d6-85d6-9446b5a2c90d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.087Z worker=2 pid=3832927 rid=d4fb69ae-beef-4daa-b38e-ccb273fdb6ce build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.099Z worker=1 pid=3833299 rid=f58770e3-4941-4f70-806f-579ba1f6e6c1 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.111Z worker=2 pid=3832927 rid=b5bbaca2-fc3f-46d8-8dfc-5518b2c64ed6 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.123Z worker=1 pid=3833299 rid=8af2848b-f4eb-4990-8dbe-ada1d62e8bfd build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.136Z worker=2 pid=3832927 rid=dc9bd4be-488f-4edf-a761-f1fe3d539e39 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.149Z worker=1 pid=3833299 rid=7d619831-ef16-46f3-9af9-ed4e11b48324 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.161Z worker=2 pid=3832927 rid=3160eed4-5f86-4e26-9a34-d598943dba82 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.173Z worker=1 pid=3833299 rid=0c69e6c1-01d6-44d5-9fba-9713cd0797d3 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.185Z worker=2 pid=3832927 rid=9aa615db-6c56-4d98-aa1d-56234c74f65d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.196Z worker=1 pid=3833299 rid=5512f059-0161-4805-aa2d-3c05ff382a9f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.208Z worker=2 pid=3832927 rid=f4c146c1-a8e2-4c10-b591-0852998700df build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=4 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.221Z worker=1 pid=3833299 rid=08a29ca3-226b-41ef-b64b-818d81d02a0b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.232Z worker=2 pid=3832927 rid=c2f24e4d-eaf1-4732-8e9a-3b8ff810b861 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.244Z worker=1 pid=3833299 rid=82d0cf31-661b-4476-946f-43e43b82b09a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.255Z worker=2 pid=3832927 rid=3adfee2e-2732-4dbb-b2ad-b0efc0a2097c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.267Z worker=1 pid=3833299 rid=da38901f-af0d-4313-bcf8-a206edd57bce build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.278Z worker=2 pid=3832927 rid=3cc8910a-3180-4311-a118-24a40bb16026 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.290Z worker=1 pid=3833299 rid=5ecc03f2-f0ac-46d1-b66e-197deaf9a2a5 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.301Z worker=2 pid=3832927 rid=2d51534c-eefc-413f-8e70-c06210b20057 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.312Z worker=1 pid=3833299 rid=908acf1b-cdb4-4922-becc-12fba3dfa7a7 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.323Z worker=2 pid=3832927 rid=0156d010-27c5-4d3b-8d5f-ec9c2286c9b4 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.334Z worker=1 pid=3833299 rid=c4c0de4e-c28a-4812-8ab2-22fc55011d6d build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.346Z worker=2 pid=3832927 rid=6ede853a-67a4-45ef-9428-299231a48265 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.358Z worker=1 pid=3833299 rid=47f1ecd4-37b0-4be1-9d24-b17be2c43d20 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.369Z worker=2 pid=3832927 rid=8340c91a-bbd2-416f-9d9f-4b4b28743e3e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.380Z worker=1 pid=3833299 rid=5bfd6b10-d5dd-4a7c-a3a5-6df9d837b867 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.390Z worker=2 pid=3832927 rid=653a70c2-93a3-4958-b9ef-61f5e3ac2b64 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.400Z worker=1 pid=3833299 rid=5dbb34eb-24eb-4796-a96c-fe08cba868fa build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.410Z worker=2 pid=3832927 rid=df8c8470-962d-46e8-a788-c21030f5e6db build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.421Z worker=1 pid=3833299 rid=203c0623-b933-4adb-b3c9-f735cba4a073 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.431Z worker=2 pid=3832927 rid=d5a0dd89-ba3b-43ca-8d48-1b3e97f81a35 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=1 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.442Z worker=1 pid=3833299 rid=6d2ff6c3-44b0-4bd0-94fd-2d7c0a0328fd build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.454Z worker=2 pid=3832927 rid=89ef77b1-2a17-4bab-aef5-da8d41591a9e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.466Z worker=1 pid=3833299 rid=360bd663-a5c5-4e16-8f8a-fc4b57bf5302 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.478Z worker=2 pid=3832927 rid=ac32211c-aa6c-42ef-b6e1-641ffdb23d1c build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x/*
+[trace] ts=2026-12-10T02:10:15.489Z worker=1 pid=3833299 rid=6e08e092-a2bf-425e-ad84-9076ac5e49b3 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.501Z worker=2 pid=3832927 rid=38d39923-ea82-41f5-bb6b-5fe4967f497e build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.512Z worker=1 pid=3833299 rid=d0072102-4eb0-4cc0-8064-a7462d75c246 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.524Z worker=2 pid=3832927 rid=948c436c-37fb-482c-9f3d-436f45b9749b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.535Z worker=1 pid=3833299 rid=b87b4124-da30-4e93-b291-d9c5d97c124a build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.546Z worker=2 pid=3832927 rid=796a222d-a108-4128-9a77-3a5a214b4c32 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.557Z worker=1 pid=3833299 rid=4d303dbb-0aff-4662-a424-8c98f2f46a2f build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=3 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.569Z worker=2 pid=3832927 rid=8dc1ed70-935e-4e56-b91b-efcd3e7d47cf build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.580Z worker=1 pid=3833299 rid=2b32ef9b-afeb-4912-8df5-b8819c07e578 build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.591Z worker=2 pid=3832927 rid=6076cc00-954a-4afe-b452-97b761c1a58b build=pyExLe7aJwhDWwXhTn2e4 status=500 ms=2 method=GET route=/_next/:x/:x/:x
+[trace] ts=2026-12-10T02:10:15.604Z worker=1 pid=3833299 rid=5870bd00-1a0d-42f4-9472-695f1e696b0e build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=8 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.621Z worker=2 pid=3832927 rid=d96ab884-d515-41bc-b141-e0e2d5e5d62a build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=5 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.636Z worker=1 pid=3833299 rid=7f7a86c1-efad-43fc-b125-6a42f8dadfba build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.652Z worker=2 pid=3832927 rid=9f125abc-105d-4a9e-9888-f3913dccec9c build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=4 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.665Z worker=1 pid=3833299 rid=bd562a79-3362-4a94-a9cc-3b9bea5e8609 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.682Z worker=2 pid=3832927 rid=4a3c0561-6bf0-419d-a05c-917cbea5786e build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=4 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.696Z worker=1 pid=3833299 rid=b14ad39c-0353-4c9b-a4d2-3bfaa1e6038f build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=6 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.711Z worker=2 pid=3832927 rid=7556853b-5781-49ca-8829-ba20ada5212a build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=4 method=GET route=/:x
+[trace] ts=2026-12-10T02:10:15.725Z worker=1 pid=3833299 rid=7701b27d-f133-4e9f-a3a6-4da519568146 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=6 method=GET route=/:x/:x
+[trace] ts=2026-12-10T02:10:15.741Z worker=2 pid=3832927 rid=1e2ec510-e432-4017-a792-748e2a23eb6e build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=4 method=GET route=/:x/:x
+[trace] ts=2026-12-10T02:10:15.755Z worker=1 pid=3833299 rid=1074869d-2f17-43a8-abf0-adb3216fe034 build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=7 method=GET route=/:x/:x
+[trace] ts=2026-12-10T02:10:15.772Z worker=2 pid=3832927 rid=3246f788-61b3-4272-a0a6-35f4e368e48a build=pyExLe7aJwhDWwXhTn2e4 status=307 ms=4 method=GET route=/:x/:x
+[afldb] worker 3832927 (id 2) exited (SIGKILL); restarting in 2000ms
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js' imported from /mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/deploy/server-cluster.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js'
+}
+
+Node.js v22.23.2
+[afldb] worker 3834617 (id 2) exited (1); restarting in 4000ms
+[trace] ts=2026-12-10T02:10:21.873Z worker=1 pid=3833299 rid=d08571aa-b98e-4a41-91e1-89c3cafdd575 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=38 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:10:21.934Z worker=1 pid=3833299 rid=9d3f6bd8-4833-4b34-984b-0773e5ccaed9 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=7 method=GET route=/api/:x
+[trace] ts=2026-12-10T02:10:21.963Z worker=1 pid=3833299 rid=a41e70ed-5e7e-4c25-b6a0-2e3b6badccb0 build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=10 method=GET route=/api/:x
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js' imported from /mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/deploy/server-cluster.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js'
+}
+
+Node.js v22.23.2
+[afldb] worker 3834729 (id 2) exited (1); restarting in 8000ms
+[trace] ts=2026-12-10T02:10:21.995Z worker=1 pid=3833299 rid=73a0be05-0151-4dda-8d52-20e4995a6eaa build=pyExLe7aJwhDWwXhTn2e4 status=200 ms=11 method=GET route=/api/:x
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js' imported from /mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/deploy/server-cluster.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js'
+}
+
+Node.js v22.23.2
+[afldb] worker 3834914 (id 2) exited (1); restarting in 8000ms
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js' imported from /mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/deploy/server-cluster.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+    at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///mnt/ssd/afldb-i391-rehearsal-20261210T020912Z/co/.next/standalone/server.js'
+}
+
+Node.js v22.23.2
+[afldb] worker 3835005 (id 2) exited (1); restarting in 16000ms
+[afldb] SIGTERM received, stopping workers
+[afldb] worker 3833299 (id 1) exited (143); restarting in 30000ms
