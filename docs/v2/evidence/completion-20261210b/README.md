@@ -59,7 +59,8 @@ Kept, merged but tied to a retained worktree or long-lived: `claude/issue-385-38
 | `/mnt/ssd/afldb-claude-i392-verify-20261210T053504Z` | 1.1G | After ISSUE-392 is resolved |
 | `/mnt/ssd/afldb-claude-i392-verify-20261210T055722Z` | 519M | After ISSUE-392 is resolved |
 | `/mnt/ssd/afldb-claude-i392-iter-20261210T050724Z` | 1.4M | After ISSUE-392 is resolved |
-| `/mnt/ssd/afldb-claude-lint-20261210T072609Z` (this run) | about 1.5G | Now (disposable; nothing else uses it) |
+| `/mnt/ssd/afldb-claude-lint-20261210T072609Z` (this run) | 1.2G | Now (disposable; nothing else uses it) |
+| `/mnt/ssd/afldb-claude-mready-20261210T074132Z` (this run; its `node_modules` is a link into the lint workspace) | 1.6G | Now, together with the lint workspace |
 
 ## 4. ISSUE-388
 
@@ -81,5 +82,10 @@ production: the 9 Dec backfill and 10 Dec pull are recorded (facts as read by th
 - `tar -x` of the 5 edited files into that workspace; `npm run lint:gate -- --update` (rewrote that workspace's copy of
   `tools/dev/lint-baseline.json`); `npm run typecheck` (log `../typecheck.log`); vitest run.
 - Under `flock /mnt/ssd/afldb-claude-heavy.lock` for `npm ci`, eslint, the gate, typecheck and vitest.
+- `merge:ready`: a `git bundle` of the branch and `origin/main` copied to `/mnt/ssd/afldb-claude-mready-20261210T074132Z`, cloned
+  there (`co`, plus a `main` worktree, `node_modules` excluded in `.git/info/exclude`), then `npm run merge:ready -- --issue 388`
+  with every committed file passed as `--expected-file`: **READY** (0 blockers; 1 warning: the 388 runbook has no
+  `afldb-merge-readiness` block). The first run's two blockers were workspace-only (the untracked `node_modules` link and no
+  `main` worktree).
 - Read-only: `du -sh` of the retained workspaces; preview-key hashes from the 392 rehearsal releases' `prerender-manifest.json`.
   One `psql` attempt (peer role `arm` does not exist; nothing read or written).
