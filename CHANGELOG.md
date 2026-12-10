@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-393: build site-design resolver reads a saved design (10 December 2026)
+
+- The build's site-design step (`tools/build/resolve-site-design.ts`) now decodes the stored `site.frontend_design` exactly as the site does. Admin saves store settings with an extra layer of JSON encoding, so after any design save the resolver read `"classic"` with its quotes, refused it, and every gated DEV deploy and release build stopped before building. Unknown, unready or malformed stored values are still refused; stored data and the admin writers are unchanged. (AFLDB-ISSUE-393.)
+
 ### ISSUE-388 P1b: the three design frames, fonts and primitives (9 December 2026; branch `claude/issue-388-p1b`, draft PR #45; not merged or deployed)
 
 - Footy Record, Stats Desk and Club Archive now each have a site frame (header, navigation, footer; Stats Desk adds a side rail and a compare tray), light and dark styles scoped to a `.site-design` wrapper, and their fonts (loaded without preload, so a design's text may shift once when a font arrives on first use; Classic's fonts are unchanged). Pages keep their current content inside the frame until their own phase. Staff screens, `/admin/login` and `/beta` keep the Classic frame in every design.
