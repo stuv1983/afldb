@@ -8,6 +8,7 @@ Set-StrictMode -Version Latest
 
 $root = Split-Path -Parent $PSScriptRoot
 $syncScript = Join-Path $root 'deploy\sync-dev.ps1'
+$syncText = [IO.File]::ReadAllText($syncScript) -replace "`r`n", "`n"
 
 # Git for Windows Bash only. A bare `bash` may resolve to C:\Windows\System32\bash.exe (the WSL launcher), which is
 # out of scope and can open a WSL repair/install prompt, so Bash is never taken from PATH and is never launched until
@@ -544,6 +545,34 @@ exit $code
   }
 } finally {
   Remove-Item -LiteralPath $fakeBin -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+# AFLDB-ISSUE-390: a NATIVE ssh that writes to stderr must not halt the run when the caller redirects the script's streams
+# inside PowerShell (*>). Git's msys env.exe stands in for ssh.exe: it cannot run the target, prints an error on stderr and
+# exits 127. Before the fix the first stderr line became a terminating NativeCommandError (exit 1); now the remote status
+# (127) is returned. The guard itself is asserted statically too.
+Assert-True ($syncText -match "(?s)\`$ErrorActionPreference = 'Continue'\s+try \{\s+ssh \`$SshTarget \`$transportCommand\s+\`$remoteExit = \`$LASTEXITCODE\s+\} finally \{\s+\`$ErrorActionPreference = \`$sshPreference") 'the native ssh call must run under Continue and restore the preference (AFLDB-ISSUE-390)'
+$msysEnv = Join-Path (Split-Path -Parent $bash) 'env.exe'
+if (Test-Path -LiteralPath $msysEnv) {
+  $nativeBin = Join-Path ([IO.Path]::GetTempPath()) ("afldb-native-ssh-{0}" -f [guid]::NewGuid())
+  New-Item -ItemType Directory -Path $nativeBin | Out-Null
+  try {
+    Copy-Item -LiteralPath $msysEnv -Destination (Join-Path $nativeBin 'ssh.exe')
+    $redirectLog = Join-Path $nativeBin 'redirected.log'
+    $redirectExit = & {
+      $ErrorActionPreference = 'Continue'
+      $env:PATH = "$nativeBin;$(Split-Path -Parent $bash);$env:PATH"
+      powershell -NoProfile -ExecutionPolicy Bypass -Command "& '$syncScript' -AcceptanceUrl not-a-url *> '$redirectLog'; exit `$LASTEXITCODE" 2>$null | Out-Null
+      $LASTEXITCODE
+    }
+    $redirected = Get-Content -LiteralPath $redirectLog -Raw
+    Assert-True ($redirectExit -eq 127 -and $redirected -match 'Remote deployment exited 127') "a native ssh stderr line under *> must not halt the run: expected the remote status 127, got $redirectExit (AFLDB-ISSUE-390)"
+    Write-Output "ISSUE-390: native ssh stderr under *> redirection returned the remote status $redirectExit"
+  } finally {
+    Remove-Item -LiteralPath $nativeBin -Recurse -Force -ErrorAction SilentlyContinue
+  }
+} else {
+  throw "AFLDB-ISSUE-390 case needs Git for Windows' msys env.exe beside $bash"
 }
 
 # Generated payloads for the end-to-end cases in tests/sync-dev-remote.test.sh (SYNC_DEV_GENERATED_DIR).

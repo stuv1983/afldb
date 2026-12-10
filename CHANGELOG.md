@@ -22,6 +22,10 @@ commit.
 - The deploy gate adds the release-route checks: the service runs `current`, `current` was verified, `verify`, the release host gate, `.env` names and request tracing, the release script's API marker, unmodified route files and the `.afldb-release-route` tripwire. A building run refuses `-SkipRestart` and `-SkipHealth`; `-SkipBuild` with a restart restarts and checks `current` (58). Migration-only runs are unchanged.
 - `deploy/release.mjs` is unchanged. DEV switches only after the owner's one-time installation (runbook `issues/open/AFLDB-ISSUE-392.md` §6 L0-L3); until then deploy DEV with the pre-392 script.
 
+### ISSUE-390: `sync-dev.ps1` survives redirected output (10 December 2026; same branch)
+
+- The native `ssh` call now runs under `$ErrorActionPreference = 'Continue'`, so Windows PowerShell 5.1 no longer turns ssh's first stderr line into a terminating error when the caller redirects the script's streams; the remote exit status decides the result. A static test runs a native stand-in under `*>` and requires its real status. `docs/deployment.md` §3 keeps the "do not redirect" rule.
+
 ### ISSUE-388 P1b: the three design frames, fonts and primitives (9 December 2026; branch `claude/issue-388-p1b`, draft PR #45; not merged or deployed)
 
 - Footy Record, Stats Desk and Club Archive now each have a site frame (header, navigation, footer; Stats Desk adds a side rail and a compare tray), light and dark styles scoped to a `.site-design` wrapper, and their fonts (loaded without preload, so a design's text may shift once when a font arrives on first use; Classic's fonts are unchanged). Pages keep their current content inside the frame until their own phase. Staff screens, `/admin/login` and `/beta` keep the Classic frame in every design.

@@ -536,8 +536,17 @@ if (-not $transportTemplate.Contains('__AFLDB_PAYLOAD__')) { throw "Transport te
 $transportCommand = $transportTemplate.Replace('__AFLDB_PAYLOAD__', $remotePayload)
 
 if ($PSCmdlet.ShouldProcess($SshTarget, "AFLDB dev deployment ($Phase)")) {
-  ssh $SshTarget $transportCommand
-  $remoteExit = $LASTEXITCODE
+  # AFLDB-ISSUE-390: under 'Stop', Windows PowerShell 5.1 turns the first ssh stderr line into a terminating
+  # NativeCommandError whenever the caller redirects this script's streams (*>, 2>&1, Tee-Object). The native call runs
+  # under 'Continue' so its stderr is only reported, and the remote status alone ($LASTEXITCODE) decides the result.
+  $sshPreference = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    ssh $SshTarget $transportCommand
+    $remoteExit = $LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $sshPreference
+  }
   if ($remoteExit -ne 0) {
     $meaning = switch ($remoteExit) {
       40 { 'deploy gate BLOCKED; nothing was changed' }

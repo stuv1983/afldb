@@ -80,6 +80,13 @@ powershell -ExecutionPolicy Bypass -File .\deploy\sync-dev.ps1
 Use `-WhatIf` to print the target without touching the server, and
 `-SkipMigrate`, `-SkipBuild` or `-SkipRestart` for narrower maintenance runs.
 
+**Never redirect `sync-dev.ps1`'s output inside PowerShell** (`*>`, `2>&1`, `| Tee-Object`, `| Out-File`). Run it
+interactively, or as a child process (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File …`) captured outside
+PowerShell. Until AFLDB-ISSUE-390, Windows PowerShell 5.1 turned the first `ssh` stderr line (Git's progress) into a
+terminating error under redirection and stopped the deploy mid-run; the native `ssh` call now runs under `Continue` and
+the remote exit status decides the result (`tests/sync-dev-static.test.ps1` proves it with a native stand-in), but the
+rule stays, because a halted workstation leaves the remote script to die with the SSH session.
+
 **DEV release route (AFLDB-ISSUE-392).** DEV serves `/home/arm/afldb-releases/current`, built and switched by
 `deploy/release.mjs` as production is (§3a). A run that builds never touches the serving tree:
 
