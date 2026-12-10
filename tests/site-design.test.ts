@@ -508,6 +508,7 @@ import config, { builtSiteDesign, isNextTypegenProcess } from '../next.config';
 import {
   SITE_DESIGN_BUILD_RECORD,
   SiteDesignResolutionError,
+  decodeStoredSiteDesign,
   redactSecret,
   resolveSiteDesign,
   runResolver,
@@ -604,6 +605,58 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
     expect(error).toBeInstanceOf(SiteDesignResolutionError);
     expect((error as Error).message).toMatch(/Could not read site\.frontend_design/);
     expect((error as Error).message).toMatch(/ECONNREFUSED/);
+  });
+
+  // AFLDB-ISSUE-393: the admin writers store site_settings values double-encoded (postgres.js stringifies a
+  // jsonb parameter that is already JSON text), so `value::text` of a saved design is `"\"classic\""`.
+  // The resolver must decode that exactly as the app does (JSON parse, then fromStore) and stay fail-closed.
+  const fromText = (text: string) => async () => decodeStoredSiteDesign(text);
+
+  it('decodes a single-encoded and a double-encoded stored value alike (ISSUE-393)', async () => {
+    expect(decodeStoredSiteDesign('"classic"')).toBe('classic');
+    expect(decodeStoredSiteDesign('"\\"classic\\""')).toBe('classic');
+    await expect(resolveSiteDesign({ env: {}, readStored: fromText('"classic"') }))
+      .resolves.toEqual({ design: 'classic', source: 'db' });
+    // The exact text afldb_dev holds after an admin save on 10 Dec 2026.
+    await expect(resolveSiteDesign({ env: {}, readStored: fromText('"\\"classic\\""') }))
+      .resolves.toEqual({ design: 'classic', source: 'db' });
+  });
+
+  it('every design survives single and double encoding unchanged (ISSUE-393)', () => {
+    for (const { value: design } of SITE_DESIGNS) {
+      expect(decodeStoredSiteDesign(JSON.stringify(design))).toBe(design);
+      expect(decodeStoredSiteDesign(JSON.stringify(JSON.stringify(design)))).toBe(design);
+    }
+  });
+
+  it('a double-encoded unready stored design is still refused as not ready (ISSUE-393)', async () => {
+    await expect(resolveSiteDesign({ env: {}, readStored: fromText(JSON.stringify(JSON.stringify('stats-desk'))) }))
+      .rejects.toThrow(/not ready to publish/);
+  });
+
+  it('an unknown stored design fails single- or double-encoded, and triple encoding is not unwrapped (ISSUE-393)', async () => {
+    const texts = [
+      '"nope"', JSON.stringify(JSON.stringify('nope')), '"Classic"', JSON.stringify(JSON.stringify('Classic')),
+      'null', JSON.stringify('null'), '42', '"[\\"classic\\"]"', JSON.stringify(JSON.stringify(JSON.stringify('classic'))),
+    ];
+    for (const text of texts) {
+      await expect(resolveSiteDesign({ env: {}, readStored: fromText(text) }))
+        .rejects.toThrow(/not a known site design/);
+    }
+  });
+
+  it('malformed stored text fails as a refusal, never falls back (ISSUE-393)', async () => {
+    for (const text of ['classic', '"classic', '', '{']) {
+      expect(() => decodeStoredSiteDesign(text)).toThrow();
+      const error = await resolveSiteDesign({ env: {}, readStored: fromText(text) }).catch((e: unknown) => e);
+      expect(error).toBeInstanceOf(SiteDesignResolutionError);
+      expect((error as Error).message).toMatch(/Could not read site\.frontend_design/);
+    }
+  });
+
+  it('an absent row still resolves classic (ISSUE-393)', async () => {
+    await expect(resolveSiteDesign({ env: {}, readStored: stored(undefined) }))
+      .resolves.toEqual({ design: 'classic', source: 'db' });
   });
 
   it('redactSecret removes every occurrence of the DSN and tolerates no secret', () => {

@@ -43,6 +43,7 @@ P1b is not exited (review, merge, owner eyeball PENDING).**
 | 12 | 9 Dec 2026 | PR #45 review-fix commits | REVIEWED (owner instruction "Fix the three review findings and push to PR #45"; no design change) | Three important PR #45 review findings fixed (`be7d70ba`) with browser and static regression checks (`062beab6`); 7f PR45-R1 to R3. Classic untouched. |
 | 13 | 9 Dec 2026 | `937fa0e7`, `be3591b2` and records | REVIEWED (owner instructions "Self-host the eight design font families and push to PR #45", "Use the upstream release files for Plex and Source Serif", "Give Stats Desk its own font family names") | 3.8: design fonts self-hosted with `next/font/local` (ISSUE-391 option (b) for the designs; Classic's three calls unchanged). F-001 (HIGH, found before push): a design face under a Classic family name leaked into Classic; Stats Desk moved to `AFLDB Stats Sans` / `AFLDB Stats Mono`; 3.6 gains the name rule and the E1 check that no Classic page requests a design font. F-002 (IBM hinting, Linux widths) declared in the evidence README. Every check re-run PASS. |
 | 14 | 10 Dec 2026 | P1b DEV deploy records commit | REVIEWED (afldb-reviewer amendment review PASS-WITH-MED, A-001..A-012 applied; owner decision 10 Dec "Proceed with option 1") | 3.5 "A new build" rewritten as an observation: in-place rebuilds reuse `previewModeId` until `.previewinfo` expires; production key reuse an open follow-up (citation corrected to `deploy/release.mjs:1432-1437, 1485-1525`). R-388-18 / R2-388-10 rows: E8 no longer a criterion. P1b deployed to DEV; E8 found the preview survives (7f P1b-F6). |
+| 15 | 10 Dec 2026 | records commit of the 10 Dec app-issues pass | **PROPOSED** (owner approval pending; each item takes effect when its change merges) | 3.6 gains declared differences (6) ISSUE-391 and (7) ISSUE-389; 3.8's Classic `next/font/google` sentence is replaced (proposed text under 3.8); 5.1's comparison replaces each `<html>` `__variable` token on both sides and requires the count to stay 3. Evidence `docs/v2/evidence/app-issues-20261210/{i391,i389}/`. |
 
 ## 1. Request and decisions
 
@@ -330,6 +331,17 @@ face. It does not apply to Classic, whose fonts and preloads are unchanged. The 
 explicitly loads every font the measured text uses before each measurement and fails if one does not load.
 Evidence: `issues/open/AFLDB-ISSUE-388-evidence/p1b/results/font-diag*.txt`.
 
+(6) **Rev 15, PROPOSED** (ISSUE-391, effective when it merges): Classic's fonts move to `next/font/local`
+(`src/lib/classic-fonts.ts`) with Google's exact files, faces and fallback metrics. Declared: the three `<html>`
+font class token names change (the count stays 3; the comparison replaces them, 5.1) and the four font preload
+file names lose Next's `-s` marker (same files by SHA-256). Faces, `--font-*` values, loaded faces, computed styles
+and captures are unchanged (`docs/v2/evidence/app-issues-20261210/i391/`).
+
+(7) **Rev 15, PROPOSED** (ISSUE-389, effective when it merges): `/privacy` wraps its cookie table in `.table-wrap`
+and its six prose cells use `td.wide`; its DOM and captures differ from the P1.0 baseline by exactly that, and the
+design-frame `/privacy` captures in the P1b evidence go stale for that route
+(`docs/v2/evidence/app-issues-20261210/i389/`).
+
 Rev 13 (F-001): "Classic gains no font" includes faces matched by name. A design `@font-face` under a family
 Classic loads makes Classic text at that weight use the design file (found at `937fa0e7`: Classic `th` 324.45 vs
 326.67 px under the `modern` theme, Stats Desk's 700 file requested on 5 Classic routes; latent since P1b with
@@ -377,7 +389,10 @@ page requests a design font file (identified by SHA-256; evidence `p1b/results/f
   wrapper tokens read only those; the consent banner outside the wrapper keeps Classic's faces. The other
   designs' family names, weights, styles and `--font-ds-*` variables are unchanged. `tests/site-design.test.ts`
   fails if any design family or fallback name equals a family `layout.tsx` loads. Classic's three
-  `next/font/google` calls in `src/app/layout.tsx` are untouched (ISSUE-391 stays open for them). Measured
+  `next/font/google` calls in `src/app/layout.tsx` are untouched (ISSUE-391 stays open for them). **Rev 15,
+  PROPOSED replacement for that sentence (effective when ISSUE-391 merges):** Classic's three families are
+  self-hosted in `src/lib/classic-fonts.ts` with Google's own files and fallback metrics (3.6 item 6); the
+  family-name rule above still applies, now tested against `classic-fonts.ts`. Measured
   differences (IBM hinting on Linux Chromium, F-002; Source Serif optical size; fallback metrics; latin-only
   ranges) are declared in the P1b evidence README, section "Self-hosted design fonts".
 
