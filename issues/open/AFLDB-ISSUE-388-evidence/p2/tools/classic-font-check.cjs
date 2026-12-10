@@ -12,7 +12,9 @@ const { createRequire } = require('node:module');
 const [repo, url, br, out] = process.argv.slice(2);
 const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
 const ROUTES = ['/', '/players/jack-dyer-6244', '/clubs/fitzroy', '/seasons/1964', '/search?q=zzqxv', '/about', '/privacy',
-  '/afldb-design-check-404', '/aflw', '/beta', '/admin/login'];
+  '/afldb-design-check-404', '/aflw', '/beta', '/admin/login',
+  // ISSUE-388 P2 instances (plan 12.5)
+  '/players/martin-leslie-9175', '/players/jack-dyer-6244/matches', '/players/martin-leslie-9175/matches', '/draft', '/draft/1986', '/draft/1996'];
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const fontDir = process.env.FONT_DIR || path.join(br, 'src/lib/fonts/site-design'); // base builds have no design fonts: pass the candidate's
 const committed = new Set();

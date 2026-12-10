@@ -1,14 +1,18 @@
+// deploy | ISSUE-388 P2 read-only count of the nl_search_log rows tagged afldb-issue388-p2 on afldb_dev
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use strict';
-// ISSUE-388 P1b: COUNT ONLY the nl_search_log rows tagged by this run (run_tag afldb-issue388-p1b). Deletion is NOT
-// approved for P1b (launch brief 9 Dec 2026), so this script has no delete path. Read-only, owner role as in P1a
-// (AFLDB_OWNER_DATABASE_URL from the workspace .env; never printed). Prints counts only.
+// ISSUE-388 P2 (adapted 10 Dec 2026 from p1b): COUNT ONLY the nl_search_log rows tagged by this run (run_tag afldb-issue388-p2;
+// the E4 journeys and the CA 390 Enter-submit write them). Deletion is NOT approved for P2 (the 6a-5 pattern needs a separate
+// owner approval), so this script has no delete path: the session is set read-only and every statement is a SELECT.
+// Read-only, owner role as in P1a (AFLDB_OWNER_DATABASE_URL from the workspace .env; never printed). Asserts afldb_dev.
+// Prints counts only. The earlier phases' tags are counted for context.
 // Usage: node search-log-count.cjs <workspace-repo>
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 
 const repo = process.argv[2];
-const TAG = 'afldb-issue388-p1b';
+const TAG = 'afldb-issue388-p2';
 const postgres = createRequire(path.join(repo, 'package.json'))('postgres');
 
 function readEnv(file) {
@@ -28,10 +32,13 @@ async function main() {
   const env = readEnv(path.join(repo, '.env'));
   const sql = postgres(env.AFLDB_OWNER_DATABASE_URL, { max: 1, onnotice: () => {} });
   try {
+    await sql`SET default_transaction_read_only = on`;
     const [{ db }] = await sql`SELECT current_database() AS db`;
+    if (db !== 'afldb_dev') throw new Error(`refuse: database is ${db}`);
     const [{ n }] = await sql`SELECT count(*)::int AS n FROM nl_search_log WHERE run_tag = ${TAG}`;
     const [{ m }] = await sql`SELECT count(*)::int AS m FROM nl_search_log WHERE run_tag = 'afldb-issue388-p1a'`;
-    console.log(JSON.stringify({ at: new Date().toISOString(), db, tag: TAG, count: n, p1aTagCount: m }));
+    const [{ k }] = await sql`SELECT count(*)::int AS k FROM nl_search_log WHERE run_tag = 'afldb-issue388-p1b'`;
+    console.log(JSON.stringify({ at: new Date().toISOString(), db, tag: TAG, count: n, p1aTagCount: m, p1bTagCount: k }));
   } finally {
     await sql.end({ timeout: 5 });
   }

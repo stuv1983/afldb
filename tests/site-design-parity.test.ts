@@ -190,10 +190,33 @@ for (const { design, routes } of DESIGNS) {
           const rendered = extractDesign(await renderRoute(fixture, design));
 
           const variants = [...new Set(rendered.cells.map((c) => c.variant))].sort();
-          expect(variants).toEqual(declared.variants ? [...declared.variants].sort() : variants.length ? [''] : []);
-          for (const variant of variants.length ? variants : ['']) {
-            expect(refs(rendered.cells, 'null', variant), `not recorded (${variant || 'table'})`).toEqual(refs(classic.cells, 'null'));
-            expect(refs(rendered.cells, 'zero', variant), `zero (${variant || 'table'})`).toEqual(refs(classic.cells, 'zero'));
+          if (!declared.variants) {
+            expect(variants).toEqual(variants.length ? [''] : []);
+            for (const variant of variants.length ? variants : ['']) {
+              expect(refs(rendered.cells, 'null', variant), `not recorded (${variant || 'table'})`).toEqual(refs(classic.cells, 'null'));
+              expect(refs(rendered.cells, 'zero', variant), `zero (${variant || 'table'})`).toEqual(refs(classic.cells, 'zero'));
+            }
+          } else {
+            // Per-table variants (orchestrator fix of S2-D F-D01, plan 12.1 "variants counted separately"): only some
+            // tables (e.g. Club Archive's season record) carry variants; the others sit in the '' group. Each group is
+            // compared with Classic restricted to the tables that group renders, and together the groups must cover
+            // every Classic table. Every declared variant must render whenever Classic has cells in a variant table.
+            const named = variants.filter((v) => v !== '');
+            expect(named.every((v) => declared.variants!.includes(v)), `undeclared variant in ${named}`).toBe(true);
+            const variantTables = new Set(rendered.cells.filter((c) => c.variant !== '').map((c) => c.table));
+            const classicTables = new Set(classic.cells.map((c) => c.table));
+            if ([...variantTables].some((t) => classicTables.has(t)) || named.length > 0) {
+              expect(named.sort()).toEqual([...declared.variants].sort());
+            }
+            const covered = new Set<string>();
+            for (const variant of variants) {
+              const tables = new Set(rendered.cells.filter((c) => c.variant === variant).map((c) => c.table));
+              tables.forEach((t) => covered.add(t));
+              const only = (r: string[]) => r.filter((ref) => tables.has(ref.split('|')[0]));
+              expect(refs(rendered.cells, 'null', variant), `not recorded (${variant || 'plain'})`).toEqual(only(refs(classic.cells, 'null')));
+              expect(refs(rendered.cells, 'zero', variant), `zero (${variant || 'plain'})`).toEqual(only(refs(classic.cells, 'zero')));
+            }
+            expect([...classicTables].filter((t) => !covered.has(t)), 'Classic tables the design does not render').toEqual([]);
           }
           for (const [key, text] of Object.entries(classic.brownlow)) {
             expect(rendered.brownlow[key], `Brownlow text ${key}`).toBe(text);

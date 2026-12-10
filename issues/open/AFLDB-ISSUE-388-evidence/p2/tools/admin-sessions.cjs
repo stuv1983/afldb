@@ -1,10 +1,15 @@
+// deploy | ISSUE-388 P2 census and session revocation of the throwaway admin, bound to id 21 and afldb_dev
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use strict';
-// ISSUE-388 P1a: census of the throwaway admin, and (with --revoke) revocation of ALL its sessions through the same
-// statement tools/admin/create-admin.ts uses (`UPDATE auth_sessions SET revoked_at = now() ... AND revoked_at IS NULL`),
-// on the application's auth role (AFLDB_AUTH_DATABASE_URL), in one transaction bound to afldb_dev.
-// Owner decision 8 Dec 2026: KEEP the account, its sessions rows and its auth_audit_log rows; revoke sessions only.
-// Usage: node admin-sessions.cjs <workspace-repo> <email-file> [--revoke]
-// Prints counts only; never a secret or a DSN.
+// ISSUE-388 P2 (adapted 10 Dec 2026 from p1b/tools/admin-sessions.cjs; plan 12.6): census of the throwaway admin by address file,
+// and (with --revoke) revocation of ALL its sessions through the same statement tools/admin/create-admin.ts uses
+// (`UPDATE auth_sessions SET revoked_at = now() ... AND revoked_at IS NULL`), on the application's auth role
+// (AFLDB_AUTH_DATABASE_URL), in one transaction bound to afldb_dev. Sessions only: the account, its session rows and its
+// auth_audit_log rows are kept (owner decision 8 Dec 2026, unchanged); the owner deactivates the account afterwards.
+// Usage: node admin-sessions.cjs <workspace-repo> <email-file> [--expect-id <n>] [--revoke]
+//   --expect-id 21  refuse (exit 1, nothing written) unless the address resolves to that auth_users.id and the account exists
+//   --revoke        requires --expect-id; revokes every live session of that account only
+// Prints counts only; never a secret, an address or a DSN.
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
@@ -12,7 +17,10 @@ const { createRequire } = require('node:module');
 const repo = process.argv[2];
 const email = fs.readFileSync(process.argv[3], 'utf8').trim();
 const REVOKE = process.argv.includes('--revoke');
+const ei = process.argv.indexOf('--expect-id');
+const EXPECT_ID = ei > 0 ? Number(process.argv[ei + 1]) : null;
 if (!email.endsWith('@example.invalid')) throw new Error('refuse: not the throwaway address');
+if (REVOKE && !Number.isInteger(EXPECT_ID)) throw new Error('refuse: --revoke needs --expect-id <n>');
 const req = createRequire(path.join(repo, 'package.json'));
 const postgres = req('postgres');
 
@@ -53,6 +61,9 @@ async function main() {
     const [{ db }] = await sql`SELECT current_database() AS db`;
     if (db !== 'afldb_dev') throw new Error(`refuse: database is ${db}`);
     const before = await census(sql);
+    if (EXPECT_ID !== null && (!before.user || before.user.id !== EXPECT_ID)) {
+      throw new Error(`refuse: the address resolves to ${before.user ? `id ${before.user.id}` : 'no account'}, not id ${EXPECT_ID}`);
+    }
     let revoked = null;
     if (REVOKE && before.user) {
       revoked = await sql.begin(async (tx) => {
@@ -60,7 +71,7 @@ async function main() {
         if (d !== 'afldb_dev') throw new Error('refuse: database changed');
         const rows = await tx`
           UPDATE auth_sessions SET revoked_at = now()
-           WHERE user_id = (SELECT id FROM auth_users WHERE email = ${email})
+           WHERE user_id = (SELECT id FROM auth_users WHERE email = ${email} AND id = ${EXPECT_ID})
              AND revoked_at IS NULL
           RETURNING id`;
         return rows.length;

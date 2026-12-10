@@ -15,10 +15,11 @@ import type { SiteDesign } from '@/lib/site-design-names';
  *
  * A design may be marked ready in `SITE_DESIGN_READINESS` only when
  * `uncoveredRoutes(design)` is empty (plan 3.3 (1)). In P1b every value is
- * empty: no design presents any page body yet.
+ * empty: no design presents any page body yet. P2 (AFLDB-ISSUE-388) covers `/`, the player profile and match log,
+ * `/draft` and `/draft/[year]` in all three designs; readiness is unchanged (no design is ready).
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
-  '/': [],
+  '/': ['footy-record', 'stats-desk', 'club-archive'],
   '/about': [],
   '/advanced-search': [],
   '/aflw': [],
@@ -42,16 +43,16 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/coaches': [],
   '/coaches/[slug]': [],
   '/coaches/compare': [],
-  '/draft': [],
-  '/draft/[year]': [],
+  '/draft': ['footy-record', 'stats-desk', 'club-archive'],
+  '/draft/[year]': ['footy-record', 'stats-desk', 'club-archive'],
   '/grid-solver': [],
   '/hall-of-fame': [],
   '/honour-teams/[slug]': [],
   '/match-search': [],
   '/matches/[id]': [],
   '/players': [],
-  '/players/[slug]': [],
-  '/players/[slug]/matches': [],
+  '/players/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/players/[slug]/matches': ['footy-record', 'stats-desk', 'club-archive'],
   '/players/compare': [],
   '/privacy': [],
   '/records': [],

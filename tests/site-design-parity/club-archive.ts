@@ -11,10 +11,13 @@ import type { DesignCases } from './model';
 export const cases: DesignCases = {
   design: 'club-archive',
   routes: {
-    home: 'todo',
-    'player-profile': 'todo',
-    'player-matches': 'todo',
-    'draft-index': 'todo',
-    'draft-year': 'todo',
+    // Every Classic section appears (nothing omitted or renamed); `/` has no statistic cells.
+    home: {},
+    // SeasonCards renders the season record as a table and as cards; the harness compares each variant with Classic
+    // restricted to the tables that variant renders (orchestrator fix of F-D01); career and match log sit in ''.
+    'player-profile': { variants: ['table', 'cards'] },
+    'player-matches': {},
+    'draft-index': {},
+    'draft-year': {},
   },
 };

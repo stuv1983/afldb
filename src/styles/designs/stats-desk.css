@@ -1034,3 +1034,824 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     box-shadow: inset 3px 0 0 var(--accent);
   }
 }
+
+/* ==========================================================================
+   P2 page presentations (AFLDB-ISSUE-388, S2): home, player profile, match
+   log, draft index, draft year. Tokens only, so the light, stored-dark and
+   system-dark paths all follow the declarations above. Phone = 760px and
+   narrower; the stat-group control and its captions exist there only.
+   ========================================================================== */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page > * {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: var(--ds-heading-tracking);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page p {
+  margin: 0;
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page h1 {
+    font-size: 36px;
+  }
+}
+
+/* Trail (Classic's Breadcrumbs, one trail). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-crumbs nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-crumbs nav > span > span[aria-hidden="true"] {
+  margin: 0 6px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-crumbs nav a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-crumbs nav [aria-current="page"] {
+  color: var(--text);
+}
+
+/* Page head, lede, links, notices. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page-title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-subline {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-preline {
+  white-space: pre-wrap;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-lede {
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-notice {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-section-note {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-muted,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-nr-text {
+  color: var(--text-muted);
+}
+
+/* Buttons and link buttons. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-compare-add {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-compare-add:hover {
+  background: var(--accent-subtle);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-compare-add[aria-disabled="true"] {
+  background: var(--accent-subtle);
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page-head .ds-actions,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-compare-add {
+    width: 100%;
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-primary-button {
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--text-invert);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-primary-button:hover {
+  background: var(--accent-hover);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-main a.ds-link-button:not(.btn),
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-main span.ds-link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-main a.ds-link-button:not(.btn):hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-main span.ds-link-button[aria-disabled="true"] {
+  background: var(--bg-subtle);
+  color: var(--text-faint);
+}
+
+/* Counts: the career strip (profile) and the home counts. A one-pixel grid gap over the rule colour draws the
+   dividers, so a wrapped row never leaves a stray border. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-strip,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-counts {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-strip-row,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-stat {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--bg);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-stat dt {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-stat dd {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-stat dd.ds-stat-note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-stat dd [data-not-recorded] {
+  font-size: 16px;
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-strip-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-counts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* With the rail and tray beside it the main column is narrow: three across, then six again on a wide screen. */
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-strip-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1320px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-strip-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Biography facts: ruled pairs, no boxes. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0 0 8px;
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-fact {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-fact-wide {
+  grid-column: 1 / -1;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-fact dt {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-fact dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-fact-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Sections: native details panels, ruled heads. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page details {
+  margin: 0;
+  scroll-margin-top: var(--anchor-offset);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page details > summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-honours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-honours li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-honours li:last-child {
+  border-bottom: 0;
+}
+
+/* Tables: one scroll region per table, so the page never scrolls sideways. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-table-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table th,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table td.ds-muted {
+  min-width: 12rem;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table [data-ds-align="end"],
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table th.ds-th-end {
+  text-align: end;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table [data-ds-align="center"] {
+  text-align: center;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table tbody [data-ds-align="end"],
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table tbody [data-ds-kind="stat"],
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table tbody [data-ds-kind="brownlow"] {
+  font-family: var(--font-mono);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table thead abbr {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table tbody th {
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table .ds-group-row th {
+  background: var(--bg-subtle);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-count {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table-caption {
+  padding: 8px 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: start;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page [data-ds-result] {
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page [data-ds-result="W"] {
+  color: var(--win);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page [data-ds-result="L"] {
+  color: var(--loss);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page [data-ds-result="D"] {
+  color: var(--draw);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-tag-warn {
+  border-color: var(--draw);
+  color: var(--draw);
+}
+
+/* Not recorded: the glyph, a hatched cell, and the key under the table. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page [data-not-recorded] {
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-table td:has([data-not-recorded]),
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-page .ds-nr-key-glyph {
+  background: repeating-linear-gradient(135deg, var(--bg-hover) 0 3px, var(--bg-raised) 3px 6px);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-nr-key {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-nr-key-glyph {
+  padding: 0 6px;
+  border: 1px dashed var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Season table stat groups. The control is a server-rendered radio group; below the tablet breakpoint the checked
+   group decides which stat columns show (Season and Club carry no group and never hide). At and above the
+   breakpoint every column shows and the control and its captions are gone. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-groups,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-captions {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-captions {
+    display: block;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-option {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-option-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--bg-raised);
+    font-size: 14px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-option input:checked + .ds-group-option-label {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--text-invert);
+    font-weight: 600;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-option input:focus-visible + .ds-group-option-label {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Games"]:checked) [data-ds-group-of]:not([data-ds-group-of="Games"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Scoring"]:checked) [data-ds-group-of]:not([data-ds-group-of="Scoring"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Ball use"]:checked) [data-ds-group-of]:not([data-ds-group-of="Ball use"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Ruck and votes"]:checked) [data-ds-group-of]:not([data-ds-group-of="Ruck and votes"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Games"]:checked) [data-ds-group-caption]:not([data-ds-group-caption="Games"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Scoring"]:checked) [data-ds-group-caption]:not([data-ds-group-caption="Scoring"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Ball use"]:checked) [data-ds-group-caption]:not([data-ds-group-caption="Ball use"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-group-switcher:has([data-ds-groups] input[value="Ruck and votes"]:checked) [data-ds-group-caption]:not([data-ds-group-caption="Ruck and votes"]) {
+    display: none;
+  }
+}
+
+/* Home. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-hero {
+    padding: 24px;
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-search {
+  display: flex;
+  gap: 8px;
+  max-width: 48rem;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-search input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-search input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-try-label {
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-main a.ds-chip:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-main a.ds-chip:not(.btn):hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-home-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-ledger,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-browse {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-ledger li,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-browse li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-ledger-main,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-ledger-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-ledger-figures {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-ledger-score {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-record section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-legend {
+  padding-top: 4px;
+}
+
+/* Draft index and draft year. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-year-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-year-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-year-card h3 {
+  color: var(--accent);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-year-counts {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-year-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-draft-tabs {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-pagination nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-pagination nav > span:nth-child(2) {
+  flex: 1 1 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-empty {
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].ds-empty h2 {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 18px;
+}

@@ -11,10 +11,10 @@ import type { DesignCases } from './model';
 export const cases: DesignCases = {
   design: 'footy-record',
   routes: {
-    home: 'todo',
-    'player-profile': 'todo',
-    'player-matches': 'todo',
-    'draft-index': 'todo',
-    'draft-year': 'todo',
+    home: {},
+    'player-profile': {},
+    'player-matches': {},
+    'draft-index': {},
+    'draft-year': {},
   },
 };

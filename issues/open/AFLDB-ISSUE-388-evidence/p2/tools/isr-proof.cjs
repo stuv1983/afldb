@@ -1,10 +1,19 @@
+// deploy | ISSUE-388 P2 plan 5.4 items 2-4 with Stats Desk: preview witness, banner and page-body witness on a loopback candidate
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use strict';
-// ISSUE-388 P1b: plan 5.4 items 2-4 re-run with a NON-Classic design (cfg.design, default stats-desk): the preview
-// witness is data-site-design="<design>" AND the banner; an anonymous answer must carry neither (copied from p1a).
+// ISSUE-388 P2 (adapted 10 Dec 2026 from p1b/tools/isr-proof.cjs; plan E8, 12.6): plan 5.4 items 2-4 re-run with a NON-Classic design
+// (cfg.design, default stats-desk): the preview witness is data-site-design="<design>" AND the banner AND, on the P2 routes
+// (cfg.witnessRoutes: `/` and the Martin Leslie profile), the page-body witness data-ds-page="<route-id>"; an anonymous answer
+// must carry none of the three. Item 4 runs on the first cold slug in cfg.coldSlugs (the 5.4 item 4 candidate
+// maurie-sheahan-9360, then the spares) that has no ISR entry of any kind yet on this build.
 // against the candidate served as a 4-worker loopback cluster with AFLDB_TRACE_REQUESTS=on.
-// Usage: node isr-proof.cjs <config.json> [--after-window]
-//   default: picks two cold player slugs, runs items 2, 3 and 4, writes isr-proof.json (and cold-slugs.json).
-//   --after-window: repeats item 3 only (R's 3600 s window has expired), writes isr-proof-after-window.json.
+// Usage: node isr-proof.cjs <config.json> [--after-window | --item2-only]
+//   default: item 2 (workers HIT for the hourly and daily route), item 3 (preview request then anonymous request on the SAME
+//            worker, for cfg.isrRoute and every cfg.witnessRoute), item 4 (cold slug); writes isr-proof.json and cold-slugs.json.
+//   --after-window: repeats item 3 only (the 3600 s window has expired), writes isr-proof-after-window.json.
+//   --item2-only: item 2 alone (no sign-in), writes isr-proof-item2.json.
+//   config: { repo, base, out, isrRoute, clubPath, witnessRoutes[], coldSlugs[], runTag, design,
+//             admin: { emailFile, passwordFile, totpFile } }
 // Never prints a secret, a password, a TOTP code or a DSN. Nothing leaves loopback.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -22,7 +31,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const DESIGN = cfg.design || 'stats-desk';
 const WITNESS = 'data-preview-banner';
 const DESIGN_WITNESS = `data-site-design="${DESIGN}"`;
+const PAGE_WITNESS = 'data-ds-page="';
+const WITNESS_ROUTES = cfg.witnessRoutes || [];
 
+// The data-ds-page id a design presentation of this route carries (plan 12.8), or null for a route with no P2 body.
+function expectedPageId(p) {
+  if (p === '/') return 'home';
+  if (/^\/players\/[^/]+$/.test(p)) return 'player-profile';
+  return null;
+}
 function readEnv(file) {
   const env = {};
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
@@ -74,9 +91,11 @@ async function get(ctx, p) {
   const r = await ctx.request.get(BASE + p, { maxRedirects: 0, failOnStatusCode: false, headers: { accept: 'text/html' } });
   const body = (await r.body()).toString('utf8');
   const h = r.headers();
+  const pageId = (body.match(/data-ds-page="([a-z-]+)"/) || [])[1] ?? null;
   return { path: p, status: r.status(), worker: h['x-afldb-worker'] ?? null, cache: h['x-nextjs-cache'] ?? null,
     cacheControl: h['cache-control'] ?? null, witness: body.includes(WITNESS) && body.includes(DESIGN_WITNESS),
-    anyWitness: body.includes(WITNESS) || body.includes('data-site-design='), at: new Date().toISOString() };
+    pageWitness: pageId, expectedPageId: expectedPageId(p),
+    anyWitness: body.includes(WITNESS) || body.includes('data-site-design=') || body.includes(PAGE_WITNESS), at: new Date().toISOString() };
 }
 // One fresh TCP connection per request (agent:false, Connection: close): the cluster balances per connection, so a
 // keep-alive client (Playwright's request context) only ever reaches one worker. Used for item 2.
@@ -105,17 +124,19 @@ async function item2() {
   }
   return out;
 }
+// `/` is stored as index.html, every other route under its own path.
+const diskBase = (slugPath) => path.join(ISR_DIR, slugPath === '' ? 'index' : slugPath);
 function isrEntries(slugPath) {
-  const base = path.join(ISR_DIR, slugPath);
+  const base = diskBase(slugPath);
   const found = {};
   for (const ext of ['.html', '.rsc', '.meta', '.segments', '.prefetch.rsc']) found[ext] = fs.existsSync(base + ext);
   return found;
 }
 function onDiskWitness(slugPath) {
-  const f = path.join(ISR_DIR, `${slugPath}.html`);
+  const f = `${diskBase(slugPath)}.html`;
   if (!fs.existsSync(f)) return null;
   const t = fs.readFileSync(f, 'utf8');
-  return t.includes(WITNESS) || t.includes('data-site-design=');
+  return t.includes(WITNESS) || t.includes('data-site-design=') || t.includes(PAGE_WITNESS);
 }
 
 async function login(browser) {
@@ -138,26 +159,45 @@ async function login(browser) {
   await page.waitForLoadState('load');
   const banner = await page.locator('[data-preview-banner="active"]').count();
   const designOnHome = await page.locator(`[data-site-design="${DESIGN}"]`).count();
+  const pageBodyOnHome = await page.locator('[data-ds-page="home"]').count();
   const cookies = (await ctx.cookies()).filter((c) => c.name === '__prerender_bypass' || c.name === 'afldb_design_preview')
     .map(({ name, httpOnly, secure, sameSite, path: p, expires }) => ({ name, httpOnly, secure, sameSite, path: p, expires }));
-  rec.preview = { design: DESIGN, bannerActiveOnHome: banner, designWitnessOnHome: designOnHome, cookies, startedAt: new Date().toISOString() };
+  rec.preview = { design: DESIGN, bannerActiveOnHome: banner, designWitnessOnHome: designOnHome, pageBodyWitnessOnHome: pageBodyOnHome, cookies, startedAt: new Date().toISOString() };
   await page.close();
   return ctx;
 }
 
-// Item 3: admin in preview requests R; anonymous request straight after on the SAME worker: no witness, HIT.
+// Item 3: admin in preview requests R; anonymous request straight after on the SAME worker: no witness of any kind.
+// A route with no ISR entry yet (Martin Leslie's profile may be outside the prebuilt set) answers its first anonymous request
+// MISS and fills the cache; that answer must already carry no witness, and the next answer on the same worker must be HIT.
 async function item3(admin, anon, R) {
   const p = await get(admin, R);
-  const out = { preview: p, previewOk: p.status === 200 && p.witness && /private/.test(p.cacheControl || '') && /no-store/.test(p.cacheControl || '') };
-  let same = null;
-  for (let i = 0; i < 40 && !same; i += 1) {
+  const wantsBody = p.expectedPageId !== null && WITNESS_ROUTES.includes(R);
+  const out = {
+    preview: p,
+    previewOk: p.status === 200 && p.witness && /private/.test(p.cacheControl || '') && /no-store/.test(p.cacheControl || '')
+      && (!wantsBody || p.pageWitness === p.expectedPageId),
+  };
+  const answers = [];
+  for (let i = 0; i < 80 && answers.length < 2; i += 1) {
     const a = await get(anon, R);
-    if (a.worker === p.worker) same = a;
+    if (a.worker === p.worker) answers.push(a);
   }
-  out.anonSameWorker = same;
-  out.anonOk = Boolean(same && same.status === 200 && !same.anyWitness && (same.cache === 'HIT' || same.cache === 'STALE'));
-  out.onDiskWitness = onDiskWitness(R.replace(/^\//, ''));
+  out.anonSameWorker = answers;
+  const [first, second] = answers;
+  const noWitness = answers.length > 0 && answers.every((a) => a.status === 200 && !a.anyWitness);
+  const cached = Boolean(first && (first.cache === 'HIT' || first.cache === 'STALE'
+    || (first.cache === 'MISS' && second && (second.cache === 'HIT' || second.cache === 'STALE'))));
+  out.anonOk = Boolean(noWitness && cached);
+  out.onDiskWitness = onDiskWitness(R === '/' ? '' : R.replace(/^\//, ''));
   out.pass = out.previewOk && out.anonOk && out.onDiskWitness === false;
+  return out;
+}
+const item3Routes = () => [...new Set([cfg.isrRoute, ...WITNESS_ROUTES])];
+async function item3All(admin, anon) {
+  const out = {};
+  for (const R of item3Routes()) out[R] = await item3(admin, anon, R);
+  out.pass = Object.values(out).every((v) => v.pass);
   return out;
 }
 
@@ -166,10 +206,9 @@ async function main() {
   const browser = await chromium.launch();
   rec.browser = browser.version();
   const anon = await ctxFor(browser, 'anon');
-  const R = cfg.isrRoute; // e.g. /seasons/1964 (3600 s)
 
   if (process.argv.includes('--item2-only')) {
-    // Re-run of item 2 alone (the first run's item 2 used a keep-alive client and reached one worker only).
+    // Re-run of item 2 alone (no sign-in).
     rec.mode = 'item2-only';
     rec.steps.item2 = await item2();
     rec.finishedAt = new Date().toISOString();
@@ -179,70 +218,30 @@ async function main() {
     return;
   }
 
-  // E8 (R-388-18, R2-388-10): a preview started on the candidate, then the SAME cookie jar (cookies are not port-scoped)
-  // replayed against another build on the host: Draft Mode must not be enabled (the bypass id belongs to the other build),
-  // so no banner, that build's live witness, and x-nextjs-cache present.
-  const ri = process.argv.indexOf('--redeploy');
-  if (ri > 0) {
-    const otherBase = process.argv[ri + 1];
-    const otherDesign = process.argv[ri + 2];
-    const u = new URL(otherBase);
-    if (u.hostname !== '127.0.0.1' && u.hostname !== 'localhost') throw new Error('refuse non-loopback');
-    rec.mode = 'redeploy';
-    const admin = await login(browser);
-    const onCand = await get(admin, '/');
-    // The whole jar is replayed explicitly: on DEV the new build answers on the SAME https origin, so the browser sends
-    // every cookie, including the Secure __prerender_bypass that Playwright's URL filter drops for a plain-http port.
-    const jar = await admin.cookies();
-    const sent = jar.map((c) => c.name).sort();
-    const cookieHeader = jar.map((c) => `${c.name}=${c.value}`).join('; ');
-    const replay = await req('@playwright/test').request.newContext();
-    const r = await replay.get(`${otherBase}/`, { maxRedirects: 0, failOnStatusCode: false, headers: { accept: 'text/html', cookie: cookieHeader } });
-    const body = (await r.body()).toString('utf8');
-    const h = r.headers();
-    await replay.dispose();
-    rec.steps.redeploy = {
-      otherBase, otherDesign, onCandidate: onCand, cookiesSentToOther: sent,
-      other: { status: r.status(), cache: h['x-nextjs-cache'] ?? null, cacheControl: h['cache-control'] ?? null,
-        banner: body.includes(WITNESS), liveWitness: body.includes(`data-site-design="${otherDesign}"`),
-        previewWitness: body.includes(DESIGN_WITNESS) && DESIGN !== otherDesign },
-    };
-    const o = rec.steps.redeploy.other;
-    rec.steps.redeploy.pass = onCand.witness && sent.includes('__prerender_bypass') && o.status === 200 && !o.banner
-      && o.liveWitness && !o.previewWitness && Boolean(o.cache);
-    rec.finishedAt = new Date().toISOString();
-    fs.writeFileSync(path.join(OUT, 'redeploy-proof.json'), JSON.stringify(rec, null, 2));
-    console.log(`redeploy: ${rec.steps.redeploy.pass ? 'PASS' : 'FAIL'} ${JSON.stringify(o)} cookies ${sent.join(',')}; blocked ${rec.blocked.length}`);
-    await browser.close();
-    return;
-  }
-
   if (AFTER) {
     const admin = await login(browser);
-    rec.steps.item3AfterWindow = await item3(admin, anon, R);
+    rec.steps.item3AfterWindow = await item3All(admin, anon);
     rec.finishedAt = new Date().toISOString();
     fs.writeFileSync(path.join(OUT, 'isr-proof-after-window.json'), JSON.stringify(rec, null, 2));
-    console.log(`item 3 after window: ${rec.steps.item3AfterWindow.pass ? 'PASS' : 'FAIL'}; blocked ${rec.blocked.length}`);
+    console.log(`item 3 after window: ${rec.steps.item3AfterWindow.pass ? 'PASS' : 'FAIL'} (${item3Routes().join(', ')}); blocked ${rec.blocked.length}`);
     await browser.close();
     return;
   }
 
-  // Cold slugs: player links on the club page with NO ISR entry of any kind yet (outside the prebuilt 500 and never
-  // requested or prefetched since the build). Picked before any browser capture runs.
-  const club = await anon.request.get(`${BASE}${cfg.clubPath}`, { headers: { accept: 'text/html' } });
-  const slugs = [...new Set([...(await club.text()).matchAll(/href="\/players\/([a-z0-9-]+-\d+)"/g)].map((m) => m[1]))];
-  const cold = slugs.filter((s) => Object.values(isrEntries(`players/${s}`)).every((v) => !v)).slice(0, 2);
-  if (cold.length < 2) throw new Error('fewer than two cold player slugs');
-  rec.coldSlugs = cold;
-  fs.writeFileSync(path.join(OUT, 'cold-slugs.json'), JSON.stringify({ forIsrProof: cold[0], forSiteDesignCheck: cold[1] }, null, 2));
+  // Cold slug for item 4: the first of cfg.coldSlugs with NO ISR entry of any kind yet (outside the prebuilt 500 and never
+  // requested or prefetched since the build). Picked before any browser capture runs; none cold is an error, not a pass.
+  const cold = (cfg.coldSlugs || []).filter((s) => Object.values(isrEntries(`players/${s}`)).every((v) => !v));
+  if (cold.length === 0) throw new Error(`none of ${(cfg.coldSlugs || []).join(', ')} is cold on this build`);
+  rec.coldSlugs = { candidates: cfg.coldSlugs, cold, chosen: cold[0] };
+  fs.writeFileSync(path.join(OUT, 'cold-slugs.json'), JSON.stringify({ forIsrProof: cold[0], candidates: cfg.coldSlugs, cold }, null, 2));
 
   // Item 2: two or more workers each answer HIT for the hourly and the daily route (fresh connections).
   rec.steps.item2 = await item2();
 
   const admin = await login(browser);
-  rec.steps.item3 = await item3(admin, anon, R);
+  rec.steps.item3 = await item3All(admin, anon);
 
-  // Item 4: cold path.
+  // Item 4: cold path, with the page-body witness (the P2 profile body) on the preview answer only.
   const coldPath = `/players/${cold[0]}`;
   const i4 = { slug: cold[0], before: isrEntries(`players/${cold[0]}`) };
   i4.preview = await get(admin, coldPath);
@@ -252,14 +251,16 @@ async function main() {
   await sleep(2000);
   i4.afterAnon = isrEntries(`players/${cold[0]}`);
   i4.onDiskWitness = onDiskWitness(`players/${cold[0]}`);
-  i4.pass = i4.preview.status === 200 && i4.preview.witness && !i4.afterPreview['.html'] && !i4.afterPreview['.rsc']
+  i4.pass = i4.preview.status === 200 && i4.preview.witness && i4.preview.pageWitness === 'player-profile'
+    && !i4.afterPreview['.html'] && !i4.afterPreview['.rsc']
     && i4.anon.status === 200 && !i4.anon.anyWitness && i4.afterAnon['.html'] && i4.onDiskWitness === false;
   rec.steps.item4 = i4;
 
   rec.finishedAt = new Date().toISOString();
   fs.writeFileSync(path.join(OUT, 'isr-proof.json'), JSON.stringify(rec, null, 2));
   console.log(`item 2: ${Object.entries(rec.steps.item2).map(([p, v]) => `${p} ${v.pass ? 'PASS' : 'FAIL'} [${v.workersHit}]`).join('; ')}`);
-  console.log(`item 3: ${rec.steps.item3.pass ? 'PASS' : 'FAIL'}; item 4: ${i4.pass ? 'PASS' : 'FAIL'}; preview banner on /: ${rec.preview.bannerActiveOnHome}, design witness on /: ${rec.preview.designWitnessOnHome}; blocked ${rec.blocked.length}`);
+  console.log(`item 3: ${rec.steps.item3.pass ? 'PASS' : 'FAIL'} (${item3Routes().map((r) => `${r} ${rec.steps.item3[r].pass ? 'PASS' : 'FAIL'}`).join('; ')}); item 4 (${cold[0]}): ${i4.pass ? 'PASS' : 'FAIL'}`);
+  console.log(`preview banner on /: ${rec.preview.bannerActiveOnHome}, design witness on /: ${rec.preview.designWitnessOnHome}, page-body witness on /: ${rec.preview.pageBodyWitnessOnHome}; blocked ${rec.blocked.length}`);
   console.log(`cookies: ${JSON.stringify(rec.preview.cookies.map((c) => ({ ...c, expires: c.expires > 0 ? 'set' : c.expires })))}`);
   await browser.close();
 }

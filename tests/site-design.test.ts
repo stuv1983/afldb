@@ -476,6 +476,15 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
+  it('P2 (ISSUE-388): the five P2 routes list all three designs, no other route lists any, and no design is ready', async () => {
+    const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
+    for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
+      expect([...designs].sort(), route).toEqual(P2.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : []);
+    }
+    const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
+    for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);
+  });
+
   it('every value holds only known, non-Classic designs', () => {
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       for (const design of designs) expect(NON_CLASSIC, `${route} ${design}`).toContain(design);
