@@ -1,0 +1,255 @@
+{
+  "startedAt": "2026-12-10T11:57:34.026Z",
+  "base": "http://localhost:3891",
+  "mode": "main",
+  "blocked": [],
+  "steps": {
+    "item2": {
+      "/seasons/1964": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      }
+    },
+    "item3": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": null,
+          "expectedPageId": null,
+          "anyWitness": true,
+          "at": "2026-12-10T11:58:04.422Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": null,
+            "anyWitness": false,
+            "at": "2026-12-10T11:58:04.456Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": null,
+            "anyWitness": false,
+            "at": "2026-12-10T11:58:04.491Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/": {
+        "preview": {
+          "path": "/",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "home",
+          "expectedPageId": "home",
+          "anyWitness": true,
+          "at": "2026-12-10T11:58:04.615Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "home",
+            "anyWitness": false,
+            "at": "2026-12-10T11:58:04.638Z"
+          },
+          {
+            "path": "/",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "home",
+            "anyWitness": false,
+            "at": "2026-12-10T11:58:04.658Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/players/martin-leslie-9175": {
+        "preview": {
+          "path": "/players/martin-leslie-9175",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "player-profile",
+          "expectedPageId": "player-profile",
+          "anyWitness": true,
+          "at": "2026-12-10T11:58:04.799Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/players/martin-leslie-9175",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "player-profile",
+            "anyWitness": false,
+            "at": "2026-12-10T11:58:04.816Z"
+          },
+          {
+            "path": "/players/martin-leslie-9175",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "player-profile",
+            "anyWitness": false,
+            "at": "2026-12-10T11:58:04.834Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    },
+    "item4": {
+      "slug": "maurie-sheahan-9360",
+      "before": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "preview": {
+        "path": "/players/maurie-sheahan-9360",
+        "status": 200,
+        "worker": "1",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "pageWitness": "player-profile",
+        "expectedPageId": "player-profile",
+        "anyWitness": true,
+        "at": "2026-12-10T11:58:04.957Z"
+      },
+      "afterPreview": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "anon": {
+        "path": "/players/maurie-sheahan-9360",
+        "status": 200,
+        "worker": "1",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "pageWitness": null,
+        "expectedPageId": "player-profile",
+        "anyWitness": false,
+        "at": "2026-12-10T11:58:07.093Z"
+      },
+      "afterAnon": {
+        ".html": true,
+        ".rsc": true,
+        ".meta": true,
+        ".segments": true,
+        ".prefetch.rsc": false
+      },
+      "onDiskWitness": false,
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "coldSlugs": {
+    "candidates": [
+      "maurie-sheahan-9360",
+      "george-bell-4869",
+      "jim-thoms-7199"
+    ],
+    "cold": [
+      "maurie-sheahan-9360",
+      "george-bell-4869",
+      "jim-thoms-7199"
+    ],
+    "chosen": "maurie-sheahan-9360"
+  },
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796911083.365461
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-10T11:58:03.806Z"
+  },
+  "finishedAt": "2026-12-10T11:58:09.098Z"
+}

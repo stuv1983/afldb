@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P2: design presentations of the home, player, match-log and draft pages (10 December 2026; branch `claude/issue-388-p2`, local commits; not merged or deployed)
+
+- `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft` and `/draft/[year]` now have Footy Record, Stats Desk and Club Archive presentations (phone season-table patterns: Footy Record pinned season column, Stats Desk stat-group switcher, Club Archive season cards; not-recorded cells keep NULL-versus-zero semantics; club lineage strip on draft pages; Stats Desk add-to-compare). Classic is unchanged (page branches add lines only; route tables, HTML and computed style equal to base). No design is ready, so none is selectable as the live design yet; they are visible only through the admin preview and loopback proof builds.
+
 ### Lint ratchet back to its ceiling (10 December 2026; completion run b)
 
 - `tests/workflow-preflight.test.ts` (the committed lint baseline may hold at most 338 errors in 43 files) had failed on `main` since `ee16c658` (ISSUE-388 P1a), which raised the baseline to 343 in 48. Cause: P1a's staff catch-all `src/app/admin/[...missing]/page.tsx` makes `@next/next/no-html-link-for-pages` treat every literal `<a href="/admin/...">` as a page link (the rule turns `[...missing]` into a wildcard over `/admin/`), so five existing admin links became errors without being edited. Four now use `next/link` (`AccessManager`, `AdminSessionsClient`, `ContentEditor`, `EarlyAccessSettings`; same rendered `<a href>`, client-side navigation). `LifecycleControls`' "Reload the page" keeps a plain `<a>` with a one-line, reasoned disable, because a full document load that discards the stale form state is its purpose. The baseline is back to 338 in 43 (`lint:gate -- --update` on the DEV host); no rule or ceiling changed.

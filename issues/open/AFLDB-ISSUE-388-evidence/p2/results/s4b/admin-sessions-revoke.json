@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-10T13:01:12.231Z",
+  "database": "afldb_dev",
+  "before": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 79,
+      "not_revoked": 5,
+      "active": 5
+    },
+    "audit": [
+      {
+        "action": "admin.login",
+        "n": 79
+      },
+      {
+        "action": "admin.logout",
+        "n": 6
+      },
+      {
+        "action": "settings.design_preview_ended",
+        "n": 18
+      },
+      {
+        "action": "settings.design_preview_started",
+        "n": 144
+      }
+    ]
+  },
+  "revoked": 5,
+  "after": {
+    "user": {
+      "id": 21,
+      "role": "super_admin",
+      "createdAt": "2026-12-08T10:40:58.984Z",
+      "disabled": false
+    },
+    "sessions": {
+      "total": 79,
+      "not_revoked": 0,
+      "active": 0
+    },
+    "audit": [
+      {
+        "action": "admin.login",
+        "n": 79
+      },
+      {
+        "action": "admin.logout",
+        "n": 6
+      },
+      {
+        "action": "settings.design_preview_ended",
+        "n": 18
+      },
+      {
+        "action": "settings.design_preview_started",
+        "n": 144
+      }
+    ]
+  }
+}
