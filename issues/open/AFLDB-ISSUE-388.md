@@ -33,8 +33,9 @@ P1b is not exited (review, merge, owner eyeball PENDING).** **Rev 16 (10 Dec 202
 - **Rev 21 (11 Dec 2026): the owner accepted the P2 contact sheets. P2 EXITED 11 Dec 2026.** E1-E10 all met.
 - The owner deactivated admin 21 through `/admin/admins` (audit row `admin.deactivated` 22:11:59Z, by the owner's account,
   target id 21). A read-only census afterwards showed disabled, 0 active and 0 not-revoked sessions, audit kept (7g P2-A21).
-- Next phase P3: launch from `documentation/plans/PLAN-issue388-p3-launch-brief.md`; its launch review comes first.
-- P3 execution plan DRAFT `documentation/plans/PLAN-issue388-p3-execution.md` (not launched, not reviewed).
+- **P3 launched 11 Dec 2026** on `claude/issue-388-p3` from `8ef7c1af` (owner launch decisions: command authorisation as
+  listed, admin 21 reactivated for E8, end gate through merge and DEV deploy). Launch review PASS-WITH-MED (7h); execution
+  plan `documentation/plans/PLAN-issue388-p3-execution.md` sections 8-9 binding. P3 in progress, not exited.
 
 ## Revision history
 
@@ -61,6 +62,7 @@ P1b is not exited (review, merge, owner eyeball PENDING).** **Rev 16 (10 Dec 202
 | 19 | 10 Dec 2026 | P2 launch-review records commit on `claude/issue-388-p2` | **REVIEWED (P2 launch review PASS-WITH-MED)** | Dispositions R6-388-01..20 in 7g; execution plan section 12 binding. 3.9 gains the club-slug wording (ruling I-5). 5.2 presentation parity moves to `tests/site-design-parity.test.ts` (R6-388-02). No other design change |
 | 20 | 11 Dec 2026 | P2 records commit on `claude/issue-388-p2-records` | **Records only; no design change** (owner approvals of 11 Dec, items 1-7) | P2 exit criteria met (owner acceptance of the contact sheets pending): P2-F11 fixed, PR #59 reviewed and merged (`ae697d89`), DEV deploy with E7/E8 on the cluster, visual review with contact sheets, tagged search rows deleted, `doc-index`. 7g gains P2PR-01..08, P2-V and P2-A21. Section 4 P2 row updated. P3 plan DRAFT |
 | 21 | 11 Dec 2026 | P2 exit records commit on `claude/issue-388-p2-exit` | **P2 EXITED; no design change** | Owner: "admin 21 deactivated; contact sheets accepted, exit P2". Contact sheets accepted (E10 met). Admin 21 deactivation confirmed by its audit row and a read-only census. Section 4 P2 row, 7g P2-A21 and the resume point updated |
+| 22 | 11 Dec 2026 | P3 launch-review records commit on `claude/issue-388-p3` | **REVIEWED (P3 launch review PASS-WITH-MED)** | Dispositions R7-388-01..22 in 7h; execution plan sections 8 (amendments) and 9 (authorisation) binding; no stylesheet split in P3 (R7-388-13); consent-declined captures recorded as a departure from 5.6 item 3's wording (R7-388-14) |
 
 ## 1. Request and decisions
 
@@ -583,7 +585,8 @@ port as the release boot smoke does, and:
    same window, dynamic), the two declared rows included; any difference is a FAIL;
 2. `site-design-check --expect <design>` passes with the caching assertions of 3.2.5, including the on-demand slug;
 3. anonymous (beta-cookie, no Draft Mode, consent unanswered) captures of the phase's routes at the three
-   viewports, light and dark;
+   viewports, light and dark (from P3, R7-388-14: consent declined, so no banner covers content, plus one
+   consent-unanswered frame per design at 390 and 1440 for banner placement);
 4. an unmatched public non-AFLW URL (`/afldb-design-check-404`; `/aflw/<unmatched>` already mismatches in
    Classic) loads with no hydration error (no React #418 in the console, no `RECOVERABLE_HYDRATION_ERROR`
    health event, `src/lib/health-init-script.ts:4`);
@@ -885,6 +888,38 @@ persisted in `.phaneslight/returns/issue388-p2-20261210/`).
 | Resume point (superseded) | — | **Orchestrator run 2 finished 10 Dec 2026 ~13:05Z.** Commits `ff28e2a5` (P2-F5..F8), `aac05a94` (P2-F10) and the records commit. Every P2 workspace and the kit deleted on the DEV host (13:02Z). Admin 21 enabled with 0 active sessions: the owner deactivates it. 50 tagged `nl_search_log` rows kept. **Next (owner):** rule on P2-F11 (accept under I-6 or fix); push, PR, review, merge; DEV window; eyeball the no-reference frames; decide on the tagged rows; `doc-index` PENDING (not approved). Returns `.phaneslight/returns/issue388-p2-20261210/` (01-16) | — |
 | Resume point (superseded) | — | **Orchestrator run 3 finished 11 Dec 2026 ~22:10Z.** Commits `e6a75635`, `ece10923`, `bb89d97c` (PR #59, merged `ae697d89`) and the records PR from `claude/issue-388-p2-records`. DEV serves release `ae697d89dfce-quBzYmYJ1tc3uAegbuIYV` (Classic, `dev-v2-main` `ae697d89`). Admin 21 enabled with 0 active sessions: the owner deactivates it in `/admin/admins`. 0 tagged rows. No ISSUE-388 workspace on the DEV host. **Next (owner):** accept the P2 contact sheets (`p2/EYEBALL-20261211.md`), which exits P2; deactivate admin 21; then launch P3 from `documentation/plans/PLAN-issue388-p3-launch-brief.md`, with the launch review first. Returns: `.phaneslight/returns/issue388-p2-20261211/` (00-14) | — |
 | Resume point | — | **P2 EXITED 11 Dec 2026** (owner accepted the contact sheets; admin 21 deactivated by the owner and confirmed). `origin/main` `14a16ab9` plus the exit records PR. DEV serves release `ae697d89dfce-quBzYmYJ1tc3uAegbuIYV` (Classic). No ISSUE-388 workspace on the DEV host; 0 tagged rows. **Next:** P3 from `documentation/plans/PLAN-issue388-p3-launch-brief.md` in a fresh session, launch review first; P3's E8 needs an owner decision on a temporary admin | — |
+
+### 7h. P3 launch review (R7-388-01 to R7-388-22; verdict PASS-WITH-MED) and P3 implementation findings
+
+Review artifact `documentation/plans/PLAN-issue388-site-designs-REVIEW-p3.md` (0 CRIT, 0 HIGH, 16 MED, 4 LOW, 2 INFO);
+execution plan with the full dispositions `documentation/plans/PLAN-issue388-p3-execution.md` sections 8 and 9 (returns
+persisted in `.phaneslight/returns/issue388-p3-20261211/`). Rulings: P3-I-2, -7, -9 accepted; P3-I-1, -3, -4, -5, -6, -8
+accepted with amendment.
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R7-388-01 | MED | Accepted: `tests/coaches.test.ts` mocks the resolver; focused list widened (plan 8.1); one full DB-free run before records | E2 |
+| R7-388-02 | MED | Accepted: invariant test generalised, insertion points pinned (plan 8.1), one-time `git diff 8ef7c1af` with zero deleted lines | E1, `p3/results/` |
+| R7-388-03 | MED | Accepted: S1b writes the per-route parity table (plan section 10); null tested before conversion; row-order assertion; route-aware mocks | E6 |
+| R7-388-04 | MED | Accepted: P3-I-8 rewritten; Brownlow text through Classic's own formatter per figure, never `StatValue` | E6 |
+| R7-388-05 | MED | Accepted: `p3/tools/isr-proof.cjs` knows the ten page ids and both witness routes; body assertion in E7 item 2; after-window repeat on `/seasons/1964` only | E7, E8 |
+| R7-388-06 | MED | Accepted: `/coaches/[slug]` fully dynamic; props named; cold coach slug struck; `?opponent=` in E7 item 5 | E7 |
+| R7-388-07 | MED | Accepted: compare designs are a bare `ds-page` wrapper around the unchanged Server Component view; E5 exception declared; `h1` wait in captures | E3, E5 |
+| R7-388-08 | MED | Accepted: Classic's lineage notices and whole-club-record heading kept in every design; `LineageStrip` additive with a unit check | E4 |
+| R7-388-09 | MED | Accepted: CA eras group season rows by `identitySlug`; lineage-wide figures in one `clubRecordName` block | E4 |
+| R7-388-10 | MED | Accepted: anchor ids kept; parity and capture checks | E3, E6 |
+| R7-388-11 | MED | Accepted: six CA P3 roots carry `data-ds-shell-trail`; one visible trail asserted | E3 |
+| R7-388-12 | MED | Accepted: S1a/S1b split, dispatchers and stubs owned by S1, manifest at design landing, E1-early in the steps | E1 |
+| R7-388-13 | MED | Accepted: decided at S1, **no stylesheet split in P3** (files ~1,800-1,900 lines); P2-F3 carried as LOW to P4 | E1-early link count and bytes |
+| R7-388-14 | MED | Accepted: instances looked up before S1 (`p3/instances.json`); consent-declined captures recorded as a departure from 5.6 item 3 wording; E9 defined (plan 8.4) | E3, E9 |
+| R7-388-15 | MED | Accepted: authorisation section quoting the launch decisions (plan 9); one admin 21 sequence across both E8 uses; tag `afldb-issue388-p3` | E8, E10 |
+| R7-388-16 | MED | Accepted: criterion state column and amendments (plan 8.5) | `p3/README.md` |
+| R7-388-17 | LOW | Footer dash sentence not changed in P3 (admin-editable content; owner's decision) | — |
+| R7-388-18 | LOW | Classic's default section order kept, or declared | E3 |
+| R7-388-19 | LOW | `RoundLabel` phrase struck | — |
+| R7-388-20 | LOW | P2 lessons written into the plan as S2 rules with static checks | E2 |
+| R7-388-21, -22 | INFO | Noted | — |
+| Resume point | — | **P3 run 1 started 11 Dec 2026.** Launch review PASS-WITH-MED; plan sections 8-9 binding. Next: instance lookup, then S1a | — |
 
 ## 8. Risks
 

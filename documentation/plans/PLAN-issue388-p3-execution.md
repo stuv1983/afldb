@@ -8,8 +8,9 @@
      Audit: `phaneslight doc-check`. -->
 # AFLDB-ISSUE-388 P3 execution plan (DRAFT, orchestrator, 11 Dec 2026)
 
-**State: DRAFT. Not launched and not reviewed.** The P3 launch review (`afldb-reviewer`) comes before any P3 change. No P3 code
-exists. Contract: `issues/open/AFLDB-ISSUE-388.md` (section 4 row P3; sections 3.4-3.10, 5.1-5.6 and 5.8; 6a-4 finding V-3; 7g),
+**State: LAUNCHED 11 Dec 2026; launch review PASS-WITH-MED (0 CRIT, 0 HIGH, 16 MED, 4 LOW, 2 INFO;
+`PLAN-issue388-site-designs-REVIEW-p3.md`). Every MED is accepted; sections 8 and 9 below are binding and supersede earlier
+text of this plan where they conflict.** Dispositions in the issue plan 7h. Contract: `issues/open/AFLDB-ISSUE-388.md` (section 4 row P3; sections 3.4-3.10, 5.1-5.6 and 5.8; 6a-4 finding V-3; 7g),
 plus the P2 execution plan `PLAN-issue388-p2-execution.md`. Sections 1, 3, 4 and 12 of that plan apply **unchanged unless this
 file says otherwise**. They cover the early-return page branch (I-1), the resolver call (I-2), no new request reads (I-3), equal
 metadata and one Classic `h1` (I-4), club by slug (I-5), one-markup phone patterns in scroll regions (I-6), `StatValue` with
@@ -113,3 +114,138 @@ Brownlow text verbatim (I-7), `LineageStrip` (I-8), the parity harness, the prop
 Issue plan: state line, revision row, section 4 P3 row, 7h. Also `issues.md`, `IssuesIndex.md`, `CHANGELOG.md`, and `p3/README.md`
 with `SHA256SUMS`. No staff HTML and no `@` address in evidence. Run `doc-index` and `doc-check`. Tagged search rows use the tag
 `afldb-issue388-p3`; deleting them needs an owner approval. Delete the workspaces at the end of the run.
+
+## 8. Launch review amendments (S0, 11 Dec 2026; binding)
+
+Review `documentation/plans/PLAN-issue388-site-designs-REVIEW-p3.md` ("artefact"): **PASS-WITH-MED**. Every MED is accepted as
+the artefact recommends; its detail sections 3.1-3.10 are binding text of this plan. Return persisted in
+`.phaneslight/returns/issue388-p3-20261211/01-reviewer-S0-launch-review.md`. Rulings: P3-I-2, -7, -9 accepted; P3-I-1, -3,
+-4, -5, -6, -8 accepted with the amendments below.
+
+### 8.1 Tests and harness (R7-388-01, -02, -03, -04, -10, -20)
+
+- `tests/coaches.test.ts` gains `vi.mock('@/lib/site-design', () => ({ getEffectiveSiteDesign: async () => 'classic' as const }))`.
+  **Focused run** at S1, S2 and S5: `npx vitest run tests/format.test.ts tests/site-design.test.ts tests/site-design-parity.test.ts
+  tests/coach-profile-route.test.ts tests/seo.test.ts tests/coaches.test.ts tests/settle-season-revalidation.test.ts
+  tests/club-comparison-view.test.ts`. One full DB-free `npx vitest run` before records (E2). The two integration compare
+  suites need a `_test` database and are declared not run.
+- **Page-branch invariant** generalised as artefact 3.2 (one `P3_PAGES` list or the P2 block generalised, not copied;
+  `return` followed by `(` or `<`; plain `redirect(` is a guard; no-guard pages `/clubs`, `/venues`, `/coaches`, both compare
+  pages; no `searchParams` anywhere in `/seasons/[year]`, `/clubs`, `/clubs/[slug]`, `/venues/[slug]`, `/coaches`).
+  Insertion points at `8ef7c1af`: `/seasons` after `:72`; `/seasons/[year]` `:147`; `/clubs` `:21`; `/clubs/[slug]` `:155`;
+  `/clubs/compare` `:41` (before the busy return); `/venues` `:43`; `/venues/[slug]` `:132`; `/coaches` `:23`;
+  `/coaches/[slug]` `:147`; `/coaches/compare` `:39`. One-time `git diff 8ef7c1af -- <ten files>` in `p3/results/`: zero deleted
+  lines, imports plus one contiguous block. The design branch builds `clubSchema` / `coachSchema` itself from the same inputs.
+- **Parity (artefact 3.3):** S1b writes the per-route parity table into this plan as section 10 before S2 (tables, row keys,
+  statistic / text / Brownlow columns, Classic default order, sections, per-Classic-component reuse decision). Null is tested
+  on the source value before any conversion; fixture rows hold a null and a `'0.0'` percentage. A row-order assertion compares
+  each design's `data-ds-row` sequence with Classic's server-rendered order per table (copy, then sort). Mocks are route-aware.
+- **Brownlow (R7-388-04, replaces P3-I-8):** each Brownlow figure renders the exact Classic text through the formatter Classic
+  uses for it (season votes `formatNumber`, round votes raw, club medallists `formatNumber`), as a `brownlow` column, never
+  `StatValue`, never `data-not-recorded`. The empty block, "Winner" / "Ineligible" marks and the in-progress notice keep
+  Classic's words. Parity compares these texts, including a pre-1924 season.
+- **Anchors (R7-388-10):** each design keeps Classic's in-page ids (`round-<n>` on `/seasons/[year]`, `#seasons`, `#venues`
+  and any other id Classic renders). Parity asserts Classic's id set is present in each design; the capture spec loads
+  `/seasons/1964#round-5` per design and asserts the target is in view.
+- **P2 lessons as S2 rules (R7-388-20):** P2-F5 descendant space after the wrapper (static test exists); P2-F6 every scroll
+  region and card container `position: relative` (S1 adds a static CSS test); P2-F7 dismiss `/search` suggestions in journeys;
+  P2-F8 measure placeholder fit; P2-F10 table notes in a `figcaption` outside the scroll region; P2-F11 FR desktop tables fit
+  at 1440 (`min-width: 0` plus a wrapping text column under `(min-width: 1000px)`, CSS test); P2PR-02 copy before sorting,
+  designs keep Classic's row order; P2PR-01 glyph captions say `n/r`, never a dash (S1 adds a parity assertion against dash
+  wording in design keys/captions).
+
+### 8.2 Routes (R7-388-05, -06, -07, -08, -09, -11, -18, -19)
+
+- **P3-I-1 (R7-388-05):** `deploy/release.mjs` is not edited. `p3/tools/isr-proof.cjs` maps the ten page ids and its
+  `witnessRoutes` holds `/seasons/1964` and `/clubs/fitzroy`; E7 item 2 gains the body assertion (`data-ds-page="<id>"` on
+  every P3 instance of each design build, absent on the Classic candidate). The after-window repeat runs on `/seasons/1964`
+  (3,600 s) only; `/clubs/fitzroy` (86,400 s) is declared not repeated, its on-disk entry still checked.
+- **P3-I-3 (R7-388-06):** `/coaches/[slug]` is fully dynamic and has no `generateStaticParams`. The design gets `opponent`,
+  `organizations`, `selection`, `path`, `playingCareerPath` and the computed description string as props and reuses
+  `CoachOpponentSelector` unchanged. "Cold coach slug" is struck; 5.4 item 4 stays a cold player slug. E7 item 5 covers
+  `/coaches/<slug>?opponent=<club>`.
+- **P3-I-4 (R7-388-07, artefact 3.5):** both compare views are Server Components with their own `h1`. The design presentation
+  is a bare `<div class="ds-page" data-ds-page="club-compare|coach-compare">` around the unchanged view (and around
+  `ClubCompareBusy` on `/clubs/compare`, branch before the busy return): no heading, eyebrow or trail. E5 on these two routes is
+  "no page-level sideways scroll at 390, 834, 1440" (declared I-6 exception). Each compare capture waits for the `h1` "A v B".
+  Contact sheets flag these two bodies as the shared view in design styling.
+- **P3-I-5 / P3-I-6 (R7-388-08, -09, artefact 3.6):** the page's own `lineage` and `relations` rows are the source for what is
+  said; every design keeps Classic's three notices and the "<club> whole club record" heading in Classic's words.
+  `LineageStrip` is an addition with a unit check against the page rows. Props `isContinuing`, `hasLineage`, `otherEras`,
+  `clubRecordName`, `eraTotals`, `relations`. CA eras group season rows by the row's `identitySlug`, never by year range;
+  only seasons (and premierships through their season) go in an era block; lineage-wide figures stay in one block headed
+  `clubRecordName`; an era with no loaded rows shows name, years and a link, no figure.
+- **CA trail (R7-388-11):** the six P3 roots with no Classic `Breadcrumbs` (four indexes, both compare pages) carry
+  `data-ds-shell-trail`, and `club-archive.css`'s hide rule excludes it; no `Breadcrumbs` is added where Classic has none.
+  The capture spec asserts exactly one visible trail per CA P3 frame.
+- **Section order (R7-388-18):** designs use Classic's default section order (season page: Matches first) or declare it.
+- **R7-388-19:** "`RoundLabel` (rounds on season pages where Classic uses it)" is struck; rounds keep Classic's formatter.
+- **Footer (R7-388-17, LOW):** not changed in P3 (admin-editable content; any default change is the owner's).
+
+### 8.3 Steps, files and the stylesheet decision (R7-388-12, -13)
+
+| Step | Owner | Scope |
+|---|---|---|
+| S1a | worker A1 | `pages/types.ts`; ten dispatchers `src/components/site-design/pages/<Route>Design.tsx`; one stub per design per route (Classic `h1`, JSON-LD equal and in order, `data-ds-page`); the ten page branches; the generalised invariant test; `tests/coaches.test.ts` mock; any new primitive column kind (e.g. string-nullable percentage) in `primitives/*` with `tests/format.test.ts` cases; static `position: relative` test; `frame.css` if needed |
+| S1b | worker A2 (after S1a) | Parity harness and fixtures for the ten routes in `tests/site-design-parity.test.ts` (route-aware mocks, row order, anchors, Brownlow text, dash wording), per-design `it.todo` cases in `tests/site-design-parity/<design>.ts`; writes section 10 (parity table and per-component reuse decision) |
+| E1-early | orchestrator | Base `8ef7c1af` and candidate Classic builds on the host: route table identical; normalised HTML of the ten Classic P3 instances equal; link count and CSS bytes recorded; an added script element stops S2 |
+| S2 | workers B (FR), C (SD), D (CA) in parallel | Only `<design>/pages/*`, that design's CSS, `tests/site-design-parity/<design>.ts`; D also the CA trail rule and V-3. Anything else escalates |
+| Manifest | orchestrator | A design's ten routes join `SITE_DESIGN_COVERAGE` when that design lands; readiness unchanged |
+
+**Stylesheet split (P2-F3) decided at S1 (orchestrator, 11 Dec 2026): no split in P3.** The three files are ~1,800-1,900
+lines; the threshold the review recommends is about 4,000. Classic stylesheet link count stays unchanged; E1-early records
+link count and bytes. P2-F3 stays a LOW carried to P4.
+
+### 8.4 Instances, consent and E9 (R7-388-14)
+
+Instances are looked up read-only before S1 (`p3/tools/dev-instances.cjs`, output `p3/instances.json`) and replace section 3,
+adding `/clubs/footscray`, `/clubs/kangaroos`, `/clubs/university`, a pre-1924 season, an in-progress season if DEV has one,
+a season with Kangaroos, a venue with some NULL attendance, a zero-game coach if any, `?opponent=` resolved and unknown, each
+compare state (unselected, invalid, same subject, compared), `/seasons?from=1990` and one empty filter per index. **Consent:**
+captures are taken with the consent banner declined (P2 lesson), a departure from 5.6 item 3's "consent unanswered" recorded
+in issue 5.6 and 7h; one unanswered frame per design at 390 and 1440 checks banner placement. **E9 (V-3):** at 390 in CA,
+each round disclosure heading on `/seasons/1964` has a computed font size no larger than the design's section-heading (`h2`)
+size, and no one heading box is taller than 15% of the viewport height (126 px); recorded per heading with a frame.
+
+### 8.5 Criteria amendments (R7-388-16, artefact 3.10)
+
+Section 6 gains a "State in this run" column, maintained in `p3/README.md`. E1 adds E1-early and the ten named Classic P3
+instances with link count and CSS bytes; E2 the focused list of 8.1; E3 anchors, one CA trail, the compare `h1`; E4 the
+row-by-row club name and link comparison and the notice texts per design on the club instances; E5 the compare exception;
+E6 season, club, venue and coach instances, row order and Brownlow text; E7 on loopback and on the DEV cluster, item 2 with
+the body assertion, item 5 on the ten routes including `?opponent=` and compared states; E8 both runs (loopback and DEV
+cluster), the 3,600 s repeat on the season route only; E10 through merge and DEV deploy, P3 exiting only on the owner's
+contact-sheet acceptance and confirmed deactivation of admin 21, tagged-row cleanup recorded.
+
+## 9. Authorisation for this run (owner, 11 Dec 2026, as given to the orchestrator; R7-388-15)
+
+1. "**Command authorisation (CLAUDE.md section 9), approved as listed:** workstation build, test and Git commands;
+   disposable DEV-host workspaces and loopback servers; read-only `afldb_dev` queries; tagged test search rows (tag them
+   `afldb-issue388-p3`; delete them at the end in one verified transaction on `afldb_dev` only, checking the database name and
+   the expected count, recording before/after counts); `node .phaneslight/scripts/cli.js doc-index` / `doc-check`.
+   Production, untagged DB writes and creating admin accounts stay excluded."
+2. "**E8 admin: 'Reactivate admin 21'.** The owner reactivates admin 21 in `/admin/admins` when you reach S4b. ... After
+   reactivation you may run the census guard, the password/TOTP reset with `tools/admin/create-admin.ts` on the existing id 21,
+   the sign-ins, the E8 checks, then revoke every session, census (0 active), and shred the secrets. The owner deactivates it
+   again afterwards (self-deactivation is refused; never deactivate by SQL; never script under the owner's account)."
+3. "**End gate: 'Through merge and DEV deploy'.** Same as P2: commit, push, open the PR via the GitHub API with the stored git
+   credential (no `gh`; never print the token), an `afldb-reviewer` code review of the full branch diff, merge after validation
+   with a head-SHA guard, verify the merge through the API and fetch. Then the DEV deploy only through the current
+   `deploy/sync-dev.ps1` ... Then E7/E8 on the DEV cluster (E8 needs admin 21 again: if it has been deactivated by then, stop
+   and ask via the main session), tagged-row cleanup, records PR ... Stop for the owner's contact-sheet acceptance (E10 eyeball)
+   and admin 21 deactivation; P3 exits only on those."
+
+**Host steps mapped:** disposable workspaces `/mnt/ssd/afldb-i388-p3-<label>-<UTC>` (refuse an existing path; ignore `out/` in
+the fresh-workspace check), commits shipped as a git bundle, `npm ci --include=dev`, a 0600 copy of the live checkout's
+`/home/arm/projects/afldb/.env`, `npm run build`, loopback servers, Playwright inside the workspaces: all under decision 1
+("disposable DEV-host workspaces and loopback servers"), as in P2 12.6. Servers stopped and workspaces deleted at the end,
+recorded.
+
+**Admin 21, one sequence across both E8 uses:** the owner reactivates once; the run stops and asks via the main session before
+each use; each use is census guard (enabled, 0 active) → reset → sign-ins → checks → revoke every session → census (0 active,
+0 not revoked) → shred secrets; between the uses the account is enabled with no known credential and 0 sessions (the request
+tells the owner it stays enabled across the PR and the deploy); the owner deactivates after the DEV-cluster use. P2 12.6
+items 1-7 apply to both uses, the abort path included.
+
+**Tag:** `afldb-issue388-p3` everywhere in `p3/tools` (no `issue388-p2` string except path references to P2 evidence). No P3
+pass uses `/search`, so the expected tagged-row count is 0; the cleanup still records before and after counts on `afldb_dev`.
