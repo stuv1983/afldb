@@ -1496,12 +1496,34 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   font-weight: 500;
 }
 
-.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table-caption {
-  padding: 8px 10px;
+/* A table's visible note sits above its scroll region, in a <figure>, so a table wider than the region can never
+   clip it (P2-F001). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table-note {
+  padding: 0 2px;
   color: var(--text-muted);
   font-size: 13px;
+  line-height: 1.45;
   text-align: start;
   white-space: normal;
+}
+
+/* Above the phone breakpoint the long text columns wrap, so a wide text table fits its region (P2-F001). Numeric
+   columns and the header cells stay nowrap; on a phone the region scrolls instead (ruling I-6). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="player"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="club"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="origin"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="signing"] {
+    white-space: normal;
+  }
 }
 
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page [data-ds-result] {

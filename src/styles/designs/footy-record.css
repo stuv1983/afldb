@@ -1218,7 +1218,14 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   border-bottom: 1px solid var(--border);
 }
 
-.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-caption {
+/* A table's visible note sits above its scroll region, in a <figure>, so a table wider than the region can never
+   clip it (P2-F001). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table-note {
   padding: 0 0 0.5rem;
   text-align: left;
   font-size: 0.875rem;

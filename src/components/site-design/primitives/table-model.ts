@@ -61,7 +61,10 @@ export const DS_TABLE_CLASSES = {
   /** The focusable named scroll region (`[data-ds-scroll]`, `role="region"`, `tabindex="0"`). */
   scroll: 'ds-table-scroll',
   table: 'ds-table',
-  caption: 'ds-table-caption',
+  /** The wrapper `DsCaptioned` puts around a captioned scroll region (a `<figure>`). */
+  figure: 'ds-table-figure',
+  /** The visible table note: a `<figcaption>` that sits OUTSIDE the scroll region, so it is never clipped. */
+  note: 'ds-table-note',
   /** Added to the scroll region of a `PinnedColumnTable` (Footy Record). */
   pinnedScroll: 'ds-pinned-scroll',
   /** Added to the table of a `PinnedColumnTable`; its pinned cells are `[data-ds-pin]`. */

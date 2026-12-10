@@ -5,7 +5,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { Breadcrumbs, type Crumb } from '@/components/Breadcrumbs';
 import { ClubIdentity } from '@/components/site-design/primitives/ClubIdentity';
-import { DsBodyCell } from '@/components/site-design/primitives/DsStatTable';
+import { DsBodyCell, DsCaptioned } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
 import { clubPath } from '@/lib/format';
@@ -60,35 +60,36 @@ export function SdDataTable<Row>({
 }) {
   return (
     <div className="ds-table-block" data-ds-table={tableName}>
-      <div className="ds-table-scroll" role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-        <table className="ds-table">
-          {caption === undefined ? null : <caption className="ds-table-caption">{caption}</caption>}
-          <thead>
-            <tr>{head}</tr>
-          </thead>
-          <tbody>
-            {rows.map((row, index) => {
-              const key = rowKey(row, index);
-              return (
-                <Fragment key={key}>
-                  {before?.(row, index)}
-                  <tr data-ds-row={key}>
-                    {columns.map((column) => (
-                      <DsBodyCell
-                        key={column.key}
-                        column={column}
-                        row={row}
-                        glyph="nr"
-                        rowHeader={column.rowHeader === true}
-                      />
-                    ))}
-                  </tr>
-                </Fragment>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <DsCaptioned caption={caption}>
+        <div className="ds-table-scroll" role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
+          <table className="ds-table">
+            <thead>
+              <tr>{head}</tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => {
+                const key = rowKey(row, index);
+                return (
+                  <Fragment key={key}>
+                    {before?.(row, index)}
+                    <tr data-ds-row={key}>
+                      {columns.map((column) => (
+                        <DsBodyCell
+                          key={column.key}
+                          column={column}
+                          row={row}
+                          glyph="nr"
+                          rowHeader={column.rowHeader === true}
+                        />
+                      ))}
+                    </tr>
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </DsCaptioned>
       <NotRecordedKey glyph="nr" />
     </div>
   );

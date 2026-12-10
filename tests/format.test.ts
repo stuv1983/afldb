@@ -753,6 +753,18 @@ describe('design table primitives (plan 12.1, 12.3)', () => {
     expect((html.match(/data-ds-row="/g) ?? []).length).toBe(2);
   });
 
+  it('a table note sits outside the scroll region as a figcaption, so a wide table can never clip it (P2-F001)', () => {
+    const note = 'Each pick number belongs to its own draft.';
+    const html = renderToStaticMarkup(DsStatTable({ ...common, caption: note }));
+    expect(html).not.toContain('<caption');
+    expect(html.split(note).length - 1).toBe(1);
+    expect(html).toContain(`<figure class="ds-table-figure"><figcaption class="ds-table-note">${note}</figcaption><div class="ds-table-scroll"`);
+    expect(html.indexOf(note)).toBeLessThan(html.indexOf('data-ds-scroll'));
+    const bare = renderToStaticMarkup(DsStatTable(common));
+    expect(bare).not.toContain('<figure');
+    expect(bare).not.toContain('figcaption');
+  });
+
   it('a Brownlow cell prints its text verbatim and never goes through StatValue', () => {
     const html = renderToStaticMarkup(DsStatTable(common));
     expect(cellHtml(rowHtml(html, 2019), 'votes')).toBe('12');

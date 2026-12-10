@@ -79,6 +79,24 @@ export function DsBodyCell<Row>({
   );
 }
 
+/**
+ * A table's visible note, kept OUTSIDE its scroll region (P2-F001). A `<caption>` takes the
+ * table's width, so on a table wider than its `overflow-x: auto` region the caption was
+ * clipped with the table. The note is a `<figcaption>` of a `<figure>` that wraps the region
+ * instead: it names the figure for assistive technology (as the caption named the table) and
+ * is announced once. No id is needed, so the primitives stay plain functions (no hooks).
+ * With no note it renders its children unchanged.
+ */
+export function DsCaptioned({ caption, children }: { caption?: ReactNode; children: ReactNode }) {
+  if (caption === undefined) return <>{children}</>;
+  return (
+    <figure className={DS_TABLE_CLASSES.figure}>
+      <figcaption className={DS_TABLE_CLASSES.note}>{caption}</figcaption>
+      {children}
+    </figure>
+  );
+}
+
 export type DsStatTableProps<Row> = {
   columns: readonly DsColumn<Row>[];
   rows: readonly Row[];
@@ -108,7 +126,7 @@ export type DsStatTableProps<Row> = {
  * Hooks: `[data-ds-scroll]` on the region (`role="region"`, `tabindex="0"`,
  * `aria-label`); `tr[data-ds-row]`; cells per `table-model.ts`. Classes:
  * `ds-table-block` (the wrapper that also holds the key), `ds-table-scroll`, `ds-table`,
- * `ds-table-caption`.
+ * `ds-table-figure` / `ds-table-note` (only when a caption is given; see `DsCaptioned`).
  */
 export function DsStatTable<Row>({
   columns,
@@ -130,6 +148,7 @@ export function DsStatTable<Row>({
 
   return (
     <div className={className === undefined ? 'ds-table-block' : `ds-table-block ${className}`}>
+      <DsCaptioned caption={caption}>
       <div
         className={
           pinFirstColumn
@@ -148,7 +167,6 @@ export function DsStatTable<Row>({
               : DS_TABLE_CLASSES.table
           }
         >
-          {caption === undefined ? null : <caption className={DS_TABLE_CLASSES.caption}>{caption}</caption>}
           <thead>
             {twoRows ? (
               <>
@@ -225,6 +243,7 @@ export function DsStatTable<Row>({
           </tbody>
         </table>
       </div>
+      </DsCaptioned>
       <NotRecordedKey glyph={glyph} />
     </div>
   );

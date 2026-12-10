@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { ClubIdentity, type ClubIdentityVariant } from '@/components/site-design/primitives/ClubIdentity';
+import { DsCaptioned } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import { DS_TABLE_CLASSES } from '@/components/site-design/primitives/table-model';
 import { clubPath } from '@/lib/format';
@@ -62,28 +63,29 @@ export function FrTableFrame({
 }) {
   return (
     <div className="ds-table-block" data-ds-table={dataTable}>
-      <div
-        className={
-          pinFirstColumn
-            ? `${DS_TABLE_CLASSES.scroll} ${DS_TABLE_CLASSES.pinnedScroll}`
-            : DS_TABLE_CLASSES.scroll
-        }
-        role="region"
-        tabIndex={0}
-        aria-label={ariaLabel}
-        data-ds-scroll=""
-      >
-        <table
+      <DsCaptioned caption={caption}>
+        <div
           className={
             pinFirstColumn
-              ? `${DS_TABLE_CLASSES.table} ${DS_TABLE_CLASSES.pinnedTable}`
-              : DS_TABLE_CLASSES.table
+              ? `${DS_TABLE_CLASSES.scroll} ${DS_TABLE_CLASSES.pinnedScroll}`
+              : DS_TABLE_CLASSES.scroll
           }
+          role="region"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          data-ds-scroll=""
         >
-          {caption === undefined ? null : <caption className={DS_TABLE_CLASSES.caption}>{caption}</caption>}
-          {children}
-        </table>
-      </div>
+          <table
+            className={
+              pinFirstColumn
+                ? `${DS_TABLE_CLASSES.table} ${DS_TABLE_CLASSES.pinnedTable}`
+                : DS_TABLE_CLASSES.table
+            }
+          >
+            {children}
+          </table>
+        </div>
+      </DsCaptioned>
       <NotRecordedKey glyph={FR_GLYPH} />
     </div>
   );

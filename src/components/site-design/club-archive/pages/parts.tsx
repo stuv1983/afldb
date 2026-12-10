@@ -2,7 +2,7 @@
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import type { ReactNode } from 'react';
 
-import { DsBodyCell, DsHeadCell } from '@/components/site-design/primitives/DsStatTable';
+import { DsBodyCell, DsCaptioned, DsHeadCell } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import {
   DS_TABLE_CLASSES,
@@ -64,13 +64,14 @@ export function PlainTable({
 }) {
   return (
     <div className="ds-table-block">
-      <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-        <table className={DS_TABLE_CLASSES.table}>
-          {caption === undefined ? null : <caption className={DS_TABLE_CLASSES.caption}>{caption}</caption>}
-          <thead>{head}</thead>
-          <tbody>{children}</tbody>
-        </table>
-      </div>
+      <DsCaptioned caption={caption}>
+        <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
+          <table className={DS_TABLE_CLASSES.table}>
+            <thead>{head}</thead>
+            <tbody>{children}</tbody>
+          </table>
+        </div>
+      </DsCaptioned>
     </div>
   );
 }
@@ -103,32 +104,33 @@ export function CaStatTable<Row>({
 }) {
   return (
     <div className="ds-table-block">
-      <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-        <table className={DS_TABLE_CLASSES.table}>
-          {caption === undefined ? null : <caption className={DS_TABLE_CLASSES.caption}>{caption}</caption>}
-          <thead>{head}</thead>
-          <tbody>
-            {rows.flatMap((row, index) => {
-              const key = rowKey(row, index);
-              const group = groupRow?.(row, index, rows) ?? null;
-              const body = (
-                <tr key={key} data-ds-row={key}>
-                  {columns.map((column) => (
-                    <DsBodyCell
-                      key={column.key}
-                      column={column}
-                      row={row}
-                      glyph="not-rec"
-                      rowHeader={column.rowHeader === true}
-                    />
-                  ))}
-                </tr>
-              );
-              return group === null ? [body] : [group, body];
-            })}
-          </tbody>
-        </table>
-      </div>
+      <DsCaptioned caption={caption}>
+        <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
+          <table className={DS_TABLE_CLASSES.table}>
+            <thead>{head}</thead>
+            <tbody>
+              {rows.flatMap((row, index) => {
+                const key = rowKey(row, index);
+                const group = groupRow?.(row, index, rows) ?? null;
+                const body = (
+                  <tr key={key} data-ds-row={key}>
+                    {columns.map((column) => (
+                      <DsBodyCell
+                        key={column.key}
+                        column={column}
+                        row={row}
+                        glyph="not-rec"
+                        rowHeader={column.rowHeader === true}
+                      />
+                    ))}
+                  </tr>
+                );
+                return group === null ? [body] : [group, body];
+              })}
+            </tbody>
+          </table>
+        </div>
+      </DsCaptioned>
       <NotRecordedKey glyph="not-rec" />
     </div>
   );
