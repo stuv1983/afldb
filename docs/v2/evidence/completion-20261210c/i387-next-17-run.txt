@@ -1,0 +1,14 @@
+2026-12-10 19:17:49 AEDT
+2026-12-10T07:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+2026-12-10T08:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+ls: cannot access 'settle-catchup.log': No such file or directory
+ls: cannot access 'settle-catchup-pull.alarmed': No such file or directory
+8e3afb35d384e21e74a10910b80dd8724cf61d88e72d16d2fdec3f83e8954c56  ../afldb-settle-check.sh
+c6467ff492afe0e1f28117baf5c4fa2a38edaf8e8f13bf3cacd72ef22b224896  afldb-settle-check.sh.pre-387
+330f4691098f7f65b4f45e63141da0eaf5080cb5b548ca15fc4c3c6324efd3e1  alarms.log
+AFLDB disk check alarm rc=255 at 2026-12-06T02:24:33Z (from streamanator)
+ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+---
+# AFLDB-A2-r2: ISSUE-332 hourly settle-status pull check (owner decision 3, 2026-11-22); installed by a2-cron-install.sh
+17 * * * * AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh /bin/sh /home/arm/afldb-ops/afldb-settle-check.sh
+

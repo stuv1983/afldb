@@ -183,6 +183,40 @@ describe('AFLDB-ISSUE-329 — release identity and manifest rules', () => {
   });
 });
 
+describe('AFLDB-ISSUE-388 P1b-F6 — every release build gets its own preview key', () => {
+  // Next reuses previewModeId from <distDir>/cache/.previewinfo when that file exists
+  // (next/dist/build/preview-key-utils.js). A release build must therefore start from a
+  // workspace that holds no .next at all: a new directory, filled by git archive only.
+  const fn = (name: string) => {
+    const start = TOOL.indexOf(`function ${name}(`);
+    expect(start, `function ${name}`).toBeGreaterThanOrEqual(0);
+    return TOOL.slice(start, TOOL.indexOf('\n}\n', start));
+  };
+
+  it('makes a new, uniquely named workspace and never reuses one', () => {
+    const body = fn('newWorkspace');
+    expect(body).toMatch(/randomBytes\(\d+\)/);
+    expect(body).toContain('mkdirSync(workspace);'); // not recursive: an existing directory throws
+  });
+
+  it('fills the build source by git archive only', () => {
+    expect(fn('extract')).toContain("'archive', '--format=tar', revision");
+    expect(readFileSync(join(REPO, '.gitignore'), 'utf8')).toMatch(/^\/?\.next\/?$/m);
+  });
+
+  it('puts nothing but the archive and the .env link into the workspace before the build', () => {
+    const start = TOOL.indexOf('const workspace = newWorkspace(root');
+    const end = TOOL.indexOf("await step('build'", start);
+    expect(start).toBeGreaterThan(0);
+    expect(end).toBeGreaterThan(start);
+    const before = TOOL.slice(start, end);
+    expect(before).toContain('await extract(checkout, revision, src,');
+    expect(before).not.toMatch(/\.next|previewinfo|cpSync|copyFileSync|renameSync|\bcp\b|rsync/);
+    expect(before.match(/symlinkSync\(/g)).toEqual(['symlinkSync(']);
+    expect(before).toContain("symlinkSync(envFile, join(src, '.env'))");
+  });
+});
+
 describe('AFLDB-ISSUE-329 — the boot smoke starts the candidate with the service\'s environment', () => {
   it('derives the deny list from the unit, so every DSN the unit drops is dropped', () => {
     const names = parseUnsetEnvironment(UNIT);

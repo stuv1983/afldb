@@ -264,7 +264,7 @@ different `.rsc`/segment layout as a regression by itself.
 running site with it. That happened on 2026-10-31 (AFLDB-ISSUE-329). The release route builds
 somewhere else and only switches in a validated, finished release. It has governed production builds since its installation
 on 2026-10-31 (`issues/closed/AFLDB-ISSUE-329.md` §10), and DEV builds once AFLDB-ISSUE-392 is installed on DEV (runbook
-`issues/open/AFLDB-ISSUE-392.md` §6), driven by `deploy/sync-dev.ps1` (§3, "DEV release route"). The block below is the
+`issues/closed/AFLDB-ISSUE-392.md` §6), driven by `deploy/sync-dev.ps1` (§3, "DEV release route"). The block below is the
 production procedure.
 
 ```bash

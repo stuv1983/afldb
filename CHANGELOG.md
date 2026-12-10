@@ -19,12 +19,12 @@ commit.
 
 - `tests/workflow-preflight.test.ts` (the committed lint baseline may hold at most 338 errors in 43 files) had failed on `main` since `ee16c658` (ISSUE-388 P1a), which raised the baseline to 343 in 48. Cause: P1a's staff catch-all `src/app/admin/[...missing]/page.tsx` makes `@next/next/no-html-link-for-pages` treat every literal `<a href="/admin/...">` as a page link (the rule turns `[...missing]` into a wildcard over `/admin/`), so five existing admin links became errors without being edited. Four now use `next/link` (`AccessManager`, `AdminSessionsClient`, `ContentEditor`, `EarlyAccessSettings`; same rendered `<a href>`, client-side navigation). `LifecycleControls`' "Reload the page" keeps a plain `<a>` with a one-line, reasoned disable, because a full document load that discards the stale form state is its purpose. The baseline is back to 338 in 43 (`lint:gate -- --update` on the DEV host); no rule or ceiling changed.
 
-### ISSUE-392: DEV deploys through the release route (10 December 2026; PR #52, merged; not installed on DEV)
+### ISSUE-392: DEV deploys through the release route (10 December 2026; PR #52, merged; DEV cut over the same evening)
 
 - `deploy/sync-dev.ps1` no longer builds in DEV's serving checkout. A run that builds now loads `deploy/sync-dev-release.sh` from the committed blob at the pin and builds a release outside the serving tree with `release.mjs build --afldb-env development`, checks its design and `verify`, promotes it, restarts and runs readiness, `status --expect` and the site-design-check. A failed or interrupted build changes nothing that serves (52).
 - A failure after the promote is recovered automatically: with no migration in the run DEV is rolled back to the pre-run release and verified (54, cause printed); otherwise the run stops with the commands for the state found (55). New exits 52 to 58; 51 now means the candidate was not promoted (no more "mixed state").
 - The deploy gate adds the release-route checks: the service runs `current`, `current` was verified, `verify`, the release host gate, `.env` names and request tracing, the release script's API marker, unmodified route files and the `.afldb-release-route` tripwire. A building run refuses `-SkipRestart` and `-SkipHealth`; `-SkipBuild` with a restart restarts and checks `current` (58). Migration-only runs are unchanged.
-- `deploy/release.mjs` is unchanged. DEV switches only after the owner's one-time installation (runbook `issues/open/AFLDB-ISSUE-392.md` §6 L0-L3); until then deploy DEV with the pre-392 script.
+- `deploy/release.mjs` is unchanged. DEV switched after the owner's one-time installation (runbook `issues/closed/AFLDB-ISSUE-392.md` §6 L0-L4, 10 Dec 2026): it now serves from `/home/arm/afldb-releases/current`, first release-route deploy `4bd63b473852-urK2fBnLyCKIe_b1PS5qs`. Never deploy DEV with a pre-392 `sync-dev.ps1` again (its gate refuses the `.afldb-release-route` tripwire).
 
 ### ISSUE-390: `sync-dev.ps1` survives redirected output (10 December 2026; PR #52, merged)
 
@@ -62,7 +62,7 @@ commit.
 
 - DEV's `.env` defines `AFLDB_DEV_DATABASE_URL` (the restricted `afldb_app` login), so DraftGuru DEV gate checks no longer fall back to the owner login. With migration 119 already on DEV, a read-only `plan --target dev` through it reads every table it needs.
 
-### ISSUE-387: catch-up alarm in the streamanator settle check (8 December 2026; not installed)
+### ISSUE-387: catch-up alarm in the streamanator settle check (8 December 2026; installed on streamanator 10 December 2026, issue resolved)
 
 - `deploy/afldb-settle-check.sh` (the hourly settle check run on streamanator) now also alarms when its previous run is more than 2 hours old or the last successful off-host pull is more than 26 hours old, so an outage of the monitoring host is reported once it is back. The settle check and its log are unchanged. Install is a separate owner step.
 
