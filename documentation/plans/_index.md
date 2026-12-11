@@ -7,6 +7,7 @@
 - PLAN-issue388-site-designs-REVIEW-r3.md : Independent re-review (r3) of the amended AFLDB-ISSUE-388 site designs plan, rev 3
 - PLAN-issue388-site-designs-REVIEW-r2.md : Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2
 - PLAN-issue388-site-designs-REVIEW-p4.md : Plan review at launch of AFLDB-ISSUE-388 phase P4 execution plan: interpretations P4-I-1 to P4-I-16 and P4 readiness
+- PLAN-issue388-site-designs-REVIEW-p4-code.md : ISSUE-388 P4 end-gate code review of PR 65
 - PLAN-issue388-site-designs-REVIEW-p3.md : Plan review at launch of AFLDB-ISSUE-388 phase P3 execution plan: interpretations P3-I-1 to P3-I-9 and P3 readiness
 - PLAN-issue388-site-designs-REVIEW-p3-code.md : End-gate code review of PR 62, AFLDB-ISSUE-388 phase P3: site designs for the seasons, clubs, venues and coaches routes
 - PLAN-issue388-site-designs-REVIEW-p2.md : Plan review at launch of AFLDB-ISSUE-388 phase P2 execution plan: interpretations I-1 to I-16 and P2 readiness

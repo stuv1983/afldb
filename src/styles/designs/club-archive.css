@@ -2100,14 +2100,14 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 /* The scale rule beside a ranked value: decorative ink on a ruled track (the figure beside it is the data). */
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar {
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-scale {
   display: block;
   min-width: 5rem;
   height: 5px;
   background: var(--border);
 }
 
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar .ds-ca-bar-fill {
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-scale .ds-ca-scale-fill {
   display: block;
   height: 100%;
   background: var(--ds-ca-rule);

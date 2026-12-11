@@ -1883,3 +1883,63 @@ describe('Club Archive section trail', () => {
     expect(labels('/')).toEqual([]);
   });
 });
+
+// ---- P4 stylesheet scoping (ISSUE-388 P4, R10-388-01) ----
+// Every selector in a design stylesheet's P4 block must be scoped to a page id (`[data-ds-page`) or use a class token
+// that the stylesheet does not use before that block, so a P4 rule cannot restyle the shell or a P2/P3 page.
+const P4_BANNERS: Record<string, RegExp> = {
+  'club-archive': /P4 pages \(AFLDB-ISSUE-388\)/,
+  'stats-desk': /P4 page presentations \(AFLDB-ISSUE-388/,
+  'footy-record': /P4 page presentations \(AFLDB-ISSUE-388/,
+};
+
+/** Split a selector list on the commas outside parentheses (`:is(a, b)` stays one selector). */
+function splitTopLevel(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of list) {
+    if (ch === '(') depth += 1;
+    if (ch === ')') depth -= 1;
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out.filter(Boolean);
+}
+
+function p4UnscopedSelectors(css: string, banner: RegExp): string[] {
+  const at = css.search(banner);
+  if (at < 0) return ['<P4 banner not found>'];
+  const start = css.lastIndexOf('/*', at);
+  const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+  const before = strip(css.slice(0, start));
+  const after = strip(css.slice(start));
+  const earlier = new Set(Array.from(before.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), (m) => m[1]));
+  const bad: string[] = [];
+  let prelude = '';
+  for (const ch of after) {
+    if (ch === '{') {
+      const p = prelude.trim();
+      prelude = '';
+      if (p.startsWith('@') || /^(from|to|\d+(\.\d+)?%)(\s*,\s*(from|to|\d+(\.\d+)?%))*$/.test(p)) continue;
+      for (const sel of splitTopLevel(p)) {
+        const tokens = Array.from(sel.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), (m) => m[1]);
+        if (!sel.includes('[data-ds-page') && !tokens.some((t) => !earlier.has(t))) bad.push(sel);
+      }
+    } else if (ch === '}' || ch === ';') {
+      prelude = '';
+    } else {
+      prelude += ch;
+    }
+  }
+  return bad;
+}
+
+describe('P4 stylesheet scoping', () => {
+  for (const [design, banner] of Object.entries(P4_BANNERS)) {
+    it(`${design}: every P4 selector is page-scoped or uses a P4-only class`, () => {
+      const css = cfs.readFileSync(cpath.join(process.cwd(), 'src', 'styles', 'designs', `${design}.css`), 'utf8');
+      expect(p4UnscopedSelectors(css, banner)).toEqual([]);
+    });
+  }
+});

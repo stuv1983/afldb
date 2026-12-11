@@ -99,8 +99,8 @@ export function Rank({ value }: { value: number }) {
 export function ScaleBar({ value, scaleTo }: { value: number; scaleTo: number }) {
   const width = scaleTo > 0 ? `${Math.max(0, (value / scaleTo) * 100)}%` : '0%';
   return (
-    <span className="ds-ca-bar" aria-hidden="true">
-      <span className="ds-ca-bar-fill" style={{ width }} />
+    <span className="ds-ca-scale" aria-hidden="true">
+      <span className="ds-ca-scale-fill" style={{ width }} />
     </span>
   );
 }
