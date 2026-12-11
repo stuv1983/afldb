@@ -11,6 +11,8 @@
 - PLAN-issue388-site-designs-REVIEW-p2.md : Plan review at launch of AFLDB-ISSUE-388 phase P2 execution plan: interpretations I-1 to I-16 and P2 readiness
 - PLAN-issue388-site-designs-REVIEW-p1b.md : Plan review at launch of AFLDB-ISSUE-388 phase P1b: execution plan interpretations I-1 to I-10 and P1b readiness
 - PLAN-issue388-site-designs-REVIEW-p1a.md : Plan review at launch of AFLDB-ISSUE-388 phase P1a: plan rev 3 to rev 6 delta and P1a readiness
+- PLAN-issue388-p4-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P4 orchestrator run and its review
+- PLAN-issue388-p4-execution.md : Execution plan draft for AFLDB-ISSUE-388 phase P4 records awards Brownlow and honour pages
 - PLAN-issue388-p3-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P3 orchestrator run and its review
 - PLAN-issue388-p3-execution.md : Execution plan draft for AFLDB-ISSUE-388 phase P3 season club venue coach pages
 - PLAN-issue388-p2-execution.md : Execution plan for AFLDB-ISSUE-388 phase P2: home, player profile, match log and draft pages in three designs
