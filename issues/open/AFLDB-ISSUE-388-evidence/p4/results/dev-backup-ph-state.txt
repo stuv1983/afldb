@@ -1,0 +1,10 @@
+2026-12-11T14:08:42Z
+checkout dev-v2-main a3dd404cade1c7f2cf4b89ca72cde7a99f40f306
+current -> /home/arm/afldb-releases/releases/a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba; BUILD_ID elnTKhl_6ap-6pW7OW-Ba; release.json {"schema":"afldb-release/1","id":"a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba","revision":"a3dd404cade1c7f2cf4b89ca72cde7a99f40f306","buildId":"elnTKhl_6ap-6pW7OW-Ba","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-11T06:40:20.000Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24022,"peakBuildRssMb":2307,"phases":{"npmci":{"seconds":13,"minAvailableMb":25885,"peakRssMb":986},"build":{"seconds":355,"minAvailableMb":24022,"peakRssMb":2307}},"memTotalMb":32018,"memAvailableAtStartMb":26753,"swapTotalMb":8191,"buildLogSha256":"4ef2d83064a6abc016200d6d154ae10ee487b1ea9ffd71578ba91ac779b27f7a"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/24bea70f799740ed.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"91dfc0618e2016a409f4c4025f69b7e83d405d2d5bf666bb680bf47bb6e925ff","files":13050}}
+expected revision 03411d33b4bc3505f87f2ed916f95f7f16879ad0: live checkout HEAD equals it: NO; release.json names it: NO
+MainPID=944912 ExecMainStartTimestamp=Fri 2026-12-11 17:40:42 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":18}
+      2 x-afldb-worker: 1 x-afldb-build: elnTKhl_6ap-6pW7OW-Ba 
+      2 x-afldb-worker: 2 x-afldb-build: elnTKhl_6ap-6pW7OW-Ba 
+      2 x-afldb-worker: 3 x-afldb-build: elnTKhl_6ap-6pW7OW-Ba 
+      2 x-afldb-worker: 4 x-afldb-build: elnTKhl_6ap-6pW7OW-Ba 
