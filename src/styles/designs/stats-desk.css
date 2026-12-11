@@ -2303,3 +2303,10 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     white-space: normal;
   }
 }
+
+/* V-SD2-01: the Hall of Fame career cell wraps at every width with a readable floor, so a long multi-stint career no
+   longer holds one line and squeezes Name and Club (from the tablet up) or runs past the phone viewport. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="hall-of-fame"] .ds-table td[data-ds-col="career"] {
+  white-space: normal;
+  min-width: 12rem;
+}
