@@ -2208,12 +2208,21 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   }
 }
 
-/* V-CA-01: on a desktop the Rising Star round-by-round nominations table carries six statistic columns, and a season
-   whose figures were not collected fills them with the "not rec." chip. With the shared cell padding those columns
-   pushed the table a chip-width past its region at 1440, cutting the last chip. The statistic cells of this one table
-   take a tighter inline padding from 900px up (below that the region scrolls with its row header pinned, V-CA-05 (b)). */
+/* V-CA-01 (P4 review): on a desktop the Rising Star round-by-round nominations table carries up to eight statistic columns (D K HB
+   M T G B HO), and a season whose figures were not collected fills them with the "not rec." chip. With the shared cell
+   padding and a one-line player cell the table ran past its region at 1440, hiding the last columns behind the scroll
+   edge. From 900px up this one table lets the player cell wrap, and its statistic cells and chips take a tighter inline
+   padding, so all eight columns fit at 1440; below 900px the region scrolls with its row header pinned (V-CA-05 (b)). */
 @media (min-width: 900px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="award-season"] [data-ds-table="nominations"] .ds-table tbody th[scope="row"] {
+    white-space: normal;
+  }
+
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="award-season"] [data-ds-table="nominations"] .ds-table td[data-ds-kind="stat"] {
     padding-inline: 0.4rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="award-season"] [data-ds-table="nominations"] .ds-table td[data-ds-kind="stat"] [data-not-recorded] {
+    padding-inline: 0.15em;
   }
 }
