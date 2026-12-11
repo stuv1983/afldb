@@ -1,0 +1,3969 @@
+{
+  "at": "2026-12-11T06:43:17.449Z",
+  "runTag": "afldb-issue388-p3",
+  "failures": 0,
+  "results": [
+    {
+      "route": "seasons-index",
+      "path": "/seasons",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Seasons"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Seasons"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "seasons-year-min",
+      "path": "/seasons?year_min=1990",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Seasons"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Seasons"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "seasons-empty",
+      "path": "/seasons?league=AFL&year_max=1950",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Seasons"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Seasons"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "seasons-from-redirect",
+      "path": "/seasons?from=1990",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 307,
+        "location": "/seasons?year_min=1990",
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 307,
+        "location": "/seasons?year_min=1990",
+        "titles": [
+          "AFL & VFL Seasons — Ladders, Premiers & Results Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "season-1964",
+      "path": "/seasons/1964",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1964 VFL Season — Ladder, Results & Finals | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons/1964"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1964 VFL Season"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/seasons",
+                "name": "Seasons",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1964 VFL",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1964 VFL Season — Ladder, Results & Finals | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons/1964"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1964 VFL Season"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/seasons",
+                "name": "Seasons",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1964 VFL",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "season-1911",
+      "path": "/seasons/1911",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1911 VFL Season — Ladder, Results & Finals | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons/1911"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1911 VFL Season"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/seasons",
+                "name": "Seasons",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1911 VFL",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1911 VFL Season — Ladder, Results & Finals | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons/1911"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1911 VFL Season"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/seasons",
+                "name": "Seasons",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1911 VFL",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "season-1999",
+      "path": "/seasons/1999",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1999 AFL Season — Ladder, Results & Finals | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons/1999"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1999 AFL Season"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/seasons",
+                "name": "Seasons",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1999 AFL",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1999 AFL Season — Ladder, Results & Finals | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/seasons/1999"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1999 AFL Season"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/seasons",
+                "name": "Seasons",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1999 AFL",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "clubs-index",
+      "path": "/clubs",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Clubs"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Clubs"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Fitzroy — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/fitzroy"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Fitzroy"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Fitzroy",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/fitzroy#club",
+            "@type": "SportsTeam",
+            "description": "Fitzroy VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "1996",
+            "foundingDate": "1897",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Fitzroy",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/fitzroy"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Fitzroy — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/fitzroy"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Fitzroy"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Fitzroy",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/fitzroy#club",
+            "@type": "SportsTeam",
+            "description": "Fitzroy VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "1996",
+            "foundingDate": "1897",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Fitzroy",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/fitzroy"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-footscray",
+      "path": "/clubs/footscray",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Footscray — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/footscray"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Footscray"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Footscray",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/footscray#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "Western Bulldogs"
+            ],
+            "description": "Footscray VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "1996",
+            "foundingDate": "1925",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Footscray",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/footscray"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Footscray — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/footscray"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Footscray"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Footscray",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/footscray#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "Western Bulldogs"
+            ],
+            "description": "Footscray VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "1996",
+            "foundingDate": "1925",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Footscray",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/footscray"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Kangaroos — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/kangaroos"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Kangaroos"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Kangaroos",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/kangaroos#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "North Melbourne"
+            ],
+            "description": "Kangaroos VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "2007",
+            "foundingDate": "1999",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Kangaroos",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/kangaroos"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Kangaroos — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/kangaroos"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Kangaroos"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Kangaroos",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/kangaroos#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "North Melbourne"
+            ],
+            "description": "Kangaroos VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "2007",
+            "foundingDate": "1999",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Kangaroos",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/kangaroos"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Brisbane Lions — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/brisbane-lions"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Brisbane Lions"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Brisbane Lions",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/brisbane-lions#club",
+            "@type": "SportsTeam",
+            "description": "Brisbane Lions VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "foundingDate": "1997",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Brisbane Lions",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/brisbane-lions"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Brisbane Lions — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/brisbane-lions"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Brisbane Lions"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Brisbane Lions",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/brisbane-lions#club",
+            "@type": "SportsTeam",
+            "description": "Brisbane Lions VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "foundingDate": "1997",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Brisbane Lions",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/brisbane-lions"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-sydney",
+      "path": "/clubs/sydney",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Sydney — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/sydney"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Sydney"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Sydney",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/sydney#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "South Melbourne"
+            ],
+            "description": "Sydney VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "foundingDate": "1982",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Sydney",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/sydney"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Sydney — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/sydney"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Sydney"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Sydney",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/sydney#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "South Melbourne"
+            ],
+            "description": "Sydney VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "foundingDate": "1982",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Sydney",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/sydney"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Western Bulldogs — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/western-bulldogs"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Western Bulldogs"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Western Bulldogs",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/western-bulldogs#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "Footscray"
+            ],
+            "description": "Western Bulldogs VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "foundingDate": "1997",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Western Bulldogs",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/western-bulldogs"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Western Bulldogs — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/western-bulldogs"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Western Bulldogs"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Western Bulldogs",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/western-bulldogs#club",
+            "@type": "SportsTeam",
+            "alternateName": [
+              "Footscray"
+            ],
+            "description": "Western Bulldogs VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "foundingDate": "1997",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "Western Bulldogs",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/western-bulldogs"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-university",
+      "path": "/clubs/university",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "University — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/university"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "University"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "University",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/university#club",
+            "@type": "SportsTeam",
+            "description": "University VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "1914",
+            "foundingDate": "1908",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "University",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/university"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "University — Players, Seasons, Records & History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/university"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "University"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/clubs",
+                "name": "Clubs",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "University",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/clubs/university#club",
+            "@type": "SportsTeam",
+            "description": "University VFL/AFL record: seasons, premierships, games and goalkicking leaders.",
+            "dissolutionDate": "1914",
+            "foundingDate": "1908",
+            "memberOf": {
+              "@type": "SportsOrganization",
+              "name": "Australian Football League"
+            },
+            "name": "University",
+            "sport": "Australian rules football",
+            "url": "http://10.0.40.100:8090/clubs/university"
+          }
+        ]
+      }
+    },
+    {
+      "route": "club-compare-landing",
+      "path": "/clubs/compare",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "club-compare-unselected",
+      "path": "/clubs/compare?club1=carlton",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "club-compare-compared",
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Carlton vs Collingwood — Club Comparison | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare?club1=carlton&club2=collingwood"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Carlton v Collingwood"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Carlton vs Collingwood — Club Comparison | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare?club1=carlton&club2=collingwood"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Carlton v Collingwood"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "club-compare-same",
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "club-compare-invalid",
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Clubs — Head-to-Head Records and Shared History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/clubs/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare clubs"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "venues-index",
+      "path": "/venues",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Venues — Every Ground Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Venues"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Venues — Every Ground Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Venues"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "venues-empty",
+      "path": "/venues?q=zzzzqx",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Venues — Every Ground Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Venues"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Venues — Every Ground Since 1897 | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Venues"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Melbourne Cricket Ground — AFL/VFL Venue Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues/melbourne-cricket-ground"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Melbourne Cricket Ground"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/venues",
+                "name": "Venues",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Melbourne Cricket Ground",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Melbourne Cricket Ground — AFL/VFL Venue Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues/melbourne-cricket-ground"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Melbourne Cricket Ground"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/venues",
+                "name": "Venues",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Melbourne Cricket Ground",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Toorak Park — AFL/VFL Venue Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues/toorak-park"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Toorak Park"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/venues",
+                "name": "Venues",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Toorak Park",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Toorak Park — AFL/VFL Venue Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues/toorak-park"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Toorak Park"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/venues",
+                "name": "Venues",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Toorak Park",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Corio Oval — AFL/VFL Venue Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues/corio-oval"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Corio Oval"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/venues",
+                "name": "Venues",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Corio Oval",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Corio Oval — AFL/VFL Venue Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/venues/corio-oval"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Corio Oval"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/venues",
+                "name": "Venues",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Corio Oval",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "coaches-index",
+      "path": "/coaches",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Coaches"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Coaches"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "coach-dan-minogue",
+      "path": "/coaches/dan-minogue-20",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Dan Minogue — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/dan-minogue-20"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Dan Minogue"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Dan Minogue",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/dan-minogue-20#coach",
+            "@type": "Person",
+            "birthDate": "1891-09-04",
+            "description": "Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown.",
+            "jobTitle": "Australian rules football coach",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Hawthorn",
+                "url": "http://10.0.40.100:8090/clubs/hawthorn"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Carlton",
+                "url": "http://10.0.40.100:8090/clubs/carlton"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "St Kilda",
+                "url": "http://10.0.40.100:8090/clubs/st-kilda"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Fitzroy",
+                "url": "http://10.0.40.100:8090/clubs/fitzroy"
+              }
+            ],
+            "name": "Dan Minogue",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/dan-minogue-3195"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/dan-minogue-20"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Dan Minogue — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/dan-minogue-20"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Dan Minogue"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Dan Minogue",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/dan-minogue-20#coach",
+            "@type": "Person",
+            "birthDate": "1891-09-04",
+            "description": "Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown.",
+            "jobTitle": "Australian rules football coach",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Hawthorn",
+                "url": "http://10.0.40.100:8090/clubs/hawthorn"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Carlton",
+                "url": "http://10.0.40.100:8090/clubs/carlton"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "St Kilda",
+                "url": "http://10.0.40.100:8090/clubs/st-kilda"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Fitzroy",
+                "url": "http://10.0.40.100:8090/clubs/fitzroy"
+              }
+            ],
+            "name": "Dan Minogue",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/dan-minogue-3195"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/dan-minogue-20"
+          }
+        ]
+      }
+    },
+    {
+      "route": "coach-dan-minogue-geelong",
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Dan Minogue — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/dan-minogue-20"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Dan Minogue"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Dan Minogue",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/dan-minogue-20#coach",
+            "@type": "Person",
+            "birthDate": "1891-09-04",
+            "description": "Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown.",
+            "jobTitle": "Australian rules football coach",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Hawthorn",
+                "url": "http://10.0.40.100:8090/clubs/hawthorn"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Carlton",
+                "url": "http://10.0.40.100:8090/clubs/carlton"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "St Kilda",
+                "url": "http://10.0.40.100:8090/clubs/st-kilda"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Fitzroy",
+                "url": "http://10.0.40.100:8090/clubs/fitzroy"
+              }
+            ],
+            "name": "Dan Minogue",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/dan-minogue-3195"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/dan-minogue-20"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Dan Minogue — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/dan-minogue-20"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Dan Minogue"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Dan Minogue",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/dan-minogue-20#coach",
+            "@type": "Person",
+            "birthDate": "1891-09-04",
+            "description": "Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown.",
+            "jobTitle": "Australian rules football coach",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Hawthorn",
+                "url": "http://10.0.40.100:8090/clubs/hawthorn"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Carlton",
+                "url": "http://10.0.40.100:8090/clubs/carlton"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "St Kilda",
+                "url": "http://10.0.40.100:8090/clubs/st-kilda"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Fitzroy",
+                "url": "http://10.0.40.100:8090/clubs/fitzroy"
+              }
+            ],
+            "name": "Dan Minogue",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/dan-minogue-3195"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/dan-minogue-20"
+          }
+        ]
+      }
+    },
+    {
+      "route": "coach-dan-minogue-unknown-opponent",
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Dan Minogue — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/dan-minogue-20"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Dan Minogue"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Dan Minogue",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/dan-minogue-20#coach",
+            "@type": "Person",
+            "birthDate": "1891-09-04",
+            "description": "Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown.",
+            "jobTitle": "Australian rules football coach",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Hawthorn",
+                "url": "http://10.0.40.100:8090/clubs/hawthorn"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Carlton",
+                "url": "http://10.0.40.100:8090/clubs/carlton"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "St Kilda",
+                "url": "http://10.0.40.100:8090/clubs/st-kilda"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Fitzroy",
+                "url": "http://10.0.40.100:8090/clubs/fitzroy"
+              }
+            ],
+            "name": "Dan Minogue",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/dan-minogue-3195"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/dan-minogue-20"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Dan Minogue — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/dan-minogue-20"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Dan Minogue"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Dan Minogue",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/dan-minogue-20#coach",
+            "@type": "Person",
+            "birthDate": "1891-09-04",
+            "description": "Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown.",
+            "jobTitle": "Australian rules football coach",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Hawthorn",
+                "url": "http://10.0.40.100:8090/clubs/hawthorn"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Carlton",
+                "url": "http://10.0.40.100:8090/clubs/carlton"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "St Kilda",
+                "url": "http://10.0.40.100:8090/clubs/st-kilda"
+              },
+              {
+                "@type": "SportsTeam",
+                "name": "Fitzroy",
+                "url": "http://10.0.40.100:8090/clubs/fitzroy"
+              }
+            ],
+            "name": "Dan Minogue",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/dan-minogue-3195"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/dan-minogue-20"
+          }
+        ]
+      }
+    },
+    {
+      "route": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Josh Carr — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/josh-carr-243"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Josh Carr"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Josh Carr",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/josh-carr-243#coach",
+            "@type": "Person",
+            "birthDate": "1980-04-29",
+            "description": "Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.",
+            "jobTitle": "Australian rules football coach",
+            "name": "Josh Carr",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/josh-carr-7855"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/josh-carr-243"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Josh Carr — VFL/AFL Coaching Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/josh-carr-243"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Josh Carr"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/coaches",
+                "name": "Coaches",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Josh Carr",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/coaches/josh-carr-243#coach",
+            "@type": "Person",
+            "birthDate": "1980-04-29",
+            "description": "Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.",
+            "jobTitle": "Australian rules football coach",
+            "name": "Josh Carr",
+            "sameAs": [
+              "http://10.0.40.100:8090/players/josh-carr-7855"
+            ],
+            "url": "http://10.0.40.100:8090/coaches/josh-carr-243"
+          }
+        ]
+      }
+    },
+    {
+      "route": "coach-compare-landing",
+      "path": "/coaches/compare",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "coach-compare-unselected",
+      "path": "/coaches/compare?a=1",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "coach-compare-compared",
+      "path": "/coaches/compare?a=1&b=3",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Mick Malthouse vs Kevin Sheedy — Coach Comparison | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare?a=1&b=3"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Mick Malthouse v Kevin Sheedy"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Mick Malthouse vs Kevin Sheedy — Coach Comparison | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare?a=1&b=3"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Mick Malthouse v Kevin Sheedy"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "coach-compare-same",
+      "path": "/coaches/compare?a=1&b=1",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "coach-compare-invalid",
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Compare AFL & VFL Coaches | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/coaches/compare"
+        ],
+        "robots": [
+          "noindex, follow"
+        ],
+        "h1": [
+          "Compare coaches"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL & VFL Statistics, Records and Match History | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Every player. Every game. Since 1897."
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/#website",
+            "@type": "WebSite",
+            "alternateName": "Australian Football Database",
+            "description": "Every VFL/AFL player, club, season, match and record since 1897. Career statistics, ladders, finals, Brownlow Medal counts, awards, the draft and venue history — with AFLW covered separately.",
+            "inLanguage": "en-AU",
+            "name": "AFLDB",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "query-input": "required name=search_term_string",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "http://10.0.40.100:8090/search?q={search_term_string}"
+              }
+            },
+            "publisher": {
+              "@id": "http://10.0.40.100:8090/#organization",
+              "@type": "Organization",
+              "name": "AFLDB",
+              "url": "http://10.0.40.100:8090/"
+            },
+            "url": "http://10.0.40.100:8090/"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Martin Leslie — AFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Martin Leslie",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/martin-leslie-9175#player",
+            "@type": "Person",
+            "birthDate": "1962-11-17",
+            "description": "Martin Leslie played 107 AFL games (1989–1995), kicking 11 goals, polling 7 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Brisbane Bears",
+                "url": "http://10.0.40.100:8090/clubs/brisbane-bears"
+              }
+            ],
+            "name": "Martin Leslie",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Martin Leslie career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/martin-leslie-9175"
+          }
+        ]
+      }
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Jack Dyer — VFL Stats, Games & Career Record | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "Jack Dyer",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://10.0.40.100:8090/players/jack-dyer-6244#player",
+            "@type": "Person",
+            "birthDate": "1913-11-15",
+            "description": "Jack Dyer played 311 VFL games (1931–1949), kicking 443 goals, winning 2 premierships, polling 86 Brownlow votes. Full season-by-season statistics, match log, honours and Brownlow record.",
+            "jobTitle": "Australian rules footballer",
+            "memberOf": [
+              {
+                "@type": "SportsTeam",
+                "name": "Richmond",
+                "url": "http://10.0.40.100:8090/clubs/richmond"
+              }
+            ],
+            "name": "Jack Dyer",
+            "subjectOf": {
+              "@type": "Dataset",
+              "isPartOf": {
+                "@id": "http://10.0.40.100:8090/#website"
+              },
+              "name": "Jack Dyer career statistics"
+            },
+            "url": "http://10.0.40.100:8090/players/jack-dyer-6244"
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-martin-leslie",
+      "path": "/players/martin-leslie-9175/matches",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Martin Leslie — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/martin-leslie-9175/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Martin Leslie — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/martin-leslie-9175",
+                "name": "Martin Leslie",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "matches-jack-dyer",
+      "path": "/players/jack-dyer-6244/matches",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "Jack Dyer — Complete Match Log | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/players/jack-dyer-6244/matches"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Jack Dyer — Match Log"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players",
+                "name": "Players",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/players/jack-dyer-6244",
+                "name": "Jack Dyer",
+                "position": 3
+              },
+              {
+                "@type": "ListItem",
+                "name": "Match log",
+                "position": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft",
+      "path": "/draft",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "AFL Draft History — Every Pick by Year, Draft and Club | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Draft"
+        ],
+        "jsonLd": []
+      }
+    },
+    {
+      "route": "draft-1986",
+      "path": "/draft/1986",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1986 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1986"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1986 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1986",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "draft-1996",
+      "path": "/draft/1996",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "classic": {
+        "status": 200,
+        "location": null,
+        "titles": [
+          "1996 AFL Draft & Trade Period — National, Rookie and Trade Selections | AFLDB"
+        ],
+        "canonical": [
+          "http://10.0.40.100:8090/draft/1996"
+        ],
+        "robots": [
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "1996 AFL Draft & Trade Period"
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/",
+                "name": "AFLDB",
+                "position": 1
+              },
+              {
+                "@type": "ListItem",
+                "item": "http://10.0.40.100:8090/draft",
+                "name": "Draft",
+                "position": 2
+              },
+              {
+                "@type": "ListItem",
+                "name": "1996",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "route": "unmatched",
+      "path": "/afldb-design-check-404",
+      "design": "dev-3100",
+      "equal": {
+        "status": true,
+        "location": true,
+        "titles": true,
+        "canonical": true,
+        "robots": true,
+        "h1": true,
+        "jsonLd": true
+      },
+      "h1Single": true,
+      "ok": true,
+      "dev-3100": {
+        "status": 404,
+        "location": null,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      },
+      "classic": {
+        "status": 404,
+        "location": null,
+        "titles": [
+          "Page not found | AFLDB"
+        ],
+        "canonical": [],
+        "robots": [
+          "noindex",
+          "noindex, nofollow"
+        ],
+        "h1": [
+          "Page not found"
+        ],
+        "jsonLd": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# DEV E8 plan 5.4 items 2-4 with Stats Desk, ISSUE-388 P3, driver dev-deploy-host.sh isr against http://localhost:3100 (release a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba)
+item 2: /seasons/1964 PASS [1,2,3,4]; /clubs/fitzroy PASS [1,2,3,4]
+item 3: PASS (/seasons/1964 PASS; /clubs/fitzroy PASS); item 4 (joe-poulter-7380): PASS
+preview banner on /: 1, design witness on /: 1, page-body witness on /: 1; blocked 0
+cookies: [{"name":"afldb_design_preview","httpOnly":true,"secure":false,"sameSite":"Lax","path":"/","expires":"set"},{"name":"__prerender_bypass","httpOnly":true,"secure":true,"sameSite":"None","path":"/","expires":-1}]

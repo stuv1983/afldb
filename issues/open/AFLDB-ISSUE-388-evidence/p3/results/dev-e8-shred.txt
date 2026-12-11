@@ -1,0 +1,5 @@
+# DEV E8 shred of the admin 21 secrets and browser state, ISSUE-388 P3, driver dev-deploy-host.sh shred at 2026-12-11T08:05:15Z (rc 0)
+secret dir: absent
+browser state: absent
+test-results: absent
+trace, video, HAR, state or admin.* files under out/: 0

@@ -1,0 +1,2 @@
+# DEV E8 plan 5.4 item 3 after the 3600 s window with Stats Desk, ISSUE-388 P3, driver dev-deploy-host.sh after-window at 08:04:34Z (item 3 at 07:02:34Z)
+item 3 after window: PASS (repeated: /seasons/1964; not repeated, on-disk checked: /clubs/fitzroy PASS); blocked 0

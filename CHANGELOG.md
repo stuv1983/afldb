@@ -15,6 +15,15 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P3: design presentations of the seasons, clubs, venues and coaches pages (11 December 2026; PR #62 merged as `a3dd404c`, deployed to DEV)
+
+- `/seasons`, `/seasons/[year]`, `/clubs`, `/clubs/[slug]`, `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]` and `/coaches/compare` now have Footy Record, Stats Desk and Club Archive presentations:
+  - Club Archive groups a club's seasons into era blocks under each historical identity; each era heading links that identity; on phones the club's season history becomes season cards, and below 900 px wide tables pin their row headers;
+  - not-recorded cells keep NULL-versus-zero semantics, Brownlow cells keep Classic's exact text, and row order follows Classic;
+  - the compare pages and some shared boards (crowd records, venue leaders, coach biggest wins and losses) reuse Classic's views whole.
+- Classic is unchanged apart from two declared differences: one extra stylesheet link per page, and one fewer async chunk script on `/seasons/[year]` (the bundler folded a client chunk into the page chunk; same code).
+- No design is ready, so none is selectable as the live design yet; the designs are visible only through the admin preview. DEV serves Classic from release `a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba`. Production is unchanged.
+
 ### ISSUE-388 P2: design presentations of the home, player, match-log and draft pages (10-11 December 2026; PR #59 merged as `ae697d89`, deployed to DEV)
 
 - `/`, `/players/[slug]`, `/players/[slug]/matches`, `/draft` and `/draft/[year]` now have Footy Record, Stats Desk and Club Archive presentations:
