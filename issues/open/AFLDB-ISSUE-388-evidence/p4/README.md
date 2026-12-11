@@ -55,7 +55,7 @@ Earlier builds (read from each workspace before deletion): run 1 at `34a3a72b` c
 | E2 | Tests | **PASS (focused).** Closure re-check 3 (independent): typecheck clean; focused 1142/1142 (9 files); lint gate 338/43 (baseline) | returns 23, 31, 38, 40 |
 | E3-E7, E9 | Captures, parity, tables, not-recorded and zero, live-path proof, round asides | **PASS** on the final FR, SD and CA builds (7i P4-FINAL): overflow 0 on cand, fr, sd and ca; frfit 1440 0 failures; `site-design-check` PASS on fr, sd, ca and cand, 4 workers each; body/seo differences only the five route-level 404s x 3 designs (error shell harness limit S4a-F-004). **E7 on the DEV cluster PASS** (7i P4-DEV): release route table identical to loopback base and final cand; `site-design-check` Classic (spare slug `leo-ryan-8605`); body witness 80 routes, 0 failing; seo-compare 84/89 EQUAL, the five 404s equal in every field | `results/final-*`, `results/dev-e7-*` |
 | E8 | 5.4 items 1-5 and 5.5 with Stats Desk | **Loopback skipped (owner ruling).** **PASS on the DEV cluster** (11 Dec 18:58-20:02Z): witnesses `/seasons/1964`, `/clubs/fitzroy`, `/brownlow/2003`; cold slug `rod-vernon-11192`; after-window repeat PASS; preview 8/8 and sign-out 1/1 (see "E8 on DEV") | `results/dev-e8-*` |
-| E10 | Closure, PR, review, DEV deploy, owner eyeball | Closure PASS (returns 23, 31, 38, 40). End-gate review BLOCKED on R10-388-01 (HIGH), fixed `c8db9268` and re-checked. Merged `03411d33`; DEV deploy exit 0; E7 and E8 on the DEV cluster; tagged rows and every P4 DEV-host workspace cleaned up. **Open (owner): contact-sheet acceptance (`EYEBALL-20261212.md`), admin 21 deactivation, and the rulings P4-E1-LAYOUT, V-SD-02 and V-FR-01 / R10-388-02** | — |
+| E10 | Closure, PR, review, DEV deploy, owner eyeball | Closure PASS (returns 23, 31, 38, 40). End-gate review BLOCKED on R10-388-01 (HIGH), fixed `c8db9268` and re-checked. Merged `03411d33`; DEV deploy exit 0; E7 and E8 on the DEV cluster; tagged rows and every P4 DEV-host workspace cleaned up. **PASS (12 Dec 2026): the owner accepted the contact sheets (`EYEBALL-20261212.md`) and deactivated admin 21 (audit and census below); P4 EXITED.** Still open (owner, not exit criteria): the rulings P4-E1-LAYOUT, V-SD-02 and V-FR-01 / R10-388-02 | — |
 
 ## E8 on DEV
 
@@ -95,12 +95,18 @@ Owner: "reactivated admin 21 on DEV" (12 Dec 2026). Read-only censuses on `afldb
 | Reset (repository tool on the existing id 21) | 18:58:16Z | enabled | 87 / 0 / 0 | tool rc 0, 1 ready line | `results/dev-e8-reset.txt` |
 | After the sign-ins, before revocation | 20:02:46Z | enabled | 91 / 3 / 3 | — | `results/dev-e8-admin-sessions-revoke.json` (`before`) |
 | After revoking 3 | 20:02:46Z | enabled | 91 / 0 / 0 | after-revoke PASS | `results/dev-e8-census-after-revoke.json` |
+| First after-deactivation check | 20:20:31Z | enabled (the owner's first deactivation had not saved) | 91 / 0 / 0 | after-deactivation **FAIL**; exit held | `results/dev-admin21-census-before-deactivation.json` |
+| After the owner's deactivation | 20:21:11Z | **disabled** (`disabledAt` 20:20:45.075Z) | 91 / 0 / 0 | after-deactivation PASS | `results/dev-admin21-census-after-deactivation.json` |
 
 Four sign-ins (ISR proof, preview setup, sign-out setup, after-window); audit `admin.login` 87 → 91, `admin.logout` 8 → 9,
 `settings.design_preview_started` 158 → 165, `settings.design_preview_ended` 24 → 27. The password, TOTP secret, reset output,
 address file and browser state were shredded at 20:02:46Z and proven absent (`results/dev-e8-shred.txt`, rc 0), then the
-workspace was deleted. **Admin 21 is NOT deactivated:** self-deactivation is refused and scripting under the owner's account is
-forbidden, so the owner deactivates it in `/admin/admins`.
+workspace was deleted. Self-deactivation is refused and scripting under the owner's account is forbidden, so the owner
+deactivated admin 21 in `/admin/admins` (12 Dec 2026): audit row 1497 `admin.deactivated` 20:20:45.075Z, actor user 4 (the
+owner's account), target id 21, 0 sessions revoked; the reactivation was audit row 1481 `admin.reactivated` 18:57:16.598Z by the
+same actor (`results/dev-admin21-audit-lifecycle.json`, read-only, keys and numbers only). Read-only census `after-deactivation`
+PASS 20:21:11Z: disabled, 91 sessions, 0 not revoked, 0 active, audit kept. A first check at 20:20:31Z, 14 s before that audit
+row, still read the account enabled and held the exit until the owner deactivated it again.
 
 ## Tagged search rows
 
