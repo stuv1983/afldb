@@ -1,0 +1,5314 @@
+{
+  "at": "2026-12-11T09:11:45.103Z",
+  "group": "all",
+  "cand": {
+    "base": "http://127.0.0.1:3891",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/d759cfbaf1e91730.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 2543,
+        "decodedBytes": 24640,
+        "decodedSha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+      },
+      {
+        "href": "/_next/static/[hashed]/6c3283cb26af5c88.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5951,
+        "decodedBytes": 49915,
+        "decodedSha256": "bc7b42de6c90378c76445e373703dbc8f971159449844520ec728ba26dd24ac9"
+      },
+      {
+        "href": "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5780,
+        "decodedBytes": 51739,
+        "decodedSha256": "995a41ed4a505ce7f48c8cd9f73f1d8a6cc9196198da0411f3818dd6c0c852ce"
+      },
+      {
+        "href": "/_next/static/[hashed]/24bea70f799740ed.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 6459,
+        "decodedBytes": 54538,
+        "decodedSha256": "ebb8a2cb89ad6e732f0056dac792a4a3d201732647312c021143dfc0239f53d4"
+      },
+      {
+        "href": "/_next/static/[hashed]/eecc51a1432f7bb7.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 7753,
+        "decodedBytes": 36587,
+        "decodedSha256": "83a0ff2bd3e8637a956c612fbba2bcd6aea95f3642fba24858e6d7bb47e291c9"
+      }
+    ],
+    "totalTransferred": 28486,
+    "totalDecoded": 217419,
+    "routes": {
+      "/": {
+        "name": "home",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons": {
+        "name": "seasons-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons?year_min=1990": {
+        "name": "seasons-year-min",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons?league=AFL&year_max=1950": {
+        "name": "seasons-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons/1964": {
+        "name": "season-1964",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 20,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/seasons/%5Byear%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons/1911": {
+        "name": "season-1911",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/seasons/%5Byear%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons/1999": {
+        "name": "season-1999",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 27,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/seasons/%5Byear%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs": {
+        "name": "clubs-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/fitzroy": {
+        "name": "club-fitzroy",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 29,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/footscray": {
+        "name": "club-footscray",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 29,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/kangaroos": {
+        "name": "club-kangaroos",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 28,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/brisbane-lions": {
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 23,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/sydney": {
+        "name": "club-sydney",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 32,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/western-bulldogs": {
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 28,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/university": {
+        "name": "club-university",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 20,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare": {
+        "name": "club-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton": {
+        "name": "club-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=collingwood": {
+        "name": "club-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=carlton": {
+        "name": "club-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+        "name": "club-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues": {
+        "name": "venues-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues?q=zzzzqx": {
+        "name": "venues-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues/melbourne-cricket-ground": {
+        "name": "venue-mcg",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/venues/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues/toorak-park": {
+        "name": "venue-toorak-park",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/venues/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues/corio-oval": {
+        "name": "venue-corio-oval",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/venues/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches": {
+        "name": "coaches-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 17,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/coaches/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/dan-minogue-20": {
+        "name": "coach-dan-minogue",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=geelong": {
+        "name": "coach-dan-minogue-geelong",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+        "name": "coach-dan-minogue-unknown-opponent",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 16,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/josh-carr-243": {
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare": {
+        "name": "coach-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1": {
+        "name": "coach-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1&b=3": {
+        "name": "coach-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1&b=1": {
+        "name": "coach-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1&b=2147483647": {
+        "name": "coach-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/martin-leslie-9175": {
+        "name": "player-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 22,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/jack-dyer-6244": {
+        "name": "player-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/martin-leslie-9175/matches": {
+        "name": "matches-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/jack-dyer-6244/matches": {
+        "name": "matches-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/draft": {
+        "name": "draft",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/draft/1986": {
+        "name": "draft-1986",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/draft/1996": {
+        "name": "draft-1996",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/afldb-design-check-404": {
+        "name": "unmatched",
+        "status": 404,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 15,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records": {
+        "name": "records-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 15,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals": {
+        "name": "record-most-goals",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-brownlow-votes": {
+        "name": "record-most-brownlow-votes",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals-in-a-game": {
+        "name": "record-most-goals-in-a-game",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-disposals-in-a-game": {
+        "name": "record-most-disposals-in-a-game",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals-in-a-season": {
+        "name": "record-most-goals-in-a-season",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals?club=collingwood": {
+        "name": "record-most-goals-club",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals?q=zzzzqx": {
+        "name": "record-most-goals-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/not-a-record-zz": {
+        "name": "record-unknown",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 7,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/after-the-siren": {
+        "name": "records-after-siren",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/after-the-siren/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/coaches": {
+        "name": "records-coaches",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/coaches/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/family": {
+        "name": "records-family",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/family/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/father-son": {
+        "name": "records-father-son",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/father-son/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/first-kick-goal": {
+        "name": "records-first-kick-goal",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/first-kick-goal?club=geelong": {
+        "name": "records-first-kick-goal-geelong",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/first-kick-goal?q=zzzzqx": {
+        "name": "records-first-kick-goal-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards": {
+        "name": "awards-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 16,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/awards/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star": {
+        "name": "award-rising-star",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/coleman": {
+        "name": "award-coleman",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/22-under-22": {
+        "name": "award-22-under-22",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star?q=zzzzqx": {
+        "name": "award-rising-star-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/not-an-award-zz": {
+        "name": "award-unknown",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 7,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star/2013": {
+        "name": "award-season-rising-star-2013",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star/2026": {
+        "name": "award-season-rising-star-2026",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/22-under-22/2026": {
+        "name": "award-season-22-under-22-2026",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/aflca-best-young-player/2025": {
+        "name": "award-season-aflca-best-young-player-2025",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star/1900": {
+        "name": "award-season-unknown-1900",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 7,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow": {
+        "name": "brownlow-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow?club=collingwood": {
+        "name": "brownlow-index-club",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow?lq=zzzzqx": {
+        "name": "brownlow-index-leaders-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow?q=zzzzqx": {
+        "name": "brownlow-index-winners-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/2003": {
+        "name": "brownlow-2003",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/brownlow/%5Byear%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/2026": {
+        "name": "brownlow-2026",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/brownlow/%5Byear%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/1924": {
+        "name": "brownlow-1924",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/brownlow/%5Byear%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/1942": {
+        "name": "brownlow-1942-no-medal",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/hall-of-fame": {
+        "name": "hall-of-fame",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/hall-of-fame?q=zzzzqx": {
+        "name": "hall-of-fame-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/honour-teams/afl-vfl-team-of-the-century": {
+        "name": "honour-team-afl-vfl-century",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/honour-teams/%5Bslug%5D/page.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/honour-teams/queensland-team-of-the-20th-century": {
+        "name": "honour-team-queensland-20th",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/honour-teams/%5Bslug%5D/page.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/honour-teams/not-a-team-zz": {
+        "name": "honour-team-unknown",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/dick-reynolds-3786": {
+        "name": "profile-dick-reynolds-no-medal",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/scott-pendlebury-11724": {
+        "name": "profile-scott-pendlebury-polled-0",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/patrick-voss-10252": {
+        "name": "profile-patrick-voss-first-kick-aside",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217419,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/6c3283cb26af5c88.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 22,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      }
+    }
+  },
+  "base": {
+    "base": "http://127.0.0.1:3892",
+    "sheets": [
+      {
+        "href": "/_next/static/[hashed]/d759cfbaf1e91730.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 2543,
+        "decodedBytes": 24640,
+        "decodedSha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+      },
+      {
+        "href": "/_next/static/[hashed]/9f29b273668245e5.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5951,
+        "decodedBytes": 49897,
+        "decodedSha256": "efdbcb0fb0f22fc788f3060563343f38d946996e7902e75bcd33c5af9a28dc2f"
+      },
+      {
+        "href": "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 5780,
+        "decodedBytes": 51739,
+        "decodedSha256": "995a41ed4a505ce7f48c8cd9f73f1d8a6cc9196198da0411f3818dd6c0c852ce"
+      },
+      {
+        "href": "/_next/static/[hashed]/24bea70f799740ed.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 6459,
+        "decodedBytes": 54538,
+        "decodedSha256": "ebb8a2cb89ad6e732f0056dac792a4a3d201732647312c021143dfc0239f53d4"
+      },
+      {
+        "href": "/_next/static/[hashed]/eecc51a1432f7bb7.css",
+        "status": 200,
+        "encoding": "gzip",
+        "transferredBytes": 7753,
+        "decodedBytes": 36587,
+        "decodedSha256": "83a0ff2bd3e8637a956c612fbba2bcd6aea95f3642fba24858e6d7bb47e291c9"
+      }
+    ],
+    "totalTransferred": 28486,
+    "totalDecoded": 217401,
+    "routes": {
+      "/": {
+        "name": "home",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 17,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons": {
+        "name": "seasons-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons?year_min=1990": {
+        "name": "seasons-year-min",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons?league=AFL&year_max=1950": {
+        "name": "seasons-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons/1964": {
+        "name": "season-1964",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/seasons/%5Byear%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons/1911": {
+        "name": "season-1911",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/seasons/%5Byear%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/seasons/1999": {
+        "name": "season-1999",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 27,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/seasons/%5Byear%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs": {
+        "name": "clubs-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/fitzroy": {
+        "name": "club-fitzroy",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 29,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/footscray": {
+        "name": "club-footscray",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 28,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/kangaroos": {
+        "name": "club-kangaroos",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 27,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/brisbane-lions": {
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 23,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/sydney": {
+        "name": "club-sydney",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 33,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/western-bulldogs": {
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 28,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/university": {
+        "name": "club-university",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/clubs/%5Bslug%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare": {
+        "name": "club-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton": {
+        "name": "club-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=collingwood": {
+        "name": "club-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=carlton": {
+        "name": "club-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+        "name": "club-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues": {
+        "name": "venues-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues?q=zzzzqx": {
+        "name": "venues-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues/melbourne-cricket-ground": {
+        "name": "venue-mcg",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/venues/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues/toorak-park": {
+        "name": "venue-toorak-park",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/venues/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/venues/corio-oval": {
+        "name": "venue-corio-oval",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/venues/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches": {
+        "name": "coaches-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 17,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/coaches/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/dan-minogue-20": {
+        "name": "coach-dan-minogue",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=geelong": {
+        "name": "coach-dan-minogue-geelong",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+        "name": "coach-dan-minogue-unknown-opponent",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/josh-carr-243": {
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 15,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare": {
+        "name": "coach-compare-landing",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1": {
+        "name": "coach-compare-unselected",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1&b=3": {
+        "name": "coach-compare-compared",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1&b=1": {
+        "name": "coach-compare-same",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/coaches/compare?a=1&b=2147483647": {
+        "name": "coach-compare-invalid",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/martin-leslie-9175": {
+        "name": "player-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 22,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/jack-dyer-6244": {
+        "name": "player-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/martin-leslie-9175/matches": {
+        "name": "matches-martin-leslie",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/jack-dyer-6244/matches": {
+        "name": "matches-jack-dyer",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/draft": {
+        "name": "draft",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/draft/1986": {
+        "name": "draft-1986",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/draft/1996": {
+        "name": "draft-1996",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/afldb-design-check-404": {
+        "name": "unmatched",
+        "status": 404,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 15,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records": {
+        "name": "records-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 15,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals": {
+        "name": "record-most-goals",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-brownlow-votes": {
+        "name": "record-most-brownlow-votes",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals-in-a-game": {
+        "name": "record-most-goals-in-a-game",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-disposals-in-a-game": {
+        "name": "record-most-disposals-in-a-game",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals-in-a-season": {
+        "name": "record-most-goals-in-a-season",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals?club=collingwood": {
+        "name": "record-most-goals-club",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/most-goals?q=zzzzqx": {
+        "name": "record-most-goals-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/not-a-record-zz": {
+        "name": "record-unknown",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 7,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/after-the-siren": {
+        "name": "records-after-siren",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/after-the-siren/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/coaches": {
+        "name": "records-coaches",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/coaches/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/family": {
+        "name": "records-family",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/family/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/father-son": {
+        "name": "records-father-son",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/records/father-son/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/first-kick-goal": {
+        "name": "records-first-kick-goal",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/first-kick-goal?club=geelong": {
+        "name": "records-first-kick-goal-geelong",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/records/first-kick-goal?q=zzzzqx": {
+        "name": "records-first-kick-goal-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards": {
+        "name": "awards-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 16,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/awards/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star": {
+        "name": "award-rising-star",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/coleman": {
+        "name": "award-coleman",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/22-under-22": {
+        "name": "award-22-under-22",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star?q=zzzzqx": {
+        "name": "award-rising-star-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/not-an-award-zz": {
+        "name": "award-unknown",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 7,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star/2013": {
+        "name": "award-season-rising-star-2013",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star/2026": {
+        "name": "award-season-rising-star-2026",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/22-under-22/2026": {
+        "name": "award-season-22-under-22-2026",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/aflca-best-young-player/2025": {
+        "name": "award-season-aflca-best-young-player-2025",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/awards/rising-star/1900": {
+        "name": "award-season-unknown-1900",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 7,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow": {
+        "name": "brownlow-index",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow?club=collingwood": {
+        "name": "brownlow-index-club",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow?lq=zzzzqx": {
+        "name": "brownlow-index-leaders-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow?q=zzzzqx": {
+        "name": "brownlow-index-winners-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/2003": {
+        "name": "brownlow-2003",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/brownlow/%5Byear%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/2026": {
+        "name": "brownlow-2026",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/brownlow/%5Byear%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/1924": {
+        "name": "brownlow-1924",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 19,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/brownlow/%5Byear%5D/page.js",
+          "app/error.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/brownlow/1942": {
+        "name": "brownlow-1942-no-medal",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 11,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/hall-of-fame": {
+        "name": "hall-of-fame",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/hall-of-fame?q=zzzzqx": {
+        "name": "hall-of-fame-empty",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/honour-teams/afl-vfl-team-of-the-century": {
+        "name": "honour-team-afl-vfl-century",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/honour-teams/%5Bslug%5D/page.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/honour-teams/queensland-team-of-the-20th-century": {
+        "name": "honour-team-queensland-20th",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 18,
+        "chunkCount": 9,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/honour-teams/%5Bslug%5D/page.js",
+          "app/layout.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/honour-teams/not-a-team-zz": {
+        "name": "honour-team-unknown",
+        "status": 404,
+        "stylesheetLinks": 0,
+        "totalTransferred": 0,
+        "totalDecoded": 0,
+        "hrefs": [],
+        "scriptTags": 10,
+        "chunkCount": 5,
+        "chunks": [
+          "3794.js",
+          "4bd1b696.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/dick-reynolds-3786": {
+        "name": "profile-dick-reynolds-no-medal",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/scott-pendlebury-11724": {
+        "name": "profile-scott-pendlebury-polled-0",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      },
+      "/players/patrick-voss-10252": {
+        "name": "profile-patrick-voss-first-kick-aside",
+        "status": 200,
+        "stylesheetLinks": 5,
+        "totalTransferred": 28486,
+        "totalDecoded": 217401,
+        "hrefs": [
+          "/_next/static/[hashed]/d759cfbaf1e91730.css",
+          "/_next/static/[hashed]/9f29b273668245e5.css",
+          "/_next/static/[hashed]/9a4b469714fb9f0c.css",
+          "/_next/static/[hashed]/24bea70f799740ed.css",
+          "/_next/static/[hashed]/eecc51a1432f7bb7.css"
+        ],
+        "scriptTags": 21,
+        "chunkCount": 10,
+        "chunks": [
+          "3003.js",
+          "3794.js",
+          "4bd1b696.js",
+          "8500.js",
+          "app/error.js",
+          "app/layout.js",
+          "app/players/%5Bslug%5D/page.js",
+          "main-app.js",
+          "polyfills.js",
+          "webpack.js"
+        ]
+      }
+    }
+  },
+  "addedTransferred": 0,
+  "addedDecoded": 18,
+  "perRouteLinks": [
+    {
+      "path": "/",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 17,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/seasons",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/seasons?year_min=1990",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/seasons?league=AFL&year_max=1950",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/seasons/1964",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 20,
+      "scriptsBase": 21,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/seasons/1911",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 21,
+      "scriptsBase": 21,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/seasons/1999",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 27,
+      "scriptsBase": 27,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/fitzroy",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 29,
+      "scriptsBase": 29,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/footscray",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 29,
+      "scriptsBase": 28,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/kangaroos",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 28,
+      "scriptsBase": 27,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/brisbane-lions",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 23,
+      "scriptsBase": 23,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/sydney",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 32,
+      "scriptsBase": 33,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/western-bulldogs",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 28,
+      "scriptsBase": 28,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/university",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 20,
+      "scriptsBase": 21,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/compare",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/compare?club1=carlton",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/venues",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/venues?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/venues/melbourne-cricket-ground",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 19,
+      "scriptsBase": 19,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/venues/toorak-park",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 19,
+      "scriptsBase": 19,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/venues/corio-oval",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 19,
+      "scriptsBase": 19,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 17,
+      "scriptsBase": 17,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/dan-minogue-20",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 11,
+      "scriptsBase": 11,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 11,
+      "scriptsBase": 11,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 16,
+      "scriptsBase": 11,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/josh-carr-243",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 11,
+      "scriptsBase": 15,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/compare",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/compare?a=1",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/compare?a=1&b=3",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/compare?a=1&b=1",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/martin-leslie-9175",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 22,
+      "scriptsBase": 22,
+      "chunksCand": 10,
+      "chunksBase": 10,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/jack-dyer-6244",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 21,
+      "scriptsBase": 21,
+      "chunksCand": 10,
+      "chunksBase": 10,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/martin-leslie-9175/matches",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/jack-dyer-6244/matches",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/draft",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/draft/1986",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/draft/1996",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/afldb-design-check-404",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 15,
+      "scriptsBase": 15,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 15,
+      "scriptsBase": 15,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-goals",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 11,
+      "scriptsBase": 11,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-brownlow-votes",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 11,
+      "scriptsBase": 11,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-goals-in-a-game",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-disposals-in-a-game",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-goals-in-a-season",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-goals?club=collingwood",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/most-goals?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/not-a-record-zz",
+      "cand": 0,
+      "base": 0,
+      "added": 0,
+      "scriptsCand": 7,
+      "scriptsBase": 7,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/after-the-siren",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 18,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/coaches",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 19,
+      "scriptsBase": 19,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/family",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 18,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/father-son",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 18,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/first-kick-goal",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/first-kick-goal?club=geelong",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/records/first-kick-goal?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 16,
+      "scriptsBase": 16,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/rising-star",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/coleman",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/22-under-22",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/rising-star?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/not-an-award-zz",
+      "cand": 0,
+      "base": 0,
+      "added": 0,
+      "scriptsCand": 7,
+      "scriptsBase": 7,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/rising-star/2013",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/rising-star/2026",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/22-under-22/2026",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/aflca-best-young-player/2025",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/awards/rising-star/1900",
+      "cand": 0,
+      "base": 0,
+      "added": 0,
+      "scriptsCand": 7,
+      "scriptsBase": 7,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow?club=collingwood",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow?lq=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 9,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow/2003",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 21,
+      "scriptsBase": 21,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow/2026",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 18,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow/1924",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 19,
+      "scriptsBase": 19,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/brownlow/1942",
+      "cand": 0,
+      "base": 0,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 11,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/hall-of-fame",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/hall-of-fame?q=zzzzqx",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 10,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/honour-teams/afl-vfl-team-of-the-century",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 18,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/honour-teams/queensland-team-of-the-20th-century",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 18,
+      "scriptsBase": 18,
+      "chunksCand": 9,
+      "chunksBase": 9,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/honour-teams/not-a-team-zz",
+      "cand": 0,
+      "base": 0,
+      "added": 0,
+      "scriptsCand": 9,
+      "scriptsBase": 10,
+      "chunksCand": 5,
+      "chunksBase": 5,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/dick-reynolds-3786",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 21,
+      "scriptsBase": 21,
+      "chunksCand": 10,
+      "chunksBase": 10,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/scott-pendlebury-11724",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 21,
+      "scriptsBase": 21,
+      "chunksCand": 10,
+      "chunksBase": 10,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    },
+    {
+      "path": "/players/patrick-voss-10252",
+      "cand": 5,
+      "base": 5,
+      "added": 0,
+      "scriptsCand": 22,
+      "scriptsBase": 21,
+      "chunksCand": 10,
+      "chunksBase": 10,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": []
+    }
+  ],
+  "routesWithAddedLinks": 0,
+  "routesWithScriptOrChunkDifference": [
+    "/",
+    "/seasons/1964",
+    "/clubs/footscray",
+    "/clubs/kangaroos",
+    "/clubs/sydney",
+    "/clubs/university",
+    "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+    "/coaches/josh-carr-243",
+    "/brownlow/1942",
+    "/honour-teams/not-a-team-zz",
+    "/players/patrick-voss-10252"
+  ]
+}

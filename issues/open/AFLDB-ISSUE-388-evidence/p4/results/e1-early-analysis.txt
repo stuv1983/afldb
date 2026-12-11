@@ -1,0 +1,25 @@
+ISSUE-388 P4 E1-early analysis (11 Dec 2026). Base 033347cb BUILD_ID xrtYF7Kmz7BmQZDYJd_Yn; cand 908173f1 BUILD_ID uEr32DLYbE-cPu7FGT2_U; stamp 20261211T0902Z.
+
+1. coach-josh-carr-zero-games (/coaches/josh-carr-243), html-compare RUN 1 (first request of each build after serve): DIFFERENT, scripts cand/base 9/13, status 200/200, chunks 5/5.
+   Line-set difference of the normalised HTML (split at tag boundaries):
+     only in base: <!--$?--> x2, <template id="B:0">, </template>, <template id="B:1">, </template>, <script>requestAnimationFrame(function(){$RT=performance.now()});</script>,
+                   <script>document.querySelectorAll('body link[rel="icon"], body link[rel="apple-touch-icon"]').forEach(...)</script>, <div hidden id="S:1">, the $RB/$RV and $RC streaming runtime scripts, <div hidden id="S:0">, <script>$RC("B:0","S:0")</script>
+     only in cand: <!--$--> x2
+   Reading: the base response streamed its two Suspense boundaries (pending fallbacks B:0 and B:1, resolved by $RC scripts); the candidate response had both boundaries resolved in the first flush. Same content, different flush timing.
+   RUN 2 (immediately after, warm): 89 routes, 0 different, the same route is exactly equal. The cold-render timing difference did not recur.
+
+2. html-compare RUN 2: 89 routes, 0 different; added stylesheet links 0, added script elements 0, added chunks 0, font preloads equal, redirects (both brownlow-medal 308s) equal status and Location. Link counts seen cand/base: 0/0 (404 and 308 routes) and 5/5.
+
+3. css-bytes (both runs identical in sheets): link counts 86 routes measured, 0 with a different cand/base link count. Cand 5 sheets 28486 gz / 217419 decoded; base 5 sheets 28486 gz / 217401 decoded: added sheets 0, added transferred 0, added decoded 18 bytes.
+   Cause: one sheet differs (cand 6c3283cb26af5c88.css 49915 vs base 9f29b273668245e5.css 49897), a single design-scoped rule gains one declaration:
+     .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-ca-classic-table{position:relative;max-width:100%;margin:0 0 1rem;overflow-x:auto}   (cand)
+     .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-ca-classic-table{max-width:100%;margin:0 0 1rem;overflow-x:auto}                    (base)
+   Matches git diff 033347cb..908173f1: src/styles/designs/club-archive.css +1 line. The selector needs .site-design.ds-root.ds-club-archive, which no Classic page has.
+
+4. css-bytes script-element counts are RAW counts (they include the flight-data scripts the baseline normaliser removes, rule R1). They differ cand/base on 8 stable routes (/ 18/17, /seasons/1964 20/21, /clubs/footscray 29/28, /clubs/kangaroos 28/27, /clubs/sydney 32/33, /clubs/university 20/21, /brownlow/1942 10/11, /players/patrick-voss-10252 22/21) plus 2-3 that vary per run (dan-minogue opponent, compare carlton/carlton, honour-teams unknown, josh-carr). Chunk counts equal on every route.
+   Check on the saved raw HTML of both html-compare runs (89 routes each): removing the self.__next_f.push flight scripts, the script-element count is equal cand vs base on 89/89 in run 2 and on 88/89 in run 1 (the exception is the josh-carr streaming case in item 1). Flight payload bytes differ by less than 64 on every route (home: 26925 cand / 26922 base, 5 vs 4 pushes). So the raw differences are flight-stream chunking, not an added script element.
+
+5. classic-font-check: cand and base each 91 routes x 2 widths = 182 pages, 28 design font files known, violations []. Loaded fonts on both: IBM Plex Mono 400/500, IBM Plex Sans 400/500/600, Newsreader 200-800 (the Classic fonts).
+6. overflow cand: 138 page loads, 0 scroll sideways.
+7. search-count tag afldb-issue388-p4: count 0 on afldb_dev.
+8. route tables (npm run build output, 171 lines each): cand vs base IDENTICAL.
