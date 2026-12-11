@@ -63,6 +63,7 @@ P1b is not exited (review, merge, owner eyeball PENDING).** **Rev 16 (10 Dec 202
 | 20 | 11 Dec 2026 | P2 records commit on `claude/issue-388-p2-records` | **Records only; no design change** (owner approvals of 11 Dec, items 1-7) | P2 exit criteria met (owner acceptance of the contact sheets pending): P2-F11 fixed, PR #59 reviewed and merged (`ae697d89`), DEV deploy with E7/E8 on the cluster, visual review with contact sheets, tagged search rows deleted, `doc-index`. 7g gains P2PR-01..08, P2-V and P2-A21. Section 4 P2 row updated. P3 plan DRAFT |
 | 21 | 11 Dec 2026 | P2 exit records commit on `claude/issue-388-p2-exit` | **P2 EXITED; no design change** | Owner: "admin 21 deactivated; contact sheets accepted, exit P2". Contact sheets accepted (E10 met). Admin 21 deactivation confirmed by its audit row and a read-only census. Section 4 P2 row, 7g P2-A21 and the resume point updated |
 | 22 | 11 Dec 2026 | P3 launch-review records commit on `claude/issue-388-p3` | **REVIEWED (P3 launch review PASS-WITH-MED)** | Dispositions R7-388-01..22 in 7h; execution plan sections 8 (amendments) and 9 (authorisation) binding; no stylesheet split in P3 (R7-388-13); consent-declined captures recorded as a departure from 5.6 item 3's wording (R7-388-14) |
+| 23 | 11 Dec 2026 | P3 records commit on `claude/issue-388-p3` | **APPROVED (owner, 11 Dec 2026: "accept P3-F1 as declared difference 8")** | 3.6 gains declared difference (8): Classic `/seasons/[year]` carries one fewer async chunk script (webpack folded the `UnmatchedPlayer` chunk into the season page chunk; same code, nothing added). 7h P3-F1 |
 
 ## 1. Request and decisions
 
@@ -360,6 +361,12 @@ and captures are unchanged (`docs/v2/evidence/app-issues-20261210/i391/`).
 and its six prose cells use `td.wide`; its DOM and captures differ from the P1.0 baseline by exactly that, and the
 design-frame `/privacy` captures in the P1b evidence go stale for that route
 (`docs/v2/evidence/app-issues-20261210/i389/`).
+
+(8) **Rev 23, APPROVED 11 Dec 2026 (owner: "accept P3-F1 as declared difference 8"); in effect from P3:** the Classic
+`/seasons/[year]` pages carry one fewer async chunk script because webpack folded the `UnmatchedPlayer` client chunk into
+the season page chunk. The code is the same, and no script, link or font is added; every other byte of the normalised
+document is equal (`issues/open/AFLDB-ISSUE-388-evidence/p3/results/s4a-html-season-chunk-diagnosis.txt`, 7h P3-F1). E1
+compares the season routes with this difference declared.
 
 Rev 13 (F-001): "Classic gains no font" includes faces matched by name. A design `@font-face` under a family
 Classic loads makes Classic text at that weight use the design file (found at `937fa0e7`: Classic `th` 324.45 vs
@@ -923,7 +930,7 @@ accepted with amendment.
 | P3-S1 | — | S1a `e8d6a1a7` (ten branches, page diff 0 deleted lines, `p3/results/page-diff-S1.txt`), S1b `577f5276` (parity harness, plan section 10), E1-early PASS on the DEV host (`f8e57221` vs `8ef7c1af`: route tables identical, 44/44 HTML equal, no added link/script/font; `p3/results/e1-early-*`) | E1 |
 | P3-S2/S3 | — | FR `beb426a9`, SD `86716d2e`, CA `eed8352e`; manifest and `.ds-fr-fit` CSS test `562e4828`; capture spec `89ba84ff`; kit `f8e57221`. Workers' LOW items accepted: kit `search-log-cleanup --delete 0` allowed (still verifies db, tag, count); kit drops the untagged `/search?q=zzqxv` font-check route; `site-design-capture-p3.ts` 679 lines (test helper over the soft ceiling); CA era blocks keep Classic order within each block, so an interleaved identity's concatenation differs from Classic's single list (declared). CA F-001 (MED, `tests/coaches.test.ts` import chain): transient while designs were half-written; after all three landed the run is green 3 times in a row and FR/CA keep `ClubIdentity` out of the `CoachesIndex` chain; closed | E2 |
 | P3-E2 | — | Focused 8 files 791/791; typecheck clean; lint gate 338/43. Full DB-free run at `562e4828`: 92 failed / 12,760 passed, the same environmental set as P2 (`p3/results/e2-full-vitest.txt`) | E2 |
-| P3-F1 | MED | S4a E1 (`562e4828` vs `8ef7c1af`): Classic `/seasons/{1964,1911,1999}` HTML has one fewer async chunk script (12 vs 13): webpack folded the `UnmatchedPlayer` client chunk into the season page chunk (same code; page chunk 135 → 7,069 bytes); every other byte equal; 41/44 routes equal; no added script, link or font (`p3/results/s4a-html-season-chunk-diagnosis.txt`). Not on 3.6's declared list, and 3.6 says any other difference is a FAIL, so the orchestrator cannot declare it alone: **proposed declared difference 3.6 (8), owner decision PENDING** (asked at the S4b stop). No code or `next.config.ts` change is in scope to force chunk grouping | E1 |
+| P3-F1 | MED | S4a E1 (`562e4828` vs `8ef7c1af`): Classic `/seasons/{1964,1911,1999}` HTML has one fewer async chunk script (12 vs 13): webpack folded the `UnmatchedPlayer` client chunk into the season page chunk (same code; page chunk 135 → 7,069 bytes); every other byte equal; 41/44 routes equal; no added script, link or font (`p3/results/s4a-html-season-chunk-diagnosis.txt`). Not on 3.6's declared list, so it went to the owner. **Accepted by the owner 11 Dec 2026** ("accept P3-F1 as declared difference 8"): recorded as 3.6 (8); E1 on the season routes passes with it declared. No code or `next.config.ts` change | E1 |
 | Resume point | — | **P3 run 1 started 11 Dec 2026.** Launch review PASS-WITH-MED; plan sections 8-9 binding. Next: instance lookup, then S1a | — |
 
 ## 8. Risks
