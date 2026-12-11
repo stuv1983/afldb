@@ -1,0 +1,36 @@
+1440|/records status 200 page 1440/1440 design footy-record id records-index tables 0 
+1440|/records/most-goals status 200 page 1440/1440 design footy-record id record-category tables 1 career:1116/1116 fits
+1440|/records/most-brownlow-votes status 200 page 1440/1440 design footy-record id record-category tables 1 career:1116/1116 fits
+1440|/records/most-goals-in-a-game status 200 page 1440/1440 design footy-record id record-category tables 1 match:1116/1116 fits
+1440|/records/most-disposals-in-a-game status 200 page 1440/1440 design footy-record id record-category tables 1 match:1116/1116 fits
+1440|/records/most-goals-in-a-season status 200 page 1440/1440 design footy-record id record-category tables 1 season:1116/1116 fits
+1440|/records/most-goals?club=collingwood status 200 page 1440/1440 design footy-record id record-category tables 1 career:1116/1116 fits
+1440|/records/most-goals?q=zzzzqx status 200 page 1440/1440 design footy-record id record-category tables 0 
+1440|/records/after-the-siren status 200 page 1440/1440 design footy-record id records-after-siren tables 2 most-attempts:1116/1116 fits most-goals:1116/1116 fits
+1440|/records/coaches status 200 page 1440/1440 design footy-record id records-coaches tables 2 most-games:1116/1116 fits best-win-pct:1116/1116 fits
+1440|/records/family status 200 page 1440/1440 design footy-record id records-family tables 1 families:1116/1116 fits
+1440|/records/father-son status 200 page 1440/1440 design footy-record id records-father-son tables 1 father-son:1116/1116 fits
+1440|/records/first-kick-goal status 200 page 1440/1440 design footy-record id records-first-kick-goal tables 3 players:1116/1116 fits by-club:1116/1116 fits by-decade:1116/1116 fits
+1440|/records/first-kick-goal?club=geelong status 200 page 1440/1440 design footy-record id records-first-kick-goal tables 3 players:1116/1116 fits by-club:1116/1116 fits by-decade:1116/1116 fits
+1440|/records/first-kick-goal?q=zzzzqx status 200 page 1440/1440 design footy-record id records-first-kick-goal tables 3 players:1116/1116 fits by-club:1116/1116 fits by-decade:1116/1116 fits
+1440|/awards status 200 page 1440/1440 design footy-record id awards-index tables 0 
+1440|/awards/rising-star status 200 page 1440/1440 design footy-record id award tables 3 nominations-by-season:1116/1116 fits nominations-by-club:1116/1116 fits winners:1116/1116 fits
+1440|/awards/coleman status 200 page 1440/1440 design footy-record id award tables 2 multiple-winners:1116/1116 fits winners:1116/1116 fits
+1440|/awards/22-under-22 status 200 page 1440/1440 design footy-record id award tables 2 teams-by-season:1116/1116 fits multiple-winners:1116/1116 fits
+1440|/awards/rising-star?q=zzzzqx status 200 page 1440/1440 design footy-record id award tables 2 nominations-by-season:1116/1116 fits nominations-by-club:1116/1116 fits
+1440|/awards/rising-star/2013 status 200 page 1440/1440 design footy-record id award-season tables 2 members:1116/1116 fits nominations:1116/1116 fits
+1440|/awards/rising-star/2026 status 200 page 1440/1440 design footy-record id award-season tables 1 nominations:1116/1116 fits
+1440|/awards/22-under-22/2026 status 200 page 1440/1440 design footy-record id award-season tables 1 members:1116/1116 fits
+1440|/awards/aflca-best-young-player/2025 status 200 page 1440/1440 design footy-record id award-season tables 1 members:1116/1116 fits
+1440|/brownlow status 200 page 1440/1440 design footy-record id brownlow-index tables 3 leaders:1116/1116 fits winners:1116/1116 fits multiple:1116/1116 fits
+1440|/brownlow?club=collingwood status 200 page 1440/1440 design footy-record id brownlow-index tables 3 leaders:1116/1116 fits winners:1116/1116 fits multiple:1116/1116 fits
+1440|/brownlow?lq=zzzzqx status 200 page 1440/1440 design footy-record id brownlow-index tables 2 winners:1116/1116 fits multiple:1116/1116 fits
+1440|/brownlow?q=zzzzqx status 200 page 1440/1440 design footy-record id brownlow-index tables 2 leaders:1116/1116 fits multiple:1116/1116 fits
+1440|/brownlow/2003 status 200 page 1440/1440 design footy-record id brownlow-year tables 1 vote-count:1116/1116 fits
+1440|/brownlow/2026 status 200 page 1440/1440 design footy-record id brownlow-year tables 1 vote-count:1116/1116 fits
+1440|/brownlow/1924 status 200 page 1440/1440 design footy-record id brownlow-year tables 1 vote-count:1116/1116 fits
+1440|/hall-of-fame status 200 page 1440/1440 design footy-record id hall-of-fame tables 2 legends:1116/1116 fits all-inductees:1116/1116 fits
+1440|/hall-of-fame?q=zzzzqx status 200 page 1440/1440 design footy-record id hall-of-fame tables 2 legends:1116/1116 fits all-inductees:1116/1116 fits
+1440|/honour-teams/afl-vfl-team-of-the-century status 200 page 1440/1440 design footy-record id honour-team tables 1 selections:1116/1116 fits
+1440|/honour-teams/queensland-team-of-the-20th-century status 200 page 1440/1440 design footy-record id honour-team tables 1 selections:1116/1116 fits
+blocked 0; failures 0

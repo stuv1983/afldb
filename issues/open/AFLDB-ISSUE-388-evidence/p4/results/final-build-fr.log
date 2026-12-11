@@ -1,0 +1,13 @@
+=== /mnt/ssd/afldb-i388-p4-fr-20261211T1300Z start 2026-12-11T12:32:19Z
+HEAD 2072ee727ca9882708c200be2cd66430b2cb9455
+npm ci start 2026-12-11T12:33:01Z
+build start 2026-12-11T12:33:15Z design=footy-record
+build end 2026-12-11T12:38:25Z BUILD_ID Dw26IDlm0KUCmAsQMwDS3
+site-design.build.json: {
+  "design": "footy-record",
+  "source": "env-unready",
+  "readAt": "2026-12-11T12:33:16.164Z"
+}
+route-table lines: 171
+size: 5.1G
+DONE 2026-12-11T12:38:26Z

@@ -1,0 +1,15 @@
+=== /mnt/ssd/afldb-i388-p4-cand-20261211T1430Z start 2026-12-11T13:36:25Z
+HEAD 1f053d07b46e63e15bdbd480f167f6cbcdf3359a
+npm ci start 2026-12-11T13:37:28Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-11T13:40:07Z design=db
+build end 2026-12-11T13:44:33Z BUILD_ID 0I8FfQt-MjB-4YXtaITtR
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-11T13:40:08.151Z"
+}
+route-table lines: 171
+size: 3.8G
+DONE 2026-12-11T13:44:33Z

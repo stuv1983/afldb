@@ -1,0 +1,8 @@
+1440 2013 now {"client":1114,"scroll":1114} FITS
+1440 2026 now {"client":1114,"scroll":1114} FITS
+1280 2013 now {"client":1114,"scroll":1114} FITS
+1280 2026 now {"client":1114,"scroll":1114} FITS
+1024 2013 now {"client":961,"scroll":1028} OVERFLOW
+1024 2026 now {"client":961,"scroll":1044} OVERFLOW
+900 2013 now {"client":844,"scroll":1028} OVERFLOW
+900 2026 now {"client":844,"scroll":1044} OVERFLOW

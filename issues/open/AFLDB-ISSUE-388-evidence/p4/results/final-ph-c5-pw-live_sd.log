@@ -1,0 +1,54 @@
+
+Running 45 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored light: frames and E3 checks (1.9m)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored dark: frames and E3 checks (1.7m)
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (17.9s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] R9-388-04 filters land on their fragment, /brownlow carries the other form (20.1s)
+  ✓   5 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (26.2s)
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E5 wide tables after a horizontal scroll (390)
+  ✓   7 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic (1.2m)
+  ✓   8 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 round asides equal Classic per row (14.0s)
+  ✓   9 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 cross-route aside: first-kick-goal row equals the profile honour (4.8s)
+  ✓  10 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E9 layout fit: scroll regions, figcaptions, placeholders (1.1m)
+  -  11 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  12 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  13 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  14 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] consent unanswered: banner placement on /brownlow/2003
+  -  15 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] classic tables of the P4 instances read for the design comparison
+  ✓  16 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored light: frames and E3 checks (40.0s)
+  ✓  17 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored dark: frames and E3 checks (42.3s)
+  ✓  18 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (18.3s)
+  ✓  19 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] R9-388-04 filters land on their fragment, /brownlow carries the other form (19.6s)
+  ✓  20 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (9.5s)
+  -  21 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E5 wide tables after a horizontal scroll (390)
+  -  22 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic
+  -  23 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 round asides equal Classic per row
+  -  24 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  25 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E9 layout fit: scroll regions, figcaptions, placeholders (28.9s)
+  -  26 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  27 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  28 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  29 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] consent unanswered: banner placement on /brownlow/2003
+  -  30 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] classic tables of the P4 instances read for the design comparison
+  ✓  31 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored light: frames and E3 checks (1.5m)
+  ✓  32 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored dark: frames and E3 checks (1.4m)
+  ✓  33 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (17.2s)
+  ✓  34 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] R9-388-04 filters land on their fragment, /brownlow carries the other form (17.5s)
+  ✓  35 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (24.0s)
+  ✓  36 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E5 wide tables after a horizontal scroll (390) (1.6m)
+  -  37 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic
+  -  38 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 round asides equal Classic per row
+  -  39 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  40 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E9 layout fit: scroll regions, figcaptions, placeholders (1.1m)
+  -  41 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  42 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  43 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  44 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] consent unanswered: banner placement on /brownlow/2003
+  -  45 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] classic tables of the P4 instances read for the design comparison
+
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture-p4.ts (7.3m)
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture-p4.ts (6.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  23 skipped
+  22 passed (16.6m)
