@@ -249,7 +249,7 @@ export function SeasonAwards({
     id && slug && isLinked(status) ? <Link href={playerPath(slug, id)}>{name}</Link> : name
   );
   return (
-    <div className="ds-panel-grid">
+    <div className="ds-panel-grid ds-award-grid">
       {allAustralianTeam.length > 0 && (
         <SdSection title="All-Australian team">
           <SdPlainTable ariaLabel="All-Australian team" head={<>{th('Position')}{th('Player')}{th('Club')}</>}>

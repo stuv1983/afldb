@@ -1526,6 +1526,24 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   }
 }
 
+/* V-SD-02: the season page's four award text lists (All-Australian, club best and fairest, Rising Star, Hall of Fame)
+   sit in half-width panels, so their name cells wrap at every width instead of clipping at the panel edge. Header
+   cells stay nowrap. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="season-year"] .ds-award-grid .ds-table td {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* V-SD-03: the venue record board's Figure cell keeps the number as the right-aligned figure; the scoring club
+   (the parity anchor) sits on its own line beneath it. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="venue"] .ds-table td .ds-figure-club {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: end;
+  white-space: normal;
+}
+
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page [data-ds-result] {
   font-weight: 600;
 }

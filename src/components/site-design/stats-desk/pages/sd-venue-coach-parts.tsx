@@ -131,7 +131,7 @@ export function VenueRecordBoard({
       figure: (
         <>
           <strong>{formatNumber(highestScore.score)}</strong>
-          <span className="ds-muted"> <Link href={clubPath(highestScore.scoringClubSlug)}>{highestScore.scoringClubName}</Link></span>
+          <span className="ds-muted ds-figure-club"> <Link href={clubPath(highestScore.scoringClubSlug)}>{highestScore.scoringClubName}</Link></span>
         </>
       ),
       match: highestScore,
