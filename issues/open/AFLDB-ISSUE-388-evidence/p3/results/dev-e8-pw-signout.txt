@@ -1,0 +1,13 @@
+# DEV E8 plan 5.5 sign-out test with Stats Desk, ISSUE-388 P3, driver dev-deploy-host.sh pw-signout through http://localhost:3100
+
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.4s)
+
+  1 passed (2.5s)
+
+Running 1 test using 1 worker
+
+  ✓  1 [site-design-signout] › tests/admin-nav/site-design-preview.spec.ts:570:7 › site design sign-out @signout › sign-out while previewing ends in a full load, clears both cookies, leaves no witness @signout (3.2s)
+
+  1 passed (4.3s)

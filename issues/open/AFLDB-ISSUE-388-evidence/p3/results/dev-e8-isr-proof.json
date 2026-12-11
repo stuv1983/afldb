@@ -1,0 +1,211 @@
+{
+  "startedAt": "2026-12-11T07:02:03.996Z",
+  "base": "http://localhost:3100",
+  "mode": "main",
+  "blocked": [],
+  "steps": {
+    "item2": {
+      "/seasons/1964": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      }
+    },
+    "item3": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "2",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "season-year",
+          "expectedPageId": "season-year",
+          "anyWitness": true,
+          "at": "2026-12-11T07:02:34.578Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "2",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-11T07:02:34.618Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "2",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-11T07:02:34.664Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "preview": {
+          "path": "/clubs/fitzroy",
+          "status": 200,
+          "worker": "2",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "club-hub",
+          "expectedPageId": "club-hub",
+          "anyWitness": true,
+          "at": "2026-12-11T07:02:35.300Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/clubs/fitzroy",
+            "status": 200,
+            "worker": "2",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "club-hub",
+            "anyWitness": false,
+            "at": "2026-12-11T07:02:35.409Z"
+          },
+          {
+            "path": "/clubs/fitzroy",
+            "status": 200,
+            "worker": "2",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "club-hub",
+            "anyWitness": false,
+            "at": "2026-12-11T07:02:35.515Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    },
+    "item4": {
+      "slug": "joe-poulter-7380",
+      "before": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "preview": {
+        "path": "/players/joe-poulter-7380",
+        "status": 200,
+        "worker": "2",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "pageWitness": "player-profile",
+        "expectedPageId": "player-profile",
+        "anyWitness": true,
+        "at": "2026-12-11T07:02:35.709Z"
+      },
+      "afterPreview": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "anon": {
+        "path": "/players/joe-poulter-7380",
+        "status": 200,
+        "worker": "2",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "pageWitness": null,
+        "expectedPageId": "player-profile",
+        "anyWitness": false,
+        "at": "2026-12-11T07:02:37.882Z"
+      },
+      "afterAnon": {
+        ".html": true,
+        ".rsc": true,
+        ".meta": true,
+        ".segments": true,
+        ".prefetch.rsc": false
+      },
+      "onDiskWitness": false,
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "coldSlugs": {
+    "candidates": [
+      "joe-poulter-7380",
+      "xavier-ellis-13240",
+      "norm-cockram-10031"
+    ],
+    "cold": [
+      "joe-poulter-7380",
+      "xavier-ellis-13240",
+      "norm-cockram-10031"
+    ],
+    "chosen": "joe-poulter-7380"
+  },
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1796979753.400075
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-11T07:02:33.786Z"
+  },
+  "finishedAt": "2026-12-11T07:02:39.885Z"
+}

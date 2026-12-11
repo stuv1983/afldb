@@ -10,7 +10,7 @@ section 9). Launch review `documentation/plans/PLAN-issue388-site-designs-REVIEW
 
 The runs are **loopback builds in disposable workspaces on the DEV host**; the DEV deploy ran through `deploy/sync-dev.ps1`. The
 stored design on `afldb_dev` stays Classic. No design is ready (3.3), so no design is selectable live. Agent returns:
-`.phaneslight/returns/issue388-p3-20261211/` (00-24+, gitignored).
+`.phaneslight/returns/issue388-p3-20261211/` (00-25, gitignored).
 
 ## Runs
 
@@ -40,7 +40,7 @@ and a test helper; `a3dd404c` adds records only. So the r4/final evidence stands
 Earlier: run 1 cand `VEHGQ4j1tSDKcpvYx1iht`, fr `_XZepMyGFtUg33y6lIU6E`, sd `JiNuqCdj6fXcg5MVikaI4`, ca `lDuI6BxGXf1SUihiJ2uKf`;
 rerun cand `saj2cnIgH4RIDpY99_fzf`, ca `NPaEI2KM64cUwjm4qZyYx`; final cand `N1UbP5tlwR6EO3ccf_a80`, ca `gl5fiogU8yO36hVBIFY-v`.
 
-## Criteria (state at the end of this run)
+## Criteria (state at the end of run 2, 11 Dec 2026)
 
 | # | Criterion | State | Evidence |
 |---|---|---|---|
@@ -51,9 +51,9 @@ rerun cand `saj2cnIgH4RIDpY99_fzf`, ca `NPaEI2KM64cUwjm4qZyYx`; final cand `N1Ub
 | E5 | Tables | **PASS.** FR 530, SD 532, CA 534 regions: 0 unwrapped, 0 unfocusable, 0 unnamed, 0 page overflow. The 390 scroll pass gives a region shot each. | same |
 | E6 | Not-recorded and zero | **PASS.** 79/79 not-recorded and 3161/3161 zero cells (Classic = design) at 1440 and 390. Order, Brownlow, notices and anchors: 0 problems. | same |
 | E7 | Live-path proof 5.6 items 1-5 | **PASS on loopback**: route tables; `site-design-check` 4 builds x 7 paths; body witness 37 routes x 4 builds; CA consent banner; `pw-404`; SEO 132/0. **PASS on the DEV cluster** (11 Dec 06:42-06:43Z, release `a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba`): item 1 route table (171 lines from the release `build.log`) identical to the r4 base and candidate; item 2 `site-design-check` Classic 7 paths x 4 workers in the gate and separately (cold slug `lee-spurr-8461`), body witness 34 P3 instances 0 failing; item 3 design captures stay the loopback runs (DEV serves Classic); item 4 `/afldb-design-check-404` 404 Classic on workers 1-4; item 5 `seo-compare` DEV against the Classic candidate 44/44 EQUAL | `results/s4a4-*`, `results/dev-e7-*` |
-| E8 | 5.4 items 1-5 and 5.5 with Stats Desk | **Loopback skipped (owner ruling).** **DEV cluster:** _pending: needs admin 21 reactivated by the owner_ | `results/dev-e8-*` |
+| E8 | 5.4 items 1-5 and 5.5 with Stats Desk | **Loopback skipped (owner ruling).** **PASS on the DEV cluster** (11 Dec, release `a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba`, through `http://localhost:3100`): 5.4 item 2 `/seasons/1964` and `/clubs/fitzroy` served by workers 1-4; item 3 preview answer carries the SD witness, banner and page-body witness (`season-year`, `club-hub`), the anonymous answers on the same worker carry none, and no witness on disk (07:02:34Z); item 4 cold slug `joe-poulter-7380` (no ISR entry before; preview wrote none; the anonymous MISS wrote one, no witness); item 3 again after the window at 08:05:04Z (3,750 s later): anonymous `STALE`, no witness, `/clubs/fitzroy` on-disk entry clean; item 5 soft navigation after Exit shows no witness (in 5.5). 5.5 preview spec 8/8 and sign-out 1/1 with Stats Desk (cross-origin replay refused, staff screens Classic, `/admin` and `/beta` catch-alls 404) | `results/dev-e8-*` |
 | E9 | V-3 (CA round headings at 390) | **PASS** in all three live runs | `results/s4a3-pw-live-*` |
-| E10 | Closure, PR, review, DEV deploy, owner eyeball | Closure PASS (return 21; C-001/C-002 fixed `28d3a293`). Code review PASS (0 CRIT/HIGH/MED). Merged `a3dd404c`; DEV deploy exit 0. **Owner contact-sheet acceptance PENDING** (`EYEBALL-20261211.md`). | — |
+| E10 | Closure, PR, review, DEV deploy, owner eyeball | Closure PASS (return 21; C-001/C-002 fixed `28d3a293`). Code review PASS (0 CRIT/HIGH/MED). Merged `a3dd404c`; DEV deploy exit 0. E7/E8 on the DEV cluster PASS; tagged rows and the deploy workspace cleaned up; records PR from `claude/issue-388-p3-records`. **Owner contact-sheet acceptance PENDING** (`EYEBALL-20261211.md`: five sheets, 13 MED dispositions, 29 open LOW items, coverage gaps); **admin 21 deactivation by the owner PENDING**. | — |
 
 ## Visual review
 
@@ -81,15 +81,31 @@ rerun cand `saj2cnIgH4RIDpY99_fzf`, ca `NPaEI2KM64cUwjm4qZyYx`; final cand `N1Ub
 
 ## Admin 21
 
-_To fill: census before reset, reset, E8, revocation census, shred; the owner deactivates it._
+The owner reactivated `auth_users.id` 21 in `/admin/admins` on 11 Dec ("admin 21 reactivated") and approved the writes
+(plan section 9 decision 2). Read-only censuses on `afldb_dev`:
+
+| Point | At (UTC) | State | Sessions total / not revoked / active | Verdict | Evidence |
+|---|---|---|---|---|---|
+| Before reset (guard) | 07:01:37Z | enabled, `super_admin` | 83 / 0 / 0 | after-reactivation PASS | `results/dev-e8-census-after-reactivation.json` |
+| Reset (repository tool on the existing id 21) | 07:01:43Z | enabled | 83 / 0 / 0 | tool rc 0, 1 ready line | `results/dev-e8-reset.txt` |
+| After the sign-ins, before revocation | 08:05:15Z | enabled | 87 / 3 / 3 | — | `results/dev-e8-admin-sessions-revoke.json` (`before`) |
+| After revoking 3 | 08:05:15Z | enabled | 87 / 0 / 0 | after-revoke PASS | `results/dev-e8-census-after-revoke.json` |
+
+Four sign-ins (ISR proof, preview setup, sign-out setup, after-window); audit `admin.login` 83 → 87, `admin.logout` 7 → 8,
+`settings.design_preview_started` 151 → 158, `settings.design_preview_ended` 21 → 24. The password, TOTP secret, reset output,
+address file and browser state were shredded at 08:05:15Z and proven absent (`results/dev-e8-shred.txt`, rc 0), then the
+workspace was deleted. **Admin 21 is still enabled, with no known credential and 0 sessions: the owner deactivates it in
+`/admin/admins`** (self-deactivation is refused; never by SQL; never scripted under the owner's account).
 
 ## Tagged search rows
 
 `nl_search_log` rows tagged `afldb-issue388-p3` on `afldb_dev`: 0 after every loopback run (no P3 pass uses `/search`).
-_Cleanup transaction before/after: to fill._
+The DEV deploy, E7 and E8 wrote none either. **Cleanup 11 Dec 08:05:25Z:** count 0 at 08:05:19Z (`afldb_dev`, no other
+tags); one transaction asserted `current_database() = 'afldb_dev'` and an expected count of 0, counted 0, deleted 0; recount 0
+(`results/dev-search-count.json`, `results/dev-search-log-delete.json`).
 
 ## Workspaces
 
-Deleted on the DEV host 11 Dec 2026 after their servers were stopped (no listener on 3890-3899): base `20261210T2300Z` (3.6 G, 06:44:52Z), cand (4.1 G, 06:44:55Z), fr (5.4 G, 06:45:01Z), sd (5.2 G, 06:45:07Z), ca (5.6 G, 06:45:11Z), each `20261210T2340Z`, and the kit `20261210T2340Z` (2.7 M, 06:45:11Z). Earlier builds were deleted and rebuilt in place by the runs that replaced them (returns 11, 12, 18, 19, 20). The DEV deploy workspace `/mnt/ssd/afldb-i388-p3-dev-20261211T0629Z` (merged checkout, verified backup, 0600 `.env` copy) is kept for E8: _deletion to record_. Ports 3100 and 8090 and the live checkout were touched only by the gated deploy.
+Deleted on the DEV host 11 Dec 2026 after their servers were stopped (no listener on 3890-3899): base `20261210T2300Z` (3.6 G, 06:44:52Z), cand (4.1 G, 06:44:55Z), fr (5.4 G, 06:45:01Z), sd (5.2 G, 06:45:07Z), ca (5.6 G, 06:45:11Z), each `20261210T2340Z`, and the kit `20261210T2340Z` (2.7 M, 06:45:11Z). Earlier builds were deleted and rebuilt in place by the runs that replaced them (returns 11, 12, 18, 19, 20). The DEV deploy workspace `/mnt/ssd/afldb-i388-p3-dev-20261211T0629Z` (merged checkout, verified backup, 0600 `.env` copy) was kept for E8 and deleted at 08:05:56Z (2.4 G, no process using it, isolated cluster stopped; `results/dev-workspace-delete.txt`). Afterwards: 0 listeners on 3890-3899, 0 browser processes, no `/mnt/ssd/afldb-i388-*` path left, the service unchanged (MainPID 944912) and healthy. Ports 3100 and 8090 and the live checkout were touched only by the gated deploy.
 
 Hashes: `SHA256SUMS` (this folder's committed files).

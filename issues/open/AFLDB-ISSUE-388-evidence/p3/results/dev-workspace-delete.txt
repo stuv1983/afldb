@@ -1,0 +1,13 @@
+# DEV deploy workspace deletion, ISSUE-388 P3, host streamanator (after E8, revoke, census, shred and the tagged-row transaction)
+workspace /mnt/ssd/afldb-i388-p3-dev-20261211T0629Z (merged checkout, verified backup backup-20261211T063024Z, isolated pg, 0600 .env copy, kit, out)
+before: processes using the workspace 0; isolated cluster postmaster.pid absent
+size 2.4G at 2026-12-11T08:05:55Z
+deleted at 2026-12-11T08:05:56Z: absent
+listeners on 3890-3899: 0
+listeners 3100/8090 (not touched):
+127.0.0.1:3100
+*:8090
+other ISSUE-388 workspaces: 0
+chromium/playwright processes: 0
+MainPID=944912 ActiveState=active 
+health: {"status":"ok","database":"ok","latencyMs":16}
