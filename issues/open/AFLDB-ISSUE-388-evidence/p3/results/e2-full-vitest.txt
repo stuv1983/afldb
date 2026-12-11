@@ -1,0 +1,10 @@
+# ISSUE-388 P3 E2: full DB-free `npx vitest run` on the Windows workstation at 562e4828 (11 Dec 2026, orchestrator)
+Test files: 113 failed | 207 passed | 2 skipped (322). Tests: 92 failed | 12760 passed | 233 skipped. Errors: 1.
+Same 92 failing tests as the P2 baseline at ff28e2a5 (P2 README E2): environmental only.
+- 101 integration files refuse without AFLDB_TEST_DATABASE_URL (tests/integration/**).
+- 11 tooling suites (unchanged list from P2): after-siren-normalisation, b1a-successor-lib, brownlow-season-artefact,
+  coach-reconciliation (Python psycopg), draftguru-acquisition, father-son-reconciliation, fitzroy-core-import,
+  height-reconciliation, prune-not-found, reference-data, sibling-reconciliation.
+- tests/db-test-rebuild.test.ts: all 1160 tests pass; the run reports one unhandled vitest source-map JSON parse error
+  (node_modules junction to ../afldb), not a test failure; it imports tools/v2/rehearsal-package.mjs only.
+None of these imports a file P3 changed. Focused P3 list (8 files): 791/791 passed; typecheck clean; lint gate 338/43.
