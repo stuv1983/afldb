@@ -496,7 +496,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     const P4_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     // P5 (plan section 7, Manifest row): each design's eight rendered routes join the manifest when that design lands.
     const P5_RENDERED = P5_PAGES.map((p) => p.replace(/^src\/app/, '').replace(/\/page\.tsx$/, ''));
-    const P5_LANDED = ['footy-record', 'stats-desk'];
+    const P5_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       // P5: the eight rendered routes list the designs landed so far; `/advanced-search` is redirect-only.
       const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk']
