@@ -476,15 +476,23 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
-  it('P2 and P3 (ISSUE-388): the fifteen converted routes list all three designs, no other route lists any, and no design is ready', async () => {
+  it('P2, P3 and P4 (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready', async () => {
     const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
     const P3 = [
       '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
       '/venues', '/venues/[slug]', '/coaches', '/coaches/[slug]', '/coaches/compare',
     ];
     const converted = [...P2, ...P3];
+    // P4: each design's fourteen routes join the manifest when that design lands (P4 plan section 7, Manifest row).
+    const P4 = [
+      '/records', '/records/[category]', '/records/after-the-siren', '/records/coaches', '/records/family', '/records/father-son',
+      '/records/first-kick-goal', '/awards', '/awards/[slug]', '/awards/[slug]/[season]', '/brownlow', '/brownlow/[year]',
+      '/hall-of-fame', '/honour-teams/[slug]',
+    ];
+    const P4_LANDED = ['stats-desk'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
-      expect([...designs].sort(), route).toEqual(converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : []);
+      const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : P4.includes(route) ? P4_LANDED : [];
+      expect([...designs].sort(), route).toEqual([...expected].sort());
     }
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
     for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);

@@ -2138,3 +2138,163 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     display: none;
   }
 }
+
+/* ==========================================================================
+   P4 page presentations (AFLDB-ISSUE-388, S2-C): the records boards, awards, Brownlow, hall of fame and honour teams.
+   Tokens only, so the light, stored-dark and system-dark paths all follow the declarations above. Phone = 760px and
+   narrower. Every selector has a descendant space after the wrapper (P2-F5). New classes are `ds-p4-*`; every rule
+   that reaches a class the P2/P3 pages share (`.ds-table` cells) is scoped to the P4 `data-ds-page` ids (closure C-001),
+   so the accepted P2/P3 layouts, including `/players/martin-leslie-9175`, are untouched.
+   ========================================================================== */
+
+/* Link cards: the records index, the awards index and their card groups. One card is one hooked row and one link. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p4-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p4-card:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--accent);
+  background: var(--bg-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-card h3 {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-meta {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* A strip of figures that fills its width whatever the figure count: ruled by an inner shadow, so a short last row
+   leaves a plain cell rather than a coloured one. The milestone tiles of the first-kick-goal page sit in the same grid. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-strip.ds-p4-strip {
+  background: var(--bg);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-strip-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 0 -1px -1px 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-strip-row .ds-stat {
+  box-shadow: inset -1px -1px 0 var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-tiles {
+  display: contents;
+}
+
+/* The figure a board ranks on carries a thin bar drawn to scale against the largest value on screen. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-bar {
+  position: relative;
+  display: block;
+  min-width: 72px;
+  height: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Notes under a name (after-the-siren occurrences, a family's members): bounded width so they wrap on a phone too. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 16rem;
+  max-width: 30rem;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-note {
+  display: block;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-about {
+  max-width: 80ch;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-about p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* 22 Under 22: two boards side by side where there is room, stacked where there is not. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: start;
+  gap: 16px 24px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The award season pager: older, all seasons, newer; an absent end keeps its arrow so the row does not shift. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 14px;
+}
+
+/* From the tablet up, name-like text columns and composite name cells wrap so a wide board fits its region; figures and
+   header cells stay on one line, and a phone scrolls the region instead (ruling I-6). Scoped to the P4 page ids. */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table tbody th[scope="row"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td:not([data-ds-col]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="clubs"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="club"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="opponent"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="player"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="son"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="winner"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="captain"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="seasons"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="category"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td[data-ds-col="note"] {
+    white-space: normal;
+  }
+}

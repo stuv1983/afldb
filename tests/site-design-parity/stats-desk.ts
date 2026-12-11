@@ -19,6 +19,16 @@ import type { DesignCases } from './model';
  * - the home search box is a plain GET form with a fixed placeholder, not the animated autocomplete box;
  * - board elements with no data on the route are not drawn (SAMPLE tags and figures, the Totals/Per game toggle,
  *   Download CSV, the draft lineage column and note, the result list and filter chips on the home board).
+ *
+ * P4 (S2-C): all fourteen presentations are in. Declared differences from Classic (no statistic, section or heading is
+ * hidden; no table reuses a Classic component, so no route declares `unhookedTables` and no heading is omitted or renamed):
+ * - no P4 table is client-sortable: each is rendered in Classic's default server order on a copy of the rows;
+ * - the reader's own section order (`ReorderableSections`) is not offered on first-kick-goal, award, award-season,
+ *   brownlow-index or hall-of-fame (plan 12.4); sections keep Classic's default order;
+ * - the section notes of the award pages sit inside their section panel rather than above it, and the Rising Star
+ *   nominations note names the glyph (`n/r`), not a dash (P2PR-01);
+ * - first-kick-goal shows its two milestone tiles in the same strip as the three counts (one strip, five figures);
+ * - the 22 Under 22 selections table on /awards is a scroll region, not Classic's 500px tall box.
  */
 export const cases: DesignCases = {
   design: 'stats-desk',
@@ -39,21 +49,21 @@ export const cases: DesignCases = {
     'coaches-index': {},
     'coach': {},
     'coach-compare': {},
-    // P4 (S1b): every route is `'todo'` until its S2 worker flips it to `{}`; the parity table is
-    // documentation/plans/PLAN-issue388-p4-parity.md. A reused Classic table is declared under `unhookedTables`.
-    'records-index': 'todo',
-    'record-category': 'todo',
-    'records-after-siren': 'todo',
-    'records-coaches': 'todo',
-    'records-family': 'todo',
-    'records-father-son': 'todo',
-    'records-first-kick-goal': 'todo',
-    'awards-index': 'todo',
-    'award': 'todo',
-    'award-season': 'todo',
-    'brownlow-index': 'todo',
-    'brownlow-year': 'todo',
-    'hall-of-fame': 'todo',
-    'honour-team': 'todo',
+    // P4 (S2-C): all fourteen presentations are in; the parity table is documentation/plans/PLAN-issue388-p4-parity.md.
+    // No Classic table is reused (every table is a hooked re-presentation), so no route declares `unhookedTables`.
+    'records-index': {},
+    'record-category': {},
+    'records-after-siren': {},
+    'records-coaches': {},
+    'records-family': {},
+    'records-father-son': {},
+    'records-first-kick-goal': {},
+    'awards-index': {},
+    'award': {},
+    'award-season': {},
+    'brownlow-index': {},
+    'brownlow-year': {},
+    'hall-of-fame': {},
+    'honour-team': {},
   },
 };
