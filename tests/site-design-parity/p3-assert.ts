@@ -97,10 +97,18 @@ export function expectLineage(html: string, facts: ClubFacts): void {
 export function expectEraGrouping(html: string, facts: ClubFacts): void {
   const root = parseHtml(html);
   const eras = findAll(root, (n) => 'data-ds-era' in n.attrs);
-  // Each row once per era: a SeasonCards history carries the same row in its table and its cards variant (V-CA-05).
-  const rowsIn = (era: HNode, table: string): string[] => [...new Set(findAll(
-    era, (n) => 'data-ds-row' in n.attrs && closest(n, (p) => p.attrs['data-ds-table'] === table) !== null,
-  ).map((n) => n.attrs['data-ds-row']))];
+  // Rows per `data-ds-variant` (a SeasonCards history renders each season in its table and its cards variant, V-CA-05):
+  // every variant must hold the era's rows exactly once, so a duplicated row inside one variant still fails.
+  const rowsIn = (era: HNode, table: string): Map<string, string[]> => {
+    const byVariant = new Map<string, string[]>();
+    for (const n of findAll(era, (m) => 'data-ds-row' in m.attrs && closest(m, (p) => p.attrs['data-ds-table'] === table) !== null)) {
+      const variant = closest(n, (p) => 'data-ds-variant' in p.attrs)?.attrs['data-ds-variant'] ?? '';
+      const rows = byVariant.get(variant) ?? [];
+      rows.push(n.attrs['data-ds-row']);
+      byVariant.set(variant, rows);
+    }
+    return byVariant;
+  };
 
   if (new Set(facts.seasons.map((s) => s.identitySlug)).size > 1) {
     expect(eras.length, 'a club with several identities shows one era block per identity').toBeGreaterThan(0);
@@ -109,10 +117,13 @@ export function expectEraGrouping(html: string, facts: ClubFacts): void {
   for (const era of eras) {
     const slug = era.attrs['data-ds-era'];
     const expected = facts.seasons.filter((s) => s.identitySlug === slug).map((s) => String(s.season)).sort();
-    const got = rowsIn(era, 'season-history').sort();
-    expect(got, `season rows of era ${slug}`).toEqual(expected);
-    seen.push(...got);
-    for (const year of rowsIn(era, 'premierships')) expect(expected, `premiership ${year} outside era ${slug}`).toContain(year);
+    const variants = [...rowsIn(era, 'season-history').entries()];
+    if (variants.length === 0) expect([], `season rows of era ${slug}`).toEqual(expected);
+    for (const [variant, rows] of variants) expect([...rows].sort(), `season rows of era ${slug} (${variant || 'no variant'})`).toEqual(expected);
+    seen.push(...(variants[0]?.[1] ?? []));
+    for (const rows of rowsIn(era, 'premierships').values()) {
+      for (const year of rows) expect(expected, `premiership ${year} outside era ${slug}`).toContain(year);
+    }
   }
   if (eras.length > 0) expect(seen.sort(), 'every season sits in exactly one era').toEqual(facts.seasons.map((s) => String(s.season)).sort());
   for (const table of findAll(root, (n) => LINEAGE_WIDE_TABLES.includes(n.attrs['data-ds-table'] ?? ''))) {

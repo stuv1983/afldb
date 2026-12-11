@@ -2059,15 +2059,16 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   font-size: 15px;
 }
 
-/* From the tablet up, name-like text columns wrap so a wide table fits its region (P2-F11); figures stay on one line. */
+/* From the tablet up, name-like text columns wrap so a wide table fits its region (P2-F11); figures stay on one line.
+   Scoped to the P3 page ids so the P2 Stats Desk tables keep their accepted layout (closure C-001). */
 @media (min-width: 761px) {
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table tbody th[data-ds-col],
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="home"],
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="away"],
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="venue"],
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="opponent"],
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="premier"],
-  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-table td[data-ds-col="played_as"] {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table tbody th[data-ds-col],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="home"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="away"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="venue"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="opponent"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="premier"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="played_as"] {
     white-space: normal;
   }
 }
