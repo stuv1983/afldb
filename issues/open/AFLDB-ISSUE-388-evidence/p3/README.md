@@ -53,7 +53,7 @@ rerun cand `saj2cnIgH4RIDpY99_fzf`, ca `NPaEI2KM64cUwjm4qZyYx`; final cand `N1Ub
 | E7 | Live-path proof 5.6 items 1-5 | **PASS on loopback**: route tables; `site-design-check` 4 builds x 7 paths; body witness 37 routes x 4 builds; CA consent banner; `pw-404`; SEO 132/0. **PASS on the DEV cluster** (11 Dec 06:42-06:43Z, release `a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba`): item 1 route table (171 lines from the release `build.log`) identical to the r4 base and candidate; item 2 `site-design-check` Classic 7 paths x 4 workers in the gate and separately (cold slug `lee-spurr-8461`), body witness 34 P3 instances 0 failing; item 3 design captures stay the loopback runs (DEV serves Classic); item 4 `/afldb-design-check-404` 404 Classic on workers 1-4; item 5 `seo-compare` DEV against the Classic candidate 44/44 EQUAL | `results/s4a4-*`, `results/dev-e7-*` |
 | E8 | 5.4 items 1-5 and 5.5 with Stats Desk | **Loopback skipped (owner ruling).** **PASS on the DEV cluster** (11 Dec, release `a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba`, through `http://localhost:3100`): 5.4 item 2 `/seasons/1964` and `/clubs/fitzroy` served by workers 1-4; item 3 preview answer carries the SD witness, banner and page-body witness (`season-year`, `club-hub`), the anonymous answers on the same worker carry none, and no witness on disk (07:02:34Z); item 4 cold slug `joe-poulter-7380` (no ISR entry before; preview wrote none; the anonymous MISS wrote one, no witness); item 3 again after the window at 08:05:04Z (3,750 s later): anonymous `STALE`, no witness, `/clubs/fitzroy` on-disk entry clean; item 5 soft navigation after Exit shows no witness (in 5.5). 5.5 preview spec 8/8 and sign-out 1/1 with Stats Desk (cross-origin replay refused, staff screens Classic, `/admin` and `/beta` catch-alls 404) | `results/dev-e8-*` |
 | E9 | V-3 (CA round headings at 390) | **PASS** in all three live runs | `results/s4a3-pw-live-*` |
-| E10 | Closure, PR, review, DEV deploy, owner eyeball | Closure PASS (return 21; C-001/C-002 fixed `28d3a293`). Code review PASS (0 CRIT/HIGH/MED). Merged `a3dd404c`; DEV deploy exit 0. E7/E8 on the DEV cluster PASS; tagged rows and the deploy workspace cleaned up; records PR from `claude/issue-388-p3-records`. **Owner contact-sheet acceptance PENDING** (`EYEBALL-20261211.md`: five sheets, 13 MED dispositions, 29 open LOW items, coverage gaps); **admin 21 deactivation by the owner PENDING**. | — |
+| E10 | Closure, PR, review, DEV deploy, owner eyeball | Closure PASS (return 21; C-001/C-002 fixed `28d3a293`). Code review PASS (0 CRIT/HIGH/MED). Merged `a3dd404c`; DEV deploy exit 0. E7/E8 on the DEV cluster PASS; tagged rows and the deploy workspace cleaned up; records PR from `claude/issue-388-p3-records`. **PASS (11 Dec 2026): the owner accepted the contact sheets (`EYEBALL-20261211.md`) and deactivated admin 21; P3 EXITED.** | — |
 
 ## Visual review
 
@@ -94,8 +94,8 @@ The owner reactivated `auth_users.id` 21 in `/admin/admins` on 11 Dec ("admin 21
 Four sign-ins (ISR proof, preview setup, sign-out setup, after-window); audit `admin.login` 83 → 87, `admin.logout` 7 → 8,
 `settings.design_preview_started` 151 → 158, `settings.design_preview_ended` 21 → 24. The password, TOTP secret, reset output,
 address file and browser state were shredded at 08:05:15Z and proven absent (`results/dev-e8-shred.txt`, rc 0), then the
-workspace was deleted. **Admin 21 is still enabled, with no known credential and 0 sessions: the owner deactivates it in
-`/admin/admins`** (self-deactivation is refused; never by SQL; never scripted under the owner's account).
+workspace was deleted. Self-deactivation is refused, so the owner deactivated admin 21 in `/admin/admins`: audit `admin.deactivated` 08:13:53Z by the owner's account, target id 21; read-only census `after-deactivation` PASS 08:14:23Z: disabled, 87 sessions, 0 not revoked, 0 active, audit kept
+(`results/dev-admin21-census-after-deactivation.json`).
 
 ## Tagged search rows
 
