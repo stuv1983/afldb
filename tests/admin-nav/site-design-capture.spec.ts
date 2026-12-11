@@ -21,6 +21,7 @@ import {
   type GridNavAudience,
 } from '../../src/lib/site-nav-model';
 import { SITE_LAYOUTS, SITE_THEMES } from '../../src/lib/site-settings';
+import { registerP3 } from './site-design-capture-p3';
 
 /**
  * AFLDB-ISSUE-388 plan 5.3 / 5.6: the visual evidence capture, one project per
@@ -81,6 +82,9 @@ import { SITE_LAYOUTS, SITE_THEMES } from '../../src/lib/site-settings';
  *
  * P2 (plan 12.1, 12.5): a separate opt-in block at the end of this file (`site design capture P2`), driven by
  * AFLDB_E2E_P2=1 and AFLDB_E2E_DESIGN; its own header comment lists its environment and outputs. Nothing above changes.
+ *
+ * P3 (plan P3 4, 8): the passes are in site-design-capture-p3.ts and site-design-capture-p3-tables.ts, registered by one call
+ * at the end of this file (`registerP3`), driven by AFLDB_E2E_P3=1 and titled `[p3:<design>]` / `[p3:classic]`.
  */
 
 const STATE_PATH = resolve('tests/admin-nav/.auth/state.json');
@@ -2268,4 +2272,30 @@ test.describe('site design capture P2 (ISSUE-388)', () => {
     onlyWidths(1440);
     await p2V1(browser);
   });
+});
+
+// ---------------------------------------------------------------------------
+// P3 passes (AFLDB-ISSUE-388 P3; plan P3 4, 8.1, 8.2, 8.4, 8.5, 10)
+// ---------------------------------------------------------------------------
+//
+// Opt-in, driven by AFLDB_E2E_P3=1 (the kit also exports AFLDB_E2E_P2=1; the P2 tests above are titled `[p2:`, the P3 ones
+// `[p3:`, so `--grep "\[p3:"` selects only these). The passes live in site-design-capture-p3.ts (and -p3-tables.ts), which
+// cannot import this file back, so the helpers they borrow are handed over here. Registered last on purpose: the Classic
+// `[p3:classic]` test merges a `p3` section into the file the P2 Classic test above writes, so it must run after it.
+registerP3({
+  mode: MODE,
+  newCtx,
+  installHealthSink,
+  settle,
+  watch,
+  hydrationVerdict,
+  waitForConsentBanner,
+  expectConsentBannerPlacement,
+  viewport,
+  evidenceDir,
+  mergeJson,
+  countStray: COUNT_STRAY,
+  readRoutes,
+  aborted,
+  idleTimeouts: () => idleTimeouts,
 });

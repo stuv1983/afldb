@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import { ClubComparisonView } from '@/components/ClubComparisonView';
+import { ClubCompareDesign } from '@/components/site-design/pages/ClubCompareDesign';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 import { ClubCompareBusy } from './busy';
 import { resolveClubComparisonMetadata, resolveClubComparisonState } from './state';
@@ -39,6 +41,10 @@ export default async function ClubComparePage(
   { searchParams }: { searchParams: SearchParams },
 ) {
   const state = await resolveClubComparisonState(await searchParams);
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <ClubCompareDesign design={design} state={state} />
+  );
   if (state.kind === 'busy') return <ClubCompareBusy state={state} />;
   return <ClubComparisonView state={state} />;
 }

@@ -1,0 +1,14 @@
+ISSUE-388 P3 S4a r4 loopback run builds, 11 Dec 2026. Host: DEV host kit dir /mnt/ssd/afldb-i388-p3-kit-20261210T2340Z, stamp 20261210T2340Z.
+Code under test: 36faac460ed75f31070dd82bcecd96f05a0be7f3 (the only change since the r3 run at bb43d1f3 is one CSS edit in src/styles/designs/club-archive.css: the pinned header cell below 900px). Worktree HEAD at run time 36faac46; the builds check out 36faac46 detached from the bundle.
+Bundle: git bundle create 8ef7c1af..claude/issue-388-p3 (verified), p3-r4.bundle, sha256 prefix fa0e92751a4b06f2 on both ends. The 20 kit tools were re-copied; sha256 of all 20 equal local vs host.
+Deleted before the rebuild (case-guarded): cand 2026-12-11T05:09:41Z-05:09:45Z, ca 05:09:45Z-05:09:48Z (host UTC clock).
+Rebuilt, two builds at once, git rev-parse HEAD on both = 36faac460ed75f31070dd82bcecd96f05a0be7f3:
+  cand (Classic, db design)  build.sh start 05:09:48Z  build 05:13:01Z..05:17:14Z  BUILD_ID Rr7l0NA3mRw-yAKW8W2Uf  3.5G  (typecheck-before-build rc=0; direct next build without record rc=1, refusal: site-design.build.json is missing)
+  ca   (club-archive env-unready)  start 05:09:48Z  build 05:10:43Z..05:15:20Z  BUILD_ID teapnBhtXCSfrJbge5fOJ  5.2G
+Kept unchanged:
+  base (8ef7c1af) 20261210T2300Z  BUILD_ID TjcmQFCcmbXBHc3oSTtl9
+  fr   (footy-record, built at 562e4828)  BUILD_ID _XZepMyGFtUg33y6lIU6E
+  sd   (stats-desk, built at bb43d1f3; code unchanged by the CSS edit)  BUILD_ID dFERJ0QtxmKUegUNgXW1t
+Servers: cand :3891 (4 workers), base :3892 (single), fr :3893, sd :3894, ca :3895 (4 workers each), AFLDB_POOL_MAX=3, loopback only.
+All servers stopped through run.sh stop (by PID/group); no listener on 3891-3899 afterwards. Ports 3100 and 8090 untouched (only the live services).
+Phases run: serve, serve-designs, routes, html, css-bytes, classic-font-check, pw-classic, styles, sdcheck, body, seo, pw-live ca, pw-live ca --consent-unanswered, pw-404 ca, overflow ca/cand, search-count, stop. pw-live fr/sd and overflow sd were not rerun (brief scope).

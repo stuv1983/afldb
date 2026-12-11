@@ -1,0 +1,785 @@
+
+Running 27 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored light: frames and E3 checks (2.2m)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored dark: frames and E3 checks (2.1m)
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E3 anchor /seasons/1964#round-5 is in view (1.4s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] states: opponent selector, compare, empty filters (31.9s)
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E5 wide tables after a horizontal scroll (390)
+  ✘   6 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic (31.1s)
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E9 Club Archive round headings in the heading scale (390)
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] consent unanswered: banner placement on /seasons/1964
+  -   9 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] classic tables of the E4/E6 instances read for the design comparison
+  ✓  10 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored light: frames and E3 checks (2.0m)
+  ✓  11 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored dark: frames and E3 checks (1.9m)
+  ✓  12 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E3 anchor /seasons/1964#round-5 is in view (1.4s)
+  ✓  13 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] states: opponent selector, compare, empty filters (31.7s)
+  -  14 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E5 wide tables after a horizontal scroll (390)
+  -  15 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic
+  -  16 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E9 Club Archive round headings in the heading scale (390)
+  -  17 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] consent unanswered: banner placement on /seasons/1964
+  -  18 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] classic tables of the E4/E6 instances read for the design comparison
+  ✓  19 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored light: frames and E3 checks (1.7m)
+  ✓  20 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored dark: frames and E3 checks (1.7m)
+  ✓  21 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E3 anchor /seasons/1964#round-5 is in view (1.4s)
+  ✓  22 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] states: opponent selector, compare, empty filters (28.6s)
+  ✓  23 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E5 wide tables after a horizontal scroll (390) (2.9m)
+  ✘  24 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic (30.1s)
+  ✓  25 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E9 Club Archive round headings in the heading scale (390) (2.7s)
+  -  26 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] consent unanswered: banner placement on /seasons/1964
+  -  27 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] classic tables of the E4/E6 instances read for the design comparison
+
+
+  1) [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic 
+
+    Error: /clubs/fitzroy E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|10061|seasons, games-leaders|10339|seasons, games-leaders|10419|seasons, games-leaders|1177|seasons, games-leaders|121|seasons, games-leaders|13054|seasons, games-leaders|13115|seasons, games-leaders|174|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/footscray E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11115|seasons, games-leaders|11227|seasons, games-leaders|11739|seasons, games-leaders|12046|seasons, games-leaders|12310|seasons, games-leaders|12591|seasons, games-leaders|12779|seasons, games-leaders|2068|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/kangaroos E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|12457|seasons, games-leaders|13125|seasons, games-leaders|13153|seasons, games-leaders|2106|seasons, games-leaders|2164|seasons, games-leaders|3494|seasons, games-leaders|3980|seasons, games-leaders|5164|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/brisbane-lions E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11583|seasons, games-leaders|11866|seasons, games-leaders|2604|seasons, games-leaders|3212|seasons, games-leaders|3249|seasons, games-leaders|3603|seasons, games-leaders|4135|seasons, games-leaders|5539|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/sydney E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11590|seasons, games-leaders|12049|seasons, games-leaders|3206|seasons, games-leaders|35|seasons, games-leaders|5752|seasons, games-leaders|6687|seasons, games-leaders|6795|seasons, games-leaders|7692|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/sydney E4 clubLinks: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 86
+
+    - Array []
+    + Array [
+    +   "season-history|1981: no design row with a club link",
+    +   "season-history|1980: no design row with a club link",
+    +   "season-history|1979: no design row with a club link",
+    +   "season-history|1978: no design row with a club link",
+    +   "season-history|1977: no design row with a club link",
+    +   "season-history|1976: no design row with a club link",
+    +   "season-history|1975: no design row with a club link",
+    +   "season-history|1974: no design row with a club link",
+    +   "season-history|1973: no design row with a club link",
+    +   "season-history|1972: no design row with a club link",
+    +   "season-history|1971: no design row with a club link",
+    +   "season-history|1970: no design row with a club link",
+    +   "season-history|1969: no design row with a club link",
+    +   "season-history|1968: no design row with a club link",
+    +   "season-history|1967: no design row with a club link",
+    +   "season-history|1966: no design row with a club link",
+    +   "season-history|1965: no design row with a club link",
+    +   "season-history|1964: no design row with a club link",
+    +   "season-history|1963: no design row with a club link",
+    +   "season-history|1962: no design row with a club link",
+    +   "season-history|1961: no design row with a club link",
+    +   "season-history|1960: no design row with a club link",
+    +   "season-history|1959: no design row with a club link",
+    +   "season-history|1958: no design row with a club link",
+    +   "season-history|1957: no design row with a club link",
+    +   "season-history|1956: no design row with a club link",
+    +   "season-history|1955: no design row with a club link",
+    +   "season-history|1954: no design row with a club link",
+    +   "season-history|1953: no design row with a club link",
+    +   "season-history|1952: no design row with a club link",
+    +   "season-history|1951: no design row with a club link",
+    +   "season-history|1950: no design row with a club link",
+    +   "season-history|1949: no design row with a club link",
+    +   "season-history|1948: no design row with a club link",
+    +   "season-history|1947: no design row with a club link",
+    +   "season-history|1946: no design row with a club link",
+    +   "season-history|1945: no design row with a club link",
+    +   "season-history|1944: no design row with a club link",
+    +   "season-history|1943: no design row with a club link",
+    +   "season-history|1942: no design row with a club link",
+    +   "season-history|1941: no design row with a club link",
+    +   "season-history|1940: no design row with a club link",
+    +   "season-history|1939: no design row with a club link",
+    +   "season-history|1938: no design row with a club link",
+    +   "season-history|1937: no design row with a club link",
+    +   "season-history|1936: no design row with a club link",
+    +   "season-history|1935: no design row with a club link",
+    +   "season-history|1934: no design row with a club link",
+    +   "season-history|1933: no design row with a club link",
+    +   "season-history|1932: no design row with a club link",
+    +   "season-history|1931: no design row with a club link",
+    +   "season-history|1930: no design row with a club link",
+    +   "season-history|1929: no design row with a club link",
+    +   "season-history|1928: no design row with a club link",
+    +   "season-history|1927: no design row with a club link",
+    +   "season-history|1926: no design row with a club link",
+    +   "season-history|1925: no design row with a club link",
+    +   "season-history|1924: no design row with a club link",
+    +   "season-history|1923: no design row with a club link",
+    +   "season-history|1922: no design row with a club link",
+    +   "season-history|1921: no design row with a club link",
+    +   "season-history|1920: no design row with a club link",
+    +   "season-history|1919: no design row with a club link",
+    +   "season-history|1918: no design row with a club link",
+    +   "season-history|1917: no design row with a club link",
+    +   "season-history|1915: no design row with a club link",
+    +   "season-history|1914: no design row with a club link",
+    +   "season-history|1913: no design row with a club link",
+    +   "season-history|1912: no design row with a club link",
+    +   "season-history|1911: no design row with a club link",
+    +   "season-history|1910: no design row with a club link",
+    +   "season-history|1909: no design row with a club link",
+    +   "season-history|1908: no design row with a club link",
+    +   "season-history|1907: no design row with a club link",
+    +   "season-history|1906: no design row with a club link",
+    +   "season-history|1905: no design row with a club link",
+    +   "season-history|1904: no design row with a club link",
+    +   "season-history|1903: no design row with a club link",
+    +   "season-history|1902: no design row with a club link",
+    +   "season-history|1901: no design row with a club link",
+    +   "season-history|1900: no design row with a club link",
+    +   "season-history|1899: no design row with a club link",
+    +   "season-history|1898: no design row with a club link",
+    +   "season-history|1897: no design row with a club link",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/western-bulldogs E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11115|seasons, games-leaders|11227|seasons, games-leaders|11739|seasons, games-leaders|12046|seasons, games-leaders|12310|seasons, games-leaders|12591|seasons, games-leaders|12779|seasons, games-leaders|2068|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/western-bulldogs E4 clubLinks: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 74
+
+    - Array []
+    + Array [
+    +   "season-history|1996: no design row with a club link",
+    +   "season-history|1995: no design row with a club link",
+    +   "season-history|1994: no design row with a club link",
+    +   "season-history|1993: no design row with a club link",
+    +   "season-history|1992: no design row with a club link",
+    +   "season-history|1991: no design row with a club link",
+    +   "season-history|1990: no design row with a club link",
+    +   "season-history|1989: no design row with a club link",
+    +   "season-history|1988: no design row with a club link",
+    +   "season-history|1987: no design row with a club link",
+    +   "season-history|1986: no design row with a club link",
+    +   "season-history|1985: no design row with a club link",
+    +   "season-history|1984: no design row with a club link",
+    +   "season-history|1983: no design row with a club link",
+    +   "season-history|1982: no design row with a club link",
+    +   "season-history|1981: no design row with a club link",
+    +   "season-history|1980: no design row with a club link",
+    +   "season-history|1979: no design row with a club link",
+    +   "season-history|1978: no design row with a club link",
+    +   "season-history|1977: no design row with a club link",
+    +   "season-history|1976: no design row with a club link",
+    +   "season-history|1975: no design row with a club link",
+    +   "season-history|1974: no design row with a club link",
+    +   "season-history|1973: no design row with a club link",
+    +   "season-history|1972: no design row with a club link",
+    +   "season-history|1971: no design row with a club link",
+    +   "season-history|1970: no design row with a club link",
+    +   "season-history|1969: no design row with a club link",
+    +   "season-history|1968: no design row with a club link",
+    +   "season-history|1967: no design row with a club link",
+    +   "season-history|1966: no design row with a club link",
+    +   "season-history|1965: no design row with a club link",
+    +   "season-history|1964: no design row with a club link",
+    +   "season-history|1963: no design row with a club link",
+    +   "season-history|1962: no design row with a club link",
+    +   "season-history|1961: no design row with a club link",
+    +   "season-history|1960: no design row with a club link",
+    +   "season-history|1959: no design row with a club link",
+    +   "season-history|1958: no design row with a club link",
+    +   "season-history|1957: no design row with a club link",
+    +   "season-history|1956: no design row with a club link",
+    +   "season-history|1955: no design row with a club link",
+    +   "season-history|1954: no design row with a club link",
+    +   "season-history|1953: no design row with a club link",
+    +   "season-history|1952: no design row with a club link",
+    +   "season-history|1951: no design row with a club link",
+    +   "season-history|1950: no design row with a club link",
+    +   "season-history|1949: no design row with a club link",
+    +   "season-history|1948: no design row with a club link",
+    +   "season-history|1947: no design row with a club link",
+    +   "season-history|1946: no design row with a club link",
+    +   "season-history|1945: no design row with a club link",
+    +   "season-history|1944: no design row with a club link",
+    +   "season-history|1943: no design row with a club link",
+    +   "season-history|1942: no design row with a club link",
+    +   "season-history|1941: no design row with a club link",
+    +   "season-history|1940: no design row with a club link",
+    +   "season-history|1939: no design row with a club link",
+    +   "season-history|1938: no design row with a club link",
+    +   "season-history|1937: no design row with a club link",
+    +   "season-history|1936: no design row with a club link",
+    +   "season-history|1935: no design row with a club link",
+    +   "season-history|1934: no design row with a club link",
+    +   "season-history|1933: no design row with a club link",
+    +   "season-history|1932: no design row with a club link",
+    +   "season-history|1931: no design row with a club link",
+    +   "season-history|1930: no design row with a club link",
+    +   "season-history|1929: no design row with a club link",
+    +   "season-history|1928: no design row with a club link",
+    +   "season-history|1927: no design row with a club link",
+    +   "season-history|1926: no design row with a club link",
+    +   "season-history|1925: no design row with a club link",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/university E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|10091|seasons, games-leaders|11938|seasons, games-leaders|12232|seasons, games-leaders|1230|seasons, games-leaders|1232|seasons, games-leaders|2533|seasons, games-leaders|3430|seasons, games-leaders|4070|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error Context: test-results/site-design-capture-site-d-f93bd--and-Brownlow-equal-Classic-capture-1440/error-context.md
+
+  2) [capture-390] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic 
+
+    Error: /clubs/fitzroy E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|10061|seasons, games-leaders|10339|seasons, games-leaders|10419|seasons, games-leaders|1177|seasons, games-leaders|121|seasons, games-leaders|13054|seasons, games-leaders|13115|seasons, games-leaders|174|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/footscray E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11115|seasons, games-leaders|11227|seasons, games-leaders|11739|seasons, games-leaders|12046|seasons, games-leaders|12310|seasons, games-leaders|12591|seasons, games-leaders|12779|seasons, games-leaders|2068|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/kangaroos E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|12457|seasons, games-leaders|13125|seasons, games-leaders|13153|seasons, games-leaders|2106|seasons, games-leaders|2164|seasons, games-leaders|3494|seasons, games-leaders|3980|seasons, games-leaders|5164|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/brisbane-lions E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11583|seasons, games-leaders|11866|seasons, games-leaders|2604|seasons, games-leaders|3212|seasons, games-leaders|3249|seasons, games-leaders|3603|seasons, games-leaders|4135|seasons, games-leaders|5539|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/sydney E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11590|seasons, games-leaders|12049|seasons, games-leaders|3206|seasons, games-leaders|35|seasons, games-leaders|5752|seasons, games-leaders|6687|seasons, games-leaders|6795|seasons, games-leaders|7692|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/sydney E4 clubLinks: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 86
+
+    - Array []
+    + Array [
+    +   "season-history|1981: no design row with a club link",
+    +   "season-history|1980: no design row with a club link",
+    +   "season-history|1979: no design row with a club link",
+    +   "season-history|1978: no design row with a club link",
+    +   "season-history|1977: no design row with a club link",
+    +   "season-history|1976: no design row with a club link",
+    +   "season-history|1975: no design row with a club link",
+    +   "season-history|1974: no design row with a club link",
+    +   "season-history|1973: no design row with a club link",
+    +   "season-history|1972: no design row with a club link",
+    +   "season-history|1971: no design row with a club link",
+    +   "season-history|1970: no design row with a club link",
+    +   "season-history|1969: no design row with a club link",
+    +   "season-history|1968: no design row with a club link",
+    +   "season-history|1967: no design row with a club link",
+    +   "season-history|1966: no design row with a club link",
+    +   "season-history|1965: no design row with a club link",
+    +   "season-history|1964: no design row with a club link",
+    +   "season-history|1963: no design row with a club link",
+    +   "season-history|1962: no design row with a club link",
+    +   "season-history|1961: no design row with a club link",
+    +   "season-history|1960: no design row with a club link",
+    +   "season-history|1959: no design row with a club link",
+    +   "season-history|1958: no design row with a club link",
+    +   "season-history|1957: no design row with a club link",
+    +   "season-history|1956: no design row with a club link",
+    +   "season-history|1955: no design row with a club link",
+    +   "season-history|1954: no design row with a club link",
+    +   "season-history|1953: no design row with a club link",
+    +   "season-history|1952: no design row with a club link",
+    +   "season-history|1951: no design row with a club link",
+    +   "season-history|1950: no design row with a club link",
+    +   "season-history|1949: no design row with a club link",
+    +   "season-history|1948: no design row with a club link",
+    +   "season-history|1947: no design row with a club link",
+    +   "season-history|1946: no design row with a club link",
+    +   "season-history|1945: no design row with a club link",
+    +   "season-history|1944: no design row with a club link",
+    +   "season-history|1943: no design row with a club link",
+    +   "season-history|1942: no design row with a club link",
+    +   "season-history|1941: no design row with a club link",
+    +   "season-history|1940: no design row with a club link",
+    +   "season-history|1939: no design row with a club link",
+    +   "season-history|1938: no design row with a club link",
+    +   "season-history|1937: no design row with a club link",
+    +   "season-history|1936: no design row with a club link",
+    +   "season-history|1935: no design row with a club link",
+    +   "season-history|1934: no design row with a club link",
+    +   "season-history|1933: no design row with a club link",
+    +   "season-history|1932: no design row with a club link",
+    +   "season-history|1931: no design row with a club link",
+    +   "season-history|1930: no design row with a club link",
+    +   "season-history|1929: no design row with a club link",
+    +   "season-history|1928: no design row with a club link",
+    +   "season-history|1927: no design row with a club link",
+    +   "season-history|1926: no design row with a club link",
+    +   "season-history|1925: no design row with a club link",
+    +   "season-history|1924: no design row with a club link",
+    +   "season-history|1923: no design row with a club link",
+    +   "season-history|1922: no design row with a club link",
+    +   "season-history|1921: no design row with a club link",
+    +   "season-history|1920: no design row with a club link",
+    +   "season-history|1919: no design row with a club link",
+    +   "season-history|1918: no design row with a club link",
+    +   "season-history|1917: no design row with a club link",
+    +   "season-history|1915: no design row with a club link",
+    +   "season-history|1914: no design row with a club link",
+    +   "season-history|1913: no design row with a club link",
+    +   "season-history|1912: no design row with a club link",
+    +   "season-history|1911: no design row with a club link",
+    +   "season-history|1910: no design row with a club link",
+    +   "season-history|1909: no design row with a club link",
+    +   "season-history|1908: no design row with a club link",
+    +   "season-history|1907: no design row with a club link",
+    +   "season-history|1906: no design row with a club link",
+    +   "season-history|1905: no design row with a club link",
+    +   "season-history|1904: no design row with a club link",
+    +   "season-history|1903: no design row with a club link",
+    +   "season-history|1902: no design row with a club link",
+    +   "season-history|1901: no design row with a club link",
+    +   "season-history|1900: no design row with a club link",
+    +   "season-history|1899: no design row with a club link",
+    +   "season-history|1898: no design row with a club link",
+    +   "season-history|1897: no design row with a club link",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/western-bulldogs E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|11115|seasons, games-leaders|11227|seasons, games-leaders|11739|seasons, games-leaders|12046|seasons, games-leaders|12310|seasons, games-leaders|12591|seasons, games-leaders|12779|seasons, games-leaders|2068|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/western-bulldogs E4 clubLinks: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 74
+
+    - Array []
+    + Array [
+    +   "season-history|1996: no design row with a club link",
+    +   "season-history|1995: no design row with a club link",
+    +   "season-history|1994: no design row with a club link",
+    +   "season-history|1993: no design row with a club link",
+    +   "season-history|1992: no design row with a club link",
+    +   "season-history|1991: no design row with a club link",
+    +   "season-history|1990: no design row with a club link",
+    +   "season-history|1989: no design row with a club link",
+    +   "season-history|1988: no design row with a club link",
+    +   "season-history|1987: no design row with a club link",
+    +   "season-history|1986: no design row with a club link",
+    +   "season-history|1985: no design row with a club link",
+    +   "season-history|1984: no design row with a club link",
+    +   "season-history|1983: no design row with a club link",
+    +   "season-history|1982: no design row with a club link",
+    +   "season-history|1981: no design row with a club link",
+    +   "season-history|1980: no design row with a club link",
+    +   "season-history|1979: no design row with a club link",
+    +   "season-history|1978: no design row with a club link",
+    +   "season-history|1977: no design row with a club link",
+    +   "season-history|1976: no design row with a club link",
+    +   "season-history|1975: no design row with a club link",
+    +   "season-history|1974: no design row with a club link",
+    +   "season-history|1973: no design row with a club link",
+    +   "season-history|1972: no design row with a club link",
+    +   "season-history|1971: no design row with a club link",
+    +   "season-history|1970: no design row with a club link",
+    +   "season-history|1969: no design row with a club link",
+    +   "season-history|1968: no design row with a club link",
+    +   "season-history|1967: no design row with a club link",
+    +   "season-history|1966: no design row with a club link",
+    +   "season-history|1965: no design row with a club link",
+    +   "season-history|1964: no design row with a club link",
+    +   "season-history|1963: no design row with a club link",
+    +   "season-history|1962: no design row with a club link",
+    +   "season-history|1961: no design row with a club link",
+    +   "season-history|1960: no design row with a club link",
+    +   "season-history|1959: no design row with a club link",
+    +   "season-history|1958: no design row with a club link",
+    +   "season-history|1957: no design row with a club link",
+    +   "season-history|1956: no design row with a club link",
+    +   "season-history|1955: no design row with a club link",
+    +   "season-history|1954: no design row with a club link",
+    +   "season-history|1953: no design row with a club link",
+    +   "season-history|1952: no design row with a club link",
+    +   "season-history|1951: no design row with a club link",
+    +   "season-history|1950: no design row with a club link",
+    +   "season-history|1949: no design row with a club link",
+    +   "season-history|1948: no design row with a club link",
+    +   "season-history|1947: no design row with a club link",
+    +   "season-history|1946: no design row with a club link",
+    +   "season-history|1945: no design row with a club link",
+    +   "season-history|1944: no design row with a club link",
+    +   "season-history|1943: no design row with a club link",
+    +   "season-history|1942: no design row with a club link",
+    +   "season-history|1941: no design row with a club link",
+    +   "season-history|1940: no design row with a club link",
+    +   "season-history|1939: no design row with a club link",
+    +   "season-history|1938: no design row with a club link",
+    +   "season-history|1937: no design row with a club link",
+    +   "season-history|1936: no design row with a club link",
+    +   "season-history|1935: no design row with a club link",
+    +   "season-history|1934: no design row with a club link",
+    +   "season-history|1933: no design row with a club link",
+    +   "season-history|1932: no design row with a club link",
+    +   "season-history|1931: no design row with a club link",
+    +   "season-history|1930: no design row with a club link",
+    +   "season-history|1929: no design row with a club link",
+    +   "season-history|1928: no design row with a club link",
+    +   "season-history|1927: no design row with a club link",
+    +   "season-history|1926: no design row with a club link",
+    +   "season-history|1925: no design row with a club link",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error: /clubs/university E6 cells: the design equals Classic
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "statistic cells (table|row|column): only in the design (30): games-leaders|10091|seasons, games-leaders|11938|seasons, games-leaders|12232|seasons, games-leaders|1230|seasons, games-leaders|1232|seasons, games-leaders|2533|seasons, games-leaders|3430|seasons, games-leaders|4070|seasons (+22 more)",
+    + ]
+
+      520 |           const cmp = compareRoute(reference, await readDesign(o.page), id);
+      521 |           for (const k of PROBLEM_KEYS) {
+    > 522 |             expect.soft(cmp.problems[k], `${path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
+          |                                                                                                     ^
+      523 |           }
+      524 |           record('parity', path, { ...cmp.detail, problems: cmp.problems });
+      525 |         } finally {
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:522:101
+        at withCtx (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:149:14)
+        at Object.parityPass (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:511:5)
+        at /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/tests/admin-nav/site-design-capture-p3.ts:656:7
+
+    Error Context: test-results/site-design-capture-site-d-f93bd--and-Brownlow-equal-Classic-capture-390/error-context.md
+
+  2 failed
+    [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic 
+    [capture-390] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic 
+  11 skipped
+  14 passed (17.2m)

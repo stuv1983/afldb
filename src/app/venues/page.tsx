@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { SortableTable } from '@/components/SortableTable';
+import { VenuesIndexDesign } from '@/components/site-design/pages/VenuesIndexDesign';
 import { TableFilters } from '@/components/TableFilters';
 import { getVenueStates, listVenues } from '@/db/queries/venues';
 import { formatNumber, formatSpan, venuePath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { venueFilterFields } from '@/search/list-filters';
 import { describeFilters, optionsFrom, parseFilterValues } from '@/search/table-filters';
 
@@ -40,6 +42,17 @@ export default async function VenuesPage({
 
   const filters = (
     <TableFilters action="/venues" anchor="venues" fields={fields} values={values} />
+  );
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <VenuesIndexDesign
+      design={design}
+      venues={venues}
+      described={described}
+      errors={values.errors}
+      filters={filters}
+    />
   );
 
   return (

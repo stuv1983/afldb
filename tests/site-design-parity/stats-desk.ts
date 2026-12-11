@@ -28,5 +28,16 @@ export const cases: DesignCases = {
     'player-matches': {},
     'draft-index': {},
     'draft-year': {},
+    // P3 (AFLDB-ISSUE-388, S2-C): all ten presentations are in; the two compare routes are the shared view in a bare wrapper.
+    'seasons-index': {},
+    'season-year': {},
+    'clubs-index': {},
+    'club-hub': {},
+    'club-compare': {},
+    'venues-index': {},
+    'venue': {},
+    'coaches-index': {},
+    'coach': {},
+    'coach-compare': {},
   },
 };

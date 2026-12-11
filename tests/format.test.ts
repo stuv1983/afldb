@@ -11,7 +11,7 @@ import { PinnedColumnTable } from '@/components/site-design/primitives/PinnedCol
 import { RoundLabel } from '@/components/site-design/primitives/RoundLabel';
 import { SeasonCards } from '@/components/site-design/primitives/SeasonCards';
 import { StatGroupSwitcher } from '@/components/site-design/primitives/StatGroupSwitcher';
-import { StatValue, type StatGlyph } from '@/components/site-design/primitives/StatValue';
+import { FormattedStatValue, StatValue, type StatGlyph } from '@/components/site-design/primitives/StatValue';
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
 import {
   addToCompare,
@@ -32,6 +32,7 @@ import {
   NOT_RECORDED,
   coachProfilePath,
   formatHallOfFameClub,
+  formatPercentage,
   formatRound,
   formatRoundShort,
   formatScore,
@@ -773,6 +774,56 @@ describe('design table primitives (plan 12.1, 12.3)', () => {
     expect(none).not.toContain('data-not-recorded');
     expect(none).not.toContain('visually-hidden');
     expect(html).toContain('data-ds-kind="brownlow"');
+  });
+
+  describe('a nullable non-number statistic through Classic\'s formatter (P3 review 3.3, R7-388-04)', () => {
+    type PRow = { id: number; percentage: string | null; winPct: number | null };
+    const pRows: PRow[] = [
+      { id: 1, percentage: null, winPct: null },
+      { id: 2, percentage: '0.0', winPct: 0 },
+      { id: 3, percentage: '112.34', winPct: 61.25 },
+    ];
+    const pColumns: DsColumn<PRow>[] = [
+      { key: 'id', label: 'Id', kind: 'text', render: (r) => r.id, rowHeader: true },
+      { key: 'percentage', label: '%', kind: 'stat', source: (r) => r.percentage, format: formatPercentage },
+      { key: 'winPct', label: 'Win %', kind: 'stat', source: (r) => r.winPct, format: formatPercentage },
+    ];
+    const table = renderToStaticMarkup(DsStatTable({
+      columns: pColumns, rows: pRows, rowKey: (r: PRow) => r.id, ariaLabel: 'Percentages', glyph: 'nr',
+    }));
+
+    it('a null source is not recorded (glyph, hidden text, data attribute), for a string and a number source', () => {
+      for (const key of ['percentage', 'winPct']) {
+        const cell = cellHtml(rowHtml(table, 1), key);
+        expect(cell, key).toContain('data-not-recorded');
+        expect(cell, key).toContain('>n/r<');
+        expect(cell, key).toContain('<span class="visually-hidden">not recorded</span>');
+      }
+    });
+
+    it("'0.0' and 0 are recorded and print Classic's text, never the glyph (the null test precedes any conversion)", () => {
+      const row = rowHtml(table, 2);
+      expect(cellHtml(row, 'percentage')).toBe('<span>0.0</span>');
+      expect(cellHtml(row, 'winPct')).toBe('<span>0.0</span>');
+      expect(row).not.toContain('data-not-recorded');
+      // Number(null) is 0: converting before the null test would have printed a recorded-looking '0.0' for null.
+      expect(Number(null).toFixed(1)).toBe('0.0');
+    });
+
+    it("a recorded value prints exactly what Classic's formatter returns, and the cell is a stat cell", () => {
+      const row = rowHtml(table, 3);
+      expect(cellHtml(row, 'percentage')).toBe(`<span>${formatPercentage('112.34')}</span>`);
+      expect(cellHtml(row, 'winPct')).toBe(`<span>${formatPercentage(61.25)}</span>`);
+      expect(table).toContain('data-ds-kind="stat"');
+      expect(table).not.toContain('data-ds-kind="stat-text"');
+    });
+
+    it('FormattedStatValue: undefined is not recorded; the no-glyph text is the Classic dash', () => {
+      const html = renderToStaticMarkup(FormattedStatValue({ source: undefined, format: formatPercentage }));
+      expect(html).toContain('data-not-recorded');
+      expect(html).toContain(`aria-hidden="true">${NOT_RECORDED}<`);
+      expect(renderToStaticMarkup(FormattedStatValue({ source: 0, format: formatPercentage }))).toBe('<span>0.0</span>');
+    });
   });
 
   it('PinnedColumnTable: pinned row header, and the group colspans plus spanning cells equal the column count', () => {

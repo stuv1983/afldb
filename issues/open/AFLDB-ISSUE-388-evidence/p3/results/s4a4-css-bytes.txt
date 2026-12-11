@@ -1,0 +1,2 @@
+css: cand 5 sheet(s) 28401/215532; base 5 sheet(s) 26423/192599; added 1978 transferred, 22933 decoded
+link counts: 43 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5

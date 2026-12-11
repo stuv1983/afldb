@@ -1,0 +1,2086 @@
+{
+  "at": "2026-12-11T00:36:29.412Z",
+  "runTag": "afldb-issue388-p3",
+  "routes": 37,
+  "builds": [
+    "classic",
+    "footy-record",
+    "stats-desk",
+    "club-archive"
+  ],
+  "failures": 0,
+  "results": [
+    {
+      "route": "seasons-index",
+      "path": "/seasons",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "seasons-index",
+      "path": "/seasons",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-index",
+      "path": "/seasons",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-index",
+      "path": "/seasons",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-year-min",
+      "path": "/seasons?year_min=1990",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "seasons-year-min",
+      "path": "/seasons?year_min=1990",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-year-min",
+      "path": "/seasons?year_min=1990",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-year-min",
+      "path": "/seasons?year_min=1990",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-empty",
+      "path": "/seasons?league=AFL&year_max=1950",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "seasons-empty",
+      "path": "/seasons?league=AFL&year_max=1950",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-empty",
+      "path": "/seasons?league=AFL&year_max=1950",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "seasons-empty",
+      "path": "/seasons?league=AFL&year_max=1950",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "seasons-index",
+      "status": 200,
+      "pageIds": [
+        "seasons-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1964",
+      "path": "/seasons/1964",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "season-1964",
+      "path": "/seasons/1964",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1964",
+      "path": "/seasons/1964",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1964",
+      "path": "/seasons/1964",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1911",
+      "path": "/seasons/1911",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "season-1911",
+      "path": "/seasons/1911",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1911",
+      "path": "/seasons/1911",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1911",
+      "path": "/seasons/1911",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1999",
+      "path": "/seasons/1999",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "season-1999",
+      "path": "/seasons/1999",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1999",
+      "path": "/seasons/1999",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "season-1999",
+      "path": "/seasons/1999",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "season-year",
+      "status": 200,
+      "pageIds": [
+        "season-year"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "clubs-index",
+      "path": "/clubs",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "clubs-index",
+      "path": "/clubs",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "clubs-index",
+      "status": 200,
+      "pageIds": [
+        "clubs-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "clubs-index",
+      "path": "/clubs",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "clubs-index",
+      "status": 200,
+      "pageIds": [
+        "clubs-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "clubs-index",
+      "path": "/clubs",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "clubs-index",
+      "status": 200,
+      "pageIds": [
+        "clubs-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-footscray",
+      "path": "/clubs/footscray",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-footscray",
+      "path": "/clubs/footscray",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-footscray",
+      "path": "/clubs/footscray",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-footscray",
+      "path": "/clubs/footscray",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-sydney",
+      "path": "/clubs/sydney",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-sydney",
+      "path": "/clubs/sydney",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-sydney",
+      "path": "/clubs/sydney",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-sydney",
+      "path": "/clubs/sydney",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-university",
+      "path": "/clubs/university",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-university",
+      "path": "/clubs/university",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-university",
+      "path": "/clubs/university",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-university",
+      "path": "/clubs/university",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-hub",
+      "status": 200,
+      "pageIds": [
+        "club-hub"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-landing",
+      "path": "/clubs/compare",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-compare-landing",
+      "path": "/clubs/compare",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-landing",
+      "path": "/clubs/compare",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-landing",
+      "path": "/clubs/compare",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-unselected",
+      "path": "/clubs/compare?club1=carlton",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-compare-unselected",
+      "path": "/clubs/compare?club1=carlton",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-unselected",
+      "path": "/clubs/compare?club1=carlton",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-unselected",
+      "path": "/clubs/compare?club1=carlton",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-compared",
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-compare-compared",
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-compared",
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-compared",
+      "path": "/clubs/compare?club1=carlton&club2=collingwood",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-same",
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-compare-same",
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-same",
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-same",
+      "path": "/clubs/compare?club1=carlton&club2=carlton",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-invalid",
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "club-compare-invalid",
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-invalid",
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "club-compare-invalid",
+      "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "club-compare",
+      "status": 200,
+      "pageIds": [
+        "club-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venues-index",
+      "path": "/venues",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "venues-index",
+      "path": "/venues",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venues-index",
+      "status": 200,
+      "pageIds": [
+        "venues-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venues-index",
+      "path": "/venues",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "venues-index",
+      "status": 200,
+      "pageIds": [
+        "venues-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venues-index",
+      "path": "/venues",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "venues-index",
+      "status": 200,
+      "pageIds": [
+        "venues-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venues-empty",
+      "path": "/venues?q=zzzzqx",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "venues-empty",
+      "path": "/venues?q=zzzzqx",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venues-index",
+      "status": 200,
+      "pageIds": [
+        "venues-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venues-empty",
+      "path": "/venues?q=zzzzqx",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "venues-index",
+      "status": 200,
+      "pageIds": [
+        "venues-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venues-empty",
+      "path": "/venues?q=zzzzqx",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "venues-index",
+      "status": 200,
+      "pageIds": [
+        "venues-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "venue",
+      "status": 200,
+      "pageIds": [
+        "venue"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coaches-index",
+      "path": "/coaches",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coaches-index",
+      "path": "/coaches",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coaches-index",
+      "status": 200,
+      "pageIds": [
+        "coaches-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coaches-index",
+      "path": "/coaches",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coaches-index",
+      "status": 200,
+      "pageIds": [
+        "coaches-index"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coaches-index",
+      "path": "/coaches",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coaches-index",
+      "status": 200,
+      "pageIds": [
+        "coaches-index"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue",
+      "path": "/coaches/dan-minogue-20",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue",
+      "path": "/coaches/dan-minogue-20",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue",
+      "path": "/coaches/dan-minogue-20",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue",
+      "path": "/coaches/dan-minogue-20",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-geelong",
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-geelong",
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-geelong",
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-geelong",
+      "path": "/coaches/dan-minogue-20?opponent=geelong",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-unknown-opponent",
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-unknown-opponent",
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-unknown-opponent",
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-dan-minogue-unknown-opponent",
+      "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach",
+      "status": 200,
+      "pageIds": [
+        "coach"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-landing",
+      "path": "/coaches/compare",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-landing",
+      "path": "/coaches/compare",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-landing",
+      "path": "/coaches/compare",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-landing",
+      "path": "/coaches/compare",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-unselected",
+      "path": "/coaches/compare?a=1",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-unselected",
+      "path": "/coaches/compare?a=1",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-unselected",
+      "path": "/coaches/compare?a=1",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-unselected",
+      "path": "/coaches/compare?a=1",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-compared",
+      "path": "/coaches/compare?a=1&b=3",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-compared",
+      "path": "/coaches/compare?a=1&b=3",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-compared",
+      "path": "/coaches/compare?a=1&b=3",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-compared",
+      "path": "/coaches/compare?a=1&b=3",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-same",
+      "path": "/coaches/compare?a=1&b=1",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-same",
+      "path": "/coaches/compare?a=1&b=1",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-same",
+      "path": "/coaches/compare?a=1&b=1",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-same",
+      "path": "/coaches/compare?a=1&b=1",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-invalid",
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-invalid",
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-invalid",
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "coach-compare-invalid",
+      "path": "/coaches/compare?a=1&b=2147483647",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "coach-compare",
+      "status": 200,
+      "pageIds": [
+        "coach-compare"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "home",
+      "status": 200,
+      "pageIds": [
+        "home"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "home",
+      "status": 200,
+      "pageIds": [
+        "home"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "home",
+      "status": 200,
+      "pageIds": [
+        "home"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "player-profile",
+      "status": 200,
+      "pageIds": [
+        "player-profile"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "player-profile",
+      "status": 200,
+      "pageIds": [
+        "player-profile"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "player-profile",
+      "status": 200,
+      "pageIds": [
+        "player-profile"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "ok": true
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "player-profile",
+      "status": 200,
+      "pageIds": [
+        "player-profile"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "ok": true
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "build": "stats-desk",
+      "kind": "design",
+      "expectedPageId": "player-profile",
+      "status": 200,
+      "pageIds": [
+        "player-profile"
+      ],
+      "siteDesigns": [
+        "stats-desk"
+      ],
+      "ok": true
+    },
+    {
+      "route": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "build": "club-archive",
+      "kind": "design",
+      "expectedPageId": "player-profile",
+      "status": 200,
+      "pageIds": [
+        "player-profile"
+      ],
+      "siteDesigns": [
+        "club-archive"
+      ],
+      "ok": true
+    }
+  ]
+}

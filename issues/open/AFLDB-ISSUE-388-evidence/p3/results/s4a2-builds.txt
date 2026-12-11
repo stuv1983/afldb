@@ -1,0 +1,12 @@
+ISSUE-388 P3 S4a rerun (r2) builds, 11 Dec 2026. Host: DEV host kit dir /mnt/ssd/afldb-i388-p3-kit-20261210T2340Z, stamp 20261210T2340Z.
+Code under test: 7a7cffe13f8fee5edd93be9dcb17c3531facebea (the worktree branch has since gained records-only commit 5c2bca9a; the builds check out 7a7cffe1 detached from the bundle).
+Bundle: git bundle create 8ef7c1af..claude/issue-388-p3 (head 5c2bca9a, contains 7a7cffe1), copied to the kit as p3-r2.bundle.
+Deleted before the rebuild: cand-20261210T2340Z and ca-20261210T2340Z, 2026-12-11T01:47:33Z..01:47:41Z; a first rebuild attempt with a malformed SHA argument was killed and both workspaces deleted again at 2026-12-11T01:48:14Z (no build ran).
+Rebuilt: cand (Classic, db design)   start 2026-12-11T01:48:14Z build 01:51:26Z..01:55:59Z  BUILD_ID saj2cnIgH4RIDpY99_fzf   3.5G
+         ca   (club-archive env-unready) start 2026-12-11T01:48:14Z build 01:49:08Z..01:54:01Z BUILD_ID NPaEI2KM64cUwjm4qZyYx   5.2G
+Kept unchanged (code identical for their paths; built at 562e4828):
+         base (8ef7c1af)  20261210T2300Z   BUILD_ID TjcmQFCcmbXBHc3oSTtl9 (as recorded in s4a-builds.txt)
+         fr   footy-record                  BUILD_ID _XZepMyGFtUg33y6lIU6E
+         sd   stats-desk                    BUILD_ID JiNuqCdj6fXcg5MVikaI4
+Servers: cand :3891 (4 workers), base :3892 (single), fr :3893, sd :3894, ca :3895 (4 workers each), AFLDB_POOL_MAX=3, loopback only.
+All servers stopped after the run; ports 3100 and 8090 untouched.

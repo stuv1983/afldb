@@ -36,12 +36,40 @@ export function StatValue({
   className?: string;
 }) {
   if (value === null || value === undefined) {
-    return (
-      <span className={className} data-not-recorded="">
-        <span aria-hidden="true">{glyph ? GLYPHS[glyph] : formatStat(value)}</span>
-        <span className="visually-hidden">not recorded</span>
-      </span>
-    );
+    return <NotRecordedCell glyph={glyph} className={className} />;
   }
   return <span className={className}>{formatStat(value)}</span>;
+}
+
+function NotRecordedCell({ glyph, className }: { glyph?: StatGlyph; className?: string }) {
+  return (
+    <span className={className} data-not-recorded="">
+      <span aria-hidden="true">{glyph ? GLYPHS[glyph] : NOT_RECORDED}</span>
+      <span className="visually-hidden">not recorded</span>
+    </span>
+  );
+}
+
+/**
+ * A statistic whose source is nullable but not a plain number, printed through the formatter
+ * Classic uses for it (for example `formatPercentage` over a `string | null` percentage).
+ * "Not recorded" is decided on the SOURCE value, `null` or `undefined` and nothing else, BEFORE
+ * any conversion: `Number(null)` is `0`, and `'0.0'` is a recorded zero. Every other value
+ * prints exactly `format(source)`. Brownlow figures never use this component either.
+ */
+export function FormattedStatValue({
+  source,
+  format,
+  glyph,
+  className,
+}: {
+  source: number | string | null | undefined;
+  format: (value: number | string) => string;
+  glyph?: StatGlyph;
+  className?: string;
+}) {
+  if (source === null || source === undefined) {
+    return <NotRecordedCell glyph={glyph} className={className} />;
+  }
+  return <span className={className}>{format(source)}</span>;
 }

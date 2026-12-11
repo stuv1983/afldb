@@ -33,8 +33,9 @@ P1b is not exited (review, merge, owner eyeball PENDING).** **Rev 16 (10 Dec 202
 - **Rev 21 (11 Dec 2026): the owner accepted the P2 contact sheets. P2 EXITED 11 Dec 2026.** E1-E10 all met.
 - The owner deactivated admin 21 through `/admin/admins` (audit row `admin.deactivated` 22:11:59Z, by the owner's account,
   target id 21). A read-only census afterwards showed disabled, 0 active and 0 not-revoked sessions, audit kept (7g P2-A21).
-- Next phase P3: launch from `documentation/plans/PLAN-issue388-p3-launch-brief.md`; its launch review comes first.
-- P3 execution plan DRAFT `documentation/plans/PLAN-issue388-p3-execution.md` (not launched, not reviewed).
+- **P3 launched 11 Dec 2026** on `claude/issue-388-p3` from `8ef7c1af` (owner launch decisions: command authorisation as
+  listed, admin 21 reactivated for E8, end gate through merge and DEV deploy). Launch review PASS-WITH-MED (7h); execution
+  plan `documentation/plans/PLAN-issue388-p3-execution.md` sections 8-9 binding. P3 in progress, not exited.
 
 ## Revision history
 
@@ -61,6 +62,8 @@ P1b is not exited (review, merge, owner eyeball PENDING).** **Rev 16 (10 Dec 202
 | 19 | 10 Dec 2026 | P2 launch-review records commit on `claude/issue-388-p2` | **REVIEWED (P2 launch review PASS-WITH-MED)** | Dispositions R6-388-01..20 in 7g; execution plan section 12 binding. 3.9 gains the club-slug wording (ruling I-5). 5.2 presentation parity moves to `tests/site-design-parity.test.ts` (R6-388-02). No other design change |
 | 20 | 11 Dec 2026 | P2 records commit on `claude/issue-388-p2-records` | **Records only; no design change** (owner approvals of 11 Dec, items 1-7) | P2 exit criteria met (owner acceptance of the contact sheets pending): P2-F11 fixed, PR #59 reviewed and merged (`ae697d89`), DEV deploy with E7/E8 on the cluster, visual review with contact sheets, tagged search rows deleted, `doc-index`. 7g gains P2PR-01..08, P2-V and P2-A21. Section 4 P2 row updated. P3 plan DRAFT |
 | 21 | 11 Dec 2026 | P2 exit records commit on `claude/issue-388-p2-exit` | **P2 EXITED; no design change** | Owner: "admin 21 deactivated; contact sheets accepted, exit P2". Contact sheets accepted (E10 met). Admin 21 deactivation confirmed by its audit row and a read-only census. Section 4 P2 row, 7g P2-A21 and the resume point updated |
+| 22 | 11 Dec 2026 | P3 launch-review records commit on `claude/issue-388-p3` | **REVIEWED (P3 launch review PASS-WITH-MED)** | Dispositions R7-388-01..22 in 7h; execution plan sections 8 (amendments) and 9 (authorisation) binding; no stylesheet split in P3 (R7-388-13); consent-declined captures recorded as a departure from 5.6 item 3's wording (R7-388-14) |
+| 23 | 11 Dec 2026 | P3 records commit on `claude/issue-388-p3` | **APPROVED (owner, 11 Dec 2026: "accept P3-F1 as declared difference 8")** | 3.6 gains declared difference (8): Classic `/seasons/[year]` carries one fewer async chunk script (webpack folded the `UnmatchedPlayer` chunk into the season page chunk; same code, nothing added). 7h P3-F1 |
 
 ## 1. Request and decisions
 
@@ -359,6 +362,12 @@ and its six prose cells use `td.wide`; its DOM and captures differ from the P1.0
 design-frame `/privacy` captures in the P1b evidence go stale for that route
 (`docs/v2/evidence/app-issues-20261210/i389/`).
 
+(8) **Rev 23, APPROVED 11 Dec 2026 (owner: "accept P3-F1 as declared difference 8"); in effect from P3:** the Classic
+`/seasons/[year]` pages carry one fewer async chunk script because webpack folded the `UnmatchedPlayer` client chunk into
+the season page chunk. The code is the same, and no script, link or font is added; every other byte of the normalised
+document is equal (`issues/open/AFLDB-ISSUE-388-evidence/p3/results/s4a-html-season-chunk-diagnosis.txt`, 7h P3-F1). E1
+compares the season routes with this difference declared.
+
 Rev 13 (F-001): "Classic gains no font" includes faces matched by name. A design `@font-face` under a family
 Classic loads makes Classic text at that weight use the design file (found at `937fa0e7`: Classic `th` 324.45 vs
 326.67 px under the `modern` theme, Stats Desk's 700 file requested on 5 Classic routes; latent since P1b with
@@ -583,7 +592,8 @@ port as the release boot smoke does, and:
    same window, dynamic), the two declared rows included; any difference is a FAIL;
 2. `site-design-check --expect <design>` passes with the caching assertions of 3.2.5, including the on-demand slug;
 3. anonymous (beta-cookie, no Draft Mode, consent unanswered) captures of the phase's routes at the three
-   viewports, light and dark;
+   viewports, light and dark (from P3, R7-388-14: consent declined, so no banner covers content, plus one
+   consent-unanswered frame per design at 390 and 1440 for banner placement);
 4. an unmatched public non-AFLW URL (`/afldb-design-check-404`; `/aflw/<unmatched>` already mismatches in
    Classic) loads with no hydration error (no React #418 in the console, no `RECOVERABLE_HYDRATION_ERROR`
    health event, `src/lib/health-init-script.ts:4`);
@@ -885,6 +895,52 @@ persisted in `.phaneslight/returns/issue388-p2-20261210/`).
 | Resume point (superseded) | — | **Orchestrator run 2 finished 10 Dec 2026 ~13:05Z.** Commits `ff28e2a5` (P2-F5..F8), `aac05a94` (P2-F10) and the records commit. Every P2 workspace and the kit deleted on the DEV host (13:02Z). Admin 21 enabled with 0 active sessions: the owner deactivates it. 50 tagged `nl_search_log` rows kept. **Next (owner):** rule on P2-F11 (accept under I-6 or fix); push, PR, review, merge; DEV window; eyeball the no-reference frames; decide on the tagged rows; `doc-index` PENDING (not approved). Returns `.phaneslight/returns/issue388-p2-20261210/` (01-16) | — |
 | Resume point (superseded) | — | **Orchestrator run 3 finished 11 Dec 2026 ~22:10Z.** Commits `e6a75635`, `ece10923`, `bb89d97c` (PR #59, merged `ae697d89`) and the records PR from `claude/issue-388-p2-records`. DEV serves release `ae697d89dfce-quBzYmYJ1tc3uAegbuIYV` (Classic, `dev-v2-main` `ae697d89`). Admin 21 enabled with 0 active sessions: the owner deactivates it in `/admin/admins`. 0 tagged rows. No ISSUE-388 workspace on the DEV host. **Next (owner):** accept the P2 contact sheets (`p2/EYEBALL-20261211.md`), which exits P2; deactivate admin 21; then launch P3 from `documentation/plans/PLAN-issue388-p3-launch-brief.md`, with the launch review first. Returns: `.phaneslight/returns/issue388-p2-20261211/` (00-14) | — |
 | Resume point | — | **P2 EXITED 11 Dec 2026** (owner accepted the contact sheets; admin 21 deactivated by the owner and confirmed). `origin/main` `14a16ab9` plus the exit records PR. DEV serves release `ae697d89dfce-quBzYmYJ1tc3uAegbuIYV` (Classic). No ISSUE-388 workspace on the DEV host; 0 tagged rows. **Next:** P3 from `documentation/plans/PLAN-issue388-p3-launch-brief.md` in a fresh session, launch review first; P3's E8 needs an owner decision on a temporary admin | — |
+
+### 7h. P3 launch review (R7-388-01 to R7-388-22; verdict PASS-WITH-MED) and P3 implementation findings
+
+Review artifact `documentation/plans/PLAN-issue388-site-designs-REVIEW-p3.md` (0 CRIT, 0 HIGH, 16 MED, 4 LOW, 2 INFO);
+execution plan with the full dispositions `documentation/plans/PLAN-issue388-p3-execution.md` sections 8 and 9 (returns
+persisted in `.phaneslight/returns/issue388-p3-20261211/`). Rulings: P3-I-2, -7, -9 accepted; P3-I-1, -3, -4, -5, -6, -8
+accepted with amendment.
+
+| ID | Grade | Disposition | Verification |
+|---|---|---|---|
+| R7-388-01 | MED | Accepted: `tests/coaches.test.ts` mocks the resolver; focused list widened (plan 8.1); one full DB-free run before records | E2 |
+| R7-388-02 | MED | Accepted: invariant test generalised, insertion points pinned (plan 8.1), one-time `git diff 8ef7c1af` with zero deleted lines | E1, `p3/results/` |
+| R7-388-03 | MED | Accepted: S1b writes the per-route parity table (plan section 10); null tested before conversion; row-order assertion; route-aware mocks | E6 |
+| R7-388-04 | MED | Accepted: P3-I-8 rewritten; Brownlow text through Classic's own formatter per figure, never `StatValue` | E6 |
+| R7-388-05 | MED | Accepted: `p3/tools/isr-proof.cjs` knows the ten page ids and both witness routes; body assertion in E7 item 2; after-window repeat on `/seasons/1964` only | E7, E8 |
+| R7-388-06 | MED | Accepted: `/coaches/[slug]` fully dynamic; props named; cold coach slug struck; `?opponent=` in E7 item 5 | E7 |
+| R7-388-07 | MED | Accepted: compare designs are a bare `ds-page` wrapper around the unchanged Server Component view; E5 exception declared; `h1` wait in captures | E3, E5 |
+| R7-388-08 | MED | Accepted: Classic's lineage notices and whole-club-record heading kept in every design; `LineageStrip` additive with a unit check | E4 |
+| R7-388-09 | MED | Accepted: CA eras group season rows by `identitySlug`; lineage-wide figures in one `clubRecordName` block | E4 |
+| R7-388-10 | MED | Accepted: anchor ids kept; parity and capture checks | E3, E6 |
+| R7-388-11 | MED | Accepted: six CA P3 roots carry `data-ds-shell-trail`; one visible trail asserted | E3 |
+| R7-388-12 | MED | Accepted: S1a/S1b split, dispatchers and stubs owned by S1, manifest at design landing, E1-early in the steps | E1 |
+| R7-388-13 | MED | Accepted: decided at S1, **no stylesheet split in P3** (files ~1,800-1,900 lines); P2-F3 carried as LOW to P4 | E1-early link count and bytes |
+| R7-388-14 | MED | Accepted: instances looked up before S1 (`p3/instances.json`); consent-declined captures recorded as a departure from 5.6 item 3 wording; E9 defined (plan 8.4) | E3, E9 |
+| R7-388-15 | MED | Accepted: authorisation section quoting the launch decisions (plan 9); one admin 21 sequence across both E8 uses; tag `afldb-issue388-p3` | E8, E10 |
+| R7-388-16 | MED | Accepted: criterion state column and amendments (plan 8.5) | `p3/README.md` |
+| R7-388-17 | LOW | Footer dash sentence not changed in P3 (admin-editable content; owner's decision) | — |
+| R7-388-18 | LOW | Classic's default section order kept, or declared | E3 |
+| R7-388-19 | LOW | `RoundLabel` phrase struck | — |
+| R7-388-20 | LOW | P2 lessons written into the plan as S2 rules with static checks | E2 |
+| R7-388-21, -22 | INFO | Noted | — |
+| P3-I (instances) | — | Looked up read-only 10 Dec 22:45Z (`p3/instances.json`, plan section 3). DEV has no in-progress season (fixtures cover it). Lookup F-001 (LOW, not P3): `seasons.match_count`/`club_count` NULL on DEV for 1897-2025, so the season header and `/seasons` columns print no number in Classic and every design alike | — |
+| P3-S1 | — | S1a `e8d6a1a7` (ten branches, page diff 0 deleted lines, `p3/results/page-diff-S1.txt`), S1b `577f5276` (parity harness, plan section 10), E1-early PASS on the DEV host (`f8e57221` vs `8ef7c1af`: route tables identical, 44/44 HTML equal, no added link/script/font; `p3/results/e1-early-*`) | E1 |
+| P3-S2/S3 | — | FR `beb426a9`, SD `86716d2e`, CA `eed8352e`; manifest and `.ds-fr-fit` CSS test `562e4828`; capture spec `89ba84ff`; kit `f8e57221`. Workers' LOW items accepted: kit `search-log-cleanup --delete 0` allowed (still verifies db, tag, count); kit drops the untagged `/search?q=zzqxv` font-check route; `site-design-capture-p3.ts` 679 lines (test helper over the soft ceiling); CA era blocks keep Classic order within each block, so an interleaved identity's concatenation differs from Classic's single list (declared). CA F-001 (MED, `tests/coaches.test.ts` import chain): transient while designs were half-written; after all three landed the run is green 3 times in a row and FR/CA keep `ClubIdentity` out of the `CoachesIndex` chain; closed | E2 |
+| P3-E2 | — | Focused 8 files 791/791; typecheck clean; lint gate 338/43. Full DB-free run at `562e4828`: 92 failed / 12,760 passed, the same environmental set as P2 (`p3/results/e2-full-vitest.txt`) | E2 |
+| P3-F1 | MED | S4a E1 (`562e4828` vs `8ef7c1af`): Classic `/seasons/{1964,1911,1999}` HTML has one fewer async chunk script (12 vs 13): webpack folded the `UnmatchedPlayer` client chunk into the season page chunk (same code; page chunk 135 → 7,069 bytes); every other byte equal; 41/44 routes equal; no added script, link or font (`p3/results/s4a-html-season-chunk-diagnosis.txt`). Not on 3.6's declared list, so it went to the owner. **Accepted by the owner 11 Dec 2026** ("accept P3-F1 as declared difference 8"): recorded as 3.6 (8); E1 on the season routes passes with it declared. No code or `next.config.ts` change | E1 |
+| P3-S4a | — | Loopback run at `562e4828` (cand `VEHGQ4j1tSDKcpvYx1iht`, fr `_XZepMyGFtUg33y6lIU6E`, sd `JiNuqCdj6fXcg5MVikaI4`, ca `lDuI6BxGXf1SUihiJ2uKf`, base `TjcmQFCcmbXBHc3oSTtl9`): route tables identical; CSS bytes declared only; no design font on Classic; computed style 258/258; sdcheck 4 PASS; body witness 37 routes x 4 builds; SEO 132/0; E3, E5 (frfit 0), E7 items 3-4, E9 PASS; 0 tagged rows. Kit fixes: servers at `AFLDB_POOL_MAX=3` (five 4-worker servers exhausted `afldb_dev` connections: HTTP 500 on cold pages), style compare over the union of capture keys; build at most two at a time (`p3/results/s4a-*`) | E1, E3, E5, E7, E9 |
+| P3-F2 | MED | Capture parity (spec defect): the statistic filter was a route-wide column-name set, so the leaders tables' `seasons` span text cells counted as statistics (the club-totals strip has a `seasons` statistic): E4/E6 failed on seven club routes in every design while every not-recorded, zero, order, Brownlow, notice and anchor set was equal. Fixed `7a7cffe1`: keyed on table and column | E4, E6 rerun |
+| P3-F3 | MED | Club Archive dropped Classic's per-row "Played as" link (its era blocks name the identity once, plain text), so E4 found no club link on 84 `/clubs/sydney` and 72 `/clubs/western-bulldogs` season rows. Fixed `7a7cffe1` inside the review 3.6 item 5 grouping: the era heading links its identity (`data-ds-era-link`; not on this page's own era, as Classic), and the parity reader applies that link to the era's rows | E4 rerun |
+| P3-V1 | MED | Visual review of the run-1 frames (`562e4828`), one reviewer per design (partial coverage each, gaps listed in the returns 13-15). 13 MED raised; dispositions: **fixed** V-SD-02 (SD season award panels clip the player column), V-SD-03 (SD venue record board figure cell), V-CA-01 (CA season cards break mid-word, filler cell), V-CA-02 (CA odd stat-tile filler), V-CA-03 (CA W-L-D tile wraps), V-CA-05 (CA wide tables at 390: season history as cards, pinned row headers); **downgraded to LOW, Classic-identical reuse** V-FR-02 and V-CA-04 (`VenuePlayerLeaders` boards clip REC. GAMES in Classic too), V-FR-03 (coach compare Career values scroll out in Classic too, I-6), V-SD-01 (Classic `ClubCrowdRecords`/`VenuePlayerLeaders` put the note above the heading); **downgraded to LOW, P2-accepted rule** V-FR-01 (FR row-header links plain until hover, `footy-record.css` rule from P2 `39d14944`); **downgraded to LOW, plan 10 absence rules** V-SD-04 (premier names, season summary line, coach spans keep Classic's words; footer R7-388-17); **INFO by design** V-CA-06 (a Brownlow-only table carries no glyph key). LOW items for the owner's eyeball only. No HIGH | E10 |
+| P3-V1 fixes | — | SD `1d01df81` (V-SD-02 award lists wrap; V-SD-03 figure keeps the scoring club on its own line), CA `bb43d1f3` (V-CA-01 cards wrap at spaces, no filler; V-CA-02 tiles; V-CA-03 W-L-D one line; V-CA-05 club-hub season history through `SeasonCards`, pinned row headers below 900px) and `36faac46` (the pinned header cell is the one above the row-header column; the bb43d1f3 frames showed POS above the club names). Fixed frames checked from captures (r3) by the orchestrator: SD `season-1999` and `venue-mcg` 1440, CA `seasons-index` and `venue-mcg` 390, `coach-dan-minogue` 834 | E10 |
+| P3-S4a final | — | Rerun at `7a7cffe1` (`s4a2-*`): all PASS, E4/E6 pass in FR, SD and CA. Final at `bb43d1f3` (`s4a3-*`; cand `N1UbP5tlwR6EO3ccf_a80`, sd `dFERJ0QtxmKUegUNgXW1t`, ca `gl5fiogU8yO36hVBIFY-v`): E1 41/44 HTML equal plus the three 3.6 (8) season routes, CSS declared only (+1939 gz / +22084 decoded), styles 258/258, E3, E4 (26851 = 26851 cells), E5, E6 (79/79 not recorded, 3161/3161 zero), E7.1-E7.5, E9 PASS; 0 tagged rows | E1, E3-E7, E9 |
+| P3-S4b | — | **Skipped by owner ruling 11 Dec 2026** ("skip loopback E8, run it only on DEV"). E8 runs once on the DEV cluster after the deploy and E7; admin 21 is reactivated only then (plan section 9) | E8 |
+| P3-S5 | — | Closure at `cead84d8` (return 21): typecheck clean, focused 630/630, lint gate 338/43, 0 deleted lines in the ten pages, no unexplained drift, visual checklist 8/8 PASS from captures. C-001 (LOW: an SD tablet wrap rule also reached P2 tables) and C-002 (LOW: era check deduped across variants) fixed in `28d3a293`; C-004 doc index regenerated | E2, E10 |
+| P3-PR | — | PR #62 opened 11 Dec 2026 (head `28d3a293` + records). End-gate code review `documentation/plans/PLAN-issue388-site-designs-REVIEW-p3-code.md`: **PASS**, 0 CRIT/HIGH/MED; R8-388-01..03 LOW (CA era `isSelf` fallback, `.ds-ca-classic-table` position at 900px+, SD `formatNumber(clubCount)`) carried to P4, no work now; R8-388-04..06 INFO | — |
+| Resume point | — | **P3 run 1, 11 Dec 2026.** S1-S5 done; S4b skipped (owner). PR #62 reviewed PASS. Next: head-SHA-guarded merge, DEV backup and gated deploy, E7 on DEV, then STOP for the admin 21 reactivation before E8 on DEV | — |
 
 ## 8. Risks
 

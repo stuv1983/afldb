@@ -121,6 +121,10 @@ vi.mock('@/db/client', () => ({
   sql: () => { throw new Error('tests/coaches.test.ts must not execute real SQL'); },
 }));
 
+// The page resolves the site design before its Classic return (AFLDB-ISSUE-388 P3, R7-388-01); the real
+// resolver reads request-scoped Draft Mode, which does not exist outside a request.
+vi.mock('@/lib/site-design', () => ({ getEffectiveSiteDesign: async () => 'classic' as const }));
+
 vi.mock('@/db/queries/coaches', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/db/queries/coaches')>();
   return { ...actual, listCoaches: async () => listCoachesMock.coaches };

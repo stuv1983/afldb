@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 
 import { NotRecordedKey } from './NotRecordedKey';
-import { StatValue, type StatGlyph } from './StatValue';
+import { FormattedStatValue, StatValue, type StatGlyph } from './StatValue';
 import {
   DS_TABLE_CLASSES,
   dsAlign,
@@ -41,11 +41,17 @@ export function DsHeadCell<Row>({
 
 /**
  * A cell's content. A `stat` column ALWAYS renders `StatValue` (null/undefined is not
- * recorded, 0 prints 0); `text` and `brownlow` columns print `render(row)` verbatim.
+ * recorded, 0 prints 0), or `FormattedStatValue` when it names a `source` and `format` (the
+ * null test is on the source, before any conversion); `text` and `brownlow` columns print
+ * `render(row)` verbatim.
  * Shared by the table cell and the `SeasonCards` card pair, so both say the same thing.
  */
 export function dsCellContent<Row>(column: DsColumn<Row>, row: Row, glyph: StatGlyph): ReactNode {
-  return column.kind === 'stat' ? <StatValue value={column.value(row)} glyph={glyph} /> : column.render(row);
+  if (column.kind !== 'stat') return column.render(row);
+  if (column.format !== undefined) {
+    return <FormattedStatValue source={column.source(row)} format={column.format} glyph={glyph} />;
+  }
+  return <StatValue value={column.value(row)} glyph={glyph} />;
 }
 
 /** A body cell (`td`, or `th scope="row"` for a row header), content per {@link dsCellContent}. */

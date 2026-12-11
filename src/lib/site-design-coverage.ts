@@ -16,7 +16,10 @@ import type { SiteDesign } from '@/lib/site-design-names';
  * A design may be marked ready in `SITE_DESIGN_READINESS` only when
  * `uncoveredRoutes(design)` is empty (plan 3.3 (1)). In P1b every value is
  * empty: no design presents any page body yet. P2 (AFLDB-ISSUE-388) covers `/`, the player profile and match log,
- * `/draft` and `/draft/[year]` in all three designs; readiness is unchanged (no design is ready).
+ * `/draft` and `/draft/[year]` in all three designs; P3 covers `/seasons`, `/seasons/[year]`, `/clubs`,
+ * `/clubs/[slug]`, `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]` and `/coaches/compare`
+ * in all three designs (the two compare pages as the shared view in a design wrapper, P3 review 3.5); readiness is
+ * unchanged (no design is ready).
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
   '/': ['footy-record', 'stats-desk', 'club-archive'],
@@ -37,12 +40,12 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/awards/[slug]/[season]': [],
   '/brownlow': [],
   '/brownlow/[year]': [],
-  '/clubs': [],
-  '/clubs/[slug]': [],
-  '/clubs/compare': [],
-  '/coaches': [],
-  '/coaches/[slug]': [],
-  '/coaches/compare': [],
+  '/clubs': ['footy-record', 'stats-desk', 'club-archive'],
+  '/clubs/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/clubs/compare': ['footy-record', 'stats-desk', 'club-archive'],
+  '/coaches': ['footy-record', 'stats-desk', 'club-archive'],
+  '/coaches/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/coaches/compare': ['footy-record', 'stats-desk', 'club-archive'],
   '/draft': ['footy-record', 'stats-desk', 'club-archive'],
   '/draft/[year]': ['footy-record', 'stats-desk', 'club-archive'],
   '/grid-solver': [],
@@ -64,10 +67,10 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/records/first-kick-goal': [],
   '/search': [],
   '/search/qualifying-matches': [],
-  '/seasons': [],
-  '/seasons/[year]': [],
-  '/venues': [],
-  '/venues/[slug]': [],
+  '/seasons': ['footy-record', 'stats-desk', 'club-archive'],
+  '/seasons/[year]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/venues': ['footy-record', 'stats-desk', 'club-archive'],
+  '/venues/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
   '/venues/[slug]/matches': [],
 };
 

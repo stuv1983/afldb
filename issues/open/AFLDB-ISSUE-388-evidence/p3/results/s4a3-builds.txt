@@ -1,0 +1,14 @@
+ISSUE-388 P3 S4a final loopback run (r3) builds, 11 Dec 2026. Host: DEV host kit dir /mnt/ssd/afldb-i388-p3-kit-20261210T2340Z, stamp 20261210T2340Z.
+Code under test: bb43d1f365ab707441aed183d5847242b20ce4bb (code head after the visual-fix round: 1d01df81 Stats Desk, bb43d1f3 Club Archive plus club-hub season history through SeasonCards). Worktree HEAD at run time 1e0f9c84 (records-only commits on top of bb43d1f3); the builds check out bb43d1f3 detached from the bundle.
+Bundle: git bundle create 8ef7c1af..claude/issue-388-p3 (verified), p3-r3.bundle, sha256 prefix 1dc17301738bbb1d on both ends. The 20 kit tools were re-copied; sha256 of all 20 equal local vs host.
+Deleted before the rebuild (case-guarded): cand 03:23:22Z-03:23:25Z, sd 03:23:25Z-03:23:31Z, ca 03:23:31Z-03:23:35Z (host UTC clock, 2026-12-11).
+Rebuilt, at most two builds at a time, git rev-parse HEAD on every workspace = bb43d1f365ab707441aed183d5847242b20ce4bb:
+  cand (Classic, db design)   build.sh start 03:23:39Z  build 03:26:55Z..03:31:01Z  BUILD_ID N1UbP5tlwR6EO3ccf_a80   3.5G  (typecheck-before-build rc=0; direct next build without record rc=1, refusal site-design.build.json is missing)
+  sd   (stats-desk env-unready) start 03:23:39Z  build 03:24:32Z..03:29:00Z  BUILD_ID dFERJ0QtxmKUegUNgXW1t   4.9G
+  ca   (club-archive env-unready) start 03:30:38Z  build 03:31:34Z..03:35:56Z  BUILD_ID gl5fiogU8yO36hVBIFY-v   5.2G
+Kept unchanged:
+  base (8ef7c1af) 20261210T2300Z  BUILD_ID TjcmQFCcmbXBHc3oSTtl9
+  fr   (footy-record, built at 562e4828; FR code unchanged since)  BUILD_ID _XZepMyGFtUg33y6lIU6E
+Servers: cand :3891 (4 workers), base :3892 (single), fr :3893, sd :3894, ca :3895 (4 workers each), AFLDB_POOL_MAX=3, loopback only.
+All servers stopped by PID through run.sh stop; no listener on 3891-3899 afterwards. Ports 3100 and 8090 untouched (only the live services).
+Phases run: serve, serve-designs, routes, html, css-bytes, classic-font-check, pw-classic, styles, sdcheck, body, seo, pw-live sd/ca/fr, pw-live ca --consent-unanswered, pw-404 ca, overflow ca/sd/cand, search-count, stop.

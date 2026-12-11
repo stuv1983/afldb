@@ -1526,6 +1526,24 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   }
 }
 
+/* V-SD-02: the season page's four award text lists (All-Australian, club best and fairest, Rising Star, Hall of Fame)
+   sit in half-width panels, so their name cells wrap at every width instead of clipping at the panel edge. Header
+   cells stay nowrap. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="season-year"] .ds-award-grid .ds-table td {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* V-SD-03: the venue record board's Figure cell keeps the number as the right-aligned figure; the scoring club
+   (the parity anchor) sits on its own line beneath it. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="venue"] .ds-table td .ds-figure-club {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: end;
+  white-space: normal;
+}
+
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page [data-ds-result] {
   font-weight: 600;
 }
@@ -1879,4 +1897,244 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   margin-bottom: 6px;
   color: var(--text);
   font-size: 18px;
+}
+
+/* ==========================================================================
+   P3 page presentations (AFLDB-ISSUE-388, S2-C): seasons, season, clubs, club hub, venues, venue, coaches, coach.
+   Tokens only, so the light, stored-dark and system-dark paths all follow the declarations above. Phone = 760px and
+   narrower. Every selector has a descendant space after the wrapper (P2-F5); every scroll region is
+   `position: relative` (P2-F6, set on `.ds-table-scroll` above).
+   ========================================================================== */
+
+/* The page's board of sections, and the strip with its key. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-board {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-board > * {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-board .ds-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-board details > :not(summary) ~ :not(summary) {
+  margin-top: 12px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-strip-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* A three-figure strip stacks on a phone and sits in three columns from the tablet up, whatever the six-figure rules say. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-strip-row.ds-strip-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-strip-row.ds-strip-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-stat dd.ds-stat-text {
+  font-size: 16px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-strip-heading {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+/* Season page: each round is one ruled block holding its ladder, matches and votes, collapsed until opened. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-round {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  scroll-margin-top: var(--anchor-offset);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-round .ds-section {
+  gap: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-round details:not([open]) > summary {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-round summary h2 {
+  font-size: 16px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-panel-grid > * {
+  min-width: 0;
+}
+
+/* Classic's own components kept whole (record crowds, venue leaders, biggest win and loss, the opponent selector):
+   only element rules reach into them, as for the Classic-fallback bodies. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused > * {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused h3,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-board > .ds-section h3 {
+  margin: 4px 0 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused h4 {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused caption {
+  padding: 0 2px 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: start;
+  caption-side: top;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused label {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused dt {
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused dd {
+  font-size: 15px;
+}
+
+/* From the tablet up, name-like text columns wrap so a wide table fits its region (P2-F11); figures stay on one line.
+   Scoped to the P3 page ids so the P2 Stats Desk tables keep their accepted layout (closure C-001). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table tbody th[data-ds-col],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="home"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="away"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="venue"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="opponent"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="premier"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table td[data-ds-col="played_as"] {
+    white-space: normal;
+  }
+}
+
+/* Club lineage strip: the steps as one joined trail, each named in words; the subject is ruled in green. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-step + .ds-lineage-step {
+  margin-left: -1px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-step:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-step:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-step[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-era {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-lineage-kind {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Phone stat groups for the ladder and the club season history: Record, and Finish (Scoring is declared above). */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-group-switcher:has([data-ds-groups] input[value="Record"]:checked) [data-ds-group-of]:not([data-ds-group-of="Record"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-group-switcher:has([data-ds-groups] input[value="Finish"]:checked) [data-ds-group-of]:not([data-ds-group-of="Finish"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-group-switcher:has([data-ds-groups] input[value="Record"]:checked) [data-ds-group-caption]:not([data-ds-group-caption="Record"]),
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-group-switcher:has([data-ds-groups] input[value="Finish"]:checked) [data-ds-group-caption]:not([data-ds-group-caption="Finish"]) {
+    display: none;
+  }
 }

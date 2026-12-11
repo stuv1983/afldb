@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
+import { VenueDesign } from '@/components/site-design/pages/VenueDesign';
 import { VenueClubRecords } from '@/components/VenueClubRecords';
 import { VenuePlayerLeaders } from '@/components/VenuePlayerLeaders';
 import { VenueRecords } from '@/components/VenueRecords';
@@ -28,6 +29,7 @@ import {
 } from '@/lib/format';
 import { parseSlug } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const revalidate = 86400;
 
@@ -130,6 +132,25 @@ export default async function VenuePage({
   ]);
 
   const matchesPath = `${venuePath(venue.slug)}/matches`;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <VenueDesign
+      design={design}
+      venue={venue}
+      overview={overview}
+      clubRecords={clubRecords}
+      records={records}
+      leaders={leaders}
+      preview={preview}
+      previewMatches={PREVIEW_MATCHES}
+      matchesPath={matchesPath}
+      breadcrumbs={[
+        { label: 'Venues', href: '/venues' },
+        { label: venue.canonicalName },
+      ]}
+    />
+  );
 
   return (
     <>

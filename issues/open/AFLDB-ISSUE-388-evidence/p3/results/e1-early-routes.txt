@@ -1,0 +1,5 @@
+== afldb-i388-p3-cand-20261210T2300Z vs base
+IDENTICAL
+== afldb-i388-p3-fr-20261210T2300Z vs base
+== afldb-i388-p3-sd-20261210T2300Z vs base
+== afldb-i388-p3-ca-20261210T2300Z vs base

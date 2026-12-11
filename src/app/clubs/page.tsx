@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { ClubsIndexDesign } from '@/components/site-design/pages/ClubsIndexDesign';
 import { listClubs } from '@/db/queries/clubs';
 import { getSiteSettings } from '@/db/queries/site-settings';
 import { clubPath, formatSpan } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +21,11 @@ export const metadata: Metadata = pageMetadata({
 export default async function ClubsPage() {
   const settings = await getSiteSettings();
   const clubs = await listClubs();
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <ClubsIndexDesign design={design} clubs={clubs} intro={settings.pageIntros.clubs} />
+  );
 
   return (
     <>

@@ -3,10 +3,12 @@ import Link from 'next/link';
 
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { ExpandableTableFrame } from '@/components/ExpandableTableFrame';
+import { CoachesIndexDesign } from '@/components/site-design/pages/CoachesIndexDesign';
 import { SortableTable } from '@/components/SortableTable';
 import { listCoaches } from '@/db/queries/coaches';
 import { coachProfilePath, formatNumber, formatSpan } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { coachSlug } from '@/lib/slugs';
 
 export const revalidate = 3600;
@@ -21,6 +23,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function CoachesPage() {
   const coaches = await listCoaches();
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <CoachesIndexDesign design={design} coaches={coaches} />
+  );
 
   return (
     <>

@@ -1,0 +1,36 @@
+
+Running 27 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored light: frames and E3 checks (2.2m)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored dark: frames and E3 checks (2.2m)
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E3 anchor /seasons/1964#round-5 is in view (1.4s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] states: opponent selector, compare, empty filters (32.0s)
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E5 wide tables after a horizontal scroll (390)
+  ✓   6 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic (31.7s)
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E9 Club Archive round headings in the heading scale (390)
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] consent unanswered: banner placement on /seasons/1964
+  -   9 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] classic tables of the E4/E6 instances read for the design comparison
+  ✓  10 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored light: frames and E3 checks (2.1m)
+  ✓  11 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored dark: frames and E3 checks (2.0m)
+  ✓  12 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E3 anchor /seasons/1964#round-5 is in view (1.4s)
+  ✓  13 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] states: opponent selector, compare, empty filters (32.0s)
+  -  14 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E5 wide tables after a horizontal scroll (390)
+  -  15 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic
+  -  16 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E9 Club Archive round headings in the heading scale (390)
+  -  17 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] consent unanswered: banner placement on /seasons/1964
+  -  18 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] classic tables of the E4/E6 instances read for the design comparison
+  ✓  19 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored light: frames and E3 checks (1.7m)
+  ✓  20 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:club-archive] routes, stored dark: frames and E3 checks (1.7m)
+  ✓  21 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E3 anchor /seasons/1964#round-5 is in view (1.4s)
+  ✓  22 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] states: opponent selector, compare, empty filters (29.0s)
+  ✓  23 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E5 wide tables after a horizontal scroll (390) (2.9m)
+  ✓  24 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic (31.2s)
+  ✓  25 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] E9 Club Archive round headings in the heading scale (390) (2.5s)
+  -  26 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] consent unanswered: banner placement on /seasons/1964
+  -  27 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:club-archive] classic tables of the E4/E6 instances read for the design comparison
+
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture-p3.ts (7.4m)
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture-p3.ts (5.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  11 skipped
+  16 passed (17.6m)

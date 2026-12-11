@@ -1,4 +1,4 @@
-// tests | Classic versus design presentation parity for the five P2 routes
+// tests | Classic versus design presentation parity for the P2 and P3 routes
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 /**
  * AFLDB-ISSUE-388 P2, plan 12.1: presentation parity. Each page's default export is invoked with its query modules,
@@ -10,6 +10,10 @@
  * The Classic self-test proves the Classic side reproduces each fixture's known null and zero cells. Per-design cases
  * are `it.todo` while a route is still a stub (`tests/site-design-parity/<design>.ts`); the stub contract (one `h1`,
  * the Classic JSON-LD in the same order, the page root id) holds from S1 and stays required.
+ *
+ * P3 (plan section 10): ten more routes. Their Classic side is read by the declarative spec in
+ * `tests/site-design-parity/p3-spec.ts`; per-design P3 cases stay `it.todo` until S2 flips a route, then run the generic
+ * comparison plus `p3Extras` (row order, anchors, Brownlow, notices, text lists, no dash wording, lineage, era grouping).
  */
 import { describe, expect, it, vi } from 'vitest';
 
@@ -18,7 +22,9 @@ import { cases as footyRecord } from './site-design-parity/footy-record';
 import {
   FIXTURES, expectedHeadings, extractClassic, extractDesign, refs, renderRoute,
 } from './site-design-parity/harness';
-import { ROUTE_IDS, type DesignCases } from './site-design-parity/model';
+import { ROUTE_IDS, isP3Route, type DesignCases } from './site-design-parity/model';
+import { p3Extras, p3TodoTitles, registerP3HelperSelfTests } from './site-design-parity/p3-cases';
+import { expectShellTrail } from './site-design-parity/p3-assert';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
 
 vi.mock('@/lib/site-design', async () => {
@@ -26,10 +32,17 @@ vi.mock('@/lib/site-design', async () => {
   return { getEffectiveSiteDesign: async () => state.design };
 });
 
-// `/` runs one inline overview query through the pool: `sql` answers with the overview row.
+// `/` runs one inline overview query through the pool: `sql` answers with the overview row. `/venues/[slug]` runs
+// an inline `SELECT ... FROM venues WHERE slug`, answered with the venue row (or none), so the mock reads the query text.
 vi.mock('@/db/client', async () => {
   const { state } = await import('./site-design-parity/state');
-  return { sql: async () => [state.overview] };
+  return {
+    sql: async (strings: TemplateStringsArray) => (
+      Array.isArray(strings) && strings.join(' ').replace(/\s+/g, ' ').includes('FROM venues WHERE slug')
+        ? (state.venueRow ? [state.venueRow] : [])
+        : [state.overview]
+    ),
+  };
 });
 vi.mock('@/db/authClient', () => ({ authSql: vi.fn() }));
 
@@ -56,7 +69,7 @@ vi.mock('@/app/player-link-suggestion-action', () => ({ submitPlayerLinkSuggesti
 
 vi.mock('@/db/queries/matches', async () => {
   const { state } = await import('./site-design-parity/state');
-  return { getVaultMeetings: async () => state.vault };
+  return { getVaultMeetings: async () => state.vault, getSeasonMatches: async () => state.seasonMatches };
 });
 vi.mock('@/db/queries/home-records', async () => {
   const { state } = await import('./site-design-parity/state');
@@ -80,7 +93,18 @@ vi.mock('@/db/queries/players', async () => {
 });
 vi.mock('@/db/queries/awards', async () => {
   const { state } = await import('./site-design-parity/state');
-  return { getPlayerHonours: async () => state.honours };
+  return {
+    getPlayerHonours: async () => state.honours,
+    getAward: async (slug: string) => ({ id: slug === 'all-australian' ? 1 : 2, slug }),
+    getAwardSeason: async () => state.allAustralian,
+    getNominationsBySeason: async () => state.risingStarNominations,
+    getHallOfFameInductees: async () => state.hallOfFame,
+    getSeasonBestAndFairest: async () => state.seasonBestAndFairest,
+    getClubBestAndFairest: async () => state.clubBestAndFairest,
+    getClubCaptains: async () => state.clubCaptains,
+    getClubBrownlowMedallists: async () => state.clubBrownlowMedallists,
+    getClubHonours: async () => state.clubHonours,
+  };
 });
 vi.mock('@/db/queries/after-siren', async () => {
   const { state } = await import('./site-design-parity/state');
@@ -89,8 +113,20 @@ vi.mock('@/db/queries/after-siren', async () => {
 vi.mock('@/db/queries/coaches', async () => {
   const { state } = await import('./site-design-parity/state');
   return {
-    getCoach: async (id: number) => ({ id, displayName: 'Test Player', dob: null, playerId: 900, playerSlug: 'test-player' }),
+    getCoach: async (id: number) => state.coachIdentity
+      ?? { id, displayName: 'Test Player', dob: null, playerId: 900, playerSlug: 'test-player' },
     getPlayerCoachingCareer: async () => state.coachingCareer,
+    getCoachCareer: async () => state.coachCareer,
+    getClubCoachRecords: async () => state.clubCoachRecords,
+    listCoaches: async () => state.coachList,
+  };
+});
+// The coach page resolves `?opponent=` through this helper (a database read); the fixture supplies the answer.
+vi.mock('@/lib/coach-opponent-history', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/lib/coach-opponent-history')>()),
+    resolveCoachOpponentSelection: async () => state.coachSelection,
   };
 });
 vi.mock('@/db/queries/club-comparison', async () => {
@@ -109,6 +145,82 @@ vi.mock('@/db/queries/draft', async (importActual) => {
     getPlayerDraftHistory: async () => state.draftHistory,
   };
 });
+vi.mock('@/db/queries/seasons', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/seasons')>()),
+    listSeasons: async () => state.seasonList,
+    getSeasonLeagues: async () => state.seasonLeagues,
+    getSeason: async () => state.season,
+    getSeasonLadder: async () => state.seasonLadder,
+    getSeasonGoalkickers: async () => state.seasonGoalkickers,
+    getSeasonBrownlow: async () => state.seasonBrownlow,
+    getSeasonBounds: async () => state.seasonBounds,
+    getSeasonTopStats: async (_year: number, stat: 'marks' | 'kicks' | 'handballs' | 'disposals' | 'tackles') => state.seasonTop[stat],
+  };
+});
+vi.mock('@/db/queries/rounds', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getSeasonRoundLadder: async () => state.roundLadder, getSeasonRoundVotes: async () => state.roundVotes };
+});
+// `getClub` and the id/identity maps are `cache()`d real exports: the maps derive from `state.allClubs` (the lineage input).
+vi.mock('@/db/queries/clubs', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/clubs')>()),
+    listClubs: async () => state.allClubs,
+    getAllClubsCached: async () => state.allClubs,
+    getClubIdBySlugMap: async () => new Map(state.allClubs.map((c) => [c.slug, c.id] as [string, number])),
+    getClubIdentityMap: async () => new Map(state.allClubs.map((c) => [c.id, {
+      id: c.id, name: c.name, abbreviation: c.abbreviation, firstSeason: c.firstSeason, lastSeason: c.lastSeason,
+    }] as const)),
+    getClub: async (slug: string) => (state.club?.slug === slug ? state.club : null),
+    getClubTotals: async () => state.clubTotals,
+    getClubEraTotals: async () => state.clubEraTotals,
+    getClubSeasons: async () => state.clubSeasons,
+    getClubLeaders: async () => state.clubLeaders,
+    getClubGoalkickers: async () => state.clubGoalkickers,
+    getClubLineage: async () => state.clubLineage,
+    getClubRelations: async () => state.clubRelations,
+    getClubPremierships: async () => state.clubPremierships,
+    getClubMatchRecords: async () => state.clubMatchRecords,
+    getClubCrowdRecords: async () => state.clubCrowdRecords,
+    getClubPlayers: async () => state.clubPlayers,
+    getClubPremiershipPlayers: async () => state.clubPremiershipPlayers,
+  };
+});
+vi.mock('@/db/queries/club-leadership', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { getClubCurrentLeadership: async () => state.clubLeadership };
+});
+vi.mock('@/db/queries/venues', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/venues')>()),
+    listVenues: async () => state.venueList,
+    getVenueStates: async () => state.venueStates,
+    getVenueOverview: async () => state.venueOverview,
+    getVenueClubRecords: async () => state.venueClubRecords,
+    getVenueRecords: async () => state.venueRecords,
+    getVenuePlayerLeaders: async () => state.venueLeaders,
+    getVenueMatches: async () => state.venueMatches,
+  };
+});
+// The compare routes resolve their whole view-model in `./state` (database reads); only the type crosses to the views.
+vi.mock('@/app/clubs/compare/state', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    resolveClubComparisonState: async () => state.clubCompare,
+    resolveClubComparisonMetadata: async () => ({ title: 'Compare clubs', description: 'Compare two clubs.', path: '/clubs/compare', noindex: false }),
+  };
+});
+vi.mock('@/app/coaches/compare/state', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    resolveCoachCompareState: async () => state.coachCompare,
+    resolveCoachCompareMetadata: async () => ({ title: 'Compare coaches', description: 'Compare two coaches.', path: '/coaches/compare', noindex: false }),
+  };
+});
 vi.mock('@/db/queries/advanced-search', () => ({
   getClubOptions: async () => [{ slug: 'carlton', name: 'Carlton', isCurrent: true }],
 }));
@@ -123,9 +235,13 @@ describe('Classic self-test: the Classic render reproduces each fixture\'s known
       expect(classic.brownlow).toEqual(fixture.brownlowText);
       expect(classic.h1).toHaveLength(1);
       for (const heading of fixture.headings) expect(classic.headings, heading).toContain(heading);
+      // P3: the extra Classic facts a fixture declares (row order, anchors, notices) are read back from Classic itself.
+      for (const [table, order] of Object.entries(fixture.expectedOrder ?? {})) expect(classic.order[`|${table}`], `order ${table}`).toEqual(order);
+      for (const anchor of fixture.anchors ?? []) expect(classic.anchors, anchor).toContain(anchor);
+      for (const notice of fixture.notices ?? []) expect(classic.notices.some((n) => n.includes(notice)), notice).toBe(true);
       // A fixture holding statistics must hold both kinds, or the comparison below proves nothing.
       if (fixture.expected.nulls.length + fixture.expected.zeros.length > 0) {
-        expect(fixture.expected.nulls.length).toBeGreaterThan(0);
+        if (!fixture.countsOnly) expect(fixture.expected.nulls.length).toBeGreaterThan(0);
         expect(fixture.expected.zeros.length).toBeGreaterThan(0);
       }
     });
@@ -160,6 +276,8 @@ describe('Classic self-test: the Classic render reproduces each fixture\'s known
 
 const DESIGNS: DesignCases[] = [footyRecord, statsDesk, clubArchive];
 
+registerP3HelperSelfTests();
+
 describe('design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)', () => {
   for (const { design } of DESIGNS) {
     for (const fixture of FIXTURES) {
@@ -171,6 +289,7 @@ describe('design stub contract: one h1, the Classic JSON-LD in order, the page r
         expect(rendered.h1).toEqual(classic.h1);
         expect(rendered.jsonLd).toEqual(classic.jsonLd);
         expect(rendered.brownlowMarked).toEqual([]);
+        if (isP3Route(fixture.route)) expectShellTrail(rendered, fixture.route, design);
       });
     }
   }
@@ -182,12 +301,14 @@ for (const { design, routes } of DESIGNS) {
       const declared = routes[route];
       if (declared === 'todo') {
         it.todo(`${route}: statistic cells, Brownlow text, section headings equal Classic`);
+        if (isP3Route(route)) for (const title of p3TodoTitles(route)) it.todo(`${route}: ${title}`);
         continue;
       }
       for (const fixture of FIXTURES.filter((f) => f.route === route)) {
         it(`${route} / ${fixture.key}`, async () => {
           const classic = extractClassic(await renderRoute(fixture, 'classic'), fixture);
-          const rendered = extractDesign(await renderRoute(fixture, design));
+          const html = await renderRoute(fixture, design);
+          const rendered = extractDesign(html);
 
           const variants = [...new Set(rendered.cells.map((c) => c.variant))].sort();
           if (!declared.variants) {
@@ -224,6 +345,7 @@ for (const { design, routes } of DESIGNS) {
           for (const heading of expectedHeadings(classic.headings, declared)) {
             expect(rendered.headings, heading).toContain(heading);
           }
+          if (isP3Route(route)) p3Extras(design, fixture, classic, rendered, html, declared);
         });
       }
     }

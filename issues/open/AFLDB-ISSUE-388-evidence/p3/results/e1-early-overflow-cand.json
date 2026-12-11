@@ -1,0 +1,1810 @@
+{
+ "390|/seasons": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/seasons?year_min=1990": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/seasons?league=AFL&year_max=1950": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/seasons/1964": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/seasons/1911": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/seasons/1999": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/fitzroy": {
+  "contentOverflowCount": 4,
+  "contentTop": [
+   {
+    "el": {
+     "tag": "table",
+     "cls": "",
+     "ds": [],
+     "w": 603,
+     "right": 641,
+     "ox": "visible",
+     "display": "table",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 636,
+    "clientWidth": 603,
+    "chain": [
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "main",
+      "cls": "layout-main",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "container layout-shell",
+      "ds": [],
+      "w": 390,
+      "right": 390,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "tbody",
+     "cls": "",
+     "ds": [],
+     "w": 603,
+     "right": 641,
+     "ox": "visible",
+     "display": "table-row-group",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 636,
+    "clientWidth": 603,
+    "chain": [
+     {
+      "tag": "table",
+      "cls": "",
+      "ds": [],
+      "w": 603,
+      "right": 641,
+      "ox": "visible",
+      "display": "table",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "main",
+      "cls": "layout-main",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "container layout-shell",
+      "ds": [],
+      "w": 390,
+      "right": 390,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "tr",
+     "cls": "",
+     "ds": [],
+     "w": 603,
+     "right": 641,
+     "ox": "visible",
+     "display": "table-row",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 636,
+    "clientWidth": 603,
+    "chain": [
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 603,
+      "right": 641,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "",
+      "ds": [],
+      "w": 603,
+      "right": 641,
+      "ox": "visible",
+      "display": "table",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "main",
+      "cls": "layout-main",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "td",
+     "cls": "",
+     "ds": [],
+     "w": 151,
+     "right": 641,
+     "ox": "visible",
+     "display": "table-cell",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 184,
+    "clientWidth": 151,
+    "chain": [
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [],
+      "w": 603,
+      "right": 641,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 603,
+      "right": 641,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "",
+      "ds": [],
+      "w": 603,
+      "right": 641,
+      "ox": "visible",
+      "display": "table",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 336,
+      "right": 374,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 358,
+      "right": 374,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/footscray": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/kangaroos": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/brisbane-lions": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/sydney": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/western-bulldogs": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/university": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/compare": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/compare?club1=carlton": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/compare?club1=carlton&club2=collingwood": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/compare?club1=carlton&club2=carlton": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/venues": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/venues?q=zzzzqx": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/venues/melbourne-cricket-ground": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/venues/toorak-park": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/venues/corio-oval": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/dan-minogue-20": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/dan-minogue-20?opponent=geelong": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/josh-carr-243": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/compare": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/compare?a=1": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/compare?a=1&b=3": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/compare?a=1&b=1": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "390|/coaches/compare?a=1&b=2147483647": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 390,
+  "scrollWidth": 390,
+  "bodyScrollWidth": 390,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/seasons": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/seasons?year_min=1990": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/seasons?league=AFL&year_max=1950": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/seasons/1964": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/seasons/1911": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/seasons/1999": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/fitzroy": {
+  "contentOverflowCount": 4,
+  "contentTop": [
+   {
+    "el": {
+     "tag": "table",
+     "cls": "",
+     "ds": [],
+     "w": 651,
+     "right": 961,
+     "ox": "visible",
+     "display": "table",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 681,
+    "clientWidth": 651,
+    "chain": [
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "main",
+      "cls": "layout-main",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "container layout-shell",
+      "ds": [],
+      "w": 834,
+      "right": 834,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "tbody",
+     "cls": "",
+     "ds": [],
+     "w": 651,
+     "right": 961,
+     "ox": "visible",
+     "display": "table-row-group",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 681,
+    "clientWidth": 651,
+    "chain": [
+     {
+      "tag": "table",
+      "cls": "",
+      "ds": [],
+      "w": 651,
+      "right": 961,
+      "ox": "visible",
+      "display": "table",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "main",
+      "cls": "layout-main",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "container layout-shell",
+      "ds": [],
+      "w": 834,
+      "right": 834,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "tr",
+     "cls": "",
+     "ds": [],
+     "w": 651,
+     "right": 961,
+     "ox": "visible",
+     "display": "table-row",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 681,
+    "clientWidth": 651,
+    "chain": [
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 651,
+      "right": 961,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "",
+      "ds": [],
+      "w": 651,
+      "right": 961,
+      "ox": "visible",
+      "display": "table",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "main",
+      "cls": "layout-main",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   },
+   {
+    "el": {
+     "tag": "td",
+     "cls": "",
+     "ds": [],
+     "w": 156,
+     "right": 961,
+     "ox": "visible",
+     "display": "table-cell",
+     "minW": "0px",
+     "maxW": "none",
+     "pos": "static"
+    },
+    "scrollWidth": 186,
+    "clientWidth": 156,
+    "chain": [
+     {
+      "tag": "tr",
+      "cls": "",
+      "ds": [],
+      "w": 651,
+      "right": 961,
+      "ox": "visible",
+      "display": "table-row",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "tbody",
+      "cls": "",
+      "ds": [],
+      "w": 651,
+      "right": 961,
+      "ox": "visible",
+      "display": "table-row-group",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "table",
+      "cls": "",
+      "ds": [],
+      "w": 651,
+      "right": 961,
+      "ox": "visible",
+      "display": "table",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "table-wrap",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "auto",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "details",
+      "cls": "table-details",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "section",
+      "cls": "section",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section-content",
+      "ds": [],
+      "w": 508,
+      "right": 818,
+      "ox": "visible",
+      "display": "block",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     },
+     {
+      "tag": "div",
+      "cls": "reorderable-section",
+      "ds": [],
+      "w": 530,
+      "right": 818,
+      "ox": "visible",
+      "display": "grid",
+      "minW": "0px",
+      "maxW": "none",
+      "pos": "static"
+     }
+    ]
+   }
+  ],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/footscray": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/kangaroos": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/brisbane-lions": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/sydney": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/western-bulldogs": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/university": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/compare": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/compare?club1=carlton": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/compare?club1=carlton&club2=collingwood": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/compare?club1=carlton&club2=carlton": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/venues": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/venues?q=zzzzqx": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/venues/melbourne-cricket-ground": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/venues/toorak-park": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/venues/corio-oval": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/dan-minogue-20": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/dan-minogue-20?opponent=geelong": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/josh-carr-243": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/compare": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/compare?a=1": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/compare?a=1&b=3": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/compare?a=1&b=1": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "834|/coaches/compare?a=1&b=2147483647": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 834,
+  "scrollWidth": 834,
+  "bodyScrollWidth": 834,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/seasons": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/seasons?year_min=1990": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/seasons?league=AFL&year_max=1950": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/seasons/1964": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/seasons/1911": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/seasons/1999": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/fitzroy": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/footscray": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/kangaroos": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/brisbane-lions": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/sydney": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/western-bulldogs": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/university": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/compare": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/compare?club1=carlton": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/compare?club1=carlton&club2=collingwood": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/compare?club1=carlton&club2=carlton": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/clubs/compare?club1=carlton&club2=not-a-club-zz": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/venues": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/venues?q=zzzzqx": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/venues/melbourne-cricket-ground": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/venues/toorak-park": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/venues/corio-oval": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/dan-minogue-20": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/dan-minogue-20?opponent=geelong": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/dan-minogue-20?opponent=not-a-club-zz": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/josh-carr-243": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/compare": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/compare?a=1": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/compare?a=1&b=3": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/compare?a=1&b=1": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ },
+ "1440|/coaches/compare?a=1&b=2147483647": {
+  "contentOverflowCount": 0,
+  "contentTop": [],
+  "innerWidth": 1440,
+  "scrollWidth": 1440,
+  "bodyScrollWidth": 1440,
+  "escapeCount": 0,
+  "top": []
+ }
+}
