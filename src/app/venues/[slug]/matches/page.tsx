@@ -5,11 +5,13 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Pagination } from '@/components/Pagination';
 import { VenueMatchHistory } from '@/components/VenueMatchHistory';
+import { VenueMatchesDesign } from '@/components/site-design/pages/VenueMatchesDesign';
 import { sql } from '@/db/client';
 import { getVenueMatches } from '@/db/queries/venues';
 import { formatNumber, venuePath } from '@/lib/format';
 import { firstValue, parsePage, parseSlug } from '@/lib/params';
 import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 // Paging lives on this child route rather than the venue page so the
 // venue page itself stays free of searchParams and can be served from
@@ -79,6 +81,26 @@ export default async function VenueMatchesPage({
   const venuePagePath = venuePath(venue.slug);
   const from = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const to = Math.min(page * PAGE_SIZE, total);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <VenueMatchesDesign
+      design={design}
+      venue={venue}
+      matches={rows}
+      total={total}
+      page={page}
+      pageSize={PAGE_SIZE}
+      from={from}
+      to={to}
+      venuePagePath={venuePagePath}
+      breadcrumbs={[
+        { label: 'Venues', href: '/venues' },
+        { label: venue.canonicalName, href: venuePagePath },
+        { label: 'Match history' },
+      ]}
+    />
+  );
 
   return (
     <>

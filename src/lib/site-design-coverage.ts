@@ -19,12 +19,14 @@ import type { SiteDesign } from '@/lib/site-design-names';
  * `/draft` and `/draft/[year]` in all three designs; P3 covers `/seasons`, `/seasons/[year]`, `/clubs`,
  * `/clubs/[slug]`, `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]` and `/coaches/compare`
  * in all three designs (the two compare pages as the shared view in a design wrapper, P3 review 3.5); readiness is
- * unchanged (no design is ready).
+ * unchanged (no design is ready). P5 (AFLDB-ISSUE-388, P5-I-2, R11-388-14): `/advanced-search` is listed for all three
+ * designs as a redirect-only route (it only `permanentRedirect`s to `/players`, has no body and no page branch); the
+ * eight rendered P5 routes join the manifest as each design lands.
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
   '/': ['footy-record', 'stats-desk', 'club-archive'],
   '/about': [],
-  '/advanced-search': [],
+  '/advanced-search': ['footy-record', 'stats-desk', 'club-archive'],
   '/aflw': [],
   '/aflw/clubs': [],
   '/aflw/clubs/[code]': [],

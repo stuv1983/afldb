@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { Pagination } from '@/components/Pagination';
+import { MatchSearchDesign } from '@/components/site-design/pages/MatchSearchDesign';
 import { getClubOptions } from '@/db/queries/advanced-search';
 import { runMatchSearch } from '@/db/queries/match-search';
 import {
@@ -16,6 +17,7 @@ import {
   seasonPath,
 } from '@/lib/format';
 import { isFilteredView, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import {
   MATCH_FIELDS,
   MATCH_OUTCOMES,
@@ -88,6 +90,22 @@ export default async function MatchSearchPage({
     .map((slug) => clubs.find((club) => club.slug === slug))
     .filter((club): club is NonNullable<typeof club> => club !== undefined);
   const descriptions = describeMatchQuery(query);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <MatchSearchDesign
+      design={design}
+      query={query}
+      errors={errors}
+      notices={notices}
+      hasSearch={hasSearch}
+      results={results}
+      clubs={clubs}
+      selectedClubs={selectedClubs}
+      descriptions={descriptions}
+      paginationParams={Object.fromEntries(new URLSearchParams(canonicalQuery))}
+    />
+  );
 
   return (
     <>

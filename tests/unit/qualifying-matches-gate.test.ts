@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { validateQualifyingMatchesRequest } from '@/search/nl/qualifying-matches-gate';
 import { encodePlanToken, type NlQueryPlan } from '@/search/nl/plan';
+import GridSolverPage from '@/app/grid-solver/page';
 import QualifyingMatchesPage from '@/app/search/qualifying-matches/page';
 
 // The route test below renders the real page with the database query layer replaced by a
@@ -11,6 +12,41 @@ vi.mock('@/db/queries/nl/team-match', () => ({
 }));
 vi.mock('next/navigation', () => ({
   notFound: () => { drill.notFound += 1; throw new Error('NEXT_NOT_FOUND'); },
+}));
+
+// AFLDB-ISSUE-388 P5 (R6-388-01 trap): the page resolves its site design after its guards, and the real resolver
+// reads Draft Mode and cookies, which throw outside a request. Classic is what these cases exercise; the Grid Solver
+// case below sets `design` to prove the gate refuses before any design is resolved.
+const grid = vi.hoisted(() => ({
+  design: 'classic' as string,
+  audience: 'super_admin' as string,
+  sentinel: new Error('GRID_GATE_SENTINEL'),
+  gateCalls: [] as string[],
+  resolverCalls: 0,
+  dispatcherCalls: 0,
+  solveRowsCalls: 0,
+  solveSummaryCalls: 0,
+}));
+vi.mock('@/lib/site-design', () => ({
+  getEffectiveSiteDesign: async () => { grid.resolverCalls += 1; return grid.design; },
+}));
+// The Grid Solver page imports only these data modules; each is replaced so the case is database-free.
+vi.mock('@/lib/auth/audience', () => ({
+  requireAudience: async (audience: string) => { grid.gateCalls.push(audience); throw grid.sentinel; },
+}));
+vi.mock('@/db/queries/site-settings', () => ({ getSiteSettings: async () => ({ gridAudience: grid.audience }) }));
+vi.mock('@/db/queries/advanced-search', () => ({ getClubOrganizationOptions: async () => [], getVenueOptions: async () => [] }));
+vi.mock('@/db/queries/awards', () => ({ getAwardOptions: async () => [] }));
+vi.mock('@/db/queries/coaches', () => ({ getCoachOptions: async () => [] }));
+vi.mock('@/db/queries/players', () => ({ getPlayerNames: async () => new Map() }));
+vi.mock('@/db/queries/grid-solver', () => ({
+  createAxisSetCache: () => ({}),
+  guardCellTimeout: async () => ({ status: 'timeout' }),
+  solveCellRows: async () => { grid.solveRowsCalls += 1; return { rows: [], total: 0 }; },
+  solveCellSummary: async () => { grid.solveSummaryCalls += 1; return null; },
+}));
+vi.mock('@/components/site-design/pages/GridSolverDesign', () => ({
+  GridSolverDesign: () => { grid.dispatcherCalls += 1; return null; },
 }));
 
 describe('qualifying-matches-gate', () => {
@@ -148,5 +184,35 @@ describe('qualifying-matches route: crafted numeric tokens are a 404, never a qu
     await render({ ...plan, matchFilter: { metric: 'win_margin', op: 'gte', value: 10 } });
     expect(drill.calls).toBe(1);
     expect(drill.notFound).toBe(0);
+  });
+});
+
+// AFLDB-ISSUE-388 P5 (R11-388-22, plan 15.11): the Grid Solver's gate behaves as on base on every build. The page
+// awaits `requireAudience(<stored audience>)` first; a refusal (sign-in redirect, change-password redirect, or the
+// below-audience 404 in the real helper) propagates out of the page, and nothing after it runs: not the design
+// resolver, not the design dispatcher, and neither solve call. Same result for Classic and each design.
+describe('grid-solver route: the audience gate refuses before any design, dispatcher or solve (R11-388-22)', () => {
+  beforeEach(() => {
+    grid.design = 'classic';
+    grid.audience = 'super_admin';
+    grid.gateCalls.length = 0;
+    grid.resolverCalls = 0;
+    grid.dispatcherCalls = 0;
+    grid.solveRowsCalls = 0;
+    grid.solveSummaryCalls = 0;
+  });
+
+  const cases = ['super_admin', 'admin', 'contributor'].flatMap((audience) =>
+    ['classic', 'footy-record', 'stats-desk', 'club-archive'].map((design) => [audience, design] as const));
+
+  it.each(cases)('stored audience %s, design %s: the refusal propagates and nothing downstream runs', async (audience, design) => {
+    grid.audience = audience;
+    grid.design = design;
+    await expect(GridSolverPage({ searchParams: Promise.resolve({}) })).rejects.toBe(grid.sentinel);
+    expect(grid.gateCalls).toEqual([audience]);
+    expect(grid.resolverCalls).toBe(0);
+    expect(grid.dispatcherCalls).toBe(0);
+    expect(grid.solveRowsCalls).toBe(0);
+    expect(grid.solveSummaryCalls).toBe(0);
   });
 });

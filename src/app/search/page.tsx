@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { NlAnswerSection } from '@/components/NlAnswerSection';
 import { SearchBox } from '@/components/SearchBox';
+import { SearchDesign } from '@/components/site-design/pages/SearchDesign';
 import { runNlSearchWithRateLimit } from '@/app/search/rate-limit';
 import { aflwOnlySearch, globalSearch } from '@/db/queries/search';
 import { getSiteSettings } from '@/db/queries/site-settings';
@@ -13,6 +14,7 @@ import { clubPath, formatNumber, formatSpan, playerPath, seasonPath, venuePath }
 import { NL_RUN_TAG_HEADER, nlRunTagAccepted, parseNlRunTag } from '@/lib/nl-run-tag';
 import { NL_SESSION_COOKIE } from '@/lib/nl-session';
 import { firstValue } from '@/lib/params';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { MIN_QUERY_LENGTH, searchResultHref } from '@/search/constants';
 
 // Results depend entirely on the query string.
@@ -81,6 +83,23 @@ export default async function SearchPage({
   const otherScopeHref = scope === 'aflw'
     ? `/search?q=${encodeURIComponent(query)}`
     : `/search?q=${encodeURIComponent(query)}&scope=aflw`;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <SearchDesign
+      design={design}
+      query={query}
+      scope={scope}
+      hasQuery={hasQuery}
+      placeholders={scope === 'aflw' ? settings.searchPlaceholdersAflw : settings.searchPlaceholdersAfl}
+      intervalSeconds={settings.searchPlaceholderInterval}
+      animation={settings.searchPlaceholderAnimation}
+      aflwResults={aflwResults}
+      rateLimited={rateLimited}
+      results={results}
+      otherScopeHref={otherScopeHref}
+    />
+  );
 
   return (
     <>
