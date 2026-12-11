@@ -489,7 +489,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
       '/records/first-kick-goal', '/awards', '/awards/[slug]', '/awards/[slug]/[season]', '/brownlow', '/brownlow/[year]',
       '/hall-of-fame', '/honour-teams/[slug]',
     ];
-    const P4_LANDED = ['stats-desk'];
+    const P4_LANDED = ['stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : P4.includes(route) ? P4_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());

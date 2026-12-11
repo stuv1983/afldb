@@ -31,21 +31,22 @@ export const cases: DesignCases = {
     'coaches-index': {},
     'coach': {},
     'coach-compare': {},
-    // P4 (S1b): every route is `'todo'` until its S2 worker flips it to `{}`; the parity table is
-    // documentation/plans/PLAN-issue388-p4-parity.md. A reused Classic table is declared under `unhookedTables`.
-    'records-index': 'todo',
-    'record-category': 'todo',
-    'records-after-siren': 'todo',
-    'records-coaches': 'todo',
-    'records-family': 'todo',
-    'records-father-son': 'todo',
-    'records-first-kick-goal': 'todo',
-    'awards-index': 'todo',
-    'award': 'todo',
-    'award-season': 'todo',
-    'brownlow-index': 'todo',
-    'brownlow-year': 'todo',
-    'hall-of-fame': 'todo',
-    'honour-team': 'todo',
+    // P4 (S2 worker D): every route is active; the parity table is documentation/plans/PLAN-issue388-p4-parity.md.
+    // No Classic table is reused (TableFilters, FilterErrors and UnmatchedPlayer are not tables), so none is declared
+    // under `unhookedTables`. Every Classic section appears under its own heading (nothing omitted or renamed).
+    'records-index': {},
+    'record-category': {},
+    'records-after-siren': {},
+    'records-coaches': {},
+    'records-family': {},
+    'records-father-son': {},
+    'records-first-kick-goal': {},
+    'awards-index': {},
+    'award': {},
+    'award-season': {},
+    'brownlow-index': {},
+    'brownlow-year': {},
+    'hall-of-fame': {},
+    'honour-team': {},
   },
 };

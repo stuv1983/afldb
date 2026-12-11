@@ -2077,3 +2077,133 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     box-shadow: 1px 0 0 var(--border);
   }
 }
+
+/* ==========================================================================
+   P4 pages (AFLDB-ISSUE-388): records, awards, Brownlow, Hall of Fame, honour teams.
+   Markup comes from src/components/site-design/club-archive/pages/ (p4-parts, record-tables, records-boards,
+   fkg-parts, award-tables, brownlow-tables, hof-tables). The classes below are new in P4 and used only there; every
+   rule that touches a class P2/P3 pages also use (`.ds-ca-figures`, `.ds-table`) is scoped to P4 `data-ds-page` ids
+   (P3 C-001). The scroll regions and the cards are the existing `.ds-table-scroll` and `.ds-ca-cards`.
+   ========================================================================== */
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-prose {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+/* The catalogue number of a leaderboard row: the serif, bold, tabular. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-rank {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The scale rule beside a ranked value: decorative ink on a ruled track (the figure beside it is the data). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar {
+  display: block;
+  min-width: 5rem;
+  height: 5px;
+  background: var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-bar .ds-ca-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--ds-ca-rule);
+}
+
+/* A result in a table cell: the winner is set in the serif, bold. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-winner {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+/* After the siren: each recorded kick is its own small line in the occurrences cell. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-occurrence {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-occurrence + .ds-ca-occurrence {
+  margin-top: 0.15rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-members {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* First-kick-goal overview: the three figures, then the two highlight tiles under them. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fkg-board .ds-ca-fkg-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="records-first-kick-goal"] .ds-ca-figure-note {
+  display: block;
+}
+
+/* V-CA-02, as on the P3 pages: a P4 figures strip never leaves a coloured filler cell. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="award"], [data-ds-page="hall-of-fame"]) .ds-ca-figures {
+  gap: 0.5rem;
+  background: transparent;
+  border: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="award"], [data-ds-page="hall-of-fame"]) .ds-ca-figure {
+  border: 1px solid var(--border);
+}
+
+/* The 22 Under 22 tables sit side by side from 1100px (`.ds-ca-panels`); each column may shrink below its table. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="awards-index"] .ds-ca-panels > div {
+  min-width: 0;
+}
+
+/* The scale column is decorative and the first to go on a phone. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="record-category"] .ds-table :is([data-ds-col="bar"], [data-ds-head="bar"]) {
+    display: none;
+  }
+}
+
+/* Above the phone breakpoint the long text columns wrap, so a wide text table fits its region (P2-F001). The cells
+   are `white-space: nowrap` by default (the shared `td` rule); a phone scrolls the region instead (ruling I-6). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table td:is([data-ds-col="player"], [data-ds-col="clubs"], [data-ds-col="club"], [data-ds-col="opponent"], [data-ds-col="members"], [data-ds-col="occurrences"], [data-ds-col="father"], [data-ds-col="son"], [data-ds-col="seasons"], [data-ds-col="name"], [data-ds-col="note"], [data-ds-col="career"], [data-ds-col="winner"], [data-ds-col="captain"], [data-ds-col="family"], [data-ds-col="status"]) {
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="records-family"], [data-ds-page="records-after-siren"]) .ds-table td:is([data-ds-col="members"], [data-ds-col="occurrences"]) {
+    min-width: 16rem;
+  }
+}
+
+/* V-CA-05 (b), as on the P3 pages: below 900px a P4 statistic table keeps its row-header column in view while the
+   scroll region moves, so a scrolled frame always names its player, coach, club or season. The pinned cells are
+   opaque (the card token) and `isolation` keeps their z-index inside the region. A leaderboard leads with a rank
+   column, so the row header is not always the first cell. */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table-scroll {
+    isolation: isolate;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg-raised);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table:has(tbody th[scope="row"]:nth-child(1)) thead th:nth-child(1),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table:has(tbody th[scope="row"]:nth-child(2)) thead th:nth-child(2),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) .ds-table:has(tbody th[scope="row"]:nth-child(3)) thead th:nth-child(3) {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bg-raised);
+    box-shadow: 1px 0 0 var(--border);
+  }
+}
