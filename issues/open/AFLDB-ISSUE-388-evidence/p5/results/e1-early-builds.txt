@@ -1,0 +1,37 @@
+== base build log
+=== /mnt/ssd/afldb-i388-p5-base-20261211T2203Z start 2026-12-11T22:01:52Z AFLDB_BUILD_WORKERS=4
+HEAD 0c75e90b49e59e343c7210780cf9be35438eee1a
+npm ci start 2026-12-11T22:02:34Z
+build start 2026-12-11T22:02:48Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-11T22:07:24Z BUILD_ID 7au7cmldm-6Oh1ITwAbNn
+build-record: {"label":"base","stamp":"20261211T2203Z","sha":"0c75e90b49e59e343c7210780cf9be35438eee1a","buildWorkers":4,"buildId":"7au7cmldm-6Oh1ITwAbNn","design":"db","node":"v22.23.2","at":"2026-12-11T22:07:24.592Z"}
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-11T22:02:48.881Z"
+}
+route-table lines: 171
+size: 3.6G
+DONE 2026-12-11T22:07:24Z
+
+== cand build log
+=== /mnt/ssd/afldb-i388-p5-cand-20261211T2203Z start 2026-12-11T22:08:07Z AFLDB_BUILD_WORKERS=4
+HEAD 6f4551e985e77aed0ec20a169f70a4478d9d0272
+npm ci start 2026-12-11T22:08:48Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-11T22:11:24Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-11T22:15:59Z BUILD_ID QbYnsJJqJDaHd39VaV9Nq
+build-record: {"label":"cand","stamp":"20261211T2203Z","sha":"6f4551e985e77aed0ec20a169f70a4478d9d0272","buildWorkers":4,"buildId":"QbYnsJJqJDaHd39VaV9Nq","design":"db","node":"v22.23.2","at":"2026-12-11T22:15:59.826Z"}
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-11T22:11:25.484Z"
+}
+route-table lines: 171
+size: 3.6G
+DONE 2026-12-11T22:16:00Z
+
+== build records
+base: {"label":"base","stamp":"20261211T2203Z","sha":"0c75e90b49e59e343c7210780cf9be35438eee1a","buildWorkers":4,"buildId":"7au7cmldm-6Oh1ITwAbNn","design":"db","node":"v22.23.2","at":"2026-12-11T22:07:24.592Z"}
+cand: {"label":"cand","stamp":"20261211T2203Z","sha":"6f4551e985e77aed0ec20a169f70a4478d9d0272","buildWorkers":4,"buildId":"QbYnsJJqJDaHd39VaV9Nq","design":"db","node":"v22.23.2","at":"2026-12-11T22:15:59.826Z"}

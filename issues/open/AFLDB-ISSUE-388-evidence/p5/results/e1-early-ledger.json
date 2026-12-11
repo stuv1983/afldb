@@ -1,0 +1,2347 @@
+{
+ "note": "The raw telemetry ledger lines (res = reservation at request time, done = response status; 0 = no response) of the cand port 3891 and the base port 3892.",
+ "port3891": [
+  {
+   "ev": "res",
+   "id": "20681325c4d1",
+   "t": 1797027630934,
+   "wallAt": "2026-12-11T22:20:30.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=zzqxv",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "20681325c4d1",
+   "status": 200,
+   "at": "2026-12-11T22:20:31.298Z"
+  },
+  {
+   "ev": "res",
+   "id": "36e4beeda627",
+   "t": 1797027633434,
+   "wallAt": "2026-12-11T22:20:33.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "36e4beeda627",
+   "status": 200,
+   "at": "2026-12-11T22:20:33.711Z"
+  },
+  {
+   "ev": "res",
+   "id": "a6c75bbe695d",
+   "t": 1797027635934,
+   "wallAt": "2026-12-11T22:20:35.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "a6c75bbe695d",
+   "status": 200,
+   "at": "2026-12-11T22:20:36.085Z"
+  },
+  {
+   "ev": "res",
+   "id": "765a8574876c",
+   "t": 1797027638434,
+   "wallAt": "2026-12-11T22:20:38.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "765a8574876c",
+   "status": 200,
+   "at": "2026-12-11T22:20:38.660Z"
+  },
+  {
+   "ev": "res",
+   "id": "27d24aff0c9f",
+   "t": 1797027640934,
+   "wallAt": "2026-12-11T22:20:40.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "27d24aff0c9f",
+   "status": 200,
+   "at": "2026-12-11T22:20:41.608Z"
+  },
+  {
+   "ev": "res",
+   "id": "63ee60bebcb7",
+   "t": 1797027643434,
+   "wallAt": "2026-12-11T22:20:43.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "63ee60bebcb7",
+   "status": 200,
+   "at": "2026-12-11T22:20:43.587Z"
+  },
+  {
+   "ev": "res",
+   "id": "01312d5b0a05",
+   "t": 1797027645934,
+   "wallAt": "2026-12-11T22:20:45.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "01312d5b0a05",
+   "status": 200,
+   "at": "2026-12-11T22:20:46.145Z"
+  },
+  {
+   "ev": "res",
+   "id": "780fb068ac4a",
+   "t": 1797027648434,
+   "wallAt": "2026-12-11T22:20:48.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "780fb068ac4a",
+   "status": 200,
+   "at": "2026-12-11T22:20:48.761Z"
+  },
+  {
+   "ev": "res",
+   "id": "b4a429009520",
+   "t": 1797027650934,
+   "wallAt": "2026-12-11T22:20:50.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=richmond%27s%20longest%20winning%20streak",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "b4a429009520",
+   "status": 200,
+   "at": "2026-12-11T22:20:51.089Z"
+  },
+  {
+   "ev": "res",
+   "id": "d35c64b1427d",
+   "t": 1797027653434,
+   "wallAt": "2026-12-11T22:20:53.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "d35c64b1427d",
+   "status": 200,
+   "at": "2026-12-11T22:20:53.618Z"
+  },
+  {
+   "ev": "res",
+   "id": "ff5852d52ab7",
+   "t": 1797027655934,
+   "wallAt": "2026-12-11T22:20:55.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=who%20coached%20Richmond",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "ff5852d52ab7",
+   "status": 200,
+   "at": "2026-12-11T22:20:56.182Z"
+  },
+  {
+   "ev": "res",
+   "id": "03a4741f5bd3",
+   "t": 1797027658434,
+   "wallAt": "2026-12-11T22:20:58.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "03a4741f5bd3",
+   "status": 200,
+   "at": "2026-12-11T22:20:58.678Z"
+  },
+  {
+   "ev": "res",
+   "id": "2cc2f7b6969f",
+   "t": 1797027660934,
+   "wallAt": "2026-12-11T22:21:00.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "2cc2f7b6969f",
+   "status": 200,
+   "at": "2026-12-11T22:21:01.182Z"
+  },
+  {
+   "ev": "res",
+   "id": "595391665a2a",
+   "t": 1797027663434,
+   "wallAt": "2026-12-11T22:21:03.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "595391665a2a",
+   "status": 200,
+   "at": "2026-12-11T22:21:03.679Z"
+  },
+  {
+   "ev": "res",
+   "id": "a3eb0497c174",
+   "t": 1797027665934,
+   "wallAt": "2026-12-11T22:21:05.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "a3eb0497c174",
+   "status": 200,
+   "at": "2026-12-11T22:21:06.197Z"
+  },
+  {
+   "ev": "res",
+   "id": "bcf207c686dc",
+   "t": 1797027668434,
+   "wallAt": "2026-12-11T22:21:08.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=biggest%20football%20families",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "bcf207c686dc",
+   "status": 200,
+   "at": "2026-12-11T22:21:08.676Z"
+  },
+  {
+   "ev": "res",
+   "id": "6fc9da182c72",
+   "t": 1797027670934,
+   "wallAt": "2026-12-11T22:21:10.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=most%20rebound%2050s%20in%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "6fc9da182c72",
+   "status": 200,
+   "at": "2026-12-11T22:21:11.104Z"
+  },
+  {
+   "ev": "res",
+   "id": "a7baba5c5e3f",
+   "t": 1797027673434,
+   "wallAt": "2026-12-11T22:21:13.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "a7baba5c5e3f",
+   "status": 200,
+   "at": "2026-12-11T22:21:13.655Z"
+  },
+  {
+   "ev": "res",
+   "id": "937805bf314f",
+   "t": 1797027675934,
+   "wallAt": "2026-12-11T22:21:15.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "937805bf314f",
+   "status": 200,
+   "at": "2026-12-11T22:21:16.270Z"
+  },
+  {
+   "ev": "res",
+   "id": "829d690b8c08",
+   "t": 1797027678434,
+   "wallAt": "2026-12-11T22:21:18.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=clubs%20drawn%20twice%20or%20more",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "829d690b8c08",
+   "status": 200,
+   "at": "2026-12-11T22:21:18.704Z"
+  },
+  {
+   "ev": "res",
+   "id": "61442ad83da3",
+   "t": 1797027680934,
+   "wallAt": "2026-12-11T22:21:20.934Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20that%20finished%20first",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "61442ad83da3",
+   "status": 200,
+   "at": "2026-12-11T22:21:21.193Z"
+  },
+  {
+   "ev": "res",
+   "id": "22533e7e0947",
+   "t": 1797027683434,
+   "wallAt": "2026-12-11T22:21:23.434Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "html-compare",
+   "url": "/search?q=Collingwood%20v%20Carlton%202010",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "22533e7e0947",
+   "status": 200,
+   "at": "2026-12-11T22:21:23.655Z"
+  },
+  {
+   "ev": "res",
+   "id": "4a33d4cc16d1",
+   "t": 1797027966629,
+   "wallAt": "2026-12-11T22:26:06.629Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "4a33d4cc16d1",
+   "status": 0,
+   "at": "2026-12-11T22:26:06.694Z"
+  },
+  {
+   "ev": "res",
+   "id": "f18d158fd605",
+   "t": 1797027969129,
+   "wallAt": "2026-12-11T22:26:09.129Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "f18d158fd605",
+   "status": 200,
+   "at": "2026-12-11T22:26:09.155Z"
+  },
+  {
+   "ev": "res",
+   "id": "44dda62e6623",
+   "t": 1797027979074,
+   "wallAt": "2026-12-11T22:26:19.074Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "44dda62e6623",
+   "status": 0,
+   "at": "2026-12-11T22:26:19.102Z"
+  },
+  {
+   "ev": "res",
+   "id": "28467582cca3",
+   "t": 1797027981574,
+   "wallAt": "2026-12-11T22:26:21.574Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "28467582cca3",
+   "status": 200,
+   "at": "2026-12-11T22:26:21.602Z"
+  },
+  {
+   "ev": "res",
+   "id": "5998a9064c6c",
+   "t": 1797028112287,
+   "wallAt": "2026-12-11T22:28:32.287Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=zzqxv&_rsc=MnWTrh3l-09yAlSG",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "5998a9064c6c",
+   "status": 0,
+   "at": "2026-12-11T22:28:32.321Z"
+  },
+  {
+   "ev": "res",
+   "id": "4ec9dc5142f2",
+   "t": 1797028114787,
+   "wallAt": "2026-12-11T22:28:34.787Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/api/search/autocomplete?q=zzqxv&scope=aflw",
+   "kind": "autocomplete",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "4ec9dc5142f2",
+   "status": 200,
+   "at": "2026-12-11T22:28:35.044Z"
+  },
+  {
+   "ev": "res",
+   "id": "392a1e111065",
+   "t": 1797028187278,
+   "wallAt": "2026-12-11T22:29:47.278Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=zzqxv",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "392a1e111065",
+   "status": 200,
+   "at": "2026-12-11T22:29:47.686Z"
+  },
+  {
+   "ev": "res",
+   "id": "62db5dcbda0e",
+   "t": 1797028189778,
+   "wallAt": "2026-12-11T22:29:49.778Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/api/search/autocomplete?q=zzqxv",
+   "kind": "autocomplete",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "62db5dcbda0e",
+   "status": 200,
+   "at": "2026-12-11T22:29:49.978Z"
+  },
+  {
+   "ev": "res",
+   "id": "43fc94ad50fe",
+   "t": 1797028192278,
+   "wallAt": "2026-12-11T22:29:52.278Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "43fc94ad50fe",
+   "status": 200,
+   "at": "2026-12-11T22:29:52.694Z"
+  },
+  {
+   "ev": "res",
+   "id": "266b656f2160",
+   "t": 1797028194778,
+   "wallAt": "2026-12-11T22:29:54.778Z",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "url": "/api/search/autocomplete?q=most%20games%20without%20a%20final",
+   "kind": "autocomplete",
+   "pass": "e1early-font"
+  },
+  {
+   "ev": "done",
+   "id": "266b656f2160",
+   "status": 200,
+   "at": "2026-12-11T22:29:54.900Z"
+  },
+  {
+   "ev": "res",
+   "id": "e3ebc9feb149",
+   "t": 1797028275260,
+   "wallAt": "2026-12-11T22:31:15.260Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "diag-networkidle",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-diag"
+  },
+  {
+   "ev": "done",
+   "id": "e3ebc9feb149",
+   "status": 200,
+   "at": "2026-12-11T22:31:15.580Z"
+  },
+  {
+   "ev": "res",
+   "id": "515aeb2a734f",
+   "t": 1797028277760,
+   "wallAt": "2026-12-11T22:31:17.760Z",
+   "port": "3891",
+   "build": "cand",
+   "tool": "diag-networkidle",
+   "url": "/api/search/autocomplete?q=most%20games%20without%20a%20final",
+   "kind": "autocomplete",
+   "pass": "e1early-diag"
+  },
+  {
+   "ev": "done",
+   "id": "515aeb2a734f",
+   "status": 200,
+   "at": "2026-12-11T22:31:17.895Z"
+  }
+ ],
+ "port3892": [
+  {
+   "ev": "res",
+   "id": "3617f488d0aa",
+   "t": 1797026945490,
+   "wallAt": "2026-12-11T22:09:05.490Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "aflw-canary",
+   "url": "/search?q=carlton&_rsc=MnWTrh3l-09yAlSG",
+   "kind": "logging",
+   "pass": "e1early-aflw-canary"
+  },
+  {
+   "ev": "done",
+   "id": "3617f488d0aa",
+   "status": 0,
+   "at": "2026-12-11T22:09:05.580Z"
+  },
+  {
+   "ev": "res",
+   "id": "8820dac86e3e",
+   "t": 1797026947990,
+   "wallAt": "2026-12-11T22:09:07.990Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "aflw-canary",
+   "url": "/api/search/autocomplete?q=carlton&scope=aflw",
+   "kind": "autocomplete",
+   "pass": "e1early-aflw-canary"
+  },
+  {
+   "ev": "done",
+   "id": "8820dac86e3e",
+   "status": 200,
+   "at": "2026-12-11T22:09:08.131Z"
+  },
+  {
+   "ev": "res",
+   "id": "dabdab339568",
+   "t": 1797026992971,
+   "wallAt": "2026-12-11T22:09:52.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "dabdab339568",
+   "status": 200,
+   "at": "2026-12-11T22:09:53.293Z"
+  },
+  {
+   "ev": "res",
+   "id": "012ea869ca0a",
+   "t": 1797026995471,
+   "wallAt": "2026-12-11T22:09:55.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "012ea869ca0a",
+   "status": 200,
+   "at": "2026-12-11T22:09:56.025Z"
+  },
+  {
+   "ev": "res",
+   "id": "d7b000a9e058",
+   "t": 1797026997971,
+   "wallAt": "2026-12-11T22:09:57.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "d7b000a9e058",
+   "status": 200,
+   "at": "2026-12-11T22:09:58.134Z"
+  },
+  {
+   "ev": "res",
+   "id": "29361c32d0da",
+   "t": 1797027000471,
+   "wallAt": "2026-12-11T22:10:00.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "29361c32d0da",
+   "status": 200,
+   "at": "2026-12-11T22:10:00.613Z"
+  },
+  {
+   "ev": "res",
+   "id": "922f88892cd1",
+   "t": 1797027002971,
+   "wallAt": "2026-12-11T22:10:02.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "922f88892cd1",
+   "status": 200,
+   "at": "2026-12-11T22:10:03.124Z"
+  },
+  {
+   "ev": "res",
+   "id": "563c47ddf472",
+   "t": 1797027005471,
+   "wallAt": "2026-12-11T22:10:05.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=richmond%27s%20longest%20winning%20streak",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "563c47ddf472",
+   "status": 200,
+   "at": "2026-12-11T22:10:05.620Z"
+  },
+  {
+   "ev": "res",
+   "id": "4024d3173bb4",
+   "t": 1797027007971,
+   "wallAt": "2026-12-11T22:10:07.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=who%20coached%20Richmond",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "4024d3173bb4",
+   "status": 200,
+   "at": "2026-12-11T22:10:08.205Z"
+  },
+  {
+   "ev": "res",
+   "id": "9f79dc08537c",
+   "t": 1797027010471,
+   "wallAt": "2026-12-11T22:10:10.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "9f79dc08537c",
+   "status": 200,
+   "at": "2026-12-11T22:10:10.660Z"
+  },
+  {
+   "ev": "res",
+   "id": "47ec95e7171f",
+   "t": 1797027012971,
+   "wallAt": "2026-12-11T22:10:12.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "47ec95e7171f",
+   "status": 200,
+   "at": "2026-12-11T22:10:13.112Z"
+  },
+  {
+   "ev": "res",
+   "id": "77699c60ba29",
+   "t": 1797027015471,
+   "wallAt": "2026-12-11T22:10:15.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "77699c60ba29",
+   "status": 200,
+   "at": "2026-12-11T22:10:15.641Z"
+  },
+  {
+   "ev": "res",
+   "id": "258886506e2e",
+   "t": 1797027017971,
+   "wallAt": "2026-12-11T22:10:17.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "258886506e2e",
+   "status": 200,
+   "at": "2026-12-11T22:10:18.109Z"
+  },
+  {
+   "ev": "res",
+   "id": "ff7530c5d0c4",
+   "t": 1797027020471,
+   "wallAt": "2026-12-11T22:10:20.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=biggest%20football%20families",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "ff7530c5d0c4",
+   "status": 200,
+   "at": "2026-12-11T22:10:20.621Z"
+  },
+  {
+   "ev": "res",
+   "id": "649285cb25df",
+   "t": 1797027022971,
+   "wallAt": "2026-12-11T22:10:22.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "649285cb25df",
+   "status": 200,
+   "at": "2026-12-11T22:10:23.332Z"
+  },
+  {
+   "ev": "res",
+   "id": "4898e8de5523",
+   "t": 1797027025471,
+   "wallAt": "2026-12-11T22:10:25.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "4898e8de5523",
+   "status": 200,
+   "at": "2026-12-11T22:10:25.692Z"
+  },
+  {
+   "ev": "res",
+   "id": "511710f47c30",
+   "t": 1797027027971,
+   "wallAt": "2026-12-11T22:10:27.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=most%20rebound%2050s%20in%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "511710f47c30",
+   "status": 200,
+   "at": "2026-12-11T22:10:28.169Z"
+  },
+  {
+   "ev": "res",
+   "id": "3c6cc3cbe0d7",
+   "t": 1797027030471,
+   "wallAt": "2026-12-11T22:10:30.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "3c6cc3cbe0d7",
+   "status": 200,
+   "at": "2026-12-11T22:10:30.673Z"
+  },
+  {
+   "ev": "res",
+   "id": "4b30fafb169d",
+   "t": 1797027032971,
+   "wallAt": "2026-12-11T22:10:32.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "4b30fafb169d",
+   "status": 200,
+   "at": "2026-12-11T22:10:33.250Z"
+  },
+  {
+   "ev": "res",
+   "id": "98a709346f98",
+   "t": 1797027035471,
+   "wallAt": "2026-12-11T22:10:35.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=teams%20to%20draw%20twice%20in%20one%20season",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "98a709346f98",
+   "status": 200,
+   "at": "2026-12-11T22:10:35.689Z"
+  },
+  {
+   "ev": "res",
+   "id": "9af9bda839f4",
+   "t": 1797027037971,
+   "wallAt": "2026-12-11T22:10:37.971Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=Collingwood%20v%20Carlton%202010",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "9af9bda839f4",
+   "status": 200,
+   "at": "2026-12-11T22:10:38.119Z"
+  },
+  {
+   "ev": "res",
+   "id": "469d74f53b14",
+   "t": 1797027040471,
+   "wallAt": "2026-12-11T22:10:40.471Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-lookup-1"
+  },
+  {
+   "ev": "done",
+   "id": "469d74f53b14",
+   "status": 200,
+   "at": "2026-12-11T22:10:40.607Z"
+  },
+  {
+   "ev": "res",
+   "id": "ee233537a7b1",
+   "t": 1797027073229,
+   "wallAt": "2026-12-11T22:11:13.229Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=teams%20that%20won%20the%20wooden%20spoon",
+   "kind": "logging",
+   "pass": "e1early-lookup-2"
+  },
+  {
+   "ev": "done",
+   "id": "ee233537a7b1",
+   "status": 200,
+   "at": "2026-12-11T22:11:13.429Z"
+  },
+  {
+   "ev": "res",
+   "id": "7d49b4ff92da",
+   "t": 1797027075729,
+   "wallAt": "2026-12-11T22:11:15.729Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=undefeated%20teams",
+   "kind": "logging",
+   "pass": "e1early-lookup-2"
+  },
+  {
+   "ev": "done",
+   "id": "7d49b4ff92da",
+   "status": 200,
+   "at": "2026-12-11T22:11:15.857Z"
+  },
+  {
+   "ev": "res",
+   "id": "eb987dbc65a6",
+   "t": 1797027078229,
+   "wallAt": "2026-12-11T22:11:18.229Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=winless%20teams",
+   "kind": "logging",
+   "pass": "e1early-lookup-2"
+  },
+  {
+   "ev": "done",
+   "id": "eb987dbc65a6",
+   "status": 200,
+   "at": "2026-12-11T22:11:18.361Z"
+  },
+  {
+   "ev": "res",
+   "id": "1a6b78d9c7b7",
+   "t": 1797027080729,
+   "wallAt": "2026-12-11T22:11:20.729Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=teams%20that%20finished%20first",
+   "kind": "logging",
+   "pass": "e1early-lookup-2"
+  },
+  {
+   "ev": "done",
+   "id": "1a6b78d9c7b7",
+   "status": 200,
+   "at": "2026-12-11T22:11:20.915Z"
+  },
+  {
+   "ev": "res",
+   "id": "39945c9ea477",
+   "t": 1797027083229,
+   "wallAt": "2026-12-11T22:11:23.229Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=clubs%20drawn%20twice%20or%20more",
+   "kind": "logging",
+   "pass": "e1early-lookup-2"
+  },
+  {
+   "ev": "done",
+   "id": "39945c9ea477",
+   "status": 200,
+   "at": "2026-12-11T22:11:23.351Z"
+  },
+  {
+   "ev": "res",
+   "id": "9c764676c71e",
+   "t": 1797027085729,
+   "wallAt": "2026-12-11T22:11:25.729Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "url": "/search?q=teams%20that%20won%20the%20premiership",
+   "kind": "logging",
+   "pass": "e1early-lookup-2"
+  },
+  {
+   "ev": "done",
+   "id": "9c764676c71e",
+   "status": 200,
+   "at": "2026-12-11T22:11:25.877Z"
+  },
+  {
+   "ev": "res",
+   "id": "d875cf60892d",
+   "t": 1797027208376,
+   "wallAt": "2026-12-11T22:13:28.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=zzqxv",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "d875cf60892d",
+   "status": 200,
+   "at": "2026-12-11T22:13:28.635Z"
+  },
+  {
+   "ev": "res",
+   "id": "5e2085ca607d",
+   "t": 1797027210876,
+   "wallAt": "2026-12-11T22:13:30.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=zzqxv",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "5e2085ca607d",
+   "status": 200,
+   "at": "2026-12-11T22:13:31.075Z"
+  },
+  {
+   "ev": "res",
+   "id": "009a4abdb6ae",
+   "t": 1797027213376,
+   "wallAt": "2026-12-11T22:13:33.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "009a4abdb6ae",
+   "status": 200,
+   "at": "2026-12-11T22:13:33.681Z"
+  },
+  {
+   "ev": "res",
+   "id": "59c7d81626d7",
+   "t": 1797027215876,
+   "wallAt": "2026-12-11T22:13:35.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "59c7d81626d7",
+   "status": 200,
+   "at": "2026-12-11T22:13:36.080Z"
+  },
+  {
+   "ev": "res",
+   "id": "eef9d15dbf1a",
+   "t": 1797027218376,
+   "wallAt": "2026-12-11T22:13:38.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "eef9d15dbf1a",
+   "status": 200,
+   "at": "2026-12-11T22:13:38.512Z"
+  },
+  {
+   "ev": "res",
+   "id": "50847b9fa245",
+   "t": 1797027220876,
+   "wallAt": "2026-12-11T22:13:40.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "50847b9fa245",
+   "status": 200,
+   "at": "2026-12-11T22:13:41.011Z"
+  },
+  {
+   "ev": "res",
+   "id": "ce6b6923dfa1",
+   "t": 1797027223376,
+   "wallAt": "2026-12-11T22:13:43.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "ce6b6923dfa1",
+   "status": 200,
+   "at": "2026-12-11T22:13:43.545Z"
+  },
+  {
+   "ev": "res",
+   "id": "d15548f13d7a",
+   "t": 1797027225876,
+   "wallAt": "2026-12-11T22:13:45.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "d15548f13d7a",
+   "status": 200,
+   "at": "2026-12-11T22:13:46.042Z"
+  },
+  {
+   "ev": "res",
+   "id": "a5d5a42c7de9",
+   "t": 1797027228376,
+   "wallAt": "2026-12-11T22:13:48.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "a5d5a42c7de9",
+   "status": 200,
+   "at": "2026-12-11T22:13:48.981Z"
+  },
+  {
+   "ev": "res",
+   "id": "73f20310c243",
+   "t": 1797027230876,
+   "wallAt": "2026-12-11T22:13:50.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "73f20310c243",
+   "status": 200,
+   "at": "2026-12-11T22:13:51.461Z"
+  },
+  {
+   "ev": "res",
+   "id": "5a4fe5775fa7",
+   "t": 1797027233376,
+   "wallAt": "2026-12-11T22:13:53.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "5a4fe5775fa7",
+   "status": 200,
+   "at": "2026-12-11T22:13:53.513Z"
+  },
+  {
+   "ev": "res",
+   "id": "32903395ad94",
+   "t": 1797027235876,
+   "wallAt": "2026-12-11T22:13:55.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "32903395ad94",
+   "status": 200,
+   "at": "2026-12-11T22:13:56.004Z"
+  },
+  {
+   "ev": "res",
+   "id": "744b414f746c",
+   "t": 1797027238376,
+   "wallAt": "2026-12-11T22:13:58.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "744b414f746c",
+   "status": 200,
+   "at": "2026-12-11T22:13:58.553Z"
+  },
+  {
+   "ev": "res",
+   "id": "98b6b0eb28c3",
+   "t": 1797027240876,
+   "wallAt": "2026-12-11T22:14:00.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "98b6b0eb28c3",
+   "status": 200,
+   "at": "2026-12-11T22:14:00.986Z"
+  },
+  {
+   "ev": "res",
+   "id": "fdc451cfb663",
+   "t": 1797027243376,
+   "wallAt": "2026-12-11T22:14:03.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "fdc451cfb663",
+   "status": 200,
+   "at": "2026-12-11T22:14:03.574Z"
+  },
+  {
+   "ev": "res",
+   "id": "82b6ecabee17",
+   "t": 1797027245876,
+   "wallAt": "2026-12-11T22:14:05.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "82b6ecabee17",
+   "status": 200,
+   "at": "2026-12-11T22:14:06.078Z"
+  },
+  {
+   "ev": "res",
+   "id": "5771138fe23b",
+   "t": 1797027248376,
+   "wallAt": "2026-12-11T22:14:08.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=richmond%27s%20longest%20winning%20streak",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "5771138fe23b",
+   "status": 200,
+   "at": "2026-12-11T22:14:08.584Z"
+  },
+  {
+   "ev": "res",
+   "id": "391e99e54189",
+   "t": 1797027250876,
+   "wallAt": "2026-12-11T22:14:10.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=richmond%27s%20longest%20winning%20streak",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "391e99e54189",
+   "status": 200,
+   "at": "2026-12-11T22:14:11.086Z"
+  },
+  {
+   "ev": "res",
+   "id": "17005a2623aa",
+   "t": 1797027253376,
+   "wallAt": "2026-12-11T22:14:13.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "17005a2623aa",
+   "status": 200,
+   "at": "2026-12-11T22:14:13.597Z"
+  },
+  {
+   "ev": "res",
+   "id": "f7d909a556cf",
+   "t": 1797027255876,
+   "wallAt": "2026-12-11T22:14:15.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "f7d909a556cf",
+   "status": 200,
+   "at": "2026-12-11T22:14:16.078Z"
+  },
+  {
+   "ev": "res",
+   "id": "e393e115a591",
+   "t": 1797027258376,
+   "wallAt": "2026-12-11T22:14:18.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=who%20coached%20Richmond",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "e393e115a591",
+   "status": 200,
+   "at": "2026-12-11T22:14:18.618Z"
+  },
+  {
+   "ev": "res",
+   "id": "85226795b1fe",
+   "t": 1797027260876,
+   "wallAt": "2026-12-11T22:14:20.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=who%20coached%20Richmond",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "85226795b1fe",
+   "status": 200,
+   "at": "2026-12-11T22:14:21.116Z"
+  },
+  {
+   "ev": "res",
+   "id": "4b6521c30926",
+   "t": 1797027263376,
+   "wallAt": "2026-12-11T22:14:23.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "4b6521c30926",
+   "status": 200,
+   "at": "2026-12-11T22:14:23.616Z"
+  },
+  {
+   "ev": "res",
+   "id": "b4f0aef4b960",
+   "t": 1797027265876,
+   "wallAt": "2026-12-11T22:14:25.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "b4f0aef4b960",
+   "status": 200,
+   "at": "2026-12-11T22:14:26.036Z"
+  },
+  {
+   "ev": "res",
+   "id": "c10b93cb9254",
+   "t": 1797027268376,
+   "wallAt": "2026-12-11T22:14:28.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "c10b93cb9254",
+   "status": 200,
+   "at": "2026-12-11T22:14:28.586Z"
+  },
+  {
+   "ev": "res",
+   "id": "4ad0d2a76299",
+   "t": 1797027270876,
+   "wallAt": "2026-12-11T22:14:30.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "4ad0d2a76299",
+   "status": 200,
+   "at": "2026-12-11T22:14:30.978Z"
+  },
+  {
+   "ev": "res",
+   "id": "a1dc2455901c",
+   "t": 1797027273376,
+   "wallAt": "2026-12-11T22:14:33.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "a1dc2455901c",
+   "status": 200,
+   "at": "2026-12-11T22:14:33.546Z"
+  },
+  {
+   "ev": "res",
+   "id": "289303de9fe3",
+   "t": 1797027275876,
+   "wallAt": "2026-12-11T22:14:35.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "289303de9fe3",
+   "status": 200,
+   "at": "2026-12-11T22:14:36.040Z"
+  },
+  {
+   "ev": "res",
+   "id": "73cf8d9f44f4",
+   "t": 1797027278376,
+   "wallAt": "2026-12-11T22:14:38.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "73cf8d9f44f4",
+   "status": 200,
+   "at": "2026-12-11T22:14:38.538Z"
+  },
+  {
+   "ev": "res",
+   "id": "0bade0019cf1",
+   "t": 1797027280876,
+   "wallAt": "2026-12-11T22:14:40.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "0bade0019cf1",
+   "status": 200,
+   "at": "2026-12-11T22:14:41.095Z"
+  },
+  {
+   "ev": "res",
+   "id": "32f88f2266c9",
+   "t": 1797027283376,
+   "wallAt": "2026-12-11T22:14:43.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=biggest%20football%20families",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "32f88f2266c9",
+   "status": 200,
+   "at": "2026-12-11T22:14:43.606Z"
+  },
+  {
+   "ev": "res",
+   "id": "c8bae3a31ceb",
+   "t": 1797027285876,
+   "wallAt": "2026-12-11T22:14:45.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=biggest%20football%20families",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "c8bae3a31ceb",
+   "status": 200,
+   "at": "2026-12-11T22:14:46.130Z"
+  },
+  {
+   "ev": "res",
+   "id": "7b166f5f1e74",
+   "t": 1797027288376,
+   "wallAt": "2026-12-11T22:14:48.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=most%20rebound%2050s%20in%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "7b166f5f1e74",
+   "status": 200,
+   "at": "2026-12-11T22:14:48.598Z"
+  },
+  {
+   "ev": "res",
+   "id": "4e0f6f6a83ad",
+   "t": 1797027290876,
+   "wallAt": "2026-12-11T22:14:50.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=most%20rebound%2050s%20in%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "4e0f6f6a83ad",
+   "status": 200,
+   "at": "2026-12-11T22:14:51.135Z"
+  },
+  {
+   "ev": "res",
+   "id": "d0ed297e2d3e",
+   "t": 1797027293376,
+   "wallAt": "2026-12-11T22:14:53.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "d0ed297e2d3e",
+   "status": 200,
+   "at": "2026-12-11T22:14:53.634Z"
+  },
+  {
+   "ev": "res",
+   "id": "5466e5d09048",
+   "t": 1797027295876,
+   "wallAt": "2026-12-11T22:14:55.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "5466e5d09048",
+   "status": 200,
+   "at": "2026-12-11T22:14:56.100Z"
+  },
+  {
+   "ev": "res",
+   "id": "da94b4f9ab13",
+   "t": 1797027298376,
+   "wallAt": "2026-12-11T22:14:58.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "da94b4f9ab13",
+   "status": 200,
+   "at": "2026-12-11T22:14:58.666Z"
+  },
+  {
+   "ev": "res",
+   "id": "7623d09a963f",
+   "t": 1797027300876,
+   "wallAt": "2026-12-11T22:15:00.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "7623d09a963f",
+   "status": 200,
+   "at": "2026-12-11T22:15:01.169Z"
+  },
+  {
+   "ev": "res",
+   "id": "86b6977fcc01",
+   "t": 1797027303376,
+   "wallAt": "2026-12-11T22:15:03.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=clubs%20drawn%20twice%20or%20more",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "86b6977fcc01",
+   "status": 200,
+   "at": "2026-12-11T22:15:03.639Z"
+  },
+  {
+   "ev": "res",
+   "id": "2afd4ba7b714",
+   "t": 1797027305876,
+   "wallAt": "2026-12-11T22:15:05.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=clubs%20drawn%20twice%20or%20more",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "2afd4ba7b714",
+   "status": 200,
+   "at": "2026-12-11T22:15:06.133Z"
+  },
+  {
+   "ev": "res",
+   "id": "784b0c560640",
+   "t": 1797027308376,
+   "wallAt": "2026-12-11T22:15:08.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20that%20finished%20first",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "784b0c560640",
+   "status": 200,
+   "at": "2026-12-11T22:15:08.640Z"
+  },
+  {
+   "ev": "res",
+   "id": "900a30b6449e",
+   "t": 1797027310876,
+   "wallAt": "2026-12-11T22:15:10.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20that%20finished%20first",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "900a30b6449e",
+   "status": 200,
+   "at": "2026-12-11T22:15:11.128Z"
+  },
+  {
+   "ev": "res",
+   "id": "d17aaa200cf8",
+   "t": 1797027313376,
+   "wallAt": "2026-12-11T22:15:13.376Z",
+   "port": "3892",
+   "build": "base-b",
+   "tool": "html-compare",
+   "url": "/search?q=Collingwood%20v%20Carlton%202010",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "d17aaa200cf8",
+   "status": 200,
+   "at": "2026-12-11T22:15:13.606Z"
+  },
+  {
+   "ev": "res",
+   "id": "a4454adbd595",
+   "t": 1797027315876,
+   "wallAt": "2026-12-11T22:15:15.876Z",
+   "port": "3892",
+   "build": "base-a",
+   "tool": "html-compare",
+   "url": "/search?q=Collingwood%20v%20Carlton%202010",
+   "kind": "logging",
+   "pass": "e1early-self"
+  },
+  {
+   "ev": "done",
+   "id": "a4454adbd595",
+   "status": 200,
+   "at": "2026-12-11T22:15:16.084Z"
+  },
+  {
+   "ev": "res",
+   "id": "531f20aac35d",
+   "t": 1797027631304,
+   "wallAt": "2026-12-11T22:20:31.304Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=zzqxv",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "531f20aac35d",
+   "status": 200,
+   "at": "2026-12-11T22:20:31.599Z"
+  },
+  {
+   "ev": "res",
+   "id": "29513f30019f",
+   "t": 1797027633804,
+   "wallAt": "2026-12-11T22:20:33.804Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "29513f30019f",
+   "status": 200,
+   "at": "2026-12-11T22:20:34.036Z"
+  },
+  {
+   "ev": "res",
+   "id": "be600af7e619",
+   "t": 1797027636304,
+   "wallAt": "2026-12-11T22:20:36.304Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "be600af7e619",
+   "status": 200,
+   "at": "2026-12-11T22:20:36.448Z"
+  },
+  {
+   "ev": "res",
+   "id": "2674c85a86ed",
+   "t": 1797027638804,
+   "wallAt": "2026-12-11T22:20:38.804Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "2674c85a86ed",
+   "status": 200,
+   "at": "2026-12-11T22:20:38.946Z"
+  },
+  {
+   "ev": "res",
+   "id": "40ff6b321f4a",
+   "t": 1797027641614,
+   "wallAt": "2026-12-11T22:20:41.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "40ff6b321f4a",
+   "status": 200,
+   "at": "2026-12-11T22:20:42.233Z"
+  },
+  {
+   "ev": "res",
+   "id": "bc1f847ff764",
+   "t": 1797027644114,
+   "wallAt": "2026-12-11T22:20:44.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "bc1f847ff764",
+   "status": 200,
+   "at": "2026-12-11T22:20:44.313Z"
+  },
+  {
+   "ev": "res",
+   "id": "c74c9280b4e9",
+   "t": 1797027646614,
+   "wallAt": "2026-12-11T22:20:46.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "c74c9280b4e9",
+   "status": 200,
+   "at": "2026-12-11T22:20:46.838Z"
+  },
+  {
+   "ev": "res",
+   "id": "b5bdc9d63a33",
+   "t": 1797027649114,
+   "wallAt": "2026-12-11T22:20:49.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "b5bdc9d63a33",
+   "status": 200,
+   "at": "2026-12-11T22:20:49.301Z"
+  },
+  {
+   "ev": "res",
+   "id": "ba054732497d",
+   "t": 1797027651614,
+   "wallAt": "2026-12-11T22:20:51.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=richmond%27s%20longest%20winning%20streak",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "ba054732497d",
+   "status": 200,
+   "at": "2026-12-11T22:20:51.822Z"
+  },
+  {
+   "ev": "res",
+   "id": "c7b78b32d58a",
+   "t": 1797027654114,
+   "wallAt": "2026-12-11T22:20:54.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "c7b78b32d58a",
+   "status": 200,
+   "at": "2026-12-11T22:20:54.301Z"
+  },
+  {
+   "ev": "res",
+   "id": "b69887d4c129",
+   "t": 1797027656614,
+   "wallAt": "2026-12-11T22:20:56.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=who%20coached%20Richmond",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "b69887d4c129",
+   "status": 200,
+   "at": "2026-12-11T22:20:56.918Z"
+  },
+  {
+   "ev": "res",
+   "id": "f6a2effba652",
+   "t": 1797027659114,
+   "wallAt": "2026-12-11T22:20:59.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "f6a2effba652",
+   "status": 200,
+   "at": "2026-12-11T22:20:59.321Z"
+  },
+  {
+   "ev": "res",
+   "id": "927ff7dc36ca",
+   "t": 1797027661614,
+   "wallAt": "2026-12-11T22:21:01.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "927ff7dc36ca",
+   "status": 200,
+   "at": "2026-12-11T22:21:01.770Z"
+  },
+  {
+   "ev": "res",
+   "id": "aabe9c44a906",
+   "t": 1797027664114,
+   "wallAt": "2026-12-11T22:21:04.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "aabe9c44a906",
+   "status": 200,
+   "at": "2026-12-11T22:21:04.424Z"
+  },
+  {
+   "ev": "res",
+   "id": "898fcf58adf6",
+   "t": 1797027666614,
+   "wallAt": "2026-12-11T22:21:06.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "898fcf58adf6",
+   "status": 200,
+   "at": "2026-12-11T22:21:06.797Z"
+  },
+  {
+   "ev": "res",
+   "id": "3d88dabf6468",
+   "t": 1797027669114,
+   "wallAt": "2026-12-11T22:21:09.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=biggest%20football%20families",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "3d88dabf6468",
+   "status": 200,
+   "at": "2026-12-11T22:21:09.336Z"
+  },
+  {
+   "ev": "res",
+   "id": "e42c8e7f6d0c",
+   "t": 1797027671614,
+   "wallAt": "2026-12-11T22:21:11.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=most%20rebound%2050s%20in%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "e42c8e7f6d0c",
+   "status": 200,
+   "at": "2026-12-11T22:21:11.850Z"
+  },
+  {
+   "ev": "res",
+   "id": "f05a954e2df6",
+   "t": 1797027674114,
+   "wallAt": "2026-12-11T22:21:14.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "f05a954e2df6",
+   "status": 200,
+   "at": "2026-12-11T22:21:14.312Z"
+  },
+  {
+   "ev": "res",
+   "id": "2f73094922b1",
+   "t": 1797027676614,
+   "wallAt": "2026-12-11T22:21:16.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "2f73094922b1",
+   "status": 200,
+   "at": "2026-12-11T22:21:16.931Z"
+  },
+  {
+   "ev": "res",
+   "id": "6300c4c4fff6",
+   "t": 1797027679114,
+   "wallAt": "2026-12-11T22:21:19.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=clubs%20drawn%20twice%20or%20more",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "6300c4c4fff6",
+   "status": 200,
+   "at": "2026-12-11T22:21:19.395Z"
+  },
+  {
+   "ev": "res",
+   "id": "71ca5203ebd6",
+   "t": 1797027681614,
+   "wallAt": "2026-12-11T22:21:21.614Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=teams%20that%20finished%20first",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "71ca5203ebd6",
+   "status": 200,
+   "at": "2026-12-11T22:21:21.895Z"
+  },
+  {
+   "ev": "res",
+   "id": "ed5d85b71dc2",
+   "t": 1797027684114,
+   "wallAt": "2026-12-11T22:21:24.114Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "html-compare",
+   "url": "/search?q=Collingwood%20v%20Carlton%202010",
+   "kind": "logging",
+   "pass": "e1early-html-1"
+  },
+  {
+   "ev": "done",
+   "id": "ed5d85b71dc2",
+   "status": 200,
+   "at": "2026-12-11T22:21:24.325Z"
+  },
+  {
+   "ev": "res",
+   "id": "35e93b36eb66",
+   "t": 1797028311481,
+   "wallAt": "2026-12-11T22:31:51.481Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "diag-networkidle",
+   "url": "/search?q=most%20games%20without%20a%20final",
+   "kind": "logging",
+   "pass": "e1early-diag-base"
+  },
+  {
+   "ev": "done",
+   "id": "35e93b36eb66",
+   "status": 200,
+   "at": "2026-12-11T22:31:51.854Z"
+  },
+  {
+   "ev": "res",
+   "id": "b37cb6d7efca",
+   "t": 1797028313981,
+   "wallAt": "2026-12-11T22:31:53.981Z",
+   "port": "3892",
+   "build": "base",
+   "tool": "diag-networkidle",
+   "url": "/api/search/autocomplete?q=most%20games%20without%20a%20final",
+   "kind": "autocomplete",
+   "pass": "e1early-diag-base"
+  },
+  {
+   "ev": "done",
+   "id": "b37cb6d7efca",
+   "status": 200,
+   "at": "2026-12-11T22:31:54.122Z"
+  }
+ ]
+}

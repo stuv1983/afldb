@@ -1,0 +1,233 @@
+ISSUE-388 P5 E1-early helper scripts written by the worker in scratch (copied to the host kit directory; NOT part of the kit). No secrets: each reads the workspace .env through the kit's readEnv and prints counts or public page facts.
+
+=================== lookup.cjs
+'use strict';
+// E1-early P5 lookup helper (scratch, host-only): reads each URL of a JSON list through the kit's paced, ledgered, tagged loopback target
+// and prints public facts about the rendered /search or qualifying-matches page. Never prints a cookie, secret or DSN.
+// Usage: node lookup.cjs <base-workspace-repo> <port> <in.json: [{label, path}]> <out.json>
+const fs = require('node:fs');
+const path = require('node:path');
+const { makeTarget, readEnv, betaCookie, isLoggingSearch } = require('./lib-telemetry.cjs');
+const { factsFromHtml } = require('./search-states.cjs');
+const [repo, port, inFile, outFile] = process.argv.slice(2);
+const env = readEnv(path.join(repo, '.env'));
+const cookie = `afldb_beta=${betaCookie(env)}; afldb_consent=declined`;
+const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+(async () => {
+  const list = JSON.parse(fs.readFileSync(inFile, 'utf8'));
+  const t = makeTarget({ cls: 'loopback', base: `http://127.0.0.1:${port}`, build: 'base', tool: 'lookup' });
+  const out = [];
+  for (const it of list) {
+    const r = await t.get(it.path, { cookie });
+    const html = r.body.toString('utf8');
+    const rec = { label: it.label, path: it.path, logging: isLoggingSearch(it.path), status: r.status, location: r.location };
+    if (r.status === 200) {
+      const f = factsFromHtml(html);
+      rec.errorShell = f.errorShell; rec.hasMain = f.hasMain;
+      if (f.hasMain) {
+        rec.h1s = f.h1s; rec.h2s = f.h2s.slice(0, 8); rec.emptyH2s = f.emptyH2s; rec.sectionH2s = f.sectionH2s; rec.summaries = f.summaries;
+        rec.intentLink = f.intentLink; rec.clientRefCount = f.clientRefCount; rec.comboValue = f.comboValue;
+        rec.refineLink = f.anchors.some((a) => a.startsWith('Open in the grid solver to refine'));
+        rec.text = f.text.slice(0, 260);
+      }
+      rec.ths = [...html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => strip(m[1])).filter(Boolean).slice(0, 12);
+      rec.qmHrefs = [...new Set([...html.matchAll(/href="(\/search\/qualifying-matches\?[^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&')))];
+      rec.tooMany = /Too many searches/.test(html);
+    }
+    out.push(rec);
+    console.log(`${r.status} ${it.label} :: ${(rec.h2s || [])[0] || (rec.h1s || [])[0] || ''} | clientRef ${rec.clientRefCount} | ths ${(rec.ths || []).slice(0, 4).join(',')}`);
+  }
+  fs.writeFileSync(outFile, JSON.stringify({ at: new Date().toISOString(), telemetry: t.report(), results: out }, null, 1));
+})().catch((e) => { console.error('FAILED', e && e.message); process.exit(1); });
+
+=================== canary.cjs
+'use strict';
+// E1-early P5 AFLW canary (scratch, host-only): ONE browser load of /search?q=<word>&scope=aflw on the base build through the kit's loopback
+// browser context (run-tag header, beacon sink, loopback-only). Prints status, h1 and the telemetry report. The caller counts nl_search_log before and after.
+// Usage: node canary.cjs <base-workspace-repo> <port> <path>
+const fs = require('node:fs');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const [repo, port, p] = process.argv.slice(2);
+const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
+const env = readEnv(path.join(repo, '.env'));
+const url = `http://127.0.0.1:${port}`;
+(async () => {
+  const target = makeTarget({ cls: 'loopback', base: url, build: 'base', tool: 'aflw-canary' });
+  const browser = await chromium.launch();
+  const ctx = await target.newContext(browser, { viewport: { width: 1440, height: 900 } });
+  await ctx.addCookies([{ name: 'afldb_beta', value: betaCookie(env), url }, { name: 'afldb_consent', value: 'declined', url }]);
+  const page = await ctx.newPage();
+  const resp = await page.goto(url + p, { waitUntil: 'networkidle' });
+  const info = await page.evaluate(() => ({ h1: [...document.querySelectorAll('main#main h1')].map((e) => e.textContent.trim()),
+    h2: [...document.querySelectorAll('main#main h2')].map((e) => e.textContent.trim()).slice(0, 6), errorShell: document.documentElement.id === '__next_error__' }));
+  await page.waitForTimeout(1500);
+  await browser.close();
+  console.log(JSON.stringify({ path: p, status: resp ? resp.status() : null, ...info, telemetry: target.report() }));
+})().catch((e) => { console.error('FAILED', e && e.stack); process.exit(1); });
+
+=================== first.cjs
+'use strict';
+// E1-early P5 first requests (R11-388-21 (b)), scratch host-only: anonymous /grid-solver and a Classic page whose nav carries the Grid Solver entry.
+const path = require('node:path');
+const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const [repo, port] = process.argv.slice(2);
+const env = readEnv(path.join(repo, '.env'));
+const cookie = `afldb_beta=${betaCookie(env)}; afldb_consent=declined`;
+(async () => {
+  const t = makeTarget({ cls: 'loopback', base: `http://127.0.0.1:${port}`, build: 'base', tool: 'first-requests' });
+  const out = [];
+  for (const p of ['/grid-solver', '/', '/players']) {
+    const r = await t.get(p, { cookie });
+    const html = r.body.toString('utf8');
+    const navLinks = [...html.matchAll(/<a\b[^>]*href="(\/grid-solver[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1], text: m[2].replace(/<[^>]*>/g, '').trim() })).slice(0, 4);
+    out.push({ path: p, status: r.status, location: r.location, bytes: r.body.length, gridSolverNavEntries: navLinks, h1: (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [null, null])[1] && html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]*>/g, '').trim() });
+  }
+  console.log(JSON.stringify({ at: new Date().toISOString(), results: out, telemetry: { logging: t.report().logging } }, null, 1));
+})().catch((e) => { console.error('FAILED', e && e.message); process.exit(1); });
+
+=================== nav.cjs
+'use strict';
+const path = require('node:path');
+const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const [repo, port] = process.argv.slice(2);
+const cookie = `afldb_beta=${betaCookie(readEnv(path.join(repo, '.env')))}; afldb_consent=declined`;
+(async () => {
+  const t = makeTarget({ cls: 'loopback', base: `http://127.0.0.1:${port}`, build: 'base', tool: 'nav-probe' });
+  const out = [];
+  for (const p of ['/', '/players', '/seasons']) {
+    const html = (await t.get(p, { cookie })).body.toString('utf8');
+    const i = html.indexOf('Grid Solver'); const j = html.indexOf('Grid solver');
+    const hits = [...html.matchAll(/<a\b[^>]*href="\/grid-solver"[^>]*>[\s\S]{0,80}?<\/a>/g)].map((m) => m[0].replace(/\s+/g, ' ')).slice(0, 3);
+    const nav = html.match(/<nav\b[\s\S]*?<\/nav>/);
+    out.push({ path: p, gridSolverTextIdx: i, gridSolverLowerIdx: j, anchors: hits, firstNavHasGrid: nav ? /grid-solver/.test(nav[0]) : null, navCount: (html.match(/<nav\b/g) || []).length });
+  }
+  console.log(JSON.stringify(out));
+})();
+
+=================== diag.cjs
+'use strict';
+// E1-early P5 diagnostic (scratch, host-only): which requests keep /search?q=... from reaching networkidle in a kit browser context?
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const [repo, port, p, build] = process.argv.slice(2);
+const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
+const env = readEnv(path.join(repo, '.env')); const url = `http://127.0.0.1:${port}`;
+(async () => {
+  const target = makeTarget({ cls: 'loopback', base: url, build: build || 'cand', tool: 'diag-networkidle' });
+  const browser = await chromium.launch();
+  const ctx = await target.newContext(browser, { viewport: { width: 1440, height: 900 } });
+  await ctx.addCookies([{ name: 'afldb_beta', value: betaCookie(env), url }, { name: 'afldb_consent', value: 'declined', url }]);
+  const page = await ctx.newPage();
+  const t0 = Date.now(); const reqs = new Map(); const log = [];
+  page.on('request', (r) => reqs.set(r, { u: new URL(r.url()).pathname + (new URL(r.url()).search || '').slice(0, 60), t: Date.now() - t0, type: r.resourceType() }));
+  page.on('requestfinished', (r) => { const x = reqs.get(r); if (x) x.done = Date.now() - t0; });
+  page.on('requestfailed', (r) => { const x = reqs.get(r); if (x) x.failed = Date.now() - t0; });
+  let nav; try { nav = await page.goto(url + p, { waitUntil: 'load', timeout: 30000 }); } catch (e) { nav = { err: String(e.message).slice(0, 120) }; }
+  await page.waitForTimeout(12000);
+  const all = [...reqs.values()];
+  const pending = all.filter((x) => !x.done && !x.failed);
+  const byType = {}; for (const x of all) byType[x.type] = (byType[x.type] || 0) + 1;
+  console.log(JSON.stringify({ path: p, loadMs: Date.now() - t0, total: all.length, byType, pending: pending.map((x) => `${x.type} ${x.u} @${x.t}`).slice(0, 12),
+    late: all.filter((x) => x.t > 4000).map((x) => `${x.type} ${x.u} @${x.t}`).slice(0, 12), rep: (({ logging, autocomplete, refused, aborts, blocked, beacons }) => ({ logging, autocomplete, refused: refused.length, aborts: aborts.length, blocked: blocked.length, beacons }))(target.report()) }));
+  await browser.close();
+})().catch((e) => { console.error('FAILED', e && e.stack); process.exit(1); });
+
+=================== timeit.cjs
+'use strict';
+const path = require('node:path');
+const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const [repo, port, p] = process.argv.slice(2);
+const cookie = `afldb_beta=${betaCookie(readEnv(path.join(repo, '.env')))}; afldb_consent=declined`;
+(async () => {
+  const t = makeTarget({ cls: 'loopback', base: `http://127.0.0.1:${port}`, build: 'timeit', tool: 'timeit' });
+  const t0 = Date.now(); const r = await t.get(p, { cookie });
+  console.log(JSON.stringify({ port, path: p.slice(0, 80), status: r.status, ms: Date.now() - t0, bytes: r.body.length }));
+})().catch((e) => { console.error('FAILED', e.message); process.exit(1); });
+
+=================== liveconn.cjs
+'use strict';
+// E1-early P5 (scratch, host-only): read-only counts of max_connections, reserved and pg_stat_activity on afldb_dev. Prints counts only.
+const path = require('node:path');
+const { readEnv } = require('./lib-telemetry.cjs');
+const postgres = require(path.join(process.argv[2], 'repo/node_modules/postgres'));
+(async () => {
+  const env = readEnv(path.join(process.argv[2], 'repo/.env'));
+  const sql = postgres(env.AFLDB_OWNER_DATABASE_URL, { max: 1, onnotice: () => {} });
+  try {
+    await sql`SET default_transaction_read_only = on`;
+    const [{ db }] = await sql`SELECT current_database() AS db`;
+    if (db !== 'afldb_dev') throw new Error('database ' + db);
+    const [r] = await sql.unsafe("SELECT current_setting('max_connections')::int AS max, current_setting('superuser_reserved_connections')::int AS reserved, (SELECT count(*) FROM pg_stat_activity)::int AS used, (SELECT count(*) FROM pg_stat_activity WHERE datname = 'afldb_dev')::int AS used_dev");
+    console.log(JSON.stringify({ at: new Date().toISOString(), db, max: r.max, reserved: r.reserved, used: r.used, usedAfldbDev: r.used_dev, free: r.max - r.reserved - r.used }));
+  } finally { await sql.end({ timeout: 5 }); }
+})().catch((e) => { console.error('FAILED ' + e.message); process.exit(1); });
+
+=================== tagged-dump.cjs
+'use strict';
+// E1-early P5 (scratch, host-only): read-only list of the P5-tagged nl_search_log rows (question, outcome, grain, result_count). No secrets printed.
+const path = require('node:path');
+const { readEnv, RUN_TAG } = require('./lib-telemetry.cjs');
+const repo = process.argv[2];
+const postgres = require(path.join(repo, 'node_modules/postgres'));
+(async () => {
+  const env = readEnv(path.join(repo, '.env'));
+  const sql = postgres(env.AFLDB_OWNER_DATABASE_URL, { max: 1, onnotice: () => {} });
+  try {
+    await sql`SET default_transaction_read_only = on`;
+    const [{ db }] = await sql`SELECT current_database() AS db`;
+    if (db !== 'afldb_dev') throw new Error('database ' + db);
+    const rows = await sql`SELECT id::int AS id, to_char(at AT TIME ZONE 'UTC','HH24:MI:SS') AS t, question, outcome, grain, (plan->>'grain') AS plan_grain, (plan->'agg'->>'kind') AS agg, result_count FROM nl_search_log WHERE run_tag = ${RUN_TAG} ORDER BY id`;
+    for (const r of rows) console.log(JSON.stringify(r));
+    console.log(JSON.stringify({ tagged: rows.length }));
+  } finally { await sql.end({ timeout: 5 }); }
+})().catch((e) => { console.error('FAILED ' + e.message); process.exit(1); });
+
+=================== ledger-analyse.cjs
+'use strict';
+// E1-early P5 (scratch, host-only): ledger entries split by Next RSC prefetch (&_rsc=) versus real page and autocomplete requests, with response statuses.
+const fs = require('node:fs');
+const path = require('node:path');
+const { readLedger } = require('./lib-telemetry.cjs');
+const [dir, since] = process.argv.slice(2);
+const out = { since, ports: {}, total: {} };
+for (const f of fs.readdirSync(dir)) {
+  const m = f.match(/^port-(\d+)\.ledger\.jsonl$/); if (!m) continue;
+  const ls = readLedger(path.join(dir, f)); const done = new Map(ls.filter((e) => e.ev === 'done').map((e) => [e.id, e.status]));
+  const res = ls.filter((e) => e.ev === 'res' && e.wallAt >= since && e.kind === 'logging');
+  const rsc = res.filter((e) => /[?&]_rsc=/.test(e.url)); const real = res.filter((e) => !/[?&]_rsc=/.test(e.url));
+  const st = (a) => a.reduce((o, e) => { const k = String(done.get(e.id)); o[k] = (o[k] || 0) + 1; return o; }, {});
+  out.ports[m[1]] = { logging: res.length, rscPrefetch: rsc.length, rscStatus: st(rsc), nonPrefetch: real.length, nonPrefetchStatus: st(real), byPass: res.reduce((o, e) => { o[e.pass] = (o[e.pass] || 0) + 1; return o; }, {}) };
+  for (const k of ['logging', 'rscPrefetch', 'nonPrefetch']) out.total[k] = (out.total[k] || 0) + out.ports[m[1]][k];
+}
+console.log(JSON.stringify(out));
+
+=================== chunkperm.cjs
+'use strict';
+// E1-early P5 (scratch, host-only): are two webpack app chunks the same set of module bodies once numeric module ids are masked and module order ignored?
+const fs = require('node:fs');
+const [a, b] = process.argv.slice(2).map((f) => fs.readFileSync(f, 'utf8'));
+const mask = (s) => s.replace(/"[0-9a-f]{42}"/g, "\"ACTIONID\"").replace(/\b\d{3,6}\b/g, "#");
+const bodies = (s) => { const i = s.indexOf('{', s.indexOf('push([[')); const head = s.slice(0, i + 1); const rest = s.slice(i + 1);
+  const parts = rest.split(/,(?=\d{3,6}:(?:\(e|e=>|\(\w,))/); return { head: mask(head), parts: parts.map(mask).sort() }; };
+const A = bodies(a), B = bodies(b);
+const same = A.parts.length === B.parts.length && A.parts.every((p, i) => p === B.parts[i]);
+const onlyA = A.parts.filter((p) => !B.parts.includes(p)), onlyB = B.parts.filter((p) => !A.parts.includes(p));
+console.log(JSON.stringify({ moduleCountCand: A.parts.length, moduleCountBase: B.parts.length, headEqual: A.head === B.head, sameModuleSetAfterIdMask: same, onlyCand: onlyA.length, onlyBase: onlyB.length,
+  onlyCandSample: onlyA.map((p) => p.slice(0, 160)).slice(0, 3), onlyBaseSample: onlyB.map((p) => p.slice(0, 160)).slice(0, 3) }));
+
+=================== chunkdiff2.cjs
+'use strict';
+const fs = require('node:fs');
+const [a, b] = process.argv.slice(2).map((f) => fs.readFileSync(f, 'utf8'));
+const mask = (s) => s.replace(/"[0-9a-f]{42}"/g, '"ACTIONID"').replace(/\b\d{3,6}\b/g, '#');
+const split = (s) => { const i = s.indexOf('{', s.indexOf('push([[')); return s.slice(i + 1).split(/,(?=\d{3,6}:(?:\(e|e=>|\(\w,))/).map(mask); };
+const A = split(a), B = split(b);
+const oa = A.filter((p) => !B.includes(p)), ob = B.filter((p) => !A.includes(p));
+for (let k = 0; k < Math.max(oa.length, ob.length); k++) {
+  const x = oa[k] || '', y = ob[k] || ''; let i = 0; while (i < x.length && x[i] === y[i]) i++;
+  let j = 0; while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+  console.log(JSON.stringify({ k, lenCand: x.length, lenBase: y.length, firstDiffAt: i, cand: x.slice(Math.max(0, i - 50), x.length - j + 30), base: y.slice(Math.max(0, i - 50), y.length - j + 30) }).slice(0, 700));
+}

@@ -1,0 +1,217 @@
+[
+ {
+  "name": "nl-player-career-single",
+  "path": "/search?q=most%20games%20without%20a%20final",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Trevor Barker — 230 games"
+  }
+ },
+ {
+  "name": "nl-player-career-list",
+  "path": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "23 players match"
+  }
+ },
+ {
+  "name": "nl-player-game",
+  "path": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Gordon Coventry and Gary Ablett — 9 goals (tied)"
+  }
+ },
+ {
+  "name": "nl-player-season",
+  "path": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Andrew Gaff — 554 uncontested (2017)"
+  }
+ },
+ {
+  "name": "nl-team-match",
+  "path": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Geelong vs Fremantle (2008) — 118 team score"
+  }
+ },
+ {
+  "name": "nl-team-aggregate",
+  "path": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "17 clubs qualify"
+  },
+  "full": true
+ },
+ {
+  "name": "nl-head-to-head",
+  "path": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Carlton has won more — 98 to 130"
+  }
+ },
+ {
+  "name": "nl-team-streak",
+  "path": "/search?q=richmond%27s%20longest%20winning%20streak",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Richmond — 13-match win streak"
+  }
+ },
+ {
+  "name": "nl-club-season",
+  "path": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Geelong (2008) and Essendon (2000) — 21 wins (tied)"
+  }
+ },
+ {
+  "name": "nl-coach-record",
+  "path": "/search?q=who%20coached%20Richmond",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "42 coaches"
+  }
+ },
+ {
+  "name": "nl-after-siren-event",
+  "path": "/search?q=goals%20after%20the%20siren%20to%20win",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "62 kicks after the siren"
+  }
+ },
+ {
+  "name": "nl-after-siren-player",
+  "path": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Barry Hall and Gary Rohan — 2 kicks after the siren (tied)"
+  }
+ },
+ {
+  "name": "nl-count",
+  "path": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "42 coaches"
+  }
+ },
+ {
+  "name": "nl-achievement-summary",
+  "path": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Geelong — 35"
+  }
+ },
+ {
+  "name": "nl-family",
+  "path": "/search?q=biggest%20football%20families",
+  "state": {
+   "kind": "nl-answer",
+   "headline": "Ablett — 906 combined career games"
+  }
+ },
+ {
+  "name": "unanswerable-yet",
+  "path": "/search?q=most%20rebound%2050s%20in%20a%20final",
+  "state": {
+   "kind": "unanswerable",
+   "headlinePrefix": "AFLDB can’t answer this yet"
+  }
+ },
+ {
+  "name": "unanswerable-plain",
+  "path": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+  "state": {
+   "kind": "unanswerable",
+   "headlinePrefix": "AFLDB can’t answer this"
+  }
+ },
+ {
+  "name": "legacy-player",
+  "path": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+  "state": {
+   "kind": "legacy-player",
+   "refine": true
+  },
+  "full": true
+ },
+ {
+  "name": "legacy-club-draws-27",
+  "path": "/search?q=clubs%20drawn%20twice%20or%20more",
+  "state": {
+   "kind": "legacy-club"
+  }
+ },
+ {
+  "name": "legacy-club-minor-premiers-130",
+  "path": "/search?q=teams%20that%20finished%20first",
+  "state": {
+   "kind": "legacy-club"
+  }
+ },
+ {
+  "name": "intent-matchup",
+  "path": "/search?q=Collingwood%20v%20Carlton%202010",
+  "state": {
+   "kind": "intent",
+   "intentText": "Collingwood v Carlton"
+  }
+ },
+ {
+  "name": "aflw-results-players",
+  "path": "/search?q=erin%20phillips&scope=aflw",
+  "state": {
+   "kind": "aflw-results"
+  }
+ },
+ {
+  "name": "aflw-results-clubs",
+  "path": "/search?q=carlton&scope=aflw",
+  "state": {
+   "kind": "aflw-results"
+  }
+ },
+ {
+  "name": "qm-rows-geelong",
+  "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong",
+  "state": {
+   "kind": "qm-rows"
+  },
+  "full": true,
+  "seo": {
+   "jsonLd": "absent",
+   "robots": "noindex"
+  }
+ },
+ {
+  "name": "qm-empty-brisbane-lions",
+  "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions",
+  "state": {
+   "kind": "qm-empty"
+  },
+  "seo": {
+   "jsonLd": "absent",
+   "robots": "noindex"
+  }
+ },
+ {
+  "name": "qm-wrong-grain-404",
+  "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong",
+  "state": {
+   "kind": "qm-rows"
+  },
+  "expect": 404,
+  "absentPageId": "search-qualifying-matches",
+  "note": "404 (a valid plan whose grain is not team_aggregate, or invalid either way); state is not asserted for a 404"
+ }
+]

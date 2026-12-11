@@ -1,0 +1,55 @@
+{
+ "note": "AFLW canary (plan 15.9): one browser load of /search?q=carlton&scope=aflw on the base build through the kit; total nl_search_log rows before and after equal (0 new). The one ledger line is a Next RSC prefetch of the all-AFL scope link (/search?q=carlton&_rsc=..., aborted, status 0, no row).",
+ "before": {
+  "at": "2026-12-11T22:09:04.117Z",
+  "db": "afldb_dev",
+  "tag": "afldb-issue388-p5",
+  "tagged": 0,
+  "totalLog": 2294,
+  "totalHealth": 61,
+  "gridAudience": {
+   "stored": "public",
+   "updatedAt": "2026-12-10T04:56:41.454Z",
+   "public": true
+  }
+ },
+ "run": {
+  "path": "/search?q=carlton&scope=aflw",
+  "status": 200,
+  "h1": [
+   "Search AFLW"
+  ],
+  "h2": [
+   "AFLW clubs"
+  ],
+  "errorShell": false,
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3892",
+   "build": "base",
+   "tool": "aflw-canary",
+   "passId": "e1early-aflw-canary",
+   "planned": 1,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 1,
+   "autocomplete": 1
+  }
+ },
+ "after": {
+  "at": "2026-12-11T22:09:15.383Z",
+  "db": "afldb_dev",
+  "tag": "afldb-issue388-p5",
+  "tagged": 0,
+  "totalLog": 2294,
+  "totalHealth": 61,
+  "gridAudience": {
+   "stored": "public",
+   "updatedAt": "2026-12-10T04:56:41.454Z",
+   "public": true
+  }
+ },
+ "newRows": 0
+}

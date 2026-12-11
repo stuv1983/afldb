@@ -1,0 +1,36 @@
+ISSUE-388 P5 E1-early: why 38 Classic routes report DIFFERENT on the layout/error chunk byte gate (analysis, 12 Dec 2026)
+Builds: base 0c75e90b BUILD_ID 7au7cmldm-6Oh1ITwAbNn, cand 6f4551e9 BUILD_ID QbYnsJJqJDaHd39VaV9Nq, both AFLDB_BUILD_WORKERS=4, workspaces under
+/mnt/ssd/afldb-i388-p5-{base,cand}-20261211T2203Z (different absolute paths).
+
+1. What html-compare reported (run 1 and run 2 identical; e1-early-html-compare.json / -run2.json)
+   177 route instances, 38 DIFFERENT. For all 38 the ONLY failing field is layoutEqual=false:
+   normalised HTML equal (exact: true), added script elements 0, added chunks 0, font preloads equal, stylesheet links 5/5, status and Location equal.
+   The 38 routes reference exactly two distinct chunk pairs, the same on every one of them:
+     /_next/static/chunks/app/layout.js  cand 34663 bytes sha256 3de32acd...  base 34661 bytes sha256 e5f008fa...
+     /_next/static/chunks/app/error.js   cand  1320 bytes sha256 2660cc7c...  base  1320 bytes sha256 e3d619b7...
+   (cand layout-d2e5ccbc282747b9.js / error-8a287ae3f71e0611.js; base layout-c4d9dfafcfe1aa10.js / error-292e2957a56c1e75.js)
+   The other 139 routes reference no layout or error chunk in their HTML (both lists empty), so the gate is trivially true there.
+   Routes (38): season-1964, season-1911, season-1999, club-fitzroy, club-footscray, club-kangaroos, club-brisbane-lions, club-sydney, club-western-bulldogs,
+   club-university, venue-mcg, venue-toorak-park, venue-corio-oval, coaches-index, home, player-martin-leslie, player-jack-dyer, unmatched, records-index,
+   records-after-siren, records-coaches, records-family, records-father-son, awards-index, brownlow-2003, brownlow-2026, brownlow-1924,
+   honour-team-afl-vfl-century, honour-team-queensland-20th, profile-dick-reynolds-no-medal, profile-scott-pendlebury-polled-0,
+   profile-patrick-voss-first-kick-aside, match-4866-pre1965, match-2762-bv-null-stats, match-16726-bv-full, match-16838-grand-final, match-9524-draw,
+   match-15973-null-attendance.
+
+2. What the byte difference is (read-only analysis on the host of the two built files, scratch scripts chunkperm.cjs and chunkdiff2.cjs)
+   error chunk: 2 webpack modules in each. After masking 3-6 digit numeric tokens (module and chunk ids) the two files are IDENTICAL
+     (sameModuleSetAfterIdMask: true; the only numeric differences are one module id, 15734 in cand and 12617 in base, appearing twice).
+   layout chunk: 43 modules in each, identical module-body set once numeric ids AND server-action ids are masked, except that two EMPTY css modules
+     (`NNNN:()=>{}`) sit after a different neighbouring module. So: same code, different module ids, different server-action ids, two empty modules reordered.
+   Server-action ids: .next/server/server-reference-manifest.json lists 138 actions on each build with the same file#export keys and 0 of 138 ids equal
+     between the builds, including actions in files this branch does not touch (for example app/search/feedback-action.ts, submitNlFeedbackForm).
+     The layout chunk embeds three of them (ConsentBanner, PreviewExitButton and one more) through createServerReference("<42 hex>").
+   Inference (not separately tested): module ids derive from path-bearing module identifiers and action ids are build-specific, so any two builds in
+     different workspaces will differ in these two files even from identical source. A same-source rebuild would prove it; none was made.
+
+3. Consequence
+   The byte-equality gate (P4-E1-LAYOUT as implemented in html-compare.cjs) cannot pass for two separately built workspaces, so it reports a Classic
+   difference that the analysis above shows is build identity, not Classic client code. It IS informative that no design client code entered the Classic
+   layout/error chunks: both chunks hold the same module bodies on cand and base. Graded MED in the return because the brief grades any layout/error byte
+   change MED; the ruling needed is whether the gate should compare module bodies with numeric ids and action ids masked (a proposed normaliser is the
+   chunkperm.cjs comparison). The kit was NOT edited.

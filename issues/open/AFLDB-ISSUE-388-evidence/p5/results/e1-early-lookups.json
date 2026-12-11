@@ -1,0 +1,1205 @@
+{
+ "note": "Logging lookups on the base build (7au7cmldm-6Oh1ITwAbNn) through the kit (pacer, ledger, run tag). Public page facts only. lookup-1 and lookup-2 are logging loads; lookup-3 (qualifying-matches) and lookup-4 (scope=aflw) are non-logging.",
+ "lookup1": {
+  "at": "2026-12-11T22:10:40.608Z",
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "passId": "e1early-lookup-1",
+   "planned": 20,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 20,
+   "autocomplete": 0
+  },
+  "results": [
+   {
+    "label": "c01-player-game",
+    "path": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Gordon Coventry and Gary Ablett — 9 goals (tied)",
+     "Every matching performance"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Gordon Coventry and Gary Ablett — 9 goals (tied)"
+    ],
+    "summaries": [
+     "Every matching performance 2 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "most goals in a Grand Final",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Gordon Coventry and Gary Ablett — 9 goals (tied) Highest single-game performance. Match: Collingwood v Richmond, 1928 GF 29 Sept 1928 Every matching performance 2 total Player Value Club Opponent Match Gordon",
+    "ths": [
+     "Player",
+     "Value",
+     "Club",
+     "Opponent",
+     "Match"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c02-player-season",
+    "path": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Andrew Gaff — 554 uncontested (2017)"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Andrew Gaff — 554 uncontested (2017)"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "most uncontested possessions in a season",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Andrew Gaff — 554 uncontested (2017) Highest single season by uncontested. Uncontested possessions were not recorded before 1999. How was this calculated? Searched for the highest season uncontested possessio",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c03-team-match",
+    "path": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Geelong vs Fremantle (2008) — 118 team score"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Geelong vs Fremantle (2008) — 118 team score"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "highest score by Geelong in Round 15 2008",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Geelong vs Fremantle (2008) — 118 team score Highest team score. How was this calculated? Searched for the highest match score. Club: Geelong. Round: 15. Match type: home and away. Seasons: 2008-2008. Ties: e",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c04-team-aggregate",
+    "path": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "17 clubs qualify",
+     "Every qualifying club"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "17 clubs qualify"
+    ],
+    "summaries": [
+     "Every qualifying club 17 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "teams with more than 3 wins against the Lions",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 17 clubs qualify Clubs with more than 3 wins. Every qualifying club 17 total Club Qualifying matches Geelong 27 Sydney 27 Richmond 25 Western Bulldogs 24 Hawthorn 22 West Coast 22 Melbourne 20 North Melbourne",
+    "ths": [
+     "Club",
+     "Qualifying matches"
+    ],
+    "qmHrefs": [
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=sydney",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=richmond",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=western-bulldogs",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=hawthorn",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=west-coast",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=melbourne",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=north-melbourne",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=adelaide",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=collingwood",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=port-adelaide",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=carlton",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=fremantle",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=essendon",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=st-kilda",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=greater-western-sydney",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=gold-coast"
+    ],
+    "tooMany": false
+   },
+   {
+    "label": "c05-head-to-head",
+    "path": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Carlton has won more — 98 to 130"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Carlton has won more — 98 to 130"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "Which of Richmond and Carlton has more wins head to head",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Carlton has won more — 98 to 130 Richmond wins first; 3 draws from 231 matches. Latest draw: 2023 R1 16 Mar 2023 Club Wins Draws Total matches Richmond 98 3 231 Carlton 130 How was this calculated? Head-to-he",
+    "ths": [
+     "Club",
+     "Wins",
+     "Draws",
+     "Total matches"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c06-team-streak",
+    "path": "/search?q=richmond%27s%20longest%20winning%20streak",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Richmond — 13-match win streak"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Richmond — 13-match win streak"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "richmond's longest winning streak",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Richmond — 13-match win streak Longest win streak. How was this calculated? Searched streak records for the highest matching streak. Club: Richmond. Ties: every streak sharing the value is included. Did AFLDB",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c07-coach-record",
+    "path": "/search?q=who%20coached%20Richmond",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "42 coaches",
+     "Every matching coach",
+     "Players"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "42 coaches"
+    ],
+    "summaries": [
+     "Every matching coach 42 total",
+     "How was this calculated?",
+     "Players"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "who coached Richmond",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 42 coaches Every coach of Richmond. Every matching coach 42 total Coach Seasons In charge Games W–D–L Win % Adem Yze 2024–2025 2 46 7–0–39 15.2 Andrew McQualter 2023 1 13 7–0–6 53.9 Damien Hardwick 2010–2023 ",
+    "ths": [
+     "Coach",
+     "Seasons",
+     "In charge",
+     "Games",
+     "W–D–L",
+     "Win %",
+     "Player",
+     "Career"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c08-after-siren-event",
+    "path": "/search?q=goals%20after%20the%20siren%20to%20win",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "62 kicks after the siren",
+     "Every matching kick"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "62 kicks after the siren"
+    ],
+    "summaries": [
+     "Every matching kick 62 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "goals after the siren to win",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 62 kicks after the siren Kicks after the siren that kicked a goal and won the match. Every matching kick 62 total Season Round (as recorded) Player Club Opponent What happened Match 2026 11 Cameron Zurhaar No",
+    "ths": [
+     "Season",
+     "Round (as recorded)",
+     "Player",
+     "Club",
+     "Opponent",
+     "What happened",
+     "Match"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c09-after-siren-player",
+    "path": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Barry Hall and Gary Rohan — 2 kicks after the siren (tied)",
+     "Every matching player"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Barry Hall and Gary Rohan — 2 kicks after the siren (tied)"
+    ],
+    "summaries": [
+     "Every matching player 2 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "who has kicked the most goals after the siren",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Barry Hall and Gary Rohan — 2 kicks after the siren (tied) Kicks after the siren that kicked a goal. Every matching player 2 total Player Kicks after the siren Seasons Clubs Barry Hall 2 2001–2005 St Kilda, S",
+    "ths": [
+     "Player",
+     "Kicks after the siren",
+     "Seasons",
+     "Clubs"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c10-count",
+    "path": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "42 coaches"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "42 coaches"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "how many coaches has Richmond had",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 42 coaches Every coach of Richmond. 42 AFLDB's coaching records begin in 1902. How was this calculated? Searched coaching records for a count of matching coach. Club: Richmond. Did AFLDB understand this quest",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c11-achievement-summary",
+    "path": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Geelong — 35",
+     "By club"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Geelong — 35"
+    ],
+    "summaries": [
+     "By club 334 recorded players",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "which club has had the most players kick a goal with their first kick",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Geelong — 35 Scored a goal with their first kick, by club. Measured across 334 recorded players. By club 334 recorded players Club Players Geelong 35 Essendon 31 Melbourne 27 Carlton 23 Collingwood 22 St Kild",
+    "ths": [
+     "Club",
+     "Players"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c12-family",
+    "path": "/search?q=biggest%20football%20families",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Ablett — 906 combined career games"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Ablett — 906 combined career games"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "biggest football families",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Ablett — 906 combined career games Highest sibling family by combined career games. Members: Gary Ablett (357), Gary Ablett (248), Geoff Ablett (229), Kevin Ablett (38), Nathan Ablett (34). AFLDB's family boa",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c13-player-career",
+    "path": "/search?q=most%20games%20without%20a%20final",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Trevor Barker — 230 games"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Trevor Barker — 230 games"
+    ],
+    "summaries": [
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "most games without a final",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Trevor Barker — 230 games Highest career games. How was this calculated? Searched for the highest career games. Condition: finals exactly 0. Ties: every player sharing the value is included. Did AFLDB underst",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c14-player-career-b",
+    "path": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "23 players match",
+     "Every matching player"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "23 players match"
+    ],
+    "summaries": [
+     "Every matching player 23 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "players with more than 300 games and 500 goals",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 23 players match Players meeting every condition asked for. Every matching player 23 total Player Career Games Brent Harvey 1996–2016 432 Kevin Bartlett 1965–1983 403 Simon Madden 1974–1992 378 Bernie Quinlan",
+    "ths": [
+     "Player",
+     "Career",
+     "Games"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c15-unanswerable-yet",
+    "path": "/search?q=most%20rebound%2050s%20in%20a%20final",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "AFLDB can’t answer this yet"
+    ],
+    "emptyH2s": [
+     "AFLDB can’t answer this yet"
+    ],
+    "sectionH2s": [],
+    "summaries": [],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "most rebound 50s in a final",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → AFLDB can’t answer this yet Rebound 50s are not tracked as a supported AFLDB natural-language statistic. Did AFLDB understand this question? Yes No Dismiss The No button records that the question was misread.",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c16-unanswerable-plain",
+    "path": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "AFLDB can’t answer this"
+    ],
+    "emptyH2s": [
+     "AFLDB can’t answer this"
+    ],
+    "sectionH2s": [],
+    "summaries": [],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "most goals in Q1 by a player",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → AFLDB can’t answer this Quarter-by-quarter player statistics are not currently available to rank. Did AFLDB understand this question? Yes No Dismiss The No button records that the question was misread. To add",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c17-legacy-player",
+    "path": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Players with 2+ draws in one season"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "Players with 2+ draws in one season 427 players"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "drawn twice or more in one season",
+    "refineLink": true,
+    "text": "Search Search AFL history Search Search AFLW only → Players with 2+ draws in one season 427 players Player Career Games Goals Scott Pendlebury 2006–2026 442 209 Shaun Burgoyne 2002–2021 407 302 Steele Sidebottom 2009–2026 375 213 Bruce Doull 1969–1986 356 22 N",
+    "ths": [
+     "Player",
+     "Career",
+     "Games",
+     "Goals"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c18-legacy-club",
+    "path": "/search?q=teams%20to%20draw%20twice%20in%20one%20season",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "21 clubs qualify",
+     "Every qualifying club"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "21 clubs qualify"
+    ],
+    "summaries": [
+     "Every qualifying club 21 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "teams to draw twice in one season",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 21 clubs qualify Clubs with at least 2 draws. Every qualifying club 21 total Club Qualifying matches Essendon 37 Carlton 36 Collingwood 32 St Kilda 27 Richmond 26 Fitzroy 25 Sydney 25 Geelong 24 Western Bulld",
+    "ths": [
+     "Club",
+     "Qualifying matches"
+    ],
+    "qmHrefs": [
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=essendon",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=carlton",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=collingwood",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=st-kilda",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=richmond",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=fitzroy",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=sydney",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=geelong",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=western-bulldogs",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=melbourne",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=north-melbourne",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=hawthorn",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=brisbane-lions",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=west-coast",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=port-adelaide",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=greater-western-sydney",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=adelaide",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=fremantle",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=brisbane-bears",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=gold-coast",
+     "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6e30sImNhcmVlckNvbmRpdGlvbnMiOltdLCJjYXJlZXJQcmVkaWNhdGVzIjpbXSwiY2x1YlNlYXNvbkNvbmRpdGlvbnMiOltdLCJoYXZpbmdDbGF1c2UiOnsibWV0cmljIjoiZHJhd3MiLCJvcCI6Imd0ZSIsInZhbHVlIjoyfSwidGllUG9saWN5IjoiYWxsIiwibGltaXQiOjEwMH0&club=university"
+    ],
+    "tooMany": false
+   },
+   {
+    "label": "c19-intent",
+    "path": "/search?q=Collingwood%20v%20Carlton%202010",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Go to"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Go to"
+    ],
+    "summaries": [],
+    "intentLink": true,
+    "clientRefCount": 0,
+    "comboValue": "Collingwood v Carlton 2010",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Collingwood v Carlton, 2010 — Open all matching games in Match Search. Go to Collingwood v Carlton, 2010 18 — 2010-07-31 · 105-57 · Melbourne Cricket Ground Carlton v Collingwood, 2010 6 — 2010-05-02 · 102-15",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "c20-club-season",
+    "path": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Geelong (2008) and Essendon (2000) — 21 wins (tied)",
+     "Every matching club season"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Geelong (2008) and Essendon (2000) — 21 wins (tied)"
+    ],
+    "summaries": [
+     "Every matching club season 2 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "which club has the most wins in a season",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Geelong (2008) and Essendon (2000) — 21 wins (tied) Highest wins. Every matching club season 2 total Club Season Value Played W–D–L Ladder Geelong 2008 21 22 21–0–1 1 Essendon 2000 21 22 21–0–1 1 How was this",
+    "ths": [
+     "Club",
+     "Season",
+     "Value",
+     "Played",
+     "W–D–L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   }
+  ]
+ },
+ "lookup2": {
+  "at": "2026-12-11T22:11:25.879Z",
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "passId": "e1early-lookup-2",
+   "planned": 6,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 6,
+   "autocomplete": 0
+  },
+  "results": [
+   {
+    "label": "d01-wooden-spoon",
+    "path": "/search?q=teams%20that%20won%20the%20wooden%20spoon",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "130 club seasons match",
+     "Every matching club season"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "130 club seasons match"
+    ],
+    "summaries": [
+     "Every matching club season 130 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "teams that won the wooden spoon",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 130 club seasons match Club seasons meeting every condition asked for. Every matching club season 130 total Club Season Played W–D–L Ladder Essendon 2026 23 2–0–21 18 West Coast 2025 23 1–0–22 18 Richmond 202",
+    "ths": [
+     "Club",
+     "Season",
+     "Played",
+     "W–D–L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "d02-undefeated",
+    "path": "/search?q=undefeated%20teams",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Teams with an undefeated season",
+     "Go to"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "Go to"
+    ],
+    "summaries": [
+     "Teams with an undefeated season 1 season"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "undefeated teams",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Teams with an undefeated season 1 season Club Season P W D L Ladder Collingwood 1929 18 18 0 0 1 Go to 22 Under 22 Team — AFL · 2012–2026",
+    "ths": [
+     "Club",
+     "Season",
+     "P",
+     "W",
+     "D",
+     "L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "d03-winless",
+    "path": "/search?q=winless%20teams",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Teams with a winless season"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "Teams with a winless season 13 seasons"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "winless teams",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Teams with a winless season 13 seasons Club Season P W D L Ladder Fitzroy 1964 18 0 0 18 12 Hawthorn 1950 18 0 0 18 12 North Melbourne 1934 18 0 0 18 12 North Melbourne 1931 18 0 0 18 12 Hawthorn 1928 18 0 0 ",
+    "ths": [
+     "Club",
+     "Season",
+     "P",
+     "W",
+     "D",
+     "L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "d04-finished-first",
+    "path": "/search?q=teams%20that%20finished%20first",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Teams with a minor premiership (finished first)"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "Teams with a minor premiership (finished first) 130 seasons"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "teams that finished first",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Teams with a minor premiership (finished first) 130 seasons Club Season P W D L Ladder Fremantle 2026 23 19 0 4 1 Adelaide 2025 23 18 0 5 1 Sydney 2024 23 17 0 6 1 Collingwood 2023 23 18 0 5 1 Geelong 2022 22",
+    "ths": [
+     "Club",
+     "Season",
+     "P",
+     "W",
+     "D",
+     "L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "d05-clubs-drawn",
+    "path": "/search?q=clubs%20drawn%20twice%20or%20more",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "Teams with 2+ draws in a season"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "Teams with 2+ draws in a season 27 seasons"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "clubs drawn twice or more",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → Teams with 2+ draws in a season 27 seasons Club Season P W D L Ladder Collingwood 2026 23 12 2 9 9 Hawthorn 2026 23 15 2 6 4 Collingwood 2024 23 12 2 9 9 Hawthorn 2021 22 7 2 13 14 Greater Western Sydney 2017",
+    "ths": [
+     "Club",
+     "Season",
+     "P",
+     "W",
+     "D",
+     "L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "d06-premiers",
+    "path": "/search?q=teams%20that%20won%20the%20premiership",
+    "logging": true,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search"
+    ],
+    "h2s": [
+     "128 club seasons match",
+     "Every matching club season"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "128 club seasons match"
+    ],
+    "summaries": [
+     "Every matching club season 128 total",
+     "How was this calculated?"
+    ],
+    "intentLink": false,
+    "clientRefCount": 1,
+    "comboValue": "teams that won the premiership",
+    "refineLink": false,
+    "text": "Search Search AFL history Search Search AFLW only → 128 club seasons match Club seasons meeting every condition asked for. Every matching club season 128 total Club Season Played W–D–L Ladder Brisbane Lions 2026 23 16–0–7 3 Brisbane Lions 2025 23 16–1–6 3 Bris",
+    "ths": [
+     "Club",
+     "Season",
+     "Played",
+     "W–D–L",
+     "Ladder"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   }
+  ]
+ },
+ "lookup3": {
+  "at": "2026-12-11T22:12:11.377Z",
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "passId": "e1early-qm",
+   "planned": 0,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 0,
+   "autocomplete": 0
+  },
+  "results": [
+   {
+    "label": "qm-rows-geelong",
+    "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong",
+    "logging": false,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Qualifying Matches"
+    ],
+    "h2s": [
+     "Every qualifying game"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "Every qualifying game 27 total"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": null,
+    "refineLink": false,
+    "text": "Qualifying Matches Every qualifying game 27 total Club Opponent Score Match Geelong Brisbane Lions 117–76 2026 R11 14 May 2026 Geelong Brisbane Lions 112–74 2025 QF 5 Sept 2025 Geelong Brisbane Lions 63–37 2024 R7 20 Apr 2024 Geelong Brisbane Lions 120–49 2022",
+    "ths": [
+     "Club",
+     "Opponent",
+     "Score",
+     "Match"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "qm-rows-gold-coast",
+    "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=gold-coast",
+    "logging": false,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Qualifying Matches"
+    ],
+    "h2s": [
+     "Every qualifying game"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "Every qualifying game 8 total"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": null,
+    "refineLink": false,
+    "text": "Qualifying Matches Every qualifying game 8 total Club Opponent Score Match Gold Coast Brisbane Lions 130–64 2025 R21 26 July 2025 Gold Coast Brisbane Lions 96–55 2023 R20 29 July 2023 Gold Coast Brisbane Lions 76–71 2018 R5 22 Apr 2018 Gold Coast Brisbane Lion",
+    "ths": [
+     "Club",
+     "Opponent",
+     "Score",
+     "Match"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "qm-empty-brisbane-lions",
+    "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions",
+    "logging": false,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [],
+    "h2s": [
+     "No qualifying matches"
+    ],
+    "emptyH2s": [
+     "No qualifying matches"
+    ],
+    "sectionH2s": [],
+    "summaries": [],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": null,
+    "refineLink": false,
+    "text": "No qualifying matches No matches match the requested criteria.",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "qm-wrong-grain",
+    "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong",
+    "logging": false,
+    "status": 404,
+    "location": null
+   },
+   {
+    "label": "qm-malformed",
+    "path": "/search/qualifying-matches?plan=not-a-token&club=collingwood",
+    "logging": false,
+    "status": 404,
+    "location": null
+   }
+  ]
+ },
+ "lookup4": {
+  "at": "2026-12-11T22:12:43.476Z",
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3892",
+   "build": "base",
+   "tool": "lookup",
+   "passId": "e1early-aflw",
+   "planned": 0,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 0,
+   "autocomplete": 0
+  },
+  "results": [
+   {
+    "label": "aflw-carlton",
+    "path": "/search?q=carlton&scope=aflw",
+    "logging": false,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search AFLW"
+    ],
+    "h2s": [
+     "AFLW clubs"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [
+     "AFLW clubs"
+    ],
+    "summaries": [],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "carlton",
+    "refineLink": false,
+    "text": "Search AFLW Search AFLW Search Search all AFL history instead → AFLW clubs Carlton — AFLW club · 96 matches",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "aflw-erin-phillips",
+    "path": "/search?q=erin%20phillips&scope=aflw",
+    "logging": false,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search AFLW"
+    ],
+    "h2s": [
+     "AFLW players"
+    ],
+    "emptyH2s": [],
+    "sectionH2s": [],
+    "summaries": [
+     "AFLW players 1 found"
+    ],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "erin phillips",
+    "refineLink": false,
+    "text": "Search AFLW Search AFLW Search Search all AFL history instead → AFLW players 1 found Player AFLW career Erin Phillips Kuwarna, Yartapuulti · 66 games",
+    "ths": [
+     "Player",
+     "AFLW career"
+    ],
+    "qmHrefs": [],
+    "tooMany": false
+   },
+   {
+    "label": "aflw-none-check",
+    "path": "/search?q=zzqxv&scope=aflw",
+    "logging": false,
+    "status": 200,
+    "location": null,
+    "errorShell": false,
+    "hasMain": true,
+    "h1s": [
+     "Search AFLW"
+    ],
+    "h2s": [
+     "No AFLW results for “zzqxv”"
+    ],
+    "emptyH2s": [
+     "No AFLW results for “zzqxv”"
+    ],
+    "sectionH2s": [],
+    "summaries": [],
+    "intentLink": false,
+    "clientRefCount": 0,
+    "comboValue": "zzqxv",
+    "refineLink": false,
+    "text": "Search AFLW Search AFLW Search Search all AFL history instead → No AFLW results for “zzqxv” Check the spelling, or try a surname on its own.",
+    "ths": [],
+    "qmHrefs": [],
+    "tooMany": false
+   }
+  ]
+ }
+}
