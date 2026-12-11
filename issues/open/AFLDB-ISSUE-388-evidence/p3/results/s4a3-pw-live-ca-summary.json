@@ -1,0 +1,418 @@
+{
+ "design": "club-archive",
+ "widths": {
+  "390": {
+   "consent": "declined",
+   "frames": 99,
+   "scrolled": 0,
+   "status": {
+    "200": 99
+   },
+   "hydrationFailed": [],
+   "pageErrors": [],
+   "consoleErrors": [],
+   "overflowSideways": [],
+   "searchRequests": 0,
+   "missingTag": 0,
+   "aborted": {
+    "count": 0,
+    "hosts": []
+   },
+   "idleTimeouts": 0,
+   "e5": {
+    "tables": 534,
+    "unwrapped": [],
+    "notFocusable": [],
+    "notNamed": [],
+    "overflowPage": []
+   },
+   "anchors": {
+    "season-1964-round-5": {
+     "present": true,
+     "tag": "div",
+     "top": 16.171875,
+     "bottom": 108.953125,
+     "height": 92.78125,
+     "innerHeight": 844,
+     "scrollY": 923,
+     "inView": true,
+     "isDetails": false,
+     "detailsOpen": null,
+     "visibleRows": 18,
+     "openDetailsInside": 0,
+     "contentVisible": true
+    }
+   },
+   "states": {
+    "coach-dan-minogue-geelong": {
+     "selected": {
+      "value": "geelong",
+      "label": "Geelong",
+      "options": 22
+     },
+     "notAClub": false
+    },
+    "coach-dan-minogue-unknown-opponent": {
+     "selected": {
+      "value": "",
+      "label": "Choose an opponent…",
+      "options": 22
+     },
+     "notAClub": true
+    },
+    "club-compare-unselected": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-same": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-invalid": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-compared": {
+     "h1": "Carlton v Collingwood",
+     "attempts": 0
+    },
+    "coach-compare-unselected": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-same": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-invalid": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-compared": {
+     "h1": "Mick Malthouse v Kevin Sheedy",
+     "attempts": 0
+    }
+   },
+   "parity": {
+    "/seasons/1911": {
+     "problems": {},
+     "classicCells": 1813,
+     "designCells": 1813
+    },
+    "/clubs/fitzroy": {
+     "problems": {},
+     "classicCells": 3835,
+     "designCells": 3835
+    },
+    "/venues/corio-oval": {
+     "problems": {},
+     "classicCells": 80,
+     "designCells": 80
+    },
+    "/coaches/dan-minogue-20": {
+     "problems": {},
+     "classicCells": 98,
+     "designCells": 98
+    },
+    "/seasons/1964": {
+     "problems": {},
+     "classicCells": 2174,
+     "designCells": 2174
+    },
+    "/seasons/1999": {
+     "problems": {},
+     "classicCells": 3532,
+     "designCells": 3532
+    },
+    "/clubs/footscray": {
+     "problems": {},
+     "classicCells": 3070,
+     "designCells": 3070
+    },
+    "/clubs/kangaroos": {
+     "problems": {},
+     "classicCells": 2755,
+     "designCells": 2755
+    },
+    "/clubs/brisbane-lions": {
+     "problems": {},
+     "classicCells": 1261,
+     "designCells": 1261
+    },
+    "/clubs/sydney": {
+     "problems": {},
+     "classicCells": 4561,
+     "designCells": 4561
+    },
+    "/clubs/western-bulldogs": {
+     "problems": {},
+     "classicCells": 3310,
+     "designCells": 3310
+    },
+    "/clubs/university": {
+     "problems": {},
+     "classicCells": 362,
+     "designCells": 362
+    }
+   },
+   "notRecordedCells": 79,
+   "zeroCells": 3161
+  },
+  "834": {
+   "consent": "declined",
+   "frames": 80,
+   "scrolled": 0,
+   "status": {
+    "200": 80
+   },
+   "hydrationFailed": [],
+   "pageErrors": [],
+   "consoleErrors": [],
+   "overflowSideways": [],
+   "searchRequests": 0,
+   "missingTag": 0,
+   "aborted": {
+    "count": 0,
+    "hosts": []
+   },
+   "idleTimeouts": 0,
+   "e5": {
+    "tables": 534,
+    "unwrapped": [],
+    "notFocusable": [],
+    "notNamed": [],
+    "overflowPage": []
+   },
+   "anchors": {
+    "season-1964-round-5": {
+     "present": true,
+     "tag": "div",
+     "top": 15.953125,
+     "bottom": 108.734375,
+     "height": 92.78125,
+     "innerHeight": 1112,
+     "scrollY": 964,
+     "inView": true,
+     "isDetails": false,
+     "detailsOpen": null,
+     "visibleRows": 18,
+     "openDetailsInside": 0,
+     "contentVisible": true
+    }
+   },
+   "states": {
+    "coach-dan-minogue-geelong": {
+     "selected": {
+      "value": "geelong",
+      "label": "Geelong",
+      "options": 22
+     },
+     "notAClub": false
+    },
+    "coach-dan-minogue-unknown-opponent": {
+     "selected": {
+      "value": "",
+      "label": "Choose an opponent…",
+      "options": 22
+     },
+     "notAClub": true
+    },
+    "club-compare-unselected": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-same": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-invalid": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-compared": {
+     "h1": "Carlton v Collingwood",
+     "attempts": 0
+    },
+    "coach-compare-unselected": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-same": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-invalid": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-compared": {
+     "h1": "Mick Malthouse v Kevin Sheedy",
+     "attempts": 0
+    }
+   },
+   "parity": {},
+   "notRecordedCells": 0,
+   "zeroCells": 0
+  },
+  "1440": {
+   "consent": "declined",
+   "frames": 80,
+   "scrolled": 0,
+   "status": {
+    "200": 80
+   },
+   "hydrationFailed": [],
+   "pageErrors": [],
+   "consoleErrors": [],
+   "overflowSideways": [],
+   "searchRequests": 0,
+   "missingTag": 0,
+   "aborted": {
+    "count": 0,
+    "hosts": []
+   },
+   "idleTimeouts": 0,
+   "e5": {
+    "tables": 534,
+    "unwrapped": [],
+    "notFocusable": [],
+    "notNamed": [],
+    "overflowPage": []
+   },
+   "anchors": {
+    "season-1964-round-5": {
+     "present": true,
+     "tag": "div",
+     "top": 16.3125,
+     "bottom": 109.09375,
+     "height": 92.78125,
+     "innerHeight": 900,
+     "scrollY": 931,
+     "inView": true,
+     "isDetails": false,
+     "detailsOpen": null,
+     "visibleRows": 18,
+     "openDetailsInside": 0,
+     "contentVisible": true
+    }
+   },
+   "states": {
+    "coach-dan-minogue-geelong": {
+     "selected": {
+      "value": "geelong",
+      "label": "Geelong",
+      "options": 22
+     },
+     "notAClub": false
+    },
+    "coach-dan-minogue-unknown-opponent": {
+     "selected": {
+      "value": "",
+      "label": "Choose an opponent…",
+      "options": 22
+     },
+     "notAClub": true
+    },
+    "club-compare-unselected": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-same": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-invalid": {
+     "h1": "Compare clubs",
+     "attempts": 0
+    },
+    "club-compare-compared": {
+     "h1": "Carlton v Collingwood",
+     "attempts": 0
+    },
+    "coach-compare-unselected": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-same": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-invalid": {
+     "h1": "Compare coaches",
+     "attempts": 0
+    },
+    "coach-compare-compared": {
+     "h1": "Mick Malthouse v Kevin Sheedy",
+     "attempts": 0
+    }
+   },
+   "parity": {
+    "/seasons/1911": {
+     "problems": {},
+     "classicCells": 1813,
+     "designCells": 1813
+    },
+    "/clubs/fitzroy": {
+     "problems": {},
+     "classicCells": 3835,
+     "designCells": 3835
+    },
+    "/venues/corio-oval": {
+     "problems": {},
+     "classicCells": 80,
+     "designCells": 80
+    },
+    "/coaches/dan-minogue-20": {
+     "problems": {},
+     "classicCells": 98,
+     "designCells": 98
+    },
+    "/seasons/1964": {
+     "problems": {},
+     "classicCells": 2174,
+     "designCells": 2174
+    },
+    "/seasons/1999": {
+     "problems": {},
+     "classicCells": 3532,
+     "designCells": 3532
+    },
+    "/clubs/footscray": {
+     "problems": {},
+     "classicCells": 3070,
+     "designCells": 3070
+    },
+    "/clubs/kangaroos": {
+     "problems": {},
+     "classicCells": 2755,
+     "designCells": 2755
+    },
+    "/clubs/brisbane-lions": {
+     "problems": {},
+     "classicCells": 1261,
+     "designCells": 1261
+    },
+    "/clubs/sydney": {
+     "problems": {},
+     "classicCells": 4561,
+     "designCells": 4561
+    },
+    "/clubs/western-bulldogs": {
+     "problems": {},
+     "classicCells": 3310,
+     "designCells": 3310
+    },
+    "/clubs/university": {
+     "problems": {},
+     "classicCells": 362,
+     "designCells": 362
+    }
+   },
+   "notRecordedCells": 79,
+   "zeroCells": 3161
+  }
+ },
+ "totals": {
+  "frames": 259
+ }
+}

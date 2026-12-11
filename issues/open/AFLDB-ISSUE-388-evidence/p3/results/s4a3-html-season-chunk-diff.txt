@@ -1,0 +1,13 @@
+# s4a3: declared difference 3.6 (8): normalised-redacted HTML of the three /seasons/<year> routes split at tag boundaries, diff base cand. Run r3 at bb43d1f3; identical to the 7a7cffe1 run.
+== season-1964 (base < , cand >)
+30,31d29
+< <script src="/_next/static/[hashed]" async="">
+< </script>
+== season-1911 (base < , cand >)
+30,31d29
+< <script src="/_next/static/[hashed]" async="">
+< </script>
+== season-1999 (base < , cand >)
+30,31d29
+< <script src="/_next/static/[hashed]" async="">
+< </script>
