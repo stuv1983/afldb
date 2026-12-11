@@ -75,9 +75,11 @@ const ROUTES = [...P3.map(make('p3')), ...P2.map(make('p2'))];
 const pick = (group) => (group === 'all' || !group ? ROUTES : ROUTES.filter((r) => r.group === group));
 // The shape the Playwright capture spec parses from AFLDB_E2E_CAPTURE_ROUTES (name, path, audience, expect, optional widths).
 // group 'banner' (plan 8.4): the ONE consent-unanswered pass per design, `/seasons/1964` at 1440 and 390 (banner placement only).
+// group 'unmatched' (S4a, E7 item 4): only the P2 `unmatched` route (/afldb-design-check-404), run through the P2 routes pass, because
+// the p3 group does not carry it and the p3 passes do not assert the unmatched-URL hydration verdict.
 const capture = (group) => (group === 'banner'
   ? [{ name: 'season-1964', path: '/seasons/1964', audience: 'public', expect: 200, widths: [1440, 390] }]
-  : pick(group).filter((r) => !r.noCapture).map((r) => {
+  : pick(group === 'unmatched' ? 'p2' : group).filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched')).map((r) => {
   const o = { name: r.name, path: r.path, audience: r.audience, expect: r.expect };
   if (r.widths) o.widths = r.widths;
   return o;

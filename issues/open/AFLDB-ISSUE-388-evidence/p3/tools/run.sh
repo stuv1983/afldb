@@ -10,7 +10,7 @@
 #   (build.sh creates every workspace with the label and stamp it is given; ports 3100 and 8090 are never used)
 # Phases (S4a: no admin needed; S4b: admin 21 only, after the owner reactivates it and the main session says so):
 #   S4a  serve | serve-designs | stop | routes | html | sdcheck | pw-classic | pw-live <fr|sd|ca> [--consent-unanswered]
-#        | body | seo | frfit | overflow <fr|sd|ca|cand> | styles <baseline-computed-style.json> | css-bytes
+#        | pw-404 <fr|sd|ca> | body | seo | frfit | overflow <fr|sd|ca|cand> | styles <baseline-computed-style.json> | css-bytes
 #        | classic-font-check | search-count
 #   S4b  census <label> | reset | isr | pw-preview | pw-signout | after-window | revoke | abort | shred
 #        census labels: after-reactivation | after-revoke | after-deactivation | any other label (print only)
@@ -149,6 +149,9 @@ case "$PHASE" in
     if [ "$FLAG" = "--consent-unanswered" ]; then CONSENT_MODE=unanswered; S_="-unanswered"; GRP=banner; elif [ -n "$FLAG" ]; then echo "unknown flag $FLAG"; exit 2; fi
     PW_ROUTES="$GRP" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT="$CONSENT_MODE" AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "${PW_GREP:-\\[p3:}" 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;
+  pw-404) d="$ARG"; W="${WS[$d]:?pw-404 needs fr, sd or ca}"   # E7 item 4: the unmatched URL carries no hydration error in each design (the p3 group has no such route)
+    PW_ROUTES=unmatched pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-404-$d" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined \
+      -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "\\[p2:${DESIGN[$d]}\\] routes, stored" 2>&1 | tee "$OUT/pw-404-$d.log" ;;
   body) # E7 item 2 body assertion: data-ds-page="<id>" on every P3 instance of each design build, absent on the Classic candidate
     designs_cfg "$C/p3/body.json" body-witness
     node "$K/body-witness.cjs" "$C/p3/body.json" | tee "$OUT/body-witness.txt" ;;

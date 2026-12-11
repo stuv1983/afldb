@@ -1,0 +1,31 @@
+ISSUE-388 P3 S4a, E1 HTML: why /seasons/<year> differs between the Classic candidate and base (read-only diagnosis, 11 Dec 2026)
+cand 562e4828 BUILD_ID VEHGQ4j1tSDKcpvYx1iht (:3891)   base 8ef7c1af BUILD_ID TjcmQFCcmbXBHc3oSTtl9 (:3892)
+
+RESULT html-compare: 44 routes, 3 DIFFERENT (season-1964, season-1911, season-1999), 41 EQUAL (all other P3 instances and all P2 routes).
+Those 3 are the only routes where the normalised document is not equal after the declared stylesheet links are removed.
+
+The ENTIRE difference on each of the three routes (normalised HTML split on '><', diff cand vs base): 2 lines, both only in base,
+  <script src="/_next/static/[hashed]" async=""></script>
+i.e. base carries ONE more async chunk script in <head>; cand has none extra, so cand has 12 script elements and base 13.
+No other byte differs (the RSC payload, the title, meta description, every link, table and heading are equal after normalisation).
+html-compare's own `ok` rule (addedScriptTags === 0) would pass this: cand has one FEWER script, none added. The fail is the strict
+equalCandBase text equality.
+
+Chunk identity (raw HTML, /seasons/1964):
+  only in base:  chunks/2665-8021288990b50986.js (7007 bytes) plus the per-build hashed names of layout, error, main-app, page
+  only in cand:  the per-build hashed names of layout, error, main-app, page (same four files, new hashes)
+  The 2665 chunk holds the `UnmatchedPlayer` client component (src/components/UnmatchedPlayer.tsx, a server-action client).
+  cand has the same 7007-byte chunk file under another id (1469-593270d6ee466f42.js) but the cand season page does not load it.
+  Base page chunk app/seasons/[year]/page-933c...js = 135 bytes (UnmatchedPlayer is in the separate 2665 chunk);
+  cand page chunk app/seasons/[year]/page-9f44...js = 7069 bytes and contains UnmatchedPlayer (7069 - 135 = 6934 ~ the 7007 chunk).
+  So the UnmatchedPlayer module was folded INTO the season page's own chunk in the candidate, instead of a shared split chunk.
+  The flight payload's client-chunk list for the page loses the "2665" entry accordingly (cand lists 8500 then the page chunk).
+
+Reading: webpack split-chunk repartition caused by the P3 module graph changes (src/app/seasons/[year]/page.tsx still imports and uses
+UnmatchedPlayer unchanged; the P3 design branches add more importers elsewhere). The same code ships, with one request fewer and no
+change to the rendered Classic document. It is NOT an added script, a route-table change, a design font or added stylesheet bytes.
+It is nevertheless an E1 difference not on the declared list (stylesheet bytes), so it is recorded as a MED finding for disposition:
+either declare it (a script-chunk repartition on /seasons/[year] only) or make html-compare treat a removed async chunk script as
+declared. This worker did NOT change html-compare.cjs or any E1 rule.
+
+Not run after this finding (stop-after-recording rule): sdcheck, pw-classic, styles, body, seo, pw-live, pw-404, frfit, overflow, search-count. Run after it as the remaining E1 evidence: css-bytes (declared stylesheet bytes only) and classic-font-check (clean). Servers stopped 2026-12-11T00:07Z host clock.

@@ -1,0 +1,116 @@
+ISSUE-388 P3 S4a builds, 11 Dec 2026 (host clock UTC 10 Dec 23:41Z start). Commit 562e4828fd7c36677688096adaa10cca4e34d78e, design-stamp 20261210T2340Z.
+Base (reused, not rebuilt): /mnt/ssd/afldb-i388-p3-base-20261210T2300Z, 8ef7c1af, BUILD_ID TjcmQFCcmbXBHc3oSTtl9, base-stamp 20261210T2300Z.
+
+ATTEMPT 1: cand, fr, sd, ca built in parallel from build.sh.
+  cand DONE 23:48:54Z BUILD_ID VEHGQ4j1tSDKcpvYx1iht (classic, source db, route-table 171 lines)
+  fr   DONE 23:47:13Z BUILD_ID _XZepMyGFtUg33y6lIU6E (footy-record, env-unready, 171 lines)
+  ca   FAILED at page generation: PostgresError 53300 'remaining connection slots are reserved for roles with the SUPERUSER attribute' on /players/[slug] prerender (environmental; four concurrent builds x 23 workers).
+  sd   FAILED at page generation: PostgresError 57014 'canceling statement due to statement timeout' on /seasons/2020 prerender (environmental, same cause).
+  The failed ca and sd workspaces were deleted (23:53:58Z and 23:54:01Z) and rebuilt with the same stamp, two at a time.
+
+ATTEMPT 2: ca and sd (parallel, no other build running).
+  ca   DONE 23:59:49Z BUILD_ID lDuI6BxGXf1SUihiJ2uKf (club-archive, env-unready)
+  sd   DONE 23:59:39Z BUILD_ID JiNuqCdj6fXcg5MVikaI4 (stats-desk, env-unready)
+
+R4-388-01 order check on cand: typecheck-before-build rc=0; direct next build refused (site-design.build.json is missing); npm run build then wrote design=classic source=db.
+
+--- build-cand.log (kit dir copy)
+=== /mnt/ssd/afldb-i388-p3-cand-20261210T2340Z start 2026-12-10T23:41:13Z
+HEAD 562e4828fd7c36677688096adaa10cca4e34d78e
+npm ci start 2026-12-10T23:41:56Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-10T23:44:36Z design=db
+build end 2026-12-10T23:48:53Z BUILD_ID VEHGQ4j1tSDKcpvYx1iht
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-10T23:44:37.336Z"
+}
+route-table lines: 171
+size: 3.5G
+DONE 2026-12-10T23:48:54Z
+--- build-fr.log (kit dir copy)
+=== /mnt/ssd/afldb-i388-p3-fr-20261210T2340Z start 2026-12-10T23:41:13Z
+HEAD 562e4828fd7c36677688096adaa10cca4e34d78e
+npm ci start 2026-12-10T23:41:55Z
+build start 2026-12-10T23:42:09Z design=footy-record
+build end 2026-12-10T23:47:12Z BUILD_ID _XZepMyGFtUg33y6lIU6E
+site-design.build.json: {
+  "design": "footy-record",
+  "source": "env-unready",
+  "readAt": "2026-12-10T23:42:10.296Z"
+}
+route-table lines: 171
+size: 5.0G
+DONE 2026-12-10T23:47:13Z
+--- build-sd.log (kit dir copy)
+=== /mnt/ssd/afldb-i388-p3-sd-20261210T2340Z start 2026-12-10T23:54:01Z
+HEAD 562e4828fd7c36677688096adaa10cca4e34d78e
+npm ci start 2026-12-10T23:54:41Z
+build start 2026-12-10T23:54:54Z design=stats-desk
+build end 2026-12-10T23:59:39Z BUILD_ID JiNuqCdj6fXcg5MVikaI4
+site-design.build.json: {
+  "design": "stats-desk",
+  "source": "env-unready",
+  "readAt": "2026-12-10T23:54:55.663Z"
+}
+route-table lines: 171
+size: 4.9G
+DONE 2026-12-10T23:59:39Z
+--- build-ca.log (kit dir copy)
+=== /mnt/ssd/afldb-i388-p3-ca-20261210T2340Z start 2026-12-10T23:54:01Z
+HEAD 562e4828fd7c36677688096adaa10cca4e34d78e
+npm ci start 2026-12-10T23:54:39Z
+build start 2026-12-10T23:54:53Z design=club-archive
+build end 2026-12-10T23:59:49Z BUILD_ID lDuI6BxGXf1SUihiJ2uKf
+site-design.build.json: {
+  "design": "club-archive",
+  "source": "env-unready",
+  "readAt": "2026-12-10T23:54:54.059Z"
+}
+route-table lines: 171
+size: 5.2G
+DONE 2026-12-10T23:59:49Z
+
+--- failed attempt 1 build output (ca), tail
+  severity_local: 'FATAL',
+  severity: 'FATAL',
+  code: '53300',
+  file: 'postinit.c',
+  line: '949',
+  routine: 'InitPostgres',
+  digest: '813795419'
+}
+Export encountered an error on /players/[slug]/page: /players/michael-firrito-9501, exiting the build.
+Error occurred prerendering page "/players/john-platten-7684". Read more: https://nextjs.org/docs/messages/prerender-error
+Error [PostgresError]: remaining connection slots are reserved for roles with the SUPERUSER attribute
+    at r (.next/server/chunks/937.js:142:76) {
+  severity_local: 'FATAL',
+  severity: 'FATAL',
+  code: '53300',
+  file: 'postinit.c',
+  line: '949',
+  routine: 'InitPostgres',
+  digest: '557165321'
+}
+Export encountered an error on /players/[slug]/page: /players/john-platten-7684, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
+
+--- failed attempt 1 build output (sd), tail
+  Generating static pages using 23 workers (379/1519) 
+  Generating static pages using 23 workers (759/1519) 
+  Generating static pages using 23 workers (1139/1519) 
+Error occurred prerendering page "/seasons/2020". Read more: https://nextjs.org/docs/messages/prerender-error
+Error [PostgresError]: canceling statement due to statement timeout
+    at p (.next/server/chunks/2421.js:77:40) {
+  severity_local: 'ERROR',
+  severity: 'ERROR',
+  code: '57014',
+  file: 'postgres.c',
+  line: '3418',
+  routine: 'ProcessInterrupts',
+  digest: '4113606837'
+}
+Export encountered an error on /seasons/[year]/page: /seasons/2020, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
