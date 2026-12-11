@@ -160,10 +160,13 @@ const pick = (group) => {
 // placement only). The P4 capture spec carries the same route as a constant (BANNER_ROUTE), so this entry and the spec cannot drift apart.
 // group 'unmatched' (E7 item 4): only the P2 `unmatched` route (/afldb-design-check-404), run through the P2 routes pass.
 // `design` (optional): drops a recapture that belongs to another design (onlyDesign).
+// group 'all-no-route-404' (S4a fix, 11 Dec 2026): `all` without the five route-level 404 instances (absentPageId). Those answers are the framework
+// error shell (`<html id="__next_error__">`, no data-theme) on the base build as well, so the P1a/P1b Classic routes test cannot pass them; the
+// P4 passes and the HTTP tools still carry them. Used only by the two P1a/P1b invocations of run.sh pw-classic.
 const capture = (group, design) => (group === 'banner'
   ? [{ name: 'brownlow-2003', path: '/brownlow/2003', audience: 'public', expect: 200, widths: [1440, 390] }]
-  : pick(group === 'unmatched' ? 'p2' : group)
-    .filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched') && (!design || !r.onlyDesign || r.onlyDesign === design))
+  : pick(group === 'unmatched' ? 'p2' : group === 'all-no-route-404' ? 'all' : group)
+    .filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched') && (group !== 'all-no-route-404' || !r.absentPageId) && (!design || !r.onlyDesign || r.onlyDesign === design))
     .map((r) => {
       const o = { name: r.name, path: r.path, audience: r.audience, expect: r.expect };
       if (r.widths) o.widths = r.widths;

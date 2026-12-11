@@ -1,0 +1,45 @@
+ISSUE-388 P4 S4a: E1 normalised HTML, Classic candidate vs same-day base, and the P4-E1-mid-F-001 re-measurement (11 Dec 2026)
+Builds: cand 34a3a72b BUILD_ID pVEAoWCjHu3pLzs3HwKhQ (classic, source db); base 033347cb BUILD_ID xrtYF7Kmz7BmQZDYJd_Yn. Both over loopback, beta cookie, consent declined.
+Phase `html` (routes.cjs group all, 89 instances), three warm runs (the first run was the first request of each instance on the cand build):
+
+run   routes  different  names
+1     89      3          season-1964, season-1911, season-1999
+2     89      4          season-1964, season-1911, season-1999, coach-josh-carr-zero-games
+3     89      3          season-1964, season-1911, season-1999
+
+Files: s4a-html-run1.txt, s4a-html-run2.txt (+ s4a-html-run2.json), s4a-html-run3.txt (+ s4a-html-run3.json).
+Redirects (both brownlow-medal 308s, equal Location) and every 404 instance: EQUAL in all three runs. Stylesheet links 5/5 on every route, 0 blocked requests.
+
+P4-E1-mid-F-001 re-measurement at the final head:
+- Same three instances and only those, in all three runs: /seasons/1964, /seasons/1911, /seasons/1999 (instances season-1964, season-1911, season-1999).
+- Script elements cand/base 13/12 on each of the three. Distinct chunk files cand/base 10/9 on each of the three. Status 200/200, stylesheet links 5/5, font preloads 4/4.
+- The only difference in the normalised HTML of those three is one extra <script async src="/_next/static/chunks/8463-feaff2d60c432e08.js"> in the head.
+- Script-src list of /seasons/1964 (the same list on 1911 and 1999) with built file sizes in bytes, from the raw HTML and the built files:
+    cand (10 scripts)                                              base (9 scripts)
+    3794-d29203733ca4633c.js                       241546          3794-d29203733ca4633c.js                       241546
+    4bd1b696-8a4ab4fdf0ae305a.js                   201060          4bd1b696-8a4ab4fdf0ae305a.js                   201060
+    8463-feaff2d60c432e08.js                         7005          (absent)
+    8500-01a63dafd809e317.js                         8665          8500-01a63dafd809e317.js                         8665
+    app/error-ab82bb59fb39e781.js                    1320          app/error-609c4e313b471153.js                    1318
+    app/layout-158e98c05e0c7f9a.js                  34532          app/layout-2f0b4edcd350778e.js                  34532
+    app/seasons/[year]/page-418e8cf8a4d075d0.js       135          app/seasons/[year]/page-b2917f0f2e7a6f67.js     7069
+    main-app-6fcc63e153c88918.js                      529          main-app-a1e99cbd3b696a10.js                      529
+    polyfills-42372ed130431b0a.js                  112594          polyfills-42372ed130431b0a.js                  112594
+    webpack-2067720d7bbfceb0.js                      3380          webpack-2067720d7bbfceb0.js                      3380
+- Cand extra shared chunk: 8463-feaff2d60c432e08.js, 7005 bytes (E1-mid at bf651aa8 named it 9007-40e61961de417db5.js, 7007 bytes; the hash and id differ with the build, the shape is the same).
+  Cand season page chunk: app/seasons/[year]/page-418e8cf8a4d075d0.js, 135 bytes (a stub). Base season page chunk: page-b2917f0f2e7a6f67.js, 7069 bytes.
+  The cand 8463 chunk holds modules 8402, 9339, 17989, 40235, 76889 and 78463 (the season page entry); the base page chunk holds 9339, 17989, 40235, 55223, 71575 and 76889. Modules 9339, 17989, 40235 and 76889 therefore moved out of the page chunk into a shared chunk (the E1-mid analysis names them: sort link, ReorderableSections, SortableTable, the server-action runtime). The cand page chunk is a stub that loads chunks 8500, 8463, 8441, 3794 and 7358.
+- The other 86 instances: EXACT (exact:true, equal scripts and chunks). css-bytes (s4a-css-bytes.txt) lists ten routes with a different raw script-element count; their chunk counts are equal except the same three seasons (/clubs/footscray, /clubs/university, /players/jack-dyer-6244, /brownlow/2026, /brownlow/1924, /players/dick-reynolds-3786, /players/scott-pendlebury-11724 differ in the raw script-element count with equal chunk counts 9/9 or 10/10; the E1-early F-002 note attributes this to inline flight pushes, not re-measured here, and the normalised HTML of all of them is EXACT).
+- Verdict: F-001 reproduces at 34a3a72b, unchanged in shape. No other Classic route differs in chunk set.
+
+Run 2 fourth difference, coach-josh-carr-zero-games (/coaches/josh-carr-243), is NOT a Classic difference:
+- cand normalised HTML 11079 bytes against base 9847 bytes in run 2 only; scripts 13/9, chunks 5/5, links 5/5. Runs 1 and 3: EQUAL.
+- The diff is streaming order only: the cand answer carried <!--$?--> Suspense placeholders with <template id="B:0"> and moved <title>, meta and icon links below the body (a streamed rather than a buffered render).
+- Probe (four GETs each, same beta cookie, loopback, /coaches/josh-carr-243, header cache-control private, no-cache, no-store):
+    cand 0 streamed=true len=28513 | cand 1 streamed=false len=27238 | cand 2 streamed=true len=28470 | cand 3 streamed=false len=27238
+    base 0 streamed=true len=28513 | base 1 streamed=false len=27238 | base 2 streamed=true len=28513 | base 3 streamed=true len=28470
+  The BASE build alternates in the same way, so the page streams or buffers by timing on both builds. The normaliser does not fold it. Classification: harness variance (INFO), not a candidate difference.
+
+E1 computed style (phase styles, s4a-styles.txt/.json): candVsBase 486/486 equal, candVsP10 and baseVsP10 0/78 equal alike (plan 3.6 (6), next/font tokens, in base and candidate alike), banner pair 0/0.
+E1 fonts (classic-font-check): cand and base each 91 routes, 182 pages, violations [] (s4a-classic-font-check-cand/base).
+E1 stylesheets (css-bytes): 5 sheets on cand and base, 86 routes measured, 0 with a different link count; decoded 240714 vs 217401 (+23313), transferred 30018 vs 28486 (+1532): the declared plan 3.6 (1) growth.

@@ -1,0 +1,10 @@
+# ISSUE-388 P4 E2: full DB-free `npx vitest run` on the Windows workstation at 34a3a72b (code = 1c80cd57; 11 Dec 2026, orchestrator)
+Test files: 113 failed | 207 passed | 2 skipped (322). Tests: 92 failed | 13100 passed | 233 skipped (13426). Errors: 1. Duration 832 s.
+The 92 failing tests and the 113 failing files are the same set as the P3 baseline at 562e4828 (p3/results/e2-full-vitest.txt), all environmental:
+- 101 integration files refuse without AFLDB_TEST_DATABASE_URL (tests/integration/**).
+- 11 tooling suites (list unchanged from P2 and P3): after-siren-normalisation, b1a-successor-lib, brownlow-season-artefact,
+  coach-reconciliation (Python psycopg), draftguru-acquisition, father-son-reconciliation, fitzroy-core-import,
+  height-reconciliation, prune-not-found, reference-data, sibling-reconciliation.
+- One unhandled vitest source-map JSON parse error (node_modules junction to ../afldb). It is not a test failure.
+Passed tests rose from 12760 to 13100 (+340). These are the P4 parity, format and site-design cases. The failing set is identical, but it does contain one P4-edited file: tests/integration/brownlow-pending-projection.test.ts (P4 added a resolver mock). It refuses without a _test database like every other integration file. Its one-suite command is recorded under R9-388-12 for the next authorised _test run.
+Focused P4 list (9 files): 1138/1138 passed. Typecheck clean. Lint gate 338/43 (baseline).

@@ -1,0 +1,6 @@
+ISSUE-388 P4 S4a: tagged nl_search_log rows (read-only count, afldb_dev, tag afldb-issue388-p4), 11 Dec 2026
+phase search-count at 11:55:47Z: {"db":"afldb_dev","tag":"afldb-issue388-p4","count":4,"otherTagCounts":{}}
+Expected 0 (no P4 pass uses /search). Bracketing with the read-only `since` argument (rows of any tag with at >= since): 4 rows at 11:33:10Z, 4 at 11:38:00Z, 2 at 11:40:00Z, 2 at 11:44:00Z, 0 at 11:46:00Z.
+So two rows were written between 11:38:00Z and 11:40:00Z and two between 11:36:00Z and 11:38:00Z (UTC), i.e. 22:36-22:40 AEDT, while the three design pw-live passes ran concurrently (they started 22:34 AEDT); the Classic pw-classic run had finished at 22:33 AEDT.
+The row text, route and design were NOT read (the count tool is count-only; a SELECT of rows was not run). The cause is therefore not identified. The Club Archive capture-meta of the same period (144 frames) shows 0 searchDocuments and 0 searchOther requests, so it is not the CA frames.
+The deletion of tagged rows is S6's verified transaction (plan 13 item 1); this file only records the count.

@@ -171,8 +171,8 @@ case "$PHASE" in
     ( cd "$C/repo"; node deploy/release.mjs site-design-check --url "http://127.0.0.1:$PC" --expect classic \
         --season 1964 --club fitzroy --player "$CAND_COLD" --workers 4 --expect-build "$(cat .next/BUILD_ID)" --env-file .env ) 2>&1 | tee "$OUT/site-design-check-cand.txt" ;;
   pw-classic) # E1 Classic captures of cand and base (unchanged Classic mode, every route instance), then the Classic not-recorded file (E6)
-    PW_ROUTES=all pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-cand.log"
-    PW_ROUTES=all pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log"
+    PW_ROUTES=all-no-route-404 pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-cand.log"
+    PW_ROUTES=all-no-route-404 pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log"
     PW_ROUTES=all pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN=classic AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps --project=capture-1440 --grep "${PW_GREP_CLASSIC:-\\[p[234]:classic}" 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
   pw-live) d="$ARG"; W="${WS[$d]:?pw-live needs fr, sd or ca}"   # E3-E6, E9 and E7 item 3: anonymous, env-unready build, P4 capture routes
