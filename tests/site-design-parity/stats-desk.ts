@@ -29,6 +29,19 @@ import type { DesignCases } from './model';
  *   nominations note names the glyph (`n/r`), not a dash (P2PR-01);
  * - first-kick-goal shows its two milestone tiles in the same strip as the three counts (one strip, five figures);
  * - the 22 Under 22 selections table on /awards is a scroll region, not Classic's 500px tall box.
+ *
+ * P5 (S2): all eight presentations are in. Declared differences from Classic (no statistic, section or heading is hidden;
+ * `/search` keeps `SearchBox` and the NL answer whole):
+ * - the reader's own section order (`ReorderableSections`) is not offered on /matches/[id], /grid-solver or the compare
+ *   page (P5-I-8); sections keep Classic's default order, the anchors `quarter-by-quarter`, `squad-<slug>`, `grid-filters`,
+ *   `grid-board` and `grid-drill-down` are added on the section wrappers;
+ * - the match squad tables are not client-sortable: they keep Classic's default order (disposals, highest first, a missing
+ *   figure last) on a copy, and the grid filter and drill-down panels are always open;
+ * - the scoreboard crowd figure keeps Classic's own mark for a match with no recorded attendance (its strip text is compared
+ *   whole), with a visually hidden "not recorded" and a short note beside it, not the design glyph;
+ * - the match-search form, the compare form and the player filters are re-laid out; every control keeps its name, id, type,
+ *   hidden value, bounds and default; the legacy "Players with ..." and "Teams with ..." tables, AFLW tables and result lists
+ *   read as hooked tables and ruled lists.
  */
 export const cases: DesignCases = {
   design: 'stats-desk',
@@ -65,14 +78,17 @@ export const cases: DesignCases = {
     'brownlow-year': {},
     'hall-of-fame': {},
     'honour-team': {},
-    // P5 (S1b): the eight rendered routes are stubs until S2 flips each to {}; the parity table is documentation/plans/PLAN-issue388-p5-parity.md.
-    'search': 'todo',
-    'search-qualifying-matches': 'todo',
-    'match-search': 'todo',
-    'players-index': 'todo',
-    'players-compare': 'todo',
-    'match': 'todo',
-    'venue-matches': 'todo',
-    'grid-solver': 'todo',
+    // P5 (S2): all eight presentations are in; the parity table is documentation/plans/PLAN-issue388-p5-parity.md.
+    // Every Classic table in the spec is re-presented as a hooked table (the reused Classic parts, `SearchBox`,
+    // `NlAnswerSection`, `TableFilters`, `FilterErrors`, `Pagination`, `SortableHeader`, `PlayerPicker` and
+    // `GridSolverForm`, match no spec table), so no route declares `unhookedTables`, and no Classic `h2` is omitted or renamed.
+    'search': {},
+    'search-qualifying-matches': {},
+    'match-search': {},
+    'players-index': {},
+    'players-compare': {},
+    'match': {},
+    'venue-matches': {},
+    'grid-solver': {},
   },
 };
