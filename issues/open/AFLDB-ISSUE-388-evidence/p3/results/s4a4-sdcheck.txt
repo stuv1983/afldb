@@ -1,0 +1,36 @@
+release: site design check: expect club-archive, workers: 4, 7 paths
+release: PASS / status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/arthur-edwards-783 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=club-archive cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS club-archive
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/doug-williams-3974 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+release: site design check: expect footy-record, workers: 4, 7 paths
+release: PASS / status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=footy-record cache=STALE workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/tom-de-koning-12518 status=200 design=footy-record cache=STALE workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=footy-record cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS footy-record
+release: site design check: expect stats-desk, workers: 4, 7 paths
+release: PASS / status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/beau-waters-1063 status=200 design=stats-desk cache=STALE workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=stats-desk cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS stats-desk
