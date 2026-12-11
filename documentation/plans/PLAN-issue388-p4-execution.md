@@ -8,7 +8,7 @@
      Audit: `phaneslight doc-check`. -->
 # AFLDB-ISSUE-388 P4 execution plan (DRAFT, orchestrator, 11 Dec 2026)
 
-**State: LAUNCHED 11 Dec 2026 (issue plan rev 27). Launch review PASS-WITH-MED
+**State: LAUNCHED 11 Dec 2026 (issue plan rev 27; rev 28 rewords 3.6 (8)). Launch review PASS-WITH-MED
 (`PLAN-issue388-site-designs-REVIEW-p4.md`); its amendments are section 15, which is binding and overrides any earlier
 section it contradicts. The owner's launch decisions are section 13.** Contract: `issues/open/AFLDB-ISSUE-388.md`, which covers the
 section 4 row P4, sections 3.4-3.10, 5.1-5.6 and 5.8, the 6a outcome, 7g and 7h. Three earlier plans also apply. From
@@ -128,7 +128,7 @@ middleware, auth, `deploy/**`, `next.config.ts`, Classic CSS (`globals.css`, `th
 | (5) design-face reflow on first use | Design frames only; fonts are loaded before each measurement |
 | (6) Classic `next/font/local` tokens | In base and candidate alike; differs only against P1.0 |
 | (7) `/privacy` table wrap | Not a P4 route; affects only P1.0 comparisons of `/privacy` |
-| (8) `/seasons/[year]` one fewer chunk | In base and candidate alike since `a3dd404c` |
+| (8) `/seasons/[year]` chunk fold or split (reworded, issue plan rev 28) | The `UnmatchedPlayer` chunk may be folded into the page chunk or split out (one async chunk script more or fewer, same 7,007 bytes of code); anything else goes to the owner |
 
 Any other Classic difference is a FAIL until the owner accepts it (P4-I-6).
 
@@ -460,8 +460,10 @@ P4-I-15 kept; P4-I-16 answered by the owner (DEV-only E8, S4b skipped).
   corrected before S2; `/records/family` `combinedGames` is never NULL and stays `stat`.
 - **P4-E1-mid-F-001 (MED, owner; 11 Dec 2026):** at `bf651aa8` the Classic `/seasons/[year]` instances load one more async
   chunk script than base (13/12 scripts, 10/9 chunks): the 7,007-byte client chunk is split back out of the season page
-  chunk (135 bytes), the exact pre-P3 shape that P3-F1 folded. Outside 3.6 (8) as worded, so E1 cannot pass until the owner
-  rules (E10). S4a re-measures at the final head and continues meanwhile; S6 waits for the ruling. Issue plan 7i.
+  chunk (135 bytes), the exact pre-P3 shape that P3-F1 folded. **Accepted by the owner, 11 Dec 2026** ("accept P4-F-001,
+  reword declared difference 8 as recommended"): 3.6 (8) reworded (issue plan rev 28, table in section 3). E1 is judged
+  under the reworded (8); S4a re-measures at the final head, and a split or fold differing in anything but this chunk (other
+  code bytes, another route) is a new owner item. Issue plan 7i.
 
 ### 15.4 LOW and INFO (no work beyond what is stated)
 
