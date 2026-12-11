@@ -53,7 +53,8 @@ const result = {
   counts: { baseline: keys.length, cand: Object.keys(cand).length, base: Object.keys(base).length, candBanner: Object.keys(candBanner).length },
   candVsP10: compare(cand, baseline, keys),
   baseVsP10: compare(base, baseline, keys),
-  candVsBase: compare(cand, base, keys),
+  // The E1 gate: every capture key either build has (the P1b baseline key set holds only 78 of the P2/P3 route keys; S4a run 2 fix).
+  candVsBase: compare(cand, base, [...new Set([...Object.keys(cand), ...Object.keys(base)])].sort()),
   // Informational: the banner is a block above the header; what it changes in the measured elements.
   bannerVsNoBanner: compare(candBanner, cand, Object.keys(candBanner).map((k) => k.replace(/__banner$/, '')).filter((k) => k in cand)
     .map((k) => k)),

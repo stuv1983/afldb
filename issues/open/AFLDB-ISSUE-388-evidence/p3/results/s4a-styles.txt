@@ -1,0 +1,7 @@
+styles phase (compare-styles.cjs, key set for candVsBase fixed to the union of the cand and base capture keys in this run; first invocation compared only the 78 P1b baseline keys and reported candVsBase 12/78 for that reason, see s4a-styles-note below)
+candVsP10: 0/78 equal (the P1.0 baseline holds 78 keys, 66 of them absent from the P2/P3 capture key set, the other 12 differ in the same way on the same-day base)
+baseVsP10: 0/78 equal (identical to candVsP10: the baseline is an older capture; not a candidate regression)
+candVsBase: 258/258 equal
+bannerVsNoBanner: 0/0 equal (the Classic captures ran with consent declined; no banner capture)
+counts: {"baseline":78,"cand":258,"base":258,"candBanner":0}
+s4a-styles-note: first invocation printed candVsBase 12/78 equal; every difference was {"missing":"left"} (a key in the baseline but not captured), 66 of 66. P2 recorded the same artefact by hand (p2/results/classic-style-cand-vs-base.json note). Kit fix: compare-styles.cjs candVsBase now uses the union of cand and base keys.
