@@ -2049,7 +2049,11 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     box-shadow: 1px 0 0 var(--border);
   }
 
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table thead th:first-child {
+  /* The header cell pinned is the one above the row-header column (a ladder or leaders table leads with a rank
+     column, so the row header is not always the first cell). */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table:has(tbody th[scope="row"]:nth-child(1)) thead th:nth-child(1),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table:has(tbody th[scope="row"]:nth-child(2)) thead th:nth-child(2),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table:has(tbody th[scope="row"]:nth-child(3)) thead th:nth-child(3) {
     position: sticky;
     left: 0;
     z-index: 2;
