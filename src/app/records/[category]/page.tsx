@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { JsonLd } from '@/components/JsonLd';
 import { SortableTable } from '@/components/SortableTable';
+import { RecordCategoryDesign } from '@/components/site-design/pages/RecordCategoryDesign';
 import { TableFilters } from '@/components/TableFilters';
 import { getClubOptions } from '@/db/queries/advanced-search';
 import {
@@ -27,6 +28,7 @@ import {
   seasonPath,
 } from '@/lib/format';
 import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { itemListSchema } from '@/lib/structured-data';
 import { SEASON_MAX, SEASON_MIN, clubOptions } from '@/search/list-filters';
 import {
@@ -176,6 +178,36 @@ export default async function RecordCategoryPage({
     />
   );
   const hasRows = careerRows.length + matchRows.length + seasonRows.length > 0;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <RecordCategoryDesign
+      design={design}
+      category={definition}
+      careerRows={careerRows}
+      matchRows={matchRows}
+      seasonRows={seasonRows}
+      fields={fields}
+      values={values}
+      described={described}
+      errors={values.errors}
+      hasRows={hasRows}
+      scaleTo={scaleTo}
+      itemList={itemListSchema({
+        name: definition.title,
+        path: `/records/${definition.slug}`,
+        description: definition.definition,
+        items: careerRows.map((row) => ({
+          name: row.displayName,
+          path: playerPath(row.slug, row.playerId),
+        })),
+      })}
+      breadcrumbs={[
+        { label: 'Records', href: '/records' },
+        { label: definition.title },
+      ]}
+    />
+  );
 
   return (
     <>

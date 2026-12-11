@@ -1,4 +1,4 @@
-// tests | Classic versus design presentation parity for the P2 and P3 routes
+// tests | Classic versus design presentation parity for the P2, P3 and P4 routes
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 /**
  * AFLDB-ISSUE-388 P2, plan 12.1: presentation parity. Each page's default export is invoked with its query modules,
@@ -22,9 +22,12 @@ import { cases as footyRecord } from './site-design-parity/footy-record';
 import {
   FIXTURES, expectedHeadings, extractClassic, extractDesign, refs, renderRoute,
 } from './site-design-parity/harness';
-import { ROUTE_IDS, isP3Route, type DesignCases } from './site-design-parity/model';
+import { ROUTE_IDS, isP3Route, isP4Route, type DesignCases } from './site-design-parity/model';
 import { p3Extras, p3TodoTitles, registerP3HelperSelfTests } from './site-design-parity/p3-cases';
 import { expectShellTrail } from './site-design-parity/p3-assert';
+import { P4_TODO_TITLE, p4Run, registerP4ClassicSelfTests, registerP4HelperSelfTests } from './site-design-parity/p4-cases';
+import { expectP4ShellTrail } from './site-design-parity/p4-assert';
+import { extractDesignP4 } from './site-design-parity/p4-design';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
 
 vi.mock('@/lib/site-design', async () => {
@@ -95,9 +98,20 @@ vi.mock('@/db/queries/awards', async () => {
   const { state } = await import('./site-design-parity/state');
   return {
     getPlayerHonours: async () => state.honours,
-    getAward: async (slug: string) => ({ id: slug === 'all-australian' ? 1 : 2, slug }),
-    getAwardSeason: async () => state.allAustralian,
-    getNominationsBySeason: async () => state.risingStarNominations,
+    // P4: `state.awardRow` / `awardMembers` / `awardNominations` are null while a P3 season page owns the shared mock.
+    getAward: async (slug: string) => (state.awardRow?.slug === slug ? state.awardRow : { id: slug === 'all-australian' ? 1 : 2, slug }),
+    getAwardSeason: async () => state.awardMembers ?? state.allAustralian,
+    getNominationsBySeason: async () => state.awardNominations ?? state.risingStarNominations,
+    listAwards: async () => state.awardList,
+    listHonourTeams: async () => state.honourTeams,
+    getAwardLeaders: async () => state.awardLeaders,
+    getAwardWinners: async () => state.awardWinners,
+    getNominationSeasons: async () => state.nominationSeasons,
+    getNominationsByClub: async () => state.nominationClubs,
+    getAwardSeasons: async () => state.awardSeasons,
+    getHonourTeam: async () => state.honourTeamMembers,
+    listHallOfFame: async () => state.hofRows,
+    getHallOfFameCategories: async () => state.hofCategories,
     getHallOfFameInductees: async () => state.hallOfFame,
     getSeasonBestAndFairest: async () => state.seasonBestAndFairest,
     getClubBestAndFairest: async () => state.clubBestAndFairest,
@@ -108,7 +122,7 @@ vi.mock('@/db/queries/awards', async () => {
 });
 vi.mock('@/db/queries/after-siren', async () => {
   const { state } = await import('./site-design-parity/state');
-  return { getPlayerAfterSirenEvents: async () => state.afterSirenEvents };
+  return { getPlayerAfterSirenEvents: async () => state.afterSirenEvents, getAfterSirenRecords: async () => state.sirenRecords };
 });
 vi.mock('@/db/queries/coaches', async () => {
   const { state } = await import('./site-design-parity/state');
@@ -119,6 +133,51 @@ vi.mock('@/db/queries/coaches', async () => {
     getCoachCareer: async () => state.coachCareer,
     getClubCoachRecords: async () => state.clubCoachRecords,
     listCoaches: async () => state.coachList,
+    getCoachRecordsByGames: async () => state.coachByGames,
+    getCoachRecordsByWinPct: async () => state.coachByWinPct,
+  };
+});
+// P4 record, family, achievement and Brownlow reads. Each keeps the module's pure exports (`RECORD_CATEGORIES`, ...).
+vi.mock('@/db/queries/records', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/records')>()),
+    getCareerRecord: async () => state.recordCareer,
+    getMatchRecord: async () => state.recordMatch,
+    getSeasonRecord: async () => state.recordSeason,
+  };
+});
+vi.mock('@/db/queries/family-records', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    getFamilyRecords: async () => state.familyRows,
+    getFamilyRecordsSummary: async () => state.familySummary,
+    getFatherSonRecords: async () => state.fatherSonRows,
+    getFatherSonSummary: async () => state.fatherSonSummary,
+  };
+});
+vi.mock('@/db/queries/player-achievements', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/player-achievements')>()),
+    getFirstKickGoalSummary: async () => state.fkgSummary,
+    getFirstKickGoalHighlights: async () => state.fkgHighlights,
+    getFirstKickGoalByClub: async () => state.fkgByClub,
+    getFirstKickGoalByDecade: async () => state.fkgByDecade,
+    getClubsWithoutFirstKickGoal: async () => state.fkgWithout,
+    getFirstKickGoalProvenance: async () => state.fkgProvenance,
+    getFirstKickGoalList: async () => state.fkgRows,
+  };
+});
+vi.mock('@/db/queries/brownlow', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/brownlow')>()),
+    getBrownlowCareerLeaders: async () => state.brownlowLeaders,
+    getBrownlowWinners: async () => state.brownlowWinners,
+    getMultipleBrownlowWinners: async () => state.brownlowMultiple,
+    getBrownlowSeasonCount: async () => state.brownlowYearRows,
+    getPublishedBrownlowSeasons: async () => [],
   };
 });
 // The coach page resolves `?opponent=` through this helper (a database read); the fixture supplies the answer.
@@ -277,6 +336,8 @@ describe('Classic self-test: the Classic render reproduces each fixture\'s known
 const DESIGNS: DesignCases[] = [footyRecord, statsDesk, clubArchive];
 
 registerP3HelperSelfTests();
+registerP4HelperSelfTests();
+registerP4ClassicSelfTests();
 
 describe('design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)', () => {
   for (const { design } of DESIGNS) {
@@ -290,6 +351,7 @@ describe('design stub contract: one h1, the Classic JSON-LD in order, the page r
         expect(rendered.jsonLd).toEqual(classic.jsonLd);
         expect(rendered.brownlowMarked).toEqual([]);
         if (isP3Route(fixture.route)) expectShellTrail(rendered, fixture.route, design);
+        if (isP4Route(fixture.route)) expectP4ShellTrail(rendered, fixture.route, design);
       });
     }
   }
@@ -299,6 +361,10 @@ for (const { design, routes } of DESIGNS) {
   describe(`design parity with Classic: ${design}`, () => {
     for (const route of ROUTE_IDS) {
       const declared = routes[route];
+      if (declared === 'todo' && isP4Route(route)) {
+        it.todo(`${route}: ${P4_TODO_TITLE}`);
+        continue;
+      }
       if (declared === 'todo') {
         it.todo(`${route}: statistic cells, Brownlow text, section headings equal Classic`);
         if (isP3Route(route)) for (const title of p3TodoTitles(route)) it.todo(`${route}: ${title}`);
@@ -308,6 +374,7 @@ for (const { design, routes } of DESIGNS) {
         it(`${route} / ${fixture.key}`, async () => {
           const classic = extractClassic(await renderRoute(fixture, 'classic'), fixture);
           const html = await renderRoute(fixture, design);
+          if (isP4Route(route)) return p4Run(design, fixture, classic, extractDesignP4(html), html, declared);
           const rendered = extractDesign(html);
 
           const variants = [...new Set(rendered.cells.map((c) => c.variant))].sort();

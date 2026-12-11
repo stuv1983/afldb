@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { SortableTable } from '@/components/SortableTable';
+import { AwardDesign } from '@/components/site-design/pages/AwardDesign';
 import { TableFilters } from '@/components/TableFilters';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
 import {
@@ -29,6 +30,7 @@ import {
   shouldShowUnmatched,
 } from '@/lib/format';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { SEASON_MAX, SEASON_MIN } from '@/search/list-filters';
 import { type FilterField, parseFilterValues } from '@/search/table-filters';
 
@@ -129,6 +131,31 @@ export default async function AwardPage({
     return true;
   });
   const showVotes = winners.some((w) => w.votes !== null);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AwardDesign
+      design={design}
+      award={award}
+      winners={winners}
+      leaders={leaders}
+      nominationSeasons={nominationSeasons}
+      nominationClubs={nominationClubs}
+      seasonsOfTeam={seasonsOfTeam}
+      unlinked={unlinked}
+      isRisingStar={isRisingStar}
+      isTeam={isTeam}
+      showVotes={showVotes}
+      winnerFields={winnerFields}
+      winnerValues={winnerValues}
+      errors={winnerValues.errors}
+      filteredWinners={filteredWinners}
+      breadcrumbs={[
+        { label: 'Awards', href: '/awards' },
+        { label: award.name },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

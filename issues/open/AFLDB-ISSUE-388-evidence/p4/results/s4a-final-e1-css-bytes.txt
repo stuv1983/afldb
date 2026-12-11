@@ -1,0 +1,6 @@
+// deploy | ISSUE-388 P4 S4a final E1 CSS bytes summary
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+
+css: cand 5 sheet(s) 30018/240714; base 5 sheet(s) 28486/217401; added 1532 transferred, 23313 decoded
+link counts: 86 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 9 routes with a different script-element or chunk count cand vs base: /seasons/1964 scripts 21/21 chunks 10/9; /seasons/1911 scripts 21/21 chunks 10/9; /seasons/1999 scripts 28/28 chunks 10/9; /venues/corio-oval scripts 20/19 chunks 9/9; /players/martin-leslie-9175 scripts 22/21 chunks 10/10; /brownlow/2003 scripts 21/20 chunks 9/9; /brownlow/2026 scripts 18/20 chunks 9/9; /brownlow/1924 scripts 19/20 chunks 9/9; /players/patrick-voss-10252 scripts 22/21 chunks 10/10

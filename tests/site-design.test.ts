@@ -476,15 +476,23 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
-  it('P2 and P3 (ISSUE-388): the fifteen converted routes list all three designs, no other route lists any, and no design is ready', async () => {
+  it('P2, P3 and P4 (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready', async () => {
     const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
     const P3 = [
       '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
       '/venues', '/venues/[slug]', '/coaches', '/coaches/[slug]', '/coaches/compare',
     ];
     const converted = [...P2, ...P3];
+    // P4: each design's fourteen routes join the manifest when that design lands (P4 plan section 7, Manifest row).
+    const P4 = [
+      '/records', '/records/[category]', '/records/after-the-siren', '/records/coaches', '/records/family', '/records/father-son',
+      '/records/first-kick-goal', '/awards', '/awards/[slug]', '/awards/[slug]/[season]', '/brownlow', '/brownlow/[year]',
+      '/hall-of-fame', '/honour-teams/[slug]',
+    ];
+    const P4_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
-      expect([...designs].sort(), route).toEqual(converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : []);
+      const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : P4.includes(route) ? P4_LANDED : [];
+      expect([...designs].sort(), route).toEqual([...expected].sort());
     }
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
     for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);
@@ -1057,8 +1065,8 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       });
       const selectors = rule.selectors.map((sel) => sdNorm(sel));
       const makesRegion = /^(auto|scroll)$/.test(decls['overflow-x'] ?? decls.overflow ?? '')
-        && selectors.some((sel) => /\.ds-table-scroll|\.ds-pinned-scroll|\[data-ds-scroll\b/.test(sel));
-      const isCard = selectors.some((sel) => /(?:^|\s)\.ds-season-card$/.test(sel));
+        && selectors.some((sel) => /\.ds-table-scroll|\.ds-pinned-scroll|\.ds-ca-classic-table|\[data-ds-scroll\b/.test(sel));
+      const isCard = selectors.some((sel) => /(?:^|\s)(?:\.ds-season-card|a\.ds-p4-card)$/.test(sel));
       if (makesRegion) regions += 1;
       if (isCard) cards += 1;
       if ((makesRegion || isCard) && decls.position !== 'relative') {
@@ -1084,6 +1092,12 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const good = `${p} .ds-table-scroll { position: relative; overflow-x: auto; }\n${p} .ds-season-card { position: relative; }`;
     expect(sdScrollPositionDefects(good)).toEqual([]);
     expect(sdScrollPositionDefects(`${p} [data-ds-scroll] { overflow: auto; }`)).toEqual([expect.stringContaining('[data-ds-scroll]')]);
+    // R8-388-02: the Club Archive wrapper for an inherited Classic table is a scroll region too.
+    const ca = sdPrefix('club-archive');
+    expect(sdScrollPositionDefects(`${ca} .ds-ca-classic-table { overflow-x: auto; }`)).toEqual([
+      expect.stringContaining('.ds-ca-classic-table'),
+    ]);
+    expect(sdScrollPositionDefects(`${ca} .ds-ca-classic-table { position: relative; overflow-x: auto; }`)).toEqual([]);
   });
 
   it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {
@@ -1693,7 +1707,24 @@ const P3_PAGES = [
   'src/app/coaches/[slug]/page.tsx',
   'src/app/coaches/compare/page.tsx',
 ] as const;
-const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES];
+// P4 (AFLDB-ISSUE-388, plan 15.3 / launch review 3.5): the records, awards, Brownlow and honour routes.
+const P4_PAGES = [
+  'src/app/records/page.tsx',
+  'src/app/records/[category]/page.tsx',
+  'src/app/records/after-the-siren/page.tsx',
+  'src/app/records/coaches/page.tsx',
+  'src/app/records/family/page.tsx',
+  'src/app/records/father-son/page.tsx',
+  'src/app/records/first-kick-goal/page.tsx',
+  'src/app/awards/page.tsx',
+  'src/app/awards/[slug]/page.tsx',
+  'src/app/awards/[slug]/[season]/page.tsx',
+  'src/app/brownlow/page.tsx',
+  'src/app/brownlow/[year]/page.tsx',
+  'src/app/hall-of-fame/page.tsx',
+  'src/app/honour-teams/[slug]/page.tsx',
+] as const;
+const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES];
 // Pages with no notFound/redirect guard to follow (the branch follows the last data statement).
 const NO_GUARD_PAGES: readonly string[] = [
   'src/app/page.tsx',
@@ -1703,6 +1734,16 @@ const NO_GUARD_PAGES: readonly string[] = [
   'src/app/coaches/page.tsx',
   'src/app/clubs/compare/page.tsx',
   'src/app/coaches/compare/page.tsx',
+  // P4
+  'src/app/records/page.tsx',
+  'src/app/records/after-the-siren/page.tsx',
+  'src/app/records/coaches/page.tsx',
+  'src/app/records/family/page.tsx',
+  'src/app/records/father-son/page.tsx',
+  'src/app/records/first-kick-goal/page.tsx',
+  'src/app/awards/page.tsx',
+  'src/app/brownlow/page.tsx',
+  'src/app/hall-of-fame/page.tsx',
 ];
 // Routes that are static or ISR, or have no query state, and so must never gain a search parameter read.
 const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
@@ -1713,6 +1754,16 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/clubs/[slug]/page.tsx',
   'src/app/venues/[slug]/page.tsx',
   'src/app/coaches/page.tsx',
+  // P4
+  'src/app/records/page.tsx',
+  'src/app/records/after-the-siren/page.tsx',
+  'src/app/records/coaches/page.tsx',
+  'src/app/records/family/page.tsx',
+  'src/app/records/father-son/page.tsx',
+  'src/app/awards/page.tsx',
+  'src/app/awards/[slug]/[season]/page.tsx',
+  'src/app/brownlow/[year]/page.tsx',
+  'src/app/honour-teams/[slug]/page.tsx',
 ];
 
 const p2Strip = (text: string): string => text
@@ -1729,9 +1780,10 @@ function p2WalkSources(dir: string): string[] {
   return out;
 }
 
-describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2)', () => {
-  it('covers the five P2 and the ten P3 pages', () => {
-    expect(BRANCH_PAGES).toHaveLength(15);
+describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5)', () => {
+  it('covers the five P2, the ten P3 and the fourteen P4 pages', () => {
+    expect(BRANCH_PAGES).toHaveLength(29);
+    expect(P4_PAGES).toHaveLength(14);
     for (const rel of [...NO_GUARD_PAGES, ...NO_SEARCH_PARAMS_PAGES]) expect(BRANCH_PAGES).toContain(rel);
   });
 
@@ -1794,8 +1846,14 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2)', () => {
       ...(sfs.existsSync(spath.join(SD_ROOT, 'src/lib/club-lineage.ts')) ? ['src/lib/club-lineage.ts'] : []),
     ];
     expect(files.length).toBeGreaterThan(20);
-    // The ten P3 dispatchers and the presentations of every design for them are scanned like the P2 ones.
-    for (const route of ['SeasonsIndex', 'SeasonYear', 'ClubsIndex', 'ClubHub', 'ClubCompare', 'VenuesIndex', 'Venue', 'CoachesIndex', 'Coach', 'CoachCompare']) {
+    // The ten P3 and the fourteen P4 dispatchers and the presentations of every design for them are scanned like the P2 ones.
+    const dispatched = [
+      'SeasonsIndex', 'SeasonYear', 'ClubsIndex', 'ClubHub', 'ClubCompare', 'VenuesIndex', 'Venue', 'CoachesIndex', 'Coach', 'CoachCompare',
+      'RecordsIndex', 'RecordCategory', 'AfterSiren', 'CoachRecords', 'FamilyRecords', 'FatherSon', 'FirstKickGoal',
+      'AwardsIndex', 'Award', 'AwardSeason', 'BrownlowIndex', 'BrownlowYear', 'HallOfFame', 'HonourTeam',
+    ];
+    expect(dispatched).toHaveLength(24);
+    for (const route of dispatched) {
       expect(files, route).toContain(`src/components/site-design/pages/${route}Design.tsx`);
       for (const design of ['footy-record', 'stats-desk', 'club-archive']) {
         expect(files, `${design} ${route}`).toContain(`src/components/site-design/${design}/pages/${route}.tsx`);
@@ -1810,3 +1868,78 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2)', () => {
   });
 });
 // ---- END page branch invariants ----
+
+// ---- Club Archive section trail (ISSUE-388 P4, R7-388-11) ----
+describe('Club Archive section trail', () => {
+  it('files /brownlow under Awards and leaves nav-claimed and unclaimed paths as before', async () => {
+    const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
+    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    expect(labels('/brownlow')).toEqual(['/', '/awards']);
+    expect(labels('/brownlow/2003')).toEqual(['/', '/awards']);
+    expect(labels('/awards')).toEqual(['/', '/awards*']);
+    expect(labels('/records/coaches')).toEqual(['/', '/records']);
+    expect(labels('/brownlowx')).toEqual([]);
+    expect(labels('/hall-of-fame')).toEqual([]);
+    expect(labels('/')).toEqual([]);
+  });
+});
+
+// ---- P4 stylesheet scoping (ISSUE-388 P4, R10-388-01) ----
+// Every selector in a design stylesheet's P4 block must be scoped to a page id (`[data-ds-page`) or use a class token
+// that the stylesheet does not use before that block, so a P4 rule cannot restyle the shell or a P2/P3 page.
+const P4_BANNERS: Record<string, RegExp> = {
+  'club-archive': /P4 pages \(AFLDB-ISSUE-388\)/,
+  'stats-desk': /P4 page presentations \(AFLDB-ISSUE-388/,
+  'footy-record': /P4 page presentations \(AFLDB-ISSUE-388/,
+};
+
+/** Split a selector list on the commas outside parentheses (`:is(a, b)` stays one selector). */
+function splitTopLevel(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of list) {
+    if (ch === '(') depth += 1;
+    if (ch === ')') depth -= 1;
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  out.push(cur.trim());
+  return out.filter(Boolean);
+}
+
+function p4UnscopedSelectors(css: string, banner: RegExp): string[] {
+  const at = css.search(banner);
+  if (at < 0) return ['<P4 banner not found>'];
+  const start = css.lastIndexOf('/*', at);
+  const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '');
+  const before = strip(css.slice(0, start));
+  const after = strip(css.slice(start));
+  const earlier = new Set(Array.from(before.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), (m) => m[1]));
+  const bad: string[] = [];
+  let prelude = '';
+  for (const ch of after) {
+    if (ch === '{') {
+      const p = prelude.trim();
+      prelude = '';
+      if (p.startsWith('@') || /^(from|to|\d+(\.\d+)?%)(\s*,\s*(from|to|\d+(\.\d+)?%))*$/.test(p)) continue;
+      for (const sel of splitTopLevel(p)) {
+        const tokens = Array.from(sel.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), (m) => m[1]);
+        if (!sel.includes('[data-ds-page') && !tokens.some((t) => !earlier.has(t))) bad.push(sel);
+      }
+    } else if (ch === '}' || ch === ';') {
+      prelude = '';
+    } else {
+      prelude += ch;
+    }
+  }
+  return bad;
+}
+
+describe('P4 stylesheet scoping', () => {
+  for (const [design, banner] of Object.entries(P4_BANNERS)) {
+    it(`${design}: every P4 selector is page-scoped or uses a P4-only class`, () => {
+      const css = cfs.readFileSync(cpath.join(process.cwd(), 'src', 'styles', 'designs', `${design}.css`), 'utf8');
+      expect(p4UnscopedSelectors(css, banner)).toEqual([]);
+    });
+  }
+});

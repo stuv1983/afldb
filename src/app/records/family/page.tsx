@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { SortableTable } from '@/components/SortableTable';
+import { FamilyRecordsDesign } from '@/components/site-design/pages/FamilyRecordsDesign';
 import { getFamilyRecords, getFamilyRecordsSummary } from '@/db/queries/family-records';
 import { formatNumber, playerPath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const revalidate = 86400;
 
@@ -26,6 +28,18 @@ export default async function FamilyRecordsPage() {
     getFamilyRecords(50),
     getFamilyRecordsSummary(),
   ]);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <FamilyRecordsDesign
+      design={design}
+      title={TITLE}
+      definition={DEFINITION}
+      rows={rows}
+      summary={summary}
+      breadcrumbs={[{ label: 'Records', href: '/records' }, { label: TITLE }]}
+    />
+  );
 
   return (
     <>

@@ -14,22 +14,22 @@ export const anchorsOf = (root: HNode): string[] => [...new Set(
 export const robotsOf = (root: HNode): string[] => findAll(root, (n) => n.tag === 'meta' && n.attrs.name === 'robots')
   .map((n) => n.attrs.content ?? '');
 
-const norm = (text: string): string => clean(text).replace(/[↑↓↕]/g, '').trim();
-const cellsOf = (tr: HNode): HNode[] => tr.children.filter((c): c is HNode => typeof c !== 'string' && (c.tag === 'td' || c.tag === 'th'));
-const kindOf = (text: string): Cell['kind'] => {
+export const norm = (text: string): string => clean(text).replace(/[↑↓↕]/g, '').trim();
+export const cellsOf = (tr: HNode): HNode[] => tr.children.filter((c): c is HNode => typeof c !== 'string' && (c.tag === 'td' || c.tag === 'th'));
+export const kindOf = (text: string): Cell['kind'] => {
   const t = clean(text);
   return t === NOT_RECORDED ? 'null' : t === '0' ? 'zero' : 'value';
 };
 
-const headersOf = (table: HNode): string[] => {
+export const headersOf = (table: HNode): string[] => {
   const head = findFirst(table, (n) => n.tag === 'thead');
   const tr = head && findFirst(head, (n) => n.tag === 'tr');
   return tr ? cellsOf(tr).map((c) => norm(textOf(c))) : [];
 };
-const bodyRows = (table: HNode): HNode[] => findAll(table, (n) => n.tag === 'tr' && closest(n, (p) => p.tag === 'tbody') !== null);
+export const bodyRows = (table: HNode): HNode[] => findAll(table, (n) => n.tag === 'tr' && closest(n, (p) => p.tag === 'tbody') !== null);
 
 /** The title of the nearest enclosing `CollapsiblePanel` (every Classic disclosure is a `details.table-details`). */
-function panelOf(node: HNode): string {
+export function panelOf(node: HNode): string {
   const details = closest(node, (p) => p.tag === 'details' && hasClass(p, 'table-details'));
   const title = details && findFirst(details, (n) => n.tag === 'summary');
   const heading = title && findFirst(title, (n) => /^h[2-4]$/.test(n.tag));

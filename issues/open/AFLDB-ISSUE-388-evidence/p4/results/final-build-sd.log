@@ -1,0 +1,13 @@
+=== /mnt/ssd/afldb-i388-p4-sd-20261211T1345Z start 2026-12-11T12:43:52Z
+HEAD cda41045e330f23817b80629feb56bd9126a64a6
+npm ci start 2026-12-11T12:44:55Z
+build start 2026-12-11T12:45:08Z design=stats-desk
+build end 2026-12-11T12:49:49Z BUILD_ID o4cU4Ez4EQ5qoTDRQPz8d
+site-design.build.json: {
+  "design": "stats-desk",
+  "source": "env-unready",
+  "readAt": "2026-12-11T12:45:09.627Z"
+}
+route-table lines: 171
+size: 5.2G
+DONE 2026-12-11T12:49:49Z

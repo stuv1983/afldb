@@ -1,0 +1,9 @@
+ISSUE-388 P4 S4a: another actor on the DEV host, 11 Dec 2026 (facts from the host, not interpreted)
+My design pw-live chains (three, in parallel, shadow candidate dirs /mnt/ssd/afldb-i388-p4-cand-20261211T1008Z-{fr,sd,ca}, logs ph-c-pw-live_<d>.log) started at 22:34 AEDT.
+At 22:46:53 AEDT all three logs end with "Terminated" (SIGTERM) and the chain wrappers I started were gone. I did not send that signal.
+Found afterwards, none of it started by me:
+- /mnt/ssd/afldb-i388-p4-kit/p4b.bundle (22:46:43 AEDT), heads claude/issue-388-p4 = 89d5074ae937ef699b2ae7866a005796cec0642d (my bundle was 34a3a72bf92aa00d649ba03f4759186e40afd994).
+- build-cand-rerun.log and build-ca-rerun.log: workspaces /mnt/ssd/afldb-i388-p4-cand-20261211T1147Z and /mnt/ssd/afldb-i388-p4-ca-20261211T1147Z built at 89d5074a (ca BUILD_ID Aunc--WDMWg0H9oXFNs9y, done 11:53:08Z).
+- Chains with double-quoted phase lists, logs ph-c2-pw-live_<d>.log, started 22:47:30 AEDT for fr and sd against MY workspaces (stamp 20261211T1008Z) and MY shadow dirs, and 22:54:26 for ca against the 1147Z build; later an html/css-bytes/classic-font-check chain with stamp 20261211T1147Z.
+- The listener on :3895 is now the 1147Z ca build and :3891 the 1147Z cand build; my 1008Z ca and cand servers are gone. :3892 (base), :3893 (fr 1008Z) and :3894 (sd 1008Z) are still my servers, and the other actor's pw-live runs are using :3893 and :3894.
+Effect: my partial design capture evidence for fr and sd (shadow out dirs) is being overwritten by that actor's runs; only the club-archive partial output survived (copied to reports/ui-evidence/2026-12-11-issue388-p4/live/club-archive-partial-34a3a72b). I stopped, ran nothing further on the design builds, and did not signal any process I did not start.

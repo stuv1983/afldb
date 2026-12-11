@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { RecordsIndexDesign } from '@/components/site-design/pages/RecordsIndexDesign';
 import { RECORD_CATEGORIES } from '@/db/queries/records';
 import { getSiteSettings } from '@/db/queries/site-settings';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const revalidate = 3600;
 
@@ -18,6 +20,15 @@ export const metadata: Metadata = pageMetadata({
 export default async function RecordsPage() {
   const categories = Object.values(RECORD_CATEGORIES);
   const settings = await getSiteSettings();
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <RecordsIndexDesign
+      design={design}
+      categories={categories}
+      intro={settings.pageIntros.records}
+    />
+  );
 
   return (
     <>

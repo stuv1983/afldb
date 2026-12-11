@@ -1,0 +1,58 @@
+=== /mnt/ssd/afldb-i388-p4-cand-20261211T1008Z start 2026-12-11T10:08:25Z
+HEAD 34a3a72bf92aa00d649ba03f4759186e40afd994
+npm ci start 2026-12-11T10:09:08Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-11T10:11:46Z design=db
+build end 2026-12-11T10:16:03Z BUILD_ID pVEAoWCjHu3pLzs3HwKhQ
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-11T10:11:47.313Z"
+}
+route-table lines: 171
+size: 3.6G
+DONE 2026-12-11T10:16:03Z
+
+=== /mnt/ssd/afldb-i388-p4-fr-20261211T1008Z start 2026-12-11T10:08:25Z
+HEAD 34a3a72bf92aa00d649ba03f4759186e40afd994
+npm ci start 2026-12-11T10:09:08Z
+build start 2026-12-11T10:09:21Z design=footy-record
+build end 2026-12-11T10:14:05Z BUILD_ID JTn_k0RpBF40C1XKha6Ei
+site-design.build.json: {
+  "design": "footy-record",
+  "source": "env-unready",
+  "readAt": "2026-12-11T10:09:21.765Z"
+}
+route-table lines: 171
+size: 5.1G
+DONE 2026-12-11T10:14:06Z
+
+=== /mnt/ssd/afldb-i388-p4-sd-20261211T1008Z start 2026-12-11T10:14:29Z
+HEAD 34a3a72bf92aa00d649ba03f4759186e40afd994
+npm ci start 2026-12-11T10:15:06Z
+build start 2026-12-11T10:15:21Z design=stats-desk
+build end 2026-12-11T10:19:52Z BUILD_ID SL7br1xZaQus90zUJ2x1v
+site-design.build.json: {
+  "design": "stats-desk",
+  "source": "env-unready",
+  "readAt": "2026-12-11T10:15:22.466Z"
+}
+route-table lines: 171
+size: 5.0G
+DONE 2026-12-11T10:19:52Z
+
+=== /mnt/ssd/afldb-i388-p4-ca-20261211T1008Z start 2026-12-11T10:16:10Z
+HEAD 34a3a72bf92aa00d649ba03f4759186e40afd994
+npm ci start 2026-12-11T10:16:50Z
+build start 2026-12-11T10:17:03Z design=club-archive
+build end 2026-12-11T10:21:47Z BUILD_ID HitFUBO6Au3KSTPE09l2C
+site-design.build.json: {
+  "design": "club-archive",
+  "source": "env-unready",
+  "readAt": "2026-12-11T10:17:04.267Z"
+}
+route-table lines: 171
+size: 5.3G
+DONE 2026-12-11T10:21:47Z
+

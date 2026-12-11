@@ -22,6 +22,7 @@ import {
 } from '../../src/lib/site-nav-model';
 import { SITE_LAYOUTS, SITE_THEMES } from '../../src/lib/site-settings';
 import { registerP3 } from './site-design-capture-p3';
+import { registerP4 } from './site-design-capture-p4';
 
 /**
  * AFLDB-ISSUE-388 plan 5.3 / 5.6: the visual evidence capture, one project per
@@ -2283,6 +2284,32 @@ test.describe('site design capture P2 (ISSUE-388)', () => {
 // cannot import this file back, so the helpers they borrow are handed over here. Registered last on purpose: the Classic
 // `[p3:classic]` test merges a `p3` section into the file the P2 Classic test above writes, so it must run after it.
 registerP3({
+  mode: MODE,
+  newCtx,
+  installHealthSink,
+  settle,
+  watch,
+  hydrationVerdict,
+  waitForConsentBanner,
+  expectConsentBannerPlacement,
+  viewport,
+  evidenceDir,
+  mergeJson,
+  countStray: COUNT_STRAY,
+  readRoutes,
+  aborted,
+  idleTimeouts: () => idleTimeouts,
+});
+
+// ---------------------------------------------------------------------------
+// P4 passes (AFLDB-ISSUE-388 P4; plan P4 6, 8 E3-E6 and E9, 10, 15)
+// ---------------------------------------------------------------------------
+//
+// Opt-in, driven by AFLDB_E2E_P4=1 (the kit also exports AFLDB_E2E_P2=1 and AFLDB_E2E_P3=1; the P4 tests are titled `[p4:`, so
+// `--grep "\[p4:"` selects only these). The passes live in site-design-capture-p4.ts (and -p4-tables.ts), which cannot import this
+// file back, so the same helpers as P3 are handed over here. Registered after P3 on purpose: the Classic `[p4:classic]` test merges
+// a `p4` section into the file the P2 Classic test writes and the `[p3:classic]` test extends, so it must run last.
+registerP4({
   mode: MODE,
   newCtx,
   installHealthSink,

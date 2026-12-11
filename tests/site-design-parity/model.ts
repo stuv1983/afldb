@@ -9,14 +9,25 @@ export type P2RouteId = 'home' | 'player-profile' | 'player-matches' | 'draft-in
 export type P3RouteId =
   | 'seasons-index' | 'season-year' | 'clubs-index' | 'club-hub' | 'club-compare'
   | 'venues-index' | 'venue' | 'coaches-index' | 'coach' | 'coach-compare';
-export type RouteId = P2RouteId | P3RouteId;
+/** The fourteen P4 routes (plan P4 section 0; the documented page id is the route id). */
+export type P4RouteId =
+  | 'records-index' | 'record-category' | 'records-after-siren' | 'records-coaches' | 'records-family'
+  | 'records-father-son' | 'records-first-kick-goal' | 'awards-index' | 'award' | 'award-season'
+  | 'brownlow-index' | 'brownlow-year' | 'hall-of-fame' | 'honour-team';
+export type RouteId = P2RouteId | P3RouteId | P4RouteId;
 export const P2_ROUTE_IDS: readonly P2RouteId[] = ['home', 'player-profile', 'player-matches', 'draft-index', 'draft-year'];
 export const P3_ROUTE_IDS: readonly P3RouteId[] = [
   'seasons-index', 'season-year', 'clubs-index', 'club-hub', 'club-compare',
   'venues-index', 'venue', 'coaches-index', 'coach', 'coach-compare',
 ];
-export const ROUTE_IDS: readonly RouteId[] = [...P2_ROUTE_IDS, ...P3_ROUTE_IDS];
+export const P4_ROUTE_IDS: readonly P4RouteId[] = [
+  'records-index', 'record-category', 'records-after-siren', 'records-coaches', 'records-family',
+  'records-father-son', 'records-first-kick-goal', 'awards-index', 'award', 'award-season',
+  'brownlow-index', 'brownlow-year', 'hall-of-fame', 'honour-team',
+];
+export const ROUTE_IDS: readonly RouteId[] = [...P2_ROUTE_IDS, ...P3_ROUTE_IDS, ...P4_ROUTE_IDS];
 export const isP3Route = (route: RouteId): route is P3RouteId => (P3_ROUTE_IDS as readonly string[]).includes(route);
+export const isP4Route = (route: RouteId): route is P4RouteId => (P4_ROUTE_IDS as readonly string[]).includes(route);
 
 /**
  * One statistic cell. `table` is `seasons`, `matches`, `career` or `picks`; `row` is the season, the match id, `career`
@@ -53,6 +64,40 @@ export type Extraction = {
   textLists: Record<string, { panel: string; names: string[] }>;
   /** The `meta[name=robots]` contents (busy compare state). */
   robots: string[];
+  /** P4 only: text cells, row links and card segments (Classic through the spec, a design through its hooks). */
+  p4?: P4Read;
+};
+
+/** What a P4 render adds to an extraction. Keys are `table|row|col` for cells and `table|row` for rows. */
+export type P4Read = {
+  /** Text-kind cell text, cleaned. */
+  texts: Record<string, string>;
+  /** Classic only: the `texts` keys compared by containment (a list-like cell), the rest by whitespace-free equality. */
+  contains: string[];
+  /** Text- or brownlow-kind cells that carry `data-not-recorded` (none may). */
+  textMarked: string[];
+  /** The `href` of every link in a row, sorted and unique. */
+  links: Record<string, string[]>;
+  /** Card rows: the title and meta segments Classic prints (Classic) or the whole row's visible text, whitespace removed (design). */
+  segments: Record<string, string[]>;
+};
+
+/** P4 facts a fixture declares beyond the shared ones (spot checks read back from Classic, never assumed). */
+export type P4Expect = {
+  /** Record boards: the ranked value column is `brownlow` (career Brownlow votes) or a `stat`. */
+  valueKind?: 'stat' | 'brownlow';
+  /** Positional row keys (Classic display order) for tables whose row id is not in the markup. */
+  rowIds?: Record<string, string[]>;
+  /** The number of JSON-LD objects Classic emits. */
+  jsonLd: number;
+  /** Exact Classic text of listed text-kind cells (`table|row|col`). */
+  texts?: Record<string, string>;
+  /** Exact Classic links of listed rows (`table|row`). */
+  links?: Record<string, string[]>;
+  /** Exact Classic segments of listed card, group or subtitle rows (`table|row`). */
+  segments?: Record<string, string[]>;
+  /** The page prints no "AFLDB Round" string (after-the-siren, record boards, nominations). */
+  noAflDbRound?: true;
 };
 
 /** A fixture: complete mock state for one route, the call the page receives, and the facts Classic must reproduce. */
@@ -80,6 +125,8 @@ export type Fixture = {
   notices?: string[];
   /** P3 club hub: the rows the lineage and era assertions read. */
   club?: ClubFacts;
+  /** P4: the extra facts the P4 harness checks. */
+  p4?: P4Expect;
   /** P3: the only statistic is a COUNT column typed `number` (never null), so no null cell can exist; the self-test then asks for a zero only. */
   countsOnly?: true;
 };

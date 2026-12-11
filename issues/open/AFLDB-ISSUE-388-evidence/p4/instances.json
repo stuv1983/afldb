@@ -1,0 +1,1866 @@
+{
+  "at": "2026-12-11T08:47:24.893Z",
+  "db": "afldb_dev",
+  "records": {
+    "categories": [
+      {
+        "key": "most-games",
+        "kind": "career",
+        "route": "/records/most-games",
+        "rows": 13363,
+        "null_value": 0,
+        "top": 442
+      },
+      {
+        "key": "most-goals",
+        "kind": "career",
+        "route": "/records/most-goals",
+        "rows": 9939,
+        "null_value": 0,
+        "top": 1360
+      },
+      {
+        "key": "most-finals",
+        "kind": "career",
+        "route": "/records/most-finals",
+        "rows": 4775,
+        "null_value": 0,
+        "top": 40
+      },
+      {
+        "key": "most-premierships",
+        "kind": "career",
+        "route": "/records/most-premierships",
+        "rows": 1613,
+        "null_value": 0,
+        "top": 7
+      },
+      {
+        "key": "most-brownlow-votes",
+        "kind": "career",
+        "route": "/records/most-brownlow-votes",
+        "rows": 4308,
+        "null_value": 0,
+        "top": 262
+      },
+      {
+        "key": "most-goals-in-a-game",
+        "kind": "single-match",
+        "route": "/records/most-goals-in-a-game",
+        "rows": 695499,
+        "null_value": 0,
+        "top": 18
+      },
+      {
+        "key": "most-disposals-in-a-game",
+        "kind": "single-match",
+        "route": "/records/most-disposals-in-a-game",
+        "rows": 446503,
+        "null_value": 248996,
+        "top": 54
+      },
+      {
+        "key": "most-goals-in-a-season",
+        "kind": "season",
+        "route": "/records/most-goals-in-a-season",
+        "rows": 58845,
+        "null_value": 0,
+        "top": 150
+      }
+    ],
+    "match_boards_top50": {
+      "most-goals-in-a-game": {
+        "rows": 50,
+        "round_types": {
+          "home_and_away": 50
+        },
+        "round_number_null": 0,
+        "first_non_home_and_away_rank": null,
+        "earliest_season_in_top50": 1919
+      },
+      "most-disposals-in-a-game": {
+        "rows": 50,
+        "round_types": {
+          "home_and_away": 49,
+          "qualifying_final": 1
+        },
+        "round_number_null": 1,
+        "first_non_home_and_away_rank": 32,
+        "earliest_season_in_top50": 1967
+      }
+    },
+    "unknown_category": "/records/not-a-record-zz",
+    "unknown_category_in_RECORD_CATEGORIES": true,
+    "filter_no_result": {
+      "url": "/records/most-goals?q=zzzzqx",
+      "players_matching_name": 0,
+      "alt": "/records/most-goals?value_min=5000",
+      "career_goals_ge_5000": 0
+    },
+    "filtered_with_rows": {
+      "club_slug": "collingwood",
+      "club_choices_career_most_goals": [
+        {
+          "slug": "st-kilda",
+          "players": 1194
+        },
+        {
+          "slug": "melbourne",
+          "players": 1088
+        },
+        {
+          "slug": "carlton",
+          "players": 978
+        },
+        {
+          "slug": "richmond",
+          "players": 960
+        },
+        {
+          "slug": "essendon",
+          "players": 954
+        }
+      ],
+      "career": {
+        "url": "/records/most-goals?club=collingwood",
+        "ranked_players_with_club": 944
+      },
+      "single_match": {
+        "url": "/records/most-goals-in-a-game?club=collingwood",
+        "rows_with_club_slug": 54570
+      },
+      "season": {
+        "url": "/records/most-goals-in-a-season?club=collingwood",
+        "rows_with_club_slug": 4509
+      }
+    },
+    "most_brownlow_votes_leader": {
+      "route_slug": "gary-ablett-4701",
+      "votes": 262
+    }
+  },
+  "first_kick_goal": {
+    "total": 334,
+    "linked": 334,
+    "unlinked": 0,
+    "rows_with_aside": 18,
+    "aside_seasons": [
+      2024,
+      2025,
+      2026
+    ],
+    "rows_no_aside_numeric_round_equal": 313,
+    "rows_no_aside_non_numeric_round": 1,
+    "rows_no_linked_match": 2,
+    "sample_with_aside": [
+      {
+        "id": 317,
+        "name": "Patrick Voss",
+        "season": 2024,
+        "round_raw": "7",
+        "match_id": 16465,
+        "match_round": 8,
+        "aside": "AFLDB Round 8",
+        "linked": true,
+        "player_route": "/players/patrick-voss-10252"
+      },
+      {
+        "id": 318,
+        "name": "Lachlan Sullivan",
+        "season": 2024,
+        "round_raw": "8",
+        "match_id": 16471,
+        "match_round": 9,
+        "aside": "AFLDB Round 9",
+        "linked": true,
+        "player_route": "/players/lachlan-sullivan-8375"
+      },
+      {
+        "id": 319,
+        "name": "Caiden Cleary",
+        "season": 2024,
+        "round_raw": "15",
+        "match_id": 16528,
+        "match_round": 16,
+        "aside": "AFLDB Round 16",
+        "linked": true,
+        "player_route": "/players/caiden-cleary-2453"
+      },
+      {
+        "id": 320,
+        "name": "Isaac Kako",
+        "season": 2025,
+        "round_raw": "1",
+        "match_id": 16626,
+        "match_round": 2,
+        "aside": "AFLDB Round 2",
+        "linked": true,
+        "player_route": "/players/isaac-kako-6080"
+      }
+    ],
+    "sample_no_aside_with_match": [
+      {
+        "id": 315,
+        "name": "Corey Warner",
+        "season": 2023,
+        "round_raw": "5",
+        "match_id": 16229,
+        "match_round": 5,
+        "aside": null,
+        "linked": true,
+        "player_route": "/players/corey-warner-3065"
+      },
+      {
+        "id": 316,
+        "name": "Ryan Maric",
+        "season": 2023,
+        "round_raw": "13",
+        "match_id": 16299,
+        "match_round": 13,
+        "aside": null,
+        "linked": true,
+        "player_route": "/players/ryan-maric-11585"
+      }
+    ],
+    "sample_no_linked_match": [
+      {
+        "id": 132,
+        "name": "Jason Heatley",
+        "season": 1995,
+        "round_raw": "4",
+        "match_id": null,
+        "match_round": null,
+        "aside": null,
+        "linked": true,
+        "player_route": "/players/jason-heatley-6839"
+      },
+      {
+        "id": 134,
+        "name": "Jeff Farmer",
+        "season": 1995,
+        "round_raw": "6",
+        "match_id": null,
+        "match_round": null,
+        "aside": null,
+        "linked": true,
+        "player_route": "/players/jeff-farmer-6908"
+      }
+    ],
+    "highlight_earliest": {
+      "id": 1,
+      "name": "Jack Kirby",
+      "season": 1911,
+      "round_raw": "11",
+      "match_id": 1103,
+      "match_round": 11,
+      "aside": null,
+      "linked": true,
+      "player_route": "/players/jack-kirby-6378",
+      "carries_aside": false
+    },
+    "highlight_latest": {
+      "id": 334,
+      "name": "Jay Polkinghorne",
+      "season": 2026,
+      "round_raw": "19",
+      "match_id": 17142,
+      "match_round": 20,
+      "aside": "AFLDB Round 20",
+      "linked": true,
+      "player_route": "/players/jay-polkinghorne-13316",
+      "carries_aside": true
+    },
+    "cross_route_players": [
+      {
+        "id": 317,
+        "name": "Patrick Voss",
+        "season": 2024,
+        "round_raw": "7",
+        "match_id": 16465,
+        "match_round": 8,
+        "aside": "AFLDB Round 8",
+        "linked": true,
+        "player_route": "/players/patrick-voss-10252",
+        "rn": 4292,
+        "prebuilt500": false
+      },
+      {
+        "id": 320,
+        "name": "Isaac Kako",
+        "season": 2025,
+        "round_raw": "1",
+        "match_id": 16626,
+        "match_round": 2,
+        "aside": "AFLDB Round 2",
+        "linked": true,
+        "player_route": "/players/isaac-kako-6080",
+        "rn": 5108,
+        "prebuilt500": false
+      },
+      {
+        "id": 319,
+        "name": "Caiden Cleary",
+        "season": 2024,
+        "round_raw": "15",
+        "match_id": 16528,
+        "match_round": 16,
+        "aside": "AFLDB Round 16",
+        "linked": true,
+        "player_route": "/players/caiden-cleary-2453",
+        "rn": 5859,
+        "prebuilt500": false
+      },
+      {
+        "id": 330,
+        "name": "Cooper Trembath",
+        "season": 2025,
+        "round_raw": "22",
+        "match_id": 16808,
+        "match_round": 23,
+        "aside": "AFLDB Round 23",
+        "linked": true,
+        "player_route": "/players/cooper-trembath-3054",
+        "rn": 6004,
+        "prebuilt500": false
+      }
+    ],
+    "empty_filter": {
+      "url": "/records/first-kick-goal?q=zzzzqx",
+      "rows_matching": 0
+    },
+    "club_filter_choices": [
+      {
+        "slug": "geelong",
+        "rows": 35,
+        "url": "/records/first-kick-goal?club=geelong"
+      },
+      {
+        "slug": "essendon",
+        "rows": 31,
+        "url": "/records/first-kick-goal?club=essendon"
+      },
+      {
+        "slug": "melbourne",
+        "rows": 27,
+        "url": "/records/first-kick-goal?club=melbourne"
+      }
+    ]
+  },
+  "after_the_siren": {
+    "players_total": 111,
+    "attempts_board_rows": 50,
+    "goals_board_rows": 50,
+    "attempts_board_rows_with_null_match_or_opponent": [
+      "/players/jack-riewoldt-6510",
+      "/players/ed-langdon-4023"
+    ],
+    "goals_board_rows_with_null_match_or_opponent": [
+      "/players/jack-riewoldt-6510",
+      "/players/ed-langdon-4023",
+      "/players/kerry-good-8185"
+    ],
+    "attempts_board_no_match_count": 1,
+    "attempts_board_no_opponent_count": 0,
+    "flagged_detail": [
+      {
+        "player": "/players/jack-riewoldt-6510",
+        "first_attempt_match_null": false,
+        "first_attempt_opponent_null": false,
+        "last_attempt_match_null": true,
+        "last_attempt_opponent_null": false,
+        "first_goal_match_null": true,
+        "first_goal_opponent_null": false,
+        "last_goal_match_null": true
+      },
+      {
+        "player": "/players/ed-langdon-4023",
+        "first_attempt_match_null": true,
+        "first_attempt_opponent_null": false,
+        "last_attempt_match_null": true,
+        "last_attempt_opponent_null": false,
+        "first_goal_match_null": true,
+        "first_goal_opponent_null": false,
+        "last_goal_match_null": true
+      },
+      {
+        "player": "/players/jack-riewoldt-6510",
+        "first_attempt_match_null": false,
+        "first_attempt_opponent_null": false,
+        "last_attempt_match_null": true,
+        "last_attempt_opponent_null": false,
+        "first_goal_match_null": true,
+        "first_goal_opponent_null": false,
+        "last_goal_match_null": true
+      },
+      {
+        "player": "/players/ed-langdon-4023",
+        "first_attempt_match_null": true,
+        "first_attempt_opponent_null": false,
+        "last_attempt_match_null": true,
+        "last_attempt_opponent_null": false,
+        "first_goal_match_null": true,
+        "first_goal_opponent_null": false,
+        "last_goal_match_null": true
+      },
+      {
+        "player": "/players/kerry-good-8185",
+        "first_attempt_match_null": true,
+        "first_attempt_opponent_null": false,
+        "last_attempt_match_null": true,
+        "last_attempt_opponent_null": false,
+        "first_goal_match_null": true,
+        "first_goal_opponent_null": false,
+        "last_goal_match_null": true
+      }
+    ]
+  },
+  "records_coaches": {
+    "coaches_total": 386,
+    "zero_game_coaches_total": 3,
+    "games_board": {
+      "rows": 50,
+      "win_pct_null": 0,
+      "win_pct_zero": 0
+    },
+    "win_pct_board_min50": {
+      "rows": 50,
+      "win_pct_null": 0,
+      "win_pct_zero": 0,
+      "lowest_in_board": 55.494505494505496
+    }
+  },
+  "records_family": {
+    "families": 351,
+    "players": 704
+  },
+  "records_father_son": {
+    "pairs": 127,
+    "one_side_unlinked": 31,
+    "both_linked": 96,
+    "combined_games_null": 31
+  },
+  "awards": {
+    "all": [
+      {
+        "slug": "aflca-best-young-player",
+        "name": "AFLCA Best Young Player",
+        "category": "award",
+        "first_season": 2003,
+        "last_season": 2025,
+        "winners": 24,
+        "seasons": 23,
+        "votes_recorded": 0,
+        "votes_null": 24,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/aflca-best-young-player"
+      },
+      {
+        "slug": "aflca-champion",
+        "name": "AFLCA Champion",
+        "category": "award",
+        "first_season": 2003,
+        "last_season": 2025,
+        "winners": 26,
+        "seasons": 23,
+        "votes_recorded": 0,
+        "votes_null": 26,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/aflca-champion"
+      },
+      {
+        "slug": "aflpa-best-first-year-player",
+        "name": "AFLPA Best First-Year Player",
+        "category": "award",
+        "first_season": 1998,
+        "last_season": 2025,
+        "winners": 28,
+        "seasons": 28,
+        "votes_recorded": 0,
+        "votes_null": 28,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/aflpa-best-first-year-player"
+      },
+      {
+        "slug": "all-australian-squad",
+        "name": "All-Australian 40-Man Squad",
+        "category": "award",
+        "first_season": 2007,
+        "last_season": 2025,
+        "winners": 358,
+        "seasons": 19,
+        "votes_recorded": 0,
+        "votes_null": 358,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/all-australian-squad"
+      },
+      {
+        "slug": "anzac-medal",
+        "name": "Anzac Medal",
+        "category": "award",
+        "first_season": 1995,
+        "last_season": 2025,
+        "winners": 30,
+        "seasons": 30,
+        "votes_recorded": 0,
+        "votes_null": 30,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/anzac-medal"
+      },
+      {
+        "slug": "brett-kirk-medal",
+        "name": "Brett Kirk Medal",
+        "category": "award",
+        "first_season": 2012,
+        "last_season": 2025,
+        "winners": 28,
+        "seasons": 14,
+        "votes_recorded": 0,
+        "votes_null": 28,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/brett-kirk-medal"
+      },
+      {
+        "slug": "brownlow-medal",
+        "name": "Brownlow Medal",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 53,
+        "seasons": 46,
+        "votes_recorded": 53,
+        "votes_null": 0,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/brownlow-medal"
+      },
+      {
+        "slug": "coleman",
+        "name": "Coleman Medal",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 46,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 46,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/coleman"
+      },
+      {
+        "slug": "gardiner-medal",
+        "name": "Gardiner Medal",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 1999,
+        "winners": 21,
+        "seasons": 19,
+        "votes_recorded": 0,
+        "votes_null": 21,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/gardiner-medal"
+      },
+      {
+        "slug": "gary-ayres-award",
+        "name": "Gary Ayres Award",
+        "category": "award",
+        "first_season": 2016,
+        "last_season": 2025,
+        "winners": 10,
+        "seasons": 10,
+        "votes_recorded": 0,
+        "votes_null": 10,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/gary-ayres-award"
+      },
+      {
+        "slug": "geoff-christian-medal",
+        "name": "Geoff Christian Medal",
+        "category": "award",
+        "first_season": 1999,
+        "last_season": 2025,
+        "winners": 27,
+        "seasons": 26,
+        "votes_recorded": 0,
+        "votes_null": 27,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/geoff-christian-medal"
+      },
+      {
+        "slug": "glendinning-allan-medal",
+        "name": "Glendinning–Allan Medal",
+        "category": "award",
+        "first_season": 1995,
+        "last_season": 2025,
+        "winners": 64,
+        "seasons": 31,
+        "votes_recorded": 0,
+        "votes_null": 64,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/glendinning-allan-medal"
+      },
+      {
+        "slug": "goal-of-the-year",
+        "name": "Goal of the Year",
+        "category": "award",
+        "first_season": 1976,
+        "last_season": 2025,
+        "winners": 56,
+        "seasons": 50,
+        "votes_recorded": 0,
+        "votes_null": 56,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/goal-of-the-year"
+      },
+      {
+        "slug": "hunter-harrison-medal",
+        "name": "Hunter Harrison Medal",
+        "category": "award",
+        "first_season": 1992,
+        "last_season": 2025,
+        "winners": 35,
+        "seasons": 32,
+        "votes_recorded": 0,
+        "votes_null": 35,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/hunter-harrison-medal"
+      },
+      {
+        "slug": "liston-trophy",
+        "name": "J.J. Liston Trophy",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 56,
+        "seasons": 44,
+        "votes_recorded": 0,
+        "votes_null": 56,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/liston-trophy"
+      },
+      {
+        "slug": "larke-medal",
+        "name": "Larke Medal",
+        "category": "award",
+        "first_season": 1976,
+        "last_season": 2025,
+        "winners": 52,
+        "seasons": 48,
+        "votes_recorded": 0,
+        "votes_null": 52,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/larke-medal"
+      },
+      {
+        "slug": "aflpa-mvp",
+        "name": "Leigh Matthews Trophy",
+        "category": "award",
+        "first_season": 1982,
+        "last_season": 2025,
+        "winners": 45,
+        "seasons": 44,
+        "votes_recorded": 0,
+        "votes_null": 45,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/aflpa-mvp"
+      },
+      {
+        "slug": "magarey-medal",
+        "name": "Magarey Medal",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 53,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 53,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/magarey-medal"
+      },
+      {
+        "slug": "marcus-ashcroft-medal",
+        "name": "Marcus Ashcroft Medal",
+        "category": "award",
+        "first_season": 2011,
+        "last_season": 2025,
+        "winners": 29,
+        "seasons": 15,
+        "votes_recorded": 0,
+        "votes_null": 29,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/marcus-ashcroft-medal"
+      },
+      {
+        "slug": "mark-of-the-year",
+        "name": "Mark of the Year",
+        "category": "award",
+        "first_season": 1970,
+        "last_season": 2025,
+        "winners": 63,
+        "seasons": 56,
+        "votes_recorded": 0,
+        "votes_null": 63,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/mark-of-the-year"
+      },
+      {
+        "slug": "morrish-medal",
+        "name": "Morrish Medal",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 54,
+        "seasons": 45,
+        "votes_recorded": 0,
+        "votes_null": 54,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/morrish-medal"
+      },
+      {
+        "slug": "norm-smith-medal",
+        "name": "Norm Smith Medal",
+        "category": "award",
+        "first_season": 1979,
+        "last_season": 2025,
+        "winners": 48,
+        "seasons": 47,
+        "votes_recorded": 0,
+        "votes_null": 48,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/norm-smith-medal"
+      },
+      {
+        "slug": "rising-star",
+        "name": "Rising Star Award",
+        "category": "award",
+        "first_season": 1993,
+        "last_season": 2025,
+        "winners": 33,
+        "seasons": 33,
+        "votes_recorded": 29,
+        "votes_null": 4,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 766,
+        "route": "/awards/rising-star"
+      },
+      {
+        "slug": "sandover-medal",
+        "name": "Sandover Medal",
+        "category": "award",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 47,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 47,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/sandover-medal"
+      },
+      {
+        "slug": "showdown-medal",
+        "name": "Showdown Medal",
+        "category": "award",
+        "first_season": 1997,
+        "last_season": 2025,
+        "winners": 58,
+        "seasons": 29,
+        "votes_recorded": 0,
+        "votes_null": 58,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/showdown-medal"
+      },
+      {
+        "slug": "bf-sydney",
+        "name": "Bob Skilton Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 46,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 46,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-sydney"
+      },
+      {
+        "slug": "bf-brisbane-bears",
+        "name": "Brisbane Bears Club Champion",
+        "category": "club_best_and_fairest",
+        "first_season": 1987,
+        "last_season": 1996,
+        "winners": 11,
+        "seasons": 10,
+        "votes_recorded": 0,
+        "votes_null": 11,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-brisbane-bears"
+      },
+      {
+        "slug": "bf-geelong",
+        "name": "Carji Greeves Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 48,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 48,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-geelong"
+      },
+      {
+        "slug": "bf-western-bulldogs",
+        "name": "Charles Sutton Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 47,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 47,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-western-bulldogs"
+      },
+      {
+        "slug": "bf-collingwood",
+        "name": "Copeland Trophy",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 48,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 48,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-collingwood"
+      },
+      {
+        "slug": "bf-fremantle",
+        "name": "Doig Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1995,
+        "last_season": 2025,
+        "winners": 31,
+        "seasons": 31,
+        "votes_recorded": 0,
+        "votes_null": 31,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-fremantle"
+      },
+      {
+        "slug": "bf-gold-coast",
+        "name": "Gold Coast Suns Club Champion",
+        "category": "club_best_and_fairest",
+        "first_season": 2011,
+        "last_season": 2025,
+        "winners": 15,
+        "seasons": 15,
+        "votes_recorded": 0,
+        "votes_null": 15,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-gold-coast"
+      },
+      {
+        "slug": "bf-richmond",
+        "name": "Jack Dyer Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 46,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 46,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-richmond"
+      },
+      {
+        "slug": "bf-port-adelaide",
+        "name": "John Cahill Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1997,
+        "last_season": 2025,
+        "winners": 30,
+        "seasons": 29,
+        "votes_recorded": 0,
+        "votes_null": 30,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-port-adelaide"
+      },
+      {
+        "slug": "bf-carlton",
+        "name": "John Nicholls Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 48,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 48,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-carlton"
+      },
+      {
+        "slug": "bf-west-coast",
+        "name": "John Worsfold Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1987,
+        "last_season": 2025,
+        "winners": 40,
+        "seasons": 39,
+        "votes_recorded": 0,
+        "votes_null": 40,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-west-coast"
+      },
+      {
+        "slug": "bf-melbourne",
+        "name": "Keith 'Bluey' Truscott Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 47,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 47,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-melbourne"
+      },
+      {
+        "slug": "bf-greater-western-sydney",
+        "name": "Kevin Sheedy Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 2012,
+        "last_season": 2025,
+        "winners": 15,
+        "seasons": 14,
+        "votes_recorded": 0,
+        "votes_null": 15,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-greater-western-sydney"
+      },
+      {
+        "slug": "bf-adelaide",
+        "name": "Malcolm Blight Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1991,
+        "last_season": 2025,
+        "winners": 37,
+        "seasons": 35,
+        "votes_recorded": 0,
+        "votes_null": 37,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-adelaide"
+      },
+      {
+        "slug": "bf-brisbane",
+        "name": "Merrett-Murray Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1997,
+        "last_season": 2025,
+        "winners": 34,
+        "seasons": 29,
+        "votes_recorded": 0,
+        "votes_null": 34,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-brisbane"
+      },
+      {
+        "slug": "bf-fitzroy",
+        "name": "Mitchell Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 1996,
+        "winners": 17,
+        "seasons": 17,
+        "votes_recorded": 0,
+        "votes_null": 17,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-fitzroy"
+      },
+      {
+        "slug": "bf-hawthorn",
+        "name": "Peter Crimmins Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 47,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 47,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-hawthorn"
+      },
+      {
+        "slug": "bf-north-melbourne",
+        "name": "Syd Barker Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 51,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 51,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-north-melbourne"
+      },
+      {
+        "slug": "bf-st-kilda",
+        "name": "Trevor Barker Award",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 47,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 47,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-st-kilda"
+      },
+      {
+        "slug": "bf-essendon",
+        "name": "W.S. Crichton Medal",
+        "category": "club_best_and_fairest",
+        "first_season": 1980,
+        "last_season": 2025,
+        "winners": 47,
+        "seasons": 46,
+        "votes_recorded": 0,
+        "votes_null": 47,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/bf-essendon"
+      },
+      {
+        "slug": "national-draft-pick-1",
+        "name": "National Draft Pick #1",
+        "category": "draft_pick",
+        "first_season": 1981,
+        "last_season": 2025,
+        "winners": 42,
+        "seasons": 42,
+        "votes_recorded": 0,
+        "votes_null": 42,
+        "season_null": 0,
+        "positions": 0,
+        "nominations": 0,
+        "route": "/awards/national-draft-pick-1"
+      },
+      {
+        "slug": "22-under-22",
+        "name": "22 Under 22 Team",
+        "category": "honour_team",
+        "first_season": 2012,
+        "last_season": 2026,
+        "winners": 330,
+        "seasons": 15,
+        "votes_recorded": 0,
+        "votes_null": 330,
+        "season_null": 0,
+        "positions": 330,
+        "nominations": 0,
+        "route": "/awards/22-under-22"
+      },
+      {
+        "slug": "all-australian",
+        "name": "All-Australian Team",
+        "category": "honour_team",
+        "first_season": 1953,
+        "last_season": 2025,
+        "winners": 1244,
+        "seasons": 53,
+        "votes_recorded": 0,
+        "votes_null": 1244,
+        "season_null": 0,
+        "positions": 760,
+        "nominations": 0,
+        "route": "/awards/all-australian"
+      }
+    ],
+    "brownlow_medal_redirect": {
+      "url": "/awards/brownlow-medal",
+      "expect": "308 -> /brownlow"
+    },
+    "unknown_slug": "/awards/not-an-award-zz",
+    "filter_no_result": {
+      "url": "/awards/rising-star?q=zzzzqx",
+      "winners_matching": 0
+    },
+    "mixed_votes": [
+      {
+        "slug": "rising-star",
+        "recorded": 29,
+        "null": 4
+      }
+    ],
+    "no_votes_at_all": [
+      {
+        "slug": "aflca-best-young-player",
+        "winners": 24,
+        "null": 24
+      },
+      {
+        "slug": "aflca-champion",
+        "winners": 26,
+        "null": 26
+      },
+      {
+        "slug": "aflpa-best-first-year-player",
+        "winners": 28,
+        "null": 28
+      },
+      {
+        "slug": "all-australian-squad",
+        "winners": 358,
+        "null": 358
+      }
+    ],
+    "honour_team_awards": [
+      {
+        "slug": "22-under-22",
+        "winners": 330,
+        "seasons": 15,
+        "positions": 330
+      },
+      {
+        "slug": "all-australian",
+        "winners": 1244,
+        "seasons": 53,
+        "positions": 760
+      }
+    ]
+  },
+  "rising_star": {
+    "seasons_total": 34,
+    "first": 1993,
+    "last": 2026,
+    "short_shown_stats_with_null_cells": [],
+    "full_shown_stats": [
+      {
+        "season": 2025,
+        "nominations": 24,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 0,
+        "winners": 1
+      },
+      {
+        "season": 2026,
+        "nominations": 23,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 16,
+        "round_null": 0,
+        "stat_line_null": 2,
+        "ineligible": 1,
+        "winners": 0
+      }
+    ],
+    "seasons_with_null_round": [],
+    "seasons_with_null_stat_line": [
+      {
+        "season": 2013,
+        "nominations": 23,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 8,
+        "round_null": 0,
+        "stat_line_null": 1,
+        "ineligible": 0,
+        "winners": 1
+      },
+      {
+        "season": 2026,
+        "nominations": 23,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 16,
+        "round_null": 0,
+        "stat_line_null": 2,
+        "ineligible": 1,
+        "winners": 0
+      }
+    ],
+    "seasons_with_ineligible": [
+      {
+        "season": 2010,
+        "nominations": 22,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 2,
+        "winners": 1
+      },
+      {
+        "season": 2022,
+        "nominations": 23,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 1,
+        "winners": 1
+      },
+      {
+        "season": 2023,
+        "nominations": 24,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 3,
+        "winners": 1
+      },
+      {
+        "season": 2024,
+        "nominations": 25,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 2,
+        "winners": 1
+      }
+    ],
+    "shown_stats_distribution": {
+      "8": 34
+    },
+    "seasons_with_null_cells": [
+      {
+        "season": 2013,
+        "nominations": 23,
+        "shown_stats": 8,
+        "null_cells": 8,
+        "stat_line_null": 1
+      },
+      {
+        "season": 2026,
+        "nominations": 23,
+        "shown_stats": 8,
+        "null_cells": 16,
+        "stat_line_null": 2
+      }
+    ],
+    "earliest_season_shown": [
+      {
+        "season": 1993,
+        "nominations": 22,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 0,
+        "winners": 1
+      },
+      {
+        "season": 1994,
+        "nominations": 24,
+        "shown_stats": 8,
+        "shown_missing": [],
+        "null_cells": 0,
+        "round_null": 0,
+        "stat_line_null": 0,
+        "ineligible": 0,
+        "winners": 1
+      }
+    ],
+    "nominations_round_null_total": 0,
+    "nominations_stat_line_null_total": 3,
+    "empty_season_404": {
+      "url": "/awards/rising-star/1900",
+      "nominations": 0,
+      "award_winner_rows": 0
+    }
+  },
+  "award_seasons": {
+    "honour_team_award": {
+      "slug": "22-under-22",
+      "with_positions": [
+        {
+          "season": 2026,
+          "members": 22,
+          "positions": 22,
+          "route": "/awards/22-under-22/2026"
+        },
+        {
+          "season": 2025,
+          "members": 22,
+          "positions": 22,
+          "route": "/awards/22-under-22/2025"
+        },
+        {
+          "season": 2024,
+          "members": 22,
+          "positions": 22,
+          "route": "/awards/22-under-22/2024"
+        }
+      ]
+    },
+    "plain_award": {
+      "slug": "aflca-best-young-player",
+      "latest": [
+        {
+          "season": 2025,
+          "members": 1,
+          "positions": 0,
+          "route": "/awards/aflca-best-young-player/2025"
+        },
+        {
+          "season": 2024,
+          "members": 1,
+          "positions": 0,
+          "route": "/awards/aflca-best-young-player/2024"
+        }
+      ]
+    },
+    "brownlow_medal_redirect": {
+      "url": "/awards/brownlow-medal/2003",
+      "expect": "308 -> /brownlow/2003"
+    },
+    "empty_season_404_plain": {
+      "url": "/awards/aflca-best-young-player/1800",
+      "rows": 0
+    }
+  },
+  "brownlow": {
+    "accepted_years_with_votes": 99,
+    "first_year": 1924,
+    "last_year": 2026,
+    "winners_rows_total": 113,
+    "winners_with_no_club_slug": [],
+    "winners_shared_seasons": [
+      {
+        "season": 1930,
+        "winners": 3
+      },
+      {
+        "season": 1940,
+        "winners": 2
+      },
+      {
+        "season": 1949,
+        "winners": 2
+      },
+      {
+        "season": 1952,
+        "winners": 2
+      },
+      {
+        "season": 1959,
+        "winners": 2
+      },
+      {
+        "season": 1965,
+        "winners": 2
+      },
+      {
+        "season": 1981,
+        "winners": 2
+      },
+      {
+        "season": 1986,
+        "winners": 2
+      },
+      {
+        "season": 1987,
+        "winners": 2
+      },
+      {
+        "season": 1996,
+        "winners": 2
+      },
+      {
+        "season": 2003,
+        "winners": 3
+      },
+      {
+        "season": 2012,
+        "winners": 2
+      }
+    ],
+    "winners_club_filters": [
+      {
+        "slug": "collingwood",
+        "winners": 10,
+        "url": "/brownlow?club=collingwood"
+      },
+      {
+        "slug": "st-kilda",
+        "winners": 10,
+        "url": "/brownlow?club=st-kilda"
+      },
+      {
+        "slug": "footscray",
+        "winners": 9,
+        "url": "/brownlow?club=footscray"
+      },
+      {
+        "slug": "south-melbourne",
+        "winners": 9,
+        "url": "/brownlow?club=south-melbourne"
+      }
+    ],
+    "winners_empty_filter": {
+      "url": "/brownlow?q=zzzzqx",
+      "rows": 0
+    },
+    "leaders_total": 4308,
+    "leaders_medals_null": 0,
+    "leaders_empty_filters": [
+      {
+        "url": "/brownlow?lq=zzzzqx",
+        "rows": 0
+      },
+      {
+        "url": "/brownlow?lmedals_min=10",
+        "rows": 0
+      }
+    ],
+    "leaders_medals_zero": {
+      "total": 4216,
+      "in_top50_shown": 21,
+      "first_three": [
+        {
+          "pos": 3,
+          "player": "marcus-bontempelli-9025",
+          "votes": 247,
+          "games": 282
+        },
+        {
+          "pos": 7,
+          "player": "scott-pendlebury-11724",
+          "votes": 230,
+          "games": 442
+        },
+        {
+          "pos": 10,
+          "player": "joel-selwood-7423",
+          "votes": 214,
+          "games": 355
+        }
+      ],
+      "filter_url": "/brownlow?lmedals_max=0"
+    },
+    "year_2003": {
+      "row": {
+        "season": 2003,
+        "rows": 203,
+        "winners": 3,
+        "ineligible": 0,
+        "games_null": 0,
+        "games_zero": 0,
+        "vote_rank_null": 0
+      },
+      "winners": [
+        "nathan-buckley-9773",
+        "adam-goodes-35",
+        "mark-ricciuto-9127"
+      ],
+      "route": "/brownlow/2003"
+    },
+    "year_1924": {
+      "season": 1924,
+      "rows": 37,
+      "winners": 1,
+      "ineligible": 0,
+      "games_null": 0,
+      "games_zero": 0,
+      "vote_rank_null": 0
+    },
+    "years_with_ineligible": [
+      {
+        "season": 1996,
+        "rows": 208,
+        "winners": 2,
+        "ineligible": 1,
+        "games_null": 0,
+        "games_zero": 0,
+        "vote_rank_null": 0
+      },
+      {
+        "season": 1997,
+        "rows": 217,
+        "winners": 1,
+        "ineligible": 1,
+        "games_null": 0,
+        "games_zero": 0,
+        "vote_rank_null": 0
+      },
+      {
+        "season": 2012,
+        "rows": 216,
+        "winners": 2,
+        "ineligible": 1,
+        "games_null": 0,
+        "games_zero": 0,
+        "vote_rank_null": 0
+      },
+      {
+        "season": 2026,
+        "rows": 183,
+        "winners": 1,
+        "ineligible": 14,
+        "games_null": 0,
+        "games_zero": 0,
+        "vote_rank_null": 0
+      },
+      {
+        "season": 1996,
+        "rows": 208,
+        "winners": 2,
+        "ineligible": 1,
+        "games_null": 0,
+        "games_zero": 0,
+        "vote_rank_null": 0
+      }
+    ],
+    "years_with_games_null": [],
+    "years_with_games_zero": [],
+    "years_with_vote_rank_null": [],
+    "years_no_winner_row": [],
+    "states_not_applicable_404": [
+      1942,
+      1943,
+      1944,
+      1945
+    ],
+    "states_pending_404": [],
+    "empty_year_404_pre1924": {
+      "url": "/brownlow/1900",
+      "note": "parseSeason ok; no accepted rows"
+    }
+  },
+  "hall_of_fame": {
+    "total": 343,
+    "linked": 245,
+    "removed": 2,
+    "category_null": 0,
+    "inducted_null": 45,
+    "q_empty": 0,
+    "categories": [
+      {
+        "category": "player",
+        "n": 276
+      },
+      {
+        "category": "administrator",
+        "n": 16
+      },
+      {
+        "category": "umpire",
+        "n": 15
+      },
+      {
+        "category": "coach",
+        "n": 13
+      }
+    ],
+    "empty_filter_url": "/hall-of-fame?q=zzzzqx"
+  },
+  "honour_teams": {
+    "all": [
+      {
+        "team_name": "AFL/VFL Team of the Century",
+        "members": 22,
+        "linked": 21,
+        "positions": 22,
+        "slug": "afl-vfl-team-of-the-century",
+        "route": "/honour-teams/afl-vfl-team-of-the-century"
+      },
+      {
+        "team_name": "Greek Team of the Century",
+        "members": 20,
+        "linked": 19,
+        "positions": 20,
+        "slug": "greek-team-of-the-century",
+        "route": "/honour-teams/greek-team-of-the-century"
+      },
+      {
+        "team_name": "Indigenous Team of the Century",
+        "members": 24,
+        "linked": 18,
+        "positions": 24,
+        "slug": "indigenous-team-of-the-century",
+        "route": "/honour-teams/indigenous-team-of-the-century"
+      },
+      {
+        "team_name": "Italian Team of the Century",
+        "members": 23,
+        "linked": 22,
+        "positions": 23,
+        "slug": "italian-team-of-the-century",
+        "route": "/honour-teams/italian-team-of-the-century"
+      },
+      {
+        "team_name": "Queensland Team of the 20th Century",
+        "members": 24,
+        "linked": 8,
+        "positions": 24,
+        "slug": "queensland-team-of-the-20th-century",
+        "route": "/honour-teams/queensland-team-of-the-20th-century"
+      }
+    ],
+    "unknown_slug": "/honour-teams/not-a-team-zz"
+  },
+  "player_brownlow_states": {
+    "complete_with_votes": {
+      "rows": 16303,
+      "players": 4308,
+      "candidates": [
+        {
+          "route": "/players/scott-pendlebury-11724",
+          "rn": 1,
+          "season": 2007,
+          "season_status": "complete",
+          "prebuilt500": true
+        },
+        {
+          "route": "/players/scott-pendlebury-11724",
+          "rn": 1,
+          "season": 2008,
+          "season_status": "complete",
+          "prebuilt500": true
+        },
+        {
+          "route": "/players/scott-pendlebury-11724",
+          "rn": 1,
+          "season": 2009,
+          "season_status": "complete",
+          "prebuilt500": true
+        }
+      ]
+    },
+    "complete_zero_votes": {
+      "rows": 32989,
+      "players": 10252,
+      "candidates": [
+        {
+          "route": "/players/scott-pendlebury-11724",
+          "rn": 1,
+          "season": 2006,
+          "season_status": "complete",
+          "prebuilt500": true
+        },
+        {
+          "route": "/players/brent-harvey-2164",
+          "rn": 2,
+          "season": 1997,
+          "season_status": "complete",
+          "prebuilt500": true
+        },
+        {
+          "route": "/players/brent-harvey-2164",
+          "rn": 2,
+          "season": 1996,
+          "season_status": "complete",
+          "prebuilt500": true
+        }
+      ]
+    },
+    "not_applicable": {
+      "rows": 9553,
+      "players": 3767,
+      "candidates": [
+        {
+          "route": "/players/dick-reynolds-3786",
+          "rn": 65,
+          "season": 1944,
+          "season_status": "complete",
+          "prebuilt500": true
+        },
+        {
+          "route": "/players/dick-reynolds-3786",
+          "rn": 65,
+          "season": 1942,
+          "season_status": "complete",
+          "prebuilt500": true
+        },
+        {
+          "route": "/players/dick-reynolds-3786",
+          "rn": 65,
+          "season": 1943,
+          "season_status": "complete",
+          "prebuilt500": true
+        }
+      ]
+    }
+  },
+  "player_brownlow_states_absent_on_dev": [
+    "not_collected",
+    "pending_in_complete_season",
+    "pending_other_season",
+    "complete_null_votes"
+  ],
+  "p4_i_15_control": {
+    "route": "/players/martin-leslie-9175",
+    "exists": true
+  },
+  "cold": [
+    {
+      "route_slug": "lachlan-murphy-8371",
+      "rn": 2025,
+      "games": 120,
+      "brownlow_votes": 0
+    },
+    {
+      "route_slug": "haydn-bunton-5744",
+      "rn": 2026,
+      "games": 119,
+      "brownlow_votes": 122
+    },
+    {
+      "route_slug": "darrel-baldock-3311",
+      "rn": 2027,
+      "games": 119,
+      "brownlow_votes": 72
+    },
+    {
+      "route_slug": "fred-goldsmith-4568",
+      "rn": 2028,
+      "games": 119,
+      "brownlow_votes": 52
+    },
+    {
+      "route_slug": "jock-cordner-7275",
+      "rn": 2029,
+      "games": 119,
+      "brownlow_votes": 44
+    },
+    {
+      "route_slug": "paul-harrison-10297",
+      "rn": 2030,
+      "games": 119,
+      "brownlow_votes": 17
+    },
+    {
+      "route_slug": "john-chick-7481",
+      "rn": 2031,
+      "games": 119,
+      "brownlow_votes": 16
+    },
+    {
+      "route_slug": "rod-vernon-11192",
+      "rn": 2032,
+      "games": 119,
+      "brownlow_votes": 16
+    },
+    {
+      "route_slug": "chris-yarran-2814",
+      "rn": 2033,
+      "games": 119,
+      "brownlow_votes": 10
+    },
+    {
+      "route_slug": "kevin-mcmahon-8258",
+      "rn": 2034,
+      "games": 119,
+      "brownlow_votes": 6
+    },
+    {
+      "route_slug": "leo-ryan-8605",
+      "rn": 2035,
+      "games": 119,
+      "brownlow_votes": 6
+    },
+    {
+      "route_slug": "daniel-pratt-3248",
+      "rn": 2036,
+      "games": 119,
+      "brownlow_votes": 4
+    }
+  ]
+}

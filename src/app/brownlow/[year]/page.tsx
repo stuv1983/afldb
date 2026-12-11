@@ -6,10 +6,12 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { JsonLd } from '@/components/JsonLd';
 import { SortableTable } from '@/components/SortableTable';
+import { BrownlowYearDesign } from '@/components/site-design/pages/BrownlowYearDesign';
 import { getBrownlowSeasonCount, getPublishedBrownlowSeasons } from '@/db/queries/brownlow';
 import { formatNumber, playerPath, seasonPath } from '@/lib/format';
 import { parseSeason } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { itemListSchema } from '@/lib/structured-data';
 
 export const revalidate = 3600;
@@ -72,6 +74,30 @@ export default async function BrownlowYearPage({
   // 2003 was shared by Buckley, Goodes and Ricciuto, and several earlier
   // counts were shared too. Taking the first winner named only one of them.
   const winners = rows.filter((r) => r.isWinner);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <BrownlowYearDesign
+      design={design}
+      year={parsed}
+      rows={rows}
+      winners={winners}
+      itemList={itemListSchema({
+        name: `${parsed} Brownlow Medal vote count`,
+        path: `/brownlow/${parsed}`,
+        description: `Every player to poll a Brownlow Medal vote in ${parsed}, by vote total.`,
+        items: rows.map((r) => ({
+          name: r.displayName,
+          path: playerPath(r.slug, r.playerId),
+        })),
+      })}
+      breadcrumbs={[
+        { label: 'Awards', href: '/awards' },
+        { label: 'Brownlow Medal', href: '/brownlow' },
+        { label: String(parsed) },
+      ]}
+    />
+  );
 
   return (
     <>

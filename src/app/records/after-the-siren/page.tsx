@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { SortableTable } from '@/components/SortableTable';
+import { AfterSirenDesign } from '@/components/site-design/pages/AfterSirenDesign';
 import { type AfterSirenOccurrence, getAfterSirenRecords } from '@/db/queries/after-siren';
 import { formatDate, formatNumber, matchPath, playerPath, seasonPath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const revalidate = 86400;
 
@@ -50,6 +52,18 @@ export default async function AfterSirenRecordsPage() {
     .filter((r) => r.goals > 0)
     .sort((a, b) => b.goals - a.goals)
     .slice(0, 50);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AfterSirenDesign
+      design={design}
+      title={TITLE}
+      definition={DEFINITION}
+      byAttempts={byAttempts}
+      byGoals={byGoals}
+      breadcrumbs={[{ label: 'Records', href: '/records' }, { label: TITLE }]}
+    />
+  );
 
   return (
     <>

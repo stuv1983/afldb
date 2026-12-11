@@ -1,0 +1,7 @@
+// deploy | ISSUE-388 P4 S4a final route table comparison
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+
+== afldb-i388-p4-cand-20261211T1147Z vs base
+IDENTICAL
+== afldb-i388-p4-ca-20261211T1147Z vs base
+IDENTICAL

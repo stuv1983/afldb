@@ -54,7 +54,7 @@ export function StatsDeskSeasonYear({
         <div className="ds-page-title">
           <h1>{season.year} {season.league} Season</h1>
           <p className="ds-subline">
-            {formatNumber(season.matchCount)} matches · {formatNumber(season.clubCount)} clubs
+            {formatNumber(season.matchCount)} matches · {season.clubCount} clubs
             {season.premierName && (
               <> · Premiers: <Link href={clubPath(season.premierSlug!)}>{season.premierName}</Link></>
             )}

@@ -1,0 +1,24 @@
+// deploy | ISSUE-388 P4 S4a final site design check ca cand
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+
+== club-archive (ca 1147Z, :3895, player darrel-baldock-3311)
+release: site design check: expect club-archive, workers: 4, 7 paths
+release: PASS / status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/darrel-baldock-3311 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=9
+release: PASS /afldb-design-check-404 status=404 design=club-archive cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS club-archive
+
+== classic candidate (cand 1147Z, :3891, player fred-goldsmith-4568)
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=10
+release: PASS /players/fred-goldsmith-4568 status=200 design=classic cache=HIT workers=1,2,3,4 requests=10
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic

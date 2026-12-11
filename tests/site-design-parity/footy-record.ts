@@ -29,5 +29,22 @@ export const cases: DesignCases = {
     'coaches-index': {},
     'coach': {},
     'coach-compare': {},
+    // P4 (S2-B): every route is a real presentation; the parity table is documentation/plans/PLAN-issue388-p4-parity.md.
+    // Every Classic table is re-presented as a hooked table, and the reused Classic parts (TableFilters, FilterErrors,
+    // UnmatchedPlayer) match no spec table, so nothing needs `unhookedTables`.
+    'records-index': {},
+    'record-category': {},
+    'records-after-siren': {},
+    'records-coaches': {},
+    'records-family': {},
+    'records-father-son': {},
+    'records-first-kick-goal': {},
+    'awards-index': {},
+    'award': {},
+    'award-season': {},
+    'brownlow-index': {},
+    'brownlow-year': {},
+    'hall-of-fame': {},
+    'honour-team': {},
   },
 };

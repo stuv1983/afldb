@@ -44,6 +44,19 @@ export function archiveNav(pathname: string): ArchiveNavItem[] {
 export type TrailItem = { href: string; label: string; current: boolean };
 
 /**
+ * Paths no nav item claims that the archive files under a nav section for the trail (AFLDB-ISSUE-388 P4, R7-388-11):
+ * `/brownlow` is reached from the Awards index and has no trail of its own, so it reads "Home > Awards".
+ */
+const FILED_UNDER: Record<string, string> = { '/brownlow': '/awards' };
+
+function filedPath(pathname: string): string {
+  for (const [prefix, section] of Object.entries(FILED_UNDER)) {
+    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return section;
+  }
+  return pathname;
+}
+
+/**
  * The section-level trail: "Home > <section label>" for the current pathname,
  * from the nav model only (plan I-6). Nothing on `/` and nothing for a path no
  * nav item claims (not-found, About, ...). Under `/aflw` the trail is
@@ -61,9 +74,10 @@ export function sectionTrail(pathname: string): TrailItem[] {
   ];
 
   // The longest matching href wins (`/players/compare` over `/players`).
+  const filed = filedPath(pathname);
   let section: NavItem | null = null;
   for (const item of candidates) {
-    if (!isCurrentSection(pathname, item.href)) continue;
+    if (!isCurrentSection(filed, item.href)) continue;
     if (section === null || item.href.length > section.href.length) section = item;
   }
 

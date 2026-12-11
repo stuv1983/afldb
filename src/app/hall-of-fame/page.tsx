@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { ReorderableSections } from '@/components/ReorderableSections';
+import { HallOfFameDesign } from '@/components/site-design/pages/HallOfFameDesign';
 import { SortableTable } from '@/components/SortableTable';
 import { TableFilters } from '@/components/TableFilters';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
@@ -19,6 +20,7 @@ import {
   shouldShowUnmatched,
 } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { hallOfFameFilterFields } from '@/search/list-filters';
 import { describeFilters, parseFilterValues } from '@/search/table-filters';
 
@@ -72,6 +74,26 @@ export default async function HallOfFamePage({
     if (ay !== by) return by - ay;
     return a.name.localeCompare(b.name);
   });
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <HallOfFameDesign
+      design={design}
+      inductees={inductees}
+      legends={legends}
+      linked={linked}
+      byYear={byYear}
+      categoryLabels={CATEGORY_LABELS}
+      fields={fields}
+      values={values}
+      described={described}
+      errors={values.errors}
+      breadcrumbs={[
+        { label: 'Awards', href: '/awards' },
+        { label: 'Hall of Fame' },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

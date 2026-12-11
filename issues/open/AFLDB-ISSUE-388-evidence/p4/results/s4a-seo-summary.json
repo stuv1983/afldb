@@ -1,0 +1,7090 @@
+{
+ "at": "2026-12-11T10:37:43.151Z",
+ "runTag": "afldb-issue388-p4",
+ "failures": 15,
+ "comparisons": 267,
+ "notOk": 15,
+ "allEqualFieldsTrue": true,
+ "results": [
+  {
+   "route": "seasons-index",
+   "path": "/seasons",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-index",
+   "path": "/seasons",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-index",
+   "path": "/seasons",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-year-min",
+   "path": "/seasons?year_min=1990",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-year-min",
+   "path": "/seasons?year_min=1990",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-year-min",
+   "path": "/seasons?year_min=1990",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-empty",
+   "path": "/seasons?league=AFL&year_max=1950",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-empty",
+   "path": "/seasons?league=AFL&year_max=1950",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-empty",
+   "path": "/seasons?league=AFL&year_max=1950",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-from-redirect",
+   "path": "/seasons?from=1990",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 307,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-from-redirect",
+   "path": "/seasons?from=1990",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 307,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "seasons-from-redirect",
+   "path": "/seasons?from=1990",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 307,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1964",
+   "path": "/seasons/1964",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1964",
+   "path": "/seasons/1964",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1964",
+   "path": "/seasons/1964",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1911",
+   "path": "/seasons/1911",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1911",
+   "path": "/seasons/1911",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1911",
+   "path": "/seasons/1911",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1999",
+   "path": "/seasons/1999",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1999",
+   "path": "/seasons/1999",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "season-1999",
+   "path": "/seasons/1999",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "clubs-index",
+   "path": "/clubs",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "clubs-index",
+   "path": "/clubs",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "clubs-index",
+   "path": "/clubs",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-fitzroy",
+   "path": "/clubs/fitzroy",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-fitzroy",
+   "path": "/clubs/fitzroy",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-fitzroy",
+   "path": "/clubs/fitzroy",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-footscray",
+   "path": "/clubs/footscray",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-footscray",
+   "path": "/clubs/footscray",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-footscray",
+   "path": "/clubs/footscray",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-kangaroos",
+   "path": "/clubs/kangaroos",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-kangaroos",
+   "path": "/clubs/kangaroos",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-kangaroos",
+   "path": "/clubs/kangaroos",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-brisbane-lions",
+   "path": "/clubs/brisbane-lions",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-brisbane-lions",
+   "path": "/clubs/brisbane-lions",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-brisbane-lions",
+   "path": "/clubs/brisbane-lions",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-sydney",
+   "path": "/clubs/sydney",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-sydney",
+   "path": "/clubs/sydney",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-sydney",
+   "path": "/clubs/sydney",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-western-bulldogs",
+   "path": "/clubs/western-bulldogs",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-western-bulldogs",
+   "path": "/clubs/western-bulldogs",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-western-bulldogs",
+   "path": "/clubs/western-bulldogs",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-university",
+   "path": "/clubs/university",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-university",
+   "path": "/clubs/university",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-university",
+   "path": "/clubs/university",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "SportsTeam"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-landing",
+   "path": "/clubs/compare",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-landing",
+   "path": "/clubs/compare",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-landing",
+   "path": "/clubs/compare",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-unselected",
+   "path": "/clubs/compare?club1=carlton",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-unselected",
+   "path": "/clubs/compare?club1=carlton",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-unselected",
+   "path": "/clubs/compare?club1=carlton",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-compared",
+   "path": "/clubs/compare?club1=carlton&club2=collingwood",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-compared",
+   "path": "/clubs/compare?club1=carlton&club2=collingwood",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-compared",
+   "path": "/clubs/compare?club1=carlton&club2=collingwood",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "club-compare-same",
+   "path": "/clubs/compare?club1=carlton&club2=carlton",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "club-compare-same",
+   "path": "/clubs/compare?club1=carlton&club2=carlton",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "club-compare-same",
+   "path": "/clubs/compare?club1=carlton&club2=carlton",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "club-compare-invalid",
+   "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "club-compare-invalid",
+   "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "club-compare-invalid",
+   "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "venues-index",
+   "path": "/venues",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venues-index",
+   "path": "/venues",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venues-index",
+   "path": "/venues",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venues-empty",
+   "path": "/venues?q=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venues-empty",
+   "path": "/venues?q=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venues-empty",
+   "path": "/venues?q=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-mcg",
+   "path": "/venues/melbourne-cricket-ground",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-mcg",
+   "path": "/venues/melbourne-cricket-ground",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-mcg",
+   "path": "/venues/melbourne-cricket-ground",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-toorak-park",
+   "path": "/venues/toorak-park",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-toorak-park",
+   "path": "/venues/toorak-park",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-toorak-park",
+   "path": "/venues/toorak-park",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-corio-oval",
+   "path": "/venues/corio-oval",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-corio-oval",
+   "path": "/venues/corio-oval",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "venue-corio-oval",
+   "path": "/venues/corio-oval",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coaches-index",
+   "path": "/coaches",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coaches-index",
+   "path": "/coaches",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coaches-index",
+   "path": "/coaches",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue",
+   "path": "/coaches/dan-minogue-20",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue",
+   "path": "/coaches/dan-minogue-20",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue",
+   "path": "/coaches/dan-minogue-20",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue-geelong",
+   "path": "/coaches/dan-minogue-20?opponent=geelong",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue-geelong",
+   "path": "/coaches/dan-minogue-20?opponent=geelong",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue-geelong",
+   "path": "/coaches/dan-minogue-20?opponent=geelong",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue-unknown-opponent",
+   "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue-unknown-opponent",
+   "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-dan-minogue-unknown-opponent",
+   "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-josh-carr-zero-games",
+   "path": "/coaches/josh-carr-243",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-josh-carr-zero-games",
+   "path": "/coaches/josh-carr-243",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-josh-carr-zero-games",
+   "path": "/coaches/josh-carr-243",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-landing",
+   "path": "/coaches/compare",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-landing",
+   "path": "/coaches/compare",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-landing",
+   "path": "/coaches/compare",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-unselected",
+   "path": "/coaches/compare?a=1",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-unselected",
+   "path": "/coaches/compare?a=1",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-unselected",
+   "path": "/coaches/compare?a=1",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-compared",
+   "path": "/coaches/compare?a=1&b=3",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-compared",
+   "path": "/coaches/compare?a=1&b=3",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-compared",
+   "path": "/coaches/compare?a=1&b=3",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "coach-compare-same",
+   "path": "/coaches/compare?a=1&b=1",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-compare-same",
+   "path": "/coaches/compare?a=1&b=1",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-compare-same",
+   "path": "/coaches/compare?a=1&b=1",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-compare-invalid",
+   "path": "/coaches/compare?a=1&b=2147483647",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-compare-invalid",
+   "path": "/coaches/compare?a=1&b=2147483647",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "coach-compare-invalid",
+   "path": "/coaches/compare?a=1&b=2147483647",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "home",
+   "path": "/",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "WebSite"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "home",
+   "path": "/",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "WebSite"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "home",
+   "path": "/",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "WebSite"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "player-martin-leslie",
+   "path": "/players/martin-leslie-9175",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "player-martin-leslie",
+   "path": "/players/martin-leslie-9175",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "player-martin-leslie",
+   "path": "/players/martin-leslie-9175",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "player-jack-dyer",
+   "path": "/players/jack-dyer-6244",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "player-jack-dyer",
+   "path": "/players/jack-dyer-6244",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "player-jack-dyer",
+   "path": "/players/jack-dyer-6244",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "matches-martin-leslie",
+   "path": "/players/martin-leslie-9175/matches",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "matches-martin-leslie",
+   "path": "/players/martin-leslie-9175/matches",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "matches-martin-leslie",
+   "path": "/players/martin-leslie-9175/matches",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "matches-jack-dyer",
+   "path": "/players/jack-dyer-6244/matches",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "matches-jack-dyer",
+   "path": "/players/jack-dyer-6244/matches",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "matches-jack-dyer",
+   "path": "/players/jack-dyer-6244/matches",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft",
+   "path": "/draft",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft",
+   "path": "/draft",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft",
+   "path": "/draft",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft-1986",
+   "path": "/draft/1986",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft-1986",
+   "path": "/draft/1986",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft-1986",
+   "path": "/draft/1986",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft-1996",
+   "path": "/draft/1996",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft-1996",
+   "path": "/draft/1996",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "draft-1996",
+   "path": "/draft/1996",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "unmatched",
+   "path": "/afldb-design-check-404",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "unmatched",
+   "path": "/afldb-design-check-404",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "unmatched",
+   "path": "/afldb-design-check-404",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-index",
+   "path": "/records",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-index",
+   "path": "/records",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-index",
+   "path": "/records",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals",
+   "path": "/records/most-goals",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals",
+   "path": "/records/most-goals",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals",
+   "path": "/records/most-goals",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-brownlow-votes",
+   "path": "/records/most-brownlow-votes",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-brownlow-votes",
+   "path": "/records/most-brownlow-votes",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-brownlow-votes",
+   "path": "/records/most-brownlow-votes",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-in-a-game",
+   "path": "/records/most-goals-in-a-game",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-in-a-game",
+   "path": "/records/most-goals-in-a-game",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-in-a-game",
+   "path": "/records/most-goals-in-a-game",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-disposals-in-a-game",
+   "path": "/records/most-disposals-in-a-game",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-disposals-in-a-game",
+   "path": "/records/most-disposals-in-a-game",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-disposals-in-a-game",
+   "path": "/records/most-disposals-in-a-game",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-in-a-season",
+   "path": "/records/most-goals-in-a-season",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-in-a-season",
+   "path": "/records/most-goals-in-a-season",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-in-a-season",
+   "path": "/records/most-goals-in-a-season",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-most-goals-club",
+   "path": "/records/most-goals?club=collingwood",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "record-most-goals-club",
+   "path": "/records/most-goals?club=collingwood",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "record-most-goals-club",
+   "path": "/records/most-goals?club=collingwood",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "record-most-goals-empty",
+   "path": "/records/most-goals?q=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "record-most-goals-empty",
+   "path": "/records/most-goals?q=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "record-most-goals-empty",
+   "path": "/records/most-goals?q=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, follow"
+   ]
+  },
+  {
+   "route": "record-unknown",
+   "path": "/records/not-a-record-zz",
+   "design": "footy-record",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-unknown",
+   "path": "/records/not-a-record-zz",
+   "design": "stats-desk",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "record-unknown",
+   "path": "/records/not-a-record-zz",
+   "design": "club-archive",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-after-siren",
+   "path": "/records/after-the-siren",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-after-siren",
+   "path": "/records/after-the-siren",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-after-siren",
+   "path": "/records/after-the-siren",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-coaches",
+   "path": "/records/coaches",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-coaches",
+   "path": "/records/coaches",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-coaches",
+   "path": "/records/coaches",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-family",
+   "path": "/records/family",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-family",
+   "path": "/records/family",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-family",
+   "path": "/records/family",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-father-son",
+   "path": "/records/father-son",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-father-son",
+   "path": "/records/father-son",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-father-son",
+   "path": "/records/father-son",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal",
+   "path": "/records/first-kick-goal",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal",
+   "path": "/records/first-kick-goal",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal",
+   "path": "/records/first-kick-goal",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal-geelong",
+   "path": "/records/first-kick-goal?club=geelong",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal-geelong",
+   "path": "/records/first-kick-goal?club=geelong",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal-geelong",
+   "path": "/records/first-kick-goal?club=geelong",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal-empty",
+   "path": "/records/first-kick-goal?q=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal-empty",
+   "path": "/records/first-kick-goal?q=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "records-first-kick-goal-empty",
+   "path": "/records/first-kick-goal?q=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "awards-index",
+   "path": "/awards",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "awards-index",
+   "path": "/awards",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "awards-index",
+   "path": "/awards",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-rising-star",
+   "path": "/awards/rising-star",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-rising-star",
+   "path": "/awards/rising-star",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-rising-star",
+   "path": "/awards/rising-star",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-coleman",
+   "path": "/awards/coleman",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-coleman",
+   "path": "/awards/coleman",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-coleman",
+   "path": "/awards/coleman",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-22-under-22",
+   "path": "/awards/22-under-22",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-22-under-22",
+   "path": "/awards/22-under-22",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-22-under-22",
+   "path": "/awards/22-under-22",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-rising-star-empty",
+   "path": "/awards/rising-star?q=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-rising-star-empty",
+   "path": "/awards/rising-star?q=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-rising-star-empty",
+   "path": "/awards/rising-star?q=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-unknown",
+   "path": "/awards/not-an-award-zz",
+   "design": "footy-record",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-unknown",
+   "path": "/awards/not-an-award-zz",
+   "design": "stats-desk",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-unknown",
+   "path": "/awards/not-an-award-zz",
+   "design": "club-archive",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-brownlow-medal-redirect",
+   "path": "/awards/brownlow-medal",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 308,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": []
+  },
+  {
+   "route": "award-brownlow-medal-redirect",
+   "path": "/awards/brownlow-medal",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 308,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": []
+  },
+  {
+   "route": "award-brownlow-medal-redirect",
+   "path": "/awards/brownlow-medal",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 308,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": []
+  },
+  {
+   "route": "award-season-rising-star-2013",
+   "path": "/awards/rising-star/2013",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-rising-star-2013",
+   "path": "/awards/rising-star/2013",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-rising-star-2013",
+   "path": "/awards/rising-star/2013",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-rising-star-2026",
+   "path": "/awards/rising-star/2026",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-rising-star-2026",
+   "path": "/awards/rising-star/2026",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-rising-star-2026",
+   "path": "/awards/rising-star/2026",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-22-under-22-2026",
+   "path": "/awards/22-under-22/2026",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-22-under-22-2026",
+   "path": "/awards/22-under-22/2026",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-22-under-22-2026",
+   "path": "/awards/22-under-22/2026",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-aflca-best-young-player-2025",
+   "path": "/awards/aflca-best-young-player/2025",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-aflca-best-young-player-2025",
+   "path": "/awards/aflca-best-young-player/2025",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-aflca-best-young-player-2025",
+   "path": "/awards/aflca-best-young-player/2025",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-brownlow-medal-2003-redirect",
+   "path": "/awards/brownlow-medal/2003",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 308,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": []
+  },
+  {
+   "route": "award-season-brownlow-medal-2003-redirect",
+   "path": "/awards/brownlow-medal/2003",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 308,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": []
+  },
+  {
+   "route": "award-season-brownlow-medal-2003-redirect",
+   "path": "/awards/brownlow-medal/2003",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 308,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": []
+  },
+  {
+   "route": "award-season-unknown-1900",
+   "path": "/awards/rising-star/1900",
+   "design": "footy-record",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-unknown-1900",
+   "path": "/awards/rising-star/1900",
+   "design": "stats-desk",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "award-season-unknown-1900",
+   "path": "/awards/rising-star/1900",
+   "design": "club-archive",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index",
+   "path": "/brownlow",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index",
+   "path": "/brownlow",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index",
+   "path": "/brownlow",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-club",
+   "path": "/brownlow?club=collingwood",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-club",
+   "path": "/brownlow?club=collingwood",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-club",
+   "path": "/brownlow?club=collingwood",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-leaders-empty",
+   "path": "/brownlow?lq=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-leaders-empty",
+   "path": "/brownlow?lq=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-leaders-empty",
+   "path": "/brownlow?lq=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-winners-empty",
+   "path": "/brownlow?q=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-winners-empty",
+   "path": "/brownlow?q=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-index-winners-empty",
+   "path": "/brownlow?q=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-2003",
+   "path": "/brownlow/2003",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-2003",
+   "path": "/brownlow/2003",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-2003",
+   "path": "/brownlow/2003",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-2026",
+   "path": "/brownlow/2026",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-2026",
+   "path": "/brownlow/2026",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-2026",
+   "path": "/brownlow/2026",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-1924",
+   "path": "/brownlow/1924",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-1924",
+   "path": "/brownlow/1924",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-1924",
+   "path": "/brownlow/1924",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-1942-no-medal",
+   "path": "/brownlow/1942",
+   "design": "footy-record",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-1942-no-medal",
+   "path": "/brownlow/1942",
+   "design": "stats-desk",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "brownlow-1942-no-medal",
+   "path": "/brownlow/1942",
+   "design": "club-archive",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "hall-of-fame",
+   "path": "/hall-of-fame",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "hall-of-fame",
+   "path": "/hall-of-fame",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "hall-of-fame",
+   "path": "/hall-of-fame",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "hall-of-fame-empty",
+   "path": "/hall-of-fame?q=zzzzqx",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "hall-of-fame-empty",
+   "path": "/hall-of-fame?q=zzzzqx",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "hall-of-fame-empty",
+   "path": "/hall-of-fame?q=zzzzqx",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-afl-vfl-century",
+   "path": "/honour-teams/afl-vfl-team-of-the-century",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-afl-vfl-century",
+   "path": "/honour-teams/afl-vfl-team-of-the-century",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-afl-vfl-century",
+   "path": "/honour-teams/afl-vfl-team-of-the-century",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-queensland-20th",
+   "path": "/honour-teams/queensland-team-of-the-20th-century",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-queensland-20th",
+   "path": "/honour-teams/queensland-team-of-the-20th-century",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-queensland-20th",
+   "path": "/honour-teams/queensland-team-of-the-20th-century",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-unknown",
+   "path": "/honour-teams/not-a-team-zz",
+   "design": "footy-record",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-unknown",
+   "path": "/honour-teams/not-a-team-zz",
+   "design": "stats-desk",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "honour-team-unknown",
+   "path": "/honour-teams/not-a-team-zz",
+   "design": "club-archive",
+   "ok": false,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": false,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 404,
+   "h1Count": 0,
+   "classicH1Count": 0,
+   "jsonLdTypes": [],
+   "robots": [
+    "noindex",
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-dick-reynolds-no-medal",
+   "path": "/players/dick-reynolds-3786",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-dick-reynolds-no-medal",
+   "path": "/players/dick-reynolds-3786",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-dick-reynolds-no-medal",
+   "path": "/players/dick-reynolds-3786",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-scott-pendlebury-polled-0",
+   "path": "/players/scott-pendlebury-11724",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-scott-pendlebury-polled-0",
+   "path": "/players/scott-pendlebury-11724",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-scott-pendlebury-polled-0",
+   "path": "/players/scott-pendlebury-11724",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-patrick-voss-first-kick-aside",
+   "path": "/players/patrick-voss-10252",
+   "design": "footy-record",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-patrick-voss-first-kick-aside",
+   "path": "/players/patrick-voss-10252",
+   "design": "stats-desk",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  },
+  {
+   "route": "profile-patrick-voss-first-kick-aside",
+   "path": "/players/patrick-voss-10252",
+   "design": "club-archive",
+   "ok": true,
+   "equal": {
+    "status": true,
+    "location": true,
+    "titles": true,
+    "canonical": true,
+    "robots": true,
+    "h1": true,
+    "jsonLd": true
+   },
+   "h1Single": true,
+   "declaredBad": [],
+   "classicDeclaredBad": [],
+   "status": 200,
+   "h1Count": 1,
+   "classicH1Count": 1,
+   "jsonLdTypes": [
+    "BreadcrumbList",
+    "Person"
+   ],
+   "robots": [
+    "noindex, nofollow"
+   ]
+  }
+ ]
+}
