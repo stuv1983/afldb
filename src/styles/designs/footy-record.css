@@ -2314,3 +2314,35 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
     white-space: nowrap;
   }
 }
+
+/* Visual review fixes (ISSUE-388 P4, 11 Dec 2026) ----------------------------- */
+/* V-FR-02: the winners ledger pins Season first; its lead column is wide enough for the SEASON heading. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-rb-table[data-ds-table='winners'] .ds-pinned-table .ds-fr-pin-lead[data-ds-pin] {
+  width: 5rem;
+  min-width: 5rem;
+  max-width: 5rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-rb-table[data-ds-table='winners'] .ds-pinned-table .ds-fr-pin-next[data-ds-pin] {
+  left: 5rem;
+}
+
+/* V-FR-03: a name in a ledger's row header reads as a link, like the links in the other cells. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-rb-table .ds-table tbody th a {
+  color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-rb-table .ds-table tbody th a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* V-FR-04: on a phone the pinned name column wraps within a fixed measure, so the scrolling columns keep most of the width. */
+@media (max-width: 760.98px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-rb-table .ds-pinned-table .ds-fr-pin-next[data-ds-pin] > * {
+    display: block;
+    max-width: 7.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

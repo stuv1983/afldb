@@ -277,7 +277,7 @@ export function FamilyTable({ rows }: { rows: FamilyRecordRow[] }) {
     sdText('family', 'Family', (r: FamilyRecordRow) => (
       <>
         {r.familyName}
-        <span className="ds-p4-notes ds-muted" data-ds-col="members" data-ds-kind="text">
+        <span className="ds-p4-notes ds-p4-members ds-muted" data-ds-col="members" data-ds-kind="text">
           {r.members.map((m, i) => (
             <span key={m.playerId}>
               {i > 0 && ', '}

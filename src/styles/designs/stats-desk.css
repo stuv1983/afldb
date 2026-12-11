@@ -2242,6 +2242,11 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   white-space: normal;
 }
 
+/* V-SD-01: a family's members read as one comma-separated run, as in Classic, not one member per line. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-notes.ds-p4-members {
+  display: block;
+}
+
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-note {
   display: block;
 }
