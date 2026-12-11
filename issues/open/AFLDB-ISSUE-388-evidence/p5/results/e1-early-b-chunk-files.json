@@ -1,0 +1,125 @@
+{
+  "note": "referenced = the two chunk names the 38 routes reference (app/layout, app/error); fullWalk = every layout-*.js and error-*.js under .next/static/chunks/app of both builds (adds app/admin/layout, referenced by none of the 177 route instances)",
+  "referenced": {
+    "gate": "masked module bodies (E1-early F-001)",
+    "equal": true,
+    "problems": [],
+    "layoutBytesInfo": {
+      "cand": [
+        {
+          "name": "/error.js",
+          "file": "error-8a287ae3f71e0611.js",
+          "bytes": 1320,
+          "sha256": "2660cc7cc3139169be7f79d45a2149610fc3761d60137a613e642498e76ff056"
+        },
+        {
+          "name": "/layout.js",
+          "file": "layout-d2e5ccbc282747b9.js",
+          "bytes": 34663,
+          "sha256": "3de32acdc6c6235f1aa750cf2d62432f1b45d91a44f75c6d4dab21eb439db36d"
+        }
+      ],
+      "base": [
+        {
+          "name": "/error.js",
+          "file": "error-292e2957a56c1e75.js",
+          "bytes": 1320,
+          "sha256": "e3d619b776a1cfc9f7125acdd9cff243e23a1d9a2133d63851ca3ae8f68d982c"
+        },
+        {
+          "name": "/layout.js",
+          "file": "layout-c4d9dfafcfe1aa10.js",
+          "bytes": 34661,
+          "sha256": "e5f008fa2df03c79e22365b6725cf4e3f3eac29c6052d8b1adc4e9944dc676a1"
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "name": "/error.js",
+        "modulesCand": 4,
+        "modulesBase": 4,
+        "maskedSha256Cand": "aece6e22f1ddf2511f56a521bd21af9238421991399901d60969a77f1755808b",
+        "maskedSha256Base": "aece6e22f1ddf2511f56a521bd21af9238421991399901d60969a77f1755808b"
+      },
+      {
+        "name": "/layout.js",
+        "modulesCand": 53,
+        "modulesBase": 53,
+        "maskedSha256Cand": "31fbc408dfe5b0fc7c3c79182b091167157a43e4886cd9167f4a1573ecf16eb1",
+        "maskedSha256Base": "31fbc408dfe5b0fc7c3c79182b091167157a43e4886cd9167f4a1573ecf16eb1"
+      }
+    ]
+  },
+  "fullWalk": {
+    "gate": "masked module bodies (E1-early F-001)",
+    "equal": false,
+    "problems": [
+      "/admin/layout.js: masked modules differ (only cand 4, only base 4)"
+    ],
+    "layoutBytesInfo": {
+      "cand": [
+        {
+          "name": "/admin/layout.js",
+          "file": "layout-a97760190f83d298.js",
+          "bytes": 3356,
+          "sha256": "066d7952727b2a6b723ed112d2d70553f5c8d91c5a12fa1de4b571392f96ae19"
+        },
+        {
+          "name": "/error.js",
+          "file": "error-8a287ae3f71e0611.js",
+          "bytes": 1320,
+          "sha256": "2660cc7cc3139169be7f79d45a2149610fc3761d60137a613e642498e76ff056"
+        },
+        {
+          "name": "/layout.js",
+          "file": "layout-d2e5ccbc282747b9.js",
+          "bytes": 34663,
+          "sha256": "3de32acdc6c6235f1aa750cf2d62432f1b45d91a44f75c6d4dab21eb439db36d"
+        }
+      ],
+      "base": [
+        {
+          "name": "/admin/layout.js",
+          "file": "layout-69b2774fdde601ad.js",
+          "bytes": 3356,
+          "sha256": "d375bdbadd980a35e7279733a3e8d299ba5df9e3e3b9ae61b0bba8e057d59bbb"
+        },
+        {
+          "name": "/error.js",
+          "file": "error-292e2957a56c1e75.js",
+          "bytes": 1320,
+          "sha256": "e3d619b776a1cfc9f7125acdd9cff243e23a1d9a2133d63851ca3ae8f68d982c"
+        },
+        {
+          "name": "/layout.js",
+          "file": "layout-c4d9dfafcfe1aa10.js",
+          "bytes": 34661,
+          "sha256": "e5f008fa2df03c79e22365b6725cf4e3f3eac29c6052d8b1adc4e9944dc676a1"
+        }
+      ]
+    },
+    "chunks": [
+      {
+        "name": "/admin/layout.js",
+        "equal": false,
+        "modulesCand": 6,
+        "modulesBase": 6,
+        "onlyCand": [
+          "module:#:(e,a,n)=>{\"use strict\";Object.defineProperty(a,\"__esModule\",{value:!0});var r={callServer:function(){return s.callServer},createServerReference:function(){return d.createServerReference},findSourceMapURL:function(){return t.findSourceMapURL}};for(var i in r)Object.defineProperty(a,i,{enumer",
+          "module:#:(e,a,n)=>{\"use strict\";n.d(a,{AdminNav:()=>h});var r=n(#),i=n(#),s=n.n(i),t=n(#),d=n(#),l=n(#);let c=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"adminLogout\"),o=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"adminLogoutWitho",
+          "module:#:(e,a,n)=>{\"use strict\";var r=n(#);n.o(r,\"usePathname\")&&n.d(a,{usePathname:function(){return r.usePathname}}),n.o(r,\"useRouter\")&&n.d(a,{useRouter:function(){return r.useRouter}}),n.o(r,\"useSearchParams\")&&n.d(a,{useSearchParams:function(){return r.useSearchParams}})}",
+          "module:#:(e,a,n)=>{Promise.resolve().then(n.bind(n,#))}"
+        ],
+        "onlyBase": [
+          "module:#:(e,n,a)=>{\"use strict\";Object.defineProperty(n,\"__esModule\",{value:!0});var r={callServer:function(){return s.callServer},createServerReference:function(){return d.createServerReference},findSourceMapURL:function(){return t.findSourceMapURL}};for(var i in r)Object.defineProperty(n,i,{enumer",
+          "module:#:(e,n,a)=>{Promise.resolve().then(a.bind(a,#))}",
+          "module:#:(e,n,a)=>{\"use strict\";var r=a(#);a.o(r,\"usePathname\")&&a.d(n,{usePathname:function(){return r.usePathname}}),a.o(r,\"useRouter\")&&a.d(n,{useRouter:function(){return r.useRouter}}),a.o(r,\"useSearchParams\")&&a.d(n,{useSearchParams:function(){return r.useSearchParams}})}",
+          "module:#:(e,n,a)=>{\"use strict\";a.d(n,{AdminNav:()=>h});var r=a(#),i=a(#),s=a.n(i),t=a(#),d=a(#),l=a(#);let c=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"adminLogout\"),o=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"adminLogoutWitho"
+        ],
+        "maskedSha256Cand": "b3d8bc740f902de5cd785b2e43ff0af9cb6a2492dfe6cc247875edaea9e37d9a",
+        "maskedSha256Base": "03733c9c006fb2795a84ae0866ad8cd673bfaa29447bc684b7e9bcf433df8641"
+      }
+    ]
+  }
+}

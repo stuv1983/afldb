@@ -11,13 +11,15 @@
 // ISSUE-388 P5: every browser context is a lib-telemetry loopback context (run-tag header, beacons answered locally and counted, foreign origins
 // blocked, a logging /search load paced and ledgered under AFLDB_P5_TELEMETRY_DIR, AFLDB_P5_PASS_ID and AFLDB_P5_PLANNED_LOADS). The logging
 // instances in the list are loaded once per width (two loads each); the planned-load count for the pass must say so.
+// E1-early F-003: a /search route navigates with waitUntil 'load', awaits document.fonts.ready and a fixed settle (lib-telemetry gotoSettled); a Next prefetch of a
+// link on the page stays pending there, so networkidle never arrives. Every other route keeps networkidle.
 // Usage: node classic-font-check.cjs <repo-with-playwright> <url> <build-repo> <out.json>   (FONT_DIR overrides the font folder)
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { createRequire } = require('node:module');
 const { pick } = require('./routes.cjs');
-const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const { makeTarget, readEnv, betaCookie, gotoSettled } = require('./lib-telemetry.cjs');
 const [repo, url, br, out] = process.argv.slice(2);
 const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
 const ROUTES = [...new Set(['/', '/players/jack-dyer-6244', '/clubs/fitzroy', '/seasons/1964', '/about', '/privacy',
@@ -43,7 +45,7 @@ const env = readEnv(path.join(br, '.env'));
       const files = new Set();
       const onReq = (r) => { const u = new URL(r.url()); if (u.pathname.startsWith('/_next/static/media/')) files.add(path.basename(u.pathname)); };
       page.on('request', onReq);
-      const resp = await page.goto(url + route, { waitUntil: 'networkidle' });
+      const resp = await gotoSettled(page, url + route);   // F-003: /search routes use load + document.fonts.ready + a fixed settle (networkidle never arrives there)
       const info = await page.evaluate(async () => {
         await document.fonts.ready;
         const asked = {};

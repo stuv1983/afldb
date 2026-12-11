@@ -8,7 +8,9 @@
 #   2. the run tag appears as a literal only in lib-telemetry.cjs (every other tool takes it from there); the header name only there as well
 #   3. bash -n on every .sh and node --check on every .cjs
 #   4. no kit file prints a connection string or opens the Super Admin clear-telemetry action
-#   5. the pure self-tests: lib-telemetry (cluster refusal, abort list, pacer, ledger), search-states, routes, html-compare (clientRef pre-step)
+#   5. the pure self-tests: lib-telemetry (cluster refusal, abort list, pacer, ledger, _rsc prefetch kind, /search settle rule), search-states, routes (p5-nl.json
+#      resolution and refusal), html-compare (clientRef pre-step, masked layout/error module gate), search-log-count (reconciliation);
+#   6. run.sh html writes --self and --rerun-from output to distinct directories (static grep)
 # Usage: bash kit-selfcheck.sh [<kit-dir>]      (default: this script's directory)
 set -uo pipefail
 K="${1:-$(cd "$(dirname "$0")" && pwd)}"
@@ -32,4 +34,7 @@ node lib-telemetry.cjs --self-test || fail "lib-telemetry self-test"
 node search-states.cjs --self-test || fail "search-states self-test"
 node routes.cjs self-test || fail "routes self-test"
 node html-compare.cjs --self-test || fail "html-compare self-test"
+node search-log-count.cjs --self-test || fail "search-log-count self-test"
+# E1-early F-005: html --self and html --rerun-from must write to distinct directories (a static check; run.sh needs a host to run)
+{ grep -q 'SUF=-self' run.sh && grep -q 'SUF=-rerun' run.sh && grep -q 'html-compare\$SUF' run.sh; } || fail "run.sh html: --self and --rerun-from do not use distinct output directories"
 [ "$bad" = 0 ] && echo "KIT-SELFCHECK PASS" || { echo "KIT-SELFCHECK FAIL"; exit 1; }

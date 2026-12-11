@@ -169,10 +169,11 @@ case "$PHASE" in
         # (15.8), the layout/error chunk bytes (P4-E1-LAYOUT) and the search-state gate; recorded AFLDB_BUILD_WORKERS must be equal.
         # ARG: a routes.cjs group (default p5all). FLAG: --self (base against base: the pre-step proof) or the previous html-compare.json (rerun ONLY the instances
         # that differed, R11-388-17; HTML_ONLY=a,b adds --only)
-    html_cfg "${ARG:-p5all}" "$OUT/html-compare${FLAG:+-rerun}" "$C/p5/html.json"
-    EXTRA=(); case "$FLAG" in "") ;; --self) EXTRA=(--self) ;; *) EXTRA=(--rerun-from "$FLAG") ;; esac
+        # E1-early F-005: --self writes html-compare-self/, --rerun-from writes html-compare-rerun/, a plain run html-compare/ (three distinct directories)
+    SUF=""; EXTRA=(); case "$FLAG" in "") ;; --self) SUF=-self; EXTRA=(--self) ;; *) SUF=-rerun; EXTRA=(--rerun-from "$FLAG") ;; esac
+    html_cfg "${ARG:-p5all}" "$OUT/html-compare$SUF" "$C/p5/html.json"
     [ -z "${HTML_ONLY:-}" ] || EXTRA+=(--only "$HTML_ONLY")
-    node "$K/html-compare.cjs" "$C/p5/html.json" "${EXTRA[@]}" | tee "$OUT/html-compare${FLAG:+-rerun}.txt" ;;
+    node "$K/html-compare.cjs" "$C/p5/html.json" "${EXTRA[@]}" | tee "$OUT/html-compare$SUF.txt" ;;
   e1mid) # E1-mid (R9-388-05): the Classic candidate rebuilt at a later sha (build.sh cand, new stamp) vs the same base, the P5 instances only:
          # script-element and chunk counts per route, link counts and CSS bytes. A difference goes to the owner; S2 continues. ARG: a label (e.g. short sha)
     L="${ARG:?e1mid needs a label, e.g. the candidate short sha}"; EM="$OUT/e1mid-$L"; mkdir -p "$EM"

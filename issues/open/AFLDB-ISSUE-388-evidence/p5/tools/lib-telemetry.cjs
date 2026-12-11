@@ -11,10 +11,19 @@
 //                 directory (AFLDB_P5_TELEMETRY_DIR): at most 25 logging loads in any trailing 60 s and at least 2.5 s between logging
 //                 loads (R11-388-24). Autocomplete requests (/api/search/autocomplete, reads only) are paced in the same window but are
 //                 recorded as kind `autocomplete`, never as logging.
+//   rsc-prefetch  (E1-early F-002 ruling) a request that isLoggingSearch matches AND carries an `_rsc` query parameter or the `RSC: 1` / `Next-Router-Prefetch`
+//                 request header is Next's client-router prefetch of a /search?q= link: it is ledgered as kind `rsc-prefetch`, still paced (it can still meet the
+//                 rate limiter) and still refused/aborted on a cluster target (isLoggingSearch itself is unchanged), but it is NOT counted as logging and
+//                 not against the planned-load budget: it wrote no nl_search_log row on the E1-early evidence. Reconciliation compares the database with the
+//                 non-prefetch logging lines and reports the prefetch lines apart (search-log-count.cjs). Older ledgers, which wrote these lines as
+//                 kind `logging`, are reclassified by URL when summarised.
 //   ledger        one `res` line per paced request at reservation (time, port, build label, URL, tool, pass), one `done` line when the
 //                 response arrives (status, 0 for a failed request). The orchestrator reconciles the logging count with the database.
 //   run tag       x-afldb-run-tag: afldb-issue388-p5 on every request (HTTP readers by header, browser contexts by extraHTTPHeaders).
 //   beacon sink   every kit browser context answers /api/health-event locally with 204 and counts the swallowed beacons (R11-388-05).
+//   settle        (E1-early F-003 ruling) gotoSettled(page, url): ONE navigation helper for classic-font-check, probe-overflow and fr-fit. A page whose path is
+//                 exactly /search (any query) never reaches networkidle (a Next prefetch of its own links stays pending), so it navigates with waitUntil 'load',
+//                 awaits document.fonts.ready, then waits a fixed SEARCH_SETTLE_MS (1 s at most). Every other route keeps networkidle.
 //   budget        AFLDB_P5_PLANNED_LOADS (+ AFLDB_P5_PASS_ID): a pass whose logging ledger would exceed the plan by more than 10% is refused.
 // Usage:  node lib-telemetry.cjs --self-test                         pure checks (temp files only, no network, no database)
 //         node lib-telemetry.cjs --ledger-summary <dir> [--pass <id>] [--since <iso>]   counts per port, JSON
@@ -47,6 +56,22 @@ function isLoggingSearch(url) {
   const scopes = u.searchParams.getAll('scope');
   if (scopes.length === 1 && scopes[0] === 'aflw') return false;
   return u.searchParams.getAll('q').some((q) => q.slice(0, 100).trim().length >= MIN_Q);
+}
+// A client-router prefetch/RSC request: an `_rsc` query parameter, or the RSC / Next-Router-Prefetch request header where the tool can see headers.
+function isRscRequest(url, headers) {
+  try { if (parse(url).searchParams.has('_rsc')) return true; } catch { return false; }
+  const h = headers || {};
+  for (const k of Object.keys(h)) {
+    const n = k.toLowerCase(); const v = String(h[k]).trim().toLowerCase();
+    if (n === 'rsc' && v === '1') return true;
+    if (n === 'next-router-prefetch' && v !== '' && v !== '0') return true;
+  }
+  return false;
+}
+// The ledger kind of a request: 'rsc-prefetch' for an isLoggingSearch URL that is an RSC/prefetch request, 'logging' for the rest, 'autocomplete', else null.
+function ledgerKind(url, headers) {
+  if (isLoggingSearch(url)) return isRscRequest(url, headers) ? 'rsc-prefetch' : 'logging';
+  return isAutocomplete(url) ? 'autocomplete' : null;
 }
 const isAutocomplete = (url) => { try { return parse(url).pathname === '/api/search/autocomplete'; } catch { return false; } };
 const isBeacon = (url) => { try { return parse(url).pathname === '/api/health-event'; } catch { return false; } };
@@ -131,26 +156,45 @@ async function reserve(o, clock = systemClock) {
 function markDone(o, id, status, clock = systemClock) {
   fs.appendFileSync(portFiles(o.dir, o.port).ledger, `${JSON.stringify({ ev: 'done', id, status, at: new Date(clock.now()).toISOString() })}\n`, { mode: 0o600 });
 }
+// The kind of a ledger line: a stored `logging` line whose URL is an RSC request is a prefetch (older ledgers); every other stored kind stands.
+const ledgerKindOf = (e) => (e.kind === 'logging' && isRscRequest(e.url) ? 'rsc-prefetch' : e.kind);
 // Counts per port. `answered` = a response arrived (status > 0); `unanswered` = failed or never finished (the database may or may not
 // hold a row for it, which is why reconciliation reports the pair).
 function summarise(dir, filter = {}) {
-  const out = { ports: {}, total: { logging: 0, loggingAnswered: 0, loggingUnanswered: 0, autocomplete: 0 } };
+  const out = { ports: {}, total: { logging: 0, loggingAnswered: 0, loggingUnanswered: 0, autocomplete: 0, rscPrefetch: 0, rscPrefetchAnswered: 0, rscPrefetchUnanswered: 0 } };
   for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
     const m = name.match(/^port-(\d+)\.ledger\.jsonl$/);
     if (!m) continue;
     const lines = readLedger(path.join(dir, name));
     const done = new Map(lines.filter((e) => e.ev === 'done').map((e) => [e.id, e.status]));
-    const res = lines.filter((e) => e.ev === 'res' && (!filter.pass || e.pass === filter.pass) && (!filter.since || e.wallAt >= filter.since));
+    // An older ledger wrote a prefetch of /search?q= as kind `logging`: reclassify by URL (ledgerKindOf), never by trusting the old kind.
+    const res = lines.filter((e) => e.ev === 'res' && (!filter.pass || e.pass === filter.pass) && (!filter.since || e.wallAt >= filter.since))
+      .map((e) => ({ ...e, kind: ledgerKindOf(e) }));
     const logging = res.filter((e) => e.kind === 'logging');
     const answered = logging.filter((e) => done.get(e.id) > 0).length;
+    const rsc = res.filter((e) => e.kind === 'rsc-prefetch');
+    const rscAnswered = rsc.filter((e) => done.get(e.id) > 0).length;
     const byBuild = {}; const byTool = {};
     for (const e of logging) { byBuild[e.build] = (byBuild[e.build] || 0) + 1; byTool[e.tool] = (byTool[e.tool] || 0) + 1; }
     const p = { logging: logging.length, loggingAnswered: answered, loggingUnanswered: logging.length - answered,
-      autocomplete: res.filter((e) => e.kind === 'autocomplete').length, byBuild, byTool };
+      autocomplete: res.filter((e) => e.kind === 'autocomplete').length, rscPrefetch: rsc.length, rscPrefetchAnswered: rscAnswered, rscPrefetchUnanswered: rsc.length - rscAnswered, byBuild, byTool };
     out.ports[m[1]] = p;
-    for (const k of ['logging', 'loggingAnswered', 'loggingUnanswered', 'autocomplete']) out.total[k] += p[k];
+    for (const k of ['logging', 'loggingAnswered', 'loggingUnanswered', 'autocomplete', 'rscPrefetch', 'rscPrefetchAnswered', 'rscPrefetchUnanswered']) out.total[k] += p[k];
   }
   return out;
+}
+
+// ---- F-003 settle rule (one helper for every browser tool) --------------------------------------------------------------------------
+const SEARCH_SETTLE_MS = 1000; // the fixed settle after load + document.fonts.ready on a /search route: at most 1 s
+const isSearchPage = (url) => { try { return parse(url).pathname.replace(/\/+$/, '') === '/search'; } catch { return false; } };
+async function gotoSettled(page, url, opt = {}) {
+  const search = isSearchPage(url);
+  const resp = await page.goto(url, { ...opt, waitUntil: search ? 'load' : 'networkidle' });
+  if (search) {
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await page.waitForTimeout(SEARCH_SETTLE_MS);
+  }
+  return resp;
 }
 
 // ---- build record (AFLDB_BUILD_WORKERS per build; E1 refuses a base/cand pair whose recorded cap differs) ---------------------------------
@@ -192,7 +236,8 @@ function makeTarget(o) {
   const passId = o.passId ?? process.env.AFLDB_P5_PASS_ID ?? null;
   const planned = Number(o.planned ?? process.env.AFLDB_P5_PLANNED_LOADS ?? 0) || 0;
   const send = o.send || rawGet;
-  const rep = { cls, port, build: o.build || null, tool: o.tool || null, passId, planned, refused: [], aborts: [], blocked: [], beacons: 0, logging: 0, autocomplete: 0 };
+  const rep = { cls, port, build: o.build || null, tool: o.tool || null, passId, planned, refused: [], aborts: [], blocked: [], beacons: 0, logging: 0, autocomplete: 0, rscPrefetch: 0 };
+  const repKey = (kind) => (kind === 'rsc-prefetch' ? 'rscPrefetch' : kind);
   const ctxBase = { dir, port, build: rep.build, tool: rep.tool, passId, planned, pace: o.pace };
   const absolute = (p) => {
     const u = new URL(p, base);
@@ -211,9 +256,9 @@ function makeTarget(o) {
   async function get(p, opt = {}) {
     const u = check(p);
     const url = pathSearch(u);
-    const kind = isLoggingSearch(url) ? 'logging' : isAutocomplete(url) ? 'autocomplete' : null;
+    const kind = ledgerKind(url, opt.headers);
     const entry = kind ? await reserve({ ...ctxBase, url, kind }, clock) : null;
-    if (kind) rep[kind] += 1;
+    if (kind) rep[repKey(kind)] += 1;
     try {
       const res = await send(u, { ...opt, headers: { ...(opt.headers || {}), [RUN_TAG_HEADER]: RUN_TAG } });
       if (entry) markDone(ctxBase, entry.id, res.status, clock);
@@ -236,14 +281,15 @@ function makeTarget(o) {
       rep.aborts.push({ at: new Date(clock.now()).toISOString(), url: pathSearch(u), method: req.method(), type: req.resourceType(), navigation: req.isNavigationRequest() });
       return route.abort();
     }
-    const kind = logging ? 'logging' : isAutocomplete(raw) ? 'autocomplete' : null;
+    let hdrs = {}; try { hdrs = typeof req.headers === 'function' ? req.headers() : {}; } catch { hdrs = {}; }
+    const kind = ledgerKind(raw, hdrs);
     if (kind) {
       let entry;
       try { entry = await reserve({ ...ctxBase, url: pathSearch(u), kind }, clock); } catch (e) {
         rep.refused.push({ at: new Date(clock.now()).toISOString(), url: pathSearch(u), why: e.code || String(e.message) });
         return route.abort();
       }
-      rep[kind] += 1;
+      rep[repKey(kind)] += 1;
       inflight.set(req, entry);
     }
     return route.continue();
@@ -269,7 +315,7 @@ function makeTarget(o) {
   return { cls, base: base.origin, port, check, get, instrument, newContext, handle, report: () => JSON.parse(JSON.stringify(rep)), dir };
 }
 
-module.exports = { RUN_TAG, RUN_TAG_HEADER, PACE, Refused, isLoggingSearch, isAutocomplete, isBeacon, readEnv, betaCookie, makeTarget, reserve, markDone,
+module.exports = { RUN_TAG, RUN_TAG_HEADER, PACE, Refused, isLoggingSearch, isRscRequest, ledgerKind, isAutocomplete, isSearchPage, gotoSettled, SEARCH_SETTLE_MS, isBeacon, readEnv, betaCookie, makeTarget, reserve, markDone,
   summarise, readLedger, portFiles, readBuildRecord, assertSameBuildCap, systemClock };
 
 // ---- self-test: pure (a temp directory and in-memory fakes; no socket, no browser, no database) --------------------------------------
@@ -358,6 +404,49 @@ async function selfTest() {
     const s = summarise(tmp, { pass: 'selftest-pass' }).ports['3894'];
     assert.equal(s.logging, 2); assert.equal(s.loggingAnswered, 2); assert.equal(s.autocomplete, 1);
     ok('ledger: reservation and done lines, +10% budget refusal, run tag fixed on every HTTP request, autocomplete recorded apart from logging');
+
+    // 6. F-002: _rsc prefetch is its own ledger kind. isLoggingSearch and the cluster refusal are unchanged.
+    const rscCases = [['/search?q=ab&_rsc=1abc', undefined, 'rsc-prefetch'], ['/search?q=ab&scope=aflw&_rsc=x', undefined, null], ['/search?q=ab', { RSC: '1' }, 'rsc-prefetch'],
+      ['/search?q=ab', { 'Next-Router-Prefetch': '1' }, 'rsc-prefetch'], ['/search?q=ab', { rsc: '0' }, 'logging'], ['/search?q=ab', undefined, 'logging'],
+      ['/search?q=a&_rsc=x', undefined, null], ['/search?_rsc=x&q=zzqxv', undefined, 'rsc-prefetch'], ['/api/search/autocomplete?q=ab&_rsc=1', undefined, 'autocomplete']];
+    for (const [url, h, want] of rscCases) assert.equal(ledgerKind(url, h), want, `ledgerKind(${url})`);
+    assert.equal(isLoggingSearch('/search?q=ab&_rsc=1abc'), true, 'isLoggingSearch is unchanged: a prefetch still counts for the refusal and the abort list');
+    const rl = makeTarget({ cls: 'loopback', base: 'http://127.0.0.1:3895', telemetryDir: tmp, build: 'selftest', tool: 'self-test', planned: 1, passId: 'rsc-pass', pace: { minGapMs: 0 }, clock: fake(5_000_000),
+      send: async () => ({ status: 200, headers: {}, body: Buffer.alloc(0) }) });
+    await rl.get('/search?q=ab');                                        // logging, uses the whole plan of 1
+    await rl.get('/search?q=ab&scope=afl&_rsc=1abc');                    // prefetch: paced and ledgered, not logging, not against the budget
+    await rl.get('/search?q=cd', { headers: { RSC: '1' } });             // prefetch by header
+    await assert.rejects(rl.get('/search?q=ef'), (e) => e.code === 'budget');
+    const rs = summarise(tmp, { pass: 'rsc-pass' }).ports['3895'];
+    assert.equal(rs.logging, 1); assert.equal(rs.rscPrefetch, 2); assert.equal(rs.rscPrefetchAnswered, 2); assert.equal(rl.report().logging, 1); assert.equal(rl.report().rscPrefetch, 2);
+    assert.equal(readLedger(portFiles(tmp, 3895).ledger).filter((e) => e.ev === 'res').length, 3, 'a prefetch is paced: it holds a reservation line');
+    // a cluster target still refuses and aborts a prefetch of a q search
+    await assert.rejects(cl.get('/search?q=ab&_rsc=1abc'), (e) => e.code === 'cluster-logging');
+    const rr = route('http://localhost:3100/search?q=ab&_rsc=x', { type: 'fetch', nav: false }); await handler(rr); assert.deepEqual(rr.calls, ['abort']);
+    // browser side: an _rsc request is ledgered as rsc-prefetch and a header-only prefetch likewise
+    let h2 = null; const rctx = { route: async (_p, h) => { h2 = h; }, on: () => {} };
+    const bt = mk('loopback', 'http://127.0.0.1:3896', { passId: 'rsc-browser', pace: { minGapMs: 0 }, clock: fake(6_000_000) }); await bt.instrument(rctx);
+    const rq = (url, headers) => ({ calls: [], request() { return { url: () => url, method: () => 'GET', resourceType: () => 'fetch', isNavigationRequest: () => false, headers: () => headers || {} }; }, abort() { this.calls.push('abort'); }, continue() { this.calls.push('continue'); }, fulfill() {} });
+    for (const r of [rq('http://127.0.0.1:3896/search?q=ab&_rsc=x'), rq('http://127.0.0.1:3896/search?q=ab', { 'next-router-prefetch': '1' }), rq('http://127.0.0.1:3896/search?q=ab')]) { await h2(r); assert.deepEqual(r.calls, ['continue']); }
+    const bs = summarise(tmp, { pass: 'rsc-browser' }).ports['3896'];
+    assert.equal(bs.logging, 1); assert.equal(bs.rscPrefetch, 2);
+    // an older ledger wrote the prefetch as kind logging: summarise reclassifies it by URL
+    const dirOld = path.join(tmp, 'old'); fs.mkdirSync(dirOld);
+    fs.writeFileSync(portFiles(dirOld, 3891).ledger, [{ ev: 'res', id: 'a', t: 1, wallAt: '2026-12-11T22:10:00.000Z', url: '/search?q=ab', kind: 'logging', pass: 'p' },
+      { ev: 'res', id: 'b', t: 2, wallAt: '2026-12-11T22:10:03.000Z', url: '/search?q=ab&scope=aflw&_rsc=9', kind: 'logging', pass: 'p' }, { ev: 'done', id: 'a', status: 200 }, { ev: 'done', id: 'b', status: 0 }].map((x) => JSON.stringify(x)).join('\n'));
+    const os2 = summarise(dirOld).total;
+    assert.equal(os2.logging, 1); assert.equal(os2.rscPrefetch, 1); assert.equal(os2.rscPrefetchAnswered, 0); assert.equal(os2.rscPrefetchUnanswered, 1);
+    ok('F-002 _rsc prefetch: its own ledger kind (URL or RSC / Next-Router-Prefetch header), paced, not logging, not budgeted; cluster still refuses and aborts it; old ledgers reclassified by URL');
+
+    // 7. F-003: the settle rule (a fake page records the calls)
+    const fakePage = () => { const calls = []; return { calls, goto: async (u, o) => { calls.push(`goto ${o.waitUntil}`); return { status: () => 200 }; }, evaluate: async () => { calls.push('fonts.ready'); return true; }, waitForTimeout: async (ms) => { calls.push(`wait ${ms}`); } }; };
+    for (const [u, searchy] of [['http://127.0.0.1:3891/search', true], ['http://127.0.0.1:3891/search?q=most%20games%20without%20a%20final', true], ['http://127.0.0.1:3891/search/?q=ab&scope=aflw', true],
+      ['http://127.0.0.1:3891/search/qualifying-matches?plan=x', false], ['http://127.0.0.1:3891/seasons/1964', false], ['http://127.0.0.1:3891/', false], ['http://127.0.0.1:3891/players?name=search', false]]) {
+      const pg = fakePage(); await gotoSettled(pg, u);
+      assert.deepEqual(pg.calls, searchy ? ['goto load', 'fonts.ready', `wait ${SEARCH_SETTLE_MS}`] : ['goto networkidle'], u);
+    }
+    assert.ok(SEARCH_SETTLE_MS <= 1000, 'the settle is at most 1 s');
+    ok('F-003 settle rule: /search (any query) = load + document.fonts.ready + a fixed settle of at most 1 s; every other route keeps networkidle');
   } catch (e) {
     console.error('SELF-TEST FAILED', e && e.stack ? e.stack : e);
     process.exitCode = 1;

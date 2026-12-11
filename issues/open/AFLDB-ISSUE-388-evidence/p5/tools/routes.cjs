@@ -18,7 +18,7 @@
 //   state   the EXPECTED /search STATE (search-states.cjs): every reader asserts it before it compares; a /search instance without one fails
 //   logging computed by isLoggingSearch(path) (lib-telemetry.cjs), never written by hand: true when a render writes an nl_search_log row
 //   seo     expectations for seo-compare: jsonLd 'absent' (no ItemList), robots 'noindex', h1 'none' (the qualifying-matches empty state has no h1)
-// p5-nl.json (kit dir, or AFLDB_P5_NL_FILE): a JSON array the orchestrator writes after the logging lookups on the base build, each entry
+// p5-nl.json (p5/p5-nl.json, else the kit dir, else AFLDB_P5_NL_FILE; none found = the loader refuses): a JSON array the orchestrator writes after the logging lookups on the base build, each entry
 //   { name, path, state: { kind, q?, headline?, refine?, intentText?, headlinePrefix? }, pageId?, full?: true, widths?: [..], expect?, seo? }
 //   kinds no-results, unanswerable, nl-answer, legacy-player, legacy-club and intent MUST be logging URLs; none, below-min, aflw-none, aflw-results
 //   and qm-* must NOT be. A mismatch throws when the file is loaded (it would break the ledger reconciliation). Reserved cold ids (the two cold
@@ -122,9 +122,13 @@ const P5 = [
 const P5_NL_BUILTIN = [['search-no-results', '/search?q=zzqxv', 'search', st({ kind: 'no-results', q: 'zzqxv' })]];
 const LOGGING_KINDS = ['no-results', 'unanswerable', 'nl-answer', 'legacy-player', 'legacy-club', 'intent'];
 const pageIdOf = (p) => { const x = p.split('?')[0].replace(/\/+$/, ''); return x === '/search' ? 'search' : x === '/search/qualifying-matches' ? 'search-qualifying-matches' : null; };
-function loadNlFile() {
-  const f = process.env.AFLDB_P5_NL_FILE || path.join(__dirname, 'p5-nl.json');
-  if (!fs.existsSync(f)) return [];
+// E1-early F-006: the evidence path first (p5/p5-nl.json, one level above p5/tools), then the tools directory itself (the host kit keeps tools flat),
+// then AFLDB_P5_NL_FILE. When none exists the loader refuses, with the places it looked at, rather than silently returning only the built-in instance.
+const nlFileCandidates = (dir = __dirname) => [path.join(dir, '..', 'p5-nl.json'), path.join(dir, 'p5-nl.json'), ...(process.env.AFLDB_P5_NL_FILE ? [process.env.AFLDB_P5_NL_FILE] : [])];
+function loadNlFile(dir = __dirname) {
+  const tried = nlFileCandidates(dir);
+  const f = tried.find((x) => fs.existsSync(x));
+  if (!f) throw new Error(`REFUSE: p5-nl.json not found; looked at ${tried.join(', ')} (set AFLDB_P5_NL_FILE or copy p5/p5-nl.json beside the tools)`);
   const list = JSON.parse(fs.readFileSync(f, 'utf8'));
   if (!Array.isArray(list)) throw new Error('p5-nl.json must be a JSON array');
   return list.map((e) => {
@@ -288,7 +292,7 @@ const locationOk = (r, loc) => {
   if (!loc) return false;
   try { const u = new URL(loc, 'http://loopback.invalid'); return `${u.pathname}${u.search}` === r.location; } catch { return false; }
 };
-module.exports = { ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS };
+module.exports = { loadNlFile, nlFileCandidates, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS };
 
 if (require.main === module) {
   // node routes.cjs capture|full [group] [design]  -> one JSON line (shell use);  count-logging [group]  -> the number of logging instances
@@ -309,6 +313,23 @@ if (require.main === module) {
         const instFile = path.join(__dirname, '..', 'instances.json');
     const inst = fs.existsSync(instFile) ? JSON.parse(fs.readFileSync(instFile, 'utf8')) : {};
     if (inst.grid_solver) { assert.equal(GRID_DEFAULT, inst.grid_solver.default_board_token, 'default board token'); assert.equal(GRID_EMPTY_AXIS, inst.grid_solver.empty_axis_board_token, 'empty-axis board token'); }
+    // F-006: the loader looks at <tools>/../p5-nl.json first, then <tools>/p5-nl.json, then AFLDB_P5_NL_FILE, and refuses when none exists
+    const os = require('node:os');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'p5-routes-selftest-'));
+    const savedEnv = process.env.AFLDB_P5_NL_FILE;
+    try {
+      delete process.env.AFLDB_P5_NL_FILE;
+      const tools = path.join(root, 'tools'); fs.mkdirSync(tools);
+      const entry = (name) => JSON.stringify([{ name, path: '/search?q=zzqxv', state: { kind: 'no-results', q: 'zzqxv' } }]);
+      assert.throws(() => loadNlFile(tools), /REFUSE: p5-nl\.json not found; looked at .*AFLDB_P5_NL_FILE/);
+      fs.writeFileSync(path.join(tools, 'p5-nl.json'), entry('from-tools-dir'));
+      assert.equal(loadNlFile(tools)[0][0], 'from-tools-dir', 'the tools directory is used when the evidence path has none');
+      fs.writeFileSync(path.join(root, 'p5-nl.json'), entry('from-evidence-path'));
+      assert.equal(loadNlFile(tools)[0][0], 'from-evidence-path', '../p5-nl.json (the evidence path) wins over the tools directory');
+      fs.rmSync(path.join(root, 'p5-nl.json')); fs.rmSync(path.join(tools, 'p5-nl.json'));
+      fs.writeFileSync(path.join(root, 'env.json'), entry('from-env')); process.env.AFLDB_P5_NL_FILE = path.join(root, 'env.json');
+      assert.equal(loadNlFile(tools)[0][0], 'from-env', 'AFLDB_P5_NL_FILE is the last resort');
+    } finally { if (savedEnv === undefined) delete process.env.AFLDB_P5_NL_FILE; else process.env.AFLDB_P5_NL_FILE = savedEnv; fs.rmSync(root, { recursive: true, force: true }); }
     console.log(`routes self-test: p5 ${pick('p5').length}, p5-nl ${pick('p5-nl').length}, all ${pick('all').length} instances; page ids ${[...ids].join(',')}`);
   } else { console.error('usage: node routes.cjs capture|full|count-logging|self-test [group] [design]'); process.exit(2); }
 }

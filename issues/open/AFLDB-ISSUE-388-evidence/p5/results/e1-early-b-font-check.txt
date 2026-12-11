@@ -1,0 +1,6 @@
+# run.sh classic-font-check, F-003 settle rule, pass e1early-font (planned 51 = 44 + the 7 loads of the failed E1-early attempt), started 2026-12-11T22:49:34Z
+cand QbYnsJJqJDaHd39VaV9Nq: routes 174, pages 348, design font files identified 28, design-file requests 0, violations 0, logging loads 44, _rsc prefetch 13, autocomplete 49, beacons 0, blocked 0
+base 7au7cmldm-6Oh1ITwAbNn: routes 174, pages 348, design font files identified 28, design-file requests 0, violations 0, logging loads 44, _rsc prefetch 13, autocomplete 49, beacons 0, blocked 0
+status counts cand {"200":318,"404":30} base {"200":318,"404":30}; theme cand data-dense base data-dense
+loaded faces (both builds): IBM Plex Mono|400|normal, IBM Plex Mono|500|normal, IBM Plex Sans|400|normal, IBM Plex Sans|500|normal, IBM Plex Sans|600|normal, Newsreader|200 800|normal
+cand equals base on every page (status, design, theme, media requests, design-file requests, loaded faces, asked families): true

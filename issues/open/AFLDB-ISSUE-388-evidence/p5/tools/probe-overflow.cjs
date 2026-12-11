@@ -13,6 +13,7 @@
 //         const m = await page.evaluate(probeInPage);  expect(overflows(m)).toBe(false);
 //     The standalone CLI probes the NON-logging instances only (group p5all minus logging). A logging instance is listed under
 //     `measuredInCapture` and is probed standalone only with --include-logging (one paced, ledgered load each).
+//   * (E1-early F-003) a /search route is navigated with waitUntil 'load' + document.fonts.ready + a fixed settle of at most 1 s (lib-telemetry gotoSettled), never networkidle.
 //   * A /search instance is asserted to be in its EXPECTED STATE first (search-states.cjs); a page in the wrong state is a failure whatever its width.
 //   * every context is a lib-telemetry browser context: run-tag header, paced logging loads, health beacons answered locally (204) and counted,
 //     foreign origins and other ports blocked; on --cls cluster a logging /search request is aborted and recorded.
@@ -23,7 +24,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 const { pick } = require('./routes.cjs');
-const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const { makeTarget, readEnv, betaCookie, gotoSettled } = require('./lib-telemetry.cjs');
 const { assertDom, needsState } = require('./search-states.cjs');
 
 // Runs in the page. Must stay self-contained (no closure over module scope).
@@ -86,7 +87,7 @@ if (require.main === module) {
       for (const spec of specs.filter((s) => s.startsWith(`${width}:`))) {
         const route = spec.slice(spec.indexOf(':') + 1);
         const page = await ctx.newPage();
-        const resp = await page.goto(url + route, { waitUntil: 'networkidle' });
+        const resp = await gotoSettled(page, url + route);   // F-003: /search = load + document.fonts.ready + fixed settle; other routes networkidle
         await page.waitForTimeout(500);
         const r = routeOf(route);
         const state = needsState(r) ? await assertDom(page, r.state, { status: resp ? resp.status() : undefined, strict: false }) : null;

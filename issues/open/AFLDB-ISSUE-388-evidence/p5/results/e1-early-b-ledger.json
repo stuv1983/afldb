@@ -1,0 +1,135 @@
+{
+  "since": "2026-12-11T22:08:00Z",
+  "step2_reReconciliation_beforeAnyNewRequest": {
+    "tool": "search-log-count.cjs <cand repo> --since 2026-12-11T22:08:00Z --ledger <cand p5/telemetry>",
+    "result": {
+      "at": "2026-12-11T22:47:32.422Z",
+      "db": "afldb_dev",
+      "tag": "afldb-issue388-p5",
+      "tagged": 118,
+      "totalLog": 2412,
+      "totalHealth": 61,
+      "since": "2026-12-11T22:08:00Z",
+      "taggedSince": 118,
+      "untaggedSince": {
+        "total": 0,
+        "nullTag": 0,
+        "otherTag": 0
+      },
+      "healthSince": 0,
+      "gridAudience": {
+        "stored": "public",
+        "updatedAt": "2026-12-10T04:56:41.454Z",
+        "public": true
+      },
+      "reconcile": {
+        "ledgerLogging": 118,
+        "ledgerAnswered": 118,
+        "ledgerUnanswered": 0,
+        "ledgerAutocomplete": 6,
+        "rscPrefetch": 6,
+        "rscPrefetchAnswered": 2,
+        "rscPrefetchUnanswered": 4,
+        "db": 118,
+        "verdict": "equal",
+        "stop": false
+      }
+    },
+    "expected": {
+      "logging": 118,
+      "rscPrefetch": 6,
+      "dbTagged": 118,
+      "verdict": "equal"
+    },
+    "note": "logging 118 includes the two E1-early diagnostic loads (passes e1early-diag and e1early-diag-base): both are in the ledger and in the DB tagged count; the old ledger lines for the six prefetches were stored as kind logging and are reclassified by URL"
+  },
+  "step6_close_wholeP5Window": {
+    "result": {
+      "at": "2026-12-11T23:16:40.803Z",
+      "db": "afldb_dev",
+      "tag": "afldb-issue388-p5",
+      "tagged": 206,
+      "totalLog": 2500,
+      "totalHealth": 61,
+      "since": "2026-12-11T22:08:00Z",
+      "taggedSince": 206,
+      "untaggedSince": {
+        "total": 0,
+        "nullTag": 0,
+        "otherTag": 0
+      },
+      "healthSince": 0,
+      "gridAudience": {
+        "stored": "public",
+        "updatedAt": "2026-12-10T04:56:41.454Z",
+        "public": true
+      },
+      "reconcile": {
+        "ledgerLogging": 206,
+        "ledgerAnswered": 206,
+        "ledgerUnanswered": 0,
+        "ledgerAutocomplete": 115,
+        "rscPrefetch": 43,
+        "rscPrefetchAnswered": 11,
+        "rscPrefetchUnanswered": 32,
+        "db": 206,
+        "verdict": "equal",
+        "stop": false
+      }
+    },
+    "ledgerSummary": {
+      "ports": {
+        "3891": {
+          "logging": 69,
+          "loggingAnswered": 69,
+          "loggingUnanswered": 0,
+          "autocomplete": 63,
+          "rscPrefetch": 28,
+          "rscPrefetchAnswered": 6,
+          "rscPrefetchUnanswered": 22,
+          "byBuild": {
+            "cand": 23,
+            "afldb-i388-p5-cand-20261211T2203Z": 46
+          },
+          "byTool": {
+            "html-compare": 22,
+            "classic-font-check": 46,
+            "diag-networkidle": 1
+          }
+        },
+        "3892": {
+          "logging": 137,
+          "loggingAnswered": 137,
+          "loggingUnanswered": 0,
+          "autocomplete": 52,
+          "rscPrefetch": 15,
+          "rscPrefetchAnswered": 5,
+          "rscPrefetchUnanswered": 10,
+          "byBuild": {
+            "base": 49,
+            "base-b": 22,
+            "base-a": 22,
+            "afldb-i388-p5-base-20261211T2203Z": 44
+          },
+          "byTool": {
+            "lookup": 26,
+            "html-compare": 66,
+            "diag-networkidle": 1,
+            "classic-font-check": 44
+          }
+        }
+      },
+      "total": {
+        "logging": 206,
+        "loggingAnswered": 206,
+        "loggingUnanswered": 0,
+        "autocomplete": 115,
+        "rscPrefetch": 43,
+        "rscPrefetchAnswered": 11,
+        "rscPrefetchUnanswered": 32
+      }
+    },
+    "arithmetic": "tagged 206 = 118 (E1-early) + 88 (font check, 44 per build); nl_search_log total 2500 = 2294 baseline + 206; the 2 failed-attempt font loads of E1-early are inside the 118",
+    "rscPrefetch": "43 lines (32 aborted or unanswered, 11 answered with status 200) wrote no row: DB tagged equals the non-prefetch logging lines exactly"
+  }
+}

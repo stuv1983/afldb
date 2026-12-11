@@ -12,6 +12,7 @@
 // P5: every context is a lib-telemetry loopback context (run-tag header, beacons answered locally and counted, foreign origins blocked, a logging
 // /search load paced and ledgered under AFLDB_P5_TELEMETRY_DIR; AFLDB_P5_PASS_ID and AFLDB_P5_PLANNED_LOADS set the budget). The loopback class refuses a
 // base outside 127.0.0.1:3890-3899.
+// E1-early F-003: a /search route is navigated with waitUntil 'load' + document.fonts.ready + a fixed settle of at most 1 s (lib-telemetry gotoSettled).
 // Usage: node fr-fit.cjs <repo-with-playwright> <build-repo-with-.env> <base-url> <out.json> [--routes /a,/b] [--widths 1440,834,390]
 //                        [--design footy-record]
 //   --design: refuse a page whose [data-site-design] is not that design (guards against measuring a Classic answer)
@@ -20,7 +21,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { createRequire } = require('node:module');
 const { pick } = require('./routes.cjs');
-const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const { makeTarget, readEnv, betaCookie, gotoSettled } = require('./lib-telemetry.cjs');
 
 const argv = process.argv.slice(2);
 const [PW, BUILD, BASE, OUT] = argv;
@@ -78,7 +79,7 @@ function measure() {
     ]);
     for (const p of ROUTES) {
       const page = await ctx.newPage();
-      const resp = await page.goto(BASE + p, { waitUntil: 'networkidle' });
+      const resp = await gotoSettled(page, BASE + p);   // F-003: /search = load + document.fonts.ready + fixed settle; other routes networkidle
       const m = await page.evaluate(measure);
       m.status = resp ? resp.status() : null;
       m.pageOverflow = m.scrollWidth > m.innerWidth;
