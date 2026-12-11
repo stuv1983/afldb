@@ -259,6 +259,8 @@ the fresh-workspace check), commits shipped as a git bundle, `npm ci --include=d
 ("disposable DEV-host workspaces and loopback servers"), as in P2 12.6. Servers stopped and workspaces deleted at the end,
 recorded.
 
+**Owner ruling, 11 Dec 2026 (supersedes the S4b row and the two-use sequence below):** verbatim "skip loopback E8, run it only on DEV". S4b is skipped; E8 (5.4 items 1-5 with the SD witness, the cold slug and the after-3600 s check, and 5.5 8/8 plus sign-out through `http://localhost:3100`) runs once, on the DEV cluster after the deploy and E7. The run stops for the admin 21 reactivation only then; after it: census guard, reset on id 21, E8, revoke every session, census, shred; tagged-row cleanup and the records PR follow.
+
 **Admin 21, one sequence across both E8 uses:** the owner reactivates once; the run stops and asks via the main session before
 each use; each use is census guard (enabled, 0 active) → reset → sign-ins → checks → revoke every session → census (0 active,
 0 not revoked) → shred secrets; between the uses the account is enabled with no known credential and 0 sessions (the request
