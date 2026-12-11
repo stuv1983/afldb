@@ -23,11 +23,12 @@
 # afldb-issue388-p4 (servers run with AFLDB_NL_RUN_TAG=accept); no P4 pass uses /search, so the tagged row count stays 0.
 # Evidence lands in <cand workspace>/p4/out (phase outputs and logs); the capture specs write images and JSON there.
 # Capture env contract (kept from P2/P3): AFLDB_E2E_P2=1 gate, AFLDB_E2E_DESIGN, AFLDB_E2E_CONSENT, AFLDB_E2E_CLASSIC_NR_FILE,
-# AFLDB_E2E_CAPTURE_ROUTES (JSON from routes.cjs capture). ASSUMED P4 contract (the S3b capture spec, confirm before S4a): the P4
+# AFLDB_E2E_CAPTURE_ROUTES (JSON from routes.cjs capture). P4 contract (confirmed by the S3b capture spec, 11 Dec 2026): the P4
 # passes (tests/admin-nav/site-design-capture-p4*.ts) are gated by AFLDB_E2E_P4=1 (exported below with the P2 and P3 gates), read the
 # same variables, and are titled `[p4:<design>] ...` and `[p4:classic] ...`: the pw-live filter `\[p4:` and the pw-classic filter
-# `\[p[234]:classic` match them. AFLDB_E2E_CONSENT=unanswered runs only the banner test. PW_GREP / PW_GREP_CLASSIC / PW_GREP_PROFILE
-# override the title filters. The R9-388-11 recaptures carry onlyDesign in routes.cjs (SD /seasons/1911, CA coach), so `capture
+# `\[p[234]:classic` match them. AFLDB_E2E_CONSENT=unanswered runs only the banner test (/brownlow/2003). pw-profile runs the P4
+# `[p4:<design>] profile ...` tests (AFLDB_E2E_P4=1, the p4-profile routes, and the Classic file for the Brownlow-cell assertion), not the
+# P2 routes test. PW_GREP / PW_GREP_CLASSIC / PW_GREP_PROFILE override the title filters. The R9-388-11 recaptures carry onlyDesign in routes.cjs (SD /seasons/1911, CA coach), so `capture
 # p4-profile <design>` gives each design only its own.
 #
 # Cold (never-requested, on-demand) player slugs, p4/instances.json cold list (12, rows 2025-2036, none used in P1-P3). Assignment:
@@ -176,15 +177,18 @@ case "$PHASE" in
       -- --no-deps --project=capture-1440 --grep "${PW_GREP_CLASSIC:-\\[p[234]:classic}" 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
   pw-live) d="$ARG"; W="${WS[$d]:?pw-live needs fr, sd or ca}"   # E3-E6, E9 and E7 item 3: anonymous, env-unready build, P4 capture routes
     # Consent is DECLINED by default (plan 6: a departure from 5.6 item 3, recorded in the issue). The one consent-unanswered
-    # pass per design is `pw-live <d> --consent-unanswered`: banner placement only (/seasons/1964 at 1440 and 390), output suffix -unanswered.
+    # pass per design is `pw-live <d> --consent-unanswered`: banner placement only (/brownlow/2003 at 1440 and 390), output suffix -unanswered.
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (E6 needs the Classic not-recorded file)"; exit 4; }
     CONSENT_MODE=declined; S_=""; GRP=p4
     if [ "$FLAG" = "--consent-unanswered" ]; then CONSENT_MODE=unanswered; S_="-unanswered"; GRP=banner; elif [ -n "$FLAG" ]; then echo "unknown flag $FLAG"; exit 2; fi
     PW_ROUTES="$GRP" PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT="$CONSENT_MODE" AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "${PW_GREP:-\\[p4:}" 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;
-  pw-profile) d="$ARG"; W="${WS[$d]:?pw-profile needs fr, sd or ca}"   # P4-I-1 (d) states, the cross-route player, the P4-I-15 control and the R9-388-11 recaptures: P2/P3 bodies, so the P2 routes pass
-    PW_ROUTES=p4-profile PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-profile-$d" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined \
-      -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "${PW_GREP_PROFILE:-\\[p2:${DESIGN[$d]}\\] routes, stored}" 2>&1 | tee "$OUT/pw-profile-$d.log" ;;
+  pw-profile) d="$ARG"; W="${WS[$d]:?pw-profile needs fr, sd or ca}"   # P4-I-1 (d) states, the P4-I-15 control and the R9-388-11 recaptures: the P4 profile tests (frames, stored light and dark, and the Brownlow-cell assertion)
+    # The P2 routes test is NOT used here: its page-body witness table knows only the P2 ids, so the `/seasons/1911` and coach recaptures (P3 bodies) would fail it. The P4 profile
+    # tests carry the page ids of all three bodies. They read the Classic file (the profile Brownlow cells), so pw-classic must have run first.
+    [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (the profile Brownlow assertion needs the Classic p4 section)"; exit 4; }
+    PW_ROUTES=p4-profile PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-profile-$d" "$W/repo" AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
+      -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "${PW_GREP_PROFILE:-\\[p4:${DESIGN[$d]}\\] profile}" 2>&1 | tee "$OUT/pw-profile-$d.log" ;;
   pw-404) d="$ARG"; W="${WS[$d]:?pw-404 needs fr, sd or ca}"   # E7 item 4: the unmatched URL carries no hydration error in each design (the p4 group has no such route)
     PW_ROUTES=unmatched pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-404-$d" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined \
       -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "\\[p2:${DESIGN[$d]}\\] routes, stored" 2>&1 | tee "$OUT/pw-404-$d.log" ;;
