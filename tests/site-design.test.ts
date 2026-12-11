@@ -489,7 +489,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
       '/records/first-kick-goal', '/awards', '/awards/[slug]', '/awards/[slug]/[season]', '/brownlow', '/brownlow/[year]',
       '/hall-of-fame', '/honour-teams/[slug]',
     ];
-    const P4_LANDED = ['stats-desk', 'club-archive'];
+    const P4_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : P4.includes(route) ? P4_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());
@@ -1066,7 +1066,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       const selectors = rule.selectors.map((sel) => sdNorm(sel));
       const makesRegion = /^(auto|scroll)$/.test(decls['overflow-x'] ?? decls.overflow ?? '')
         && selectors.some((sel) => /\.ds-table-scroll|\.ds-pinned-scroll|\.ds-ca-classic-table|\[data-ds-scroll\b/.test(sel));
-      const isCard = selectors.some((sel) => /(?:^|\s)\.ds-season-card$/.test(sel));
+      const isCard = selectors.some((sel) => /(?:^|\s)(?:\.ds-season-card|a\.ds-p4-card)$/.test(sel));
       if (makesRegion) regions += 1;
       if (isCard) cards += 1;
       if ((makesRegion || isCard) && decls.position !== 'relative') {
