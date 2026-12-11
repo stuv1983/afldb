@@ -6,10 +6,10 @@
      finish by running `phaneslight doc-index`.
      Consumers: NEVER bulk-read documentation folders, read _index.md first, load only what you need.
      Audit: `phaneslight doc-check`. -->
-# AFLDB-ISSUE-388 P5 execution plan (rev 32 DRAFT, 12 Dec 2026)
+# AFLDB-ISSUE-388 P5 execution plan (rev 33, LAUNCHED 12 Dec 2026)
 
-**State: DRAFT (issue plan rev 32). Not launched; launch review PENDING. The owner's three launch decisions (section 13) are
-open.** Contract: `issues/open/AFLDB-ISSUE-388.md`: section 4 row P5, sections 3.4-3.10, 5.1-5.6 and 5.8, the 6a outcome, 7g,
+**State: LAUNCHED (issue plan rev 33). Launch review PASS-WITH-MED (R11-388-01..20, issue plan 7j); the owner's three
+launch decisions are quoted in section 13; section 15 binds.** Contract: `issues/open/AFLDB-ISSUE-388.md`: section 4 row P5, sections 3.4-3.10, 5.1-5.6 and 5.8, the 6a outcome, 7g,
 7h and 7i. From `PLAN-issue388-p2-execution.md`, sections 1, 3, 4 and 12 apply unchanged unless this file says otherwise
 (rulings I-1 to I-16, the parity harness, the prop contract, the host kit). From `PLAN-issue388-p3-execution.md`, sections 8
 and 9 apply (page-branch invariant, anchors, CA trail rule, consent-declined captures, the "shared view in a design wrapper"
@@ -230,7 +230,9 @@ never 3100 or 8090.
 
 **Merge verification (both PRs).** A merge counts only when `git ls-remote origin refs/heads/main` returns the expected merge
 commit and the API reports the PR merged with that SHA; a browser merge that does not show there has not happened (the P4
-records PR; no 7i row). Fallback, owner-approved at launch: the API merge with a head-SHA guard, then the same check.
+records PR; no 7i row). **Merge route (owner decision 1 and 3, R11-388-01):** exactly one GitHub API merge call per PR,
+guarded by the head SHA, only after every gate passes; then the same check (verification reads may be repeated). Any
+second merge attempt by any route, a retry after a 5xx included, is the fallback and is **NOT authorised**: stop and ask.
 
 **Admin 21** (P3 section 9, binding). Stop and ask via the main session; the owner reactivates id 21 in `/admin/admins`.
 The run then starts with a **read-only census guard**: enabled, 0 active sessions, role recorded against the stored
@@ -256,7 +258,7 @@ account enabled over an hour; the request says so.
 | S4a-F-004, R10-388-02 (404 error shell) | Body and SEO readers expect the error shell on route-level 404s on every build; not re-raised |
 | V-SD-02 (accepted) | SD tables at 390 keep no pinned first column; not re-raised |
 | P4-E8, P4-A21 (reactivation not saved) | Census guard first; stop if disabled (section 9) |
-| P4 records PR merge not registered | Merge verification by `git ls-remote` and the API; owner-approved API fallback (section 9) |
+| P4 records PR merge not registered | Merge verification by `git ls-remote` and the API; one guarded API merge call; no fallback (section 9, R11-388-01) |
 | P2-F7, S4a-F-003 (header search rows) | Suggestions dismissed on every `/search` frame; header search submitted only in the declared journey, tagged |
 
 Also binding from P2-P4: descendant space after the wrapper (P2-F5); `position: relative` on scroll regions (P2-F6);
@@ -309,9 +311,30 @@ per-Classic-component reuse decision (decided once for all three designs).
 - **Documentation:** `doc-index` and `doc-check` after each review artefact. **Returns:**
   `.phaneslight/returns/issue388-p5-<date>/`, verbatim, one file per return, persisted before the next dispatch.
 
-## 13. Authorisation for this run (owner decisions at launch; NOT YET GIVEN)
+## 13. Authorisation for this run (owner decisions at launch; GIVEN 12 Dec 2026)
 
-Decision 1, **"Approve as listed"** (or amend), covers exactly these commands:
+**The owner's words (12 Dec 2026, verbatim; R9-388-07):**
+
+> 1. Command approval
+> I approve the commands listed in Section 13 of the P5 execution plan, subject to the existing safeguards and scope restrictions.
+> This includes the read-only DEV run-tag configuration check.
+> The GitHub API merge fallback requires separate explicit approval before use.
+>
+> 2. Admin 21 — Option A
+> I approve the use of Admin 21 on both loopback and DEV for E8 and the authenticated Grid Solver design captures.
+> Use existing approved authentication mechanisms. Never expose credentials, session cookies or authentication tokens in logs, screenshots or committed evidence.
+> Do not change account permissions, access settings or authentication behaviour.
+>
+> 3. End gate
+> I authorise execution through implementation, validation, push, PR creation, review, merge and DEV deployment, provided all applicable gates pass.
+> Production is explicitly excluded.
+
+Reading (main session, upheld by the launch review R11-388-01): one head-SHA-guarded API merge call per PR, verified;
+the fallback (any second attempt) is not authorised. Admin 21 option (a): S4b runs and E8 runs again on DEV; the run
+stops for the owner's reactivation before each; role, permissions and audience unchanged. The run ends after the merged,
+verified records PR and stops for the contact sheets and the deactivation; P6 not begun; ISSUE-388 stays open.
+
+Decision 1, **"Approve as listed"**, covers exactly these commands:
 
 - **Workstation:** `npm run preflight -- --mode implementation --issue 388`; the section 4 `npx vitest run` lists and one
   full DB-free `npx vitest run`; `npm run typecheck`; `npm run lint:gate`; Git (`status`, `diff`, the section 3 guard
@@ -320,7 +343,8 @@ Decision 1, **"Approve as listed"** (or amend), covers exactly these commands:
   parallel workers on disjoint files.
 - **DEV host** (`ssh -o BatchMode=yes -i ~/.ssh/afldb_dev arm@10.0.40.100`): disposable workspaces
   `/mnt/ssd/afldb-i388-p5-<label>-<UTC>`; commits shipped as a git bundle; `npm ci --include=dev`; a 0600 copy of
-  `/home/arm/projects/afldb/.env`; `npm run build` one at a time; loopback servers on 3890-3899 (at most three); Playwright
+  `/home/arm/projects/afldb/.env`; `npm run build` one at a time; loopback servers on 3890-3899 (at most three, within the
+  15.6 slot budget); Playwright
   inside the workspaces; deletion of every P5 workspace at the end.
 - **Read-only `afldb_dev`:** instance lookups; `max_connections` and `pg_stat_activity` count; the stored
   `grid_solver.audience`; the admin 21 census (enabled, role, session counts); tagged and windowed untagged
@@ -353,6 +377,8 @@ The orchestrator quotes the owner's words here at launch, as P4 section 13 did (
 - **Heavy pages:** `/matches/[id]` squads and compare head-to-head (up to 500 rows) at 390; FR fit at 1440.
 - **Context:** the orchestrator hands off at a safe checkpoint near its ceiling, resume point in issue plan 7j.
 
-## 15. Launch review amendments (S0; reserved)
+## 15. Launch review amendments (S0, 12 Dec 2026; binding)
 
-Written by the orchestrator after the `afldb-reviewer` launch review; binding over any earlier section it contradicts.
+**Split out to `documentation/plans/PLAN-issue388-p5-amendments.md`** (subsections 15.1-15.11 kept there under the same
+numbers; binding over any earlier section of this plan it contradicts). Review PASS-WITH-MED (R11-388-01..20) and re-review
+PASS-WITH-MED (R11-388-21..28), both folded in; no owner decision needed.

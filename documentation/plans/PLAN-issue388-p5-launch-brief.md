@@ -31,7 +31,7 @@ approved, and nothing here runs before the owner says so.**
        end in one verified transaction on `afldb_dev` that checks the database name, the expected count and that no
        untagged row would be touched;
      - `node .phaneslight/scripts/cli.js new-file` / `doc-index` / `doc-check`;
-     - the owner-approved API-merge fallback if a browser merge does not register.
+     - (rev 33) the API-merge fallback is NOT approved: the owner requires separate explicit approval (plan 13, 15).
 
      Production, untagged DB writes, changing any stored setting (including `grid_solver.audience`) and creating admin
      accounts stay excluded.
