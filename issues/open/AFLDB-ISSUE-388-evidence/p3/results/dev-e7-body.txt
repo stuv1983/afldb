@@ -1,0 +1,42 @@
+# DEV E7 item 2 body witness, ISSUE-388 P3: driver dev-deploy-host.sh body, 11 Dec 2026 06:42:41Z-06:42:45Z
+# Anonymous (beta cookie only) GETs on http://localhost:3100, group p3 (34 instances with a pageId; the redirect instance has none),
+# empty designs: every answer must carry no data-ds-page and no data-site-design. The loopback run used group all (37 = these 34 plus
+# the 3 P2 instances that carry a pageId) for 4 builds.
+2026-12-11T06:42:41Z
+seasons-index                        classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-year-min                     classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-empty                        classic       PASS status:200 ds-page:[] design:[] want:none
+season-1964                          classic       PASS status:200 ds-page:[] design:[] want:none
+season-1911                          classic       PASS status:200 ds-page:[] design:[] want:none
+season-1999                          classic       PASS status:200 ds-page:[] design:[] want:none
+clubs-index                          classic       PASS status:200 ds-page:[] design:[] want:none
+club-fitzroy                         classic       PASS status:200 ds-page:[] design:[] want:none
+club-footscray                       classic       PASS status:200 ds-page:[] design:[] want:none
+club-kangaroos                       classic       PASS status:200 ds-page:[] design:[] want:none
+club-brisbane-lions                  classic       PASS status:200 ds-page:[] design:[] want:none
+club-sydney                          classic       PASS status:200 ds-page:[] design:[] want:none
+club-western-bulldogs                classic       PASS status:200 ds-page:[] design:[] want:none
+club-university                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-landing                 classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-unselected              classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-compared                classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-same                    classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-invalid                 classic       PASS status:200 ds-page:[] design:[] want:none
+venues-index                         classic       PASS status:200 ds-page:[] design:[] want:none
+venues-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg                            classic       PASS status:200 ds-page:[] design:[] want:none
+venue-toorak-park                    classic       PASS status:200 ds-page:[] design:[] want:none
+venue-corio-oval                     classic       PASS status:200 ds-page:[] design:[] want:none
+coaches-index                        classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue                    classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-geelong            classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-unknown-opponent   classic       PASS status:200 ds-page:[] design:[] want:none
+coach-josh-carr-zero-games           classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-landing                classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-unselected             classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-compared               classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-same                   classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-invalid                classic       PASS status:200 ds-page:[] design:[] want:none
+body-witness: 34 routes x 1 builds, 0 failing
+rc=0
+2026-12-11T06:42:45Z

@@ -1,0 +1,52 @@
+# DEV E7 items 4 and 5, ISSUE-388 P3, 11 Dec 2026
+# seo-compare.cjs (kit copy, equal to the r4 kit) group all (every P3 instance incl. the ?opponent= and compare states, the redirect, the P2
+# routes and /afldb-design-check-404) = 44 routes. "dev-3100" = the DEV service http://127.0.0.1:3100 (release a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba,
+# Classic, env). Reference = the Classic candidate (36faac46, BUILD_ID Rr7l0NA3mRw-yAKW8W2Uf; code identical to a3dd404c in Classic) served
+# as one single process on loopback 127.0.0.1:3891 (AFLDB_POOL_MAX=3), started 06:42:58Z, PID 947914, stopped by that PID right after.
+# Fields: status, redirect location, title, canonical, robots, h1 (exactly one, none on a redirect), ordered JSON-LD. Run 06:43:08Z-06:43:17Z, rc 0.
+# Item 4: the unmatched URL: DEV status 404, title "Page not found | AFLDB", h1 "Page not found", robots noindex; the candidate's answers are the same.
+seasons-index                        dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+seasons-year-min                     dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+seasons-empty                        dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+seasons-from-redirect                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0
+season-1964                          dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+season-1911                          dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+season-1999                          dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+clubs-index                          dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+club-fitzroy                         dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-footscray                       dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-kangaroos                       dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-brisbane-lions                  dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-sydney                          dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-western-bulldogs                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-university                      dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+club-compare-landing                 dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+club-compare-unselected              dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+club-compare-compared                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+club-compare-same                    dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+club-compare-invalid                 dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+venues-index                         dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+venues-empty                         dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+venue-mcg                            dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+venue-toorak-park                    dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+venue-corio-oval                     dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+coaches-index                        dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+coach-dan-minogue                    dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+coach-dan-minogue-geelong            dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+coach-dan-minogue-unknown-opponent   dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+coach-josh-carr-zero-games           dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+coach-compare-landing                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+coach-compare-unselected             dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+coach-compare-compared               dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+coach-compare-same                   dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+coach-compare-invalid                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+home                                 dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+player-martin-leslie                 dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+player-jack-dyer                     dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2
+matches-martin-leslie                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+matches-jack-dyer                    dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+draft                                dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+draft-1986                           dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+draft-1996                           dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1
+unmatched                            dev-3100      EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0
+seo-compare: 44 comparisons, 0 different

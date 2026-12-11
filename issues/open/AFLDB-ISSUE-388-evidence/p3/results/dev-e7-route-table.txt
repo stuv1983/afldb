@@ -1,0 +1,10 @@
+# DEV E7 item 1 route table, ISSUE-388 P3 (host streamanator, 11 Dec 2026, read only)
+# Source: /home/arm/afldb-releases/builds/20261211T063346Z-a3dd404cade1-96063b/build.log
+# Extracted with the build.sh awk: awk '/^Route \(app\)/,/^$/'. Compared with p3/route-table.txt of the r4 base (8ef7c1af, TjcmQFCcmbXBHc3oSTtl9)
+# and of the r4 candidate (36faac46, Rr7l0NA3mRw-yAKW8W2Uf).
+build.log sha256 4ef2d83064a6abc016200d6d154ae10ee487b1ea9ffd71578ba91ac779b27f7a (release.json buildLogSha256 4ef2d83064a6abc016200d6d154ae10ee487b1ea9ffd71578ba91ac779b27f7a): equal
+release route-table lines: 171
+== release vs base-20261210T2300Z (171 lines)
+IDENTICAL
+== release vs cand-20261210T2340Z (171 lines)
+IDENTICAL

@@ -1,0 +1,16 @@
+# DEV E7 closing checks, ISSUE-388 P3, 11 Dec 2026 (host streamanator, as arm)
+pid file 947914; alive: yes
+stopped group 947914 (/mnt/ssd/afldb-i388-p3-cand-20261210T2340Z/repo/.next/standalone)
+listener after: 
+pid alive after: no
+ss on 3891: [] (count 0)
+== search-count
+2026-12-11T06:43:32Z
+{"at":"2026-12-11T06:43:32.807Z","db":"afldb_dev","tag":"afldb-issue388-p3","count":0,"otherTagCounts":{},"since":null,"sinceCount":null}
+== listeners
+127.0.0.1:3100 users:(("node",pid=944912,fd=25))
+chromium/playwright processes: 0
+== ss 3100/3891/8090
+127.0.0.1:3100 users:(("node",pid=944912,fd=25))
+*:8090 
+service: MainPID=944912 ActiveState=active 
