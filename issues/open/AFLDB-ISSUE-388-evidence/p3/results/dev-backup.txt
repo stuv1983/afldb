@@ -1,0 +1,61 @@
+ISSUE-388 P3: DEV verified backup for the deploy of the PR #62 merge (11 Dec 2026)
+=============================================================================
+
+Revision to deploy: a3dd404cade1c7f2cf4b89ca72cde7a99f40f306 (PR #62 merge = origin/main, verified through the API and by fetch).
+Driver: p3/tools/dev-deploy-host.sh (phases ws, dump, pg-up, verify, pg-down, envcopy, timers, state), run on the DEV host over
+ssh as arm (BatchMode, key afldb_dev), one phase per invocation. Nothing was written to the live database, the live checkout or
+the release directory. No sudo, lxc or wsl; ports 3100 and 8090 untouched.
+
+Workspace   /mnt/ssd/afldb-i388-p3-dev-20261211T0629Z   (mode 700; created 06:29Z; only kit/ before the ws phase)
+Kit         20 P3 tools copied to kit/; sha256 of every file compared local vs host: 20 of 20 identical.
+            The ws phase added dev-backup-verify.sh, dump-dev.cjs, counts.mjs, restore.mjs from the checkout (docs/v2 issue336 kit).
+
+Phase results
+  ws a3dd404c...   rc 0   co HEAD = a3dd404cade1c7f2cf4b89ca72cde7a99f40f306; npm ci rc 0; playwright 1.62.1; co/.env absent.
+  dump             rc 0   read-only pg_dump as afldb_backup, 12 s, stderr empty.
+                          backup dir  /mnt/ssd/afldb-i388-p3-dev-20261211T0629Z/backup-20261211T063024Z
+                          archive created 2026-12-11 17:30:24 AEDT (06:30:24Z)
+                          dump sha256 f8dff4dc5df03be359b159f4aa68385e98bd707908d1a14c334d89d3a0d35b27 (39,227,342 bytes)
+                          ledger at dump time 119 / 119_draftguru_gate_app_read.sql
+  pg-up 55493      rc 0   isolated PostgreSQL 16 cluster (W/pg), port 55493 free beforehand, roles created.
+  verify 55493     rc 0   pg_restore exit=0, 7 s, stderrLines=0. Every live-vs-restored row count "same" (players 13365,
+                          matches 17056, player_match_stats 695499, match_period_scores 136448, draft_picks 6810,
+                          draft_persons 5057, data_overrides 122, data_edits 8, import_batches 119, site_settings 18,
+                          auth_users 5, venues 52, fixtures 3, brownlow_round_votes 330383, award_winners 3715, both
+                          staging tables 0); ledger same 119/119_draftguru_gate_app_read.sql. Schema step rehearsed on the
+                          copy: migrations 112-119 applied, "0 pending", re-run "Nothing to apply", privileges rc 0, ledger
+                          after migrate 119 / 119_draftguru_gate_app_read.sql.
+                          Printed BACKUP-VERIFIED. (verify runs `sha256sum -c --quiet SHA256SUMS` first and dies on a
+                          mismatch; it passed.)
+  SHA256SUMS       Explicit strict re-check after verify: afldb_dev-20261211T063024Z.dump OK, live-counts.json OK,
+                   dump.json OK (exit 0).
+  pg-down 55493    rc 0   "server stopped"; listeners on 55493: 0; no postgres process and no postmaster.pid remain.
+  envcopy          rc 0   co/.env mode 600, equal to the live .env (read only on the live side).
+  timers           rc 0   (06:31:22Z) see below.
+  state a3dd404c   rc 0   (06:31:23Z) see below.
+
+Timers (read only, 06:31:22Z; the backup, 06:30:24Z, is the reference)
+  afldb-settle-afl-api            last start Fri 11 Dec 05:13:04 AEDT (= 10 Dec 18:13Z), 12 h earlier than the backup -> backup NEWER.
+                                  next Sat 12 Dec 05:06:42 AEDT.
+  afldb-settle-afltables          inactive, no last start, no next run.
+  afldb-email-intake              inactive, no last start, no next run.
+  afldb-settle-afl-api-brownlow   last start Fri 11 Dec 17:30:12-13 AEDT (= 06:30:13Z), 11 s BEFORE the dump (06:30:24Z) -> backup
+                                  newer. It is an every-5-minutes poll (OnCalendar=*:0/5), next 17:35:00 AEDT (06:35:00Z), and
+                                  its wrapper is a no-op unless AFLDB_AFL_API_BROWNLOW_ENABLED is true (the .env value was not
+                                  read). The backup is older than every later firing of this poll, as it was in P2. Both
+                                  staging.afl_api_* tables held 0 rows in the live read.
+
+State (read only, 06:31:23Z)
+  live checkout   dev-v2-main at ae697d89dfcec5cce2ee5b4e46821410dfb04af3 (the P2 merge); live HEAD equals a3dd404c: NO
+  current ->      /home/arm/afldb-releases/releases/ae697d89dfce-quBzYmYJ1tc3uAegbuIYV
+  BUILD_ID        quBzYmYJ1tc3uAegbuIYV
+  release.json    revision ae697d89dfce..., buildId quBzYmYJ1tc3uAegbuIYV, afldbEnv development, migrationHead
+                  119_draftguru_gate_app_read.sql; names a3dd404c: NO (expected before the deploy)
+  service         afldb MainPID 286690, active/running since Fri 11 Dec 07:59:39 AEDT
+  health          {"status":"ok","database":"ok","latencyMs":15}
+  workers         8 requests: workers 1, 2, 3 and 4 twice each, every one on BUILD_ID quBzYmYJ1tc3uAegbuIYV
+
+Kept for the deploy: the workspace holds the backup, the checkout of a3dd404c (with a 0600 .env copy) and the stopped isolated
+cluster data. The sync-dev.ps1 -BackupDir for the gate is
+/mnt/ssd/afldb-i388-p3-dev-20261211T0629Z/backup-20261211T063024Z .
+Delete the whole workspace after the deploy, as in P2 (it contains a .env copy).
