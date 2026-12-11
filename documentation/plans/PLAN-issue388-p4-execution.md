@@ -8,8 +8,9 @@
      Audit: `phaneslight doc-check`. -->
 # AFLDB-ISSUE-388 P4 execution plan (DRAFT, orchestrator, 11 Dec 2026)
 
-**State: DRAFT (issue plan rev 26). Launch review PENDING. Nothing in this file runs before the owner launches P4, and the
-launch review by `afldb-reviewer` is the run's first act.** Contract: `issues/open/AFLDB-ISSUE-388.md`, which covers the
+**State: LAUNCHED 11 Dec 2026 (issue plan rev 27). Launch review PASS-WITH-MED
+(`PLAN-issue388-site-designs-REVIEW-p4.md`); its amendments are section 15, which is binding and overrides any earlier
+section it contradicts. The owner's launch decisions are section 13.** Contract: `issues/open/AFLDB-ISSUE-388.md`, which covers the
 section 4 row P4, sections 3.4-3.10, 5.1-5.6 and 5.8, the 6a outcome, 7g and 7h. Three earlier plans also apply. From
 `PLAN-issue388-p2-execution.md`, sections 1, 3, 4 and 12 apply unchanged unless this file says otherwise: rulings I-1 to I-16,
 the parity harness, the prop contract and the host kit. From `PLAN-issue388-p3-execution.md`, sections 8 and 9 apply: the
@@ -306,7 +307,8 @@ The stored design stays Classic. Evidence: `p4/results/dev-*` and the P4 README.
 
 ## 11. Parity table (S1b writes it here before S2; binding for S2)
 
-Placeholder. S1b fills in, per route: tables, row keys, statistic, text, Brownlow and round columns, Classic default order and
+To keep this file under the 500-line ceiling, S1b writes the table into the companion file
+`documentation/plans/PLAN-issue388-p4-parity.md` (created with `new-file`), which is binding for S2 as this section. S1b fills in, per route: tables, row keys, statistic, text, Brownlow and round columns, Classic default order and
 sort keys, sections and anchors, and the per-Classic-component reuse decision (decided once for all three designs).
 
 ## 12. Records
@@ -321,21 +323,36 @@ sort keys, sections and anchors, and the per-Classic-component reuse decision (d
 - **Documentation:** `doc-index` and `doc-check` after each review artefact.
 - **Returns:** `.phaneslight/returns/issue388-p4-<date>/`, verbatim, one file per return, persisted before the next dispatch.
 
-## 13. Authorisation for this run (owner, at launch; placeholders, to be quoted verbatim)
+## 13. Authorisation for this run (owner, 11 Dec 2026, as given to the orchestrator; R9-388-07)
 
-1. **Command authorisation (CLAUDE.md section 9):** `<owner wording>`. The expected shape, as in P3, is:
-   - workstation build, test and Git commands;
-   - disposable DEV-host workspaces and loopback servers;
-   - read-only `afldb_dev` queries;
-   - tagged test search rows with deletion in one verified transaction;
-   - `doc-index` / `doc-check`.
-
-   Production, untagged DB writes and creating admin accounts stay excluded.
-2. **E8 admin:** `<owner wording>`. The options are: reactivate admin 21 at S4b (loopback), at the DEV-cluster E8 only, or
-   both.
-3. **End gate:** `<owner wording>`. The options are "through merge and DEV deploy" (P3 shape: PR through the GitHub API with
-   the stored credential and no `gh`, an end-gate review, a head-SHA-guarded merge, then section 9) or "stop before push".
-4. **Rulings carried from the launch review:** `<P4-I-n accepted / amended>`.
+1. **Commands, "Approve as listed":** workstation build, test and Git commands; disposable DEV-host workspaces and loopback
+   servers; read-only `afldb_dev` queries; tagged `afldb-issue388-p4` search rows, deleted at the end in one verified
+   transaction on `afldb_dev` only, checking the database name and the expected count, with before and after counts
+   recorded; `node .phaneslight/scripts/cli.js doc-index` and `doc-check`; parallel workers on disjoint files. Production,
+   untagged DB writes and creating admin accounts stay excluded.
+   **Host steps mapped to decision 1:** disposable workspaces `/mnt/ssd/afldb-i388-p4-<label>-<UTC>`, commits shipped as a
+   git bundle, `npm ci --include=dev`, a 0600 copy of `/home/arm/projects/afldb/.env`, `npm run build`, loopback servers on
+   3890-3899, Playwright inside the workspaces.
+2. **E8, "DEV-only E8":** skip the loopback E8 (S4b), recorded as skipped by owner ruling in 7i and the evidence README.
+   Run straight through to merge, the DEV deploy and E7 on the DEV cluster, then STOP and report to the main session that
+   admin 21 needs reactivating; do not touch admin 21 before that. After the main session says it is reactivated: census
+   guard (`p2/tools/admin21-census.cjs`, read-only, or the P4 driver phases); password/TOTP reset on the existing id 21 with
+   `tools/admin/create-admin.ts`; E8 on DEV (5.4 items 1-5 with the SD witness, the cold slug and the after-3600 s check;
+   5.5 8/8 and sign-out through `http://localhost:3100`); revoke every session, census (0 active), shred the secrets and
+   prove them absent. The 3600 s wait is used to prepare the records. The owner deactivates admin 21 afterwards
+   (self-deactivation is refused; never by SQL; never scripted under the owner's account).
+3. **End gate, "Through merge and DEV deploy":** commit, push, PR via the GitHub API with the stored git credential (no
+   `gh`; the token never printed); `afldb-reviewer` code review of the full branch diff; `afldb-closure` re-check; merge with
+   a head-SHA guard after validation, verified through the API and a fetch; a fresh restore-verified DEV backup no older
+   than 12 h; `deploy/sync-dev.ps1` `-Phase assess` then `execute` with `-ExpectedRevision <merged main>`,
+   `-ExpectedBranch dev-v2-main`, `-RemoteRef dev-v2-main`, an approval window set by the orchestrator, `-BackupDir`,
+   `-SiteDesignPlayer alan-ruthven-174` (output never redirected or piped; a hung `git fetch --prune` has only its ssh child
+   killed); E7 on the DEV cluster; the admin 21 stop; E8; the tagged-row cleanup; a records PR (issue plan, `issues.md`,
+   `IssuesIndex.md`, `CHANGELOG.md`, `p4/README.md`, `SHA256SUMS`, `p4/EYEBALL-<date>.md` with contact sheets) merged and
+   verified; every DEV workspace deleted. Stop for the owner's contact-sheet acceptance and admin 21 deactivation; P4 exits
+   only on those. Any new Classic chunk repartition or other undeclared Classic difference goes to the owner (as P3-F1),
+   with independent work continuing where possible.
+4. **Rulings carried from the launch review:** section 15.
 
 ## 14. Risks
 
@@ -350,3 +367,93 @@ sort keys, sections and anchors, and the per-Classic-component reuse decision (d
 - **Context.** The orchestrator hands off at a safe checkpoint near its ceiling, with the resume point in issue plan 7i.
 - **DEV state.** If `seasons.match_count` / `club_count` are still NULL on DEV (P3 lookup F-001), every design prints the
   same nothing as Classic; this is not P4 scope.
+
+## 15. Launch review amendments (S0, 11 Dec 2026; binding)
+
+Review `documentation/plans/PLAN-issue388-site-designs-REVIEW-p4.md` ("artefact"): **PASS-WITH-MED**, 0 CRIT, 0 HIGH, 8 MED,
+6 LOW, 2 INFO. Every MED is accepted as the artefact recommends; its detail sections 3.1-3.5 are binding text of this plan.
+Return persisted in `.phaneslight/returns/issue388-p4-20261211/01-reviewer-S0-launch-review.md`.
+
+### 15.1 Rulings
+
+P4-I-4, -5, -7, -8, -10, -13 accepted. P4-I-1, -2, -3, -6, -11, -12, -14 accepted with amendment; P4-I-9 ruled `StatValue`;
+P4-I-15 kept; P4-I-16 answered by the owner (DEV-only E8, S4b skipped).
+
+- **P4-I-1:** (a) seven `formatBrownlow` inputs (adds `complete` with `0`, which prints `0`), each design cell
+  `data-ds-kind="brownlow"`, never `StatValue`, never `[data-not-recorded]`. (b) the `brownlow` and text cells of artefact
+  3.1 (games struck: R9-388-01). (c) as written: status 404, design frame present, no `data-ds-page="brownlow-year"`. (d)
+  the three states are captured on P2 player-profile instances in each design; a state with no DEV instance is declared
+  "no live instance; unit case (a) only" and is never produced by a write.
+- **P4-I-2 / E4 (R9-388-08):** per row, keyed on the row id, never a set: each design's round cell text (label plus aside)
+  equals Classic's on the same row, for the list and for both highlight tiles (Earliest, Most recent). After-the-siren,
+  record boards and nominations: round text equal per row and no `AFLDB Round` string anywhere on the page. Cross-route
+  check on one linked player with an aside; if DEV has no first-kick-goal row with an aside, the fixture case stands and the
+  live check is declared "no instance". `RoundLabel` `href` is optional and nullable; the existing cases at
+  `tests/format.test.ts:631-645` stay unchanged.
+- **P4-I-3 / anchors (R9-388-04):** each design keeps every id of artefact 3.2 (`/brownlow` has six: `brownlow-leaders`,
+  `brownlow-winners`, `multiple-winners`, `leaders`, `winners`, `multiple`). The parity fixtures declare the id list per
+  route. The capture spec submits one filter per filterable route (`/brownlow` both forms, `/records/<category>`,
+  `/records/first-kick-goal`, `/awards/<slug>`) in each design and asserts the fragment target exists and is in view; on
+  `/brownlow` it also asserts the other form's carried values survive.
+- **P4-I-6 (R9-388-05, -10):** the client components are `SortableTable`, `UnmatchedPlayer` and `ReorderableSections` only;
+  `CollapsibleTable` and `TableFilters` are Server Components. E1-early on stubs cannot see S2's imports, so **E1-mid** is
+  added: when the first design has landed its fourteen bodies, the Classic candidate is rebuilt on the host and its script
+  and chunk counts on the P4 instances compared against base; a difference goes to the owner then, while S2 continues. S1a
+  stubs import no client component (orchestrator decision: the partition is decided by the bodies, and E1-mid measures it).
+- **P4-I-9 (R9-388-01):** games is a `stat` column on `/brownlow/[year]` (nullable) and on `/brownlow` leaders. Vote rank,
+  votes and medals stay Classic text as `brownlow` cells. Fixture rows with `games: null` and `games: 0`; one leader with
+  `medals: 0` printing `—` with no not-recorded hook. The design key describes `n/r` only.
+- **R9-388-02, -03 (column kinds):** artefact 3.1 is the column-kind table S1b copies into section 11:
+  `/records/most-brownlow-votes` value is `brownlow` (`formatNumber`); other record boards' values `stat`; award winners'
+  votes on `/awards/[slug]` are `text` (`w.votes ?? —`, Classic's muted dash), shown under `showVotes` passed as a prop;
+  nomination stat line `stat`, nomination round `text`; `/records/coaches` win % a formatted stat with null and `0`
+  fixtures; hall-of-fame years and career `text`.
+- **R9-388-06:** fixtures and E7 item 5 add `/records/most-goals?club=<slug>` (filtered with rows) and a single-match
+  board: `ItemList` JSON-LD absent on both, robots `noindex` on the filtered one, equal to Classic. The dispatcher receives
+  the condition's inputs from the page, never a recomputed condition.
+- **P4-I-11 (decided at S1 by the orchestrator, 11 Dec 2026): no split in P4.** The files are 2,075-2,140 lines; P3's ten
+  routes added about 250 lines per file, so fourteen routes project to about 2,500-2,700, well below the ~4,000 threshold.
+  No split after S2 is dispatched; a file that passes the threshold during S2 is carried as LOW and split as P5's first S1
+  act. P2-F3 stays a LOW.
+- **P4-I-12 (R9-388-11):** S1a folds in R8-388-02 (`position: relative` on `.ds-ca-classic-table` at 900px and wider, F6
+  static test extended to the class) and R8-388-03 (SD `SeasonYear.tsx:57` prints Classic's raw `clubCount`). R8-388-01
+  stays a recorded LOW with no work. Proof: the extended F6 test, the P3 parity cases in the focused run, recaptures of SD
+  `/seasons/1911` at 1440 and 390 and one CA coach frame at 1440. The `/clubs/fitzroy` recapture is struck.
+- **P4-I-14 (R9-388-14):** the `/brownlow` body witness is a past accepted year, **2003**, never the current season (settle
+  revalidates `/brownlow/<current season>`). The `/records`, father-son and family presentations keep database-reading
+  modules out of their import chain (`tests/family-records-surfaces.test.ts` mocks `@/db/client` as a bare function).
+- **P4-I-15 (R9-388-13): keep** as a control against P4 CSS reaching P2 pages: SD `/players/martin-leslie-9175` (or another
+  P2 instance with an accepted P2 frame) at 834 and 1440, compared with the accepted P2 frame.
+
+### 15.2 Steps and criteria as amended (R9-388-05, -07, -08)
+
+- **Step table:** S4b is **skipped by owner ruling 11 Dec 2026** ("DEV-only E8"). E1-mid sits between S2's first landing
+  and S4a. S6 order: commit, push, PR through the GitHub API; `afldb-reviewer` end-gate review of the full diff;
+  `afldb-closure` re-check (S5 runs before the PR and again after any review fix); head-SHA-guarded merge; backup; assess and
+  execute; E7 on the cluster; admin 21 stop; E8; tagged-row cleanup (run even at an expected 0, on `afldb_dev` only, before
+  and after counts); records PR; every DEV workspace deleted; stop.
+- **E1** names E1-early, E1-mid and the S4a run. **E5** is (a) seven inputs; (b) the `brownlow` and text cells of artefact
+  3.1 per row, live, on the Brownlow instances and on `/records/most-brownlow-votes`; (c) and (d) as 15.1. **E7 item 5** adds
+  the R9-388-06 instances and the two `brownlow-medal` redirects (status and `Location`). **E8** runs once, on the DEV
+  cluster after the deploy and E7, with witnesses `/seasons/1964`, `/clubs/fitzroy` and `/brownlow/2003`; the after-window
+  repeat on the 3,600 s routes (`/seasons/1964`, `/brownlow/2003`). **E10:** any Classic difference outside 3.6 (1)-(8), a
+  chunk repartition included, goes to the owner before it is accepted. An E8 failure is found after the merge and the
+  deploy, a consequence the owner accepted with DEV-only E8.
+
+### 15.3 Invariant lists (R9-388-09, verified by the artefact at `b06f56ad`; S1a re-pins line numbers)
+
+- **No guard (9):** `/records`, `/records/after-the-siren`, `/records/coaches`, `/records/family`, `/records/father-son`,
+  `/records/first-kick-goal`, `/awards`, `/brownlow`, `/hall-of-fame`.
+- **Guarded (5), branch after the last guard:** `/records/[category]` `:92`; `/awards/[slug]` `:76`;
+  `/awards/[slug]/[season]` `:89`; `/brownlow/[year]` `:70`; `/honour-teams/[slug]` `:52`.
+- **No `searchParams` (9):** `/records`, `/records/{after-the-siren,coaches,family,father-son}`, `/awards`,
+  `/awards/[slug]/[season]`, `/brownlow/[year]`, `/honour-teams/[slug]`.
+- **Insertion before the Classic `sections` array** where the page builds one: `/brownlow` after `:72`,
+  `/records/first-kick-goal` after `:107`, `/awards/[slug]` after `:131`, `/awards/[slug]/[season]` after `:101`;
+  `/brownlow/[year]` after `:74`; `/records/[category]` after `:178`. S1a pins the others. Test length 15 to 29 pages.
+
+### 15.4 LOW and INFO (no work beyond what is stated)
+
+R9-388-10 (row corrected above); R9-388-12 (the integration suite gains the resolver mock; 7i records the one-suite command
+`npx vitest run tests/integration/brownlow-pending-projection.test.ts` for the next authorised `_test` run); R9-388-13 and
+-14 (above); R9-388-15 (after-the-siren keeps no aside; INFO); R9-388-16 (records work, section 12).
