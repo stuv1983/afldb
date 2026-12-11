@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { prerender } from 'react-dom/static';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { SeasonRecord } from '@/components/site-design/club-archive/pages/profile-tables';
+import { FrSeasonTable } from '@/components/site-design/footy-record/pages/ProfileTables';
 import { formatClubIdentity, ClubIdentity } from '@/components/site-design/primitives/ClubIdentity';
 import { DsStatTable } from '@/components/site-design/primitives/DsStatTable';
 import { LineageStrip } from '@/components/site-design/primitives/LineageStrip';
@@ -21,7 +23,10 @@ import {
   getCompareSnapshot,
   subscribeCompare,
 } from '@/components/site-design/stats-desk/compare-store';
+import { SEASON_COLUMNS } from '@/components/site-design/stats-desk/pages/sd-columns';
+import { SdDataTable } from '@/components/site-design/stats-desk/pages/sd-parts';
 import type { ClubIdentityFields } from '@/db/queries/clubs';
+import type { PlayerSeasonRow } from '@/db/queries/players';
 import { buildClubLineage, hasClubLineage, type LineageClub } from '@/lib/club-lineage';
 import {
   aflDbRoundAside,
@@ -519,8 +524,103 @@ describe('coachProfilePath', () => {
 });
 
 // ---- AFLDB-ISSUE-388 P1b: site-design primitives (plan 3.9, 5.2) ----
-// The "Brownlow states render their own text in each design" case has no subject until a Brownlow
-// presentation exists: Brownlow-in-each-design case: P4 (R5-388-06). Brownlow figures never use StatValue.
+// The Brownlow-in-each-design case (R5-388-06, moved to P4 by plan section 0) follows. Brownlow figures never use StatValue.
+
+// The Stats Desk column model imports the Classic `UnmatchedPlayer` client component, which imports this server action.
+vi.mock('@/app/player-link-suggestion-action', () => ({ submitPlayerLinkSuggestion: vi.fn() }));
+
+describe('Brownlow in each design: the season Brownlow cell prints formatBrownlow verbatim (P4-I-1 (a))', () => {
+  // The seven `formatBrownlow` inputs of launch review 15.1: complete with votes, complete with 0 (prints 0),
+  // complete with no votes, pending in a complete season, pending otherwise, not_applicable and not_collected.
+  type Input = { name: string; votes: number | null; status: string; seasonStatus: string; text: string };
+  const INPUTS: Input[] = [
+    { name: 'complete with votes', votes: 12, status: 'complete', seasonStatus: 'complete', text: '12' },
+    { name: 'complete with 0', votes: 0, status: 'complete', seasonStatus: 'complete', text: '0' },
+    { name: 'complete with no votes', votes: null, status: 'complete', seasonStatus: 'complete', text: NOT_RECORDED },
+    { name: 'pending in a complete season', votes: null, status: 'pending', seasonStatus: 'complete', text: 'Awaiting verification' },
+    { name: 'pending otherwise', votes: null, status: 'pending', seasonStatus: 'in_progress', text: 'Not yet available' },
+    { name: 'not_applicable', votes: null, status: 'not_applicable', seasonStatus: 'complete', text: 'No medal' },
+    { name: 'not_collected', votes: null, status: 'not_collected', seasonStatus: 'complete', text: 'Not recorded' },
+  ];
+  const seasonOf = (index: number) => 2001 + index;
+  const seasons: PlayerSeasonRow[] = INPUTS.map((input, index) => ({
+    season: seasonOf(index),
+    clubName: null,
+    clubSlug: null,
+    clubCount: 1,
+    games: 20,
+    finals: 0,
+    wins: 10,
+    draws: 0,
+    losses: 10,
+    goals: 1,
+    behinds: 1,
+    disposals: 1,
+    disposalsRecordedGames: 20,
+    marks: 1,
+    tackles: 1,
+    hitouts: 1,
+    brownlowVotes: input.votes,
+    brownlowStatus: input.status,
+    isPremier: false,
+    seasonStatus: input.seasonStatus,
+  }));
+
+  /** The table row and (where the design has them) the season card of one season, as markup. */
+  const fragments = (html: string, season: number): string[] => [
+    ...html.matchAll(new RegExp(`<tr[^>]*data-ds-row="${season}"[^>]*>([\\s\\S]*?)</tr>`, 'g')),
+    ...html.matchAll(new RegExp(`<article[^>]*data-ds-row="${season}"[^>]*>([\\s\\S]*?)</article>`, 'g')),
+  ].map((m) => m[1]);
+  /** Every Brownlow body cell (`td`, or the card `dd`) in a fragment: its opening-tag attributes and inner markup. */
+  const cells = (fragment: string) => [
+    ...fragment.matchAll(/<(td|dd)\b([^>]*data-ds-col="brownlowVotes"[^>]*)>([\s\S]*?)<\/\1>/g),
+  ].map((m) => ({ attrs: m[2], inner: m[3] }));
+
+  const designs: [string, () => string, number][] = [
+    ['Footy Record', () => renderToStaticMarkup(FrSeasonTable({ seasons })), 1],
+    [
+      'Stats Desk',
+      () => renderToStaticMarkup(SdDataTable({
+        columns: SEASON_COLUMNS,
+        rows: seasons,
+        rowKey: (s) => s.season,
+        ariaLabel: 'Season by season statistics',
+        tableName: 'seasons',
+        head: null,
+      })),
+      1,
+    ],
+    // Club Archive renders the table and one card per season, so each season has two Brownlow cells.
+    ['Club Archive', () => renderToStaticMarkup(SeasonRecord({ seasons })), 2],
+  ];
+
+  describe.each(designs)('%s', (_design, render, perSeason) => {
+    it.each(INPUTS.map((input, index) => [input.name, input, index] as const))(
+      '%s: text equals formatBrownlow, kind is brownlow, never StatValue',
+      (_name, input, index) => {
+        const html = render();
+        const found = fragments(html, seasonOf(index)).flatMap(cells);
+        expect(found).toHaveLength(perSeason);
+        for (const cell of found) {
+          const text = cell.inner.replace(/<[^>]*>/g, '');
+          expect(text).toBe(formatBrownlow(input.votes, input.status, input.seasonStatus));
+          expect(text).toBe(input.text);
+          expect(cell.attrs).toContain('data-ds-kind="brownlow"');
+          expect(cell.inner).not.toContain('data-not-recorded');
+          expect(cell.inner).not.toContain('visually-hidden');
+        }
+      },
+    );
+
+    it('a recorded 0 prints 0 and a missing complete count prints the dash, never 0', () => {
+      const html = render();
+      const textOf = (index: number) => fragments(html, seasonOf(index)).flatMap(cells)
+        .map((c) => c.inner.replace(/<[^>]*>/g, ''));
+      for (const text of textOf(1)) expect(text).toBe('0');
+      for (const text of textOf(2)) expect(text).toBe(NOT_RECORDED);
+    });
+  });
+});
 
 vi.mock('@/db/queries/clubs', () => {
   const clubs: ClubIdentityFields[] = [
@@ -643,6 +743,27 @@ describe('RoundLabel', () => {
 
   it('a missing source round renders the not-recorded dash, never an invented round', () => {
     expect(renderToStaticMarkup(RoundLabel({ roundRaw: null, matchRoundNumber: 4 }))).toBe(NOT_RECORDED);
+  });
+
+  // AFLDB-ISSUE-388 P4 (plan 15.1 P4-I-2): the optional, nullable `href` links the source label only.
+  it('with an href, links only the source label and keeps the aside outside the link', () => {
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 5, href: '/matches/9' })))
+      .toBe('<a href="/matches/9">5</a>');
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 6, href: '/matches/9' })))
+      .toBe(`<a href="/matches/9">5</a> <span class="muted">(${aflDbRoundAside('5', 6)})</span>`);
+  });
+
+  it('a null or absent href prints the label unlinked, exactly as before', () => {
+    const plain = renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 6 }));
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 6, href: null }))).toBe(plain);
+    expect(renderToStaticMarkup(RoundLabel({ roundRaw: '5', matchRoundNumber: 6, href: undefined }))).toBe(plain);
+    expect(plain).not.toContain('<a');
+  });
+
+  it('a null label prints the not-recorded dash with no link, even when an href is given', () => {
+    const html = renderToStaticMarkup(RoundLabel({ roundRaw: null, matchRoundNumber: 4, href: '/matches/9' }));
+    expect(html).toBe(NOT_RECORDED);
+    expect(html).not.toContain('<a');
   });
 });
 

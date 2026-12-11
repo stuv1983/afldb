@@ -44,6 +44,10 @@ vi.mock('@/db/queries/site-settings', () => ({
   getSiteSettings: vi.fn(async () => ({ pageIntros: { records: '' } })),
 }));
 
+// The pages resolve the effective site design after their data (AFLDB-ISSUE-388 P4); outside a request scope the real
+// resolver throws from `draftMode()` (R6-388-01), so the Classic surface under test is pinned here.
+vi.mock('@/lib/site-design', () => ({ getEffectiveSiteDesign: async () => 'classic' as const }));
+
 // --- Q4: the family board counts siblings, and says so in SQL ---------
 
 describe('family record queries state the sibling relationship (ISSUE-153 Q4)', () => {

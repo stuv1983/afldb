@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { SortableTable } from '@/components/SortableTable';
+import { AwardSeasonDesign } from '@/components/site-design/pages/AwardSeasonDesign';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
 import {
   getAward,
@@ -25,6 +26,7 @@ import {
 } from '@/lib/format';
 import { parseSeason as parseSharedSeason } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const revalidate = 86400;
 
@@ -99,6 +101,25 @@ export default async function AwardSeasonPage({
   // a row of zeroes.
   const shownStats = STAT_ORDER.filter((s) =>
     nominations.some((n) => n.statLine?.[s.key] !== undefined));
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AwardSeasonDesign
+      design={design}
+      award={award}
+      year={year}
+      members={members}
+      nominations={nominations}
+      shownStats={shownStats}
+      older={older}
+      newer={newer}
+      breadcrumbs={[
+        { label: 'Awards', href: '/awards' },
+        { label: award.name, href: awardPath(award.slug) },
+        { label: String(year) },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

@@ -7,6 +7,7 @@ import { FilterErrors } from '@/components/FilterErrors';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { SortableTable } from '@/components/SortableTable';
 import { TableFilters } from '@/components/TableFilters';
+import { FirstKickGoalDesign } from '@/components/site-design/pages/FirstKickGoalDesign';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
 import { listClubs } from '@/db/queries/clubs';
 import {
@@ -21,6 +22,7 @@ import {
 } from '@/db/queries/player-achievements';
 import { aflDbRoundAside, clubPath, formatNumber, isLinked, matchPath, playerPath, seasonPath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { clubOptions } from '@/search/list-filters';
 import { type FilterField, parseFilterValues } from '@/search/table-filters';
 
@@ -105,6 +107,26 @@ export default async function FirstKickGoalPage({
     decade: Number.isFinite(decadeValue) ? decadeValue : undefined,
     feature,
   });
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <FirstKickGoalDesign
+      design={design}
+      title={TITLE}
+      definition={DEFINITION}
+      summary={summary}
+      highlights={highlights}
+      rows={rows}
+      byClub={byClub}
+      byDecade={byDecade}
+      without={without}
+      provenance={provenance}
+      fields={fields}
+      values={values}
+      errors={values.errors}
+      breadcrumbs={[{ label: 'Records', href: '/records' }, { label: TITLE }]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

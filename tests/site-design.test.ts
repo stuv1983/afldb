@@ -1057,7 +1057,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       });
       const selectors = rule.selectors.map((sel) => sdNorm(sel));
       const makesRegion = /^(auto|scroll)$/.test(decls['overflow-x'] ?? decls.overflow ?? '')
-        && selectors.some((sel) => /\.ds-table-scroll|\.ds-pinned-scroll|\[data-ds-scroll\b/.test(sel));
+        && selectors.some((sel) => /\.ds-table-scroll|\.ds-pinned-scroll|\.ds-ca-classic-table|\[data-ds-scroll\b/.test(sel));
       const isCard = selectors.some((sel) => /(?:^|\s)\.ds-season-card$/.test(sel));
       if (makesRegion) regions += 1;
       if (isCard) cards += 1;
@@ -1084,6 +1084,12 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const good = `${p} .ds-table-scroll { position: relative; overflow-x: auto; }\n${p} .ds-season-card { position: relative; }`;
     expect(sdScrollPositionDefects(good)).toEqual([]);
     expect(sdScrollPositionDefects(`${p} [data-ds-scroll] { overflow: auto; }`)).toEqual([expect.stringContaining('[data-ds-scroll]')]);
+    // R8-388-02: the Club Archive wrapper for an inherited Classic table is a scroll region too.
+    const ca = sdPrefix('club-archive');
+    expect(sdScrollPositionDefects(`${ca} .ds-ca-classic-table { overflow-x: auto; }`)).toEqual([
+      expect.stringContaining('.ds-ca-classic-table'),
+    ]);
+    expect(sdScrollPositionDefects(`${ca} .ds-ca-classic-table { position: relative; overflow-x: auto; }`)).toEqual([]);
   });
 
   it('accepts a well-formed fixture (so the negatives below fail for their own reason)', () => {
@@ -1693,7 +1699,24 @@ const P3_PAGES = [
   'src/app/coaches/[slug]/page.tsx',
   'src/app/coaches/compare/page.tsx',
 ] as const;
-const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES];
+// P4 (AFLDB-ISSUE-388, plan 15.3 / launch review 3.5): the records, awards, Brownlow and honour routes.
+const P4_PAGES = [
+  'src/app/records/page.tsx',
+  'src/app/records/[category]/page.tsx',
+  'src/app/records/after-the-siren/page.tsx',
+  'src/app/records/coaches/page.tsx',
+  'src/app/records/family/page.tsx',
+  'src/app/records/father-son/page.tsx',
+  'src/app/records/first-kick-goal/page.tsx',
+  'src/app/awards/page.tsx',
+  'src/app/awards/[slug]/page.tsx',
+  'src/app/awards/[slug]/[season]/page.tsx',
+  'src/app/brownlow/page.tsx',
+  'src/app/brownlow/[year]/page.tsx',
+  'src/app/hall-of-fame/page.tsx',
+  'src/app/honour-teams/[slug]/page.tsx',
+] as const;
+const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES];
 // Pages with no notFound/redirect guard to follow (the branch follows the last data statement).
 const NO_GUARD_PAGES: readonly string[] = [
   'src/app/page.tsx',
@@ -1703,6 +1726,16 @@ const NO_GUARD_PAGES: readonly string[] = [
   'src/app/coaches/page.tsx',
   'src/app/clubs/compare/page.tsx',
   'src/app/coaches/compare/page.tsx',
+  // P4
+  'src/app/records/page.tsx',
+  'src/app/records/after-the-siren/page.tsx',
+  'src/app/records/coaches/page.tsx',
+  'src/app/records/family/page.tsx',
+  'src/app/records/father-son/page.tsx',
+  'src/app/records/first-kick-goal/page.tsx',
+  'src/app/awards/page.tsx',
+  'src/app/brownlow/page.tsx',
+  'src/app/hall-of-fame/page.tsx',
 ];
 // Routes that are static or ISR, or have no query state, and so must never gain a search parameter read.
 const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
@@ -1713,6 +1746,16 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/clubs/[slug]/page.tsx',
   'src/app/venues/[slug]/page.tsx',
   'src/app/coaches/page.tsx',
+  // P4
+  'src/app/records/page.tsx',
+  'src/app/records/after-the-siren/page.tsx',
+  'src/app/records/coaches/page.tsx',
+  'src/app/records/family/page.tsx',
+  'src/app/records/father-son/page.tsx',
+  'src/app/awards/page.tsx',
+  'src/app/awards/[slug]/[season]/page.tsx',
+  'src/app/brownlow/[year]/page.tsx',
+  'src/app/honour-teams/[slug]/page.tsx',
 ];
 
 const p2Strip = (text: string): string => text
@@ -1729,9 +1772,10 @@ function p2WalkSources(dir: string): string[] {
   return out;
 }
 
-describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2)', () => {
-  it('covers the five P2 and the ten P3 pages', () => {
-    expect(BRANCH_PAGES).toHaveLength(15);
+describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5)', () => {
+  it('covers the five P2, the ten P3 and the fourteen P4 pages', () => {
+    expect(BRANCH_PAGES).toHaveLength(29);
+    expect(P4_PAGES).toHaveLength(14);
     for (const rel of [...NO_GUARD_PAGES, ...NO_SEARCH_PARAMS_PAGES]) expect(BRANCH_PAGES).toContain(rel);
   });
 
@@ -1794,8 +1838,14 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2)', () => {
       ...(sfs.existsSync(spath.join(SD_ROOT, 'src/lib/club-lineage.ts')) ? ['src/lib/club-lineage.ts'] : []),
     ];
     expect(files.length).toBeGreaterThan(20);
-    // The ten P3 dispatchers and the presentations of every design for them are scanned like the P2 ones.
-    for (const route of ['SeasonsIndex', 'SeasonYear', 'ClubsIndex', 'ClubHub', 'ClubCompare', 'VenuesIndex', 'Venue', 'CoachesIndex', 'Coach', 'CoachCompare']) {
+    // The ten P3 and the fourteen P4 dispatchers and the presentations of every design for them are scanned like the P2 ones.
+    const dispatched = [
+      'SeasonsIndex', 'SeasonYear', 'ClubsIndex', 'ClubHub', 'ClubCompare', 'VenuesIndex', 'Venue', 'CoachesIndex', 'Coach', 'CoachCompare',
+      'RecordsIndex', 'RecordCategory', 'AfterSiren', 'CoachRecords', 'FamilyRecords', 'FatherSon', 'FirstKickGoal',
+      'AwardsIndex', 'Award', 'AwardSeason', 'BrownlowIndex', 'BrownlowYear', 'HallOfFame', 'HonourTeam',
+    ];
+    expect(dispatched).toHaveLength(24);
+    for (const route of dispatched) {
       expect(files, route).toContain(`src/components/site-design/pages/${route}Design.tsx`);
       for (const design of ['footy-record', 'stats-desk', 'club-archive']) {
         expect(files, `${design} ${route}`).toContain(`src/components/site-design/${design}/pages/${route}.tsx`);

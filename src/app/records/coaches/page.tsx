@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { SortableTable } from '@/components/SortableTable';
+import { CoachRecordsDesign } from '@/components/site-design/pages/CoachRecordsDesign';
 import { type CoachRecordRow, getCoachRecordsByGames, getCoachRecordsByWinPct } from '@/db/queries/coaches';
 import { coachProfilePath, formatNumber, formatPercentage, formatSpan } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { coachSlug } from '@/lib/slugs';
 
 export const revalidate = 86400;
@@ -38,6 +40,19 @@ export default async function CoachRecordsPage() {
     getCoachRecordsByGames(50),
     getCoachRecordsByWinPct(MIN_GAMES, 50),
   ]);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <CoachRecordsDesign
+      design={design}
+      title={TITLE}
+      definition={DEFINITION}
+      minGames={MIN_GAMES}
+      byGames={byGames}
+      byWinPct={byWinPct}
+      breadcrumbs={[{ label: 'Records', href: '/records' }, { label: TITLE }]}
+    />
+  );
 
   return (
     <>

@@ -1,0 +1,16 @@
+# P4 S1a one-time page diff against 033347cb (git diff --numstat; deleted column must be 0)
+21	0	src/app/awards/[slug]/[season]/page.tsx
+27	0	src/app/awards/[slug]/page.tsx
+18	0	src/app/awards/page.tsx
+26	0	src/app/brownlow/[year]/page.tsx
+24	0	src/app/brownlow/page.tsx
+22	0	src/app/hall-of-fame/page.tsx
+16	0	src/app/honour-teams/[slug]/page.tsx
+32	0	src/app/records/[category]/page.tsx
+14	0	src/app/records/after-the-siren/page.tsx
+15	0	src/app/records/coaches/page.tsx
+14	0	src/app/records/family/page.tsx
+14	0	src/app/records/father-son/page.tsx
+22	0	src/app/records/first-kick-goal/page.tsx
+11	0	src/app/records/page.tsx
+# deleted lines total: 0

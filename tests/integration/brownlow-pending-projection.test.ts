@@ -1,7 +1,7 @@
 import './guard';
 
 import postgres from 'postgres';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import BrownlowYearPage, {
   generateMetadata as brownlowYearMetadata,
@@ -24,6 +24,10 @@ import {
 import { getPlayerBrownlow } from '@/db/queries/players';
 import { getSeasonBrownlow } from '@/db/queries/seasons';
 import type { GridAxisState } from '@/search/grid-solver-spec';
+
+// `BrownlowYearPage` resolves the effective site design (AFLDB-ISSUE-388 P4); outside a request scope the real
+// resolver throws from `draftMode()` (R6-388-01), so the Classic page under test is pinned here.
+vi.mock('@/lib/site-design', () => ({ getEffectiveSiteDesign: async () => 'classic' as const }));
 
 /**
  * AFLDB-ISSUE-316 (closure limitation L2) — a pending Brownlow season whose stored source votes

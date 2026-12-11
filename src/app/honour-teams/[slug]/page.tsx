@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
+import { HonourTeamDesign } from '@/components/site-design/pages/HonourTeamDesign';
 import { UnmatchedPlayer } from '@/components/UnmatchedPlayer';
 import { getHonourTeam, listHonourTeams } from '@/db/queries/awards';
 import { honourTeamPath, isLinked, playerPath, shouldShowUnmatched } from '@/lib/format';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { honourTeamSlug, matchHonourTeam } from '@/lib/slugs';
 
 export const revalidate = 86400;
@@ -52,6 +54,20 @@ export default async function HonourTeamPage({
   if (members.length === 0) notFound();
 
   const unlinked = members.filter((m) => !isLinked(m.linkStatus)).length;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <HonourTeamDesign
+      design={design}
+      teamName={teamName}
+      members={members}
+      unlinked={unlinked}
+      breadcrumbs={[
+        { label: 'Awards', href: '/awards' },
+        { label: teamName },
+      ]}
+    />
+  );
 
   return (
     <>

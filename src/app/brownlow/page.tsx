@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { ReorderableSections } from '@/components/ReorderableSections';
+import { BrownlowIndexDesign } from '@/components/site-design/pages/BrownlowIndexDesign';
 import { SortableTable } from '@/components/SortableTable';
 import { TableFilters } from '@/components/TableFilters';
 import { getClubOptions } from '@/db/queries/advanced-search';
@@ -11,6 +12,7 @@ import { getBrownlowCareerLeaders, getBrownlowWinners, getMultipleBrownlowWinner
 import { getSiteSettings } from '@/db/queries/site-settings';
 import { clubPath, formatNumber, playerPath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import {
   brownlowLeaderFilterFields,
   brownlowWinnerFilterFields,
@@ -70,6 +72,28 @@ export default async function BrownlowPage({
   const winnersDescribed = describeFilters(winnerFields, winnerValues);
   const leadersDescribed = describeFilters(leaderFields, leaderValues);
   const seasonCount = new Set(winners.map((w) => w.season)).size;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <BrownlowIndexDesign
+      design={design}
+      intro={settings.pageIntros.brownlow}
+      leaders={leaders}
+      leaderLimit={LEADER_LIMIT}
+      winners={winners}
+      multipleWinners={multipleWinners}
+      seasonCount={seasonCount}
+      leaderFields={leaderFields}
+      leaderValues={leaderValues}
+      leaderCarried={leaderCarried}
+      leadersDescribed={leadersDescribed}
+      winnerFields={winnerFields}
+      winnerValues={winnerValues}
+      winnerCarried={winnerCarried}
+      winnersDescribed={winnersDescribed}
+      errors={errors}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

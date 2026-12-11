@@ -9,8 +9,10 @@ import {
   type AwardWinnerRow,
 } from '@/db/queries/awards';
 import { SortableTable } from '@/components/SortableTable';
+import { AwardsIndexDesign } from '@/components/site-design/pages/AwardsIndexDesign';
 import { awardPath, formatNumber, formatSpan, honourTeamPath, playerPath } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { honourTeamSlug } from '@/lib/slugs';
 
 export const revalidate = 86400;
@@ -80,6 +82,22 @@ export default async function AwardsPage() {
   }
 
   const totalWinners = awards.reduce((sum, a) => sum + a.winnerCount, 0);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AwardsIndexDesign
+      design={design}
+      awards={awards}
+      byCategory={byCategory}
+      categoryHeadings={CATEGORY_HEADINGS}
+      categoryOrder={CATEGORY_ORDER}
+      totalWinners={totalWinners}
+      honourTeams={honourTeams}
+      under22Award={under22Award ?? null}
+      under22Leaders={under22Leaders}
+      under22Winners={under22Winners}
+    />
+  );
 
   return (
     <>

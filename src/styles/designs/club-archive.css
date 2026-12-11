@@ -1901,6 +1901,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-classic-table {
+  position: relative;
   max-width: 100%;
   margin: 0 0 1rem;
   overflow-x: auto;
