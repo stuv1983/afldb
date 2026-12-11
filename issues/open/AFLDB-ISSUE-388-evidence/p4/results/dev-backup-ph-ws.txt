@@ -1,0 +1,28 @@
+co HEAD 03411d33b4bc3505f87f2ed916f95f7f16879ad0
+npm ci rc=0
+playwright 1.62.1
+co/.env present: no
+84dc3f11583ebe1109ef993f9f1330b3bc1638742b71fd45917f8284a24ddfb6  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/admin21-census.cjs
+86353d1db50911f59400ca54231124e3a24bed9813fdf3a3c691c576cba41c78  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/admin21-reset.sh
+94b658ccd78ba83e9b27f73760175cd93505509bd91040853ad1a8dd769e1019  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/admin-sessions.cjs
+bdfffb136badb600a1e217a706036c91726281ce59f47f16f829a17d84f9b25a  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/body-witness.cjs
+ed55d9ecc0cb84142c8d7aa0afa7fc6128ffbc13189c9155d082d0275ef7a8c6  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/build.sh
+85cd7a20ded7c42538b9ad9031c4d7e1a668f7d3c8b644811209af4e71c26016  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/classic-font-check.cjs
+d738c247508ed17260899ada392f5faa104ea6e7dbe9f47f63d98cc8c7174bd8  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/compare-styles.cjs
+1b7e29e2e798a78fe04c04dff16c7cb18f30d9deb8f61de8812884a158852c8f  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/counts.mjs
+f0a8e0435287f9c5b12228d2e766cd969339a03c6a00a557d6100e158736c7a5  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/css-bytes.cjs
+b76aee6e1542c3521e742d8e58b045afe323eaeb92b7c7e833f5c7a5fbed42c7  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/dev-backup-verify.sh
+a208acc95124849ef63a2750bcd07c0dc89d850be927de0c9556f1cb890e2c60  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/dev-deploy-host.sh
+3f6d2057fd8a8b677208e323fd77bab1e5e4af0f49a8f16975267ddfb7214435  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/dev-instances.cjs
+c3804f61fb53b477c6ea09cd417b8a65eeabcc5285f16aeac63af518446ede3e  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/dump-dev.cjs
+ac069d7d787076892a820b83c40a3e6773602f53579548a1ff4407bf9454b699  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/fr-fit.cjs
+2a4fa91a45191570ecc00486192a7da600616cdcd583fca934ce201cb10bbefd  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/html-compare.cjs
+c90c648617516382f3f93f66425f8dc5bf42b7da941276a4f81227d566f16d38  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/isr-proof.cjs
+4f86b0d985dd2f5be9305e599df2b905afa0ea1294321f79b748ed9034091b20  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/probe-overflow.cjs
+b1b7fe41353670a6c6f199a4827d5d3c5586bf67b018b7e0377007b8d22ef66c  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/restore.mjs
+52aa51a73bc31fe18ad372f0501be691c2c578161d092c7d28f80ce780637c70  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/routes.cjs
+85779e1e75328854c80b01037d22504f67233afa17ed617d05d259ca79755d10  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/run.sh
+0e86be4b254b7fc4e27b818425b45c26d0bd425a476e46ee7cad5e7df7816c61  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/search-log-cleanup.cjs
+dead8e0564c9b2d36e7550d565b9867962e0bd368a52ed8c42d2e3da6cfb4b11  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/search-log-count.cjs
+0856ee11599aac7e2fad1b11766cb6c99425e6c950c87d8a8ffe8dc6c6580435  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/seo-compare.cjs
+fcca303d18a342ecc51ade55dff2ab026729e0289653de34afec976a412d3db9  /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/kit/serve.sh

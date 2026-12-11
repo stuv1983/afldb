@@ -1,0 +1,255 @@
+{
+  "startedAt": "2026-12-11T18:58:34.593Z",
+  "base": "http://localhost:3100",
+  "mode": "main",
+  "blocked": [],
+  "steps": {
+    "item2": {
+      "/seasons/1964": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 16,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      }
+    },
+    "item3": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "4",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "season-year",
+          "expectedPageId": "season-year",
+          "anyWitness": true,
+          "at": "2026-12-11T18:59:04.327Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "4",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-11T18:59:04.373Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "4",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-11T18:59:04.414Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "preview": {
+          "path": "/clubs/fitzroy",
+          "status": 200,
+          "worker": "4",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "club-hub",
+          "expectedPageId": "club-hub",
+          "anyWitness": true,
+          "at": "2026-12-11T18:59:04.910Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/clubs/fitzroy",
+            "status": 200,
+            "worker": "4",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "club-hub",
+            "anyWitness": false,
+            "at": "2026-12-11T18:59:04.993Z"
+          },
+          {
+            "path": "/clubs/fitzroy",
+            "status": 200,
+            "worker": "4",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "club-hub",
+            "anyWitness": false,
+            "at": "2026-12-11T18:59:05.086Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/brownlow/2003": {
+        "preview": {
+          "path": "/brownlow/2003",
+          "status": 200,
+          "worker": "4",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "brownlow-year",
+          "expectedPageId": "brownlow-year",
+          "anyWitness": true,
+          "at": "2026-12-11T18:59:05.218Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "4",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-11T18:59:05.245Z"
+          },
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "4",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-11T18:59:05.320Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    },
+    "item4": {
+      "slug": "rod-vernon-11192",
+      "before": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "preview": {
+        "path": "/players/rod-vernon-11192",
+        "status": 200,
+        "worker": "4",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "pageWitness": "player-profile",
+        "expectedPageId": "player-profile",
+        "anyWitness": true,
+        "at": "2026-12-11T18:59:05.445Z"
+      },
+      "afterPreview": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "anon": {
+        "path": "/players/rod-vernon-11192",
+        "status": 200,
+        "worker": "4",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "pageWitness": null,
+        "expectedPageId": "player-profile",
+        "anyWitness": false,
+        "at": "2026-12-11T18:59:07.542Z"
+      },
+      "afterAnon": {
+        ".html": true,
+        ".rsc": true,
+        ".meta": true,
+        ".segments": true,
+        ".prefetch.rsc": false
+      },
+      "onDiskWitness": false,
+      "pass": true
+    }
+  },
+  "browser": "151.0.7922.34",
+  "coldSlugs": {
+    "candidates": [
+      "rod-vernon-11192",
+      "chris-yarran-2814",
+      "kevin-mcmahon-8258"
+    ],
+    "cold": [
+      "rod-vernon-11192",
+      "chris-yarran-2814",
+      "kevin-mcmahon-8258"
+    ],
+    "chosen": "rod-vernon-11192"
+  },
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1797022743.174515
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-11T18:59:03.602Z"
+  },
+  "finishedAt": "2026-12-11T18:59:09.547Z"
+}

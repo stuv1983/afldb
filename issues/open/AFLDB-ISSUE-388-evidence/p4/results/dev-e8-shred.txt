@@ -1,0 +1,4 @@
+secret dir: absent
+browser state: absent
+test-results: absent
+trace, video, HAR, state or admin.* files under out/: 0

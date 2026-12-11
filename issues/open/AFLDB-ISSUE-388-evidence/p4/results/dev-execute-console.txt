@@ -1,0 +1,189 @@
+Deploy target: arm@10.0.40.100
+Project dir:   /home/arm/projects/afldb
+Service:       afldb
+Health URL:    http://127.0.0.1:3100/api/health
+Readiness:     120 s timeout / 2 s interval
+ISSUE-107 gate: off
+Restart:       auto (sudo -n, else respawn)
+Release root:  /home/arm/afldb-releases (route: build)
+Remote ref:    dev-v2-main
+Pinned to:     03411d33b4bc3505f87f2ed916f95f7f16879ad0 (fast-forward only; no git pull)
+
+Phase:         execute (gate, then mutation)
+Steps:         checkout install migrate build restart:auto health
+Acceptance:    ok:200
+Evidence:      /mnt/ssd/afldb/records/deploy-preflight
+Site design:   gate before the build; check after restart: fitzroy 1964 alan-ruthven-174, 4 workers
+
+[deploy] >>> enter project directory
+[deploy] >>> show host
+[deploy] host: streamanator
+[deploy] >>> show directory
+[deploy] directory: /home/arm/projects/afldb
+[deploy] >>> select nvm-managed Node when present
+[deploy] node binary: /home/arm/.nvm/versions/node/v22.23.2/bin/node
+[deploy] >>> show node version
+[deploy] node: v22.23.2
+[deploy] >>> enforce Next.js Node floor
+[deploy] >>> show npm version
+[deploy] npm: 10.9.8
+[deploy] >>> show current revision
+[deploy] before: a3dd404c dev-v2-main
+[deploy] >>> fetch Git refs with prune
+[deploy] >>> deploy gate (readiness to mutate)
+[preflight] INFO phase -- execute
+[preflight] INFO planned mutation steps -- checkout install migrate build restart:auto health
+[preflight] PASS expected host -- streamanator
+[preflight] PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+[preflight] PASS expected origin -- git@github.com-afldb-deploy:stuv1983/afldb.git
+[deploy] Remote working tree:
+[deploy] - tracked modifications: 0
+[deploy] - known operational untracked: 12
+[deploy] - unknown untracked: 0
+[deploy] known operational artifact path(s) (preserved):
+[deploy]   .afldb-release-route
+[deploy]   .env.bak-issue272-u1b-20261010-191158
+[deploy]   .env.bak-pre385-20261207T232429Z
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2201.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2203.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-22-0444.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-26-0941.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-01-1936.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2019.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2044.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2047.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-06-1334.json
+[preflight] PASS working tree holds only permitted operational files -- exact allowlist
+[preflight] PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+[preflight] PASS expected upstream -- origin/main at 03411d33
+[preflight] PASS target revision -- 03411d33b4bc3505f87f2ed916f95f7f16879ad0 on dev-v2-main; 0 commit(s) behind the published tip of origin/main
+[preflight] INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+[preflight] INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+[preflight] PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+[preflight] PASS migration set is one db:migrate accepts -- 119 well-formed, unique-numbered name(s), the same set as origin/main
+[preflight] INFO checkout change outside src/db/migrations -- 324 file(s)
+[preflight] PASS required configuration present in .env (names only) -- 9 name(s)
+[preflight] PASS free disk space -- 71 GiB >= 10 GiB
+[preflight] PASS available memory -- 27436 MiB >= 3300 MiB
+[preflight] PASS runtime matches the service -- build and service both v22.23.2
+[preflight] PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+[preflight] PASS approval window -- open until 2026-12-11T16:00:00Z
+[preflight] PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+[preflight] PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+[preflight] PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+[preflight] PASS approved migration transition -- 119 -> 119
+[preflight] PASS verified database backup -- /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z/backup-20261211T140810Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-11T14:08:22Z)
+[preflight] PASS release tool from the pinned commit -- 03411d33b4bc3505f87f2ed916f95f7f16879ad0 (never the working tree)
+[preflight] PASS release route state -- MainPID 944912 runs current a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba
+[preflight] PASS current release was verified -- a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba: status-pass after its promote, rollback or adopt
+[preflight] PASS current release verifies -- release: VERIFY PASS a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba (revision a3dd404cade1c7f2cf4b89ca72cde7a99f40f306, BUILD_ID elnTKhl_6ap-6pW7OW-Ba, 13050 files)
+[preflight] PASS release host gate -- release: HOST GATE PASS
+[preflight] PASS free space on the release root -- 71 GiB >= 10 GiB
+[preflight] PASS .env leaves the build to the gate and traces requests (names only) -- util.parseEnv
+[preflight] PASS release script at the pinned commit -- AFLDB_RR_API=1
+[preflight] PASS release-route files unmodified in the checkout -- release.mjs, env-in-standalone.mjs, sync-dev-release.sh
+[preflight] INFO retained releases -- 4 release(s), 3.4G; builds/ 80K (manual retention)
+[preflight] PASS route tripwire -- .afldb-release-route present, untracked and not ignored
+[preflight] INFO gate result -- READY: target 03411d33b4bc3505f87f2ed916f95f7f16879ad0 on dev-v2-main
+[deploy] >>> switch to the target branch if needed
+[deploy] >>> fast-forward to the assessed revision
+[deploy] pinned revision: dev-v2-main at 03411d33b4bc3505f87f2ed916f95f7f16879ad0 (upstream origin/main at 03411d33)
+[deploy] >>> revalidate the checkout
+[preflight] PASS checkout revalidation -- dev-v2-main at 03411d33b4bc3505f87f2ed916f95f7f16879ad0; main and stashes as expected
+[deploy] >>> load the release script from the pinned commit
+[deploy] release script loaded from 03411d33b4bc3505f87f2ed916f95f7f16879ad0 (AFLDB_RR_API=1)
+[deploy] >>> show deployed revision
+[deploy] after: 03411d33 dev-v2-main
+[deploy] >>> install dependencies
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages, and audited 428 packages in 19s
+
+160 packages are looking for funding
+  run `npm fund` for details
+
+18 vulnerabilities (9 moderate, 7 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+[deploy] >>> revalidate before migration
+[preflight] PASS pre-migration revalidation -- ledger unchanged since the gate; no running job
+[deploy] >>> run database migrations
+
+> afldb@0.1.0 db:migrate
+> tsx tools/db/migrate.ts --target dev
+
+AFLDB migrations -> dev (afldb_owner@127.0.0.1:5432/afldb_dev)
+  119 migration file(s), 119 already applied
+
+Nothing to apply — schema is up to date.
+[deploy] >>> post-migration parity
+[preflight] PASS post-migration parity -- 119/119, names and checksums equal
+[deploy] >>> site design gate (after install and migration, before the build)
+release: site design gate: site design unchanged: DEV serves classic; the build bakes classic (db)
+[deploy] site design: the build bakes classic (unchanged)
+[deploy] >>> prove the pinned site design resolution
+[deploy] >>> build, promote, restart and check through the release route
+[deploy] pre-run release: a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba (MainPID 944912)
+release: admission: MemAvailable 27340 MB of 32018 MB, swap 8191 MB, free disk 72.0 GB
+release: workspace /home/arm/afldb-releases/builds/20261211T141144Z-03411d33b4bc-2869ab
+release: npm ci: 15 s, min MemAvailable 26195 MB, peak RSS 935 MB
+release: build: 355 s, min MemAvailable 24574 MB, peak RSS 2382 MB
+release: site design baked: classic (source env)
+release: candidate 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ passed V1-V5; boot smoke on 127.0.0.1:3199
+release: smoke: health ok, _buildManifest.js 200, /_next/static/css/1efbbe513596259f.css 200, pages {"/":"200 HIT"} (beta claim)
+release: RELEASE READY 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ (13052 files, manifest fd10eb8578f2…) at /home/arm/afldb-releases/releases/03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ; site design classic (env)
+release: next: node deploy/release.mjs promote 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ --attended
+release: VERIFY PASS 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ (revision 03411d33b4bc3505f87f2ed916f95f7f16879ad0, BUILD_ID _Ct0as38o_o8Zd9T1tvXJ, 13052 files)
+[deploy] built BUILD_ID: _Ct0as38o_o8Zd9T1tvXJ (release 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ)
+[preflight] PASS approval window -- open until 2026-12-11T16:00:00Z
+[preflight] PASS pre-restart revalidation -- no running job or due writer timer; approval window open
+[deploy] promoting 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ
+release: site design: serving classic (env), candidate classic (env)
+release: site design unchanged: classic
+release: host gate (host, promote):
+release:   next apt-daily-upgrade in 340 min
+release:   afldb active MainPID=944912 InvocationID=6a051a33049e4a9fb5e5d3d822432ab7 NRestarts=2 ActiveEnter=2026-12-11T06:40:42.000Z
+release:   postgresql@16-main.service active MainPID=1741 InvocationID=ae48bad830444c24a7d0d7ebb78a8c4c NRestarts=0 ActiveEnter=2026-12-10T16:01:46.000Z
+release:   WARNING needrestart hold missing for afldb and postgresql: an unattended upgrade restarts it
+release: PROMOTED 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ; previous a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+[deploy] non-interactive privileged restart unavailable; restarting through the unit Restart= policy
+[deploy] systemd respawned the service: 944912 -> 1707552
+[deploy] readiness pending (0s/120s): curl exit 7: curl: (7) Failed to connect to 127.0.0.1 port 3100 after 0 ms: Couldn't connect to server 
+[deploy] health ready after 2s and 2 probe(s): {"status":"ok","database":"ok","latencyMs":29}
+[deploy] live BUILD_ID: _Ct0as38o_o8Zd9T1tvXJ
+release: current  03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ revision 03411d33b4bc3505f87f2ed916f95f7f16879ad0 BUILD_ID _Ct0as38o_o8Zd9T1tvXJ development
+release: previous a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba revision a3dd404cade1c7f2cf4b89ca72cde7a99f40f306 BUILD_ID elnTKhl_6ap-6pW7OW-Ba
+release: design   classic (source env)
+release: memory   afldb MemoryCurrent 320 MB
+release: process  1707552 runs in /home/arm/afldb-releases/releases/03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ
+release: health   200 status=ok database=ok
+release: build    /_next/static/_Ct0as38o_o8Zd9T1tvXJ/_buildManifest.js 200
+release: build    /_next/static/elnTKhl_6ap-6pW7OW-Ba/_buildManifest.js 404 (previous; expect 404)
+release: activation service InvocationID b621da7a165f4635bdc3cdbca3aaec12 NRestarts 3 ActiveEnter 2026-12-11T14:18:42.000Z
+release: activation owner-attested restart: InvocationID b621da7a165f4635bdc3cdbca3aaec12 (this invocation only)
+release: activation restarted since promote (InvocationID 6a051a33049e4a9fb5e5d3d822432ab7 -> b621da7a165f4635bdc3cdbca3aaec12)
+release: STATUS PASS 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/alan-ruthven-174 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+[deploy] DEPLOYED 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ (BUILD_ID _Ct0as38o_o8Zd9T1tvXJ); previous a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba
+[preflight] PASS preserved state after deploy -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+[preflight] evidence: /mnt/ssd/afldb/records/deploy-preflight/20261211T141107Z-streamanator-a3dd404cade1-execute-1694205.txt (exit 0)
+
+[exited with code 0]

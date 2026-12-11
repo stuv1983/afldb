@@ -1,0 +1,46 @@
+start 2026-12-11T20:03:52Z
+procs: 2
+listeners 3890-3899/5xxxx: 0
+2026-12-11T20:03:57Z deleted /mnt/ssd/afldb-i388-p4-base-20261211T0902Z (3.6G)
+2026-12-11T20:04:02Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1008Z (5.5G)
+2026-12-11T20:04:08Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1147Z (5.7G)
+2026-12-11T20:04:14Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1225Z (5.7G)
+2026-12-11T20:04:19Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1400Z (5.9G)
+2026-12-11T20:04:19Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1410Z (0)
+2026-12-11T20:04:24Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1430Z (5.9G)
+2026-12-11T20:04:24Z deleted /mnt/ssd/afldb-i388-p4-ca-20261211T1440Z (0)
+2026-12-11T20:04:29Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1008Z (4.2G)
+2026-12-11T20:04:29Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1008Z-ca (70M)
+2026-12-11T20:04:29Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1008Z-fr (152M)
+2026-12-11T20:04:29Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1008Z-sd (146M)
+2026-12-11T20:04:35Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1147Z (3.8G)
+2026-12-11T20:04:35Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1147Z-ca (117M)
+2026-12-11T20:04:40Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1225Z (3.8G)
+2026-12-11T20:04:40Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1225Z-ca (118M)
+2026-12-11T20:04:40Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1300Z-fr (99M)
+2026-12-11T20:04:40Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1345Z-sd (97M)
+2026-12-11T20:04:46Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1400Z (4.1G)
+2026-12-11T20:04:46Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1400Z-ca (118M)
+2026-12-11T20:04:50Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1430Z (4.1G)
+2026-12-11T20:04:50Z deleted /mnt/ssd/afldb-i388-p4-cand-20261211T1430Z-ca (118M)
+2026-12-11T20:04:52Z deleted /mnt/ssd/afldb-i388-p4-dev-20261212T0010Z (2.4G)
+2026-12-11T20:04:58Z deleted /mnt/ssd/afldb-i388-p4-fr-20261211T1008Z (5.4G)
+2026-12-11T20:05:04Z deleted /mnt/ssd/afldb-i388-p4-fr-20261211T1300Z (5.4G)
+2026-12-11T20:05:04Z deleted /mnt/ssd/afldb-i388-p4-fr-20261211T1410Z (0)
+2026-12-11T20:05:04Z deleted /mnt/ssd/afldb-i388-p4-fr-20261211T1440Z (0)
+2026-12-11T20:05:04Z deleted /mnt/ssd/afldb-i388-p4-kit (834M)
+2026-12-11T20:05:09Z deleted /mnt/ssd/afldb-i388-p4-sd-20261211T1008Z (5.2G)
+2026-12-11T20:05:15Z deleted /mnt/ssd/afldb-i388-p4-sd-20261211T1345Z (5.5G)
+2026-12-11T20:05:15Z deleted /mnt/ssd/afldb-i388-p4-sd-20261211T1410Z (0)
+2026-12-11T20:05:15Z deleted /mnt/ssd/afldb-i388-p4-sd-20261211T1440Z (0)
+left: 0
+/dev/sdf1       938G  435G  456G  49% /mnt/ssd
+2026-12-11T20:05:22Z
+MainPID=1707552 ActiveState=active SubState=running 
+{"status":"ok","database":"ok","latencyMs":15}
+/home/arm/afldb-releases/releases/03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ
+0
+0
+ls: cannot access '/mnt/ssd/afldb-i388-*': No such file or directory
+# Note (orchestrator): 'procs: 2' counts the deleting shell's own command line, which contains the path pattern; a separate ps check at 20:03Z before this run found no process using any afldb-i388-p4 path. The last block is the post-delete state (service, health, current release, listeners on 3890-3899, browser processes, remaining paths).
+# Before deletion the text evidence (logs, txt, rc, json, kit scripts; 759 files) was archived and pulled to D:\tmp\afldb-i388-p4-host-evidence-20261212\p4-host-evidence-20261212.tar.gz (15,332,860 bytes, sha256 5f8abade3f5b6821e6157df1ce4a7a2c218eb7e9a74d0fcc2f3f7e690a65b2de; scanned: no secret files or values).

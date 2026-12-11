@@ -1,0 +1,7 @@
+ISSUE-388 P4 E8: reset of the existing admin 21 on afldb_dev (driver phase `reset`, 2026-12-11T18:58Z)
+Guards passed before the write: census state enabled; the address file resolves to auth_users.id 21, enabled; no secret file.
+Tool: tools/admin/create-admin.ts on the existing id 21 (role super_admin), password from a 0600 file via the environment.
+Result: phase exit 0 (a non-zero tool exit makes the phase exit 1); "ready lines: 1"; TOTP secret captured to a 0600 file.
+The tool output itself holds the new secrets, so it stayed in the 0600 secret directory and was shredded with it (dev-e8-shred.txt).
+Post-reset census (as printed by the phase, verbatim):
+{"at":"2026-12-11T18:58:16.695Z","database":"afldb_dev","user":{"id":21,"role":"super_admin","disabled":false,"disabledAt":null},"sessions":{"total":87,"not_revoked":0,"active":0},"audit":[{"action":"admin.login","n":87},{"action":"admin.logout","n":8},{"action":"settings.design_preview_ended","n":24},{"action":"settings.design_preview_started","n":158}],"otherActiveSuperAdmins":3,"verdict":{"expect":"after-reactivation","pass":true}}

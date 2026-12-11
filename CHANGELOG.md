@@ -15,6 +15,15 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P4: design presentations of the records, awards, Brownlow, Hall of Fame and honour-team pages (11-12 December 2026; PR #65 merged as `03411d33`, deployed to DEV)
+
+- `/records`, `/records/[category]`, `/records/{after-the-siren,coaches,family,father-son,first-kick-goal}`, `/awards`, `/awards/[slug]`, `/awards/[slug]/[season]`, `/brownlow`, `/brownlow/[year]`, `/hall-of-fame` and `/honour-teams/[slug]` now have Footy Record, Stats Desk and Club Archive presentations:
+  - every Brownlow vote figure keeps Classic's exact text and formatter, and every Brownlow absent state keeps its Classic text in every design;
+  - not-recorded cells keep NULL-versus-zero semantics (father-son games stay Classic text: an empty cell there is an unlinked side, not "not recorded"); round asides read the same on every surface;
+  - Club Archive files `/brownlow*` under Awards in its section trail.
+- Classic is unchanged apart from declared differences: one extra stylesheet link per page; the `/seasons/[year]` client chunk may be folded into the page chunk or split out (same code); and the shared layout chunk carries 131 bytes of inert Club Archive trail code (no rendered difference; reported to the owner).
+- No design is ready, so none is selectable as the live design yet; the designs are visible only through the admin preview. DEV serves Classic from release `03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ`. Production is unchanged.
+
 ### ISSUE-388 P3: design presentations of the seasons, clubs, venues and coaches pages (11 December 2026; PR #62 merged as `a3dd404c`, deployed to DEV)
 
 - `/seasons`, `/seasons/[year]`, `/clubs`, `/clubs/[slug]`, `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]` and `/coaches/compare` now have Footy Record, Stats Desk and Club Archive presentations:

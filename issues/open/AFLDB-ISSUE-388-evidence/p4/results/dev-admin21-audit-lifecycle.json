@@ -1,0 +1,21 @@
+{
+  "note": "Read-only query on afldb_dev (database name asserted, default_transaction_read_only on), 12 Dec 2026: auth_audit_log rows with action admin.deactivated or admin.reactivated since 2026-12-11T18:00:00Z. Detail keys and numeric detail values only; addresses and the reason text are not printed.",
+  "rows": [
+    {
+      "id": "1481",
+      "at": "2026-12-11T18:57:16.598Z",
+      "actorUserId": 4,
+      "action": "admin.reactivated",
+      "detailKeys": ["after", "before", "expected", "targetEmail", "targetUserId", "revokedSessions"],
+      "detailNumbers": { "targetUserId": 21, "revokedSessions": 0 }
+    },
+    {
+      "id": "1497",
+      "at": "2026-12-11T20:20:45.075Z",
+      "actorUserId": 4,
+      "action": "admin.deactivated",
+      "detailKeys": ["after", "before", "reason", "expected", "targetEmail", "targetUserId", "revokedSessions"],
+      "detailNumbers": { "targetUserId": 21, "revokedSessions": 0 }
+    }
+  ]
+}

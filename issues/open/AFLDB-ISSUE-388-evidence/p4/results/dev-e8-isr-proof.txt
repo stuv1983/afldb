@@ -1,0 +1,4 @@
+item 2: /seasons/1964 PASS [1,2,3,4]; /clubs/fitzroy PASS [1,2,3,4]
+item 3: PASS (/seasons/1964 PASS; /clubs/fitzroy PASS; /brownlow/2003 PASS); item 4 (rod-vernon-11192): PASS
+preview banner on /: 1, design witness on /: 1, page-body witness on /: 1; blocked 0
+cookies: [{"name":"afldb_design_preview","httpOnly":true,"secure":false,"sameSite":"Lax","path":"/","expires":"set"},{"name":"__prerender_bypass","httpOnly":true,"secure":true,"sameSite":"None","path":"/","expires":-1}]
