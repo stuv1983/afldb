@@ -1963,4 +1963,112 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 /* Venue, coach and club figure strips with a free-text value (W-L-D). */
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-figure-wide dd {
   font-size: 1.25rem;
+  /* A record such as 202–155–2 stays on one line (V-CA-03): never an orphaned draw count. */
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* V-CA-02: a figures strip on a P3 page never leaves a coloured filler cell. The grid background (the 1px rules) is
+   dropped and each tile carries its own border, so an odd tile count leaves plain page paper, not a blank tile.
+   P2 pages (home, player profile) keep the joined strip. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="venue"], [data-ds-page="coach"], [data-ds-page="club-hub"]) .ds-ca-figures {
+  gap: 0.5rem;
+  background: transparent;
+  border: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="venue"], [data-ds-page="coach"], [data-ds-page="club-hub"]) .ds-ca-figure {
+  border: 1px solid var(--border);
+}
+
+/* V-CA-03: the coach tiles are wide enough for a three-figure W-L-D at 390px. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="coach"] .ds-ca-figures {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+/* V-CA-01: the seasons index cards wrap at spaces only (never mid-word) and never leave a filler cell. The pairs
+   are a wrapping flex row whose items grow, so the last row of a card is filled, not padded with the rule colour.
+   Scoped to the seasons index: the P2 player profile cards keep their grid. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="seasons-index"] .ds-card-pairs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="seasons-index"] .ds-card-pair {
+  flex: 1 1 8rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="seasons-index"] .ds-card-pair:has([data-ds-col="premier"]) {
+  flex-basis: 13rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="seasons-index"] .ds-card-pair .ds-card-value {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+/* V-CA-05 (a): a club era's season history is `SeasonCards` (club-eras.tsx): the table at 900px and above and one card
+   per season below, through the season-record swap above. Its pairs wrap like the seasons index, and an empty Result
+   pair (no premiership, wooden spoon or in-progress badge) is not shown. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="club-hub"] .ds-season-variant[data-ds-variant="cards"] .ds-card-pairs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="club-hub"] .ds-season-variant[data-ds-variant="cards"] .ds-card-pair {
+  flex: 1 1 6.5rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="club-hub"] .ds-season-variant[data-ds-variant="cards"] .ds-card-pair:has(> .ds-card-value[data-ds-col="result"]:empty) {
+  display: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="club-hub"] .ds-season-variant[data-ds-variant="cards"] .ds-card-pair .ds-card-value {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+/* V-CA-05 (b): on a P3 page a statistic table keeps its row-header column in view while the scroll region moves, so a
+   scrolled frame always names its season, club, venue or player. The pinned cells are OPAQUE (the card token, so light
+   and dark both hold) and sit above the scrolled cells. The scroll region keeps `position: relative`; `isolation` keeps
+   the pinned cells' z-index inside the region, below the header and drawers. P2 pages are not matched. Only below 900px, where these
+   tables scroll; the desktop table is unchanged. */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table-scroll {
+    isolation: isolate;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg-raised);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .ds-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bg-raised);
+    box-shadow: 1px 0 0 var(--border);
+  }
+
+  /* The Classic biggest-win-and-loss table on the coach page (an inherited table, not a `.ds-table`): its row header
+     is pinned the same way, on the page paper it sits on. */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="coach"] .ds-ca-classic-table {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="coach"] .ds-ca-classic-table :is(tbody th[scope="row"], thead th:first-child) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg);
+    box-shadow: 1px 0 0 var(--border);
+  }
 }

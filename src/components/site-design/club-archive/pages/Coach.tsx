@@ -76,7 +76,7 @@ export function ClubArchiveCoach({
       <div data-ds-table="coach-totals">
         <dl data-ds-row="career" className="ds-ca-figures" aria-label="Career coaching totals">
           <Figure label="Games" col="games"><StatValue value={totals.games} glyph="not-rec" /></Figure>
-          <Figure label="W–L–D">{totals.wins}–{totals.losses}–{totals.draws}</Figure>
+          <Figure label="W–L–D" wide>{totals.wins}–{totals.losses}–{totals.draws}</Figure>
           <Figure label="Win %" col="winPct">
             <FormattedStatValue source={totals.winPct} format={formatPercentage} glyph="not-rec" />
           </Figure>

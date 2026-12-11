@@ -97,9 +97,10 @@ export function expectLineage(html: string, facts: ClubFacts): void {
 export function expectEraGrouping(html: string, facts: ClubFacts): void {
   const root = parseHtml(html);
   const eras = findAll(root, (n) => 'data-ds-era' in n.attrs);
-  const rowsIn = (era: HNode, table: string): string[] => findAll(
+  // Each row once per era: a SeasonCards history carries the same row in its table and its cards variant (V-CA-05).
+  const rowsIn = (era: HNode, table: string): string[] => [...new Set(findAll(
     era, (n) => 'data-ds-row' in n.attrs && closest(n, (p) => p.attrs['data-ds-table'] === table) !== null,
-  ).map((n) => n.attrs['data-ds-row']);
+  ).map((n) => n.attrs['data-ds-row']))];
 
   if (new Set(facts.seasons.map((s) => s.identitySlug)).size > 1) {
     expect(eras.length, 'a club with several identities shows one era block per identity').toBeGreaterThan(0);

@@ -2,7 +2,8 @@
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import Link from 'next/link';
 
-import { HookedTable, openingOrder } from '@/components/site-design/club-archive/pages/p3-parts';
+import { openingOrder } from '@/components/site-design/club-archive/pages/p3-parts';
+import { SeasonCards } from '@/components/site-design/primitives/SeasonCards';
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
 import type { ClubLineageRow, ClubSeasonRow } from '@/db/queries/clubs';
 import { clubPath, formatDate, formatPercentage, formatSpan, seasonPath } from '@/lib/format';
@@ -76,6 +77,27 @@ const seasonColumns: DsColumn<ClubSeasonRow>[] = [
 ];
 
 /**
+ * One era's season history (V-CA-05): `SeasonCards`, as on `/seasons`: the table at 900px and above, one card per
+ * season below (one media query in the design CSS). Both variants carry the parity hooks under one
+ * `data-ds-table="season-history"` wrapper, each under its own `data-ds-variant`, so the visible variant at any width
+ * holds every season row once (the era check counts each row once per era).
+ */
+function SeasonHistory({ era }: { era: Era }) {
+  return (
+    <div data-ds-table="season-history">
+      <SeasonCards
+        id={`ca-era-${era.slug}-history`}
+        columns={seasonColumns}
+        rows={era.seasons}
+        rowKey={(s) => s.season}
+        ariaLabel={`${era.name} season history`}
+        glyph="not-rec"
+      />
+    </div>
+  );
+}
+
+/**
  * One era block (`data-ds-era="<identitySlug>"`): the identity's name and years, then ITS season rows only. An era
  * with no loaded rows (the other identity on a historical page, a merger predecessor) shows its name, years and a
  * link, and no figure. Only seasons sit in an era; every lineage-wide figure lives in the whole club block.
@@ -93,13 +115,7 @@ export function EraBlock({ era }: { era: Era }) {
         {era.isSelf ? <span className="ds-ca-badge">This page</span> : null}
       </header>
       {era.seasons.length > 0 ? (
-        <HookedTable
-          id="season-history"
-          columns={seasonColumns}
-          rows={era.seasons}
-          rowKey={(s) => s.season}
-          ariaLabel={`${era.name} season history`}
-        />
+        <SeasonHistory era={era} />
       ) : era.isSelf ? (
         <p className="ds-ca-muted">No seasons are on record for this era.</p>
       ) : (

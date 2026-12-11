@@ -23,7 +23,8 @@ export const cases: DesignCases = {
     'seasons-index': { variants: ['table', 'cards'] },
     'season-year': {},
     'clubs-index': {},
-    'club-hub': {},
+    // V-CA-05: each era's season history is SeasonCards (table and cards); the other club tables sit in ''.
+    'club-hub': { variants: ['table', 'cards'] },
     'club-compare': {},
     'venues-index': {},
     'venue': {},
