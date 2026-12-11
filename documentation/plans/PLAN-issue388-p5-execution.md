@@ -334,6 +334,13 @@ the fallback (any second attempt) is not authorised. Admin 21 option (a): S4b ru
 stops for the owner's reactivation before each; role, permissions and audience unchanged. The run ends after the merged,
 verified records PR and stops for the contact sheets and the deactivation; P6 not begun; ISSUE-388 stays open.
 
+**Owner update, 12 Dec 2026 (relayed by the main session):** "i've renabled admin 21 now as i'm busy for the day and maybe be
+free when you need it". Reading: S4b and DEV E8 do not stop for reactivation; each starts with the read-only census guard
+(enabled, `super_admin`, `must_change_password` false, 0 active sessions, R11-388-02). A disabled reading or any failed
+precondition stops the run with nothing written (the message is not proof the change saved, P4-A21). Nothing else changes:
+role, permissions and audience untouched; secrets shredded and proven absent; every session revoked after each E8; the
+owner still deactivates afterwards and P5 exit waits for that. Census results: issue plan 7j.
+
 Decision 1, **"Approve as listed"**, covers exactly these commands:
 
 - **Workstation:** `npm run preflight -- --mode implementation --issue 388`; the section 4 `npx vitest run` lists and one
