@@ -85,7 +85,10 @@ export function EraBlock({ era }: { era: Era }) {
   return (
     <article className="ds-ca-era-block" data-ds-era={era.slug} aria-labelledby={`ca-era-${era.slug}`}>
       <header className="ds-ca-era-head">
-        <h3 id={`ca-era-${era.slug}`}>{era.name}</h3>
+        <h3 id={`ca-era-${era.slug}`}>
+          {/* Classic links a season row's "Played as" identity unless it is this page's own (P3-F3). */}
+          {era.isSelf ? era.name : <Link href={clubPath(era.slug)} data-ds-era-link="">{era.name}</Link>}
+        </h3>
         {era.firstSeason === null ? null : <span className="ds-ca-era-years">{years}</span>}
         {era.isSelf ? <span className="ds-ca-badge">This page</span> : null}
       </header>

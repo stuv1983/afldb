@@ -200,7 +200,11 @@ export async function readDesign(page: Page): Promise<DesignRead> {
     }));
     const links: Array<{ table: string; row: string; visible: boolean; text: string; href: string }> = [];
     for (const el of rowEls) {
-      for (const a of Array.from(el.querySelectorAll('a[href^="/clubs/"]'))) {
+      const own = Array.from(el.querySelectorAll('a[href^="/clubs/"]'));
+      // Club Archive files season rows under an era block whose heading links the identity once (P3-F3, review 3.6
+      // item 5): that link is the row's club link for every row of the era.
+      const eraLink = el.closest('[data-ds-era]')?.querySelector('a[data-ds-era-link][href^="/clubs/"]');
+      for (const a of eraLink && !own.includes(eraLink) ? [...own, eraLink] : own) {
         links.push({ table: tableOf(el), row: el.getAttribute('data-ds-row') ?? '', visible: vis(a), text: textWithout(a), href: a.getAttribute('href') ?? '' });
       }
     }
@@ -265,13 +269,32 @@ function diffSets(label: string, classic: string[], design: string[]): string[] 
   return out;
 }
 
-/** The statistic columns the plan P3 section 10 spec names for a route (table columns and stat strips). */
-function statColumns(route: P3Id): Set<string> {
+/**
+ * Whether a design cell is a statistic cell under the plan P3 section 10 spec, keyed on table AND column (P3-F2: a
+ * route-wide column-name set counted the leaders tables' `seasons` span text cells as statistics because the
+ * club-totals strip has a `seasons` statistic). Tables with a fixed id match on `<id>|<col>`; tables whose id is
+ * built per round (`ladder-after-<A>`, `matches-<A>`, `votes-<A>`) match their statistic columns on any table id that
+ * no fixed-id table or strip of the route claims.
+ */
+function statPredicate(route: P3Id): (c: { table: string; col: string }) => boolean {
   const spec = SPEC[route];
-  const out = new Set<string>();
-  for (const t of spec.tables) for (const [col, kind] of Object.values(t.cols)) if (kind === 'stat') out.add(col);
-  for (const s of spec.strips ?? []) for (const col of Object.values(s.labels)) out.add(col);
-  return out;
+  const fixed = new Set<string>();
+  const fixedIds = new Set<string>();
+  const dynamicCols = new Set<string>();
+  for (const t of spec.tables) {
+    const cols = Object.values(t.cols).filter(([, kind]) => kind === 'stat').map(([col]) => col);
+    if (typeof t.id === 'string') {
+      fixedIds.add(t.id);
+      for (const col of cols) fixed.add(`${t.id}|${col}`);
+    } else {
+      for (const col of cols) dynamicCols.add(col);
+    }
+  }
+  for (const s of spec.strips ?? []) {
+    fixedIds.add(s.id);
+    for (const col of Object.values(s.labels)) fixed.add(`${s.id}|${col}`);
+  }
+  return (c) => fixed.has(`${c.table}|${c.col}`) || (!fixedIds.has(c.table) && dynamicCols.has(c.col));
 }
 
 /**
@@ -282,8 +305,8 @@ function statColumns(route: P3Id): Set<string> {
  */
 export function compareRoute(classic: ClassicRead, design: DesignRead, route: P3Id): Comparison {
   const problems = Object.fromEntries(PROBLEM_KEYS.map((k) => [k, [] as string[]])) as Record<ProblemKey, string[]>;
-  const stat = statColumns(route);
-  const dStat = design.cells.filter((c) => c.visible && c.table !== '' && stat.has(c.col));
+  const isStat = statPredicate(route);
+  const dStat = design.cells.filter((c) => c.visible && c.table !== '' && isStat(c));
   const id = (c: { table: string; row: string; col: string }) => `${c.table}|${c.row}|${c.col}`;
   const nrClassic = uniq(classic.cells.filter((c) => c.kind === 'null').map(id)).sort();
   const nrDesign = uniq(dStat.filter((c) => c.notRecorded).map(id)).sort();
