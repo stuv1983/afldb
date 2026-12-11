@@ -270,7 +270,11 @@ function createRun(d: P4Deps, design: string, consent: Consent) {
       for (const route of list) {
         const o = await open(ctx, route);
         try {
-          expect.soft(await o.page.evaluate(() => document.documentElement.dataset.theme ?? null), `${route.path} <html data-theme>`).toBe(theme);
+          // A route-level 404 (notFound() in the page) answers with the framework error shell, whose <html> never runs the
+          // pre-paint theme script: Classic base does the same (S4a, 11 Dec 2026), so only a 200 frame asserts the stored theme.
+          const dataTheme = await o.page.evaluate(() => document.documentElement.dataset.theme ?? null);
+          if (route.expect === 200) expect.soft(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          else record('frames', `${route.name}-${theme}-data-theme`, { path: route.path, expect: route.expect, dataTheme });
           await frame(o, route, theme);
         } finally {
           await o.page.close();
@@ -325,7 +329,9 @@ function createRun(d: P4Deps, design: string, consent: Consent) {
 
   // --- R9-388-04: filter submission ---------------------------------------------------------------------------------
 
-  const filterForm = (page: Page, field: string): Locator => page.locator('form[method="get"]:visible')
+  // Only a table filter form (its action names a fragment): the header's site search is also a GET form with a search
+  // input named `q`, and it comes first in the document.
+  const filterForm = (page: Page, field: string): Locator => page.locator('form[method="get"][action*="#"]:visible')
     .filter({ has: page.locator(`input[type="search"][name="${field}"]`) }).first();
   const controls = (form: Locator): Promise<Record<string, string>> => form.evaluate((el) => {
     const out: Record<string, string> = {};

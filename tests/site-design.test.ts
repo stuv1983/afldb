@@ -1868,3 +1868,18 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
   });
 });
 // ---- END page branch invariants ----
+
+// ---- Club Archive section trail (ISSUE-388 P4, R7-388-11) ----
+describe('Club Archive section trail', () => {
+  it('files /brownlow under Awards and leaves nav-claimed and unclaimed paths as before', async () => {
+    const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
+    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    expect(labels('/brownlow')).toEqual(['/', '/awards']);
+    expect(labels('/brownlow/2003')).toEqual(['/', '/awards']);
+    expect(labels('/awards')).toEqual(['/', '/awards*']);
+    expect(labels('/records/coaches')).toEqual(['/', '/records']);
+    expect(labels('/brownlowx')).toEqual([]);
+    expect(labels('/hall-of-fame')).toEqual([]);
+    expect(labels('/')).toEqual([]);
+  });
+});

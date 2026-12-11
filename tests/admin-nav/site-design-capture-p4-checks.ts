@@ -35,10 +35,12 @@ export type P4Deps = P3Deps;
 export type RouteIn = { name: string; path: string; audience: string; expect: number; widths?: number[] };
 
 /** E4: the paths whose round cells are read per row; `plain` = the page prints no "AFLDB Round" string at all. */
-const E4_PATHS: Array<{ path: string; plain: boolean }> = [
+// `noRounds`: the route has no round column (after-the-siren prints its round inside the occurrence note), so only the
+// no-aside check applies there (R9-388-15).
+const E4_PATHS: Array<{ path: string; plain: boolean; noRounds?: true }> = [
   { path: '/records/first-kick-goal', plain: false },
   { path: '/records/first-kick-goal?club=geelong', plain: false },
-  { path: '/records/after-the-siren', plain: true },
+  { path: '/records/after-the-siren', plain: true, noRounds: true },
   { path: '/records/most-goals-in-a-game', plain: true },
   { path: '/records/most-disposals-in-a-game', plain: true },
   { path: '/awards/rising-star/2013', plain: true },
@@ -154,7 +156,7 @@ export function createChecks(b: ChecksBase) {
     const classic = readClassicFile().p4?.routes;
     expect(classic, 'the Classic file has no p4 section: run the [p4:classic] pass (run.sh pw-classic) first').toBeTruthy();
     await withCtx(browser, 'light', async (ctx) => {
-      for (const { path, plain } of E4_PATHS) {
+      for (const { path, plain, noRounds } of E4_PATHS) {
         const reference = classic![path];
         expect.soft(reference, `${path}: the Classic read exists`).toBeTruthy();
         if (!reference) continue;
@@ -164,7 +166,8 @@ export function createChecks(b: ChecksBase) {
           const read = await readDesignP4(o.page);
           const { rounds } = compareP4(reference, read);
           const bad = rounds.filter((r) => r.design === null || r.design.replace(/\s+/g, '') !== r.classic.replace(/\s+/g, ''));
-          expect.soft(rounds.length, `${path}: Classic has round cells to compare`).toBeGreaterThan(0);
+          if (noRounds) expect.soft(rounds.length, `${path}: no round column to compare`).toBe(0);
+          else expect.soft(rounds.length, `${path}: Classic has round cells to compare`).toBeGreaterThan(0);
           expect.soft(bad.map((r) => `${r.table}|${r.row}${r.link ? ` (${r.link})` : ''}: Classic "${r.classic}", design "${r.design ?? 'no cell'}"`), `${path} E4: round text equal per row`).toEqual([]);
           const designHas = read.pageText.replace(/\s+/g, '').includes('AFLDBRound');
           if (plain) {

@@ -271,7 +271,8 @@ export async function readDesignP4(page: Page): Promise<DesignP4> {
       variant: variantOf(el),
       row: el.getAttribute('data-ds-row') ?? '',
       visible: vis(el),
-      links: [...new Set(Array.from(el.querySelectorAll('a[href]')).map((a) => a.getAttribute('href') ?? ''))].sort(),
+      // A row may itself be the link (a link card carries `data-ds-row` on the `<a>`), so the row element counts too.
+      links: [...new Set([el, ...Array.from(el.querySelectorAll('a[href]'))].filter((a) => a.matches('a[href]')).map((a) => a.getAttribute('href') ?? ''))].sort(),
       text: textWithout(el).replace(/\s+/g, ''),
     }));
     const body = document.querySelector('[data-ds-page]') ?? document.body;
