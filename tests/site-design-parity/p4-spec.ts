@@ -16,10 +16,14 @@ export type ReadOpts = { valueKind: 'stat' | 'brownlow' };
 
 export type P4Table = {
   id: string;
+  /** P5: overrides `id` per table node (`squad-<club slug>` is read from the section's club link); `id` stays the family name. */
+  idOf?: (table: HNode) => string;
   match: (headers: string[], panel: string) => boolean;
   /** Reads the row key from the cells; absent when the table is positional (the fixture lists its row ids). */
   key?: (cells: HNode[]) => string;
   cols: (index: number, header: string, opts: ReadOpts) => ColDef | ColDef[] | undefined;
+  /** P5: a column whose kind depends on the row (the compare table's "Brownlow votes" row); takes precedence over `cols`. */
+  rowCols?: (row: string, index: number, header: string, opts: ReadOpts) => ColDef | ColDef[] | undefined;
 };
 
 export type P4Spec = {
@@ -34,6 +38,8 @@ export type P4Spec = {
   groups?: { id: string; row: string; find: (root: HNode) => HNode | undefined; whole?: true }[];
   /** `p.subtitle` segments (split on " · ") are texts a design must show. */
   subtitle?: true;
+  /** P5: `ul.ruled-list` rows inside the `section.section` whose `h2` is `heading`; row = the first link's path, cells `title` and `detail` (text). */
+  lists?: { id: string; heading: string }[];
 };
 
 const a = (n: HNode): boolean => n.tag === 'a';
@@ -48,16 +54,16 @@ export const tailOf = (cell: HNode | undefined, prefix: string): string => {
   return href.startsWith(prefix) ? href.slice(prefix.length) : '';
 };
 const linkText = (cell: HNode): string => { const l = firstLink(cell); return l ? clean(textOf(l)) : ''; };
-const mutedText = (cell: HNode): string => { const m = findFirst(cell, (n) => n.tag === 'span' && hasClass(n, 'muted')); return m ? clean(textOf(m)) : ''; };
+export const mutedText = (cell: HNode): string => { const m = findFirst(cell, (n) => n.tag === 'span' && hasClass(n, 'muted')); return m ? clean(textOf(m)) : ''; };
 /** The name a player cell shows: its first link, else its first span, else its leading text (never a badge or flag). */
-const nameOnly = (cell: HNode): string => {
+export const nameOnly = (cell: HNode): string => {
   const node = findFirst(cell, (n) => n.tag === 'a' || n.tag === 'span');
   if (node) return clean(textOf(node));
   return clean(cell.children.find((c): c is string => typeof c === 'string' && clean(c) !== '') ?? '');
 };
 /** The text of every `.note` in the cell, space separated. */
-const notesOf = (cell: HNode): string => findAll(cell, (n) => hasClass(n, 'note')).map((n) => clean(textOf(n))).join(' ');
-const metaOf = (cell: HNode): string => { const m = findFirst(cell, (n) => hasClass(n, 'meta')); return m ? clean(textOf(m)) : ''; };
+export const notesOf = (cell: HNode): string => findAll(cell, (n) => hasClass(n, 'note')).map((n) => clean(textOf(n))).join(' ');
+export const metaOf = (cell: HNode): string => { const m = findFirst(cell, (n) => hasClass(n, 'meta')); return m ? clean(textOf(m)) : ''; };
 
 /** Text normalisers a design cell goes through as well, keyed `table.col` (a flag cell is compared by its tokens, not its spacing). */
 const tokens = (words: string[], ci = false) => (text: string): string => words
@@ -74,13 +80,13 @@ export const NORMALISE: Record<string, (text: string) => string> = {
 };
 const status = (words: string[], ci = false) => (cell: HNode): string => tokens(words, ci)(clean(textOf(cell)));
 
-const stat = (col: string): ColDef => ({ col, kind: 'stat' });
-const txt = (col: string, read?: (c: HNode) => string, contains?: true): ColDef => ({ col, kind: 'text', read, contains });
-const bv = (col: string): ColDef => ({ col, kind: 'brownlow' });
-const at = (map: Record<number, ColDef | ColDef[]>) => (i: number): ColDef | ColDef[] | undefined => map[i];
-const named = (map: Record<string, ColDef | ColDef[]>) => (_i: number, header: string): ColDef | ColDef[] | undefined => map[header];
-const panelIs = (title: string, n: number) => (h: string[], p: string): boolean => p === title && h.length === n;
-const withHeaders = (title: string, ...need: string[]) => (h: string[], p: string): boolean => p === title && need.every((x) => h.includes(x));
+export const stat = (col: string): ColDef => ({ col, kind: 'stat' });
+export const txt = (col: string, read?: (c: HNode) => string, contains?: true): ColDef => ({ col, kind: 'text', read, contains });
+export const bv = (col: string): ColDef => ({ col, kind: 'brownlow' });
+export const at = (map: Record<number, ColDef | ColDef[]>) => (i: number): ColDef | ColDef[] | undefined => map[i];
+export const named = (map: Record<string, ColDef | ColDef[]>) => (_i: number, header: string): ColDef | ColDef[] | undefined => map[header];
+export const panelIs = (title: string, n: number) => (h: string[], p: string): boolean => p === title && h.length === n;
+export const withHeaders = (title: string, ...need: string[]) => (h: string[], p: string): boolean => p === title && need.every((x) => h.includes(x));
 
 const N_STAT_LABELS: Record<string, string> = {
   D: 'disposals', K: 'kicks', HB: 'handballs', M: 'marks', T: 'tackles', G: 'goals', B: 'behinds', HO: 'hitouts',

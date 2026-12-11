@@ -11,6 +11,10 @@
  * are `it.todo` while a route is still a stub (`tests/site-design-parity/<design>.ts`); the stub contract (one `h1`,
  * the Classic JSON-LD in the same order, the page root id) holds from S1 and stays required.
  *
+ * P5 (plan P5 sections 4 and 11): eight more routes (`/search`, qualifying matches, match search, the players index and
+ * compare, a match, a venue's match history, the Grid Solver). Their Classic side is read by `p5-spec.ts` through the P4
+ * reader; the NL answer subtree, form controls and sort links have their own helpers (`p5-cases.ts`).
+ *
  * P3 (plan section 10): ten more routes. Their Classic side is read by the declarative spec in
  * `tests/site-design-parity/p3-spec.ts`; per-design P3 cases stay `it.todo` until S2 flips a route, then run the generic
  * comparison plus `p3Extras` (row order, anchors, Brownlow, notices, text lists, no dash wording, lineage, era grouping).
@@ -22,12 +26,14 @@ import { cases as footyRecord } from './site-design-parity/footy-record';
 import {
   FIXTURES, expectedHeadings, extractClassic, extractDesign, refs, renderRoute,
 } from './site-design-parity/harness';
-import { ROUTE_IDS, isP3Route, isP4Route, type DesignCases } from './site-design-parity/model';
+import { ROUTE_IDS, isP3Route, isP4Route, isP5Route, type DesignCases } from './site-design-parity/model';
 import { p3Extras, p3TodoTitles, registerP3HelperSelfTests } from './site-design-parity/p3-cases';
 import { expectShellTrail } from './site-design-parity/p3-assert';
 import { P4_TODO_TITLE, p4Run, registerP4ClassicSelfTests, registerP4HelperSelfTests } from './site-design-parity/p4-cases';
 import { expectP4ShellTrail } from './site-design-parity/p4-assert';
 import { extractDesignP4 } from './site-design-parity/p4-design';
+import { P5_TODO_TITLE, p5Run, registerP5ClassicSelfTests, registerP5HelperSelfTests } from './site-design-parity/p5-cases';
+import { expectP5ShellTrail } from './site-design-parity/p5-assert';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
 
 vi.mock('@/lib/site-design', async () => {
@@ -72,7 +78,15 @@ vi.mock('@/app/player-link-suggestion-action', () => ({ submitPlayerLinkSuggesti
 
 vi.mock('@/db/queries/matches', async () => {
   const { state } = await import('./site-design-parity/state');
-  return { getVaultMeetings: async () => state.vault, getSeasonMatches: async () => state.seasonMatches };
+  return {
+    getVaultMeetings: async () => state.vault,
+    getSeasonMatches: async () => state.seasonMatches,
+    // P5 `/matches/[id]`: the page's four reads.
+    getMatch: async () => state.matchDetail,
+    getMatchPeriods: async () => state.matchPeriods,
+    getMatchPlayers: async () => state.matchPlayers,
+    listNotableMatchIds: async () => [],
+  };
 });
 vi.mock('@/db/queries/home-records', async () => {
   const { state } = await import('./site-design-parity/state');
@@ -82,10 +96,14 @@ vi.mock('@/db/queries/home-records', async () => {
   };
 });
 
-vi.mock('@/db/queries/players', async () => {
+vi.mock('@/db/queries/players', async (importActual) => {
   const { state } = await import('./site-design-parity/state');
   return {
-    getPlayer: async (id: number) => (state.player?.id === id ? state.player : null),
+    ...(await importActual<typeof import('@/db/queries/players')>()),
+    // P5: the compare page resolves two players by id; `/players` lists and the Grid Solver names axis players.
+    getPlayer: async (id: number) => (state.player?.id === id ? state.player : state.playerPool[id] ?? null),
+    listPlayers: async () => state.playerList,
+    getPlayerNames: async () => state.gridNames,
     getPlayerClubs: async () => state.clubs,
     getPlayerSeasons: async () => state.seasons,
     getPlayerBrownlow: async () => state.brownlow,
@@ -97,7 +115,8 @@ vi.mock('@/db/queries/players', async () => {
 vi.mock('@/db/queries/awards', async () => {
   const { state } = await import('./site-design-parity/state');
   return {
-    getPlayerHonours: async () => state.honours,
+    getPlayerHonours: async (id: number) => state.honoursById[id] ?? state.honours,
+    getAwardOptions: async () => state.gridAwards,
     // P4: `state.awardRow` / `awardMembers` / `awardNominations` are null while a P3 season page owns the shared mock.
     getAward: async (slug: string) => (state.awardRow?.slug === slug ? state.awardRow : { id: slug === 'all-australian' ? 1 : 2, slug }),
     getAwardSeason: async () => state.awardMembers ?? state.allAustralian,
@@ -127,6 +146,7 @@ vi.mock('@/db/queries/after-siren', async () => {
 vi.mock('@/db/queries/coaches', async () => {
   const { state } = await import('./site-design-parity/state');
   return {
+    getCoachOptions: async () => state.gridCoaches,
     getCoach: async (id: number) => state.coachIdentity
       ?? { id, displayName: 'Test Player', dob: null, playerId: 900, playerSlug: 'test-player' },
     getPlayerCoachingCareer: async () => state.coachingCareer,
@@ -280,9 +300,71 @@ vi.mock('@/app/coaches/compare/state', async () => {
     resolveCoachCompareMetadata: async () => ({ title: 'Compare coaches', description: 'Compare two coaches.', path: '/coaches/compare', noindex: false }),
   };
 });
-vi.mock('@/db/queries/advanced-search', () => ({
-  getClubOptions: async () => [{ slug: 'carlton', name: 'Carlton', isCurrent: true }],
+vi.mock('@/db/queries/advanced-search', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    getClubOptions: async () => state.clubOptions,
+    getClubOrganizationOptions: async () => state.gridClubs,
+    getVenueOptions: async () => state.gridVenues,
+  };
+});
+
+// P5: every query export a P5 page calls is answered from the fixture; no real `src/search/` planner runs against a database.
+vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }), headers: async () => new Headers() }));
+vi.mock('@/lib/auth/session', async (importActual) => ({
+  ...(await importActual<typeof import('@/lib/auth/session')>()),
+  getAdminUser: async () => null,
 }));
+vi.mock('@/app/search/rate-limit', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    runNlSearchWithRateLimit: async <T,>(search: () => Promise<T>) => (state.searchRateLimited
+      ? { status: 'rate_limited' as const }
+      : { status: 'ok' as const, value: await search() }),
+  };
+});
+vi.mock('@/db/queries/search', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { globalSearch: async () => state.searchResult, aflwOnlySearch: async () => state.aflwResult };
+});
+vi.mock('@/db/queries/nl/team-match', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { answerTeamAggregateDrilldown: async () => ({ rows: state.qmRows, total: state.qmTotal }) };
+});
+vi.mock('@/search/nl/qualifying-matches-gate', () => ({
+  validateQualifyingMatchesRequest: (plan: unknown, club: unknown) => ({ rawPlan: plan, clubParam: club }),
+}));
+vi.mock('@/db/queries/match-search', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return { runMatchSearch: async () => state.matchSearch };
+});
+vi.mock('@/db/queries/player-compare', async () => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    getBestSingleGame: async (id: number) => state.compareBest[id],
+    getPlayerOverlapSummary: async () => state.compareOverlap,
+    getHeadToHeadMatches: async () => state.compareH2H,
+  };
+});
+// `solveCellSummary` answers by "<row first param>x<col first param>"; a timeout is the real 57014 the real guard converts.
+vi.mock('@/db/queries/grid-solver', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  const timeout = () => Object.assign(new Error('statement timeout'), { code: '57014' });
+  return {
+    ...(await importActual<typeof import('@/db/queries/grid-solver')>()),
+    createAxisSetCache: () => ({}),
+    solveCellSummary: async (row: { params: Record<string, string> }, col: { params: Record<string, string> }) => {
+      const answer = state.gridCells[`${Object.values(row.params)[0]}x${Object.values(col.params)[0]}`];
+      if (answer === 'timeout') throw timeout();
+      if (answer === undefined) throw new Error('no fixture answer for this square');
+      return answer;
+    },
+    solveCellRows: async () => {
+      if (state.gridRows === 'timeout') throw timeout();
+      return state.gridRows;
+    },
+  };
+});
 
 describe('Classic self-test: the Classic render reproduces each fixture\'s known null and zero sets (plan 12.1)', () => {
   for (const fixture of FIXTURES) {
@@ -292,7 +374,7 @@ describe('Classic self-test: the Classic render reproduces each fixture\'s known
       expect(refs(classic.cells, 'null')).toEqual(fixture.expected.nulls);
       expect(refs(classic.cells, 'zero')).toEqual(fixture.expected.zeros);
       expect(classic.brownlow).toEqual(fixture.brownlowText);
-      expect(classic.h1).toHaveLength(1);
+      expect(classic.h1).toHaveLength(fixture.h1Count ?? 1);
       for (const heading of fixture.headings) expect(classic.headings, heading).toContain(heading);
       // P3: the extra Classic facts a fixture declares (row order, anchors, notices) are read back from Classic itself.
       for (const [table, order] of Object.entries(fixture.expectedOrder ?? {})) expect(classic.order[`|${table}`], `order ${table}`).toEqual(order);
@@ -338,6 +420,8 @@ const DESIGNS: DesignCases[] = [footyRecord, statsDesk, clubArchive];
 registerP3HelperSelfTests();
 registerP4HelperSelfTests();
 registerP4ClassicSelfTests();
+registerP5HelperSelfTests();
+registerP5ClassicSelfTests();
 
 describe('design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)', () => {
   for (const { design } of DESIGNS) {
@@ -352,6 +436,7 @@ describe('design stub contract: one h1, the Classic JSON-LD in order, the page r
         expect(rendered.brownlowMarked).toEqual([]);
         if (isP3Route(fixture.route)) expectShellTrail(rendered, fixture.route, design);
         if (isP4Route(fixture.route)) expectP4ShellTrail(rendered, fixture.route, design);
+        if (isP5Route(fixture.route)) expectP5ShellTrail(rendered, fixture.route, design);
       });
     }
   }
@@ -365,6 +450,10 @@ for (const { design, routes } of DESIGNS) {
         it.todo(`${route}: ${P4_TODO_TITLE}`);
         continue;
       }
+      if (declared === 'todo' && isP5Route(route)) {
+        it.todo(`${route}: ${P5_TODO_TITLE}`);
+        continue;
+      }
       if (declared === 'todo') {
         it.todo(`${route}: statistic cells, Brownlow text, section headings equal Classic`);
         if (isP3Route(route)) for (const title of p3TodoTitles(route)) it.todo(`${route}: ${title}`);
@@ -372,8 +461,10 @@ for (const { design, routes } of DESIGNS) {
       }
       for (const fixture of FIXTURES.filter((f) => f.route === route)) {
         it(`${route} / ${fixture.key}`, async () => {
-          const classic = extractClassic(await renderRoute(fixture, 'classic'), fixture);
+          const classicHtml = await renderRoute(fixture, 'classic');
+          const classic = extractClassic(classicHtml, fixture);
           const html = await renderRoute(fixture, design);
+          if (isP5Route(route)) return p5Run(design, fixture, classic, extractDesignP4(html), classicHtml, html, declared);
           if (isP4Route(route)) return p4Run(design, fixture, classic, extractDesignP4(html), html, declared);
           const rendered = extractDesign(html);
 

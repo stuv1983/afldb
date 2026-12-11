@@ -48,5 +48,14 @@ export const cases: DesignCases = {
     'brownlow-year': {},
     'hall-of-fame': {},
     'honour-team': {},
+    // P5 (S1b): the eight rendered routes are stubs until S2 flips each to {}; the parity table is documentation/plans/PLAN-issue388-p5-parity.md.
+    'search': 'todo',
+    'search-qualifying-matches': 'todo',
+    'match-search': 'todo',
+    'players-index': 'todo',
+    'players-compare': 'todo',
+    'match': 'todo',
+    'venue-matches': 'todo',
+    'grid-solver': 'todo',
   },
 };
