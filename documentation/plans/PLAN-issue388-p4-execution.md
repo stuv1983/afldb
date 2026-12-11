@@ -458,6 +458,10 @@ P4-I-15 kept; P4-I-16 answered by the owner (DEV-only E8, S4b skipped).
   `text` cells, Classic verbatim (`formatNumber` or `—`): NULL there means a side not linked to an AFLDB player, not a
   statistic not recorded, so no `StatValue` and no `data-not-recorded` (same reasoning as R9-388-03). S1b's spec and fixture
   corrected before S2; `/records/family` `combinedGames` is never NULL and stays `stat`.
+- **P4-E1-mid-F-001 (MED, owner; 11 Dec 2026):** at `bf651aa8` the Classic `/seasons/[year]` instances load one more async
+  chunk script than base (13/12 scripts, 10/9 chunks): the 7,007-byte client chunk is split back out of the season page
+  chunk (135 bytes), the exact pre-P3 shape that P3-F1 folded. Outside 3.6 (8) as worded, so E1 cannot pass until the owner
+  rules (E10). S4a re-measures at the final head and continues meanwhile; S6 waits for the ruling. Issue plan 7i.
 
 ### 15.4 LOW and INFO (no work beyond what is stated)
 

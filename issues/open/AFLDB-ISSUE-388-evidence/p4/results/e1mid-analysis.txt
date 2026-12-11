@@ -1,0 +1,39 @@
+E1-mid analysis, 11 Dec 2026. Candidate bf651aa8 (Stats Desk bodies landed), cand BUILD_ID DV4mvPYdDN4b37eJIjh8X,
+workspace /mnt/ssd/afldb-i388-p4-cand-20261211T0943Z; base 033347cb, BUILD_ID xrtYF7Kmz7BmQZDYJd_Yn,
+workspace /mnt/ssd/afldb-i388-p4-base-20261211T0902Z. Servers cand :3891 (4 workers), base :3892, AFLDB_POOL_MAX=3.
+
+RESULT: Classic differs from base on /seasons/[year]. MED (not a warm-run race). Both servers stopped, both workspaces kept.
+
+1. Where. html-compare group p4all (48 instances): 1 DIFFERENT (recapture-sd-season-1911, /seasons/1911), identical in run 1 and run 2.
+   html-compare group all (89 instances), run 1 and run 2 (warm): 3 DIFFERENT each run, all /seasons/[year]:
+   season-1964, season-1911, season-1999. In each: scripts cand/base 13/12, chunks cand/base 10/9, links 5/5, font preloads 4/4, status 200/200.
+   86 of 89 are exactly equal in both runs, including all fourteen P4 route families, brownlow, hall-of-fame, profiles.
+   seasons-index, seasons-from-redirect, seasons-year-min and seasons-empty are not different (they are not the [year] page).
+   css-bytes (raw script count includes flight pushes, F-002 of E1-early, so it is not used for the verdict) names other routes
+   (/, /records/after-the-siren, /players/martin-leslie-9175, ...): those are flight-push counts, with chunk counts equal on all of them
+   except /seasons/1911 (chunks 10/9).
+
+2. Chunk difference on /seasons/1911 (script src, query string removed, sorted; same on 1964 and 1999 because it is the route):
+   cand adds:  /_next/static/chunks/9007-40e61961de417db5.js  (7007 bytes, shared chunk that does not exist in base)
+   page chunk: cand app/seasons/[year]/page-cfb85b295b03cb74.js   135 bytes (a stub that loads chunks 8500, 9007, 8441, 3794, 7358 and runs module 79007)
+               base app/seasons/[year]/page-b2917f0f2e7a6f67.js  7069 bytes (contains modules 17989, 40235, 55223, 71575, 76889)
+   The other four script differences are only content hashes of app/error, app/layout and main-app (same logical chunks, different hash).
+   Normalised HTML differs only by the extra <script src=... async> element in <head> (cand has 8 async script srcs, base 7).
+   Chunk 9007 holds 6 modules: 9339 (server-action runtime), 17989 (sort link), 40235 (ReorderableSections), 76889 (SortableTable),
+   82103 (UnmatchedPlayer, with submitPlayerLinkSuggestion), 79007 (the page entry that binds 40235, 76889, 82103).
+   Page client-reference manifests that name 9007 in cand: seasons/[year] and hall-of-fame.
+   Likely mechanism (not proven by a second build): the Stats Desk P4 bodies (sd-p4-awards.tsx, sd-p4-kick.tsx, the P4 SD pages) import
+   the client component UnmatchedPlayer (and the shared sort/reorder client modules), giving webpack a second consumer set, so splitChunks
+   moved those modules out of the Classic /seasons/[year] page chunk into a shared chunk. This is the P3-F1 shape (Classic repartition).
+
+3. Everything else clean.
+   Route tables cand vs base: IDENTICAL (171 lines).
+   Stylesheet link count: 47 routes measured, 0 with a different link count (5/5, or 0/0 on 404 and 308).
+   Redirects (brownlow-medal 308 to /brownlow and /brownlow/2003) and 404 routes equal on status and Location.
+   CSS: sheets 5 vs 5; transferred 29015 vs 28486 (+529 gzip), decoded 226697 vs 217401 (+9296). These are declared design CSS growth
+   (plan 3.6 (1)); no sheet added.
+   Classic fonts: cand and base each 91 routes, 182 pages, 28 design font files, violations [].
+   Not done (stopped at the MED, per the brief): deletion of the cand workspace.
+
+4. Runs. e1mid sd-landed (p4all, first compare after serve, includes cold routes), sd-landed-r2 (warm), html all run 1 and run 2 (both warm).
+   The only difference is identical in all four, so it is not a cold-render race.
