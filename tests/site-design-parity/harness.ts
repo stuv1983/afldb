@@ -5,6 +5,8 @@ import { prerender } from 'react-dom/static';
 import type { PageDesign } from '@/components/site-design/pages/types';
 import { NOT_RECORDED } from '@/lib/format';
 
+import { AWARD_FIXTURES } from './fixtures-awards';
+import { BROWNLOW_FIXTURES } from './fixtures-brownlow';
 import { COACH_FIXTURES } from './fixtures-coaches';
 import { CLUB_FIXTURES } from './fixtures-clubs';
 import { COMPARE_FIXTURES } from './fixtures-compare';
@@ -12,17 +14,20 @@ import { DRAFT_INDEX_FULL, DRAFT_YEAR_EMPTY, DRAFT_YEAR_FULL, HOME_FULL, HOME_HI
 import {
   PLAYER_MATCHES_EMPTY, PLAYER_MATCHES_FULL, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, cellRef,
 } from './fixtures-player';
+import { RECORD_FIXTURES } from './fixtures-records';
 import { SEASON_FIXTURES } from './fixtures-seasons';
 import { VENUE_FIXTURES } from './fixtures-venues';
 import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from './html';
-import { isP3Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
+import { isP3Route, isP4Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
 import { anchorsOf, extractClassicP3, robotsOf } from './p3-classic';
+import { extractClassicP4 } from './p4-classic';
 import { nav, resetP3, state } from './state';
 
 export const FIXTURES: Fixture[] = [
   HOME_FULL, HOME_HIDDEN, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, PLAYER_MATCHES_FULL, PLAYER_MATCHES_EMPTY,
   DRAFT_INDEX_FULL, DRAFT_YEAR_FULL, DRAFT_YEAR_EMPTY,
   ...SEASON_FIXTURES, ...CLUB_FIXTURES, ...COMPARE_FIXTURES, ...VENUE_FIXTURES, ...COACH_FIXTURES,
+  ...RECORD_FIXTURES, ...AWARD_FIXTURES, ...BROWNLOW_FIXTURES,
 ];
 
 type Page = (props: unknown) => Promise<React.ReactNode>;
@@ -42,6 +47,20 @@ const PAGES: Record<RouteId, () => Promise<Page>> = {
   'coaches-index': async () => (await import('@/app/coaches/page')).default as Page,
   coach: async () => (await import('@/app/coaches/[slug]/page')).default as Page,
   'coach-compare': async () => (await import('@/app/coaches/compare/page')).default as Page,
+  'records-index': async () => (await import('@/app/records/page')).default as Page,
+  'record-category': async () => (await import('@/app/records/[category]/page')).default as Page,
+  'records-after-siren': async () => (await import('@/app/records/after-the-siren/page')).default as Page,
+  'records-coaches': async () => (await import('@/app/records/coaches/page')).default as Page,
+  'records-family': async () => (await import('@/app/records/family/page')).default as Page,
+  'records-father-son': async () => (await import('@/app/records/father-son/page')).default as Page,
+  'records-first-kick-goal': async () => (await import('@/app/records/first-kick-goal/page')).default as Page,
+  'awards-index': async () => (await import('@/app/awards/page')).default as Page,
+  award: async () => (await import('@/app/awards/[slug]/page')).default as Page,
+  'award-season': async () => (await import('@/app/awards/[slug]/[season]/page')).default as Page,
+  'brownlow-index': async () => (await import('@/app/brownlow/page')).default as Page,
+  'brownlow-year': async () => (await import('@/app/brownlow/[year]/page')).default as Page,
+  'hall-of-fame': async () => (await import('@/app/hall-of-fame/page')).default as Page,
+  'honour-team': async () => (await import('@/app/honour-teams/[slug]/page')).default as Page,
 };
 
 /** Invokes the page's default export under the mocked resolver and prerenders the tree (async components allowed). */
@@ -94,6 +113,7 @@ const hrefId = (cell: HNode, prefix: string): string => {
 export function extractClassic(html: string, fixture: Fixture): Extraction {
   const root = parseHtml(html);
   if (isP3Route(fixture.route)) return extractClassicP3(root, fixture.route, common(root));
+  if (isP4Route(fixture.route)) return extractClassicP4(root, fixture, common(root));
   const out: Extraction = { ...common(root), ...EMPTY_P3, cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
   const tables = findAll(root, (n) => n.tag === 'table');
   const push = (table: string, row: string, col: string, text: string): void => {

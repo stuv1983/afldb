@@ -39,5 +39,21 @@ export const cases: DesignCases = {
     'coaches-index': {},
     'coach': {},
     'coach-compare': {},
+    // P4 (S1b): every route is `'todo'` until its S2 worker flips it to `{}`; the parity table is
+    // documentation/plans/PLAN-issue388-p4-parity.md. A reused Classic table is declared under `unhookedTables`.
+    'records-index': 'todo',
+    'record-category': 'todo',
+    'records-after-siren': 'todo',
+    'records-coaches': 'todo',
+    'records-family': 'todo',
+    'records-father-son': 'todo',
+    'records-first-kick-goal': 'todo',
+    'awards-index': 'todo',
+    'award': 'todo',
+    'award-season': 'todo',
+    'brownlow-index': 'todo',
+    'brownlow-year': 'todo',
+    'hall-of-fame': 'todo',
+    'honour-team': 'todo',
   },
 };

@@ -982,6 +982,7 @@ persisted in `.phaneslight/returns/issue388-p4-20261211/`). Rulings: P4-I-4, -5,
 | R9-388-13 | LOW | P4-I-15 kept as a control (SD P2 profile at 834 and 1440 against the accepted P2 frame) | E3 |
 | R9-388-14 | LOW | `/brownlow/2003` as the ISR witness; records presentations keep DB-reading modules out of their import chain | E2, E8 |
 | R9-388-15, -16 | INFO | Noted | — |
+| P4-O-01 | MED | Orchestrator ruling at S1b: `/records/father-son` games cells are Classic text (NULL = unlinked side, not "not recorded"); parity spec and fixture corrected before S2 (plan 15.3a) | E6 |
 | P4-S4b | — | **Skipped by owner ruling 11 Dec 2026** ("DEV-only E8"): E8 runs once, on the DEV cluster after the deploy and E7; the run stops for the admin 21 reactivation only then | E8 |
 | P4-I-11 | — | Decided at S1 by the orchestrator: **no stylesheet split in P4** (files 2,075-2,140 lines; projection about 2,500-2,700, below ~4,000) | E1 |
 | Resume point | — | **P4 launched 11 Dec 2026; launch review folded in.** Next: instance lookup (`p4/instances.json`), S1a, S1b, E1-early. Returns `.phaneslight/returns/issue388-p4-20261211/` | — |

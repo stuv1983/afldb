@@ -452,6 +452,13 @@ P4-I-15 kept; P4-I-16 answered by the owner (DEV-only E8, S4b skipped).
   `/records/first-kick-goal` after `:107`, `/awards/[slug]` after `:131`, `/awards/[slug]/[season]` after `:101`;
   `/brownlow/[year]` after `:74`; `/records/[category]` after `:178`. S1a pins the others. Test length 15 to 29 pages.
 
+### 15.3a Orchestrator rulings during S1
+
+- **P4-O-01 (MED, resolved at S1b, 11 Dec 2026):** `/records/father-son` `fatherGames`, `sonGames` and `combinedGames` are
+  `text` cells, Classic verbatim (`formatNumber` or `—`): NULL there means a side not linked to an AFLDB player, not a
+  statistic not recorded, so no `StatValue` and no `data-not-recorded` (same reasoning as R9-388-03). S1b's spec and fixture
+  corrected before S2; `/records/family` `combinedGames` is never NULL and stays `stat`.
+
 ### 15.4 LOW and INFO (no work beyond what is stated)
 
 R9-388-10 (row corrected above); R9-388-12 (the integration suite gains the resolver mock; 7i records the one-suite command

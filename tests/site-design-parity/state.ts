@@ -1,6 +1,16 @@
 // tests | Mutable fixture state read by the parity suite module mocks
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
-import type { PlayerAfterSirenEvent } from '@/db/queries/after-siren';
+import type { AfterSirenRecordRow, PlayerAfterSirenEvent } from '@/db/queries/after-siren';
+import type {
+  AwardSummary, AwardWinnerRow, HallOfFameRow, HonourTeamMemberRow, NominationRow,
+} from '@/db/queries/awards';
+import type {
+  BrownlowLeaderRow, BrownlowSeasonCountRow, BrownlowWinnerRow, MultipleBrownlowWinnerRow,
+} from '@/db/queries/brownlow';
+import type { CoachRecordRow } from '@/db/queries/coaches';
+import type { FamilyRecordRow, FatherSonRecordRow } from '@/db/queries/family-records';
+import type { FirstKickGoalDesignProps } from '@/components/site-design/pages/types-p4';
+import type { CareerRecordRow, MatchRecordRow, SeasonRecordRow } from '@/db/queries/records';
 import type { ComparisonOrganization } from '@/db/queries/club-comparison';
 import type { CoachCareer } from '@/db/queries/coaches';
 import type { DraftCategoryCount, DraftPickRow, PlayerDraftHistoryRow } from '@/db/queries/draft';
@@ -114,6 +124,63 @@ export type P3State = {
   coachCompare: CoachCompareRouteState | null;
 };
 
+/**
+ * What the P4 module mocks answer with (plan P4 section 4). Reset with the P3 slots before every `apply`.
+ * `awardRow`, `awardMembers` and `awardNominations` are `null` when the P3 season page owns the shared awards mock.
+ */
+export type P4State = {
+  recordCareer: CareerRecordRow[];
+  recordMatch: MatchRecordRow[];
+  recordSeason: SeasonRecordRow[];
+  sirenRecords: AfterSirenRecordRow[];
+  coachByGames: CoachRecordRow[];
+  coachByWinPct: CoachRecordRow[];
+  familyRows: FamilyRecordRow[];
+  familySummary: { families: number; linkedPlayers: number };
+  fatherSonRows: FatherSonRecordRow[];
+  fatherSonSummary: { total: number; bothLinked: number; oneUnlinked: number };
+  fkgSummary: FirstKickGoalDesignProps['summary'];
+  fkgHighlights: FirstKickGoalDesignProps['highlights'];
+  fkgRows: FirstKickGoalDesignProps['rows'];
+  fkgByClub: FirstKickGoalDesignProps['byClub'];
+  fkgByDecade: FirstKickGoalDesignProps['byDecade'];
+  fkgWithout: FirstKickGoalDesignProps['without'];
+  /** The query returns `undefined` when no source row exists; its declared type omits that. */
+  fkgProvenance: FirstKickGoalDesignProps['provenance'] | undefined;
+  awardList: AwardSummary[];
+  awardRow: AwardSummary | null;
+  awardWinners: AwardWinnerRow[];
+  awardLeaders: { playerId: number | null; slug: string | null; displayName: string; wins: number; seasons: string }[];
+  awardSeasons: number[];
+  awardMembers: AwardWinnerRow[] | null;
+  awardNominations: NominationRow[] | null;
+  nominationSeasons: { season: number; nominations: number; winner: string | null }[];
+  nominationClubs: { clubId: number; name: string; slug: string; nominations: number; winners: number }[];
+  honourTeams: { teamName: string; members: number; linked: number }[];
+  honourTeamMembers: HonourTeamMemberRow[];
+  hofCategories: string[];
+  hofRows: HallOfFameRow[];
+  brownlowLeaders: { rows: BrownlowLeaderRow[]; total: number };
+  brownlowWinners: BrownlowWinnerRow[];
+  brownlowMultiple: MultipleBrownlowWinnerRow[];
+  brownlowYearRows: BrownlowSeasonCountRow[];
+};
+
+const NO_FKG_SUMMARY: P4State['fkgSummary'] = {
+  total: 0, linked: 0, unlinked: 0, earliestSeason: null, latestSeason: null, multiKick: 0, onlyCareerGoal: 0, matchesResolved: 0,
+};
+
+const p4Defaults = (): P4State => ({
+  recordCareer: [], recordMatch: [], recordSeason: [], sirenRecords: [], coachByGames: [], coachByWinPct: [],
+  familyRows: [], familySummary: { families: 0, linkedPlayers: 0 }, fatherSonRows: [],
+  fatherSonSummary: { total: 0, bothLinked: 0, oneUnlinked: 0 },
+  fkgSummary: NO_FKG_SUMMARY, fkgHighlights: { earliest: null, latest: null }, fkgRows: [], fkgByClub: [], fkgByDecade: [],
+  fkgWithout: [], fkgProvenance: undefined,
+  awardList: [], awardRow: null, awardWinners: [], awardLeaders: [], awardSeasons: [], awardMembers: null, awardNominations: null,
+  nominationSeasons: [], nominationClubs: [], honourTeams: [], honourTeamMembers: [], hofCategories: [], hofRows: [],
+  brownlowLeaders: { rows: [], total: 0 }, brownlowWinners: [], brownlowMultiple: [], brownlowYearRows: [],
+});
+
 const ZERO_TOTALS: ClubTotals = {
   seasons: 0, played: 0, wins: 0, draws: 0, losses: 0, premierships: 0, woodenSpoons: 0, finalsAppearances: 0,
 };
@@ -137,11 +204,11 @@ const p3Defaults = (): P3State => ({
   clubCompare: null, coachCompare: null,
 });
 
-export const state = {} as ParityState & P3State;
+export const state = {} as ParityState & P3State & P4State;
 
-/** Puts every P3 slot back to its empty default; the harness calls this before each fixture's `apply`. */
+/** Puts every P3 and P4 slot back to its empty default; the harness calls this before each fixture's `apply`. */
 export function resetP3(): void {
-  Object.assign(state, p3Defaults());
+  Object.assign(state, p3Defaults(), p4Defaults());
 }
 
 /** Navigation calls the mocked `next/navigation` recorded. */
