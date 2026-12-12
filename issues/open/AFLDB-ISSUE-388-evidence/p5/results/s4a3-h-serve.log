@@ -1,0 +1,11 @@
+START 2026-12-12T07:02:45Z serve planned=0 phase=serve
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=3361714,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3892 0.0.0.0:* users:(("next-server (v1",pid=3361792,fd=21))
+EXIT=0
+2026-12-12T07:02:48Z

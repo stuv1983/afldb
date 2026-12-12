@@ -1,0 +1,3388 @@
+{
+  "at": "2026-12-12T07:06:36.783Z",
+  "runTag": "afldb-issue388-p5",
+  "routes": 83,
+  "builds": [
+    "classic",
+    "footy-record"
+  ],
+  "failures": 9,
+  "declaredLoopbackOnly": [],
+  "sharedFetches": 0,
+  "telemetry": {
+    "classic": {
+      "cls": "loopback",
+      "port": "3891",
+      "build": "cand",
+      "tool": "body-witness",
+      "passId": "e7-20261212T0655Z",
+      "planned": 66,
+      "refused": [],
+      "aborts": [],
+      "blocked": [],
+      "beacons": 0,
+      "logging": 22,
+      "autocomplete": 0,
+      "rscPrefetch": 0
+    },
+    "footy-record": {
+      "cls": "loopback",
+      "port": "3893",
+      "build": "footy-record",
+      "tool": "body-witness",
+      "passId": "e7-20261212T0655Z",
+      "planned": 66,
+      "refused": [],
+      "aborts": [],
+      "blocked": [],
+      "beacons": 0,
+      "logging": 22,
+      "autocomplete": 0,
+      "rscPrefetch": 0
+    }
+  },
+  "results": [
+    {
+      "route": "search-none",
+      "path": "/search",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "none",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-none",
+      "path": "/search",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "none",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-below-min",
+      "path": "/search?q=a",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "below-min",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-below-min",
+      "path": "/search?q=a",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "below-min",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-aflw-empty",
+      "path": "/search?q=zzqxv&scope=aflw",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "aflw-none",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-aflw-empty",
+      "path": "/search?q=zzqxv&scope=aflw",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "aflw-none",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-bare-404",
+      "path": "/search/qualifying-matches",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-bare-404",
+      "path": "/search/qualifying-matches",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "search-qualifying-matches",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "qm-malformed-404",
+      "path": "/search/qualifying-matches?plan=not-a-token&club=collingwood",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-malformed-404",
+      "path": "/search/qualifying-matches?plan=not-a-token&club=collingwood",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "search-qualifying-matches",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "ms-examples",
+      "path": "/match-search",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-examples",
+      "path": "/match-search",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-1",
+      "path": "/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-1",
+      "path": "/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-2",
+      "path": "/match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-2",
+      "path": "/match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-3",
+      "path": "/match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-3",
+      "path": "/match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-4",
+      "path": "/match-search?search=1&high_score_min=180&sort=high_score_desc",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-example-4",
+      "path": "/match-search?search=1&high_score_min=180&sort=high_score_desc",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-filtered",
+      "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-filtered",
+      "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-no-result",
+      "path": "/match-search?search=1&margin_min=300&low_score_min=200",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-no-result",
+      "path": "/match-search?search=1&margin_min=300&low_score_min=200",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-error",
+      "path": "/match-search?search=1&margin_min=50&margin_max=10",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-error",
+      "path": "/match-search?search=1&margin_min=50&margin_max=10",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-notice",
+      "path": "/match-search?search=1&season_min=1800&season_max=1950&margin_max=5",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-notice",
+      "path": "/match-search?search=1&season_min=1800&season_max=1950&margin_max=5",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-two-clubs",
+      "path": "/match-search?search=1&club=collingwood,carlton&club_match=both",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "ms-two-clubs",
+      "path": "/match-search?search=1&club=collingwood,carlton&club_match=both",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match-search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match-search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-default",
+      "path": "/players",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-default",
+      "path": "/players",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-page-2",
+      "path": "/players?page=2",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-page-2",
+      "path": "/players?page=2",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-page-268-null-clubs",
+      "path": "/players?page=268",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-page-268-null-clubs",
+      "path": "/players?page=268",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-name-smith",
+      "path": "/players?name=smith",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-name-smith",
+      "path": "/players?name=smith",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-games-min-300",
+      "path": "/players?games_min=300",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-games-min-300",
+      "path": "/players?games_min=300",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-club-season",
+      "path": "/players?club=collingwood&season=2010",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-club-season",
+      "path": "/players?club=collingwood&season=2010",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-none-name",
+      "path": "/players?name=zzzzqx",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-none-name",
+      "path": "/players?name=zzzzqx",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-none-games",
+      "path": "/players?games_min=500",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-none-games",
+      "path": "/players?games_min=500",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-filter-error",
+      "path": "/players?games_min=300&games_max=100",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-filter-error",
+      "path": "/players?games_min=300&games_max=100",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-sort-brownlow-asc",
+      "path": "/players?sort=brownlow_votes&dir=asc",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "players-sort-brownlow-asc",
+      "path": "/players?sort=brownlow_votes&dir=asc",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-index",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-index"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-pick",
+      "path": "/players/compare",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-pick",
+      "path": "/players/compare",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-same",
+      "path": "/players/compare?a=6244&b=6244",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-same",
+      "path": "/players/compare?a=6244&b=6244",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-pre1965",
+      "path": "/players/compare?a=6244&b=3786",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-pre1965",
+      "path": "/players/compare?a=6244&b=3786",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern",
+      "path": "/players/compare?a=2604&b=10244",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern",
+      "path": "/players/compare?a=2604&b=10244",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-teammates",
+      "path": "/players/compare?a=2604&b=10244&rel=teammates",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-teammates",
+      "path": "/players/compare?a=2604&b=10244&rel=teammates",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-opponents",
+      "path": "/players/compare?a=2604&b=10244&rel=opponents",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-opponents",
+      "path": "/players/compare?a=2604&b=10244&rel=opponents",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-per-game",
+      "path": "/players/compare?a=2604&b=10244&basis=per_game",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-per-game",
+      "path": "/players/compare?a=2604&b=10244&basis=per_game",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-best",
+      "path": "/players/compare?a=2604&b=10244&basis=best",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-modern-best",
+      "path": "/players/compare?a=2604&b=10244&basis=best",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-cross-era",
+      "path": "/players/compare?a=6244&b=11724",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-cross-era",
+      "path": "/players/compare?a=6244&b=11724",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-no-honours",
+      "path": "/players/compare?a=2604&b=2468",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "compare-no-honours",
+      "path": "/players/compare?a=2604&b=2468",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "players-compare",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "players-compare"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-4866-pre1965",
+      "path": "/matches/4866",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-4866-pre1965",
+      "path": "/matches/4866",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-2762-bv-null-stats",
+      "path": "/matches/2762",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-2762-bv-null-stats",
+      "path": "/matches/2762",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-16726-bv-full",
+      "path": "/matches/16726",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-16726-bv-full",
+      "path": "/matches/16726",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-16838-grand-final",
+      "path": "/matches/16838",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-16838-grand-final",
+      "path": "/matches/16838",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-9524-draw",
+      "path": "/matches/9524",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-9524-draw",
+      "path": "/matches/9524",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-15973-null-attendance",
+      "path": "/matches/15973",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-15973-null-attendance",
+      "path": "/matches/15973",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "match",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "match"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-leading-zero-404",
+      "path": "/matches/04866",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-leading-zero-404",
+      "path": "/matches/04866",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "match",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "match-zero-404",
+      "path": "/matches/0",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-zero-404",
+      "path": "/matches/0",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "match",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "match-trailing-text-404",
+      "path": "/matches/4866abc",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-trailing-text-404",
+      "path": "/matches/4866abc",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "match",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "match-oversized-404",
+      "path": "/matches/2147483648",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-oversized-404",
+      "path": "/matches/2147483648",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "match",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "match-unknown-404",
+      "path": "/matches/18275",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "match-unknown-404",
+      "path": "/matches/18275",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "match",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "venue-mcg-p1",
+      "path": "/venues/melbourne-cricket-ground/matches",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-mcg-p1",
+      "path": "/venues/melbourne-cricket-ground/matches",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "venue-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-mcg-p2",
+      "path": "/venues/melbourne-cricket-ground/matches?page=2",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-mcg-p2",
+      "path": "/venues/melbourne-cricket-ground/matches?page=2",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "venue-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-mcg-last",
+      "path": "/venues/melbourne-cricket-ground/matches?page=33",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-mcg-last",
+      "path": "/venues/melbourne-cricket-ground/matches?page=33",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "venue-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-victoria-park-p7",
+      "path": "/venues/victoria-park/matches?page=7",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-victoria-park-p7",
+      "path": "/venues/victoria-park/matches?page=7",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "venue-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-victoria-park-p8-all-null-crowd",
+      "path": "/venues/victoria-park/matches?page=8",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-victoria-park-p8-all-null-crowd",
+      "path": "/venues/victoria-park/matches?page=8",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "venue-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "venue-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-unknown-404",
+      "path": "/venues/not-a-venue-zz/matches",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "venue-unknown-404",
+      "path": "/venues/not-a-venue-zz/matches",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "venue-matches",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    },
+    {
+      "route": "grid-default",
+      "path": "/grid-solver",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-default",
+      "path": "/grid-solver",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "grid-solver",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "grid-solver"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-solved",
+      "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-solved",
+      "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "grid-solver",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "grid-solver"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-empty-axis",
+      "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-empty-axis",
+      "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "grid-solver",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "grid-solver"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-drilldown-p2",
+      "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "grid-drilldown-p2",
+      "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "grid-solver",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "grid-solver"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-no-results",
+      "path": "/search?q=zzqxv",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "no-results",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "search-no-results",
+      "path": "/search?q=zzqxv",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "no-results",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-career-single",
+      "path": "/search?q=most%20games%20without%20a%20final",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-career-single",
+      "path": "/search?q=most%20games%20without%20a%20final",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-career-list",
+      "path": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-career-list",
+      "path": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-game",
+      "path": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-game",
+      "path": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-season",
+      "path": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-player-season",
+      "path": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-team-match",
+      "path": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-team-match",
+      "path": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-team-aggregate",
+      "path": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-team-aggregate",
+      "path": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-head-to-head",
+      "path": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-head-to-head",
+      "path": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-team-streak",
+      "path": "/search?q=richmond%27s%20longest%20winning%20streak",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-team-streak",
+      "path": "/search?q=richmond%27s%20longest%20winning%20streak",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-club-season",
+      "path": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-club-season",
+      "path": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-coach-record",
+      "path": "/search?q=who%20coached%20Richmond",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-coach-record",
+      "path": "/search?q=who%20coached%20Richmond",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-after-siren-event",
+      "path": "/search?q=goals%20after%20the%20siren%20to%20win",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-after-siren-event",
+      "path": "/search?q=goals%20after%20the%20siren%20to%20win",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-after-siren-player",
+      "path": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-after-siren-player",
+      "path": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-count",
+      "path": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-count",
+      "path": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-achievement-summary",
+      "path": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-achievement-summary",
+      "path": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-family",
+      "path": "/search?q=biggest%20football%20families",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "nl-family",
+      "path": "/search?q=biggest%20football%20families",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "nl-answer",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "unanswerable-yet",
+      "path": "/search?q=most%20rebound%2050s%20in%20a%20final",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "unanswerable",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "unanswerable-yet",
+      "path": "/search?q=most%20rebound%2050s%20in%20a%20final",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "unanswerable",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "unanswerable-plain",
+      "path": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "unanswerable",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "unanswerable-plain",
+      "path": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "unanswerable",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "legacy-player",
+      "path": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "legacy-player",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "legacy-player",
+      "path": "/search?q=drawn%20twice%20or%20more%20in%20one%20season",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "legacy-player",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "legacy-club-draws-27",
+      "path": "/search?q=clubs%20drawn%20twice%20or%20more",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "legacy-club",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "legacy-club-draws-27",
+      "path": "/search?q=clubs%20drawn%20twice%20or%20more",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "legacy-club",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "legacy-club-minor-premiers-130",
+      "path": "/search?q=teams%20that%20finished%20first",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "legacy-club",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "legacy-club-minor-premiers-130",
+      "path": "/search?q=teams%20that%20finished%20first",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "legacy-club",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "intent-matchup",
+      "path": "/search?q=Collingwood%20v%20Carlton%202010",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "intent",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "intent-matchup",
+      "path": "/search?q=Collingwood%20v%20Carlton%202010",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "intent",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "aflw-results-players",
+      "path": "/search?q=erin%20phillips&scope=aflw",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "aflw-results",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "aflw-results-players",
+      "path": "/search?q=erin%20phillips&scope=aflw",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "aflw-results",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "aflw-results-clubs",
+      "path": "/search?q=carlton&scope=aflw",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "aflw-results",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "aflw-results-clubs",
+      "path": "/search?q=carlton&scope=aflw",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "aflw-results",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-rows-geelong",
+      "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "qm-rows",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-rows-geelong",
+      "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search-qualifying-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search-qualifying-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "qm-rows",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-empty-brisbane-lions",
+      "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "qm-empty",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-empty-brisbane-lions",
+      "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": "search-qualifying-matches",
+      "absentPageId": null,
+      "status": 200,
+      "pageIds": [
+        "search-qualifying-matches"
+      ],
+      "siteDesigns": [
+        "footy-record"
+      ],
+      "state": {
+        "checked": true,
+        "ok": true,
+        "kind": "qm-empty",
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-wrong-grain-404",
+      "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong",
+      "build": "classic",
+      "kind": "classic",
+      "expectedPageId": null,
+      "absentPageId": null,
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": true
+    },
+    {
+      "route": "qm-wrong-grain-404",
+      "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong",
+      "build": "footy-record",
+      "kind": "design",
+      "expectedPageId": null,
+      "absentPageId": "search-qualifying-matches",
+      "status": 404,
+      "pageIds": [],
+      "siteDesigns": [],
+      "state": {
+        "checked": false,
+        "ok": true,
+        "problems": []
+      },
+      "sharedFetch": false,
+      "ok": false
+    }
+  ]
+}

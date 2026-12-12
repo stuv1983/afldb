@@ -1,0 +1,6 @@
+// whole-window ledger reconcile helper (host scratch): sums logging/rscPrefetch over every preserved ledger plus the current one since an ISO time
+const path = require('path'); const t = require('/mnt/ssd/afldb-i388-p5-kit/lib-telemetry.cjs');
+const since = process.argv[2]; const dirs = process.argv.slice(3);
+const tot = { logging: 0, rscPrefetch: 0, loggingAnswered: 0 }; const per = [];
+for (const d of dirs) { const s = t.summarise(d, { since }); per.push({ dir: path.basename(path.dirname(d)) === 'p5' ? path.basename(path.dirname(path.dirname(d))) : path.basename(path.dirname(d)), logging: s.total.logging, rscPrefetch: s.total.rscPrefetch }); for (const k of Object.keys(tot)) tot[k] += s.total[k]; }
+console.log(JSON.stringify({ since, per, total: tot }));

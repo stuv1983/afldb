@@ -1,0 +1,180 @@
+START 2026-12-12T07:06:36Z e7-seo-fr planned=66 phase=seo fr
+search-none                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-none                                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+search-below-min                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-below-min                           footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+search-aflw-empty                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-aflw-empty                          footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+qm-bare-404                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-bare-404                                footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+qm-malformed-404                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-malformed-404                           footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+advanced-search-bare                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+advanced-search-bare                       footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+advanced-search-params                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+advanced-search-params                     footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+ms-examples                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-examples                                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+ms-example-1                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-1                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-example-2                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-2                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-example-3                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-3                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-example-4                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-4                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-filtered                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-filtered                                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-no-result                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-no-result                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-error                                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-error                                   footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-notice                                  classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-notice                                  footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-two-clubs                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-two-clubs                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-past-end                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-past-end                                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, follow
+players-default                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-default                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+players-page-2                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-page-2                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-page-268-null-clubs                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-page-268-null-clubs                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-past-end                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-past-end                           footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, follow
+players-name-smith                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-name-smith                         footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-games-min-300                      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-games-min-300                      footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-club-season                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-club-season                        footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-none-name                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-none-name                          footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-none-games                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-none-games                         footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-filter-error                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-filter-error                       footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-sort-brownlow-asc                  classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-sort-brownlow-asc                  footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+compare-pick                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-pick                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-same                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-same                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-pre1965                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-pre1965                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-teammates                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-teammates                   footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-opponents                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-opponents                   footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-per-game                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-per-game                    footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-best                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-best                        footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-cross-era                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-cross-era                          footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-no-honours                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-no-honours                         footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+match-4866-pre1965                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-4866-pre1965                         footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-2762-bv-null-stats                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-2762-bv-null-stats                   footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-16726-bv-full                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-16726-bv-full                        footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-16838-grand-final                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-16838-grand-final                    footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-9524-draw                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-9524-draw                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-15973-null-attendance                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-15973-null-attendance                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-leading-zero-404                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-leading-zero-404                     footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-zero-404                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-zero-404                             footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-trailing-text-404                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-trailing-text-404                    footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-oversized-404                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-oversized-404                        footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-unknown-404                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-unknown-404                          footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+venue-mcg-p1                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-mcg-p1                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, nofollow
+venue-mcg-p2                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-mcg-p2                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-mcg-last                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-mcg-last                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-victoria-park-p7                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-victoria-park-p7                     footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-victoria-park-p8-all-null-crowd      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-victoria-park-p8-all-null-crowd      footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-noncanonical-308                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-noncanonical-308                     footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+venue-unknown-404                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-unknown-404                          footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+grid-default                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-default                               footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+grid-solved                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-solved                                footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+grid-empty-axis                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-empty-axis                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+grid-drilldown-p2                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-drilldown-p2                          footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+search-no-results                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-no-results                          footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-career-single                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-career-single                    footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-career-list                      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-career-list                      footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-game                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-game                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-season                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-season                           footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-team-match                              classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-team-match                              footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-team-aggregate                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-team-aggregate                          footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-head-to-head                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-head-to-head                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-team-streak                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-team-streak                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-club-season                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-club-season                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-coach-record                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-coach-record                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-after-siren-event                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-after-siren-event                       footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-after-siren-player                      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-after-siren-player                      footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-count                                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-count                                   footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-achievement-summary                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-achievement-summary                     footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-family                                  classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-family                                  footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+unanswerable-yet                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+unanswerable-yet                           footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+unanswerable-plain                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+unanswerable-plain                         footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+legacy-player                              classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+legacy-player                              footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+legacy-club-draws-27                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+legacy-club-draws-27                       footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+legacy-club-minor-premiers-130             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+legacy-club-minor-premiers-130             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+intent-matchup                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+intent-matchup                             footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+aflw-results-players                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+aflw-results-players                       footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+aflw-results-clubs                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+aflw-results-clubs                         footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+qm-rows-geelong                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-rows-geelong                            footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+qm-empty-brisbane-lions                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-empty-brisbane-lions                    footy-record  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+qm-wrong-grain-404                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-wrong-grain-404                         footy-record  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+seo-compare: 176 comparisons, 9 different, 166 answers from the shared fetch cache
+EXIT=1
+2026-12-12T07:07:37Z
