@@ -34,7 +34,7 @@ import { expectP4ShellTrail } from './site-design-parity/p4-assert';
 import { extractDesignP4 } from './site-design-parity/p4-design';
 import { P5_TODO_TITLE, p5Run, registerP5ClassicSelfTests, registerP5HelperSelfTests } from './site-design-parity/p5-cases';
 import { expectP5ShellTrail } from './site-design-parity/p5-assert';
-import { clientRefCount, nlSection } from './site-design-parity/p5-classic';
+import { clientRefCount, nlSection, normaliseNl } from './site-design-parity/p5-classic';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
 
 vi.mock('@/lib/site-design', async () => {
@@ -439,6 +439,13 @@ describe('P5 clientRef reader (F-S4a-06): only real input elements count', () =>
   it('a real input is still counted, so a stray or duplicated clientRef input is still caught', () => {
     expect(clientRefCount(`<main>${section}</main>`)).toBe(1);
     expect(clientRefCount(`<main>${section}${input}</main>`)).toBe(2);
+  });
+
+  it('F-S4a2-02: the per-build server-action id is masked, any other difference survives', () => {
+    const a = '<section class="section"><input name="$ACTION_ID_0a1b2c"><p>x</p></section>';
+    const b = '<section class="section"><input name="$ACTION_ID_ffee99"><p>x</p></section>';
+    expect(normaliseNl(a)).toBe(normaliseNl(b));
+    expect(normaliseNl(a)).not.toBe(normaliseNl(b.replace('<p>x</p>', '<p>y</p>')));
   });
 });
 

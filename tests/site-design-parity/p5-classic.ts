@@ -21,7 +21,7 @@ export function nlSection(html: string): string | null {
 
 /**
  * The harness rule of plan 15.8: every occurrence of the `clientRef` UUID (attribute and any inlined copy) becomes one
- * fixed token on both sides, and React's tree-position ids (`_R_..._`) are renumbered by first appearance inside the
+ * fixed token on both sides, the per-build server-action id is masked, and React's tree-position ids (`_R_..._`) are renumbered by first appearance inside the
  * subtree, because they depend on how deep a design wraps the section, not on what the section prints. A second
  * difference left after these two rules is a real difference.
  */
@@ -33,6 +33,9 @@ export function normaliseNl(section: string): string {
     if (!ids.has(id)) ids.set(id, `_R_${ids.size}_`);
     return ids.get(id)!;
   });
+  // F-S4a2-02: the server-action id of the feedback form is per build (all 138 differ between any two builds), so a live
+  // comparison across builds masks it; the fixture comparison has one build and is unaffected.
+  out = out.replace(/\$ACTION_ID_[0-9a-f]+/g, '$ACTION_ID_MASKED');
   return out;
 }
 
