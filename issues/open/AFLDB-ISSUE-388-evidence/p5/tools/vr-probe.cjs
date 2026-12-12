@@ -1,0 +1,784 @@
+// deploy | ISSUE-388 P5 V2 browser probe kit tool for the visual review
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+'use strict';
+// ISSUE-388 P5 V2 (13 Dec 2026): runs the probe spec of documentation/plans/PLAN-issue388-site-designs-REVIEW-p5-visual.md section 6 (P0 common setup,
+// P1a P1b P1c P2 P3 P4 P4x P5 P6a P6b P6c P6d P7) against ONE loopback build, through the kit only: lib-telemetry's browser context (run-tag header, sliding pacer,
+// ledger, beacon sink, loopback-only), the beta cookie, consent declined, and the 15.5 state assertion on every /search instance. It measures and reports numbers;
+// each rule is evaluated exactly as the spec words it and reported PASS / FAIL / N/A with the deciding number. It judges no finding.
+// Scheme: the capture spec's mechanism (an init script writing localStorage['afldb-theme'], tests/admin-nav/site-design-capture-p5.ts:153), then
+// documentElement.dataset.theme is asserted equal to the scheme (:473-475). deviceScaleFactor 1. After any scroll the tool waits 200 ms.
+// Placeholder logic is a port of readConfiguredPlaceholders / measurePlaceholders (tests/admin-nav/site-design-capture-p5-tables.ts:265-358).
+// Interpretations, all recorded in the result files: PINNED cell = position sticky AND a non-auto `left` (a sticky-top-only header cell is counted apart as
+// stickyTopOnly, because counting it would make the window zero for every table); P1b places each No-data cell at the window start before measuring (the spec
+// names no scroll state for a non-last column), and the last-column ones are also measured at max; P1a does the focus step before the click's page is left behind
+// by reloading the instance (the focus test needs the original board).
+// Telemetry: only P6d loads a logging /search?q= URL (refused anywhere else); P6c fills the input, which is a ledgered autocomplete request, never a logging load.
+// Usage: node vr-probe.cjs <repo-with-playwright> <base-url> <out-dir> --build <label> --design classic|footy-record|stats-desk|club-archive
+//          [--probes P1a,P1b,...|all] [--shots <dir>] [--precheck]       AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory)
+// Output: <out-dir>/probe-results.<build>.json (merged per run) and images under --shots. No secret, cookie, DSN or HTML body is ever written.
+const fs = require('node:fs');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const { makeTarget, readEnv, betaCookie, gotoSettled, isLoggingSearch } = require('./lib-telemetry.cjs');
+const { ROUTES } = require('./routes.cjs');
+const { assertDom, needsState } = require('./search-states.cjs');
+const { probeInPage } = require('./probe-overflow.cjs');
+
+// ---- the in-page library: stringified and evaluated once per page (self-contained, no closure over this module) -------------------------
+function LIB() {
+  const V = {};
+  const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const R2 = (n) => Math.round(n * 100) / 100;
+  const rect = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
+  const rnd = (r) => (r ? { l: R2(r.l), t: R2(r.t), r: R2(r.r), b: R2(r.b), w: R2(r.w), h: R2(r.h) } : null);
+  const union = (rs) => { if (!rs.length) return null; const l = Math.min(...rs.map((x) => x.l)); const t = Math.min(...rs.map((x) => x.t)); const r = Math.max(...rs.map((x) => x.r)); const b = Math.max(...rs.map((x) => x.b)); return { l, t, r, b, w: r - l, h: b - t }; };
+  const cvs = document.createElement('canvas'); cvs.width = 1; cvs.height = 1;
+  const g = cvs.getContext('2d', { willReadFrequently: true });
+  function parseColor(c) {
+    const s = String(c || '').trim().toLowerCase();
+    let m = /^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.]+)(%?))?\s*\)$/.exec(s);
+    if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : (m[5] ? +m[4] / 100 : +m[4])];
+    m = /^color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.]+)(%?))?\s*\)$/.exec(s);
+    if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] === undefined ? 1 : (m[5] ? +m[4] / 100 : +m[4])];
+    if (s === 'transparent' || s === '') return [0, 0, 0, 0];
+    g.clearRect(0, 0, 1, 1); g.fillStyle = 'rgba(0,0,0,0)'; g.fillStyle = s; g.fillRect(0, 0, 1, 1);
+    const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255];
+  }
+  const over = (fg, bg) => [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3]), 1];
+  const lin = (v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+  const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+  const ratio = (a, b) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  function effBg(el) {
+    const layers = []; let image = false;
+    for (let e = el; e; e = e.parentElement) {
+      const cs = getComputedStyle(e); const c = parseColor(cs.backgroundColor);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') image = true;
+      if (c[3] > 0) { layers.push(c); if (c[3] >= 1) break; }
+    }
+    let acc = [255, 255, 255, 1];
+    for (let i = layers.length - 1; i >= 0; i -= 1) acc = over(layers[i], acc);
+    return { rgb: acc, image, canvasFallback: !(layers.length && layers[layers.length - 1][3] >= 1) };
+  }
+  function hiddenAt(el) {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return true;
+      if (cs.clip && cs.clip !== 'auto' && /rect\(\s*0(px)?[, ]+0(px)?[, ]+0(px)?[, ]+0(px)?\s*\)/.test(cs.clip)) return true;
+      if (cs.clipPath && /inset\(\s*50%/.test(cs.clipPath)) return true;
+      if (cs.overflow !== 'visible') { const r = e.getBoundingClientRect(); if (r.width <= 1.5 || r.height <= 1.5) return true; }
+    }
+    return false;
+  }
+  function textBoxes(root, skip) {
+    const out = []; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      if (!clean(n.nodeValue)) continue;
+      if (skip && skip(n)) continue;
+      if (hiddenAt(n.parentElement)) continue;
+      const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect();
+      if (b.width > 0 && b.height > 0) out.push({ l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height, text: clean(n.nodeValue), node: n });
+    }
+    return out;
+  }
+  const visText = (root, skip) => clean(textBoxes(root, skip).map((x) => x.text).join(' '));
+  const stickyLeft = (c) => { const cs = getComputedStyle(c); return cs.position === 'sticky' && cs.left !== 'auto'; };
+  const stickyAny = (c) => getComputedStyle(c).position === 'sticky';
+  const idOf = (el) => (el ? `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? `.${el.className.split(' ')[0]}` : ''}` : null);
+
+  // ---- regions ------------------------------------------------------------------------------------------------------------------------
+  function classicScroller(t) { for (let p = t && t.parentElement; p && p !== document.body; p = p.parentElement) { const ox = getComputedStyle(p).overflowX; if (ox === 'auto' || ox === 'scroll') return p; } return null; }
+  function regionOfTable(w) {
+    if (!w) return null;
+    if (w.hasAttribute && w.hasAttribute('data-ds-scroll')) return w;
+    const inner = w.querySelector('[data-ds-scroll]'); if (inner) return inner;
+    const up = w.closest('[data-ds-scroll]'); if (up) return up;
+    const t = w.tagName === 'TABLE' ? w : w.querySelector('table'); if (!t) return null;
+    return classicScroller(t) || t.parentElement;
+  }
+  const tableHook = (name) => document.querySelector(`main#main [data-ds-table="${name}"]`) || document.querySelector(`[data-ds-table="${name}"]`);
+  const firstTable = () => document.querySelector('main#main table');
+  function allRegions() {
+    const ds = [...document.querySelectorAll('[data-ds-scroll]')]; if (ds.length) return ds;
+    const out = []; for (const t of document.querySelectorAll('main#main table')) { const s = classicScroller(t); if (s && !out.includes(s)) out.push(s); } return out;
+  }
+  function regionByRef(ref) {
+    if (ref.hook) return regionOfTable(tableHook(ref.hook) || firstTable());
+    return allRegions()[ref.index];
+  }
+  V.region = regionByRef; V.allRegions = allRegions;
+  V.regionCount = () => allRegions().length;
+  V.regionLabel = (i) => { const r = allRegions()[i]; if (!r) return null; return clean(r.getAttribute('aria-label') || (r.closest('[data-ds-table]') || r).getAttribute('data-ds-table') || '').slice(0, 40); };
+  function geom(R) {
+    const client = R.clientWidth; const sw = R.scrollWidth; const rl = R.getBoundingClientRect().left;
+    const cells = [...R.querySelectorAll('th,td')]; const pinned = cells.filter(stickyLeft); const any = cells.filter(stickyAny).length;
+    const raw = pinned.length ? Math.max(...pinned.map((c) => c.getBoundingClientRect().right)) : null;
+    // V4 correction 1 (review section 7 item 2, 13 Dec 2026): a region clips its content at its PADDING box, so its right edge is `left + clientLeft + clientWidth` (the left border is
+    // part of the offset). V2 used `left + clientWidth` (kept below as regionRightLiteral / winLiteral, so both readings are recorded). regionRightInner and winInner keep their names and
+    // now equal the corrected regionRight and win, so every consumer below (r1i, r2i, r6i, capOkInner, okInner) reads the corrected edge; the plain r1, r2, r6 etc. now do too.
+    const regionRightLiteral = rl + client; const regionRight = regionRightLiteral + R.clientLeft; const pinRight = raw === null ? rl : raw;
+    return { client, scrollWidth: sw, max: sw - client, scrollLeft: R.scrollLeft, regionLeft: R2(rl), regionRight: R2(regionRight), regionRightLiteral: R2(regionRightLiteral), borderLeft: R.clientLeft, regionRightInner: R2(regionRight), pinned: pinned.length, stickyTopOnly: any - pinned.length, pinRight: R2(pinRight), win: R2(raw === null ? client : regionRight - raw), winLiteral: R2(raw === null ? client : regionRightLiteral - raw), winInner: R2(raw === null ? client : regionRight - raw) };
+  }
+  V.geom = (ref) => geom(regionByRef(ref));
+  // V4 correction 6 (review section 7 item 9): P4x's tables sit in closed <details> panels (club-archive/pages/p3-parts.tsx:93), so the hit test returned `summary` on every cell and the element shot timed out.
+  V.openDetails = () => { const closed = [...document.querySelectorAll('main#main details:not([open])')]; for (const d of closed) d.open = true; return { opened: closed.length, total: document.querySelectorAll('main#main details').length }; };
+  V.setScroll = (ref, v) => { const R = regionByRef(ref); const max = R.scrollWidth - R.clientWidth; R.scrollLeft = v === 'max' ? max : v === 'mid' ? max / 2 : v; return R.scrollLeft; };
+  V.vcenter = (ref) => { const R = regionByRef(ref); const r = R.getBoundingClientRect(); const top = r.height < innerHeight ? window.scrollY + r.top - (innerHeight - r.height) / 2 : window.scrollY + r.top - 80; window.scrollTo({ top: Math.max(0, top), behavior: 'instant' }); return true; };
+  V.docOverflow = () => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, over: document.documentElement.scrollWidth > window.innerWidth });
+  V.witness = () => ({ pageWitness: document.querySelectorAll('[data-ds-page]').length, h1: document.querySelectorAll('h1').length, design: document.documentElement.getAttribute('data-site-design') || (document.querySelector('[data-site-design]') || {}).getAttribute?.('data-site-design') || null });
+  function tableParts(R) {
+    const t = R.tagName === 'TABLE' ? R : R.querySelector('table'); if (!t) return null;
+    const head = t.tHead ? [...t.tHead.rows] : []; const body = [...t.tBodies].flatMap((b) => [...b.rows]);
+    return { t, headRow: head.length ? head[head.length - 1] : null, body };
+  }
+
+  // ---- P1: board cells ------------------------------------------------------------------------------------------------------------------
+  const lastCells = (R) => { const P = tableParts(R); return P ? P.body.map((r) => r.cells[r.cells.length - 1]) : []; };
+  const noDataCells = (R) => [...R.querySelectorAll('td')].filter((td) => [...td.querySelectorAll('a')].some((a) => clean(a.textContent) === 'No data'));
+  const cellSet = (R, set) => (set === 'last' ? lastCells(R) : noDataCells(R));
+  V.cellCount = (ref, set) => cellSet(regionByRef(ref), set).length;
+  V.labels = (ref) => { const R = regionByRef(ref); const P = tableParts(R); if (!P) return null; const hc = P.headRow ? [...P.headRow.cells].map((c) => clean(c.textContent)) : []; return { cols: hc, rows: P.body.map((r) => clean(r.cells[0] ? r.cells[0].textContent : '')) }; };
+  V.align = (ref, set, i) => { const R = regionByRef(ref); const c = cellSet(R, set)[i]; if (!c) return null; const m = geom(R); const cb = rect(c); const t = R.scrollLeft + (cb.l - m.pinRight); R.scrollLeft = Math.max(0, Math.min(m.max, t)); return R.scrollLeft; };
+  V.cell = (ref, set, i) => {
+    const R = regionByRef(ref); const c = cellSet(R, set)[i]; if (!c) return null;
+    const a = c.querySelector('a[href*="cell="]'); const m = geom(R); const cb = rect(c);
+    const tb = textBoxes(c); const lb = a ? rect(a) : null;
+    const hit = a && lb ? document.elementFromPoint((lb.l + lb.r) / 2, (lb.t + lb.b) / 2) : null;
+    const lo = m.pinRight - 0.5; const hi = m.regionRight + 0.5;
+    const inA = a ? textBoxes(a).length : 0;
+    const capGroups = new Map();
+    for (const x of tb) { const p = x.node.parentElement; if (a && a.contains(p)) continue; if (!capGroups.has(p)) capGroups.set(p, []); capGroups.get(p).push(x); }
+    const captions = [...capGroups.entries()].map(([p, xs]) => { const u = union(xs); return { text: clean(p.textContent).slice(0, 60), w: R2(u.w), l: R2(u.l), r: R2(u.r) }; });
+    return {
+      text: clean(c.textContent).slice(0, 60), linkText: a ? clean(a.textContent).slice(0, 60) : null, cell: rnd(cb), link: rnd(lb), linkTextBoxes: inA, textBoxes: tb.map((x) => ({ l: R2(x.l), r: R2(x.r), w: R2(x.w) })).slice(0, 8), captions,
+      r1: cb.l >= lo && cb.r <= hi, r2: tb.length > 0 && tb.every((x) => x.l >= lo && x.r <= hi), r3: !!(hit && a && (hit === a || a.contains(hit))), hit: idOf(hit),
+      r1i: cb.l >= lo && cb.r <= m.regionRightInner + 0.5, r2i: tb.length > 0 && tb.every((x) => x.l >= lo && x.r <= m.regionRightInner + 0.5),
+      capOk: captions.every((x) => x.w <= m.win + 0.5), capOkInner: captions.every((x) => x.w <= m.winInner + 0.5), geom: m,
+    };
+  };
+  // V4 correction 2 (review section 7 item 3): focus() on the element that is already the active element does nothing and scrolls nothing, so a "fresh" focus at scroll 0 must follow a blur.
+  V.blur = () => { const a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); return document.activeElement === document.body || document.activeElement === null; };
+  V.focusLink = (ref, set, i) => { const R = regionByRef(ref); const c = cellSet(R, set)[i]; const a = c && c.querySelector('a[href*="cell="]'); if (!a) return false; a.focus(); return document.activeElement === a; };
+  V.focusState = (ref, set, i) => {
+    const R = regionByRef(ref); const c = cellSet(R, set)[i]; const a = c && c.querySelector('a[href*="cell="]'); if (!a) return null; const m = geom(R); const lb = rect(a);
+    return { scrollLeft: R.scrollLeft, focused: document.activeElement === a, link: rnd(lb), visibleWidth: R2(Math.max(0, Math.min(lb.r, m.regionRight) - Math.max(lb.l, m.pinRight))), pinRight: m.pinRight, regionRight: m.regionRight };
+  };
+  // V4 correction 7 (review V-VR-08, section 7 item 8): ONE observation step, never a verdict: focus arriving from the right (Shift+Tab from the next square) under a pinned column (WCAG 2.2 SC 2.4.11).
+  V.focusNthLink = (ref, n) => { const R = regionByRef(ref); const a = [...R.querySelectorAll('a[href*="cell="]')][n]; if (!a) return false; a.focus(); return document.activeElement === a; };
+  V.activeState = (ref) => {
+    const R = regionByRef(ref); const a = document.activeElement; const m = geom(R); const inside = !!a && R.contains(a) && a.matches('a[href*="cell="]'); if (!inside) return { inBoard: false, active: idOf(a), scrollLeft: R.scrollLeft };
+    const lb = rect(a); return { inBoard: true, index: [...R.querySelectorAll('a[href*="cell="]')].indexOf(a), scrollLeft: R.scrollLeft, link: rnd(lb), visibleWidth: R2(Math.max(0, Math.min(lb.r, m.regionRight) - Math.max(lb.l, m.pinRight))), hiddenUnderPin: R2(Math.max(0, Math.min(lb.r, m.pinRight) - lb.l)), pinRight: m.pinRight, regionRight: m.regionRight };
+  };
+  V.heading = (labels) => {
+    const el = document.getElementById('grid-drill-down'); if (!el) return { present: false };
+    const hs = [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => clean(h.textContent)); const own = clean(el.textContent).slice(0, 160);
+    return { present: true, headings: hs.slice(0, 4), own, ok: hs.some((h) => h === labels) || hs.some((h) => h.includes(labels)), url: location.search.slice(0, 80) };
+  };
+  V.clickTarget = (ref, set, i) => { const R = regionByRef(ref); const c = cellSet(R, set)[i]; const a = c && c.querySelector('a[href*="cell="]'); if (a) a.setAttribute('data-vr-click', '1'); return !!a; };
+  // V4 correction 3 (review section 7 item 10): a square is a body cell other than the row header (the th[scope=row] or the first cell of the row). V2 excluded only sticky cells, so on a build
+  // with no pin the row-label cell was counted as a square (cand0 461.19, sd0 445 "MED by rule").
+  V.widest = (ref) => { const R = regionByRef(ref); const P = tableParts(R); if (!P) return null; const w = P.body.flatMap((r) => [...r.cells].filter((c) => c.cellIndex !== 0 && !(c.tagName === 'TH' && c.getAttribute('scope') === 'row') && !stickyLeft(c)).map((c) => c.getBoundingClientRect().width)); return { widestSquare: R2(Math.max(0, ...w)), rowLabelWidth: R2(P.body[0] && P.body[0].cells[0] ? P.body[0].cells[0].getBoundingClientRect().width : 0), rowLabelText: P.body[0] && P.body[0].cells[0] ? clean(P.body[0].cells[0].textContent).slice(0, 120) : null }; };
+  V.replaceRowLabel = (ref, text) => { const R = regionByRef(ref); const P = tableParts(R); const c = P.body[0].cells[0]; c.textContent = text; return clean(c.textContent).length; };
+
+  // ---- P4 / P7: region audit, hit test, identity -------------------------------------------------------------------------------------------
+  function edgeOf(c) {
+    const cs = getComputedStyle(c);
+    if (parseFloat(cs.borderRightWidth) > 0 && cs.borderRightStyle !== 'none' && cs.borderRightStyle !== 'hidden') return { kind: 'border', color: parseColor(cs.borderRightColor), px: parseFloat(cs.borderRightWidth) };
+    const sh = cs.boxShadow;
+    if (sh && sh !== 'none') {
+      const parts = []; let d = 0; let cur = '';
+      for (const ch of sh) { if (ch === '(') d += 1; if (ch === ')') d -= 1; if (ch === ',' && d === 0) { parts.push(cur); cur = ''; } else cur += ch; }
+      parts.push(cur);
+      for (const p of parts) {
+        if (/inset/.test(p)) continue;
+        const lens = [...p.matchAll(/(-?[\d.]+)px/g)].map((x) => parseFloat(x[1]));
+        if (lens.length >= 2 && lens[0] > 0) return { kind: 'shadow', color: parseColor(p.replace(/(-?[\d.]+)px/g, '').replace('inset', '').trim()), px: lens[0] };
+      }
+    }
+    return { kind: 'none', color: null };
+  }
+  V.audit = (ref) => {
+    const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); const out = { geom: m, hasTable: !!P };
+    if (!P) return out;
+    const colCells = (idx) => [...(P.headRow ? [P.headRow.cells[idx]] : []), ...P.body.slice(0, 300).map((r) => r.cells[idx])].filter(Boolean);
+    const hr = P.headRow || P.body[0]; const cols = [];
+    for (const c of hr ? [...hr.cells] : []) { if (c.colSpan > 1) continue; const idx = c.cellIndex; cols.push({ idx, w: R2(c.getBoundingClientRect().width), pinned: colCells(idx).some(stickyLeft) }); }
+    out.cols = cols; out.tooWide = cols.filter((c) => !c.pinned && c.w > m.win + 0.5);
+    const pcells = [...R.querySelectorAll('th,td')].filter(stickyLeft);
+    const alphas = pcells.map((c) => ({ idx: c.cellIndex, tag: c.tagName, alpha: parseColor(getComputedStyle(c).backgroundColor)[3], img: getComputedStyle(c).backgroundImage !== 'none' }));
+    out.pinnedBg = { n: pcells.length, minAlpha: alphas.length ? R2(Math.min(...alphas.map((x) => x.alpha))) : null, badCount: alphas.filter((x) => x.alpha < 1).length, bad: alphas.filter((x) => x.alpha < 1).slice(0, 4).map((x) => ({ ...x, alpha: R2(x.alpha) })) };
+    const lastIdx = hr ? hr.cells.length - 1 : 0; const lastCellsAll = [...(P.headRow ? [P.headRow.cells[lastIdx]] : []), ...P.body.map((r) => r.cells[r.cells.length - 1])].filter(Boolean).map(rect);
+    out.last = { minL: R2(Math.min(...lastCellsAll.map((x) => x.l))), maxR: R2(Math.max(...lastCellsAll.map((x) => x.r))), ok: lastCellsAll.every((x) => x.l >= m.pinRight - 0.5 && x.r <= m.regionRight + 0.5), okInner: lastCellsAll.every((x) => x.l >= m.pinRight - 0.5 && x.r <= m.regionRightInner + 0.5) };
+    out.tooWideInner = cols.filter((c) => !c.pinned && c.w > m.winInner + 0.5);
+    const stickyCols = new Set(); let leftUnpinned = 0; const lu = [];
+    P.body.forEach((r, ri) => { for (const c of r.cells) if (stickyLeft(c)) { stickyCols.add(c.cellIndex); const left = [...r.cells].filter((x) => x.cellIndex < c.cellIndex && !stickyLeft(x)); if (left.length) { leftUnpinned += 1; if (lu.length < 4) lu.push({ row: ri, idx: c.cellIndex, text: clean(left[0].textContent).slice(0, 24) }); } } });
+    const headMissing = [...stickyCols].filter((i) => !(P.headRow && P.headRow.cells[i] && stickyLeft(P.headRow.cells[i])));
+    out.structure = { stickyBodyCols: [...stickyCols], headMissing, leftUnpinned, leftUnpinnedExamples: lu };
+    if (stickyCols.size) {
+      const k = Math.max(...stickyCols); const rows = [...(P.headRow ? [P.headRow] : []), ...P.body.slice(0, 60)]; let minP = Infinity; let minRow = Infinity; let noRule = 0; const kinds = {}; let ex = null;
+      for (const r of rows) {
+        const c = r.cells[k]; if (!c || !stickyLeft(c)) continue; const e = edgeOf(c); kinds[e.kind] = (kinds[e.kind] || 0) + 1;
+        if (!e.color) { noRule += 1; continue; }
+        const nb = [...r.cells].find((x) => x.cellIndex > k && !stickyLeft(x));
+        const pb = effBg(c).rgb; const rb = effBg(nb || r).rgb;
+        const rp = ratio(over(e.color, pb), pb); const rr = ratio(over(e.color, rb), rb);
+        if (rp < minP) { minP = rp; ex = { kind: e.kind, px: e.px, color: e.color.map(R2), pinnedBg: pb.map(R2) }; }
+        if (rr < minRow) minRow = rr;
+      }
+      out.edge = { col: k, kinds, noRule, minRatioPinned: minP === Infinity ? null : R2(minP), minRatioRow: minRow === Infinity ? null : R2(minRow), worst: ex };
+    }
+    return out;
+  };
+  V.hit = (ref, cap) => {
+    const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); const sy = window.scrollY; const out = { checked: 0, fail: 0, rowsChecked: 0, rowsTotal: P ? P.body.length : 0, examples: [] };
+    if (!P) return out;
+    P.body.slice(0, cap || 120).forEach((tr, ri) => {
+      const rr = tr.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + rr.top + rr.height / 2 - innerHeight / 2, behavior: 'instant' }); out.rowsChecked += 1;
+      for (const cell of tr.cells) {
+        const cr = cell.getBoundingClientRect(); const st = stickyLeft(cell); const vl = st ? m.regionLeft : Math.max(m.regionLeft, m.pinRight); const vr = m.regionRight;
+        if (cr.right <= vl + 0.5 || cr.left >= vr - 0.5) continue;
+        const u = union(textBoxes(cell)); if (!u) continue; const a = Math.max(u.l, vl); const b = Math.min(u.r, vr); if (b - a <= 0) continue;
+        const el = document.elementFromPoint((a + b) / 2, (u.t + u.b) / 2); out.checked += 1;
+        if (!(el && (el === cell || cell.contains(el)))) { out.fail += 1; if (out.examples.length < 6) out.examples.push({ row: ri, idx: cell.cellIndex, text: clean(cell.textContent).slice(0, 24), hit: idOf(el) }); }
+      }
+    });
+    window.scrollTo({ top: sy, behavior: 'instant' });
+    return out;
+  };
+  V.identity = (ref, linkSel, cap) => {
+    const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); const sy = window.scrollY; const rows = []; if (!P) return { geom: m, rows: 0, fail: 0, noTable: true };
+    P.body.slice(0, cap || 400).forEach((tr, ri) => {
+      const idCell = tr.querySelector('th[scope="row"]') || tr.cells[0]; const link = linkSel ? tr.querySelector(linkSel) : null; const target = link || idCell;
+      const rr = tr.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + rr.top + rr.height / 2 - innerHeight / 2, behavior: 'instant' });
+      const N = union(textBoxes(target)); let hitOk = false; let hitTag = null;
+      if (N) { const el = document.elementFromPoint((N.l + N.r) / 2, (N.t + N.b) / 2); hitOk = !!el && (el === target || target.contains(el) || (!link && idCell.contains(el))); hitTag = idOf(el); }
+      const pcell = [...tr.cells].find(stickyLeft) || null; const alpha = pcell ? parseColor(getComputedStyle(pcell).backgroundColor)[3] : null;
+      const inside = !!N && N.l >= m.regionLeft - 0.5 && N.r <= m.regionRight + 0.5;
+      const vis = [...tr.cells].filter((c) => { const r = c.getBoundingClientRect(); return r.right > m.regionLeft + 0.5 && r.left < m.regionRight - 0.5; });
+      const visUn = vis.filter((c) => !stickyLeft(c) && c.getBoundingClientRect().right > m.pinRight + 0.5);
+      rows.push({ i: ri, name: clean(target.textContent).slice(0, 28), N: rnd(N), inside, insideI: !!N && N.l >= m.regionLeft - 0.5 && N.r <= m.regionRightInner + 0.5, hitOk, hitTag: hitOk ? undefined : hitTag, alpha: alpha === null ? null : R2(alpha), leftmost: vis[0] ? clean(vis[0].textContent).slice(0, 24) : null, leftmostUnpinned: visUn[0] ? clean(visUn[0].textContent).slice(0, 24) : null });
+    });
+    window.scrollTo({ top: sy, behavior: 'instant' });
+    const bad = rows.filter((x) => !(x.inside && x.hitOk && x.alpha === 1));
+    return { geom: m, rows: rows.length, fail: bad.length, failing: bad.slice(0, 10), sample: rows.slice(0, 3), notInside: rows.filter((x) => !x.inside).length, notInsideInner: rows.filter((x) => !x.insideI).length, notHit: rows.filter((x) => !x.hitOk).length, alphaNot1: rows.filter((x) => x.alpha !== 1).length, leftmostUnpinned: [...new Set(rows.map((x) => x.leftmostUnpinned))].slice(0, 6), leftmost: [...new Set(rows.map((x) => x.leftmost))].slice(0, 6) };
+  };
+
+  // ---- P2: labels, captions, controls ---------------------------------------------------------------------------------------------------
+  V.p2 = () => {
+    const main = document.querySelector('main#main') || document.body; const fsets = [...main.querySelectorAll('fieldset')]; let root = main;
+    if (fsets.length) { let a = fsets[0].parentElement; while (a && !fsets.every((f) => a.contains(f))) a = a.parentElement; root = a || main; }
+    const iw = window.innerWidth; const items = [];
+    for (const l of root.querySelectorAll('label')) {
+      const ctl = l.control || l.querySelector('input:not([type=hidden]),select,textarea'); if (!ctl) continue;
+      const skip = (n) => { const q = n.parentElement.closest('select,option,input,textarea,button'); return !!q && l.contains(q); };
+      const tb = textBoxes(l, skip); if (!tb.length) continue;
+      const T = union(tb); const C = rect(ctl); const ov = Math.min(T.b, C.b) - Math.max(T.t, C.t); const same = ov > T.h * 0.5; const gap = same ? C.l - T.r : C.t - T.b;
+      const inter = Math.min(T.r, C.r) - Math.max(T.l, C.l) > 0.5 && Math.min(T.b, C.b) - Math.max(T.t, C.t) > 0.5;
+      const fset = l.closest('fieldset'); let inFs = true;
+      if (fset) { const fr = rect(fset); const cs = getComputedStyle(fset); const lo = fr.l + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft); const hi = fr.r - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight); inFs = T.l >= lo - 0.5 && T.r <= hi + 0.5; }
+      const lcs = getComputedStyle(l); const bg = effBg(l); const fg = over(parseColor(lcs.color), bg.rgb);
+      items.push({ text: clean(tb.map((x) => x.text).join(' ')).slice(0, 36), same, gap: R2(gap), inter, inFs, inVp: T.l >= -0.5 && T.r <= iw + 0.5, fs: R2(parseFloat(lcs.fontSize)), contrast: R2(ratio(fg, bg.rgb)), T: rnd(T), C: rnd(C), bgImage: bg.image });
+    }
+    const controls = [...root.querySelectorAll('input:not([type=hidden]),select,textarea,button,[role="button"]')].filter((e) => e.getClientRects().length).map((e) => { const r = rect(e); return { tag: e.tagName.toLowerCase(), text: clean(e.textContent || e.getAttribute('aria-label') || '').slice(0, 20), w: R2(r.w), h: R2(r.h) }; });
+    return { labels: items.length, fieldsets: fsets.length, items, controls, docOverflow: V.docOverflow() };
+  };
+
+  // ---- P5: tie beside not recorded --------------------------------------------------------------------------------------------------------
+  V.p5 = () => {
+    const out = { tables: {}, glyphs: [], keys: [], sentences: [] };
+    const hasNr = (c) => !!(c && (c.hasAttribute('data-not-recorded') || c.querySelector('[data-not-recorded]')));
+    const nrGlyph = (c) => { const e = c.hasAttribute('data-not-recorded') ? c : c.querySelector('[data-not-recorded]'); return e ? visText(e) : null; };
+    const hiddenNr = (c) => { const full = clean(c.textContent); const vis = visText(c); return /not recorded/i.test(full) && !/not recorded/i.test(vis); };
+    for (const name of ['career', 'statistics']) {
+      const wrap = tableHook(name); if (!wrap) { out.tables[name] = null; continue; }
+      const t = wrap.querySelector('table'); if (!t) { out.tables[name] = { noTable: true }; continue; }
+      const P = tableParts(t); const hc = P.headRow ? [...P.headRow.cells].map((c) => clean(c.textContent)) : []; const names = [hc[1], hc[2]];
+      const R = regionOfTable(wrap); const rows = [];
+      P.body.forEach((tr, ri) => {
+        const cs = [...tr.cells]; const a = cs[1]; const b = cs[2]; const lead = cs[cs.length - 1];
+        const va = { text: visText(a), nr: hasNr(a), glyph: nrGlyph(a) }; const vb = { text: visText(b), nr: hasNr(b), glyph: nrGlyph(b) }; const lt = visText(lead);
+        let cls = 'led';
+        if (va.nr || vb.nr) cls = 'not-recorded'; else if (lt !== names[0] && lt !== names[1]) cls = va.text === vb.text ? 'tied' : 'dash-other';
+        for (const v of [va, vb]) if (v.glyph) out.glyphs.push(v.glyph);
+        rows.push({ i: ri, label: visText(cs[0]).slice(0, 30), a: va, b: vb, leader: lt, leaderNr: hasNr(lead), leaderHiddenNr: hiddenNr(lead), cls });
+      });
+      out.tables[name] = { heads: hc, region: R ? R.getAttribute('aria-label') || null : null, rows };
+    }
+    for (const k of document.querySelectorAll('[data-ds-nr-key]')) out.keys.push(visText(k).slice(0, 160));
+    // V4 correction 4 (review section 7 item 5b): the rule says "any visible sentence on the page", so the scan root is document.body (V2 scanned main#main and missed the page footer's sentence
+    // `Statistics not collected in a given era are shown as "—"`), and the block-key test reads the WHOLE block's visible text (V2 read only its last 400 characters).
+    const main = document.body; const seen = new Set();
+    const cheap = (el) => /not (collected|recorded)/i.test(el.textContent || '');
+    for (const e of main.querySelectorAll('*')) {
+      if (e.closest('script,style') || !cheap(e)) continue;
+      if ([...e.children].some((c) => cheap(c) && /not (collected|recorded)/i.test(visText(c)))) continue;
+      const full = visText(e); if (!/not (collected|recorded)/i.test(full)) continue;
+      for (const s of full.split(/(?<=[.!?])\s+/)) if (/not (collected|recorded)/i.test(s) && !seen.has(s)) { seen.add(s); out.sentences.push(s.slice(0, 200)); }
+    }
+    const blockKey = (name) => { const w = tableHook(name); const blk = w && (w.closest('.ds-table-block') || w); const k = blk ? [...blk.querySelectorAll('[data-ds-nr-key]')] : []; return k.map((x) => visText(x)).join(' ') + (blk ? ' ' + visText(blk).replace(/\s+/g, ' ') : ''); };
+    out.blockDefinesLeader = { career: /\b(level|tied|equal)\b/i.test(blockKey('career')), statistics: /\b(level|tied|equal)\b/i.test(blockKey('statistics')) };
+    return out;
+  };
+  V.visibleBeside = (name, rowIdx) => {
+    const w = tableHook(name); const R = regionOfTable(w); const P = R && tableParts(R); if (!P || !P.body[rowIdx]) return null; const m = geom(R); const cs = [...P.body[rowIdx].cells];
+    const sees = (c) => { const r = c.getBoundingClientRect(); const a = Math.max(r.left, m.pinRight); const b = Math.min(r.right, m.regionRight); return b - a > 0.5; };
+    return { scrollLeft: R.scrollLeft, max: m.max, leaderVisible: sees(cs[cs.length - 1]), visibleColumns: cs.map((c, i) => ({ i, text: visText(c).slice(0, 18), visible: sees(c), pinned: stickyLeft(c) })).filter((x) => x.visible || x.pinned) };
+  };
+
+  // ---- P6: the search box -------------------------------------------------------------------------------------------------------------------------
+  V.p6a = (sel) => {
+    const input = document.querySelector(sel); if (!input) return { found: false };
+    const cs = getComputedStyle(input); const ph = getComputedStyle(input, '::placeholder'); const bg = effBg(input); const phc = parseColor(ph.color); const op = parseFloat(ph.opacity); phc[3] *= Number.isNaN(op) ? 1 : op;
+    const form = input.closest('form'); const btns = form ? [...form.querySelectorAll('button,input[type=submit]')].filter((b) => b.getClientRects().length) : [];
+    const ib = rect(input); const bb = btns.map((b) => ({ text: clean(b.textContent || b.value || b.getAttribute('aria-label') || '').slice(0, 16), box: rnd(rect(b)) }));
+    const inter = btns.some((b) => { const r = rect(b); return Math.min(ib.r, r.r) - Math.max(ib.l, r.l) > 0.5 && Math.min(ib.b, r.b) - Math.max(ib.t, r.t) > 0.5; });
+    return { found: true, value: input.value, placeholder: input.placeholder, input: rnd(ib), fontSize: R2(parseFloat(cs.fontSize)), phFontSize: R2(parseFloat(ph.fontSize)), phColor: ph.color, phOpacity: ph.opacity, phContrast: R2(ratio(over(phc, bg.rgb), bg.rgb)), inputBgImage: bg.image, buttons: bb, intersects: inter, docOverflow: V.docOverflow() };
+  };
+  V.p6scroll = (sel) => { const i = document.querySelector(sel); if (!i) return null; return { value: i.value, scrollWidth: i.scrollWidth, clientWidth: i.clientWidth, scrollLeft: R2(i.scrollLeft), clientHeight: i.clientHeight, fontSize: R2(parseFloat(getComputedStyle(i).fontSize)), docOverflow: V.docOverflow() }; };
+  V.focusEnd = (sel) => { const i = document.querySelector(sel); if (!i) return false; i.focus(); const n = i.value.length; i.setSelectionRange(n, n); return true; };
+  V.p6dShows = (sel, q) => { const main = document.querySelector('main#main') || document.body; const input = document.querySelector(sel); const hits = []; for (const e of main.querySelectorAll('*')) { if (e === input || e.contains(input) || e.closest('script,style')) continue; if ([...e.children].some((c) => visText(c).includes(q))) continue; if (visText(e).includes(q)) hits.push(idOf(e)); } return hits.slice(0, 6); };
+  V.p6overlap = (sel) => { const input = document.querySelector(sel); if (!input) return null; const ib = rect(input); const form = input.closest('form') || document; return [...form.querySelectorAll('button,a,input,select')].filter((e) => e !== input && e.getClientRects().length).map((e) => ({ e, r: rect(e) })).filter(({ r }) => Math.min(ib.r, r.r) - Math.max(ib.l, r.l) > 0.5 && Math.min(ib.b, r.b) - Math.max(ib.t, r.t) > 0.5).map(({ e }) => idOf(e)); };
+  V.probeInPage = null;
+  return V;
+}
+
+// ---- driver ---------------------------------------------------------------------------------------------------------------------------------
+const argv = process.argv.slice(2);
+const [repo, url, outDir] = argv;
+const flag = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
+const build = flag('--build') || 'probe'; const design = flag('--design') || 'classic';
+const wanted = (flag('--probes') || 'all').split(',');
+const shotsDir = flag('--shots') || path.join(outDir || '.', 'shots');
+const want = (p) => wanted.includes('all') || wanted.includes(p);
+if (!repo || !url || !outDir) { console.error('usage: node vr-probe.cjs <repo> <base-url> <out-dir> --build <label> --design <classic|footy-record|stats-desk|club-archive> [--probes P1a,...|all] [--shots <dir>] [--precheck]'); process.exit(2); }
+const isClassic = design === 'classic';
+const SWEEP = { 'footy-record': [479, 481, 599, 601, 760, 762, 999, 1001], 'stats-desk': [499, 501, 599, 601, 760, 762, 1023, 1025, 1319, 1321], 'club-archive': [548, 550, 639, 641, 679, 681, 760, 762, 899, 901, 1023, 1024, 1099, 1101] };
+SWEEP.classic = [...new Set([...SWEEP['footy-record'], ...SWEEP['stats-desk'], ...SWEEP['club-archive']])].sort((a, b) => a - b);
+const VP = { 390: { width: 390, height: 844 }, 834: { width: 834, height: 1112 }, 1440: { width: 1440, height: 900 } };
+const SCHEMES = ['light', 'dark'];
+const SEARCH_INPUT = isClassic ? 'main#main form.search-form input[role="combobox"]' : 'main#main [data-ds-page="search"] form.search-form input[role="combobox"]';
+const routeOf = (name) => { const r = ROUTES.find((x) => x.name === name); if (!r) throw new Error(`route instance ${name} does not exist in routes.cjs / p5-nl.json`); return r; };
+const J = {}; const images = []; const notes = [];
+const sleep = (page) => page.waitForTimeout(200);
+const call = (page, name, ...args) => page.evaluate(([n, a]) => window.__vr[n](...a), [name, args]);
+const tol = 0.5;
+
+const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
+const env = readEnv(path.join(repo, '.env'));
+const target = makeTarget({ cls: 'loopback', base: url, build, tool: 'vr-probe', telemetryDir: process.env.AFLDB_P5_TELEMETRY_DIR });
+let browser;
+
+async function mkCtx(vp, scheme) {
+  const ctx = await target.newContext(browser, { viewport: vp, deviceScaleFactor: 1 });
+  await ctx.addCookies([{ name: 'afldb_beta', value: betaCookie(env, 3600), url }, { name: 'afldb_consent', value: 'declined', url }]);
+  await ctx.addInitScript((t) => { try { localStorage.setItem('afldb-theme', t); } catch { /* storage unavailable */ } }, scheme);
+  return ctx;
+}
+async function visit(route, vp, scheme, probe, fn, pathOverride) {
+  const p = pathOverride || route.path;
+  if (isLoggingSearch(p) && probe !== 'P6d') throw new Error(`REFUSE: ${probe} may not load the logging URL ${p.slice(0, 60)}`);
+  const ctx = await mkCtx(vp, scheme); const page = await ctx.newPage();
+  try {
+    const resp = await gotoSettled(page, url + p); await page.waitForTimeout(300);
+    await page.evaluate(`(() => { window.__vr = (${LIB.toString()})(); return true; })()`);
+    const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    const st = needsState(route) ? await assertDom(page, route.state, { status: resp ? resp.status() : undefined, strict: isClassic }) : null;
+    const meta = { status: resp ? resp.status() : null, theme, themeOk: theme === scheme, state: st ? { ok: st.ok, kind: st.kind, problems: st.problems } : null };
+    return await fn({ page, meta, ctx });
+  } finally { await ctx.close(); }
+}
+async function safe(key, fn) { try { J[key] = await fn(); } catch (e) { J[key] = { error: String(e && e.message ? e.message : e).split('\n')[0].slice(0, 300) }; console.log(`ERROR ${key}: ${J[key].error}`); } }
+function save(name, buf) { fs.mkdirSync(shotsDir, { recursive: true }); const f = `${name.replace(/[^A-Za-z0-9_.\-]+/g, '-')}.png`; fs.writeFileSync(path.join(shotsDir, f), buf); images.push(f); return f; }
+async function regionShot(page, ref, names, opt = {}) {
+  try {
+    const h = (await page.evaluateHandle((r) => window.__vr.region(r), ref)).asElement(); if (!h) return null;
+    let buf;
+    try { buf = await h.screenshot({ animations: 'disabled', caret: 'hide', timeout: 20000 }); } catch (e1) {
+      // fallback: a clip of the element's own box from a full-page capture (the element shot can wait on an unstable box)
+      const b = await h.boundingBox(); const sc = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY, w: document.documentElement.scrollWidth, ht: document.documentElement.scrollHeight }));
+      const x = Math.max(0, b.x + sc.x); const y = Math.max(0, b.y + sc.y);
+      buf = await page.screenshot({ fullPage: true, clip: { x, y, width: Math.min(sc.w - x, b.width), height: Math.min(sc.ht - y, b.height) }, animations: 'disabled', caret: 'hide', timeout: 30000 });
+      notes.push(`shot ${names[0]}: element screenshot timed out, saved by page clip`);
+    }
+    return names.map((n) => save(n, buf));
+  } catch (e) { notes.push(`shot ${names[0]}: ${String(e.message).split('\n')[0].slice(0, 120)}`); return null; }
+}
+async function selShot(page, sel, names, pad) {
+  try {
+    const h = await page.$(sel); if (!h) return null; await h.scrollIntoViewIfNeeded();
+    const b = await h.boundingBox(); const sc = await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY, w: document.documentElement.scrollWidth, ht: document.documentElement.scrollHeight }));
+    const p = pad === undefined ? 24 : pad; const x = Math.max(0, b.x + sc.x - p); const y = Math.max(0, b.y + sc.y - p);
+    const buf = await page.screenshot({ fullPage: true, clip: { x, y, width: Math.min(sc.w - x, b.width + 2 * p), height: Math.min(sc.ht - y, b.height + 2 * p) }, animations: 'disabled', caret: 'hide' }); return names.map((n) => save(n, buf));
+  } catch (e) { notes.push(`shot ${names[0]}: ${String(e.message).split('\n')[0].slice(0, 120)}`); return null; }
+}
+const fmtV = (o) => Object.entries(o).map(([k, v]) => `${k}=${v}`).join(' ');
+function report(key, verdicts, deciding) { const all = Object.values(verdicts); const overall = all.includes('FAIL') ? 'FAIL' : all.every((v) => v === 'N/A') ? 'N/A' : 'PASS'; console.log(`${key} ${overall} [${fmtV(verdicts)}] ${deciding}`); return { verdicts, verdict: overall, deciding }; }
+const pf = (b) => (b ? 'PASS' : 'FAIL');
+const base = (meta) => ({ status: meta.status, theme: meta.theme, themeOk: meta.themeOk, state: meta.state });
+
+// ---- P1a / P1b / P1c -----------------------------------------------------------------------------------------------------------------------
+const BOARD = { hook: 'board' };
+async function lastColumn(page, count) {
+  const cells = []; for (let i = 0; i < count; i += 1) cells.push(await call(page, 'cell', BOARD, 'last', i)); return cells;
+}
+async function p1a(vp, scheme) {
+  const route = routeOf('grid-solved'); const key = `P1a|grid-solved|${vp.width}|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, 'P1a', async ({ page, meta }) => {
+    const n = await call(page, 'cellCount', BOARD, 'last'); await call(page, 'vcenter', BOARD); await call(page, 'setScroll', BOARD, 'max'); await sleep(page);
+    const g = await call(page, 'geom', BOARD); const cells = await lastColumn(page, n); const wid = await call(page, 'widest', BOARD);
+    const names = [`P1a__${build}__${vp.width}__${scheme}`, `C-012__${build}__${vp.width}__${scheme}__solved-max-scroll`];
+    await regionShot(page, BOARD, names);
+    const labels = await call(page, 'labels', BOARD); const want4 = labels ? `${labels.rows[2]} × ${labels.cols[labels.cols.length - 1]}` : null;
+    let click = { ok: false };
+    try {
+      await call(page, 'clickTarget', BOARD, 'last', 2);
+      await page.locator('[data-vr-click="1"]').click({ timeout: 8000 });
+      await page.waitForURL(/cell=2-2/, { timeout: 10000 }); await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(500);
+      const hd = await call(page, 'heading', want4); click = { ok: true, urlHasCell: /cell=2-2/.test(page.url()), heading: hd };
+    } catch (e) { click = { ok: false, error: String(e.message).split('\n')[0].slice(0, 160), urlHasCell: /cell=2-2/.test(page.url()), heading: await call(page, 'heading', want4).catch(() => null) }; }
+    // the focus step runs on a fresh load of the instance (the click left the board with square 2-2 open)
+    const focus = {}; const resp = await gotoSettled(page, url + route.path); await page.waitForTimeout(300); await page.evaluate(`(() => { window.__vr = (${LIB.toString()})(); return true; })()`);
+    for (const at of ['0', 'max']) {
+      await call(page, 'vcenter', BOARD); await call(page, 'setScroll', BOARD, at === '0' ? 0 : 'max'); await sleep(page);
+      await call(page, 'focusLink', BOARD, 'last', 2); await sleep(page); focus[at] = await call(page, 'focusState', BOARD, 'last', 2);
+    }
+    // V4 correction 7: focus arriving from the right (observation only; recorded in `fromRight`, never in a verdict). Scroll to the end, blur, focus the second square link of the board, press Shift+Tab, read the focused link.
+    let fromRight = null;
+    try {
+      await call(page, 'vcenter', BOARD); await call(page, 'setScroll', BOARD, 'max'); await sleep(page); await call(page, 'blur');
+      const from = await call(page, 'focusNthLink', BOARD, 1); const before = await call(page, 'activeState', BOARD);
+      await page.keyboard.press('Shift+Tab'); await sleep(page); const after = await call(page, 'activeState', BOARD);
+      fromRight = { from, before, after };
+    } catch (e) { fromRight = { error: String(e.message).split('\n')[0].slice(0, 160) }; }
+    const v = {
+      r1: pf(cells.every((c) => c && c.r1)), r2: pf(cells.every((c) => c && c.r2)), r3: pf(cells.every((c) => c && c.r3)),
+      r4: pf(click.ok && click.urlHasCell && click.heading && click.heading.ok), r5: pf(focus['0'] && focus.max && focus['0'].visibleWidth > 0 && focus.max.visibleWidth > 0), r6: pf(g.max <= 0.5 || (await call(page, 'audit', BOARD).catch(() => ({ tooWide: [] }))).tooWide.length === 0),
+    };
+    const aud = await call(page, 'audit', BOARD); v.r6 = pf(aud.tooWide.length === 0);
+    const inner = { r1i: pf(cells.every((c) => c && c.r1i)), r2i: pf(cells.every((c) => c && c.r2i)), r6i: pf(aud.tooWideInner.length === 0), borderLeft: g.borderLeft, regionRightInner: g.regionRightInner, winInner: g.winInner };
+    return { ...base(meta), geom: g, cells, widest: wid, click, focus, fromRight, tooWide: aud.tooWide, inner, expectedHeading: want4, imageNames: names, ...report(key, v, `borderAdjusted[r1=${inner.r1i} r2=${inner.r2i} r6=${inner.r6i} regionRightInner=${g.regionRightInner}] n=${cells.length} pinRight=${g.pinRight} regionRight=${g.regionRight} win=${g.win} max=${g.max} cellL=[${cells.map((c) => c && c.cell.l)}] cellR=[${cells.map((c) => c && c.cell.r)}] hit=[${cells.map((c) => c && c.hit)}] click=${click.ok}/${click.urlHasCell}/${click.heading && click.heading.ok} focusVis0=${focus['0'] && focus['0'].visibleWidth} focusVisMax=${focus.max && focus.max.visibleWidth} tooWide=${aud.tooWide.length}`) };
+  }));
+}
+async function p1b(vp, scheme) {
+  const route = routeOf('grid-empty-axis'); const key = `P1b|grid-empty-axis|${vp.width}|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, 'P1b', async ({ page, meta }) => {
+    const n = await call(page, 'cellCount', BOARD, 'nodata'); const cells = []; const focus = [];
+    for (let i = 0; i < n; i += 1) {
+      await call(page, 'vcenter', BOARD); await call(page, 'align', BOARD, 'nodata', i); await sleep(page);
+      const m = await call(page, 'cell', BOARD, 'nodata', i); await call(page, 'focusLink', BOARD, 'nodata', i); await sleep(page); const f1 = await call(page, 'focusState', BOARD, 'nodata', i);
+      await call(page, 'setScroll', BOARD, 0); await sleep(page); await call(page, 'blur'); await call(page, 'focusLink', BOARD, 'nodata', i); await sleep(page); const f0 = await call(page, 'focusState', BOARD, 'nodata', i);
+      cells.push({ i, aligned: m, focusAligned: f1, focusAt0: f0 });
+    }
+    await call(page, 'setScroll', BOARD, 'max'); await sleep(page); const atMax = [];
+    for (let i = 0; i < n; i += 1) atMax.push(await call(page, 'cell', BOARD, 'nodata', i));
+    await regionShot(page, BOARD, [`P1b__${build}__${vp.width}__${scheme}`]);
+    const g = await call(page, 'geom', BOARD); const aud = await call(page, 'audit', BOARD);
+    const ok = (f) => n > 0 && cells.every((c) => c.aligned && f(c));
+    const v = { r1: n ? pf(ok((c) => c.aligned.r1)) : 'N/A', r2: n ? pf(ok((c) => c.aligned.r2)) : 'N/A', r3: n ? pf(ok((c) => c.aligned.r3)) : 'N/A', r5: n ? pf(ok((c) => c.focusAligned && c.focusAligned.visibleWidth > 0 && c.focusAt0 && c.focusAt0.visibleWidth > 0)) : 'N/A', r6: pf(aud.tooWide.length === 0), caption: n ? pf(ok((c) => c.aligned.capOk)) : 'N/A' };
+    const inner = { r1i: n ? pf(ok((c) => c.aligned.r1i)) : 'N/A', r2i: n ? pf(ok((c) => c.aligned.r2i)) : 'N/A', captionI: n ? pf(ok((c) => c.aligned.capOkInner)) : 'N/A', r6i: pf(aud.tooWideInner.length === 0), borderLeft: g.borderLeft, regionRightInner: g.regionRightInner, winInner: g.winInner };
+    return { ...base(meta), geom: g, noDataLinks: n, cells, atMax, tooWide: aud.tooWide, inner, ...report(key, v, `borderAdjusted[r1=${inner.r1i} r2=${inner.r2i} r6=${inner.r6i} caption=${inner.captionI} regionRightInner=${g.regionRightInner}] noData=${n} win=${g.win} cellW=[${cells.map((c) => c.aligned && c.aligned.cell.w)}] captionW=[${cells.map((c) => c.aligned && c.aligned.captions.map((x) => x.w).join('/'))}] focusVisAligned=[${cells.map((c) => c.focusAligned && c.focusAligned.visibleWidth)}] focusVis0=[${cells.map((c) => c.focusAt0 && c.focusAt0.visibleWidth)}] hit=[${cells.map((c) => c.aligned && c.aligned.hit)}]`) };
+  }));
+}
+async function p1c(vp, scheme) {
+  const route = routeOf('grid-default'); const key = `P1c|grid-default|${vp.width}|${scheme}`; const Q = 'X+ of a stat in one game, for Y+ clubs (mergers folded)';
+  await safe(key, () => visit(route, vp, scheme, 'P1c', async ({ page, meta }) => {
+    let mode = 'form'; let formError = null;
+    try {
+      const fs1 = page.locator('fieldset', { has: page.locator('legend', { hasText: /^Row 1$/ }) });
+      await fs1.locator('label', { hasText: 'Category' }).locator('select').selectOption({ label: 'Single-game feats' });
+      await fs1.locator('label', { hasText: 'Question' }).locator('select').selectOption({ value: 'single_game_stat_multi_club_min' });
+      await page.waitForTimeout(300);
+      const sels = fs1.locator('select'); await sels.nth(2).selectOption({ index: 1 });
+      await fs1.locator('input').nth(0).fill('1'); await fs1.locator('input').nth(1).fill('2');
+      await page.getByRole('button', { name: 'Solve' }).click({ timeout: 8000 });
+      await page.waitForURL(/[?&]g=/, { timeout: 15000 }); await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(500);
+      await page.evaluate(`(() => { window.__vr = (${LIB.toString()})(); return true; })()`);
+      if (!(await page.$('main#main table'))) throw new Error('no board table after Solve');
+    } catch (e) {
+      formError = String(e.message).split('\n')[0].slice(0, 200); mode = 'synthetic';
+      await gotoSettled(page, url + routeOf('grid-solved').path); await page.waitForTimeout(300); await page.evaluate(`(() => { window.__vr = (${LIB.toString()})(); return true; })()`);
+      await call(page, 'replaceRowLabel', BOARD, `${Q} and a padding tail`.slice(0, 68)); await page.waitForTimeout(200);
+    }
+    const wid0 = await call(page, 'widest', BOARD); await call(page, 'vcenter', BOARD); await call(page, 'setScroll', BOARD, 'max'); await sleep(page);
+    const g = await call(page, 'geom', BOARD); const n = await call(page, 'cellCount', BOARD, 'last'); const cells = await lastColumn(page, n); const aud = await call(page, 'audit', BOARD);
+    await regionShot(page, BOARD, [`P1c__${build}__${vp.width}__${scheme}`, `C-012__${build}__${vp.width}__${scheme}__long-row-label-max-scroll`]);
+    const widest = wid0 ? wid0.widestSquare : null;
+    const v = { window120: pf(g.win >= 120), r1: pf(cells.every((c) => c && c.r1)), r2: pf(cells.every((c) => c && c.r2)), r3: pf(cells.every((c) => c && c.r3)), r6: pf(aud.tooWide.length === 0) };
+    const grade = g.win < 44 && vp.width === 390 ? 'HIGH-by-rule(window<44 at 390)' : (widest !== null && g.win < widest ? 'MED-by-rule(window<widest square)' : 'none');
+    const inner = { r1i: pf(cells.every((c) => c && c.r1i)), r2i: pf(cells.every((c) => c && c.r2i)), r6i: pf(aud.tooWideInner.length === 0), winInner: g.winInner, borderLeft: g.borderLeft };
+    return { ...base(meta), mode: mode === 'form' ? 'form' : 'synthetic', formError, labelLength: wid0 && wid0.rowLabelText ? wid0.rowLabelText.length : null, geom: g, widest: wid0, cells, tooWide: aud.tooWide, inner, gradeByRule: grade, ...report(key, v, `borderAdjusted[r1=${inner.r1i} r2=${inner.r2i} r6=${inner.r6i} winInner=${g.winInner}] ${mode} labelLen=${wid0 && wid0.rowLabelText ? wid0.rowLabelText.length : '?'} window=${g.win} pinRight=${g.pinRight} regionRight=${g.regionRight} widestSquare=${widest} grade=${grade} tooWide=${aud.tooWide.length} cellL=[${cells.map((c) => c && c.cell.l)}]`) };
+  }));
+}
+
+// ---- P2 ----------------------------------------------------------------------------------------------------------------------------------------------
+function judgeP2(m, key) {
+  const items = m.items; const gaps = items.map((x) => x.gap);
+  const v = {
+    a: pf(items.every((x) => x.gap >= 0 && !x.inter)), b: pf(items.every((x) => x.inFs && x.inVp)), c: pf(items.every((x) => x.fs >= 12 && x.contrast >= 4.5)),
+    d: pf(m.controls.every((c) => c.w >= 24 && c.h >= 24)), e: pf(!m.docOverflow.over),
+  };
+  const low = items.filter((x) => x.same && x.gap >= 0 && x.gap < 4).length; const lt44 = m.controls.filter((c) => c.h < 44).length;
+  const bad = (f) => items.filter(f).slice(0, 3).map((x) => `${x.text}:gap${x.gap}${x.inter ? ' INTERSECT' : ''}`);
+  return report(key, v, `labels=${items.length} minGap=${Math.min(...gaps)} aFail=[${bad((x) => x.gap < 0 || x.inter)}] bFail=${items.filter((x) => !x.inFs || !x.inVp).length} minFs=${Math.min(...items.map((x) => x.fs))} minContrast=${Math.min(...items.map((x) => x.contrast))} minCtl=${Math.min(...m.controls.map((c) => c.w))}x${Math.min(...m.controls.map((c) => c.h))} pageScroll=${m.docOverflow.sw}/${m.docOverflow.iw} | recorded: sameLineGap<4=${low} controlsUnder44High=${lt44}`);
+}
+async function p2(name, widths, scheme, tag, shotNames) {
+  const route = routeOf(name);
+  for (const w of widths) {
+    const vp = VP[w] || { width: w, height: w === 360 ? 800 : 900 }; const key = `P2|${name}|${w}|${scheme}${tag || ''}`;
+    await safe(key, () => visit(route, vp, scheme, 'P2', async ({ page, meta }) => {
+      const m = await call(page, 'p2'); const j = judgeP2(m, key);
+      if (shotNames && VP[w]) {
+        const sel = 'main#main fieldset'; const lca = await page.evaluateHandle(() => { const f = [...document.querySelectorAll('main#main fieldset')]; if (!f.length) return document.querySelector('main#main'); let a = f[0].parentElement; while (a && !f.every((x) => a.contains(x))) a = a.parentElement; return a; });
+        const names = [`P2-${name}__${build}__${w}__${scheme}`]; if (design === 'footy-record') names.push(`V-FR-07__${build}__${w}__${scheme}__${name}-builder`); if (design === 'club-archive' && w !== 1440) names.push(`V-CA-09__${build}__${w}__${scheme}__${name}-builder`);
+        try { const buf = await lca.asElement().screenshot({ animations: 'disabled', caret: 'hide', timeout: 20000 }); for (const n of names) save(n, buf); } catch (e) { notes.push(`P2 shot ${names[0]}: ${String(e.message).split('\n')[0].slice(0, 100)}`); }
+        void sel;
+      }
+      return { ...base(meta), viewport: vp, labels: m.labels, items: m.items.map((x) => ({ text: x.text, same: x.same, gap: x.gap, inFs: x.inFs, inVp: x.inVp, fs: x.fs, contrast: x.contrast })), controls: { n: m.controls.length, min: { w: Math.min(...m.controls.map((c) => c.w)), h: Math.min(...m.controls.map((c) => c.h)) }, under44High: m.controls.filter((c) => c.h < 44).length }, docOverflow: m.docOverflow, ...j };
+    }));
+  }
+}
+
+// ---- P3 / P4 / P4x / P7 ------------------------------------------------------------------------------------------------------------------------------
+async function p3(vp, scheme) {
+  const route = routeOf('players-default'); const key = `P3|players-default|${vp.width}|${scheme}`; const HOOK = { hook: 'players' };
+  await safe(key, () => visit(route, vp, scheme, 'P3', async ({ page, meta }) => {
+    const g0 = await call(page, 'geom', HOOK); const scrolls = g0.max > 1; await call(page, 'vcenter', HOOK);
+    const names0 = [`P3__${build}__${vp.width}__${scheme}__scroll0`]; if (design === 'footy-record' && vp.width === 834) names0.push(`V-FR-08__${build}__834__${scheme}__players-scroll0`);
+    await regionShot(page, HOOK, names0);
+    let idn = null; let g1 = g0;
+    if (scrolls) {
+      await call(page, 'setScroll', HOOK, 'max'); await sleep(page); g1 = await call(page, 'geom', HOOK); idn = await call(page, 'identity', HOOK, 'a[href^="/players/"]', 400);
+      const namesM = [`P3__${build}__${vp.width}__${scheme}`]; if (design === 'footy-record' && vp.width === 834) namesM.push(`V-FR-08__${build}__834__${scheme}__players-scrollmax`);
+      await call(page, 'vcenter', HOOK); await regionShot(page, HOOK, namesM);
+    }
+    const v = { rule: scrolls ? pf(idn.fail === 0 && idn.rows > 0) : 'PASS' };
+    return { ...base(meta), scrollsAt: vp.width, geom0: g0, geomMax: g1, scrolls, identity: idn, ...report(key, v, scrolls ? `scrollWidth=${g1.scrollWidth} client=${g1.client} pinned=${g1.pinned} rows=${idn.rows} fail=${idn.fail} notInside=${idn.notInside}(borderAdjusted ${idn.notInsideInner}) notHit=${idn.notHit} alphaNot1=${idn.alphaNot1} leftmostUnpinned=[${idn.leftmostUnpinned.slice(0, 3)}]` : `does not scroll (scrollWidth=${g0.scrollWidth} client=${g0.client})`) };
+  }));
+}
+function judgeAudit(a, h, atMax) {
+  if (!a.hasTable) return { a: 'N/A', b: 'N/A', c: 'N/A', d: 'N/A', e: 'N/A', f: 'N/A' };
+  const pinned = a.pinnedBg && a.pinnedBg.n > 0; const e = a.edge;
+  return {
+    a: pinned ? pf(a.pinnedBg.badCount === 0) : 'N/A', b: pf(a.tooWide.length === 0), c: atMax ? pf(a.last.ok) : 'N/A',
+    d: pinned ? pf(a.structure.headMissing.length === 0 && a.structure.leftUnpinned === 0) : 'N/A',
+    e: pinned ? pf(!!e && e.noRule === 0 && e.minRatioPinned !== null && e.minRatioPinned >= 3 && e.minRatioRow >= 3) : 'N/A', f: pf(h.fail === 0),
+  };
+}
+const merge = (acc, v) => { for (const [k, x] of Object.entries(v)) { if (x === 'FAIL') acc[k] = 'FAIL'; else if (x === 'PASS' && acc[k] !== 'FAIL') acc[k] = 'PASS'; else if (!(k in acc)) acc[k] = x; } return acc; };
+async function regionsPass(page, probe, vp, scheme, routeName, o) {
+  const count = await call(page, 'regionCount'); const regions = []; const verdicts = {}; let scrolling = 0; let imgDone = 0; const cIn = []; const bIn = [];
+  for (let i = 0; i < count; i += 1) {
+    const ref = { index: i }; await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
+    const g0 = await call(page, 'geom', ref); const label = await call(page, 'regionLabel', i); const R = { index: i, label, geom0: g0, scrolls: g0.max > 1, states: [] };
+    if (R.scrolls) {
+      scrolling += 1;
+      for (const at of ['0', 'mid', 'max']) {
+        await call(page, 'setScroll', ref, at === '0' ? 0 : at); await sleep(page);
+        const a = await call(page, 'audit', ref); const h = await call(page, 'hit', ref, 120); const v = judgeAudit(a, h, at === 'max'); merge(verdicts, v);
+        if (a.hasTable) { bIn.push(a.tooWideInner.length === 0); if (at === 'max') cIn.push(a.last.okInner); }
+        R.states.push({ at, audit: a, hit: h, verdicts: v });
+        if (o.stateShots && imgDone < 6) { await call(page, 'vcenter', ref); await regionShot(page, ref, [`V-CA-02__${build}__${vp.width}__${scheme}__${routeName}-r${i + 1}-scroll${at === '0' ? '0' : at}`]); }
+      }
+      imgDone += 1;
+      await call(page, 'setScroll', ref, 'max'); await sleep(page); await call(page, 'vcenter', ref);
+      if (scrolling === 1) await regionShot(page, ref, [`${probe}-${routeName}__${build}__${vp.width}__${scheme}`]);
+      if (o.identity) { R.identity = await call(page, 'identity', ref, o.identity.link || null, 300); }
+    }
+    regions.push(R);
+  }
+  return { regions, verdicts, count, scrolling, borderAdjusted: { b: bIn.length ? pf(bIn.every(Boolean)) : 'N/A', c: cIn.length ? pf(cIn.every(Boolean)) : 'N/A' } };
+}
+async function p4(name, vp, scheme, probe, opt) {
+  const route = routeOf(name); const key = `${probe}|${name}|${vp.width}|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, probe, async ({ page, meta }) => {
+    const details = probe === 'P4x' ? await call(page, 'openDetails') : null; if (details) await page.waitForTimeout(300);
+    const r = await regionsPass(page, probe, vp, scheme, name, { stateShots: !!(opt && opt.stateShots) });
+    const v = Object.keys(r.verdicts).length ? r.verdicts : { a: 'N/A', b: 'N/A', c: 'N/A', d: 'N/A', e: 'N/A', f: 'N/A' };
+    const fails = r.regions.filter((x) => x.states.some((s) => Object.values(s.verdicts).includes('FAIL'))).map((x) => `r${x.index + 1}:${x.label}:${[...new Set(x.states.flatMap((s) => Object.entries(s.verdicts).filter(([, y]) => y === 'FAIL').map(([k]) => k)))]}`);
+    const sample = r.regions.find((x) => x.scrolls); const s = sample && sample.states[2];
+    return { ...base(meta), details, regionsTotal: r.count, scrollingRegions: r.scrolling, regions: r.regions.map((x) => ({ ...x, states: x.states.map((st) => ({ at: st.at, verdicts: st.verdicts, audit: st.audit, hit: st.hit })) })), borderAdjusted: r.borderAdjusted, ...report(key, v, `borderAdjusted[b=${r.borderAdjusted.b} c=${r.borderAdjusted.c}] regions=${r.count} scrolling=${r.scrolling} failing=[${fails.slice(0, 5)}]${s ? ` firstScrolling@max win=${s.audit.geom.win} pinnedN=${s.audit.pinnedBg.n} minAlpha=${s.audit.pinnedBg.minAlpha} edge=${s.audit.edge ? `${s.audit.edge.minRatioPinned}/${s.audit.edge.minRatioRow}` : 'none'} hitFail=${s.hit.fail}/${s.hit.checked}` : ''}`) };
+  }));
+}
+async function p7(name, scheme) {
+  const route = routeOf(name); const vp = VP[834]; const key = `P7|${name}|834|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, 'P7', async ({ page, meta }) => {
+    const ov = await page.evaluate(probeInPage); const wit = await call(page, 'witness');
+    save(`P7-${name}__${build}__834__${scheme}`, await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' }));
+    const r = await regionsPass(page, 'P7', vp, scheme, name, { identity: { link: null } });
+    const idFails = r.regions.filter((x) => x.identity && x.identity.fail > 0).map((x) => `r${x.index + 1}:${x.label}`);
+    const bc = Object.fromEntries(['b', 'c'].map((k) => [k, r.verdicts[k] || 'N/A']));
+    const v = { pageScroll: pf(ov.scrollWidth <= ov.innerWidth), escape0: pf(ov.escapeCount === 0), content0: pf(ov.contentOverflowCount === 0), witness1: pf(wit.pageWitness === 1), h1one: pf(wit.h1 === 1), identity: r.scrolling ? pf(idFails.length === 0) : 'N/A', ...(r.scrolling ? bc : { b: 'N/A', c: 'N/A' }) };
+    return { ...base(meta), overflow: { scrollWidth: ov.scrollWidth, innerWidth: ov.innerWidth, escapeCount: ov.escapeCount, contentOverflowCount: ov.contentOverflowCount, top: ov.top.slice(0, 2).map((t) => ({ tag: t.el.tag, ds: t.el.ds, right: t.el.right })), contentTop: ov.contentTop.slice(0, 2).map((t) => ({ tag: t.el.tag, ds: t.el.ds, w: t.el.w, scrollW: t.scrollWidth })) }, witness: wit, regionsTotal: r.count, scrolling: r.scrolling, regions: r.regions.map((x) => ({ index: x.index, label: x.label, scrolls: x.scrolls, geom0: x.geom0, identity: x.identity ? { rows: x.identity.rows, fail: x.identity.fail, failing: x.identity.failing, notInside: x.identity.notInside, notHit: x.identity.notHit, alphaNot1: x.identity.alphaNot1, leftmostUnpinned: x.identity.leftmostUnpinned } : null, states: x.states.map((st) => ({ at: st.at, verdicts: st.verdicts, last: st.audit.last, tooWide: st.audit.tooWide })) })), borderAdjusted: r.borderAdjusted, ...report(key, v, `borderAdjusted[b=${r.borderAdjusted.b} c=${r.borderAdjusted.c}] pageScroll=${ov.scrollWidth}/${ov.innerWidth} escape=${ov.escapeCount} content=${ov.contentOverflowCount} witness=${wit.pageWitness} h1=${wit.h1} regions=${r.count} scrolling=${r.scrolling} idFail=[${idFails}] b=${r.verdicts.b || '-'} c=${r.verdicts.c || '-'}`) };
+  }));
+}
+
+// ---- P5 -------------------------------------------------------------------------------------------------------------------------------------------------
+function judgeP5(m, vp) {
+  const rows = ['career', 'statistics'].flatMap((n) => (m.tables[n] && m.tables[n].rows ? m.tables[n].rows.map((r) => ({ ...r, table: n })) : []));
+  const tied = rows.filter((r) => r.cls === 'tied'); const nrRows = rows.filter((r) => r.cls === 'not-recorded'); const nrLeaders = [...new Set(nrRows.map((r) => r.leader))];
+  // the design's not-recorded glyph: the visible text of a data-not-recorded cell, else the glyph a page key names ("<glyph> means not recorded")
+  const keyGlyphs = m.keys.map((k) => (/^(.{1,8}?) means not recorded/.exec(k) || [])[1]).filter(Boolean);
+  const glyphs = [...new Set([...m.glyphs, ...keyGlyphs])]; const sent = m.sentences;
+  const head = `nrCells=${m.glyphs.length} nrRows=${nrRows.length} cellGlyphs=[${[...new Set(m.glyphs)]}] keyGlyphs=[${[...new Set(keyGlyphs)]}] nrRowLeaders=[${nrLeaders}] keySentences=${sent.length}:[${sent.map((s) => s.slice(0, 60))}] keyDefinesLeader=${JSON.stringify(m.blockDefinesLeader)}`;
+  if (!tied.length) return { verdicts: { a: 'N/A', b: 'N/A', c: 'N/A', d: 'N/A' }, deciding: `no tied row (led=${rows.filter((r) => r.cls === 'led').length} dashOther=${rows.filter((r) => r.cls === 'dash-other').length}) ${head}`, tied: 0 };
+  const keyOk = (n) => m.blockDefinesLeader[n];
+  const a = tied.every((r) => !glyphs.includes(r.leader));
+  const b = tied.every((r) => keyOk(r.table) || !sent.some((s) => s.includes(r.leader)));
+  const c = tied.every((r) => keyOk(r.table) || !nrLeaders.includes(r.leader));
+  const d = tied.every((r) => !r.leaderNr && !r.leaderHiddenNr);
+  // (c) compares with the leader text of a not-recorded ROW: with none on the page there is nothing to compare, so it is N/A (never a silent PASS)
+  return { verdicts: { a: glyphs.length ? pf(a) : 'N/A', b: pf(b), c: nrRows.length || tied.every((r) => keyOk(r.table)) ? pf(c) : 'N/A', d: pf(d) }, deciding: `tied=${tied.length} tiedLeader=[${[...new Set(tied.map((r) => r.leader))]}] ${head}`, tied: tied.length };
+}
+async function p5(name, vp, scheme) {
+  const route = routeOf(name); const key = `P5|${name}|${vp.width}|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, 'P5', async ({ page, meta }) => {
+    const m = await call(page, 'p5'); const j = judgeP5(m, vp); let beside = null;
+    if (vp.width === 390) {
+      beside = {};
+      for (const n of ['career', 'statistics']) {
+        const t = m.tables[n]; if (!t || !t.rows) continue; const tiedIdx = t.rows.filter((r) => r.cls === 'tied').map((r) => r.i); if (!tiedIdx.length) continue;
+        await call(page, 'setScroll', { hook: n }, 'max'); await sleep(page); beside[n] = [];
+        for (const ri of tiedIdx.slice(0, 4)) beside[n].push({ row: ri, ...(await call(page, 'visibleBeside', n, ri)) });
+      }
+    }
+    for (const n of ['career', 'statistics']) { const hook = await page.$(`main#main [data-ds-table="${n}"]`); if (hook) { await hook.scrollIntoViewIfNeeded(); const buf = await hook.screenshot({ animations: 'disabled', caret: 'hide', timeout: 20000 }).catch(() => null); if (buf && vp.width !== 1440) { save(`V-CA-04__${build}__${vp.width}__${scheme}__${name}-${n}`, buf); if (n === 'career') save(`P5-${name}__${build}__${vp.width}__${scheme}`, buf); } } }
+    const sumRows = ['career', 'statistics'].map((n) => ({ table: n, rows: (m.tables[n] && m.tables[n].rows ? m.tables[n].rows : []).map((r) => ({ i: r.i, label: r.label, a: r.a.text, b: r.b.text, aNr: r.a.nr, bNr: r.b.nr, leader: r.leader, leaderNr: r.leaderNr, cls: r.cls })) }));
+    return { ...base(meta), tables: sumRows, glyphs: [...new Set(m.glyphs)], keys: m.keys, sentences: m.sentences, blockDefinesLeader: m.blockDefinesLeader, tiedRows: j.tied, beside, ...report(key, j.verdicts, j.deciding) };
+  }));
+}
+
+// ---- P6 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+const Q = decodeURIComponent((routeOf('nl-head-to-head').path.match(/[?&]q=([^&]*)/) || [])[1] || '');
+async function readCfg(page) {
+  return page.evaluate(() => {
+    const found = new Set(); const sources = [];
+    const take = (value, source) => { if (!Array.isArray(value)) return; if (!sources.includes(source)) sources.push(source); for (const s of value) if (typeof s === 'string' && s.trim() !== '') found.add(s); };
+    for (const el of Array.from(document.querySelectorAll('[data-ds-placeholders]'))) { try { take(JSON.parse(el.getAttribute('data-ds-placeholders') || '[]'), 'data-ds-placeholders'); } catch { /* not JSON */ } }
+    const chunks = []; const flight = self.__next_f; if (Array.isArray(flight)) for (const e of flight) if (Array.isArray(e) && typeof e[1] === 'string') chunks.push(e[1]);
+    for (const s of Array.from(document.querySelectorAll('script:not([src])'))) chunks.push((s.textContent || '').replace(/\\"/g, '"'));
+    const re = /"placeholders":(\[(?:"(?:[^"\\]|\\.)*"(?:,|(?=\])))*\])/g; let empty = false;
+    for (const chunk of chunks) for (const m of chunk.matchAll(re)) { try { const list = JSON.parse(m[1]); if (Array.isArray(list) && list.length === 0) empty = true; take(list, 'flight-payload'); } catch { /* chunk boundary */ } }
+    if (found.size === 0 && empty) { const aflw = new URLSearchParams(location.search).get('scope') === 'aflw'; found.add(aflw ? 'Search AFLW players and clubs…' : 'Search players, clubs, venues, seasons…'); sources.push('searchbox-default'); }
+    return { source: sources.join('+') || 'none', list: [...found] };
+  });
+}
+async function measurePh(page, configured) {
+  return page.evaluate((cfg) => {
+    const canvas = document.createElement('canvas').getContext('2d');
+    const alphaOf = (color) => { const c = color.trim().toLowerCase(); if (c === 'transparent') return 0; const slash = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c); if (slash) return parseFloat(slash[1]) / (slash[2] ? 100 : 1); const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c); return legacy ? parseFloat(legacy[1]) / (legacy[2] ? 100 : 1) : null; };
+    const out = [];
+    const inputs = Array.from(document.querySelectorAll('input[placeholder]')).filter((el) => el.getClientRects().length > 0 && el.type !== 'hidden');
+    for (const input of inputs) {
+      const original = input.placeholder; const box = input.name === 'q' && input.closest('main#main') !== null && input.closest('form.search-form') !== null;
+      const header = input.closest('[data-ds-search]') !== null || input.closest('header') !== null; const strings = [...new Set([original, ...(box ? cfg : [])])];
+      const cs = getComputedStyle(input); const contentWidth = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      for (const s of strings) {
+        input.placeholder = s; const ph = getComputedStyle(input, '::placeholder'); let text = s;
+        if (ph.textTransform === 'uppercase') text = text.toUpperCase(); else if (ph.textTransform === 'lowercase') text = text.toLowerCase();
+        if (canvas) canvas.font = `${ph.fontStyle} ${ph.fontWeight} ${ph.fontSize} ${ph.fontFamily}`;
+        const spacing = ph.letterSpacing === 'normal' ? 0 : parseFloat(ph.letterSpacing) || 0; const textWidth = (canvas ? canvas.measureText(text).width : 0) + spacing * Array.from(text).length;
+        const transparent = alphaOf(ph.color) === 0;
+        out.push({ where: box ? 'search-box' : header ? 'header' : 'page', name: input.name, shown: s === original, text, textWidth: Math.round(textWidth * 100) / 100, contentWidth: Math.round(contentWidth * 100) / 100, fits: textWidth <= contentWidth || transparent, transparent });
+      }
+      input.placeholder = original;
+    }
+    return out;
+  }, configured);
+}
+async function p6ab(vp, scheme) {
+  const route = routeOf('search-none'); const key6a = `P6a|search-none|${vp.width}|${scheme}`;
+  await visit(route, vp, scheme, 'P6a', async ({ page, meta }) => {
+    await safe(key6a, async () => {
+      const m = await call(page, 'p6a', SEARCH_INPUT); const btn = m.buttons[0];
+      const v = m.found ? { input16: pf(m.fontSize >= 16), ph12: pf(m.phFontSize >= 12), phContrast: pf(m.phContrast >= 4.5), inputH24: pf(m.input.h >= 24), buttonH24: pf(btn ? btn.box.h >= 24 : false), noIntersect: pf(!m.intersects), pageScroll: pf(!m.docOverflow.over) } : { found: 'FAIL' };
+      if (vp.width === 390) await selShot(page, SEARCH_INPUT, [`P6a__${build}__390__${scheme}`, `V-SD-06__${build}__390__${scheme}__search-empty`], 40);
+      return { ...base(meta), measured: m, ...report(key6a, v, m.found ? `input=${m.input.w}x${m.input.h} font=${m.fontSize} phFont=${m.phFontSize} phContrast=${m.phContrast} button=${btn ? `${btn.box.w}x${btn.box.h}` : 'none'} intersects=${m.intersects} pageScroll=${m.docOverflow.sw}/${m.docOverflow.iw} | recorded: input/button under 44 high=${m.input.h < 44}/${btn ? btn.box.h < 44 : '-'}` : 'input not found') };
+    });
+    if (want('P6b')) await safe(`P6b|search-none|${vp.width}|${scheme}`, async () => {
+      const cfg = await readCfg(page); const fits = await measurePh(page, cfg.list); const box = fits.filter((x) => x.where === 'search-box');
+      const v = { allFit: box.length ? pf(box.every((x) => x.fits)) : 'N/A' };
+      const worst = box.slice().sort((a, b) => (b.textWidth - b.contentWidth) - (a.textWidth - a.contentWidth))[0];
+      return { ...base(meta), configured: cfg, fits, ...report(`P6b|search-none|${vp.width}|${scheme}`, v, `configured=${cfg.list.length} (${cfg.source}) searchBoxStrings=${box.length} notFit=${box.filter((x) => !x.fits).length} widest=${worst ? `${worst.textWidth}/${worst.contentWidth} "${worst.text.slice(0, 40)}"` : 'none'} header=${fits.filter((x) => x.where === 'header').map((x) => `${x.fits}`).join('/')}`) };
+    });
+  });
+}
+function judgeScroll(s, value, pageScroll) { return { value: pf(s.value === value), scrollsToEnd: pf(s.scrollLeft + s.clientWidth >= s.scrollWidth - 1), height: pf(s.clientHeight >= 1.2 * s.fontSize), pageScroll: pf(!pageScroll.over) }; }
+async function p6c(vp, scheme) {
+  const route = routeOf('search-none'); const key = `P6c|search-none|${vp.width}|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, 'P6c', async ({ page, meta }) => {
+    await page.locator(SEARCH_INPUT).fill(Q); await page.waitForTimeout(300); await call(page, 'focusEnd', SEARCH_INPUT); await page.keyboard.press('End'); await page.waitForTimeout(300);
+    const s = await call(page, 'p6scroll', SEARCH_INPUT); const v = judgeScroll(s, Q, s.docOverflow);
+    if (vp.width === 390) await selShot(page, SEARCH_INPUT, [`P6c__${build}__390__${scheme}`, `V-SD-06__${build}__390__${scheme}__search-typed-question`], 40);
+    return { ...base(meta), q: Q, measured: s, ...report(key, v, `value=${s.value === Q} scrollWidth=${s.scrollWidth} clientWidth=${s.clientWidth} scrollLeft=${s.scrollLeft} reachEnd=${s.scrollLeft + s.clientWidth}>=${s.scrollWidth - 1} clientHeight=${s.clientHeight} font=${s.fontSize} pageScroll=${s.docOverflow.sw}/${s.docOverflow.iw}`) };
+  }));
+}
+async function p6d(vp, scheme) {
+  const route = routeOf('nl-head-to-head'); const key = `P6d|nl-head-to-head|${vp.width}|${scheme}`;
+  await safe(key, () => visit(route, vp, scheme, 'P6d', async ({ page, meta }) => {
+    const first = await call(page, 'p6a', SEARCH_INPUT); const shows = await call(page, 'p6dShows', SEARCH_INPUT, Q);
+    // V4 correction 5 (review section 7 item 1): the rule means a pointer click into the field, then End. V2 used focus() + setSelectionRange(n, n), which puts the caret at the end before End is
+    // pressed, so End moved nothing and the browser had nothing to scroll into view; no user can place a caret by script. (P6c keeps focusEnd: it fills the field, and a fill leaves the caret at the end.)
+    await page.locator(SEARCH_INPUT).click(); await page.keyboard.press('End'); await page.waitForTimeout(300);
+    const s = await call(page, 'p6scroll', SEARCH_INPUT); const ov =await call(page, 'p6overlap', SEARCH_INPUT); const v = judgeScroll(s, Q, s.docOverflow); v.noOverlap = pf(!ov.length);
+    if (vp.width === 390) await selShot(page, SEARCH_INPUT, [`P6d__${build}__390__${scheme}`, `V-SD-06__${build}__390__${scheme}__search-submitted-question`], 40);
+    return { ...base(meta), q: Q, onLoad: first, wholeQuestionShownOutsideInput: shows, overlaps: ov, measured: s, ...report(key, v, `value=${s.value === Q} scrollWidth=${s.scrollWidth} clientWidth=${s.clientWidth} scrollLeft=${s.scrollLeft} clientHeight=${s.clientHeight} overlaps=[${ov}] pageScroll=${s.docOverflow.sw}/${s.docOverflow.iw} | recorded: whole question visible outside the input in [${shows}], state=${meta.state ? meta.state.ok : 'n/a'}`) };
+  }));
+}
+
+// P6x: a DIAGNOSTIC added beside the spec (run only when named in --probes, never by `all`). The P6d submitted-question page is a logging load and its budget is spent,
+// so the caret-to-end methods are compared on the AFLW-scope proxy of the same page (`/search?q=<q>&scope=aflw`: same SearchBox input with the server-set value, and
+// exactly the non-logging form isLoggingSearch accepts). It changes no spec rule; it shows whether the P6d result depends on HOW the caret is moved to the end.
+async function p6x(vp, scheme) {
+  const route = routeOf('search-aflw-empty'); const p = `/search?q=${encodeURIComponent(Q)}&scope=aflw`; const key = `P6x|aflw-proxy|${vp.width}|${scheme}`; const methods = {};
+  await safe(key, async () => {
+    const run = (name, act) => visit(route, vp, scheme, 'P6x', async ({ page, meta }) => {
+      const init = await call(page, 'p6scroll', SEARCH_INPUT); await act(page); await page.waitForTimeout(300);
+      const s = await call(page, 'p6scroll', SEARCH_INPUT); const lb = await page.evaluate(() => { const l = document.querySelector('[role="listbox"]'); return !!l && l.getClientRects().length > 0; });
+      methods[name] = { valueIsQ: s.value === Q, initScrollLeft: init.scrollLeft, scrollLeft: s.scrollLeft, scrollWidth: s.scrollWidth, clientWidth: s.clientWidth, reachesEnd: s.scrollLeft + s.clientWidth >= s.scrollWidth - 1, listboxOpen: lb, stateOk: meta.state ? meta.state.ok : null };
+    }, p);
+    await run('A-focus+setSelectionRange+End', async (page) => { await call(page, 'focusEnd', SEARCH_INPUT); await page.keyboard.press('End'); });
+    await run('B-click+End', async (page) => { await page.locator(SEARCH_INPUT).click(); await page.keyboard.press('End'); });
+    await run('C-focus+setSelectionRange-only', async (page) => { await call(page, 'focusEnd', SEARCH_INPUT); });
+    await run('D-click-only', async (page) => { await page.locator(SEARCH_INPUT).click(); });
+    const v = Object.fromEntries(Object.entries(methods).map(([k, x]) => [k.split('-')[0], pf(x.reachesEnd)]));
+    return { viewport: vp, path: p, methods, ...report(key, v, Object.entries(methods).map(([k, x]) => `${k}:scrollLeft=${x.scrollLeft}/${x.scrollWidth - x.clientWidth} listbox=${x.listboxOpen}`).join(' ')) };
+  });
+}
+
+// ---- main ---------------------------------------------------------------------------------------------------------------------------------------------------------
+(async () => {
+  browser = await chromium.launch();
+  fs.mkdirSync(outDir, { recursive: true });
+  const t0 = new Date().toISOString();
+  if (argv.includes('--precheck')) {
+    const res = await target.get('/grid-solver', { cookie: `afldb_beta=${betaCookie(env, 600)}; afldb_consent=declined` });
+    console.log(`PRECHECK ${build} /grid-solver anonymous-beta status=${res.status}`); await browser.close(); process.exit(res.status === 200 ? 0 : 1);
+  }
+  const both = (w) => SCHEMES.map((s) => [VP[w], s]);
+  const step = async (label, f) => { try { await f(); } catch (e) { const m = String(e && e.message ? e.message : e).split('\n')[0].slice(0, 200); notes.push(`STEP ${label}: ${m}`); console.log(`STEP ERROR ${label}: ${m}`); } };
+  if (want('P1a')) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P1a ${w} ${s}`, () => p1a(vp, s));
+  if (want('P1b')) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P1b ${w} ${s}`, () => p1b(vp, s));
+  if (want('P1c')) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P1c ${w} ${s}`, () => p1c(vp, s));
+  if (want('P2')) for (const rn of ['grid-default', 'grid-empty-axis']) {
+    for (const w of [390, 834]) for (const s of SCHEMES) await step(`P2 ${rn} ${w} ${s}`, () => p2(rn, [w], s, '', true));
+    await step(`P2 ${rn} 1440`, () => p2(rn, [1440], 'light', '', true));
+    await step(`P2 ${rn} sweep`, () => p2(rn, SWEEP[design], 'light', '|sweep'));
+    await step(`P2 ${rn} 360`, () => p2(rn, [360], 'light', '|observation-360'));
+  }
+  if (want('P3')) for (const w of [834, 390]) for (const [vp, s] of both(w)) await step(`P3 ${w} ${s}`, () => p3(vp, s));
+  if (want('P4')) for (const rn of ['compare-modern', 'compare-pre1965', 'grid-solved', 'players-default', 'match-16726-bv-full', 'ms-example-1', 'qm-rows-geelong', 'venue-mcg-p1']) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P4 ${rn} ${w} ${s}`, () => p4(rn, vp, s, 'P4', { stateShots: design === 'club-archive' && w === 390 && ['compare-modern', 'players-default', 'match-16726-bv-full'].includes(rn) }));
+  if (want('P4x') && design === 'club-archive') for (const [vp, s] of both(390)) await step(`P4x 390 ${s}`, () => p4('season-1964', vp, s, 'P4x'));
+  if (want('P5')) for (const rn of ['compare-pre1965', 'compare-modern']) { for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P5 ${rn} ${w} ${s}`, () => p5(rn, vp, s)); await step(`P5 ${rn} 1440`, () => p5(rn, VP[1440], 'light')); }
+  if (want('P6a') || want('P6b')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'light'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6a/b ${w} ${s}`, () => p6ab(VP[w], s)); }
+  if (want('P6c')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6c ${w} ${s}`, () => p6c(VP[w], s)); }
+  if (want('P6d')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6d ${w} ${s}`, () => p6d(VP[w], s)); }
+  if (wanted.includes('P6x')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6x ${w} ${s}`, () => p6x(VP[w], s)); }
+  if (want('P7')) for (const rn of ['ms-example-1', 'compare-modern', 'match-16726-bv-full', 'grid-solved']) for (const s of SCHEMES) await step(`P7 ${rn} ${s}`, () => p7(rn, s));
+  await browser.close();
+  const file = path.join(outDir, `probe-results.${build}.json`); let prev = { measured: {}, runs: [], images: [] };
+  try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first run */ }
+  const out = { build, design, tool: 'vr-probe.cjs', measured: { ...prev.measured, ...J }, runs: [...prev.runs, { start: t0, end: new Date().toISOString(), probes: wanted, passId: target.report().passId, telemetry: target.report(), notes }], images: [...new Set([...(prev.images || []), ...images])] };
+  fs.writeFileSync(file, JSON.stringify(out, null, 1));
+  const tel = target.report();
+  console.log(`vr-probe ${build} done: ${Object.keys(J).length} measurements, ${images.length} images, logging=${tel.logging} autocomplete=${tel.autocomplete} rscPrefetch=${tel.rscPrefetch} beacons=${tel.beacons} blocked=${tel.blocked.length} refused=${tel.refused.length}; notes=${notes.length}`);
+  for (const n of notes.slice(0, 12)) console.log(`NOTE ${n}`);
+})().catch((e) => { console.error('FAILED', e && e.stack); process.exit(1); });

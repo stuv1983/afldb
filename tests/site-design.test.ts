@@ -1061,6 +1061,141 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(wrap?.decls['white-space']).toBe('normal');
   });
 
+  // ISSUE-388 P5 visual review fixes FIX-1 to FIX-5 (13 Dec 2026; documentation/plans/PLAN-issue388-site-designs-REVIEW-p5-visual.md section 9,
+  // "Regression coverage. Static" items 1 to 5). Same `parseCss` helpers as the two cases above; each case names the finding it guards.
+  type SdRuleHit = { selector: string; media: string | null; decls: Record<string, string> };
+  const sdRuleHits = (file: SdFile, keep: (selector: string) => boolean): SdRuleHit[] => {
+    const hits: SdRuleHit[] = [];
+    parseCss(sdCss(file)).walkRules((rule) => {
+      const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+      const media = parent?.type === 'atrule' && parent.name === 'media' ? (parent.params ?? null) : null;
+      const decls: Record<string, string> = {};
+      rule.walkDecls((d) => {
+        decls[d.prop] = d.value.trim();
+      });
+      for (const selector of rule.selectors.map(sdNorm)) if (keep(selector)) hits.push({ selector, media, decls });
+    });
+    return hits;
+  };
+
+  it('FIX-1 (C-012, V-FR-07 b): Footy Record releases the grid board from max-content below 1000 px, page-scoped and outside .ds-fr-fit', () => {
+    const board = sdRuleHits('footy-record', (s) => s.includes("[data-ds-page='grid-solver']") && s.includes("[data-ds-table='board']"));
+    const table = board.find((h) => h.selector.endsWith('.ds-table'));
+    expect(table, 'a grid-solver board rule ending .ds-table').toBeTruthy();
+    expect(table?.decls['min-width']).toBe('0');
+    expect(table?.selector).not.toContain('.ds-fr-fit');
+    expect(table?.media).toBe('(max-width: 999.98px)');
+    const header = board.find((h) => h.selector.endsWith("tbody th[scope='row']"));
+    expect(header, 'a grid-solver board rule on tbody th[scope=row]').toBeTruthy();
+    expect(header?.decls['overflow-wrap']).toBe('anywhere');
+    expect(header?.selector).not.toContain('.ds-fr-fit');
+    expect(header?.media).toBe('(max-width: 999.98px)');
+  });
+
+  it('FIX-2 (C-012): Club Archive lets the grid board row question wrap below 900 px, page-scoped', () => {
+    const header = sdRuleHits('club-archive', (s) => s.includes('[data-ds-page="grid-solver"]') && s.includes('[data-ds-table="board"]') && s.endsWith('tbody th[scope="row"]'));
+    expect(header.length, 'one board row-header rule').toBe(1);
+    expect(header[0].decls['white-space']).toBe('normal');
+    expect(header[0].decls['min-width']).toBe('9rem');
+    expect(header[0].decls['overflow-wrap']).toBe('anywhere');
+    expect(header[0].media).toBe('(max-width: 899.98px)');
+  });
+
+  // FIX-3 (V-CA-02, V-VR-03): the pinned edge of a P5 table is at least 3:1 against every background a pinned table row can sit on.
+  const sdHex = (value: string): [number, number, number] => {
+    const m = /^#([0-9a-f]{6})$/i.exec(value.trim());
+    if (!m) throw new Error(`not a #rrggbb colour: ${value}`);
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const sdLuminance = ([r, g, b]: [number, number, number]): number => {
+    const lin = (c: number): number => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  };
+  const sdContrast = (a: string, b: string): number => {
+    const x = sdLuminance(sdHex(a));
+    const y = sdLuminance(sdHex(b));
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  /** Custom-property values declared by the rules whose selector list includes `selectorText` (last declaration wins). */
+  const sdTokenValues = (css: string, selectorText: string, where: 'top' | 'dark-media'): Record<string, string> => {
+    const values: Record<string, string> = {};
+    parseCss(css).walkRules((rule) => {
+      const parent = rule.parent;
+      const top = parent?.type === 'root';
+      const darkMedia = parent?.type === 'atrule'
+        && (parent as AtRule).name.toLowerCase() === 'media'
+        && /prefers-color-scheme:\s*dark/i.test((parent as AtRule).params);
+      if (where === 'top' ? !top : !darkMedia) return;
+      if (!rule.selectors.map(sdNorm).includes(selectorText)) return;
+      rule.walkDecls((d) => {
+        if (d.prop.startsWith('--')) values[d.prop] = d.value.trim();
+      });
+    });
+    return values;
+  };
+  const SD_EDGE_RULES = {
+    'footy-record': (s: string) => s.includes('.ds-fr-p5-page .ds-pinned-table') && (s.endsWith('[data-ds-pin]') || s.endsWith('.ds-th-pin')),
+    'club-archive': (s: string) => s.includes('[data-ds-page="grid-solver"]') && s.includes('.ds-table tbody th[scope="row"]') && !s.includes('[data-ds-table="board"]'),
+  } as const;
+  const SD_EDGE_BACKGROUNDS = ['--bg', '--bg-raised', '--bg-subtle', '--bg-hover'] as const;
+
+  it.each(['footy-record', 'club-archive'] as const)('FIX-3 (V-CA-02, V-VR-03): the %s P5 pinned-edge colour is at least 3:1 on every background, light and dark', (design) => {
+    const css = sdCss(design);
+    const prefix = sdPrefix(design);
+    const edge = sdRuleHits(design, SD_EDGE_RULES[design]).filter((h) => h.decls['box-shadow'] !== undefined);
+    expect(edge.length, `${design}: a P5 pinned-edge rule that sets box-shadow`).toBeGreaterThanOrEqual(1);
+    const schemes: Array<[string, Record<string, string>]> = [
+      ['light', sdTokenValues(css, prefix, 'top')],
+      ['stored dark', sdTokenValues(css, `:root[data-theme='dark'] ${prefix}`, 'top')],
+      ['system dark', sdTokenValues(css, `:root:not([data-theme='light']) ${prefix}`, 'dark-media')],
+    ];
+    for (const hit of edge) {
+      const token = /var\((--[\w-]+)\)\s*$/.exec(hit.decls['box-shadow'])?.[1];
+      expect(token, `${design}: the edge colour of "${hit.selector}" is a token`).toBeTruthy();
+      for (const [scheme, tokens] of schemes) {
+        for (const bg of SD_EDGE_BACKGROUNDS) {
+          expect(tokens[token as string], `${design} ${scheme}: ${token} is declared`).toBeTruthy();
+          expect(
+            sdContrast(tokens[token as string], tokens[bg]),
+            `${design} ${scheme}: ${token} (${tokens[token as string]}) against ${bg} (${tokens[bg]})`,
+          ).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it('FIX-5 (V-SD-06, V-VR-02): the Stats Desk P5 search placeholder sets var(--text-muted) at full opacity, outside any media query', () => {
+    const rules = sdRuleHits('stats-desk', (s) => s.includes('[data-ds-page="search"]') && s.includes('.ds-p5-searchbox') && s.endsWith('input[type="search"]::placeholder'))
+      .filter((h) => h.decls.color !== undefined);
+    expect(rules.length, 'one P5 search placeholder colour rule').toBe(1);
+    expect(rules[0].decls.color).toBe('var(--text-muted)');
+    expect(rules[0].decls.opacity).toBe('1');
+    expect(rules[0].media).toBeNull();
+  });
+
+  it('FIX-4 (V-CA-04): the three compare sources carry the one Leader sentence on both tables, and it never says "dash"', () => {
+    const sentence = '— under Leader means neither player leads: the two figures are level, or cannot be compared.';
+    expect(sentence).toContain('level');
+    expect(sentence).not.toMatch(/dash/i);
+    expect(sentence).not.toMatch(/shown as/i);
+    // the existing `dash` rule (site-design-capture-p4-tables.ts:420-423): no "— ... not rec", no "— means/=/is not recorded"
+    expect(/—/.test(sentence) && /not rec/i.test(sentence)).toBe(false);
+    expect(sentence).not.toMatch(/—\s*(means|=|is)\s+not\s+recorded/i);
+    for (const rel of [
+      'src/components/site-design/club-archive/pages/p5-compare-parts.tsx',
+      'src/components/site-design/footy-record/pages/fr-p5-compare.tsx',
+      'src/components/site-design/stats-desk/pages/sd-p5-compare.tsx',
+    ]) {
+      const source = sdRead(rel);
+      expect(source.split(sentence).length - 1, `${rel}: the sentence appears once`).toBe(1);
+      expect(source.split('caption={LEADER_NOTE}').length - 1, `${rel}: the career and the statistics table both take it as their caption`).toBe(2);
+    }
+  });
+
   // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a
   // card that is not itself positioned lets it escape and widen the page. Each design CSS file must therefore set
   // `position: relative` on every rule that makes a scroll region and on the season card container.

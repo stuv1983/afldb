@@ -1,0 +1,16 @@
+// deploy | V1a host prep builds and telemetry baseline summary
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+ISSUE-388 P5 targeted visual review, V1a host prep (13 Dec 2026 workstation time). Stamp S1 = 20261212T1956Z. Source HEAD 357d3acd21de423d268dc794e4aefaf5d30bc3c5.
+Bundle 0c75e90b..claude/issue-388-p5 sha256 d2509ca085c0ec2d025c4722673b7dfee154a85004cdd8055e82bc7a1737cb35 (equal on host).
+Kit /mnt/ssd/afldb-i388-p5-kit: all 25 .cjs/.sh sha256 equal p5/tools; kit-selfcheck.sh PASS on the host.
+Builds (one at a time, AFLDB_BUILD_WORKERS=4, node v22.23.2; disk avail before each: 477427560, 473714392, 468022868, 462538708 KB):
+  cand  /mnt/ssd/afldb-i388-p5-cand-20261212T1956Z  BUILD_ID 8MeSGDz179xkqPhFBswC_  HEAD 357d3acd  3.6G  build 19:59:38Z-20:04:19Z (4m41s)  cap 4  design db
+  fr    /mnt/ssd/afldb-i388-p5-fr-20261212T1956Z    BUILD_ID GOyAEHAGx4bEWyJ_KdMWL  HEAD 357d3acd  5.5G  build 20:05:14Z-20:10:56Z (5m42s)  cap 4  design footy-record
+  sd    /mnt/ssd/afldb-i388-p5-sd-20261212T1956Z    BUILD_ID 3ctAbANiuM1d7GwpXGQS4  HEAD 357d3acd  5.3G  build 20:11:51Z-20:17:16Z (5m25s)  cap 4  design stats-desk
+  ca    /mnt/ssd/afldb-i388-p5-ca-20261212T1956Z    BUILD_ID B2dMKQ61TkF4Rott8rs_H  HEAD 357d3acd  5.7G  build 20:18:10Z-20:23:54Z (5m44s)  cap 4  design club-archive
+Cand order checks: typecheck-before-build rc=0; direct next build without the record rc=1 (expected).
+Telemetry baseline (read-only, kit search-log-count.cjs through run.sh search-count --since), window start 2026-12-12T20:04:28Z, db afldb_dev:
+  tagged afldb-issue388-p5 = 0; taggedSince = 0; untagged since window start = 0 (null 0, other 0); all-time totalLog = 2294 (so all-time untagged 2294); healthSince 0; totalHealth 62.
+  Recount after all four builds at 20:24:15Z: identical (tagged 0, totalLog 2294, totalHealth 62).
+  Stored grid_solver.audience = public (updated_at 2026-12-10T04:56:41.454Z), read through search-count (gridAudience).
+End state: no server, no 389x listener, lock /mnt/ssd/afldb-i388-p5-build.lock absent, df /mnt/ssd 938G total, 455G used, 436G avail (52%).

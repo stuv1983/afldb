@@ -39,6 +39,10 @@ const board = (rows, cols) => Buffer.from(JSON.stringify({ rows: rows.map(([buil
 const COLS = [['played_in_decade', { decade: '1990' }], ['played_in_decade', { decade: '2000' }], ['played_in_decade', { decade: '2010' }]];
 const GRID_DEFAULT = board([['career_games_min', { games: '50' }], ['career_games_min', { games: '150' }], ['career_games_min', { games: '300' }]], COLS);
 const GRID_EMPTY_AXIS = board([['debuted_between', { from: '1', to: '1' }], ['career_games_min', { games: '150' }], ['career_games_min', { games: '300' }]], COLS);
+// V4 (13 Dec 2026, review FIX-1/FIX-2 regression coverage): a board whose row 1 is the catalogue's longest row question (src/search/grid-solver-spec.ts:286,
+// `single_game_stat_multi_club_min`, parameter keys stat, x, clubs; 69 characters with its parameters). Exported for the capture spec's long-row check; it is
+// NOT a route instance (not in P5, so the frame counts, instances.json and the routes self-test are unchanged) and it is not a /search URL (no logging).
+const GRID_LONG_ROW = board([['single_game_stat_multi_club_min', { stat: 'goals', x: '1', clubs: '2' }], ['career_games_min', { games: '150' }], ['career_games_min', { games: '300' }]], COLS);
 const MS = '/match-search?search=1';
 const MS_BOTH = `${MS}&club=collingwood,carlton&club_match=both`;
 // The reserved cold match ids (never loaded before E8) and the cold slugs live in instances.json; they are NOT route instances.
@@ -296,7 +300,7 @@ const locationOk = (r, loc) => {
   if (!loc) return false;
   try { const u = new URL(loc, 'http://loopback.invalid'); return `${u.pathname}${u.search}` === r.location; } catch { return false; }
 };
-module.exports = { loadNlFile, nlFileCandidates, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS };
+module.exports = { loadNlFile, nlFileCandidates, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS, GRID_LONG_ROW };
 
 if (require.main === module) {
   // node routes.cjs capture|full [group] [design]  -> one JSON line (shell use);  count-logging [group]  -> the number of logging instances

@@ -2731,7 +2731,15 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     left: 0;
     z-index: 1;
     background: var(--bg-raised);
-    box-shadow: 1px 0 0 var(--border);
+    box-shadow: 1px 0 0 var(--text-faint);
+  }
+
+  /* C-012 (AFLDB-ISSUE-388 P5 visual review, FIX-2): the grid board's row question is a `th[scope="row"]` that never wrapped, so a long
+     question pinned a column as wide as the region (471.59px in 356px at 390) and left no square to see. It now has a floor and wraps. */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] [data-ds-table="board"] .ds-table tbody th[scope="row"] {
+    min-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

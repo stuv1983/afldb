@@ -2835,6 +2835,27 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   vertical-align: top;
 }
 
+/* C-012 and V-FR-07 (b) (AFLDB-ISSUE-388 P5 visual review, FIX-1). The board table is `min-width: max-content` at every width, so a long
+   row question made the pinned first column as wide as the scroll region at 390 and left no square to see. Below 1000px the grid board is
+   released from max-content (the 1000px and over release is `.ds-fr-fit`, tests/site-design.test.ts pins that to the desktop query, so
+   this selector deliberately does not use it) and its row question may break anywhere. The board still scrolls in its region (ruling I-6). */
+@media (max-width: 999.98px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page='grid-solver'] [data-ds-table='board'] .ds-table {
+    min-width: 0;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page='grid-solver'] [data-ds-table='board'] .ds-table tbody th[scope='row'] {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* V-VR-03 (FIX-3): the pinned edge of a P5 table was `--border-strong` on `--bg`, 1.6:1 light and 2.24:1 dark. `--text-faint` is above 3:1
+   on every row and pinned background in both schemes (tests/site-design.test.ts reads the tokens). Page-scoped to the P5 pages. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page .ds-pinned-table [data-ds-pin],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page .ds-pinned-table .ds-th-pin {
+  box-shadow: 1px 0 0 var(--text-faint);
+}
+
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page .ds-fr-p5-square,
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page .ds-fr-p5-square-quiet {
   display: block;

@@ -27,6 +27,13 @@ type Comparison = PlayersCompareComparisonProps;
 type CareerRow = Comparison['careerRows'][number];
 type StatRow = Comparison['statRows'][number];
 
+/**
+ * The note both comparison tables carry (V-CA-04, ISSUE-388 P5 visual review FIX-4). The Leader column prints `—` for a tie and for a
+ * figure that cannot be compared (`leader()` in `src/app/players/compare/page.tsx`, unchanged), and the site footer says `—` means not
+ * collected; this sentence says what the mark means in this column. It is the same in all three designs and never calls the mark a "dash".
+ */
+const LEADER_NOTE = '— under Leader means neither player leads: the two figures are level, or cannot be compared.';
+
 /** The two pickers and the hidden `rel` and `basis` fields: Classic's `PlayerPicker`, unchanged, in a catalogue frame. */
 export function CompareForm({ aPlayer, bPlayer, rel, basis }: Pick<PlayersCompareDesignProps, 'rel' | 'basis'> & {
   aPlayer: PlayerProfile | null;
@@ -75,18 +82,19 @@ export function PlayersStrip({ a, b }: { a: PlayerProfile; b: PlayerProfile }) {
  * A comparison table whose cells can differ in kind from row to row (the career table's "Brownlow votes" row is a
  * Brownlow text cell, every other measure a statistic). `cells(row)` returns the columns for that row, same keys.
  */
-function RowKindTable<Row>({ id, head, rows, rowKey, cells, ariaLabel }: {
+function RowKindTable<Row>({ id, head, rows, rowKey, cells, ariaLabel, caption }: {
   id: string;
   head: readonly DsColumn<Row>[];
   rows: readonly Row[];
   rowKey: (row: Row) => string;
   cells: (row: Row) => readonly DsColumn<Row>[];
   ariaLabel: string;
+  caption?: ReactNode;
 }) {
   return (
     <div data-ds-table={id}>
       <div className="ds-table-block">
-        <DsCaptioned>
+        <DsCaptioned caption={caption}>
           <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
             <table className={DS_TABLE_CLASSES.table}>
               <thead>
@@ -122,6 +130,7 @@ export function CareerTable({ rows, aName, bName }: { rows: readonly CareerRow[]
     <RowKindTable
       id="career"
       ariaLabel="Career comparison"
+      caption={LEADER_NOTE}
       head={[measure, statA, statB, leader]}
       rows={rows}
       rowKey={(r) => r.label}
@@ -139,7 +148,7 @@ export function StatisticsTable({ rows, aName, bName }: { rows: readonly StatRow
     formattedStatCol('b', bName, (r) => source(r.fmtY), String),
     textCol('leader', 'Leader', (r) => <span className="ds-ca-muted">{r.leader}</span>),
   ];
-  return <HookedTable id="statistics" ariaLabel="Statistics comparison" columns={columns} rows={rows} rowKey={(r) => r.label} />;
+  return <HookedTable id="statistics" ariaLabel="Statistics comparison" columns={columns} rows={rows} rowKey={(r) => r.label} caption={LEADER_NOTE} />;
 }
 
 /** A strip of switch links (`Compare by`, `Show`): one row, the current link marked `aria-current`. */

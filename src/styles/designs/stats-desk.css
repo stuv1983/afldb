@@ -2708,3 +2708,10 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     font-size: 12px;
   }
 }
+
+/* V-SD-06 and V-VR-02 (AFLDB-ISSUE-388 P5 visual review, FIX-5): the P5 search box set no placeholder colour, so the browser default grey
+   was used and measured 3.55:1 in the stored dark scheme (4.5:1 required). The header and home fields set `var(--text-muted)` the same way. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}

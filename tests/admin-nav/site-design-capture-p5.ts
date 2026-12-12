@@ -1,6 +1,7 @@
 // tests | Playwright P5 capture passes for ISSUE-388 site designs
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 
 import { expect, test, type Browser, type BrowserContext, type Locator, type Page, type Request as PwRequest, type Response as PwResponse } from '@playwright/test';
@@ -39,7 +40,8 @@ import {
  * Outputs under AFLDB_E2E_EVIDENCE_DIR (<d> design, <w> viewport width):
  *   images/p5/<d>/<name>__<w>x<h>__<light|dark>[__<state>].png (+ region and element shots)
  *   capture-meta.p5.<d>.<w>.json   per frame: status, overflow probe, hydration verdict, request tag summary, logging loads, console errors
- *   p5-checks.<d>.<w>.json         sections frames, states-expected, e3-open, e5-scroll, parity, nl, e9, shell, placeholders, declared, open-list, journey, tray, gate, banner
+ *   p5-checks.<d>.<w>.json         sections frames, states-expected, e3-open, e5-scroll, parity, nl, e9, shell, placeholders, declared, open-list, journey, tray, gate, banner, long-row
+ *                                  (long-row, 390 run only: /grid-solver with the catalogue's longest row question at 390 and 834; no frame is saved)
  *   p5-telemetry.<d>.<w>.json      the kit's report (logging and autocomplete loads, refused, aborted, blocked, swallowed beacons) after each test
  * Assertions are soft, so a failing frame still produces evidence and the remaining frames run.
  */
@@ -72,6 +74,66 @@ const P5_NAMED: Record<string, string> = {
 const BANNER_ROUTE: P5Route = { name: 'search-none', path: '/search', audience: 'public', expect: 200, state: { kind: 'none' } };
 const isAutocomplete = (r: PwResponse): boolean => new URL(r.url()).pathname === '/api/search/autocomplete';
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e)).split('\n')[0].slice(0, 200);
+
+/**
+ * ISSUE-388 P5 visual review regression coverage (plan PLAN-issue388-site-designs-REVIEW-p5-visual.md section 9; findings C-012, V-FR-07 (b)). A wide scroll
+ * region that pins its first column must leave a window to read the rest in, and on the grid board the last-column squares must lie wholly in that window.
+ */
+const MIN_PIN_WINDOW = 120;
+type PinGeometry = {
+  pinned: number; pinRight: number | null; regionLeft: number; regionRight: number; window: number | null;
+  squares: Array<{ l: number; r: number }>; scrollLeft: number; max: number;
+};
+
+/**
+ * Runs in the page, on a scroll region already scrolled to the end. A pinned cell is sticky with a non-auto `left` (a sticky-top-only header pins nothing
+ * sideways). The region clips at its padding box, so its right edge is `rect.left + clientLeft + clientWidth` (the left border is part of the offset).
+ * Self-contained: Playwright serialises it.
+ */
+const readPinGeometry = (el: Element): PinGeometry => {
+  const cells = Array.from(el.querySelectorAll('th,td'));
+  const pinned = cells.filter((c) => {
+    const cs = getComputedStyle(c);
+    return cs.position === 'sticky' && cs.left !== 'auto';
+  });
+  const box = el.getBoundingClientRect();
+  const regionLeft = box.left + el.clientLeft;
+  const regionRight = regionLeft + el.clientWidth;
+  const pinRight = pinned.length > 0 ? Math.max(...pinned.map((c) => c.getBoundingClientRect().right)) : null;
+  const squares = Array.from(el.querySelectorAll('tbody tr'))
+    .map((tr) => (tr as HTMLTableRowElement).cells[(tr as HTMLTableRowElement).cells.length - 1])
+    .filter((c): c is HTMLTableCellElement => c !== undefined && !pinned.includes(c))
+    .map((c) => {
+      const r = c.getBoundingClientRect();
+      return { l: r.left, r: r.right };
+    });
+  return {
+    pinned: pinned.length, pinRight, regionLeft, regionRight, window: pinRight === null ? null : regionRight - pinRight, squares,
+    scrollLeft: el.scrollLeft, max: el.scrollWidth - el.clientWidth,
+  };
+};
+
+/** The problems of one scrolled-to-the-end region (an empty list passes). `board` adds the last-column squares rule. */
+const pinProblems = (g: PinGeometry, board: boolean): string[] => {
+  const problems: string[] = [];
+  if (g.pinned > 0 && g.window !== null && g.window < MIN_PIN_WINDOW) problems.push(`the window beside the pinned column is ${g.window.toFixed(1)} px, under ${MIN_PIN_WINDOW}`);
+  if (board) {
+    const lo = g.pinRight ?? g.regionLeft;
+    const out = g.squares.filter((s) => s.l < lo - 0.5 || s.r > g.regionRight + 0.5);
+    if (g.squares.length === 0) problems.push('no last-column square was found');
+    else if (out.length > 0) problems.push(`${out.length} of ${g.squares.length} last-column squares are not wholly inside ${lo.toFixed(1)} to ${g.regionRight.toFixed(1)}`);
+  }
+  return problems;
+};
+
+/** `GRID_LONG_ROW` of the host kit's routes.cjs (AFLDB_KIT_DIR, as `loadKit`): the catalogue's longest row question as row 1. It is not a route instance. */
+function gridLongRowToken(): string {
+  const dir = process.env.AFLDB_KIT_DIR;
+  if (!dir) throw new Error('AFLDB_KIT_DIR is not set: the long-row check reads GRID_LONG_ROW from the host kit routes.cjs (run.sh exports it)');
+  const token = (createRequire(join(dir, 'kit-loader.cjs'))('./routes.cjs') as { GRID_LONG_ROW?: unknown }).GRID_LONG_ROW;
+  if (typeof token !== 'string' || token === '') throw new Error('routes.cjs in the kit does not export GRID_LONG_ROW (V4 kit tool)');
+  return token;
+}
 
 function readDesignName(): string {
   const raw = process.env.AFLDB_E2E_DESIGN;
@@ -452,10 +514,14 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       });
       await o.page.waitForTimeout(200);
       expect.soft(result.after, `${route.name}: ${table} scrolls sideways inside its region (scrollLeft ${result.before} to ${result.after})`).toBeGreaterThan(result.before);
+      // C-012 / V-FR-07 (b) (visual review FIX-1, FIX-2): at the end of its scroll a pinned region keeps a window of 120 px or more, and on the board every last-column square lies wholly in it
+      const pin = await region.evaluate(readPinGeometry);
+      const pinFound = pinProblems(pin, table === 'board');
+      expect.soft(pinFound, `${route.name}: ${table} at maximum scroll keeps a readable window${table === 'board' ? ' and every last-column square inside it' : ''}`).toEqual([]);
       const file = join('images', 'p5', design, `${route.name}__${width()}x${d.viewport().height}__light__scrolled-${slug(table)}-${n}.png`);
       mkdirSync(join(d.evidenceDir(), dirname(file)), { recursive: true });
       await region.screenshot({ path: join(d.evidenceDir(), file), animations: 'disabled', caret: 'hide' });
-      moved.push({ table, ...result });
+      moved.push({ table, ...result, pin: { ...pin, squares: pin.squares.length, squaresOutside: pin.pinRight === null ? null : pin.squares.filter((s) => s.l < (pin.pinRight ?? 0) - 0.5 || s.r > pin.regionRight + 0.5).length }, pinProblems: pinFound });
     }
     record('e5-scroll', route.name, { regions: total, wide: wide.length, moved });
     if (wide.length > 0) await snap(o, { name: route.name, theme: 'light', state: 'tables-scrolled' }, { path: route.path, scrolledRegions: moved.length });
@@ -719,6 +785,45 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
         }
         expect.soft(gate.beta.status, 'the beta-cookie request answers 200 (stored audience public)').toBe(200);
         record('gate', 'grid-solver', { ...gate, navEntry, classic });
+      } finally {
+        await o.page.close();
+      }
+    });
+    if (width() === 390) await longRowCheck(browser);
+  }
+
+  /**
+   * C-012 / V-FR-07 (b) regression (visual review FIX-1, FIX-2): "a long row label leaves at least one square visible". Opens `/grid-solver?g=<GRID_LONG_ROW>`
+   * (the catalogue's longest row question as row 1; not a route instance, not a /search URL, so nothing is logged and no frame is saved), scrolls the board to
+   * its end at 390 and then, on the same page resized, at 834, and asserts softly: a window of 120 px or more beside the pinned column, and every last-column
+   * square wholly between the pinned column's right edge and the region's right edge. Runs once, in the 390 pass.
+   */
+  async function longRowCheck(browser: Browser): Promise<void> {
+    const route: P5Route = { name: 'grid-long-row', path: `/grid-solver?g=${gridLongRowToken()}`, audience: 'public', expect: 200 };
+    await withCtx(browser, 'light', async (ctx) => {
+      const o = await open(ctx, route);
+      try {
+        for (const size of [{ width: 390, height: d.viewport().height }, { width: 834, height: 1112 }]) {
+          await o.page.setViewportSize(size);
+          await d.settle(o.page);
+          const handle = await o.page.evaluateHandle(() => {
+            const wrapper = document.querySelector('[data-ds-table="board"]');
+            if (!wrapper) return null;
+            return wrapper.matches('[data-ds-scroll]') ? wrapper : (wrapper.querySelector('[data-ds-scroll]') ?? wrapper.closest('[data-ds-scroll]'));
+          });
+          const region = handle.asElement();
+          expect.soft(region, `${route.path.slice(0, 40)}: the board's scroll region exists at ${size.width}`).toBeTruthy();
+          if (!region) continue;
+          await region.scrollIntoViewIfNeeded();
+          await region.evaluate((el) => {
+            el.scrollLeft = el.scrollWidth - el.clientWidth;
+          });
+          await o.page.waitForTimeout(200);
+          const geo = await region.evaluate(readPinGeometry);
+          const found = pinProblems(geo, true);
+          expect.soft(found, `a long row label at ${size.width} leaves a window of at least ${MIN_PIN_WINDOW} px and every last-column square inside it`).toEqual([]);
+          record('long-row', String(size.width), { path: route.path, ...geo, squares: geo.squares.length, problems: found });
+        }
       } finally {
         await o.page.close();
       }
