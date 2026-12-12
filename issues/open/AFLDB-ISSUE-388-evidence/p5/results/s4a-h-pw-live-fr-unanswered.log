@@ -1,0 +1,17 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:footy-record] consent unanswered: banner placement on /seasons/1964 (4.2s)
+  ✓  2 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] consent unanswered: banner placement on /brownlow/2003 (3.0s)
+  ✓  3 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:869:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] consent unanswered: banner placement on /search (2.5s)
+  -  4 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:footy-record] consent unanswered: banner placement on /seasons/1964
+  -  5 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] consent unanswered: banner placement on /brownlow/2003
+  -  6 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:869:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] consent unanswered: banner placement on /search
+  ✓  7 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:footy-record] consent unanswered: banner placement on /seasons/1964 (3.1s)
+  ✓  8 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] consent unanswered: banner placement on /brownlow/2003 (2.6s)
+  ✓  9 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:869:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] consent unanswered: banner placement on /search (2.4s)
+
+  3 skipped
+  6 passed (21.6s)
+EXIT=0
+2026-12-12T02:29:54Z

@@ -1,0 +1,7 @@
+START 2026-12-12T03:40:38Z e1-css-bytes planned=1 phase=css-bytes
+css: cand 5 sheet(s) 33835/289066; base 5 sheet(s) 30179/242476; added 3656 transferred, 46590 decoded
+link counts: 147 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 13 routes with a different script-element or chunk count cand vs base: /seasons/1964 scripts 21/22 chunks 10/10; /seasons/1911 scripts 22/21 chunks 10/10; /clubs/footscray scripts 29/28 chunks 9/9; /clubs/kangaroos scripts 28/27 chunks 9/9; /coaches/josh-carr-243 scripts 11/15 chunks 5/5; /players/jack-dyer-6244 scripts 22/21 chunks 10/10; /records/after-the-siren scripts 17/19 chunks 9/9; /brownlow/2003 scripts 18/21 chunks 9/9; /brownlow/2026 scripts 19/21 chunks 9/9; /brownlow/1942 scripts 11/10 chunks 5/5; /honour-teams/not-a-team-zz scripts 10/9 chunks 5/5; /players/scott-pendlebury-11724 scripts 22/21 chunks 10/10
+telemetry: logging loads cand 0 base 0; refused 0
+EXIT=0
+2026-12-12T03:41:00Z

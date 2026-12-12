@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+K=/mnt/ssd/afldb-i388-p5-kit; cd $K
+for p in body seo; do for d in fr sd ca; do bash r2.sh e7-$p-$d 110 $p $d; echo "chain-e: $p $d done $(date -u +%FT%TZ)"; done; done
+echo CHAIN-E-DONE

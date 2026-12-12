@@ -1,0 +1,6 @@
+page.goto: net::ERR_FAILED at http://127.0.0.1:3893/search?q=most%20games%20without%20a%20final
+Call log:
+  - navigating to "http://127.0.0.1:3893/search?q=most%20games%20without%20a%20final", waiting until "load"
+
+EXIT=1
+2026-12-12T02:36:07Z

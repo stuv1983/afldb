@@ -1,0 +1,24 @@
+S4a2 builds on DEV host streamanator (loopback only, AFLDB_BUILD_WORKERS=4, one build at a time, new stamp 20261212T0308Z)
+Source: bundle of 0c75e90b..claude/issue-388-p5 (dispatch HEAD 11975436257073d28a467a4b5c756724f2990aa1), SHA-256 3178fe09b6011df4a7f4d636f2b196969ef0390278c595f749e8864d0e316cae, equal on workstation and host.
+Host kit tools sha256 equal to p5/tools on the workstation (every file compared before the run).
+
+label  workspace                                    BUILD_ID                 size   built (UTC end)        state
+base   /mnt/ssd/afldb-i388-p5-base-20261211T2203Z    7au7cmldm-6Oh1ITwAbNn    3.7G   (reused, 0c75e90b)    kept
+cand   /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z    DQpFToH1LdkVakLm82MOZ    4.7G*  2026-12-12T03:15:28Z  kept (Classic; typecheck-before-build rc=0, direct next build rc=1 as expected)
+fr     /mnt/ssd/afldb-i388-p5-fr-20261212T0308Z      w0APggD9YehVVhkYi_whW    5.7G*  2026-12-12T03:22:09Z  kept
+sd     /mnt/ssd/afldb-i388-p5-sd-20261212T0308Z      84nz3y08dDjo1Kf96dLZt    5.6G*  2026-12-12T03:28:42Z  kept
+ca     /mnt/ssd/afldb-i388-p5-ca-20261212T0308Z      -jy_38_4MvKfBjpE7CN5b    6.1G*  2026-12-12T03:35:25Z  kept
+kit    /mnt/ssd/afldb-i388-p5-kit                                             6.3M   kept (preserved ledgers: preserved-cand-20261211T2203Z, preserved-cand-20261211T2327Z)
+(* final du after the run, including test output; sizes right after each build were cand 3.6G, fr 5.5G, sd 5.3G, ca 5.7G)
+
+Route tables of cand, fr, sd and ca are IDENTICAL to base (run.sh routes).
+
+Deleted before the rebuild (old S4a workspaces, 2026-12-12 host UTC):
+  /mnt/ssd/afldb-i388-p5-cand-20261211T2327Z  4.7G  2026-12-12T03:07:11Z
+  /mnt/ssd/afldb-i388-p5-fr-20261211T2327Z    5.7G  2026-12-12T03:07:14Z
+  /mnt/ssd/afldb-i388-p5-sd-20261211T2327Z    5.6G  2026-12-12T03:07:18Z
+  /mnt/ssd/afldb-i388-p5-ca-20261211T2327Z    6.1G  2026-12-12T03:07:22Z
+Their p5/telemetry ledgers (679 logging lines), build-record.json and route-table.txt were first copied to
+/mnt/ssd/afldb-i388-p5-kit/preserved-cand-20261211T2327Z (484K); the E1-early ledger (206) stays in preserved-cand-20261211T2203Z.
+
+Disk /mnt/ssd after the run: 461G used / 430G free (52%).

@@ -1,0 +1,168 @@
+search-none                                classic       PASS status:200 ds-page:[] design:[] want:none state:ok(none)
+search-none                                footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(none)
+search-below-min                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(below-min)
+search-below-min                           footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(below-min)
+search-aflw-empty                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-none)
+search-aflw-empty                          footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(aflw-none)
+qm-bare-404                                classic       PASS status:404 ds-page:[] design:[] want:none
+qm-bare-404                                footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not search-qualifying-matches
+qm-malformed-404                           classic       PASS status:404 ds-page:[] design:[] want:none
+qm-malformed-404                           footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not search-qualifying-matches
+ms-examples                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-examples                                footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-example-1                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-1                               footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-example-2                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-2                               footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-example-3                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-3                               footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-example-4                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-4                               footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-filtered                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-filtered                                footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-no-result                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-no-result                               footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-error                                   classic       PASS status:200 ds-page:[] design:[] want:none
+ms-error                                   footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-notice                                  classic       PASS status:200 ds-page:[] design:[] want:none
+ms-notice                                  footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+ms-two-clubs                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-two-clubs                               footy-record  PASS status:200 ds-page:[match-search] design:[footy-record] want:match-search
+players-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+players-default                            footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-page-2                             classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-2                             footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-page-268-null-clubs                classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-268-null-clubs                footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-name-smith                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-name-smith                         footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-games-min-300                      classic       PASS status:200 ds-page:[] design:[] want:none
+players-games-min-300                      footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-club-season                        classic       PASS status:200 ds-page:[] design:[] want:none
+players-club-season                        footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-none-name                          classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-name                          footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-none-games                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-games                         footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-filter-error                       classic       PASS status:200 ds-page:[] design:[] want:none
+players-filter-error                       footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+players-sort-brownlow-asc                  classic       PASS status:200 ds-page:[] design:[] want:none
+players-sort-brownlow-asc                  footy-record  PASS status:200 ds-page:[players-index] design:[footy-record] want:players-index
+compare-pick                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pick                               footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-same                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-same                               footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-pre1965                            classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pre1965                            footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-modern                             classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern                             footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-modern-teammates                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-teammates                   footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-modern-opponents                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-opponents                   footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-modern-per-game                    classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-per-game                    footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-modern-best                        classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-best                        footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-cross-era                          classic       PASS status:200 ds-page:[] design:[] want:none
+compare-cross-era                          footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+compare-no-honours                         classic       PASS status:200 ds-page:[] design:[] want:none
+compare-no-honours                         footy-record  PASS status:200 ds-page:[players-compare] design:[footy-record] want:players-compare
+match-4866-pre1965                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-4866-pre1965                         footy-record  PASS status:200 ds-page:[match] design:[footy-record] want:match
+match-2762-bv-null-stats                   classic       PASS status:200 ds-page:[] design:[] want:none
+match-2762-bv-null-stats                   footy-record  PASS status:200 ds-page:[match] design:[footy-record] want:match
+match-16726-bv-full                        classic       PASS status:200 ds-page:[] design:[] want:none
+match-16726-bv-full                        footy-record  PASS status:200 ds-page:[match] design:[footy-record] want:match
+match-16838-grand-final                    classic       PASS status:200 ds-page:[] design:[] want:none
+match-16838-grand-final                    footy-record  PASS status:200 ds-page:[match] design:[footy-record] want:match
+match-9524-draw                            classic       PASS status:200 ds-page:[] design:[] want:none
+match-9524-draw                            footy-record  PASS status:200 ds-page:[match] design:[footy-record] want:match
+match-15973-null-attendance                classic       PASS status:200 ds-page:[] design:[] want:none
+match-15973-null-attendance                footy-record  PASS status:200 ds-page:[match] design:[footy-record] want:match
+match-leading-zero-404                     classic       PASS status:404 ds-page:[] design:[] want:none
+match-leading-zero-404                     footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-zero-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+match-zero-404                             footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-trailing-text-404                    classic       PASS status:404 ds-page:[] design:[] want:none
+match-trailing-text-404                    footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-oversized-404                        classic       PASS status:404 ds-page:[] design:[] want:none
+match-oversized-404                        footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+match-unknown-404                          footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not match
+venue-mcg-p1                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p1                               footy-record  PASS status:200 ds-page:[venue-matches] design:[footy-record] want:venue-matches
+venue-mcg-p2                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p2                               footy-record  PASS status:200 ds-page:[venue-matches] design:[footy-record] want:venue-matches
+venue-mcg-last                             classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-last                             footy-record  PASS status:200 ds-page:[venue-matches] design:[footy-record] want:venue-matches
+venue-victoria-park-p7                     classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p7                     footy-record  PASS status:200 ds-page:[venue-matches] design:[footy-record] want:venue-matches
+venue-victoria-park-p8-all-null-crowd      classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p8-all-null-crowd      footy-record  PASS status:200 ds-page:[venue-matches] design:[footy-record] want:venue-matches
+venue-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+venue-unknown-404                          footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not venue-matches
+grid-default                               classic       PASS status:200 ds-page:[] design:[] want:none
+grid-default                               footy-record  PASS status:200 ds-page:[grid-solver] design:[footy-record] want:grid-solver
+grid-solved                                classic       PASS status:200 ds-page:[] design:[] want:none
+grid-solved                                footy-record  PASS status:200 ds-page:[grid-solver] design:[footy-record] want:grid-solver
+grid-empty-axis                            classic       PASS status:200 ds-page:[] design:[] want:none
+grid-empty-axis                            footy-record  PASS status:200 ds-page:[grid-solver] design:[footy-record] want:grid-solver
+grid-drilldown-p2                          classic       PASS status:200 ds-page:[] design:[] want:none
+grid-drilldown-p2                          footy-record  PASS status:200 ds-page:[grid-solver] design:[footy-record] want:grid-solver
+search-no-results                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(no-results)
+search-no-results                          footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(no-results)
+nl-player-career-single                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-career-single                    footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-player-career-list                      classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-career-list                      footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-player-game                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-game                             footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-player-season                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-season                           footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-team-match                              classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-team-match                              footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-team-aggregate                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-team-aggregate                          footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-head-to-head                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-head-to-head                            footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-team-streak                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-team-streak                             footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-club-season                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-club-season                             footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-coach-record                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-coach-record                            footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-after-siren-event                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-after-siren-event                       footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-after-siren-player                      classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-after-siren-player                      footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-count                                   classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-count                                   footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-achievement-summary                     classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-achievement-summary                     footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+nl-family                                  classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-family                                  footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(nl-answer)
+unanswerable-yet                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(unanswerable)
+unanswerable-yet                           footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(unanswerable)
+unanswerable-plain                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(unanswerable)
+unanswerable-plain                         footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(unanswerable)
+legacy-player                              classic       PASS status:200 ds-page:[] design:[] want:none state:ok(legacy-player)
+legacy-player                              footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(legacy-player)
+legacy-club-draws-27                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(legacy-club)
+legacy-club-draws-27                       footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(legacy-club)
+legacy-club-minor-premiers-130             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(legacy-club)
+legacy-club-minor-premiers-130             footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(legacy-club)
+intent-matchup                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(intent)
+intent-matchup                             footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(intent)
+aflw-results-players                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-players                       footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(aflw-results)
+aflw-results-clubs                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-clubs                         footy-record  PASS status:200 ds-page:[search] design:[footy-record] want:search state:ok(aflw-results)
+qm-rows-geelong                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-rows)
+qm-rows-geelong                            footy-record  PASS status:200 ds-page:[search-qualifying-matches] design:[footy-record] want:search-qualifying-matches state:ok(qm-rows)
+qm-empty-brisbane-lions                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-empty)
+qm-empty-brisbane-lions                    footy-record  PASS status:200 ds-page:[search-qualifying-matches] design:[footy-record] want:search-qualifying-matches state:ok(qm-empty)
+qm-wrong-grain-404                         classic       PASS status:404 ds-page:[] design:[] want:none
+qm-wrong-grain-404                         footy-record  FAIL status:404 ds-page:[] design:[] want:frame, not search-qualifying-matches
+body-witness: 83 routes x 2 builds, 9 failing, 166 answered from the shared fetch cache
+EXIT=1

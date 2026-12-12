@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# S4a2 pass wrapper (host scratch): r2.sh <logname> <planned> <phase> [arg] [flag]   (env PASS=<pass id> optional)
+K=/mnt/ssd/afldb-i388-p5-kit; S=20261212T0308Z; BS=20261211T2203Z
+N="$1"; PL="$2"; shift 2
+mkdir -p $K/s4a2
+export AFLDB_P5_PLANNED_LOADS="$PL"
+[ -z "${PASS:-}" ] || export AFLDB_P5_PASS_ID="$PASS"
+echo "START $(date -u +%FT%TZ) $N planned=$PL phase=$*" > $K/s4a2/$N.log
+bash $K/run.sh $K $BS $S $S "$@" >> $K/s4a2/$N.log 2>&1; rc=$?
+echo "EXIT=$rc" >> $K/s4a2/$N.log; date -u +%FT%TZ >> $K/s4a2/$N.log
+exit $rc

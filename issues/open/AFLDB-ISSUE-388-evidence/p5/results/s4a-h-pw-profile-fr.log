@@ -1,0 +1,17 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored light: P4-I-1 (d) states, control, recaptures (11.2s)
+  ✓  2 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored dark: P4-I-1 (d) states, control, recaptures (10.8s)
+  ✓  3 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile Brownlow cells equal Classic (P4-I-1 (d)) (3.8s)
+  ✓  4 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored light: P4-I-1 (d) states, control, recaptures (2.9s)
+  ✓  5 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored dark: P4-I-1 (d) states, control, recaptures (2.8s)
+  -  6 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile Brownlow cells equal Classic (P4-I-1 (d))
+  ✓  7 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored light: P4-I-1 (d) states, control, recaptures (9.9s)
+  ✓  8 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored dark: P4-I-1 (d) states, control, recaptures (9.6s)
+  ✓  9 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile Brownlow cells equal Classic (P4-I-1 (d)) (3.7s)
+
+  1 skipped
+  8 passed (58.4s)
+EXIT=0
+2026-12-12T02:31:51Z

@@ -1,0 +1,43 @@
+S4a2 (scoped re-run after F-S4a-01..06) on the DEV host, loopback builds, HEAD 11975436, stamp 20261212T0308Z. Evidence summary.
+
+BUILD_IDS  base 7au7cmldm-6Oh1ITwAbNn | cand DQpFToH1LdkVakLm82MOZ | fr w0APggD9YehVVhkYi_whW | sd 84nz3y08dDjo1Kf96dLZt | ca -jy_38_4MvKfBjpE7CN5b
+
+E1 routes        PASS  cand, fr, sd, ca route tables IDENTICAL to base (s4a2-e-route-tables.txt)
+E1 html          FAIL (one MED, see F-S4a2-01): 177 routes, normalised HTML exact-equal on all 177 (links removed as declared); 139 EQUAL, 38 DIFFERENT only
+                 on the masked app/layout chunk gate (layout:false). The one differing module is the Club Archive nav module inside the Classic layout
+                 chunk: cand has `{"/brownlow":"/awards","/match-search":"/search"}`, base `{"/brownlow":"/awards"}` (commit 66b5e07f, F-S4a-02).
+                 layout chunk 34689 B cand vs 34661 B base (+28 B); error chunk 1320 B both, masked equal. Second run on the 38 differing instances: same 38,
+                 same single module. The flush-timing instance coach-josh-carr-zero-games was EQUAL this run.
+                 Files: s4a2-e-html-compare--html-compare.json, s4a2-e-html-compare-rerun--html-compare.json, s4a2-e-cand-vs-base-chunk-files.json/.txt
+E1 css-bytes     PASS (declared growth): cand adds 3656 transferred / 46590 decoded bytes (S4a: 3427 / 44270; the placeholder CSS adds 229 / 2320); link-count
+                 differences 0 of 147 routes; script-element count differences on 13 routes with chunk counts equal on all 13 (streaming noise, as S4a)
+E1 styles        PASS  candVsBase 798/798 equal; candVsP10 0/78 and baseVsP10 0/78 identical on both builds (next/font tokens, declared 6)
+                 (the Classic generic captures that feed styles and the Classic not-recorded file were produced by run.sh pw-classic: cand 6 passed, base 6 passed, NR 4 passed)
+E7.2 sdcheck     PASS 4 of 4 (cand, fr, sd, ca, each its own cold slug)
+E7.2 body        74 PASS / 9 FAIL per design: the same nine route-level 404 instances as S4a (F-S4a-09, accepted P4 R10-388-02 class)
+E7.5 seo         167 EQUAL / 9 DIFFERENT per design: the same nine 404 instances; every SEO field equal on the other instances
+E5               PASS  anonymous /grid-solver 307 to /beta?from=%2Fgrid-solver on all five builds, beta cookie 200; design attributes present, nav entry counts fr 2, sd 2, ca 1; audience public
+E4               PASS  17 of 17 NL subtrees EQUAL in fr, sd and ca (HTTP helper over the e7 fetch cache, one clientRef input each; no requests)
+E3/E6/E7.3       pw-live fr 33 passed / 2 failed, sd 35 / 1, ca 33 / 2: the only soft failures are 85 messages "the NL answer section equals Classic's"
+                 (fr 34, sd 17, ca 34), all on the per-build server-action id (F-S4a2-02, harness). F-S4a-01..06 messages remaining: 0 each.
+E9               PASS  overflow fr/sd/ca 183 loads each, 0 sideways, 0 wrong state; frfit 88 logging loads, 0 failures; all placeholders fit at every width (0 not fitting of 575/64/575 measures per design)
+Banner (/search, 1440 and 390, consent unanswered): 4 passed in each design (run because F-S4a-01 changed the /search form at 390)
+Not re-run: pw-profile, pw-404, classic-font-check, overflow cand (nothing in the fix touches what they test)
+
+TELEMETRY  (planned load count set before each logging pass; windows are host UTC)
+  html all            planned 44  ledger 44  DB 44   equal   (03:37:00Z window)
+  html rerun, css-bytes, pw-classic generic captures, grid-gate, overflow x3: planned 1, 0 logging loads
+  frfit               planned 88  ledger 88  DB 88   equal   (03:57:00Z window)
+  e7 body/seo         planned 110 ledger 110 DB 110  equal   (04:07:50Z window)
+  pw-classic NR       planned 22  ledger 22  DB 22   equal   (04:12:30Z window)
+  pw-live fr+sd+ca    planned 94 each, ledger 94 each (282), DB 282 equal (04:50:00Z window; three passes ran concurrently, DB equality is for the window)
+  banner x3           0 logging loads, DB 0
+  this run            ledger 546 = DB 546 (since 03:00:00Z); untagged 0, health events 0, references 0
+  whole P5 window since 2026-12-11T22:08:00Z: preserved ledgers 206 + 679 + this run 546 = 1431 = DB tagged 1431 (s4a2-h-window-whole.json)
+  rsc-prefetch lines (separate, not logging): 108 this run (296 whole window); no 53300 or connection error in any server log
+
+FINDINGS
+  F-S4a2-01 MED  Classic app/layout chunk +28 B (see E1 html). Plan P5-I-17 and P4-E1-LAYOUT require the bytes reported to the owner before acceptance.
+  F-S4a2-02 LOW  (b) harness: tests/site-design-parity/p5-classic.ts normaliseNl (lines 28-37) has no server-action-id mask; now that nlSection finds the section (F-S4a-06 fix)
+                 the equality compare fails on `$ACTION_ID_<hash>` which differs between any two builds.
+  F-S4a2-03 INFO placeholder margins at 390 are thin: fr 3.0 px (/search search box), ca 2.0 px (/search header search), sd 13.4 px; all fit.

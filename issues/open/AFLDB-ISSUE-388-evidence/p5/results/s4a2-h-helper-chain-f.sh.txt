@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+K=/mnt/ssd/afldb-i388-p5-kit; cd $K
+date -u +%FT%TZ > s4a2/pwlive-start.txt
+for d in fr sd ca; do (bash r2.sh pw-live-$d 94 pw-live $d; echo "chain-f: pw-live $d done $(date -u +%FT%TZ)") & sleep 20; done
+wait
+echo CHAIN-F-DONE

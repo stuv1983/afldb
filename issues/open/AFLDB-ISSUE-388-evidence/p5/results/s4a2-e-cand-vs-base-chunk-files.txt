@@ -1,0 +1,7 @@
+cand /error.js                      1320 B sha256 bc838e409783 (error-f9a54c44b16b2f33.js)
+cand /layout.js                    34689 B sha256 e9064af0dda5 (layout-60dbe79a579dc454.js)
+base /error.js                      1320 B sha256 e3d619b776a1 (error-292e2957a56c1e75.js)
+base /layout.js                    34661 B sha256 e5f008fa2df0 (layout-c4d9dfafcfe1aa10.js)
+  ONLY CAND /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l="club-archive",t=["/clubs","/seasons","/players","/draft","/records","/venues"],n=["/aflw/clubs","/aflw/seasons","/aflw/players","/aflw/venues"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi
+  ONLY BASE /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l="club-archive",t=["/clubs","/seasons","/players","/draft","/records","/venues"],n=["/aflw/clubs","/aflw/seasons","/aflw/players","/aflw/venues"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi
+html-compare --chunk-files: 2 cand chunks, 2 base chunks, masked module gate DIFFERENT: /layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)

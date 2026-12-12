@@ -1,0 +1,139 @@
+
+Running 30 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (5.4m)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (5.5m)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1246:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1249:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2138:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -   9 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  10 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:808:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  ✓  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (5.3m)
+  ✓  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (5.3m)
+  -  13 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  14 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  15 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1246:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  16 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1249:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -  17 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:2138:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -  18 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -  19 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  20 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:808:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  ✓  21 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (4.8m)
+  ✓  22 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (4.8m)
+  -  23 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  24 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  25 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1246:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  26 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1249:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -  27 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:2138:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -  28 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -  29 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  30 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:808:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture.spec.ts (11.0m)
+  Slow test file: [capture-834] › tests/admin-nav/site-design-capture.spec.ts (10.5m)
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture.spec.ts (9.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  24 skipped
+  6 passed (31.2m)
+
+Running 30 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (5.5m)
+  ✓   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (5.5m)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1246:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1249:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2138:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -   9 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  10 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:808:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  ✓  11 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (5.2m)
+  ✓  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (5.3m)
+  -  13 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  14 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  15 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1246:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  16 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1249:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -  17 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:2138:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -  18 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -  19 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  20 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:808:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  ✓  21 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (4.7m)
+  ✓  22 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1230:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (4.8m)
+  -  23 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  24 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1238:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  25 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1246:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  26 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1249:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -  27 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:2138:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -  28 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -  29 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  30 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:808:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture.spec.ts (11.0m)
+  Slow test file: [capture-834] › tests/admin-nav/site-design-capture.spec.ts (10.5m)
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture.spec.ts (9.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  24 skipped
+  6 passed (31.0m)
+
+Running 49 tests using 1 worker
+
+  ✓   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2146:7 › site design capture P2 (ISSUE-388) › [p2:classic] classic season-table not-recorded and zero cells (E6, Jack Dyer) (2.2s)
+  -   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:classic] routes, stored light: screenshots
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:classic] routes, stored dark: screenshots
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2172:9 › site design capture P2 (ISSUE-388) › [p2:classic] state system-dark on /
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2172:9 › site design capture P2 (ISSUE-388) › [p2:classic] state system-light on /
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2179:7 › site design capture P2 (ISSUE-388) › [p2:classic] state theme toggled on Martin Leslie
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2185:7 › site design capture P2 (ISSUE-388) › [p2:classic] state match-log empty (a season with no matches)
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2191:7 › site design capture P2 (ISSUE-388) › [p2:classic] states /draft/1986: category, Father-Son, no-result filter
+  -   9 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2202:7 › site design capture P2 (ISSUE-388) › [p2:classic] E4 journey from the home search box to the draft pick row
+  -  10 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2208:7 › site design capture P2 (ISSUE-388) › [p2:classic] E4 journey from the header search to the draft pick row
+  -  11 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2214:7 › site design capture P2 (ISSUE-388) › [p2:classic] E5 mobile season tables, Martin Leslie and Jack Dyer
+  -  12 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2234:7 › site design capture P2 (ISSUE-388) › [p2:classic] E6 not-recorded cells equal Classic (Jack Dyer)
+  -  13 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2261:7 › site design capture P2 (ISSUE-388) › [p2:classic] SD add to compare: tray 1 then 2
+  -  14 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2267:7 › site design capture P2 (ISSUE-388) › [p2:classic] E9 placeholder fit, CA 390 submit (V-2, V-4)
+  -  15 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2272:7 › site design capture P2 (ISSUE-388) › [p2:classic] V-1 observation: SD upper-case label glyph advances on / (1440)
+  -  16 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:classic] routes, stored light: frames and E3 checks
+  -  17 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:625:11 › site design capture P3 (ISSUE-388) › [p3:classic] routes, stored dark: frames and E3 checks
+  -  18 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:632:9 › site design capture P3 (ISSUE-388) › [p3:classic] E3 anchor /seasons/1964#round-5 is in view
+  -  19 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:638:9 › site design capture P3 (ISSUE-388) › [p3:classic] states: opponent selector, compare, empty filters
+  -  20 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:644:9 › site design capture P3 (ISSUE-388) › [p3:classic] E5 wide tables after a horizontal scroll (390)
+  -  21 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:651:9 › site design capture P3 (ISSUE-388) › [p3:classic] E4 and E6 club names, not-recorded cells, row order and Brownlow equal Classic
+  -  22 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:659:9 › site design capture P3 (ISSUE-388) › [p3:classic] E9 Club Archive round headings in the heading scale (390)
+  -  23 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:666:9 › site design capture P3 (ISSUE-388) › [p3:classic] consent unanswered: banner placement on /seasons/1964
+  ✓  24 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:673:9 › site design capture P3 (ISSUE-388) › [p3:classic] classic tables of the E4/E6 instances read for the design comparison (26.4s)
+  -  25 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:classic] routes, stored light: frames and E3 checks
+  -  26 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:classic] routes, stored dark: frames and E3 checks
+  -  27 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:classic] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view
+  -  28 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:classic] R9-388-04 filters land on their fragment, /brownlow carries the other form
+  -  29 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:classic] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides
+  -  30 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:classic] E5 wide tables after a horizontal scroll (390)
+  -  31 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:classic] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic
+  -  32 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:classic] E4 round asides equal Classic per row
+  -  33 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:classic] E4 cross-route aside: first-kick-goal row equals the profile honour
+  -  34 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:classic] E9 layout fit: scroll regions, figcaptions, placeholders
+  -  35 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:classic] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  36 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:classic] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  37 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:classic] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  38 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:classic] consent unanswered: banner placement on /brownlow/2003
+  ✓  39 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:classic] classic tables of the P4 instances read for the design comparison (1.2m)
+  -  40 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:824:11 › site design capture P5 (ISSUE-388) › [p5:classic] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell
+  -  41 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:824:11 › site design capture P5 (ISSUE-388) › [p5:classic] routes, stored dark: frames and E3 checks
+  -  42 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:832:9 › site design capture P5 (ISSUE-388) › [p5:classic] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties
+  -  43 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:839:11 › site design capture P5 (ISSUE-388) › [p5:classic] open-list frames (SearchBox typed, PlayerPicker), stored light
+  -  44 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:839:11 › site design capture P5 (ISSUE-388) › [p5:classic] open-list frames (SearchBox typed, PlayerPicker), stored dark
+  -  45 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:847:9 › site design capture P5 (ISSUE-388) › [p5:classic] stats-desk compare tray carries two players into /players/compare
+  -  46 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:854:9 › site design capture P5 (ISSUE-388) › [p5:classic] declared header-search journey: / to /search (tagged, paced, ledgered)
+  -  47 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:862:9 › site design capture P5 (ISSUE-388) › [p5:classic] /grid-solver anonymous: design body, nav entry, status equals Classic (E5)
+  -  48 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:869:9 › site design capture P5 (ISSUE-388) › [p5:classic] consent unanswered: banner placement on /search
+  ✓  49 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:876:9 › site design capture P5 (ISSUE-388) › [p5:classic] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison (5.2m)
+
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture-p5.ts (5.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  45 skipped
+  4 passed (6.9m)
+EXIT=0
+2026-12-12T01:40:55Z

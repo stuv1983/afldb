@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:club-archive] routes, stored light: screenshots (1.9s)
+  ✓  2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:club-archive] routes, stored dark: screenshots (1.8s)
+  ✓  3 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:club-archive] routes, stored light: screenshots (1.9s)
+  ✓  4 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:club-archive] routes, stored dark: screenshots (1.9s)
+  ✓  5 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:club-archive] routes, stored light: screenshots (1.9s)
+  ✓  6 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:2165:9 › site design capture P2 (ISSUE-388) › [p2:club-archive] routes, stored dark: screenshots (1.7s)
+
+  6 passed (14.8s)
+EXIT=0
+2026-12-12T02:33:58Z

@@ -1,0 +1,6811 @@
+{
+  "keys": 78,
+  "counts": {
+    "baseline": 78,
+    "cand": 798,
+    "base": 798,
+    "candBanner": 0
+  },
+  "candVsP10": {
+    "compared": 78,
+    "equal": 0,
+    "differing": {
+      "about__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "home__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1136px",
+          "right": "852px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "home__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1136px",
+          "right": "852px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "home__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "358px",
+          "right": "326px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.96)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "home__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "358px",
+          "right": "326px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.96)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "home__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "530px",
+          "right": "750.625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "height",
+          "left": "82.8438px",
+          "right": "41.4219px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "home__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "530px",
+          "right": "750.625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "height",
+          "left": "82.8438px",
+          "right": "41.4219px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "player__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "unmatched__1440x900__dark": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1104px",
+          "right": "820px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "unmatched__1440x900__light": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1104px",
+          "right": "820px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "unmatched__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "326px",
+          "right": "294px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.96)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "unmatched__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "326px",
+          "right": "294px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.96)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "unmatched__834x1112__dark": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "498px",
+          "right": "718.625px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "unmatched__834x1112__light": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "498px",
+          "right": "718.625px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ]
+    }
+  },
+  "baseVsP10": {
+    "compared": 78,
+    "equal": 0,
+    "differing": {
+      "about__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "about__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-login__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin-settings__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "admin__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "aflw__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "beta__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "club__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "home__1440x900__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1136px",
+          "right": "852px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "home__1440x900__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "1752.45px",
+          "right": "1927.72px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1136px",
+          "right": "852px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "home__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "358px",
+          "right": "326px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.96)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "home__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2793.25px",
+          "right": "2905.11px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "358px",
+          "right": "326px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.96)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "home__834x1112__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "530px",
+          "right": "750.625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "height",
+          "left": "82.8438px",
+          "right": "41.4219px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "home__834x1112__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "2342.17px",
+          "right": "2230.09px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "530px",
+          "right": "750.625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "height",
+          "left": "82.8438px",
+          "right": "41.4219px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "player__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "player__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "privacy__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "search-no-match__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__1440x900__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__1440x900__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__390x844__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__390x844__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__834x1112__dark": [
+        {
+          "missing": "left"
+        }
+      ],
+      "season__834x1112__light": [
+        {
+          "missing": "left"
+        }
+      ],
+      "unmatched__1440x900__dark": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1104px",
+          "right": "820px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "unmatched__1440x900__light": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "height",
+          "left": "59px",
+          "right": "82.5625px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "1104px",
+          "right": "820px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "unmatched__390x844__dark": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "326px",
+          "right": "294px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.96)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "unmatched__390x844__light": [
+        {
+          "sel": "html",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "height",
+          "left": "912.422px",
+          "right": "922.047px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "22.8px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "22.7969px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "326px",
+          "right": "294px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "126px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "40.1875px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "197.75px",
+          "right": "207.375px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.96)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.96)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "14px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "21px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ],
+      "unmatched__834x1112__dark": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 0 0 0 / 0.94)",
+          "right": "color(srgb 0.101961 0.0901961 0.0784314 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "498px",
+          "right": "718.625px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(68, 153, 255)",
+          "right": "rgb(216, 105, 85)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(0, 0, 0)",
+          "right": "rgb(26, 23, 20)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(68, 68, 68)",
+          "right": "rgb(66, 72, 76)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(238, 238, 238)",
+          "right": "rgb(234, 226, 214)"
+        }
+      ],
+      "unmatched__834x1112__light": [
+        {
+          "sel": "body",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": "body",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "body",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "body",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "body",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "body",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "background-color",
+          "left": "color(srgb 1 1 1 / 0.94)",
+          "right": "color(srgb 0.992157 0.980392 0.964706 / 0.94)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".site-header",
+          "prop": "border-bottom-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "line-height",
+          "left": "21.28px",
+          "right": "23.56px"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".brand",
+          "prop": "height",
+          "left": "21.2812px",
+          "right": "23.5625px"
+        },
+        {
+          "sel": "first h1",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": "first h1",
+          "prop": "width",
+          "left": "498px",
+          "right": "718.625px"
+        },
+        {
+          "sel": "first link",
+          "prop": "background-color",
+          "left": "rgb(0, 85, 204)",
+          "right": "rgb(140, 54, 38)"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": "first link",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": "first link",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": "first link",
+          "prop": "width",
+          "left": "124px",
+          "right": "132px"
+        },
+        {
+          "sel": "first link",
+          "prop": "height",
+          "left": "37.375px",
+          "right": "42.4375px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "background-color",
+          "left": "rgb(255, 255, 255)",
+          "right": "rgb(253, 250, 246)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "line-height",
+          "left": "16.8px",
+          "right": "18.6px"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "border-top-color",
+          "left": "rgb(204, 204, 204)",
+          "right": "rgb(169, 159, 144)"
+        },
+        {
+          "sel": ".site-footer",
+          "prop": "height",
+          "left": "164.156px",
+          "right": "156.344px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-family",
+          "left": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "right": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "font-size",
+          "left": "13px",
+          "right": "15px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "line-height",
+          "left": "18.2px",
+          "right": "23.25px"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-top-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        },
+        {
+          "sel": ".tab-bar",
+          "prop": "border-bottom-color",
+          "left": "rgb(17, 17, 17)",
+          "right": "rgb(44, 40, 34)"
+        }
+      ]
+    }
+  },
+  "candVsBase": {
+    "compared": 798,
+    "equal": 798,
+    "differing": {}
+  },
+  "bannerVsNoBanner": {
+    "compared": 0,
+    "equal": 0,
+    "differing": {}
+  }
+}

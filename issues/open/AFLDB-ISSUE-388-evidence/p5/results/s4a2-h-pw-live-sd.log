@@ -1,0 +1,467 @@
+START 2026-12-12T04:50:34Z pw-live-sd planned=94 phase=pw-live sd
+
+Running 75 tests using 1 worker
+
+  -   1 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored light: frames and E3 checks
+  -   2 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored dark: frames and E3 checks
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (24.2s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] R9-388-04 filters land on their fragment, /brownlow carries the other form (23.8s)
+  ✓   5 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (30.3s)
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E5 wide tables after a horizontal scroll (390)
+  ✓   7 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic (245ms)
+  ✓   8 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 round asides equal Classic per row (18.2s)
+  ✓   9 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 cross-route aside: first-kick-goal row equals the profile honour (5.1s)
+  ✓  10 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E9 layout fit: scroll regions, figcaptions, placeholders (114ms)
+  -  11 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  12 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  13 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  14 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] consent unanswered: banner placement on /brownlow/2003
+  -  15 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] classic tables of the P4 instances read for the design comparison
+  ✘  16 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (6.5m)
+  ✓  17 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored dark: frames and E3 checks (6.2m)
+  ✓  18 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:835:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (27.5s)
+  ✓  19 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:842:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] open-list frames (SearchBox typed, PlayerPicker), stored light (4.7s)
+  ✓  20 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:842:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] open-list frames (SearchBox typed, PlayerPicker), stored dark (5.0s)
+  ✓  21 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:850:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] stats-desk compare tray carries two players into /players/compare (4.1s)
+  ✓  22 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:857:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] declared header-search journey: / to /search (tagged, paced, ledgered) (9.7s)
+  ✓  23 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:865:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] /grid-solver anonymous: design body, nav entry, status equals Classic (E5) (2.7s)
+  -  24 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:872:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] consent unanswered: banner placement on /search
+  -  25 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:879:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+  -  26 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored light: frames and E3 checks
+  -  27 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored dark: frames and E3 checks
+  ✓  28 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (21.8s)
+  ✓  29 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] R9-388-04 filters land on their fragment, /brownlow carries the other form (21.8s)
+  ✓  30 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (28.3s)
+  -  31 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E5 wide tables after a horizontal scroll (390)
+  -  32 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic
+  -  33 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 round asides equal Classic per row
+  -  34 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  35 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E9 layout fit: scroll regions, figcaptions, placeholders (123ms)
+  -  36 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  37 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  38 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  39 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] consent unanswered: banner placement on /brownlow/2003
+  -  40 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] classic tables of the P4 instances read for the design comparison
+  ✓  41 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (45.1s)
+  ✓  42 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored dark: frames and E3 checks (38.0s)
+  ✓  43 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:835:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (5.3s)
+  -  44 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:842:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] open-list frames (SearchBox typed, PlayerPicker), stored light
+  -  45 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:842:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] open-list frames (SearchBox typed, PlayerPicker), stored dark
+  ✓  46 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:850:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] stats-desk compare tray carries two players into /players/compare (4.2s)
+  -  47 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:857:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] declared header-search journey: / to /search (tagged, paced, ledgered)
+  -  48 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:865:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] /grid-solver anonymous: design body, nav entry, status equals Classic (E5)
+  -  49 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:872:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] consent unanswered: banner placement on /search
+  -  50 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:879:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+  -  51 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored light: frames and E3 checks
+  -  52 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] routes, stored dark: frames and E3 checks
+  ✓  53 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (17.8s)
+  ✓  54 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] R9-388-04 filters land on their fragment, /brownlow carries the other form (18.6s)
+  ✓  55 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (25.7s)
+  ✓  56 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E5 wide tables after a horizontal scroll (390) (127ms)
+  -  57 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic
+  -  58 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 round asides equal Classic per row
+  -  59 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  60 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] E9 layout fit: scroll regions, figcaptions, placeholders (127ms)
+  -  61 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  62 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  63 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  64 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] consent unanswered: banner placement on /brownlow/2003
+  -  65 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:stats-desk] classic tables of the P4 instances read for the design comparison
+  ✓  66 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (6.9m)
+  ✓  67 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored dark: frames and E3 checks (6.0m)
+  ✓  68 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:835:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (27.0s)
+  ✓  69 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:842:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] open-list frames (SearchBox typed, PlayerPicker), stored light (4.9s)
+  ✓  70 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:842:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] open-list frames (SearchBox typed, PlayerPicker), stored dark (4.9s)
+  ✓  71 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:850:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] stats-desk compare tray carries two players into /players/compare (3.6s)
+  ✓  72 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:857:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] declared header-search journey: / to /search (tagged, paced, ledgered) (9.7s)
+  ✓  73 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:865:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] /grid-solver anonymous: design body, nav entry, status equals Classic (E5) (2.9s)
+  -  74 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:872:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] consent unanswered: banner placement on /search
+  -  75 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:879:9 › site design capture P5 (ISSUE-388) › [p5:stats-desk] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+
+
+  1) [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell 
+
+    Error: /search?q=most%20games%20without%20a%20final: the NL answer section equals Classic's (first difference at 705 of 1449/1449: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals: the NL answer section equals Classic's (first difference at 4325 of 5069/5069: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=most%20goals%20in%20a%20Grand%20Final: the NL answer section equals Classic's (first difference at 1861 of 2605/2605: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=most%20uncontested%20possessions%20in%20a%20season: the NL answer section equals Classic's (first difference at 832 of 1576/1576: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008: the NL answer section equals Classic's (first difference at 788 of 1532/1532: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions: the NL answer section equals Classic's (first difference at 10811 of 11555/11555: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head: the NL answer section equals Classic's (first difference at 1310 of 2054/2054: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=richmond%27s%20longest%20winning%20streak: the NL answer section equals Classic's (first difference at 713 of 1457/1457: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season: the NL answer section equals Classic's (first difference at 1685 of 2429/2429: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=who%20coached%20Richmond: the NL answer section equals Classic's (first difference at 11969 of 12713/12713: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=goals%20after%20the%20siren%20to%20win: the NL answer section equals Classic's (first difference at 22717 of 23461/23461: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren: the NL answer section equals Classic's (first difference at 1919 of 2663/2663: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=how%20many%20coaches%20has%20Richmond%20had: the NL answer section equals Classic's (first difference at 753 of 1497/1497: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick: the NL answer section equals Classic's (first difference at 2996 of 3740/3740: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=biggest%20football%20families: the NL answer section equals Classic's (first difference at 1032 of 1776/1776: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=most%20rebound%2050s%20in%20a%20final: the NL answer section equals Classic's (first difference at 423 of 1173/1173: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error: /search?q=most%20goals%20in%20Q1%20by%20a%20player: the NL answer section equals Classic's (first difference at 416 of 1166/1166: design "e="hidden" name="$ACTION_ID_40cf014afcb628e005274a8b4d6182cf20385dd0d2"><input type="hidde" Classic "e="hidden" name="$ACTION_ID_404b3f550a597ad02d36db68e02bb045efa1d0e5a5"><input type="hidde")
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      430 |     expect.soft(want !== undefined, `${route.path}: the Classic NL section was read`).toBe(true);
+      431 |     if (got === null || want === undefined) return;
+    > 432 |     expect.soft(got === want, `${route.path}: the NL answer section equals Classic's (${got === want ? 'equal' : firstDiff(got, want)})`).toBe(true);
+          |                                                                                                                                           ^
+      433 |     record('nl', route.path, { kind, equal: got === want, length: got.length, firstDiff: got === want ? null : firstDiff(got, want) });
+      434 |   }
+      435 |
+        at nlCheck (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:432:139)
+        at deepChecks (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:413:26)
+        at visit (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:482:26)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:503:9
+        at withCtx (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:161:14)
+        at Object.framesPass (/mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:496:5)
+        at /mnt/ssd/afldb-i388-p5-cand-20261212T0308Z/repo/tests/admin-nav/site-design-capture-p5.ts:831:9
+
+    Error Context: test-results/site-design-capture-site-d-322ad-yout-placeholders-and-shell-capture-1440/error-context.md
+
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture-p5.ts (13.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:827:11 › site design capture P5 (ISSUE-388) › [p5:stats-desk] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell 
+  39 skipped
+  35 passed (32.9m)
+EXIT=1
+2026-12-12T05:23:32Z

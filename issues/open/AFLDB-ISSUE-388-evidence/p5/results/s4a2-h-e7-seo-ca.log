@@ -1,0 +1,180 @@
+START 2026-12-12T04:11:56Z e7-seo-ca planned=110 phase=seo ca
+search-none                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-none                                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+search-below-min                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-below-min                           club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+search-aflw-empty                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-aflw-empty                          club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+qm-bare-404                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-bare-404                                club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+qm-malformed-404                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-malformed-404                           club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+advanced-search-bare                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+advanced-search-bare                       club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+advanced-search-params                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+advanced-search-params                     club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+ms-examples                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-examples                                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+ms-example-1                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-1                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-example-2                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-2                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-example-3                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-3                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-example-4                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-example-4                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-filtered                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-filtered                                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-no-result                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-no-result                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-error                                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-error                                   club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-notice                                  classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-notice                                  club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-two-clubs                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-two-clubs                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+ms-past-end                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+ms-past-end                                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, follow
+players-default                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-default                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+players-page-2                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-page-2                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-page-268-null-clubs                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-page-268-null-clubs                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-past-end                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-past-end                           club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, follow
+players-name-smith                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-name-smith                         club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-games-min-300                      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-games-min-300                      club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-club-season                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-club-season                        club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-none-name                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-none-name                          club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-none-games                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-none-games                         club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-filter-error                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-filter-error                       club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+players-sort-brownlow-asc                  classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+players-sort-brownlow-asc                  club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+compare-pick                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-pick                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-same                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-same                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-pre1965                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-pre1965                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-teammates                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-teammates                   club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-opponents                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-opponents                   club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-per-game                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-per-game                    club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-modern-best                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-modern-best                        club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-cross-era                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-cross-era                          club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+compare-no-honours                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+compare-no-honours                         club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+match-4866-pre1965                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-4866-pre1965                         club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-2762-bv-null-stats                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-2762-bv-null-stats                   club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-16726-bv-full                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-16726-bv-full                        club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-16838-grand-final                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-16838-grand-final                    club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-9524-draw                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-9524-draw                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-15973-null-attendance                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-15973-null-attendance                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 2/2 [BreadcrumbList,SportsEvent] robots:noindex, nofollow
+match-leading-zero-404                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-leading-zero-404                     club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-zero-404                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-zero-404                             club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-trailing-text-404                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-trailing-text-404                    club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-oversized-404                        classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-oversized-404                        club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+match-unknown-404                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+match-unknown-404                          club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+venue-mcg-p1                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-mcg-p1                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, nofollow
+venue-mcg-p2                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-mcg-p2                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-mcg-last                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-mcg-last                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-victoria-park-p7                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-victoria-park-p7                     club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-victoria-park-p8-all-null-crowd      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-victoria-park-p8-all-null-crowd      club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 1/1 [BreadcrumbList] robots:noindex, follow
+venue-noncanonical-308                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-noncanonical-308                     club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+venue-unknown-404                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+venue-unknown-404                          club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+grid-default                               classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-default                               club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+grid-solved                                classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-solved                                club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+grid-empty-axis                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-empty-axis                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+grid-drilldown-p2                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+grid-drilldown-p2                          club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+search-no-results                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+search-no-results                          club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-career-single                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-career-single                    club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-career-list                      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-career-list                      club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-game                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-game                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-player-season                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-player-season                           club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-team-match                              classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-team-match                              club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-team-aggregate                          classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-team-aggregate                          club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-head-to-head                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-head-to-head                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-team-streak                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-team-streak                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-club-season                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-club-season                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-coach-record                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-coach-record                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-after-siren-event                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-after-siren-event                       club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-after-siren-player                      classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-after-siren-player                      club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-count                                   classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-count                                   club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-achievement-summary                     classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-achievement-summary                     club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+nl-family                                  classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+nl-family                                  club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+unanswerable-yet                           classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+unanswerable-yet                           club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+unanswerable-plain                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+unanswerable-plain                         club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+legacy-player                              classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+legacy-player                              club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+legacy-club-draws-27                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+legacy-club-draws-27                       club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+legacy-club-minor-premiers-130             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+legacy-club-minor-premiers-130             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+intent-matchup                             classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+intent-matchup                             club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+aflw-results-players                       classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+aflw-results-players                       club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+aflw-results-clubs                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+aflw-results-clubs                         club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, follow
+qm-rows-geelong                            classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-rows-geelong                            club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x1 jsonLd 0/0 [none] robots:noindex, nofollow
+qm-empty-brisbane-lions                    classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-empty-brisbane-lions                    club-archive  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex, nofollow
+qm-wrong-grain-404                         classic/base  EQUAL titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true
+qm-wrong-grain-404                         club-archive  DIFFERENT titles:true canonical:true robots:true h1:true jsonLd:true status:true location:true h1x0 jsonLd 0/0 [none] robots:noindex|noindex, nofollow
+seo-compare: 176 comparisons, 9 different, 171 answers from the shared fetch cache
+EXIT=1
+2026-12-12T04:11:57Z
