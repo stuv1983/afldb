@@ -1,0 +1,11 @@
+2026-12-12T09:28:38Z
+checkout dev-v2-main 216000d47d6c451b7788627ff2869c05275901d7
+current -> /home/arm/afldb-releases/releases/216000d47d6c-59UkLIDVmf1GHklNhqtij; BUILD_ID 59UkLIDVmf1GHklNhqtij; release.json {"schema":"afldb-release/1","id":"216000d47d6c-59UkLIDVmf1GHklNhqtij","revision":"216000d47d6c451b7788627ff2869c05275901d7","buildId":"59UkLIDVmf1GHklNhqtij","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-12T09:26:12.722Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24335,"peakBuildRssMb":2297,"phases":{"npmci":{"seconds":14,"minAvailableMb":26333,"peakRssMb":935},"build":{"seconds":363,"minAvailableMb":24335,"peakRssMb":2297}},"memTotalMb":32018,"memAvailableAtStartMb":27226,"swapTotalMb":8191,"buildLogSha256":"fb32a06933e8808a077fa598348c2e3c0435f494da42346941b8ebb0ce4f1ce8"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/166b4b319a513764.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"d509d15c3ce5eb2a091a6e665e05dbfc422512f3109aee9e2a0fd4cdee9029db","files":13052}}
+expected revision 216000d47d6c451b7788627ff2869c05275901d7: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=3691363 ExecMainStartTimestamp=Sat 2026-12-12 20:26:35 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":18}
+      2 x-afldb-worker: 1 x-afldb-build: 59UkLIDVmf1GHklNhqtij 
+      2 x-afldb-worker: 2 x-afldb-build: 59UkLIDVmf1GHklNhqtij 
+      2 x-afldb-worker: 3 x-afldb-build: 59UkLIDVmf1GHklNhqtij 
+      2 x-afldb-worker: 4 x-afldb-build: 59UkLIDVmf1GHklNhqtij 
+rc=0

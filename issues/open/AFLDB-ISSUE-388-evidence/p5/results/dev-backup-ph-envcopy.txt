@@ -1,0 +1,2 @@
+co/.env mode 600; equal to live: yes
+rc=0

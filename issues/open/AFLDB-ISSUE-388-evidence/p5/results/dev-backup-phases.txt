@@ -1,0 +1,9 @@
+ws 0
+dump 0
+pg-up 0
+verify 0
+pg-down 0
+envcopy 0
+timers 0
+state 0
+selftest 1 (p5-nl.json and instances.json missing from W/kit; copied), selftest 0

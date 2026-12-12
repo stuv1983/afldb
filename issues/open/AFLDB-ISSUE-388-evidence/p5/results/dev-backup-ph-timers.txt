@@ -1,0 +1,14 @@
+-- before the dump
+2026-12-12T09:16:38Z
+afldb-settle-afl-api: Sat 2026-12-12 05:06:48 AEDT inactive  next: Sun 2026-12-13 05:08:46 AEDT
+afldb-settle-afltables:  inactive  next: 
+afldb-email-intake:  inactive  next: 
+afldb-settle-afl-api-brownlow: Sat 2026-12-12 20:15:00 AEDT inactive  next: Sat 2026-12-12 20:20:00 AEDT
+rc=0
+-- after the verify
+2026-12-12T09:17:21Z
+afldb-settle-afl-api: Sat 2026-12-12 05:06:48 AEDT inactive  next: Sun 2026-12-13 05:08:46 AEDT
+afldb-settle-afltables:  inactive  next: 
+afldb-email-intake:  inactive  next: 
+afldb-settle-afl-api-brownlow: Sat 2026-12-12 20:15:00 AEDT inactive  next: Sat 2026-12-12 20:20:00 AEDT
+rc=0

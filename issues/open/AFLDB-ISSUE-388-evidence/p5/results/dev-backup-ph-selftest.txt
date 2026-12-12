@@ -1,0 +1,21 @@
+NOTE: first run (kit/ lacked p5-nl.json and instances.json, copied from /mnt/ssd/afldb-i388-p5-kit) failed in the routes self-test: 'REFUSE: p5-nl.json not found'; KIT-SELFCHECK FAIL rc=1. Second run below, after the copy:
+earlier-phase tag literal count: 0
+p5 tag literal outside lib-telemetry.cjs: ./dev-deploy-host.sh ./search-log-count.cjs ./run.sh ./search-log-cleanup.cjs ./serve.sh 
+header literal outside lib-telemetry.cjs and its self-test: 
+syntax: 20 shell and 34 node files checked
+PASS isLoggingSearch 15 cases (conservative on a repeated scope: scope=aflw&scope=afl counts as logging)
+PASS cluster target refuses isLoggingSearch URLs before sending; class, port, host and run-tag guards
+PASS cluster browser context aborts logging /search (navigation, prefetch), records each abort, sinks the beacon (204), blocks foreign origins
+PASS pacer default rules: 60 loads, gaps >= 2500 ms, at most 24 in any trailing 60 s
+PASS pacer window cap alone (no minimum gap): 25 at once, the 26th waits 60 s after the first
+PASS pacer: 10 concurrent callers serialise on the lock file, spacing kept, lock released
+PASS ledger: reservation and done lines, +10% budget refusal, run tag fixed on every HTTP request, autocomplete recorded apart from logging
+PASS F-002 _rsc prefetch: its own ledger kind (URL or RSC / Next-Router-Prefetch header), paced, not logging, not budgeted; cluster still refuses and aborts it; old ledgers reclassified by URL
+PASS F-003 settle rule: /search (any query) = load + document.fonts.ready + a fixed settle of at most 1 s; every other route keeps networkidle
+lib-telemetry self-test: 9 groups passed
+search-states self-test: 12 states pass (strict and non-strict), and the wrong-state cases fail as required
+routes self-test: p5 61, p5-nl 27, all 177 instances; page ids search,match-search,players-index,players-compare,match,venue-matches,grid-solver,search-qualifying-matches
+html-compare self-test: clientRef pre-step equalises two loads (2 occurrences replaced), layout and error chunk matcher finds 2 of 3 chunks, masked module gate: ids and action ids ignored, order ignored, an added module, a changed string or number, a removed empty module, a status, name or order change all differ; F-009 canonical renaming: parameter/local renames equal (INFO minifierNaming), a changed string, number, regex, template, key, property name, 3+ character global, structure or added module survives
+search-log-count self-test: reconcile equals the non-prefetch logging lines exactly (prefetch lines reported apart), db-below and db-above stop, db-above reports possible prefetch writes as context, an old ledger kind is reclassified
+KIT-SELFCHECK PASS
+rc=0

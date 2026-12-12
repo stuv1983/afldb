@@ -1,0 +1,5 @@
+before: {"at":"2026-12-12T09:29:04.198Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1749,"totalLog":4043,"totalHealth":61,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seo-compare: 155 comparisons, 0 different, 0 answers from the shared fetch cache
+after:  {"at":"2026-12-12T09:29:16.888Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1749,"totalLog":4043,"totalHealth":61,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA seo: nl_search_log +0 (any tag), app_health_events +0
+rc=0

@@ -1,0 +1,8 @@
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":46,"free":51}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=3697541,fd=21))
+rc=0
+{"candidate":{"repo":"<cand repo>","base":"http://127.0.0.1:3891"},"designs":{},"runTag":"afldb-issue388-p5","out":"/mnt/ssd/afldb-i388-p5-dev-20261212T0915Z/out/seo-cand","group":"all-nolog","cls":"loopback","telemetryDir":"/mnt/ssd/afldb-i388-p5-dev-20261212T0915Z/out/telemetry","passId":"seo-cand","cacheDir":"/mnt/ssd/afldb-i388-p5-dev-20261212T0915Z/out/fetch-cache-cand"}
+seo-compare: 155 comparisons, 0 different, 0 answers from the shared fetch cache
+rc=0

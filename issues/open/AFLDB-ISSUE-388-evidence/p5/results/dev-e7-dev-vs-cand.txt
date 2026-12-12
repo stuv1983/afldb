@@ -1,0 +1,2 @@
+dev-vs-cand: 155 routes, 155 equal, 0 different, 0 missing, 0 with a declared/state failure on either side; dev failures 0, cand failures 0; dev declaredLoopbackOnly 22, cand declaredLoopbackOnly 0
+rc=0
