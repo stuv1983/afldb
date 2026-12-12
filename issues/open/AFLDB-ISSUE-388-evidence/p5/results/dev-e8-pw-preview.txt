@@ -1,0 +1,13 @@
+
+Running 8 tests using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.3s)
+  ✓  2 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:325:7 › site design preview (P1a) › start (stats-desk): full load, banner active, preview document private and no-store, cookies recorded (1.8s)
+  ✓  3 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:359:7 › site design preview (P1a) › banner is also present on staff screens while Draft Mode is on, and they carry no design (957ms)
+  ✓  4 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:371:7 › site design preview (P1a) › Exit: full load, no banner, both cookies gone (953ms)
+  ✓  5 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:388:7 › site design preview (P1a) › claim expiry: a valid forged claim keeps the preview, an expired one shows "ended" after reload (1.7s)
+  ✓  6 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:426:7 › site design preview (P1a) › soft navigation after Exit to a page viewed in preview shows no witness (5.4 item 5) (2.4s)
+  ✓  7 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:460:7 › site design preview (P1a) › cross-origin replay of the start Server Action is refused and sets no preview cookie (566ms)
+  ✓  8 [site-design-preview] › tests/admin-nav/site-design-preview.spec.ts:530:7 › site design preview (P1a) › staff screens carry no design; unmatched /admin and /beta URLs 404 inside the Classic frame (2.5s)
+
+  8 passed (14.7s)

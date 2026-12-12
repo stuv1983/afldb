@@ -1,0 +1,4 @@
+waiting for server to shut down.... done
+server stopped
+listeners on 55492: 0
+rc=0

@@ -1,0 +1,77 @@
+{
+  "dev_cluster_3100": {
+    "at": "2026-12-12T09:29:16.757Z",
+    "runTag": "afldb-issue388-p5",
+    "failures": 0,
+    "comparisons": 155,
+    "okRoutes": 155,
+    "statusHistogram": {
+      "200": 132,
+      "307": 3,
+      "308": 5,
+      "404": 15
+    },
+    "declaredLoopbackOnly": [
+      "search-no-results",
+      "nl-player-career-single",
+      "nl-player-career-list",
+      "nl-player-game",
+      "nl-player-season",
+      "nl-team-match",
+      "nl-team-aggregate",
+      "nl-head-to-head",
+      "nl-team-streak",
+      "nl-club-season",
+      "nl-coach-record",
+      "nl-after-siren-event",
+      "nl-after-siren-player",
+      "nl-count",
+      "nl-achievement-summary",
+      "nl-family",
+      "unanswerable-yet",
+      "unanswerable-plain",
+      "legacy-player",
+      "legacy-club-draws-27",
+      "legacy-club-minor-premiers-130",
+      "intent-matchup"
+    ],
+    "sharedFetches": 0,
+    "telemetry": {
+      "cls": "cluster",
+      "port": "3100",
+      "planned": 0,
+      "refused": 0,
+      "aborts": 0,
+      "blocked": 0,
+      "logging": 0,
+      "autocomplete": 0,
+      "rscPrefetch": 0
+    }
+  },
+  "cand_loopback_3891": {
+    "at": "2026-12-12T09:29:54.788Z",
+    "runTag": "afldb-issue388-p5",
+    "failures": 0,
+    "comparisons": 155,
+    "okRoutes": 155,
+    "statusHistogram": {
+      "200": 132,
+      "307": 3,
+      "308": 5,
+      "404": 15
+    },
+    "declaredLoopbackOnly": [],
+    "sharedFetches": 0,
+    "telemetry": {
+      "cls": "loopback",
+      "port": "3891",
+      "planned": 0,
+      "refused": 0,
+      "aborts": 0,
+      "blocked": 0,
+      "logging": 0,
+      "autocomplete": 0,
+      "rscPrefetch": 0
+    }
+  }
+}

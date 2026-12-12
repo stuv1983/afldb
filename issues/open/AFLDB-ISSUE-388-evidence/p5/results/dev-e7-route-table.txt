@@ -1,0 +1,14 @@
+170 /mnt/ssd/afldb-i388-p5-dev-20261212T0915Z/out/release-route-table.txt
+release vs base: DIFFER
+170a171
+> 
+release vs cand: DIFFER
+170a171
+> 
+849783ce7e48fc4196d73dcbbc35ceb662515d2145ee6e2abf52eb4fa72d9e15  /mnt/ssd/afldb-i388-p5-dev-20261212T0915Z/out/release-route-table.txt
+1
+19:⚠ Compiled with warnings in 2.5s
+41:✓ Compiled successfully in 56s
+45:  Generating static pages using 1 worker (0/1519) ...
+release build.log route table (170 lines) vs loopback base route-table.txt (171 lines, one trailing blank line): IDENTICAL after the trailing newline
+release build.log route table (170 lines) vs loopback cand route-table.txt (171 lines, one trailing blank line): IDENTICAL after the trailing newline

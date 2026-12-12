@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-12T09:33:26.677Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": false,
+    "disabledAt": null,
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 95,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 95
+    },
+    {
+      "action": "admin.logout",
+      "n": 10
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 30
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 172
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": {
+    "expect": "after-reactivation",
+    "pass": true
+  }
+}
