@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "startedAt": "2026-12-12T00:01:56.405Z",
+    "mode": "self (base against base)",
+    "builds": {
+      "cand": {
+        "base": "http://127.0.0.1:3892",
+        "buildId": "7au7cmldm-6Oh1ITwAbNn"
+      },
+      "base": {
+        "base": "http://127.0.0.1:3892",
+        "buildId": "7au7cmldm-6Oh1ITwAbNn"
+      }
+    },
+    "fetch": [
+      {
+        "build": "cand",
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "at": "2026-12-12T00:01:56.454Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "coach-josh-carr-zero-games",
+        "status": 200,
+        "at": "2026-12-12T00:01:56.499Z",
+        "cache": null,
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    ],
+    "finishedAt": "2026-12-12T00:01:56.502Z",
+    "telemetry": {
+      "cand": {
+        "cls": "loopback",
+        "port": "3892",
+        "build": "base-b",
+        "tool": "html-compare",
+        "passId": "e1-html-self2",
+        "planned": 1,
+        "refused": [],
+        "aborts": [],
+        "blocked": [],
+        "beacons": 0,
+        "logging": 0,
+        "autocomplete": 0,
+        "rscPrefetch": 0
+      },
+      "base": {
+        "cls": "loopback",
+        "port": "3892",
+        "build": "base-a",
+        "tool": "html-compare",
+        "passId": "e1-html-self2",
+        "planned": 1,
+        "refused": [],
+        "aborts": [],
+        "blocked": [],
+        "beacons": 0,
+        "logging": 0,
+        "autocomplete": 0,
+        "rscPrefetch": 0
+      }
+    }
+  },
+  "summary": {
+    "routes": 1,
+    "failing": 1,
+    "linkCountsCandBase": [
+      "5/5"
+    ],
+    "routesWithChunkOrScriptDifference": [
+      "coach-josh-carr-zero-games"
+    ],
+    "routesWithLayoutMaskedDifference": [],
+    "routesWithLayoutMinifierNaming": [],
+    "layoutBytesInfoDistinct": [],
+    "routesInWrongState": [],
+    "loggingInstances": 0
+  },
+  "results": [
+    {
+      "name": "coach-josh-carr-zero-games",
+      "path": "/coaches/josh-carr-243",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "f32fb69abf9f66ea08df0febdaf631dceee9409367573aeb4c15fe68a540adea",
+        "normSha256": "b9d4426c5256a58d733bd1e4257a6e42442639a0380f0933d9d644a3018ad5cc",
+        "bytes": 27312,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 9,
+        "chunkCount": 5,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "3b80b4416fab99b6cefea28982eb8f49a62895676aef82bc0e91d51a298eb6ea",
+        "normSha256": "73c690e936fa49f0fd04a1f84563bdd3ba711721ea55bdc6f4d2b61c23433a56",
+        "bytes": 28544,
+        "stylesheetLinks": 5,
+        "fontPreloads": 0,
+        "scriptTags": 13,
+        "chunkCount": 5,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": false,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": -4,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": false,
+      "redirectOk": true,
+      "layoutEqual": true,
+      "layoutProblems": [],
+      "layoutNaming": [],
+      "layoutDiffs": [],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": {
+        "at": 541,
+        "cand": "d]\" async=\"\"></script><script src=\"/_next/static/[hashed]\" async=\"\"></script><meta name=\"next-size-adjust\" content=\"\"/><title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title><meta name=\"description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/><meta name=\"robots\" content=\"noind",
+        "base": "d]\" async=\"\"></script><script src=\"/_next/static/[hashed]\" async=\"\"></script><meta name=\"next-size-adjust\" content=\"\"/><script>(function(){try{var t=localStorage.getItem(\"afldb-theme\");if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}}catch(e){}})();</script><script>(function(){\ntry{\nvar ENDPOINT='/"
+      },
+      "ok": false
+    }
+  ]
+}

@@ -19,6 +19,9 @@
 //                              in createServerReference("...") are masked; the multisets of masked bodies are compared, an empty module counts like any other).
 //                              Raw bytes and SHA-256 per side are INFO only (layoutBytesInfo): two separately built workspaces never agree on them.
 //                              Any added, removed or changed module is a difference and is printed with the first 300 characters of its text.
+//                              F-009 SECOND LEVEL (only when the masked gate differs): each unmatched module's 1-2 character identifiers are renamed canonically in
+//                              first-appearance order (canonRename); a module equal after that is INFO "minifier naming" (rec.layoutNaming, chunk and modules listed),
+//                              one that still differs is a difference (MED for the orchestrator). Strings, regexes, numbers, `.prop`, object keys and 3+ char names stay.
 //   build cap (15.7)           the recorded AFLDB_BUILD_WORKERS of the two builds must be equal (build.sh writes p5/build-record.json) or the tool refuses
 //   telemetry                  both builds are paced loopback targets (lib-telemetry.cjs): logging /search loads are spaced, ledgered and tagged
 // Chunk counts come from the RAW html: distinct /_next/static/chunks/<name> files with the 16-hex content hash stripped.
@@ -74,26 +77,93 @@ function chunkPieces(text) {
   return [`head:${maskPiece(text.slice(0, open + 1))}`, ...text.slice(open + 1, tailAt).split(MODULE_SPLIT).map((m) => `module:${maskPiece(m)}`), `tail:${maskPiece(text.slice(tailAt))}`];
 }
 const countMap = (list) => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return m; };
-// Multiset comparison; the lists carry the first 300 characters of each module that has no partner on the other side.
+// ---- F-009 (orchestrator ruling, 12 Dec 2026): SECOND-LEVEL comparison, run only when the masked gate above reports a difference. -------------------------
+// The minifier chooses parameter and local names per build (`(e,a,n)` in one build, `(e,n,a)` in another). Within each module that has no partner after
+// masking, identifier tokens are renamed canonically in first-appearance order (a bijection per module, `§<k>`), then the multisets are compared again.
+// Untouched: string, template and regex literals, numbers, comments, property names after `.` (and `?.`), object-literal keys (an identifier before `:` that
+// follows `{` or `,`), reserved words, and EVERY identifier of 3+ characters (the minifier's mangled space is 1-2 characters, so a changed global or API name such as
+// `Math` against `Date` stays a difference). A difference that disappears is INFO "minifier naming"; a difference that survives is MED.
+const SHORT_RESERVED = new Set(['if', 'in', 'do', 'of', 'as']);
+const REGEX_AFTER_WORD = new Set(['return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete', 'void', 'throw', 'case', 'do', 'else', 'yield', 'await']);
+const NUM_RE = /(?:0[xX][\da-fA-F]+|0[bB][01]+|0[oO][0-7]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)n?/y;
+const IDENT_RE = /[A-Za-z_$][\w$]*/y;
+function canonRename(src) {
+  const names = new Map(); const n = src.length; let i = 0; let prev = ''; let prev2 = ''; let prevWord = '';
+  const emit = (ch) => { prev2 = prev; prev = ch; prevWord = ''; };
+  const quoted = (q) => { let j = i + 1; while (j < n && src[j] !== q) j += src[j] === '\\' ? 2 : 1; const t = src.slice(i, j + 1); i = j + 1; emit(q); return t; };
+  const template = () => {
+    let out = '`'; i += 1;
+    while (i < n) {
+      if (src[i] === '\\') { out += src.slice(i, i + 2); i += 2; } else if (src[i] === '`') { out += '`'; i += 1; break; }
+      else if (src[i] === '$' && src[i + 1] === '{') { out += '${'; i += 2; out += code(true); if (src[i] === '}') { out += '}'; i += 1; } }
+      else { out += src[i]; i += 1; }
+    }
+    emit('`'); return out;
+  };
+  const code = (inTemplate) => {
+    let out = ''; let depth = 0;
+    while (i < n) {
+      const c = src[i];
+      if (c === '"' || c === "'") { out += quoted(c); continue; }
+      if (c === '`') { out += template(); continue; }
+      if (c === '/' && src[i + 1] === '/') { let j = src.indexOf('\n', i); if (j < 0) j = n; out += src.slice(i, j); i = j; continue; }
+      if (c === '/' && src[i + 1] === '*') { let j = src.indexOf('*/', i + 2); j = j < 0 ? n : j + 2; out += src.slice(i, j); i = j; continue; }
+      if (c === '/' && (!/[\w$)\]]/.test(prev) || REGEX_AFTER_WORD.has(prevWord))) {   // a regular-expression literal: opaque
+        let j = i + 1; let inClass = false;
+        while (j < n && (inClass || src[j] !== '/')) { if (src[j] === '\\') j += 1; else if (src[j] === '[') inClass = true; else if (src[j] === ']') inClass = false; j += 1; }
+        j += 1; while (j < n && /[a-z]/.test(src[j])) j += 1;
+        out += src.slice(i, j); i = j; emit('/'); continue;
+      }
+      if (/\d/.test(c) || (c === '.' && /\d/.test(src[i + 1] || ''))) { NUM_RE.lastIndex = i; const m = NUM_RE.exec(src); out += m[0]; i += m[0].length; emit('0'); continue; }
+      if (/[A-Za-z_$]/.test(c)) {
+        IDENT_RE.lastIndex = i; const w = IDENT_RE.exec(src)[0]; i += w.length;
+        let k = i; while (k < n && src[k] === ' ') k += 1;
+        const property = prev === '.' && prev2 !== '.';
+        const key = src[k] === ':' && (prev === '{' || prev === ',');
+        if (w.length <= 2 && !SHORT_RESERVED.has(w) && !property && !key) { if (!names.has(w)) names.set(w, `§${names.size}`); out += names.get(w); } else out += w;
+        prev2 = prev; prev = 'a'; prevWord = w; continue;
+      }
+      if (c === '}' && inTemplate && depth === 0) return out;
+      if (c === '{') depth += 1; else if (c === '}') depth -= 1;
+      out += c; i += 1; if (c !== ' ' && c !== '\n') emit(c);
+    }
+    return out;
+  };
+  return code(false);
+}
+// Multiset comparison; the lists carry the first 300 characters of each module that has no partner on the other side. When masked bodies differ, the second
+// level (canonical identifier renaming) pairs the unmatched modules of the two sides: `minifierNaming` is true when EVERY difference disappears under it
+// (`equal` is then true and `namingModules` lists the renamed modules), otherwise `onlyCand` / `onlyBase` carry only what survives.
 function compareChunks(candText, baseText) {
   const a = chunkPieces(candText); const b = chunkPieces(baseText);
   const ca = countMap(a); const cb = countMap(b);
-  const onlyCand = []; const onlyBase = [];
-  for (const [k, n] of ca) for (let i = cb.get(k) || 0; i < n; i += 1) onlyCand.push(k.slice(0, 300));
-  for (const [k, n] of cb) for (let i = ca.get(k) || 0; i < n; i += 1) onlyBase.push(k.slice(0, 300));
-  return { equal: onlyCand.length === 0 && onlyBase.length === 0, modulesCand: a.length, modulesBase: b.length, onlyCand, onlyBase,
+  const unCand = []; const unBase = [];
+  for (const [k, n] of ca) for (let i = cb.get(k) || 0; i < n; i += 1) unCand.push(k);
+  for (const [k, n] of cb) for (let i = ca.get(k) || 0; i < n; i += 1) unBase.push(k);
+  const maskedEqual = unCand.length === 0 && unBase.length === 0;
+  let onlyCand = unCand.map((k) => k.slice(0, 300)); let onlyBase = unBase.map((k) => k.slice(0, 300)); const namingModules = [];
+  if (!maskedEqual) {
+    const canonBase = new Map(); for (const k of unBase) { const c = canonRename(k); if (!canonBase.has(c)) canonBase.set(c, []); canonBase.get(c).push(k); }
+    const leftCand = [];
+    for (const k of unCand) { const hit = canonBase.get(canonRename(k)); if (hit && hit.length) { const bk = hit.shift(); namingModules.push({ cand: k.slice(0, 120), base: bk.slice(0, 120) }); } else leftCand.push(k); }
+    onlyCand = leftCand.map((k) => k.slice(0, 300)); onlyBase = [...canonBase.values()].flat().map((k) => k.slice(0, 300));
+  }
+  const equal = onlyCand.length === 0 && onlyBase.length === 0;
+  return { equal, maskedEqual, minifierNaming: equal && !maskedEqual, namingModules, modulesCand: a.length, modulesBase: b.length, onlyCand, onlyBase,
     maskedSha256Cand: sha256(Buffer.from([...a].sort().join('\n'))), maskedSha256Base: sha256(Buffer.from([...b].sort().join('\n'))) };
 }
-// The gate for one page: the same chunk names in the same order, the same status, equal masked bodies. `c` and `b` are lists of { name, status, text }.
+// The gate for one page: the same chunk names in the same order, the same status, equal masked bodies (or equal after the F-009 canonical renaming, INFO
+// `naming`). `c` and `b` are lists of { name, status, text }.
 function layoutGate(c, b) {
-  const problems = []; const diffs = [];
+  const problems = []; const diffs = []; const naming = [];
   if (JSON.stringify(c.map((x) => x.name)) !== JSON.stringify(b.map((x) => x.name))) problems.push(`chunk names differ: cand [${c.map((x) => x.name).join(', ')}] base [${b.map((x) => x.name).join(', ')}]`);
   else for (let i = 0; i < c.length; i += 1) {
     if (c[i].status !== b[i].status) problems.push(`${c[i].name} status ${c[i].status}/${b[i].status}`);
     const d = compareChunks(c[i].text, b[i].text);
-    if (!d.equal) { diffs.push({ name: c[i].name, ...d }); problems.push(`${c[i].name}: masked modules differ (only cand ${d.onlyCand.length}, only base ${d.onlyBase.length})`); }
+    if (!d.equal) { diffs.push({ name: c[i].name, ...d }); problems.push(`${c[i].name}: masked modules differ and survive canonical renaming (only cand ${d.onlyCand.length}, only base ${d.onlyBase.length})`); }
+    else if (d.minifierNaming) naming.push({ name: c[i].name, modules: d.namingModules });
   }
-  return { equal: problems.length === 0, problems, diffs };
+  return { equal: problems.length === 0, problems, diffs, naming };
 }
 
 // 15.8: capture the clientRef UUID and replace every occurrence with one fixed token. A page with no clientRef input is returned unchanged.
@@ -152,8 +222,34 @@ if (process.argv[2] === '--self-test') {
   assert.equal(layoutGate([mk('/a/layout.js', 200, A), mk('/a/error.js', 200, B)], [mk('/a/error.js', 200, B), mk('/a/layout.js', 200, A)]).equal, false, 'order is part of the gate');
   assert.equal(layoutGate([mk('/a/layout.js', 200, A)], []).equal, false, 'a missing chunk is a difference');
   assert.equal(layoutGate([], []).equal, true, 'a page that references none is trivially equal');
+  // F-009: the second-level comparison. Same code, different minifier-chosen local names: masked-different, canonically equal (INFO, minifierNaming).
+  const wrapM = (list) => `(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[1],{${list.join(',')}},e=>{e.O(0,[2]),_N_E=e.O()}]);`;
+  const nm = (body) => `1:${body}`;
+  const M1 = nm('(e,a,n)=>{"use strict";let r=n(95155),l=[1,2].map(t=>t+a);var s=/a(b)\\//g,u=`x${r}y${l.length}`;a.d(e,{Foo:()=>l,bar:()=>s});return e.x?n:a}');
+  const M2 = nm('(e,n,a)=>{"use strict";let l=a(17267),r=[1,2].map(s=>s+n);var t=/a(b)\\//g,u=`x${l}y${r.length}`;n.d(e,{Foo:()=>r,bar:()=>t});return e.x?a:n}');
+  assert.notEqual(maskPiece(M1), maskPiece(M2), 'the masked texts differ (parameter and local names)');
+  const nmCmp = compareChunks(wrapM([M1, '2:()=>{}']), wrapM([M2, '2:()=>{}']));
+  assert.equal(nmCmp.equal, true, 'minifier naming only: equal after canonical renaming'); assert.equal(nmCmp.minifierNaming, true); assert.equal(nmCmp.maskedEqual, false);
+  assert.equal(nmCmp.namingModules.length, 1, 'exactly the one renamed module is listed'); assert.equal(nmCmp.onlyCand.length + nmCmp.onlyBase.length, 0);
+  const g9 = layoutGate([mk('/a/layout.js', 200, wrapM([M1]))], [mk('/a/layout.js', 200, wrapM([M2]))]);
+  assert.equal(g9.equal, true); assert.equal(g9.diffs.length, 0); assert.equal(g9.naming.length, 1); assert.equal(g9.naming[0].name, '/a/layout.js');
+  assert.equal(compareChunks(wrapM([M1]), wrapM([M1])).minifierNaming, false, 'identical masked bodies are not reported as naming');
+  const survive = (mut) => compareChunks(wrapM([M1]), wrapM([mut(M2)]));
+  assert.equal(survive((m) => m.replace('"use strict"', '"use sloppy"')).equal, false, 'a changed string literal survives renaming');
+  assert.equal(survive((m) => m.replace('n.d(e,', 'n.f(e,')).equal, false, 'a changed property name after a dot survives');
+  assert.equal(survive((m) => m.replace('Foo:', 'Fox:')).equal, false, 'a changed object-literal key survives');
+  assert.equal(survive((m) => m.replace('[1,2]', '[1,3]')).equal, false, 'a changed number survives');
+  assert.equal(survive((m) => m.replace('a(b)', 'a(c)')).equal, false, 'a changed regular-expression literal survives');
+  assert.equal(survive((m) => m.replace('y${', 'z${')).equal, false, 'a changed template literal text survives');
+  assert.equal(survive((m) => m.replace('return e.x?a:n}', 'return e.x?n:a}')).equal, false, 'a swapped use of two names (a different structure) survives');
+  assert.equal(survive((m) => m.replace('return e.x?a:n}', 'return e.x?a:a}')).equal, false, 'a collapsed name pattern survives');
+  assert.equal(survive((m) => m.replace('n.d(e', 'Math.d(e')).equal, false, 'a long (3+ character) name against a mangled one survives');
+  assert.equal(compareChunks(wrapM([nm('(e)=>{return Math.max(e)}')]), wrapM([nm('(t)=>{return Date.max(t)}')])).equal, false, 'a changed 3+ character global survives');
+  assert.equal(compareChunks(wrapM([M1]), wrapM([M2, '3:(e)=>{e.z=1}'])).equal, false, 'an added module survives next to a renamed one');
+  assert.equal(compareChunks(wrapM([M1, nm('(e)=>{e.q=1}')].map((m, i) => (i ? `2${m.slice(1)}` : m))), wrapM([M2, '2:(t)=>{t.q=1}'])).namingModules.length, 2, 'two renamed modules are both listed');
   console.log('html-compare self-test: clientRef pre-step equalises two loads (2 occurrences replaced), layout and error chunk matcher finds 2 of 3 chunks, '
-    + 'masked module gate: ids and action ids ignored, order ignored, an added module, a changed string or number, a removed empty module, a status, name or order change all differ');
+    + 'masked module gate: ids and action ids ignored, order ignored, an added module, a changed string or number, a removed empty module, a status, name or order change all differ; '
+    + 'F-009 canonical renaming: parameter/local renames equal (INFO minifierNaming), a changed string, number, regex, template, key, property name, 3+ character global, structure or added module survives');
   process.exit(0);
 }
 
@@ -172,12 +268,14 @@ if (process.argv[2] === '--chunk-files') {
   const g = layoutGate(c, b);
   const rep = { gate: 'masked module bodies (E1-early F-001)', equal: g.equal, problems: g.problems,
     layoutBytesInfo: { cand: c.map(({ name, file, bytes, sha256: h }) => ({ name, file, bytes, sha256: h })), base: b.map(({ name, file, bytes, sha256: h }) => ({ name, file, bytes, sha256: h })) },
-    chunks: g.diffs.length ? g.diffs : c.map((x, i) => ({ name: x.name, ...(({ modulesCand, modulesBase, maskedSha256Cand, maskedSha256Base }) => ({ modulesCand, modulesBase, maskedSha256Cand, maskedSha256Base }))(compareChunks(x.text, b[i] ? b[i].text : '')) })) };
+    minifierNaming: g.naming,
+    chunks: g.diffs.length ? g.diffs : c.map((x, i) => ({ name: x.name, ...(({ modulesCand, modulesBase, maskedSha256Cand, maskedSha256Base, minifierNaming, namingModules }) => ({ modulesCand, modulesBase, maskedSha256Cand, maskedSha256Base, minifierNaming, namingModules }))(compareChunks(x.text, b[i] ? b[i].text : '')) })) };
   if (outFile) fs.writeFileSync(outFile, JSON.stringify(rep, null, 2));
   for (const x of c) console.log(`cand ${x.name.padEnd(28)} ${String(x.bytes).padStart(6)} B sha256 ${x.sha256.slice(0, 12)} (${x.file})`);
   for (const x of b) console.log(`base ${x.name.padEnd(28)} ${String(x.bytes).padStart(6)} B sha256 ${x.sha256.slice(0, 12)} (${x.file})`);
   for (const d of g.diffs) { for (const t of d.onlyCand) console.log(`  ONLY CAND ${d.name}: ${t}`); for (const t of d.onlyBase) console.log(`  ONLY BASE ${d.name}: ${t}`); }
-  console.log(`html-compare --chunk-files: ${c.length} cand chunks, ${b.length} base chunks, masked module gate ${g.equal ? 'EQUAL' : `DIFFERENT: ${g.problems.join('; ')}`}`);
+  for (const nn of g.naming) console.log(`  INFO minifier naming ${nn.name}: ${nn.modules.length} module(s) differ only by identifier names: ${nn.modules.map((m) => m.cand.slice(0, 60)).join(' | ')}`);
+  console.log(`html-compare --chunk-files: ${c.length} cand chunks, ${b.length} base chunks, masked module gate ${g.equal ? 'EQUAL' : `DIFFERENT: ${g.problems.join('; ')}`}${g.naming.length ? ` (INFO minifier naming on ${g.naming.length} chunk(s))` : ''}`);
   process.exit(g.equal ? 0 : 1);
 }
 
@@ -262,7 +360,10 @@ async function main() {
     const gate = layoutGate(layouts.cand, layouts.base);   // E1-early F-001: names, order, status and MASKED module bodies; raw bytes are INFO only
     rec.layoutEqual = gate.equal;
     rec.layoutProblems = gate.problems;
+    rec.layoutNaming = gate.naming;   // F-009 INFO: modules equal only after canonical renaming (chunk and module listed)
     rec.layoutDiffs = gate.diffs.map((d) => ({ name: d.name, onlyCand: d.onlyCand, onlyBase: d.onlyBase }));
+    for (const d of gate.naming) { const key = `naming|${d.name}|${d.modules.map((m) => m.cand).join('|')}`;
+      if (!printedDiffs.has(key)) { printedDiffs.add(key); console.log(`  LAYOUT INFO minifier naming ${d.name}: ${d.modules.length} module(s) differ only by identifier names`); } }
     for (const d of gate.diffs) { const key = `${d.name}|${d.maskedSha256Cand}|${d.maskedSha256Base}`;
       if (!printedDiffs.has(key)) { printedDiffs.add(key); for (const t of d.onlyCand) console.log(`  LAYOUT ONLY CAND ${d.name}: ${t}`); for (const t of d.onlyBase) console.log(`  LAYOUT ONLY BASE ${d.name}: ${t}`); } }
     rec.clientRefCountsEqual = rec.cand.clientRef.occurrencesReplaced === rec.base.clientRef.occurrencesReplaced;
@@ -279,6 +380,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT, 'html-compare.json'), JSON.stringify({ meta, summary: { routes: results.length, failing, linkCountsCandBase: linkCounts,
     routesWithChunkOrScriptDifference: results.filter((r) => r.addedChunks !== 0 || r.addedScriptTags !== 0).map((r) => r.name),
     routesWithLayoutMaskedDifference: results.filter((r) => !r.layoutEqual).map((r) => r.name),
+    routesWithLayoutMinifierNaming: results.filter((r) => r.layoutNaming.length).map((r) => ({ name: r.name, chunks: r.layoutNaming.map((x) => x.name) })),
     layoutBytesInfoDistinct: [...new Set(results.flatMap((r) => ['cand', 'base'].flatMap((b) => r[b].layoutBytesInfo.map((l) => `${b} ${l.name} ${l.bytes} B ${l.sha256.slice(0, 12)}`))))].sort(),
     routesInWrongState: results.filter((r) => !r.stateOk).map((r) => ({ name: r.name, cand: r.cand.state.problems, base: r.base.state.problems })),
     loggingInstances: results.filter((r) => r.logging).length }, results }, null, 2));

@@ -4,6 +4,7 @@
 # ISSUE-388 P5: build ONE new disposable workspace on the DEV host (adapted 12 Dec 2026 from the P4 tool; every P2-P4 fix kept).
 # Usage: bash build.sh <label> <stamp> <sha> [<bundle-path>]
 #   label base -> the P5 base 0c75e90b (origin/main after P4), `npm run build` (design from the database: classic)
+#   label base2 -> the same 0c75e90b rebuilt under a new stamp (E1-mid same-source control: its app/layout and app/error chunks are compared with base's)
 #   label cand|pre -> the P5 candidate from the bundle, `npm run build` (classic), plus the R4-388-01 order checks
 #                 (E1-early on stubs, and again as E1-mid at a later SHA: a second `cand` build with its own stamp, R9-388-05)
 #   label fr|sd|ca -> P5 candidate, `AFLDB_SITE_DESIGN=<design> AFLDB_SITE_DESIGN_ALLOW_UNREADY=1 npm run build`
@@ -20,7 +21,7 @@ export NEXT_TELEMETRY_DISABLED=1
 export AFLDB_BUILD_WORKERS=4
 LABEL="${1:?label}"; STAMP="${2:?stamp}"; SHA="${3:?sha}"; BUNDLE="${4:-}"
 case "$LABEL" in
-  base) DESIGN="" ;;
+  base|base2) DESIGN="" ;;   # base2 = the E1-mid same-source control (F-001 ruling): 0c75e90b again, no server, compared with base, then deleted
   cand|pre) DESIGN="" ;;
   fr) DESIGN=footy-record ;;
   sd) DESIGN=stats-desk ;;

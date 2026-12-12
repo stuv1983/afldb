@@ -139,7 +139,8 @@ function loadNlFile(dir = __dirname) {
     }
     if (e.state.kind.startsWith('qm-') && logging) throw new Error(`p5-nl.json: ${e.name} (qualifying matches) must not be a logging URL`);
     const { name, path: p, pageId, full, ...rest } = e;
-    return [name, p, pageId || pageIdOf(p), { ...(full ? F : {}), ...rest, ...(e.state.kind === 'qm-empty' ? { seo: { h1: 'none', ...(e.seo || {}) } } : {}) }];
+    // S4a: a 404 entry (absentPageId) carries no body id, like the built-in qm-bare-404 and qm-malformed-404
+    return [name, p, e.absentPageId ? null : (pageId || pageIdOf(p)), { ...(full ? F : {}), ...rest, ...(e.state.kind === 'qm-empty' ? { seo: { h1: 'none', ...(e.seo || {}) } } : {}) }];
   });
 }
 
@@ -275,10 +276,13 @@ const BANNER = [{ name: 'search-none', path: '/search', audience: 'public', expe
 // `logging`, which the spec needs to assert the expected /search state and to pace logging loads.
 // group 'unmatched' (E7 item 4): only the P2 `unmatched` route. group 'all-no-route-404': `all` without the route-level 404 instances (absentPageId;
 // the P1a/P1b Classic routes test cannot pass the framework error shell). `design` drops a recapture that belongs to another design (onlyDesign).
+// S4a: group 'all-no-route-404-nolog' = 'all-no-route-404' without the logging NL instances. The generic (P1a) Classic capture makes its contexts with newCtx, not the kit's
+// telemetry factory, so a logging /search?q= load there would be tagged by the header but neither paced nor ledgered (the reconciliation would read db-above).
+const NO404 = new Set(['all-no-route-404', 'all-no-route-404-nolog']);
 const capture = (group, design) => (group === 'banner'
   ? BANNER
-  : pick(group === 'unmatched' ? 'p2' : group === 'all-no-route-404' ? 'all' : group)
-    .filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched') && (group !== 'all-no-route-404' || !r.absentPageId) && (!design || !r.onlyDesign || r.onlyDesign === design))
+  : pick(group === 'unmatched' ? 'p2' : NO404.has(group) ? 'all' : group)
+    .filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched') && (!NO404.has(group) || !r.absentPageId) && (group !== 'all-no-route-404-nolog' || !r.logging) && (!design || !r.onlyDesign || r.onlyDesign === design))
     .map((r) => {
       const o = { name: r.name, path: r.path, audience: r.audience, expect: r.expect, logging: r.logging };
       if (r.widths) o.widths = r.widths;
@@ -306,6 +310,8 @@ if (require.main === module) {
     for (const id of ['search', 'match-search', 'players-index', 'players-compare', 'match', 'venue-matches', 'grid-solver']) assert.ok(ids.has(id), `page id ${id}`);
     assert.ok(pick('p5').some((r) => r.absentPageId === 'search-qualifying-matches'), 'qualifying-matches covered (404 forms)');
     assert.equal(pick('p5').filter((r) => r.logging).length, 0, 'group p5 holds no logging instance');
+    assert.ok(capture('all-no-route-404').some((r) => r.logging) && !capture('all-no-route-404-nolog').some((r) => r.logging), 'the generic-capture group without logging has none');
+    assert.equal(capture('all-no-route-404-nolog').length, capture('all-no-route-404').filter((r) => !r.logging).length, 'nolog drops only the logging instances');
     assert.ok(pick('p5-nl').every((r) => r.logging === isLoggingSearch(r.path)));
     for (const r of pick('p5').filter((x) => x.pageId && !x.noCapture)) assert.ok(r.widths.includes(1440) && r.widths.includes(390), r.name);
     for (const id of ids) assert.equal(pick('p5all').filter((r) => r.pageId === id && r.widths && r.widths.includes(834)).length >= 1, true, `834 for ${id}`);

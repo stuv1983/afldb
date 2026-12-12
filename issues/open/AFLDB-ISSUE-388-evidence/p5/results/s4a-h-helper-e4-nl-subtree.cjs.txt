@@ -1,0 +1,57 @@
+'use strict';
+// S4a E4 scratch helper (host only, kit dir, not part of p5/tools): the NL answer subtree of each design equals the Classic candidate's, on EVERY NL instance, read from the
+// e7 shared fetch cache (anonymous, beta cookie, the same bodies body-witness and seo-compare compared). No request is sent, so nothing is logged.
+// Why a helper: the capture spec's own nlSection()/clientRefCount() (tests/site-design-parity/p5-classic.ts) locate the answer by the first `name="clientRef"` text,
+// which also occurs inside the inline autocomplete script on EVERY /search page (`document.querySelector('input[name="clientRef"]')`), so the spec cannot find the section.
+// Here the section is located from the real `<input ... name="clientRef"` element: from the last `<section class="section">` before it to the next `</section>`.
+// Normalisation = plan 15.8 (as normaliseNl in the spec) PLUS the server-action id mask the spec lacks (`$ACTION_ID_<hash>` differs per build): every occurrence of the clientRef UUID becomes one token, and React `_R_..._` ids are renumbered by first appearance.
+// usage: node e4-nl-subtree.cjs <cache-dir> <out.json>
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const path = require('node:path');
+const { pick } = require('./routes.cjs');
+const [dir, outFile] = process.argv.slice(2);
+const PORTS = { classic: 3891, 'footy-record': 3893, 'stats-desk': 3894, 'club-archive': 3895 };
+const body = (port, p) => {
+  const key = crypto.createHash('sha256').update(`http://127.0.0.1:${port}|${p}`).digest('hex').slice(0, 24);
+  const f = path.join(dir, `${key}.body`);
+  return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+};
+const INPUT = /<input\b[^>]*\bname="clientRef"[^>]*>/;
+function section(html) {
+  const m = INPUT.exec(html);
+  if (!m) return null;
+  const start = html.lastIndexOf('<section class="section">', m.index);
+  const end = html.indexOf('</section>', m.index);
+  return start < 0 || end < 0 ? null : html.slice(start, end + '</section>'.length);
+}
+function normalise(sec) {
+  const ref = /name="clientRef" value="([^"]*)"/.exec(sec)?.[1];
+  let out = ref ? sec.split(ref).join('00000000-0000-4000-8000-000000000000') : sec;
+  out = out.replace(/\$ACTION_ID_[0-9a-f]{40,}/g, '$ACTION_ID_X');   // the build's own server-action id (the frozen html normaliser strips it too); differs per build, not per page
+  const ids = new Map();
+  out = out.replace(/_R_[0-9a-z]+_/g, (id) => { if (!ids.has(id)) ids.set(id, `_R_${ids.size}_`); return ids.get(id); });
+  return out;
+}
+const inputs = (html) => (html.match(/<input\b[^>]*\bname="clientRef"[^>]*>/g) || []).length;
+const results = [];
+for (const r of pick('p5-nl').filter((x) => x.logging && x.state && (x.state.kind === 'nl-answer' || x.state.kind === 'unanswerable'))) {
+  const rec = { name: r.name, path: r.path.slice(0, 80), kind: r.state.kind };
+  const cl = body(PORTS.classic, r.path);
+  const cs = cl && section(cl);
+  rec.classic = { found: Boolean(cs), clientRefInputs: cl ? inputs(cl) : null, length: cs ? normalise(cs).length : null };
+  rec.designs = {};
+  for (const d of ['footy-record', 'stats-desk', 'club-archive']) {
+    const h = body(PORTS[d], r.path);
+    const s = h && section(h);
+    const eq = Boolean(cs && s && normalise(cs) === normalise(s));
+    rec.designs[d] = { found: Boolean(s), clientRefInputs: h ? inputs(h) : null, equal: eq, length: s ? normalise(s).length : null };
+    if (cs && s && !eq) { const a = normalise(cs); const b = normalise(s); let i = 0; while (i < a.length && a[i] === b[i]) i += 1; rec.designs[d].firstDiff = { at: i, classic: a.slice(Math.max(0, i - 60), i + 80), design: b.slice(Math.max(0, i - 60), i + 80) }; }
+  }
+  results.push(rec);
+}
+const summary = { instances: results.length, classicSectionFound: results.filter((r) => r.classic.found).length, oneInputEach: results.filter((r) => r.classic.clientRefInputs === 1 && Object.values(r.designs).every((d) => d.clientRefInputs === 1)).length,
+  equal: Object.fromEntries(['footy-record', 'stats-desk', 'club-archive'].map((d) => [d, results.filter((r) => r.designs[d].equal).length])) };
+fs.writeFileSync(outFile, JSON.stringify({ at: new Date().toISOString(), summary, results }, null, 1));
+console.log(JSON.stringify(summary));
+for (const r of results) console.log(`${r.name.padEnd(36)} classic:${r.classic.found ? r.classic.length : 'NOT FOUND'} inputs ${r.classic.clientRefInputs} | ${Object.entries(r.designs).map(([d, v]) => `${d}:${v.equal ? 'EQUAL' : 'DIFFERENT'}(${v.clientRefInputs})`).join(' ')}`);

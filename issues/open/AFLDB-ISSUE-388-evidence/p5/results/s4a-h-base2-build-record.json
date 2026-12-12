@@ -1,0 +1,10 @@
+{
+  "label": "base2",
+  "stamp": "20261211T2327Z",
+  "sha": "0c75e90b49e59e343c7210780cf9be35438eee1a",
+  "buildWorkers": 4,
+  "buildId": "ZbVL-H6KmKSf1aWy9twiY",
+  "design": "db",
+  "node": "v22.23.2",
+  "at": "2026-12-11T23:58:42.360Z"
+}

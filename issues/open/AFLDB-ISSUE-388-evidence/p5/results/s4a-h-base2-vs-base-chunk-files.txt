@@ -1,0 +1,8 @@
+cand /admin/layout.js               3356 B sha256 2032f32c58d7 (layout-8b07d8f47cb90d25.js)
+cand /error.js                      1320 B sha256 923cfc354593 (error-45ca14e5af78220a.js)
+cand /layout.js                    34663 B sha256 97f4b65611b7 (layout-7b53b763a120130f.js)
+base /admin/layout.js               3356 B sha256 d375bdbadd98 (layout-69b2774fdde601ad.js)
+base /error.js                      1320 B sha256 e3d619b776a1 (error-292e2957a56c1e75.js)
+base /layout.js                    34661 B sha256 e5f008fa2df0 (layout-c4d9dfafcfe1aa10.js)
+  INFO minifier naming /admin/layout.js: 4 module(s) differ only by identifier names: module:#:(e,a,n)=>{"use strict";Object.defineProperty(a,"__e | module:#:(e,a,n)=>{Promise.resolve().then(n.bind(n,#))} | module:#:(e,a,n)=>{"use strict";n.d(a,{AdminNav:()=>h});var  | module:#:(e,a,n)=>{"use strict";var r=n(#);n.o(r,"usePathnam
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate EQUAL (INFO minifier naming on 1 chunk(s))

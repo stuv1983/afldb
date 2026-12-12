@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-12T01:48:48.505Z",
+ "results": [
+  {
+   "build": "sd",
+   "port": "3894",
+   "mode": "anonymous (no cookie)",
+   "status": 307,
+   "location": "http://10.0.40.100:8090/beta?from=%2Fgrid-solver",
+   "dsPage": [],
+   "siteDesign": [],
+   "gridSolverNavEntries": 0
+  },
+  {
+   "build": "sd",
+   "port": "3894",
+   "mode": "beta cookie",
+   "status": 200,
+   "location": null,
+   "dsPage": [
+    "grid-solver"
+   ],
+   "siteDesign": [
+    "stats-desk"
+   ],
+   "gridSolverNavEntries": 2
+  },
+  {
+   "build": "sd",
+   "telemetryLogging": 0,
+   "refused": 0,
+   "blocked": 0
+  }
+ ]
+}

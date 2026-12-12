@@ -1,0 +1,116 @@
+{
+  "gate": "masked module bodies (E1-early F-001)",
+  "equal": true,
+  "problems": [],
+  "layoutBytesInfo": {
+    "cand": [
+      {
+        "name": "/admin/layout.js",
+        "file": "layout-8b07d8f47cb90d25.js",
+        "bytes": 3356,
+        "sha256": "2032f32c58d7c9953706d169eee314fc30bbf89b78938691c49372c6c29f4c29"
+      },
+      {
+        "name": "/error.js",
+        "file": "error-45ca14e5af78220a.js",
+        "bytes": 1320,
+        "sha256": "923cfc35459310f2346fa5476ccddc5dcfd9f1e5a4f33d58f6051f47fad05193"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-7b53b763a120130f.js",
+        "bytes": 34663,
+        "sha256": "97f4b65611b7987bb85cb09b07a963d0a92f022d8b6ea4f9acf35ebe997da6af"
+      }
+    ],
+    "base": [
+      {
+        "name": "/admin/layout.js",
+        "file": "layout-69b2774fdde601ad.js",
+        "bytes": 3356,
+        "sha256": "d375bdbadd980a35e7279733a3e8d299ba5df9e3e3b9ae61b0bba8e057d59bbb"
+      },
+      {
+        "name": "/error.js",
+        "file": "error-292e2957a56c1e75.js",
+        "bytes": 1320,
+        "sha256": "e3d619b776a1cfc9f7125acdd9cff243e23a1d9a2133d63851ca3ae8f68d982c"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-c4d9dfafcfe1aa10.js",
+        "bytes": 34661,
+        "sha256": "e5f008fa2df03c79e22365b6725cf4e3f3eac29c6052d8b1adc4e9944dc676a1"
+      }
+    ]
+  },
+  "minifierNaming": [
+    {
+      "name": "/admin/layout.js",
+      "modules": [
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";Object.defineProperty(a,\"__esModule\",{value:!0});var r={callServer:function(){return s.c",
+          "base": "module:#:(e,n,a)=>{\"use strict\";Object.defineProperty(n,\"__esModule\",{value:!0});var r={callServer:function(){return s.c"
+        },
+        {
+          "cand": "module:#:(e,a,n)=>{Promise.resolve().then(n.bind(n,#))}",
+          "base": "module:#:(e,n,a)=>{Promise.resolve().then(a.bind(a,#))}"
+        },
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";n.d(a,{AdminNav:()=>h});var r=n(#),i=n(#),s=n.n(i),t=n(#),d=n(#),l=n(#);let c=(0,l.creat",
+          "base": "module:#:(e,n,a)=>{\"use strict\";a.d(n,{AdminNav:()=>h});var r=a(#),i=a(#),s=a.n(i),t=a(#),d=a(#),l=a(#);let c=(0,l.creat"
+        },
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";var r=n(#);n.o(r,\"usePathname\")&&n.d(a,{usePathname:function(){return r.usePathname}}),n",
+          "base": "module:#:(e,n,a)=>{\"use strict\";var r=a(#);a.o(r,\"usePathname\")&&a.d(n,{usePathname:function(){return r.usePathname}}),a"
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "name": "/admin/layout.js",
+      "modulesCand": 6,
+      "modulesBase": 6,
+      "maskedSha256Cand": "d04cd44773c13af42614c1b29044ee0c28473d6ba5898e7471800cd7cac9a8bc",
+      "maskedSha256Base": "03733c9c006fb2795a84ae0866ad8cd673bfaa29447bc684b7e9bcf433df8641",
+      "minifierNaming": true,
+      "namingModules": [
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";Object.defineProperty(a,\"__esModule\",{value:!0});var r={callServer:function(){return s.c",
+          "base": "module:#:(e,n,a)=>{\"use strict\";Object.defineProperty(n,\"__esModule\",{value:!0});var r={callServer:function(){return s.c"
+        },
+        {
+          "cand": "module:#:(e,a,n)=>{Promise.resolve().then(n.bind(n,#))}",
+          "base": "module:#:(e,n,a)=>{Promise.resolve().then(a.bind(a,#))}"
+        },
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";n.d(a,{AdminNav:()=>h});var r=n(#),i=n(#),s=n.n(i),t=n(#),d=n(#),l=n(#);let c=(0,l.creat",
+          "base": "module:#:(e,n,a)=>{\"use strict\";a.d(n,{AdminNav:()=>h});var r=a(#),i=a(#),s=a.n(i),t=a(#),d=a(#),l=a(#);let c=(0,l.creat"
+        },
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";var r=n(#);n.o(r,\"usePathname\")&&n.d(a,{usePathname:function(){return r.usePathname}}),n",
+          "base": "module:#:(e,n,a)=>{\"use strict\";var r=a(#);a.o(r,\"usePathname\")&&a.d(n,{usePathname:function(){return r.usePathname}}),a"
+        }
+      ]
+    },
+    {
+      "name": "/error.js",
+      "modulesCand": 4,
+      "modulesBase": 4,
+      "maskedSha256Cand": "aece6e22f1ddf2511f56a521bd21af9238421991399901d60969a77f1755808b",
+      "maskedSha256Base": "aece6e22f1ddf2511f56a521bd21af9238421991399901d60969a77f1755808b",
+      "minifierNaming": false,
+      "namingModules": []
+    },
+    {
+      "name": "/layout.js",
+      "modulesCand": 53,
+      "modulesBase": 53,
+      "maskedSha256Cand": "31fbc408dfe5b0fc7c3c79182b091167157a43e4886cd9167f4a1573ecf16eb1",
+      "maskedSha256Base": "31fbc408dfe5b0fc7c3c79182b091167157a43e4886cd9167f4a1573ecf16eb1",
+      "minifierNaming": false,
+      "namingModules": []
+    }
+  ]
+}

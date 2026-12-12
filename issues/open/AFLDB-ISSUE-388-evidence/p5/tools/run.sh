@@ -133,12 +133,12 @@ isr_cfg() {
 }
 # A candidate-vs-designs config for the HTTP compare tools (seo, body): the Classic candidate, the same-day base and the three design builds. body and seo
 # share one pass id and one cache directory, so each instance is fetched once per build per pass (R11-388-17).
-designs_cfg() { # <config-file> <out-subdir>
-  C_="$C" PC_="$PC" PB_="$PB" OUT_="$OUT/$2" TAG_="$TAG" P3_="${PORT[fr]}" P4_="${PORT[sd]}" P5_="${PORT[ca]}" TELE_="$TELE" PASS_="e7-$CSTAMP" PLAN_="$PLANNED" CACHE_="$OUT/fetch-cache" node -e '
+designs_cfg() { # <config-file> <out-subdir> [fr|sd|ca: only that design, S4a: at most three servers at once = cand + base + one design]
+  ONLY_="${3:+${DESIGN[$3]:?body and seo take fr, sd or ca}}" C_="$C" PC_="$PC" PB_="$PB" OUT_="$OUT/$2${3:+-$3}" TAG_="$TAG" P3_="${PORT[fr]}" P4_="${PORT[sd]}" P5_="${PORT[ca]}" TELE_="$TELE" PASS_="e7-$CSTAMP" PLAN_="$PLANNED" CACHE_="$OUT/fetch-cache" node -e '
     const e = process.env;
     process.stdout.write(JSON.stringify({
       candidate: { repo: `${e.C_}/repo`, base: `http://127.0.0.1:${e.PC_}` }, base: { base: `http://127.0.0.1:${e.PB_}` },
-      designs: { "footy-record": { base: `http://127.0.0.1:${e.P3_}` }, "stats-desk": { base: `http://127.0.0.1:${e.P4_}` }, "club-archive": { base: `http://127.0.0.1:${e.P5_}` } },
+      designs: Object.fromEntries(Object.entries({ "footy-record": { base: `http://127.0.0.1:${e.P3_}` }, "stats-desk": { base: `http://127.0.0.1:${e.P4_}` }, "club-archive": { base: `http://127.0.0.1:${e.P5_}` } }).filter(([d]) => !e.ONLY_ || d === e.ONLY_)),
       runTag: e.TAG_, out: e.OUT_, group: "p5all", cls: "loopback", telemetryDir: e.TELE_, passId: e.PASS_, planned: Number(e.PLAN_), cacheDir: e.CACHE_,
     }));' > "$1"
 }
@@ -193,18 +193,18 @@ case "$PHASE" in
     ( cd "$W/repo"; node deploy/release.mjs site-design-check --url "http://127.0.0.1:$p" --expect "$exp" \
         --season 1964 --club fitzroy --player "$pl" --workers 4 --expect-build "$(cat .next/BUILD_ID)" --env-file .env ) 2>&1 | tee "$OUT/site-design-check-$t.txt" ;;
   pw-classic) # E1 Classic captures of cand and base (unchanged Classic mode, every route instance), then the Classic not-recorded file (E6)
-    PW_ROUTES=all-no-route-404 pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-cand.log"
-    PW_ROUTES=all-no-route-404 pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log"
+    PW_ROUTES=all-no-route-404-nolog pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-cand.log"
+    PW_ROUTES=all-no-route-404-nolog pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log"
     PW_ROUTES=all pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_DESIGN=classic AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps --project=capture-1440 --grep "${PW_GREP_CLASSIC:-\\[p[2345]:classic}" 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
   pw-live) d="$ARG"; W="${WS[$d]:?pw-live needs fr, sd or ca}"   # E3-E6, E9 and E7 item 3: anonymous, env-unready build, P5 capture routes (and P4 for the earlier gates)
     # Consent is DECLINED by default (plan 6). The one consent-unanswered pass per design is `pw-live <d> --consent-unanswered`: banner placement only
     # (/search at 1440 and 390 for the P5 banner pass, /brownlow/2003 kept), output suffix -unanswered.
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (E6 needs the Classic not-recorded file)"; exit 4; }
-    CONSENT_MODE=declined; S_=""; GRP=p5
+    CONSENT_MODE=declined; S_=""; GRP="${PW_LIVE_GROUP:-p5all}"   # S4a: p5all (the spec header: `routes.cjs capture p5all`); group p5 holds no logging NL instance, so E4 live would be unproven
     if [ "$FLAG" = "--consent-unanswered" ]; then CONSENT_MODE=unanswered; S_="-unanswered"; GRP=banner; elif [ -n "$FLAG" ]; then echo "unknown flag $FLAG"; exit 2; fi
     PW_ROUTES="$GRP" PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT="$CONSENT_MODE" AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
-      -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "${PW_GREP:-\\[p[45]:}" 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;
+      -- --no-deps ${PW_PROJECTS:---project=capture-1440 --project=capture-834 --project=capture-390} --grep "${PW_GREP:-\\[p[45]:}" 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;   # PW_PROJECTS (S4a): a subset of the capture projects, to keep a pass inside the 60 min globalTimeout (F-S3b-04)
   pw-profile) d="$ARG"; W="${WS[$d]:?pw-profile needs fr, sd or ca}"   # the P4 profile states and recaptures kept for the P5 re-run: the P4 profile tests (frames, stored light and dark, and the Brownlow-cell assertion)
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (the profile Brownlow assertion needs the Classic p4 section)"; exit 4; }
     PW_ROUTES=p4-profile PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-profile-$d" "$W/repo" AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
@@ -214,12 +214,13 @@ case "$PHASE" in
       -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 --grep "\\[p2:${DESIGN[$d]}\\] routes, stored" 2>&1 | tee "$OUT/pw-404-$d.log" ;;
   body) # E7 item 2 body assertion: data-ds-page="<id>" on every instance of each design build, absent on the Classic candidate; the 404 instances carry no body id (E5 (c));
         # the search-state gate applies (Classic strict, designs text); shared fetch with `seo` (same pass id and cache directory)
-    designs_cfg "$C/p5/body.json" body-witness
-    node "$K/body-witness.cjs" "$C/p5/body.json" | tee "$OUT/body-witness.txt" ;;
+    # ARG (optional) fr | sd | ca: only that design with the candidate (S4a: three servers at most; the fetch cache is shared by pass id, so cand is fetched once)
+    designs_cfg "$C/p5/body${ARG:+-$ARG}.json" body-witness "$ARG"
+    node "$K/body-witness.cjs" "$C/p5/body${ARG:+-$ARG}.json" | tee "$OUT/body-witness${ARG:+-$ARG}.txt" ;;
   seo) # E7 item 5: title, canonical, robots, h1 and ordered JSON-LD of every instance, each design vs Classic; Classic candidate vs base on status, Location and every SEO
        # field (/advanced-search bare and parameterised 308s, the past-the-end redirects)
-    designs_cfg "$C/p5/seo.json" seo-compare
-    node "$K/seo-compare.cjs" "$C/p5/seo.json" | tee "$OUT/seo-compare.txt" ;;
+    designs_cfg "$C/p5/seo${ARG:+-$ARG}.json" seo-compare "$ARG"
+    node "$K/seo-compare.cjs" "$C/p5/seo${ARG:+-$ARG}.json" | tee "$OUT/seo-compare${ARG:+-$ARG}.txt" ;;
   frfit) # E9 / E5: every Footy Record desktop table fits its container at 1440 (scrollWidth <= clientWidth); 834/390 recorded, not gated
     node "$K/fr-fit.cjs" "$C/repo" "${WS[fr]}/repo" "http://127.0.0.1:${PORT[fr]}" "$OUT/fr-fit-1440.json" --design footy-record | tee "$OUT/fr-fit-1440.txt"
     node "$K/fr-fit.cjs" "$C/repo" "${WS[fr]}/repo" "http://127.0.0.1:${PORT[fr]}" "$OUT/fr-fit-all-widths.json" --design footy-record --widths 1440,834,390 | tee "$OUT/fr-fit-all-widths.txt" || true ;;
