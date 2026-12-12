@@ -357,6 +357,17 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
   }, configured);
 }
 
+/**
+ * F-S4a-05: `compareP4` reports `<key>: Classic "<text>", no visible design text cell` for every Classic text cell the design does
+ * not show as a text cell. When Classic's own text for that key is empty (an empty detail muted span), an absent, empty or hidden
+ * design cell is equal, so that one message is dropped. Nothing else is: a non-empty Classic text, or a design cell that is visible
+ * with different text (`Classic "", design "x"`), is still a problem.
+ */
+export function dropEmptyClassicTextGaps(classic: ClassicP4, problems: string[]): string[] {
+  const emptyGap = new Set(Object.entries(classic.texts).filter(([, text]) => text === '').map(([key]) => `${key}: Classic "", no visible design text cell`));
+  return problems.filter((p) => !emptyGap.has(p));
+}
+
 // --- E9: shell geometry ------------------------------------------------------------------------------------------------------------
 
 export type Box = { x: number; y: number; width: number; height: number };
@@ -394,9 +405,29 @@ export async function readShell(page: Page): Promise<Shell> {
   });
 }
 
-/** Problems between two shell reads (a box differing by more than 1 px in any of x, y, width, height; a box present on one side only). */
-export function shellProblems(want: Pick<Shell, 'header' | 'nav' | 'wordmark'>, got: Pick<Shell, 'header' | 'nav' | 'wordmark'>): string[] {
+type ShellBoxes = Pick<Shell, 'header' | 'nav' | 'wordmark'>;
+
+/**
+ * F-S4a-03 (R10-388-01): a nav whose reference box is taller than the viewport is a full-height column (Stats Desk at 1440), so
+ * its height follows each page's own height and is not compared; every other nav height is. Structural rule: the reference nav's
+ * height exceeds the viewport height. Returns the rule that applied, for the check's message.
+ */
+export function navHeightRule(want: ShellBoxes, viewportHeight: number): { fullHeightColumn: boolean; rule: string } {
+  const nav = want.nav;
+  if (nav !== null && nav.height > viewportHeight) {
+    return { fullHeightColumn: true, rule: `nav height not compared: the reference nav (${nav.height}px) is taller than the ${viewportHeight}px viewport, a full-height column` };
+  }
+  return { fullHeightColumn: false, rule: `nav height compared: the reference nav (${nav?.height ?? 'absent'}px) is not taller than the ${viewportHeight}px viewport` };
+}
+
+/**
+ * Problems between two shell reads (a box differing by more than 1 px in any of x, y, width, height; a box present on one side
+ * only). The nav `height` alone is skipped when the reference nav is a full-height column (`navHeightRule`); x, y and width of
+ * the nav and every dimension of the header and wordmark are compared for every design.
+ */
+export function shellProblems(want: ShellBoxes, got: ShellBoxes, viewportHeight: number): string[] {
   const out: string[] = [];
+  const fullHeightNav = navHeightRule(want, viewportHeight).fullHeightColumn;
   for (const key of ['header', 'nav', 'wordmark'] as const) {
     const a = want[key];
     const b = got[key];
@@ -405,7 +436,9 @@ export function shellProblems(want: Pick<Shell, 'header' | 'nav' | 'wordmark'>, 
       out.push(`${key}: ${a === null ? 'absent in the reference' : 'absent on the frame'}`);
       continue;
     }
-    const delta = (['x', 'y', 'width', 'height'] as const).filter((k) => Math.abs(a[k] - b[k]) > 1).map((k) => `${k} ${a[k]} to ${b[k]}`);
+    const delta = (['x', 'y', 'width', 'height'] as const)
+      .filter((k) => !(key === 'nav' && k === 'height' && fullHeightNav))
+      .filter((k) => Math.abs(a[k] - b[k]) > 1).map((k) => `${k} ${a[k]} to ${b[k]}`);
     if (delta.length > 0) out.push(`${key}: ${delta.join(', ')}`);
   }
   return out;

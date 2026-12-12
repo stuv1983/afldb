@@ -10,8 +10,8 @@ import type { Consent, P3Deps, Theme } from './site-design-capture-p3';
 import { openAllDetails } from './site-design-capture-p3-tables';
 import { P4_KEYS, compareP4, readDesignP4, readLayout, type P4Key } from './site-design-capture-p4-tables';
 import {
-  firstDiff, isSearchPath, loadKit, locationPath, measurePlaceholders, p5PathId, readConfiguredPlaceholders, readShell, reduceClassicP5,
-  shellProblems, suggestsOnLoad, type ClassicP5, type GateRead, type KitTarget, type P5Route, type Shell, type ShellRefFile,
+  dropEmptyClassicTextGaps, firstDiff, isSearchPath, loadKit, locationPath, measurePlaceholders, navHeightRule, p5PathId,
+  readConfiguredPlaceholders, readShell, reduceClassicP5, shellProblems, suggestsOnLoad, type ClassicP5, type GateRead, type KitTarget, type P5Route, type Shell, type ShellRefFile,
 } from './site-design-capture-p5-tables';
 
 /**
@@ -363,7 +363,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       const refFile = process.env.AFLDB_E2E_SHELL_REF;
       const file = refFile && existsSync(refFile) ? (JSON.parse(readFileSync(refFile, 'utf8')) as ShellRefFile)[design]?.[String(width())] : undefined;
       expect.soft(own.overlaps, `/ [p5:${design}] shell: no overlap`).toEqual([]);
-      if (file) expect.soft(shellProblems(file, own), `/ [p5:${design}] shell equals the P4 reference file at ${width()}`).toEqual([]);
+      if (file) expect.soft(shellProblems(file, own, d.viewport().height), `/ [p5:${design}] shell equals the P4 reference file at ${width()} (${navHeightRule(file, d.viewport().height).rule})`).toEqual([]);
       else test.info().annotations.push({ type: 'shell-reference', description: `no P4 reference box for ${design} at ${width()} (AFLDB_E2E_SHELL_REF): the same-run / is the reference` });
       record('shell', 'reference', { source: file ? 'AFLDB_E2E_SHELL_REF' : 'same-run /', own, file: file ?? null });
       return file ?? own;
@@ -397,7 +397,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     record('e9', key, { ...layout, placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits });
     // shell geometry (R10-388-01): the frame's header, nav and wordmark equal the design's frame of `/`, and nothing overlaps
     expect.soft(shell.overlaps, `${key}: shell boxes do not overlap`).toEqual([]);
-    if (deep.ref) expect.soft(shellProblems(deep.ref, shell), `${key}: shell boxes equal the design's frame of / at ${width()} (R10-388-01)`).toEqual([]);
+    if (deep.ref) expect.soft(shellProblems(deep.ref, shell, d.viewport().height), `${key}: shell boxes equal the design's frame of / at ${width()} (R10-388-01; ${navHeightRule(deep.ref, d.viewport().height).rule})`).toEqual([]);
     record('shell', `${key}-${theme}`, shell);
 
     if (ok && parityOk() && pageId) {
@@ -405,6 +405,8 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       expect.soft(reference, `${route.path}: the Classic read exists (run [p5:classic] first)`).toBeTruthy();
       if (reference) {
         const cmp = compareP4(reference, await readDesignP4(page));
+        // F-S4a-05: a Classic cell with empty text is equal to an absent, empty or hidden design cell (visible design text still fails)
+        cmp.problems.texts = dropEmptyClassicTextGaps(reference, cmp.problems.texts);
         for (const k of P4_KEYS) expect.soft(cmp.problems[k], `${route.path} ${CRITERION[k]} ${k}: the design equals Classic`).toEqual([]);
         record('parity', route.path, { ...cmp.detail, problems: cmp.problems });
       }
@@ -570,8 +572,9 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
         return { alerts: await alerts.count(), shot: await elementShot(alerts.first(), name, 'error') };
       }],
       ['ms-notice', 'notice', async (page, name) => {
-        const notice = page.locator('main#main .notice:visible, main#main [role="status"]:visible');
-        expect.soft(await notice.count(), 'match-search notice: the adjusted-range notice shows').toBeGreaterThan(0);
+        // F-S4a-04: found by Classic's adjusted-range sentence ("<field> is limited to <min>–<max>; the search used …", match-spec.ts), not by class
+        const notice = page.locator('main#main').getByText(/ is limited to \d+–\d+; the search used /).filter({ visible: true });
+        expect.soft(await notice.count(), 'match-search notice: the adjusted-range sentence shows exactly once in main#main').toBe(1);
         return { notices: await notice.count(), shot: await elementShot(notice.first(), name, 'notice') };
       }],
       ['ms-no-result', 'empty-result', async (page) => {

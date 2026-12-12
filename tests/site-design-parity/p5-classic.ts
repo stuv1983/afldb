@@ -12,7 +12,7 @@ export const CLIENT_REF_TOKEN = 'CLIENT-REF';
  * closer after it (the subtree holds no nested section).
  */
 export function nlSection(html: string): string | null {
-  const input = html.indexOf('name="clientRef"');
+  const input = clientRefInputs(html)[0] ?? -1;
   if (input < 0) return null;
   const start = html.lastIndexOf('<section class="section">', input);
   const end = html.indexOf('</section>', input);
@@ -36,8 +36,19 @@ export function normaliseNl(section: string): string {
   return out;
 }
 
-/** How many `clientRef` inputs a page prints (exactly one in an NL answer, none otherwise). */
-export const clientRefCount = (html: string): number => html.split('name="clientRef"').length - 1;
+/**
+ * Offsets of the real `<input ... name="clientRef" ...>` elements of a page (F-S4a-06). Every `/search` page also carries an
+ * inline script holding the text `document.querySelector('input[name="clientRef"]')`, which is not an input and must never be
+ * counted or used to locate the NL section, so `<script>` bodies are blanked (same length, offsets preserved) before the
+ * tag-anchored match.
+ */
+function clientRefInputs(html: string): number[] {
+  const live = html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, (m) => ' '.repeat(m.length));
+  return [...live.matchAll(/<input\b[^>]*\bname="clientRef"[^>]*>/g)].map((m) => m.index ?? 0);
+}
+
+/** How many `clientRef` inputs a page prints (exactly one in an NL answer, none otherwise). Only real input elements count. */
+export const clientRefCount = (html: string): number => clientRefInputs(html).length;
 
 /**
  * The form controls of a page, one string per control: `tag|name|type|hidden value or text default|selected options`.

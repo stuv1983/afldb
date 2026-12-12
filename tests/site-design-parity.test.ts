@@ -34,6 +34,7 @@ import { expectP4ShellTrail } from './site-design-parity/p4-assert';
 import { extractDesignP4 } from './site-design-parity/p4-design';
 import { P5_TODO_TITLE, p5Run, registerP5ClassicSelfTests, registerP5HelperSelfTests } from './site-design-parity/p5-cases';
 import { expectP5ShellTrail } from './site-design-parity/p5-assert';
+import { clientRefCount, nlSection } from './site-design-parity/p5-classic';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
 
 vi.mock('@/lib/site-design', async () => {
@@ -422,6 +423,24 @@ registerP4HelperSelfTests();
 registerP4ClassicSelfTests();
 registerP5HelperSelfTests();
 registerP5ClassicSelfTests();
+
+describe('P5 clientRef reader (F-S4a-06): only real input elements count', () => {
+  const script = '<script>var f = document.querySelector(\'input[name="clientRef"]\');</script>';
+  const input = '<input type="hidden" name="clientRef" value="u-1">';
+  const section = `<section class="section"><h2>Headline</h2><form>${input}</form></section>`;
+
+  it('the inline script selector text is not counted and does not locate the NL section', () => {
+    expect(clientRefCount(`<main>${script}<p>no answer</p></main>`)).toBe(0);
+    expect(nlSection(`<main>${script}<p>no answer</p></main>`)).toBeNull();
+    expect(clientRefCount(`<main>${script}${section}</main>`)).toBe(1);
+    expect(nlSection(`<main><section class="section"><h2>Other</h2></section>${script}${section}</main>`)).toBe(section);
+  });
+
+  it('a real input is still counted, so a stray or duplicated clientRef input is still caught', () => {
+    expect(clientRefCount(`<main>${section}</main>`)).toBe(1);
+    expect(clientRefCount(`<main>${section}${input}</main>`)).toBe(2);
+  });
+});
 
 describe('design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)', () => {
   for (const { design } of DESIGNS) {
