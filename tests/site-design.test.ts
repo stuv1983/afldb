@@ -2116,6 +2116,18 @@ describe('Club Archive section trail', () => {
     expect(labels('/hall-of-fame')).toEqual([]);
     expect(labels('/')).toEqual([]);
   });
+
+  it('P5 (F-S4a-02): files /match-search under Search and gives every P5 shell-trail root exactly one section', async () => {
+    const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
+    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    expect(labels('/match-search')).toEqual(['/', '/search']);
+    expect(labels('/match-searchx')).toEqual([]);
+    expect(labels('/search')).toEqual(['/', '/search*']);
+    expect(labels('/search/qualifying-matches')).toEqual(['/', '/search']);
+    expect(labels('/players')).toEqual(['/', '/players*']);
+    expect(labels('/players/compare')).toEqual(['/', '/players/compare*']);
+    expect(labels('/grid-solver')).toEqual(['/', '/grid-solver*']);
+  });
 });
 
 // ---- P4 stylesheet scoping (ISSUE-388 P4, R10-388-01) ----

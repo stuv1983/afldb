@@ -46,8 +46,9 @@ export type TrailItem = { href: string; label: string; current: boolean };
 /**
  * Paths no nav item claims that the archive files under a nav section for the trail (AFLDB-ISSUE-388 P4, R7-388-11):
  * `/brownlow` is reached from the Awards index and has no trail of its own, so it reads "Home > Awards".
+ * P5 (R7-388-11, S4a F-S4a-02): `/match-search` is a search tool no nav item claims; it reads "Home > Search".
  */
-const FILED_UNDER: Record<string, string> = { '/brownlow': '/awards' };
+const FILED_UNDER: Record<string, string> = { '/brownlow': '/awards', '/match-search': '/search' };
 
 function filedPath(pathname: string): string {
   for (const [prefix, section] of Object.entries(FILED_UNDER)) {
