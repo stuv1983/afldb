@@ -449,6 +449,10 @@ describe('getGridAudienceForNav (AFLDB-ISSUE-388 3.7, D-388-2)', () => {
   });
 });
 
+// P5 (AFLDB-ISSUE-388, P5-I-2, R11-388-14): routes that only redirect. They are listed in the manifest for every
+// non-Classic design (so 3.3 (1) can be met) and have no page branch, no dispatcher and no presentation.
+const REDIRECT_ONLY_ROUTES = ['/advanced-search'] as const;
+
 describe('site design coverage manifest (plan 3.3 (1))', () => {
   const appDir = cpath.resolve(__dirname, '..', 'src', 'app');
 
@@ -476,7 +480,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
-  it('P2, P3 and P4 (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready', async () => {
+  it('P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready', async () => {
     const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
     const P3 = [
       '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
@@ -490,8 +494,14 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
       '/hall-of-fame', '/honour-teams/[slug]',
     ];
     const P4_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
+    // P5 (plan section 7, Manifest row): each design's eight rendered routes join the manifest when that design lands.
+    const P5_RENDERED = P5_PAGES.map((p) => p.replace(/^src\/app/, '').replace(/\/page\.tsx$/, ''));
+    const P5_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
-      const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk'] : P4.includes(route) ? P4_LANDED : [];
+      // P5: the eight rendered routes list the designs landed so far; `/advanced-search` is redirect-only.
+      const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk']
+        : P4.includes(route) || (REDIRECT_ONLY_ROUTES as readonly string[]).includes(route) ? P4_LANDED
+          : P5_RENDERED.includes(route) ? P5_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());
     }
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
@@ -1724,7 +1734,65 @@ const P4_PAGES = [
   'src/app/hall-of-fame/page.tsx',
   'src/app/honour-teams/[slug]/page.tsx',
 ] as const;
-const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES];
+// P5 (AFLDB-ISSUE-388, plan 15.4 / launch review 3.3): the search, player index and compare, match, venue match history
+// and Grid Solver pages. `/advanced-search` is NOT here: it is redirect-only (REDIRECT_ONLY_ROUTES) and has no branch.
+const P5_PAGES = [
+  'src/app/search/page.tsx',
+  'src/app/search/qualifying-matches/page.tsx',
+  'src/app/match-search/page.tsx',
+  'src/app/players/page.tsx',
+  'src/app/players/compare/page.tsx',
+  'src/app/matches/[id]/page.tsx',
+  'src/app/venues/[slug]/matches/page.tsx',
+  'src/app/grid-solver/page.tsx',
+] as const;
+const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES, ...P5_PAGES];
+// `/players/compare` is the one page with three branches (P5-I-4 option b, plan 15.4).
+const COMPARE_PAGE = 'src/app/players/compare/page.tsx';
+// The eight P5 routes by design name: each has `pages/<Name>Design.tsx`, a presentation per design, a page id and its page.
+const P5_DESIGN_ROUTES = [
+  'Search', 'QualifyingMatches', 'MatchSearch', 'PlayersIndex', 'PlayersCompare', 'Match', 'VenueMatches', 'GridSolver',
+] as const;
+const P5_ROUTE_META: Readonly<Record<(typeof P5_DESIGN_ROUTES)[number], { id: string; page: string }>> = {
+  Search: { id: 'search', page: 'src/app/search/page.tsx' },
+  QualifyingMatches: { id: 'search-qualifying-matches', page: 'src/app/search/qualifying-matches/page.tsx' },
+  MatchSearch: { id: 'match-search', page: 'src/app/match-search/page.tsx' },
+  PlayersIndex: { id: 'players-index', page: 'src/app/players/page.tsx' },
+  PlayersCompare: { id: 'players-compare', page: 'src/app/players/compare/page.tsx' },
+  Match: { id: 'match', page: 'src/app/matches/[id]/page.tsx' },
+  VenueMatches: { id: 'venue-matches', page: 'src/app/venues/[slug]/matches/page.tsx' },
+  GridSolver: { id: 'grid-solver', page: 'src/app/grid-solver/page.tsx' },
+};
+const P5_DESIGNS = ['footy-record', 'stats-desk', 'club-archive'] as const;
+// SHA-256 of `src/app/advanced-search/page.tsx` at 0c75e90b (LF bytes): the redirect-only page is never edited by P5.
+const ADVANCED_SEARCH_SHA256 = 'f0842cd9f24225a4b7db789410dc72825559875f736841d3f0b083e251af0ec8';
+// P5 pages whose Classic source already reads a request value: each token's count is pinned from 0c75e90b, never absence.
+// `/search` reads the NL session cookie and the run-tag header for telemetry only (`search/page.tsx`, P5-I-6).
+const PINNED_REQUEST_READS: Readonly<Record<string, { cookies: number; headers: number }>> = {
+  'src/app/search/page.tsx': { cookies: 1, headers: 1 },
+};
+// Per P5 page: its dispatcher, the tokens the branch must FOLLOW (the page's last data call and gate) and PRECEDE
+// (the Classic render's first statement). Asserted by position (plan 15.4, launch review 3.3).
+const P5_ORDER: Readonly<Record<string, { dispatcher: string; follows: string[]; precedes: string[] }>> = {
+  'src/app/search/page.tsx': {
+    dispatcher: 'SearchDesign', follows: ['runNlSearchWithRateLimit(', 'aflwOnlySearch('], precedes: [],
+  },
+  'src/app/search/qualifying-matches/page.tsx': {
+    dispatcher: 'QualifyingMatchesDesign', follows: ['answerTeamAggregateDrilldown('], precedes: ['rows.length === 0'],
+  },
+  'src/app/match-search/page.tsx': { dispatcher: 'MatchSearchDesign', follows: ['describeMatchQuery('], precedes: [] },
+  'src/app/players/page.tsx': {
+    dispatcher: 'PlayersIndexDesign', follows: ['describeFilters('], precedes: ['const sortHref'],
+  },
+  'src/app/players/compare/page.tsx': { dispatcher: 'PlayersCompareDesign', follows: [], precedes: [] },
+  'src/app/matches/[id]/page.tsx': {
+    dispatcher: 'MatchDesign', follows: ['getMatchPlayers('], precedes: ['const sections'],
+  },
+  'src/app/venues/[slug]/matches/page.tsx': { dispatcher: 'VenueMatchesDesign', follows: ['getVenueMatches('], precedes: [] },
+  'src/app/grid-solver/page.tsx': {
+    dispatcher: 'GridSolverDesign', follows: ['requireAudience(', 'solveCellRows('], precedes: ['const sections'],
+  },
+};
 // Pages with no notFound/redirect guard to follow (the branch follows the last data statement).
 const NO_GUARD_PAGES: readonly string[] = [
   'src/app/page.tsx',
@@ -1744,6 +1812,9 @@ const NO_GUARD_PAGES: readonly string[] = [
   'src/app/awards/page.tsx',
   'src/app/brownlow/page.tsx',
   'src/app/hall-of-fame/page.tsx',
+  // P5: no `notFound`/redirect before the branch (the Grid Solver's gate is `requireAudience`, matched separately)
+  'src/app/search/page.tsx',
+  'src/app/players/compare/page.tsx',
 ];
 // Routes that are static or ISR, or have no query state, and so must never gain a search parameter read.
 const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
@@ -1764,6 +1835,8 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/awards/[slug]/[season]/page.tsx',
   'src/app/brownlow/[year]/page.tsx',
   'src/app/honour-teams/[slug]/page.tsx',
+  // P5: the match page is ISR and has no query state
+  'src/app/matches/[id]/page.tsx',
 ];
 
 const p2Strip = (text: string): string => text
@@ -1780,28 +1853,46 @@ function p2WalkSources(dir: string): string[] {
   return out;
 }
 
-describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5)', () => {
-  it('covers the five P2, the ten P3 and the fourteen P4 pages', () => {
-    expect(BRANCH_PAGES).toHaveLength(29);
+/**
+ * Every `if (design !== 'classic') return (` branch of a page with the offset of its closing `);` (a line holding only
+ * the branch's own indentation and `);`). One range per page, except `/players/compare`, which has three (P5-I-4 b).
+ */
+function branchRanges(src: string): { start: number; end: number }[] {
+  return [...src.matchAll(/if \(design !== 'classic'\) return/g)].map((m) => {
+    const start = m.index ?? -1;
+    const indent = ' '.repeat(start - (src.lastIndexOf('\n', start) + 1));
+    return { start, end: src.indexOf(`\n${indent});`, start) };
+  });
+}
+
+describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5, P5 plan 15.4)', () => {
+  it('covers the five P2, the ten P3, the fourteen P4 and the eight P5 pages', () => {
+    expect(BRANCH_PAGES).toHaveLength(37);
     expect(P4_PAGES).toHaveLength(14);
+    expect(P5_PAGES).toHaveLength(8);
+    expect(new Set(BRANCH_PAGES).size).toBe(37);
     for (const rel of [...NO_GUARD_PAGES, ...NO_SEARCH_PARAMS_PAGES]) expect(BRANCH_PAGES).toContain(rel);
+    expect(Object.keys(P5_ORDER).sort()).toEqual([...P5_PAGES].sort());
   });
 
   for (const rel of BRANCH_PAGES) {
     describe(rel, () => {
       const src = p2Strip(sdRead(rel));
-      const branch = src.search(/if \(design !== 'classic'\) return/);
-      const branchEnd = branch < 0 ? -1 : src.indexOf('\n  );', branch);
+      const ranges = branchRanges(src);
+      const expectedBranches = rel === COMPARE_PAGE ? 3 : 1;
+      const branch = ranges[0]?.start ?? -1;
+      const branchEnd = ranges.at(-1)?.end ?? -1;
 
-      it('resolves the design exactly once and branches exactly once', () => {
+      it('resolves the design exactly once and branches the expected number of times', () => {
         expect(src.match(/await\s+getEffectiveSiteDesign\(\)/g) ?? []).toHaveLength(1);
-        expect(src.match(/if \(design !== 'classic'\) return/g) ?? []).toHaveLength(1);
-        expect(branchEnd).toBeGreaterThan(branch);
+        expect(src.match(/if \(design !== 'classic'\) return/g) ?? []).toHaveLength(expectedBranches);
+        expect(ranges).toHaveLength(expectedBranches);
+        for (const range of ranges) expect(range.end).toBeGreaterThan(range.start);
       });
 
-      it('branches after the last notFound/redirect and before the Classic return', () => {
+      it('branches after the last notFound/redirect/requireAudience and before the Classic return', () => {
         let lastGuard = -1;
-        for (const m of src.matchAll(/\b(?:notFound|permanentRedirect|redirectPastEnd|redirect)\(/g)) lastGuard = m.index ?? -1;
+        for (const m of src.matchAll(/\b(?:notFound|permanentRedirect|redirectPastEnd|redirect|requireAudience)\(/g)) lastGuard = m.index ?? -1;
         // The pages in NO_GUARD_PAGES have no guard to follow; every other page has at least one.
         if (!NO_GUARD_PAGES.includes(rel)) expect(lastGuard).toBeGreaterThan(-1);
         // The Classic return is the last two-space `return` followed by `(` or `<` (a compare page returns an element).
@@ -1820,17 +1911,106 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
           const at = [...body.matchAll(new RegExp(`\\b${name}\\b`, 'g'))].map((m) => m.index ?? -1);
           expect(at.length, name).toBeGreaterThan(0);
           for (const index of at) {
-            expect(index > branch && index < branchEnd, `${name} outside the conditional return`).toBe(true);
+            // The union of the branch ranges: one on every page but `/players/compare`, which has three.
+            expect(ranges.some((range) => index > range.start && index < range.end), `${name} outside the conditional return`).toBe(true);
           }
         }
       });
 
-      it('reads no cookie, header or Draft Mode, and no search parameter where the route has none', () => {
-        for (const token of ['cookies(', 'headers(', 'draftMode(']) expect(src.includes(token), token).toBe(false);
+      it('reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none', () => {
+        // A page whose Classic source already reads a request value is pinned to that count (never to absence, P5-I-3).
+        const pinned = PINNED_REQUEST_READS[rel] ?? { cookies: 0, headers: 0 };
+        expect(src.split('cookies(').length - 1, 'cookies(').toBe(pinned.cookies);
+        expect(src.split('headers(').length - 1, 'headers(').toBe(pinned.headers);
+        expect(src.includes('draftMode('), 'draftMode(').toBe(false);
         if (NO_SEARCH_PARAMS_PAGES.includes(rel)) expect(src.includes('searchParams')).toBe(false);
       });
     });
   }
+
+  // ---- P5 (plan 15.4, launch review 3.3): where each branch sits, by token ----
+  for (const rel of P5_PAGES) {
+    it(`${rel}: imports its dispatcher and the branch follows its last data call and gate, before the Classic render`, () => {
+      const src = p2Strip(sdRead(rel));
+      const ranges = branchRanges(src);
+      const order = P5_ORDER[rel];
+      expect(src, 'dispatcher import').toContain(`from '@/components/site-design/pages/${order.dispatcher}';`);
+      for (const token of order.follows) {
+        expect(src.indexOf(token), `${token} present`).toBeGreaterThan(-1);
+        // Every occurrence precedes the (first) branch: the search, the query or the gate has run on every build.
+        expect(src.lastIndexOf(token), `${token} before the branch`).toBeLessThan(ranges[0].start);
+      }
+      for (const token of order.precedes) {
+        expect(src.indexOf(token), `${token} present`).toBeGreaterThan(-1);
+        expect(src.indexOf(token), `${token} after the branch`).toBeGreaterThan(ranges.at(-1)!.end);
+      }
+    });
+  }
+
+  it('/players/compare (option b): one resolver call, exactly three branches, each before its own Classic return', () => {
+    const src = p2Strip(sdRead(COMPARE_PAGE));
+    const ranges = branchRanges(src);
+    expect(ranges).toHaveLength(3);
+    const pickOpen = 'if (!aPlayer || !bPlayer) {';
+    const sameOpen = 'if (aPlayer.id === bPlayer.id) {';
+    const pick = src.indexOf(pickOpen);
+    const same = src.indexOf(sameOpen);
+    const resolver = src.search(/await\s+getEffectiveSiteDesign\(\)/);
+    // The resolver is awaited once, after the players load and before the pick block.
+    expect(resolver).toBeGreaterThan(src.indexOf('getPlayer('));
+    expect(resolver).toBeLessThan(pick);
+    // The first statement of the pick block and of the same-player block (only whitespace between `{` and the branch).
+    expect(src.slice(pick + pickOpen.length, ranges[0].start).trim()).toBe('');
+    expect(src.slice(same + sameOpen.length, ranges[1].start).trim()).toBe('');
+    expect(ranges[0].end).toBeLessThan(same);
+    // The third follows the comparison data and precedes the final Classic return.
+    expect(src.lastIndexOf('getHeadToHeadMatches(')).toBeLessThan(ranges[2].start);
+    expect(src.indexOf('const totalShared')).toBeLessThan(ranges[2].start);
+    const finalReturn = [...src.matchAll(/^ {2}return [(<]/gm)].at(-1)?.index ?? -1;
+    expect(finalReturn).toBeGreaterThan(ranges[2].end);
+    // Each branch names its own state and carries only that state's inputs.
+    const text = ranges.map((range) => src.slice(range.start, range.end));
+    expect(text[0]).toContain('state="pick"');
+    expect(text[1]).toContain('state="same"');
+    expect(text[2]).toContain('state="comparison"');
+    expect(text[0]).not.toContain('honoursA');
+    expect(text[1]).not.toContain('honoursA');
+    // Classic's two early messages stay in the page (parity asserts them, plan 15.4).
+    expect(src).toContain('Pick a player on each side to compare them.');
+    expect(src).toContain('Pick two different players.');
+  });
+
+  it('/search is pinned to one cookies( and one headers( read, and its search runs before the branch (E4, plan 15.4)', () => {
+    const src = p2Strip(sdRead('src/app/search/page.tsx'));
+    expect(src.split('cookies(').length - 1).toBe(1);
+    expect(src.split('headers(').length - 1).toBe(1);
+    // The one NL search (and its one log write) is a single call site, and it precedes the branch.
+    expect(src.split('runNlSearchWithRateLimit(').length - 1).toBe(1);
+    expect(src.split('globalSearch(').length - 1).toBe(1);
+    expect(src.split('aflwOnlySearch(').length - 1).toBe(1);
+    expect(src.indexOf('globalSearch(')).toBeLessThan(branchRanges(src)[0].start);
+  });
+
+  it('/advanced-search is redirect-only: no branch, no resolver, no design import, no JSX, byte-identical to 0c75e90b (P5-I-2)', () => {
+    const rel = 'src/app/advanced-search/page.tsx';
+    const raw = sdRead(rel);
+    const src = p2Strip(raw);
+    expect(REDIRECT_ONLY_ROUTES.map((route) => `src/app${route}/page.tsx`)).toEqual([rel]);
+    expect(BRANCH_PAGES).not.toContain(rel);
+    expect(src).not.toContain('getEffectiveSiteDesign');
+    expect(src).not.toContain('@/components/site-design');
+    expect(src).not.toContain('@/lib/site-design');
+    expect(src).not.toMatch(/<\/[A-Za-z][\w.]*>|<[A-Za-z][\w.]*(?:\s[^<>]*)?\/>|return\s*\(?\s*<[A-Za-z>]/);
+    expect(src).toContain('permanentRedirect(');
+    // LF-normalised so a Windows autocrlf checkout hashes like the Linux one. Pinned from the file at 0c75e90b.
+    expect(createHash('sha256').update(raw.replace(/\r\n/g, '\n')).digest('hex')).toBe(ADVANCED_SEARCH_SHA256);
+  });
+
+  it('every redirect-only route is listed in the manifest for every non-Classic design', () => {
+    for (const route of REDIRECT_ONLY_ROUTES) {
+      expect([...SITE_DESIGN_COVERAGE[route]].sort(), route).toEqual(['club-archive', 'footy-record', 'stats-desk']);
+    }
+  });
 
   it('/clubs/compare branches before the busy return, so the design handles both states (review 3.5)', () => {
     const src = p2Strip(sdRead('src/app/clubs/compare/page.tsx'));
@@ -1846,13 +2026,15 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       ...(sfs.existsSync(spath.join(SD_ROOT, 'src/lib/club-lineage.ts')) ? ['src/lib/club-lineage.ts'] : []),
     ];
     expect(files.length).toBeGreaterThan(20);
-    // The ten P3 and the fourteen P4 dispatchers and the presentations of every design for them are scanned like the P2 ones.
+    // The ten P3, the fourteen P4 and the eight P5 dispatchers and the presentations of every design for them are scanned like the P2 ones.
     const dispatched = [
       'SeasonsIndex', 'SeasonYear', 'ClubsIndex', 'ClubHub', 'ClubCompare', 'VenuesIndex', 'Venue', 'CoachesIndex', 'Coach', 'CoachCompare',
       'RecordsIndex', 'RecordCategory', 'AfterSiren', 'CoachRecords', 'FamilyRecords', 'FatherSon', 'FirstKickGoal',
       'AwardsIndex', 'Award', 'AwardSeason', 'BrownlowIndex', 'BrownlowYear', 'HallOfFame', 'HonourTeam',
+      ...P5_DESIGN_ROUTES,
     ];
-    expect(dispatched).toHaveLength(24);
+    expect(dispatched).toHaveLength(32);
+    expect(files).toContain('src/components/site-design/pages/types-p5.ts');
     for (const route of dispatched) {
       expect(files, route).toContain(`src/components/site-design/pages/${route}Design.tsx`);
       for (const design of ['footy-record', 'stats-desk', 'club-archive']) {
@@ -1863,6 +2045,58 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       const src = p2Strip(sdRead(rel));
       for (const token of ['cookies(', 'headers(', 'draftMode(', 'useSearchParams(', 'searchParams']) {
         expect(src.includes(token), `${rel} contains ${token}`).toBe(false);
+      }
+    }
+  });
+
+  // ---- P5 (launch review 3.3, plan 15.4): a design cannot search, query or read the request by construction ----
+  /** Every P5 design module: types-p5, the eight dispatchers, the 24 presentations and any helper named `*p5*` (S2 adds some). */
+  function p5DesignModules(): string[] {
+    const explicit = [
+      'src/components/site-design/pages/types-p5.ts',
+      ...P5_DESIGN_ROUTES.map((name) => `src/components/site-design/pages/${name}Design.tsx`),
+      ...P5_DESIGN_ROUTES.flatMap((name) => P5_DESIGNS.map((design) => `src/components/site-design/${design}/pages/${name}.tsx`)),
+    ];
+    const helpers = p2WalkSources('src/components/site-design')
+      .filter((rel) => /(?:^|-)p5(?:-|\.)/.test(rel.split('/').at(-1) ?? ''));
+    return [...new Set([...explicit, ...helpers])];
+  }
+
+  /** The module specifier of every import, re-export and dynamic import or require, with whether it is `import type`. */
+  function moduleSpecifiers(src: string): { spec: string; typeOnly: boolean }[] {
+    const out: { spec: string; typeOnly: boolean }[] = [];
+    for (const m of src.matchAll(/\b(?:import|export)\s+(type\s+)?(?:[^'";]*?\bfrom\s*)?['"]([^'"]+)['"]/g)) {
+      out.push({ spec: m[2], typeOnly: m[1] !== undefined });
+    }
+    for (const m of src.matchAll(/\b(?:import|require)\s*\(\s*['"]([^'"]+)['"]\s*\)/g)) out.push({ spec: m[1], typeOnly: false });
+    return out;
+  }
+
+  it('no P5 design module imports the data layer, the NL rate limiter, next/headers or the session (a type-only import of a row type is allowed)', () => {
+    const modules = p5DesignModules();
+    expect(modules).toHaveLength(1 + 8 + 24 + modules.filter((rel) => /p5-/.test(rel)).length);
+    for (const rel of modules) {
+      expect(sfs.existsSync(spath.join(SD_ROOT, rel)), rel).toBe(true);
+      for (const { spec, typeOnly } of moduleSpecifiers(p2Strip(sdRead(rel)))) {
+        // `@/db/` may be named only for its row and result TYPES (the prop contract); never as a value.
+        if (spec.startsWith('@/db/')) expect(typeOnly, `${rel} imports ${spec} as a value`).toBe(true);
+        for (const banned of ['@/app/search/rate-limit', 'next/headers', '@/lib/auth/']) {
+          expect(spec.startsWith(banned), `${rel} imports ${spec}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('every P5 presentation keeps its root: the ds-page, its page id, and a Club Archive shell trail only where Classic has no Breadcrumbs', () => {
+    for (const name of P5_DESIGN_ROUTES) {
+      const { id, page } = P5_ROUTE_META[name];
+      const classicHasTrail = p2Strip(sdRead(page)).includes('<Breadcrumbs');
+      for (const design of P5_DESIGNS) {
+        const src = p2Strip(sdRead(`src/components/site-design/${design}/pages/${name}.tsx`));
+        expect(src, `${design} ${name}`).toMatch(/className="ds-page(?: [^"]*)?"/);
+        expect(src, `${design} ${name}`).toContain(`data-ds-page="${id}"`);
+        // R7-388-11: at most one visible trail. A Club Archive root without a trail of its own keeps the shell's.
+        expect(src.includes('data-ds-shell-trail'), `${design} ${name} shell trail`).toBe(design === 'club-archive' && !classicHasTrail);
       }
     }
   });
@@ -1881,6 +2115,18 @@ describe('Club Archive section trail', () => {
     expect(labels('/brownlowx')).toEqual([]);
     expect(labels('/hall-of-fame')).toEqual([]);
     expect(labels('/')).toEqual([]);
+  });
+
+  it('P5 (F-S4a-02): files /match-search under Search and gives every P5 shell-trail root exactly one section', async () => {
+    const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
+    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    expect(labels('/match-search')).toEqual(['/', '/search']);
+    expect(labels('/match-searchx')).toEqual([]);
+    expect(labels('/search')).toEqual(['/', '/search*']);
+    expect(labels('/search/qualifying-matches')).toEqual(['/', '/search']);
+    expect(labels('/players')).toEqual(['/', '/players*']);
+    expect(labels('/players/compare')).toEqual(['/', '/players/compare*']);
+    expect(labels('/grid-solver')).toEqual(['/', '/grid-solver*']);
   });
 });
 
@@ -1938,6 +2184,24 @@ function p4UnscopedSelectors(css: string, banner: RegExp): string[] {
 describe('P4 stylesheet scoping', () => {
   for (const [design, banner] of Object.entries(P4_BANNERS)) {
     it(`${design}: every P4 selector is page-scoped or uses a P4-only class`, () => {
+      const css = cfs.readFileSync(cpath.join(process.cwd(), 'src', 'styles', 'designs', `${design}.css`), 'utf8');
+      expect(p4UnscopedSelectors(css, banner)).toEqual([]);
+    });
+  }
+});
+
+// ---- P5 stylesheet scoping (ISSUE-388 P5, R12-388-01) ----
+// The same rule at the P5 banner: a P5 selector must be page-scoped or use a class the stylesheet does not use before
+// the P5 block, so a P5 rule cannot restyle the shell or a P2-P4 page (the P4 check alone lets P4 classes through).
+const P5_BANNERS: Record<string, RegExp> = {
+  'club-archive': /P5 pages \(AFLDB-ISSUE-388\)/,
+  'stats-desk': /P5 page presentations \(AFLDB-ISSUE-388/,
+  'footy-record': /P5 page presentations \(AFLDB-ISSUE-388/,
+};
+
+describe('P5 stylesheet scoping', () => {
+  for (const [design, banner] of Object.entries(P5_BANNERS)) {
+    it(`${design}: every P5 selector is page-scoped or uses a P5-only class`, () => {
       const css = cfs.readFileSync(cpath.join(process.cwd(), 'src', 'styles', 'designs', `${design}.css`), 'utf8');
       expect(p4UnscopedSelectors(css, banner)).toEqual([]);
     });

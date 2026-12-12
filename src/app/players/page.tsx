@@ -6,6 +6,7 @@ import { FilterErrors } from '@/components/FilterErrors';
 import { Pagination } from '@/components/Pagination';
 import { SortableHeader } from '@/components/SortableHeader';
 import { TableFilters } from '@/components/TableFilters';
+import { PlayersIndexDesign } from '@/components/site-design/pages/PlayersIndexDesign';
 import { getClubOptions } from '@/db/queries/advanced-search';
 import { isPlayerSort, isPlayerSortDir, listPlayers, type PlayerSort, type PlayerSortDir } from '@/db/queries/players';
 import { getSeasonBounds } from '@/db/queries/seasons';
@@ -13,6 +14,7 @@ import { formatNumber, playerPath } from '@/lib/format';
 import { redirectPastEnd } from '@/lib/pagination';
 import { firstValue, parsePage } from '@/lib/params';
 import { isFilteredView, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { DEFAULT_PAGE_SIZE } from '@/search/constants';
 import { CAREER_GROUPS, clubOptions, playerFilterFields } from '@/search/list-filters';
 import {
@@ -100,6 +102,33 @@ export default async function PlayersPage({
   });
 
   const described = describeFilters(fields, values);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <PlayersIndexDesign
+      design={design}
+      rows={rows}
+      total={total}
+      page={page}
+      pageSize={DEFAULT_PAGE_SIZE}
+      sort={sort}
+      dir={dir}
+      fields={fields}
+      values={values}
+      groups={CAREER_GROUPS}
+      described={described}
+      linkParams={linkParams}
+      sortHrefs={Object.fromEntries(
+        ['name', 'debut', 'games', 'goals', 'finals', 'premierships', 'brownlow_votes'].map((key) => [
+          key,
+          `/players?${filterSearchParams(fields, values, {
+            sort: key,
+            dir: sort === key ? (dir === 'asc' ? 'desc' : 'asc') : (key === 'name' ? 'asc' : 'desc'),
+          })}`,
+        ]),
+      )}
+    />
+  );
 
   const sortHref = (key: PlayerSort) => {
     const newDir = sort === key

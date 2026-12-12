@@ -1,0 +1,95 @@
+{
+ "rule": "E1-early F-003: /search routes navigate with waitUntil load + document.fonts.ready + 1 s settle; other routes networkidle",
+ "passId": "e1early-font",
+ "plannedLoads": 51,
+ "startedAtUtc": "2026-12-11T22:49:34Z",
+ "cand": {
+  "buildId": "QbYnsJJqJDaHd39VaV9Nq",
+  "routes": 174,
+  "pages": 348,
+  "designMediaFiles": 28,
+  "violations": [],
+  "statusCounts": {
+   "200": 318,
+   "404": 30
+  },
+  "themes": [
+   "data-dense"
+  ],
+  "designFileRequestsTotal": 0,
+  "mediaRequestsTotal": 1392,
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "Newsreader|200 800|normal"
+  ],
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3891",
+   "build": "afldb-i388-p5-cand-20261211T2203Z",
+   "tool": "classic-font-check",
+   "passId": "e1early-font",
+   "planned": 51,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 44,
+   "autocomplete": 49,
+   "rscPrefetch": 13
+  }
+ },
+ "base": {
+  "buildId": "7au7cmldm-6Oh1ITwAbNn",
+  "routes": 174,
+  "pages": 348,
+  "designMediaFiles": 28,
+  "violations": [],
+  "statusCounts": {
+   "200": 318,
+   "404": 30
+  },
+  "themes": [
+   "data-dense"
+  ],
+  "designFileRequestsTotal": 0,
+  "mediaRequestsTotal": 1392,
+  "loaded": [
+   "IBM Plex Mono|400|normal",
+   "IBM Plex Mono|500|normal",
+   "IBM Plex Sans|400|normal",
+   "IBM Plex Sans|500|normal",
+   "IBM Plex Sans|600|normal",
+   "Newsreader|200 800|normal"
+  ],
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3892",
+   "build": "afldb-i388-p5-base-20261211T2203Z",
+   "tool": "classic-font-check",
+   "passId": "e1early-font",
+   "planned": 51,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 44,
+   "autocomplete": 49,
+   "rscPrefetch": 13
+  }
+ },
+ "candEqualsBasePerPage": true,
+ "perPageCompared": [
+  "status",
+  "design",
+  "theme",
+  "media request count",
+  "design-file request count",
+  "loaded faces",
+  "asked families"
+ ],
+ "note": "full per-page JSON (279747 bytes each, identical size) stays in the cand workspace p5/out/classic-font-check-{cand,base}.json"
+}

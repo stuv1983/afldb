@@ -1,0 +1,10 @@
+S4b shred and absence proof, 12 Dec 2026 (host UTC 06:41:57Z to 06:42:36Z)
+Pattern file: password, TOTP seed and admin address read from the 0600 secret files into a /dev/shm 0600 file (3 lines) before the shred; used with grep -F -f (no secret in argv); removed afterwards.
+run.sh shred (all five P5 workspaces cand, base, fr, sd, ca): secret dir absent, browser state absent, test-results absent, 0 trace/video/HAR/state/admin.* files under out/ in each.
+run.sh stop: no 389x listener afterwards (ss).
+Value grep (grep -rIlF -f pattern) over: kit dir, cand p5 + repo/tests + repo/test-results, base p5 + repo/tests + repo/test-results, fr/sd/ca p5 + repo/test-results + repo/tests/admin-nav: 0 files matched (test-results roots absent).
+Pieces and names: afldb_session, example.invalid, p1a-address, "Secret (to paste)":
+  kit: afldb_session 1 file, p1a-address 1 file, "Secret (to paste)" 3 files. All three are scripts, none an output: the first two were my own scratch absence-proof script (deleted afterwards); "Secret (to paste)" is the grep pattern inside admin21-reset.sh and dev-deploy-host.sh. Tool outputs contain none.
+  example.invalid: 2 files under cand p5 = pw-suite/preview-evidence.stats-desk.json and server-3891.log, both the string evil.example.invalid (the cross-origin replay test's forged origin, not the admin domain); repo/tests specs (33 files cand and base, 1 each fr/sd/ca) are repository test sources.
+Leftover file types (*.har, *.webm, trace*.zip, state.json, admin.*, census-before.json, admin-reset.out): none in any root.
+Process arguments never held the address, password, TOTP or cookie.

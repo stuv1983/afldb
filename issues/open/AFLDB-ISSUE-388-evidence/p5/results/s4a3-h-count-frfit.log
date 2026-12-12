@@ -1,0 +1,4 @@
+START 2026-12-12T07:24:06Z count-frfit planned=0 phase=search-count --since 2026-12-12T07:07:50Z
+{"at":"2026-12-12T07:24:06.250Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1629,"totalLog":3923,"totalHealth":61,"since":"2026-12-12T07:07:50Z","taggedSince":88,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":88,"ledgerAnswered":88,"ledgerUnanswered":0,"ledgerAutocomplete":109,"rscPrefetch":21,"rscPrefetchAnswered":3,"rscPrefetchUnanswered":18,"db":88,"verdict":"equal","stop":false}}
+EXIT=0
+2026-12-12T07:24:06Z

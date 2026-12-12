@@ -1,0 +1,23 @@
+# node html-compare.cjs --chunk-files <cand .next/static/chunks/app> <base .next/static/chunks/app> out.json --names /layout.js,/error.js   (host, 11 Dec 2026 22:47Z)
+cand /error.js                      1320 B sha256 2660cc7cc313 (error-8a287ae3f71e0611.js)
+cand /layout.js                    34663 B sha256 3de32acdc6c6 (layout-d2e5ccbc282747b9.js)
+base /error.js                      1320 B sha256 e3d619b776a1 (error-292e2957a56c1e75.js)
+base /layout.js                    34661 B sha256 e5f008fa2df0 (layout-c4d9dfafcfe1aa10.js)
+html-compare --chunk-files: 2 cand chunks, 2 base chunks, masked module gate EQUAL
+
+# same without --names (every layout/error chunk under app/)
+cand /admin/layout.js               3356 B sha256 066d7952727b (layout-a97760190f83d298.js)
+cand /error.js                      1320 B sha256 2660cc7cc313 (error-8a287ae3f71e0611.js)
+cand /layout.js                    34663 B sha256 3de32acdc6c6 (layout-d2e5ccbc282747b9.js)
+base /admin/layout.js               3356 B sha256 d375bdbadd98 (layout-69b2774fdde601ad.js)
+base /error.js                      1320 B sha256 e3d619b776a1 (error-292e2957a56c1e75.js)
+base /layout.js                    34661 B sha256 e5f008fa2df0 (layout-c4d9dfafcfe1aa10.js)
+  ONLY CAND /admin/layout.js: module:#:(e,a,n)=>{"use strict";Object.defineProperty(a,"__esModule",{value:!0});var r={callServer:function(){return s.callServer},createServerReference:function(){return d.createServerReference},findSourceMapURL:function(){return t.findSourceMapURL}};for(var i in r)Object.defineProperty(a,i,{enumer
+  ONLY CAND /admin/layout.js: module:#:(e,a,n)=>{"use strict";n.d(a,{AdminNav:()=>h});var r=n(#),i=n(#),s=n.n(i),t=n(#),d=n(#),l=n(#);let c=(0,l.createServerReference)("ACTIONID",l.callServer,void 0,l.findSourceMapURL,"adminLogout"),o=(0,l.createServerReference)("ACTIONID",l.callServer,void 0,l.findSourceMapURL,"adminLogoutWitho
+  ONLY CAND /admin/layout.js: module:#:(e,a,n)=>{"use strict";var r=n(#);n.o(r,"usePathname")&&n.d(a,{usePathname:function(){return r.usePathname}}),n.o(r,"useRouter")&&n.d(a,{useRouter:function(){return r.useRouter}}),n.o(r,"useSearchParams")&&n.d(a,{useSearchParams:function(){return r.useSearchParams}})}
+  ONLY CAND /admin/layout.js: module:#:(e,a,n)=>{Promise.resolve().then(n.bind(n,#))}
+  ONLY BASE /admin/layout.js: module:#:(e,n,a)=>{"use strict";Object.defineProperty(n,"__esModule",{value:!0});var r={callServer:function(){return s.callServer},createServerReference:function(){return d.createServerReference},findSourceMapURL:function(){return t.findSourceMapURL}};for(var i in r)Object.defineProperty(n,i,{enumer
+  ONLY BASE /admin/layout.js: module:#:(e,n,a)=>{Promise.resolve().then(a.bind(a,#))}
+  ONLY BASE /admin/layout.js: module:#:(e,n,a)=>{"use strict";var r=a(#);a.o(r,"usePathname")&&a.d(n,{usePathname:function(){return r.usePathname}}),a.o(r,"useRouter")&&a.d(n,{useRouter:function(){return r.useRouter}}),a.o(r,"useSearchParams")&&a.d(n,{useSearchParams:function(){return r.useSearchParams}})}
+  ONLY BASE /admin/layout.js: module:#:(e,n,a)=>{"use strict";a.d(n,{AdminNav:()=>h});var r=a(#),i=a(#),s=a.n(i),t=a(#),d=a(#),l=a(#);let c=(0,l.createServerReference)("ACTIONID",l.callServer,void 0,l.findSourceMapURL,"adminLogout"),o=(0,l.createServerReference)("ACTIONID",l.callServer,void 0,l.findSourceMapURL,"adminLogoutWitho
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate DIFFERENT: /admin/layout.js: masked modules differ (only cand 4, only base 4)

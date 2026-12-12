@@ -1,0 +1,82 @@
+{
+  "windowStart": "2026-12-11T22:08:00Z",
+  "preflight": {
+    "listeners389x": 0,
+    "baseWorkspace": true,
+    "candWorkspace": true,
+    "liveConnections": {
+      "at": "2026-12-11T22:47:32.304Z",
+      "db": "afldb_dev",
+      "max": 100,
+      "reserved": 3,
+      "used": 7,
+      "usedAfldbDev": 2,
+      "free": 90
+    }
+  },
+  "afterRerun": {
+    "liveConnections": {
+      "at": "2026-12-11T23:16:40.676Z",
+      "db": "afldb_dev",
+      "max": 100,
+      "reserved": 3,
+      "used": 7,
+      "usedAfldbDev": 2,
+      "free": 90
+    },
+    "serversStopped": true,
+    "listeners389xAfter": 0,
+    "listeners3100And8090": "present before and after, never touched",
+    "census": {
+      "tagged": 206,
+      "totalLog": 2500,
+      "totalHealth": 61,
+      "untaggedSince": {
+        "total": 0,
+        "nullTag": 0,
+        "otherTag": 0
+      },
+      "healthSince": 0,
+      "gridAudience": {
+        "stored": "public",
+        "updatedAt": "2026-12-10T04:56:41.454Z",
+        "public": true
+      }
+    },
+    "reconcile": {
+      "ledgerLogging": 206,
+      "ledgerAnswered": 206,
+      "ledgerUnanswered": 0,
+      "ledgerAutocomplete": 115,
+      "rscPrefetch": 43,
+      "rscPrefetchAnswered": 11,
+      "rscPrefetchUnanswered": 32,
+      "db": 206,
+      "verdict": "equal",
+      "stop": false
+    },
+    "cleanupCheck": {
+      "at": "2026-12-11T23:16:50.159Z",
+      "mode": "check",
+      "tag": "afldb-issue388-p5",
+      "tagged": 206,
+      "untaggedChildren": 0,
+      "reviews": 0,
+      "feedback": 0,
+      "healthRefs": 0,
+      "referencesToTagged": 0
+    }
+  },
+  "rerunPasses": {
+    "e1early-b-html": {
+      "logging": 0
+    },
+    "e1early-font": {
+      "logging": 88,
+      "perBuild": 44
+    },
+    "e1early-overflow": {
+      "logging": 0
+    }
+  }
+}

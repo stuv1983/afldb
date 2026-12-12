@@ -1,0 +1,1408 @@
+{
+  "at": "2026-12-11T21:34:55.901Z",
+  "db": "afldb_dev",
+  "default_transaction_read_only": "on",
+  "transaction_read_only": "on",
+  "grid_audience": {
+    "rows": 1,
+    "raw_json_type": "string",
+    "decoded": "public",
+    "effective_is_public": true,
+    "updated_at": "2026-12-10T04:56:41.454Z"
+  },
+  "witnesses": {
+    "recent_seasons": [
+      {
+        "year": 2026,
+        "status": "complete"
+      },
+      {
+        "year": 2025,
+        "status": "complete"
+      },
+      {
+        "year": 2024,
+        "status": "complete"
+      },
+      {
+        "year": 2023,
+        "status": "complete"
+      }
+    ],
+    "season_1964": {
+      "year": 1964,
+      "status": "complete"
+    },
+    "club_fitzroy": {
+      "id": 7,
+      "slug": "fitzroy",
+      "name": "Fitzroy"
+    },
+    "brownlow_2003": {
+      "accepted": true,
+      "rows": 203,
+      "winners": 3
+    }
+  },
+  "compare_6244_3786": {
+    "a": {
+      "id": 6244,
+      "slug": "jack-dyer",
+      "name": "Jack Dyer",
+      "games": 311,
+      "span": [
+        1931,
+        1949
+      ],
+      "era_stats_null": [
+        "behinds",
+        "kicks",
+        "handballs",
+        "disposals",
+        "marks",
+        "tackles",
+        "hitouts"
+      ],
+      "era_stats_recorded": []
+    },
+    "b": {
+      "id": 3786,
+      "slug": "dick-reynolds",
+      "name": "Dick Reynolds",
+      "games": 320,
+      "span": [
+        1933,
+        1951
+      ],
+      "era_stats_null": [
+        "behinds",
+        "kicks",
+        "handballs",
+        "disposals",
+        "marks",
+        "tackles",
+        "hitouts"
+      ],
+      "era_stats_recorded": []
+    },
+    "gaps": [],
+    "comparable": [],
+    "overlap": {
+      "teammates": 0,
+      "teammates_span": null,
+      "opponents": 28,
+      "opponents_span": [
+        1933,
+        1949
+      ],
+      "sample_match": 4779
+    },
+    "honours_total": {
+      "3786": 14,
+      "6244": 11
+    }
+  },
+  "compare_modern_pair": {
+    "candidates": [
+      {
+        "a": 2604,
+        "b": 10244,
+        "together": 29,
+        "against": 20
+      },
+      {
+        "a": 6083,
+        "b": 7423,
+        "together": 43,
+        "against": 20
+      },
+      {
+        "a": 6083,
+        "b": 12562,
+        "together": 67,
+        "against": 20
+      }
+    ],
+    "chosen": {
+      "a": {
+        "id": 2604,
+        "slug": "charlie-cameron",
+        "name": "Charlie Cameron",
+        "games": 281,
+        "span": [
+          2014,
+          2026
+        ],
+        "era_stats_null": [],
+        "era_stats_recorded": [
+          "behinds",
+          "kicks",
+          "handballs",
+          "disposals",
+          "marks",
+          "tackles",
+          "hitouts"
+        ]
+      },
+      "b": {
+        "id": 10244,
+        "slug": "patrick-dangerfield",
+        "name": "Patrick Dangerfield",
+        "games": 379,
+        "span": [
+          2008,
+          2026
+        ],
+        "era_stats_null": [],
+        "era_stats_recorded": [
+          "behinds",
+          "kicks",
+          "handballs",
+          "disposals",
+          "marks",
+          "tackles",
+          "hitouts"
+        ]
+      },
+      "gaps": [],
+      "comparable": [
+        "behinds",
+        "kicks",
+        "handballs",
+        "disposals",
+        "marks",
+        "tackles",
+        "hitouts"
+      ],
+      "overlap": {
+        "teammates": 29,
+        "teammates_span": [
+          2014,
+          2015
+        ],
+        "opponents": 20,
+        "opponents_span": [
+          2016,
+          2026
+        ],
+        "sample_match": 17119
+      }
+    }
+  },
+  "compare_cross_era": {
+    "candidates": [
+      {
+        "id": 11724,
+        "games": 442
+      },
+      {
+        "id": 12808,
+        "games": 387
+      },
+      {
+        "id": 10244,
+        "games": 379
+      }
+    ],
+    "chosen": {
+      "a": {
+        "id": 6244,
+        "slug": "jack-dyer",
+        "name": "Jack Dyer",
+        "games": 311,
+        "span": [
+          1931,
+          1949
+        ],
+        "era_stats_null": [
+          "behinds",
+          "kicks",
+          "handballs",
+          "disposals",
+          "marks",
+          "tackles",
+          "hitouts"
+        ],
+        "era_stats_recorded": []
+      },
+      "b": {
+        "id": 11724,
+        "slug": "scott-pendlebury",
+        "name": "Scott Pendlebury",
+        "games": 442,
+        "span": [
+          2006,
+          2026
+        ],
+        "era_stats_null": [],
+        "era_stats_recorded": [
+          "behinds",
+          "kicks",
+          "handballs",
+          "disposals",
+          "marks",
+          "tackles",
+          "hitouts"
+        ]
+      },
+      "gaps": [
+        "behinds",
+        "kicks",
+        "handballs",
+        "disposals",
+        "marks",
+        "tackles",
+        "hitouts"
+      ],
+      "comparable": [],
+      "overlap": {
+        "teammates": 0,
+        "teammates_span": null,
+        "opponents": 0,
+        "opponents_span": null,
+        "sample_match": null
+      }
+    }
+  },
+  "compare_no_honours": {
+    "candidates_scanned": 300,
+    "with_zero_honours": 36,
+    "top": [
+      {
+        "player": {
+          "id": 2468,
+          "slug": "callum-ah-chee",
+          "name": "Callum Ah Chee",
+          "games": 178,
+          "span": [
+            2016,
+            2026
+          ],
+          "era_stats_null": [],
+          "era_stats_recorded": [
+            "behinds",
+            "kicks",
+            "handballs",
+            "disposals",
+            "marks",
+            "tackles",
+            "hitouts"
+          ]
+        },
+        "overlap_with_pair_a": {
+          "teammates": 122,
+          "teammates_span": [
+            2020,
+            2025
+          ],
+          "opponents": 3,
+          "opponents_span": [
+            2016,
+            2026
+          ],
+          "sample_match": 17270
+        }
+      },
+      {
+        "player": {
+          "id": 3239,
+          "slug": "daniel-mcstay",
+          "name": "Daniel McStay",
+          "games": 222,
+          "span": [
+            2014,
+            2026
+          ],
+          "era_stats_null": [],
+          "era_stats_recorded": [
+            "behinds",
+            "kicks",
+            "handballs",
+            "disposals",
+            "marks",
+            "tackles",
+            "hitouts"
+          ]
+        },
+        "overlap_with_pair_a": {
+          "teammates": 91,
+          "teammates_span": [
+            2018,
+            2022
+          ],
+          "opponents": 10,
+          "opponents_span": [
+            2014,
+            2026
+          ],
+          "sample_match": 17219
+        }
+      },
+      {
+        "player": {
+          "id": 3532,
+          "slug": "david-mackay",
+          "name": "David Mackay",
+          "games": 248,
+          "span": [
+            2008,
+            2021
+          ],
+          "era_stats_null": [],
+          "era_stats_recorded": [
+            "behinds",
+            "kicks",
+            "handballs",
+            "disposals",
+            "marks",
+            "tackles",
+            "hitouts"
+          ]
+        },
+        "overlap_with_pair_a": {
+          "teammates": 61,
+          "teammates_span": [
+            2014,
+            2017
+          ],
+          "opponents": 2,
+          "opponents_span": [
+            2019,
+            2021
+          ],
+          "sample_match": 15905
+        }
+      }
+    ]
+  },
+  "matches": {
+    "m4866": {
+      "id": 4866,
+      "season": 1949,
+      "date": "1949-08-27",
+      "round_type": "home_and_away",
+      "round_number": 19,
+      "result": "home_win",
+      "attendance": 11000,
+      "players": 40,
+      "six_stat_nulls_per_row_max": 40,
+      "goals_null": 0,
+      "votes_raw_rows": 0,
+      "votes_visible_rows": 0,
+      "period_rows": 8,
+      "period_rows_with_points": 8,
+      "max_period": 4,
+      "in_prebuilt_500": false,
+      "season_status": "complete"
+    },
+    "bv_1931_1934": {
+      "count": 420,
+      "per_season": [
+        {
+          "y": 1931,
+          "accepted": true,
+          "n": 108
+        },
+        {
+          "y": 1932,
+          "accepted": true,
+          "n": 102
+        },
+        {
+          "y": 1933,
+          "accepted": true,
+          "n": 102
+        },
+        {
+          "y": 1934,
+          "accepted": true,
+          "n": 108
+        }
+      ],
+      "sample": [
+        {
+          "id": 2762,
+          "season": 1931,
+          "date": "1931-05-02",
+          "round_type": "home_and_away",
+          "round_number": 1,
+          "result": "away_win",
+          "attendance": 26500,
+          "players": 38,
+          "six_stat_nulls_per_row_max": 38,
+          "goals_null": 0,
+          "votes_raw_rows": 38,
+          "votes_visible_rows": 38,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 2763,
+          "season": 1931,
+          "date": "1931-05-02",
+          "round_type": "home_and_away",
+          "round_number": 1,
+          "result": "home_win",
+          "attendance": 16000,
+          "players": 38,
+          "six_stat_nulls_per_row_max": 38,
+          "goals_null": 0,
+          "votes_raw_rows": 38,
+          "votes_visible_rows": 38,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 2764,
+          "season": 1931,
+          "date": "1931-05-02",
+          "round_type": "home_and_away",
+          "round_number": 1,
+          "result": "home_win",
+          "attendance": 12000,
+          "players": 38,
+          "six_stat_nulls_per_row_max": 38,
+          "goals_null": 0,
+          "votes_raw_rows": 38,
+          "votes_visible_rows": 38,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        }
+      ]
+    },
+    "gf_witness": {
+      "grand_finals_total": 131,
+      "gf_with_visible_votes": 0,
+      "gf_with_raw_votes": 0,
+      "count_full_stats_1984_on": 40,
+      "latest": [
+        {
+          "id": 16838,
+          "season": 2025,
+          "date": "2025-09-27",
+          "round_type": "grand_final",
+          "round_number": null,
+          "result": "away_win",
+          "attendance": 100022,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": true,
+          "season_status": "complete"
+        },
+        {
+          "id": 16622,
+          "season": 2024,
+          "date": "2024-09-28",
+          "round_type": "grand_final",
+          "round_number": null,
+          "result": "away_win",
+          "attendance": 100013,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": true,
+          "season_status": "complete"
+        },
+        {
+          "id": 16406,
+          "season": 2023,
+          "date": "2023-09-30",
+          "round_type": "grand_final",
+          "round_number": null,
+          "result": "home_win",
+          "attendance": 100024,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": true,
+          "season_status": "complete"
+        }
+      ]
+    },
+    "bv_witness": {
+      "candidates": 207,
+      "chosen": {
+        "id": 16726,
+        "season": 2025,
+        "date": "2025-06-01",
+        "round_type": "home_and_away",
+        "round_number": 13,
+        "result": "away_win",
+        "attendance": 6721,
+        "players": 46,
+        "six_stat_nulls_per_row_max": 0,
+        "goals_null": 0,
+        "votes_raw_rows": 46,
+        "votes_visible_rows": 46,
+        "period_rows": 8,
+        "period_rows_with_points": 8,
+        "max_period": 4,
+        "in_prebuilt_500": true,
+        "season_status": "complete"
+      }
+    },
+    "extra_time": {
+      "count": 0,
+      "sample": [],
+      "max_period_seen": 0
+    },
+    "missing_period": {
+      "matches_with_some_period_rows_but_missing_cells": 0,
+      "matches_with_no_period_rows": 0,
+      "partial_sample": [],
+      "no_rows_sample_modern_with_players": []
+    },
+    "draw": {
+      "count": 173,
+      "sample_full_stats": [
+        {
+          "id": 16486,
+          "season": 2024,
+          "date": "2024-05-12",
+          "round_type": "home_and_away",
+          "round_number": 10,
+          "result": "draw",
+          "attendance": 40278,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 46,
+          "votes_visible_rows": 46,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 16498,
+          "season": 2024,
+          "date": "2024-05-24",
+          "round_type": "home_and_away",
+          "round_number": 12,
+          "result": "draw",
+          "attendance": 54035,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 46,
+          "votes_visible_rows": 46,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 16701,
+          "season": 2025,
+          "date": "2025-05-11",
+          "round_type": "home_and_away",
+          "round_number": 10,
+          "result": "draw",
+          "attendance": 7395,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 46,
+          "votes_visible_rows": 46,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": true,
+          "season_status": "complete"
+        }
+      ],
+      "sample_any": [
+        {
+          "id": 27,
+          "season": 1897,
+          "date": "1897-06-22",
+          "round_type": "home_and_away",
+          "round_number": 7,
+          "result": "draw",
+          "attendance": null,
+          "players": 40,
+          "six_stat_nulls_per_row_max": 40,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 95,
+          "season": 1898,
+          "date": "1898-07-09",
+          "round_type": "home_and_away",
+          "round_number": 9,
+          "result": "draw",
+          "attendance": null,
+          "players": 40,
+          "six_stat_nulls_per_row_max": 40,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        }
+      ]
+    },
+    "null_attendance": {
+      "count": 1651,
+      "sample_with_players": [
+        {
+          "id": 15970,
+          "season": 2021,
+          "date": "2021-08-21",
+          "round_type": "home_and_away",
+          "round_number": 23,
+          "result": "draw",
+          "attendance": null,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 46,
+          "votes_visible_rows": 46,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 15971,
+          "season": 2021,
+          "date": "2021-08-21",
+          "round_type": "home_and_away",
+          "round_number": 23,
+          "result": "home_win",
+          "attendance": null,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 46,
+          "votes_visible_rows": 46,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 15973,
+          "season": 2021,
+          "date": "2021-08-22",
+          "round_type": "home_and_away",
+          "round_number": 23,
+          "result": "home_win",
+          "attendance": null,
+          "players": 46,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 46,
+          "votes_visible_rows": 46,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        }
+      ],
+      "sample_oldest": [
+        {
+          "id": 1,
+          "season": 1897,
+          "date": "1897-05-08",
+          "round_type": "home_and_away",
+          "round_number": 1,
+          "result": "home_win",
+          "attendance": null,
+          "players": 40,
+          "six_stat_nulls_per_row_max": 40,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 3,
+          "season": 1897,
+          "date": "1897-05-08",
+          "round_type": "home_and_away",
+          "round_number": 1,
+          "result": "away_win",
+          "attendance": null,
+          "players": 40,
+          "six_stat_nulls_per_row_max": 40,
+          "goals_null": 0,
+          "votes_raw_rows": 0,
+          "votes_visible_rows": 0,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        }
+      ]
+    },
+    "cold": {
+      "candidates": 2386,
+      "boundary_date_500th_most_recent": "2024-07-14",
+      "chosen": [
+        {
+          "id": 12906,
+          "season": 2006,
+          "date": "2006-05-27",
+          "round_type": "home_and_away",
+          "round_number": 9,
+          "result": "away_win",
+          "attendance": 28766,
+          "players": 44,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 44,
+          "votes_visible_rows": 44,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        },
+        {
+          "id": 14154,
+          "season": 2012,
+          "date": "2012-09-01",
+          "round_type": "home_and_away",
+          "round_number": 23,
+          "result": "away_win",
+          "attendance": 6696,
+          "players": 44,
+          "six_stat_nulls_per_row_max": 0,
+          "goals_null": 0,
+          "votes_raw_rows": 44,
+          "votes_visible_rows": 44,
+          "period_rows": 8,
+          "period_rows_with_points": 8,
+          "max_period": 4,
+          "in_prebuilt_500": false,
+          "season_status": "complete"
+        }
+      ]
+    },
+    "non_canonical": {
+      "unknown_id": 18275,
+      "exists": false,
+      "forms": [
+        "/matches/04866",
+        "/matches/0",
+        "/matches/4866abc",
+        "/matches/2147483648",
+        "/matches/18275"
+      ]
+    }
+  },
+  "venues": {
+    "page_size": 100,
+    "mcg": {
+      "slug": "melbourne-cricket-ground",
+      "name": "Melbourne Cricket Ground",
+      "total": 3202,
+      "last_page": 33,
+      "last_page_rows": 2,
+      "null_attendance_total": 119,
+      "pages_with_null_crowd": [
+        {
+          "page": 3,
+          "null_att": 13
+        },
+        {
+          "page": 4,
+          "null_att": 8
+        },
+        {
+          "page": 30,
+          "null_att": 1
+        },
+        {
+          "page": 31,
+          "null_att": 9
+        },
+        {
+          "page": 32,
+          "null_att": 86
+        },
+        {
+          "page": 33,
+          "null_att": 2
+        }
+      ]
+    },
+    "victoria_park": {
+      "slug": "victoria-park",
+      "name": "Victoria Park",
+      "total": 880,
+      "last_page": 9,
+      "last_page_rows": 80,
+      "null_attendance_total": 201,
+      "pages_with_null_crowd": [
+        {
+          "page": 7,
+          "null_att": 23
+        },
+        {
+          "page": 8,
+          "null_att": 100
+        },
+        {
+          "page": 9,
+          "null_att": 78
+        }
+      ]
+    },
+    "venues_with_no_match": {
+      "count": 0,
+      "sample": []
+    },
+    "non_canonical_slug": [
+      "/venues/Victoria-Park/matches",
+      "/venues/MELBOURNE-CRICKET-GROUND/matches"
+    ],
+    "unknown_slug": "/venues/not-a-venue-zz/matches"
+  },
+  "players": {
+    "total": 13365,
+    "last_page": 268,
+    "page_size": 50,
+    "players_without_career_row": 2,
+    "clubNames_null": {
+      "count": 2,
+      "first": [
+        {
+          "id": 13365,
+          "slug": "riley-onley",
+          "display_name": "Riley Onley",
+          "games": null,
+          "rn": 13364,
+          "page": 268
+        },
+        {
+          "id": 13364,
+          "slug": "fred-rodriguez",
+          "display_name": "Fred Rodriguez",
+          "games": null,
+          "rn": 13365,
+          "page": 268
+        }
+      ]
+    },
+    "clubs_present": [
+      "carlton",
+      "collingwood",
+      "essendon",
+      "richmond"
+    ],
+    "name_smith": 150,
+    "name_dyer": 6,
+    "games_ge_300": 114,
+    "games_200_250": 417,
+    "collingwood_2010": 49,
+    "name_zzzzqx": 0,
+    "games_ge_500": 0,
+    "brownlow_asc_first": [
+      {
+        "slug": "angus-abbey",
+        "id": 668,
+        "brownlow_votes": 0
+      },
+      {
+        "slug": "clarrie-abbott",
+        "id": 2828,
+        "brownlow_votes": 0
+      }
+    ]
+  },
+  "match_search": {
+    "examples": {
+      "ex1": 300,
+      "ex2": 28,
+      "ex3": 125,
+      "ex4": 131
+    },
+    "filtered_2000_2005_margin_le_10": 223,
+    "no_result_margin_ge_300_low_ge_200": 0,
+    "notice_season_1800_1950_margin_le_5": 650,
+    "collingwood_carlton_both": 270,
+    "collingwood_or_carlton": 5123,
+    "both_last_page": 6,
+    "page_size": 50,
+    "max_page": 400
+  },
+  "grid_solver": {
+    "default_board_token": "eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0",
+    "default_cells_eligible": [
+      [
+        864,
+        916,
+        960
+      ],
+      [
+        426,
+        527,
+        555
+      ],
+      [
+        44,
+        70,
+        57
+      ]
+    ],
+    "empty_axis_board_token": "eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0",
+    "debuted_in_season_1_players": 0,
+    "drill_down_pages_cell_0_0": 35,
+    "rows_per_page": 25,
+    "fixture_sources": [
+      "tests/grid-solver-spec.test.ts:26-29 (default board round trip)",
+      "tests/integration/grid-solver.test.ts:1292-1299 (debuted_between 1..1 = nobody)"
+    ]
+  },
+  "cold": [
+    {
+      "route_slug": "bruce-reid-2407",
+      "rn": 2037,
+      "games": 119,
+      "brownlow_votes": 4
+    },
+    {
+      "route_slug": "beau-mccreery-1060",
+      "rn": 2038,
+      "games": 119,
+      "brownlow_votes": 1
+    },
+    {
+      "route_slug": "esava-ratugolea-4255",
+      "rn": 2039,
+      "games": 119,
+      "brownlow_votes": 1
+    },
+    {
+      "route_slug": "bailey-banfield-938",
+      "rn": 2040,
+      "games": 119,
+      "brownlow_votes": 1
+    },
+    {
+      "route_slug": "jack-bennett-6136",
+      "rn": 2041,
+      "games": 119,
+      "brownlow_votes": 1
+    },
+    {
+      "route_slug": "ben-mckay-1114",
+      "rn": 2042,
+      "games": 119,
+      "brownlow_votes": 0
+    },
+    {
+      "route_slug": "fred-bamford-4519",
+      "rn": 2043,
+      "games": 119,
+      "brownlow_votes": 0
+    },
+    {
+      "route_slug": "lachlan-keeffe-8368",
+      "rn": 2044,
+      "games": 119,
+      "brownlow_votes": 0
+    }
+  ],
+  "cold_assignment": [
+    {
+      "role": "FR",
+      "route": "/players/bruce-reid-2407"
+    },
+    {
+      "role": "SD",
+      "route": "/players/beau-mccreery-1060"
+    },
+    {
+      "role": "CA",
+      "route": "/players/esava-ratugolea-4255"
+    },
+    {
+      "role": "cand site-design-check",
+      "route": "/players/bailey-banfield-938"
+    },
+    {
+      "role": "E8 loopback",
+      "route": "/players/jack-bennett-6136"
+    },
+    {
+      "role": "E8 DEV",
+      "route": "/players/ben-mckay-1114"
+    },
+    {
+      "role": "spare 1",
+      "route": "/players/fred-bamford-4519"
+    },
+    {
+      "role": "spare 2",
+      "route": "/players/lachlan-keeffe-8368"
+    }
+  ],
+  "instances": [
+    {
+      "route": "/seasons/1964, /clubs/fitzroy, /brownlow/2003",
+      "instance": "/seasons/1964  /clubs/fitzroy  /brownlow/2003",
+      "purpose": "5.4 witness set",
+      "justification": "seasons 1964 complete; clubs fitzroy id 7; Brownlow 2003 accepted=true, 203 vote rows, 3 winner(s)"
+    },
+    {
+      "route": "/players/compare",
+      "instance": "/players/compare?a=6244&b=3786",
+      "purpose": "pre-1965 pair (plan candidate)",
+      "justification": "jack-dyer-6244 (1931-1949) and dick-reynolds-3786 (1933-1951) exist; NULL era stats a=[behinds,kicks,handballs,disposals,marks,tackles,hitouts] b=[behinds,kicks,handballs,disposals,marks,tackles,hitouts]; comparable=[] gaps=[]; shared as opponents 28 (1933,1949), teammates 0; honours totals {\"3786\":14,\"6244\":11}"
+    },
+    {
+      "route": "/players/compare",
+      "instance": "/players/compare?a=2604&b=10244",
+      "purpose": "modern pair, full statistics; rel=teammates|opponents; basis=per_game|best",
+      "justification": "Charlie Cameron (281 g, 2014-2026) v Patrick Dangerfield (379 g, 2008-2026); all 7 era stats recorded for both (comparable=7, gaps=0); shared teammates 29 (2014,2015), opponents 20 (2016,2026)"
+    },
+    {
+      "route": "/players/compare",
+      "instance": "/players/compare?a=6244&b=11724",
+      "purpose": "cross-era pair that never met, era gaps",
+      "justification": "Jack Dyer v Scott Pendlebury (2006-2026); shared matches 0; gaps=[behinds,kicks,handballs,disposals,marks,tackles,hitouts] (7); comparable=[]"
+    },
+    {
+      "route": "/players/compare",
+      "instance": "/players/compare?a=2604&b=2468",
+      "purpose": "a player with no linked honours (b side, \"No linked award or selection rows.\")",
+      "justification": "Callum Ah Chee (callum-ah-chee-2468, 178 g) honours total 0 (awards+nominations+AA+captaincies+HoF+teams+first-kick-goal); shares 125 matches with a=Charlie Cameron (teammates 122, opponents 3); 36 of 300 scanned modern players have zero honours"
+    },
+    {
+      "route": "/players/compare",
+      "instance": "/players/compare ; /players/compare?a=6244&b=6244",
+      "purpose": "pick (no params); same player",
+      "justification": "no DB state: page branches on getPlayer(a|b) null and id equality (page.tsx:113,123); 6244 exists"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/4866",
+      "purpose": "pre-1965 match: NULL statistics, no BV (plan candidate)",
+      "justification": "1949 home_and_away R19 1949-08-27; Richmond 144 v Geelong 75 at Punt Rd; 40 player rows; attendance 11000; visible BV rows 0; six-stat NULL cells max/row 40/40; all six stat columns NULL on every row=true; raw votes 0"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/2762",
+      "purpose": "1931-1934 match: BV column with NULL statistics",
+      "justification": "1931 home_and_away R1 1931-05-02; Carlton 98 v Richmond 107 at Princes Park; 38 player rows; attendance 26500; visible BV rows 38; six-stat NULL cells max/row 38/38; 420 such matches ([{\"y\":1931,\"accepted\":true,\"n\":108},{\"y\":1932,\"accepted\":true,\"n\":102},{\"y\":1933,\"accepted\":true,\"n\":102},{\"y\":1934,\"accepted\":true,\"n\":108}])"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/16726",
+      "purpose": "E8 witness with BV: past prebuilt match, full statistics, BV column (500 most recent; not a grand final)",
+      "justification": "2025 home_and_away R13 2025-06-01; Melbourne 63 v St Kilda 91 at Traeger Park; 46 player rows; attendance 6721; visible BV rows 46; six-stat NULL cells max/row 0/46; in generateStaticParams set=true (date > 500th most recent 2024-07-14); season complete, latest season 2026; 207 such matches in 2025"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/16838",
+      "purpose": "E8 witness, grand final 1984+: full statistics, NO BV column (finals carry no votes), in the prebuilt set (every grand final is)",
+      "justification": "2025 grand_final 2025-09-27; Geelong 75 v Brisbane Lions 122 at Melbourne Cricket Ground; 46 player rows; attendance 100022; visible BV rows 0; six-stat NULL cells max/row 0/46; in generateStaticParams set=true; season complete; 131 grand finals, 0 with any votes row; 40 1984+ GFs with full stats"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "none on DEV",
+      "purpose": "extra-time match",
+      "justification": "no match_period_scores row with period > 4"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "none on DEV",
+      "purpose": "missing period (not-recorded period cells)",
+      "justification": "every match has 8 period rows with points (partial 0, no rows 0); the \"—\" cell branch (period.points === null or no row) has no DEV instance, parity/unit only"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/9524",
+      "purpose": "draw (stat strip shows \"Draw\")",
+      "justification": "1987 home_and_away R6 1987-05-02; Essendon 96 v Geelong 96 at Windy Hill; 40 player rows; attendance 16042; visible BV rows 40; six-stat NULL cells max/row 0/40; 173 draws on DEV"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/15973",
+      "purpose": "NULL attendance (\"not recorded\" Crowd stat)",
+      "justification": "2021 home_and_away R23 2021-08-22; Essendon 102 v Collingwood 64 at Melbourne Cricket Ground; 46 player rows; attendance NULL; visible BV rows 46; six-stat NULL cells max/row 0/46; 1651 NULL-attendance matches"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/04866  /matches/0  /matches/4866abc  /matches/2147483648  /matches/18275",
+      "purpose": "404: non-canonical / zero / trailing text / oversized / unknown id",
+      "justification": "parseCanonicalId /^[1-9][0-9]*$/, length <= 10, <= 2147483647 (params.ts:38-52); 18275 not in matches (max id 17275)"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/12906",
+      "purpose": "cold match 1: outside the prebuilt 500, reserved for E8 loopback + DEV",
+      "justification": "2006 home_and_away R9 2006-05-27; Hawthorn 54 v Sydney 119 at Melbourne Cricket Ground; 44 player rows; attendance 28766; visible BV rows 44; six-stat NULL cells max/row 0/44; not a grand final, date < 2024-07-14 (500th most recent), never in P1-P4 evidence; 2386 candidates"
+    },
+    {
+      "route": "/matches/[id]",
+      "instance": "/matches/14154",
+      "purpose": "cold match 2: outside the prebuilt 500, reserved for E8 loopback + DEV",
+      "justification": "2012 home_and_away R23 2012-09-01; Greater Western Sydney 77 v North Melbourne 105 at Sydney Showground; 44 player rows; attendance 6696; visible BV rows 44; six-stat NULL cells max/row 0/44; not a grand final, date < 2024-07-14 (500th most recent), never in P1-P4 evidence; 2386 candidates"
+    },
+    {
+      "route": "/venues/[slug]/matches",
+      "instance": "/venues/melbourne-cricket-ground/matches ; ?page=2 ; ?page=33",
+      "purpose": "MCG pages 1, 2, last",
+      "justification": "3202 matches (inner joins as page), page size 100, last page 33 with 2 rows"
+    },
+    {
+      "route": "/venues/[slug]/matches",
+      "instance": "/venues/victoria-park/matches?page=7",
+      "purpose": "NULL crowd rows (Classic order match_date DESC, id DESC)",
+      "justification": "880 matches, 201 NULL attendances; pages with a NULL crowd: p7=23, p8=100, p9=78; last page 9"
+    },
+    {
+      "route": "/venues/[slug]/matches",
+      "instance": "none on DEV",
+      "purpose": "venue with no match (empty state)",
+      "justification": "every venue has at least one match"
+    },
+    {
+      "route": "/venues/[slug]/matches",
+      "instance": "/venues/Victoria-Park/matches",
+      "purpose": "non-canonical slug spelling -> permanentRedirect (308) to /venues/victoria-park/matches",
+      "justification": "parseSlug lowercases + trims, then slug !== venue.slug triggers permanentRedirect (page.tsx:80)"
+    },
+    {
+      "route": "/venues/[slug]/matches",
+      "instance": "/venues/not-a-venue-zz/matches",
+      "purpose": "404 unknown slug",
+      "justification": "parseSlug ok, getVenue returns null -> notFound()"
+    },
+    {
+      "route": "/players",
+      "instance": "/players ; ?page=2 ; ?page=269",
+      "purpose": "default; page 2; past the end (redirect to last)",
+      "justification": "13365 players, page size 50, last page 268; page 269 > last so redirectPastEnd redirects to ?page=268"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?name=smith",
+      "purpose": "name filter",
+      "justification": "150 players ILIKE %smith% (3 pages)"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?games_min=300",
+      "purpose": "range filter",
+      "justification": "114 players with career games >= 300 (range 200-250: 417)"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?club=collingwood&season=2010",
+      "purpose": "club plus season",
+      "justification": "49 players with a collingwood player_clubs row and a 2010 player_season_stats row; collingwood slug exists"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?name=zzzzqx ; /players?games_min=500",
+      "purpose": "no result",
+      "justification": "name zzzzqx 0 rows; games >= 500 0 rows (empty state \"No players match those filters\")"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?games_min=300&games_max=100",
+      "purpose": "filter error (inverted range)",
+      "justification": "parseFilterValues pushes \"Games: minimum (300) is above maximum (100).\" and applies no filter (table-filters.ts:107); total stays 13365"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?sort=brownlow_votes&dir=asc",
+      "purpose": "sort by Brownlow ascending",
+      "justification": "first row angus-abbey-668 (0 votes); NULLS LAST for players with no career row (2)"
+    },
+    {
+      "route": "/players",
+      "instance": "/players?page=268",
+      "purpose": "row with clubNames NULL (\"—\" Clubs cell), default order",
+      "justification": "2 players have no player_clubs row; first riley-onley-13365 (NULL games) at rn 13364, page 268"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search",
+      "purpose": "no search (Example searches section)",
+      "justification": "hasSearch false: no filter, no club, outcome all, match_type all, search != 1"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc",
+      "purpose": "example link 1",
+      "justification": "300 matches (same conditions as runMatchSearch)"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc",
+      "purpose": "example link 2",
+      "justification": "28 matches (same conditions as runMatchSearch)"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc",
+      "purpose": "example link 3",
+      "justification": "125 matches (same conditions as runMatchSearch)"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&high_score_min=180&sort=high_score_desc",
+      "purpose": "example link 4",
+      "justification": "131 matches (same conditions as runMatchSearch)"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "purpose": "filtered search with rows",
+      "justification": "223 matches (5 pages of 50)"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&margin_min=300&low_score_min=200",
+      "purpose": "no-result search (\"No matches meet those criteria\")",
+      "justification": "0 matches"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&margin_min=50&margin_max=10",
+      "purpose": "error (inverted range; the only error path: errors[] is the inverted-range message, maxFilters 10 > 5 fields is unreachable)",
+      "justification": "parseMatchSearchQuery pushes \"Margin (points): minimum (50) is above maximum (10).\" and no query runs (match-spec.ts:147-150)"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&season_min=1800&season_max=1950&margin_max=5",
+      "purpose": "notice (out-of-range bound clamped; this is a notice, not an error)",
+      "justification": "season_min 1800 clamps to 1897 -> \"Season is limited to 1897-2100; the search used minimum 1897 and maximum 1950.\" 650 matches"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&club=collingwood,carlton&club_match=both",
+      "purpose": "two clubs club_match=both with rows",
+      "justification": "270 Collingwood v Carlton matches (either-club reading: 5123); slugs present: carlton,collingwood,essendon,richmond; 6 pages"
+    },
+    {
+      "route": "/match-search",
+      "instance": "/match-search?search=1&club=collingwood,carlton&club_match=both&page=7",
+      "purpose": "page past the end (redirect to last page)",
+      "justification": "total 270, last page 6; page 7 <= max page 400 so the parser keeps it and the page redirects (page.tsx:80-85)"
+    },
+    {
+      "route": "/grid-solver",
+      "instance": "/grid-solver",
+      "purpose": "default board (no g)",
+      "justification": "audience public=true; DEFAULT_BOARD_STATE cells eligible [[864,916,960],[426,527,555],[44,70,57]] (all > 0: true)"
+    },
+    {
+      "route": "/grid-solver",
+      "instance": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0",
+      "purpose": "solved board token (default board, tests/grid-solver-spec.test.ts:27)",
+      "justification": "9 of 9 squares solved; first solved cell 0-0 (864 players)"
+    },
+    {
+      "route": "/grid-solver",
+      "instance": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0",
+      "purpose": "board with an empty-axis cell (\"No data\": row question debuted_between 1-1 matches nobody)",
+      "justification": "0 players debut in season 1 so row 0 is an empty axis (emptyAxis='row') on cells 0-0..0-2; the other 6 cells solve (1-0 426, 2-0 44)"
+    },
+    {
+      "route": "/grid-solver",
+      "instance": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2",
+      "purpose": "drill-down page 2",
+      "justification": "cell 0-0 has 864 eligible, 25 rows per page => 35 pages"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/bruce-reid-2407",
+      "purpose": "cold player slug: FR",
+      "justification": "rn 2037 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 4 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/beau-mccreery-1060",
+      "purpose": "cold player slug: SD",
+      "justification": "rn 2038 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 1 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/esava-ratugolea-4255",
+      "purpose": "cold player slug: CA",
+      "justification": "rn 2039 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 1 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/bailey-banfield-938",
+      "purpose": "cold player slug: cand site-design-check",
+      "justification": "rn 2040 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 1 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/jack-bennett-6136",
+      "purpose": "cold player slug: E8 loopback",
+      "justification": "rn 2041 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 1 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/ben-mckay-1114",
+      "purpose": "cold player slug: E8 DEV",
+      "justification": "rn 2042 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 0 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/fred-bamford-4519",
+      "purpose": "cold player slug: spare 1",
+      "justification": "rn 2043 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 0 Brownlow votes; not in P1-P4 lists"
+    },
+    {
+      "route": "/players/[slug]",
+      "instance": "/players/lachlan-keeffe-8368",
+      "purpose": "cold player slug: spare 2",
+      "justification": "rn 2044 (prebuilt set is rn <= 500; P4 stopped at 2036), 119 games, 0 Brownlow votes; not in P1-P4 lists"
+    }
+  ]
+}

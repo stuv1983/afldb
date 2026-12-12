@@ -37,9 +37,10 @@ export function extractClassicP4(
   root: HNode,
   fixture: Fixture,
   base: Pick<Extraction, 'h1' | 'jsonLd' | 'headings'>,
+  /** P5 reads its own spec through the same reader. */
+  specOverride?: P4Spec,
 ): Extraction {
-  const route = fixture.route as P4RouteId;
-  const spec = P4_SPEC[route];
+  const spec = specOverride ?? P4_SPEC[fixture.route as P4RouteId];
   const opts = { valueKind: fixture.p4?.valueKind ?? 'stat' };
   const out: Extraction = {
     ...base, cells: [], brownlow: {}, brownlowMarked: [], pageIds: [], shellTrail: [], order: {}, anchors: anchorsOf(root),
@@ -65,19 +66,20 @@ export function extractClassicP4(
     const headers = headersOf(table);
     const spec4 = spec.tables.find((t) => t.match(headers, panelOf(table)));
     if (!spec4) continue;
+    const tableId = spec4.idOf ? spec4.idOf(table) : spec4.id;
     const rows = bodyRows(table);
-    const ids = fixture.p4?.rowIds?.[spec4.id];
+    const ids = fixture.p4?.rowIds?.[tableId];
     if (!spec4.key && ids?.length !== rows.length) {
-      throw new Error(`fixture ${fixture.route}/${fixture.key}: table "${spec4.id}" needs p4.rowIds of length ${rows.length}, has ${ids?.length}`);
+      throw new Error(`fixture ${fixture.route}/${fixture.key}: table "${tableId}" needs p4.rowIds of length ${rows.length}, has ${ids?.length}`);
     }
     rows.forEach((tr, i) => {
       const cells = cellsOf(tr);
       const row = spec4.key ? spec4.key(cells) : ids![i];
-      addRow(spec4.id, row, tr);
+      addRow(tableId, row, tr);
       headers.forEach((header, c) => {
-        const defs = spec4.cols(c, header, opts);
+        const defs = spec4.rowCols ? spec4.rowCols(row, c, header, opts) : spec4.cols(c, header, opts);
         if (!defs || !cells[c]) return;
-        for (const def of Array.isArray(defs) ? defs : [defs]) addCell(spec4.id, row, def, cells[c]);
+        for (const def of Array.isArray(defs) ? defs : [defs]) addCell(tableId, row, def, cells[c]);
       });
     });
   }
@@ -124,6 +126,20 @@ export function extractClassicP4(
           ...(title ? [clean(textOf(title))] : []),
           ...(meta ? clean(textOf(meta)).split(' · ').map((s) => s.trim()).filter(Boolean) : []),
         ];
+      }
+    }
+  }
+
+  for (const list of spec.lists ?? []) {
+    for (const scope of findAll(root, (n) => n.tag === 'section' && hasClass(n, 'section')
+      && clean(textOf(findFirst(n, (h) => h.tag === 'h2') ?? n)) === list.heading)) {
+      for (const li of findAll(scope, (n) => n.tag === 'li')) {
+        const link = findFirst(li, (n) => n.tag === 'a');
+        const row = (link?.attrs.href ?? '').replace(/#.*$/, '');
+        addRow(list.id, row, li);
+        read.texts[`${list.id}|${row}|title`] = link ? clean(textOf(link)) : '';
+        const muted = findFirst(li, (n) => n.tag === 'span' && hasClass(n, 'muted'));
+        read.texts[`${list.id}|${row}|detail`] = muted ? clean(textOf(muted)).replace(/^—\s*/, '') : '';
       }
     }
   }

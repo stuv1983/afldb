@@ -35,6 +35,16 @@ import type { RoundLadderRow, RoundVoteRow } from '@/db/queries/rounds';
 import type { LadderRow, SeasonSummary } from '@/db/queries/seasons';
 import type { VenueSummary } from '@/db/queries/venues';
 import type { CoachOpponentSelection } from '@/lib/coach-opponent-history';
+import type { getClubOptions, getClubOrganizationOptions, getVenueOptions } from '@/db/queries/advanced-search';
+import type { getAwardOptions } from '@/db/queries/awards';
+import type { getCoachOptions } from '@/db/queries/coaches';
+import type { GridCellSummary, GridCellRow } from '@/db/queries/grid-solver';
+import type { MatchSearchResultRow } from '@/db/queries/match-search';
+import type { getMatchPeriods, MatchDetail, MatchPlayerRow } from '@/db/queries/matches';
+import type { BestSingleGame, HeadToHeadMatch, OverlapSummary } from '@/db/queries/player-compare';
+import type { PlayerListRow } from '@/db/queries/players';
+import type { AflwSearchResults, GlobalSearchResults } from '@/db/queries/search';
+import type { NlTeamMatchRow } from '@/search/nl/answer-types';
 import type { SiteDesign } from '@/lib/site-design-names';
 import type { SiteSettings } from '@/lib/site-settings';
 
@@ -166,6 +176,48 @@ export type P4State = {
   brownlowYearRows: BrownlowSeasonCountRow[];
 };
 
+/**
+ * What the P5 module mocks answer with (plan P5 section 4). Reset with the P3 and P4 slots before every `apply`.
+ * `gridCells` answers `solveCellSummary` by `<row builder>|<col builder>`; `'timeout'` throws a statement timeout.
+ */
+/** A query's rows as a plain array (the driver's `RowList` metadata is not part of what a mock answers). */
+type Plain<T> = T extends readonly (infer E)[] ? E[] : never;
+
+export type P5State = {
+  searchResult: GlobalSearchResults | null;
+  aflwResult: AflwSearchResults;
+  searchRateLimited: boolean;
+  qmRows: NlTeamMatchRow[];
+  qmTotal: number;
+  matchSearch: { rows: MatchSearchResultRow[]; total: number };
+  clubOptions: Plain<Awaited<ReturnType<typeof getClubOptions>>>;
+  playerList: { rows: PlayerListRow[]; total: number };
+  playerPool: Record<number, PlayerProfile>;
+  honoursById: Record<number, PlayerHonours>;
+  compareBest: Record<number, BestSingleGame>;
+  compareOverlap: OverlapSummary;
+  compareH2H: HeadToHeadMatch[];
+  matchDetail: MatchDetail | null;
+  matchPeriods: Plain<Awaited<ReturnType<typeof getMatchPeriods>>>;
+  matchPlayers: MatchPlayerRow[];
+  gridClubs: Plain<Awaited<ReturnType<typeof getClubOrganizationOptions>>>;
+  gridVenues: Plain<Awaited<ReturnType<typeof getVenueOptions>>>;
+  gridAwards: Plain<Awaited<ReturnType<typeof getAwardOptions>>>;
+  gridCoaches: Plain<Awaited<ReturnType<typeof getCoachOptions>>>;
+  gridNames: Map<number, string>;
+  gridCells: Record<string, GridCellSummary | 'timeout'>;
+  gridRows: { rows: GridCellRow[]; total: number } | 'timeout';
+};
+
+const p5Defaults = (): P5State => ({
+  searchResult: null, aflwResult: { players: [], clubs: [], total: 0 }, searchRateLimited: false, qmRows: [], qmTotal: 0,
+  matchSearch: { rows: [], total: 0 }, clubOptions: [{ slug: 'carlton', name: 'Carlton', isCurrent: true }],
+  playerList: { rows: [], total: 0 }, playerPool: {}, honoursById: {}, compareBest: {},
+  compareOverlap: { together: 0, togetherFrom: null, togetherTo: null, against: 0, againstFrom: null, againstTo: null },
+  compareH2H: [], matchDetail: null, matchPeriods: [], matchPlayers: [],
+  gridClubs: [], gridVenues: [], gridAwards: [], gridCoaches: [], gridNames: new Map(), gridCells: {}, gridRows: { rows: [], total: 0 },
+});
+
 const NO_FKG_SUMMARY: P4State['fkgSummary'] = {
   total: 0, linked: 0, unlinked: 0, earliestSeason: null, latestSeason: null, multiKick: 0, onlyCareerGoal: 0, matchesResolved: 0,
 };
@@ -204,11 +256,11 @@ const p3Defaults = (): P3State => ({
   clubCompare: null, coachCompare: null,
 });
 
-export const state = {} as ParityState & P3State & P4State;
+export const state = {} as ParityState & P3State & P4State & P5State;
 
 /** Puts every P3 and P4 slot back to its empty default; the harness calls this before each fixture's `apply`. */
 export function resetP3(): void {
-  Object.assign(state, p3Defaults(), p4Defaults());
+  Object.assign(state, p3Defaults(), p4Defaults(), p5Defaults());
 }
 
 /** Navigation calls the mocked `next/navigation` recorded. */

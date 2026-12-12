@@ -1,0 +1,62 @@
+START 2026-12-12T05:37:30Z reset planned=0 phase=reset
+census before reset 2026-12-12T05:37:30Z
+census: id 21 enabled, role super_admin, must_change_password false, 0 active sessions, auth_users 5
+address resolves to id 21, enabled
+reset start 2026-12-12T05:37:30Z
+reset end 2026-12-12T05:37:31Z rc=0
+ready lines: 1
+-rw------- admin.email
+-rw------- admin-reset.out
+-rw------- admin.secret
+-rw------- admin.totp
+-rw------- census-before.json
+census after reset 2026-12-12T05:37:31Z
+{
+  "at": "2026-12-12T05:37:31.496Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": false,
+    "disabledAt": null,
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 91,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 91
+    },
+    {
+      "action": "admin.logout",
+      "n": 9
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 27
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 165
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": {
+    "expect": "after-reset",
+    "same": {
+      "role": true,
+      "enabled": true,
+      "authUsers": true
+    },
+    "pass": true
+  }
+}
+after the reset: role, enabled state and auth_users count unchanged
+EXIT=0
+2026-12-12T05:37:31Z

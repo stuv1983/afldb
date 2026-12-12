@@ -2310,3 +2310,401 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   white-space: normal;
   min-width: 12rem;
 }
+
+/* ==========================================================================
+   P5 page presentations (AFLDB-ISSUE-388, S2): search, qualifying matches, match search, players, compare, match, venue
+   matches and the grid solver. Tokens only, so the light, stored-dark and system-dark paths all follow the declarations
+   above. Phone = 760px and narrower. Every selector has a descendant space after the wrapper (P2-F5) and is either scoped
+   to a P5 `data-ds-page` id or uses a P5-only `ds-p5-*` class (R10-388-01); no shell class appears in any selector.
+   New classes: ds-p5-searchbox, ds-p5-scope-link, ds-p5-nl, ds-p5-list, ds-p5-list-rows, ds-p5-detail, ds-p5-intent,
+   ds-p5-intent-link, ds-p5-form, ds-p5-fieldset, ds-p5-fields, ds-p5-field, ds-p5-range, ds-p5-help, ds-p5-actions,
+   ds-p5-submit, ds-p5-error, ds-p5-filters, ds-p5-grid-form, ds-p5-pickers, ds-p5-strip, ds-p5-strip-4, ds-p5-strip-wrap,
+   ds-p5-crowd, ds-p5-fig (-value, -label, -note, -wide), ds-p5-nav (-label, -link), ds-p5-honours (-grid), ds-p5-gaps,
+   ds-p5-sq (-name, -note), ds-p5-eyebrow. The scroll regions and cards are the existing `ds-table-scroll`.
+   ========================================================================== */
+
+/* The Classic custom properties the reused search components name inline (R11-388-11); the rest are wrapper tokens. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] {
+  --border-subtle: var(--border);
+  --rule: var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-searchbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-scope-link {
+  margin: 0;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-nl {
+  min-width: 0;
+}
+
+/* Ruled link lists: the link, then its muted detail beside it. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-list {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-list-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-list-rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-detail {
+  font-size: 13px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-detail:empty {
+  display: none;
+}
+
+/* The recognised-intent link reads as one card. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p5-intent-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p5-intent-link:hover {
+  background: var(--bg-hover);
+  color: var(--accent-hover);
+}
+
+/* Forms: match search filters and the compare pickers. Controls keep Classic's names and ids; only the layout is ours. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fieldset legend {
+  padding: 0 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px 16px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-field label {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-form input:not([type="hidden"]),
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-form input[type="number"] {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-form select[multiple] {
+  padding: 4px 6px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-help {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-submit {
+  height: 40px;
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-error {
+  border-left-color: var(--loss);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-filters,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-grid-form {
+  padding: 8px 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-pickers.ds-reused {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+/* Strips of figures: Classic's reading order in the markup (value, label, note); the label is set above the value. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-strip-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-strip-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-strip-wrap {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-crowd,
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-crowd > div {
+  display: contents;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fig {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 14px;
+  box-shadow: inset -1px -1px 0 var(--border);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fig-label {
+  order: 1;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fig-value {
+  order: 2;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fig-wide .ds-p5-fig-value {
+  font-family: var(--font-sans);
+  font-size: 18px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-fig-note {
+  order: 3;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Compare: basis and relationship links, honours, the era-gap disclosure. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 4px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-nav-label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p5-nav-link {
+  padding: 4px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  color: var(--accent);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p5-nav-link:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p5-nav-link[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-honours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px 24px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-honours {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-honours h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-gaps {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-gaps summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* The grid board: a square's name over its count; the open square is ruled in green and tinted. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] td.ds-p5-sq {
+  min-width: 9rem;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-sq-note {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] a.ds-p5-sq-name {
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] td.ds-p5-sq[data-ds-open] {
+  background: var(--bg-hover);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p5-eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* From the tablet up, name-like text columns wrap so a wide table fits its region; figures stay on one line. */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table tbody th[scope="row"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="player"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="clubs"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="club"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="opponent"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="home"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="away"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="venue"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="match"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="aClub"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="bClub"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="career"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table td[data-ds-col="leader"] {
+    white-space: normal;
+  }
+}
+
+/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01). SearchBox keeps its markup and props. Up to 600px the
+   button drops to its own row and the field takes the whole row (a wrapping row; the field's flex-basis is its width). Arithmetic
+   at 390 (main padding 16, field border 1, padding 12.8): row 249.4px of content before; full row 358-2-25.6 = 330.4px. The
+   longest configured string is 428px at 16px, so at 12px it is 321px: 9.4px to spare. The field's own font-size stays 16px
+   (no iOS zoom). The 12px step is taken at 500px and narrower only; from 501px the full row holds the 16px strings
+   (441.4 against 428 at 501px), and from 601px the row layout does (460.4 at 601px). */
+@media (max-width: 600px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form {
+    flex-flow: row wrap;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"] {
+    flex: 1 1 100%;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form button[type="submit"] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]::placeholder {
+    font-size: 12px;
+  }
+}

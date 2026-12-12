@@ -1,0 +1,15 @@
+START 2026-12-12T05:39:24Z pw-signout planned=1 phase=pw-signout
+
+Running 1 test using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.2s)
+
+  1 passed (2.3s)
+
+Running 1 test using 1 worker
+
+  ✓  1 [site-design-signout] › tests/admin-nav/site-design-preview.spec.ts:570:7 › site design sign-out @signout › sign-out while previewing ends in a full load, clears both cookies, leaves no witness @signout (3.3s)
+
+  1 passed (4.4s)
+EXIT=0
+2026-12-12T05:39:43Z

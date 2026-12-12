@@ -6,6 +6,7 @@ import { CollapsiblePanel } from '@/components/CollapsiblePanel';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { Pagination } from '@/components/Pagination';
 import { ReorderableSections } from '@/components/ReorderableSections';
+import { GridSolverDesign } from '@/components/site-design/pages/GridSolverDesign';
 import { getClubOrganizationOptions, getVenueOptions } from '@/db/queries/advanced-search';
 import { getAwardOptions } from '@/db/queries/awards';
 import { getCoachOptions } from '@/db/queries/coaches';
@@ -15,6 +16,7 @@ import { getSiteSettings } from '@/db/queries/site-settings';
 import { requireAudience } from '@/lib/auth/audience';
 import { formatNumber, formatSpan, playerPath } from '@/lib/format';
 import { firstValue, parsePage } from '@/lib/params';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import {
   DEFAULT_BOARD_STATE,
   draftTypeLabel,
@@ -150,6 +152,30 @@ export default async function GridSolverPage({
   const openEmptyAxis = open && openSummary?.status === 'solved' ? emptyAxisNote(open[0], open[1], openSummary.value.emptyAxis) : null;
 
   const defined = cells.flat().filter((cell) => cell?.status === 'solved').length;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <GridSolverDesign
+      design={design}
+      state={state}
+      boardToken={boardToken}
+      clubs={clubOptions}
+      venues={venueOptions}
+      awards={awardOptions}
+      coaches={coachOptions}
+      playerNames={Object.fromEntries(playerNames)}
+      rowLabels={state.rows.map((axis) => describeAxis(axis, lookups))}
+      colLabels={state.cols.map((axis) => describeAxis(axis, lookups))}
+      cells={cells}
+      openCell={openCell}
+      drillDownTimedOut={openCell !== null && drillDownOutcome?.status === 'timeout'}
+      drillDown={drillDown}
+      openEmptyAxis={openEmptyAxis}
+      page={page}
+      pageSize={GRID_LIMITS.defaultRowsPerCell}
+      defined={defined}
+    />
+  );
 
   // The board and its controls reorder and collapse like any other stack of
   // sections on the site: with nine questions set up, the filters are what a

@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-11T22:08:33.770Z",
+ "results": [
+  {
+   "path": "/grid-solver",
+   "status": 200,
+   "location": null,
+   "bytes": 99258,
+   "gridSolverNavEntries": [
+    {
+     "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&amp;cell=0-0",
+     "text": "Jeff Chandler"
+    },
+    {
+     "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&amp;cell=0-1",
+     "text": "Brad Dodd"
+    },
+    {
+     "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&amp;cell=0-2",
+     "text": "Scott Harding"
+    },
+    {
+     "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&amp;cell=1-0",
+     "text": "Dean Anderson"
+    }
+   ],
+   "h1": "Grid solver"
+  },
+  {
+   "path": "/",
+   "status": 200,
+   "location": null,
+   "bytes": 44486,
+   "gridSolverNavEntries": [],
+   "h1": "Every player. Every game. Since 1897."
+  },
+  {
+   "path": "/players",
+   "status": 200,
+   "location": null,
+   "bytes": 115314,
+   "gridSolverNavEntries": [],
+   "h1": "Players"
+  }
+ ],
+ "telemetry": {
+  "logging": 0
+ }
+}

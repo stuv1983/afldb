@@ -1,0 +1,62 @@
+// S4a3 V-SD-01 diagnostic (host scratch, NOT a kit tool): for each target, a fresh browser context per load of two /search?q= URLs.
+// Usage: node vsd01.cjs <repo-with-playwright> <out.json> <label>=<build-repo>=<base-url> ...
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const { makeTarget, readEnv, betaCookie, SEARCH_SETTLE_MS } = require('./lib-telemetry.cjs');
+
+const [PW, OUT, ...targets] = process.argv.slice(2);
+const { chromium } = createRequire(path.join(PW, 'package.json'))('@playwright/test');
+const QUERIES = [['coach', 'who coached Richmond'], ['control', 'goals after the siren to win']];
+
+function snapshot() {
+  const ae = document.activeElement;
+  const inputs = [...document.querySelectorAll('input[name="q"]')].map((el) => ({
+    id: el.id || null, role: el.getAttribute('role'), inMain: !!el.closest('main#main'), value: el.value, valueAttr: el.getAttribute('value'),
+    placeholder: el.placeholder, isActive: el === ae, autofocusAttr: el.hasAttribute('autofocus'),
+  }));
+  return {
+    url: location.pathname + location.search, readyState: document.readyState,
+    designAttr: document.querySelector('[data-site-design]')?.getAttribute('data-site-design') ?? null,
+    activeElement: ae ? { tag: ae.tagName.toLowerCase(), id: ae.id || null, name: ae.getAttribute('name') } : null,
+    inputs, h1: document.querySelector('main h1')?.textContent?.trim() ?? null,
+    answerSectionPresent: !!document.querySelector('[data-nl-answer], [data-ds-nl], [aria-label*="answer" i]'),
+  };
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const result = { at: new Date().toISOString(), loads: [] };
+  for (const t of targets) {
+    const [label, build, base] = t.split('=');
+    const target = makeTarget({ cls: 'loopback', base, build: label, tool: 'vsd01' });
+    const env = readEnv(path.join(build, '.env'));
+    for (const [qname, q] of QUERIES) {
+      const ctx = await target.newContext(browser, { viewport: { width: 1440, height: 900 } });
+      await ctx.addCookies([{ name: 'afldb_beta', value: betaCookie(env), url: base }, { name: 'afldb_consent', value: 'declined', url: base }]);
+      const page = await ctx.newPage();
+      let navs = 0; const docs = []; let reqs = 0;
+      page.on('framenavigated', (f) => { if (f === page.mainFrame()) navs += 1; });
+      page.on('request', (r) => { reqs += 1; if (r.resourceType() === 'document') docs.push(r.url().replace(/^https?:\/\/[^/]+/, '')); });
+      const url = `${base}/search?q=${encodeURIComponent(q)}`;
+      const resp = await page.goto(url, { waitUntil: 'load' });
+      const html = resp ? await resp.text() : '';
+      const ssrInputs = [...html.matchAll(/<input\b[^>]*\bname="q"[^>]*>/g)].map((m) => ({ valueAttr: (m[0].match(/\bvalue="([^"]*)"/) || [])[1] ?? null, hasAutofocus: /\bautofocus\b/i.test(m[0]) }));
+      const atLoad = { ...(await page.evaluate(snapshot)), navigations: navs, documentRequests: docs.length, requests: reqs };
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(SEARCH_SETTLE_MS);
+      const afterSettle = { ...(await page.evaluate(snapshot)), navigations: navs, documentRequests: docs.length, requests: reqs };
+      await page.waitForTimeout(3000);
+      const plus3s = { ...(await page.evaluate(snapshot)), navigations: navs, documentRequests: docs.length, requests: reqs };
+      const shot = `${path.dirname(OUT)}/vsd01-${label}-${qname}.png`;
+      await page.screenshot({ path: shot, fullPage: false });
+      result.loads.push({ target: label, query: qname, status: resp ? resp.status() : null, ssrInputs, atLoad, afterSettle, plus3s, documentUrls: docs, screenshot: path.basename(shot) });
+      console.log(label, qname, 'status', resp && resp.status(), 'ssr', JSON.stringify(ssrInputs), 'load', JSON.stringify(atLoad.inputs), 'settle', JSON.stringify(afterSettle.inputs.map((i) => [i.value, i.isActive])), 'navs/docs', navs, docs.length);
+      await ctx.close();
+    }
+    result[`telemetry-${label}`] = target.report();
+  }
+  await browser.close();
+  fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
+})().catch((e) => { console.error(String((e && e.message) || e)); process.exit(1); });

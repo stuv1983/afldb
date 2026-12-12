@@ -1,0 +1,8 @@
+START 2026-12-12T07:05:25Z serve-fr planned=0 phase=serve-designs
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":10,"free":87}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=3367681,fd=21))
+REFUSE: no standalone build in /mnt/ssd/afldb-i388-p5-sd-20261212T0655Z
+EXIT=4
+2026-12-12T07:05:27Z

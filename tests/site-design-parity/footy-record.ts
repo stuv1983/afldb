@@ -46,5 +46,17 @@ export const cases: DesignCases = {
     'brownlow-year': {},
     'hall-of-fame': {},
     'honour-team': {},
+    // P5 (S2): every route is a real presentation; the parity table is documentation/plans/PLAN-issue388-p5-parity.md. Every Classic
+    // table and list is re-presented as a hooked table or list; the reused Classic components (SearchBox, NlAnswerSection,
+    // PlayerPicker, GridSolverForm, TableFilters, FilterErrors, Pagination, SortableHeader) match no spec table, so nothing
+    // needs unhookedTables.
+    'search': {},
+    'search-qualifying-matches': {},
+    'match-search': {},
+    'players-index': {},
+    'players-compare': {},
+    'match': {},
+    'venue-matches': {},
+    'grid-solver': {},
   },
 };

@@ -19,12 +19,14 @@ import type { SiteDesign } from '@/lib/site-design-names';
  * `/draft` and `/draft/[year]` in all three designs; P3 covers `/seasons`, `/seasons/[year]`, `/clubs`,
  * `/clubs/[slug]`, `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]` and `/coaches/compare`
  * in all three designs (the two compare pages as the shared view in a design wrapper, P3 review 3.5); readiness is
- * unchanged (no design is ready).
+ * unchanged (no design is ready). P5 (AFLDB-ISSUE-388, P5-I-2, R11-388-14): `/advanced-search` is listed for all three
+ * designs as a redirect-only route (it only `permanentRedirect`s to `/players`, has no body and no page branch); the
+ * eight rendered P5 routes join the manifest as each design lands.
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
   '/': ['footy-record', 'stats-desk', 'club-archive'],
   '/about': [],
-  '/advanced-search': [],
+  '/advanced-search': ['footy-record', 'stats-desk', 'club-archive'],
   '/aflw': [],
   '/aflw/clubs': [],
   '/aflw/clubs/[code]': [],
@@ -48,15 +50,15 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/coaches/compare': ['footy-record', 'stats-desk', 'club-archive'],
   '/draft': ['footy-record', 'stats-desk', 'club-archive'],
   '/draft/[year]': ['footy-record', 'stats-desk', 'club-archive'],
-  '/grid-solver': [],
+  '/grid-solver': ['footy-record', 'stats-desk', 'club-archive'],
   '/hall-of-fame': ['footy-record', 'stats-desk', 'club-archive'],
   '/honour-teams/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
-  '/match-search': [],
-  '/matches/[id]': [],
-  '/players': [],
+  '/match-search': ['footy-record', 'stats-desk', 'club-archive'],
+  '/matches/[id]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/players': ['footy-record', 'stats-desk', 'club-archive'],
   '/players/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
   '/players/[slug]/matches': ['footy-record', 'stats-desk', 'club-archive'],
-  '/players/compare': [],
+  '/players/compare': ['footy-record', 'stats-desk', 'club-archive'],
   '/privacy': [],
   '/records': ['footy-record', 'stats-desk', 'club-archive'],
   '/records/[category]': ['footy-record', 'stats-desk', 'club-archive'],
@@ -65,13 +67,13 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/records/family': ['footy-record', 'stats-desk', 'club-archive'],
   '/records/father-son': ['footy-record', 'stats-desk', 'club-archive'],
   '/records/first-kick-goal': ['footy-record', 'stats-desk', 'club-archive'],
-  '/search': [],
-  '/search/qualifying-matches': [],
+  '/search': ['footy-record', 'stats-desk', 'club-archive'],
+  '/search/qualifying-matches': ['footy-record', 'stats-desk', 'club-archive'],
   '/seasons': ['footy-record', 'stats-desk', 'club-archive'],
   '/seasons/[year]': ['footy-record', 'stats-desk', 'club-archive'],
   '/venues': ['footy-record', 'stats-desk', 'club-archive'],
   '/venues/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
-  '/venues/[slug]/matches': [],
+  '/venues/[slug]/matches': ['footy-record', 'stats-desk', 'club-archive'],
 };
 
 /** Routes in `manifest` that `design` has no presentation for (sorted). Classic covers every route. */

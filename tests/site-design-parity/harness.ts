@@ -14,13 +14,17 @@ import { DRAFT_INDEX_FULL, DRAFT_YEAR_EMPTY, DRAFT_YEAR_FULL, HOME_FULL, HOME_HI
 import {
   PLAYER_MATCHES_EMPTY, PLAYER_MATCHES_FULL, PLAYER_PROFILE_FULL, PLAYER_PROFILE_ZERO, cellRef,
 } from './fixtures-player';
+import { MATCH_FIXTURES, VENUE_FIXTURES as VENUE_MATCH_FIXTURES, GRID_FIXTURES } from './fixtures-matches';
+import { PLAYER_ROUTE_FIXTURES } from './fixtures-players';
 import { RECORD_FIXTURES } from './fixtures-records';
+import { QUALIFYING_FIXTURES, SEARCH_FIXTURES } from './fixtures-search';
 import { SEASON_FIXTURES } from './fixtures-seasons';
 import { VENUE_FIXTURES } from './fixtures-venues';
 import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from './html';
-import { isP3Route, isP4Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
+import { isP3Route, isP4Route, isP5Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
 import { anchorsOf, extractClassicP3, robotsOf } from './p3-classic';
 import { extractClassicP4 } from './p4-classic';
+import { P5_SPEC } from './p5-spec';
 import { nav, resetP3, state } from './state';
 
 export const FIXTURES: Fixture[] = [
@@ -28,6 +32,7 @@ export const FIXTURES: Fixture[] = [
   DRAFT_INDEX_FULL, DRAFT_YEAR_FULL, DRAFT_YEAR_EMPTY,
   ...SEASON_FIXTURES, ...CLUB_FIXTURES, ...COMPARE_FIXTURES, ...VENUE_FIXTURES, ...COACH_FIXTURES,
   ...RECORD_FIXTURES, ...AWARD_FIXTURES, ...BROWNLOW_FIXTURES,
+  ...SEARCH_FIXTURES, ...QUALIFYING_FIXTURES, ...PLAYER_ROUTE_FIXTURES, ...MATCH_FIXTURES, ...VENUE_MATCH_FIXTURES, ...GRID_FIXTURES,
 ];
 
 type Page = (props: unknown) => Promise<React.ReactNode>;
@@ -61,6 +66,14 @@ const PAGES: Record<RouteId, () => Promise<Page>> = {
   'brownlow-year': async () => (await import('@/app/brownlow/[year]/page')).default as Page,
   'hall-of-fame': async () => (await import('@/app/hall-of-fame/page')).default as Page,
   'honour-team': async () => (await import('@/app/honour-teams/[slug]/page')).default as Page,
+  search: async () => (await import('@/app/search/page')).default as Page,
+  'search-qualifying-matches': async () => (await import('@/app/search/qualifying-matches/page')).default as Page,
+  'match-search': async () => (await import('@/app/match-search/page')).default as Page,
+  'players-index': async () => (await import('@/app/players/page')).default as Page,
+  'players-compare': async () => (await import('@/app/players/compare/page')).default as Page,
+  match: async () => (await import('@/app/matches/[id]/page')).default as Page,
+  'venue-matches': async () => (await import('@/app/venues/[slug]/matches/page')).default as Page,
+  'grid-solver': async () => (await import('@/app/grid-solver/page')).default as Page,
 };
 
 /** Invokes the page's default export under the mocked resolver and prerenders the tree (async components allowed). */
@@ -73,6 +86,17 @@ export async function renderRoute(fixture: Fixture, design: 'classic' | PageDesi
   const page = await PAGES[fixture.route]();
   const { prelude } = await prerender(await page(fixture.props()));
   return new Response(prelude).text();
+}
+
+/** The page's returned element without rendering it: what a page hands a design dispatcher (props only; no render, no query twice). */
+export async function pageElement(fixture: Fixture, design: 'classic' | PageDesign): Promise<React.ReactElement<Record<string, unknown>>> {
+  nav.notFound = 0;
+  nav.redirects.length = 0;
+  resetP3();
+  fixture.apply();
+  state.design = design;
+  const page = await PAGES[fixture.route]();
+  return (await page(fixture.props())) as React.ReactElement<Record<string, unknown>>;
 }
 
 /** Column keys by header label, read by position on the Classic side. */
@@ -114,6 +138,7 @@ export function extractClassic(html: string, fixture: Fixture): Extraction {
   const root = parseHtml(html);
   if (isP3Route(fixture.route)) return extractClassicP3(root, fixture.route, common(root));
   if (isP4Route(fixture.route)) return extractClassicP4(root, fixture, common(root));
+  if (isP5Route(fixture.route)) return extractClassicP4(root, fixture, common(root), P5_SPEC[fixture.route]);
   const out: Extraction = { ...common(root), ...EMPTY_P3, cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
   const tables = findAll(root, (n) => n.tag === 'table');
   const push = (table: string, row: string, col: string, text: string): void => {

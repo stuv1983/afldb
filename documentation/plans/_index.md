@@ -6,6 +6,8 @@
 - PLAN-issue388-site-designs-REVIEW.md : Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs
 - PLAN-issue388-site-designs-REVIEW-r3.md : Independent re-review (r3) of the amended AFLDB-ISSUE-388 site designs plan, rev 3
 - PLAN-issue388-site-designs-REVIEW-r2.md : Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2
+- PLAN-issue388-site-designs-REVIEW-p5.md : Plan review at launch of AFLDB-ISSUE-388 phase P5 execution plan: interpretations P5-I-1 to P5-I-18, owner decisions and P5 readiness
+- PLAN-issue388-site-designs-REVIEW-p5-code.md : ISSUE-388 P5 end-gate code review of PR 67
 - PLAN-issue388-site-designs-REVIEW-p4.md : Plan review at launch of AFLDB-ISSUE-388 phase P4 execution plan: interpretations P4-I-1 to P4-I-16 and P4 readiness
 - PLAN-issue388-site-designs-REVIEW-p4-code.md : ISSUE-388 P4 end-gate code review of PR 65
 - PLAN-issue388-site-designs-REVIEW-p3.md : Plan review at launch of AFLDB-ISSUE-388 phase P3 execution plan: interpretations P3-I-1 to P3-I-9 and P3 readiness
@@ -13,6 +15,10 @@
 - PLAN-issue388-site-designs-REVIEW-p2.md : Plan review at launch of AFLDB-ISSUE-388 phase P2 execution plan: interpretations I-1 to I-16 and P2 readiness
 - PLAN-issue388-site-designs-REVIEW-p1b.md : Plan review at launch of AFLDB-ISSUE-388 phase P1b: execution plan interpretations I-1 to I-10 and P1b readiness
 - PLAN-issue388-site-designs-REVIEW-p1a.md : Plan review at launch of AFLDB-ISSUE-388 phase P1a: plan rev 3 to rev 6 delta and P1a readiness
+- PLAN-issue388-p5-parity.md : Binding per-route parity table for the P5 site design pages
+- PLAN-issue388-p5-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P5 orchestrator run and its review
+- PLAN-issue388-p5-execution.md : Execution plan draft for AFLDB-ISSUE-388 phase P5 search, players, match and grid solver pages
+- PLAN-issue388-p5-amendments.md : Binding launch review amendments for AFLDB-ISSUE-388 phase P5 execution plan section 15
 - PLAN-issue388-p4-parity.md : Binding per-route parity table for AFLDB-ISSUE-388 P4 design workers
 - PLAN-issue388-p4-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P4 orchestrator run and its review
 - PLAN-issue388-p4-execution.md : Execution plan draft for AFLDB-ISSUE-388 phase P4 records awards Brownlow and honour pages

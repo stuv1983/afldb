@@ -1,0 +1,9 @@
+ISSUE-388 P5 S4a3 scoped re-run after V-FR-01 (DEV-host loopback), 12 Dec 2026, stamp 20261212T0655Z, HEAD 51b3c84a (src equals fa3af3b0)
+Builds: cand sGgJEw1af2oJWzLNw4t_G, fr 7Q9lsxkhUBRQySTE6ONwI (base 7au7cmldm-6Oh1ITwAbNn, sd 84nz3y08dDjo1Kf96dLZt at 11975436 kept for V-SD-01)
+Bundle sha256 c765b3b7e48463c334bd75e47f229641ede24ba413999686f095ec01ffb83ac1 equal on workstation and host; 25 kit tools sha256 equal to p5/tools
+E1: routes cand/fr IDENTICAL; html all 177 routes, 139 EQUAL, 38 DIFFERENT (layout gate only, exact HTML equal, rerun same 38); chunk gate DIFFERENT only /layout.js nav module (34687 vs 34661 B = +26 B, the nav delta is the 26 B ,"/match-search":"/search"); /error.js equal 1320 B;
+    css-bytes +3656 transferred / +46590 decoded (equals S4a2), link-count differences 0 of 147; styles candVsBase 798/798
+FR: sdcheck fr PASS; body 74 PASS / 9 FAIL (accepted 404 class); seo 167 EQUAL / 9 DIFFERENT (same 9); pw-live fr p5all declined 35 passed 0 failed 40 skipped (34.1m); overflow fr 183 loads 0 sideways 0 wrong state; frfit 22 + 66 logging loads 0 failures
+V-SD-01: not reproduced on cand (Classic) or sd; box filled, not focused, 1 document request, see s4a3-e-vsd01.json
+Telemetry: planned 44+66+88+22+4+94 = 318 = ledger 318 = DB 318; whole window since 2026-12-11T22:08:00Z ledger 1749 = DB 1749; untagged 0, health 0, references 0
+Skipped as briefed: classic-font-check, pw-profile, pw-404, banner pass, sd/ca design passes, overflow cand. pw-classic ran in full (dependency of styles and pw-live NR file).

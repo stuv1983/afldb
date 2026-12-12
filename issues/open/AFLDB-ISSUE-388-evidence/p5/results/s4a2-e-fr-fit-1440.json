@@ -1,0 +1,1716 @@
+{
+  "at": "2026-12-12T03:57:12.221Z",
+  "base": "http://127.0.0.1:3893",
+  "widths": [
+    1440
+  ],
+  "expectDesign": "footy-record",
+  "blocked": [],
+  "pages": {
+    "1440|/search": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=a": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=zzqxv&scope=aflw": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&high_score_min=180&sort=high_score_desc": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&season_min=2000&season_max=2005&margin_max=10": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&margin_min=300&low_score_min=200": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&margin_min=50&margin_max=10": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&season_min=1800&season_max=1950&margin_max=5": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/match-search?search=1&club=collingwood,carlton&club_match=both": {
+      "finalPath": "/match-search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match-search",
+      "tables": [
+        {
+          "name": "results",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?page=2": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?page=268": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?name=smith": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?games_min=300": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?club=collingwood&season=2010": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?name=zzzzqx": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?games_min=500": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?games_min=300&games_max=100": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/players?sort=brownlow_votes&dir=asc": {
+      "finalPath": "/players",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "players-index",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/matches/4866": {
+      "finalPath": "/matches/4866",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match",
+      "tables": [
+        {
+          "name": "periods",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-richmond",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-geelong",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/matches/2762": {
+      "finalPath": "/matches/2762",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match",
+      "tables": [
+        {
+          "name": "periods",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-carlton",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-richmond",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/matches/16726": {
+      "finalPath": "/matches/16726",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match",
+      "tables": [
+        {
+          "name": "periods",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-melbourne",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-st-kilda",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/matches/16838": {
+      "finalPath": "/matches/16838",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match",
+      "tables": [
+        {
+          "name": "periods",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-geelong",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-brisbane-lions",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/matches/9524": {
+      "finalPath": "/matches/9524",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match",
+      "tables": [
+        {
+          "name": "periods",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-essendon",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-geelong",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/matches/15973": {
+      "finalPath": "/matches/15973",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "match",
+      "tables": [
+        {
+          "name": "periods",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-essendon",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "squad-collingwood",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/venues/melbourne-cricket-ground/matches": {
+      "finalPath": "/venues/melbourne-cricket-ground/matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "venue-matches",
+      "tables": [
+        {
+          "name": "match-history",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/venues/melbourne-cricket-ground/matches?page=2": {
+      "finalPath": "/venues/melbourne-cricket-ground/matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "venue-matches",
+      "tables": [
+        {
+          "name": "match-history",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/venues/melbourne-cricket-ground/matches?page=33": {
+      "finalPath": "/venues/melbourne-cricket-ground/matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "venue-matches",
+      "tables": [
+        {
+          "name": "match-history",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/venues/victoria-park/matches?page=7": {
+      "finalPath": "/venues/victoria-park/matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "venue-matches",
+      "tables": [
+        {
+          "name": "match-history",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/venues/victoria-park/matches?page=8": {
+      "finalPath": "/venues/victoria-park/matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "venue-matches",
+      "tables": [
+        {
+          "name": "match-history",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/grid-solver": {
+      "finalPath": "/grid-solver",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "grid-solver",
+      "tables": [
+        {
+          "name": "board",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "drill-down",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0": {
+      "finalPath": "/grid-solver",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "grid-solver",
+      "tables": [
+        {
+          "name": "board",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "drill-down",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0": {
+      "finalPath": "/grid-solver",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "grid-solver",
+      "tables": [
+        {
+          "name": "board",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2": {
+      "finalPath": "/grid-solver",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "grid-solver",
+      "tables": [
+        {
+          "name": "board",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "drill-down",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=zzqxv": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=most%20games%20without%20a%20final": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=most%20goals%20in%20a%20Grand%20Final": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=most%20uncontested%20possessions%20in%20a%20season": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=richmond%27s%20longest%20winning%20streak": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=who%20coached%20Richmond": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [
+        {
+          "name": "players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=goals%20after%20the%20siren%20to%20win": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=how%20many%20coaches%20has%20Richmond%20had": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=biggest%20football%20families": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=most%20rebound%2050s%20in%20a%20final": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=most%20goals%20in%20Q1%20by%20a%20player": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=drawn%20twice%20or%20more%20in%20one%20season": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [
+        {
+          "name": "player-question",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=clubs%20drawn%20twice%20or%20more": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [
+        {
+          "name": "club-question",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=teams%20that%20finished%20first": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [
+        {
+          "name": "club-question",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=Collingwood%20v%20Carlton%202010": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=erin%20phillips&scope=aflw": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [
+        {
+          "name": "aflw-players",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search?q=carlton&scope=aflw": {
+      "finalPath": "/search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong": {
+      "finalPath": "/search/qualifying-matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search-qualifying-matches",
+      "tables": [
+        {
+          "name": "matches",
+          "region": {
+            "scrollWidth": 1116,
+            "clientWidth": 1116,
+            "left": 162,
+            "right": 1278,
+            "fits": true
+          },
+          "tableWidth": 1116,
+          "headersInside": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "status": 200,
+      "pageOverflow": false
+    },
+    "1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions": {
+      "finalPath": "/search/qualifying-matches",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "design": "footy-record",
+      "pageId": "search-qualifying-matches",
+      "tables": [],
+      "status": 200,
+      "pageOverflow": false
+    }
+  },
+  "failures": [],
+  "telemetry": {
+    "cls": "loopback",
+    "port": "3893",
+    "build": "afldb-i388-p5-fr-20261212T0308Z",
+    "tool": "fr-fit",
+    "passId": "frfit",
+    "planned": 88,
+    "refused": [],
+    "aborts": [],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 22,
+    "autocomplete": 23,
+    "rscPrefetch": 2
+  }
+}

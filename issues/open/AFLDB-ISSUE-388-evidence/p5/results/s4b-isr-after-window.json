@@ -1,0 +1,201 @@
+{
+  "startedAt": "2026-12-12T06:41:03.840Z",
+  "base": "http://localhost:3891",
+  "cls": "loopback",
+  "mode": "after-window",
+  "steps": {
+    "item3AfterWindow": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "season-year",
+          "expectedPageId": "season-year",
+          "anyWitness": true,
+          "at": "2026-12-12T06:41:34.257Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-12T06:41:34.298Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-12T06:41:34.329Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/brownlow/2003": {
+        "preview": {
+          "path": "/brownlow/2003",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "brownlow-year",
+          "expectedPageId": "brownlow-year",
+          "anyWitness": true,
+          "at": "2026-12-12T06:41:34.622Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-12T06:41:34.651Z"
+          },
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-12T06:41:34.721Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/matches/16726": {
+        "preview": {
+          "path": "/matches/16726",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "match",
+          "expectedPageId": "match",
+          "anyWitness": true,
+          "at": "2026-12-12T06:41:34.798Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/matches/16726",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "match",
+            "anyWitness": false,
+            "at": "2026-12-12T06:41:34.821Z"
+          },
+          {
+            "path": "/matches/16726",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "match",
+            "anyWitness": false,
+            "at": "2026-12-12T06:41:34.853Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    },
+    "notRepeated": [
+      {
+        "route": "/clubs/fitzroy",
+        "declared": "not repeated: its revalidate is longer than the window",
+        "entries": {
+          ".html": true,
+          ".rsc": true,
+          ".meta": true,
+          ".segments": true,
+          ".prefetch.rsc": false
+        },
+        "onDiskWitness": false,
+        "pass": true
+      }
+    ],
+    "afterWindowPass": true
+  },
+  "browser": "151.0.7922.34",
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1797064893.136782
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-12T06:41:33.496Z"
+  },
+  "telemetry": {
+    "cls": "loopback",
+    "port": "3891",
+    "build": "cand",
+    "tool": "isr-proof",
+    "passId": "s4b-after",
+    "planned": 1,
+    "refused": [],
+    "aborts": [],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 0,
+    "autocomplete": 0,
+    "rscPrefetch": 1
+  },
+  "finishedAt": "2026-12-12T06:41:34.864Z"
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# S4a build chain (host scratch): after the cand build releases the lock, build fr, sd, ca and base2 ONE AT A TIME, stop at the first failure.
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
+K=/mnt/ssd/afldb-i388-p5-kit; S="$1"; SHA=2d6041f071a7a6d16fcb09d1a8a4ba38b04742eb; BASESHA=0c75e90b49e59e343c7210780cf9be35438eee1a
+cd "$K"
+while [ -d /mnt/ssd/afldb-i388-p5-build.lock ]; do sleep 10; done
+[ -s /mnt/ssd/afldb-i388-p5-cand-$S/p5/build-record.json ] || { echo "CHAIN ABORT: cand has no build-record"; exit 1; }
+for L in fr sd ca; do
+  bash build.sh $L $S $SHA $K/p5-s4a.bundle > build-$L-$S.log 2>&1 || { echo "CHAIN ABORT: $L failed"; exit 1; }
+  echo "chain: $L done $(date -u +%FT%TZ)"
+done
+bash build.sh base2 $S $BASESHA > build-base2-$S.log 2>&1 || { echo "CHAIN ABORT: base2 failed"; exit 1; }
+echo "chain: base2 done $(date -u +%FT%TZ)"
+echo CHAIN-DONE

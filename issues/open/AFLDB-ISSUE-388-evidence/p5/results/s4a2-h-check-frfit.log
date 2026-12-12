@@ -1,0 +1,4 @@
+START 2026-12-12T04:07:43Z check-frfit planned=0 phase=search-check
+{"at":"2026-12-12T04:07:43.178Z","mode":"check","tag":"afldb-issue388-p5","tagged":1017,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+EXIT=0
+2026-12-12T04:07:43Z

@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-12T05:37:18.474Z",
+  "db": "afldb_dev",
+  "tag": "afldb-issue388-p5",
+  "tagged": 1431,
+  "totalLog": 3725,
+  "totalHealth": 61,
+  "gridAudience": {
+    "stored": "public",
+    "updatedAt": "2026-12-10T04:56:41.454Z",
+    "public": true
+  }
+}

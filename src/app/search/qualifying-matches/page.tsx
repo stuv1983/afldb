@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { CollapsibleTable } from '@/components/CollapsibleTable';
+import { QualifyingMatchesDesign } from '@/components/site-design/pages/QualifyingMatchesDesign';
 import { answerTeamAggregateDrilldown } from '@/db/queries/nl/team-match';
 import { clubPath, formatDate, formatNumber, formatRoundShort, matchPath } from '@/lib/format';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import type { NlTeamMatchRow } from '@/search/nl/answer-types';
 import { validateQualifyingMatchesRequest } from '@/search/nl/qualifying-matches-gate';
 
@@ -29,6 +31,17 @@ export default async function QualifyingMatchesPage({
   const result = await answerTeamAggregateDrilldown(rawPlan, clubParam);
 
   const rows = result.rows as NlTeamMatchRow[];
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <QualifyingMatchesDesign
+      design={design}
+      rows={rows}
+      total={result.total}
+      truncated={result.total > rows.length}
+      title={result.total > rows.length ? 'Most recent qualifying games' : 'Every qualifying game'}
+    />
+  );
 
   if (rows.length === 0) {
     return (

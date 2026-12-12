@@ -1,0 +1,154 @@
+{
+ "preflight": {
+  "host": "streamanator",
+  "node": "v22.23.2",
+  "mntSsdFree": "456G",
+  "existingP5Paths": 0,
+  "listeners389x": 0,
+  "listeners3100And8090": "present before and after, never touched",
+  "liveConnections": {
+   "at": "2026-12-11T22:07:56Z",
+   "max": 100,
+   "reserved": 3,
+   "used": 7,
+   "usedAfldbDev": 2,
+   "free": 90
+  },
+  "runTagCheck": {
+   "mainPidCount": 0,
+   "workers": 4,
+   "accepting": 0,
+   "unreadable": 0,
+   "envLineCount": 0,
+   "verdict": "NOT ACCEPTED: the cluster sees non-logging /search instances only; NL instances are loopback-only"
+  },
+  "baseline": {
+   "at": "2026-12-11T22:07:57Z",
+   "tagged": 0,
+   "totalLog": 2294,
+   "totalHealth": 61,
+   "gridAudience": {
+    "stored": "public",
+    "updatedAt": "2026-12-10T04:56:41.454Z"
+   },
+   "cleanupCheck": {
+    "tagged": 0,
+    "untaggedChildren": 0,
+    "reviews": 0,
+    "feedback": 0,
+    "healthRefs": 0
+   }
+  }
+ },
+ "windowStart": "2026-12-11T22:08:00Z",
+ "ledgerSplit": {
+  "since": "2026-12-11T22:08:00Z",
+  "ports": {
+   "3891": {
+    "logging": 30,
+    "rscPrefetch": 5,
+    "rscStatus": {
+     "0": 3,
+     "200": 2
+    },
+    "nonPrefetch": 25,
+    "nonPrefetchStatus": {
+     "200": 25
+    },
+    "byPass": {
+     "e1early-html-1": 22,
+     "e1early-font": 7,
+     "e1early-diag": 1
+    }
+   },
+   "3892": {
+    "logging": 94,
+    "rscPrefetch": 1,
+    "rscStatus": {
+     "0": 1
+    },
+    "nonPrefetch": 93,
+    "nonPrefetchStatus": {
+     "200": 93
+    },
+    "byPass": {
+     "e1early-aflw-canary": 1,
+     "e1early-lookup-1": 20,
+     "e1early-lookup-2": 6,
+     "e1early-self": 44,
+     "e1early-html-1": 22,
+     "e1early-diag-base": 1
+    }
+   }
+  },
+  "total": {
+   "logging": 124,
+   "rscPrefetch": 6,
+   "nonPrefetch": 118
+  }
+ },
+ "close": {
+  "census": {
+   "at": "2026-12-11T22:32:57.929Z",
+   "db": "afldb_dev",
+   "tag": "afldb-issue388-p5",
+   "tagged": 118,
+   "totalLog": 2412,
+   "totalHealth": 61,
+   "since": "2026-12-11T22:08:00Z",
+   "taggedSince": 118,
+   "untaggedSince": {
+    "total": 0,
+    "nullTag": 0,
+    "otherTag": 0
+   },
+   "healthSince": 0,
+   "gridAudience": {
+    "stored": "public",
+    "updatedAt": "2026-12-10T04:56:41.454Z",
+    "public": true
+   },
+   "reconcile": {
+    "ledgerLogging": 124,
+    "ledgerAnswered": 120,
+    "ledgerUnanswered": 4,
+    "ledgerAutocomplete": 6,
+    "db": 118,
+    "verdict": "db-below",
+    "stop": true
+   }
+  },
+  "cleanupCheck": {
+   "at": "2026-12-11T22:32:58.062Z",
+   "mode": "check",
+   "tag": "afldb-issue388-p5",
+   "tagged": 118,
+   "untaggedChildren": 0,
+   "reviews": 0,
+   "feedback": 0,
+   "healthRefs": 0,
+   "referencesToTagged": 0
+  }
+ },
+ "taggedRowsByPass": {
+  "e1early-lookup-1": 20,
+  "e1early-lookup-2": 6,
+  "e1early-self": 44,
+  "e1early-html-1": 44,
+  "e1early-font (failed run, 2 real page loads)": 2,
+  "e1early-diag + e1early-diag-base": 2,
+  "e1early-aflw-canary": 0,
+  "total": 118
+ },
+ "reconciliation": {
+  "dbTagged": 118,
+  "ledgerLoggingAll": 124,
+  "ledgerRscPrefetch": 6,
+  "ledgerNonPrefetch": 118,
+  "equalExcludingRscPrefetch": true,
+  "kitVerdictAsPrinted": "db-below (stop:true) because the kit counts Next RSC prefetch requests (url contains _rsc=) as logging loads; the 6 prefetch lines are 4 status 0 and 2 status 200, none wrote a row",
+  "totalLogDelta": 118,
+  "untaggedRowsInWindow": 0,
+  "healthEventsInWindow": 0
+ }
+}

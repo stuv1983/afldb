@@ -1,0 +1,525 @@
+{
+ "at": "2026-12-12T04:12:42.162Z",
+ "summary": {
+  "instances": 17,
+  "classicSectionFound": 17,
+  "oneInputEach": 17,
+  "equal": {
+   "footy-record": 17,
+   "stats-desk": 17,
+   "club-archive": 17
+  }
+ },
+ "results": [
+  {
+   "name": "nl-player-career-single",
+   "path": "/search?q=most%20games%20without%20a%20final",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1436
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1436
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1436
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1436
+    }
+   }
+  },
+  {
+   "name": "nl-player-career-list",
+   "path": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 5056
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 5056
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 5056
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 5056
+    }
+   }
+  },
+  {
+   "name": "nl-player-game",
+   "path": "/search?q=most%20goals%20in%20a%20Grand%20Final",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 2592
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2592
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2592
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2592
+    }
+   }
+  },
+  {
+   "name": "nl-player-season",
+   "path": "/search?q=most%20uncontested%20possessions%20in%20a%20season",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1563
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1563
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1563
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1563
+    }
+   }
+  },
+  {
+   "name": "nl-team-match",
+   "path": "/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1519
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1519
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1519
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1519
+    }
+   }
+  },
+  {
+   "name": "nl-team-aggregate",
+   "path": "/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 11542
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 11542
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 11542
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 11542
+    }
+   }
+  },
+  {
+   "name": "nl-head-to-head",
+   "path": "/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 2041
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2041
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2041
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2041
+    }
+   }
+  },
+  {
+   "name": "nl-team-streak",
+   "path": "/search?q=richmond%27s%20longest%20winning%20streak",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1444
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1444
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1444
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1444
+    }
+   }
+  },
+  {
+   "name": "nl-club-season",
+   "path": "/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 2416
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2416
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2416
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2416
+    }
+   }
+  },
+  {
+   "name": "nl-coach-record",
+   "path": "/search?q=who%20coached%20Richmond",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 12705
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 12705
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 12705
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 12705
+    }
+   }
+  },
+  {
+   "name": "nl-after-siren-event",
+   "path": "/search?q=goals%20after%20the%20siren%20to%20win",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 23458
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 23458
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 23458
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 23458
+    }
+   }
+  },
+  {
+   "name": "nl-after-siren-player",
+   "path": "/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 2660
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2660
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2660
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 2660
+    }
+   }
+  },
+  {
+   "name": "nl-count",
+   "path": "/search?q=how%20many%20coaches%20has%20Richmond%20had",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1489
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1489
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1489
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1489
+    }
+   }
+  },
+  {
+   "name": "nl-achievement-summary",
+   "path": "/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20wi",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 3727
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 3727
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 3727
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 3727
+    }
+   }
+  },
+  {
+   "name": "nl-family",
+   "path": "/search?q=biggest%20football%20families",
+   "kind": "nl-answer",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1768
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1768
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1768
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1768
+    }
+   }
+  },
+  {
+   "name": "unanswerable-yet",
+   "path": "/search?q=most%20rebound%2050s%20in%20a%20final",
+   "kind": "unanswerable",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1160
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1160
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1160
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1160
+    }
+   }
+  },
+  {
+   "name": "unanswerable-plain",
+   "path": "/search?q=most%20goals%20in%20Q1%20by%20a%20player",
+   "kind": "unanswerable",
+   "classic": {
+    "found": true,
+    "clientRefInputs": 1,
+    "length": 1153
+   },
+   "designs": {
+    "footy-record": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1153
+    },
+    "stats-desk": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1153
+    },
+    "club-archive": {
+     "found": true,
+     "clientRefInputs": 1,
+     "equal": true,
+     "length": 1153
+    }
+   }
+  }
+ ]
+}

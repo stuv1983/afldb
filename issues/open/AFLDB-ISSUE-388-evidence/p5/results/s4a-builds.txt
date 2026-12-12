@@ -1,0 +1,17 @@
+// deploy | S4a P5 builds with build ids and sizes
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+
+S4a builds on DEV host streamanator (loopback only, 4 workers, disposable workspaces, all kept except base2)
+Source: bundle of 0c75e90b..claude/issue-388-p5 (dispatch HEAD 2d6041f0), SHA-256 ed426cd7efda0ea52aa9a207f23b255da8b166a83a06efd7f8cc0f51ae8e86d7, verified equal on host.
+
+label  workspace                                   BUILD_ID                 size   state
+base   /mnt/ssd/afldb-i388-p5-base-20261211T2203Z   7au7cmldm-6Oh1ITwAbNn    3.7G   kept (reused, 0c75e90b)
+cand   /mnt/ssd/afldb-i388-p5-cand-20261211T2327Z   3ALypdBe7hnTjl0nRbbjW    4.7G   kept (Classic, site-design.build.json source env-unready)
+fr     /mnt/ssd/afldb-i388-p5-fr-20261211T2327Z     5Jd2mwM5HWx_sPmY3P1U_    5.7G   kept
+sd     /mnt/ssd/afldb-i388-p5-sd-20261211T2327Z     qos2yfB2M7vgYG2CRH7VN    5.6G   kept
+ca     /mnt/ssd/afldb-i388-p5-ca-20261211T2327Z     uwwy5GEbuFxpmOcl-dKps    6.1G   kept
+base2  (same source 0c75e90b as base)               ZbVL-H6KmKSf1aWy9twiY    3.6G   DELETED 2026-12-11T23:59:05Z after the same-source control judgement
+kit    /mnt/ssd/afldb-i388-p5-kit                                              4.2M   kept
+/mnt/ssd after the run: 461G used / 430G free (52%).
+Checks: cand typecheck-before-build rc=0; direct `next build` of cand rc=1 as expected (site-design.build.json missing, so only the kit build entry builds).
+Control: s4a-h-base2-vs-base-chunk-files.txt/json (layout, error masked-equal; /admin/layout INFO minifier naming, 4 modules; same-source base2 shows the naming class too).

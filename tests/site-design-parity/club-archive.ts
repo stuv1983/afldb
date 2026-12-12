@@ -48,5 +48,16 @@ export const cases: DesignCases = {
     'brownlow-year': {},
     'hall-of-fame': {},
     'honour-team': {},
+    // P5 (S2): all eight presentations are in; the parity table is documentation/plans/PLAN-issue388-p5-parity.md.
+    // No Classic table is reused (SearchBox, NlAnswerSection, TableFilters, PlayerPicker and GridSolverForm are not
+    // tables), so none is declared under `unhookedTables`. Every Classic section appears under its own heading.
+    'search': {},
+    'search-qualifying-matches': {},
+    'match-search': {},
+    'players-index': {},
+    'players-compare': {},
+    'match': {},
+    'venue-matches': {},
+    'grid-solver': {},
   },
 };

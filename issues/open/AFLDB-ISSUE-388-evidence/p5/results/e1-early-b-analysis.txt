@@ -1,0 +1,41 @@
+ISSUE-388 P5 E1-early B: kit fixes F-001/F-002/F-003/F-005/F-006 and the E1-early phases that did not run (DEV host, 12 Dec 2026; host clock UTC 11 Dec 22:47Z to 23:17Z)
+
+1. Kit fixes (p5/tools; every one has a self-test case; kit-selfcheck.sh PASS on the workstation and, after the copy to /mnt/ssd/afldb-i388-p5-kit, on the host)
+   F-001  html-compare.cjs: layout/error gate = same chunk names in the same order, same HTTP status, equal MASKED module bodies (chunk split into head, modules, runtime
+          tail; masked: leading module id, require calls t(95155), .bind(t,N), .e(N), .s=N, chunk-id lists, 40+ hex createServerReference ids). Raw bytes and SHA-256 are
+          INFO (layoutBytesInfo). A difference prints the first 300 chars of the differing modules. New --chunk-files <cand app dir> <base app dir> [out.json] [--names a,b]
+          runs the same gate over built files with no request. Self-test: ids and action ids only = equal (different id lengths, reordered); an added module, a changed string,
+          a changed number, a removed empty module, an added empty module, a status, name or order change = different.
+   F-002  lib-telemetry.cjs: isLoggingSearch unchanged (cluster refusal and abort list still refuse/abort _rsc /search?q=). New ledgerKind(): an isLoggingSearch URL with an _rsc
+          parameter or an RSC: 1 / Next-Router-Prefetch header is ledgered as kind rsc-prefetch: paced, not logging, not against the +10% budget. summarise() reports
+          rscPrefetch/Answered/Unanswered and reclassifies old ledger lines by URL. search-log-count.cjs reconcile compares the DB tagged count with the NON-prefetch logging
+          lines (exact equality for verdict equal), reports rscPrefetch apart, db-above still stop:true with possiblePrefetchWrites as context. New --self-test there (both directions).
+   F-003  lib-telemetry.cjs gotoSettled(page, url): /search (any query) = waitUntil load + document.fonts.ready + SEARCH_SETTLE_MS (1000); other routes networkidle. Used by
+          classic-font-check.cjs, probe-overflow.cjs and fr-fit.cjs (one helper, no copies). Self-test with a fake page.
+   F-005  run.sh html: --self writes html-compare-self/, --rerun-from html-compare-rerun/, a plain run html-compare/. kit-selfcheck.sh checks it statically (run.sh needs a host).
+   F-006  routes.cjs: p5-nl.json is looked up at <tools>/../p5-nl.json, then <tools>/p5-nl.json, then AFLDB_P5_NL_FILE; none found = REFUSE with the three places. Self-test with a temp tree.
+          Note: the brief's order puts AFLDB_P5_NL_FILE LAST (it used to win); kept as briefed.
+
+2. Ledger re-reconciliation, no request (search-log-count --since 2026-12-11T22:08:00Z --ledger <cand p5/telemetry>)
+   logging 118 (includes the two E1-early diagnostic loads), rsc-prefetch 6 (2 answered with 200, 4 aborted), DB tagged 118, verdict equal, stop false.
+
+3. F-001 masked gate on the existing builds
+   a) --chunk-files on the two chunk names the 38 routes reference (--names /layout.js,/error.js): app/layout cand 34663 B vs base 34661 B, app/error 1320 B vs 1320 B (different SHA-256):
+      masked module gate EQUAL on both (layout 53 pieces each, error 4 each, equal masked SHA-256).
+   b) html re-run, non-logging only (0 logging loads, none of the 40 is a /search route): the 38 routes of e1-early-html-compare.txt plus the controls seasons-index and clubs-index
+      (no layout chunk): 40 of 40 EQUAL, 0 layout differences, 0 added scripts or chunks, fonts equal, links 5/5, layoutBytesInfo recorded as INFO.
+   c) Without --names the same walk also covers app/admin/layout (a third chunk name, referenced by NONE of the 177 route instances): it reports DIFFERENT. The four modules are
+      the same code as far as I checked; cand writes the module parameters as (e,a,n) and base as (e,n,a) (terser parameter naming). I checked three of the four modules
+      (AdminNav, the next/navigation re-export, the lazy-import stub) by swapping the names a and n in the cand text: identical to base once the runtime tail is set aside; the
+      fourth (the server-reference module that holds callServer) was not separately checked. So the masked gate is sensitive to minifier parameter names. Not in the gate's inputs (graded LOW, see the return), but any page set
+      that references app/admin/layout would report DIFFERENT. Left as is: the brief limits the comparison edits to the five rulings. Evidence: e1-early-b-chunk-files.*.
+
+4. classic-font-check (F-003 rule), pass e1early-font, planned 51 (44 loads + the 7 loads the failed E1-early attempt left in that pass on :3891)
+   cand and base: 174 routes, 348 pages each, 28 design font files identified, 0 design-file requests, 0 violations, 44 logging loads each, 13 _rsc prefetch lines each (ledgered apart),
+   status 318 x 200 and 30 x 404; candidate equals base on every page. Theme data-dense. Evidence: e1-early-b-font-check.*.
+
+5. overflow cand (non-logging instances, 390/834/1440, F-003 rule): 183 page loads, 0 scroll sideways, 0 in the wrong state; the 22 logging instances are measured inside the capture.
+
+6. Telemetry close (servers stopped, no 389x listener, 3100 and 8090 untouched): tagged 206 = ledger logging 206, verdict equal; 118 + 88 font-check loads; rsc-prefetch 43 (11 answered)
+   wrote no row; nl_search_log total 2500 = 2294 + 206; untagged rows in the window 0 (null 0, other tag 0); app_health_events 0 new (61); no 53300 and no connection error in either server log;
+   search-log-cleanup --check: tagged 206, untaggedChildren 0, reviews 0, feedback 0, healthRefs 0 (references 0); free connections 90 before and after.

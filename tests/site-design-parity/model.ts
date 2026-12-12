@@ -14,7 +14,11 @@ export type P4RouteId =
   | 'records-index' | 'record-category' | 'records-after-siren' | 'records-coaches' | 'records-family'
   | 'records-father-son' | 'records-first-kick-goal' | 'awards-index' | 'award' | 'award-season'
   | 'brownlow-index' | 'brownlow-year' | 'hall-of-fame' | 'honour-team';
-export type RouteId = P2RouteId | P3RouteId | P4RouteId;
+/** The eight rendered P5 routes (plan P5 section 2; the page root id is the route id; `/advanced-search` renders nothing). */
+export type P5RouteId =
+  | 'search' | 'search-qualifying-matches' | 'match-search' | 'players-index' | 'players-compare'
+  | 'match' | 'venue-matches' | 'grid-solver';
+export type RouteId = P2RouteId | P3RouteId | P4RouteId | P5RouteId;
 export const P2_ROUTE_IDS: readonly P2RouteId[] = ['home', 'player-profile', 'player-matches', 'draft-index', 'draft-year'];
 export const P3_ROUTE_IDS: readonly P3RouteId[] = [
   'seasons-index', 'season-year', 'clubs-index', 'club-hub', 'club-compare',
@@ -25,9 +29,13 @@ export const P4_ROUTE_IDS: readonly P4RouteId[] = [
   'records-father-son', 'records-first-kick-goal', 'awards-index', 'award', 'award-season',
   'brownlow-index', 'brownlow-year', 'hall-of-fame', 'honour-team',
 ];
-export const ROUTE_IDS: readonly RouteId[] = [...P2_ROUTE_IDS, ...P3_ROUTE_IDS, ...P4_ROUTE_IDS];
+export const P5_ROUTE_IDS: readonly P5RouteId[] = [
+  'search', 'search-qualifying-matches', 'match-search', 'players-index', 'players-compare', 'match', 'venue-matches', 'grid-solver',
+];
+export const ROUTE_IDS: readonly RouteId[] = [...P2_ROUTE_IDS, ...P3_ROUTE_IDS, ...P4_ROUTE_IDS, ...P5_ROUTE_IDS];
 export const isP3Route = (route: RouteId): route is P3RouteId => (P3_ROUTE_IDS as readonly string[]).includes(route);
 export const isP4Route = (route: RouteId): route is P4RouteId => (P4_ROUTE_IDS as readonly string[]).includes(route);
+export const isP5Route = (route: RouteId): route is P5RouteId => (P5_ROUTE_IDS as readonly string[]).includes(route);
 
 /**
  * One statistic cell. `table` is `seasons`, `matches`, `career` or `picks`; `row` is the season, the match id, `career`
@@ -100,6 +108,25 @@ export type P4Expect = {
   noAflDbRound?: true;
 };
 
+/**
+ * P5 facts a fixture declares beyond `p4` (which P5 fixtures reuse for `jsonLd`, `rowIds`, `texts`, `links`, `segments`).
+ * Every text below is read back from Classic by the Classic self-test, so a design is compared with something known.
+ */
+export type P5Expect = {
+  /** Visible page texts (whitespace removed when compared) a design must print as Classic does. */
+  shows?: string[];
+  /** Visible page texts that must be absent ("Too many searches" outside the rate-limited fixture). */
+  absent?: string[];
+  /** Anchors Classic does not carry (its section ids are storage keys, not DOM ids) that P5-I-8 requires a design to add. */
+  designAnchors?: string[];
+  /** The headline of the NL answer section a design must reproduce byte for byte (after the clientRef rule). */
+  nlHeadline?: string;
+  /** Hrefs whose link carries `aria-current` (basis and relationship strips). */
+  current?: string[];
+  /** The page has a form whose named controls a design keeps (name, type, hidden value, selected options). */
+  form?: boolean;
+};
+
 /** A fixture: complete mock state for one route, the call the page receives, and the facts Classic must reproduce. */
 export type Fixture = {
   route: RouteId;
@@ -125,8 +152,12 @@ export type Fixture = {
   notices?: string[];
   /** P3 club hub: the rows the lineage and era assertions read. */
   club?: ClubFacts;
-  /** P4: the extra facts the P4 harness checks. */
+  /** P4: the extra facts the P4 harness checks (P5 reuses this field). */
   p4?: P4Expect;
+  /** P5: the extra facts only the P5 harness checks. */
+  p5?: P5Expect;
+  /** The Classic render's `h1` count when it is not one (the qualifying-matches empty state has none). */
+  h1Count?: number;
   /** P3: the only statistic is a COUNT column typed `number` (never null), so no null cell can exist; the self-test then asks for a zero only. */
   countsOnly?: true;
 };

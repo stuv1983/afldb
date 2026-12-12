@@ -1,0 +1,4 @@
+START 2026-12-12T04:50:01Z check-pwc planned=0 phase=search-check
+{"at":"2026-12-12T04:50:02.115Z","mode":"check","tag":"afldb-issue388-p5","tagged":1149,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+EXIT=0
+2026-12-12T04:50:02Z

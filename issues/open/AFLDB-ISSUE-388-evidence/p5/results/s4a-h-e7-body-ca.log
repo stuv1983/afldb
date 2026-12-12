@@ -1,0 +1,168 @@
+search-none                                classic       PASS status:200 ds-page:[] design:[] want:none state:ok(none)
+search-none                                club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(none)
+search-below-min                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(below-min)
+search-below-min                           club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(below-min)
+search-aflw-empty                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-none)
+search-aflw-empty                          club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(aflw-none)
+qm-bare-404                                classic       PASS status:404 ds-page:[] design:[] want:none
+qm-bare-404                                club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not search-qualifying-matches
+qm-malformed-404                           classic       PASS status:404 ds-page:[] design:[] want:none
+qm-malformed-404                           club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not search-qualifying-matches
+ms-examples                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-examples                                club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-example-1                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-1                               club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-example-2                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-2                               club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-example-3                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-3                               club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-example-4                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-4                               club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-filtered                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-filtered                                club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-no-result                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-no-result                               club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-error                                   classic       PASS status:200 ds-page:[] design:[] want:none
+ms-error                                   club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-notice                                  classic       PASS status:200 ds-page:[] design:[] want:none
+ms-notice                                  club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+ms-two-clubs                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-two-clubs                               club-archive  PASS status:200 ds-page:[match-search] design:[club-archive] want:match-search
+players-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+players-default                            club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-page-2                             classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-2                             club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-page-268-null-clubs                classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-268-null-clubs                club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-name-smith                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-name-smith                         club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-games-min-300                      classic       PASS status:200 ds-page:[] design:[] want:none
+players-games-min-300                      club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-club-season                        classic       PASS status:200 ds-page:[] design:[] want:none
+players-club-season                        club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-none-name                          classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-name                          club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-none-games                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-games                         club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-filter-error                       classic       PASS status:200 ds-page:[] design:[] want:none
+players-filter-error                       club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+players-sort-brownlow-asc                  classic       PASS status:200 ds-page:[] design:[] want:none
+players-sort-brownlow-asc                  club-archive  PASS status:200 ds-page:[players-index] design:[club-archive] want:players-index
+compare-pick                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pick                               club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-same                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-same                               club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-pre1965                            classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pre1965                            club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-modern                             classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern                             club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-modern-teammates                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-teammates                   club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-modern-opponents                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-opponents                   club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-modern-per-game                    classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-per-game                    club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-modern-best                        classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-best                        club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-cross-era                          classic       PASS status:200 ds-page:[] design:[] want:none
+compare-cross-era                          club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+compare-no-honours                         classic       PASS status:200 ds-page:[] design:[] want:none
+compare-no-honours                         club-archive  PASS status:200 ds-page:[players-compare] design:[club-archive] want:players-compare
+match-4866-pre1965                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-4866-pre1965                         club-archive  PASS status:200 ds-page:[match] design:[club-archive] want:match
+match-2762-bv-null-stats                   classic       PASS status:200 ds-page:[] design:[] want:none
+match-2762-bv-null-stats                   club-archive  PASS status:200 ds-page:[match] design:[club-archive] want:match
+match-16726-bv-full                        classic       PASS status:200 ds-page:[] design:[] want:none
+match-16726-bv-full                        club-archive  PASS status:200 ds-page:[match] design:[club-archive] want:match
+match-16838-grand-final                    classic       PASS status:200 ds-page:[] design:[] want:none
+match-16838-grand-final                    club-archive  PASS status:200 ds-page:[match] design:[club-archive] want:match
+match-9524-draw                            classic       PASS status:200 ds-page:[] design:[] want:none
+match-9524-draw                            club-archive  PASS status:200 ds-page:[match] design:[club-archive] want:match
+match-15973-null-attendance                classic       PASS status:200 ds-page:[] design:[] want:none
+match-15973-null-attendance                club-archive  PASS status:200 ds-page:[match] design:[club-archive] want:match
+match-leading-zero-404                     classic       PASS status:404 ds-page:[] design:[] want:none
+match-leading-zero-404                     club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-zero-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+match-zero-404                             club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-trailing-text-404                    classic       PASS status:404 ds-page:[] design:[] want:none
+match-trailing-text-404                    club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-oversized-404                        classic       PASS status:404 ds-page:[] design:[] want:none
+match-oversized-404                        club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not match
+match-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+match-unknown-404                          club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not match
+venue-mcg-p1                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p1                               club-archive  PASS status:200 ds-page:[venue-matches] design:[club-archive] want:venue-matches
+venue-mcg-p2                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p2                               club-archive  PASS status:200 ds-page:[venue-matches] design:[club-archive] want:venue-matches
+venue-mcg-last                             classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-last                             club-archive  PASS status:200 ds-page:[venue-matches] design:[club-archive] want:venue-matches
+venue-victoria-park-p7                     classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p7                     club-archive  PASS status:200 ds-page:[venue-matches] design:[club-archive] want:venue-matches
+venue-victoria-park-p8-all-null-crowd      classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p8-all-null-crowd      club-archive  PASS status:200 ds-page:[venue-matches] design:[club-archive] want:venue-matches
+venue-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+venue-unknown-404                          club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not venue-matches
+grid-default                               classic       PASS status:200 ds-page:[] design:[] want:none
+grid-default                               club-archive  PASS status:200 ds-page:[grid-solver] design:[club-archive] want:grid-solver
+grid-solved                                classic       PASS status:200 ds-page:[] design:[] want:none
+grid-solved                                club-archive  PASS status:200 ds-page:[grid-solver] design:[club-archive] want:grid-solver
+grid-empty-axis                            classic       PASS status:200 ds-page:[] design:[] want:none
+grid-empty-axis                            club-archive  PASS status:200 ds-page:[grid-solver] design:[club-archive] want:grid-solver
+grid-drilldown-p2                          classic       PASS status:200 ds-page:[] design:[] want:none
+grid-drilldown-p2                          club-archive  PASS status:200 ds-page:[grid-solver] design:[club-archive] want:grid-solver
+search-no-results                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(no-results)
+search-no-results                          club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(no-results)
+nl-player-career-single                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-career-single                    club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-player-career-list                      classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-career-list                      club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-player-game                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-game                             club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-player-season                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-player-season                           club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-team-match                              classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-team-match                              club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-team-aggregate                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-team-aggregate                          club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-head-to-head                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-head-to-head                            club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-team-streak                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-team-streak                             club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-club-season                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-club-season                             club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-coach-record                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-coach-record                            club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-after-siren-event                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-after-siren-event                       club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-after-siren-player                      classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-after-siren-player                      club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-count                                   classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-count                                   club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-achievement-summary                     classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-achievement-summary                     club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+nl-family                                  classic       PASS status:200 ds-page:[] design:[] want:none state:ok(nl-answer)
+nl-family                                  club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(nl-answer)
+unanswerable-yet                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(unanswerable)
+unanswerable-yet                           club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(unanswerable)
+unanswerable-plain                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(unanswerable)
+unanswerable-plain                         club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(unanswerable)
+legacy-player                              classic       PASS status:200 ds-page:[] design:[] want:none state:ok(legacy-player)
+legacy-player                              club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(legacy-player)
+legacy-club-draws-27                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(legacy-club)
+legacy-club-draws-27                       club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(legacy-club)
+legacy-club-minor-premiers-130             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(legacy-club)
+legacy-club-minor-premiers-130             club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(legacy-club)
+intent-matchup                             classic       PASS status:200 ds-page:[] design:[] want:none state:ok(intent)
+intent-matchup                             club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(intent)
+aflw-results-players                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-players                       club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(aflw-results)
+aflw-results-clubs                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-clubs                         club-archive  PASS status:200 ds-page:[search] design:[club-archive] want:search state:ok(aflw-results)
+qm-rows-geelong                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-rows)
+qm-rows-geelong                            club-archive  PASS status:200 ds-page:[search-qualifying-matches] design:[club-archive] want:search-qualifying-matches state:ok(qm-rows)
+qm-empty-brisbane-lions                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-empty)
+qm-empty-brisbane-lions                    club-archive  PASS status:200 ds-page:[search-qualifying-matches] design:[club-archive] want:search-qualifying-matches state:ok(qm-empty)
+qm-wrong-grain-404                         classic       PASS status:404 ds-page:[] design:[] want:none
+qm-wrong-grain-404                         club-archive  FAIL status:404 ds-page:[] design:[] want:frame, not search-qualifying-matches
+body-witness: 83 routes x 2 builds, 9 failing, 83 answered from the shared fetch cache
+EXIT=1

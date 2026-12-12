@@ -1,0 +1,4 @@
+css: cand 5 sheet(s) 30179/242476; base 5 sheet(s) 30179/242476; added 0 transferred, 0 decoded
+link counts: 147 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 11 routes with a different script-element or chunk count cand vs base: /seasons/1911 scripts 22/21 chunks 10/10; /clubs/fitzroy scripts 29/30 chunks 9/9; /clubs/sydney scripts 33/32 chunks 9/9; /clubs/university scripts 20/21 chunks 9/9; /brownlow/2026 scripts 20/18 chunks 9/9; /brownlow/1924 scripts 20/21 chunks 9/9; /brownlow/1942 scripts 10/11 chunks 5/5; /players/dick-reynolds-3786 scripts 22/21 chunks 10/10; /players/scott-pendlebury-11724 scripts 22/21 chunks 10/10; /players/patrick-voss-10252 scripts 21/22 chunks 10/10; /matches/16726 scripts 21/20 chunks 9/9
+telemetry: logging loads cand 0 base 0; refused 0

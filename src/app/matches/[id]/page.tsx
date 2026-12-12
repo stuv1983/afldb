@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { JsonLd } from '@/components/JsonLd';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { SortableTable } from '@/components/SortableTable';
+import { MatchDesign } from '@/components/site-design/pages/MatchDesign';
 import {
   getMatch,
   getMatchPeriods,
@@ -27,6 +28,7 @@ import {
 } from '@/lib/format';
 import { parseCanonicalId } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { matchSchema } from '@/lib/structured-data';
 
 export const revalidate = 3600;
@@ -108,6 +110,42 @@ export default async function MatchPage({
   const periodNumbers = Array.from({ length: lastPeriod }, (_, i) => i + 1);
   const periodLabel = (period: number) =>
     period === lastPeriod ? 'Final' : period <= 4 ? `Q${period}` : `ET${period - 4}`;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <MatchDesign
+      design={design}
+      match={match}
+      periods={periods}
+      players={players}
+      round={round}
+      sides={sides}
+      hasBrownlow={hasBrownlow}
+      lastPeriod={lastPeriod}
+      periodNumbers={periodNumbers}
+      periodLabels={periodNumbers.map((period) => periodLabel(period))}
+      schema={matchSchema({
+        path: matchPath(match.id),
+        name: `${match.homeName} v ${match.awayName}, ${round} ${match.season}`,
+        description:
+          `${match.homeName} ${match.homeScore} v ${match.awayName} ${match.awayScore}`
+          + ` — ${round}, ${match.season}`
+          + (match.venueName ? ` at ${match.venueName}` : '')
+          + (match.attendance === null
+            ? '.'
+            : `, attendance ${formatAttendance(match.attendance)}.`),
+        date: match.matchDate,
+        home: { name: match.homeName, slug: match.homeSlug, score: match.homeScore },
+        away: { name: match.awayName, slug: match.awaySlug, score: match.awayScore },
+        venueName: match.venueName,
+      })}
+      breadcrumbs={[
+        { label: 'Seasons', href: '/seasons' },
+        { label: String(match.season), href: seasonPath(match.season) },
+        { label: `${match.homeName} v ${match.awayName}, ${round}` },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

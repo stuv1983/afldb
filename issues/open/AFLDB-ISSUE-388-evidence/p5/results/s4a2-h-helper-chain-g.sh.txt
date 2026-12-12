@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+K=/mnt/ssd/afldb-i388-p5-kit; cd $K
+date -u +%FT%TZ > s4a2/banner-start.txt
+for d in fr sd ca; do bash r2.sh pw-live-$d-unanswered 1 pw-live $d --consent-unanswered; echo "chain-g: banner $d done $(date -u +%FT%TZ)"; done
+echo CHAIN-G-DONE

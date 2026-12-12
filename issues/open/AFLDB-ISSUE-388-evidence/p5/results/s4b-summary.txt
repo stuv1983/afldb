@@ -1,0 +1,19 @@
+ISSUE-388 P5 S4b: loopback E8 with admin 21 and Stats Desk preview (12 Dec 2026, DEV host, cand DQpFToH1LdkVakLm82MOZ at 11975436, :3891 four workers alone)
+Start 05:37:10Z. Server up 05:37:24Z (slot budget 24 of 30, live free 90). Reset 05:37:30Z. isr 05:37:39Z-05:38:48Z. pw-preview 05:38:52Z (8 passed). pw-signout 05:39:24Z (setup 1, sign-out 1 passed).
+after-window 06:40:48Z (about 3,670 s after the item 3 preview request at 05:38:3xZ). revoke 06:41:38Z (3 sessions). census after-revoke 06:41:39Z. shred 06:41:57Z. server stopped. search-count 06:42:36Z.
+
+census after-reactivation: PASS (enabled, 0 active; 91 sessions, 0 not revoked)
+census before-reset: PASS (throwaway, enabled, 0 active, role super_admin, must_change_password false; authUsers 5)
+grid_solver.audience read-only: stored public (updatedAt 2026-12-10T04:56:41Z), unchanged
+reset through the wrapper (tools/admin/create-admin.ts, id 21): rc 0; wrapper's own census after-reset PASS and a standalone census after-reset --baseline <before-reset file> PASS (role, enabled state, authUsers 5 unchanged)
+5.4 item 1 (preview start: banner on / 1, data-site-design witness 1, page-body witness 1; both cookies recorded, names and attributes only): PASS (isr-proof.txt; preview spec start test)
+5.4 item 2 (workers 1-4 on /seasons/1964 and /clubs/fitzroy): PASS
+5.4 item 3 (Cache-Control private, no-cache, no-store on the preview document; preview then anonymous same worker, no witness, HIT; on-disk entries without witness; /seasons/1964, /clubs/fitzroy, /brownlow/2003, /matches/16726): PASS; after the 3,600 s window /seasons/1964, /brownlow/2003, /matches/16726 PASS, /clubs/fitzroy on-disk PASS
+5.4 item 4 (cold player jack-bennett-6136, cold match 12906): PASS both; dynamic P5 routes carry no ISR entry: PASS x5
+5.4 item 5 (soft navigation after Exit to /about, client-side, witness absent): PASS (preview spec test 6; preview-evidence.json softNavAfterExit)
+5.5 preview spec with Stats Desk: 8 passed; sign-out: 1 passed (plus the setup login each time)
+revoke: 3 sessions revoked; census after-revoke PASS (total 95, 0 not revoked, 0 active)
+shred and absence proof: PASS (s4b-shred-proof.txt)
+telemetry: search-count --since 2026-12-12T05:37:10Z: taggedSince 0, ledger logging 0, db 0, verdict equal; rscPrefetch 2 unanswered; untagged 0; health 0; references 0; tagged total unchanged 1431; no 53300 in the server log
+No images were captured in S4b (JSON evidence only): reports/ui-evidence/2026-12-12-issue388-p5-s4b/ not created.
+Admin 21 stays ENABLED: the owner deactivates it.

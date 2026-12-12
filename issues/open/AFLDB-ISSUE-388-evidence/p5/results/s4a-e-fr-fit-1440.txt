@@ -1,0 +1,65 @@
+1440|/search status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=a status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=zzqxv&scope=aflw status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/match-search status 200 page 1440/1440 design footy-record id match-search tables 0 
+1440|/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/match-search?search=1&high_score_min=180&sort=high_score_desc status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/match-search?search=1&season_min=2000&season_max=2005&margin_max=10 status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/match-search?search=1&margin_min=300&low_score_min=200 status 200 page 1440/1440 design footy-record id match-search tables 0 
+1440|/match-search?search=1&margin_min=50&margin_max=10 status 200 page 1440/1440 design footy-record id match-search tables 0 
+1440|/match-search?search=1&season_min=1800&season_max=1950&margin_max=5 status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/match-search?search=1&club=collingwood,carlton&club_match=both status 200 page 1440/1440 design footy-record id match-search tables 1 results:1116/1116 fits
+1440|/players status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?page=2 status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?page=268 status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?name=smith status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?games_min=300 status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?club=collingwood&season=2010 status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?name=zzzzqx status 200 page 1440/1440 design footy-record id players-index tables 0 
+1440|/players?games_min=500 status 200 page 1440/1440 design footy-record id players-index tables 0 
+1440|/players?games_min=300&games_max=100 status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/players?sort=brownlow_votes&dir=asc status 200 page 1440/1440 design footy-record id players-index tables 1 players:1116/1116 fits
+1440|/matches/4866 status 200 page 1440/1440 design footy-record id match tables 3 periods:1116/1116 fits squad-richmond:1116/1116 fits squad-geelong:1116/1116 fits
+1440|/matches/2762 status 200 page 1440/1440 design footy-record id match tables 3 periods:1116/1116 fits squad-carlton:1116/1116 fits squad-richmond:1116/1116 fits
+1440|/matches/16726 status 200 page 1440/1440 design footy-record id match tables 3 periods:1116/1116 fits squad-melbourne:1116/1116 fits squad-st-kilda:1116/1116 fits
+1440|/matches/16838 status 200 page 1440/1440 design footy-record id match tables 3 periods:1116/1116 fits squad-geelong:1116/1116 fits squad-brisbane-lions:1116/1116 fits
+1440|/matches/9524 status 200 page 1440/1440 design footy-record id match tables 3 periods:1116/1116 fits squad-essendon:1116/1116 fits squad-geelong:1116/1116 fits
+1440|/matches/15973 status 200 page 1440/1440 design footy-record id match tables 3 periods:1116/1116 fits squad-essendon:1116/1116 fits squad-collingwood:1116/1116 fits
+1440|/venues/melbourne-cricket-ground/matches status 200 page 1440/1440 design footy-record id venue-matches tables 1 match-history:1116/1116 fits
+1440|/venues/melbourne-cricket-ground/matches?page=2 status 200 page 1440/1440 design footy-record id venue-matches tables 1 match-history:1116/1116 fits
+1440|/venues/melbourne-cricket-ground/matches?page=33 status 200 page 1440/1440 design footy-record id venue-matches tables 1 match-history:1116/1116 fits
+1440|/venues/victoria-park/matches?page=7 status 200 page 1440/1440 design footy-record id venue-matches tables 1 match-history:1116/1116 fits
+1440|/venues/victoria-park/matches?page=8 status 200 page 1440/1440 design footy-record id venue-matches tables 1 match-history:1116/1116 fits
+1440|/grid-solver status 200 page 1440/1440 design footy-record id grid-solver tables 2 board:1116/1116 fits drill-down:1116/1116 fits
+1440|/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0 status 200 page 1440/1440 design footy-record id grid-solver tables 2 board:1116/1116 fits drill-down:1116/1116 fits
+1440|/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0 status 200 page 1440/1440 design footy-record id grid-solver tables 1 board:1116/1116 fits
+1440|/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2 status 200 page 1440/1440 design footy-record id grid-solver tables 2 board:1116/1116 fits drill-down:1116/1116 fits
+1440|/search?q=zzqxv status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=most%20games%20without%20a%20final status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=most%20goals%20in%20a%20Grand%20Final status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=most%20uncontested%20possessions%20in%20a%20season status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=highest%20score%20by%20Geelong%20in%20Round%2015%202008 status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=teams%20with%20more%20than%203%20wins%20against%20the%20Lions status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=richmond%27s%20longest%20winning%20streak status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=who%20coached%20Richmond status 200 page 1440/1440 design footy-record id search tables 1 players:1116/1116 fits
+1440|/search?q=goals%20after%20the%20siren%20to%20win status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=how%20many%20coaches%20has%20Richmond%20had status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=which%20club%20has%20had%20the%20most%20players%20kick%20a%20goal%20with%20their%20first%20kick status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=biggest%20football%20families status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=most%20rebound%2050s%20in%20a%20final status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=most%20goals%20in%20Q1%20by%20a%20player status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=drawn%20twice%20or%20more%20in%20one%20season status 200 page 1440/1440 design footy-record id search tables 1 player-question:1116/1116 fits
+1440|/search?q=clubs%20drawn%20twice%20or%20more status 200 page 1440/1440 design footy-record id search tables 1 club-question:1116/1116 fits
+1440|/search?q=teams%20that%20finished%20first status 200 page 1440/1440 design footy-record id search tables 1 club-question:1116/1116 fits
+1440|/search?q=Collingwood%20v%20Carlton%202010 status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search?q=erin%20phillips&scope=aflw status 200 page 1440/1440 design footy-record id search tables 1 aflw-players:1116/1116 fits
+1440|/search?q=carlton&scope=aflw status 200 page 1440/1440 design footy-record id search tables 0 
+1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong status 200 page 1440/1440 design footy-record id search-qualifying-matches tables 1 matches:1116/1116 fits
+1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions status 200 page 1440/1440 design footy-record id search-qualifying-matches tables 0 
+logging loads 22; beacons swallowed 0; blocked 0; failures 0

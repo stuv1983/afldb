@@ -1,0 +1,11 @@
+START 2026-12-12T07:02:48Z routes planned=0 phase=routes
+== afldb-i388-p5-cand-20261212T0655Z vs base
+IDENTICAL
+== afldb-i388-p5-fr-20261212T0655Z vs base
+IDENTICAL
+== afldb-i388-p5-sd-20261212T0655Z vs base
+diff: /mnt/ssd/afldb-i388-p5-sd-20261212T0655Z/p5/route-table.txt: No such file or directory
+== afldb-i388-p5-ca-20261212T0655Z vs base
+diff: /mnt/ssd/afldb-i388-p5-ca-20261212T0655Z/p5/route-table.txt: No such file or directory
+EXIT=2
+2026-12-12T07:02:48Z

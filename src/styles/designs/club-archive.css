@@ -2226,3 +2226,544 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     padding-inline: 0.15em;
   }
 }
+
+/* ==========================================================================
+   P5 pages (AFLDB-ISSUE-388): search, qualifying matches, match search, players, compare, match, venue matches,
+   grid solver. Markup comes from src/components/site-design/club-archive/pages/ (p5-parts, p5-search-sections,
+   p5-match-search-form, p5-compare-parts, p5-match-parts, p5-grid-parts). The classes below are new in P5 and used only
+   there; every rule that touches a class earlier pages also use (`.ds-table`, `.ds-ca-notice`) is scoped to P5
+   `data-ds-page` ids (P3 C-001). Classic's own components (`SearchBox`, `PlayerPicker`, `GridSolverForm`,
+   `TableFilters`, `Pagination`) keep their markup; only their frame is set here.
+   ========================================================================== */
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-nowrap {
+  white-space: nowrap;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-line {
+  margin: 0.75rem 0 0;
+}
+
+/* The enquiry desk: the page's one search form, set on a raised card with an ink spine. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry form input[type="search"] {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 17px;
+  color: var(--text);
+  background: var(--ds-ca-input);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry form input[type="search"]::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry form button[type="submit"] {
+  min-width: 88px;
+  min-height: 48px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--ds-ca-rule);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-scope-link {
+  margin: 0 0 1.25rem;
+  font-size: 15px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-answer {
+  margin: 0 0 1.5rem;
+}
+
+/* A ruled list of catalogue entries: the linked title, then Classic's muted detail after a rule. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-entries li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-entry-detail {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-entry-detail:not(:empty)::before {
+  content: "\2014\00a0";
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-intent-wrap {
+  margin: 0 0 1.5rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-intent {
+  display: block;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-intent:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-intent strong {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+/* The adjusted-input notice and the error alert (Classic's `--loss` border). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="match-search"] .ds-ca-notice {
+  margin: 0 0 1.25rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="match-search"] .ds-ca-notice.ds-ca-notice-alert {
+  border-left-color: var(--loss);
+}
+
+/* Forms: the match-search fieldsets, the compare form and the grid filter panel share one control look. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ms-form {
+  margin: 0 0 1.5rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fieldset legend {
+  padding: 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-range {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-range input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-field-help {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is(.ds-ca-ms-form, .ds-ca-compare-form, .ds-ca-grid-form) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--ds-ca-input);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is(.ds-ca-ms-form, .ds-ca-compare-form, .ds-ca-grid-form) :is(input, textarea)::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-ms-form select[multiple] {
+  padding: 0.2rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-grid-form :is(.btn, button) {
+  min-height: 40px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-compare-form > .ds-ca-button {
+  margin-top: 0.75rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-grid-form {
+  padding: 0.9rem 1rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-compare-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+  max-width: 62rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-compare-pickers > * {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-compare-pickers > span {
+  flex: 0 0 auto;
+  padding-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+/* Compare: a pair of plates (two players, or the teammate and opponent counts), then switch links. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1px;
+  margin: 0 0 1.5rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair-cells {
+  display: contents;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair-side {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair-name,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair-count {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair-span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-pair-note {
+  margin-top: 0.2rem;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-switch-label {
+  margin-right: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-switch-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-switch-link:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-switch-link[aria-current="true"] {
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--ds-ca-rule);
+  border-color: var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-gaps {
+  margin: 1.25rem 0 0;
+  padding: 0.65rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-gaps summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-honours {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-honours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-honours > div {
+  min-width: 0;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-honour {
+  height: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-honour strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-teammates {
+  font-weight: 600;
+}
+
+/* The match scoreboard: four plates under an ink rule, value first, label under it. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 1.5rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--ds-ca-rule);
+}
+
+@media (min-width: 900px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  background: var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate-crowd {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate-value {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate-label,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-plate-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* The grid board: a square names its best answer and counts the eligible players; the open square is marked. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] .ds-table td.ds-ca-square {
+  min-width: 9rem;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-square-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-square-note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-square-quiet {
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] .ds-table td.ds-ca-square-open {
+  background: var(--bg-hover);
+  box-shadow: inset 4px 0 0 var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] .ds-table thead th {
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] .ds-ca-sub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] .ds-ca-sub-head h2 {
+  font-size: 1.15rem;
+}
+
+/* A sortable player-register header: the sort links are Classic's `SortableHeader`; numeric heads sit at the end. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="players-index"] .ds-table thead th:nth-child(n+3) {
+  text-align: end;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="players-index"] .ds-table thead th:nth-child(n+3) a > span:first-child {
+  justify-content: flex-end;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="players-index"] .ds-table thead th a {
+  color: inherit;
+}
+
+/* Above the phone breakpoint the long text columns wrap, so a wide text table fits its region at 1440 (P2-F001). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"]) .ds-table td:is([data-ds-col="player"], [data-ds-col="career"], [data-ds-col="clubs"], [data-ds-col="club"], [data-ds-col="opponent"], [data-ds-col="match"], [data-ds-col="home"], [data-ds-col="away"], [data-ds-col="venue"], [data-ds-col="aClub"], [data-ds-col="bClub"], [data-ds-col="leader"], [data-ds-col="relationship"]) {
+    white-space: normal;
+  }
+}
+
+/* V-CA-05 (b), as on the P3 and P4 pages: below 900px a P5 table keeps its row-header column in view while the scroll
+   region moves, so a scrolled frame always names its player, club, date or measure. */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table-scroll {
+    isolation: isolate;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table tbody th[scope="row"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table:has(tbody th[scope="row"]:nth-child(1)) thead th:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg-raised);
+    box-shadow: 1px 0 0 var(--border);
+  }
+}
+
+/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01). SearchBox keeps its markup and props. Up to 680px the
+   button drops to its own row, the field takes the whole row (a wrapping row; the field's flex-basis is its width) and the
+   card and field give back a little side padding (card 1.1rem to 0.75rem, field 0.75rem to 0.5rem). Arithmetic at 390 (gutter
+   16, card border 4+1, card padding 12, field border 1): row 195.0px of content before; full row 358-29-2-16 = 311px. The
+   longest configured string is 462px at 17px, so at 11px (the floor) it is 298.9px: 12.1px to spare. At 12px it would be
+   326.1px, which does not fit, so 11px is the only size that does. The step to 11px is taken at 549px and narrower; from 550px
+   the 17px strings fit the full row (470 against 462 at 550px), and from 681px the row layout does (478 at 681px). The
+   field's own font-size stays 17px. */
+@media (max-width: 680px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry {
+    padding: 0.75rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form {
+    flex-wrap: wrap;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"] {
+    flex: 1 1 100%;
+    padding: 0 0.5rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form button[type="submit"] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 549px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]::placeholder {
+    font-size: 11px;
+  }
+}

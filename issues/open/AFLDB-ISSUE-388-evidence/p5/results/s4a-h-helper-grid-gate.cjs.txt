@@ -1,0 +1,29 @@
+'use strict';
+// S4a E5 scratch helper (host only, kit dir, not part of p5/tools): anonymous and beta-cookie GET of /grid-solver on each given port; prints status, Location,
+// data-ds-page, data-site-design and the Grid Solver nav entry count of each answer. Non-logging path, paced run-tagged loopback target (lib-telemetry.cjs).
+// usage: node grid-gate.cjs <workspace-repo> <label:port>...
+const path = require('node:path');
+const { makeTarget, readEnv, betaCookie } = require('./lib-telemetry.cjs');
+const [repo, ...targets] = process.argv.slice(2);
+const env = readEnv(path.join(repo, '.env'));
+const beta = `afldb_beta=${betaCookie(env)}; afldb_consent=declined`;
+(async () => {
+  const out = [];
+  for (const spec of targets) {
+    const [label, port] = spec.split(':');
+    const t = makeTarget({ cls: 'loopback', base: `http://127.0.0.1:${port}`, build: label, tool: 'grid-gate' });
+    for (const [mode, cookie] of [['anonymous (no cookie)', undefined], ['beta cookie', beta]]) {
+      const r = await t.get('/grid-solver', cookie ? { cookie } : {});
+      const html = r.body.toString('utf8');
+      out.push({
+        build: label, port, mode, status: r.status, location: r.location ?? null,
+        dsPage: [...new Set([...html.matchAll(/data-ds-page="([^"]*)"/g)].map((m) => m[1]))],
+        siteDesign: [...new Set([...html.matchAll(/data-site-design="([^"]*)"/g)].map((m) => m[1]))],
+        gridSolverNavEntries: [...html.matchAll(/<a\b[^>]*href="\/grid-solver"[^>]*>/g)].length,
+      });
+    }
+    const rep = t.report();
+    out.push({ build: label, telemetryLogging: rep.logging, refused: rep.refused.length, blocked: rep.blocked.length });
+  }
+  console.log(JSON.stringify({ at: new Date().toISOString(), results: out }, null, 1));
+})().catch((e) => { console.error('FAILED', e && e.message); process.exit(1); });

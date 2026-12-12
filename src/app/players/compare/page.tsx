@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { PlayerPicker } from '@/components/PlayerPicker';
+import { PlayersCompareDesign } from '@/components/site-design/pages/PlayersCompareDesign';
 import { getPlayerHonours } from '@/db/queries/awards';
 import {
   getBestSingleGame,
@@ -24,6 +25,7 @@ import {
 } from '@/lib/format';
 import { firstValue, parseIntInRange } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { comparableStats, eraGaps, ERA_LIMITED_STATS, type EraLimitedStat } from '@/lib/player-compare';
 
 export const dynamic = 'force-dynamic';
@@ -110,7 +112,19 @@ export default async function ComparePlayersPage({
     </div>
   );
 
+  const design = await getEffectiveSiteDesign();
+
   if (!aPlayer || !bPlayer) {
+    if (design !== 'classic') return (
+      <PlayersCompareDesign
+        design={design}
+        state="pick"
+        rel={rel}
+        basis={basis}
+        aPlayer={aPlayer}
+        bPlayer={bPlayer}
+      />
+    );
     return (
       <>
         {header}
@@ -121,6 +135,16 @@ export default async function ComparePlayersPage({
   }
 
   if (aPlayer.id === bPlayer.id) {
+    if (design !== 'classic') return (
+      <PlayersCompareDesign
+        design={design}
+        state="same"
+        rel={rel}
+        basis={basis}
+        aPlayer={aPlayer}
+        bPlayer={bPlayer}
+      />
+    );
     return (
       <>
         {header}
@@ -166,6 +190,53 @@ export default async function ComparePlayersPage({
   ];
 
   const totalShared = overlap.together + overlap.against;
+
+  if (design !== 'classic') return (
+    <PlayersCompareDesign
+      design={design}
+      state="comparison"
+      rel={rel}
+      basis={basis}
+      aPlayer={aPlayer}
+      bPlayer={bPlayer}
+      careerRows={careerShape.map((row) => ({
+        ...row,
+        leader: leader(row.x, row.y, aPlayer.displayName, bPlayer.displayName),
+      }))}
+      statRows={shared.map((stat) => {
+        const row = statRow(stat);
+        return {
+          stat,
+          label: STAT_LABELS[stat],
+          fmtX: row.fmtX,
+          fmtY: row.fmtY,
+          leader: leader(row.x, row.y, aPlayer.displayName, bPlayer.displayName),
+        };
+      })}
+      basisLinks={([['total', 'Career total'], ['per_game', 'Per game'], ['best', 'Best single game']] as const).map(
+        ([value, label]) => ({
+          value,
+          label,
+          href: compareHref(aPlayer.id, bPlayer.id, rel, value),
+          current: basis === value,
+        }),
+      )}
+      relLinks={([['all', 'All'], ['teammates', 'Teammates'], ['opponents', 'Opponents']] as const).map(
+        ([value, label]) => ({
+          value,
+          label,
+          href: compareHref(aPlayer.id, bPlayer.id, value, basis),
+          current: rel === value,
+        }),
+      )}
+      gaps={gaps.map((g) => ({ ...g, label: STAT_LABELS[g.stat] }))}
+      honoursA={honoursA}
+      honoursB={honoursB}
+      overlap={overlap}
+      totalShared={totalShared}
+      headToHead={headToHead}
+    />
+  );
 
   return (
     <>

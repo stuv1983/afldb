@@ -1,0 +1,36 @@
+ISSUE-388 P5 E1-early and logging lookups: analysis (12 Dec 2026, DEV host streamanator, loopback only)
+Base 0c75e90b (BUILD_ID 7au7cmldm-6Oh1ITwAbNn, :3892), cand 6f4551e9 (BUILD_ID QbYnsJJqJDaHd39VaV9Nq, :3891), AFLDB_BUILD_WORKERS=4 on both.
+The run stopped before classic-font-check and overflow because the kit's own reconciliation printed stop:true (item 6), per the brief's findings rules.
+
+1. First requests on base (R11-388-21 (b), e1-early-first-requests.json)
+   Anonymous GET /grid-solver: 200, no Location, the Grid Solver page (h1 "Grid solver"). No login redirect, so plan 15.3 stands.
+   Second half of (b): "a Classic page whose nav HTML carries the Grid Solver entry" has NO such page. The Classic header has no Grid Solver entry on /,
+   /players or /seasons (no /grid-solver anchor in any nav; src/lib/site-nav-model.ts TOOL_NAV lists it only for the design shells via toolNavFor, and no
+   Classic component names it). The audience read of the stored setting is public (site_settings grid_solver.audience, updated 2026-12-10T04:56:41Z).
+   The nav entry can only be observed on a design build at S4a.
+2. AFLW canary (15.9, e1-early-aflw-canary.json): one browser load of /search?q=carlton&scope=aflw on base, status 200, h1 "Search AFLW", h2 "AFLW clubs";
+   nl_search_log total 2294 before and 2294 after (0 new rows). The ledger holds one logging line for it: a Next RSC prefetch of the page's
+   all-AFL scope link, /search?q=carlton&_rsc=..., status 0 (aborted), which wrote no row.
+3. Logging lookups (e1-early-lookups.json, p5/p5-nl.json): 26 candidate phrasings, all kinds found; see the instance table in the return. 26 tagged rows.
+4. clientRef self-compare (15.8): html-compare --self, group p5-nl, base against base, 27 instances, two loads each (44 logging loads): 27 of 27 EQUAL
+   (exact equality after the pre-step), states ok on all, layout equal, 0 blocked. In the cand-vs-base run (item 6) 17 pages carry a clientRef input and the
+   pre-step replaced 2 occurrences on each page on both builds; the self run's own per-page counts were not retained. NOTE: the self run's JSON was
+   overwritten, because run.sh writes both --self and --rerun-from output to html-compare-rerun/; the text output survives
+   (e1-early-self-compare.txt). run.sh defect, INFO.
+5. Route tables cand vs base: IDENTICAL (171 lines each).
+6. HTML compare, all 177 route instances (group all: p3, p2, p4, p4-profile, p5, p5-nl): normalised HTML equal on 177 of 177 (exact on every route), added
+   script elements 0, added chunks 0, font preloads equal, stylesheet links 5/5 (0/0 on redirects and 404), 29 /search and qualifying-matches states
+   asserted on both sides and 0 wrong, redirect status and Location equal on all 8 redirect routes (/advanced-search bare and parameterised included).
+   The only failing gate is layout/error chunk bytes on 38 routes, run 1 and the second run of those 38 identical: see e1-early-layout-analysis.txt.
+   No streaming flush-timing flake and no route-level 404 shell difference appeared.
+7. css-bytes (all-nolog, 147 routes): sheets 5/5, transferred 30179 bytes both, decoded 242476 both: 0 added sheets, 0 added bytes. Raw script-tag counts differ
+   on 11 routes with chunk counts equal: the known css-bytes limitation (raw <script includes the self.__next_f flight pushes; P4 E1-early F-002).
+8. Not run: classic-font-check (see finding F-003), overflow cand, any design build, S4a, anything with admin 21.
+9. Telemetry close (servers stopped, idle): tagged rows 118; untagged rows in the window 0 (null tag 0, other tag 0); app_health_events in the window 0
+   (total 61 before and after); nl_search_log total 2294 -> 2412 = +118 (all tagged); cleanup --check: tagged 118, untaggedChildren 0, reviews 0, feedback 0,
+   healthRefs 0 (references 0); stored grid_solver.audience public and unchanged.
+   Ledger: 124 logging lines = 118 non-prefetch (all status 200) + 6 Next RSC prefetch lines (4 status 0, 2 status 200). DB tagged 118 equals the 118
+   non-prefetch lines exactly. The kit's verdict as printed is db-below, stop:true, because it counts the 6 prefetch lines as logging loads; none wrote a row.
+   By pass: lookup-1 20, lookup-2 6, self 44, html-1 44, font (failed) 2 real page loads, diag 1, diag-base 1, canary 0.
+10. Extra loads I made for diagnosis, not in the brief's list: two single browser loads of /search?q=most games without a final (cand and base, pass
+   e1early-diag and e1early-diag-base) to find why networkidle never settled; 2 tagged rows, left in place.

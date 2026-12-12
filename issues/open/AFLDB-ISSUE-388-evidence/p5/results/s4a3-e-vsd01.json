@@ -1,0 +1,487 @@
+{
+  "at": "2026-12-12T08:14:56.669Z",
+  "loads": [
+    {
+      "target": "cand",
+      "query": "coach",
+      "status": 200,
+      "ssrInputs": [
+        {
+          "valueAttr": "who coached Richmond",
+          "hasAutofocus": false
+        }
+      ],
+      "atLoad": {
+        "url": "/search?q=who%20coached%20Richmond",
+        "readyState": "complete",
+        "designAttr": null,
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "_R_4lubstb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "who coached Richmond",
+            "valueAttr": "who coached Richmond",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 18
+      },
+      "afterSettle": {
+        "url": "/search?q=who%20coached%20Richmond",
+        "readyState": "complete",
+        "designAttr": null,
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "_R_4lubstb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "who coached Richmond",
+            "valueAttr": "who coached Richmond",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 44
+      },
+      "plus3s": {
+        "url": "/search?q=who%20coached%20Richmond",
+        "readyState": "complete",
+        "designAttr": null,
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "_R_4lubstb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "who coached Richmond",
+            "valueAttr": "who coached Richmond",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 44
+      },
+      "documentUrls": [
+        "/search?q=who%20coached%20Richmond"
+      ],
+      "screenshot": "vsd01-cand-coach.png"
+    },
+    {
+      "target": "cand",
+      "query": "control",
+      "status": 200,
+      "ssrInputs": [
+        {
+          "valueAttr": "goals after the siren to win",
+          "hasAutofocus": false
+        }
+      ],
+      "atLoad": {
+        "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+        "readyState": "complete",
+        "designAttr": null,
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "_R_4lubstb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "goals after the siren to win",
+            "valueAttr": "goals after the siren to win",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 1,
+        "documentRequests": 1,
+        "requests": 18
+      },
+      "afterSettle": {
+        "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+        "readyState": "complete",
+        "designAttr": null,
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "_R_4lubstb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "goals after the siren to win",
+            "valueAttr": "goals after the siren to win",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 83
+      },
+      "plus3s": {
+        "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+        "readyState": "complete",
+        "designAttr": null,
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "_R_4lubstb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "goals after the siren to win",
+            "valueAttr": "goals after the siren to win",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 83
+      },
+      "documentUrls": [
+        "/search?q=goals%20after%20the%20siren%20to%20win"
+      ],
+      "screenshot": "vsd01-cand-control.png"
+    },
+    {
+      "target": "sd",
+      "query": "coach",
+      "status": 200,
+      "ssrInputs": [
+        {
+          "valueAttr": null,
+          "hasAutofocus": false
+        },
+        {
+          "valueAttr": "who coached Richmond",
+          "hasAutofocus": false
+        }
+      ],
+      "atLoad": {
+        "url": "/search?q=who%20coached%20Richmond",
+        "readyState": "complete",
+        "designAttr": "stats-desk",
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "ds-sd-q",
+            "role": null,
+            "inMain": false,
+            "value": "",
+            "valueAttr": null,
+            "placeholder": "Search or ask a question",
+            "isActive": false,
+            "autofocusAttr": false
+          },
+          {
+            "id": "_R_mav5udb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "who coached Richmond",
+            "valueAttr": "who coached Richmond",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 25
+      },
+      "afterSettle": {
+        "url": "/search?q=who%20coached%20Richmond",
+        "readyState": "complete",
+        "designAttr": "stats-desk",
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "ds-sd-q",
+            "role": null,
+            "inMain": false,
+            "value": "",
+            "valueAttr": null,
+            "placeholder": "Search or ask a question",
+            "isActive": false,
+            "autofocusAttr": false
+          },
+          {
+            "id": "_R_mav5udb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "who coached Richmond",
+            "valueAttr": "who coached Richmond",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 49
+      },
+      "plus3s": {
+        "url": "/search?q=who%20coached%20Richmond",
+        "readyState": "complete",
+        "designAttr": "stats-desk",
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "ds-sd-q",
+            "role": null,
+            "inMain": false,
+            "value": "",
+            "valueAttr": null,
+            "placeholder": "Search or ask a question",
+            "isActive": false,
+            "autofocusAttr": false
+          },
+          {
+            "id": "_R_mav5udb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "who coached Richmond",
+            "valueAttr": "who coached Richmond",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 49
+      },
+      "documentUrls": [
+        "/search?q=who%20coached%20Richmond"
+      ],
+      "screenshot": "vsd01-sd-coach.png"
+    },
+    {
+      "target": "sd",
+      "query": "control",
+      "status": 200,
+      "ssrInputs": [
+        {
+          "valueAttr": null,
+          "hasAutofocus": false
+        },
+        {
+          "valueAttr": "goals after the siren to win",
+          "hasAutofocus": false
+        }
+      ],
+      "atLoad": {
+        "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+        "readyState": "complete",
+        "designAttr": "stats-desk",
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "ds-sd-q",
+            "role": null,
+            "inMain": false,
+            "value": "",
+            "valueAttr": null,
+            "placeholder": "Search or ask a question",
+            "isActive": false,
+            "autofocusAttr": false
+          },
+          {
+            "id": "_R_mav5udb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "goals after the siren to win",
+            "valueAttr": "goals after the siren to win",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 1,
+        "documentRequests": 1,
+        "requests": 23
+      },
+      "afterSettle": {
+        "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+        "readyState": "complete",
+        "designAttr": "stats-desk",
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "ds-sd-q",
+            "role": null,
+            "inMain": false,
+            "value": "",
+            "valueAttr": null,
+            "placeholder": "Search or ask a question",
+            "isActive": false,
+            "autofocusAttr": false
+          },
+          {
+            "id": "_R_mav5udb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "goals after the siren to win",
+            "valueAttr": "goals after the siren to win",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 66
+      },
+      "plus3s": {
+        "url": "/search?q=goals%20after%20the%20siren%20to%20win",
+        "readyState": "complete",
+        "designAttr": "stats-desk",
+        "activeElement": {
+          "tag": "body",
+          "id": null,
+          "name": null
+        },
+        "inputs": [
+          {
+            "id": "ds-sd-q",
+            "role": null,
+            "inMain": false,
+            "value": "",
+            "valueAttr": null,
+            "placeholder": "Search or ask a question",
+            "isActive": false,
+            "autofocusAttr": false
+          },
+          {
+            "id": "_R_mav5udb_-input",
+            "role": "combobox",
+            "inMain": true,
+            "value": "goals after the siren to win",
+            "valueAttr": "goals after the siren to win",
+            "placeholder": "Search players, clubs, venues, seasons…",
+            "isActive": false,
+            "autofocusAttr": false
+          }
+        ],
+        "h1": "Search",
+        "answerSectionPresent": false,
+        "navigations": 2,
+        "documentRequests": 1,
+        "requests": 66
+      },
+      "documentUrls": [
+        "/search?q=goals%20after%20the%20siren%20to%20win"
+      ],
+      "screenshot": "vsd01-sd-control.png"
+    }
+  ],
+  "telemetry-cand": {
+    "cls": "loopback",
+    "port": "3891",
+    "build": "cand",
+    "tool": "vsd01",
+    "passId": "vsd01",
+    "planned": 4,
+    "refused": [],
+    "aborts": [],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 2,
+    "autocomplete": 2,
+    "rscPrefetch": 0
+  },
+  "telemetry-sd": {
+    "cls": "loopback",
+    "port": "3894",
+    "build": "sd",
+    "tool": "vsd01",
+    "passId": "vsd01",
+    "planned": 4,
+    "refused": [],
+    "aborts": [],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 2,
+    "autocomplete": 2,
+    "rscPrefetch": 0
+  }
+}

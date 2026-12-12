@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# S4a2 build chain (host scratch): cand, fr, sd, ca ONE AT A TIME, stop at the first failure.
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
+K=/mnt/ssd/afldb-i388-p5-kit; S="$1"; SHA=11975436257073d28a467a4b5c756724f2990aa1
+cd "$K"
+for L in cand fr sd ca; do
+  bash build.sh $L $S $SHA $K/p5-s4a2.bundle > build-$L-$S.log 2>&1 || { echo "CHAIN ABORT: $L failed $(date -u +%FT%TZ)"; exit 1; }
+  echo "chain: $L done $(date -u +%FT%TZ)"
+done
+echo CHAIN-DONE

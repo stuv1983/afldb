@@ -1,0 +1,3 @@
+== afldb-i388-p5-cand-20261211T2203Z vs base
+IDENTICAL
+(the fr, sd and ca design workspaces do not exist in E1-early; run.sh routes printed diff errors for them on stderr, not recorded here)
