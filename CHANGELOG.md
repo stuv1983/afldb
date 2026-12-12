@@ -15,6 +15,19 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P5: design presentations of the search and tool pages (12 December 2026; PR #67 merged as `216000d4`, deployed to DEV)
+
+- `/search`, `/search/qualifying-matches`, `/match-search`, `/players`, `/players/compare`, `/matches/[id]`, `/venues/[slug]/matches` and `/grid-solver` now have Footy Record, Stats Desk and Club Archive presentations. `/advanced-search` stays a redirect.
+  - The natural-language answer is Classic's own section, rendered with the same props, and no search code changed. The search box, player picker and Grid Solver form are Classic's components.
+  - Not-recorded cells keep NULL-versus-zero semantics. Brownlow figures keep Classic's text and formatter, and identity links use stable ids.
+  - The Grid Solver audience check still runs before any design is chosen.
+  - Wide tables at phone width keep their first column pinned in Footy Record, and the search placeholder fits the box at 390 px in every design.
+  - Club Archive files `/match-search` under Search in its section trail.
+- Classic is unchanged apart from declared differences:
+  - one extra stylesheet link per page;
+  - 26 bytes in the shared layout chunk for that Club Archive trail entry. The rendered output does not change, and the owner accepted the difference.
+- No design is ready, so none can yet be selected as the live design; the designs are visible only through the admin preview. DEV serves Classic from release `216000d47d6c-59UkLIDVmf1GHklNhqtij`. Production is unchanged.
+
 ### ISSUE-388 P4: design presentations of the records, awards, Brownlow, Hall of Fame and honour-team pages (11-12 December 2026; PR #65 merged as `03411d33`, deployed to DEV)
 
 - `/records`, `/records/[category]`, `/records/{after-the-siren,coaches,family,father-son,first-kick-goal}`, `/awards`, `/awards/[slug]`, `/awards/[slug]/[season]`, `/brownlow`, `/brownlow/[year]`, `/hall-of-fame` and `/honour-teams/[slug]` now have Footy Record, Stats Desk and Club Archive presentations:
