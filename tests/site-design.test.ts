@@ -2189,3 +2189,21 @@ describe('P4 stylesheet scoping', () => {
     });
   }
 });
+
+// ---- P5 stylesheet scoping (ISSUE-388 P5, R12-388-01) ----
+// The same rule at the P5 banner: a P5 selector must be page-scoped or use a class the stylesheet does not use before
+// the P5 block, so a P5 rule cannot restyle the shell or a P2-P4 page (the P4 check alone lets P4 classes through).
+const P5_BANNERS: Record<string, RegExp> = {
+  'club-archive': /P5 pages \(AFLDB-ISSUE-388\)/,
+  'stats-desk': /P5 page presentations \(AFLDB-ISSUE-388/,
+  'footy-record': /P5 page presentations \(AFLDB-ISSUE-388/,
+};
+
+describe('P5 stylesheet scoping', () => {
+  for (const [design, banner] of Object.entries(P5_BANNERS)) {
+    it(`${design}: every P5 selector is page-scoped or uses a P5-only class`, () => {
+      const css = cfs.readFileSync(cpath.join(process.cwd(), 'src', 'styles', 'designs', `${design}.css`), 'utf8');
+      expect(p4UnscopedSelectors(css, banner)).toEqual([]);
+    });
+  }
+});
