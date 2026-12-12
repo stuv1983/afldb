@@ -129,6 +129,7 @@ export function FootyRecordGridSolver({
           columns={boardColumns}
           rows={[0, 1, 2]}
           rowKey={(r) => r}
+          pin={1}
         />
       </FrP5Section>
 
@@ -154,6 +155,7 @@ export function FootyRecordGridSolver({
                 columns={DRILL_COLUMNS}
                 rows={drillDown.rows}
                 rowKey={(p) => p.id}
+                pin={1}
               />
               <Pagination
                 basePath="/grid-solver"

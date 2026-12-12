@@ -136,6 +136,7 @@ export function FrSearchResults({ results }: { results: Results }) {
             columns={PLAYER_QUESTION_COLUMNS}
             rows={playerQuestion.rows}
             rowKey={(p) => p.id}
+            pin={1}
           />
           {playerQuestion.total > playerQuestion.rows.length && (
             <p className="ds-fr-section-note">
@@ -162,6 +163,7 @@ export function FrSearchResults({ results }: { results: Results }) {
             columns={CLUB_QUESTION_COLUMNS}
             rows={clubQuestion.rows}
             rowKey={(r) => `${r.clubSlug}-${r.season}`}
+            pin={1}
           />
           {clubQuestion.total > clubQuestion.rows.length && (
             <p className="ds-fr-section-note">

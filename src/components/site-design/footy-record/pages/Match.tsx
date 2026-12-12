@@ -151,6 +151,7 @@ export function FootyRecordMatch({
           columns={periodColumns}
           rows={sides}
           rowKey={(side) => side.slug}
+          pin={1}
         />
       </FrP5Section>
 

@@ -237,6 +237,7 @@ export function FrCompareBody({
           columns={careerColumns}
           rows={careerRows}
           rowKey={(r) => r.label}
+          pin={1}
         />
       </FrP5Section>
 
@@ -249,6 +250,7 @@ export function FrCompareBody({
             columns={statColumns}
             rows={statRows}
             rowKey={(r) => r.label}
+            pin={1}
           />
         </FrP5Section>
       )}
@@ -322,6 +324,7 @@ export function FrCompareBody({
               columns={headToHeadColumns(aPlayer.displayName, bPlayer.displayName)}
               rows={headToHead}
               rowKey={(m) => m.matchId}
+              pin={1}
             />
           </>
         )}

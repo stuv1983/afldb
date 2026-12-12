@@ -62,6 +62,7 @@ export function FootyRecordQualifyingMatches({ rows, total, truncated, title }: 
           columns={COLUMNS}
           rows={rows}
           rowKey={(r) => `${r.matchId}-${r.clubSlug}`}
+          pin={1}
         />
         {truncated && (
           <p className="ds-fr-section-note">

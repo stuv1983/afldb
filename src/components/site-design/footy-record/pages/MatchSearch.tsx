@@ -131,6 +131,7 @@ export function FootyRecordMatchSearch({
                 columns={COLUMNS}
                 rows={results.rows}
                 rowKey={(m) => m.id}
+                pin={1}
               />
               <Pagination
                 basePath="/match-search"
