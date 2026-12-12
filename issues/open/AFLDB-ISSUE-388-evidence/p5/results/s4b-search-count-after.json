@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T06:42:36.274Z",
+  "db": "afldb_dev",
+  "tag": "afldb-issue388-p5",
+  "tagged": 1431,
+  "totalLog": 3725,
+  "totalHealth": 61,
+  "since": "2026-12-12T05:37:10Z",
+  "taggedSince": 0,
+  "untaggedSince": {
+    "total": 0,
+    "nullTag": 0,
+    "otherTag": 0
+  },
+  "healthSince": 0,
+  "gridAudience": {
+    "stored": "public",
+    "updatedAt": "2026-12-10T04:56:41.454Z",
+    "public": true
+  },
+  "reconcile": {
+    "ledgerLogging": 0,
+    "ledgerAnswered": 0,
+    "ledgerUnanswered": 0,
+    "ledgerAutocomplete": 0,
+    "rscPrefetch": 2,
+    "rscPrefetchAnswered": 0,
+    "rscPrefetchUnanswered": 2,
+    "db": 0,
+    "verdict": "equal",
+    "stop": false
+  }
+}

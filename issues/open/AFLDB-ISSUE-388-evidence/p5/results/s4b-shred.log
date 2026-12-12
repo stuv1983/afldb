@@ -1,0 +1,23 @@
+START 2026-12-12T06:41:57Z shred planned=0 phase=shred
+afldb-i388-p5-cand-20261212T0308Z secret dir: absent
+afldb-i388-p5-cand-20261212T0308Z browser state: absent
+afldb-i388-p5-cand-20261212T0308Z test-results: absent
+afldb-i388-p5-cand-20261212T0308Z trace, video, HAR, state or admin.* files left under out/: 0
+afldb-i388-p5-base-20261211T2203Z secret dir: absent
+afldb-i388-p5-base-20261211T2203Z browser state: absent
+afldb-i388-p5-base-20261211T2203Z test-results: absent
+afldb-i388-p5-base-20261211T2203Z trace, video, HAR, state or admin.* files left under out/: 0
+afldb-i388-p5-fr-20261212T0308Z secret dir: absent
+afldb-i388-p5-fr-20261212T0308Z browser state: absent
+afldb-i388-p5-fr-20261212T0308Z test-results: absent
+afldb-i388-p5-fr-20261212T0308Z trace, video, HAR, state or admin.* files left under out/: 0
+afldb-i388-p5-sd-20261212T0308Z secret dir: absent
+afldb-i388-p5-sd-20261212T0308Z browser state: absent
+afldb-i388-p5-sd-20261212T0308Z test-results: absent
+afldb-i388-p5-sd-20261212T0308Z trace, video, HAR, state or admin.* files left under out/: 0
+afldb-i388-p5-ca-20261212T0308Z secret dir: absent
+afldb-i388-p5-ca-20261212T0308Z browser state: absent
+afldb-i388-p5-ca-20261212T0308Z test-results: absent
+afldb-i388-p5-ca-20261212T0308Z trace, video, HAR, state or admin.* files left under out/: 0
+EXIT=0
+2026-12-12T06:41:57Z

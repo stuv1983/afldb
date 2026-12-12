@@ -1,0 +1,7 @@
+START 2026-12-12T05:37:22Z serve-four planned=0 phase=serve-four cand
+slot budget: running servers 0 cost 0, build 0, new server 24 (workers 4 x (pool 3 + 3)) = 24 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("node",pid=3195617,fd=25))
+EXIT=0
+2026-12-12T05:37:24Z
