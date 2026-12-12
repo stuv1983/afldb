@@ -2734,3 +2734,36 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     box-shadow: 1px 0 0 var(--border);
   }
 }
+
+/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01). SearchBox keeps its markup and props. Up to 680px the
+   button drops to its own row, the field takes the whole row (a wrapping row; the field's flex-basis is its width) and the
+   card and field give back a little side padding (card 1.1rem to 0.75rem, field 0.75rem to 0.5rem). Arithmetic at 390 (gutter
+   16, card border 4+1, card padding 12, field border 1): row 195.0px of content before; full row 358-29-2-16 = 311px. The
+   longest configured string is 462px at 17px, so at 11px (the floor) it is 298.9px: 12.1px to spare. At 12px it would be
+   326.1px, which does not fit, so 11px is the only size that does. The step to 11px is taken at 549px and narrower; from 550px
+   the 17px strings fit the full row (470 against 462 at 550px), and from 681px the row layout does (478 at 681px). The
+   field's own font-size stays 17px. */
+@media (max-width: 680px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry {
+    padding: 0.75rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form {
+    flex-wrap: wrap;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"] {
+    flex: 1 1 100%;
+    padding: 0 0.5rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form button[type="submit"] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 549px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]::placeholder {
+    font-size: 11px;
+  }
+}

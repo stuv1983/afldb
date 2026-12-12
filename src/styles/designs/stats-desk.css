@@ -2682,3 +2682,29 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     white-space: normal;
   }
 }
+
+/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01). SearchBox keeps its markup and props. Up to 600px the
+   button drops to its own row and the field takes the whole row (a wrapping row; the field's flex-basis is its width). Arithmetic
+   at 390 (main padding 16, field border 1, padding 12.8): row 249.4px of content before; full row 358-2-25.6 = 330.4px. The
+   longest configured string is 428px at 16px, so at 12px it is 321px: 9.4px to spare. The field's own font-size stays 16px
+   (no iOS zoom). The 12px step is taken at 500px and narrower only; from 501px the full row holds the 16px strings
+   (441.4 against 428 at 501px), and from 601px the row layout does (460.4 at 601px). */
+@media (max-width: 600px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form {
+    flex-flow: row wrap;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"] {
+    flex: 1 1 100%;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form button[type="submit"] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]::placeholder {
+    font-size: 12px;
+  }
+}

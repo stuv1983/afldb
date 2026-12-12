@@ -2916,3 +2916,33 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
     white-space: nowrap;
   }
 }
+
+/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01). Classic's SearchBox keeps its markup and props; only the
+   slip's form is set differently. Up to 600px the button drops to its own row and the field takes the whole row (a wrapping row,
+   not a column: the field's flex-basis is its width). Arithmetic at 390 (gutter 16, slip padding 16, field border 2): row 195.0px
+   of content before; full row 390-32-32-4-24 = 298px, 306px once the field's side padding is 8px. The longest configured string
+   is 369px at 15px, so at 12px it is 295.2px: 10.8px to spare. The field's own font-size is untouched (16px or more, no iOS zoom).
+   The 12px step is taken at 480px and narrower only; from 481px the full row holds the 15px strings (397 against 369 at 481px). */
+@media (max-width: 600px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form {
+    flex-flow: row wrap;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form input[type='search'] {
+    flex: 1 1 100%;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form button[type='submit'] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form input[type='search'] {
+    padding-inline: 0.5rem;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form input[type='search']::placeholder {
+    font-size: 0.75rem;
+  }
+}
