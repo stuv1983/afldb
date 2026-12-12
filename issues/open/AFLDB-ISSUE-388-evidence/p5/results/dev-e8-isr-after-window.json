@@ -1,0 +1,209 @@
+{
+  "startedAt": "2026-12-12T10:40:34.068Z",
+  "base": "http://localhost:3100",
+  "cls": "cluster",
+  "mode": "after-window",
+  "steps": {
+    "item3AfterWindow": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "2",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "season-year",
+          "expectedPageId": "season-year",
+          "anyWitness": true,
+          "at": "2026-12-12T10:41:04.215Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "2",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-12T10:41:04.251Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "2",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-12T10:41:04.384Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/brownlow/2003": {
+        "preview": {
+          "path": "/brownlow/2003",
+          "status": 200,
+          "worker": "2",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "brownlow-year",
+          "expectedPageId": "brownlow-year",
+          "anyWitness": true,
+          "at": "2026-12-12T10:41:04.549Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "2",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-12T10:41:04.573Z"
+          },
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "2",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-12T10:41:04.645Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/matches/16726": {
+        "preview": {
+          "path": "/matches/16726",
+          "status": 200,
+          "worker": "2",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "match",
+          "expectedPageId": "match",
+          "anyWitness": true,
+          "at": "2026-12-12T10:41:04.711Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/matches/16726",
+            "status": 200,
+            "worker": "2",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "match",
+            "anyWitness": false,
+            "at": "2026-12-12T10:41:04.727Z"
+          },
+          {
+            "path": "/matches/16726",
+            "status": 200,
+            "worker": "2",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "match",
+            "anyWitness": false,
+            "at": "2026-12-12T10:41:04.758Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    },
+    "notRepeated": [
+      {
+        "route": "/clubs/fitzroy",
+        "declared": "not repeated: its revalidate is longer than the window",
+        "entries": {
+          ".html": true,
+          ".rsc": true,
+          ".meta": true,
+          ".segments": true,
+          ".prefetch.rsc": false
+        },
+        "onDiskWitness": false,
+        "pass": true
+      }
+    ],
+    "afterWindowPass": true
+  },
+  "browser": "151.0.7922.34",
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1797079263.029413
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-12T10:41:03.436Z"
+  },
+  "telemetry": {
+    "cls": "cluster",
+    "port": "3100",
+    "build": "dev-cluster",
+    "tool": "isr-proof",
+    "passId": null,
+    "planned": 0,
+    "refused": [],
+    "aborts": [
+      {
+        "at": "2026-12-12T10:41:03.402Z",
+        "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+        "method": "GET",
+        "type": "fetch",
+        "navigation": false
+      }
+    ],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 0,
+    "autocomplete": 0,
+    "rscPrefetch": 0
+  },
+  "finishedAt": "2026-12-12T10:41:04.769Z"
+}

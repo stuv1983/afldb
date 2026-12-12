@@ -1,0 +1,15 @@
+ISSUE-388 P5 DEV E8 shred and absence proof (12 Dec 2026). Host workspace /mnt/ssd/afldb-i388-p5-dev-20261212T0915Z (driver phase `shred`).
+10:42:02Z shred phase rc 0:
+  secret dir: absent
+  browser state: absent
+  test-results: absent
+  trace, video, HAR, state or admin.* files under out/: 0
+10:43:41Z every .env copy shredded (shred -u -n 1): base, ca, cand, fr, sd (repo/.env) and dev (co/.env); .env copies left under the P5 workspaces: 0.
+Absence proof, pattern file in /dev/shm (mode 600, removed afterwards, nothing in argv): files containing a pattern value, per workspace
+(base, ca, cand, dev, fr, sd, kit; node_modules, .next, .git, pg and the backup dump excluded): 0 each; processes whose argv held a pattern value: 0.
+LIMITATION (finding F-E8-01): admin.secret has no trailing newline, so the pattern file held the password and the TOTP secret as ONE concatenated
+line plus the address line (2 lines, not 3). The address line is a valid proof (0 files). The concatenated line could only match a file holding both
+back to back, so the password and TOTP secrets are NOT individually proven absent by that grep; the secret files were already shredded and the values
+could not be rebuilt. Compensating checks (counts only): no `Secret (to paste)` reset-output marker and no AFLDB_ADMIN_PASSWORD= / AFLDB_E2E_ADMIN_(PASSWORD|TOTP_SECRET)=
+assignment in any non-source file outside repo docs (the only hits are repo document text: AFLDB-ISSUE-119.md and s4b-shred-proof.txt); no TOTP-shaped
+(32 base32 characters) token in any text output (.log .txt .json .jsonl) outside repo/ and co/. All sessions were revoked at 10:41:25Z (0 not revoked, 0 active).

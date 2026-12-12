@@ -1,0 +1,13 @@
+ISSUE-388 P5 DEV workspace deletion (12 Dec 2026, UTC), host streamanator, by rm -rf of the exact path; sizes by du -sh before deletion.
+Archive first: D:\tmp\afldb-i388-p5-host-evidence-20261212\p5-host-evidence-20261212.tar.gz (632 text files, 1,740,233 bytes, SHA-256 a15519ca851e634b3de6f2cae8ce7f30ad3553dcebbf85a95762fe2f6079b460; file list SHA-256 987e357e0f03e2cd8622686327529d1d5e80c9593e629149163bc55a14b4a042; scanned: no secret files or values); PNG frames were already local under reports/ui-evidence/2026-12-12-issue388-p5*.
+listeners before: 127.0.0.1:3100 *:8090 
+postgres procs from workspaces: 0
+deleted /mnt/ssd/afldb-i388-p5-base-20261211T2203Z size 3.7G start 2026-12-12T10:45:05Z end 2026-12-12T10:45:07Z still-present=no
+deleted /mnt/ssd/afldb-i388-p5-cand-20261212T0655Z size 4.5G start 2026-12-12T10:45:08Z end 2026-12-12T10:45:11Z still-present=no
+deleted /mnt/ssd/afldb-i388-p5-fr-20261212T0655Z size 5.8G start 2026-12-12T10:45:11Z end 2026-12-12T10:45:15Z still-present=no
+deleted /mnt/ssd/afldb-i388-p5-sd-20261212T0308Z size 5.6G start 2026-12-12T10:45:15Z end 2026-12-12T10:45:18Z still-present=no
+deleted /mnt/ssd/afldb-i388-p5-ca-20261212T0308Z size 6.1G start 2026-12-12T10:45:18Z end 2026-12-12T10:45:21Z still-present=no
+deleted /mnt/ssd/afldb-i388-p5-dev-20261212T0915Z size 2.5G start 2026-12-12T10:45:22Z end 2026-12-12T10:45:23Z still-present=no
+deleted /mnt/ssd/afldb-i388-p5-kit size 15M start 2026-12-12T10:45:23Z end 2026-12-12T10:45:23Z still-present=no
+staging removed 10:45:28Z: /mnt/ssd/afldb-i388-p5-archive-list.txt and /mnt/ssd/p5-host-evidence-20261212.tar.gz (host copy sha verified equal to the local one first).
+After: P5 paths left under /mnt/ssd: 0; no P5 server, browser or isolated postgres; service MainPID 3691363 unchanged, release 216000d47d6c-59UkLIDVmf1GHklNhqtij, /api/health 200; listeners only 127.0.0.1:3100 and *:8090.

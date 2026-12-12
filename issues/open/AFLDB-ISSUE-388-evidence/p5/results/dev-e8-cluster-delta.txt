@@ -1,0 +1,4 @@
+isr before 2026-12-12T09:33:47.615Z after 2026-12-12T09:34:46.702Z nl_search_log 4043 -> 4043 delta 0 app_health_events 61 -> 61 delta 0 tagged 1749 -> 1749
+pwprev before 2026-12-12T09:34:55.965Z after 2026-12-12T09:35:20.243Z nl_search_log 4043 -> 4043 delta 0 app_health_events 61 -> 61 delta 0 tagged 1749 -> 1749
+pwout before 2026-12-12T09:35:25.807Z after 2026-12-12T09:35:43.001Z nl_search_log 4043 -> 4043 delta 0 app_health_events 61 -> 61 delta 0 tagged 1749 -> 1749
+afterwin before 2026-12-12T10:40:00.257Z after 2026-12-12T10:41:04.928Z nl_search_log 4043 -> 4043 delta 0 app_health_events 61 -> 61 delta 0 tagged 1749 -> 1749

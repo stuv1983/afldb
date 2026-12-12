@@ -1,0 +1,8 @@
+release 216000d47d6c-59UkLIDVmf1GHklNhqtij
+manifest sha256 27b10517c9665ef690fcd711e6ccc994765096eb361796fdcc4acbdeaae79495
+occurrences of ben-mckay-1114 in manifest: 0
+occurrences of fred-bamford-4519 in manifest: 0
+occurrences of 14154 in manifest: 0
+occurrences of 16726 in manifest: 2
+on-disk ISR entries for the cold ids: 0
+witness /matches/16726 prebuilt: yes (2 manifest hits)

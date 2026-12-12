@@ -1,0 +1,4 @@
+ISSUE-388 P5 DEV E8 listeners and processes (12 Dec 2026).
+Before the cleanup (10:43:14Z): 127.0.0.1:3100 (node, MainPID 3691363); chromium/playwright processes 0; kit-server listeners on 3890-3899: 0.
+After workspace deletion (10:45:29Z): listeners 127.0.0.1:3100 (node, pid 3691363) and *:8090 (Caddy); ports 3890-3899 and 55490-55499: 0; chromium/playwright processes 0;
+/dev/shm i388p5 files 0; afldb service MainPID 3691363 active/running, release 216000d47d6c-59UkLIDVmf1GHklNhqtij; /api/health 200 {"status":"ok","database":"ok"}.

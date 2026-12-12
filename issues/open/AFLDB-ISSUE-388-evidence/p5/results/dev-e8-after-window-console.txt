@@ -1,0 +1,6 @@
+start 2026-12-12T10:40:00Z
+before: {"at":"2026-12-12T10:40:00.257Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1749,"totalLog":4043,"totalHealth":61,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+item 3 after window: PASS (repeated: /seasons/1964, /brownlow/2003, /matches/16726; not repeated, on-disk checked: /clubs/fitzroy PASS); blocked 0
+after:  {"at":"2026-12-12T10:41:04.928Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1749,"totalLog":4043,"totalHealth":61,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA afterwin: nl_search_log +0 (any tag), app_health_events +0
+rc=0 end 2026-12-12T10:41:04Z
