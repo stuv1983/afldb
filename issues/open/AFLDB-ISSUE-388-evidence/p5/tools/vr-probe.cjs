@@ -13,14 +13,34 @@
 // names no scroll state for a non-last column), and the last-column ones are also measured at max; P1a does the focus step before the click's page is left behind
 // by reloading the instance (the focus test needs the original board).
 // Telemetry: only P6d loads a logging /search?q= URL (refused anywhere else); P6c fills the input, which is a ledgered autocomplete request, never a logging load.
+// M1-B additions (13 Dec 2026, plan PLAN-issue388-p5-amendments.md 15.13 and 15.13a R15-388-02, -03, -05, -09, -10; review section 12.2, 12.3, 12.8). Every one is an addition or a
+// stated widening; no P1a..P7 rule, threshold or verdict is changed:
+//   (1) edgeOf (F-V5d-01, R15-388-10): an inset box-shadow with a NEGATIVE x offset on a STICKY-left cell is a pinned edge (kind `inset-shadow`); a positive-x inset on a
+//       non-sticky cell (the open-square markers, stats-desk.css:2653 and club-archive.css:2680) is still skipped, and so is any other inset shadow.
+//   (2) P8 (F-V5b-02, R15-388-05), named in --probes only (never by `all`): a wrapped square link at scrollLeft = max; each client rect inside pinRight..regionRight (0.5 px);
+//       elementFromPoint at each rect centre; per line, on a fresh load and re-scroll, page.mouse.click at that line's centre; destination = the link's own href, the
+//       #grid-drill-down heading `<row> x <column>`, the square marked open (data-ds-open on the square; Footy Record's square is a span, Stats Desk's a td) and aria-current.
+//       NO P8 URL is a logging /search?q= URL: every P8 load is /grid-solver?g=<token> (the visit() guard refuses isLoggingSearch for every probe but P6d and an opted-in P9,
+//       and P8 re-asserts it on the URL after each click). Zero wrapped links is NOT RUN (never PASS); a labelled SYNTHETIC two-word name is the last resort.
+//   (3) P9 (O-1 matrix, Stats Desk only, R15-388-01/-02/-03/-09), named in --probes only: widths 360 390 760 761 834 1440, light and dark, on every SD P5 route instance of
+//       routes.cjs (plus the two long boards GRID_LONG_ROW / GRID_LONG_COL) with the two region kinds `[data-ds-scroll]` and `.ds-p5-nl .table-wrap`. One load per instance and
+//       scheme, widths set with setViewportSize (as the capture spec's long-row check does; --p9-reload reloads per width). Logging NL instances are skipped unless --p9-logging.
+//       Includes the labelled SYNTHETIC 30-character identity cases and the labelled SYNTHETIC negative control (O-1 pin rules deleted through CSSOM, then a reload).
+//   (4) --widths a,b,c: widens P1a P1b P1c P3 P4 (and P8, P9) to the named widths (360 runs at 360x780, the capture spec's size). Default widths are unchanged.
+//   (5) report(): a verdict list holding `NOT RUN` and no FAIL reports NOT RUN (no earlier probe emits it).
 // Usage: node vr-probe.cjs <repo-with-playwright> <base-url> <out-dir> --build <label> --design classic|footy-record|stats-desk|club-archive
-//          [--probes P1a,P1b,...|all] [--shots <dir>] [--precheck]       AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory)
+//          [--probes P1a,P1b,...|all|P8|P9] [--widths 360,390,...] [--shots <dir>] [--precheck]       AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory)
+//          [--p9-logging] [--p9-reload] [--p9-routes name1,name2]       (P9 only; --p9-logging loads the logging NL instances, ledgered and paced by the kit;
+//          --p9-routes limits P9 to the named instances and skips the synthetic identity and negative-control cases, which then need a run without it)
+// Examples: P8 on the fr build at 390 and 360:  ... --build fr --design footy-record --probes P8
+//           P9 on the sd build, every width, non-logging instances:  ... --build sd --design stats-desk --probes P9
+//           the V2 probes at 360 on fr and ca:  ... --design footy-record --probes P1a,P1b,P1c,P3,P4 --widths 360   (P4 carries (e-paint))
 // Output: <out-dir>/probe-results.<build>.json (merged per run) and images under --shots. No secret, cookie, DSN or HTML body is ever written.
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 const { makeTarget, readEnv, betaCookie, gotoSettled, isLoggingSearch } = require('./lib-telemetry.cjs');
-const { ROUTES } = require('./routes.cjs');
+const { ROUTES, GRID_LONG_ROW, GRID_LONG_COL } = require('./routes.cjs');
 const { assertDom, needsState } = require('./search-states.cjs');
 const { probeInPage } = require('./probe-overflow.cjs');
 
@@ -102,6 +122,8 @@ function LIB() {
     const out = []; for (const t of document.querySelectorAll('main#main table')) { const s = classicScroller(t); if (s && !out.includes(s)) out.push(s); } return out;
   }
   function regionByRef(ref) {
+    if (ref.p9 !== undefined) return p9Regions()[ref.p9].el; // M1-B: an index into the P9 region list (both region kinds)
+    if (ref.sel) return regionOfTable(document.querySelector(ref.sel)); // M1-B: a table wrapper selector (the synthetic identity cases)
     if (ref.hook) return regionOfTable(tableHook(ref.hook) || firstTable());
     return allRegions()[ref.index];
   }
@@ -189,8 +211,13 @@ function LIB() {
       for (const ch of sh) { if (ch === '(') d += 1; if (ch === ')') d -= 1; if (ch === ',' && d === 0) { parts.push(cur); cur = ''; } else cur += ch; }
       parts.push(cur);
       for (const p of parts) {
-        if (/inset/.test(p)) continue;
         const lens = [...p.matchAll(/(-?[\d.]+)px/g)].map((x) => parseFloat(x[1]));
+        if (/inset/.test(p)) {
+          // M1-B (F-V5d-01, R15-388-10): an inset shadow with a NEGATIVE x offset on a STICKY cell is the pinned edge (FIX-3b form `inset -1px 0 0`). Any other inset shadow, including
+          // the positive-x open-square marker on a non-sticky cell (stats-desk.css:2653, club-archive.css:2680), is still skipped.
+          if (stickyLeft(c) && lens.length >= 2 && lens[0] < 0) return { kind: 'inset-shadow', color: parseColor(p.replace(/(-?[\d.]+)px/g, '').replace('inset', '').trim()), px: -lens[0] };
+          continue;
+        }
         if (lens.length >= 2 && lens[0] > 0) return { kind: 'shadow', color: parseColor(p.replace(/(-?[\d.]+)px/g, '').replace('inset', '').trim()), px: lens[0] };
       }
     }
@@ -373,6 +400,160 @@ function LIB() {
   V.focusEnd = (sel) => { const i = document.querySelector(sel); if (!i) return false; i.focus(); const n = i.value.length; i.setSelectionRange(n, n); return true; };
   V.p6dShows = (sel, q) => { const main = document.querySelector('main#main') || document.body; const input = document.querySelector(sel); const hits = []; for (const e of main.querySelectorAll('*')) { if (e === input || e.contains(input) || e.closest('script,style')) continue; if ([...e.children].some((c) => visText(c).includes(q))) continue; if (visText(e).includes(q)) hits.push(idOf(e)); } return hits.slice(0, 6); };
   V.p6overlap = (sel) => { const input = document.querySelector(sel); if (!input) return null; const ib = rect(input); const form = input.closest('form') || document; return [...form.querySelectorAll('button,a,input,select')].filter((e) => e !== input && e.getClientRects().length).map((e) => ({ e, r: rect(e) })).filter(({ r }) => Math.min(ib.r, r.r) - Math.max(ib.l, r.l) > 0.5 && Math.min(ib.b, r.b) - Math.max(ib.t, r.t) > 0.5).map(({ e }) => idOf(e)); };
+
+  // ---- P8 (F-V5b-02, R15-388-05): a wrapped square link --------------------------------------------------------------------------------------------
+  const boardLinks = (R) => [...R.querySelectorAll('a[href*="cell="]')];
+  V.p8find = (ref) => {
+    const R = regionByRef(ref); const m = geom(R); const links = boardLinks(R);
+    const out = links.map((a, i) => {
+      const rs = [...a.getClientRects()]; const td = a.closest('td,th');
+      return { i, n: rs.length, vis: rs.some((r) => r.right > m.pinRight + 0.5 && r.left < m.regionRight - 0.5), col: td ? td.cellIndex : -1, row: td && td.parentElement ? td.parentElement.rowIndex : -1, text: clean(a.textContent).slice(0, 60) };
+    });
+    return { links: links.length, wrapped: out.filter((x) => x.n >= 2), visibleWrapped: out.filter((x) => x.n >= 2 && x.vis), pinRight: m.pinRight, regionRight: m.regionRight };
+  };
+  // Labelled SYNTHETIC (R15-388-05 last resort): replace the text of the row-1 last-column square link with a two-word name; returns the number of line boxes it now has.
+  V.p8synth = (ref, text) => {
+    const R = regionByRef(ref); const c = lastCells(R)[0]; const a = c && c.querySelector('a[href*="cell="]'); if (!a) return 0;
+    a.textContent = text; return a.getClientRects().length;
+  };
+  V.p8lines = (ref, i) => {
+    const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); const a = boardLinks(R)[i]; if (!a) return null;
+    const td = a.closest('td,th'); const tr = td.parentElement;
+    const rowLabel = clean(tr.cells[0].textContent); const colLabel = P && P.headRow && P.headRow.cells[td.cellIndex] ? clean(P.headRow.cells[td.cellIndex].textContent) : null;
+    const lines = [...a.getClientRects()].map((r) => {
+      const cx = (r.left + r.right) / 2; const cy = (r.top + r.bottom) / 2; const el = document.elementFromPoint(cx, cy);
+      return {
+        l: r.left, t: r.top, r: r.right, b: r.bottom, w: R2(r.width), h: R2(r.height), cx, cy, inside: r.left >= m.pinRight - 0.5 && r.right <= m.regionRight + 0.5,
+        inViewport: cx >= 0 && cx <= innerWidth && cy >= 0 && cy <= innerHeight, hitOk: !!el && (el === a || a.contains(el)), hit: idOf(el),
+      };
+    });
+    return { href: a.getAttribute('href'), text: clean(a.textContent), rowLabel, colLabel, n: lines.length, lines, scrollLeft: R.scrollLeft, max: m.max, pinRight: m.pinRight, regionRight: m.regionRight };
+  };
+  V.centerLink = (ref, i) => {
+    const R = regionByRef(ref); const a = boardLinks(R)[i]; if (!a) return false; const rs = [...a.getClientRects()];
+    const t = Math.min(...rs.map((r) => r.top)); const b = Math.max(...rs.map((r) => r.bottom));
+    window.scrollTo({ top: Math.max(0, window.scrollY + (t + b) / 2 - innerHeight / 2), behavior: 'instant' }); return true;
+  };
+  // Outlines are position:absolute in PAGE coordinates (stable across a window scroll) and pointer-events:none; removed before any click.
+  V.p8outline = (rects) => {
+    V.p8unoutline();
+    rects.forEach((r, k) => {
+      const d = document.createElement('div'); d.setAttribute('data-vr-outline', String(k));
+      d.style.cssText = `position:absolute;left:${r.l + window.scrollX}px;top:${r.t + window.scrollY}px;width:${r.r - r.l}px;height:${r.b - r.t}px;border:2px solid ${k % 2 ? '#0050ff' : '#ff2d2d'};box-sizing:border-box;pointer-events:none;z-index:2147483647;`;
+      document.body.appendChild(d);
+    });
+    return rects.length;
+  };
+  V.p8unoutline = () => { document.querySelectorAll('[data-vr-outline]').forEach((e) => e.remove()); return true; };
+  V.p8mark = (href) => {
+    const all = [...document.querySelectorAll('main#main a[href*="cell="]')]; const a = all.find((x) => x.getAttribute('href') === href); if (!a) return { found: false };
+    const open = a.closest('[data-ds-open]');
+    return { found: true, dsOpen: !!open, openOn: open ? idOf(open) : null, ariaCurrent: a.getAttribute('aria-current'), anyAriaCurrent: all.some((x) => x.hasAttribute('aria-current')), dsOpenCount: document.querySelectorAll('main#main [data-ds-open]').length };
+  };
+  V.p8drill = (want, text) => {
+    const el = document.getElementById('grid-drill-down'); if (!el) return { present: false };
+    const hs = [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => clean(h.textContent)); const own = clean(el.textContent);
+    return { present: true, headings: hs.slice(0, 4), exact: hs.some((h) => h === want), includes: hs.some((h) => h.includes(want)), timedOut: /timed out/i.test(own), listHasText: own.toLowerCase().includes(String(text).toLowerCase()), len: own.length };
+  };
+
+  // ---- P9 (O-1 matrix, Stats Desk; R15-388-01/-02/-03/-09) ---------------------------------------------------------------------------------------------
+  // A "P9 region" is a `[data-ds-scroll]` element or a `.ds-p5-nl .table-wrap` (the reused Classic NL answer tables) that is not inside or around one.
+  function p9Regions() {
+    const ds = [...document.querySelectorAll('[data-ds-scroll]')];
+    const nl = [...document.querySelectorAll('.ds-p5-nl .table-wrap')].filter((w) => !ds.some((r) => r === w || r.contains(w) || w.contains(r)));
+    return [...ds.map((el) => ({ el, kind: 'ds' })), ...nl.map((el) => ({ el, kind: 'nl' }))];
+  }
+  V.p9list = () => p9Regions().map(({ el, kind }, i) => {
+    const holder = el.closest('[data-ds-table]') || el.querySelector('[data-ds-table]');
+    return { i, kind, wide: el.scrollWidth > el.clientWidth + 1, table: holder ? holder.getAttribute('data-ds-table') : (kind === 'nl' ? 'nl-answer' : '') };
+  });
+  // >= 761: the number of sticky-left cells in every P9 region (wide or not) and the white-space of each `.ds-table tbody th[scope="row"]` (the stats-desk.css:2669 rule gives `normal`).
+  V.p9sticky = () => {
+    let n = 0; const ex = []; let rowHeaders = 0; const notNormal = [];
+    for (const { el } of p9Regions()) {
+      for (const c of el.querySelectorAll('th,td')) if (stickyLeft(c)) { n += 1; if (ex.length < 3) ex.push({ tag: c.tagName.toLowerCase(), text: clean(c.textContent).slice(0, 24) }); }
+      for (const th of el.querySelectorAll('.ds-table tbody th[scope="row"]')) { rowHeaders += 1; const ws = getComputedStyle(th).whiteSpace; if (ws !== 'normal' && notNormal.length < 3) notNormal.push({ text: clean(th.textContent).slice(0, 24), whiteSpace: ws }); }
+    }
+    return { regions: p9Regions().length, stickyLeft: n, examples: ex, rowHeaders, rowHeaderNotNormal: notNormal.length, notNormalExamples: notNormal };
+  };
+  const nearRgb = (a, b) => Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1 && Math.abs(a[2] - b[2]) <= 1;
+  const nextUnpinned = (row, c) => [...row.cells].find((x) => x.cellIndex > c.cellIndex && !stickyLeft(x)) || null;
+  function colourPair(c, row) {
+    const nb = nextUnpinned(row, c); if (!nb) return null;
+    const a = effBg(c).rgb; const b = effBg(nb).rgb; return { pinned: a.slice(0, 3).map(R2), next: b.slice(0, 3).map(R2), equal: nearRgb(a, b) };
+  }
+  // R15-388-02: the declared `width` (Typed OM computed value: a px length, or auto) of a pinned cell against its measured width. Box-sizing aware: a content-box cell is measured
+  // border-box (declared + padding + border; half of each border in a collapsed table), and the literal reading (measured == declared) is also accepted and recorded as `reading`.
+  function declaredWidth(c) {
+    const cs = getComputedStyle(c); let w = null; let mn = null;
+    try { const m = c.computedStyleMap(); const a = m.get('width'); const b = m.get('min-width'); w = a && a.unit === 'px' ? a.value : null; mn = b && b.unit === 'px' ? b.value : null; } catch (e) { /* no typed OM */ }
+    const tbl = c.closest('table'); const collapsed = !!tbl && getComputedStyle(tbl).borderCollapse === 'collapse';
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); const bw = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    const outer = w === null ? null : (cs.boxSizing === 'border-box' ? w : w + pad + (collapsed ? bw / 2 : bw));
+    const measured = c.getBoundingClientRect().width;
+    const readingOuter = outer !== null && Math.abs(measured - outer) <= 0.5; const readingLiteral = w !== null && Math.abs(measured - w) <= 0.5;
+    const minEq = w !== null && mn !== null && Math.abs(mn - w) <= 0.5;
+    return { declared: w === null ? null : R2(w), minWidth: mn === null ? null : R2(mn), box: cs.boxSizing, outer: outer === null ? null : R2(outer), measured: R2(measured), reading: readingOuter ? 'outer' : readingLiteral ? 'literal' : null, minEq, ok: (readingOuter || readingLiteral) && minEq, text: clean(c.textContent).slice(0, 18) };
+  }
+  V.p9state = (ref) => {
+    const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); const meta = ref.p9 !== undefined ? p9Regions()[ref.p9] : null; const kind = meta ? meta.kind : 'ds';
+    if (!P) return { noTable: true, geom: m };
+    const hr = P.headRow; const rows = P.body; const pinnedAll = [...R.querySelectorAll('th,td')].filter(stickyLeft).length;
+    const headPinned = !!(hr && hr.cells[0] && stickyLeft(hr.cells[0])); const bodyPinned = rows.filter((r) => r.cells[0] && stickyLeft(r.cells[0])).length;
+    const expected = rows.length + (hr ? 1 : 0);
+    // R15-388-01 (4): the Season-first NL table is not pinned (an owner exception): a `.ds-p5-nl .table-wrap` table whose body rows do not start with `td.wide`
+    const exception = kind === 'nl' && !rows.some((r) => r.cells[0] && r.cells[0].matches('td.wide'));
+    const pairs = []; if (hr && hr.cells[0] && stickyLeft(hr.cells[0])) pairs.push([hr, 'head']); rows.slice(0, 150).forEach((r, i) => { if (r.cells[0] && stickyLeft(r.cells[0])) pairs.push([r, i]); });
+    let alphaBad = 0; let colourBad = 0; const sample = [];
+    for (const [r, tag] of pairs) {
+      const alpha = parseColor(getComputedStyle(r.cells[0]).backgroundColor)[3]; if (alpha < 1) alphaBad += 1;
+      const cp = colourPair(r.cells[0], r); if (cp && !cp.equal) { colourBad += 1; if (sample.length < 3) sample.push({ at: tag, alpha: R2(alpha), ...cp }); }
+    }
+    const wl = pairs.slice(0, 60).map(([r]) => declaredWidth(r.cells[0])); const wbad = wl.filter((x) => !x.ok);
+    const ncol = (hr || rows[0]).cells.length; const idx = [...new Set([0, Math.floor((ncol - 1) / 2), ncol - 1])];
+    const cols = idx.map((j) => {
+      const cells = [hr && hr.cells[j], ...rows.slice(0, 60).map((r) => r.cells[j])].filter(Boolean); const u = union(cells.map(rect)); const pinnedCol = cells.some(stickyLeft);
+      const lo = pinnedCol ? m.regionLeft : m.pinRight; const hi = m.regionRight;
+      const probe = (c) => { if (!c) return null; const r = rect(c); const a = Math.max(r.l, lo); const b = Math.min(r.r, hi); if (b - a <= 0.5) return false; const el = document.elementFromPoint((a + b) / 2, (r.t + r.b) / 2); return !!el && (el === c || c.contains(el)); };
+      return { j, whole: !!u && u.l >= lo - 0.5 && u.r <= hi + 0.5, hitHead: probe(hr && hr.cells[j]), hitBody: probe(rows[0] && rows[0].cells[j]), l: u ? R2(u.l) : null, r: u ? R2(u.r) : null };
+    });
+    return {
+      kind, exception, geom: { client: m.client, scrollWidth: m.scrollWidth, max: m.max, scrollLeft: R2(m.scrollLeft), pinRight: m.pinRight, regionRight: m.regionRight, win: m.win }, bodyRows: rows.length, hasHead: !!hr, headPinned, bodyPinned, pinnedAll, expected,
+      pinOk: (hr ? headPinned : true) && bodyPinned === rows.length && pinnedAll === expected, alphaBad, colourBad, colourSample: sample, widths: { n: wl.length, bad: wbad.length, sample: wbad[0] || wl[0] || null }, cols,
+    };
+  };
+  V.p9hoverPoint = (ref) => {
+    const R = regionByRef(ref); const P = tableParts(R); if (!P || !P.body.length) return null; const m = geom(R); const ri = Math.min(1, P.body.length - 1);
+    const r = P.body[ri].getBoundingClientRect(); const y = (r.top + r.bottom) / 2; if (y < 0 || y > innerHeight) return null;
+    return { ri, x: (m.pinRight + m.regionRight) / 2, y };
+  };
+  V.p9rowcheck = (ref, ri) => {
+    const R = regionByRef(ref); const P = tableParts(R); const tr = P.body[ri]; const c = tr.cells[0]; const cp = colourPair(c, tr);
+    return { applied: tr.matches(':hover'), pinned: stickyLeft(c), alpha: R2(parseColor(getComputedStyle(c).backgroundColor)[3]), equal: cp ? cp.equal : null, pair: cp };
+  };
+  V.p9board = (ref) => {
+    const R = regionByRef(ref); const m = geom(R); const sq = lastCells(R).filter((c) => c && !stickyLeft(c)).map((c) => { const b = c.getBoundingClientRect(); return { l: b.left, r: b.right }; });
+    const bad = sq.filter((s) => s.l < m.pinRight - 0.5 || s.r > m.regionRight + 0.5); const w = V.widest(ref);
+    return { n: sq.length, bad: bad.length, win: m.win, widest: w ? w.widestSquare : null, pinRight: m.pinRight, regionRight: m.regionRight };
+  };
+  // Labelled SYNTHETIC (R15-388-02): a 30-character identity in row 1 of the table (the link text when the cell holds a link, else the cell text).
+  V.p9synthText = (ref, text) => { const R = regionByRef(ref); const P = tableParts(R); if (!P || !P.body.length) return 0; const c = P.body[0].cells[0]; const a = c.querySelector('a'); (a || c).textContent = text; return clean(c.textContent).length; };
+  // Labelled SYNTHETIC negative control (R15-388-03 (6)): delete the stats-desk rules that pin a cell sideways (`position: sticky` with a non-auto `left`) from the live CSSOM; if none
+  // could be deleted, fall back to an `!important` override that unpins every cell of a P9 region. Returns how, and how many.
+  V.p9disable = () => {
+    let deleted = 0; const sel = [];
+    const walk = (parent) => {
+      let rules; try { rules = parent.cssRules; } catch (e) { return; }
+      for (let i = rules.length - 1; i >= 0; i -= 1) {
+        const r = rules[i];
+        if (r.type === 1 && r.style && r.style.position === 'sticky' && r.style.left && r.style.left !== 'auto' && /ds-stats-desk/.test(r.selectorText)) { if (sel.length < 6) sel.push(r.selectorText.slice(0, 140)); parent.deleteRule(i); deleted += 1; }
+        else if (r.cssRules && r.type !== 1) walk(r);
+      }
+    };
+    for (const sheet of [...document.styleSheets]) walk(sheet);
+    if (deleted === 0) { const st = document.createElement('style'); st.textContent = '[data-ds-scroll] :is(th,td), .ds-p5-nl .table-wrap :is(th,td) { position: static !important; left: auto !important; }'; document.head.appendChild(st); return { method: 'override-style', deleted: 0, selectors: [] }; }
+    return { method: 'cssom-deleteRule', deleted, selectors: sel };
+  };
   V.probeInPage = null;
   return V;
 }
@@ -390,6 +571,11 @@ const isClassic = design === 'classic';
 const SWEEP = { 'footy-record': [479, 481, 599, 601, 760, 762, 999, 1001], 'stats-desk': [499, 501, 599, 601, 760, 762, 1023, 1025, 1319, 1321], 'club-archive': [548, 550, 639, 641, 679, 681, 760, 762, 899, 901, 1023, 1024, 1099, 1101] };
 SWEEP.classic = [...new Set([...SWEEP['footy-record'], ...SWEEP['stats-desk'], ...SWEEP['club-archive']])].sort((a, b) => a - b);
 const VP = { 390: { width: 390, height: 844 }, 834: { width: 834, height: 1112 }, 1440: { width: 1440, height: 900 } };
+// M1-B: any other width (360, 760, 761, ...) gets the capture spec's size for 360 (360x780) and height 900 above 480; VP itself, and so every earlier probe's viewports, is unchanged.
+const vpFor = (w) => VP[w] || { width: w, height: w <= 480 ? 780 : 900 };
+const WIDTHS_FLAG = (flag('--widths') || '').split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
+const W = (dflt) => (WIDTHS_FLAG.length ? WIDTHS_FLAG : dflt);
+const P9_LOGGING = argv.includes('--p9-logging'); const P9_RELOAD = argv.includes('--p9-reload'); const P9_ONLY = flag('--p9-routes') ? flag('--p9-routes').split(',').map((s) => s.trim()).filter(Boolean) : null;
 const SCHEMES = ['light', 'dark'];
 const SEARCH_INPUT = isClassic ? 'main#main form.search-form input[role="combobox"]' : 'main#main [data-ds-page="search"] form.search-form input[role="combobox"]';
 const routeOf = (name) => { const r = ROUTES.find((x) => x.name === name); if (!r) throw new Error(`route instance ${name} does not exist in routes.cjs / p5-nl.json`); return r; };
@@ -411,7 +597,7 @@ async function mkCtx(vp, scheme) {
 }
 async function visit(route, vp, scheme, probe, fn, pathOverride) {
   const p = pathOverride || route.path;
-  if (isLoggingSearch(p) && probe !== 'P6d') throw new Error(`REFUSE: ${probe} may not load the logging URL ${p.slice(0, 60)}`);
+  if (isLoggingSearch(p) && probe !== 'P6d' && !(probe === 'P9' && P9_LOGGING)) throw new Error(`REFUSE: ${probe} may not load the logging URL ${p.slice(0, 60)}`);
   const ctx = await mkCtx(vp, scheme); const page = await ctx.newPage();
   try {
     const resp = await gotoSettled(page, url + p); await page.waitForTimeout(300);
@@ -456,7 +642,7 @@ async function selShot(page, sel, names, pad) {
   } catch (e) { notes.push(`shot ${names[0]}: ${String(e.message).split('\n')[0].slice(0, 120)}`); return null; }
 }
 const fmtV = (o) => Object.entries(o).map(([k, v]) => `${k}=${v}`).join(' ');
-function report(key, verdicts, deciding) { const all = Object.values(verdicts); const overall = all.includes('FAIL') ? 'FAIL' : all.every((v) => v === 'N/A') ? 'N/A' : 'PASS'; console.log(`${key} ${overall} [${fmtV(verdicts)}] ${deciding}`); return { verdicts, verdict: overall, deciding }; }
+function report(key, verdicts, deciding) { const all = Object.values(verdicts); const overall = all.includes('FAIL') ? 'FAIL' : all.includes('NOT RUN') ? 'NOT RUN' : all.every((v) => v === 'N/A') ? 'N/A' : 'PASS'; console.log(`${key} ${overall} [${fmtV(verdicts)}] ${deciding}`); return { verdicts, verdict: overall, deciding }; }
 const pf = (b) => (b ? 'PASS' : 'FAIL');
 const base = (meta) => ({ status: meta.status, theme: meta.theme, themeOk: meta.themeOk, state: meta.state });
 
@@ -548,7 +734,7 @@ async function p1c(vp, scheme) {
     await regionShot(page, BOARD, [`P1c__${build}__${vp.width}__${scheme}`, `C-012__${build}__${vp.width}__${scheme}__long-row-label-max-scroll`]);
     const widest = wid0 ? wid0.widestSquare : null;
     const v = { window120: pf(g.win >= 120), r1: pf(cells.every((c) => c && c.r1)), r2: pf(cells.every((c) => c && c.r2)), r3: pf(cells.every((c) => c && c.r3)), r6: pf(aud.tooWide.length === 0) };
-    const grade = g.win < 44 && vp.width === 390 ? 'HIGH-by-rule(window<44 at 390)' : (widest !== null && g.win < widest ? 'MED-by-rule(window<widest square)' : 'none');
+    const grade = g.win < 44 && vp.width <= 390 ? 'HIGH-by-rule(window<44 at 390)' : (widest !== null && g.win < widest ? 'MED-by-rule(window<widest square)' : 'none');
     const inner = { r1i: pf(cells.every((c) => c && c.r1i)), r2i: pf(cells.every((c) => c && c.r2i)), r6i: pf(aud.tooWideInner.length === 0), winInner: g.winInner, borderLeft: g.borderLeft };
     return { ...base(meta), mode: mode === 'form' ? 'form' : 'synthetic', formError, labelLength: wid0 && wid0.rowLabelText ? wid0.rowLabelText.length : null, geom: g, widest: wid0, cells, tooWide: aud.tooWide, inner, gradeByRule: grade, ...report(key, v, `borderAdjusted[r1=${inner.r1i} r2=${inner.r2i} r6=${inner.r6i} winInner=${g.winInner}] ${mode} labelLen=${wid0 && wid0.rowLabelText ? wid0.rowLabelText.length : '?'} window=${g.win} pinRight=${g.pinRight} regionRight=${g.regionRight} widestSquare=${widest} grade=${grade} tooWide=${aud.tooWide.length} cellL=[${cells.map((c) => c && c.cell.l)}]`) };
   }));
@@ -792,6 +978,178 @@ async function p6x(vp, scheme) {
   });
 }
 
+// ---- P8 (F-V5b-02, R15-388-05): a wrapped square link is visible, hit-testable and navigates --------------------------------------------------------------------
+// Run on the fr build (any design works). Every URL is /grid-solver?g=<token>[&cell=r-c], never /search?q=. Destination of a square link is that square's drill-down, not a player profile.
+const inject = (page) => page.evaluate(`(() => { window.__vr = (${LIB.toString()})(); return true; })()`);
+const P8_ROUTES = ['grid-solved', 'grid-drilldown-p2', 'grid-empty-axis'];
+const P8_SYNTH = ['Montgomery Featherstone', 'Bartholomew Featherstonehaugh', 'Wolfeschlegel Featherstonehaugh']; // labelled SYNTHETIC two-word names, shortest first
+const byLastColumn = (a, b) => b.col - a.col || a.row - b.row;
+async function p8pick(vp, scheme) {
+  for (const name of P8_ROUTES) {
+    const f = await visit(routeOf(name), vp, scheme, 'P8', async ({ page }) => {
+      await call(page, 'vcenter', BOARD); await call(page, 'setScroll', BOARD, 'max'); await sleep(page);
+      return call(page, 'p8find', BOARD);
+    }).catch((e) => ({ visibleWrapped: [], error: String(e && e.message ? e.message : e).split('\n')[0].slice(0, 160) }));
+    const hit = (f.visibleWrapped || []).slice().sort(byLastColumn)[0];
+    if (hit) return { route: routeOf(name), idx: hit.i, tried: name };
+  }
+  return null;
+}
+async function p8(vp, scheme) {
+  const key = `P8|grid|${vp.width}|${scheme}`;
+  await safe(key, async () => {
+    const pick = await p8pick(vp, scheme); const synthetic = !pick; const route = pick ? pick.route : routeOf('grid-solved');
+    return visit(route, vp, scheme, 'P8', async ({ page, meta }) => {
+      const setup = async () => { await call(page, 'vcenter', BOARD); await call(page, 'setScroll', BOARD, 'max'); await sleep(page); };
+      let idx = pick ? pick.idx : null; let synthText = null;
+      await setup();
+      if (synthetic) {
+        for (const t of P8_SYNTH) { const n = await call(page, 'p8synth', BOARD, t); await sleep(page); if (n >= 2) { synthText = t; break; } }
+        if (synthText) { await setup(); const f = await call(page, 'p8find', BOARD); const h = f.visibleWrapped.slice().sort(byLastColumn)[0]; idx = h ? h.i : null; }
+      }
+      if (idx === null) return { ...base(meta), mode: synthetic ? 'synthetic' : 'real', ...report(key, { precondition: 'NOT RUN' }, `NOT RUN: no square link with 2+ line boxes is visible at scrollLeft = max on ${P8_ROUTES.join(', ')}${synthetic ? ' or after the synthetic two-word names' : ''}`) };
+      await call(page, 'centerLink', BOARD, idx); await sleep(page);
+      const L = await call(page, 'p8lines', BOARD, idx); const want = `${L.rowLabel} × ${L.colLabel}`;
+      await call(page, 'p8outline', L.lines); const names = [`P8__${build}__${vp.width}__${scheme}__lines`]; const shot = await regionShot(page, BOARD, names); await call(page, 'p8unoutline');
+      const target = new URL(L.href, url); const res = [];
+      for (let li = 0; li < L.n; li += 1) {
+        try {
+          await gotoSettled(page, url + route.path); await page.waitForTimeout(300); await inject(page);
+          if (synthText) await call(page, 'p8synth', BOARD, synthText);
+          await setup(); const g = await call(page, 'geom', BOARD); const scrollOk = g.max > 0.5 && Math.abs(g.scrollLeft - g.max) <= 0.5;
+          await call(page, 'centerLink', BOARD, idx); await sleep(page);
+          const L2 = await call(page, 'p8lines', BOARD, idx); const line = L2 && L2.lines[li];
+          if (!line) { res.push({ li, scrollOk, error: `line ${li + 1} missing after the fresh load (${L2 ? L2.n : 0} line boxes)` }); continue; }
+          await page.mouse.click(line.cx, line.cy);
+          let nav = true; try { await page.waitForURL((u) => u.pathname === target.pathname && u.search === target.search, { timeout: 10000 }); } catch { nav = false; }
+          await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(500); await inject(page);
+          const cur = new URL(page.url()); if (isLoggingSearch(page.url())) throw new Error('REFUSE: a P8 URL is a logging /search?q= URL');
+          const mark = await call(page, 'p8mark', L.href); const drill = await call(page, 'p8drill', want, L.text);
+          const dshot = await selShot(page, '#grid-drill-down', [`P8__${build}__${vp.width}__${scheme}__drilldown-line${li + 1}`], 24);
+          res.push({ li, click: { x: R2n(line.cx), y: R2n(line.cy) }, scrollOk, scrollLeft: g.scrollLeft, max: g.max, nav, urlOk: nav && cur.pathname === target.pathname && cur.search === target.search, url: `${cur.pathname}${cur.search}`.slice(0, 120), mark, drill, drilldownShot: dshot });
+        } catch (e) { res.push({ li, error: String(e && e.message ? e.message : e).split('\n')[0].slice(0, 160) }); }
+      }
+      const all = (f) => res.length === L.n && res.every(f); const anyAria = res.some((x) => x.mark && x.mark.anyAriaCurrent);
+      const v = {
+        precondition: pf(L.n >= 2), rectsInside: pf(L.lines.every((l) => l.inside)), hitEachLine: pf(L.lines.every((l) => l.hitOk)), inViewport: pf(L.lines.every((l) => l.inViewport)),
+        scrollMax: pf(all((x) => x.scrollOk)), destinationUrl: pf(all((x) => x.urlOk)), heading: pf(all((x) => x.drill && x.drill.present && x.drill.exact)), squareOpen: pf(all((x) => x.mark && x.mark.found && x.mark.dsOpen)),
+        // aria-current is read where the design renders it (Stats Desk: sd-p5-grid.tsx:41); Footy Record's square marks the open one with data-ds-open on its span only (GridSolver.tsx:57), so N/A there
+        ariaCurrent: anyAria ? pf(all((x) => x.mark && x.mark.ariaCurrent === 'true')) : 'N/A',
+        listHasText: synthetic ? 'N/A' : pf(all((x) => x.drill && (x.drill.timedOut || x.drill.listHasText))),
+      };
+      return { ...base(meta), mode: synthetic ? 'synthetic' : 'real', synthetic, synthText, route: route.name, link: { href: L.href, text: L.text, rowLabel: L.rowLabel, colLabel: L.colLabel, lines: L.lines, pinRight: L.pinRight, regionRight: L.regionRight, scrollLeft: L.scrollLeft, max: L.max }, ariaCurrentRendered: anyAria, expectedHeading: want, clicks: res, images: [...(shot || []), ...res.map((x) => x.drilldownShot).flat().filter(Boolean)],
+        ...report(key, v, `${synthetic ? 'SYNTHETIC ' : ''}route=${route.name} link="${L.text}" lines=${L.n} rects=[${L.lines.map((l) => `${R2n(l.l)}..${R2n(l.r)}x${R2n(l.t)}..${R2n(l.b)}`)}] pinRight=${L.pinRight} regionRight=${L.regionRight} scroll=${L.scrollLeft}/${L.max} hit=[${L.lines.map((l) => l.hitOk)}] clicks=[${res.map((x) => (x.error ? `ERR:${x.error}` : `${x.urlOk}/${x.drill && x.drill.exact}/${x.mark && x.mark.dsOpen}`))}] ariaCurrentRendered=${anyAria}`) };
+    });
+  });
+}
+const R2n = (n) => Math.round(n * 100) / 100;
+
+// ---- P9 (O-1 matrix, Stats Desk; R15-388-01 -02 -03 -09) -------------------------------------------------------------------------------------------------------------
+const P9_WIDTHS_DEFAULT = [360, 390, 760, 761, 834, 1440]; const P9_STATES = ['0', 'mid', 'max'];
+const SYN30 = 'Montgomery Featherstonehaugh J'; // 30 characters, labelled SYNTHETIC wherever used
+function p9Instances() {
+  const real = ROUTES.filter((r) => (r.group === 'p5' || r.group === 'p5-nl') && r.pageId && r.expect === 200 && !r.noCapture && (P9_LOGGING || !r.logging));
+  const long = [['grid-long-row', GRID_LONG_ROW], ['grid-long-col', GRID_LONG_COL]].map(([name, g]) => ({ name, path: `/grid-solver?g=${g}`, audience: 'public', expect: 200, group: 'p9-extra', pageId: 'grid-solver', logging: false }));
+  const all = [...real, ...long]; return P9_ONLY ? all.filter((r) => P9_ONLY.includes(r.name)) : all;
+}
+// One width of one loaded page. At <= 760: every wide region (both kinds) must have a pinned head corner and a pinned first cell in every body row (pinned count = body rows + 1),
+// background alpha 1 and equal to the next unpinned cell's effective background (body, head, hovered row), the declared width (360 and 390), window >= 120, first / middle / last column each
+// wholly visible and hit-testable at some of the scroll states, identity and (e-paint) at max, the board's last-column squares inside the window. At >= 761: 0 sticky-left cells.
+async function p9width(page, w, scheme, tag, opt) {
+  const o = opt || {}; const verdicts = {}; const fails = []; const out = { w };
+  const add = (v, label) => { for (const [k, x] of Object.entries(v)) if (x === 'FAIL') fails.push(`${w}:${label}:${k}`); merge(verdicts, v); };
+  const iw = await page.evaluate(() => window.innerWidth); const mq = await page.evaluate(() => window.matchMedia('(max-width: 760px)').matches);
+  const ov = await call(page, 'docOverflow'); const list = await call(page, 'p9list');
+  Object.assign(out, { innerWidth: iw, mq, docOverflow: ov, regions: list.length, wideRegions: list.filter((r) => r.wide).length });
+  add({ viewport: pf(iw === w), mq: pf(mq === (w <= 760)), pageOverflow: pf(!ov.over) }, 'page');
+  if (w >= 761) {
+    const s = await call(page, 'p9sticky'); out.sticky = s;
+    add({ noSticky: pf(s.stickyLeft === 0), rowHeaderWrap: s.rowHeaders ? pf(s.rowHeaderNotNormal === 0) : 'N/A' }, 'regions');
+    return { verdicts, out, fails };
+  }
+  out.items = [];
+  for (const r of list) {
+    const ref = { p9: r.i }; const label = `${r.kind}:${r.table || r.i}`; const item = { i: r.i, kind: r.kind, table: r.table, wide: r.wide }; out.items.push(item);
+    if (!r.wide) { item.note = 'does not scroll at this width'; continue; }
+    const states = [];
+    for (const at of (o.states || P9_STATES)) { await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, at === '0' ? 0 : at); await sleep(page); states.push({ at, ...(await call(page, 'p9state', ref)) }); }
+    if (states[0].noTable) { item.note = 'no table in the region'; continue; }
+    item.states = states.map((s) => ({ at: s.at, win: s.geom.win, pinned: s.pinnedAll, expected: s.expected, bodyPinned: s.bodyPinned, headPinned: s.headPinned, alphaBad: s.alphaBad, colourBad: s.colourBad, colourSample: s.colourSample, widths: s.widths, pinRight: s.geom.pinRight, regionRight: s.geom.regionRight, max: s.geom.max }));
+    const v = {}; const exc = states[0].exception;
+    if (exc) { item.exception = 'Season-first NL table: not pinned (owner exception, R15-388-01 (4))'; v.pin = 'N/A'; } else {
+      v.pin = pf(states.every((s) => s.pinOk)); v.alpha = pf(states.every((s) => s.alphaBad === 0 && s.pinnedAll > 0)); v.bgEqual = pf(states.every((s) => s.colourBad === 0));
+      v.window = pf(states.every((s) => s.geom.win >= 120)); if (w <= 390) v.widthDecl = pf(states.every((s) => s.widths.n > 0 && s.widths.bad === 0));
+    }
+    const idxs = states[0].cols.map((c) => c.j);
+    const colOk = idxs.map((j) => states.some((s) => { const c = s.cols.find((x) => x.j === j); return !!c && c.whole && c.hitHead !== false && c.hitBody !== false; }));
+    v.columns = pf(colOk.every(Boolean)); item.columns = idxs.map((j, k) => ({ j, ok: colOk[k] }));
+    if (!exc && states.some((s) => s.pinnedAll > 0)) {
+      await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
+      const hp = await call(page, 'p9hoverPoint', ref);
+      if (hp) { await page.mouse.move(hp.x, hp.y); await sleep(page); const hv = await call(page, 'p9rowcheck', ref, hp.ri); await page.mouse.move(0, 0); item.hover = hv; v.hoverBg = hv.applied && hv.pinned ? pf(hv.alpha === 1 && hv.equal !== false) : 'N/A'; }
+    }
+    await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 'max'); await sleep(page);
+    if (!exc) {
+      const idn = await call(page, 'identity', ref, null, 40); v.identity = pf(idn.rows > 0 && idn.fail === 0);
+      item.identity = { rows: idn.rows, fail: idn.fail, notInside: idn.notInside, notHit: idn.notHit, alphaNot1: idn.alphaNot1, failing: (idn.failing || []).slice(0, 3) };
+      await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 'max'); await sleep(page);
+      const paint = await paintCheck(page, ref, `P9-${tag}-r${r.i}`); item.paint = { verdict: paint.verdict, note: paint.note || null, bestFrac: paint.bestFrac === undefined ? null : paint.bestFrac, bestCol: paint.bestCol === undefined ? null : paint.bestCol, pinned: paint.pinned === undefined ? null : paint.pinned };
+      // (e-paint) with no pinned body cell on a wide region at <= 760 is a FAIL here (the pin is required), where P4 reports it N/A
+      v.ePaint = paint.note === 'no pinned body cell' ? 'FAIL' : paint.verdict;
+      if (r.table === 'board') {
+        const b = await call(page, 'p9board', ref); item.board = b; v.board = pf(b.n > 0 && b.bad === 0); v.boardWindow = pf(b.win >= Math.max(120, b.widest || 0));
+        if (o.focusObs) {
+          // observation only (R15-388-10): focus arriving from the right (Shift+Tab from the next square) under the pinned column; never a verdict
+          try { await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 'max'); await sleep(page); await call(page, 'blur'); const from = await call(page, 'focusNthLink', ref, 1); const before = await call(page, 'activeState', ref); await page.keyboard.press('Shift+Tab'); await sleep(page); item.focusFromRight = { observation: true, from, before, after: await call(page, 'activeState', ref) }; } catch (e) { item.focusFromRight = { observation: true, error: String(e && e.message ? e.message : e).split('\n')[0].slice(0, 120) }; }
+        }
+      }
+    }
+    add(v, label);
+  }
+  return { verdicts, out, fails };
+}
+async function p9(route, scheme) {
+  const widths = W(P9_WIDTHS_DEFAULT); const key = `P9|${route.name}|${scheme}`;
+  await safe(key, () => visit(route, vpFor(widths[0]), scheme, 'P9', async ({ page, meta }) => {
+    const verdicts = {}; const fails = []; const byWidth = {};
+    for (const [n, w] of widths.entries()) {
+      if (n > 0) { await page.setViewportSize(vpFor(w)); if (P9_RELOAD) { await gotoSettled(page, url + route.path); await page.waitForTimeout(300); await inject(page); } await page.waitForTimeout(400); }
+      const r = await p9width(page, w, scheme, `${route.name}__${build}__${w}__${scheme}`, { focusObs: route.name === 'grid-solved' });
+      byWidth[w] = r.out; merge(verdicts, r.verdicts); fails.push(...r.fails);
+    }
+    const wide = Object.fromEntries(Object.entries(byWidth).map(([w, x]) => [w, x.wideRegions]));
+    return { ...base(meta), path: route.path, widths, byWidth, wideRegionsByWidth: wide, failures: fails.slice(0, 80), ...report(key, verdicts, `wideRegions=${JSON.stringify(wide)} failing=[${fails.slice(0, 8)}]${fails.length > 8 ? ` +${fails.length - 8}` : ''}`) };
+  }));
+}
+// Labelled SYNTHETIC (R15-388-02): a 30-character identity in row 1 of the players, squad and compare tables keeps the window >= 120 at 360.
+async function p9synth(scheme) {
+  for (const [name, sel] of [['players-default', '[data-ds-table="players"]'], ['match-16726-bv-full', '[data-ds-table^="squad-"]'], ['compare-modern', '[data-ds-table="career"]']]) {
+    const key = `P9s|${name}|360|${scheme}`;
+    await safe(key, () => visit(routeOf(name), vpFor(360), scheme, 'P9', async ({ page, meta }) => {
+      const ref = { sel }; if (!(await page.evaluate((s) => !!document.querySelector(s), sel))) return { ...base(meta), ...report(key, { present: 'NOT RUN' }, `no ${sel} on ${name}`) };
+      const len = await call(page, 'p9synthText', ref, SYN30); await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 'max'); await sleep(page);
+      const g = await call(page, 'geom', ref); const idn = await call(page, 'identity', ref, null, 1); const v = { window120: pf(g.win >= 120), identity: pf(idn.rows > 0 && idn.fail === 0), pinned: pf(g.pinned > 0) };
+      return { ...base(meta), synthetic: true, label: 'SYNTHETIC: a 30-character identity in row 1 (R15-388-02)', text: SYN30, textLength: len, geom: g, identity: idn, ...report(key, v, `SYNTHETIC len=${len} win=${g.win} pinned=${g.pinned} pinRight=${g.pinRight} regionRight=${g.regionRight} identityFail=${idn.fail}/${idn.rows}`) };
+    }));
+  }
+}
+// Labelled SYNTHETIC negative control (R15-388-03 (6)): on the same page at 360 the O-1 pin rules are deleted through the CSSOM; identity and (e-paint) must FAIL; a reload must PASS.
+async function p9neg(name, scheme) {
+  const key = `P9n|${name}|360|${scheme}`;
+  await safe(key, () => visit(routeOf(name), vpFor(360), scheme, 'P9', async ({ page, meta }) => {
+    const core = async (tag) => { const r = await p9width(page, 360, scheme, `${name}__${tag}`, { states: ['max'] }); return { r, s: Object.fromEntries(['pin', 'identity', 'ePaint'].map((k) => [k, r.verdicts[k] || 'N/A'])) }; };
+    const baseline = await core('baseline'); const first = baseline.r.out.items.find((i) => i.wide && !i.exception);
+    if (!first) return { ...base(meta), synthetic: true, ...report(key, { control: 'NOT RUN' }, `NOT RUN: no wide pinned region on ${name} at 360`) };
+    const dis = await call(page, 'p9disable'); await page.waitForTimeout(400); const disabled = await core('disabled');
+    const imgs = [await regionShot(page, { p9: first.i }, [`P9n__${build}__${name}__360__${scheme}__rules-disabled`])];
+    await gotoSettled(page, url + routeOf(name).path); await page.waitForTimeout(300); await inject(page); await page.waitForTimeout(300);
+    const restored = await core('restored'); imgs.push(await regionShot(page, { p9: first.i }, [`P9n__${build}__${name}__360__${scheme}__rules-restored`]));
+    const allOf = (s, x) => ['pin', 'identity', 'ePaint'].every((k) => s[k] === x);
+    const v = { baselinePasses: pf(allOf(baseline.s, 'PASS')), disabledFails: pf(disabled.s.identity === 'FAIL' && disabled.s.ePaint === 'FAIL' && disabled.s.pin === 'FAIL'), restoredPasses: pf(allOf(restored.s, 'PASS')) };
+    return { ...base(meta), synthetic: true, label: 'SYNTHETIC negative control: O-1 rules deleted through the CSSOM, then a reload', disable: dis, baseline: baseline.s, disabled: disabled.s, restored: restored.s, disabledFails: disabled.r.fails.slice(0, 8), images: imgs.flat().filter(Boolean), ...report(key, v, `SYNTHETIC ${dis.method} deleted=${dis.deleted} baseline=${JSON.stringify(baseline.s)} disabled=${JSON.stringify(disabled.s)} restored=${JSON.stringify(restored.s)}`) };
+  }));
+}
+
 // ---- main ---------------------------------------------------------------------------------------------------------------------------------------------------------
 (async () => {
   browser = await chromium.launch();
@@ -801,19 +1159,19 @@ async function p6x(vp, scheme) {
     const res = await target.get('/grid-solver', { cookie: `afldb_beta=${betaCookie(env, 600)}; afldb_consent=declined` });
     console.log(`PRECHECK ${build} /grid-solver anonymous-beta status=${res.status}`); await browser.close(); process.exit(res.status === 200 ? 0 : 1);
   }
-  const both = (w) => SCHEMES.map((s) => [VP[w], s]);
+  const both = (w) => SCHEMES.map((s) => [vpFor(w), s]);
   const step = async (label, f) => { try { await f(); } catch (e) { const m = String(e && e.message ? e.message : e).split('\n')[0].slice(0, 200); notes.push(`STEP ${label}: ${m}`); console.log(`STEP ERROR ${label}: ${m}`); } };
-  if (want('P1a')) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P1a ${w} ${s}`, () => p1a(vp, s));
-  if (want('P1b')) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P1b ${w} ${s}`, () => p1b(vp, s));
-  if (want('P1c')) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P1c ${w} ${s}`, () => p1c(vp, s));
+  if (want('P1a')) for (const w of W([390, 834])) for (const [vp, s] of both(w)) await step(`P1a ${w} ${s}`, () => p1a(vp, s));
+  if (want('P1b')) for (const w of W([390, 834])) for (const [vp, s] of both(w)) await step(`P1b ${w} ${s}`, () => p1b(vp, s));
+  if (want('P1c')) for (const w of W([390, 834])) for (const [vp, s] of both(w)) await step(`P1c ${w} ${s}`, () => p1c(vp, s));
   if (want('P2')) for (const rn of ['grid-default', 'grid-empty-axis']) {
     for (const w of [390, 834]) for (const s of SCHEMES) await step(`P2 ${rn} ${w} ${s}`, () => p2(rn, [w], s, '', true));
     await step(`P2 ${rn} 1440`, () => p2(rn, [1440], 'light', '', true));
     await step(`P2 ${rn} sweep`, () => p2(rn, SWEEP[design], 'light', '|sweep'));
     await step(`P2 ${rn} 360`, () => p2(rn, [360], 'light', '|observation-360'));
   }
-  if (want('P3')) for (const w of [834, 390]) for (const [vp, s] of both(w)) await step(`P3 ${w} ${s}`, () => p3(vp, s));
-  if (want('P4')) for (const rn of ['compare-modern', 'compare-pre1965', 'grid-solved', 'players-default', 'match-16726-bv-full', 'ms-example-1', 'qm-rows-geelong', 'venue-mcg-p1']) for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P4 ${rn} ${w} ${s}`, () => p4(rn, vp, s, 'P4', { stateShots: design === 'club-archive' && w === 390 && ['compare-modern', 'players-default', 'match-16726-bv-full'].includes(rn) }));
+  if (want('P3')) for (const w of W([834, 390])) for (const [vp, s] of both(w)) await step(`P3 ${w} ${s}`, () => p3(vp, s));
+  if (want('P4')) for (const rn of ['compare-modern', 'compare-pre1965', 'grid-solved', 'players-default', 'match-16726-bv-full', 'ms-example-1', 'qm-rows-geelong', 'venue-mcg-p1']) for (const w of W([390, 834])) for (const [vp, s] of both(w)) await step(`P4 ${rn} ${w} ${s}`, () => p4(rn, vp, s, 'P4', { stateShots: design === 'club-archive' && w === 390 && ['compare-modern', 'players-default', 'match-16726-bv-full'].includes(rn) }));
   if (want('P4x') && design === 'club-archive') for (const [vp, s] of both(390)) await step(`P4x 390 ${s}`, () => p4('season-1964', vp, s, 'P4x'));
   if (want('P5')) for (const rn of ['compare-pre1965', 'compare-modern']) { for (const w of [390, 834]) for (const [vp, s] of both(w)) await step(`P5 ${rn} ${w} ${s}`, () => p5(rn, vp, s)); await step(`P5 ${rn} 1440`, () => p5(rn, VP[1440], 'light')); }
   if (want('P6a') || want('P6b')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'light'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6a/b ${w} ${s}`, () => p6ab(VP[w], s)); }
@@ -821,6 +1179,18 @@ async function p6x(vp, scheme) {
   if (want('P6d')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6d ${w} ${s}`, () => p6d(VP[w], s)); }
   if (wanted.includes('P6x')) { const set = design === 'stats-desk' ? [[390, 'light'], [390, 'dark'], [834, 'dark']] : isClassic ? [[390, 'light']] : []; for (const [w, s] of set) await step(`P6x ${w} ${s}`, () => p6x(VP[w], s)); }
   if (want('P7')) for (const rn of ['ms-example-1', 'compare-modern', 'match-16726-bv-full', 'grid-solved']) for (const s of SCHEMES) await step(`P7 ${rn} ${s}`, () => p7(rn, s));
+  // M1-B: P8 and P9 run only when named (`--probes P8,P9`), never by `all`: P9 is a long matrix and its logging instances need an explicit opt-in.
+  if (wanted.includes('P8')) for (const w of W([390, 360])) for (const s of SCHEMES) await step(`P8 ${w} ${s}`, () => p8(vpFor(w), s));
+  if (wanted.includes('P9')) {
+    if (design !== 'stats-desk') { notes.push('P9 is the Stats Desk O-1 matrix: run it with --design stats-desk (skipped)'); console.log('P9 skipped: design is not stats-desk'); }
+    else {
+      const inst = p9Instances(); const wl = W(P9_WIDTHS_DEFAULT); const logging = inst.filter((r) => r.logging).length; const skipped = ROUTES.filter((r) => r.logging && (r.group === 'p5' || r.group === 'p5-nl') && r.pageId && r.expect === 200).length;
+      console.log(`P9 plan: ${inst.length} instances x 2 schemes, widths ${wl.join(',')}; logging instances run=${logging} (loads ${logging * 2 * (P9_RELOAD ? wl.length : 1)}), skipped=${P9_LOGGING ? 0 : skipped}${P9_LOGGING ? '' : ' (pass --p9-logging to include them)'}`);
+      if (P9_ONLY) for (const n of P9_ONLY) if (!inst.some((r) => r.name === n)) notes.push(`P9 --p9-routes ${n}: not a selected instance (unknown, not a P5 200 route, or a logging route without --p9-logging)`);
+      for (const r of inst) for (const s of SCHEMES) await step(`P9 ${r.name} ${s}`, () => p9(r, s));
+      if (!P9_ONLY) { for (const s of SCHEMES) await step(`P9s ${s}`, () => p9synth(s)); for (const n of ['players-default', 'grid-solved']) for (const s of SCHEMES) await step(`P9n ${n} ${s}`, () => p9neg(n, s)); }
+    }
+  }
   await browser.close();
   const file = path.join(outDir, `probe-results.${build}.json`); let prev = { measured: {}, runs: [], images: [] };
   try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first run */ }

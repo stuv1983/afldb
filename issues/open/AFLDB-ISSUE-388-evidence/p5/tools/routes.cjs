@@ -43,6 +43,9 @@ const GRID_EMPTY_AXIS = board([['debuted_between', { from: '1', to: '1' }], ['ca
 // `single_game_stat_multi_club_min`, parameter keys stat, x, clubs; 69 characters with its parameters). Exported for the capture spec's long-row check; it is
 // NOT a route instance (not in P5, so the frame counts, instances.json and the routes self-test are unchanged) and it is not a /search URL (no logging).
 const GRID_LONG_ROW = board([['single_game_stat_multi_club_min', { stat: 'goals', x: '1', clubs: '2' }], ['career_games_min', { games: '150' }], ['career_games_min', { games: '300' }]], COLS);
+// M1-B (13 Dec 2026, O-6 / R15-388-02): the same catalogue question as COLUMN 3 (rows are the default career-games rows), so the capture spec's long-row check and the
+// kit probe P9 can show a long column head wraps beside the pinned row question. Exported beside GRID_LONG_ROW; like it, NOT a route instance and not a /search URL.
+const GRID_LONG_COL = board([['career_games_min', { games: '50' }], ['career_games_min', { games: '150' }], ['career_games_min', { games: '300' }]], [COLS[0], COLS[1], ['single_game_stat_multi_club_min', { stat: 'goals', x: '1', clubs: '2' }]]);
 const MS = '/match-search?search=1';
 const MS_BOTH = `${MS}&club=collingwood,carlton&club_match=both`;
 // The reserved cold match ids (never loaded before E8) and the cold slugs live in instances.json; they are NOT route instances.
@@ -300,7 +303,7 @@ const locationOk = (r, loc) => {
   if (!loc) return false;
   try { const u = new URL(loc, 'http://loopback.invalid'); return `${u.pathname}${u.search}` === r.location; } catch { return false; }
 };
-module.exports = { loadNlFile, nlFileCandidates, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS, GRID_LONG_ROW };
+module.exports = { loadNlFile, nlFileCandidates, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS, GRID_LONG_ROW, GRID_LONG_COL };
 
 if (require.main === module) {
   // node routes.cjs capture|full [group] [design]  -> one JSON line (shell use);  count-logging [group]  -> the number of logging instances
@@ -319,6 +322,11 @@ if (require.main === module) {
     assert.ok(pick('p5-nl').every((r) => r.logging === isLoggingSearch(r.path)));
     for (const r of pick('p5').filter((x) => x.pageId && !x.noCapture)) assert.ok(r.widths.includes(1440) && r.widths.includes(390), r.name);
     for (const id of ids) assert.equal(pick('p5all').filter((r) => r.pageId === id && r.widths && r.widths.includes(834)).length >= 1, true, `834 for ${id}`);
+    const longCol = JSON.parse(Buffer.from(GRID_LONG_COL, 'base64url').toString());
+    const longRow = JSON.parse(Buffer.from(GRID_LONG_ROW, 'base64url').toString());
+    assert.equal(longCol.cols[2].builder, 'single_game_stat_multi_club_min', 'GRID_LONG_COL: the longest catalogue question is column 3');
+    assert.deepEqual(longCol.cols[2].params, longRow.rows[0].params, 'GRID_LONG_COL carries GRID_LONG_ROW\'s question and parameters');
+    assert.ok(!pick('all').some((r) => r.path.includes(GRID_LONG_COL) || r.path.includes(GRID_LONG_ROW)), 'the long-row and long-column boards are not route instances');
     assert.ok(!pick('all').some((r) => RESERVED_COLD_MATCH_IDS.some((id) => r.path.startsWith(`/matches/${id}`))), 'reserved cold match ids are not instances');
         const instFile = path.join(__dirname, '..', 'instances.json');
     const inst = fs.existsSync(instFile) ? JSON.parse(fs.readFileSync(instFile, 'utf8')) : {};

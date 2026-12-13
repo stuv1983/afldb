@@ -903,7 +903,18 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
   'preview-banner-inner': 'part of the preview banner',
   'theme-toggle': 'the existing ThemeToggle (same storage key) renders in every shell',
   'not-recorded': 'Classic-fallback page bodies mark "not recorded" with it',
+  'table-wrap': 'the reused Classic NL answer tables scroll in it; the P5 O-1 pin is scoped under .ds-p5-nl (plan 15.13a R15-388-01)',
+  wide: 'the identity cell of a reused Classic NL answer table is `td.wide`; the P5 O-1 pin targets only td.wide:first-child (plan 15.13a R15-388-01)',
   empty: 'not-found markup is restyled by CSS only (plan 3.4)',
+};
+
+/**
+ * Allowlisted Classic classes a selector may name only beneath a given ancestor (F-M1A-01, plan 15.13a R15-388-01): the NL
+ * answer table classes are reachable only through the Stats Desk P5 `.ds-p5-nl` wrapper, never from any other rule or design.
+ */
+const SD_CLASSIC_CLASS_REQUIRES: Record<string, string> = {
+  'table-wrap': '.ds-p5-nl .table-wrap',
+  wide: '.ds-p5-nl .table-wrap ',
 };
 
 function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): string[] {
@@ -932,6 +943,11 @@ function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): st
   if (/(^|[^\w-])(?:html|body|:root)(?![\w-])/.test(after)) out.push(`html, body or :root inside the scoped part: ${raw}`);
   for (const match of rest.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
     const cls = match[1];
+    const needs = SD_CLASSIC_CLASS_REQUIRES[cls];
+    if (needs !== undefined && !rest.includes(needs)) {
+      out.push(`class .${cls} is allowlisted only beneath ${needs.trim()}: ${raw}`);
+      continue;
+    }
     if (cls.startsWith('ds-') || cls === 'site-design' || cls in SD_CLASSIC_CLASS_ALLOWLIST) continue;
     out.push(`class .${cls} is neither ds-*, site-design nor allowlisted: ${raw}`);
   }
@@ -1200,6 +1216,167 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       expect(source.split(sentence).length - 1, `${rel}: the sentence appears once`).toBe(1);
       expect(source.split('caption={LEADER_NOTE}').length - 1, `${rel}: the career and the statistics table both take it as their caption`).toBe(2);
     }
+  });
+
+  // ---- O-1 (ISSUE-388 P5, plan 15.13 and 15.13a R15-388-01, -02, -03 (7), -09, -10; 13 Dec 2026) ----
+  // Stats Desk pinned row identity at 760 px and narrower: the first cell of every row of every P5 `.ds-table` in a
+  // `[data-ds-scroll]` region (head corner included), and of the reused NL answer tables that have a `td.wide` first cell.
+  const SD_P5_PAGES = [
+    'search', 'search-qualifying-matches', 'match-search', 'players-index', 'players-compare', 'match', 'venue-matches', 'grid-solver',
+  ] as const;
+  const SD_O1_MEDIA = '(max-width: 760px)';
+  const SD_O1_ROOT = `${sdPrefix('stats-desk')} .ds-page`;
+  /** The region's inner width at 360 px: 360 less main padding 16 + 16 less the region border 1 + 1 (390 measured 356). */
+  const SD_O1_REGION_360 = 326;
+  const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && /:first-child$/.test(s)
+    && (s.includes('[data-ds-scroll]') || s.includes('.ds-p5-nl .table-wrap'));
+  const sdO1Px = (value: string | undefined): number => {
+    const m = /^(\d*\.?\d+)(rem|px)$/.exec(value ?? '');
+    return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
+  };
+  /** The last declaration of `prop` among the hits for exactly `selector` (source order). */
+  const sdO1Last = (hits: SdRuleHit[], selector: string, prop: string): string | undefined => (
+    [...hits].reverse().find((h) => h.selector === selector && h.decls[prop] !== undefined)?.decls[prop]
+  );
+
+  it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const sticky = hits.filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length, 'rules declaring position: sticky').toBeGreaterThanOrEqual(2);
+    for (const h of sticky) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    const pins = hits.filter((h) => sdO1Pin(h.selector));
+    expect(pins.length, 'pinned first-cell rules').toBeGreaterThanOrEqual(8);
+    for (const h of pins) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+  });
+
+  it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids', () => {
+    const hits = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky' || sdO1Pin(h.selector));
+    expect(hits.length).toBeGreaterThanOrEqual(8);
+    for (const h of hits) {
+      expect(h.selector.startsWith(SD_O1_ROOT), `${h.selector} starts at <SD> .ds-page`).toBe(true);
+      const ids = Array.from(h.selector.matchAll(/\[data-ds-page="([^"]+)"\]/g), (m) => m[1]);
+      expect(ids.length, `${h.selector} names a data-ds-page id`).toBeGreaterThan(0);
+      for (const id of ids) expect(SD_P5_PAGES as readonly string[], h.selector).toContain(id);
+      // the table rules take all eight P5 ids (as the 761px wrap rule does); only the NL pin is /search-only
+      if (!h.selector.includes('.ds-p5-nl')) expect([...ids].sort(), h.selector).toEqual([...SD_P5_PAGES].sort());
+    }
+  });
+
+  it('O-1 (c): a pinned cell is position: sticky, left: 0 and carries a z-index', () => {
+    const sticky = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(2);
+    for (const h of sticky) {
+      expect(h.decls.left, `${h.selector} left`).toBe('0');
+      expect(h.decls['z-index'], `${h.selector} z-index`).toMatch(/^\d+$/);
+    }
+  });
+
+  it('O-1 (d): body cells, the hovered row and the head corner pin on an opaque token background, for the table family and the NL family', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const selectors = Array.from(new Set(hits.filter((h) => sdO1Pin(h.selector) && h.decls.background !== undefined).map((h) => h.selector)));
+    const opaque = /^var\(--bg(?:-subtle|-raised|-hover)?\)$/;
+    for (const [family, inFamily] of [
+      ['table', (s: string) => s.includes('[data-ds-scroll]')],
+      ['nl', (s: string) => s.includes('.ds-p5-nl .table-wrap')],
+    ] as const) {
+      const members = selectors.filter(inFamily);
+      const body = members.filter((s) => s.includes('tbody') && !s.includes(':hover') && !s.includes('thead'));
+      const hover = members.filter((s) => s.includes(':hover'));
+      const head = members.filter((s) => s.includes('thead'));
+      expect(body.length, `${family}: a body-cell background rule`).toBeGreaterThanOrEqual(1);
+      expect(hover.length, `${family}: a hovered-row background rule`).toBeGreaterThanOrEqual(1);
+      expect(head.length, `${family}: a head-corner background rule`).toBeGreaterThanOrEqual(1);
+      for (const s of body) expect(sdO1Last(hits, s, 'background'), s).toBe('var(--bg)');
+      for (const s of hover) expect(sdO1Last(hits, s, 'background'), s).toBe('var(--bg-hover)');
+      for (const s of head) expect(sdO1Last(hits, s, 'background'), s).toBe('var(--bg-subtle)');
+      for (const s of [...body, ...hover, ...head]) expect(sdO1Last(hits, s, 'background'), s).toMatch(opaque);
+    }
+  });
+
+  it('O-1 (e): the pinned edge is an inset negative-x token shadow, at least 3:1 on every background, light and dark', () => {
+    const css = sdCss('stats-desk');
+    const prefix = sdPrefix('stats-desk');
+    const sticky = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(2);
+    const schemes: Array<[string, Record<string, string>]> = [
+      ['light', sdTokenValues(css, prefix, 'top')],
+      ['stored dark', sdTokenValues(css, `:root[data-theme='dark'] ${prefix}`, 'top')],
+      ['system dark', sdTokenValues(css, `:root:not([data-theme='light']) ${prefix}`, 'dark-media')],
+    ];
+    for (const hit of sticky) {
+      const shadow = hit.decls['box-shadow'];
+      expect(shadow, `${hit.selector} draws an edge`).toBeTruthy();
+      // review 12.2 / FIX-3b: stats-desk tables are border-collapse: collapse, so an outer shadow on a pinned cell does not paint
+      expect(shadow, `${hit.selector} draws its edge as an inset shadow with a negative x offset`)
+        .toMatch(/^inset\s+-\d*\.?\d+px\s+0(?:px)?\s+0(?:px)?\s+var\(--[\w-]+\)\s*$/);
+      const token = /var\((--[\w-]+)\)\s*$/.exec(shadow)?.[1];
+      for (const [scheme, tokens] of schemes) {
+        for (const bg of SD_EDGE_BACKGROUNDS) {
+          expect(tokens[token as string], `${scheme}: ${token} is declared`).toBeTruthy();
+          expect(
+            sdContrast(tokens[token as string], tokens[bg]),
+            `${scheme}: ${token} (${tokens[token as string]}) against ${bg} (${tokens[bg]})`,
+          ).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it('O-1 (f): a pinned cell wraps, with an explicit min-width equal to its width, never a max-width, and leaves the window the plan names at 360', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const pins = hits.filter((h) => sdO1Pin(h.selector));
+    expect(pins.length).toBeGreaterThanOrEqual(8);
+    for (const h of pins) expect(h.decls['max-width'], `${h.selector} sets no max-width`).toBeUndefined();
+    const sticky = hits.filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(2);
+    for (const h of sticky) {
+      expect(h.decls['white-space'], `${h.selector} white-space`).toBe('normal');
+      expect(h.decls['overflow-wrap'], `${h.selector} overflow-wrap`).toBe('anywhere');
+      expect(h.decls['min-width'], `${h.selector} declares a min-width`).toBeTruthy();
+      expect(h.decls.width, `${h.selector} width equals its min-width`).toBe(h.decls['min-width']);
+      // R15-388-02: every pinned column other than the board's leaves a window of 120 px or more in the region at 360
+      expect(SD_O1_REGION_360 - sdO1Px(h.decls.width), `${h.selector} window at 360`).toBeGreaterThanOrEqual(120);
+    }
+    // the board: the row question W_q and one square column W_s fit the region at 360, the window being at least max(120, W_s)
+    const square = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} td.ds-p5-sq`);
+    const squareWidth = sdO1Px(square?.decls['min-width']);
+    expect(squareWidth, 'the square column floor (td.ds-p5-sq min-width) is a length').toBeGreaterThan(0);
+    const board = pins.filter((h) => h.selector.includes('[data-ds-table="board"]'));
+    expect(board.length, 'a board pinned-width rule').toBeGreaterThanOrEqual(1);
+    for (const h of board) {
+      expect(h.decls['min-width'], `${h.selector} declares a min-width`).toBeTruthy();
+      expect(h.decls.width, `${h.selector} width equals its min-width`).toBe(h.decls['min-width']);
+      expect(SD_O1_REGION_360 - sdO1Px(h.decls.width), `${h.selector} board window at 360`)
+        .toBeGreaterThanOrEqual(Math.max(120, squareWidth));
+    }
+  });
+
+  it('O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const square = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} td.ds-p5-sq`);
+    const heads = hits.filter((h) => h.selector.startsWith(SD_O1_ROOT) && h.selector.includes('[data-ds-table="board"]') && h.selector.endsWith('thead th:not(:first-child)'));
+    expect(heads.length, 'one board column-head rule').toBe(1);
+    expect(heads[0].media).toBe(SD_O1_MEDIA);
+    expect(heads[0].decls['white-space']).toBe('normal');
+    expect(heads[0].decls['overflow-wrap']).toBe('anywhere');
+    expect(heads[0].decls['min-width']).toBe(square?.decls['min-width']);
+  });
+
+  it('O-1 (h): the NL answer tables pin td.wide:first-child and a head corner guarded by :has, overriding Classic\'s min-width: 12rem', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const nl = hits.filter((h) => sdO1Pin(h.selector) && h.selector.includes('.ds-p5-nl .table-wrap'));
+    expect(nl.length, 'NL pin rules').toBeGreaterThanOrEqual(4);
+    for (const h of nl) {
+      expect(h.selector.startsWith(`${SD_O1_ROOT}[data-ds-page="search"] .ds-p5-nl .table-wrap`), `${h.selector} is /search-scoped`).toBe(true);
+      expect(h.selector, 'the identity cell is the td.wide first cell, so the Season-first table is not pinned').toContain('td.wide:first-child');
+    }
+    const body = nl.filter((h) => h.decls.position === 'sticky' && h.selector.endsWith('tbody td.wide:first-child'));
+    expect(body.length, 'a sticky td.wide:first-child rule').toBe(1);
+    const head = nl.filter((h) => h.selector.endsWith('table:has(tbody td.wide:first-child) thead th:first-child'));
+    expect(head.length, 'a head-corner rule guarded by :has(tbody td.wide:first-child)').toBeGreaterThanOrEqual(1);
+    // Classic's `td.wide { min-width: 12rem }` (globals.css:515) is 192 px: the pinned cell takes the explicit smaller width
+    expect(sdO1Px(body[0].decls['min-width']), 'the pinned td.wide overrides min-width: 12rem').toBeLessThan(192);
+    expect(body[0].decls.width).toBe(body[0].decls['min-width']);
   });
 
   // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a

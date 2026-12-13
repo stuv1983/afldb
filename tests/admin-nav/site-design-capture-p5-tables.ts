@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-import type { Browser, BrowserContext, Page } from '@playwright/test';
+import type { Browser, BrowserContext, ElementHandle, Page } from '@playwright/test';
 
 import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from '../site-design-parity/html';
 import { NORMALISE, type ColDef, type P4Spec, type ReadOpts } from '../site-design-parity/p4-spec';
@@ -442,4 +442,69 @@ export function shellProblems(want: ShellBoxes, got: ShellBoxes, viewportHeight:
     if (delta.length > 0) out.push(`${key}: ${delta.join(', ')}`);
   }
   return out;
+}
+
+// --- O-6 / O-1 (amendments 15.13, 15.13a R15-388-01 and R15-388-03): the Stats Desk pin rule at phone widths -------------------------
+
+/**
+ * The scroll regions of the page: every `[data-ds-scroll]` element and, on Stats Desk only (`withNl`), every `.ds-p5-nl .table-wrap` (the reused
+ * Classic NL answer tables, R15-388-01) that neither lies inside nor holds a `[data-ds-scroll]`. Document order, `[data-ds-scroll]` first. The
+ * caller owns the returned handles for the life of the page.
+ */
+export async function readRegionHandles(page: Page, withNl: boolean): Promise<Array<ElementHandle<Element>>> {
+  const list = await page.evaluateHandle((nl: boolean) => {
+    const ds = Array.from(document.querySelectorAll('[data-ds-scroll]'));
+    const wraps = nl ? Array.from(document.querySelectorAll('.ds-p5-nl .table-wrap')).filter((w) => !ds.some((r) => r === w || r.contains(w) || w.contains(r))) : [];
+    return [...ds, ...wraps];
+  }, withNl);
+  const out: Array<ElementHandle<Element>> = [];
+  for (const [, handle] of await list.getProperties()) {
+    const el = handle.asElement();
+    if (el) out.push(el);
+  }
+  return out;
+}
+
+export type PinCensus = {
+  kind: 'ds' | 'nl'; table: string; bodyRows: number; hasHead: boolean; headPinned: boolean; bodyPinned: number; pinned: number; expected: number; exception: boolean;
+};
+
+/**
+ * Runs in the page on one region. A pinned cell is sticky with a non-auto `left` (as `readPinGeometry`). `expected` is the body rows plus the head
+ * corner (R15-388-03 (1): pinned count = rows + 1). `exception` marks the one NL answer table whose identity is not its first cell (Season first,
+ * `NlAnswerSection.tsx`, an owner exception, R15-388-01 (4)): a `.table-wrap` table with no body row starting in a `td.wide`. Self-contained: Playwright serialises it.
+ */
+export const readPinCensus = (el: Element): PinCensus => {
+  const kind = el.matches('[data-ds-scroll]') ? 'ds' : 'nl';
+  const holder = el.closest('[data-ds-table]') ?? el.querySelector('[data-ds-table]');
+  const table = holder?.getAttribute('data-ds-table') ?? (kind === 'nl' ? 'nl-answer' : '');
+  const t = el.querySelector('table');
+  const stickyLeft = (c: Element): boolean => {
+    const cs = getComputedStyle(c);
+    return cs.position === 'sticky' && cs.left !== 'auto';
+  };
+  const headRows = t && t.tHead ? Array.from(t.tHead.rows) : [];
+  const head = headRows.length > 0 ? headRows[headRows.length - 1] : null;
+  const body = t ? Array.from(t.tBodies).flatMap((b) => Array.from(b.rows)) : [];
+  const pinned = Array.from(el.querySelectorAll('th,td')).filter(stickyLeft).length;
+  return {
+    kind, table, bodyRows: body.length, hasHead: head !== null, headPinned: head !== null && head.cells.length > 0 && stickyLeft(head.cells[0]),
+    bodyPinned: body.filter((r) => r.cells.length > 0 && stickyLeft(r.cells[0])).length, pinned, expected: body.length + (head ? 1 : 0),
+    exception: kind === 'nl' && !body.some((r) => r.cells.length > 0 && r.cells[0].matches('td.wide')),
+  };
+};
+
+/**
+ * Stats Desk's hard expectation, keyed on the page's real viewport width (R15-388-03 (1)): at 760 or less a wide region has a pinned head corner and a pinned first
+ * cell in every body row (pinned count = body rows + 1, never 0); at 761 or more it holds no sticky-left cell. An empty list passes. The NL exception is not a problem
+ * here (the caller records it).
+ */
+export function pinRuleProblems(c: PinCensus, viewportWidth: number): string[] {
+  if (viewportWidth > 760) return c.pinned > 0 ? [`${c.pinned} sticky-left cell(s) at ${viewportWidth}, where the O-1 rule does not apply (expected 0)`] : [];
+  if (c.exception) return [];
+  const problems: string[] = [];
+  if (c.hasHead && !c.headPinned) problems.push('the head corner is not pinned');
+  if (c.bodyPinned !== c.bodyRows) problems.push(`${c.bodyPinned} of ${c.bodyRows} body rows have a pinned first cell`);
+  if (c.pinned !== c.expected) problems.push(`${c.pinned} pinned cells, expected ${c.expected} (body rows + the head corner)`);
+  return problems;
 }

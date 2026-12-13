@@ -196,3 +196,136 @@ all three designs; every confirmed finding passes its probe (V-CA-02 by the pixe
 (e-paint) gate was read as the P4 set of FIX-3b's acceptance; `/seasons/1964` (P4x) is owner item O-2 and stays failing.
 868 tagged rows deleted (recount 0); every DEV-host workspace and the kit deleted. Owner items O-1..O-7 not implemented.
 Owner review file: `issues/open/AFLDB-ISSUE-388-evidence/p5/EYEBALL-20261213.md`. E10 stays open until the owner approves.
+
+### 15.13 Owner's conditional acceptance of PR #69: O-1, O-6, F-V5b-02, merge and DEV deploy (13 Dec 2026)
+
+**The owner's words (13 Dec 2026, verbatim):** quoted in full in issue plan 7j, row "Owner: conditional acceptance (13 Dec
+2026)". In short: O-1 APPROVED for implementation before merge (Stats Desk pinned row identification at 760 px and narrower,
+painted edge in both schemes, long board questions wrap without hiding answers, no C-012 regression); O-2, O-3, O-5, O-7
+DEFERRED to tracked follow-ups (O-7 kept UNCONFIRMED); O-4 DECLINED (captions and Leader values stay); O-6 APPROVED (360 px is
+the minimum supported mobile viewport; standards, docs and regression coverage updated; P5 verified at 360; no claim for
+P1-P4 at 360 without evidence); F-V5b-02 resolved by a wrapped Footy Record square link proven visible, clickable and
+navigating at maximum scroll; O-1 validated at 360, 390, 760, 761, 834, 1440, light and dark; then push, one guarded merge,
+DEV deploy, post-deploy smoke; stop after DEV verification for the admin 21 deactivation. P6 not begun; production excluded.
+
+**Readings (main session, 13 Dec 2026; readings, not owner wording).** (1) Commands: the section 13 list as approved 12 Dec
+governs, plus the owner's merge, DEV deploy (section 9 route: fresh verified backup no older than 12 h, `deploy/sync-dev.ps1`
+assess then execute with `-ExpectedRevision <merged main>`, output never piped, rollback by the established procedure) and
+post-deploy smoke; excluded: production, `lxc`, `wsl`, untagged DB writes, any stored-setting change, creating an admin, P6.
+(2) Exactly one head-SHA-guarded API merge call; any second attempt is the fallback and NOT authorised. (3) Admin 21 stays
+enabled and the owner's; this run plans **no** signed-in step (DEV serves Classic; design evidence is loopback); if one became
+necessary it runs under decision 2 with the census guard first. (4) Post-deploy records are a LOCAL commit on this branch, not
+pushed (they go into the exit-records PR after the deactivation). (5) Deferrals: new or existing issues after a narrow search;
+O-4 recorded DECLINED; P1-P4 at 360 recorded as not verified, a follow-up on ISSUE-388.
+
+**Scope (binding).** O-1 is Stats Desk-scoped: CSS under the `<SD>` root inside `@media (max-width: 760px)`, every selector
+P5-page-scoped (`.ds-page:is(<the eight P5 data-ds-page ids>)`), as the `:2669` rule; no markup change unless CSS cannot
+reach a table, and then only design-only markup read by the Stats Desk presentation. **Stop and report** (scope expansion) if
+O-1 needs a shared component, Classic output or chunk bytes (beyond the accepted P5-E1-LAYOUT), `src/search/`, `src/db/`,
+`src/app/` or `src/lib/`. The reused Classic NL answer tables (`NlAnswerSection`, `.table-wrap`) keep their markup; if the
+probe shows one loses identity at 760 or narrower, a CSS-only pin under the `<SD>` root and `[data-ds-page="search"]
+.ds-p5-nl` is in scope; any other treatment is an owner item.
+
+**Design rules for O-1.** (a) Pinned: the first cell of every row (head corner included) of each P5 `.ds-table` in a
+`[data-ds-scroll]` region (`P5Table`, `SdTable` on the eight pages: search legacy questions and results, qualifying matches,
+match-search results, players, compare career / statistics / match-by-match, match periods and squads, venue matches, board,
+drill-down); in every one the row identity is the first column (`th scope="row"`, `sd-p5-*.tsx`, `PlayersIndex.tsx`,
+`QualifyingMatches.tsx`). `position: sticky; left: 0; z-index: 1`; an opaque background equal to the row's own (hover and
+head states included). (b) Edge: `box-shadow: inset -1px 0 0 var(--text-faint)` (the FIX-3b form; an outer shadow does not
+paint in a collapsed table, review 12.2). (c) Board: the row question wraps (`white-space: normal; overflow-wrap: anywhere`)
+at a bounded width so that at 360 and 390 the window beside it is at least 120 px and at least the widest square, and every
+last-column square lies inside it at maximum scroll; checked with the catalogue's longest question (`GRID_LONG_ROW`) at 360,
+390 and 834 (C-012 lesson). (d) Every other pinned column leaves a window of 120 px or more at 360. (e) 761 px and wider:
+no rule changes, so no sticky cell exists there.
+
+**O-6 coverage.** The P5 capture spec gains a 360 step inside the 390 project (no new Playwright project, so P2-P4 specs and
+frame counts are untouched): per theme, every P5 route instance at 360x780 with the frame saved, page overflow 0, the
+`readPinGeometry`/`pinProblems` checks on every wide region at maximum scroll, and `longRowCheck` at 360 as well as 390 and
+834. The static suite gains the Stats Desk O-1 cases. Docs: issue plan 5.3 and P5 plan section 6 name 360 as the minimum
+supported mobile viewport from P5 on, and say P1-P4 have no 360 evidence beyond the 13 Dec P2 builder probe.
+
+**Steps.** M0 plan review (`afldb-reviewer`). M1 implementation on disjoint files: worker A `stats-desk.css` and
+`tests/site-design.test.ts` (O-1 rules and static cases, red before green); worker B capture spec 360 step and kit
+`vr-probe.cjs` additions (P8 wrapped link, P9 O-1 matrix, (e-paint) on Stats Desk, `edgeOf` reads an inset negative-x shadow,
+F-V5d-01); orchestrator the O-6 docs. Workstation gates: typecheck, focused vitest (section 4 list plus `site-design.test.ts`),
+`lint:gate`, `src/search/` guard empty, 0 deleted Classic lines; local fix commit X. M2 host builds at X, one at a time: base
+(`0c75e90b`), cand, sd, fr, ca (each BUILD_ID new). M3 Classic E1 (as V5a: routes, html all, masked layout/error gate, css-bytes
+delta traced to `stats-desk.css` and declared, styles 798/798, font, overflow). M4 Stats Desk full re-capture (sdcheck, body,
+seo, pw-live with the 360 step, overflow, E3/E4/E6/E9) and probes: P3, P4 with (e-paint), P1a-P1c, P7, P9 at 360, 390, 760,
+761, 834, 1440, light and dark; desktop-unchanged proof at 761, 834, 1440 (no sticky cell; frames against the sd1 frames of
+`2026-12-13-issue388-p5-r4`, differences listed and explained). M5 Footy Record and Club Archive at X: sdcheck, the capture
+spec's 390 project (360 step and e5-scroll), probes P1a-P1c, P3, P4 (e-paint) at 360 light and dark; P8 (F-V5b-02) on fr at
+390 and 360, light and dark. M6 crops, SD contact sheets (rows 1440, 834, 390, 360 in both schemes), hashes; telemetry ledger
+= DB, the 10.2 delete, recount 0; servers stopped; every loopback workspace and the kit deleted. M7 reviewer verdict on the
+after-evidence (grades recorded unchanged; new artifact `PLAN-issue388-site-designs-REVIEW-p5-o1.md`). M8 `afldb-closure`.
+M9 records (7j, resume point, p5 README, `p5/EYEBALL-20261214.md` or dated, `SHA256SUMS`, issues.md, Open Issues table,
+IssuesIndex.md, CHANGELOG, deferral issues, `doc-index`, `doc-check`). M10 end-gate review of the new commits. M11 push,
+verify head/base/checks/mergeability, one guarded merge, verify main. M12 DEV deploy (section 9), checks, smoke. M13 local
+post-deploy records commit; stop.
+
+**Acceptance (O-1, per width and scheme).** At 360 and 390 (and 760 where a region scrolls): on every scrolling P5 region at
+`scrollLeft` 0, `max/2` and `max`: pinned background alpha 1; first, a middle and the last column each wholly visible at some
+scroll position and hit-testable; window >= 120 px; on the board every last-column square inside the window with the long
+question too; (e-paint) PASS (>= 3:1 on >= 90% of pinned rows) in both schemes; page `scrollWidth <= innerWidth`. At 761, 834,
+1440: 0 sticky cells, layout as sd1. Classic: E1 equal (only the declared css-bytes delta). Search: guard empty, NL suites
+pass, NL subtree equal (E4). F-V5b-02: both line boxes of a wrapped square link inside the window and right of the pin;
+`elementFromPoint` at each line centre returns the link; a pointer click on each line navigates to the link's own `href` and
+the drill-down loads. Any FAIL that is not a probe artefact stops the run (report); a new defect at 360 in FR or CA is a
+material new defect (stop).
+
+**Stop path (R13-388-06) on every exit.** Servers stopped, ledger = DB, 10.2 delete, recount 0, workspaces deleted.
+
+#### 15.13a M0 plan review (R15-388-01..11; verdict PASS-WITH-MED; binding over 15.13)
+
+Returns `92` (brief) and `93` (review): 0 CRIT, 0 HIGH, 8 MED, 2 LOW, 1 INFO. Every MED accepted as written in `93`; LOW
+R15-388-09 and -10 taken; R15-388-11 INFO (M7 looks at the row rules under the pin). In short:
+
+- **R15-388-01 (NL tables).** In O-1, decided now: under `<SD> .ds-page[data-ds-page="search"] .ds-p5-nl .table-wrap`, inside
+  the same `(max-width: 760px)` block, pin `tbody td.wide:first-child` and the head corner of a table that has one
+  (`table:has(tbody td.wide:first-child) thead th:first-child`), overriding Classic's `td.wide { min-width: 12rem }` there.
+  The Season-first table (`NlAnswerSection.tsx:529-566`, player third) is not pinned: an **owner exception**, recorded.
+  Regions in the spec's SD 360/390 checks and probe P9 include `.ds-p5-nl .table-wrap`. No markup change; E4 stays green.
+- **R15-388-02 (width mechanism).** Replaces design rules (c) and (d): every pinned cell at 760 and narrower is
+  `white-space: normal; overflow-wrap: anywhere` with an explicit `min-width` and equal `width`, never `max-width`. The board's
+  column head cells wrap too, so a square column is its 9rem floor plus padding (W_s); W_q + W_s <= region clientWidth at 360
+  with window >= max(120, W_s); other tables W_q <= clientWidth at 360 less 120. The arithmetic goes in the CSS comment. P9
+  asserts each pinned column's measured width equals the declared one (0.5 px) at 360 and 390; the long question runs as row 1
+  and as column 3 (`GRID_LONG_COL` or a labelled synthetic head); a labelled synthetic 30-character identity in row 1 of the
+  players, squad and compare tables keeps window >= 120 at 360.
+- **R15-388-03 (360 step).** Hard SD expectations keyed on the real viewport width: at 760 or less every wide region has a pinned
+  head corner and a pinned first cell in every body row; at 761 or more none. The 360 step asserts `innerWidth === 360`, names
+  files `360x780`, uses its own record keys (`e5-scroll-360`, `long-row` `360`); 390 records and frame counts unchanged against
+  r4. Pin checks and scrolled shots at 360 and 390 in light and dark. Skips (shell geometry: no 360 reference) recorded per
+  route. More than 12 wide regions fails. Same-build CSSOM negative control (O-1 rules disabled: P9 and (e-paint) FAIL on sd at
+  360, then PASS). Static cases as listed in `93`, each red before green.
+- **R15-388-04 (placeholder at 360).** The 360 step measures `readConfiguredPlaceholders`/`measurePlaceholders` on all three
+  designs. By the stylesheet's arithmetic the longest configured placeholder is cut in Stats Desk below about 381 px (and by
+  the 12 Dec E9 margins, fr 3.0 px and ca 2.0 px at 390, probably in Footy Record and Club Archive too). **Owner question
+  before M2**: accept as a recorded exception to the 360 claim, or name a change (no font under 12 px, no string change under
+  this approval). Without an answer the records say "P5 verified at 360 except E9 placeholder fit" and step 8 is not satisfied.
+- **R15-388-05 (P8).** As written in `93`: a wrapped link (`getClientRects().length >= 2`) visible at `scrollLeft = max` is a
+  precondition (another solved instance, else a labelled synthetic name; zero wrapped links is NOT RUN, never PASS); each
+  client rect inside pinRight..regionRight; `elementFromPoint` at each rect's centre; a `page.mouse.click` at each line's centre
+  on a fresh, re-scrolled page; destination = the link's own `href` (`?g=<token>&cell=r-c`), the drill-down heading
+  `<row> × <column>`, the square marked open with `aria-current="true"`, the list holding the link's text. The destination is
+  the square's drill-down, not a player profile; the owner file says so.
+- **R15-388-06 (FR/CA).** Admissibility gate: `git diff --name-only e8ce9d75 X -- src/` lists only `stats-desk.css` and every
+  added selector starts at `<SD>`; else FR and CA are re-captured in full. Existing FR/CA sheets keep their own labels (fr1
+  `01d8677a`, ca2 `e8ce9d75`). One 360 supplement sheet per design for FR and CA, hashed; M7 reads them at native
+  resolution, else FR/CA at 360 are `VISUAL: UNVERIFIED`.
+- **R15-388-07 (merge and DEV).** Before the merge call `git diff --name-only X <PR head> -- src/` empty; after it the merge
+  tree equals the PR head tree, beside `ls-remote` and the API. M12 as written in `93` (section 9 items 1-3 in full; BUILD_ID
+  and worker health; anonymous Classic smoke of the eight P5 routes at 390 and 1440 with frames, overflow 0, `h1` equal; a
+  per-worker count witness that the served design stylesheet holds the O-1 selector; no `/search?q=` load unless tagged and
+  ledgered; cluster count deltas 0). The report says the O-1 behaviour was not viewed on DEV (`VISUAL: UNVERIFIED` there);
+  the owner action offers an admin-preview look at `/players` and `/grid-solver` in Stats Desk at phone width before the
+  deactivation. Step 8 is recorded satisfied only if no exception stands.
+- **R15-388-08 (docs wording).** Every record that mentions 360 says: "Phases P1-P4 have no 360 px evidence of any kind and are
+  not claimed at 360 (a tracked follow-up on ISSUE-388). Before this run the only 360 measurement was probe P2 of the 13 Dec
+  visual review, an observation on the P5 grid-solver builder."
+- **R15-388-09/-10 (LOW, taken).** P9 compares the pinned cell's colour with the effective background of the next unpinned
+  cell (body, head, hover, both schemes). `/players` is `SdDataTable`. `edgeOf` reads "an inset shadow with a negative x
+  offset on a sticky cell" and still skips the open-square marker. Focus from the right on the sd board: observation.
+
+**Order change.** M1 runs now. The run stops after M1 (fix commit X local, workstation gates green) and returns to the main
+session with the R15-388-04 owner question; M2 starts only after the answer.

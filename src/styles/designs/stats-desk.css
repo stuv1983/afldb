@@ -2715,3 +2715,97 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   color: var(--text-muted);
   opacity: 1;
 }
+
+/* O-1 (AFLDB-ISSUE-388 P5, plan 15.13 and 15.13a R15-388-01 and -02): at 760px and narrower the first cell of every row (the head
+   corner included) of every P5 `.ds-table` in a scroll region is pinned, so a wide table never loses the row it is reading. Nothing
+   here applies at 761px and wider, so no sticky cell exists there. Every selector starts at the wrapper and at the eight P5 page
+   ids (as the 761px wrap rule above), so no other page or design moves. The row identity is the first cell on every one of those
+   tables (`th scope="row"`; the NL answer tables, a `td.wide`); the tables sit on `--bg` (the body) and their head cells on
+   `--bg-subtle` (`.ds-main thead th`), so a pinned cell takes the background of the cell beside it, `--bg-hover` under the row hover.
+   Edge: `inset -1px 0 0 var(--text-faint)`, drawn INSIDE the cell because an outer shadow does not paint on a cell of a
+   `border-collapse: collapse` table (review 12.2, the Club Archive FIX-3b form); `--text-faint` is about 5:1 on --bg, --bg-subtle,
+   --bg-raised and --bg-hover in the light and both dark blocks (the O-1 (e) case computes it).
+   Width (R15-388-02): a pinned cell wraps (`white-space: normal; overflow-wrap: anywhere`) at an explicit `min-width` with an equal
+   `width`, never `max-width` (which does not bound a table column). `overflow-wrap: anywhere` lowers the cell's min-content to one
+   character, so the column is exactly that width. Arithmetic, root font size 16px, `* { box-sizing: border-box }`
+   (globals.css:124), so a cell's width is its OUTER width with the 2 x 10px padding (`:1433`) inside it and no side border (a
+   collapsed cell carries only border-bottom):
+     region clientWidth at 360 = 360 - main padding 2 x 16 (`.ds-main`, `:699`) - region border 2 x 1 (`.ds-table-scroll`, `:1420`)
+       = 326 (390 measured 356 = 390 - 34, the same sum).
+     other tables: W = 9rem = 144px (content 124px); window = 326 - 144 = 182px, at least 120.
+     board: W_s, a square column, = `td.ds-p5-sq` min-width 9rem = 144px (the column heads wrap with the same floor below, and the
+       squares break anywhere, so no content widens it); the row question W_q = 10rem = 160px; W_q + W_s = 304 <= 326 (22px
+       spare); window = 326 - 160 = 166px, at least max(120, W_s) = 144, so the last square column (144px) lies wholly inside the
+       window at maximum scroll. At 390: window 356 - 160 = 196px. The table is 160 + 3 x 144 = 592px, so it scrolls at 360 and 390.
+     NL answer tables: `.table-wrap` has no side border (globals.css:411-414), so 328px; cells take `.ds-main`'s 8px 12px padding
+       (`:750-753`), so 9rem is a 120px content width; window = 328 - 144 = 184px. They override Classic's `td.wide { min-width: 12rem }`
+       (globals.css:515: 192px, which would leave 328 - 192 = 136px less the padding = 112px of window at most) for the pinned cell only.
+   The one NL table with no `td.wide` first cell (`NlAnswerSection.tsx:524-560`, Season first, the player third) is not pinned: an
+   owner exception recorded in 15.13a R15-388-01. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) [data-ds-scroll] .ds-table tbody tr > :first-child,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) [data-ds-scroll] .ds-table thead tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) [data-ds-scroll] .ds-table tbody tr > :first-child {
+    background: var(--bg);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) [data-ds-scroll] .ds-table tbody tr:hover > :first-child {
+    background: var(--bg-hover);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) [data-ds-scroll] .ds-table thead tr > :first-child {
+    background: var(--bg-subtle);
+  }
+
+  /* The board: the row question is 10rem (W_q), the column heads wrap on the square floor (W_s) and the squares break anywhere. */
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table-block[data-ds-table="board"] [data-ds-scroll] .ds-table tbody tr > :first-child,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table-block[data-ds-table="board"] [data-ds-scroll] .ds-table thead tr > :first-child {
+    min-width: 10rem;
+    width: 10rem;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table-block[data-ds-table="board"] .ds-table thead th:not(:first-child) {
+    min-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table-block[data-ds-table="board"] .ds-table td.ds-p5-sq {
+    overflow-wrap: anywhere;
+  }
+
+  /* The reused NL answer tables (`.table-wrap`): pin the `td.wide` first cell and the head corner of a table that has one. */
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-nl .table-wrap tbody td.wide:first-child,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-nl .table-wrap table:has(tbody td.wide:first-child) thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-nl .table-wrap tbody td.wide:first-child {
+    background: var(--bg);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-nl .table-wrap tbody tr:hover > td.wide:first-child {
+    background: var(--bg-hover);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-nl .table-wrap table:has(tbody td.wide:first-child) thead th:first-child {
+    background: var(--bg-subtle);
+  }
+}
