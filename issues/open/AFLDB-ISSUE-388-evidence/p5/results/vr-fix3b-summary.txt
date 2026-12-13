@@ -1,0 +1,89 @@
+ISSUE-388 P5 FIX-3b step 1 gate: (e-paint) in vr-probe.cjs P4 and P4x, 13 Dec 2026 (correction 8)
+Kit /mnt/ssd/afldb-i388-p5-kit stamp 20261212T2156Z; fr1 MLsTpjFqhTcg0aRKhpuVf and ca1 YY6GlFKxOoCv4jmHL1GSK at 01d8677a (CSS as built, NOT yet changed); vr-probe.cjs sha256 1f236c14f9812d3aac24fe265904b57bb2588a83b5aeaaee138281b133a6fd80
+Run 1 (probe sha d45476b0...): spec window floor(d)-2..+1, size tolerance 1.5: fr1 PASS (1.0) on every region; ca1 FAIL (0 to 0.11) on every region; a few regions N/A for size (Chromium rounds a fractional clip OUT: region at left 29.8 width 330 came back 332 wide; a region 1011.44 high came back 1013). Run 2 (probe sha 1f236c14...): tolerance 3, window floor(d)-2..+2, spec-window best recorded beside as spec=. Run 2 is the evidence below; no N/A for size remains. Both runs: planned loads 0, search-count --since equal (ledger 0 = DB 0), untagged 0, health 0, references 0.
+Reading: (e-paint) PASS = some crop column holds a colour 3:1 or more against the pinned cell background on at least 90% of the pixel rows of the pinned body cells. Value shown: best column fraction @ column, d = pinRight - regionLeft.
+
+Counts (scrolling regions, max scroll, both schemes): fr1 36 PASS, 0 FAIL, 0 N/A; ca1 114 FAIL, 0 PASS, 0 N/A (P4 plus P4x season-1964: 40 scrolling regions x 2 schemes included).
+##### fr1 (P4)
+== out/probe-results.fr1.json keys 32
+P4|compare-modern|390|light PASS r1:PASS(1@127 d=127 img=358x316/358x315.06 spec=1) | r2:PASS(1@96 d=95.81 img=358x316/358x315.06 spec=1) | r3:PASS(1@112 d=112 img=358x1941/358x1939.94 spec=1)
+P4|compare-modern|390|dark PASS r1:PASS(1@127 d=127 img=358x316/358x315.06 spec=1) | r2:PASS(1@96 d=95.81 img=358x316/358x315.06 spec=1) | r3:PASS(1@112 d=112 img=358x1941/358x1939.94 spec=1)
+P4|compare-modern|834|light PASS r3:PASS(1@112 d=112 img=784x1941/783.97x1939.94 spec=1)
+P4|compare-modern|834|dark PASS r3:PASS(1@112 d=112 img=784x1941/783.97x1939.94 spec=1)
+P4|compare-pre1965|390|light PASS r1:PASS(1@127 d=127 img=358x316/358x315.06 spec=1) | r2:PASS(1@113 d=113 img=358x1128/358x1127.5 spec=1)
+P4|compare-pre1965|390|dark PASS r1:PASS(1@127 d=127 img=358x316/358x315.06 spec=1) | r2:PASS(1@113 d=113 img=358x1128/358x1127.5 spec=1)
+P4|compare-pre1965|834|light PASS r2:PASS(1@113 d=113 img=784x1128/783.97x1127.5 spec=1)
+P4|compare-pre1965|834|dark PASS r2:PASS(1@113 d=113 img=784x1128/783.97x1127.5 spec=1)
+P4|grid-solved|390|light PASS r1:PASS(1@120 d=120 img=358x340/358x339.23 spec=1) | r2:PASS(1@151 d=151 img=358x1013/358x1011.44 spec=1)
+P4|grid-solved|390|dark PASS r1:PASS(1@120 d=120 img=358x340/358x339.23 spec=1) | r2:PASS(1@151 d=151 img=358x1013/358x1011.44 spec=1)
+P4|grid-solved|834|light N/A 
+P4|grid-solved|834|dark N/A 
+P4|players-default|390|light FAIL r1:PASS(1@148 d=148 img=358x1979/358x1978.63 spec=1)
+P4|players-default|390|dark FAIL r1:PASS(1@148 d=148 img=358x1979/358x1978.63 spec=1)
+P4|players-default|834|light PASS r1:PASS(1@148 d=148 img=784x1980/783.97x1978.63 spec=1)
+P4|players-default|834|dark PASS r1:PASS(1@148 d=148 img=784x1980/783.97x1978.63 spec=1)
+P4|match-16726-bv-full|390|light PASS r1:PASS(1@91 d=91 img=358x123/358x121.63 spec=1) | r2:PASS(1@144 d=144 img=358x936/358x934.06 spec=1) | r3:PASS(1@191 d=191 img=358x935/358x934.06 spec=1)
+P4|match-16726-bv-full|390|dark PASS r1:PASS(1@91 d=91 img=358x123/358x121.63 spec=1) | r2:PASS(1@144 d=144 img=358x936/358x934.06 spec=1) | r3:PASS(1@191 d=191 img=358x935/358x934.06 spec=1)
+P4|match-16726-bv-full|834|light N/A 
+P4|match-16726-bv-full|834|dark N/A 
+P4|ms-example-1|390|light PASS r1:PASS(1@112 d=112 img=358x1979/358x1978.63 spec=1)
+P4|ms-example-1|390|dark PASS r1:PASS(1@112 d=112 img=358x1979/358x1978.63 spec=1)
+P4|ms-example-1|834|light PASS r1:PASS(1@112 d=112 img=784x1980/783.97x1978.63 spec=1)
+P4|ms-example-1|834|dark PASS r1:PASS(1@112 d=112 img=784x1980/783.97x1978.63 spec=1)
+P4|qm-rows-geelong|390|light PASS r1:PASS(1@77 d=77 img=358x1089/358x1088.81 spec=1)
+P4|qm-rows-geelong|390|dark PASS r1:PASS(1@77 d=77 img=358x1089/358x1088.81 spec=1)
+P4|qm-rows-geelong|834|light N/A 
+P4|qm-rows-geelong|834|dark N/A 
+P4|venue-mcg-p1|390|light PASS r1:PASS(1@112 d=112 img=358x3914/358x3913 spec=1)
+P4|venue-mcg-p1|390|dark PASS r1:PASS(1@112 d=112 img=358x3914/358x3913 spec=1)
+P4|venue-mcg-p1|834|light N/A 
+P4|venue-mcg-p1|834|dark N/A 
+
+##### ca1 (P4 and P4x)
+== out/probe-results.ca1.json keys 34
+P4|compare-modern|390|light FAIL r1:FAIL(0@136 d=138.59 img=358x339/358x338.53 spec=0) | r2:FAIL(0@94 d=96.08 img=358x339/358x338.53 spec=0) | r3:FAIL(0.07@123 d=121.59 img=332x2129/330.41x2127.47 spec=0)
+P4|compare-modern|390|dark FAIL r1:FAIL(0@136 d=138.59 img=358x339/358x338.53 spec=0) | r2:FAIL(0@94 d=96.08 img=358x339/358x338.53 spec=0) | r3:FAIL(0.09@122 d=121.59 img=332x2129/330.41x2127.47 spec=0.09)
+P4|compare-modern|834|light FAIL r3:FAIL(0.05@123 d=121.6 img=758x3209/756.38x3207.47 spec=0.02)
+P4|compare-modern|834|dark FAIL r3:FAIL(0.05@123 d=121.6 img=758x3209/756.38x3207.47 spec=0.04)
+P4|compare-pre1965|390|light FAIL r1:FAIL(0@136 d=138.59 img=358x339/358x338.53 spec=0) | r2:FAIL(0.07@122 d=121.59 img=332x1248/330.41x1247 spec=0.07)
+P4|compare-pre1965|390|dark FAIL r1:FAIL(0@136 d=138.59 img=358x339/358x338.53 spec=0) | r2:FAIL(0.07@122 d=121.59 img=332x1248/330.41x1247 spec=0.07)
+P4|compare-pre1965|834|light FAIL r2:FAIL(0.06@122 d=121.6 img=758x1413/756.38x1412 spec=0.06)
+P4|compare-pre1965|834|dark FAIL r2:FAIL(0.07@122 d=121.6 img=758x1413/756.38x1412 spec=0.07)
+P4|grid-solved|390|light FAIL r1:FAIL(0.06@147 d=145 img=358x321/358x319.28 spec=0.05) | r2:FAIL(0.1@161 d=160.59 img=358x1106/358x1105.22 spec=0.1)
+P4|grid-solved|390|dark FAIL r1:FAIL(0.06@147 d=145 img=358x321/358x319.28 spec=0.05) | r2:FAIL(0.11@161 d=160.59 img=358x1106/358x1105.22 spec=0.11)
+P4|grid-solved|834|light N/A 
+P4|grid-solved|834|dark N/A 
+P4|players-default|390|light FAIL r1:FAIL(0.05@161 d=159.59 img=358x2171/358x2170.06 spec=0.03)
+P4|players-default|390|dark FAIL r1:FAIL(0.07@161 d=159.59 img=358x2171/358x2170.06 spec=0.03)
+P4|players-default|834|light N/A 
+P4|players-default|834|dark N/A 
+P4|match-16726-bv-full|390|light FAIL r1:FAIL(0.01@98 d=100.59 img=358x127/358x125.56 spec=0.01) | r2:FAIL(0@148 d=150.59 img=358x1021/358x1020.03 spec=0) | r3:FAIL(0.01@208 d=207.59 img=358x1021/358x1020.03 spec=0.01)
+P4|match-16726-bv-full|390|dark FAIL r1:FAIL(0.01@98 d=100.59 img=358x127/358x125.56 spec=0.01) | r2:FAIL(0@148 d=150.59 img=358x1021/358x1020.03 spec=0) | r3:FAIL(0.02@209 d=207.59 img=358x1021/358x1020.03 spec=0.01)
+P4|match-16726-bv-full|834|light N/A 
+P4|match-16726-bv-full|834|dark N/A 
+P4|ms-example-1|390|light FAIL r1:FAIL(0.07@123 d=121.59 img=358x2365/358x2363.81 spec=0.04)
+P4|ms-example-1|390|dark FAIL r1:FAIL(0.11@123 d=121.59 img=358x2365/358x2363.81 spec=0.04)
+P4|ms-example-1|834|light FAIL r1:FAIL(0@119 d=121.59 img=784x3590/783.97x3589.19 spec=0)
+P4|ms-example-1|834|dark FAIL r1:FAIL(0@119 d=121.59 img=784x3590/783.97x3589.19 spec=0)
+P4|qm-rows-geelong|390|light FAIL r1:FAIL(0.03@87 d=85.59 img=358x1296/358x1295.03 spec=0.01)
+P4|qm-rows-geelong|390|dark FAIL r1:FAIL(0.03@86 d=85.59 img=358x1296/358x1295.03 spec=0.03)
+P4|qm-rows-geelong|834|light N/A 
+P4|qm-rows-geelong|834|dark N/A 
+P4|venue-mcg-p1|390|light FAIL r1:FAIL(0.07@123 d=122.59 img=358x4688/358x4687.25 spec=0.07)
+P4|venue-mcg-p1|390|dark FAIL r1:FAIL(0.1@123 d=122.59 img=358x4688/358x4687.25 spec=0.1)
+P4|venue-mcg-p1|834|light N/A 
+P4|venue-mcg-p1|834|dark N/A 
+P4x|season-1964|390|light FAIL r1:FAIL(0.09@144 d=143.59 img=332x553/330.41x551.5 spec=0.09) | r2:FAIL(0.05@115 d=113.59 img=332x320/330.41x319.19 spec=0.03) | r3:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r4:FAIL(0@112 d=114.59 img=332x321/330.41x319.19 spec=0) | r5:FAIL(0.01@144 d=143.59 img=332x552/330.41x551.5 spec=0.01) | r6:FAIL(0.08@110 d=109.59 img=332x320/330.41x319.19 spec=0.08) | r7:FAIL(0.01@144 d=143.59 img=332x552/330.41x551.5 spec=0.01) | r8:FAIL(0.01@111 d=110.59 img=332x320/330.41x319.19 spec=0.01) | r9:FAIL(0.1@144 d=143.59 img=332x553/330.41x551.5 spec=0.1) | r10:FAIL(0@116 d=118.59 img=332x320/330.41x319.19 spec=0) | r11:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r12:FAIL(0.08@120 d=118.59 img=332x320/330.41x319.19 spec=0.07) | r13:FAIL(0.01@144 d=143.59 img=332x553/330.41x551.5 spec=0.01) | r14:FAIL(0.08@120 d=119.59 img=332x320/330.41x319.19 spec=0.08) | r15:FAIL(0.1@144 d=143.59 img=332x552/330.41x551.5 spec=0.1) | r16:FAIL(0@109 d=111.59 img=332x320/330.41x319.19 spec=0) | r17:FAIL(0.01@144 d=143.59 img=332x552/330.41x551.5 spec=0.01) | r18:FAIL(0.05@120 d=119.59 img=332x320/330.41x319.19 spec=0.05) | r19:FAIL(0.08@144 d=143.59 img=332x553/330.41x551.5 spec=0.08) | r20:FAIL(0.11@121 d=119.59 img=332x320/330.41x319.19 spec=0.08) | r21:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r22:FAIL(0.02@106 d=105.59 img=332x321/330.41x319.19 spec=0.02) | r23:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r24:FAIL(0.01@112 d=111.59 img=332x320/330.41x319.19 spec=0.01) | r25:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r26:FAIL(0.08@115 d=113.59 img=332x320/330.41x319.19 spec=0.02) | r27:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r28:FAIL(0.02@116 d=114.59 img=332x320/330.41x319.19 spec=0) | r29:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r30:FAIL(0.09@109 d=107.59 img=332x320/330.41x319.19 spec=0.03) | r31:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r32:FAIL(0.08@110 d=109.59 img=332x321/330.41x319.19 spec=0.08) | r33:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r34:FAIL(0@115 d=117.59 img=332x320/330.41x319.19 spec=0) | r35:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r36:FAIL(0.01@118 d=117.59 img=332x320/330.41x319.19 spec=0.01) | r37:FAIL(0.19@120 d=118.59 img=332x134/330.41x133.31 spec=0.01) | r38:FAIL(0.07@121 d=120.59 img=332x88/330.41x86.84 spec=0.07) | r39:FAIL(0.09@122 d=121.59 img=332x88/330.41x86.84 spec=0.09) | r40:FAIL(0@176 d=178.09 img=358x553/358x552 spec=0)
+P4x|season-1964|390|dark FAIL r1:FAIL(0.11@144 d=143.59 img=332x553/330.41x551.5 spec=0.11) | r2:FAIL(0.08@114 d=113.59 img=332x320/330.41x319.19 spec=0.08) | r3:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r4:FAIL(0@112 d=114.59 img=332x321/330.41x319.19 spec=0) | r5:FAIL(0.04@144 d=143.59 img=332x552/330.41x551.5 spec=0.04) | r6:FAIL(0.09@110 d=109.59 img=332x320/330.41x319.19 spec=0.09) | r7:FAIL(0.03@144 d=143.59 img=332x552/330.41x551.5 spec=0.03) | r8:FAIL(0.01@111 d=110.59 img=332x320/330.41x319.19 spec=0.01) | r9:FAIL(0.11@144 d=143.59 img=332x553/330.41x551.5 spec=0.11) | r10:FAIL(0@116 d=118.59 img=332x320/330.41x319.19 spec=0) | r11:FAIL(0.02@144 d=143.59 img=332x553/330.41x551.5 spec=0.02) | r12:FAIL(0.11@120 d=118.59 img=332x320/330.41x319.19 spec=0.07) | r13:FAIL(0.03@144 d=143.59 img=332x553/330.41x551.5 spec=0.03) | r14:FAIL(0.1@120 d=119.59 img=332x320/330.41x319.19 spec=0.1) | r15:FAIL(0.13@144 d=143.59 img=332x552/330.41x551.5 spec=0.13) | r16:FAIL(0@109 d=111.59 img=332x320/330.41x319.19 spec=0) | r17:FAIL(0.02@144 d=143.59 img=332x552/330.41x551.5 spec=0.02) | r18:FAIL(0.1@120 d=119.59 img=332x320/330.41x319.19 spec=0.1) | r19:FAIL(0.11@144 d=143.59 img=332x553/330.41x551.5 spec=0.11) | r20:FAIL(0.12@121 d=119.59 img=332x320/330.41x319.19 spec=0.11) | r21:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r22:FAIL(0.03@106 d=105.59 img=332x321/330.41x319.19 spec=0.03) | r23:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r24:FAIL(0.01@112 d=111.59 img=332x320/330.41x319.19 spec=0.01) | r25:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r26:FAIL(0.08@115 d=113.59 img=332x320/330.41x319.19 spec=0.02) | r27:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r28:FAIL(0.03@116 d=114.59 img=332x320/330.41x319.19 spec=0) | r29:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r30:FAIL(0.1@109 d=107.59 img=332x320/330.41x319.19 spec=0.07) | r31:FAIL(0@141 d=143.59 img=332x553/330.41x551.5 spec=0) | r32:FAIL(0.11@110 d=109.59 img=332x321/330.41x319.19 spec=0.11) | r33:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r34:FAIL(0@115 d=117.59 img=332x320/330.41x319.19 spec=0) | r35:FAIL(0@141 d=143.59 img=332x552/330.41x551.5 spec=0) | r36:FAIL(0.02@119 d=117.59 img=332x320/330.41x319.19 spec=0.01) | r37:FAIL(0.19@120 d=118.59 img=332x134/330.41x133.31 spec=0.03) | r38:FAIL(0.2@121 d=120.59 img=332x88/330.41x86.84 spec=0.2) | r39:FAIL(0.16@122 d=121.59 img=332x88/330.41x86.84 spec=0.16) | r40:FAIL(0@176 d=178.09 img=358x553/358x552 spec=0)
+
+##### pixel columns at the pinned edge, compare-modern 390, region 1 (best-effort evidence of what is painted)
+ca1 P4|compare-modern|390|light d=138.59 136:frac0 median-ratio1 rgb[247,242,230]  137:frac0 median-ratio1 rgb[247,242,230]  138:frac0 median-ratio1 rgb[247,242,230]  139:frac0 median-ratio1 rgb[247,242,230]  140:frac0 median-ratio1 rgb[247,242,230]
+ca1 P4|compare-modern|390|dark d=138.59 136:frac0 median-ratio1 rgb[38,33,26]  137:frac0 median-ratio1 rgb[38,33,26]  138:frac0 median-ratio1 rgb[38,33,26]  139:frac0 median-ratio1 rgb[38,33,26]  140:frac0 median-ratio1 rgb[38,33,26]
+fr1 P4|compare-modern|390|light d=127 125:frac0 median-ratio1 rgb[246,241,231]  126:frac0 median-ratio1 rgb[246,241,231]  127:frac1 median-ratio6.66 rgb[90,84,74]  128:frac0 median-ratio1 rgb[246,241,231]  129:frac0 median-ratio1 rgb[246,241,231]
+fr1 P4|compare-modern|390|dark d=127 125:frac0 median-ratio1 rgb[20,18,15]  126:frac0 median-ratio1 rgb[20,18,15]  127:frac1 median-ratio6.71 rgb[163,154,136]  128:frac0 median-ratio1 rgb[20,18,15]  129:frac0 median-ratio1 rgb[20,18,15]
+
+##### computed-style rule (e) beside it, same states
+ca1 P4|compare-modern|390|light (e)=PASS minRatioPinned=5.95 kinds={"shadow":8}
+ca1 P4|compare-modern|390|dark (e)=PASS minRatioPinned=5.76 kinds={"shadow":8}
+fr1 P4|compare-modern|390|light (e)=PASS minRatioPinned=6.66 kinds={"shadow":8}
+fr1 P4|compare-modern|390|dark (e)=PASS minRatioPinned=6.71 kinds={"shadow":8}

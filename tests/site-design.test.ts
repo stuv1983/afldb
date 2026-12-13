@@ -1156,6 +1156,12 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     for (const hit of edge) {
       const token = /var\((--[\w-]+)\)\s*$/.exec(hit.decls['box-shadow'])?.[1];
       expect(token, `${design}: the edge colour of "${hit.selector}" is a token`).toBeTruthy();
+      if (design === 'club-archive') {
+        // FIX-3b (V-CA-02): its tables are border-collapse: collapse, where an OUTER 1px shadow on the pinned cell was measured as declared but not painted (vr-probe (e-paint),
+        // 13 Dec 2026), so the edge is drawn INSIDE the pinned cell's own box: an inset shadow with a negative x offset.
+        expect(hit.decls['box-shadow'], `${design}: "${hit.selector}" draws its edge as an inset shadow with a negative x offset`)
+          .toMatch(/^inset\s+-\d*\.?\d+px\s+0(?:px)?\s+0(?:px)?\s+var\(--[\w-]+\)\s*$/);
+      }
       for (const [scheme, tokens] of schemes) {
         for (const bg of SD_EDGE_BACKGROUNDS) {
           expect(tokens[token as string], `${design} ${scheme}: ${token} is declared`).toBeTruthy();

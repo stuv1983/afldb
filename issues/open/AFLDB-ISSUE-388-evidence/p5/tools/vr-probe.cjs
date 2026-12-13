@@ -228,6 +228,42 @@ function LIB() {
     }
     return out;
   };
+  // Correction 8 (plan section 12.2 FIX-3b step 1, 13 Dec 2026): (e-paint) reads PIXELS. Rule (e) above reads computed style only (edgeOf), so it cannot tell a painted edge from a declared one.
+  // paintGeom: the pinned (last pinned column) body cells' pixel row ranges inside the region's border box, taken AFTER the region shot at max; paintScan decodes that shot in the page (canvas,
+  // no library) and looks in crop columns floor(pinRight - regionLeft) - 2 .. +1 (+2 as well, see paintScan) for a column whose colour is 3:1 or more against the pinned cell's background on at least 90% of those pixel rows.
+  V.paintGeom = (ref) => {
+    const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); if (!P) return { pinned: 0, rows: [] };
+    const stickyCols = new Set(); for (const r of P.body) for (const c of r.cells) if (stickyLeft(c)) stickyCols.add(c.cellIndex);
+    if (!stickyCols.size) return { pinned: 0, rows: [] };
+    const k = Math.max(...stickyCols); const rr = R.getBoundingClientRect(); const rows = [];
+    for (const r of P.body) {
+      const c = r.cells[k]; if (!c || !stickyLeft(c)) continue; const b = c.getBoundingClientRect();
+      const y0 = Math.max(0, Math.ceil(b.top - rr.top)); const y1 = Math.min(Math.floor(rr.height), Math.floor(b.bottom - rr.top)); if (y1 <= y0) continue;
+      rows.push({ y0, y1, bg: effBg(c).rgb });
+    }
+    return { pinned: stickyCols.size, k, d: R2(m.pinRight - rr.left), width: R2(rr.width), height: R2(rr.height), rows };
+  };
+  V.paintScan = async (b64, gm) => {
+    const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i += 1) u[i] = bin.charCodeAt(i);
+    const bmp = await createImageBitmap(new Blob([u], { type: 'image/png' }), { colorSpaceConversion: 'none' });
+    const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height; const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(bmp, 0, 0);
+    // Chromium rounds a fractional clip OUT (first run: a region at left 29.8 and width 330 came back 332 wide), so the image origin can sit up to 1 px left of the border box and the size
+    // may differ by up to 3 px: tolerance 3, and the scan window is the spec's four columns plus ONE more (floor(d) + 2); the spec's four-column best is recorded beside it (specBestFrac).
+    const sizeOk = Math.abs(bmp.width - gm.width) <= 3 && Math.abs(bmp.height - gm.height) <= 3;
+    const c0 = Math.floor(gm.d) - 2; const cols = []; let total = 0; for (const r of gm.rows) total += r.y1 - r.y0;
+    const midY = Math.min(bmp.height - 1, gm.rows.length ? gm.rows[Math.floor(gm.rows.length / 2)].y0 + 2 : 0);
+    for (let col = c0; col <= c0 + 4; col += 1) {
+      if (col < 0 || col >= bmp.width) continue;
+      const strip = cx.getImageData(col, 0, 1, bmp.height).data; let hit = 0; const ratios = [];
+      for (const r of gm.rows) for (let y = r.y0; y < r.y1 && y < bmp.height; y += 1) {
+        const px = [strip[y * 4], strip[y * 4 + 1], strip[y * 4 + 2], 1]; const q = ratio(px, r.bg); ratios.push(q); if (q >= 3) hit += 1;
+      }
+      ratios.sort((a, b) => a - b);
+      cols.push({ col, frac: total ? R2(hit / total) : 0, medianRatio: ratios.length ? R2(ratios[Math.floor(ratios.length / 2)]) : null, midRgb: [strip[midY * 4], strip[midY * 4 + 1], strip[midY * 4 + 2]] });
+    }
+    const best = cols.reduce((a, b) => (!a || b.frac > a.frac ? b : a), null); const spec = cols.filter((x) => x.col <= c0 + 3).reduce((a, b) => (!a || b.frac > a.frac ? b : a), null);
+    return { verdict: !sizeOk ? 'N/A' : best && best.frac >= 0.9 ? 'PASS' : 'FAIL', specBestFrac: spec ? spec.frac : null, specBestCol: spec ? spec.col : null, sizeOk, imgW: bmp.width, imgH: bmp.height, geomW: gm.width, geomH: gm.height, d: gm.d, pinnedRows: gm.rows.length, pixelRows: total, bestCol: best ? best.col : null, bestFrac: best ? best.frac : null, cols };
+  };
   V.hit = (ref, cap) => {
     const R = regionByRef(ref); const m = geom(R); const P = tableParts(R); const sy = window.scrollY; const out = { checked: 0, fail: 0, rowsChecked: 0, rowsTotal: P ? P.body.length : 0, examples: [] };
     if (!P) return out;
@@ -399,8 +435,17 @@ async function regionShot(page, ref, names, opt = {}) {
       buf = await page.screenshot({ fullPage: true, clip: { x, y, width: Math.min(sc.w - x, b.width), height: Math.min(sc.ht - y, b.height) }, animations: 'disabled', caret: 'hide', timeout: 30000 });
       notes.push(`shot ${names[0]}: element screenshot timed out, saved by page clip`);
     }
+    if (opt.raw) return buf; // correction 8: (e-paint) wants the buffer, not a saved file
     return names.map((n) => save(n, buf));
   } catch (e) { notes.push(`shot ${names[0]}: ${String(e.message).split('\n')[0].slice(0, 120)}`); return null; }
+}
+// Correction 8 (plan section 12.2 FIX-3b step 1): (e-paint), recorded beside (e), never replacing it. Shot at the current (max) scroll, THEN geometry, then the in-page pixel scan.
+async function paintCheck(page, ref, tag) {
+  const buf = await regionShot(page, ref, [`ePaint-${tag}`], { raw: true });
+  if (!buf) return { verdict: 'N/A', note: 'no shot' };
+  const gm = await call(page, 'paintGeom', ref);
+  if (!gm.pinned || !gm.rows.length) return { verdict: 'N/A', pinned: gm.pinned, note: 'no pinned body cell' };
+  return call(page, 'paintScan', buf.toString('base64'), gm);
 }
 async function selShot(page, sel, names, pad) {
   try {
@@ -573,9 +618,11 @@ async function regionsPass(page, probe, vp, scheme, routeName, o) {
       scrolling += 1;
       for (const at of ['0', 'mid', 'max']) {
         await call(page, 'setScroll', ref, at === '0' ? 0 : at); await sleep(page);
-        const a = await call(page, 'audit', ref); const h = await call(page, 'hit', ref, 120); const v = judgeAudit(a, h, at === 'max'); merge(verdicts, v);
+        const a = await call(page, 'audit', ref); const h = await call(page, 'hit', ref, 120); const v = judgeAudit(a, h, at === 'max'); let paint = null;
+        if (o.paint && at === 'max') { await call(page, 'vcenter', ref); paint = await paintCheck(page, ref, `${routeName}-r${i + 1}__${build}__${vp.width}__${scheme}`); v.ePaint = paint.verdict; }
+        merge(verdicts, v);
         if (a.hasTable) { bIn.push(a.tooWideInner.length === 0); if (at === 'max') cIn.push(a.last.okInner); }
-        R.states.push({ at, audit: a, hit: h, verdicts: v });
+        R.states.push({ at, audit: a, hit: h, verdicts: v, paint });
         if (o.stateShots && imgDone < 6) { await call(page, 'vcenter', ref); await regionShot(page, ref, [`V-CA-02__${build}__${vp.width}__${scheme}__${routeName}-r${i + 1}-scroll${at === '0' ? '0' : at}`]); }
       }
       imgDone += 1;
@@ -591,11 +638,12 @@ async function p4(name, vp, scheme, probe, opt) {
   const route = routeOf(name); const key = `${probe}|${name}|${vp.width}|${scheme}`;
   await safe(key, () => visit(route, vp, scheme, probe, async ({ page, meta }) => {
     const details = probe === 'P4x' ? await call(page, 'openDetails') : null; if (details) await page.waitForTimeout(300);
-    const r = await regionsPass(page, probe, vp, scheme, name, { stateShots: !!(opt && opt.stateShots) });
-    const v = Object.keys(r.verdicts).length ? r.verdicts : { a: 'N/A', b: 'N/A', c: 'N/A', d: 'N/A', e: 'N/A', f: 'N/A' };
+    const r = await regionsPass(page, probe, vp, scheme, name, { stateShots: !!(opt && opt.stateShots), paint: true });
+    const v = Object.keys(r.verdicts).length ? r.verdicts : { a: 'N/A', b: 'N/A', c: 'N/A', d: 'N/A', e: 'N/A', f: 'N/A', ePaint: 'N/A' };
+    const paintLine = r.regions.filter((x) => x.scrolls).map((x) => { const p = (x.states.find((s) => s.at === 'max') || {}).paint; return p ? `r${x.index + 1}:${p.verdict}${p.bestFrac !== undefined && p.bestFrac !== null ? `(${p.bestFrac}@${p.bestCol})` : ''}` : `r${x.index + 1}:-`; });
     const fails = r.regions.filter((x) => x.states.some((s) => Object.values(s.verdicts).includes('FAIL'))).map((x) => `r${x.index + 1}:${x.label}:${[...new Set(x.states.flatMap((s) => Object.entries(s.verdicts).filter(([, y]) => y === 'FAIL').map(([k]) => k)))]}`);
     const sample = r.regions.find((x) => x.scrolls); const s = sample && sample.states[2];
-    return { ...base(meta), details, regionsTotal: r.count, scrollingRegions: r.scrolling, regions: r.regions.map((x) => ({ ...x, states: x.states.map((st) => ({ at: st.at, verdicts: st.verdicts, audit: st.audit, hit: st.hit })) })), borderAdjusted: r.borderAdjusted, ...report(key, v, `borderAdjusted[b=${r.borderAdjusted.b} c=${r.borderAdjusted.c}] regions=${r.count} scrolling=${r.scrolling} failing=[${fails.slice(0, 5)}]${s ? ` firstScrolling@max win=${s.audit.geom.win} pinnedN=${s.audit.pinnedBg.n} minAlpha=${s.audit.pinnedBg.minAlpha} edge=${s.audit.edge ? `${s.audit.edge.minRatioPinned}/${s.audit.edge.minRatioRow}` : 'none'} hitFail=${s.hit.fail}/${s.hit.checked}` : ''}`) };
+    return { ...base(meta), details, regionsTotal: r.count, scrollingRegions: r.scrolling, regions: r.regions.map((x) => ({ ...x, states: x.states.map((st) => ({ at: st.at, verdicts: st.verdicts, audit: st.audit, hit: st.hit, paint: st.paint })) })), borderAdjusted: r.borderAdjusted, ...report(key, v, `borderAdjusted[b=${r.borderAdjusted.b} c=${r.borderAdjusted.c}] ePaint[${paintLine}] regions=${r.count} scrolling=${r.scrolling} failing=[${fails.slice(0, 5)}]${s ? ` firstScrolling@max win=${s.audit.geom.win} pinnedN=${s.audit.pinnedBg.n} minAlpha=${s.audit.pinnedBg.minAlpha} edge=${s.audit.edge ? `${s.audit.edge.minRatioPinned}/${s.audit.edge.minRatioRow}` : 'none'} hitFail=${s.hit.fail}/${s.hit.checked}` : ''}`) };
   }));
 }
 async function p7(name, scheme) {
