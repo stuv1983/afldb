@@ -306,14 +306,30 @@ export async function readConfiguredPlaceholders(page: Page): Promise<Configured
 
 export type PlaceholderFit = {
   where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number;
+  /** I2-B (R16-388-04): `contentWidth - textWidth` in CSS px, unrounded; negative when the text is cut. */
+  margin: number;
   fits: boolean; transparent: boolean;
 };
+
+/** R16-388-04: the clearance, in CSS px, a placeholder string must keep between its measured text and the field's content box (rendering slack). */
+export const PLACEHOLDER_MIN_MARGIN = 4;
 
 /**
  * Each visible placeholder input measured with its `::placeholder` font against its content box: the page's SearchBox input once per
  * configured string (the placeholder is set and restored inside one synchronous evaluate, so React never re-renders in between), every
  * other input with its own placeholder. A fully transparent `::placeholder` (Club Archive's phone header, whose label carries the words)
  * is reported as `transparent` and counts as fitting, exactly as the P2 header check accepts it.
+ *
+ * I2-B (R16-388-04), `margin = contentWidth - textWidth`. How it is measured: `contentWidth` is the input's `clientWidth` less its computed left
+ * and right padding (the box the placeholder is laid out in); `textWidth` is `canvas.measureText(text).width` in the computed `::placeholder`
+ * font (`font-style font-weight font-size font-family`, after the computed `text-transform`) PLUS the computed `::placeholder` `letter-spacing`
+ * (Chromium resolves it to px, so `-0.02em` at 12 px reads `-0.24px`) times the number of code points, because CSS adds the spacing after every
+ * character and `measureText` is called without a `letterSpacing` of its own. Worked example (I1, Club Archive at 360, 12 px, `P4+P1+P2+P3`; the
+ * longest AFL string is 58 code points, 331.00 px with no spacing, content box 329 px):
+ *     no spacing         margin = 329 - 331.00                  = -2.00  (cut: red)
+ *     letter-spacing -0.01em (-0.12 px)  329 - (331.00 - 0.12 x 58) =  4.96  (matches I1's 4.96)
+ *     letter-spacing -0.02em (-0.24 px)  329 - (331.00 - 0.24 x 58) = 11.92  (matches I1's 11.92; green: >= 4)
+ * The 58 is not assumed: I1's three margins (-2.00, 4.96, 11.92) rise from the first by 6.96 = 0.12 x 58 and 13.92 = 0.24 x 58.
  */
 export async function measurePlaceholders(page: Page, configured: string[]): Promise<PlaceholderFit[]> {
   return page.evaluate((cfg: string[]) => {
@@ -326,7 +342,7 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
       const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c);
       return legacy ? parseFloat(legacy[1]) / (legacy[2] ? 100 : 1) : null;
     };
-    const out: Array<{ where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number; fits: boolean; transparent: boolean }> = [];
+    const out: Array<{ where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number; margin: number; fits: boolean; transparent: boolean }> = [];
     const inputs = Array.from(document.querySelectorAll('input[placeholder]'))
       .filter((el) => el.getClientRects().length > 0 && (el as HTMLInputElement).type !== 'hidden') as HTMLInputElement[];
     for (const input of inputs) {
@@ -348,13 +364,30 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
         const transparent = alphaOf(ph.color) === 0;
         out.push({
           where: box ? 'search-box' : header ? 'header' : 'page', name: input.name, shown: s === original, text, textWidth, contentWidth,
-          fits: textWidth <= contentWidth || transparent, transparent,
+          margin: contentWidth - textWidth, fits: textWidth <= contentWidth || transparent, transparent,
         });
       }
       input.placeholder = original;
     }
     return out;
   }, configured);
+}
+
+/**
+ * R16-388-04 (hard, I2-B), for the 360 and 390 readings: every search-box and header placeholder string keeps `PLACEHOLDER_MIN_MARGIN` px or is
+ * fully transparent. Other inputs (`where: 'page'`, e.g. the filter forms) are not part of the /search fit work and are read by the plain `fits` check only.
+ * An empty list passes. Red on the `eebdd132` builds (Stats Desk page field -16.6 px at 360; Footy Record -27 at 360 and 3.0 at 390; Club Archive -19 at 360),
+ * green once the I2 placeholder rungs are served (I1: Stats Desk 9 / 39, Footy Record 21 / 51, Club Archive 11.92 / 41.92 at 360 / 390).
+ */
+export function placeholderMarginProblems(fits: PlaceholderFit[], min: number = PLACEHOLDER_MIN_MARGIN): string[] {
+  return fits.filter((f) => f.where !== 'page' && !f.transparent && !(f.margin >= min))
+    .map((f) => `${f.where}${f.shown ? '' : ' (configured, not shown)'} "${f.text}": margin ${f.margin.toFixed(2)}px (${f.textWidth.toFixed(2)}px of ${f.contentWidth.toFixed(2)}px), need ${min}px`);
+}
+
+/** The smallest margin over the search-box and header strings that are not transparent, or null when there is none (a record field, not an assertion). */
+export function placeholderMinMargin(fits: PlaceholderFit[]): number | null {
+  const m = fits.filter((f) => f.where !== 'page' && !f.transparent).map((f) => f.margin);
+  return m.length > 0 ? Math.min(...m) : null;
 }
 
 /**
@@ -466,13 +499,19 @@ export async function readRegionHandles(page: Page, withNl: boolean): Promise<Ar
 }
 
 export type PinCensus = {
-  kind: 'ds' | 'nl'; table: string; bodyRows: number; hasHead: boolean; headPinned: boolean; bodyPinned: number; pinned: number; expected: number; exception: boolean;
+  kind: 'ds' | 'nl'; table: string; bodyRows: number; hasHead: boolean; headPinned: boolean; bodyPinned: number; pinned: number; expected: number;
+  /** I2-B (R16-388-06): the distinct 0-based cell indexes of the identity cells (a `[data-ds-scroll]` region: 0; an NL region: where its body rows hold `td.wide`; none when no row has one). */
+  identityIndexes: number[];
 };
 
 /**
  * Runs in the page on one region. A pinned cell is sticky with a non-auto `left` (as `readPinGeometry`). `expected` is the body rows plus the head
- * corner (R15-388-03 (1): pinned count = rows + 1). `exception` marks the one NL answer table whose identity is not its first cell (Season first,
- * `NlAnswerSection.tsx`, an owner exception, R15-388-01 (4)): a `.table-wrap` table with no body row starting in a `td.wide`. Self-contained: Playwright serialises it.
+ * corner (R15-388-03 (1): pinned count = rows + 1).
+ *
+ * I2-B (R16-388-06): the owner exception for the Season-first NL table is gone (the `exception` flag is removed). The identity cell of a body row is the
+ * row's first cell in a `[data-ds-scroll]` region and the row's `td.wide` in an NL region (any index: the after-siren table has it third); the head cell
+ * over it is the head row's cell at the same index, so a head `th` is judged at the index the body rows hold their identity, never at an assumed one.
+ * Self-contained: Playwright serialises it.
  */
 export const readPinCensus = (el: Element): PinCensus => {
   const kind = el.matches('[data-ds-scroll]') ? 'ds' : 'nl';
@@ -486,25 +525,30 @@ export const readPinCensus = (el: Element): PinCensus => {
   const headRows = t && t.tHead ? Array.from(t.tHead.rows) : [];
   const head = headRows.length > 0 ? headRows[headRows.length - 1] : null;
   const body = t ? Array.from(t.tBodies).flatMap((b) => Array.from(b.rows)) : [];
+  const identityOf = (r: HTMLTableRowElement): HTMLTableCellElement | null => (kind === 'nl' ? (Array.from(r.cells).find((c) => c.matches('td.wide')) ?? null) : (r.cells[0] ?? null));
+  const identity = body.map(identityOf);
+  const identityIndexes = Array.from(new Set(identity.filter((c): c is HTMLTableCellElement => c !== null).map((c) => c.cellIndex))).sort((a, b) => a - b);
+  const headIndexes = identityIndexes.length > 0 ? identityIndexes : [0];
   const pinned = Array.from(el.querySelectorAll('th,td')).filter(stickyLeft).length;
   return {
-    kind, table, bodyRows: body.length, hasHead: head !== null, headPinned: head !== null && head.cells.length > 0 && stickyLeft(head.cells[0]),
-    bodyPinned: body.filter((r) => r.cells.length > 0 && stickyLeft(r.cells[0])).length, pinned, expected: body.length + (head ? 1 : 0),
-    exception: kind === 'nl' && !body.some((r) => r.cells.length > 0 && r.cells[0].matches('td.wide')),
+    kind, table, bodyRows: body.length, hasHead: head !== null,
+    headPinned: head !== null && headIndexes.every((i) => head.cells[i] !== undefined && stickyLeft(head.cells[i])),
+    bodyPinned: identity.filter((c) => c !== null && stickyLeft(c)).length, pinned, expected: body.length + (head ? 1 : 0), identityIndexes,
   };
 };
 
 /**
- * Stats Desk's hard expectation, keyed on the page's real viewport width (R15-388-03 (1)): at 760 or less a wide region has a pinned head corner and a pinned first
- * cell in every body row (pinned count = body rows + 1, never 0); at 761 or more it holds no sticky-left cell. An empty list passes. The NL exception is not a problem
- * here (the caller records it).
+ * Stats Desk's hard expectation, keyed on the page's real viewport width (R15-388-03 (1), R16-388-06): at 760 or less a wide region has a pinned head cell over its
+ * identity column and a pinned identity cell in every body row (pinned count = body rows + 1, never 0), and an NL table with no `td.wide` in any body row FAILS (the
+ * former Season-first exception no longer applies); at 761 or more it holds no sticky-left cell. An empty list passes.
  */
 export function pinRuleProblems(c: PinCensus, viewportWidth: number): string[] {
   if (viewportWidth > 760) return c.pinned > 0 ? [`${c.pinned} sticky-left cell(s) at ${viewportWidth}, where the O-1 rule does not apply (expected 0)`] : [];
-  if (c.exception) return [];
   const problems: string[] = [];
-  if (c.hasHead && !c.headPinned) problems.push('the head corner is not pinned');
-  if (c.bodyPinned !== c.bodyRows) problems.push(`${c.bodyPinned} of ${c.bodyRows} body rows have a pinned first cell`);
+  if (c.kind === 'nl' && c.bodyRows > 0 && c.identityIndexes.length === 0) problems.push('no body row holds a td.wide identity cell, so nothing can be pinned (R16-388-06: no pinned td.wide is a failure)');
+  if (c.identityIndexes.length > 1) problems.push(`the identity cells sit at more than one index (${c.identityIndexes.join(', ')}); the head cell cannot be matched to one`);
+  if (c.hasHead && !c.headPinned) problems.push('the head cell over the identity column is not pinned');
+  if (c.bodyPinned !== c.bodyRows) problems.push(`${c.bodyPinned} of ${c.bodyRows} body rows have a pinned identity cell (the first cell, or the td.wide of an NL table)`);
   if (c.pinned !== c.expected) problems.push(`${c.pinned} pinned cells, expected ${c.expected} (body rows + the head corner)`);
   return problems;
 }

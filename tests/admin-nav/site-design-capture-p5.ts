@@ -11,8 +11,8 @@ import type { Consent, P3Deps, Theme } from './site-design-capture-p3';
 import { openAllDetails } from './site-design-capture-p3-tables';
 import { P4_KEYS, compareP4, readDesignP4, readLayout, type P4Key } from './site-design-capture-p4-tables';
 import {
-  dropEmptyClassicTextGaps, firstDiff, isSearchPath, loadKit, locationPath, measurePlaceholders, navHeightRule, p5PathId,
-  pinRuleProblems, readConfiguredPlaceholders, readPinCensus, readRegionHandles, readShell, reduceClassicP5, shellProblems, suggestsOnLoad, type ClassicP5, type GateRead, type KitTarget, type P5Route, type Shell, type ShellRefFile,
+  PLACEHOLDER_MIN_MARGIN, dropEmptyClassicTextGaps, firstDiff, isSearchPath, loadKit, locationPath, measurePlaceholders, navHeightRule, p5PathId,
+  pinRuleProblems, placeholderMarginProblems, placeholderMinMargin, readConfiguredPlaceholders, readPinCensus, readRegionHandles, readShell, reduceClassicP5, shellProblems, suggestsOnLoad, type ClassicP5, type GateRead, type KitTarget, type P5Route, type Shell, type ShellRefFile,
 } from './site-design-capture-p5-tables';
 
 /**
@@ -45,6 +45,15 @@ import {
  *                                  M1-B (O-6) adds, in the 390 run only: long-col (the same question as column 3, 360 390 834), and from the 360 step (`visit360`) frames-360, e5-scroll-360,
  *                                  e9-360, states-expected-360, skipped-360, declared-360; from the dark 390 frames e5-scroll-dark; from `o1Rule` (Stats Desk, every width) o1-pin (<= 760) and
  *                                  o1-sticky (>= 761). The 360 and dark files carry `360x780` / `390x844__dark` in their names; no existing key or file name changes.
+ *                                  I2-B (13 Dec 2026, R16-388-04 and -06) adds ONE record key, `e9-dark` (the dark 390 pass: readConfiguredPlaceholders + measurePlaceholders on the frame's own
+ *                                  already-loaded page, per route, key `<name>`; no frame, no extra load), and these fields inside existing records: `margin` on every `placeholders` entry of
+ *                                  `e9`, `e9-360` and `e9-dark`, `minMargin` and `marginProblems` beside `allFit`, and `identityIndexes` in place of `exception` inside every `census` of
+ *                                  `o1-pin`, `o1-sticky`, `e5-scroll-360` and `e5-scroll-dark` (and `o1Exception` is no longer written). Frames, frame names, files and logging loads are unchanged
+ *                                  against r4: `nl-after-siren-event` is already an instance of `p5-nl.json` (a logging `nl-answer` instance of the 1440 and 390 lists), so it already has its 390 and
+ *                                  360 frames, records and ledgered loads in every run; what changes is that its pin census (Season-first) is judged instead of excused.
+ *   R16-388-04 / -06 hard expectations (all `expect.soft`, which fails the test like every other check here): at 360 (both themes, `visit360`) and at 390 (light `deepChecks`, dark `e9-dark`)
+ *                                  every search-box and header placeholder keeps >= 4 px (`PLACEHOLDER_MIN_MARGIN`) or is transparent (red on `eebdd132`, green once the I2 rungs are served);
+ *                                  at <= 760 an NL table with no pinned `td.wide` (and head cell at the same index) FAILS, including the Season-first after-siren table.
  *   p5-telemetry.<d>.<w>.json      the kit's report (logging and autocomplete loads, refused, aborted, blocked, swallowed beacons) after each test
  * Assertions are soft, so a failing frame still produces evidence and the remaining frames run.
  */
@@ -471,7 +480,10 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     if (pageId === 'search' && ok) expect.soft(cfg.list.length, `${key}: the configured search placeholders could be read (${cfg.source})`).toBeGreaterThan(0);
     const fits = await measurePlaceholders(page, cfg.list);
     for (const f of fits) expect.soft(f.fits, `${key}: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in ${f.contentWidth.toFixed(1)}px (P2-F8)`).toBe(true);
-    record('e9', key, { ...layout, placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits });
+    // R16-388-04 (hard): at 390 every search-box and header string keeps PLACEHOLDER_MIN_MARGIN px (or is transparent); 834 and 1440 are wide enough that only the plain fit is read
+    const marginProblems = width() <= 390 ? placeholderMarginProblems(fits) : [];
+    if (width() <= 390) expect.soft(marginProblems, `${key}: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04, ${width()} light)`).toEqual([]);
+    record('e9', key, { ...layout, placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, minMargin: placeholderMinMargin(fits), marginProblems });
     // shell geometry (R10-388-01): the frame's header, nav and wordmark equal the design's frame of `/`, and nothing overlaps
     expect.soft(shell.overlaps, `${key}: shell boxes do not overlap`).toEqual([]);
     if (deep.ref) expect.soft(shellProblems(deep.ref, shell, d.viewport().height), `${key}: shell boxes equal the design's frame of / at ${width()} (R10-388-01; ${navHeightRule(deep.ref, d.viewport().height).rule})`).toEqual([]);
@@ -600,7 +612,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       mkdirSync(join(d.evidenceDir(), dirname(file)), { recursive: true });
       await h.screenshot({ path: join(d.evidenceDir(), file), animations: 'disabled', caret: 'hide' });
       moved.push({
-        table, kind: census.kind, ...result, census, o1Problems: o1, o1Exception: design === 'stats-desk' && vw <= 760 && census.exception ? 'Season-first NL table is not pinned: owner exception (R15-388-01 (4))' : null,
+        table, kind: census.kind, ...result, census, o1Problems: o1,
         pin: { ...pin, squares: pin.squares.length, squaresOutside: pin.pinRight === null ? null : pin.squares.filter((s) => s.l < (pin.pinRight ?? 0) - 0.5 || s.r > pin.regionRight + 0.5).length }, pinProblems: pinFound,
       });
     }
@@ -614,7 +626,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
    *   frames        one frame `<name>__360x780__<theme>` (every frame check, the kit overflow probe, disclosures opened), record `frames-360` key `<name>-<theme>`; innerWidth asserted 360 first
    *   e5-scroll-360 per route and theme: page overflow (documentElement.scrollWidth <= innerWidth, hard), then every wide region at maximum scroll: readPinGeometry/pinProblems, a region shot
    *                 `<name>__360x780__<theme>__scrolled-<table>-<n>`, the Stats Desk O-1 pin census (hard, keyed on page.viewportSize().width), and one `tables-scrolled` frame; > 12 wide regions FAILS
-   *   e9-360        readConfiguredPlaceholders + measurePlaceholders on every route, `fits` per string, asserted softly (R15-388-04: the owner may accept an exception)
+   *   e9-360        readConfiguredPlaceholders + measurePlaceholders on every route, `fits` per string; I2-B (R16-388-04): hard, every search-box and header string keeps >= 4 px or is transparent
    *   states-expected-360, skipped-360   the /search state assertion (own key) and, per route, the checks NOT run at 360 (shell geometry: no 360 reference file; E5/E6 parity; E4; layout) and why
    * and, in the dark 390 frames pass (see `visit`): `e5-scroll-dark` (the pin checks and `<name>__390x844__dark__scrolled-<table>-<n>` shots + a dark `tables-scrolled` frame).
    * Added per design and theme: 1 frame per route of the 390 list at 360, + 1 `tables-scrolled` frame per route with a wide region (200 routes only), + 1 region shot per wide region; the dark 390 pass adds
@@ -640,12 +652,14 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       const overflow = await o.page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
       expect.soft(overflow.scrollWidth <= overflow.innerWidth, `${route.name}-${theme}: page-level horizontal scroll at 360 (${JSON.stringify(overflow)})`).toBe(true);
       await frame(o, route, theme, undefined, { viewportLabel: LABEL_360 }, { vp: VIEWPORT_360, section: 'frames-360' });
-      // R15-388-04: every configured placeholder string and every visible input's placeholder, measured at 360, asserted softly; the record keeps `fits` per string
+      // R15-388-04 / R16-388-04: every configured placeholder string and every visible input's placeholder, measured at 360; `fits` per string, and (hard, I2-B) every search-box and header string keeps >= 4 px
       const pageId = p5PathId(route.path);
       const cfg = pageId === 'search' && route.expect === 200 ? await readConfiguredPlaceholders(o.page) : { source: 'n/a', list: [] as string[] };
       const fits = await measurePlaceholders(o.page, cfg.list);
       for (const f of fits) expect.soft(f.fits, `${route.name}-${theme} 360: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in ${f.contentWidth.toFixed(1)}px (E9 at 360, R15-388-04)`).toBe(true);
-      record('e9-360', key, { placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, allFit: fits.every((f) => f.fits) });
+      const marginProblems = placeholderMarginProblems(fits);
+      expect.soft(marginProblems, `${route.name}-${theme} 360: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04)`).toEqual([]);
+      record('e9-360', key, { placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, allFit: fits.every((f) => f.fits), minMargin: placeholderMinMargin(fits), marginProblems });
       const regions = await regionPass(o, route, theme, { size: VIEWPORT_360, label: LABEL_360, frameVp: VIEWPORT_360 });
       record('e5-scroll-360', key, { path: route.path, viewport: LABEL_360, overflow, ...(regions ?? { skipped: `status ${route.expect}: no design body, so no scroll region` }) });
       record('skipped-360', key, {
@@ -698,6 +712,14 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       else if (theme === 'dark' && width() === 390) {
         // M1-B (R15-388-03 (3)): the pin checks and scrolled shots at 390 in dark too (light has them in `deepChecks`); own record key, own `__dark__` files; the light 390 records are untouched
         const vp = d.viewport();
+        // I2-B (R16-388-04, owner 15.13f: light AND dark at 390): the same placeholder reading on this frame's own page, hard margin, own record key `e9-dark`; no frame, no second load
+        if (route.expect === 200) {
+          const cfg = p5PathId(route.path) === 'search' ? await readConfiguredPlaceholders(o.page) : { source: 'n/a', list: [] as string[] };
+          const fits = await measurePlaceholders(o.page, cfg.list);
+          const marginProblems = placeholderMarginProblems(fits);
+          expect.soft(marginProblems, `${route.name}-dark 390: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04)`).toEqual([]);
+          record('e9-dark', route.name, { placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, allFit: fits.every((f) => f.fits), minMargin: placeholderMinMargin(fits), marginProblems });
+        }
         const pass = await regionPass(o, route, theme, { size: vp, label: `${vp.width}x${vp.height}` });
         if (pass) record('e5-scroll-dark', route.name, { path: route.path, ...pass });
       }

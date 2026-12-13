@@ -904,7 +904,7 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
   'theme-toggle': 'the existing ThemeToggle (same storage key) renders in every shell',
   'not-recorded': 'Classic-fallback page bodies mark "not recorded" with it',
   'table-wrap': 'the reused Classic NL answer tables scroll in it; the P5 O-1 pin is scoped under .ds-p5-nl (plan 15.13a R15-388-01)',
-  wide: 'the identity cell of a reused Classic NL answer table is `td.wide`; the P5 O-1 pin targets only td.wide:first-child (plan 15.13a R15-388-01)',
+  wide: 'the identity cell of a reused Classic NL answer table is the row\'s one `td.wide` (first in 12 of the 13 tables, third in the after-siren event table); the P5 O-1 pin names it by that class at any index with its index-matched head (K = 1 and 3), and the one wrap rule hooks td.wide:nth-child(3) (plan 15.13c Item N, 15.13f; R16-388-06, -08)',
   empty: 'not-found markup is restyled by CSS only (plan 3.4)',
 };
 
@@ -1220,7 +1220,8 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
 
   // ---- O-1 (ISSUE-388 P5, plan 15.13 and 15.13a R15-388-01, -02, -03 (7), -09, -10; 13 Dec 2026) ----
   // Stats Desk pinned row identity at 760 px and narrower: the first cell of every row of every P5 `.ds-table` in a
-  // `[data-ds-scroll]` region (head corner included), and of the reused NL answer tables that have a `td.wide` first cell.
+  // `[data-ds-scroll]` region (head corner included), and of the reused NL answer tables' one `td.wide` per row at any index
+  // (first in 12 of the 13 tables, third in the after-siren event table) with its index-matched head (plan 15.13c Item N, 15.13f).
   const SD_P5_PAGES = [
     'search', 'search-qualifying-matches', 'match-search', 'players-index', 'players-compare', 'match', 'venue-matches', 'grid-solver',
   ] as const;
@@ -1228,8 +1229,18 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   const SD_O1_ROOT = `${sdPrefix('stats-desk')} .ds-page`;
   /** The region's inner width at 360 px: 360 less main padding 16 + 16 less the region border 1 + 1 (390 measured 356). */
   const SD_O1_REGION_360 = 326;
-  const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && /:first-child$/.test(s)
-    && (s.includes('[data-ds-scroll]') || s.includes('.ds-p5-nl .table-wrap'));
+  /** The NL answer-table rules (Item N, plan 15.13c, 15.13f): `/search` only, under `.ds-p5-nl .table-wrap`. */
+  const SD_O1_NL_ROOT = `${SD_O1_ROOT}[data-ds-page="search"] .ds-p5-nl .table-wrap`;
+  /** The head over the identity column, matched by index to the `td.wide` hook at the same index (K = 1 or 3). */
+  const sdO1NlHead = (k: number): string => `${SD_O1_NL_ROOT} table:has(> tbody > tr > td.wide:nth-child(${k})) > thead > tr > th:nth-child(${k})`;
+  /** The after-siren "What happened" wrap rule's selector (plan 15.13f "The 'What happened' wrap"). */
+  const SD_O1_NL_WRAP = `${SD_O1_NL_ROOT} tbody > tr > td.wide:nth-child(3) ~ td:nth-child(6)`;
+  // A pinned-cell rule: the table family ends `:first-child` inside a scroll region; the NL family ends `td.wide` (body) or
+  // `th:nth-child(1|3)` (the head over the identity column). The wrap rule ends `td:nth-child(6)` and is not a pin.
+  const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && (
+    (/:first-child$/.test(s) && s.includes('[data-ds-scroll]'))
+    || (s.includes('.ds-p5-nl .table-wrap') && /(?:td\.wide|th:nth-child\((?:1|3)\))$/.test(s))
+  );
   const sdO1Px = (value: string | undefined): number => {
     const m = /^(\d*\.?\d+)(rem|px)$/.exec(value ?? '');
     return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
@@ -1362,21 +1373,275 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(heads[0].decls['min-width']).toBe(square?.decls['min-width']);
   });
 
-  it('O-1 (h): the NL answer tables pin td.wide:first-child and a head corner guarded by :has, overriding Classic\'s min-width: 12rem', () => {
+  it('O-1 (h) rewritten (Item N, plan 15.13c and 15.13f, R16-388-06 and -08): the NL answer tables pin their one td.wide at any index and the index-matched head (K = 1 and 3), no other :nth-child, no :first-child, overriding Classic\'s min-width: 12rem', () => {
     const hits = sdRuleHits('stats-desk', () => true);
+    // the five NL selectors: sticky body, body background, hover background, head sticky (K = 1, 3), head background (K = 1, 3)
+    // = 7 hits over 4 selectors (the sticky rule is one list of three; the body and head backgrounds are separate rules)
     const nl = hits.filter((h) => sdO1Pin(h.selector) && h.selector.includes('.ds-p5-nl .table-wrap'));
-    expect(nl.length, 'NL pin rules').toBeGreaterThanOrEqual(4);
+    const body = `${SD_O1_NL_ROOT} tbody td.wide`;
+    const hover = `${SD_O1_NL_ROOT} tbody tr:hover > td.wide`;
+    expect(nl.length, 'NL pin hits (sticky list of 3, body bg, hover bg, 2 head bg)').toBe(7);
+    expect(Array.from(new Set(nl.map((h) => h.selector))).sort(), 'the NL pin selectors').toEqual([body, hover, sdO1NlHead(1), sdO1NlHead(3)].sort());
     for (const h of nl) {
-      expect(h.selector.startsWith(`${SD_O1_ROOT}[data-ds-page="search"] .ds-p5-nl .table-wrap`), `${h.selector} is /search-scoped`).toBe(true);
-      expect(h.selector, 'the identity cell is the td.wide first cell, so the Season-first table is not pinned').toContain('td.wide:first-child');
+      expect(h.selector.startsWith(SD_O1_NL_ROOT), `${h.selector} is /search-scoped under .ds-p5-nl .table-wrap`).toBe(true);
+      // body selectors end td.wide (no :first-child), so the Season-first table is pinned at its own td.wide index
+      if (!h.selector.includes('thead')) expect(h.selector.endsWith('td.wide'), `${h.selector} ends td.wide`).toBe(true);
     }
-    const body = nl.filter((h) => h.decls.position === 'sticky' && h.selector.endsWith('tbody td.wide:first-child'));
-    expect(body.length, 'a sticky td.wide:first-child rule').toBe(1);
-    const head = nl.filter((h) => h.selector.endsWith('table:has(tbody td.wide:first-child) thead th:first-child'));
-    expect(head.length, 'a head-corner rule guarded by :has(tbody td.wide:first-child)').toBeGreaterThanOrEqual(1);
+    const pick = (selector: string, prop: string): SdRuleHit[] => nl.filter((h) => h.selector === selector && h.decls[prop] !== undefined);
+    expect(pick(body, 'position').length, 'a sticky body rule').toBe(1);
+    expect(pick(body, 'position')[0].decls.position).toBe('sticky');
+    expect(sdO1Last(hits, body, 'background'), 'body background').toBe('var(--bg)');
+    expect(sdO1Last(hits, hover, 'background'), 'hover background').toBe('var(--bg-hover)');
+    for (const k of [1, 3]) {
+      expect(pick(sdO1NlHead(k), 'position').length, `a sticky head rule at K = ${k}`).toBe(1);
+      expect(pick(sdO1NlHead(k), 'position')[0].decls.position).toBe('sticky');
+      expect(sdO1Last(hits, sdO1NlHead(k), 'background'), `head background at K = ${k}`).toBe('var(--bg-subtle)');
+    }
+    // every :nth-child in an NL rule is the td.wide hook or its index-matched th (same K in the same selector), K in {1, 3};
+    // the wrap rule's `td.wide:nth-child(3) ~ td:nth-child(6)` is the only other :nth-child form
+    for (const h of hits.filter((x) => x.selector.includes('.ds-p5-nl'))) {
+      expect(h.selector, `${h.selector} uses no :first-child`).not.toContain(':first-child');
+      if (h.selector === SD_O1_NL_WRAP) continue;
+      const nth = Array.from(h.selector.matchAll(/([\w.]+):nth-child\((\d+)\)/g), (m) => ({ tag: m[1], k: Number(m[2]) }));
+      expect(nth.length, `${h.selector}: its :nth-child count`).toBe(h.selector.includes('thead') ? 2 : 0);
+      if (nth.length === 0) continue;
+      expect(nth.map((n) => n.tag).sort(), `${h.selector}: the td.wide hook and its th`).toEqual(['td.wide', 'th']);
+      expect(new Set(nth.map((n) => n.k)).size, `${h.selector}: the same K in the hook and the head`).toBe(1);
+      expect([1, 3], `${h.selector}: K`).toContain(nth[0].k);
+    }
     // Classic's `td.wide { min-width: 12rem }` (globals.css:515) is 192 px: the pinned cell takes the explicit smaller width
-    expect(sdO1Px(body[0].decls['min-width']), 'the pinned td.wide overrides min-width: 12rem').toBeLessThan(192);
-    expect(body[0].decls.width).toBe(body[0].decls['min-width']);
+    const sticky = nl.filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length, 'sticky NL selectors (body, head K = 1, head K = 3)').toBe(3);
+    for (const h of sticky) {
+      expect(sdO1Px(h.decls['min-width']), `${h.selector}: the pinned cell overrides min-width: 12rem`).toBeLessThan(192);
+      expect(h.decls.width, `${h.selector}: width equals min-width`).toBe(h.decls['min-width']);
+    }
+  });
+
+  // ---- N3 and the wrap hook: a parse of the reused NL answer markup (plan 15.13c N3, 15.13f, R16-388-08) ----
+  type SdNlCell = { attrs: string; inner: string; index: number };
+  const sdNlCellRe = (tag: 'td' | 'th'): RegExp => new RegExp(`<${tag}(\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'g');
+  const sdNlCells = (src: string, tag: 'td' | 'th'): SdNlCell[] => (
+    Array.from(src.matchAll(sdNlCellRe(tag)), (m) => ({ attrs: m[1] ?? '', inner: m[2], index: m.index ?? 0 }))
+  );
+  /** What precedes the identity cell: only whole `td`/`th` elements, none spanning, nothing conditional (`{... &&`, a ternary). */
+  const sdNlPrefixDefects = (prefix: string, tag: 'td' | 'th', label: string): string[] => {
+    const defects: string[] = [];
+    for (const cell of sdNlCells(prefix, tag)) {
+      if (/\b(?:colSpan|rowSpan)\b/.test(cell.attrs)) defects.push(`${label}: a spanning ${tag} (${sdNorm(cell.attrs)}) before the identity`);
+    }
+    const rest = sdNorm(prefix.replace(sdNlCellRe(tag), ''));
+    if (rest !== '') defects.push(`${label}: markup other than whole ${tag} cells before the identity: ${rest}`);
+    return defects;
+  };
+  type SdNlTable = { fn: string; headRow: string; rows: string[] };
+  const sdNlTables = (src: string): SdNlTable[] => Array.from(src.matchAll(/<table>([\s\S]*?)<\/table>/g), (m) => {
+    const fn = Array.from(src.slice(0, m.index ?? 0).matchAll(/^(?:export )?function (\w+)\(/gm)).pop()?.[1] ?? '';
+    const thead = /<thead>([\s\S]*?)<\/thead>/.exec(m[1])?.[1] ?? '';
+    const tbody = /<tbody>([\s\S]*?)<\/tbody>/.exec(m[1])?.[1] ?? '';
+    return {
+      fn,
+      headRow: /<tr>([\s\S]*?)<\/tr>/.exec(thead)?.[1] ?? '',
+      rows: Array.from(tbody.matchAll(/<tr(?:\s[^>]*)?>([\s\S]*?)<\/tr>/g), (r) => r[1]),
+    };
+  });
+  const sdNlAnalyse = (table: SdNlTable) => {
+    const defects: string[] = [];
+    const ks: number[] = [];
+    let wide = 0;
+    for (const row of table.rows) {
+      const hooks = Array.from(row.matchAll(/<td\s+className="(?:[^"]*\s)?wide(?:\s[^"]*)?"/g));
+      wide += hooks.length;
+      if (hooks.length !== 1) {
+        defects.push(`${table.fn}: ${hooks.length} td.wide in a body row (exactly one is required)`);
+        continue;
+      }
+      const prefix = row.slice(0, hooks[0].index ?? 0);
+      defects.push(...sdNlPrefixDefects(prefix, 'td', table.fn));
+      ks.push(sdNlCells(prefix, 'td').length + 1);
+    }
+    const k = ks[0] ?? 0;
+    if (ks.some((x) => x !== k)) defects.push(`${table.fn}: td.wide at different indices ${ks.join(',')}`);
+    const heads = sdNlCells(table.headRow, 'th');
+    let headBefore = -1;
+    if (heads.length < k || k < 1) {
+      defects.push(`${table.fn}: no head cell at index ${k}`);
+    } else {
+      const prefix = table.headRow.slice(0, heads[k - 1].index);
+      defects.push(...sdNlPrefixDefects(prefix, 'th', `${table.fn} head`));
+      headBefore = sdNlCells(prefix, 'th').length;
+    }
+    return { fn: table.fn, k, wide, defects, headBefore, heads, firstRowCells: sdNlCells(table.rows[0] ?? '', 'td') };
+  };
+  const sdNlSource = (): ReturnType<typeof sdNlAnalyse>[] => sdNlTables(sdRead('src/components/NlAnswerSection.tsx')).map(sdNlAnalyse);
+
+  it('N3 (R16-388-08): every NL answer table renders one td.wide per body row at index 1 or 3, its head sits at the same index, and no conditional, colSpan or rowSpan cell precedes either', () => {
+    const tables = sdNlSource();
+    // 13 tables, 14 td.wide cells (HeadToHeadTable has two body rows); K is 1 in 12 tables and 3 in the after-siren event table
+    expect(tables.length, 'NL answer tables (<table> blocks)').toBe(13);
+    expect(tables.reduce((n, t) => n + t.wide, 0), 'td.wide cells').toBe(14);
+    for (const t of tables) {
+      expect(t.defects, t.fn).toEqual([]);
+      expect([1, 3], `${t.fn}: the td.wide index`).toContain(t.k);
+      expect(t.headBefore, `${t.fn}: th before the identity head equals td before td.wide (K - 1)`).toBe(t.k - 1);
+    }
+    expect(tables.filter((t) => t.k === 1).length, 'tables with the identity first').toBe(12);
+    expect(tables.filter((t) => t.k === 3).map((t) => t.fn)).toEqual(['AfterSirenEventTable']);
+  });
+
+  it('N3 negative: the parser flags a conditional, a colSpan or a second td.wide before or beside the identity', () => {
+    const table = (row: string, head: string): SdNlTable => ({ fn: 'T', headRow: head, rows: [row] });
+    expect(sdNlAnalyse(table('<td className="num">1</td><td className="wide">a</td>', '<th scope="col">A</th><th scope="col">B</th>')).defects).toEqual([]);
+    expect(sdNlAnalyse(table('{x && <td>1</td>}<td className="wide">a</td>', '<th>A</th><th>B</th>')).defects.length).toBeGreaterThan(0);
+    expect(sdNlAnalyse(table('<td colSpan={2}>1</td><td className="wide">a</td>', '<th>A</th><th>B</th>')).defects.length).toBeGreaterThan(0);
+    expect(sdNlAnalyse(table('<td className="wide">a</td><td className="wide">b</td>', '<th>A</th><th>B</th>')).defects.length).toBeGreaterThan(0);
+    expect(sdNlAnalyse(table('<td className="wide">a</td>', '{x && <th>A</th>}<th>B</th>')).defects.length).toBeGreaterThan(0);
+  });
+
+  it('Wrap hook (plan 15.13f): the one table with td.wide third is AfterSirenEventTable, its sixth head is "What happened" and its sixth body cell is the plain label cell', () => {
+    const third = sdNlSource().filter((t) => t.k === 3);
+    expect(third.map((t) => t.fn), 'tables with td.wide third').toEqual(['AfterSirenEventTable']);
+    expect(third[0].heads[5]?.inner.trim(), 'the sixth head').toBe('What happened');
+    const sixth = third[0].firstRowCells[5];
+    expect(sixth?.attrs.trim(), 'the sixth body cell is a plain <td> (no class, no span)').toBe('');
+    expect(sixth?.inner.trim(), 'the sixth body cell holds the label').toBe('{afterSirenEventLabel(r)}');
+    // R17-388-03: nothing conditional or spanning anywhere before the sixth cell, in the body row and in the head row, so the rendered sixth cell is the label cell
+    const tbl = sdNlTables(sdRead('src/components/NlAnswerSection.tsx')).find((t) => t.fn === 'AfterSirenEventTable');
+    const row = tbl?.rows[0] ?? '';
+    const rowCells = sdNlCells(row, 'td');
+    expect(rowCells.length, 'body cells in the after-siren row').toBeGreaterThanOrEqual(6);
+    expect(sdNlPrefixDefects(row.slice(0, rowCells[5].index), 'td', 'AfterSirenEventTable before the sixth cell')).toEqual([]);
+    const headCells = sdNlCells(tbl?.headRow ?? '', 'th');
+    expect(headCells.length, 'head cells in the after-siren table').toBeGreaterThanOrEqual(6);
+    expect(sdNlPrefixDefects((tbl?.headRow ?? '').slice(0, headCells[5].index), 'th', 'AfterSirenEventTable head before the sixth cell')).toEqual([]);
+  });
+
+  it('Wrap (plan 15.13f, F-I1-03): one rule wraps the after-siren "What happened" cell at 10rem, 760px and narrower, /search and .ds-p5-nl .table-wrap scoped, nothing else', () => {
+    const wrap = sdRuleHits('stats-desk', (s) => s.includes('td.wide:nth-child(3) ~ td:nth-child(6)'));
+    expect(wrap.length, 'rules naming td.wide:nth-child(3) ~ td:nth-child(6)').toBe(1);
+    const [rule] = wrap;
+    expect(rule.selector).toBe(SD_O1_NL_WRAP);
+    expect(rule.selector.startsWith(`${SD_O1_ROOT}[data-ds-page="search"] .ds-p5-nl .table-wrap `)).toBe(true);
+    expect(rule.media).toBe(SD_O1_MEDIA);
+    expect(rule.decls['white-space']).toBe('normal');
+    expect(rule.decls['overflow-wrap']).toBe('break-word');
+    expect(rule.decls['min-width']).toBe('10rem');
+    expect(rule.decls.width).toBe(rule.decls['min-width']);
+    for (const prop of ['max-width', 'height', 'max-height', 'text-overflow', 'overflow', 'position']) {
+      expect(rule.decls[prop], `the wrap rule sets no ${prop}`).toBeUndefined();
+    }
+    expect(Object.keys(rule.decls).sort(), 'the wrap rule sets only these four properties').toEqual(['min-width', 'overflow-wrap', 'white-space', 'width']);
+    // the window beside the pinned player at 360 is 328 - 144 = 184 px; the cell leaves at least 4 px
+    expect(sdO1Px(rule.decls.width), 'the wrap column fits the window at 360 with 4 px spare').toBeLessThanOrEqual(184 - 4);
+  });
+
+  // ---- Item P: the /search placeholder rungs (plan 15.13c Item P, 15.13d R16-388-02 and -04, 15.13f; owner answers 13 Dec) ----
+  /** A signed px or rem length in px (`-6px`, `0.75rem`); NaN for anything else. */
+  const sdPx = (value: string | undefined): number => {
+    const m = /^(-?\d*\.?\d+)(rem|px)$/.exec(value ?? '');
+    return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
+  };
+  const SD_P_SD = `${sdPrefix('stats-desk')} .ds-page[data-ds-page="search"]`;
+  const SD_P_FR = `${sdPrefix('footy-record')} .ds-page.ds-fr-p5-page[data-ds-page="search"]`;
+  const SD_P_CA = `${sdPrefix('club-archive')} .ds-page[data-ds-page="search"]`;
+  /** Per design: the font-step bound it already had, the selector fragment that marks a P5 `/search` rule, and the rung declarations. */
+  const SD_P = {
+    'stats-desk': {
+      bound: '(max-width: 500px)',
+      marker: '.ds-p5-searchbox',
+      block: `${SD_P_SD} .ds-p5-searchbox`,
+      field: `${SD_P_SD} .ds-p5-searchbox form input[type="search"]`,
+      rungs: [
+        [`${SD_P_SD} .ds-p5-searchbox form input[type="search"]`, 'padding-inline', '6px'],
+        [`${SD_P_SD} .ds-p5-searchbox`, 'margin-inline', '-6px'],
+        [`${SD_P_SD} .ds-p5-searchbox form input[type="search"]::placeholder`, 'font-size', '12px'],
+      ],
+    },
+    'footy-record': {
+      bound: '(max-width: 480px)',
+      marker: '.ds-fr-p5-enquiry',
+      block: `${SD_P_FR} .ds-fr-p5-enquiry`,
+      field: `${SD_P_FR} .ds-fr-p5-enquiry form input[type='search']`,
+      rungs: [
+        [`${SD_P_FR} .ds-fr-p5-enquiry form input[type='search']`, 'padding-inline', '6px'],
+        [`${SD_P_FR} .ds-fr-p5-enquiry`, 'padding-inline', '6px'],
+        [`${SD_P_FR} .ds-fr-p5-enquiry`, 'margin-inline', '-12px'],
+        [`${SD_P_FR} .ds-fr-p5-enquiry form input[type='search']::placeholder`, 'font-size', '0.75rem'],
+      ],
+    },
+    'club-archive': {
+      bound: '(max-width: 549px)',
+      marker: '.ds-ca-enquiry',
+      block: `${SD_P_CA} .ds-ca-enquiry`,
+      field: `${SD_P_CA} .ds-ca-enquiry form input[type="search"]`,
+      rungs: [
+        [`${SD_P_CA} .ds-ca-enquiry form input[type="search"]`, 'padding-inline', '6px'],
+        [`${SD_P_CA} .ds-ca-enquiry`, 'padding-inline', '6px'],
+        [`${SD_P_CA} .ds-ca-enquiry`, 'margin-inline', '-16px'],
+        [`${SD_P_CA} .ds-ca-enquiry form input[type="search"]::placeholder`, 'font-size', '12px'],
+        [`${SD_P_CA} .ds-ca-enquiry form input[type="search"]::placeholder`, 'letter-spacing', '-0.02em'],
+      ],
+    },
+  } as const;
+
+  it('P-floor (owner 12 px floor): every P5 /search ::placeholder rule that sets font-size gives at least 12 px, in every media query, in all three designs', () => {
+    for (const design of SD_DESIGNS) {
+      const spec = SD_P[design];
+      const sized = sdRuleHits(design, (s) => s.includes(spec.marker) && s.endsWith('::placeholder')).filter((h) => h.decls['font-size'] !== undefined);
+      expect(sized.length, `${design}: P5 /search placeholder rules that set font-size`).toBeGreaterThanOrEqual(1);
+      for (const h of sized) {
+        expect(sdPx(h.decls['font-size']), `${design}: ${h.selector} (${h.media ?? 'no media'}) font-size ${h.decls['font-size']}`).toBeGreaterThanOrEqual(12);
+      }
+    }
+  });
+
+  it('P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design\'s bound query; the box chain at 360 leaves at least 4 px', () => {
+    for (const design of SD_DESIGNS) {
+      const spec = SD_P[design];
+      for (const [selector, prop, value] of spec.rungs) {
+        const hits = sdRuleHits(design, (s) => s === selector).filter((h) => h.decls[prop] !== undefined);
+        expect(hits.length, `${design}: ${selector} declares ${prop} once`).toBe(1);
+        expect(hits[0].decls[prop], `${design}: ${selector} ${prop}`).toBe(value);
+        expect(hits[0].media, `${design}: ${selector} ${prop} sits only inside ${spec.bound}`).toBe(spec.bound);
+      }
+    }
+    const decl = (design: (typeof SD_DESIGNS)[number], selector: string, prop: string): number => sdPx(
+      sdRuleHits(design, (s) => s === selector).filter((h) => h.decls[prop] !== undefined).pop()?.decls[prop],
+    );
+    // Box chain at 360, from the declared rung values; the unchanged parts are constants from the I1 box-chain read
+    // (i1-summary.txt, "Page field box chain"): main padding 16 each side (`.ds-main`), the field border (SD 1, FR 2, CA 1),
+    // the SD block's own padding and border 0, the CA spine 4 and right border 1. The widest string is the I1 measurement at 12 px
+    // (CA at -0.02em): SD 317, FR 303, CA 317.1.
+    const MAIN = 16;
+    const sd = SD_P['stats-desk'];
+    const sdContent = 360 - 2 * (MAIN + decl('stats-desk', sd.block, 'margin-inline') + 0 + 1 + decl('stats-desk', sd.field, 'padding-inline'));
+    expect(sdContent, 'Stats Desk content width at 360').toBe(326);
+    expect(sdContent - 317, 'Stats Desk clearance at 360').toBeGreaterThanOrEqual(4);
+    const fr = SD_P['footy-record'];
+    const frContent = 360 - 2 * (MAIN + decl('footy-record', fr.block, 'margin-inline') + decl('footy-record', fr.block, 'padding-inline') + 0 + 2
+      + decl('footy-record', fr.field, 'padding-inline'));
+    expect(frContent, 'Footy Record content width at 360').toBe(324);
+    expect(frContent - 303, 'Footy Record clearance at 360').toBeGreaterThanOrEqual(4);
+    const ca = SD_P['club-archive'];
+    const caPad = decl('club-archive', ca.block, 'padding-inline');
+    const caMargin = decl('club-archive', ca.block, 'margin-inline');
+    const caField = decl('club-archive', ca.field, 'padding-inline');
+    const caContent = 360 - (MAIN + caMargin + 4 + caPad + 1 + caField) - (MAIN + caMargin + 1 + caPad + 1 + caField);
+    expect(caContent, 'Club Archive content width at 360').toBe(329);
+    expect(caContent - 317.1, 'Club Archive clearance at 360').toBeGreaterThanOrEqual(4);
+  });
+
+  it('CA letter-spacing (owner 13 Dec, Option 1): exactly one letter-spacing among the Club Archive P5 /search rules, -0.02em on ::placeholder only, inside (max-width: 549px); none in Stats Desk or Footy Record', () => {
+    const ca = sdRuleHits('club-archive', (s) => s.includes('.ds-ca-enquiry')).filter((h) => h.decls['letter-spacing'] !== undefined);
+    expect(ca.length, 'Club Archive P5 /search rules with letter-spacing').toBe(1);
+    expect(ca[0].selector.endsWith('::placeholder'), `${ca[0].selector} ends ::placeholder (never the input)`).toBe(true);
+    expect(ca[0].decls['letter-spacing']).toBe('-0.02em');
+    expect(ca[0].media).toBe('(max-width: 549px)');
+    for (const design of ['stats-desk', 'footy-record'] as const) {
+      // the search FIELD and its placeholder; the Footy Record submit button's own pre-existing letter-spacing (the button label) is not the field
+      const hits = sdRuleHits(design, (s) => s.includes(SD_P[design].marker) && s.includes('input[type=')).filter((h) => h.decls['letter-spacing'] !== undefined);
+      expect(hits.map((h) => h.selector), `${design}: no letter-spacing on a P5 /search field or placeholder rule`).toEqual([]);
+    }
   });
 
   // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a

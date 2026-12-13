@@ -2938,12 +2938,25 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   }
 }
 
-/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01). Classic's SearchBox keeps its markup and props; only the
-   slip's form is set differently. Up to 600px the button drops to its own row and the field takes the whole row (a wrapping row,
-   not a column: the field's flex-basis is its width). Arithmetic at 390 (gutter 16, slip padding 16, field border 2): row 195.0px
-   of content before; full row 390-32-32-4-24 = 298px, 306px once the field's side padding is 8px. The longest configured string
-   is 369px at 15px, so at 12px it is 295.2px: 10.8px to spare. The field's own font-size is untouched (16px or more, no iOS zoom).
-   The 12px step is taken at 480px and narrower only; from 481px the full row holds the 15px strings (397 against 369 at 481px). */
+/* /search placeholder fit on a phone (AFLDB-ISSUE-388 P5, E9, F-S4a-01; 13 Dec 2026 Item P, plan 15.13c, 15.13d R16-388-02 and
+   -03, 15.13f). Classic's SearchBox keeps its markup and props; only the slip's form is set differently. Up to 600px the button
+   drops to its own row and the field takes the whole row (a wrapping row, not a column: the field's flex-basis is its width). The
+   field's own font-size (17px, no iOS zoom), its height (50px), the button box, the colours and the contrast are untouched. The
+   12px step AND the three side-padding rungs below are taken at 480px and narrower only (the bound is `max-width: 480px`); from
+   481px nothing here applies.
+   Box chain (a P5 `/search` page: `.ds-main` padding 16, the slip has no side border, field border 2; I1, 13 Dec): content =
+   viewport - 2 x (16 + slip margin + slip padding + 2 + field padding); by default the slip padding is 16 and the field padding 12.
+   Rungs (480px and narrower): P1 field `padding-inline: 6px` (was 0.5rem, 8px); P2 slip `padding-inline: 6px`; P3 slip
+   `margin-inline: -12px` (the slip edge lands 4px from the viewport edge, the field 12px in; on the slip alone, so no other
+   `/search` block moves). Content = viewport - 2 x (16 - 12 + 6 + 2 + 6) = viewport - 36. The widest configured string is 303px at
+   12px (369px at 15px; I1 measured, AFL and AFLW):
+     360: 324px of content, 21px to spare (276px before the rungs: that string was cut by 27px).
+     390: 354px, 51px to spare (306px before: 3px).
+     480 (the bound): 444px, 141px to spare.
+     481 (rungs off, 12px step off, 15px strings, slip padding 16, field padding 12): 481 - 2 x (16 + 16 + 2 + 12) = 389px against
+       369px: 20px.
+     601 (row layout, 15px strings): 33px to spare (I1).
+   Placement: after the 600px rules above and the base slip, field and placeholder rules, so each rung wins on source order. */
 @media (max-width: 600px) {
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form {
     flex-flow: row wrap;
@@ -2959,8 +2972,13 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 }
 
 @media (max-width: 480px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry {
+    padding-inline: 6px;
+    margin-inline: -12px;
+  }
+
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form input[type='search'] {
-    padding-inline: 0.5rem;
+    padding-inline: 6px;
   }
 
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="search"] .ds-fr-p5-enquiry form input[type='search']::placeholder {

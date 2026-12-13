@@ -28,10 +28,27 @@
 //       Includes the labelled SYNTHETIC 30-character identity cases and the labelled SYNTHETIC negative control (O-1 pin rules deleted through CSSOM, then a reload).
 //   (4) --widths a,b,c: widens P1a P1b P1c P3 P4 (and P8, P9) to the named widths (360 runs at 360x780, the capture spec's size). Default widths are unchanged.
 //   (5) report(): a verdict list holding `NOT RUN` and no FAIL reports NOT RUN (no earlier probe emits it).
+// I2-B (13 Dec 2026, plan PLAN-issue388-p5-amendments-o1.md 15.13d R16-388-05, -06 and 15.13f). Every M1 P9 behaviour is kept except the one R16-388-06 removes (the NL owner exception):
+//   (6) the NL identity is the row's `td.wide` at any index (`idK` in `p9list`); an NL region with no pinned first cell now FAILS `pin`/`alpha`/`window` where it was N/A. An NL table whose td.wide is
+//       not first (idK > 0: the Season-first `nl-after-siren-event`, "Every matching kick", td.wide third) is read by `sirenAt` at <= 760, on the same page load and --p9-logging only:
+//       R16-388-05 exactly (N = the td.wide offset at scrollLeft 0; samples 0, N-1, N, N+1, max/2, max; left = regionLeft + max(0, N - s) within 0.5 px; for s >= N alpha 1, background equal to the next
+//       unpinned cell's, inset edge, window >= 120, a hit-testable cell and the head th at the same index sticky at the same left; Season and Round wholly visible at s = 0; the s range where the player cell
+//       is partly outside before it pins, with a frame), plus: every column wholly visible and hit-testable at some scrollLeft (`columnsAll`); at >= 761 no sticky cell (`noSticky`, as before) and column 6's
+//       computed white-space is `nowrap` (`wrapNone`).
+//   (7) the "What happened" wrap (15.13f), at 360 390 760: column 6 (cell index 5) outer width 160 px within 0.5 (360 and 390), at s* = clamp(ceil(colRight - clientWidth)) every column-6 body cell wholly
+//       inside pinRight..regionRight with elementFromPoint at its centre inside it (`wrapInside`), no cell scrolling inside itself (`wrapNoScroll`), computed text-overflow not ellipsis and overflow visible
+//       (`wrapNoEllipsis`), the tallest column-6 cell and every row height recorded, and `wrapVisible` (the column wholly visible at some scrollLeft).
+//   (8) labelled SYNTHETIC negative controls at 360, same page, no reload: the Item N pin rules deleted through the CSSOM (`controlN`: pin FAIL, then PASS once put back) and the wrap rule found by selector text
+//       containing `td.wide:nth-child(3) ~` (`controlWrap`: wrap width FAIL, then PASS once put back). A control that deletes no rule is NOT RUN (a build before Y has no wrap rule).
+//   (9) wrap isolation (`--p9-logging`, runs with it unless --p9-routes narrows the run, then add --p9-wrap-iso): on each of the eight other NL instances that render a `.ds-p5-nl .table-wrap` (WRAP_ISO), at 390
+//       light, the sticky-left cell set and every cell's box (left, width, height; 0.5 px) are identical with the wrap rule enabled and deleted (`P9w|<name>|390|light`).
+//   Frames (360 and 390, both schemes, after-siren region, 380 px high from the head): `P9siren__<build>__<w>__<scheme>__s-0 | s-Nplus1 | s-star | s-max`.
 // Usage: node vr-probe.cjs <repo-with-playwright> <base-url> <out-dir> --build <label> --design classic|footy-record|stats-desk|club-archive
 //          [--probes P1a,P1b,...|all|P8|P9] [--widths 360,390,...] [--shots <dir>] [--precheck]       AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory)
-//          [--p9-logging] [--p9-reload] [--p9-routes name1,name2]       (P9 only; --p9-logging loads the logging NL instances, ledgered and paced by the kit;
-//          --p9-routes limits P9 to the named instances and skips the synthetic identity and negative-control cases, which then need a run without it)
+//          [--p9-logging] [--p9-reload] [--p9-routes name1,name2] [--p9-wrap-iso]       (P9 only; --p9-logging loads the logging NL instances, ledgered and paced by the kit;
+//          --p9-routes limits P9 to the named instances and skips the synthetic identity and negative-control cases, which then need a run without it; the after-siren controls
+//          and the wrap isolation are I2-B: the controls run on the instance's own page whenever 360 is in the widths, the isolation with --p9-logging unless --p9-routes narrows it, then --p9-wrap-iso)
+// I2-B: the after-siren table alone, every width, both schemes:  ... --build sd --design stats-desk --probes P9 --p9-logging --p9-routes nl-after-siren-event --p9-wrap-iso
 // Examples: P8 on the fr build at 390 and 360:  ... --build fr --design footy-record --probes P8
 //           P9 on the sd build, every width, non-logging instances:  ... --build sd --design stats-desk --probes P9
 //           the V2 probes at 360 on fr and ca:  ... --design footy-record --probes P1a,P1b,P1c,P3,P4 --widths 360   (P4 carries (e-paint))
@@ -463,9 +480,11 @@ function LIB() {
     const nl = [...document.querySelectorAll('.ds-p5-nl .table-wrap')].filter((w) => !ds.some((r) => r === w || r.contains(w) || w.contains(r)));
     return [...ds.map((el) => ({ el, kind: 'ds' })), ...nl.map((el) => ({ el, kind: 'nl' }))];
   }
+  // I2-B (R16-388-06): the identity column of an NL region is where its body rows hold `td.wide` (0-based cell index of the first such cell; -1 none). Any other region: 0.
+  function nlIdx(el) { const t = el.querySelector('table'); if (!t) return -1; for (const tb of t.tBodies) for (const r of tb.rows) { const c = [...r.cells].find((x) => x.matches('td.wide')); if (c) return c.cellIndex; } return -1; }
   V.p9list = () => p9Regions().map(({ el, kind }, i) => {
     const holder = el.closest('[data-ds-table]') || el.querySelector('[data-ds-table]');
-    return { i, kind, wide: el.scrollWidth > el.clientWidth + 1, table: holder ? holder.getAttribute('data-ds-table') : (kind === 'nl' ? 'nl-answer' : '') };
+    return { i, kind, wide: el.scrollWidth > el.clientWidth + 1, table: holder ? holder.getAttribute('data-ds-table') : (kind === 'nl' ? 'nl-answer' : ''), idK: kind === 'nl' ? nlIdx(el) : 0 };
   });
   // >= 761: the number of sticky-left cells in every P9 region (wide or not) and the white-space of each `.ds-table tbody th[scope="row"]` (the stats-desk.css:2669 rule gives `normal`).
   V.p9sticky = () => {
@@ -501,8 +520,8 @@ function LIB() {
     const hr = P.headRow; const rows = P.body; const pinnedAll = [...R.querySelectorAll('th,td')].filter(stickyLeft).length;
     const headPinned = !!(hr && hr.cells[0] && stickyLeft(hr.cells[0])); const bodyPinned = rows.filter((r) => r.cells[0] && stickyLeft(r.cells[0])).length;
     const expected = rows.length + (hr ? 1 : 0);
-    // R15-388-01 (4): the Season-first NL table is not pinned (an owner exception): a `.ds-p5-nl .table-wrap` table whose body rows do not start with `td.wide`
-    const exception = kind === 'nl' && !rows.some((r) => r.cells[0] && r.cells[0].matches('td.wide'));
+    // I2-B (R16-388-06): the R15-388-01 (4) owner exception for the Season-first NL table is removed; an NL region with its identity first (or with no td.wide at all) is judged here on its first cell,
+    // so a region with no pinned first cell FAILS; an NL region whose td.wide is not first (`idK > 0`, the after-siren table) is routed to `sirenAt` by `p9width` and never reaches this function.
     const pairs = []; if (hr && hr.cells[0] && stickyLeft(hr.cells[0])) pairs.push([hr, 'head']); rows.slice(0, 150).forEach((r, i) => { if (r.cells[0] && stickyLeft(r.cells[0])) pairs.push([r, i]); });
     let alphaBad = 0; let colourBad = 0; const sample = [];
     for (const [r, tag] of pairs) {
@@ -518,7 +537,7 @@ function LIB() {
       return { j, whole: !!u && u.l >= lo - 0.5 && u.r <= hi + 0.5, hitHead: probe(hr && hr.cells[j]), hitBody: probe(rows[0] && rows[0].cells[j]), l: u ? R2(u.l) : null, r: u ? R2(u.r) : null };
     });
     return {
-      kind, exception, geom: { client: m.client, scrollWidth: m.scrollWidth, max: m.max, scrollLeft: R2(m.scrollLeft), pinRight: m.pinRight, regionRight: m.regionRight, win: m.win }, bodyRows: rows.length, hasHead: !!hr, headPinned, bodyPinned, pinnedAll, expected,
+      kind, geom: { client: m.client, scrollWidth: m.scrollWidth, max: m.max, scrollLeft: R2(m.scrollLeft), pinRight: m.pinRight, regionRight: m.regionRight, win: m.win }, bodyRows: rows.length, hasHead: !!hr, headPinned, bodyPinned, pinnedAll, expected,
       pinOk: (hr ? headPinned : true) && bodyPinned === rows.length && pinnedAll === expected, alphaBad, colourBad, colourSample: sample, widths: { n: wl.length, bad: wbad.length, sample: wbad[0] || wl[0] || null }, cols,
     };
   };
@@ -554,6 +573,90 @@ function LIB() {
     if (deleted === 0) { const st = document.createElement('style'); st.textContent = '[data-ds-scroll] :is(th,td), .ds-p5-nl .table-wrap :is(th,td) { position: static !important; left: auto !important; }'; document.head.appendChild(st); return { method: 'override-style', deleted: 0, selectors: [] }; }
     return { method: 'cssom-deleteRule', deleted, selectors: sel };
   };
+
+  // ---- P9, I2-B: the Season-first after-siren table (R16-388-05) and the "What happened" wrap (plan 15.13f) -------------------------------------------------------------------
+  // `i` is an index into the P9 region list (`p9list`); the table's identity is its `td.wide` (index K, 0-based), column 6 of the wrap is cell index 5.
+  function sirenParts(i) { const R = p9Regions()[i].el; const t = R.querySelector('table'); const K = nlIdx(R); const rows = [...t.tBodies].flatMap((b) => [...b.rows]); const head = t.tHead && t.tHead.rows.length ? t.tHead.rows[t.tHead.rows.length - 1] : null; return { R, t, K, rows, head }; }
+  const regionBox = (R) => { const rr = R.getBoundingClientRect(); const left = rr.left + R.clientLeft; return { left, right: left + R.clientWidth, cw: R.clientWidth }; };
+  const hitIn = (c, lo, hi) => { const q = c.getBoundingClientRect(); const a = Math.max(q.left, lo); const b = Math.min(q.right, hi); if (b - a <= 0.5) return null; const y = (q.top + q.bottom) / 2; if (y < 0 || y > innerHeight) return null; const el = document.elementFromPoint((a + b) / 2, y); return !!el && c.contains(el); };
+  // One read at the region's current scrollLeft: where every body identity cell and the head cell at the same index sit, and how they are painted.
+  V.p9sirenRead = (i) => {
+    const { R, K, rows, head } = sirenParts(i); const B = regionBox(R); const idc = rows.map((r) => r.cells[K]).filter(Boolean);
+    const per = idc.map((c) => { const q = c.getBoundingClientRect(); const nb = [...c.parentElement.cells].find((x) => x.cellIndex > K && !stickyLeft(x)); return { left: q.left, alpha: parseColor(getComputedStyle(c).backgroundColor)[3], eq: nb ? nearRgb(effBg(c).rgb, effBg(nb).rgb) : null, sticky: stickyLeft(c), inset: edgeOf(c).kind === 'inset-shadow' }; });
+    const c0 = idc[0]; const q0 = c0.getBoundingClientRect(); const hc = head ? head.cells[K] : null; const hq = hc ? hc.getBoundingClientRect() : null;
+    const hnb = hc ? [...head.cells].find((x) => x.cellIndex > K && !stickyLeft(x)) : null;
+    return {
+      sl: R2(R.scrollLeft), max: R2(R.scrollWidth - B.cw), cw: B.cw, regionLeft: R2(B.left), regionRight: R2(B.right), K, rowsN: per.length, stickyTd: per.filter((p) => p.sticky).length,
+      cellLeft: R2(q0.left), cellRight: R2(q0.right), cellW: R2(q0.width), offset: R2(q0.left - B.left), leftMin: R2(Math.min(...per.map((p) => p.left))), leftMax: R2(Math.max(...per.map((p) => p.left))),
+      alphaMin: R2(Math.min(...per.map((p) => p.alpha))), bgEqAll: per.every((p) => p.eq !== false), insetAll: per.every((p) => p.inset), cellH: R2(q0.height), rowH: R2(rows[0].getBoundingClientRect().height),
+      headSticky: !!hc && stickyLeft(hc), headLeft: hq ? R2(hq.left) : null, headAlpha: hc ? R2(parseColor(getComputedStyle(hc).backgroundColor)[3]) : null, headEq: hc && hnb ? nearRgb(effBg(hc).rgb, effBg(hnb).rgb) : null,
+      hitBody: hitIn(c0, B.left, B.right), hitHead: hc ? hitIn(hc, B.left, B.right) : null,
+    };
+  };
+  // Every column of row 1 and the head cell over it: wholly visible beside the pin (or, for the identity column, inside the region) and hit-testable, at the current scrollLeft.
+  V.p9sirenCols = (i) => {
+    const { R, K, rows, head } = sirenParts(i); const B = regionBox(R); const row = rows[0]; const pin = row.cells[K]; const pq = pin.getBoundingClientRect();
+    const pinned = stickyLeft(pin) && Math.abs(pq.left - B.left) <= 0.5; const pinRight = pinned ? pq.right : B.left;
+    const one = (c, j) => {
+      const q = c.getBoundingClientRect(); const vl = j === K ? B.left : pinRight; const whole = q.left >= vl - 0.5 && q.right <= B.right + 0.5;
+      const x0 = Math.max(q.left, vl) + 1; const x1 = Math.min(q.right, B.right) - 1; const x = Math.min(Math.max((q.left + q.right) / 2, x0), x1); const y = (q.top + q.bottom) / 2;
+      const el = document.elementFromPoint(x, y); return { whole, hit: x1 >= x0 && !!el && c.contains(el), w: R2(q.width) };
+    };
+    return [...row.cells].map((c, j) => ({ j, head: head ? one(head.cells[j], j) : null, body: one(c, j) }));
+  };
+  // Column 6 (cell index 5) at scrollLeft 0: where its right edge sits in table coordinates, for s* = clamp(colRight - clientWidth).
+  V.p9sirenCol6 = (i) => {
+    const { R, rows, head } = sirenParts(i); const B = regionBox(R); const c = rows[0].cells[5]; if (!c) return null; const q = c.getBoundingClientRect();
+    return { colRight: R2(q.right - B.left + R.scrollLeft), colLeft: R2(q.left - B.left + R.scrollLeft), width: R2(q.width), headText: head && head.cells[5] ? clean(head.cells[5].textContent) : null, cols: rows[0].cells.length };
+  };
+  // The wrap check at the current scrollLeft (the caller sets s*): every column-6 body cell (and the head cell) 160 px outer, wholly inside pinRight..regionRight, hit-testable at its centre,
+  // not scrolling inside itself, no ellipsis, overflow visible; the tallest cell and every row height are recorded. Scrolls the WINDOW (not the region) to bring each row to the middle.
+  V.p9sirenWrap = (i) => {
+    const { R, K, rows, head } = sirenParts(i); const B = regionBox(R); const pin = rows[0].cells[K]; const pq = pin.getBoundingClientRect(); const pinned = stickyLeft(pin) && Math.abs(pq.left - B.left) <= 0.5;
+    const pinRight = pinned ? pq.right : B.left; const sy = window.scrollY;
+    const out = { n: 0, pinned, pinRight: R2(pinRight), regionRight: R2(B.right), sl: R2(R.scrollLeft), widthMin: null, widthMax: null, widthBad: 0, headWidth: head && head.cells[5] ? R2(head.cells[5].getBoundingClientRect().width) : null, notWhole: 0, notHit: 0, scrollsInside: 0, ellipsis: 0, overflowNotVisible: 0, whiteSpace: [], textOverflow: [], tallest: 0, rowHeights: [], examples: [] };
+    const ws = new Set(); const to = new Set(); const ws2 = [];
+    rows.forEach((tr, ri) => {
+      const c = tr.cells[5]; if (!c) return; const rg = tr.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + rg.top + rg.height / 2 - innerHeight / 2, behavior: 'instant' });
+      const q = c.getBoundingClientRect(); const cs = getComputedStyle(c); out.n += 1;
+      out.widthMin = out.widthMin === null ? q.width : Math.min(out.widthMin, q.width); out.widthMax = out.widthMax === null ? q.width : Math.max(out.widthMax, q.width); if (Math.abs(q.width - 160) > 0.5) out.widthBad += 1;
+      const whole = q.left >= pinRight - 0.5 && q.right <= B.right + 0.5; if (!whole) { out.notWhole += 1; if (out.examples.length < 4) out.examples.push({ row: ri, l: R2(q.left), r: R2(q.right), pinRight: R2(pinRight), regionRight: R2(B.right) }); }
+      const el = document.elementFromPoint((q.left + q.right) / 2, (q.top + q.bottom) / 2); if (!(el && c.contains(el))) out.notHit += 1;
+      if (c.scrollWidth > c.clientWidth) out.scrollsInside += 1; if (cs.textOverflow === 'ellipsis') out.ellipsis += 1; if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') out.overflowNotVisible += 1;
+      ws.add(cs.whiteSpace); to.add(cs.textOverflow); out.tallest = Math.max(out.tallest, R2(q.height)); out.rowHeights.push(R2(rg.height)); ws2.push(cs.overflowWrap);
+    });
+    out.whiteSpace = [...ws]; out.textOverflow = [...to]; out.overflowWrap = [...new Set(ws2)]; out.widthMin = out.widthMin === null ? null : R2(out.widthMin); out.widthMax = out.widthMax === null ? null : R2(out.widthMax);
+    window.scrollTo({ top: sy, behavior: 'instant' }); return out;
+  };
+  // At >= 761 the wrap rule does not apply: the computed white-space of the column-6 cells (head and body) as served before Y (`nowrap`, Classic `th, td`).
+  V.p9sirenWs = (i) => { const { rows, head } = sirenParts(i); const cells = [...(head && head.cells[5] ? [head.cells[5]] : []), ...rows.map((r) => r.cells[5]).filter(Boolean)]; return { n: cells.length, whiteSpace: [...new Set(cells.map((c) => getComputedStyle(c).whiteSpace))], stickyLeft: [...document.querySelectorAll('.ds-p5-nl .table-wrap th,.ds-p5-nl .table-wrap td')].filter(stickyLeft).length }; };
+  V.p9sirenClip = (i) => { const { R } = sirenParts(i); const th = R.querySelector('thead th').getBoundingClientRect(); const top = Math.max(0, th.top - 10); return { x: 0, y: top, width: innerWidth, height: Math.min(innerHeight - top, 380) }; };
+  // Every cell of every NL region: [region, row, cell, sticky-left, left, width, height] (the wrap-isolation snapshot).
+  V.p9snapAll = () => {
+    const out = [];
+    p9Regions().forEach(({ el, kind }, ri) => { if (kind !== 'nl') return; const t = el.querySelector('table'); if (!t) return; [...t.rows].forEach((tr, rIdx) => [...tr.cells].forEach((c, cIdx) => { const q = c.getBoundingClientRect(); out.push([ri, rIdx, cIdx, stickyLeft(c) ? 1 : 0, R2(q.left), R2(q.width), R2(q.height)]); })); });
+    return out;
+  };
+  // CSSOM switch (labelled SYNTHETIC negative control and the wrap-isolation read): delete the rules of a kind from the live CSSOM, remembering where each sat so `p9ruleOn` can put them back
+  // in the same place without a reload. kind `n` = the Item N pin rules (`td.wide` selectors that set `position: sticky` and a left, under the Stats Desk root); kind `wrap` = the "What happened"
+  // wrap rule (selector text contains `td.wide:nth-child(3) ~`). Returns how many rules went and their selectors.
+  window.__vrOff = window.__vrOff || {};
+  V.p9ruleOff = (kind) => {
+    const hit = [];
+    const match = (r) => (kind === 'wrap' ? /td\.wide:nth-child\(3\)\s*~/.test(r.selectorText) : /ds-stats-desk/.test(r.selectorText) && /td\.wide/.test(r.selectorText) && r.style.position === 'sticky' && r.style.left && r.style.left !== 'auto');
+    const walk = (parent) => {
+      let rules; try { rules = parent.cssRules; } catch (e) { return; }
+      for (let k = rules.length - 1; k >= 0; k -= 1) { const r = rules[k]; if (r.type === 1 && r.selectorText && match(r)) { hit.push({ parent, index: k, css: r.cssText, sel: r.selectorText.slice(0, 160) }); parent.deleteRule(k); } else if (r.cssRules && r.type !== 1) walk(r); }
+    };
+    for (const sheet of [...document.styleSheets]) walk(sheet);
+    window.__vrOff[kind] = (window.__vrOff[kind] || []).concat(hit);
+    return { kind, deleted: hit.length, selectors: hit.slice(0, 6).map((h) => h.sel) };
+  };
+  V.p9ruleOn = (kind) => {
+    const hit = (window.__vrOff[kind] || []).slice().sort((a, b) => a.index - b.index); let back = 0;
+    for (const h of hit) { try { h.parent.insertRule(h.css, h.index); back += 1; } catch (e) { /* a rule that cannot be put back is counted as not restored */ } }
+    window.__vrOff[kind] = []; return { kind, restored: back, of: hit.length };
+  };
   V.probeInPage = null;
   return V;
 }
@@ -575,7 +678,7 @@ const VP = { 390: { width: 390, height: 844 }, 834: { width: 834, height: 1112 }
 const vpFor = (w) => VP[w] || { width: w, height: w <= 480 ? 780 : 900 };
 const WIDTHS_FLAG = (flag('--widths') || '').split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
 const W = (dflt) => (WIDTHS_FLAG.length ? WIDTHS_FLAG : dflt);
-const P9_LOGGING = argv.includes('--p9-logging'); const P9_RELOAD = argv.includes('--p9-reload'); const P9_ONLY = flag('--p9-routes') ? flag('--p9-routes').split(',').map((s) => s.trim()).filter(Boolean) : null;
+const P9_LOGGING = argv.includes('--p9-logging'); const P9_WRAP_ISO = argv.includes('--p9-wrap-iso'); const P9_RELOAD = argv.includes('--p9-reload'); const P9_ONLY = flag('--p9-routes') ? flag('--p9-routes').split(',').map((s) => s.trim()).filter(Boolean) : null;
 const SCHEMES = ['light', 'dark'];
 const SEARCH_INPUT = isClassic ? 'main#main form.search-form input[role="combobox"]' : 'main#main [data-ds-page="search"] form.search-form input[role="combobox"]';
 const routeOf = (name) => { const r = ROUTES.find((x) => x.name === name); if (!r) throw new Error(`route instance ${name} does not exist in routes.cjs / p5-nl.json`); return r; };
@@ -1065,31 +1168,36 @@ async function p9width(page, w, scheme, tag, opt) {
   if (w >= 761) {
     const s = await call(page, 'p9sticky'); out.sticky = s;
     add({ noSticky: pf(s.stickyLeft === 0), rowHeaderWrap: s.rowHeaders ? pf(s.rowHeaderNotNormal === 0) : 'N/A' }, 'regions');
+    // I2-B (plan 15.13f): at 761 and wider the "What happened" wrap does not apply: the after-siren table's column 6 keeps the white-space it was served with before Y (`nowrap`, Classic `th, td`)
+    for (const r of list) if (r.kind === 'nl' && r.idK === 2) {
+      const ws = await call(page, 'p9sirenWs', r.i); out.sirenWs = ws; add({ wrapNone: ws.n > 0 ? pf(ws.whiteSpace.length === 1 && ws.whiteSpace[0] === 'nowrap') : 'NOT RUN' }, `nl:siren:${r.i}`);
+    }
     return { verdicts, out, fails };
   }
   out.items = [];
   for (const r of list) {
-    const ref = { p9: r.i }; const label = `${r.kind}:${r.table || r.i}`; const item = { i: r.i, kind: r.kind, table: r.table, wide: r.wide }; out.items.push(item);
+    const ref = { p9: r.i }; const label = `${r.kind}:${r.table || r.i}`; const item = { i: r.i, kind: r.kind, table: r.table, wide: r.wide, idK: r.idK }; out.items.push(item);
     if (!r.wide) { item.note = 'does not scroll at this width'; continue; }
+    // I2-B (R16-388-05, plan 15.13f): an NL table whose identity (td.wide) is not its first cell (the Season-first after-siren table, idK 2) is read by `sirenAt`, never by the first-cell checks below
+    if (r.kind === 'nl' && r.idK > 0) { const sv = await sirenAt(page, r, w, scheme, tag); item.siren = sv.out; add(sv.v, label); continue; }
     const states = [];
     for (const at of (o.states || P9_STATES)) { await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, at === '0' ? 0 : at); await sleep(page); states.push({ at, ...(await call(page, 'p9state', ref)) }); }
     if (states[0].noTable) { item.note = 'no table in the region'; continue; }
     item.states = states.map((s) => ({ at: s.at, win: s.geom.win, pinned: s.pinnedAll, expected: s.expected, bodyPinned: s.bodyPinned, headPinned: s.headPinned, alphaBad: s.alphaBad, colourBad: s.colourBad, colourSample: s.colourSample, widths: s.widths, pinRight: s.geom.pinRight, regionRight: s.geom.regionRight, max: s.geom.max }));
-    const v = {}; const exc = states[0].exception;
-    if (exc) { item.exception = 'Season-first NL table: not pinned (owner exception, R15-388-01 (4))'; v.pin = 'N/A'; } else {
-      v.pin = pf(states.every((s) => s.pinOk)); v.alpha = pf(states.every((s) => s.alphaBad === 0 && s.pinnedAll > 0)); v.bgEqual = pf(states.every((s) => s.colourBad === 0));
-      v.window = pf(states.every((s) => s.geom.win >= 120)); if (w <= 390) v.widthDecl = pf(states.every((s) => s.widths.n > 0 && s.widths.bad === 0));
-    }
+    // R16-388-06: no owner exception any more (the Season-first table is read by `sirenAt` above); a region with no pinned first cell FAILS `pin`, `alpha` and `window`
+    const v = {};
+    v.pin = pf(states.every((s) => s.pinOk)); v.alpha = pf(states.every((s) => s.alphaBad === 0 && s.pinnedAll > 0)); v.bgEqual = pf(states.every((s) => s.colourBad === 0));
+    v.window = pf(states.every((s) => s.geom.win >= 120)); if (w <= 390) v.widthDecl = pf(states.every((s) => s.widths.n > 0 && s.widths.bad === 0));
     const idxs = states[0].cols.map((c) => c.j);
     const colOk = idxs.map((j) => states.some((s) => { const c = s.cols.find((x) => x.j === j); return !!c && c.whole && c.hitHead !== false && c.hitBody !== false; }));
     v.columns = pf(colOk.every(Boolean)); item.columns = idxs.map((j, k) => ({ j, ok: colOk[k] }));
-    if (!exc && states.some((s) => s.pinnedAll > 0)) {
+    if (states.some((s) => s.pinnedAll > 0)) {
       await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
       const hp = await call(page, 'p9hoverPoint', ref);
       if (hp) { await page.mouse.move(hp.x, hp.y); await sleep(page); const hv = await call(page, 'p9rowcheck', ref, hp.ri); await page.mouse.move(0, 0); item.hover = hv; v.hoverBg = hv.applied && hv.pinned ? pf(hv.alpha === 1 && hv.equal !== false) : 'N/A'; }
     }
     await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 'max'); await sleep(page);
-    if (!exc) {
+    { // (formerly `if (!exc)`: the NL owner exception is removed, R16-388-06)
       const idn = await call(page, 'identity', ref, null, 40); v.identity = pf(idn.rows > 0 && idn.fail === 0);
       item.identity = { rows: idn.rows, fail: idn.fail, notInside: idn.notInside, notHit: idn.notHit, alphaNot1: idn.alphaNot1, failing: (idn.failing || []).slice(0, 3) };
       await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 'max'); await sleep(page);
@@ -1107,6 +1215,127 @@ async function p9width(page, w, scheme, tag, opt) {
     add(v, label);
   }
   return { verdicts, out, fails };
+}
+// ---- I2-B: the Season-first after-siren table (R16-388-05) and the "What happened" wrap (plan 15.13f) --------------------------------------------------------------------
+// Reached only through p9width, for an NL region whose `td.wide` is not its first cell (`idK > 0`) at <= 760, so only under --p9-logging (`nl-after-siren-event` is a logging instance) and
+// on the same page load as the rest of that instance's P9 (no extra load). N = the identity cell's offset at scrollLeft 0 (the sample names are N-1, N, N+1, max/2, max, as the plan words them).
+const SIREN_STEP = 10; // sweep step (px) for "every column wholly visible and hit-testable at some scrollLeft"; 30 missed the 23 px range s 485..508 where column 6 is whole at 360 (I2m)
+const clampN = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+// The six R16-388-05 samples. left = regionLeft + max(0, N - s) within 0.5 px at every sample; for s >= N (taken as scrollLeft + 1 >= N: a browser snaps scrollLeft to a whole pixel) alpha 1, background equal to the
+// next unpinned cell's, an inset edge, window (clientWidth - pinned width) >= 120, a hit-testable cell, and the head th at the same index sticky at the same left with alpha 1 and the same background rule.
+async function sirenPinCore(page, i, N, max) {
+  const ref = { p9: i }; const samples = [];
+  for (const [k, s0] of [['0', 0], ['N-1', N - 1], ['N', N], ['N+1', N + 1], ['max/2', max / 2], ['max', max]]) {
+    const s = R2n(clampN(s0, 0, max)); await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, s); await sleep(page);
+    const x = await call(page, 'p9sirenRead', i); const expected = x.regionLeft + Math.max(0, N - x.sl);
+    samples.push({ k, ask: s, ...x, expectedLeft: R2n(expected), leftOk: Math.abs(x.leftMin - expected) <= 0.5 && Math.abs(x.leftMax - expected) <= 0.5, pinnedAfter: x.sl + 1 >= N, window: R2n(x.cw - x.cellW) });
+  }
+  const after = samples.filter((x) => x.pinnedAfter);
+  // F-I2m-01 (orchestrator, 13 Dec 2026): where the region's maximum scroll is below N (760: max 193 < N 241), scrollLeft never reaches the identity cell's offset, so the cell never
+  // needs to pin and the s >= N set is empty. Then the s >= N verdicts are N/A, and ONLY if the identity cell lies wholly inside the region at every sample (identity never lost;
+  // `identityVisible`); an empty set with max >= N is still a FAIL.
+  const unreachable = after.length === 0 && max + 1 < N;
+  const whole = (x) => x.cellLeft >= x.regionLeft - 0.5 && x.cellLeft + x.cellW <= x.regionLeft + x.cw + 0.5;
+  const identityVisible = unreachable ? pf(samples.every(whole)) : 'N/A';
+  const pa = (ok) => (unreachable && identityVisible === 'PASS' ? 'N/A' : pf(after.length > 0 && ok));
+  const v = {
+    pinLeft: pf(samples.every((x) => x.leftOk)), pinAlpha: pa(after.every((x) => x.alphaMin === 1 && x.headAlpha === 1)), pinBg: pa(after.every((x) => x.bgEqAll && x.headEq !== false)),
+    pinEdge: pa(after.every((x) => x.insetAll)), pinWindow: pa(after.every((x) => x.window >= 120)),
+    pinHead: pa(after.every((x) => x.headSticky && x.headLeft !== null && Math.abs(x.headLeft - x.cellLeft) <= 0.5)), pinHit: pa(after.every((x) => x.hitBody === true && x.hitHead === true)),
+    identityVisible,
+  };
+  return { samples, v };
+}
+// Every column of row 1 (and its head cell) wholly visible and hit-testable at some scrollLeft (a sweep every SIREN_STEP px plus max); Season and Round wholly visible at s = 0.
+async function sirenColsCore(page, i, max, K) {
+  const ref = { p9: i }; const seen = {}; const width = {}; let seasonRound = null; const ss = []; for (let s = 0; s <= max; s += SIREN_STEP) ss.push(s); ss.push(max);
+  for (const s of ss) {
+    await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, s); await sleep(page); const cols = await call(page, 'p9sirenCols', i);
+    if (s === 0) seasonRound = cols.filter((c) => c.j < K).every((c) => c.head && c.head.whole && c.head.hit && c.body.whole && c.body.hit);
+    for (const c of cols) { const ok = c.body.whole && c.body.hit && (!c.head || (c.head.whole && c.head.hit)); seen[c.j] = seen[c.j] || ok; width[c.j] = c.body.w; }
+  }
+  return { seen, width, seasonRound, all: Object.values(seen).every(Boolean), swept: ss.length };
+}
+// The wrap check: s* = clamp(ceil(colRight - clientWidth)) puts column 6's right edge at the region's right edge; then the in-page p9sirenWrap reads every column-6 cell.
+async function sirenWrapCore(page, i, wantWidth) {
+  const ref = { p9: i }; await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
+  const c6 = await call(page, 'p9sirenCol6', i); if (!c6) return null; const g = await call(page, 'p9sirenRead', i); const sStar = clampN(Math.ceil(c6.colRight - g.cw), 0, g.max);
+  await call(page, 'setScroll', ref, sStar); await sleep(page); const wr = await call(page, 'p9sirenWrap', i);
+  const v = {
+    wrapWidth: wantWidth ? pf(wr.n > 0 && wr.widthBad === 0 && wr.headWidth !== null && Math.abs(wr.headWidth - 160) <= 0.5) : 'N/A', wrapInside: pf(wr.n > 0 && wr.notWhole === 0 && wr.notHit === 0),
+    wrapNoScroll: pf(wr.n > 0 && wr.scrollsInside === 0), wrapNoEllipsis: pf(wr.n > 0 && wr.ellipsis === 0 && wr.overflowNotVisible === 0),
+  };
+  return { c6, sStar, wr, v };
+}
+async function sirenAt(page, r, w, scheme, tag) {
+  const i = r.i; const ref = { p9: i }; const v = {}; const out = { K: r.idK, w };
+  await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
+  const r0 = await call(page, 'p9sirenRead', i); const N = r0.offset; const max = r0.max; out.N = N; out.max = max; out.cw = r0.cw; out.cellW = r0.cellW;
+  const pin = await sirenPinCore(page, i, N, max); out.samples = pin.samples; merge(v, pin.v);
+  const cols = await sirenColsCore(page, i, max, r.idK); out.colsSeen = cols.seen; out.colW = cols.width; out.swept = cols.swept; v.seasonRound = pf(cols.seasonRound === true); v.columnsAll = pf(cols.all);
+  // the s range where the player cell is partly outside the region before it pins (a reading, with the s-0 frame; no verdict)
+  const hidden = Math.max(0, N + r0.cellW - r0.cw); const s0 = pin.samples[0];
+  out.partlyOutside = { cellW: r0.cellW, N, cw: r0.cw, hiddenAtS0: R2n(hidden), sRange: hidden > 0 ? `0 <= s < ${R2n(hidden)}` : 'none', observedAtS0: s0.cellRight > s0.regionRight + 0.5 };
+  const wrapApplies = r.idK === 2 && (await call(page, 'p9sirenCol6', i));
+  let sStar = null;
+  if (wrapApplies) {
+    const wc = await sirenWrapCore(page, i, w <= 390); sStar = wc.sStar;
+    out.wrap = { headText: wc.c6.headText, cols: wc.c6.cols, colRight: wc.c6.colRight, sStar, ...wc.wr, rowHeights: wc.wr.rowHeights.length > 12 ? { n: wc.wr.rowHeights.length, min: Math.min(...wc.wr.rowHeights), max: Math.max(...wc.wr.rowHeights), all: wc.wr.rowHeights } : wc.wr.rowHeights };
+    merge(v, wc.v); v.wrapVisible = pf(cols.seen[5] === true);
+  } else out.wrap = { note: r.idK === 2 ? 'column 6 absent' : `the wrap rule targets td.wide:nth-child(3); this table has its identity at cell index ${r.idK}` };
+  if (w === 360 || w === 390) {
+    out.shots = [];
+    for (const [name, s] of [['s-0', 0], ['s-Nplus1', N + 1], ['s-star', sStar], ['s-max', max]]) {
+      if (s === null) continue;
+      try { await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, clampN(s, 0, max)); await sleep(page); const clip = await call(page, 'p9sirenClip', i); out.shots.push(save(`P9siren__${build}__${w}__${scheme}__${name}`, await page.screenshot({ clip, animations: 'disabled', caret: 'hide' }))); } catch (e) { notes.push(`P9siren shot ${w} ${scheme} ${name}: ${String(e.message).split('\n')[0].slice(0, 100)}`); }
+    }
+  }
+  if (w === 360) {
+    // labelled SYNTHETIC negative controls on this same page (no reload): the N pin rules, then the wrap rule, deleted through the CSSOM (FAIL) and put back (PASS)
+    out.controls = {};
+    try {
+      const off = await call(page, 'p9ruleOff', 'n'); await page.waitForTimeout(400); const offR = off.deleted > 0 ? await sirenPinCore(page, i, N, max) : null;
+      const on = await call(page, 'p9ruleOn', 'n'); await page.waitForTimeout(400); const onR = off.deleted > 0 ? await sirenPinCore(page, i, N, max) : null;
+      out.controls.n = { label: 'SYNTHETIC: the Item N pin rules deleted through the CSSOM, then put back', deleted: off.deleted, restored: on.restored, selectors: off.selectors, disabledPinLeft: offR && offR.v.pinLeft, restoredPinLeft: onR && onR.v.pinLeft };
+      v.controlN = off.deleted === 0 ? 'NOT RUN' : pf(offR.v.pinLeft === 'FAIL' && on.restored === on.of && onR.v.pinLeft === 'PASS');
+    } catch (e) { out.controls.n = { error: String(e.message).split('\n')[0].slice(0, 160) }; v.controlN = 'FAIL'; } finally { await call(page, 'p9ruleOn', 'n').catch(() => null); }
+    if (wrapApplies) {
+      try {
+        const off = await call(page, 'p9ruleOff', 'wrap'); await page.waitForTimeout(400); const offR = off.deleted > 0 ? await sirenWrapCore(page, i, true) : null;
+        const on = await call(page, 'p9ruleOn', 'wrap'); await page.waitForTimeout(400); const onR = off.deleted > 0 ? await sirenWrapCore(page, i, true) : null;
+        out.controls.wrap = { label: 'SYNTHETIC: the wrap rule deleted through the CSSOM, then put back', deleted: off.deleted, restored: on.restored, selectors: off.selectors, disabledWidth: offR && { widthMin: offR.wr.widthMin, widthMax: offR.wr.widthMax, verdict: offR.v.wrapWidth }, restoredWidth: onR && { widthMin: onR.wr.widthMin, widthMax: onR.wr.widthMax, verdict: onR.v.wrapWidth } };
+        v.controlWrap = off.deleted === 0 ? 'NOT RUN' : pf(offR.v.wrapWidth === 'FAIL' && on.restored === on.of && onR.v.wrapWidth === 'PASS');
+      } catch (e) { out.controls.wrap = { error: String(e.message).split('\n')[0].slice(0, 160) }; v.controlWrap = 'FAIL'; } finally { await call(page, 'p9ruleOn', 'wrap').catch(() => null); }
+    }
+    await call(page, 'setScroll', ref, 0); await sleep(page);
+  }
+  return { v, out };
+}
+// Wrap isolation (plan 15.13f): on an NL instance other than the after-siren event table, at 390 light, the sticky-left cell set and every cell's box (left, width, height; 0.5 px) are the same with the wrap rule
+// enabled and with it deleted through the CSSOM (and again after it is put back). One logging load per instance.
+const WRAP_ISO = ['nl-player-career-list', 'nl-player-game', 'nl-team-aggregate', 'nl-head-to-head', 'nl-club-season', 'nl-coach-record', 'nl-after-siren-player', 'nl-achievement-summary'];
+function snapDiff(a, b) {
+  if (a.length !== b.length) return { structureSame: false, stickyDiff: null, boxDiff: null, examples: [{ lengths: [a.length, b.length] }] };
+  let structureSame = true; let stickyDiff = 0; let boxDiff = 0; const examples = [];
+  a.forEach((x, k) => {
+    const y = b[k]; if (x[0] !== y[0] || x[1] !== y[1] || x[2] !== y[2]) { structureSame = false; return; }
+    if (x[3] !== y[3]) stickyDiff += 1;
+    if (Math.abs(x[4] - y[4]) > 0.5 || Math.abs(x[5] - y[5]) > 0.5 || Math.abs(x[6] - y[6]) > 0.5) { boxDiff += 1; if (examples.length < 4) examples.push({ cell: x.slice(0, 3), enabled: x.slice(4), other: y.slice(4) }); }
+  });
+  return { structureSame, stickyDiff, boxDiff, examples };
+}
+async function p9wrapIso(name) {
+  const key = `P9w|${name}|390|light`;
+  await safe(key, () => visit(routeOf(name), vpFor(390), 'light', 'P9', async ({ page, meta }) => {
+    const enabled = await call(page, 'p9snapAll');
+    if (!enabled.length) return { ...base(meta), ...report(key, { precondition: 'NOT RUN' }, `NOT RUN: ${name} renders no .ds-p5-nl .table-wrap table at 390`) };
+    const off = await call(page, 'p9ruleOff', 'wrap'); await page.waitForTimeout(400); const disabled = await call(page, 'p9snapAll');
+    const on = await call(page, 'p9ruleOn', 'wrap'); await page.waitForTimeout(400); const again = await call(page, 'p9snapAll');
+    if (off.deleted === 0) return { ...base(meta), cells: enabled.length, ...report(key, { wrapRule: 'NOT RUN' }, 'NOT RUN: no rule whose selector text contains td.wide:nth-child(3) ~ is in the served CSS (a build before Y)') };
+    const d = snapDiff(enabled, disabled); const rest = snapDiff(enabled, again);
+    const v = { stickyIdentical: pf(d.structureSame && d.stickyDiff === 0), boxesIdentical: pf(d.structureSame && d.boxDiff === 0), restored: pf(on.restored === on.of && rest.structureSame && rest.stickyDiff === 0 && rest.boxDiff === 0) };
+    return { ...base(meta), path: routeOf(name).path, cells: enabled.length, deleted: off.deleted, selectors: off.selectors, restored: on.restored, diff: d, restoredDiff: rest, ...report(key, v, `cells=${enabled.length} deletedRules=${off.deleted} stickyDiff=${d.stickyDiff} boxDiff=${d.boxDiff} structureSame=${d.structureSame}`) };
+  }));
 }
 async function p9(route, scheme) {
   const widths = W(P9_WIDTHS_DEFAULT); const key = `P9|${route.name}|${scheme}`;
@@ -1138,7 +1367,7 @@ async function p9neg(name, scheme) {
   const key = `P9n|${name}|360|${scheme}`;
   await safe(key, () => visit(routeOf(name), vpFor(360), scheme, 'P9', async ({ page, meta }) => {
     const core = async (tag) => { const r = await p9width(page, 360, scheme, `${name}__${tag}`, { states: ['max'] }); return { r, s: Object.fromEntries(['pin', 'identity', 'ePaint'].map((k) => [k, r.verdicts[k] || 'N/A'])) }; };
-    const baseline = await core('baseline'); const first = baseline.r.out.items.find((i) => i.wide && !i.exception);
+    const baseline = await core('baseline'); const first = baseline.r.out.items.find((i) => i.wide && i.states);
     if (!first) return { ...base(meta), synthetic: true, ...report(key, { control: 'NOT RUN' }, `NOT RUN: no wide pinned region on ${name} at 360`) };
     const dis = await call(page, 'p9disable'); await page.waitForTimeout(400); const disabled = await core('disabled');
     const imgs = [await regionShot(page, { p9: first.i }, [`P9n__${build}__${name}__360__${scheme}__rules-disabled`])];
@@ -1185,9 +1414,13 @@ async function p9neg(name, scheme) {
     if (design !== 'stats-desk') { notes.push('P9 is the Stats Desk O-1 matrix: run it with --design stats-desk (skipped)'); console.log('P9 skipped: design is not stats-desk'); }
     else {
       const inst = p9Instances(); const wl = W(P9_WIDTHS_DEFAULT); const logging = inst.filter((r) => r.logging).length; const skipped = ROUTES.filter((r) => r.logging && (r.group === 'p5' || r.group === 'p5-nl') && r.pageId && r.expect === 200).length;
-      console.log(`P9 plan: ${inst.length} instances x 2 schemes, widths ${wl.join(',')}; logging instances run=${logging} (loads ${logging * 2 * (P9_RELOAD ? wl.length : 1)}), skipped=${P9_LOGGING ? 0 : skipped}${P9_LOGGING ? '' : ' (pass --p9-logging to include them)'}`);
+      const isoLoads = P9_LOGGING && (!P9_ONLY || P9_WRAP_ISO) ? WRAP_ISO.length : 0;
+      console.log(`P9 plan: ${inst.length} instances x 2 schemes, widths ${wl.join(',')}; logging instances run=${logging} (loads ${logging * 2 * (P9_RELOAD ? wl.length : 1)}${isoLoads ? ` + ${isoLoads} wrap-isolation loads (390 light)` : ''}), skipped=${P9_LOGGING ? 0 : skipped}${P9_LOGGING ? '' : ' (pass --p9-logging to include them)'}`);
       if (P9_ONLY) for (const n of P9_ONLY) if (!inst.some((r) => r.name === n)) notes.push(`P9 --p9-routes ${n}: not a selected instance (unknown, not a P5 200 route, or a logging route without --p9-logging)`);
       for (const r of inst) for (const s of SCHEMES) await step(`P9 ${r.name} ${s}`, () => p9(r, s));
+      // I2-B (plan 15.13f): the wrap-isolation read of the eight other NL instances (390 light, one logging load each); needs --p9-logging, runs by default with it unless --p9-routes narrows the run (then --p9-wrap-iso asks for it)
+      if (P9_WRAP_ISO && !P9_LOGGING) notes.push('P9 wrap isolation loads logging NL instances: pass --p9-logging with --p9-wrap-iso (skipped)');
+      else if (P9_LOGGING && (!P9_ONLY || P9_WRAP_ISO)) for (const n of WRAP_ISO) await step(`P9w ${n}`, () => p9wrapIso(n));
       if (!P9_ONLY) { for (const s of SCHEMES) await step(`P9s ${s}`, () => p9synth(s)); for (const n of ['players-default', 'grid-solved']) for (const s of SCHEMES) await step(`P9n ${n} ${s}`, () => p9neg(n, s)); }
     }
   }
