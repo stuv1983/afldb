@@ -245,13 +245,21 @@ function LIB() {
     if (!P) return out;
     const colCells = (idx) => [...(P.headRow ? [P.headRow.cells[idx]] : []), ...P.body.slice(0, 300).map((r) => r.cells[idx])].filter(Boolean);
     const hr = P.headRow || P.body[0]; const cols = [];
-    for (const c of hr ? [...hr.cells] : []) { if (c.colSpan > 1) continue; const idx = c.cellIndex; cols.push({ idx, w: R2(c.getBoundingClientRect().width), pinned: colCells(idx).some(stickyLeft) }); }
+    // Decision 1 (plan 15.13h, V-VR-07): `reach` = the column lies in the reachable band (left at scroll 0 at or right of the pin, right within regionRight + max), so every part of it is
+    // visible at some scroll position; (b) FAILS only on an over-wide column outside the band (hit-testing stays in (f)); over-wide reachable columns are listed in `overWide` as LOW.
+    const sL = R.scrollLeft;
+    for (const c of hr ? [...hr.cells] : []) { if (c.colSpan > 1) continue; const idx = c.cellIndex; const b = c.getBoundingClientRect(); cols.push({ idx, w: R2(b.width), pinned: colCells(idx).some(stickyLeft), reach: b.left + sL >= m.pinRight - 0.5 && b.right + sL <= m.regionRight + m.max + 0.5 }); }
     out.cols = cols; out.tooWide = cols.filter((c) => !c.pinned && c.w > m.win + 0.5);
+    out.overWide = out.tooWide.filter((c) => c.reach).map((c) => ({ idx: c.idx, w: c.w, win: R2(m.win), grade: 'LOW' }));
     const pcells = [...R.querySelectorAll('th,td')].filter(stickyLeft);
     const alphas = pcells.map((c) => ({ idx: c.cellIndex, tag: c.tagName, alpha: parseColor(getComputedStyle(c).backgroundColor)[3], img: getComputedStyle(c).backgroundImage !== 'none' }));
     out.pinnedBg = { n: pcells.length, minAlpha: alphas.length ? R2(Math.min(...alphas.map((x) => x.alpha))) : null, badCount: alphas.filter((x) => x.alpha < 1).length, bad: alphas.filter((x) => x.alpha < 1).slice(0, 4).map((x) => ({ ...x, alpha: R2(x.alpha) })) };
     const lastIdx = hr ? hr.cells.length - 1 : 0; const lastCellsAll = [...(P.headRow ? [P.headRow.cells[lastIdx]] : []), ...P.body.map((r) => r.cells[r.cells.length - 1])].filter(Boolean).map(rect);
     out.last = { minL: R2(Math.min(...lastCellsAll.map((x) => x.l))), maxR: R2(Math.max(...lastCellsAll.map((x) => x.r))), ok: lastCellsAll.every((x) => x.l >= m.pinRight - 0.5 && x.r <= m.regionRight + 0.5), okInner: lastCellsAll.every((x) => x.l >= m.pinRight - 0.5 && x.r <= m.regionRightInner + 0.5) };
+    // (c) is NOT changed by decision 1; when it fails only because the last column itself is over-wide and reachable, that cause is recorded here for the records (`lastOverWide`).
+    out.last.lastOverWide = out.overWide.some((c) => c.idx === lastIdx); out.last.rightOk = lastCellsAll.every((x) => x.r <= m.regionRight + 0.5);
+    // R18-388-01 (pre-declared, plan 15.13h): a (c) FAIL with lastOverWide && rightOk is the decision-1 LOW class (`cLow`), non-stopping; any other (c) FAIL stops.
+    out.last.cLow = !out.last.ok && out.last.lastOverWide && out.last.rightOk;
     out.tooWideInner = cols.filter((c) => !c.pinned && c.w > m.winInner + 0.5);
     const stickyCols = new Set(); let leftUnpinned = 0; const lu = [];
     P.body.forEach((r, ri) => { for (const c of r.cells) if (stickyLeft(c)) { stickyCols.add(c.cellIndex); const left = [...r.cells].filter((x) => x.cellIndex < c.cellIndex && !stickyLeft(x)); if (left.length) { leftUnpinned += 1; if (lu.length < 4) lu.push({ row: ri, idx: c.cellIndex, text: clean(left[0].textContent).slice(0, 24) }); } } });
@@ -496,10 +504,14 @@ function LIB() {
     return { regions: p9Regions().length, stickyLeft: n, examples: ex, rowHeaders, rowHeaderNotNormal: notNormal.length, notNormalExamples: notNormal };
   };
   const nearRgb = (a, b) => Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1 && Math.abs(a[2] - b[2]) <= 1;
-  const nextUnpinned = (row, c) => [...row.cells].find((x) => x.cellIndex > c.cellIndex && !stickyLeft(x)) || null;
+  // Probe correction (C), plan 15.13h (14 Dec 2026): the board's OPEN square is tinted `--bg-hover` by design (`td.ds-p5-sq[data-ds-open]`), so it is not the row's own background;
+  // the pair skips a `[data-ds-open]` cell and compares with the next unpinned cell after it. The open-square pair is still recorded (`openPair`), never judged.
+  const nextUnpinned = (row, c) => [...row.cells].find((x) => x.cellIndex > c.cellIndex && !stickyLeft(x) && !x.matches('td.ds-p5-sq[data-ds-open]')) || null;
   function colourPair(c, row) {
+    const op = [...row.cells].find((x) => x.cellIndex > c.cellIndex && !stickyLeft(x) && x.matches('td.ds-p5-sq[data-ds-open]'));
+    const openPair = op ? { col: op.cellIndex, open: effBg(op).rgb.slice(0, 3).map(R2) } : null;
     const nb = nextUnpinned(row, c); if (!nb) return null;
-    const a = effBg(c).rgb; const b = effBg(nb).rgb; return { pinned: a.slice(0, 3).map(R2), next: b.slice(0, 3).map(R2), equal: nearRgb(a, b) };
+    const a = effBg(c).rgb; const b = effBg(nb).rgb; return { pinned: a.slice(0, 3).map(R2), next: b.slice(0, 3).map(R2), equal: nearRgb(a, b), openPair };
   }
   // R15-388-02: the declared `width` (Typed OM computed value: a px length, or auto) of a pinned cell against its measured width. Box-sizing aware: a content-box cell is measured
   // border-box (declared + padding + border; half of each border in a collapsed table), and the literal reading (measured == declared) is also accepted and recorded as `reading`.
@@ -534,10 +546,16 @@ function LIB() {
       const cells = [hr && hr.cells[j], ...rows.slice(0, 60).map((r) => r.cells[j])].filter(Boolean); const u = union(cells.map(rect)); const pinnedCol = cells.some(stickyLeft);
       const lo = pinnedCol ? m.regionLeft : m.pinRight; const hi = m.regionRight;
       const probe = (c) => { if (!c) return null; const r = rect(c); const a = Math.max(r.l, lo); const b = Math.min(r.r, hi); if (b - a <= 0.5) return false; const el = document.elementFromPoint((a + b) / 2, (r.t + r.b) / 2); return !!el && (el === c || c.contains(el)); };
-      return { j, whole: !!u && u.l >= lo - 0.5 && u.r <= hi + 0.5, hitHead: probe(hr && hr.cells[j]), hitBody: probe(rows[0] && rows[0].cells[j]), l: u ? R2(u.l) : null, r: u ? R2(u.r) : null };
+      // Decision 1 (plan 15.13h, the V-VR-07 standard): a column wider than the window passes when every part of it is visible at SOME scroll position, i.e. it lies in the reachable band
+      // (at scroll 0 its left is at or right of the pin, and its right is within regionRight + max), and it is hit-testable; `w`/`win` are the measurements recorded with it.
+      const sL = R.scrollLeft; const reach = !!u && (pinnedCol || (u.l + sL >= m.pinRight - 0.5 && u.r + sL <= m.regionRight + m.max + 0.5));
+      return { j, whole: !!u && u.l >= lo - 0.5 && u.r <= hi + 0.5, reach, w: u ? R2(u.w) : null, win: R2(m.win), hitHead: probe(hr && hr.cells[j]), hitBody: probe(rows[0] && rows[0].cells[j]), l: u ? R2(u.l) : null, r: u ? R2(u.r) : null };
     });
+    // R18-388-02: every head column (not only the three sampled) wider than the window, with its reach (the same expression as V.audit)
+    const hc = hr ? [...hr.cells] : (rows[0] ? [...rows[0].cells] : []); const sLa = R.scrollLeft;
+    const overWideAll = hc.filter((c) => c.colSpan === 1 && !stickyLeft(c)).map((c) => { const b = c.getBoundingClientRect(); return { j: c.cellIndex, w: R2(b.width), win: R2(m.win), reach: b.left + sLa >= m.pinRight - 0.5 && b.right + sLa <= m.regionRight + m.max + 0.5 }; }).filter((c) => c.w > c.win + 0.5);
     return {
-      kind, geom: { client: m.client, scrollWidth: m.scrollWidth, max: m.max, scrollLeft: R2(m.scrollLeft), pinRight: m.pinRight, regionRight: m.regionRight, win: m.win }, bodyRows: rows.length, hasHead: !!hr, headPinned, bodyPinned, pinnedAll, expected,
+      overWideAll, kind, geom: { client: m.client, scrollWidth: m.scrollWidth, max: m.max, scrollLeft: R2(m.scrollLeft), pinRight: m.pinRight, regionRight: m.regionRight, win: m.win }, bodyRows: rows.length, hasHead: !!hr, headPinned, bodyPinned, pinnedAll, expected,
       pinOk: (hr ? headPinned : true) && bodyPinned === rows.length && pinnedAll === expected, alphaBad, colourBad, colourSample: sample, widths: { n: wl.length, bad: wbad.length, sample: wbad[0] || wl[0] || null }, cols,
     };
   };
@@ -892,7 +910,7 @@ function judgeAudit(a, h, atMax) {
   if (!a.hasTable) return { a: 'N/A', b: 'N/A', c: 'N/A', d: 'N/A', e: 'N/A', f: 'N/A' };
   const pinned = a.pinnedBg && a.pinnedBg.n > 0; const e = a.edge;
   return {
-    a: pinned ? pf(a.pinnedBg.badCount === 0) : 'N/A', b: pf(a.tooWide.length === 0), c: atMax ? pf(a.last.ok) : 'N/A',
+    a: pinned ? pf(a.pinnedBg.badCount === 0) : 'N/A', b: pf(a.tooWide.every((c) => c.reach)), c: atMax ? pf(a.last.ok) : 'N/A',
     d: pinned ? pf(a.structure.headMissing.length === 0 && a.structure.leftUnpinned === 0) : 'N/A',
     e: pinned ? pf(!!e && e.noRule === 0 && e.minRatioPinned !== null && e.minRatioPinned >= 3 && e.minRatioRow >= 3) : 'N/A', f: pf(h.fail === 0),
   };
@@ -932,7 +950,10 @@ async function p4(name, vp, scheme, probe, opt) {
     const paintLine = r.regions.filter((x) => x.scrolls).map((x) => { const p = (x.states.find((s) => s.at === 'max') || {}).paint; return p ? `r${x.index + 1}:${p.verdict}${p.bestFrac !== undefined && p.bestFrac !== null ? `(${p.bestFrac}@${p.bestCol})` : ''}` : `r${x.index + 1}:-`; });
     const fails = r.regions.filter((x) => x.states.some((s) => Object.values(s.verdicts).includes('FAIL'))).map((x) => `r${x.index + 1}:${x.label}:${[...new Set(x.states.flatMap((s) => Object.entries(s.verdicts).filter(([, y]) => y === 'FAIL').map(([k]) => k)))]}`);
     const sample = r.regions.find((x) => x.scrolls); const s = sample && sample.states[2];
-    return { ...base(meta), details, regionsTotal: r.count, scrollingRegions: r.scrolling, regions: r.regions.map((x) => ({ ...x, states: x.states.map((st) => ({ at: st.at, verdicts: st.verdicts, audit: st.audit, hit: st.hit, paint: st.paint })) })), borderAdjusted: r.borderAdjusted, ...report(key, v, `borderAdjusted[b=${r.borderAdjusted.b} c=${r.borderAdjusted.c}] ePaint[${paintLine}] regions=${r.count} scrolling=${r.scrolling} failing=[${fails.slice(0, 5)}]${s ? ` firstScrolling@max win=${s.audit.geom.win} pinnedN=${s.audit.pinnedBg.n} minAlpha=${s.audit.pinnedBg.minAlpha} edge=${s.audit.edge ? `${s.audit.edge.minRatioPinned}/${s.audit.edge.minRatioRow}` : 'none'} hitFail=${s.hit.fail}/${s.hit.checked}` : ''}`) };
+    // R18-388-02: the decision-1 LOW register printed on the line (region:at:[col:w/win]) and the pre-declared (c) LOW class (R18-388-01: cLow = lastOverWide && rightOk)
+    const lowOW = r.regions.flatMap((x) => x.states.filter((st) => st.audit && st.audit.overWide && st.audit.overWide.length).map((st) => `r${x.index + 1}:${st.at}:[${st.audit.overWide.map((c) => `${c.idx}:${c.w}/${c.win}`)}]`));
+    const cInfo = r.regions.flatMap((x) => x.states.filter((st) => st.verdicts.c === 'FAIL').map((st) => `r${x.index + 1}:${st.audit.last.cLow ? 'cLow' : 'cSTOP'}(lastOverWide=${st.audit.last.lastOverWide} rightOk=${st.audit.last.rightOk})`));
+    return { ...base(meta), details, regionsTotal: r.count, scrollingRegions: r.scrolling, regions: r.regions.map((x) => ({ ...x, states: x.states.map((st) => ({ at: st.at, verdicts: st.verdicts, audit: st.audit, hit: st.hit, paint: st.paint })) })), borderAdjusted: r.borderAdjusted, lowOverWide: lowOW, cFails: cInfo, ...report(key, v, `LOW-overWide=[${lowOW.join(' ; ')}] cFails=[${cInfo.join(' ; ')}] borderAdjusted[b=${r.borderAdjusted.b} c=${r.borderAdjusted.c}] ePaint[${paintLine}] regions=${r.count} scrolling=${r.scrolling} failing=[${fails.slice(0, 5)}]${s ? ` firstScrolling@max win=${s.audit.geom.win} pinnedN=${s.audit.pinnedBg.n} minAlpha=${s.audit.pinnedBg.minAlpha} edge=${s.audit.edge ? `${s.audit.edge.minRatioPinned}/${s.audit.edge.minRatioRow}` : 'none'} hitFail=${s.hit.fail}/${s.hit.checked}` : ''}`) };
   }));
 }
 async function p7(name, scheme) {
@@ -1159,7 +1180,7 @@ function p9Instances() {
 // background alpha 1 and equal to the next unpinned cell's effective background (body, head, hovered row), the declared width (360 and 390), window >= 120, first / middle / last column each
 // wholly visible and hit-testable at some of the scroll states, identity and (e-paint) at max, the board's last-column squares inside the window. At >= 761: 0 sticky-left cells.
 async function p9width(page, w, scheme, tag, opt) {
-  const o = opt || {}; const verdicts = {}; const fails = []; const out = { w };
+  const o = opt || {}; const verdicts = {}; const fails = []; const out = { w }; const lowList = [];
   const add = (v, label) => { for (const [k, x] of Object.entries(v)) if (x === 'FAIL') fails.push(`${w}:${label}:${k}`); merge(verdicts, v); };
   const iw = await page.evaluate(() => window.innerWidth); const mq = await page.evaluate(() => window.matchMedia('(max-width: 760px)').matches);
   const ov = await call(page, 'docOverflow'); const list = await call(page, 'p9list');
@@ -1190,7 +1211,15 @@ async function p9width(page, w, scheme, tag, opt) {
     v.window = pf(states.every((s) => s.geom.win >= 120)); if (w <= 390) v.widthDecl = pf(states.every((s) => s.widths.n > 0 && s.widths.bad === 0));
     const idxs = states[0].cols.map((c) => c.j);
     const colOk = idxs.map((j) => states.some((s) => { const c = s.cols.find((x) => x.j === j); return !!c && c.whole && c.hitHead !== false && c.hitBody !== false; }));
-    v.columns = pf(colOk.every(Boolean)); item.columns = idxs.map((j, k) => ({ j, ok: colOk[k] }));
+    // Decision 1 (plan 15.13h, V-VR-07): a column never wholly visible passes when it lies in the reachable band and is hit-testable at some state; it is listed in `overWide` (LOW, with its
+    // width and the window) and recorded per design/width/scheme. A column outside the band, or never hit-testable, still FAILS.
+    const colReach = idxs.map((j, k) => colOk[k] || states.some((s) => { const c = s.cols.find((x) => x.j === j); return !!c && c.reach && c.hitHead !== false && c.hitBody !== false; }));
+    v.columns = pf(colReach.every(Boolean)); item.columns = idxs.map((j, k) => ({ j, ok: colOk[k], reachable: colReach[k] }));
+    item.overWide = idxs.filter((j, k) => !colOk[k] && colReach[k]).map((j) => { const c = states[0].cols.find((x) => x.j === j); return { j, w: c ? c.w : null, win: c ? c.win : null, wide: !!c && c.w > c.win + 0.5, grade: 'LOW' }; });
+    item.overWideAll = states[0].overWideAll || []; if (item.overWideAll.some((c) => !c.reach)) v.columns = 'FAIL';
+    const owl = [...new Map([...item.overWide.filter((c) => c.wide), ...item.overWideAll].map((c) => [c.j, c])).values()];
+    if (owl.length) lowList.push(`${w}:${label}:[${owl.map((c) => `${c.j}:${c.w}/${c.win}`)}]`);
+    const straddle = item.overWide.filter((c) => !c.wide); if (straddle.length) lowList.push(`${w}:${label}:straddle[${straddle.map((c) => `${c.j}:${c.w}/${c.win}`)}]`);
     if (states.some((s) => s.pinnedAll > 0)) {
       await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
       const hp = await call(page, 'p9hoverPoint', ref);
@@ -1214,7 +1243,8 @@ async function p9width(page, w, scheme, tag, opt) {
     }
     add(v, label);
   }
-  return { verdicts, out, fails };
+  out.lowOverWide = lowList;
+  return { verdicts, out, fails, lowList };
 }
 // ---- I2-B: the Season-first after-siren table (R16-388-05) and the "What happened" wrap (plan 15.13f) --------------------------------------------------------------------
 // Reached only through p9width, for an NL region whose `td.wide` is not its first cell (`idK > 0`) at <= 760, so only under --p9-logging (`nl-after-siren-event` is a logging instance) and
@@ -1267,6 +1297,8 @@ async function sirenWrapCore(page, i, wantWidth) {
   };
   return { c6, sStar, wr, v };
 }
+// M4 (R17-388-02): the control read also records the tallest column-6 cell and the row heights with the wrap rule deleted and restored (n, min, max, distinct values), so the wrap's effect on the row height is measured, not inferred.
+const rowHSummary = (h) => (h && h.length ? { n: h.length, min: Math.min(...h), max: Math.max(...h), distinct: [...new Set(h)].sort((a, b) => a - b) } : null);
 async function sirenAt(page, r, w, scheme, tag) {
   const i = r.i; const ref = { p9: i }; const v = {}; const out = { K: r.idK, w };
   await call(page, 'vcenter', ref); await call(page, 'setScroll', ref, 0); await sleep(page);
@@ -1303,7 +1335,7 @@ async function sirenAt(page, r, w, scheme, tag) {
       try {
         const off = await call(page, 'p9ruleOff', 'wrap'); await page.waitForTimeout(400); const offR = off.deleted > 0 ? await sirenWrapCore(page, i, true) : null;
         const on = await call(page, 'p9ruleOn', 'wrap'); await page.waitForTimeout(400); const onR = off.deleted > 0 ? await sirenWrapCore(page, i, true) : null;
-        out.controls.wrap = { label: 'SYNTHETIC: the wrap rule deleted through the CSSOM, then put back', deleted: off.deleted, restored: on.restored, selectors: off.selectors, disabledWidth: offR && { widthMin: offR.wr.widthMin, widthMax: offR.wr.widthMax, verdict: offR.v.wrapWidth }, restoredWidth: onR && { widthMin: onR.wr.widthMin, widthMax: onR.wr.widthMax, verdict: onR.v.wrapWidth } };
+        out.controls.wrap = { label: 'SYNTHETIC: the wrap rule deleted through the CSSOM, then put back', deleted: off.deleted, restored: on.restored, selectors: off.selectors, disabledWidth: offR && { widthMin: offR.wr.widthMin, widthMax: offR.wr.widthMax, verdict: offR.v.wrapWidth, tallest: offR.wr.tallest, rowHeights: rowHSummary(offR.wr.rowHeights) }, restoredWidth: onR && { widthMin: onR.wr.widthMin, widthMax: onR.wr.widthMax, verdict: onR.v.wrapWidth, tallest: onR.wr.tallest, rowHeights: rowHSummary(onR.wr.rowHeights) } };
         v.controlWrap = off.deleted === 0 ? 'NOT RUN' : pf(offR.v.wrapWidth === 'FAIL' && on.restored === on.of && onR.v.wrapWidth === 'PASS');
       } catch (e) { out.controls.wrap = { error: String(e.message).split('\n')[0].slice(0, 160) }; v.controlWrap = 'FAIL'; } finally { await call(page, 'p9ruleOn', 'wrap').catch(() => null); }
     }
@@ -1340,14 +1372,14 @@ async function p9wrapIso(name) {
 async function p9(route, scheme) {
   const widths = W(P9_WIDTHS_DEFAULT); const key = `P9|${route.name}|${scheme}`;
   await safe(key, () => visit(route, vpFor(widths[0]), scheme, 'P9', async ({ page, meta }) => {
-    const verdicts = {}; const fails = []; const byWidth = {};
+    const verdicts = {}; const fails = []; const byWidth = {}; const lows = [];
     for (const [n, w] of widths.entries()) {
       if (n > 0) { await page.setViewportSize(vpFor(w)); if (P9_RELOAD) { await gotoSettled(page, url + route.path); await page.waitForTimeout(300); await inject(page); } await page.waitForTimeout(400); }
       const r = await p9width(page, w, scheme, `${route.name}__${build}__${w}__${scheme}`, { focusObs: route.name === 'grid-solved' });
-      byWidth[w] = r.out; merge(verdicts, r.verdicts); fails.push(...r.fails);
+      byWidth[w] = r.out; merge(verdicts, r.verdicts); fails.push(...r.fails); lows.push(...(r.lowList || []));
     }
     const wide = Object.fromEntries(Object.entries(byWidth).map(([w, x]) => [w, x.wideRegions]));
-    return { ...base(meta), path: route.path, widths, byWidth, wideRegionsByWidth: wide, failures: fails.slice(0, 80), ...report(key, verdicts, `wideRegions=${JSON.stringify(wide)} failing=[${fails.slice(0, 8)}]${fails.length > 8 ? ` +${fails.length - 8}` : ''}`) };
+    return { ...base(meta), path: route.path, widths, byWidth, wideRegionsByWidth: wide, failures: fails.slice(0, 80), lowOverWide: lows, ...report(key, verdicts, `wideRegions=${JSON.stringify(wide)} failing=[${fails.slice(0, 8)}]${fails.length > 8 ? ` +${fails.length - 8}` : ''} LOW-overWide=[${lows.join(' ; ')}]`) };
   }));
 }
 // Labelled SYNTHETIC (R15-388-02): a 30-character identity in row 1 of the players, squad and compare tables keeps the window >= 120 at 360.

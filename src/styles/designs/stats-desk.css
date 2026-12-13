@@ -2753,7 +2753,7 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
        = 326 (390 measured 356 = 390 - 34, the same sum).
      other tables: W = 9rem = 144px (content 124px); window = 326 - 144 = 182px, at least 120.
      board: W_s, a square column, = `td.ds-p5-sq` min-width 9rem = 144px (the column heads wrap with the same floor below, and the
-       squares break anywhere, so no content widens it); the row question W_q = 10rem = 160px; W_q + W_s = 304 <= 326 (22px
+       squares wrap and break anywhere, so no content widens it); the row question W_q = 10rem = 160px; W_q + W_s = 304 <= 326 (22px
        spare); window = 326 - 160 = 166px, at least max(120, W_s) = 144, so the last square column (144px) lies wholly inside the
        window at maximum scroll. At 390: window 356 - 160 = 196px. The table is 160 + 3 x 144 = 592px, so it scrolls at 360 and 390.
      NL answer tables: `.table-wrap` has no side border (globals.css:411-414), so 328px; cells take `.ds-main`'s 8px 12px padding
@@ -2807,7 +2807,11 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     overflow-wrap: anywhere;
   }
 
+  /* A square wraps here (F-M45-002, plan 15.13h): `.ds-page .ds-table td { white-space: nowrap }` (`:1431-1438`) outranks the base
+     `td.ds-p5-sq { white-space: normal }` (`:2637-2641`), so without this the square's note ("the column question matches any player
+     here", 227px at 12px) kept the column at 247px and the last square never lay inside the 166px / 196px window at 360 / 390. */
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], [data-ds-page="search-qualifying-matches"], [data-ds-page="match-search"], [data-ds-page="players-index"], [data-ds-page="players-compare"], [data-ds-page="match"], [data-ds-page="venue-matches"], [data-ds-page="grid-solver"]) .ds-table-block[data-ds-table="board"] .ds-table td.ds-p5-sq {
+    white-space: normal;
     overflow-wrap: anywhere;
   }
 

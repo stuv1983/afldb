@@ -1373,6 +1373,19 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(heads[0].decls['min-width']).toBe(square?.decls['min-width']);
   });
 
+  it('O-1 (g2) (F-M45-002, plan 15.13h): the board squares wrap at 760 px and narrower, so no square note widens a square column past W_s', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    // `.ds-page .ds-table td { white-space: nowrap }` outranks the base `td.ds-p5-sq` rule, so the wrap must come from an O-1 rule
+    // rooted at `.ds-page` that ends `.ds-table td.ds-p5-sq` (a higher specificity), inside the O-1 media query
+    const nowrap = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} .ds-page .ds-table td` && h.decls['white-space'] === 'nowrap');
+    expect(nowrap, 'the table-cell nowrap rule this case guards against').toBeTruthy();
+    const squares = hits.filter((h) => h.selector.startsWith(SD_O1_ROOT) && h.selector.includes('[data-ds-table="board"]') && h.selector.endsWith('.ds-table td.ds-p5-sq'));
+    expect(squares.length, 'one board square rule').toBe(1);
+    expect(squares[0].media).toBe(SD_O1_MEDIA);
+    expect(squares[0].decls['white-space'], 'a square wraps').toBe('normal');
+    expect(squares[0].decls['overflow-wrap']).toBe('anywhere');
+  });
+
   it('O-1 (h) rewritten (Item N, plan 15.13c and 15.13f, R16-388-06 and -08): the NL answer tables pin their one td.wide at any index and the index-matched head (K = 1 and 3), no other :nth-child, no :first-child, overriding Classic\'s min-width: 12rem', () => {
     const hits = sdRuleHits('stats-desk', () => true);
     // the five NL selectors: sticky body, body background, hover background, head sticky (K = 1, 3), head background (K = 1, 3)
