@@ -1,0 +1,71 @@
+ISSUE-388 P5 V5d: Club Archive and Classic rebuild at e8ce9d75 (stamp 20261213T0206Z), builds one at a time, 13 Dec 2026
+
+Workstation (read-only Git): HEAD = claude/issue-388-p5 = e8ce9d7596227891676827bb32952eac1b2de280; base 0c75e90b49e59e343c7210780cf9be35438eee1a
+git diff --stat 01d8677a e8ce9d75 -- src/ :
+ src/styles/designs/club-archive.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bundle (git bundle create 0c75e90b..claude/issue-388-p5): head e8ce9d75 refs/heads/claude/issue-388-p5; sha256 71a84f236dcbec1614c8d5634618cefcdbe3f1516a63971ae09ee11b9ae3e063 (equal on the host)
+kit refresh: 28 repo kit files (26 p5/tools + p5-nl.json + instances.json) hashes equal on the host; kit-selfcheck.sh KIT-SELFCHECK PASS
+
+=== chain-v5d.log
+CHAIN START 2026-12-13T02:06:15Z S3 20261213T0206Z
+LEDGER-PRESERVED telemetry-v5-cand1 files=5 bytes=450430
+{"since":"2026-12-12T20:04:28Z","per":[{"dir":"afldb-i388-p5-kit","logging":4,"rscPrefetch":16},{"dir":"afldb-i388-p5-kit","logging":638,"rscPrefetch":145}],"total":{"logging":642,"rscPrefetch":161,"loggingAnswered":642}}
+CAND1-TEXT-TAR 19695619 bytes
+CA1-TEXT-TAR 3052 bytes
+DELETED /mnt/ssd/afldb-i388-p5-cand-20261212T2156Z size=4.8G at=2026-12-13T02:06:22Z present_after=no
+=== disk avail 455065164 KB need 17825792 KB at 2026-12-13T02:06:22Z
+build cand rc=0 start=2026-12-13T02:06:22Z end=2026-12-13T02:14:21Z
+BUILT cand path=/mnt/ssd/afldb-i388-p5-cand-20261213T0206Z BUILD_ID=C0GT9x0SO7bIcGpeSpO9l HEAD=e8ce9d7596227891676827bb32952eac1b2de280 size=3.6G start=2026-12-13T02:06:22Z end=2026-12-13T02:14:21Z
+HEAD-OK cand
+DIFFERS-FROM-S2 cand: yes (S2 5MExxlrsfMri31veDiu08)
+DELETED /mnt/ssd/afldb-i388-p5-ca-20261212T2156Z size=6.3G at=2026-12-13T02:14:25Z present_after=no
+=== disk avail 457847812 KB need 17825792 KB at 2026-12-13T02:14:25Z
+build ca rc=0 start=2026-12-13T02:14:25Z end=2026-12-13T02:21:01Z
+BUILT ca path=/mnt/ssd/afldb-i388-p5-ca-20261213T0206Z BUILD_ID=VSDbltdB8I43db-gCFfdk HEAD=e8ce9d7596227891676827bb32952eac1b2de280 size=5.7G start=2026-12-13T02:14:25Z end=2026-12-13T02:21:01Z
+HEAD-OK ca
+DIFFERS-FROM-S2 ca: yes (S2 YY6GlFKxOoCv4jmHL1GSK)
+CHAIN DONE 2026-12-13T02:21:01Z
+
+=== v5d-records-20261213T0206Z.txt
+LEDGER-PRESERVED telemetry-v5-cand1 files=5 bytes=450430
+{"since":"2026-12-12T20:04:28Z","per":[{"dir":"afldb-i388-p5-kit","logging":4,"rscPrefetch":16},{"dir":"afldb-i388-p5-kit","logging":638,"rscPrefetch":145}],"total":{"logging":642,"rscPrefetch":161,"loggingAnswered":642}}
+CAND1-TEXT-TAR 19695619 bytes
+CA1-TEXT-TAR 3052 bytes
+DELETED /mnt/ssd/afldb-i388-p5-cand-20261212T2156Z size=4.8G at=2026-12-13T02:06:22Z present_after=no
+BUILT cand path=/mnt/ssd/afldb-i388-p5-cand-20261213T0206Z BUILD_ID=C0GT9x0SO7bIcGpeSpO9l HEAD=e8ce9d7596227891676827bb32952eac1b2de280 size=3.6G start=2026-12-13T02:06:22Z end=2026-12-13T02:14:21Z
+HEAD-OK cand
+DIFFERS-FROM-S2 cand: yes (S2 5MExxlrsfMri31veDiu08)
+DELETED /mnt/ssd/afldb-i388-p5-ca-20261212T2156Z size=6.3G at=2026-12-13T02:14:25Z present_after=no
+BUILT ca path=/mnt/ssd/afldb-i388-p5-ca-20261213T0206Z BUILD_ID=VSDbltdB8I43db-gCFfdk HEAD=e8ce9d7596227891676827bb32952eac1b2de280 size=5.7G start=2026-12-13T02:14:25Z end=2026-12-13T02:21:01Z
+HEAD-OK ca
+DIFFERS-FROM-S2 ca: yes (S2 YY6GlFKxOoCv4jmHL1GSK)
+
+=== cand build-record.json
+{"label":"cand","stamp":"20261213T0206Z","sha":"e8ce9d7596227891676827bb32952eac1b2de280","buildWorkers":4,"buildId":"C0GT9x0SO7bIcGpeSpO9l","design":"db","node":"v22.23.2","at":"2026-12-13T02:14:20.766Z"}
+=== ca build-record.json
+{"label":"ca","stamp":"20261213T0206Z","sha":"e8ce9d7596227891676827bb32952eac1b2de280","buildWorkers":4,"buildId":"VSDbltdB8I43db-gCFfdk","design":"club-archive","node":"v22.23.2","at":"2026-12-13T02:21:01.009Z"}
+
+=== build-cand-20261213T0206Z.log (summary lines)
+=== /mnt/ssd/afldb-i388-p5-cand-20261213T0206Z start 2026-12-13T02:06:22Z AFLDB_BUILD_WORKERS=4
+HEAD e8ce9d7596227891676827bb32952eac1b2de280
+npm ci start 2026-12-13T02:07:03Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-13T02:09:43Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-13T02:14:20Z BUILD_ID C0GT9x0SO7bIcGpeSpO9l
+site-design.build.json: {
+route-table lines: 171
+size: 3.6G
+DONE 2026-12-13T02:14:21Z
+
+=== build-ca-20261213T0206Z.log (summary lines)
+=== /mnt/ssd/afldb-i388-p5-ca-20261213T0206Z start 2026-12-13T02:14:25Z AFLDB_BUILD_WORKERS=4
+HEAD e8ce9d7596227891676827bb32952eac1b2de280
+npm ci start 2026-12-13T02:15:06Z
+build start 2026-12-13T02:15:19Z design=club-archive AFLDB_BUILD_WORKERS=4
+build end 2026-12-13T02:21:00Z BUILD_ID VSDbltdB8I43db-gCFfdk
+site-design.build.json: {
+route-table lines: 171
+size: 5.7G
+DONE 2026-12-13T02:21:01Z

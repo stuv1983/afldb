@@ -1,0 +1,36 @@
+ISSUE-388 P5 V5b: full re-capture of fr, sd, ca at 01d8677a, corrected probes, after crops. DEV-host loopback, 13 Dec 2026 (UTC 00:16 to 01:29). Stamp 20261212T2156Z.
+Served builds (each asserted before every pass: x/_next/static/<id>/_buildManifest.js 200 for the V5a id, 404 for the V1a id; BUILD_ID file equal; stored grid_solver.audience public; anonymous /grid-solver 200 through the kit context):
+  fr1 MLsTpjFqhTcg0aRKhpuVf (V1a GOyAEHAGx4bEWyJ_KdMWL)   sd1 mcqql-B4iN87bzlvjJgIl (V1a 3ctAbANiuM1d7GwpXGQS4)   ca1 YY6GlFKxOoCv4jmHL1GSK (V1a B2dMKQ61TkF4Rott8rs_H)   cand1 5MExxlrsfMri31veDiu08   base UbOfdyksl5wmJmdxkeEu2
+  heads: cand, fr, sd, ca at 01d8677a486a7e38edb3e2d576635c2a21cc3a67; base 0c75e90b.
+
+Stages (host logs in vr-v5b-stage-logs.txt; each logging stage reconciled with search-count --since and search-check, see vr-v5b-telemetry-passes.txt):
+  2  sdcheck fr, sd, ca (serve-four alone, cold slugs bruce-reid-2407, beau-mccreery-1060, esava-ratugolea-4255): PASS x3, workers 1-4, 0 logging loads.
+  3  body + seo per design with cand and base (three single servers): body 74 PASS and 9 FAIL per design (the same 9 route-level 404 instances), seo 167 EQUAL and 9 DIFFERENT per design (88 cand-vs-base + 79 design, 9 DIFFERENT = the same 404 instances). Planned 110, logging 110 = DB 110.
+  4  pw-live fr, sd, ca concurrently (p5all, consent declined, full 1440/834/390): fr 35 passed 40 skipped 0 failed (34.1 min), sd 36 passed 39 skipped 0 failed (33.2 min), ca 35 passed 40 skipped 0 failed (33.2 min); EXIT=0 each. Planned 282, logging 282 = DB 282.
+  5  overflow fr, sd, ca: 183 loads each, 0 sideways, 0 wrong state, 22 logging instances measured inside the capture (0 logging loads in the pass). frfit: 22 loads at 1440 + 66 at all widths, failures 0. Planned 88, logging 88 = DB 88.
+  6  corrected probes fr1, sd1, ca1 (concurrent): fr1 94 measurements 104 images, sd1 112 measurements 92 images, ca1 108 measurements 138 images (the tool's 108/142 image counters include names saved twice). Planned 3, logging 3 = DB 3 (P6d on sd1: 390 light, 390 dark, 834 dark).
+  7  cand1 observation probes: 132 measurements, 84 images, planned 1, logging 1 = DB 1.
+
+Soft geometry checks of the capture spec (e5-scroll window >= 120 px beside a pinned column; last-column board squares between the pinned edge and the region edge; long-row section): 0 soft messages on every design and width. Recorded values in vr-v5b-soft-geometry.txt.
+  fr 390 board (all four board routes): window 238, pinRight 136, squares 3, squaresOutside 0; long-row 390 window 238, 834 window 501.3 (no scroll).
+  sd 390: no pinned column (O-1), long-row 390 squares 3 inside 17..373 at scrollLeft 665/665, 834 no scroll.
+  ca 390 board: window 212, pinRight 161, squares 3 inside, long-row 390 window 212, 834 window 515.6. Smallest window over the non-board pinned regions: fr 167, ca 149.4.
+Other soft failures grouped: none (0 failed tests in the three pw-live runs).
+E9 placeholders: 0 not fitting at 1440, 834, 390 on every design; 390 margins fr 3.0 px, ca 2.0 px, sd 13.4 px (same as S4a2).
+E4 NL subtree: 17/17 equal (fr 1440 and 390, sd 1440, ca 1440 and 390; same widths as S4a2). E6 parity problems 0. E5 gate: anon 307, beta 200, nav entries fr 2, sd 2, ca 1 (as S4a2).
+
+Probes: vr-v5b-probe-summary.txt (every line), vr-v5b-probe-compare.txt (V2 before vs V5b after, light and dark merged where equal).
+Verdict lines: 254 PASS, 18 FAIL, 23 N/A, 0 ERROR (lines, light and dark merged where equal in the compare file).
+Remaining FAIL lines, as measured (no judgement):
+  fr 390 P1a r3 and P1c r3 (hit test): the first cell of the last column returns span.ds-fr-p5-square at the link centre (link box 60.5 x 49.9, the player name wraps to two lines); the other two cells return the anchor. P1a r1, r2, r6 and P1c window (238), r1, r2, r6 now PASS. P1a was r3 PASS in V2.
+  fr 390 P4 players-default (b): non-pinned column 323 px wide against window 210. ca 390 P4 players-default (b) and ms-example-1 (b): same rule. (b) was FAIL for fr players-default and ca in V2 too.
+  sd 390 P1c r6: the row label column is 445 px wide against window 356 (1 column too wide). r1 now PASS (literal and borderAdjusted).
+  sd 390 P3 (O-1, expected): pinned 0, scrollWidth 981 vs 356, 50 of 50 rows fail.
+  ca 390 P4x (O-2, expected): d and e FAIL (edge contrast 1.66 light, 1.36 dark), c and f PASS; 42 regions, 40 scrolling, every disclosure open.
+  cand1 (observation, no rule evaluated against Classic): P1a r4, P1c r6, P3 on all 50 rows, P6b allFit (6 of 7 strings), P7 witness and identity: same as V2.
+Corrected readings: V5b reports the literal right edge and the borderAdjusted one (left + clientLeft + clientWidth) side by side in every P1 line. P6d was run by click then End (correction 5).
+
+Findings (see the return): none MED or above. F-V5b-01 INFO: the stage 2 assertion helper's first version grepped /beta for the build manifest path (not present in that page) and printed MISMATCH-EXPECTED; sdcheck itself carries --expect-build and PASSed, and the corrected proof (static manifest 200/404) is in every later stage log.
+
+Images: 2816 PNG copied and hashed on host and workstation (diff 0): r4/live/{fr,sd,ca} and r4/classic-cand (pw-live and pw-classic-cand frames), after/ (141 finding-named crops), after/probe/ (277). List: vr-v5b-sha256.txt.
+Never done: no admin session, no sign-in, no sudo, lxc, wsl, ports 3100/8090, cleanup delete mode, stored-setting change, DB write other than the tagged loads; no tagged row deleted. Workspaces base/cand/fr/sd/ca and the kit kept; every server stopped; no 389x listener; no build lock; no 53300 or too-many-connections text in any server log.

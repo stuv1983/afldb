@@ -1,0 +1,23 @@
+fr 1440: no p5-checks file
+fr 834: no p5-checks file
+fr 390: no p5-checks file
+sd 1440: no p5-checks file
+sd 834: no p5-checks file
+sd 390: no p5-checks file
+## ca club-archive 1440: frames=190 loggingLoads=45 | e5-scroll regions=0 wide=0 moved=0 pinProblems=0 | regions with a pinned column measured=0, min window over the non-board ones=n/a
+   long-row: no section in the 1440 file (the 390 run records both 390 and 834)
+   e9: placeholders measured=574 not fitting=0 min margin=71.8px
+   parity problems=0 | nl subtree 17/17 equal | gate={"anon":307,"beta":200,"nav":1}
+## ca club-archive 834: frames=20 loggingLoads=4 | e5-scroll regions=0 wide=0 moved=0 pinProblems=0 | regions with a pinned column measured=0, min window over the non-board ones=n/a
+   long-row: no section in the 834 file (the 390 run records both 390 and 834)
+   e9: placeholders measured=63 not fitting=0 min margin=61.8px
+   parity problems=0 | nl subtree 0/0 equal | gate=undefined
+## ca club-archive 390: frames=190 loggingLoads=45 | e5-scroll regions=72 wide=71 moved=71 pinProblems=0 | regions with a pinned column measured=71, min window over the non-board ones=149.40625
+   e5-scroll board grid-default: window=212 pinRight=161 squares=3 squaresOutside=0
+   e5-scroll board grid-solved: window=212 pinRight=161 squares=3 squaresOutside=0
+   e5-scroll board grid-empty-axis: window=212 pinRight=161 squares=3 squaresOutside=0
+   e5-scroll board grid-drilldown-p2: window=212 pinRight=161 squares=3 squaresOutside=0
+   long-row 390 (recorded by the 390 run): pinned=4 pinRight=161 regionLeft=17 regionRight=373 window=212 squares=3 scrollLeft=220/220 problems=[]
+   long-row 834 (recorded by the 390 run): pinned=4 pinRight=292.375 regionLeft=26.015625 regionRight=808.015625 window=515.640625 squares=3 scrollLeft=0/0 problems=[]
+   e9: placeholders measured=574 not fitting=0 min margin=2px
+   parity problems=0 | nl subtree 17/17 equal | gate={"anon":307,"beta":200,"nav":1}

@@ -14,8 +14,14 @@ V2 ran the 13 probes of section 6 (return `70`, `p5/results/vr-v2-*`, 420 images
 `reports/ui-evidence/2026-12-13-issue388-p5-visual-review/before/probe/`, called `probe/` below). Grades are on user impact
 in the design as rendered. "Exists in Classic", "reused component", "parity", "declared" and earlier rulings are not grade
 reasons anywhere; they appear only in the Classic and fix-scope columns. No code was edited by this review.
+**Section 12 (V5r, 13 Dec) holds the verdicts after fix commit `01d8677a`.** Sections 1 to 11 are the V3 state, kept as written.
 
 ## 0. Flagged at the top
+
+- **After the fixes (section 12): six of the seven confirmed findings are RESOLVED; V-CA-02 is NOT RESOLVED as rendered.** The
+  Club Archive pinned edge has the new colour in computed style (5.95:1), but no rule is visible in any of the six Club Archive
+  after crops read, light or dark, and the after crop is indistinguishable from the before crop. FIX-3's Club Archive half
+  needs rework, and its acceptance check must read pixels (12.2). That check and the root cause in section 2 were the reviewer's.
 
 - **C-012 is HIGH in Footy Record and in Club Archive (above MED: goes to the main session at once).** With the catalogue's
   longest row question (`src/search/grid-solver-spec.ts:286`, 69 characters with its parameters) the pinned question column
@@ -284,9 +290,149 @@ reviewer. (4) The local commit, then V5. No migration, no privilege change, no p
 | Evidence gap (SD and CA tiles never cut) | disclosed | closed | the probe shots are native-resolution region shots for all three designs |
 | Draft frame evidence kept | C-012: pinned column 167 of 358 px at full scroll, 230 px in the empty-axis frame; counts read `0`, `5` and a part-glyph for 960, 555, 57 | confirmed by P1a and P1b | crops in `reports/ui-evidence/2026-12-13-issue388-p5-visual-review/before/fr/` |
 
+## 12. After the fixes (V5r, 13 Dec 2026)
+
+Inputs: fix commit `01d8677a` (return `74`), builds and Classic E1 (return `77`), re-capture and corrected probes (return
+`78`), `p5/results/vr-v5b-probe-summary.txt`, `vr-v5b-probe-compare.txt`, `vr-v5b-probe-results.fr1.json` and `.ca1.json`,
+the probe tool, the changed CSS and page sources on disk. `A/` is `reports/ui-evidence/2026-12-13-issue388-p5-visual-review/after/`
+and `B/` is `.../before/probe/`. **Eighteen images were read at native resolution** (17 after, 1 before); they are the ones
+named below. None of the 2,454 full frames in `reports/ui-evidence/2026-12-13-issue388-p5-r4/` was opened. Numbers are light
+and dark alike unless two are given (light / dark). Grades are on user impact as rendered.
+
+### 12.1 Verdict per confirmed finding
+
+| ID | Status | Deciding after numbers (V5b, corrected rules) | After crop | Before crop |
+|---|---|---|---|---|
+| **C-012** Footy Record (HIGH) | **RESOLVED** | 390: P1a window 238 (was 191), pinRight 136, last cells 254 to 374, r1, r2, r6 PASS; P1b PASS (square 120, caption 94); P1c window 238 (was 0), widest square 120, 0 columns too wide; P4 `grid-solved` (b), (c) PASS; capture long-row check 0 messages. 834 PASS (window 620.7; 501.3 with the long question). The one failing rule, r3, is F-V5b-02 (12.3): not this defect | `A/C-012__fr1__390__light__solved-max-scroll.png` (`960`, `555`, `57 eligible` whole), `A/C-012__fr1__390__light__long-row-label-max-scroll.png` (two squares whole beside a six-line question) | `B/C-012__fr0__390__light__solved-max-scroll.png`, `B/C-012__fr0__390__light__long-row-label-max-scroll.png` |
+| **C-012** Club Archive (HIGH) | **RESOLVED** | 390: P1c window 212 (was 0.41), widest square 144, r1 to r3, r6 PASS; P1b PASS (window 212, square 144, caption 105); P1a PASS (cells 229 to 373). 834 PASS (607.7, 515.6). Capture long-row check 0 messages | `A/C-012__ca1__390__light__long-row-label-max-scroll.png`, `A/probe/P1b__ca1__390__light.png`, `A/C-012__ca1__390__light__solved-max-scroll.png` | `B/C-012__ca0__390__light__long-row-label-max-scroll.png`, `B/P1b__ca0__390__light.png` |
+| **V-FR-07 (b)** (MED) | **RESOLVED** | P1b fr1 390: caption 94 px in a 238 px window (was 237 in 128), caption PASS, focus visible 50 px | `A/probe/P1b__fr1__390__light.png` (`the row question matches any player here`, whole, three lines) | `B/P1b__fr0__390__light.png` |
+| **V-CA-02** (MED) | **NOT RESOLVED** (as rendered) | P4 ca1 (e) PASS **by computed style only**: 5.95 (4.6 / 5.19 beside the board's open square); (a), (c), (d), (f) PASS; (b) still FAIL on `players-default` and `ms-example-1` at 390 (V-VR-07). **No edge is visible in any Club Archive after crop**; see 12.2 | `A/V-CA-02__ca1__390__light__compare-modern-r1-scrollmax.png` (`MEASURE RFIELD LEADER`, no rule), `A/V-CA-02__ca1__390__dark__compare-modern-r1-scrollmax.png`, `A/V-CA-02__ca1__390__light__compare-modern-r3-scrollmid.png` (`IONSHIP`, `nents`, `mates`), `A/V-CA-02__ca1__390__light__players-default-r1-scrollmax.png` (`PLAYER S PREM`), `A/C-012__ca1__390__light__solved-max-scroll.png` and `...__dark__...` (`odd`, `le`, `ornes`) | `B/V-CA-02__ca0__390__light__compare-modern-r1-scrollmax.png` (looks the same as the after crop) |
+| **V-VR-03** (MED) | **RESOLVED** | P4 fr1 (e): 6.66 / 6.71 on 8 routes at 390 and 5 at 834 (5.76 / 5.4 beside the board's open square); was 1.6 / 2.24. **Seen:** a dark rule in light and a light rule in dark at the pinned column's right edge | `A/C-012__fr1__390__light__solved-max-scroll.png`, `A/C-012__fr1__390__dark__solved-max-scroll.png`, `A/V-CA-04__fr1__390__light__compare-modern-career.png` (`NGERFIELD` reads as clipped, right of the rule) | `B/P4-grid-solved__fr0__390__light.png` |
+| **V-CA-04** (MED, three designs) | **RESOLVED** | P5 (a) to (d) PASS in all three designs at 390, 834, 1440, scanning `document.body` and the whole block: tied Leader `—` (2 rows pre-1965, 1 modern), `keyDefinesLeader` true for every table that is rendered. `statistics: false` on the pre-1965 page is not a gap: that table is not rendered there (`fr-p5-compare.tsx:252`, 0 rows measured), and both tied rows are in the career table. Leader cell text unchanged; E6 parity 0 problems (return `78`) | `A/V-CA-04__ca1__390__light__compare-modern-career.png`, `A/V-CA-04__fr1__390__light__compare-modern-career.png`, `A/V-CA-04__sd1__390__light__compare-modern-career.png` (the sentence whole, two lines, above each table) | `B/V-CA-04__ca0__390__light__compare-modern-career.png` |
+| **V-SD-06 / V-VR-02** (MED, stored dark) | **RESOLVED** | P6a sd1: placeholder 7.65 light, **8.84 dark** (was 3.55) at 390 and 834; P6b 0 of 7 not fitting (317 of 330.4); P6c PASS; P6d on the real page by click then End: scrollLeft 119 of 119, light and dark | `A/probe/P6a__sd1__390__dark.png` | `B/P6a__sd0__390__dark.png` |
+
+### 12.2 V-CA-02: why it is not resolved, and the rework (FIX-3b)
+
+**What the user sees.** Scroll any Club Archive P5 table at 390: the pinned column covers its neighbours, and nothing marks
+where it ends. `RFIELD`, `IONSHIP`, `nents`, `mates`, `S`, `odd`, `le` and `ornes` still read as content of the table. That is the
+V3 finding, unchanged. In the Footy Record crops the rule is plain to see, in the same viewer, at the same size.
+
+**What was measured.** Rule (e) is computed style and nothing else: `edgeOf` (`vr-probe.cjs:183-198`) parses
+`getComputedStyle(cell).boxShadow`, and `vr-v5b-probe-results.ca1.json:13546-13560` records `kind: shadow`, `px: 1`, colour
+`107, 90, 64`. The declaration is in force (`club-archive.css:2734`). **No rule of the probe, the capture spec or the static
+suite reads a pixel**, so none of them can tell a painted edge from a declared one. The static test (3) of section 9 and the
+"must achieve" column of FIX-3 were written by this reviewer on that basis; so was the root cause in section 2 (the token),
+which is at best half of the cause.
+
+**Mechanism: NOT confirmed from the repository.** Club Archive tables are `border-collapse: collapse` (`club-archive.css:1406`).
+Footy Record's pinned tables are set to `border-collapse: separate` (`footy-record.css:1312-1314`) and the same outer shadow
+is painted there. Whether Chromium clips or drops a cell's outer `box-shadow` in a collapsed-border table is engine behaviour
+the reviewer cannot confirm (no `context7`, and it is not library documentation). **This question goes to the orchestrator.**
+The rework below does not depend on the answer, because its acceptance check reads pixels.
+
+**The reading itself is by eye.** A mechanic was dispatched for per-column pixel medians and declined before running anything
+(Appendix A, mechanic 3). The verdict rests on six Club Archive crops in two schemes against three Footy Record crops. One
+user-run command settles it. Proposed, not run (section 9 of `CLAUDE.md`; `sharp` loading from this worktree was not checked by
+the reviewer): print the RGB of columns 130 to 150 on one row between text lines of
+`A/V-CA-02__ca1__390__light__compare-modern-r1-scrollmax.png`. Painted: one column near x 138 or 139 at about `107, 90, 64`
+(pinRight 154.59 less the region's left edge 16). Not painted: every column about `247, 242, 230`.
+
+**FIX-3b, in order.**
+
+| Step | File | Change | Acceptance |
+|---|---|---|---|
+| 1 | `p5/tools/vr-probe.cjs`, P4 and P4x (a disclosed correction 8) | Add **(e-paint)**: after the region shot at `max`, decode that shot and look in crop columns `pinRight - regionLeft - 2` to `+1` for a column whose colour is 3:1 or more against the pinned background on at least 90% of the rows covered by pinned body cells. Recorded beside (e), never replacing it | **Before any CSS change it must FAIL on ca1 as built and PASS on fr1 as built**, in both schemes. If it passes on ca1, the reviewer's reading is wrong: stop, V-CA-02 is RESOLVED and steps 2 to 4 are dropped |
+| 2 | `src/styles/designs/club-archive.css:2734` (the P5 rule only) | `box-shadow: 1px 0 0 var(--text-faint)` becomes `box-shadow: inset -1px 0 0 var(--text-faint)`: the rule is drawn inside the pinned cell's own box, where its background is already seen to paint. **Fallback if (e-paint) still fails:** drop the shadow and add to the same selector list a `::after` (`content: ""; position: absolute; inset-block: 0; right: 0; width: 1px; background: var(--text-faint)`); the sticky cell is its containing block | (e-paint) PASS on ca at 390 and 834, light and dark, 8 routes; (e) stays 3:1 or more; (a), (c), (d), (f) and P1a to P1c on ca stay PASS |
+| 3 | `tests/site-design.test.ts:1146` (the ca case of test (3)) | Also require the edge to be an `inset` shadow with a negative x offset (or the `::after` rule, if the fallback is taken) | fails before step 2, passes after |
+| 4 | builds and capture | Club Archive only. Design CSS bytes change on Classic routes again: a declared css-bytes delta (R13-388-08). Re-capture scope is the orchestrator's under R13-388-01 | E1 css-bytes link counts equal; pw-live ca 0 failed |
+
+**Risk.** An inset rule is drawn over the last 1 px of the pinned cell's right padding: no text moves. The board's open-square
+marker is an inset shadow on a `td` (`club-archive.css:2680-2683`), a different cell. Footy Record is not touched: its edge
+paints. O-2 (section 10) proposed "the same one-token edge change" for the Club Archive P3 and P4 blocks; **that would not
+render either**, so O-2's proposed change is now the step 2 form, still an owner item.
+
+### 12.3 F-V5b-02 (Footy Record 390, r3 on the first last-column square): a measurement artefact, LOW
+
+- **Structure.** The square is `span.ds-fr-p5-square` (`display: block`, `footy-record.css:2859-2862`) holding an inline `<a>`
+  and a block sub-line (`GridSolver.tsx:57-60`). After FIX-1 the square is 120 px wide (96 px of content), so `SCOTT HARDING`
+  wraps to two lines; `REECE CONCA` (94.97 px) and `KANE CORNES` (95.97 px) do not.
+- **Arithmetic** (`vr-v5b-probe-results.fr1.json:31-47`): link box 266 to 326.53 by 353.34 to 403.23, height 49.89. A one-line
+  link is 22 px high, so the line pitch is 27.89 and the two line boxes are 353.34 to 375.34 and 381.23 to 403.23. The probe
+  tests the centre of the union box (`vr-probe.cjs:145`): y 378.29, **inside the 5.89 px strip between the lines**, which
+  belongs to the parent span. Nothing covers the link: the pinned column ends at 136 and the link starts at 266.
+- **User terms.** Each line of the name is a tap target 22 px high and at least 43 px wide; the dead strip is under 6 px. Every
+  one-line square link measured in this run is also 22 px high. Against WCAG 2.2 SC 2.5.8 a 22 px target
+  passes by the spacing exception: the nearest other link is the next row's, 42 px below. No tap at a visible part of the
+  name misses. FIX-1 changed the square's width, not the link's font or line box.
+- **Correction to the brief.** "Click and focus passed" is true of the row-3 link only: the click and focus steps address
+  index 2 (`vr-probe.cjs:433`, `:442`), `KANE CORNES`, which does not wrap. **The wrapped link itself was not clicked.** r3
+  as written (the link's centre) cannot be met by any wrapped inline link; the corrected reading is the centre of its first
+  line box (`getClientRects()[0]`), not measured in this run.
+- **Grade LOW: no work.** If the owner wants the strip closed anyway, one declaration does it:
+  `<FR> .ds-page.ds-fr-p5-page .ds-fr-p5-square a { display: inline-block; }` (the link becomes one box and its focus ring one
+  rectangle). Club Archive's square link is already a block (`club-archive.css:2662-2663`) and passes r3 when wrapped.
+
+### 12.4 The other residual failures
+
+| Item | After numbers | Grade | Why, in user terms |
+|---|---|---|---|
+| P4 (b), fr `players-default` 390 | one column 323 px, window 210 | **LOW, confirmed** (V-VR-07) | The player's name stays pinned and whole; one wide column is read in two takes. Nothing is unreadable. Unchanged from V2 |
+| P4 (b), ca `players-default` and `ms-example-1` 390 | windows 197.41 and 235.41 | **LOW, confirmed** (V-VR-07) | As above. The missing edge beside it is V-CA-02, not a regrade of this |
+| SD 390 P1c r6 | row-question column 445 px in a 356 px window | **LOW, confirmed** (V-VR-05, folded into O-1) | The question is read in two takes; every square is whole (192 px). Unchanged |
+| P3 sd 390 | pinned 0, scrollWidth 981 in 356, 50 of 50 rows fail | **MED, confirmed, owner** (O-1, V-VR-01) | Scrolled Stats Desk tables still show figures with no player, measure or club. No fix touched it |
+| P4x ca `season-1964` 390, every disclosure open | (d) FAIL on ladder tables, (e) 1.66 / 1.36; (c), (f) now PASS (42 regions, 40 scrolling, hit 0 of 60 failing) | **MED (e), LOW (d), confirmed, owner** (O-2, V-VR-06) | The same unmarked pinned edge on a P3 page. Section 7 item 9's doubt about (c) and (f) is closed: they pass with the panels open |
+
+### 12.5 Regressions looked for
+
+None found in the probe compare or in the crops read. The compare has no rule that passed before and fails after, other
+than r3 (12.3).
+
+- **Footy Record board at 834 no longer scrolls** (`max` 0; P4 N/A): the question and all three squares are in view, window
+  620.7, and 501.3 with the 69-character question (`A/C-012__fr1__834__light__long-row-label-max-scroll.png`). An improvement.
+- **Footy Record squares at 390 are 120 px** (were 215): two-word names wrap to two lines and rows are about 92 px tall; the
+  long question wraps to six lines in the pinned column. All legible, nothing clipped, counts whole.
+- **Club Archive question column at 390** is 144 px and wraps to two to five lines; squares 144 px, whole.
+- **FIX-4 caption at 390:** above the table, whole, two lines, and it does not move when the table scrolls, in all three
+  designs. INFO: in Footy Record and Stats Desk the sentence starts at the region's left edge while the cells below are inset.
+- **FIX-5:** colour only; fit unchanged (317 of 330.4).
+- **INFO, not a defect:** row 1 of the long-question crops is shaded because the pointer rests there after Solve (a hover
+  state). The Stats Desk compare crop is cut by the fixed bottom navigation; the page scrolls.
+- From return `78`, not re-derived here: pw-live 0 failed and 0 soft messages on all three designs, overflow 0 sideways,
+  E6 parity 0 problems, E9 0 not fitting.
+
+### 12.6 The owner's six questions and methodology points, after the fixes
+
+1. **Final square at maximum scroll.** Yes in all three designs at 390 and 834, including the empty-axis board and the longest
+   row question (windows 238, 212, 356). Stats Desk still shows the squares without their row questions (O-1).
+2. **Labels, captions, controls.** As section 4; the one failure, the Footy Record empty-axis caption, is fixed (94 of 238).
+3. **Players table at 834.** Unchanged: Footy Record keeps the name on 50 of 50 rows; Stats Desk at 390 does not (O-1).
+4. **Club Archive pinned columns.** They no longer prevent reading anything (C-012 resolved). **Their edge is still not
+   visible**, so clipped neighbours still read as content (V-CA-02, 12.2). Footy Record's edge is now plain.
+5. **Compare `LEADER` tie.** Each table now says what the dash under Leader means. The dash is still the glyph the site
+   footer defines as "not collected" (O-3), and still stands for both a tie and "cannot be compared" (O-4): owner items.
+6. **Stats Desk search input at 390.** Readable and usable in light and stored dark (7.65 / 8.84). A submitted long question
+   still shows only its first 39 characters until the field is scrolled (LOW, unchanged).
+
+Methodology. Points 1 and 4 stand as written in section 5. **Point 2:** the capture spec now asserts, at 390 light, a window
+of 120 px or more beside every pinned column, every last-column board square inside it, and the long-row board at 390 and
+834 (0 messages on all three designs). Still untested by any automated check: whether a pinned edge is **painted** (12.2),
+and focus arriving from the right. **Point 3:** every V5b probe ran in stored dark at 390 and 834; the dark-only placeholder
+defect is fixed; the Club Archive edge is missing in dark as in light. **Point 5:** every after frame, sheet and probe shot
+comes from builds of `01d8677a` whose BUILD_IDs (fr1 `MLsTpjFq…`, sd1 `mcqql-B4…`, ca1 `YY6GlFKx…`, cand1 `5MExxlrs…`) each
+differ from V1a (returns `77` and `78`; read from the returns, not from the host). FIX-4 touched all three designs and all
+three were re-captured in full, so the "Footy Record only" argument of section 5 is no longer needed. Caveat F-V5b-01: the
+three stage 2 servers' ids were not re-proved by the repaired assertion; `sdcheck` carried `--expect-build` and passed, and
+no frame or probe figure comes from stage 2.
+
+### 12.7 Not verified by this review
+
+A pixel read of any crop (12.2). A click on the wrapped Footy Record link (12.3). The 2,454 full frames. The 834 and dark
+crops other than those named. Host build records and telemetry (taken from returns `77` and `78`).
+
 ## Appendix A. Sub-agent returns
 
-V3 dispatched no sub-agent and ran no command. V1b dispatched two mechanics:
+V5r dispatched one mechanic (mechanic 3, below) and ran no command. V3 dispatched no sub-agent and ran no command. V1b
+dispatched two mechanics:
 
 **Mechanic 1, Footy Record tiles (completed).** `git check-ignore -v` returned `.gitignore:52:/reports/ui-evidence/`.
 Node v26.13.1; sharp 0.35.3 through the worktree's `node_modules` junction to `D:\dev\afldb\node_modules\sharp`. 23 jobs,
@@ -299,3 +445,16 @@ under `reports/ui-evidence/2026-12-13-issue388-p5-visual-review/before/`. Comman
 dispatched task requires authored code (tile-sdca.cjs) and a node run." Its reasons: a mechanic may not author a script,
 and section 9 needs the user's authorisation for the `node` run. The reviewer did not re-dispatch; the two mechanics read
 the same limits differently, which is for the orchestrator and the owner to settle.
+
+**Mechanic 3, V5r pixel column profiles and zoom crops (declined, nothing run, nothing written).** Asked for per-column RGB
+medians of twelve named crops and 5x zooms of the pinned boundary, under the limits of brief `79`. Its return, verbatim:
+
+```json
+{"role":"mechanic","summary":"STOPPED before any pixel work: the V5r task needs authored code (a pixel-analysis script) and command execution (node, git check-ignore) that has no user authorisation. Nothing was run or written beyond one Glob listing.","edits_made":[],"findings":[{"id":"F-001","grade":"LOW","file":"CLAUDE.md:section 9 and section 12 (Git policy); DEVIATION 2026-09-19 on §9/§12","summary":"The dispatch cites 'the orchestrator's brief 79' as the authorisation for running node and one git check-ignore. Under §9 and the system rule that no agent message is user consent, this does not authorise execution. Only the user can grant it, per task. I did not run either command."},{"id":"F-002","grade":"INFO","file":"reports/ui-evidence/2026-12-13-issue388-p5-visual-review/ (Glob listing)","summary":"A Glob of the review folder returned 939 PNG paths (100 shown, 839 not listed). I did not confirm the 13 named inputs individually, so their MISSING status is unknown from my side."}],"escalated_to":"orchestrator (the spawner) — LOW per F-001, escalated immediately; no further work done","self_check":"Confirmed the task is non-code: it is not. Running a helper script is writing code, which a mechanic may not do. Running node or git check-ignore needs the user's authorisation, not an agent brief. Glob was the only tool used; it lists filenames and reads no pixels. No file written, no command run, no tracked file touched."}
+```
+
+Its stop reasons, in its words: "A mechanic never writes code, not even a throwaway script"; "Running `node` on that script, and
+the one `git check-ignore` ... both need the user's per-task authorisation under §9 and §12. The orchestrator's brief is not
+that authorisation"; "`after\zoom\` was not created, and no output was written under `reports\`." The reviewer did not
+re-dispatch and did not use its second mechanic: the refusal is a reading of section 9 that an agent cannot overrule, and
+whether the owner's authorisation for this run covers a workstation pixel read is for the orchestrator and the owner.

@@ -1,0 +1,4735 @@
+{
+  "meta": {
+    "startedAt": "2026-12-12T22:32:34.980Z",
+    "mode": "cand vs base",
+    "builds": {
+      "cand": {
+        "base": "http://127.0.0.1:3891",
+        "buildId": "5MExxlrsfMri31veDiu08"
+      },
+      "base": {
+        "base": "http://127.0.0.1:3892",
+        "buildId": "UbOfdyksl5wmJmdxkeEu2"
+      }
+    },
+    "fetch": [
+      {
+        "build": "cand",
+        "name": "season-1964",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.024Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season-1964",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.072Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "season-1911",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.115Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season-1911",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.138Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "season-1999",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.177Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "season-1999",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.229Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "club-fitzroy",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.284Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-fitzroy",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.339Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-footscray",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.407Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-footscray",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.466Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-kangaroos",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.533Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-kangaroos",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.596Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.648Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-brisbane-lions",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.680Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-sydney",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.738Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-sydney",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.818Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.891Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-western-bulldogs",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.954Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "club-university",
+        "status": 200,
+        "at": "2026-12-12T22:32:35.998Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "club-university",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.020Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "venue-mcg",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.038Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "venue-mcg",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.048Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "venue-toorak-park",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.061Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "venue-toorak-park",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.069Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "venue-corio-oval",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.081Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "venue-corio-oval",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.089Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "coaches-index",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.106Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "coaches-index",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.127Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.150Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "home",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.164Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player-martin-leslie",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.183Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player-martin-leslie",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.202Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "player-jack-dyer",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.227Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "player-jack-dyer",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.252Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "unmatched",
+        "status": 404,
+        "at": "2026-12-12T22:32:36.276Z",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "base",
+        "name": "unmatched",
+        "status": 404,
+        "at": "2026-12-12T22:32:36.291Z",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "build": "cand",
+        "name": "records-index",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.309Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "records-index",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.322Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "records-after-siren",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.345Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "records-after-siren",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.368Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "records-coaches",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.400Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "records-coaches",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.421Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "records-family",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.449Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "records-family",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.469Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "records-father-son",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.496Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "records-father-son",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.518Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "awards-index",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.545Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "awards-index",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.562Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "brownlow-2003",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.591Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "brownlow-2003",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.621Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "brownlow-2026",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.659Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "brownlow-2026",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.686Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "brownlow-1924",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.714Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "brownlow-1924",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.730Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "honour-team-afl-vfl-century",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.751Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "honour-team-afl-vfl-century",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.766Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "honour-team-queensland-20th",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.786Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "base",
+        "name": "honour-team-queensland-20th",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.801Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600"
+      },
+      {
+        "build": "cand",
+        "name": "profile-dick-reynolds-no-medal",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.826Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "profile-dick-reynolds-no-medal",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.852Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "profile-scott-pendlebury-polled-0",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.883Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "profile-scott-pendlebury-polled-0",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.907Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "profile-patrick-voss-first-kick-aside",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.937Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "profile-patrick-voss-first-kick-aside",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.958Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "match-4866-pre1965",
+        "status": 200,
+        "at": "2026-12-12T22:32:36.984Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "match-4866-pre1965",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.002Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "match-2762-bv-null-stats",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.026Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "match-2762-bv-null-stats",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.045Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "match-16726-bv-full",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.073Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "match-16726-bv-full",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.091Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "match-16838-grand-final",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.113Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "match-16838-grand-final",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.123Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "match-9524-draw",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.135Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "match-9524-draw",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.149Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "cand",
+        "name": "match-15973-null-attendance",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.171Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      },
+      {
+        "build": "base",
+        "name": "match-15973-null-attendance",
+        "status": 200,
+        "at": "2026-12-12T22:32:37.190Z",
+        "cache": "HIT",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400"
+      }
+    ],
+    "buildCap": {
+      "a": {
+        "label": "cand",
+        "buildWorkers": 4
+      },
+      "b": {
+        "label": "base",
+        "buildWorkers": 4
+      }
+    },
+    "rerunOf": {
+      "file": "html-compare.json",
+      "differed": [
+        "season-1964",
+        "season-1911",
+        "season-1999",
+        "club-fitzroy",
+        "club-footscray",
+        "club-kangaroos",
+        "club-brisbane-lions",
+        "club-sydney",
+        "club-western-bulldogs",
+        "club-university",
+        "venue-mcg",
+        "venue-toorak-park",
+        "venue-corio-oval",
+        "coaches-index",
+        "home",
+        "player-martin-leslie",
+        "player-jack-dyer",
+        "unmatched",
+        "records-index",
+        "records-after-siren",
+        "records-coaches",
+        "records-family",
+        "records-father-son",
+        "awards-index",
+        "brownlow-2003",
+        "brownlow-2026",
+        "brownlow-1924",
+        "honour-team-afl-vfl-century",
+        "honour-team-queensland-20th",
+        "profile-dick-reynolds-no-medal",
+        "profile-scott-pendlebury-polled-0",
+        "profile-patrick-voss-first-kick-aside",
+        "match-4866-pre1965",
+        "match-2762-bv-null-stats",
+        "match-16726-bv-full",
+        "match-16838-grand-final",
+        "match-9524-draw",
+        "match-15973-null-attendance"
+      ]
+    },
+    "finishedAt": "2026-12-12T22:32:37.200Z",
+    "telemetry": {
+      "cand": {
+        "cls": "loopback",
+        "port": "3891",
+        "build": "cand",
+        "tool": "html-compare",
+        "passId": "e1-html-rerun",
+        "planned": 44,
+        "refused": [],
+        "aborts": [],
+        "blocked": [],
+        "beacons": 0,
+        "logging": 0,
+        "autocomplete": 0,
+        "rscPrefetch": 0
+      },
+      "base": {
+        "cls": "loopback",
+        "port": "3892",
+        "build": "base",
+        "tool": "html-compare",
+        "passId": "e1-html-rerun",
+        "planned": 44,
+        "refused": [],
+        "aborts": [],
+        "blocked": [],
+        "beacons": 0,
+        "logging": 0,
+        "autocomplete": 0,
+        "rscPrefetch": 0
+      }
+    }
+  },
+  "summary": {
+    "routes": 38,
+    "failing": 38,
+    "linkCountsCandBase": [
+      "5/5"
+    ],
+    "routesWithChunkOrScriptDifference": [],
+    "routesWithLayoutMaskedDifference": [
+      "season-1964",
+      "season-1911",
+      "season-1999",
+      "club-fitzroy",
+      "club-footscray",
+      "club-kangaroos",
+      "club-brisbane-lions",
+      "club-sydney",
+      "club-western-bulldogs",
+      "club-university",
+      "venue-mcg",
+      "venue-toorak-park",
+      "venue-corio-oval",
+      "coaches-index",
+      "home",
+      "player-martin-leslie",
+      "player-jack-dyer",
+      "unmatched",
+      "records-index",
+      "records-after-siren",
+      "records-coaches",
+      "records-family",
+      "records-father-son",
+      "awards-index",
+      "brownlow-2003",
+      "brownlow-2026",
+      "brownlow-1924",
+      "honour-team-afl-vfl-century",
+      "honour-team-queensland-20th",
+      "profile-dick-reynolds-no-medal",
+      "profile-scott-pendlebury-polled-0",
+      "profile-patrick-voss-first-kick-aside",
+      "match-4866-pre1965",
+      "match-2762-bv-null-stats",
+      "match-16726-bv-full",
+      "match-16838-grand-final",
+      "match-9524-draw",
+      "match-15973-null-attendance"
+    ],
+    "routesWithLayoutMinifierNaming": [],
+    "layoutBytesInfoDistinct": [
+      "base /_next/static/chunks/app/error.js 1320 B 9c32c2f1e25b",
+      "base /_next/static/chunks/app/layout.js 34661 B 9e071311628c",
+      "cand /_next/static/chunks/app/error.js 1320 B 0f2da92045be",
+      "cand /_next/static/chunks/app/layout.js 34689 B 32ca919b0e9a"
+    ],
+    "routesInWrongState": [],
+    "loggingInstances": 0
+  },
+  "results": [
+    {
+      "name": "season-1964",
+      "path": "/seasons/1964",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "730d9b8103078b96d2066c8b55d6bec37b96e8efad6bea82872d8320267001ef",
+        "normSha256": "7c343cd9373721124830817c095da0c8a253bf43a395f27bb44905318d85d005",
+        "bytes": 457202,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b892f5ef6eb6bd37e00a83c2609701c6081af8289c7f7ff862d2f36d4139e1dc",
+        "normSha256": "7c343cd9373721124830817c095da0c8a253bf43a395f27bb44905318d85d005",
+        "bytes": 457202,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [
+        "3647.js"
+      ],
+      "chunksOnlyBase": [
+        "6003.js"
+      ],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "season-1911",
+      "path": "/seasons/1911",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9d26db1c71ce608f448df7ed3d575bdf5f8e43676690930145ff2e74a30e5211",
+        "normSha256": "44c236a35baefd4012680b68ac362aaa39b75a5b549942d58d094d76659cf417",
+        "bytes": 397533,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b307f8ceb9c5cdac952384018a48a7819dbac0947de9f46392504ebeecbaf1ac",
+        "normSha256": "44c236a35baefd4012680b68ac362aaa39b75a5b549942d58d094d76659cf417",
+        "bytes": 397490,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [
+        "3647.js"
+      ],
+      "chunksOnlyBase": [
+        "6003.js"
+      ],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "season-1999",
+      "path": "/seasons/1999",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "810b17a5d0cbe54bb171d935885604ce7185a7ceb31865725328d3e184135d43",
+        "normSha256": "079943307e395de6f6b92c0bbe81c108ac44a59d7d1716129e42017bb660c2e3",
+        "bytes": 1045457,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "bd3ed96ce994445e7424f85d50956e296ff29b8638e143a8dfc6a21dca911292",
+        "normSha256": "079943307e395de6f6b92c0bbe81c108ac44a59d7d1716129e42017bb660c2e3",
+        "bytes": 1045500,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [
+        "3647.js"
+      ],
+      "chunksOnlyBase": [
+        "6003.js"
+      ],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-fitzroy",
+      "path": "/clubs/fitzroy",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "499d50e17330544807974a7d82726e24e52435025f3a58ce037254bb981edb73",
+        "normSha256": "ea14680827bb0955239efcd7775daf147d25711eb099dd2fde02b96294861493",
+        "bytes": 1251263,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "38c8054d11f3a926e479a0ee9a873d54df258f90a4d4305a6413b690b5e27ea1",
+        "normSha256": "ea14680827bb0955239efcd7775daf147d25711eb099dd2fde02b96294861493",
+        "bytes": 1251263,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-footscray",
+      "path": "/clubs/footscray",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9fd1ecb7df6adb0f089cd55fdbefd818715643363a0af6222660a6a18d6f2ad0",
+        "normSha256": "88daa7ae6164c49196fdd8e49d8a5829d56a895262cc0562f83fc6f45280ec8f",
+        "bytes": 1106819,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "0080ada5ac40516b45671b64ed720ae90698fda587f6bf253cc2e0068e8d3755",
+        "normSha256": "88daa7ae6164c49196fdd8e49d8a5829d56a895262cc0562f83fc6f45280ec8f",
+        "bytes": 1106819,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-kangaroos",
+      "path": "/clubs/kangaroos",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b66307ffd77df86bf9fab8dac37417cf604e6ebbacbc89e4292152b706d79bb2",
+        "normSha256": "4f6dc19eb3cb4e80fe0590fe4c5772e89fa58620b81c74e28fc9a80213c4c279",
+        "bytes": 1095491,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "fc2a58a178ffa4c126a00423436a5cf762f197a4db0c5badd99b5a501e958003",
+        "normSha256": "4f6dc19eb3cb4e80fe0590fe4c5772e89fa58620b81c74e28fc9a80213c4c279",
+        "bytes": 1095534,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-brisbane-lions",
+      "path": "/clubs/brisbane-lions",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "120ef9aed2a33d7d48c00720ca5ae2da00296c5fe28d6b8107451d42e592995c",
+        "normSha256": "59dc75d3f32720b804454e8e87eaa21d70884207cd08b69f6fd18063463b260b",
+        "bytes": 513845,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b806e34b50f6d4617a87e8d4ef81e9d4b79c5c3c4ba279528bc104d1257aadb5",
+        "normSha256": "59dc75d3f32720b804454e8e87eaa21d70884207cd08b69f6fd18063463b260b",
+        "bytes": 513845,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-sydney",
+      "path": "/clubs/sydney",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "c6f01a8f52f16a80c7cf677582e67f0d65016a39da1e264e652f8a0b67485a54",
+        "normSha256": "5a1fb5160e4fc32cf29469b117bbefdc5f398abd73d8d2e9439c76f208a84be6",
+        "bytes": 1596432,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "945fce3618519034e3403c7da6c0a23227b748690c634400781d238e257aab9e",
+        "normSha256": "5a1fb5160e4fc32cf29469b117bbefdc5f398abd73d8d2e9439c76f208a84be6",
+        "bytes": 1596475,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-western-bulldogs",
+      "path": "/clubs/western-bulldogs",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "41587052ebbae1506def752bb57f3a9e0ba94ac77f2e9de561dfefd5c1b5bd26",
+        "normSha256": "81f79567992f46d0dc16d40ead139bb689747153f340b33b1ad09598698f5dc2",
+        "bytes": 1165136,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "d497660c02f76a6e14ff62a17f41efac7cc65da930ff6c3c844bffa091af1579",
+        "normSha256": "81f79567992f46d0dc16d40ead139bb689747153f340b33b1ad09598698f5dc2",
+        "bytes": 1165136,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "club-university",
+      "path": "/clubs/university",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "638b8dfbcc0e366c8c608d48063cc6efead2ab1228e5c677a6e09f8ec66e028f",
+        "normSha256": "212be9984088bc5f3202f4850e97bb899ae0c8aaeaadfa32e544cf5d06cae334",
+        "bytes": 185169,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "966de03ff3619452401805a986d42deedd4ae8decafc4f554b01454fb764dd27",
+        "normSha256": "212be9984088bc5f3202f4850e97bb899ae0c8aaeaadfa32e544cf5d06cae334",
+        "bytes": 185126,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "venue-mcg",
+      "path": "/venues/melbourne-cricket-ground",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "f950b50b67bd503e0b242d7b747f3e253f6a23acfd58bf59f94b585c975873f2",
+        "normSha256": "2f0fbaa88280bcef0103dffb16180a41874d168db41c688214d1f16ee83ba127",
+        "bytes": 88453,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "82ae2bcf19531741210fc90da0cff6a2e4aa96748a24f37fb6b33a08b75e7caa",
+        "normSha256": "2f0fbaa88280bcef0103dffb16180a41874d168db41c688214d1f16ee83ba127",
+        "bytes": 88453,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "venue-toorak-park",
+      "path": "/venues/toorak-park",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "bfe0b88d7e98a8f8c74cdfc559201d8c815a01d8f458f3ed8c798866cf14be48",
+        "normSha256": "9c8865f17cd5b2ca3f20afd81766b12e99201f177013f2582d5fe76087d68aa8",
+        "bytes": 64596,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b4767ae4d055528b86dfe2d7ca5d639329fcf11ec18172f8f16a8f59e55eb69b",
+        "normSha256": "9c8865f17cd5b2ca3f20afd81766b12e99201f177013f2582d5fe76087d68aa8",
+        "bytes": 64596,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "venue-corio-oval",
+      "path": "/venues/corio-oval",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "10181317af85d4b07cf128fee9868fc62ecfd28ed9af150867923c8a8c127915",
+        "normSha256": "2c92e737aa97314e622a712c1b8872c70d56921348597da7659959c06ede556b",
+        "bytes": 67712,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ddb41f552476e9db23169406af3d6719043a95e38ac80dd5a3e2d4c2c7870e79",
+        "normSha256": "2c92e737aa97314e622a712c1b8872c70d56921348597da7659959c06ede556b",
+        "bytes": 67712,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "coaches-index",
+      "path": "/coaches",
+      "group": "p3",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ece54b4aff7ad9286e5349bd0fdb7fa6937deab5ca5dffc7d1f5d1f0f41e5190",
+        "normSha256": "920bb0b89e0ace2c3a3b531124d1029a0c3a9ed8703353d44556b9bc7f82fc8a",
+        "bytes": 249302,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "cb3395ae5bf3ac22deb1aadfc2161d9b6abc94e504452ad635b69ea39599e20a",
+        "normSha256": "920bb0b89e0ace2c3a3b531124d1029a0c3a9ed8703353d44556b9bc7f82fc8a",
+        "bytes": 249302,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "home",
+      "path": "/",
+      "group": "p2",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "a990934f340e254fccae240331dcf55e8a6325b2d31de120f84148ef1f6494e4",
+        "normSha256": "98ce87b0914aca5e27e4aeb4407321db47878fb17b51c48bf623195f0b3cfa7e",
+        "bytes": 44490,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "06192755d14b2a86bf0199ce51c9db5fbba813a043701349f7f010a76b30195e",
+        "normSha256": "98ce87b0914aca5e27e4aeb4407321db47878fb17b51c48bf623195f0b3cfa7e",
+        "bytes": 44486,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "player-martin-leslie",
+      "path": "/players/martin-leslie-9175",
+      "group": "p2",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8278b375b772fe13d6f4a7061d11d75096a87c920fc8ccdafeece16a02947e7e",
+        "normSha256": "2e1023f09ecb8d29cf71761a926d612a83afa6852ee949a44f087fc79b4d5108",
+        "bytes": 138281,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "85ee84712fc49a303ca84db5c3a36b1134d699ba76beb0c7e1717ba7bd648d39",
+        "normSha256": "2e1023f09ecb8d29cf71761a926d612a83afa6852ee949a44f087fc79b4d5108",
+        "bytes": 138281,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "player-jack-dyer",
+      "path": "/players/jack-dyer-6244",
+      "group": "p2",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "967db8cf91338f15afdcdaecb07a03e6a34a03cc7bf5229ed5b29afed7157a1c",
+        "normSha256": "0a3e7a69c1713e4e4775dc2b27d5256326c13c07ccbbe8fa5071f99965caca8f",
+        "bytes": 193319,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8ab9d7c71c64bfc35eb56494b8b03e43abc7db5d091df60a5325a8b403f293cf",
+        "normSha256": "0a3e7a69c1713e4e4775dc2b27d5256326c13c07ccbbe8fa5071f99965caca8f",
+        "bytes": 193319,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "unmatched",
+      "path": "/afldb-design-check-404",
+      "group": "p2",
+      "logging": false,
+      "cand": {
+        "status": 404,
+        "location": null,
+        "rawSha256": "9c10cd4cf657f90f1004ee459a932092bb0e3499614d3bd88cabe6abf90a0f79",
+        "normSha256": "9516066e985282a32e9c518498183491adf5923e4d2174be0f28dc08ba5c43cf",
+        "bytes": 23787,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 404,
+        "location": null,
+        "rawSha256": "cc851aec8f5c6ff42df40c209352f8dbb327d71075a02eea81e1412e0a200d20",
+        "normSha256": "9516066e985282a32e9c518498183491adf5923e4d2174be0f28dc08ba5c43cf",
+        "bytes": 23787,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "records-index",
+      "path": "/records",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "65226469e2c686dbba1e7e771a30932d30be4f379ea43f8089c3942c36d20c5a",
+        "normSha256": "a9a153a5a839f60123ead773cf8b4e95fed4a25865c9cefa5162c6d7e829d501",
+        "bytes": 28502,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "936bbf7150a4cde3ef6013ea8f1ea532e715a1b0dedfdcf36cd3194754668396",
+        "normSha256": "a9a153a5a839f60123ead773cf8b4e95fed4a25865c9cefa5162c6d7e829d501",
+        "bytes": 28502,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "records-after-siren",
+      "path": "/records/after-the-siren",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "990fe9ea082ee3a5def0a546a9956f4d6a0e2d471a0045f95b5ce803bd5836a2",
+        "normSha256": "202b67cf926ee8bd740976b7dab14a03ca7933329ce0c5dc05c113a72664b13c",
+        "bytes": 152489,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "5d53fddd11bde37666b05735fa76870ec311648a62643cabe5149c398fb04c32",
+        "normSha256": "202b67cf926ee8bd740976b7dab14a03ca7933329ce0c5dc05c113a72664b13c",
+        "bytes": 152489,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "records-coaches",
+      "path": "/records/coaches",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "cac4de60d93ed3308fc218a120dba27d051c1fb94208d3d0345846ea074e35b5",
+        "normSha256": "67ab9a7b722ef7fbc2f92e7ebde67138019ef695bbe870faf8582e0d44305ec2",
+        "bytes": 143347,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "98f3aee019a5c210650e20f83cad80f433834df6240b8c96c799f8962410f672",
+        "normSha256": "67ab9a7b722ef7fbc2f92e7ebde67138019ef695bbe870faf8582e0d44305ec2",
+        "bytes": 143347,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "records-family",
+      "path": "/records/family",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "d1fedfe020d004ad51f1c17ca27cc3e7c923a6688566166a8f7ef1f81dca2dcc",
+        "normSha256": "c298a7ab27cb441c63bb0092cd757397d6939e22c752ee708c4e9ad8de5fe18d",
+        "bytes": 90933,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "a6cd9fbec320d995afd1637eb9efaad3ee734f9b0176c55bbf9ac145c97a6737",
+        "normSha256": "c298a7ab27cb441c63bb0092cd757397d6939e22c752ee708c4e9ad8de5fe18d",
+        "bytes": 90933,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "records-father-son",
+      "path": "/records/father-son",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "5b284e1b790dc9611d3f1b31ff84581d8c64a1df67bcec64368b2dfb1c293b14",
+        "normSha256": "b55b3ec969174d47e779dd275c9765862e112a55551fdaf6d1e7b60f947c237c",
+        "bytes": 146398,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "b40369a754f7d57566e674600c0ef6ed3d66211acd37e312e6045e5466d46aa7",
+        "normSha256": "b55b3ec969174d47e779dd275c9765862e112a55551fdaf6d1e7b60f947c237c",
+        "bytes": 146398,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "awards-index",
+      "path": "/awards",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "0bab60e0d085869407c88f67f9190e25de9512013fae0e10b6acec74032b1cd9",
+        "normSha256": "8714b95c919f1e79a529a59c8dfda39e226f923e70eaba30355ae28494c42099",
+        "bytes": 53710,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "694cdedbc1027b2b7a20d49a65cd51e3ba9948acc8510219cbf17778866cb85d",
+        "normSha256": "8714b95c919f1e79a529a59c8dfda39e226f923e70eaba30355ae28494c42099",
+        "bytes": 53753,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 11,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "brownlow-2003",
+      "path": "/brownlow/2003",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "647cd3ef2e15e07416cd0fbb7a6cce9d5009fa4be706c58f4add37bcc792ce39",
+        "normSha256": "c2b4ce7bffa42b79d7444cafef2c1b7b35076651503c2fe20fcd756aa3ed0e7b",
+        "bytes": 239719,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ebdeb7e9d49d91517612034314838e212c54099628867acf8b742365250fddda",
+        "normSha256": "c2b4ce7bffa42b79d7444cafef2c1b7b35076651503c2fe20fcd756aa3ed0e7b",
+        "bytes": 239931,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "brownlow-2026",
+      "path": "/brownlow/2026",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "5b41796bcf30e024c98f94feb1ef3e64914ab090c6d7daddbc19286c82ddc624",
+        "normSha256": "8df184cd31c405cbc7b26e62b708f6e4e63c9f23ee24bc41c853bfe1d05a1b2c",
+        "bytes": 220843,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "e6a6a20e6cdd182b39f28a5d260978f6de0410f58ad68080907d225475268685",
+        "normSha256": "8df184cd31c405cbc7b26e62b708f6e4e63c9f23ee24bc41c853bfe1d05a1b2c",
+        "bytes": 220653,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "brownlow-1924",
+      "path": "/brownlow/1924",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "aa89973c0d2baa6d32f5d48c5e5f6126cc5238c2fef2c323dfa9581c61cd3b27",
+        "normSha256": "3a6b7519c7cd760d1a98ef4b436c3475b210c8d39957a336a26183bf9524b98b",
+        "bytes": 67728,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "7f782cfb0c0d4b17b8e9d603a74fc0c1429d96bb92a9f775dee9b3fd1dfd7b6b",
+        "normSha256": "3a6b7519c7cd760d1a98ef4b436c3475b210c8d39957a336a26183bf9524b98b",
+        "bytes": 67728,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "honour-team-afl-vfl-century",
+      "path": "/honour-teams/afl-vfl-team-of-the-century",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9f35bae46c7bd0d0052aaf81abd88fb5e157dffff5a2759f7a9e6fa9321f5b5a",
+        "normSha256": "e9ee5ae9ee6fcce6b5eefee05d9936b08dcb09049bcb230eff79aae57bca8d0c",
+        "bytes": 39872,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "a750cd68427b8a2395ddeb7878d5c9851d8bc0da51a0b023c5d3246fc2441fb4",
+        "normSha256": "e9ee5ae9ee6fcce6b5eefee05d9936b08dcb09049bcb230eff79aae57bca8d0c",
+        "bytes": 39872,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "honour-team-queensland-20th",
+      "path": "/honour-teams/queensland-team-of-the-20th-century",
+      "group": "p4",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "6c39272859f145b8422fadd0ebec397c5fba30e8e69fdc91ac25753e7b03715d",
+        "normSha256": "a56d6c8bb441a6da358974f1ba6fcf169fd4cef77154b0089881496823d0e0ca",
+        "bytes": 44064,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "034ae1320a595b725113f477dc2725dc35dc0177c7c9a9e2d21b2b5ffcb507db",
+        "normSha256": "a56d6c8bb441a6da358974f1ba6fcf169fd4cef77154b0089881496823d0e0ca",
+        "bytes": 44064,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 12,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "profile-dick-reynolds-no-medal",
+      "path": "/players/dick-reynolds-3786",
+      "group": "p4-profile",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "3bacacc0fb47e1580476ab2d9399c2aa2dc1ab28d7a326a0102bd6d7bfbd60a3",
+        "normSha256": "4ef97fcfd70eb94f846b9e406131e84cba244e5afbcd2be503d5511e197ddeaf",
+        "bytes": 197419,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8faf910f025f9134baae79d29b577516eaec077c0672fa15b71557140fcb1be0",
+        "normSha256": "4ef97fcfd70eb94f846b9e406131e84cba244e5afbcd2be503d5511e197ddeaf",
+        "bytes": 197462,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "profile-scott-pendlebury-polled-0",
+      "path": "/players/scott-pendlebury-11724",
+      "group": "p4-profile",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8764c5931651697ceea07306c63fcf8503ee2ce1e2a65e12c8707209fc6d30eb",
+        "normSha256": "d557e0d790eeb94a3b1bfc1d73aa1c08487a0f885266ed0652880ffd343c835d",
+        "bytes": 172693,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "6abf0b8eef4b374d1fc5e20d70d7a011e33ea6dcfb5d014d2ae4d98e6265f805",
+        "normSha256": "d557e0d790eeb94a3b1bfc1d73aa1c08487a0f885266ed0652880ffd343c835d",
+        "bytes": 172736,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "profile-patrick-voss-first-kick-aside",
+      "path": "/players/patrick-voss-10252",
+      "group": "p4-profile",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "9d18b9c35dc318db35848a3b63c7bd5af158627cbd887d2095b0b443ca7eaf4f",
+        "normSha256": "db3e774e3c8e14f6a79629b42fed7a89cf7ecc77dce547475407141984340d55",
+        "bytes": 133494,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "79c246ceec61ecc79607f5529037b970600ab67163091a5b26eee1c6f59b268d",
+        "normSha256": "db3e774e3c8e14f6a79629b42fed7a89cf7ecc77dce547475407141984340d55",
+        "bytes": 133494,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 14,
+        "chunkCount": 10,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "match-4866-pre1965",
+      "path": "/matches/4866",
+      "group": "p5",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "98d5c3e23ea6e45d5164b320211f0628c529dbc24d9e3355ea8fbaf24e338e54",
+        "normSha256": "35265ac4a7e0f1c1140cbe215bd2d28995278b6d39ed360471ec2bfa4a9209d0",
+        "bytes": 87715,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "6fab113c02a7963ba624c78b46e0625d74b1c3dddea4cd1cd9ff21a9038608d4",
+        "normSha256": "35265ac4a7e0f1c1140cbe215bd2d28995278b6d39ed360471ec2bfa4a9209d0",
+        "bytes": 87715,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "match-2762-bv-null-stats",
+      "path": "/matches/2762",
+      "group": "p5",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "72cb3c7e7b5f59a766d2b62d76348d7fdc0edb7252a4bcc4014522b0165754c9",
+        "normSha256": "16a2f49d9820b5258da25c42f31872de5f60c4f735bcb5322dab3950854fe01c",
+        "bytes": 89865,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "2f8201ba7e9f4e7641a17b789e27481f292871e0c8f1ae1015f39f53d68efd34",
+        "normSha256": "16a2f49d9820b5258da25c42f31872de5f60c4f735bcb5322dab3950854fe01c",
+        "bytes": 89865,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "match-16726-bv-full",
+      "path": "/matches/16726",
+      "group": "p5",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "ef62982ee69685a9ab3cf8ec31f31fa96021e38064380eb77138188198de4f8c",
+        "normSha256": "98e69c2abe4063ad25bb751b8378e76cbc1e2865673b1d626a0a888ef0cc41c5",
+        "bytes": 98583,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "04e06142635846ae8989e2f8182089e7c14c711e2538c7330815f2431535395c",
+        "normSha256": "98e69c2abe4063ad25bb751b8378e76cbc1e2865673b1d626a0a888ef0cc41c5",
+        "bytes": 98583,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "match-16838-grand-final",
+      "path": "/matches/16838",
+      "group": "p5",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "68e1d31f4b8a130a720c8abbe947f7e09c7bb1549cdd98efa1b7e844d0e870c1",
+        "normSha256": "01cd012e36ece7d8a6058267a8b2c5995057ba553a0056eccba7bca505aa1527",
+        "bytes": 94092,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "dca2f5c8b105bc462dcb1d7b2d5c9b56941eb34f3b244c020bc07af666ec5d75",
+        "normSha256": "01cd012e36ece7d8a6058267a8b2c5995057ba553a0056eccba7bca505aa1527",
+        "bytes": 94092,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "match-9524-draw",
+      "path": "/matches/9524",
+      "group": "p5",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "e50f4dba664934369e7d0c64cd9db4cdad3c674a9a5b29c1a3c83a75ecc199d5",
+        "normSha256": "3920e4e760cfe8c4b96c00923f9fc0cd024789a1d55bc362d17c8976507b9fdc",
+        "bytes": 91285,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "32c5d4f41a5f76a539d062ea7bb5a82ccb2f62426d5218b33fb722d98a50c266",
+        "normSha256": "3920e4e760cfe8c4b96c00923f9fc0cd024789a1d55bc362d17c8976507b9fdc",
+        "bytes": 91285,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    },
+    {
+      "name": "match-15973-null-attendance",
+      "path": "/matches/15973",
+      "group": "p5",
+      "logging": false,
+      "cand": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "1bff5597e9d0c53f1ad354ae62fc12acd39dc5a181911356720560874d36d43d",
+        "normSha256": "2566ddac0a27a997d34589ac7a24e4a5dff484ecfa26340cfcd9ce1ad09e99f6",
+        "bytes": 98884,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "0f2da92045becb5a9d28332a760cc524c5fa17666aacb96108d9985d65a079c1"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34689,
+            "sha256": "32ca919b0e9a65024ef068612780b3211a054c86ff8294941fc2b9f7e2956aa5"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "base": {
+        "status": 200,
+        "location": null,
+        "rawSha256": "8143664fd659a63a504fc1a979f5203d9a72ddfbb37f53f008f973a12ec69753",
+        "normSha256": "2566ddac0a27a997d34589ac7a24e4a5dff484ecfa26340cfcd9ce1ad09e99f6",
+        "bytes": 98884,
+        "stylesheetLinks": 5,
+        "fontPreloads": 4,
+        "scriptTags": 13,
+        "chunkCount": 9,
+        "clientRef": {
+          "present": false,
+          "occurrencesReplaced": 0,
+          "length": 0
+        },
+        "layoutBytesInfo": [
+          {
+            "name": "/_next/static/chunks/app/error.js",
+            "status": 200,
+            "bytes": 1320,
+            "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+          },
+          {
+            "name": "/_next/static/chunks/app/layout.js",
+            "status": 200,
+            "bytes": 34661,
+            "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+          }
+        ],
+        "state": {
+          "checked": false,
+          "ok": true,
+          "problems": []
+        }
+      },
+      "equalCandBaseExact": true,
+      "addedStylesheetLinks": 0,
+      "addedScriptTags": 0,
+      "addedChunks": 0,
+      "chunksOnlyCand": [],
+      "chunksOnlyBase": [],
+      "equalCandBase": true,
+      "redirectOk": true,
+      "layoutEqual": false,
+      "layoutProblems": [
+        "/_next/static/chunks/app/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+      ],
+      "layoutNaming": [],
+      "layoutDiffs": [
+        {
+          "name": "/_next/static/chunks/app/layout.js",
+          "onlyCand": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ],
+          "onlyBase": [
+            "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+          ]
+        }
+      ],
+      "clientRefCountsEqual": true,
+      "stateOk": true,
+      "firstDiff": null,
+      "ok": false
+    }
+  ]
+}

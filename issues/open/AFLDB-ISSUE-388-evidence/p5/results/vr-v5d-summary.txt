@@ -1,0 +1,36 @@
+ISSUE-388 P5 V5d summary: Club Archive and Classic rebuild after FIX-3b, then V5c cleanup. 13 Dec 2026 (UTC). Worker: afldb-worker.
+Head e8ce9d7596227891676827bb32952eac1b2de280 (claude/issue-388-p5), base 0c75e90b49e59e343c7210780cf9be35438eee1a. Stamp S3 = 20261213T0206Z (S2 = 20261212T2156Z kept for base, fr, sd).
+git diff --stat 01d8677a e8ce9d75 -- src/ : src/styles/designs/club-archive.css | 2 +- (1 insertion, 1 deletion). fr and sd (01d8677a) therefore not rebuilt.
+
+BUILDS (one at a time, disk checked before each; each differs from the S2 build)
+ cand-S3  BUILD_ID C0GT9x0SO7bIcGpeSpO9l  (S2 5MExxlrsfMri31veDiu08)  HEAD e8ce9d75  3.6G  02:06:22Z -> 02:14:21Z (7m59s)
+ ca-S3    BUILD_ID VSDbltdB8I43db-gCFfdk  (S2 YY6GlFKxOoCv4jmHL1GSK)  HEAD e8ce9d75  5.7G  02:14:25Z -> 02:21:01Z (6m36s)
+ cand1 ledger preserved (telemetry-v5-cand1, 5 files, 450430 bytes) before cand1 was deleted; whole window 642 = DB 642 before the builds.
+
+E1 (cand S3 vs base S2)
+ routes: cand, fr, sd, ca route tables identical to base.
+ html all: 177 routes, 38 DIFFERENT / 139 EQUAL (same as V5a); rerun the same 38; logging 44 and 0; ledger = DB.
+ layout/error gate: DIFFERENT only in the Club Archive nav module. /layout.js 34689 B vs 34661 B (+28: +2 digit width, +26 literal ,"/match-search":"/search", same as V5a). /error.js masked-equal, 1320 B both.
+ css-bytes: +3752 transferred / +47647 decoded (V5a +3747 / +47640: +5 / +7 for the one-line club-archive.css change). Link counts 0 of 147 differ.
+ styles: candVsP10 0/78 differ, baseVsP10 0/78, candVsBase 798/798 (as V5a).
+ pw-classic: cand 6 passed (31.3m), base 6 passed (31.3m), not-recorded 4 passed; logging 22.
+ classic-font-check and overflow cand skipped: a box-shadow value changes neither font nor layout.
+
+CLUB ARCHIVE PASS on ca S3 (V5b in brackets)
+ served BUILD_ID asserted (S3 manifest 200, S2 id 404); grid_solver.audience stored public; anonymous /grid-solver 200.
+ sdcheck PASS. body 74 PASS / 9 FAIL, the same nine accepted 404 instances as V5b. seo 167 EQUAL / 9 DIFFERENT, the same nine (V5b same).
+ pw-live ca (full p5all, consent declined): 35 passed, 40 skipped, 0 failed (34.7m) [V5b 35 passed / 0 failed].
+ E3 parity problems 0 (1440, 834, 390); E4 NL subtree 17/17 equal; E6 0 pin problems; E9 placeholders not fitting 0, 390 minimum margin 2 px [V5b 2.0 px].
+ e5-scroll boards: window 212, pinRight 161 on all four 390 boards; long-row 390 window 212, 834 window 515.6, no problems; soft messages 0.
+ overflow ca: 183 loads, 0 sideways, 0 wrong state.
+
+(e-paint) GATE on ca2: PASS on P4 (8 routes, 390 and 834, light and dark): 34 PASS, 0 FAIL, 0 N/A on both windows; min best fraction 0.98; lowest median ratio 5.76 (dark) / 5.95 (light), equal to V5b computed-style (e). Gate read as P4. P4x (season-1964, every disclosure open, owner item O-2): (e-paint) FAIL 80 regions, as expected from V5b (d)/(e) FAIL.
+
+TELEMETRY: every logging pass equal; untagged 0, health 0, references 0. Whole window 4 + 638 + 226 = 868 = DB tagged 868.
+PART B: deleted 868 tagged rows (one transaction), recount 0, totalLog 3162 -> 2294 (untagged untouched). Archive 23533466 B sha256 8cbcd0153141c391f64a3681a15621a097ba1eacc90912119f7c1f3b24653f2f. All P5 workspaces and the kit deleted; ls -d /mnt/ssd/afldb-i388-p5-* none; no 389x listener; 3100 and 8090 untouched; /api/health 200.
+
+FINDINGS
+ F-V5d-01 (LOW, kit defect): vr-probe.cjs edgeOf() skips box-shadows containing "inset", so rule (e) by computed style FAILs (kind none) on all 34 scrolling P4 regions of ca2. The pixel check (e-paint) shows the edge painted at 5.76 to 5.95:1. Orchestrator decides the tool fix; I did not edit the tool.
+ F-V5d-02 (INFO): first pre-gate bind race (EADDRINUSE); re-run as stage 1b; failed JSON kept as attempt1-noserver.
+ F-V5d-03 (INFO): P4x (e-paint) FAIL 80 is owner item O-2; the gate was read as P4.
+ F-V5d-04 (INFO): wide and spec windows agree on every region (34/0/0 P4, 0/80/0 P4x).

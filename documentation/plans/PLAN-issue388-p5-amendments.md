@@ -163,3 +163,36 @@ rule. The frozen normaliser itself is unchanged.
 S0 (done) -> in parallel: S1a (worker A1), DB-only instances (worker), S3a kit with 15.5-15.9 controls (worker) -> S1b ->
 E1-early (base and cand, with the 15.8 self-compare and the logging lookups through the kit) -> S2 (three workers) ->
 E1-mid -> S3b capture passes -> S4a -> **stop for admin 21 reactivation** -> S4b -> S5 -> S6 (stop again before DEV E8).
+
+### 15.12 Targeted visual review after the owner withheld E10 (13 Dec 2026)
+
+Trigger: the owner did not accept `p5/EYEBALL-20261212.md` and ordered a targeted independent review of V-FR-07, V-FR-08,
+V-CA-02, V-CA-04, V-CA-09, V-SD-06 and C-012 (verbatim in the issue plan 7j). Execution plan and its review: returns `62`, `63`
+(verdict PASS-WITH-MED, R13-388-01..10) and `64` (dispositions) in `.phaneslight/returns/issue388-p5-20261212/`. Steps: V0 plan
+review; V1a host builds at 357d3acd and V1b independent frame review (parallel); V2 browser probes through the kit
+(`p5/tools/vr-probe.cjs`); V3 final verdicts and fix plan (`PLAN-issue388-site-designs-REVIEW-p5-visual.md`); V4 design-scoped
+fixes and coverage, local commit; V5 after builds, Classic E1, full design re-capture, corrected probes, after crops, contact
+sheets, telemetry delete, workspace deletion; V6 closure; V7 records (`p5/EYEBALL-20261213.md`); V8 push, new PR, end-gate
+review; then stop (no merge, no DEV redeploy).
+
+Binding rules added by R13-388-01..07: every after frame, crop and sheet is bound to the fix commit and a BUILD_ID that
+differs from the V1a build of that design, and any later `src/` change reopens V5; probes run only through the kit browser
+context; grades are set on user impact in the design as rendered, with "exists in Classic", "reused component", "parity",
+"declared" and earlier rulings inadmissible as grade reasons, and the orchestrator records the reviewer's grades unchanged;
+a mandatory probe matrix (Q1-Q6, stored dark at 390 and 834, the four real 834 states); parity rows and the P5 scoping guard
+are never loosened, and a Leader text change is an owner item; a stop path (servers stopped, ledger = DB, 10.2 delete, recount 0,
+workspaces deleted) on every exit; a css-bytes delta traced to `src/styles/designs/*.css` is declared (R13-388-08).
+
+Recorded readings (R13-388-07), not owner wording: (a) push of `claude/issue-388-p5` and a new PR to `main` through the API
+come from the main session's 13 Dec launch brief; (b) the owner's request for "the seven current contact sheets and
+supplementary full-resolution crops" requires an image script; the 12 Dec method is used unchanged (a workstation Node script
+in the session scratchpad using the repository's installed image libraries, reading and writing only gitignored
+`reports/ui-evidence/` folders), or the same work inside a DEV-host workspace. Admin 21 is not used in this run.
+
+Outcome (13 Dec 2026, recorded by the orchestrator; not an owner acceptance): V0-V7 done. Fix commits `01d8677a` (FIX-1..FIX-5)
+and `e8ce9d75` (FIX-3b, the Club Archive pinned edge drawn inset after a pixel check showed the outer shadow did not paint).
+After builds: fr1, sd1, cand1 at `01d8677a`; ca2 and cand2 at `e8ce9d75`. Classic E1 PASS at both commits; pw-live 0 failed on
+all three designs; every confirmed finding passes its probe (V-CA-02 by the pixel rule (e-paint), 34 of 34 regions). The
+(e-paint) gate was read as the P4 set of FIX-3b's acceptance; `/seasons/1964` (P4x) is owner item O-2 and stays failing.
+868 tagged rows deleted (recount 0); every DEV-host workspace and the kit deleted. Owner items O-1..O-6 not implemented.
+Owner review file: `issues/open/AFLDB-ISSUE-388-evidence/p5/EYEBALL-20261213.md`. E10 stays open until the owner approves.

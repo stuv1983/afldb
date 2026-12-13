@@ -1,0 +1,51 @@
+=== serve
+START 2026-12-12T22:30:41Z serve planned=0 phase=serve
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=N,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3892 0.0.0.0:* users:(("next-server (v1",pid=N,fd=21))
+EXIT=0
+2026-12-12T22:30:45Z
+=== serve-designs
+START 2026-12-13T00:10:14Z serve-designs planned=0 phase=serve-designs
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=N,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=N,fd=21))
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":9,"free":88}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=N,fd=21))
+EXIT=0
+2026-12-13T00:10:20Z
+=== stop-e1
+START 2026-12-13T00:09:53Z stop-e1 planned=0 phase=stop
+stopped group 868914 (/mnt/ssd/afldb-i388-p5-cand-20261212T2156Z/repo/.next/standalone)
+listener after: 
+stopped group 869001 (/mnt/ssd/afldb-i388-p5-base-20261212T2156Z/repo/.next/standalone)
+listener after: 
+listener after: 
+listener after: 
+listener after: 
+EXIT=0
+2026-12-13T00:10:14Z
+=== stop-final
+START 2026-12-13T00:10:33Z stop-final planned=0 phase=stop
+listener after: 
+listener after: 
+stopped group 1027392 (/mnt/ssd/afldb-i388-p5-fr-20261212T2156Z/repo/.next/standalone)
+listener after: 
+stopped group 1027599 (/mnt/ssd/afldb-i388-p5-sd-20261212T2156Z/repo/.next/standalone)
+listener after: 
+stopped group 1027687 (/mnt/ssd/afldb-i388-p5-ca-20261212T2156Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-13T00:10:54Z

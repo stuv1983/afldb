@@ -1,0 +1,57 @@
+ISSUE-388 P5 visual review V5a: builds and Classic E1 (DEV-host loopback), 12-13 Dec 2026
+Repository fix HEAD 01d8677a486a7e38edb3e2d576635c2a21cc3a67 (claude/issue-388-p5); base 0c75e90b49e59e343c7210780cf9be35438eee1a.
+Stamp S2 = 20261212T2156Z. Host UTC, kit /mnt/ssd/afldb-i388-p5-kit.
+
+1. Preconditions and kit
+- No 389x listener, no build lock, five V1a workspaces present (cand/fr/sd/ca 20261212T1956Z; no base). 456G free.
+- Kit refreshed from the repo p5/tools/* plus p5-nl.json and instances.json: 28 file hashes equal on the host; kit-selfcheck.sh PASS on the host.
+- Bundle 0c75e90b..claude/issue-388-p5: sha256 efacf2034b695e3db1dce87fc09da5a4d0171ef58c2e9e45119c3fc634e0deaf, equal on the host, head 01d8677a.
+
+2. V2 ledger preserved, builds (AFLDB_BUILD_WORKERS=4, one at a time, disk check before each)
+- Preserved telemetry of the V1a cand workspace to kit telemetry-v2-cand0/ (two ledgers, build-record, route-table; diff -r equal).
+- Deleted /mnt/ssd/afldb-i388-p5-cand-20261212T1956Z (3.7G) at 2026-12-12T21:56:28Z.
+- base  UbOfdyksl5wmJmdxkeEu2  HEAD 0c75e90b  3.6G  21:56:28Z-22:02:01Z (5m33s)
+- cand  5MExxlrsfMri31veDiu08  HEAD 01d8677a  3.6G  22:02:02Z-22:10:04Z (8m02s)  typecheck rc=0; direct next build without the record rc=1 (expected)
+- fr0 deleted (5.6G) 22:10:08Z; fr  MLsTpjFqhTcg0aRKhpuVf  HEAD 01d8677a  5.5G  22:10:08Z-22:16:55Z (6m47s)
+- sd0 deleted (5.4G) 22:16:59Z; sd  mcqql-B4iN87bzlvjJgIl  HEAD 01d8677a  5.3G  22:16:59Z-22:23:34Z (6m35s)
+- ca0 deleted (5.9G) 22:23:40Z; ca  YY6GlFKxOoCv4jmHL1GSK  HEAD 01d8677a  5.7G  22:23:40Z-22:30:28Z (6m48s)
+- Each new BUILD_ID differs from that design's V1a id (cand 8MeSGDz179xkqPhFBswC_, fr GOyAEHAGx4bEWyJ_KdMWL, sd 3ctAbANiuM1d7GwpXGQS4, ca B2dMKQ61TkF4Rott8rs_H).
+- Build records: buildWorkers 4 on all five.
+
+3. E1 (Classic cand vs base), base 3892 and cand 3891 single servers, AFLDB_POOL_MAX=3
+- routes: cand, fr, sd, ca route tables IDENTICAL to base.
+- html all (planned 44): 177 routes, 139 EQUAL, 38 DIFFERENT. All 38 are layout:false with exact-equal HTML, declared-links-removed equal, equal link, script and chunk counts; every state ok or n/a.
+  Rerun from that json (38 instances): same 38, 0 logging loads.
+- chunk gate (--chunk-files, --names /layout.js,/error.js): DIFFERENT only in the Club Archive nav module; /error.js masked-equal, 1320 B both.
+  Raw /layout.js cand 34689 B vs base 34661 B = +28 B. Decomposition (vr-v5a-e1-layout-delta-decomposition.txt): 53 modules each side, 52 masked-equal
+  (raw sum +2 B across the 52, id/action-id digit width), the one differing module 1105 B vs 1079 B = +26 B, inserted literal ,"/match-search":"/search".
+  S4a2 was +28, S4a3 +26 (same cause, 2 B digit width). Recorded INFO F-V5a-01.
+- css-bytes (planned 1, 0 logging): link counts equal on 147 of 147 routes (5/5 and 0/0); CSS +3747 transferred, +47640 decoded
+  (S4a3: +3656 and +46590; difference +91 and +1050 traced to src/styles/designs/{club-archive,footy-record,stats-desk}.css, +37 net lines in 01d8677a; declared R13-388-08).
+  10 routes with a script-element count difference have equal chunk counts.
+- pw-classic (planned 22): cand 6 passed (31.3m), base 6 passed (31.1m), NR 4 passed (6.9m); classic-nr.json written.
+- styles: candVsBase 798/798 equal; candVsP1.0 0/78 and baseVsP1.0 0/78 (identical next/font style-token class as S4a3).
+- classic-font-check (planned 88): cand and base 174 routes each, violations [] and [].
+- overflow cand (planned 1, 0 logging): 183 page loads, 0 scroll sideways, 0 wrong state, 22 logging instances measured inside the capture.
+
+4. Telemetry (window start 2026-12-12T20:04:28Z)
+pass                 planned  logging  DB     verdict
+baseline (V2 only)   -        -        4      tagged 4, untagged 0, health 0
+e1-html              44       44       44     equal
+e1-html-rerun        44 cap   0        0      equal (expected 0)
+e1-css-bytes         1        0        0      equal
+e1-pw-classic        22       22       22     equal (rsc-prefetch 3 separate)
+e1-font              88       88       88     equal
+e1-overflow-cand     1        0        0      equal (rsc-prefetch 9 separate)
+Whole window: ledgers V2 4 + V5a 154 = 158 = DB tagged 158; untagged 0, health 0, search-check references 0 (referencesToTagged 0, healthRefs 0, untaggedChildren 0).
+The kit's single-ledger search-count over the whole window reads db-above 4 (the preserved V2 ledger is outside the new cand ledger); the two-ledger sum equals the DB.
+One mid-pass check of e1-font (at 44 of 88) was taken by mistake and was superseded by the final check after the pass ended.
+
+5. grid_solver.audience and designs
+- Read-only grid_solver.audience through search-count after every pass and on a final read: stored public, updated_at 2026-12-10T04:56:41.454Z, unchanged.
+- Anonymous /grid-solver with the beta cookie (vr-probe.cjs --precheck, kit context, no logging load): fr 200, sd 200, ca 200 on the new builds (servers 3893-3895).
+
+6. End state
+- Every server stopped, no 389x listener, no build lock, no pid file. 431G free of 938G.
+- Kept: base, cand, fr, sd, ca (stamp 20261212T2156Z) and the kit. Preserved ledger: kit telemetry-v2-cand0/.
+- No tagged row deleted, no setting changed, no secret in argv or output.

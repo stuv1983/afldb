@@ -1,0 +1,136 @@
+# V5b stage logs (host, UTC 13 Dec 2026): stage 2 sdcheck, stage 3 body+seo, stage 4 pw-live, stage 5 overflow+frfit, stage 6 probes, stage 7 cand observation
+
+===== stg2.log
+STAGE2 START 2026-12-13T00:17:26Z
+ASSERT-FOUR fr
+ASSERT fr port=3893 served= file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> MISMATCH-EXPECTED
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT-FOUR sd
+ASSERT sd port=3894 served= file=mcqql-B4iN87bzlvjJgIl expected=mcqql-B4iN87bzlvjJgIl v1a=3ctAbANiuM1d7GwpXGQS4 -> MISMATCH-EXPECTED
+PRECHECK sd1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT-FOUR ca
+ASSERT ca port=3895 served= file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> MISMATCH-EXPECTED
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+STAGE2 EXIT=0 2026-12-13T00:18:53Z
+----- since: 
+
+===== stg3.log
+STAGE3 START 2026-12-13T00:19:28Z
+== design fr 2026-12-13T00:19:32Z
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":9,"free":88}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=1039852,fd=21))
+ASSERT fr port=3893 header=none manifest(expected)=200 manifest(v1a)=404 file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> OK
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT cand port=3891 header=none manifest(expected)=200 manifest(v1a)=n/a file=5MExxlrsfMri31veDiu08 expected=5MExxlrsfMri31veDiu08 v1a=n/a -> OK
+PRECHECK cand1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 1039852 (/mnt/ssd/afldb-i388-p5-fr-20261212T2156Z/repo/.next/standalone)
+listener after: 
+== design sd 2026-12-13T00:21:52Z
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":11,"free":86}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=1042717,fd=21))
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(v1a)=404 file=mcqql-B4iN87bzlvjJgIl expected=mcqql-B4iN87bzlvjJgIl v1a=3ctAbANiuM1d7GwpXGQS4 -> OK
+PRECHECK sd1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT cand port=3891 header=none manifest(expected)=200 manifest(v1a)=n/a file=5MExxlrsfMri31veDiu08 expected=5MExxlrsfMri31veDiu08 v1a=n/a -> OK
+PRECHECK cand1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 1042717 (/mnt/ssd/afldb-i388-p5-sd-20261212T2156Z/repo/.next/standalone)
+listener after: 
+== design ca 2026-12-13T00:23:03Z
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1044213,fd=21))
+ASSERT ca port=3895 header=none manifest(expected)=200 manifest(v1a)=404 file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> OK
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT cand port=3891 header=none manifest(expected)=200 manifest(v1a)=n/a file=5MExxlrsfMri31veDiu08 expected=5MExxlrsfMri31veDiu08 v1a=n/a -> OK
+PRECHECK cand1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 1044213 (/mnt/ssd/afldb-i388-p5-ca-20261212T2156Z/repo/.next/standalone)
+listener after: 
+STAGE3 EXIT=0 2026-12-13T00:24:35Z
+----- since: 2026-12-13T00:19:28Z
+
+===== stg4.log
+STAGE4 START 2026-12-13T00:24:53Z
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=1046866,fd=21))
+ASSERT fr port=3893 header=none manifest(expected)=200 manifest(v1a)=404 file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> OK
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":10,"free":87}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=1047033,fd=21))
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(v1a)=404 file=mcqql-B4iN87bzlvjJgIl expected=mcqql-B4iN87bzlvjJgIl v1a=3ctAbANiuM1d7GwpXGQS4 -> OK
+PRECHECK sd1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":13,"free":84}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1047356,fd=21))
+ASSERT ca port=3895 header=none manifest(expected)=200 manifest(v1a)=404 file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> OK
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+STAGE4 EXIT=0 2026-12-13T00:59:17Z
+----- since: 2026-12-13T00:24:53Z
+
+===== stg5.log
+STAGE5 START 2026-12-13T00:59:29Z
+ASSERT fr port=3893 header=none manifest(expected)=200 manifest(v1a)=404 file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> OK
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(v1a)=404 file=mcqql-B4iN87bzlvjJgIl expected=mcqql-B4iN87bzlvjJgIl v1a=3ctAbANiuM1d7GwpXGQS4 -> OK
+PRECHECK sd1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT ca port=3895 header=none manifest(expected)=200 manifest(v1a)=404 file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> OK
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+STAGE5 EXIT=0 2026-12-13T01:14:55Z
+----- since: 2026-12-13T00:59:29Z
+
+===== stg6.log
+STAGE6 START 2026-12-13T01:15:07Z
+ASSERT fr port=3893 header=none manifest(expected)=200 manifest(v1a)=404 file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> OK
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(v1a)=404 file=mcqql-B4iN87bzlvjJgIl expected=mcqql-B4iN87bzlvjJgIl v1a=3ctAbANiuM1d7GwpXGQS4 -> OK
+PRECHECK sd1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT ca port=3895 header=none manifest(expected)=200 manifest(v1a)=404 file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> OK
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+STAGE6 EXIT=0 2026-12-13T01:21:33Z
+----- since: 2026-12-13T01:15:07Z
+
+===== stg7.log
+STAGE7 START 2026-12-13T01:21:42Z
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=1148302,fd=21))
+ASSERT cand port=3891 header=none manifest(expected)=200 manifest(v1a)=n/a file=5MExxlrsfMri31veDiu08 expected=5MExxlrsfMri31veDiu08 v1a=n/a -> OK
+PRECHECK cand1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 1148302 (/mnt/ssd/afldb-i388-p5-cand-20261212T2156Z/repo/.next/standalone)
+listener after: 
+STAGE7 EXIT=0 2026-12-13T01:28:01Z
+----- since: 2026-12-13T01:21:42Z
+
+===== aud.log (read-only stored audience read)
+START 2026-12-13T00:17:26Z aud planned=0 phase=search-count
+{"at":"2026-12-13T00:17:26.532Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":158,"totalLog":2452,"totalHealth":62,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-13T00:17:26Z

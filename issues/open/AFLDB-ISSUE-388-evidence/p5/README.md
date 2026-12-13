@@ -65,7 +65,7 @@ records: `results/s4a-h-build-record-*.json`, `s4a2-h-build-record-*.json`, `s4a
 | E7 | **PASS.** Loopback: site-design-check 4/4 per build, body and SEO differ only on the 9 route-level 404s (accepted R10-388-02 class), S4a3 Footy Record body 74 + 9 404s, SEO 167 + 9. **On the DEV cluster PASS** (see Runs and Builds): release route table (170 lines) identical to loopback base and cand; site-design-check PASS classic (`lachlan-keeffe-8368`); body 141 routes, 0 failing; SEO cluster 155/155, DEV against the Classic cand 155/155 EQUAL | `results/s4a2-e-site-design-check-*`, `s4a2-e-seo-compare-*`, `dev-e7-*` |
 | E8 | **PASS** on loopback (S4b) and on the DEV cluster (see E8) | `results/s4b-*`, `dev-e8-*` |
 | E9 | **PASS.** Overflow 0 sideways (183 loads) per build; Footy Record fit 1440 0 failures; placeholder margins at 390: fr 3.0 px, ca 2.0 px, sd 13.4 px after the F-S4a-01 CSS fix | `results/s4a2-e-probe--overflow-*`, `s4a3-e-probe--overflow-fr.*`, `s4a3-e-fr-fit-*` |
-| E10 | Closure PASS (28, 51, 53); end-gate review PASS-WITH-MED (R12-388-01 fixed `934fb00f`); PR #67 merged `216000d4`; DEV deploy exit 0; E7 and E8 on the DEV cluster PASS; tagged rows and every host workspace cleaned up. **Owner part PENDING:** contact-sheet acceptance and deactivation of admin 21 (see `EYEBALL-20261212.md`) | `results/dev-*`, `EYEBALL-20261212.md` |
+| E10 | Closure PASS (28, 51, 53); end-gate review PASS-WITH-MED (R12-388-01 fixed `934fb00f`); PR #67 merged `216000d4`; DEV deploy exit 0; E7 and E8 on the DEV cluster PASS; tagged rows and every host workspace cleaned up. **Owner part PENDING:** the owner withheld E10 on 13 Dec; revised sheets and the targeted visual review in `EYEBALL-20261213.md`; deactivation of admin 21 | `results/dev-*`, `results/vr-*`, `EYEBALL-20261212.md`, `EYEBALL-20261213.md` |
 
 ## E8
 
@@ -145,6 +145,25 @@ scan clean) is archived at `D:\tmp\afldb-i388-p5-host-evidence-20261212\p5-host-
 SHA-256 `a15519ca851e634b3de6f2cae8ce7f30ad3553dcebbf85a95762fe2f6079b460`; file list SHA-256
 `987e357e0f03e2cd8622686327529d1d5e80c9593e629149163bc55a14b4a042`). Frames: `reports/ui-evidence/2026-12-12-issue388-p5*/`
 (gitignored).
+
+## Targeted visual review (13 Dec 2026)
+
+The owner withheld E10. Owner file: `EYEBALL-20261213.md` (verdicts, seven revised sheets, crops, owner items). Plan: issue plan
+7j and amendment 15.12; review artifact `documentation/plans/PLAN-issue388-site-designs-REVIEW-p5-visual.md`. Probe tool
+`tools/vr-probe.cjs` (run only through the kit browser context); `tools/routes.cjs` exports `GRID_LONG_ROW`.
+
+| Run | Code head | Builds | Outcome | Evidence prefix |
+|---|---|---|---|---|
+| V1a/V2 (before) | `357d3acd` | cand0, fr0, sd0, ca0 (stamp `20261212T1956Z`) | 13 probes; C-012 window 0 px (fr0) and 0.41 px (ca0) at 390 | `results/vr-v1a-*`, `vr-v2-*` |
+| FIX-3b gate | `01d8677a` | fr1, ca1 | (e-paint) FAIL ca1 114/114, PASS fr1 36/36 before the CSS change | `results/vr-fix3b-*` |
+| V5a/V5b (after) | `01d8677a` | base, cand1, fr1, sd1, ca1 (stamp `20261212T2156Z`) | Classic E1 PASS; pw-live 0 failed x3; every confirmed finding passes except V-CA-02 | `results/vr-v5a-*`, `vr-v5b-*` |
+| V5d/V5c (after FIX-3b, cleanup) | `e8ce9d75` | cand2, ca2 (stamp `20261213T0206Z`) | Classic E1 subset PASS; CA pass as V5b; (e-paint) PASS 34/34; 868 tagged rows deleted, recount 0; every workspace and the kit deleted | `results/vr-v5d-*`, `vr-v5c-cleanup.txt` |
+
+Tagged rows, whole window from 2026-12-12T20:04:28Z: 4 (V2), 158 (to V5a), 642 (to V5b), **868** (to V5d) = DB; 0 untagged, 0 health
+events, 0 references; deleted in one verified transaction, recount 0. Host text evidence archive:
+`D:\tmp\afldb-i388-p5-vr-host-evidence-20261213\host-text-evidence-20261213.tgz` (23,533,466 bytes, SHA-256
+`8cbcd0153141c391f64a3681a15621a097ba1eacc90912119f7c1f3b24653f2f`). Frames: `reports/ui-evidence/2026-12-13-issue388-p5-r4/`,
+`-r5/` and `-visual-review/` (gitignored). DEV not redeployed; admin 21 not used.
 
 ## Harness rules (kit `tools/`)
 
