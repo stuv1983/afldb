@@ -194,5 +194,5 @@ and `e8ce9d75` (FIX-3b, the Club Archive pinned edge drawn inset after a pixel c
 After builds: fr1, sd1, cand1 at `01d8677a`; ca2 and cand2 at `e8ce9d75`. Classic E1 PASS at both commits; pw-live 0 failed on
 all three designs; every confirmed finding passes its probe (V-CA-02 by the pixel rule (e-paint), 34 of 34 regions). The
 (e-paint) gate was read as the P4 set of FIX-3b's acceptance; `/seasons/1964` (P4x) is owner item O-2 and stays failing.
-868 tagged rows deleted (recount 0); every DEV-host workspace and the kit deleted. Owner items O-1..O-6 not implemented.
+868 tagged rows deleted (recount 0); every DEV-host workspace and the kit deleted. Owner items O-1..O-7 not implemented.
 Owner review file: `issues/open/AFLDB-ISSUE-388-evidence/p5/EYEBALL-20261213.md`. E10 stays open until the owner approves.

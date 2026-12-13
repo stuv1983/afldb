@@ -27,9 +27,9 @@ commit.
   - one extra stylesheet link per page;
   - 26 bytes in the shared layout chunk for that Club Archive trail entry. The rendered output does not change, and the owner accepted the difference.
 - No design is ready, so none can yet be selected as the live design; the designs are visible only through the admin preview. DEV serves Classic from release `216000d47d6c-59UkLIDVmf1GHklNhqtij`. Production is unchanged.
-- 13 December 2026, after a targeted visual review (on `claude/issue-388-p5`, not merged, not on DEV):
+- 13 December 2026, after a targeted visual review (PR #69, not merged, not on DEV):
   - Footy Record and Club Archive Grid Solver boards at phone width: the row question now wraps and the board shrinks to fit, so every square stays visible and tappable beside a long question.
-  - The pinned first column in Footy Record and Club Archive tables now has a visible edge (3:1 or more), so a column scrolled under it reads as cut off.
+  - The pinned first column in Footy Record and Club Archive tables on the search and tool pages now has a visible edge (3:1 or more), so a column scrolled under it reads as cut off.
   - Each design's player comparison explains the dash under Leader (level, or cannot be compared) in a caption above the table. The Leader text is unchanged.
   - The Stats Desk search placeholder is readable in dark mode.
   - Classic is unchanged.
