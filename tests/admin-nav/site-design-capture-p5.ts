@@ -54,6 +54,10 @@ import {
  *   R16-388-04 / -06 hard expectations (all `expect.soft`, which fails the test like every other check here): at 360 (both themes, `visit360`) and at 390 (light `deepChecks`, dark `e9-dark`)
  *                                  every search-box and header placeholder keeps >= 4 px (`PLACEHOLDER_MIN_MARGIN`) or is transparent (red on `eebdd132`, green once the I2 rungs are served);
  *                                  at <= 760 an NL table with no pinned `td.wide` (and head cell at the same index) FAILS, including the Season-first after-siren table.
+ *   F-M7-01 (14 Dec 2026, plan 15.13j-15.13l): `measurePlaceholders` measures every margin and fit against the RENDERED TEXT AREA read through CDP
+ *                                  (`textArea`; `contentMargin` kept as a record), not the content box, which passed strings Chromium visibly cut because an
+ *                                  empty search field keeps its hidden clear button in layout; an unreadable text area fails closed. Red on Y' `67f42a15`,
+ *                                  green once the F-M7-01 rules are served.
  *   p5-telemetry.<d>.<w>.json      the kit's report (logging and autocomplete loads, refused, aborted, blocked, swallowed beacons) after each test
  * Assertions are soft, so a failing frame still produces evidence and the remaining frames run.
  */
@@ -479,7 +483,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     const cfg = pageId === 'search' && ok ? await readConfiguredPlaceholders(page) : { source: 'n/a', list: [] as string[] };
     if (pageId === 'search' && ok) expect.soft(cfg.list.length, `${key}: the configured search placeholders could be read (${cfg.source})`).toBeGreaterThan(0);
     const fits = await measurePlaceholders(page, cfg.list);
-    for (const f of fits) expect.soft(f.fits, `${key}: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in ${f.contentWidth.toFixed(1)}px (P2-F8)`).toBe(true);
+    for (const f of fits) expect.soft(f.fits, `${key}: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in a ${f.textArea.toFixed(1)}px text area (content box ${f.contentWidth.toFixed(1)}px; F-M7-01) (P2-F8)`).toBe(true);
     // R16-388-04 (hard): at 390 every search-box and header string keeps PLACEHOLDER_MIN_MARGIN px (or is transparent); 834 and 1440 are wide enough that only the plain fit is read
     const marginProblems = width() <= 390 ? placeholderMarginProblems(fits) : [];
     if (width() <= 390) expect.soft(marginProblems, `${key}: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04, ${width()} light)`).toEqual([]);
@@ -656,7 +660,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       const pageId = p5PathId(route.path);
       const cfg = pageId === 'search' && route.expect === 200 ? await readConfiguredPlaceholders(o.page) : { source: 'n/a', list: [] as string[] };
       const fits = await measurePlaceholders(o.page, cfg.list);
-      for (const f of fits) expect.soft(f.fits, `${route.name}-${theme} 360: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in ${f.contentWidth.toFixed(1)}px (E9 at 360, R15-388-04)`).toBe(true);
+      for (const f of fits) expect.soft(f.fits, `${route.name}-${theme} 360: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in a ${f.textArea.toFixed(1)}px text area (content box ${f.contentWidth.toFixed(1)}px; F-M7-01) (E9 at 360, R15-388-04)`).toBe(true);
       const marginProblems = placeholderMarginProblems(fits);
       expect.soft(marginProblems, `${route.name}-${theme} 360: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04)`).toEqual([]);
       record('e9-360', key, { placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, allFit: fits.every((f) => f.fits), minMargin: placeholderMinMargin(fits), marginProblems });

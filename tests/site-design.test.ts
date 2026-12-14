@@ -863,6 +863,8 @@ import * as spath from 'node:path';
 import { parse as parseCss } from 'postcss';
 import type { AtRule, Container, Rule } from 'postcss';
 
+import { PLACEHOLDER_MIN_MARGIN, placeholderFit, placeholderMarginProblems, type PlaceholderFit } from './admin-nav/site-design-capture-p5-tables';
+
 const SD_ROOT = spath.resolve(__dirname, '..');
 const SD_DESIGNS = ['footy-record', 'stats-desk', 'club-archive'] as const;
 type SdFile = 'frame' | (typeof SD_DESIGNS)[number];
@@ -1655,6 +1657,81 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       const hits = sdRuleHits(design, (s) => s.includes(SD_P[design].marker) && s.includes('input[type=')).filter((h) => h.decls['letter-spacing'] !== undefined);
       expect(hits.map((h) => h.selector), `${design}: no letter-spacing on a P5 /search field or placeholder rule`).toEqual([]);
     }
+  });
+
+  // ---- F-M7-01 (owner 14 Dec 2026 "Option 1", plan 15.13j-15.13l): the hidden clear button kept its space in an empty search field ----
+  const CANCEL = ':placeholder-shown::-webkit-search-cancel-button';
+  const SD_CANCEL = {
+    'stats-desk': { field: `${SD_P_SD} .ds-p5-searchbox form input[type="search"]`, colour: `${SD_P_SD} .ds-p5-searchbox form input[type="search"]::placeholder` },
+    'footy-record': { field: `${sdPrefix('footy-record')} .ds-fr-search-row input[type="search"]`, colour: `${sdPrefix('footy-record')} .ds-fr-search-row input::placeholder` },
+    'club-archive': { field: `${SD_P_CA} .ds-ca-enquiry form input[type="search"]`, colour: `${sdPrefix('club-archive')} .ds-ca-enquiry form input[type="search"]::placeholder` },
+  } as const;
+
+  it('F-M7-01: each design hides the clear button of its affected search field only while the placeholder shows, in one standalone rule beside the placeholder colour rule, under no media query', () => {
+    for (const design of SD_DESIGNS) {
+      const spec = SD_CANCEL[design];
+      const rules: { selectors: string[]; media: string | null; decls: Record<string, string>; prev: string[] }[] = [];
+      let prev: string[] = [];
+      parseCss(sdCss(design)).walkRules((rule) => {
+        const selectors = rule.selectors.map(sdNorm);
+        if (rule.selector.includes('-webkit-search-cancel-button')) {
+          const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+          const media = parent?.type === 'atrule' ? `@${parent.name ?? ''} ${parent.params ?? ''}` : null;
+          const decls: Record<string, string> = {};
+          rule.walkDecls((d) => {
+            decls[d.prop] = d.value.trim();
+          });
+          rules.push({ selectors, media, decls, prev });
+        }
+        prev = selectors;
+      });
+      expect(rules.length, `${design}: rules naming the cancel button`).toBe(1);
+      const [r] = rules;
+      expect(r.selectors, `${design}: one selector, the affected field, empty state only`).toEqual([`${spec.field}${CANCEL}`]);
+      expect(r.selectors[0].startsWith(sdPrefix(design)), `${design}: rooted at the design wrapper`).toBe(true);
+      expect(r.media, `${design}: no media query (the strip is reserved at every width)`).toBeNull();
+      expect(r.decls, `${design}: display none and nothing else`).toEqual({ display: 'none' });
+      expect(r.prev, `${design}: placed right after the field's placeholder colour rule`).toEqual([spec.colour]);
+    }
+  });
+
+  it('F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched)', () => {
+    const found: string[] = [];
+    const walk = (dir: string): void => {
+      for (const e of sfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = spath.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (/\.(css|scss)$/.test(e.name) && sfs.readFileSync(full, 'utf8').includes('-webkit-search-cancel-button')) found.push(spath.relative(SD_ROOT, full).split(spath.sep).join('/'));
+      }
+    };
+    walk(spath.join(SD_ROOT, 'src'));
+    expect(found.sort()).toEqual(SD_DESIGNS.map((d) => `src/styles/designs/${d}.css`).sort());
+  });
+
+  it('F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed', () => {
+    // N1 (Y' 67f42a15), Stats Desk /search at 360: the widest AFL string 317 px; content box 326 px; text area 311 px (hidden clear button in layout)
+    const cut = placeholderFit(317, 311, 326, false);
+    expect(cut.contentMargin, 'the old reading: 9 px, a pass').toBe(9);
+    expect(cut.margin, 'the rendered reading: cut by 6 px').toBe(-6);
+    expect(cut.fits).toBe(false);
+    const row = (where: PlaceholderFit['where'], textArea: number, transparent = false): PlaceholderFit => {
+      const f = placeholderFit(317, textArea, 326, transparent);
+      return { where, name: 'q', shown: true, text: 'Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…', textWidth: 317, contentWidth: 326, textArea, ...f, transparent };
+    };
+    expect(placeholderMarginProblems([row('search-box', 311)]).length, 'search-box cut: a problem').toBe(1);
+    expect(placeholderMarginProblems([row('header', 311)]).length, 'header cut: a problem').toBe(1);
+    expect(row('page', 311).fits, 'a Home or filter field cut: fits is false').toBe(false);
+    // the F-M7-01 rule restores the text area to the content box: 9 px, green
+    expect(placeholderMarginProblems([row('search-box', 326)])).toEqual([]);
+    expect(placeholderFit(317, 326, 326, false).margin).toBeGreaterThanOrEqual(PLACEHOLDER_MIN_MARGIN);
+    // 3 px of clearance is still under the floor
+    expect(placeholderMarginProblems([row('search-box', 320)]).length).toBe(1);
+    // an unreadable text area never passes, unless the placeholder is transparent
+    expect(placeholderFit(100, Number.NaN, 300, false).fits).toBe(false);
+    expect(Number.isNaN(placeholderFit(100, Number.NaN, 300, false).margin)).toBe(true);
+    expect(placeholderMarginProblems([row('search-box', Number.NaN)]).length, 'NaN text area: a problem').toBe(1);
+    expect(placeholderFit(100, Number.NaN, 300, true).fits, 'transparent placeholder').toBe(true);
+    expect(placeholderMarginProblems([row('header', Number.NaN, true)])).toEqual([]);
   });
 
   // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a

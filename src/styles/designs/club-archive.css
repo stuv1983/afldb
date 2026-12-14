@@ -2278,6 +2278,15 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   opacity: 1;
 }
 
+/* F-M7-01 (AFLDB-ISSUE-388 P5, plan 15.13j-15.13l; owner 14 Dec "Option 1"): Chromium keeps the hidden clear button
+   (`::-webkit-search-cancel-button`, 12px plus 1px and 3px margins) in layout while the field is empty, so the placeholder had
+   16px less room than the content box (N1: 329 to 313px at 360). Out of layout only while the placeholder shows; the native
+   button returns as soon as text is typed. No media query: the reserved strip applies at every width (550px read -8px, 681px
+   -6.87px). A rule of its own, beside the placeholder colour rule (an unknown pseudo-element would drop a whole selector list). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry form button[type="submit"] {
   min-width: 88px;
   min-height: 48px;

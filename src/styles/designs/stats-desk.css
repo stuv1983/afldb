@@ -2734,6 +2734,15 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   opacity: 1;
 }
 
+/* F-M7-01 (AFLDB-ISSUE-388 P5, plan 15.13j-15.13l; owner 14 Dec "Option 1"): Chromium keeps the hidden clear button
+   (`::-webkit-search-cancel-button`, 11px plus 1px and 3px margins) in layout while the field is empty, so the placeholder had
+   15px less room than the content box (N1: 326 to 311px at 360). Out of layout only while the placeholder shows; the native
+   button returns as soon as text is typed. No media query: the reserved strip applies at every width (501px read -1.59px).
+   A rule of its own, beside the placeholder colour rule (an unknown pseudo-element would drop a whole selector list). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
 /* O-1 (AFLDB-ISSUE-388 P5, plan 15.13 and 15.13a R15-388-01 and -02): at 760px and narrower the first cell of every row (the head
    corner included) of every P5 `.ds-table` in a scroll region is pinned, so a wide table never loses the row it is reading. Nothing
    here applies at 761px and wider, so no sticky cell exists there. Every selector starts at the wrapper and at the eight P5 page

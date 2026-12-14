@@ -562,6 +562,15 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   opacity: 1;
 }
 
+/* F-M7-01 (AFLDB-ISSUE-388 P5, plan 15.13j-15.13l; owner 14 Dec "Option 1"): Chromium keeps the hidden clear button
+   (`::-webkit-search-cancel-button`, 12px plus 1px and 3px margins) in layout while the field is empty, even under
+   `appearance: none`, so the header prompt had 16px less room than the content box (N1: 227.89 to 211.89px at 360, where it
+   read "questio"; 761px kept 1.94px). Out of layout only while the placeholder shows; the native button returns as soon as text
+   is typed. No media query: the strip applies at every width. A rule of its own, beside the placeholder colour rule. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-go {
   flex: 0 0 auto;
   margin-left: -2px;

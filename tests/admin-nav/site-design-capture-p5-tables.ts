@@ -306,33 +306,121 @@ export async function readConfiguredPlaceholders(page: Page): Promise<Configured
 
 export type PlaceholderFit = {
   where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number;
-  /** I2-B (R16-388-04): `contentWidth - textWidth` in CSS px, unrounded; negative when the text is cut. */
+  /** F-M7-01 (plan 15.13j-15.13l): the rendered text area in CSS px (the user-agent placeholder and inner-editor boxes, read through CDP,
+   * the smaller of the two); NaN when it could not be read, which fails every non-transparent row (fail closed, R19-388-01). */
+  textArea: number;
+  /** `textArea - textWidth` in CSS px, unrounded; negative when the text is cut; NaN when the text area is unknown. */
   margin: number;
+  /** `contentWidth - textWidth`: the pre-F-M7-01 reading, kept as a record only (it ignored the space Chromium keeps for the hidden clear button). */
+  contentMargin: number;
   fits: boolean; transparent: boolean;
 };
 
-/** R16-388-04: the clearance, in CSS px, a placeholder string must keep between its measured text and the field's content box (rendering slack). */
+/** R16-388-04: the clearance, in CSS px, a placeholder string must keep between its measured text and the field's rendered text area (rendering slack). */
 export const PLACEHOLDER_MIN_MARGIN = 4;
 
 /**
- * Each visible placeholder input measured with its `::placeholder` font against its content box: the page's SearchBox input once per
+ * F-M7-01 (AFLDB-ISSUE-388 P5, owner 14 Dec 2026 "Option 1", plan 15.13j-15.13l): the judgement of one placeholder string. The margin and the fit are
+ * taken against the RENDERED text area, never the content box: an empty `input[type="search"]` in Chromium keeps its hidden clear button
+ * (`::-webkit-search-cancel-button`, 11-12 px plus 4 px of margins) in layout, so the text area was 15-16 px narrower than the content box and
+ * the content-box margin passed strings that were visibly cut (Stats Desk 360: content margin 9, text-area margin -6). An unknown text area
+ * (NaN) never fits unless the placeholder is transparent.
+ */
+export function placeholderFit(textWidth: number, textArea: number, contentWidth: number, transparent: boolean): { margin: number; contentMargin: number; fits: boolean } {
+  const known = Number.isFinite(textArea);
+  return { margin: known ? textArea - textWidth : Number.NaN, contentMargin: contentWidth - textWidth, fits: transparent || (known && textWidth <= textArea) };
+}
+
+type CdpNode = { backendNodeId: number; localName?: string; nodeName?: string; attributes?: string[]; children?: CdpNode[]; shadowRoots?: CdpNode[]; shadowRootType?: string };
+type CdpSession = Awaited<ReturnType<BrowserContext['newCDPSession']>>;
+
+/** The content-quad width (CSS px) of a box-model quad `[x1,y1,x2,y2,x3,y3,x4,y4]`; never the integer `BoxModel.width` (R19-388-03). */
+const quadWidth = (q: number[]): number => Math.max(q[0], q[2], q[4], q[6]) - Math.min(q[0], q[2], q[4], q[6]);
+
+/**
+ * F-M7-01: the rendered text area of the input tagged `data-p5-ph="<k>"`, read through CDP from its user-agent shadow tree (port of the kit's
+ * `ph-probe.cjs` cdpRead, N1 return `128`): `DOM.describeNode` with `pierce` reaches `div#placeholder` (pseudo `-webkit-input-placeholder`) and the
+ * inner editor (the element child of `div#editing-view-port`, or `#inner-editor`); the text area is the smaller content-quad width. The field must be
+ * empty with a placeholder shown when this runs (the caller pins both). NaN on any failure.
+ */
+async function placeholderTextArea(cdp: CdpSession, k: number): Promise<number> {
+  try {
+    const ev = (await cdp.send('Runtime.evaluate', { expression: `document.querySelector('input[data-p5-ph="${k}"]')` })) as { result?: { objectId?: string } };
+    const objectId = ev.result?.objectId;
+    if (!objectId) return Number.NaN;
+    const { node } = (await cdp.send('DOM.describeNode', { objectId, pierce: true, depth: -1 })) as { node: CdpNode };
+    const ua: Array<{ id: number; name: string; parent: number | null; attrs: Record<string, string> }> = [];
+    const walk = (n: CdpNode, shadow: string | null, parent: number | null): void => {
+      const attrs: Record<string, string> = {};
+      const at = n.attributes ?? [];
+      for (let i = 0; i + 1 < at.length; i += 2) attrs[at[i]] = at[i + 1];
+      if (shadow === 'user-agent') ua.push({ id: n.backendNodeId, name: n.localName || n.nodeName || '', parent, attrs });
+      for (const r of n.shadowRoots ?? []) walk(r, r.shadowRootType ?? 'shadow', n.backendNodeId);
+      for (const c of n.children ?? []) walk(c, shadow, n.backendNodeId);
+    };
+    walk(node, null, null);
+    const view = ua.find((n) => n.attrs.id === 'editing-view-port');
+    const inner = ua.find((n) => n.attrs.id === 'inner-editor') ?? (view ? ua.find((n) => n.parent === view.id && n.name !== '#text') : undefined);
+    const ph = ua.find((n) => n.attrs.id === 'placeholder' || n.attrs.pseudo === '-webkit-input-placeholder');
+    if (!inner || !ph) return Number.NaN;
+    const width = async (id: number): Promise<number> => {
+      const { model } = (await cdp.send('DOM.getBoxModel', { backendNodeId: id })) as { model: { content: number[] } };
+      return quadWidth(model.content);
+    };
+    return Math.min(await width(ph.id), await width(inner.id));
+  } catch {
+    return Number.NaN;
+  }
+}
+
+/**
+ * Each visible placeholder input measured with its `::placeholder` font against its RENDERED TEXT AREA (F-M7-01): the page's SearchBox input once per
  * configured string (the placeholder is set and restored inside one synchronous evaluate, so React never re-renders in between), every
  * other input with its own placeholder. A fully transparent `::placeholder` (Club Archive's phone header, whose label carries the words)
  * is reported as `transparent` and counts as fitting, exactly as the P2 header check accepts it.
  *
- * I2-B (R16-388-04), `margin = contentWidth - textWidth`. How it is measured: `contentWidth` is the input's `clientWidth` less its computed left
- * and right padding (the box the placeholder is laid out in); `textWidth` is `canvas.measureText(text).width` in the computed `::placeholder`
- * font (`font-style font-weight font-size font-family`, after the computed `text-transform`) PLUS the computed `::placeholder` `letter-spacing`
- * (Chromium resolves it to px, so `-0.02em` at 12 px reads `-0.24px`) times the number of code points, because CSS adds the spacing after every
- * character and `measureText` is called without a `letterSpacing` of its own. Worked example (I1, Club Archive at 360, 12 px, `P4+P1+P2+P3`; the
- * longest AFL string is 58 code points, 331.00 px with no spacing, content box 329 px):
- *     no spacing         margin = 329 - 331.00                  = -2.00  (cut: red)
- *     letter-spacing -0.01em (-0.12 px)  329 - (331.00 - 0.12 x 58) =  4.96  (matches I1's 4.96)
- *     letter-spacing -0.02em (-0.24 px)  329 - (331.00 - 0.24 x 58) = 11.92  (matches I1's 11.92; green: >= 4)
- * The 58 is not assumed: I1's three margins (-2.00, 4.96, 11.92) rise from the first by 6.96 = 0.12 x 58 and 13.92 = 0.24 x 58.
+ * How it is measured. `textArea`: per input, once, through CDP (`placeholderTextArea`) with the field momentarily empty and a non-empty placeholder
+ * pinned (the value and placeholder are set without events and restored at once, so React state is untouched); the text area does not depend on
+ * the placeholder string. `textWidth` is `canvas.measureText(text).width` in the computed `::placeholder` font (`font-style font-weight font-size
+ * font-family`, after the computed `text-transform`) PLUS the computed `::placeholder` `letter-spacing` (Chromium resolves it to px, so `-0.02em` at
+ * 12 px reads `-0.24px`) times the number of code points, because CSS adds the spacing after every character and `measureText` is called
+ * without a `letterSpacing` of its own. `margin` and `fits` come from `placeholderFit` (text area); `contentMargin` (content box) is a record only.
+ * Worked example (N1, Stats Desk `/search` at 360 on the Y' build, the widest AFL string 317 px): content box 326 px (content margin 9, the old
+ * false pass), text area 311 px with the hidden clear button in layout (margin -6: cut, red), 326 px once the F-M7-01 rule removes it (margin 9: green).
  */
 export async function measurePlaceholders(page: Page, configured: string[]): Promise<PlaceholderFit[]> {
-  return page.evaluate((cfg: string[]) => {
+  const count = await page.evaluate(() => {
+    const inputs = Array.from(document.querySelectorAll('input[placeholder]'))
+      .filter((el) => el.getClientRects().length > 0 && (el as HTMLInputElement).type !== 'hidden') as HTMLInputElement[];
+    inputs.forEach((el, k) => {
+      el.setAttribute('data-p5-ph', String(k));
+      el.setAttribute('data-p5-ph-v', el.value);
+      el.setAttribute('data-p5-ph-p', el.placeholder);
+      el.value = '';
+      if (!el.placeholder) el.placeholder = 'x';
+    });
+    return inputs.length;
+  });
+  const areas: number[] = [];
+  let cdp: CdpSession | null = null;
+  try {
+    cdp = await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable');
+    await cdp.send('DOM.getDocument', { depth: 0 });
+  } catch {
+    cdp = null;
+  }
+  for (let k = 0; k < count; k += 1) areas.push(cdp ? await placeholderTextArea(cdp, k) : Number.NaN);
+  if (cdp) await cdp.detach().catch(() => undefined);
+  await page.evaluate(() => {
+    for (const el of Array.from(document.querySelectorAll('input[data-p5-ph]')) as HTMLInputElement[]) {
+      el.value = el.getAttribute('data-p5-ph-v') ?? '';
+      el.placeholder = el.getAttribute('data-p5-ph-p') ?? '';
+      el.removeAttribute('data-p5-ph-v');
+      el.removeAttribute('data-p5-ph-p');
+    }
+  });
+  return page.evaluate(({ cfg, areas: textAreas }: { cfg: string[]; areas: number[] }) => {
     const canvas = document.createElement('canvas').getContext('2d');
     const alphaOf = (color: string): number | null => {
       const c = color.trim().toLowerCase();
@@ -342,10 +430,13 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
       const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c);
       return legacy ? parseFloat(legacy[1]) / (legacy[2] ? 100 : 1) : null;
     };
-    const out: Array<{ where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number; margin: number; fits: boolean; transparent: boolean }> = [];
-    const inputs = Array.from(document.querySelectorAll('input[placeholder]'))
-      .filter((el) => el.getClientRects().length > 0 && (el as HTMLInputElement).type !== 'hidden') as HTMLInputElement[];
+    const out: Array<{ where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number; textArea: number; margin: number; contentMargin: number; fits: boolean; transparent: boolean }> = [];
+    const inputs = (Array.from(document.querySelectorAll('input[data-p5-ph]')) as HTMLInputElement[])
+      .sort((a, b) => Number(a.getAttribute('data-p5-ph')) - Number(b.getAttribute('data-p5-ph')));
     for (const input of inputs) {
+      const k = Number(input.getAttribute('data-p5-ph'));
+      const raw = textAreas[k];
+      const textArea = typeof raw === 'number' && Number.isFinite(raw) ? raw : Number.NaN;
       const original = input.placeholder;
       const box = input.name === 'q' && input.closest('main#main') !== null && input.closest('form.search-form') !== null;
       const header = input.closest('[data-ds-search]') !== null || input.closest('header') !== null;
@@ -362,26 +453,30 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
         const spacing = ph.letterSpacing === 'normal' ? 0 : parseFloat(ph.letterSpacing) || 0;
         const textWidth = (canvas?.measureText(text).width ?? 0) + spacing * Array.from(text).length;
         const transparent = alphaOf(ph.color) === 0;
+        // placeholderFit, inlined (this runs in the page): margin and fit against the text area, content margin kept as a record
+        const known = Number.isFinite(textArea);
         out.push({
-          where: box ? 'search-box' : header ? 'header' : 'page', name: input.name, shown: s === original, text, textWidth, contentWidth,
-          margin: contentWidth - textWidth, fits: textWidth <= contentWidth || transparent, transparent,
+          where: box ? 'search-box' : header ? 'header' : 'page', name: input.name, shown: s === original, text, textWidth, contentWidth, textArea,
+          margin: known ? textArea - textWidth : Number.NaN, contentMargin: contentWidth - textWidth, fits: transparent || (known && textWidth <= textArea), transparent,
         });
       }
       input.placeholder = original;
+      input.removeAttribute('data-p5-ph');
     }
     return out;
-  }, configured);
+  }, { cfg: configured, areas });
 }
 
 /**
- * R16-388-04 (hard, I2-B), for the 360 and 390 readings: every search-box and header placeholder string keeps `PLACEHOLDER_MIN_MARGIN` px or is
- * fully transparent. Other inputs (`where: 'page'`, e.g. the filter forms) are not part of the /search fit work and are read by the plain `fits` check only.
- * An empty list passes. Red on the `eebdd132` builds (Stats Desk page field -16.6 px at 360; Footy Record -27 at 360 and 3.0 at 390; Club Archive -19 at 360),
- * green once the I2 placeholder rungs are served (I1: Stats Desk 9 / 39, Footy Record 21 / 51, Club Archive 11.92 / 41.92 at 360 / 390).
+ * R16-388-04 (hard, I2-B), for the 360 and 390 readings: every search-box and header placeholder string keeps `PLACEHOLDER_MIN_MARGIN` px of its
+ * RENDERED TEXT AREA (F-M7-01) or is fully transparent; an unknown text area (NaN margin) is a problem. Other inputs (`where: 'page'`, e.g. the
+ * Home and filter forms) are read by the `fits` check, which is also taken against the text area. An empty list passes. Red on the Y' `67f42a15`
+ * builds (N1, text area: Stats Desk page field -6 px at 360 and -1.59 at 501; Club Archive -4.08 at 360, -8 at 550, -6.87 at 681; Footy Record header
+ * -8.11 at 360 and 1.94 at 761), green once the F-M7-01 rules are served (provisional N1: 9, 11.92 and 7.89 at 360).
  */
 export function placeholderMarginProblems(fits: PlaceholderFit[], min: number = PLACEHOLDER_MIN_MARGIN): string[] {
   return fits.filter((f) => f.where !== 'page' && !f.transparent && !(f.margin >= min))
-    .map((f) => `${f.where}${f.shown ? '' : ' (configured, not shown)'} "${f.text}": margin ${f.margin.toFixed(2)}px (${f.textWidth.toFixed(2)}px of ${f.contentWidth.toFixed(2)}px), need ${min}px`);
+    .map((f) => `${f.where}${f.shown ? '' : ' (configured, not shown)'} "${f.text}": margin ${f.margin.toFixed(2)}px (${f.textWidth.toFixed(2)}px of a ${f.textArea.toFixed(2)}px text area; content box ${f.contentWidth.toFixed(2)}px), need ${min}px`);
 }
 
 /** The smallest margin over the search-box and header strings that are not transparent, or null when there is none (a record field, not an assertion). */
