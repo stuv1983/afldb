@@ -58,14 +58,14 @@ records: `results/s4a-h-build-record-*.json`, `s4a2-h-build-record-*.json`, `s4a
 |---|---|---|
 | E1 | **PASS at Y'' `fe553e80` (14 Dec, N3):** routes identical; HTML 139 equal + 38 layout-only; only P5-E1-LAYOUT; styles 798/798; css-bytes growth over Y' equals the three F-M7-01 rules; E1 also PASS at Y and Y' (M3, M3'). Earlier: **PASS.** Classic equals baseline: route tables identical on every build; normalised HTML exact-equal (E1-early 177/177; S4a 176/177 plus `coach-josh-carr-zero-games`, a flush-timing instance that also differs base against base; S4a2 177/177; S4a3 139 + 38 `layout:false`); styles 798/798; fonts 0 violations; css-bytes declared (3.6 (1)). Masked layout/error gate (F-001, F-009): equal apart from minifier naming and the **P5-E1-LAYOUT** module, owner-accepted 12 Dec | `results/n3-e1-*`, `m3-e1-*`, `m3p-e1-*`, `results/e1-early-*`, `s4a-e-html-compare-*`, `s4a2-e-html-compare*`, `s4a3-e-html-compare*`, `s4a3-e-css-bytes.json`, `e1-early-layout-analysis.txt` |
 | E2 | **PASS at Y'' (14 Dec, closure `142`):** typecheck 0; focused + NL 2688/2688 (`site-design.test.ts` 329/329, F-M7-01 cases red on Y' and green); `lint:gate` 338/43. Earlier: **PASS.** Closure re-check (`51-closure-S5-recheck`, `636b859e`): typecheck clean; focused 1601/1601; NL 1059/1059; lint 338/43 (baseline); full DB-free 13671 passed with only environment failures. After `934fb00f`: `tests/site-design.test.ts` 304/304 | return `142`, returns 28, 51, 53 |
-| E3 | **PASS at Y'' (14 Dec, N4):** pw-live sd 38/0, fr 37/0, ca 35 passed and 2 failed (the decision-2 LOW, owner-graded, ISSUE-394). Earlier: **PASS.** Captures and parity on all three designs; S4a2 0 soft failures; S4a3 Footy Record `pw-live` 35 passed, 0 failed; V-FR-01 fixed and re-proved; V-SD-01 not reproduced (INFO); V-SD-02, V-FR-02/V-SD-08 declared LOW | `results/n4-pw-live-*`, `results/s4a2-h-pw-live-*`, `s4a3-h-check-*`, `s4a3-e-vsd01.json` |
+| E3 | **Met at Y'' (14 Dec, N4) with two accepted, tracked LOW exceptions; not a clean pass.** pw-live Stats Desk 38 passed / 0 failed, Footy Record 37 / 0, **Club Archive 35 passed and 2 FAILED**. The two Club Archive failures are real test failures, not passes: the 120 px pinned-window assertion on the St Kilda squad table of `/matches/16726` at 360 px (119.4 px; one group, light and dark). The owner graded them LOW (decision 2, 14 Dec), attached them to ISSUE-394 and accepted them with E10 on 14 Dec; they stay failing until ISSUE-394 is fixed (no threshold was changed). Earlier: **PASS.** Captures and parity on all three designs; S4a2 0 soft failures; S4a3 Footy Record `pw-live` 35 passed, 0 failed; V-FR-01 fixed and re-proved; V-SD-01 not reproduced (INFO); V-SD-02, V-FR-02/V-SD-08 declared LOW | `results/n4-pw-live-*`, `results/s4a2-h-pw-live-*`, `s4a3-h-check-*`, `s4a3-e-vsd01.json` |
 | E4 | **PASS.** NL subtree helper 17/17 equal in all three designs (S4a, S4a2) | `results/s4a-h-e4-nl-subtree.json`, `s4a2-h-e4-nl-subtree.json` |
 | E5 | **PASS.** Anonymous 307 to `/beta` and beta-cookie 200 on all five builds; Grid Solver nav entry in every design shell; stored audience `public` unchanged; non-public gate paths declared "no instance" (mocked page-level gate case and zero-deleted-lines guard carry the proof) | `results/s4a-h-e5-grid-gate-*.json`, `s4a2-h-e5-grid-gate.json` |
 | E6 | **PASS** (S4a2, S4a3). Not-recorded versus zero preserved (V-FR-02/V-SD-08 ruled: the dash is Classic's own text) | returns 38, 47 |
-| E7 | **PASS.** Loopback: site-design-check 4/4 per build, body and SEO differ only on the 9 route-level 404s (accepted R10-388-02 class), S4a3 Footy Record body 74 + 9 404s, SEO 167 + 9. **On the DEV cluster PASS** (see Runs and Builds): release route table (170 lines) identical to loopback base and cand; site-design-check PASS classic (`lachlan-keeffe-8368`); body 141 routes, 0 failing; SEO cluster 155/155, DEV against the Classic cand 155/155 EQUAL | `results/s4a2-e-site-design-check-*`, `s4a2-e-seo-compare-*`, `dev-e7-*` |
+| E7 | **PASS on the DEV cluster at `574948f8` (14 Dec, N11):** release `574948f840c4-758OdT0rsI-9Lkq81Mgil`; sdcheck 4 workers; body and SEO equal to pre-deploy DEV. Earlier: **PASS.** Loopback: site-design-check 4/4 per build, body and SEO differ only on the 9 route-level 404s (accepted R10-388-02 class), S4a3 Footy Record body 74 + 9 404s, SEO 167 + 9. **On the DEV cluster PASS** (see Runs and Builds): release route table (170 lines) identical to loopback base and cand; site-design-check PASS classic (`lachlan-keeffe-8368`); body 141 routes, 0 failing; SEO cluster 155/155, DEV against the Classic cand 155/155 EQUAL | `results/s4a2-e-site-design-check-*`, `s4a2-e-seo-compare-*`, `dev-e7-*` |
 | E8 | **PASS** on loopback (S4b) and on the DEV cluster (see E8) | `results/s4b-*`, `dev-e8-*` |
 | E9 | **PASS at Y'' (14 Dec, N4/N5s):** overflow 0 at 360/390/834/1440; placeholder clearance on the rendered text area (F-M7-01) at least 4 px on every P5 field: SD page min 9, CA page 8, FR header 7.89, FR page 4.00, SD header 19; pixel checks pass. The earlier margins below were taken on the content box and are superseded. Earlier: **PASS.** Overflow 0 sideways (183 loads) per build; Footy Record fit 1440 0 failures; placeholder margins at 390: fr 3.0 px, ca 2.0 px, sd 13.4 px after the F-S4a-01 CSS fix | `results/n4-matrix.txt`, `n4-fail-before-pass-after.*`, `n5s-*`, `results/s4a2-e-probe--overflow-*`, `s4a3-e-probe--overflow-fr.*`, `s4a3-e-fr-fit-*` |
-| E10 | **14 Dec:** run 15.13 (O-1, O-6, I2, Y', Y'') closure `142` PASS; independent review `140` PASS-WITH-MED; owner file `EYEBALL-20261214.md`. The owner's conditional acceptance of 13 Dec is NOT yet satisfied (merge, DEV deploy and smoke pending). Earlier: Closure PASS (28, 51, 53); end-gate review PASS-WITH-MED (R12-388-01 fixed `934fb00f`); PR #67 merged `216000d4`; DEV deploy exit 0; E7 and E8 on the DEV cluster PASS; tagged rows and every host workspace cleaned up. **Owner part PENDING:** the owner withheld E10 on 13 Dec; revised sheets and the targeted visual review in `EYEBALL-20261213.md`; deactivation of admin 21 | `EYEBALL-20261214.md`, `results/dev-*`, `results/vr-*`, `EYEBALL-20261212.md`, `EYEBALL-20261213.md` |
+| E10 | **MET 14 Dec 2026; P5 EXITED** (section "P5 exit"). Owner, 14 Dec 2026: "I approve E10 visual acceptance for the revised evidence dated 14 December 2026, including the documented LOW limitations and tracked follow-ups." The F-N11-01 deploy workspace deleted (owner-authorised) after independence, rollback and backup checks; admin 21 deactivation confirmed (audit row 1530, census `after-deactivation` PASS); PR #69 and the DEV release re-verified. Accepted with E10, not passes: the two failing Club Archive pw-live tests (E3, ISSUE-394), the decision-1 LOW register, R20-388-03/-04/-07; tracked: ISSUE-394..397 and the Home 360 px clipping follow-up. Before the exit, **14 Dec:** run 15.13 (O-1, O-6, I2, Y', Y'') closure `142` PASS; independent review `140` PASS-WITH-MED; owner file `EYEBALL-20261214.md`. The owner's conditional acceptance of 13 Dec is NOT recorded satisfied: PR #69 merged `574948f8`, DEV release `574948f840c4-758OdT0rsI-9Lkq81Mgil` verified (E7, smoke), but the deploy workspace deletion (F-N11-01) stands; owner review of the evidence and the admin 21 deactivation pending. Earlier: Closure PASS (28, 51, 53); end-gate review PASS-WITH-MED (R12-388-01 fixed `934fb00f`); PR #67 merged `216000d4`; DEV deploy exit 0; E7 and E8 on the DEV cluster PASS; tagged rows and every host workspace cleaned up. **Owner part PENDING:** the owner withheld E10 on 13 Dec; revised sheets and the targeted visual review in `EYEBALL-20261213.md`; deactivation of admin 21 | `EYEBALL-20261214.md`, `results/dev-*`, `results/vr-*`, `EYEBALL-20261212.md`, `EYEBALL-20261213.md` |
 
 ## E8
 
@@ -110,6 +110,20 @@ state, test results and six `.env` copies were shredded (`results/dev-e8-shred.t
 individually (the address line was: 0 files). Compensating checks, counts only: no reset-output marker or secret assignment in any
 non-source file, no TOTP-shaped token in any text output, all sessions revoked, the secrets shredded and not re-derivable. **Admin
 21 is NOT deactivated**: the owner deactivates it in `/admin/admins` (pending; the closing control).
+
+**Deactivation and exit census (14 Dec 2026).** The owner deactivated admin 21 in `/admin/admins` on **12 Dec 2026 at
+19:43:45.859Z** (audit row 1530 `admin.deactivated`, actor user 4 = the owner's account, target id 21, 0 sessions revoked); it has
+not been reactivated since (no later `admin.reactivated` row). Read-only census at exit:
+
+| Point | At (UTC) | State | Sessions total / not revoked / active | Verdict | Evidence |
+|---|---|---|---|---|---|
+| After the owner's deactivation | 14 Dec 10:59:49Z | **disabled** (`disabledAt` 12 Dec 19:43:45.859Z), `super_admin`, `must_change_password` false, `auth_users` 5 | 99 / 0 / 0 | after-deactivation **PASS** | `results/exit-admin21-census-after-deactivation.json`, `exit-admin21-audit-lifecycle.json` |
+
+Audit counts unchanged since the DEV E8 pass (`admin.login` 99, `admin.logout` 11, preview started 179 / ended 33), so admin 21 was
+not signed in after 12 Dec 10:41Z. Temporary sessions: across `afldb_dev`, the only unrevoked unexpired session belongs to user 4
+(the owner, enabled `super_admin`); none belongs to admin 21 or any disabled account. **Correction:** the 13 and 14 Dec records
+(EYEBALL-20261213, EYEBALL-20261214, the run 15.13 resume points and plan 15.13i) said admin 21 "stays enabled" or was "enabled,
+not used"; it had been disabled since 12 Dec 19:43:45Z. Not used is correct; enabled was not.
 
 ## Tagged search rows
 
@@ -185,11 +199,13 @@ admissibility assessment in 15.13q). Owner file: `EYEBALL-20261214.md`. Kit addi
 | N3 at Y'' | `fe553e80` | base `1QStygDUQ9g2JQBenQyYJ` (`0c75e90b`), cand `XI_uqrZbL82iJ1Wy3E21z`, sd `0tnxi5qTdzPmnzapsXae_`, fr `b26e6xgs5uwXcfVFS-HJz`, ca `P4cG-qY6CSlL3pdbDVPv7` | Admissibility PASS; Classic E1 PASS (only P5-E1-LAYOUT; css-bytes growth = the three rules) | `results/n3-*` |
 | N4 at Y'' | `fe553e80` | as N3 | Placeholder matrix PASS (min SD 9, CA 8, FR header 7.89; pixel 32/32, 32/32, 80/80); pw-live sd 38/0, fr 37/0, ca 35/2 (decision-2 LOW); overflow 0; masked carry-forward comparison | `results/n4-*` |
 | N5 / N5s | `fe553e80` | N5s throwaway sd `2QLGMh4j2cu3bre3jfHYw`, fr `EcfxbUHEZ8e0duoUiRICJ`, ca `5PXAc0I5jv2bZOt8S8rRB` | Part 0: F-N4-01/-02 a load-to-load 1 px variant; 11 r8 sheets; 580 tagged rows deleted, recount 0; bound+1 and state frames (324, 0 tagged rows); host clean | `results/n5-cleanup.txt`, `n5s-*` |
+| Merge and DEV deploy (N10/N11) | `574948f8` (PR #69 merge, tree = head `c7f4d575`) | release `574948f840c4-758OdT0rsI-9Lkq81Mgil` | Backup BACKUP-VERIFIED; assess READY, execute exit 0, STATUS PASS, SITE DESIGN CHECK PASS classic; E7 PASS (sdcheck 4 workers, body 141/141, SEO 155/155 vs pre-deploy DEV); smoke 8 routes x 390/1440 overflow 0; CSS witness PASS; deltas 0. Deploy workspace NOT deleted at N11 (F-N11-01); deleted at the exit, 14 Dec 10:58:45Z (row below) |
+| P5 exit (main session) | `574948f8` | release `574948f840c4-758OdT0rsI-9Lkq81Mgil` | PR #69 and main re-verified; DEV STATUS PASS, previous release `216000d4` VERIFY PASS; deploy backup copied out and hash-verified; deploy workspace deleted (owner-authorised); admin 21 census after-deactivation PASS; 0 tagged rows | `results/exit-*` | `results/dev2-*`, frames `reports/ui-evidence/2026-12-14-issue388-p5-dev/` |
 
 Frames: `reports/ui-evidence/2026-12-13-issue388-p5-r6/` (FR, CA at Y), `2026-12-14-issue388-p5-r7/` (SD at Y'),
 `2026-12-14-issue388-p5-r8/` (Y'': `live/`, `n1/`, `n4/`, `n5s/`, `part0*/`, `contact-sheets/`) (gitignored). Host text archives:
 `D:\tmp\afldb-i388-p5-fm701-host-evidence-20261214\host-text-evidence-n5-20261214.tgz` (SHA-256
-`9cff8cf06bd84b1cc03195f3b74731ca109d54c8e9953ec2a09087fcfb686818`). DEV not redeployed in these runs; admin 21 not used.
+`9cff8cf06bd84b1cc03195f3b74731ca109d54c8e9953ec2a09087fcfb686818`). DEV was redeployed after the merge (row above); admin 21 not used.
 
 **360 px.** From P5 on, 360 x 780 is the minimum supported mobile viewport (O-6). Phases P1-P4 have no 360 px evidence of any kind
 and are not claimed at 360 (a tracked follow-up on ISSUE-388). Recorded there, open and not accepted: the Stats Desk Home field
@@ -206,5 +222,36 @@ and are not claimed at 360 (a tracked follow-up on ISSUE-388). Recorded there, o
   INFO; a survivor is MED); a same-source base2 control is judged the same way.
 - **`_rsc` prefetch ledger kind (F-002):** reconciliation is DB = non-prefetch logging lines, exactly; the cluster abort list
   still aborts `_rsc` `/search` requests.
+
+## P5 exit (14 Dec 2026)
+
+**Owner, 14 Dec 2026 (verbatim, excerpt):** "I approve E10 visual acceptance for the revised evidence dated 14 December 2026,
+including the documented LOW limitations and tracked follow-ups. Retain ISSUE-394 through ISSUE-397 and the outstanding Home page
+360px clipping follow-up. Do not represent the two known Club Archive browser failures as passing tests. Record them accurately as
+accepted tracked LOW exceptions. Admin 21 has been deactivated by the owner." The same message authorised deletion of the deploy
+workspace `/mnt/ssd/afldb-i388-p5-dev-20261214T0735Z` only, after checks.
+
+| Exit item | Result | Evidence |
+|---|---|---|
+| PR #69 and main | merged true, 07:33:22Z, merge commit `574948f8` = `origin/main` (API and `ls-remote` agree); parents `f7551a82` + `c7f4d575` | `results/exit-pr69-verify.txt` |
+| DEV release | `574948f840c4-758OdT0rsI-9Lkq81Mgil` (revision `574948f8`, Classic); `release.mjs status` STATUS PASS; health ok; workers 1-4 on the build | `results/exit-dev-workspace-delete.txt` 1 |
+| Rollback | previous `216000d47d6c-59UkLIDVmf1GHklNhqtij` `release.mjs verify` PASS (13052 files; ISR output differs, allowed); no schema change since | same, 2 |
+| Backup | the BACKUP-VERIFIED deploy dump copied out of the workspace to `/home/arm/backups/afldb-i388-p5-dev-20261214T073613Z/` (700/600), `sha256sum -c` OK, `pg_restore --list` 1650; kept until the next ISSUE-388 DEV deploy has its own verified backup, then the owner's call. No other DEV backup existed | same, 4 |
+| F-N11-01 | **RESOLVED.** Workspace independent of the serving and previous releases (no link, unit, cron, open file, process or cluster); evidence archived to `D:\tmp\afldb-i388-p5-host-evidence-20261214\` (SHA-256 `7be54ec3…9eb0`, no `.env`); deleted 10:58:45Z; no `/mnt/ssd/afldb-i388-*` left; health ok after | same, 3 and 5 |
+| Admin 21 | disabled since 12 Dec 19:43:45Z (audit 1530, owner's account); census after-deactivation PASS (99 / 0 / 0); no active temporary session | section "Admin 21" |
+| Search telemetry | 0 tagged `afldb-issue388-p5` rows; 0 untagged and 0 health events since 07:00Z; audience `public` | `results/exit-search-count.json` |
+| E10 | **MET**; P5 EXITED | owner words above |
+
+**Accepted exceptions and follow-ups (recorded as they are; not passes).** Club Archive pw-live 35 passed and **2 failed** (the
+120 px squad-window assertion on `/matches/16726` at 360, light and dark; ISSUE-394; the tests stay red until it is fixed);
+decision-1 LOW register (`results/m4p-low-overwide.txt`); probe limits R20-388-03, R20-388-04; Chromium-only evidence R20-388-07; DEV
+design visual `VISUAL: UNVERIFIED` (DEV serves Classic; design evidence is loopback at `fe553e80` with src tree equality). Tracked:
+ISSUE-394, ISSUE-395, ISSUE-396, ISSUE-397, and the ISSUE-388 follow-up "P1-P4 at 360" with the open Home field clipping at 360
+(Stats Desk -21 px, Footy Record -8.11 px; not accepted, not fixed).
+
+**Corrections at exit.** (1) Admin 21 was disabled from 12 Dec 19:43:45Z, not "enabled" as the 13-14 Dec records said (section
+"Admin 21"). (2) E3 at Y'' was recorded as "PASS" with two failing tests; it is now "met with two accepted LOW exceptions". (3) "No
+ISSUE-388 host workspace left" in the run 15.13 summaries (issues.md, IssuesIndex.md) held at N5 only; the N11 deploy workspace
+existed until 14 Dec 10:58:45Z.
 
 Hashes: `SHA256SUMS` (this folder's committed files).

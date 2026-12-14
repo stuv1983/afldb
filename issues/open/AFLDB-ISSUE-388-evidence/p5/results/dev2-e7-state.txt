@@ -1,0 +1,14 @@
+2026-12-14T07:47:50Z
+checkout dev-v2-main 574948f840c4d7c3d248f15adf8b9296cc426405
+current -> /home/arm/afldb-releases/releases/574948f840c4-758OdT0rsI-9Lkq81Mgil; BUILD_ID 758OdT0rsI-9Lkq81Mgil; release.json {"schema":"afldb-release/1","id":"574948f840c4-758OdT0rsI-9Lkq81Mgil","revision":"574948f840c4d7c3d248f15adf8b9296cc426405","buildId":"758OdT0rsI-9Lkq81Mgil","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-14T07:47:14.017Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24130,"peakBuildRssMb":2300,"phases":{"npmci":{"seconds":13,"minAvailableMb":25986,"peakRssMb":900},"build":{"seconds":364,"minAvailableMb":24130,"peakRssMb":2300}},"memTotalMb":32018,"memAvailableAtStartMb":27283,"swapTotalMb":8191,"buildLogSha256":"3df18b5154ab0dc3065dac2b865171cdd0eada8252c2c14f3abd8e685527b935"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/228ebec1e5911bfb.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"77442c9ad2424ae32b2381ad4171b32dba3734f57c3fa35dadb38fc75b6d40e8","files":13052}}
+expected revision 574948f840c4d7c3d248f15adf8b9296cc426405: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=3515715 ExecMainStartTimestamp=Mon 2026-12-14 18:47:36 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":2}
+      2 x-afldb-worker: 1 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+      2 x-afldb-worker: 2 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+      2 x-afldb-worker: 3 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+      2 x-afldb-worker: 4 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+
+-- release route table (build.log) vs retained references
+release build.log route table: 171 lines incl. one trailing blank (sha256 4677c4c66ef84c43...), IDENTICAL to s4a3-h-route-table-cand.txt, s4a-h-base2-route-table.txt and s4a2-h-route-table-cand.txt (diff, CR stripped)
+note: the fe553e80 cand route table itself was not retained (workspaces deleted at N5); n3-e1-route-tables.txt records only IDENTICAL verdicts of cand/fr/sd/ca vs base

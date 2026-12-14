@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-14T10:59:49.607Z",
+  "database": "afldb_dev",
+  "lifecycleRows": [
+    {
+      "id": "1481",
+      "at": "2026-12-11T18:57:16.598Z",
+      "actorUserId": 4,
+      "action": "admin.reactivated",
+      "detailKeys": [
+        "after",
+        "before",
+        "expected",
+        "targetEmail",
+        "targetUserId",
+        "revokedSessions"
+      ],
+      "detailNumbers": {
+        "targetUserId": 21,
+        "revokedSessions": 0
+      }
+    },
+    {
+      "id": "1497",
+      "at": "2026-12-11T20:20:45.075Z",
+      "actorUserId": 4,
+      "action": "admin.deactivated",
+      "detailKeys": [
+        "after",
+        "before",
+        "reason",
+        "expected",
+        "targetEmail",
+        "targetUserId",
+        "revokedSessions"
+      ],
+      "detailNumbers": {
+        "targetUserId": 21,
+        "revokedSessions": 0
+      }
+    },
+    {
+      "id": "1498",
+      "at": "2026-12-11T22:58:00.582Z",
+      "actorUserId": 4,
+      "action": "admin.reactivated",
+      "detailKeys": [
+        "after",
+        "before",
+        "expected",
+        "targetEmail",
+        "targetUserId",
+        "revokedSessions"
+      ],
+      "detailNumbers": {
+        "targetUserId": 21,
+        "revokedSessions": 0
+      }
+    },
+    {
+      "id": "1530",
+      "at": "2026-12-12T19:43:45.859Z",
+      "actorUserId": 4,
+      "action": "admin.deactivated",
+      "detailKeys": [
+        "after",
+        "before",
+        "reason",
+        "expected",
+        "targetEmail",
+        "targetUserId",
+        "revokedSessions"
+      ],
+      "detailNumbers": {
+        "targetUserId": 21,
+        "revokedSessions": 0
+      }
+    }
+  ],
+  "activeSessionsByRole": [
+    {
+      "role": "super_admin",
+      "disabled": false,
+      "n": 1
+    }
+  ],
+  "activeSessionsByUserId": [
+    {
+      "user_id": 4,
+      "n": 1
+    }
+  ]
+}

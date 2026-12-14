@@ -1,0 +1,12 @@
+before: {"at":"2026-12-14T07:48:53.559Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":0,"totalLog":2294,"totalHealth":62,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/laurie-yates-8451 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+after:  {"at":"2026-12-14T07:48:55.327Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":0,"totalLog":2294,"totalHealth":62,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA e7-sdcheck: nl_search_log +0 (any tag), app_health_events +0

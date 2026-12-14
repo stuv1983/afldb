@@ -1,0 +1,8 @@
+ISSUE-388 P5 exit: PR #69 and main (14 Dec 2026, main session, read-only)
+GitHub API GET /repos/stuv1983/afldb/pulls/69: state closed, merged true, merged_at 2026-12-14T07:33:22Z,
+  merge_commit_sha 574948f840c4d7c3d248f15adf8b9296cc426405; head claude/issue-388-p5 c7f4d575cf6a7dae23e4c7225b5fc7bfc5cf74cf;
+  base main f7551a82b45035418ed5ac39b6f7ed2eea967a54
+git ls-remote origin: refs/heads/main 574948f840c4d7c3d248f15adf8b9296cc426405; claude/issue-388-p5 c7f4d575...;
+  claude/issue-388-p5-records 357d3acd...
+git cat-file 574948f8: tree 66f02b670ad7f45fc8e5aa08f4b95b8d6dd3161e, parents f7551a82 + c7f4d575
+DEV release.json revision 574948f840c4d7c3d248f15adf8b9296cc426405 = merge commit = origin/main (exit-dev-workspace-delete.txt 1)

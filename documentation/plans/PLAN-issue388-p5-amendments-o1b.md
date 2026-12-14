@@ -393,3 +393,46 @@ addition there); F-N7-06 (INFO). API baseline not regenerated (CSS-only under `s
 HIGH or MED; **merge ready: yes** (no in-scope HIGH or MED unresolved; the Home 360 clipping stays open, not accepted, visible to the
 owner). Ten records spot checks against `p5/results/`, nine equal; R21-388-01 (LOW, the typed-state count) corrected in the owner
 file (48/48: typed, hover and typed again x 16 loads) and in 15.13p; R21-388-02..04 INFO. Next: N10 push and one guarded merge.
+
+#### 15.13t N10 merge and N11 DEV deploy (14 Dec 2026)
+
+**N10.** Pushed `2fba395a..c7f4d575` to PR #69 (title and body updated). PR head `c7f4d575`, base `main` `f7551a82` (its tree equals the
+merge base `357d3acd`: #67 and #68 add nothing the branch lacks), mergeable clean, no checks configured; `git diff --name-only fe553e80
+c7f4d575 -- src/` empty. ONE head-SHA-guarded API merge (method merge): **`574948f840c4d7c3d248f15adf8b9296cc426405`**, 07:33:22Z;
+`git ls-remote` main and the API (merged true, same SHA) agree; merge tree `66f02b67` = PR head tree (R15-388-07).
+**N11** (`146`, brief `145`). Backup `BACKUP-VERIFIED` about 2 min before execute (`/mnt/ssd/afldb-i388-p5-dev-20261214T0735Z`); assess
+READY exit 0; execute exit 0, `STATUS PASS`, `SITE DESIGN CHECK PASS classic`; release **`574948f840c4-758OdT0rsI-9Lkq81Mgil`**,
+BUILD_ID `758OdT0rsI-9Lkq81Mgil` on workers 1-4, health 200; run-tag counts 0; route table identical to the retained Classic tables
+(F-N11-03: the `fe553e80` cand table was not retained); E7: separate `site-design-check --expect classic` PASS on 4 workers (cold slug
+`laurie-yates-8451`), body 141/141 and SEO 155/155 equal to the pre-deploy DEV base; smoke: the eight P5 routes at 390 and 1440, overflow
+0, `h1` present 16/16 (the route-level 404 read differs only in reader, F-N11-02); CSS witness on each worker: the F-M7-01 selector once
+in each design sheet, the O-1 `.ds-page:is(` rules in the Stats Desk 760 px blocks; `nl_search_log` and `app_health_events` deltas 0
+on every pass; 0 tagged rows. The orchestrator viewed `390-search-none` and `1440-players-default` (Classic as before; the Classic
+`/search` placeholder cut at 390 is ISSUE-396). **F-N11-01 (MED, owner):** the deploy workspace (backup, kit, a 0600 `.env` copy,
+about 2.5 GB) was NOT deleted: the worker's host delete was refused by the session's permission classifier and was not retried or
+worked around; it needs the owner. F-N11-05 (LOW): two read-only workstation Git reads outside the brief's list; disclosed, no effect.
+DEV design visual: `VISUAL: UNVERIFIED` (DEV serves Classic and no signed-in step ran; design evidence is loopback at `fe553e80`, with
+src tree equality to the deployed revision proven).
+
+**N12, E10 (conditional acceptance of 13 Dec): NOT recorded satisfied.** Met: every required check, review and closure; push; one
+guarded merge verified; DEV deploy, health, build identity, E7, smoke and the CSS witness. Unmet: the deploy workspace deletion
+(F-N11-01), an exception that stands; and the owner's own review of `EYEBALL-20261214.md` and the admin 21 deactivation, which
+precede the P5 exit.
+
+#### 15.13u P5 exit (14 Dec 2026, main session)
+
+**Owner, 14 Dec 2026 (verbatim, excerpt):** "I approve E10 visual acceptance for the revised evidence dated 14 December 2026, including
+the documented LOW limitations and tracked follow-ups. Retain ISSUE-394 through ISSUE-397 and the outstanding Home page 360px clipping
+follow-up. Do not represent the two known Club Archive browser failures as passing tests. Record them accurately as accepted tracked
+LOW exceptions. Admin 21 has been deactivated by the owner." It also authorised deletion of the deploy workspace
+`/mnt/ssd/afldb-i388-p5-dev-20261214T0735Z` only, after verifying release health, independence, the previous release, a backup outside
+the workspace and no lost evidence; and the records-only exit PR through the guarded merge procedure. P6 not begun; production excluded.
+
+**Done (evidence `p5/README.md` "P5 exit", `p5/results/exit-*`).** PR #69 re-verified (merged `574948f8` = `origin/main`). DEV: `release.mjs
+status` STATUS PASS on `574948f840c4-758OdT0rsI-9Lkq81Mgil`; previous `216000d47d6c-59UkLIDVmf1GHklNhqtij` `release.mjs verify` PASS. The
+BACKUP-VERIFIED deploy dump copied to `/home/arm/backups/afldb-i388-p5-dev-20261214T073613Z/` and hash-checked (no other DEV backup
+existed). The workspace proved independent, its evidence archived (no `.env`), then deleted at 10:58:45Z: **F-N11-01 RESOLVED**. Admin 21:
+disabled since 12 Dec 19:43:45Z (audit 1530); census `after-deactivation` PASS 10:59:49Z (99 / 0 / 0); no active temporary session. 0
+tagged rows. **E10 MET; P5 EXITED.** Accepted LOW exceptions, recorded as failures: Club Archive pw-live 2 failed (ISSUE-394). Corrections:
+admin 21 was disabled, not enabled, during 13-14 Dec (15.13i above and the resume points said "enabled"); E3 at Y'' reworded from
+"PASS". Exit records go in one records-only PR (with the local post-deploy commit `6f991f2b`), one head-SHA-guarded API merge.

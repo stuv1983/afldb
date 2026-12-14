@@ -1,0 +1,8 @@
+workspace present: YES
+size: 2.5G
+port 55492 listeners: 0
+i388 entries in /mnt/ssd: afldb-i388-p5-dev-20261214T0735Z 
+listeners 3100/8090: 127.0.0.1:3100 *:8090 
+browser processes: 0
+service active; health {"status":"ok","database":"ok","latencyMs":18}
+co/.env mode 600

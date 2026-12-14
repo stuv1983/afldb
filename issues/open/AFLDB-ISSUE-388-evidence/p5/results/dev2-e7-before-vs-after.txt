@@ -1,0 +1,3 @@
+DEV-after vs DEV-before (step 0), 14 Dec 2026
+seo: dev-vs-cand: 155 routes, 155 equal, 0 different, 0 missing, 0 with a declared/state failure on either side; dev failures 0, cand failures 0; dev declaredLoopbackOnly 22, cand declaredLoopbackOnly 22 (cand = the pre-deploy 216000d4 capture)
+body before-vs-after: 141 routes, 141 equal, 0 different, 0 missing; failures before 0 after 0
