@@ -7,6 +7,7 @@ import { NOT_RECORDED } from '@/lib/format';
 
 import { AWARD_FIXTURES } from './fixtures-awards';
 import { BROWNLOW_FIXTURES } from './fixtures-brownlow';
+import { AFLW_FIXTURES } from './fixtures-aflw';
 import { COACH_FIXTURES } from './fixtures-coaches';
 import { CLUB_FIXTURES } from './fixtures-clubs';
 import { COMPARE_FIXTURES } from './fixtures-compare';
@@ -19,11 +20,13 @@ import { PLAYER_ROUTE_FIXTURES } from './fixtures-players';
 import { RECORD_FIXTURES } from './fixtures-records';
 import { QUALIFYING_FIXTURES, SEARCH_FIXTURES } from './fixtures-search';
 import { SEASON_FIXTURES } from './fixtures-seasons';
+import { STATIC_FIXTURES } from './fixtures-static';
 import { VENUE_FIXTURES } from './fixtures-venues';
 import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from './html';
-import { isP3Route, isP4Route, isP5Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
+import { isP3Route, isP4Route, isP5Route, isP6Route, type Cell, type Extraction, type Fixture, type RouteCases, type RouteId } from './model';
 import { anchorsOf, extractClassicP3, robotsOf } from './p3-classic';
 import { extractClassicP4 } from './p4-classic';
+import { extractClassicP6 } from './p6-classic';
 import { P5_SPEC } from './p5-spec';
 import { nav, resetP3, state } from './state';
 
@@ -33,6 +36,7 @@ export const FIXTURES: Fixture[] = [
   ...SEASON_FIXTURES, ...CLUB_FIXTURES, ...COMPARE_FIXTURES, ...VENUE_FIXTURES, ...COACH_FIXTURES,
   ...RECORD_FIXTURES, ...AWARD_FIXTURES, ...BROWNLOW_FIXTURES,
   ...SEARCH_FIXTURES, ...QUALIFYING_FIXTURES, ...PLAYER_ROUTE_FIXTURES, ...MATCH_FIXTURES, ...VENUE_MATCH_FIXTURES, ...GRID_FIXTURES,
+  ...AFLW_FIXTURES, ...STATIC_FIXTURES,
 ];
 
 type Page = (props: unknown) => Promise<React.ReactNode>;
@@ -74,6 +78,18 @@ const PAGES: Record<RouteId, () => Promise<Page>> = {
   match: async () => (await import('@/app/matches/[id]/page')).default as Page,
   'venue-matches': async () => (await import('@/app/venues/[slug]/matches/page')).default as Page,
   'grid-solver': async () => (await import('@/app/grid-solver/page')).default as Page,
+  'aflw-home': async () => (await import('@/app/aflw/page')).default as Page,
+  'aflw-clubs': async () => (await import('@/app/aflw/clubs/page')).default as Page,
+  'aflw-club': async () => (await import('@/app/aflw/clubs/[code]/page')).default as Page,
+  'aflw-match-search': async () => (await import('@/app/aflw/match-search/page')).default as Page,
+  'aflw-match': async () => (await import('@/app/aflw/matches/[key]/page')).default as Page,
+  'aflw-players': async () => (await import('@/app/aflw/players/page')).default as Page,
+  'aflw-player': async () => (await import('@/app/aflw/players/[slug]/page')).default as Page,
+  'aflw-seasons': async () => (await import('@/app/aflw/seasons/page')).default as Page,
+  'aflw-season': async () => (await import('@/app/aflw/seasons/[key]/page')).default as Page,
+  'aflw-venues': async () => (await import('@/app/aflw/venues/page')).default as Page,
+  about: async () => (await import('@/app/about/page')).default as Page,
+  privacy: async () => (await import('@/app/privacy/page')).default as Page,
 };
 
 /** Invokes the page's default export under the mocked resolver and prerenders the tree (async components allowed). */
@@ -139,6 +155,7 @@ export function extractClassic(html: string, fixture: Fixture): Extraction {
   if (isP3Route(fixture.route)) return extractClassicP3(root, fixture.route, common(root));
   if (isP4Route(fixture.route)) return extractClassicP4(root, fixture, common(root));
   if (isP5Route(fixture.route)) return extractClassicP4(root, fixture, common(root), P5_SPEC[fixture.route]);
+  if (isP6Route(fixture.route)) return extractClassicP6(root, fixture, common(root));
   const out: Extraction = { ...common(root), ...EMPTY_P3, cells: [], brownlow: {}, brownlowMarked: [], pageIds: [] };
   const tables = findAll(root, (n) => n.tag === 'table');
   const push = (table: string, row: string, col: string, text: string): void => {

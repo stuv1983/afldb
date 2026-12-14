@@ -18,6 +18,7 @@
 - PLAN-issue388-site-designs-REVIEW-p2.md : Plan review at launch of AFLDB-ISSUE-388 phase P2 execution plan: interpretations I-1 to I-16 and P2 readiness
 - PLAN-issue388-site-designs-REVIEW-p1b.md : Plan review at launch of AFLDB-ISSUE-388 phase P1b: execution plan interpretations I-1 to I-10 and P1b readiness
 - PLAN-issue388-site-designs-REVIEW-p1a.md : Plan review at launch of AFLDB-ISSUE-388 phase P1a: plan rev 3 to rev 6 delta and P1a readiness
+- PLAN-issue388-p6-parity.md : Binding per-route parity table for the P6 AFLW about and privacy site design pages
 - PLAN-issue388-p6-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P6 launch review and execution
 - PLAN-issue388-p6-execution.md : Execution plan for AFLDB-ISSUE-388 phase P6 AFLW, about, privacy, not-found, error and design switches
 - PLAN-issue388-p5-parity.md : Binding per-route parity table for the P5 site design pages

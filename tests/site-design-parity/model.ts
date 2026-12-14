@@ -18,7 +18,11 @@ export type P4RouteId =
 export type P5RouteId =
   | 'search' | 'search-qualifying-matches' | 'match-search' | 'players-index' | 'players-compare'
   | 'match' | 'venue-matches' | 'grid-solver';
-export type RouteId = P2RouteId | P3RouteId | P4RouteId | P5RouteId;
+/** The twelve P6 routes (plan P6 section 1; the page root id is the route id; AFLW routes carry the `aflw-` prefix). */
+export type P6RouteId =
+  | 'aflw-home' | 'aflw-clubs' | 'aflw-club' | 'aflw-match-search' | 'aflw-match' | 'aflw-players'
+  | 'aflw-player' | 'aflw-seasons' | 'aflw-season' | 'aflw-venues' | 'about' | 'privacy';
+export type RouteId = P2RouteId | P3RouteId | P4RouteId | P5RouteId | P6RouteId;
 export const P2_ROUTE_IDS: readonly P2RouteId[] = ['home', 'player-profile', 'player-matches', 'draft-index', 'draft-year'];
 export const P3_ROUTE_IDS: readonly P3RouteId[] = [
   'seasons-index', 'season-year', 'clubs-index', 'club-hub', 'club-compare',
@@ -32,10 +36,15 @@ export const P4_ROUTE_IDS: readonly P4RouteId[] = [
 export const P5_ROUTE_IDS: readonly P5RouteId[] = [
   'search', 'search-qualifying-matches', 'match-search', 'players-index', 'players-compare', 'match', 'venue-matches', 'grid-solver',
 ];
-export const ROUTE_IDS: readonly RouteId[] = [...P2_ROUTE_IDS, ...P3_ROUTE_IDS, ...P4_ROUTE_IDS, ...P5_ROUTE_IDS];
+export const P6_ROUTE_IDS: readonly P6RouteId[] = [
+  'aflw-home', 'aflw-clubs', 'aflw-club', 'aflw-match-search', 'aflw-match', 'aflw-players',
+  'aflw-player', 'aflw-seasons', 'aflw-season', 'aflw-venues', 'about', 'privacy',
+];
+export const ROUTE_IDS: readonly RouteId[] = [...P2_ROUTE_IDS, ...P3_ROUTE_IDS, ...P4_ROUTE_IDS, ...P5_ROUTE_IDS, ...P6_ROUTE_IDS];
 export const isP3Route = (route: RouteId): route is P3RouteId => (P3_ROUTE_IDS as readonly string[]).includes(route);
 export const isP4Route = (route: RouteId): route is P4RouteId => (P4_ROUTE_IDS as readonly string[]).includes(route);
 export const isP5Route = (route: RouteId): route is P5RouteId => (P5_ROUTE_IDS as readonly string[]).includes(route);
+export const isP6Route = (route: RouteId): route is P6RouteId => (P6_ROUTE_IDS as readonly string[]).includes(route);
 
 /**
  * One statistic cell. `table` is `seasons`, `matches`, `career` or `picks`; `row` is the season, the match id, `career`
@@ -74,6 +83,22 @@ export type Extraction = {
   robots: string[];
   /** P4 only: text cells, row links and card segments (Classic through the spec, a design through its hooks). */
   p4?: P4Read;
+  /** P6 Classic only: the S1b kind classification of what Classic printed (`documentation/plans/PLAN-issue388-p6-parity.md`). */
+  p6?: P6Read;
+};
+
+/**
+ * What the P6 Classic reader adds (keys are `table|row|col`, as in `P4Read.texts`). `absent` holds Classic's text cells whose
+ * text is a literal dash, `––`, empty, or a declared absence sentence; `signed` the text cells whose figure is negative;
+ * `columns` the header column keys each spec table printed (so an omitted column is provable); `texts` of `table|row|col`
+ * itself stay in `p4.texts`.
+ */
+export type P6Read = {
+  absent: Record<string, string>;
+  signed: Record<string, string>;
+  columns: Record<string, string[]>;
+  /** Season labels printed in the render (read from `season_key`-keyed rows and links). */
+  seasonLabels: string[];
 };
 
 /** What a P4 render adds to an extraction. Keys are `table|row|col` for cells and `table|row` for rows. */
@@ -127,6 +152,34 @@ export type P5Expect = {
   form?: boolean;
 };
 
+/**
+ * P6 facts a fixture declares beyond `p4` (which P6 fixtures reuse for `jsonLd`, `rowIds`, `texts`, `links`, `segments`).
+ * Each is read back from Classic by the Classic self-test, so a design is compared with something known. The kinds are the
+ * S1b classification of AFLW values (`not-recorded`, `absent`, `aflw-zero`, `signed`, `omitted`).
+ */
+export type P6Expect = {
+  /** `not-recorded`: `table|row|col` of cells Classic marks `.not-recorded` (a design cell carries `data-not-recorded`). */
+  notRecorded?: string[];
+  /** `absent`: exact Classic text of cells printing a dash, `––`, nothing, or an absence sentence (no `data-not-recorded`). */
+  absent?: Record<string, string>;
+  /** `aflw-zero`: `table|row|col` of statistic cells Classic prints `0` for (zero stays zero). */
+  zeros?: string[];
+  /** `signed`: exact Classic text of cells printing a negative figure (the minus is kept). */
+  signed?: Record<string, string>;
+  /** `omitted`: `table|col` a spec table does NOT print in this fixture (the scorer column after 2021). */
+  omitted?: string[];
+  /** Season labels (from `season_key`) the render must print. */
+  seasonLabels?: string[];
+  /** Class-less verbatim texts (captions, notices, empty states, subtitle segments) the Classic render must contain. */
+  notes?: string[];
+  /** Anchors a design adds that Classic's DOM does not carry (ReorderableSections ids on the four detail pages). */
+  designAnchors?: string[];
+  /** Hrefs whose link carries `aria-current` (the `/aflw/players` sort nav). */
+  current?: string[];
+  /** The page has a filter form whose named controls a design keeps. */
+  form?: boolean;
+};
+
 /** A fixture: complete mock state for one route, the call the page receives, and the facts Classic must reproduce. */
 export type Fixture = {
   route: RouteId;
@@ -156,6 +209,8 @@ export type Fixture = {
   p4?: P4Expect;
   /** P5: the extra facts only the P5 harness checks. */
   p5?: P5Expect;
+  /** P6: the extra facts only the P6 harness checks. */
+  p6?: P6Expect;
   /** The Classic render's `h1` count when it is not one (the qualifying-matches empty state has none). */
   h1Count?: number;
   /** P3: the only statistic is a COUNT column typed `number` (never null), so no null cell can exist; the self-test then asks for a zero only. */

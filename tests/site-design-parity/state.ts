@@ -45,6 +45,11 @@ import type { BestSingleGame, HeadToHeadMatch, OverlapSummary } from '@/db/queri
 import type { PlayerListRow } from '@/db/queries/players';
 import type { AflwSearchResults, GlobalSearchResults } from '@/db/queries/search';
 import type { NlTeamMatchRow } from '@/search/nl/answer-types';
+import type {
+  AflwClubRow, AflwClubSeasonRow, AflwLadderRow, AflwLeaderRow, AflwMatchPlayerRow, AflwMatchRow, AflwOverview,
+  AflwPlayerListRow, AflwPlayerMatchRow, AflwPlayerProfile, AflwPlayerSeasonRow, AflwScoringEventRow, AflwSeasonSummary,
+  AflwVaultMeeting, AflwVenueRow,
+} from '@/db/queries/aflw';
 import type { SiteDesign } from '@/lib/site-design-names';
 import type { SiteSettings } from '@/lib/site-settings';
 
@@ -209,6 +214,45 @@ export type P5State = {
   gridRows: { rows: GridCellRow[]; total: number } | 'timeout';
 };
 
+/**
+ * What the P6 module mock of `@/db/queries/aflw` answers with (plan P6 section 4). Reset with the P3 to P5 slots before every
+ * `apply`. One slot per query; a page that asks the same query twice (`listAflwPlayers` on the club page) gets the one answer.
+ */
+export type P6State = {
+  aflwOverview: AflwOverview;
+  aflwSeasons: AflwSeasonSummary[];
+  aflwSeason: AflwSeasonSummary | null;
+  aflwSeasonOptions: { key: string; label: string }[];
+  aflwLadder: AflwLadderRow[];
+  aflwSeasonMatches: AflwMatchRow[];
+  aflwClubs: AflwClubRow[];
+  aflwClub: AflwClubRow | null;
+  aflwClubOptions: { value: string; label: string }[];
+  aflwClubSeasons: AflwClubSeasonRow[];
+  aflwPlayers: { rows: AflwPlayerListRow[]; total: number };
+  aflwPlayer: AflwPlayerProfile | null;
+  aflwPlayerSeasons: AflwPlayerSeasonRow[];
+  aflwPlayerMatches: { rows: AflwPlayerMatchRow[]; total: number };
+  aflwMatch: AflwMatchRow | null;
+  aflwMatchPlayers: AflwMatchPlayerRow[];
+  aflwScoring: AflwScoringEventRow[];
+  aflwMatchSearch: { rows: AflwMatchRow[]; total: number };
+  aflwVenues: AflwVenueRow[];
+  aflwVault: AflwVaultMeeting[];
+  aflwLeaders: AflwLeaderRow[];
+};
+
+const p6Defaults = (): P6State => ({
+  aflwOverview: {
+    seasons: 0, clubs: 0, players: 0, matches: 0, playerMatchRows: 0, scoringEvents: 0, firstDate: null, lastDate: null,
+  },
+  aflwSeasons: [], aflwSeason: null, aflwSeasonOptions: [], aflwLadder: [], aflwSeasonMatches: [],
+  aflwClubs: [], aflwClub: null, aflwClubOptions: [], aflwClubSeasons: [],
+  aflwPlayers: { rows: [], total: 0 }, aflwPlayer: null, aflwPlayerSeasons: [], aflwPlayerMatches: { rows: [], total: 0 },
+  aflwMatch: null, aflwMatchPlayers: [], aflwScoring: [], aflwMatchSearch: { rows: [], total: 0 },
+  aflwVenues: [], aflwVault: [], aflwLeaders: [],
+});
+
 const p5Defaults = (): P5State => ({
   searchResult: null, aflwResult: { players: [], clubs: [], total: 0 }, searchRateLimited: false, qmRows: [], qmTotal: 0,
   matchSearch: { rows: [], total: 0 }, clubOptions: [{ slug: 'carlton', name: 'Carlton', isCurrent: true }],
@@ -256,11 +300,11 @@ const p3Defaults = (): P3State => ({
   clubCompare: null, coachCompare: null,
 });
 
-export const state = {} as ParityState & P3State & P4State & P5State;
+export const state = {} as ParityState & P3State & P4State & P5State & P6State;
 
 /** Puts every P3 and P4 slot back to its empty default; the harness calls this before each fixture's `apply`. */
 export function resetP3(): void {
-  Object.assign(state, p3Defaults(), p4Defaults(), p5Defaults());
+  Object.assign(state, p3Defaults(), p4Defaults(), p5Defaults(), p6Defaults());
 }
 
 /** Navigation calls the mocked `next/navigation` recorded. */
