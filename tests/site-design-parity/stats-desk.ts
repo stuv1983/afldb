@@ -42,6 +42,21 @@ import type { DesignCases } from './model';
  * - the match-search form, the compare form and the player filters are re-laid out; every control keeps its name, id, type,
  *   hidden value, bounds and default; the legacy "Players with ..." and "Teams with ..." tables, AFLW tables and result lists
  *   read as hooked tables and ruled lists.
+ *
+ * P6 (S2): all twelve presentations are in (the nine AFLW pages, About and Privacy; the boundary form is CSS only). Declared
+ * differences from Classic (no statistic, section, note or heading is hidden or renamed; AFLW statistics are typed numbers, so a
+ * recorded zero prints 0 and only the 2017-2021 scorer cell can be not recorded):
+ * - the reader's own section order (`ReorderableSections`) is not offered on the AFLW club, player, match and season pages
+ *   (P6-I-7); sections keep Classic's default order and the anchors `season-by-season`, `career-totals`, `playing-record`,
+ *   `team-sheet-<code>`, `scoring-progression`, `ladder`, `ladder-<conference>` and `leading-goalkickers` sit on the section
+ *   wrappers (Classic's own panel ids `players`, `match-log` and `results` stay on the panels);
+ * - the scoring progression and the leading goalkickers panels open closed, as Classic's do; the scorer column is omitted
+ *   where the match does not name its scorers, and a blank scorer in a match that does reads "not recorded" with the key;
+ * - on a phone the ladder, club, player and match tables pin their first column (the P6 pin family, 760px and narrower); the
+ *   ladder's first column is the club (rank follows it), where Classic prints the rank first;
+ * - the `/aflw` search box keeps `SearchBox` whole but takes wider phone rungs than `/search` and keeps the empty field's clear
+ *   button in layout (F-S2-SD-02: the F-M7-01 rule is pinned to exactly one selector);
+ * - About and Privacy keep Classic's text and outline word for word; only the frame and the cookie table's scroll region are new.
  */
 export const cases: DesignCases = {
   design: 'stats-desk',
@@ -90,19 +105,20 @@ export const cases: DesignCases = {
     'match': {},
     'venue-matches': {},
     'grid-solver': {},
-    // P6 (S1b): the parity contract is in place; S2 flips each route to {} when its presentation replaces the stub.
-    // The binding table is documentation/plans/PLAN-issue388-p6-parity.md.
-    'aflw-home': 'todo',
-    'aflw-clubs': 'todo',
-    'aflw-club': 'todo',
-    'aflw-match-search': 'todo',
-    'aflw-match': 'todo',
-    'aflw-players': 'todo',
-    'aflw-player': 'todo',
-    'aflw-seasons': 'todo',
-    'aflw-season': 'todo',
-    'aflw-venues': 'todo',
-    'about': 'todo',
-    'privacy': 'todo',
+    // P6 (S2): all twelve presentations are in; the binding table is documentation/plans/PLAN-issue388-p6-parity.md.
+    // Every Classic table in the spec is re-presented as a hooked table; the reused Classic parts (`SearchBox`,
+    // `TableFilters`, `FilterErrors`, `Pagination`, `Breadcrumbs`) match no spec table, so no route declares `unhookedTables`.
+    'aflw-home': {},
+    'aflw-clubs': {},
+    'aflw-club': {},
+    'aflw-match-search': {},
+    'aflw-match': {},
+    'aflw-players': {},
+    'aflw-player': {},
+    'aflw-seasons': {},
+    'aflw-season': {},
+    'aflw-venues': {},
+    'about': {},
+    'privacy': {},
   },
 };
