@@ -1,0 +1,17 @@
+ISSUE-388 P6 E1-mid and SC-1, Classic candidate at 3081a45c vs kept base 1d819a91 (worker, brief 19; host times UTC 14 Dec 2026, window from 2026-12-14T21:56:00Z).
+Builds: base /mnt/ssd/afldb-i388-p6-base-20261214T1959Z KgjisKL5lSVk5LnQotjCH (kept) | cand /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z jcnHgVdu6V_N98zmuyYLQ (npm ci, typecheck rc 0, direct next build refused, npm run build; classic from db).
+E1 route tables   cand vs base IDENTICAL (171 lines)                                                       e1-mid-route-tables.txt
+E1 HTML (p6e1)    57/57 EXACT equal (11 anonymous baseline routes + 50 P6 instances incl. redirects), layout:true on all 57, stylesheet links 5/5      e1-mid-html-compare.txt
+                  the 15 routes css-bytes flagged for raw script counts: 15/15 EXACT equal on a separate fetch                                       e1-mid-html-compare-flush15.txt
+Chunk gate        masked app/**/layout-*.js and app/**/error-*.js: 3/3 EQUAL (INFO minifier naming on /admin/layout.js, 1 module; same class as the P5 same-source base2 control)  e1-mid-chunk-gate.{txt,json}
+/_not-found       every JS chunk of /afldb-design-check-404 and /aflw/zz-not-a-page: 9 chunks each, 5 byte-equal, 4 masked-equal (app/error, app/layout, app/page, main-app), 0 different   e1-mid-notfound-chunks.{txt,json,cjs}
+CSS               5 sheets, cand 36540/322615 vs base 34343/296721 (transferred/decoded): +2197/+25894 = declared 3.6 (1); link count equal on 193 routes, 0 added links   e1-mid-css-bytes-run{1,2}.txt, e1-mid-css-bytes-analysis.txt
+3.6 (8)           /seasons/1964, /seasons/1911, /seasons/1999: chunk set differs by one file (cand 2667.js, base 5167.js), counts 10/10, on both css-bytes runs   e1-mid-css-bytes-analysis.txt
+INFO              raw <script count differs on 15 of 193 routes per css-bytes run (13 common), both directions, chunk counts equal; flight segmentation only (same flight characters)   e1-mid-flush-evidence.txt
+Fonts             classic-font-check cand and base: 217 routes, 434 pages each, 28 design media files identified, violations [] and [] (every page design classic)   e1-mid-classic-font-check.txt
+                  attempt 1 (planned 2) stopped at the +10% budget refusal after 2 logging loads: a planned-load figure, not a defect                  e1-mid-font-attempt1-budget-refusal.txt
+Computed styles   not run: it needs the pw-classic capture pass, which this dispatch excludes (as at E1-early)
+SC-1              /about and /privacy: route-table symbol "○" (static) on base, cand, fr, sd and ca; normalised HTML cand = base byte-identical (about 10407 B sha256 ab06a730ccf1..., privacy 11420 B sha256 f9e7f3e48be6...)
+Telemetry         before: tagged 10, nl_search_log 2304, app_health_events 62. After (window since 21:56:00Z): tagged 102 (+92), nl_search_log 2396, health 62 (0 in window), untagged in window 0.
+                  ledger logging 92 = DB 92 (cand 47 = html-compare 1 + classic-font-check 46 incl. 2 from attempt 1; base 45 = 1 + 44); verdict equal, stop false.
+Servers           started :3891 (cand) and :3892 (base); stopped; no 389x listener; :3100 and :8090 untouched.

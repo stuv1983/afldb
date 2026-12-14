@@ -1,0 +1,79 @@
+ISSUE-388 P6 S4a design builds (worker, brief 19; UTC 14 Dec 2026). Head 3081a45c53e40f51708e30bfaece32a9baec3306, bundle p6-3081a45c-inc.bundle sha256 8fdf63382482b5e62f42a427038356eb57983f8e45791c8f072d529399d1e121 (incremental ^1d819a91 claude/issue-388-p6).
+Shared design stamp 20261214T2200Z; builds one at a time (build.sh lock), AFLDB_BUILD_WORKERS=4; run.sh args: base 20261214T1959Z cand 20261214T2148Z design 20261214T2200Z.
+Kit files copied repo -> host before building (repo newer): fault-pilot.cjs kit-selfcheck.sh ph-probe.cjs routes.cjs run.sh serve.sh (sha256 equal after copy); kit-selfcheck PASS on the host.
+
+== build output (fr, sd, ca)
+=== /mnt/ssd/afldb-i388-p6-fr-20261214T2200Z start 2026-12-14T22:29:42Z AFLDB_BUILD_WORKERS=4
+HEAD 3081a45c53e40f51708e30bfaece32a9baec3306
+npm ci start 2026-12-14T22:30:34Z
+build start 2026-12-14T22:30:48Z design=footy-record AFLDB_BUILD_WORKERS=4
+build end 2026-12-14T22:36:42Z BUILD_ID voC_VLo_dMNUT8IuYMVXo
+build-record: {"label":"fr","stamp":"20261214T2200Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"voC_VLo_dMNUT8IuYMVXo","design":"footy-record","node":"v22.23.2","at":"2026-12-14T22:36:42.301Z"}
+site-design.build.json: {
+  "design": "footy-record",
+  "source": "env-unready",
+  "readAt": "2026-12-14T22:30:49.055Z"
+}
+route-table lines: 171
+size: 5.5G
+DONE 2026-12-14T22:36:42Z
+build fr rc=0
+=== /mnt/ssd/afldb-i388-p6-sd-20261214T2200Z start 2026-12-14T22:36:42Z AFLDB_BUILD_WORKERS=4
+HEAD 3081a45c53e40f51708e30bfaece32a9baec3306
+npm ci start 2026-12-14T22:37:24Z
+build start 2026-12-14T22:37:37Z design=stats-desk AFLDB_BUILD_WORKERS=4
+build end 2026-12-14T22:43:22Z BUILD_ID Hj_jcb_eEdERQykaNri_D
+build-record: {"label":"sd","stamp":"20261214T2200Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"Hj_jcb_eEdERQykaNri_D","design":"stats-desk","node":"v22.23.2","at":"2026-12-14T22:43:22.069Z"}
+site-design.build.json: {
+  "design": "stats-desk",
+  "source": "env-unready",
+  "readAt": "2026-12-14T22:37:38.055Z"
+}
+route-table lines: 171
+size: 5.3G
+DONE 2026-12-14T22:43:22Z
+build sd rc=0
+=== /mnt/ssd/afldb-i388-p6-ca-20261214T2200Z start 2026-12-14T22:43:22Z AFLDB_BUILD_WORKERS=4
+HEAD 3081a45c53e40f51708e30bfaece32a9baec3306
+npm ci start 2026-12-14T22:44:05Z
+build start 2026-12-14T22:44:18Z design=club-archive AFLDB_BUILD_WORKERS=4
+build end 2026-12-14T22:50:23Z BUILD_ID zI_agflIAxckkGGCPpZmT
+build-record: {"label":"ca","stamp":"20261214T2200Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"zI_agflIAxckkGGCPpZmT","design":"club-archive","node":"v22.23.2","at":"2026-12-14T22:50:23.323Z"}
+site-design.build.json: {
+  "design": "club-archive",
+  "source": "env-unready",
+  "readAt": "2026-12-14T22:44:19.502Z"
+}
+route-table lines: 171
+size: 5.8G
+DONE 2026-12-14T22:50:23Z
+build ca rc=0
+done
+
+== run.sh routes (E1 / E7 item 1: every build's route table vs base)
+== afldb-i388-p6-cand-20261214T2148Z vs base
+IDENTICAL
+== afldb-i388-p6-fr-20261214T2200Z vs base
+IDENTICAL
+== afldb-i388-p6-sd-20261214T2200Z vs base
+IDENTICAL
+== afldb-i388-p6-ca-20261214T2200Z vs base
+IDENTICAL
+
+== /about and /privacy route-table symbol (SC-1), build record, site-design record per workspace
+base afldb-i388-p6-base-20261214T1959Z: ├ ○ /about ├ ○ /privacy  route-table lines 171
+   record: {"label":"base","stamp":"20261214T1959Z","sha":"1d819a91d33dac269017924226993070758d2086","buildWorkers":4,"buildId":"KgjisKL5lSVk5LnQotjCH","design":"db","node":"v22.23.2","at":"2026-12-14T20:04:54.090Z"}
+   site-design.build.json: {"design":"classic","source":"db","readAt":"2026-12-14T20:00:08.447Z"}
+cand afldb-i388-p6-cand-20261214T2148Z: ├ ○ /about ├ ○ /privacy  route-table lines 171
+   record: {"label":"cand","stamp":"20261214T2148Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"jcnHgVdu6V_N98zmuyYLQ","design":"db","node":"v22.23.2","at":"2026-12-14T21:55:51.107Z"}
+   site-design.build.json: {"design":"classic","source":"db","readAt":"2026-12-14T21:51:03.173Z"}
+fr afldb-i388-p6-fr-20261214T2200Z: ├ ○ /about ├ ○ /privacy  route-table lines 171
+   record: {"label":"fr","stamp":"20261214T2200Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"voC_VLo_dMNUT8IuYMVXo","design":"footy-record","node":"v22.23.2","at":"2026-12-14T22:36:42.301Z"}
+   site-design.build.json: {"design":"footy-record","source":"env-unready","readAt":"2026-12-14T22:30:49.055Z"}
+sd afldb-i388-p6-sd-20261214T2200Z: ├ ○ /about ├ ○ /privacy  route-table lines 171
+   record: {"label":"sd","stamp":"20261214T2200Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"Hj_jcb_eEdERQykaNri_D","design":"stats-desk","node":"v22.23.2","at":"2026-12-14T22:43:22.069Z"}
+   site-design.build.json: {"design":"stats-desk","source":"env-unready","readAt":"2026-12-14T22:37:38.055Z"}
+ca afldb-i388-p6-ca-20261214T2200Z: ├ ○ /about ├ ○ /privacy  route-table lines 171
+   record: {"label":"ca","stamp":"20261214T2200Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"zI_agflIAxckkGGCPpZmT","design":"club-archive","node":"v22.23.2","at":"2026-12-14T22:50:23.323Z"}
+   site-design.build.json: {"design":"club-archive","source":"env-unready","readAt":"2026-12-14T22:44:19.502Z"}
+(Design builds are AFLDB_SITE_DESIGN_ALLOW_UNREADY loopback proof builds; no server was started on any of them in this dispatch.)

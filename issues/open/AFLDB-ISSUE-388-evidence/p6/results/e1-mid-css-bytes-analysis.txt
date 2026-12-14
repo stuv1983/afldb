@@ -1,0 +1,10 @@
+css-bytes run1: 193 routes; script-element count differs on 15 (cand>base 6, cand<base 9); routes: /seasons/1964 21/22; /seasons/1911 21/22; /clubs/brisbane-lions 23/24; /clubs/western-bulldogs 28/29; /coaches/dan-minogue-20 11/16; /players/jack-dyer-6244 21/22; /records/after-the-siren 17/19; /brownlow/2003 18/19; /brownlow/1924 18/20; /brownlow/1942 10/9; /players/dick-reynolds-3786 22/21; /players/scott-pendlebury-11724 22/21; /players/patrick-voss-10252 22/21; /matches/16726 21/20; /matches/9524 21/20
+css-bytes run1: chunk-set difference /seasons/1964: only cand ["2667.js"] only base ["5167.js"] (counts 10/10)
+css-bytes run1: chunk-set difference /seasons/1911: only cand ["2667.js"] only base ["5167.js"] (counts 10/10)
+css-bytes run1: chunk-set difference /seasons/1999: only cand ["2667.js"] only base ["5167.js"] (counts 10/10)
+css-bytes run1: link count differs cand vs base on 0 routes; added links 0
+css-bytes run2: 193 routes; script-element count differs on 15 (cand>base 7, cand<base 8); routes: /seasons/1964 21/22; /seasons/1999 29/28; /clubs/brisbane-lions 23/24; /clubs/western-bulldogs 28/29; /players/jack-dyer-6244 21/22; /records/after-the-siren 17/19; /brownlow/2003 18/21; /brownlow/2026 18/19; /brownlow/1924 18/19; /brownlow/1942 10/9; /players/dick-reynolds-3786 22/21; /players/scott-pendlebury-11724 22/21; /players/patrick-voss-10252 22/21; /matches/16726 21/20; /matches/9524 21/20
+css-bytes run2: chunk-set difference /seasons/1964: only cand ["2667.js"] only base ["5167.js"] (counts 10/10)
+css-bytes run2: chunk-set difference /seasons/1911: only cand ["2667.js"] only base ["5167.js"] (counts 10/10)
+css-bytes run2: chunk-set difference /seasons/1999: only cand ["2667.js"] only base ["5167.js"] (counts 10/10)
+css-bytes run2: link count differs cand vs base on 0 routes; added links 0

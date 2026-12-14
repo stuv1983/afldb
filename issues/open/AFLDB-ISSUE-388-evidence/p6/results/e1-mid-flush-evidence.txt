@@ -1,0 +1,8 @@
+E1-mid INFO evidence: raw script-element count differences (css-bytes) are flight-data flush segmentation, not content (worker, 15 Dec 2026 UTC 14 Dec).
+Raw documents saved by the html-compare p6e1 run (host out/html-compare-p6e1/html/{cand,base}), inline <script>self.__next_f.push([1,"..."])</script> segments:
+  player-jack-dyer.html  cand: 21 raw <script, 6 flight segments, 127728 flight characters, 190781 bytes
+                         base : 22 raw <script, 7 flight segments, 127728 flight characters, 190824 bytes   (same payload, one more segment boundary = one extra <script> wrapper, 43 bytes)
+  season-1964.html       cand 21/21 raw <script, 7 segments, 321180 chars; base identical bytes (456644) on this fetch (css-bytes saw 21/22 on two other fetches)
+  club-fitzroy.html      cand 29/29, bytes identical (1247917)
+html-compare normalises the documents and compares them: 57/57 (p6e1) and 15/15 (the 15 routes css-bytes flagged) are EXACT-equal with scripts cand/base equal on every route.
+css-bytes run 1 and run 2 each flag 15 routes (13 in common) with raw counts differing in both directions (run 1: cand>base 6, cand<base 9; run 2: 7 and 8); chunk counts equal on all 15.

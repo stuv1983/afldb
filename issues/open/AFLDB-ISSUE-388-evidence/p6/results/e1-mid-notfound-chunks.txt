@@ -1,0 +1,21 @@
+/afldb-design-check-404: status cand/base 404/404; 9 chunk(s)
+  BYTE-EQUAL    3794.js 241546 B
+  BYTE-EQUAL    4bd1b696.js 201060 B
+  BYTE-EQUAL    8500.js 8665 B
+  MASKED-EQUAL  app/error.js modules 2/2 bytes 1320/1320
+  MASKED-EQUAL  app/layout.js modules 51/51 bytes 34689/34687
+  MASKED-EQUAL  app/page.js modules 4/4 bytes 5197/5202
+  MASKED-EQUAL  main-app.js modules 2/2 bytes 529/529
+  BYTE-EQUAL    polyfills.js 112594 B
+  BYTE-EQUAL    webpack.js 3380 B
+/aflw/zz-not-a-page: status cand/base 404/404; 9 chunk(s)
+  BYTE-EQUAL    3794.js 241546 B
+  BYTE-EQUAL    4bd1b696.js 201060 B
+  BYTE-EQUAL    8500.js 8665 B
+  MASKED-EQUAL  app/error.js modules 2/2 bytes 1320/1320
+  MASKED-EQUAL  app/layout.js modules 51/51 bytes 34689/34687
+  MASKED-EQUAL  app/page.js modules 4/4 bytes 5197/5202
+  MASKED-EQUAL  main-app.js modules 2/2 bytes 529/529
+  BYTE-EQUAL    polyfills.js 112594 B
+  BYTE-EQUAL    webpack.js 3380 B
+notfound-chunks: ALL EQUAL (byte or masked)
