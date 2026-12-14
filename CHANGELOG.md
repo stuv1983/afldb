@@ -40,6 +40,7 @@ commit.
   - An empty search box in Stats Desk and Club Archive `/search` and in the Footy Record header no longer reserves room for the browser's hidden clear button, which had cut the end of the prompt at 360 px. The clear button still appears once text is typed.
   - Not yet fixed: the Stats Desk and Footy Record home page search boxes still cut the longest prompt at 360 px.
   - Classic is unchanged.
+- 14 December 2026: P5 closed after the owner accepted the revised evidence. Known limits that stay open and tracked: on Club Archive's `/matches/16726` at 360 px the St Kilda squad table leaves 119.4 px beside its pinned column, under the 120 px guideline, so two Club Archive browser checks still fail (ISSUE-394); ISSUE-395 to ISSUE-397; and the 360 px home page search boxes above. DEV still serves Classic.
 
 ### ISSUE-388 P4: design presentations of the records, awards, Brownlow, Hall of Fame and honour-team pages (11-12 December 2026; PR #65 merged as `03411d33`, deployed to DEV)
 

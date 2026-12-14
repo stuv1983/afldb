@@ -1,0 +1,53 @@
+ISSUE-388 P5 exit: DEV state, deploy-workspace safety checks and deletion (14 Dec 2026, main session; owner-authorised:
+"Once verified, I authorise deletion of that exact temporary workspace only"). Read-only unless marked WRITE. Times UTC.
+No .env content, credential or DSN was printed or copied. Scripts: hostcheck/retain/delete (ad hoc, piped over ssh; not kept).
+
+1. Serving release (10:57:21Z)
+   current -> /home/arm/afldb-releases/releases/574948f840c4-758OdT0rsI-9Lkq81Mgil
+   release.json: revision 574948f840c4d7c3d248f15adf8b9296cc426405, buildId 758OdT0rsI-9Lkq81Mgil, afldbEnv development,
+     siteDesign classic (env), migrationHead 119_draftguru_gate_app_read.sql, createdAt 2026-12-14T07:47:14.017Z
+   service afldb: active/running, MainPID 3515715, started Mon 2026-12-14 18:47:36 AEDT
+   /api/health: {"status":"ok","database":"ok"}; 8 requests: workers 1,2,3,4 x2, every x-afldb-build 758OdT0rsI-9Lkq81Mgil
+   live checkout /home/arm/projects/afldb: HEAD 574948f840c4d7c3d248f15adf8b9296cc426405 on dev-v2-main
+   node deploy/release.mjs status --expect 574948f840c4-758OdT0rsI-9Lkq81Mgil (node v22.23.2): STATUS PASS
+     current 574948f8 BUILD_ID 758OdT0rsI-9Lkq81Mgil; previous 216000d47d6c-59UkLIDVmf1GHklNhqtij; design classic (source env);
+     process runs in the current release dir; health 200; current build manifest 200, previous 404 (expected)
+
+2. Previous release (rollback target)
+   /home/arm/afldb-releases/previous -> releases/216000d47d6c-59UkLIDVmf1GHklNhqtij (864M)
+   node deploy/release.mjs verify 216000d47d6c-59UkLIDVmf1GHklNhqtij: VERIFY PASS (revision 216000d47d6c451b..., BUILD_ID
+     59UkLIDVmf1GHklNhqtij, 13052 files; 573 server-output files differ: ISR, allowed). rc 0
+   Other release dirs kept: 03411d33, 0878299f, 4bd63b47, a3dd404c, ae697d89. No schema change between 216000d4 and 574948f8
+   (ledger 119 = 119), so an application rollback needs no database restore.
+
+3. Workspace /mnt/ssd/afldb-i388-p5-dev-20261214T0735Z (2.5G) before deletion
+   contents: backup-20261214T073613Z/ (38M), co/ (1.6G, checkout of 574948f8 + 0600 .env copy), kit/ (720K), out/ (90M),
+     pg/ (813M, stopped restore-test cluster), body.json, seo.json, npm-ci.log
+   independence: no symlink under /home/arm/afldb-releases points into it; no systemd unit or crontab names it; lsof +D: 0
+     open files; no process has it as cwd or in its command line; no PostgreSQL listener on 55xxx; no postmaster.pid under pg/;
+     the serving and previous releases resolve outside it.
+   evidence (WRITE, workstation): out/, kit/, backup-*/ (dump excluded), body.json, seo.json, npm-ci.log archived to
+     D:\tmp\afldb-i388-p5-host-evidence-20261214\dev-deploy-ws-20261214T0735Z.tar.gz (13,614,075 bytes, 1312 entries,
+     0 entries named *env*; SHA-256 7be54ec3e277ba2442f9b284677eb0198bbc324ea6940941ac81f6a6c2059eb0). co/ (reproducible
+     from 574948f8 + the live .env) and pg/ (the disposable restore-test cluster) were not archived. The committed
+     results/dev2-* files already hold the deploy's text evidence.
+
+4. Database backup retained outside the workspace (WRITE, DEV host)
+   No other DEV backup exists: ~/backups/afldb newest afldb_dev dump 2026-09-26; ~/backups/afldb-scheduled absent (DEV keeps
+   manual backups, docs/backup-restore.md section 3). The deploy backup (BACKUP-VERIFIED 07:36Z: restore parity 19/19 tables
+   and ledger 119, migration rehearsal 0 pending; results/dev2-backup-ph-verify.txt) was copied, not moved, to
+   /home/arm/backups/afldb-i388-p5-dev-20261214T073613Z/ (mode 700, files 600): afldb_dev-20261214T073613Z.dump
+   (39,229,844 bytes), SHA256SUMS, dump.json, *-counts.json, toc.txt, verify-*.txt, RETENTION.txt.
+   sha256sum -c: dump OK (ce35803d14a388128c9eb99b11237ebdcb6d32c1f32e26233406e68d44f3ee05), live-counts OK, dump.json OK;
+   pg_restore --list: 1650 entries. Outside ~/backups/afldb on purpose (backup.sh prunes that directory).
+   Retention (RETENTION.txt): keep until the next ISSUE-388 DEV deploy holds its own BACKUP-VERIFIED backup; deletion is the
+   owner's call.
+
+5. Deletion (WRITE, 10:58:45Z)
+   guards re-checked in the same script: current outside WS; no postmaster.pid; no process references WS; retained backup
+   sha OK; WS path literal-equal to the authorised path. rm -rf --one-file-system -- /mnt/ssd/afldb-i388-p5-dev-20261214T0735Z
+   -> DELETED; /mnt/ssd/afldb-i388-* remaining: 0. After: /api/health ok, current still 574948f840c4-758OdT0rsI-9Lkq81Mgil.
+   Not touched: two 11 Dec P4-era logs /tmp/i388-e1mid-html-run{1,2}.log (18,402 bytes each; outside this authorisation).
+
+6. Tagged search rows (11:00:05Z, read-only): afldb-issue388-p5 tagged 0; untagged since 07:00Z 0; health events since 0;
+   stored grid_solver.audience public (unchanged). results/exit-search-count.json
