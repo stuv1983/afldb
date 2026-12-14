@@ -59,19 +59,21 @@ export const cases: DesignCases = {
     'match': {},
     'venue-matches': {},
     'grid-solver': {},
-    // P6 (S1b): the parity contract is in place; S2 flips each route to {} when its presentation replaces the stub.
-    // The binding table is documentation/plans/PLAN-issue388-p6-parity.md.
-    'aflw-home': 'todo',
-    'aflw-clubs': 'todo',
-    'aflw-club': 'todo',
-    'aflw-match-search': 'todo',
-    'aflw-match': 'todo',
-    'aflw-players': 'todo',
-    'aflw-player': 'todo',
-    'aflw-seasons': 'todo',
-    'aflw-season': 'todo',
-    'aflw-venues': 'todo',
-    'about': 'todo',
-    'privacy': 'todo',
+    // P6 (S2): all twelve presentations are in; the parity table is documentation/plans/PLAN-issue388-p6-parity.md.
+    // No Classic table is reused (SearchBox, TableFilters, FilterErrors, Pagination and Breadcrumbs are not tables), so
+    // none is declared under `unhookedTables`. Every Classic section appears under its own heading (nothing omitted or
+    // renamed); the club column leads the clubs, ladder and team-sheet tables so it can be pinned (the column set is equal).
+    'aflw-home': {},
+    'aflw-clubs': {},
+    'aflw-club': {},
+    'aflw-match-search': {},
+    'aflw-match': {},
+    'aflw-players': {},
+    'aflw-player': {},
+    'aflw-seasons': {},
+    'aflw-season': {},
+    'aflw-venues': {},
+    'about': {},
+    'privacy': {},
   },
 };
