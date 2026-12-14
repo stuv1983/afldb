@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { Pagination } from '@/components/Pagination';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwPlayerDesign } from '@/components/site-design/pages/AflwPlayerDesign';
 import {
   getAflwPlayer,
   getAflwPlayerMatches,
@@ -32,6 +33,7 @@ import {
   parsePage,
 } from '@/lib/params';
 import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { filterQueryParams, parseFilterValues, type FilterField } from '@/search/table-filters';
 
 export const dynamic = 'force-dynamic';
@@ -118,6 +120,26 @@ export default async function AflwPlayerPage({
     pageSize: MATCHES_PER_PAGE,
     total: matches.total,
   });
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwPlayerDesign
+      design={design}
+      player={player}
+      seasons={seasons}
+      matches={matches}
+      matchFields={matchFields}
+      values={values}
+      page={page}
+      pageSize={MATCHES_PER_PAGE}
+      slug={slug}
+      breadcrumbs={[
+        { label: 'AFLW', href: '/aflw' },
+        { label: 'Players', href: '/aflw/players' },
+        { label: player.displayName },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

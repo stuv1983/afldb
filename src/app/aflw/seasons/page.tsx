@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwSeasonsDesign } from '@/components/site-design/pages/AflwSeasonsDesign';
 import { getAflwClubOptions, listAflwSeasons } from '@/db/queries/aflw';
 import {
   aflwClubPath,
@@ -12,6 +13,7 @@ import {
   formatNumber,
 } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { aflwSeasonFilterFields } from '@/search/aflw-filters';
 import { describeFilters, parseFilterValues } from '@/search/table-filters';
 
@@ -44,6 +46,17 @@ export default async function AflwSeasonsPage({
 
   const filters = (
     <TableFilters action="/aflw/seasons" anchor="seasons" fields={fields} values={values} />
+  );
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwSeasonsDesign
+      design={design}
+      seasons={seasons}
+      fields={fields}
+      values={values}
+      described={described}
+    />
   );
 
   return (

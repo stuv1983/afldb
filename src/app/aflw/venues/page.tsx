@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwVenuesDesign } from '@/components/site-design/pages/AflwVenuesDesign';
 import { listAflwVenues } from '@/db/queries/aflw';
 import { formatNumber, formatSpanLabel } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { aflwVenueFilterFields } from '@/search/aflw-filters';
 import { describeFilters, parseFilterValues } from '@/search/table-filters';
 
@@ -29,6 +31,17 @@ export default async function AflwVenuesPage({
 
   const venues = await listAflwVenues({ q: values.text.q, ranges: values });
   const described = describeFilters(fields, values);
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwVenuesDesign
+      design={design}
+      venues={venues}
+      fields={fields}
+      values={values}
+      described={described}
+    />
+  );
 
   return (
     <>

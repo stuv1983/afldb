@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { PrivacyDesign } from '@/components/site-design/pages/PrivacyDesign';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
+
 export const metadata: Metadata = {
   title: 'Privacy',
   description: 'What AFLDB stores, what it does not, and how to change your mind.',
@@ -12,7 +15,14 @@ export const metadata: Metadata = {
  * it names, and naming the file is deliberate -- a claim someone can
  * verify is worth more than a paragraph of assurance.
  */
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <PrivacyDesign
+      design={design}
+    />
+  );
+
   return (
     <>
       <div className="page-header">

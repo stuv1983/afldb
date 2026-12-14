@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 
 import { SearchBox } from '@/components/SearchBox';
+import { AflwHomeDesign } from '@/components/site-design/pages/AflwHomeDesign';
 import {
   getAflwLeaders,
   getAflwOverview,
@@ -18,6 +19,7 @@ import {
   formatNumber,
 } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import {
   aflwLeaderCategory,
   homeSection,
@@ -73,6 +75,26 @@ export default async function AflwPage() {
   const latest = seasons[0];
   const firstYear = overview.firstDate?.getFullYear() ?? 2017;
   const top = leaders[0]?.value ?? 0;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwHomeDesign
+      design={design}
+      visible={visible}
+      leaderCategory={leaderCategory}
+      overview={overview}
+      seasons={seasons}
+      vault={vault}
+      leaders={leaders}
+      current={current}
+      latest={latest}
+      firstYear={firstYear}
+      top={top}
+      searchPlaceholders={settings.searchPlaceholdersAflw}
+      searchInterval={settings.searchPlaceholderInterval}
+      searchAnimation={settings.searchPlaceholderAnimation}
+    />
+  );
 
   const sections: Record<HomeSectionId, React.ReactNode> = {
     stats: (

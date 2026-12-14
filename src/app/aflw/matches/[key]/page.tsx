@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { ReorderableSections } from '@/components/ReorderableSections';
+import { AflwMatchDesign } from '@/components/site-design/pages/AflwMatchDesign';
 import {
   getAflwMatch,
   getAflwMatchPlayers,
@@ -22,6 +23,7 @@ import {
 } from '@/lib/format';
 import { aflwKeyFromMetadataParam, aflwKeyFromPageParam } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const dynamic = 'force-dynamic';
 
@@ -73,6 +75,25 @@ export default async function AflwMatchPage({
   // names the club alone. Saying which of the two this match is beats
   // rendering a column of blanks.
   const namesScorers = scoring.some((event) => event.playerName !== '');
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwMatchDesign
+      design={design}
+      match={match}
+      players={players}
+      scoring={scoring}
+      teams={teams}
+      periods={periods}
+      namesScorers={namesScorers}
+      periodLabels={PERIOD_LABELS}
+      breadcrumbs={[
+        { label: 'AFLW', href: '/aflw' },
+        { label: match.seasonLabel, href: aflwSeasonPath(match.seasonKey) },
+        { label: `${match.homeClubName} v ${match.awayClubName}` },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

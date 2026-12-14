@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwClubsDesign } from '@/components/site-design/pages/AflwClubsDesign';
 import { listAflwClubs, listAflwSeasons } from '@/db/queries/aflw';
 import { aflwClubPath, formatNumber, formatPercentage } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { aflwClubFilterFields } from '@/search/aflw-filters';
 import { describeFilters, parseFilterValues } from '@/search/table-filters';
 
@@ -38,6 +40,18 @@ export default async function AflwClubsPage({
 
   const filters = (
     <TableFilters action="/aflw/clubs" anchor="club-records" fields={fields} values={values} />
+  );
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwClubsDesign
+      design={design}
+      clubs={clubs}
+      seasonLabels={byOrdinal}
+      fields={fields}
+      values={values}
+      described={described}
+    />
   );
 
   return (

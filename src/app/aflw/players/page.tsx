@@ -5,6 +5,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { Pagination } from '@/components/Pagination';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwPlayersDesign } from '@/components/site-design/pages/AflwPlayersDesign';
 import {
   getAflwClubOptions,
   getAflwSeasonOptions,
@@ -14,6 +15,7 @@ import { aflwPlayerPath, formatNumber, formatSpanLabel } from '@/lib/format';
 import { redirectPastEnd } from '@/lib/pagination';
 import { firstValue, parsePage } from '@/lib/params';
 import { isFilteredView, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import {
   AFLW_PLAYER_GROUPS,
   AFLW_PLAYER_SORT_OPTIONS,
@@ -94,6 +96,25 @@ export default async function AflwPlayersPage({
   // the panel carries the current sort through a submission.
   const sortHref = (key: string) =>
     `/aflw/players?${filterSearchParams(fields, values, { sort: key })}`;
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwPlayersDesign
+      design={design}
+      rows={rows}
+      total={total}
+      page={page}
+      pageSize={DEFAULT_PAGE_SIZE}
+      sort={sort}
+      sortOptions={AFLW_PLAYER_SORT_OPTIONS}
+      fields={fields}
+      values={values}
+      groups={AFLW_PLAYER_GROUPS}
+      described={described}
+      linkParams={linkParams}
+      sortHrefs={Object.fromEntries(AFLW_PLAYER_SORT_OPTIONS.map((option) => [option.value, sortHref(option.value)]))}
+    />
+  );
 
   const filters = (
     <TableFilters
