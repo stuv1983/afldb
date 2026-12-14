@@ -330,7 +330,7 @@ before and after. Every `20261214T0222Z` workspace and the kit deleted; DEV `/ap
 DB 0, no delete needed), workspaces and kit deleted. Bound+1 BEFORE (the rule deleted through the CSSOM: Y' CSS for these fields) and
 AFTER, light and dark: SD 501 -1.59 to 13.41, CA 550 -8 to 8, CA 681 -6.87 to 9.13, FR header 761 1.94 to 17.94 (the visible cut at 1x
 is clear at CA 550/681; SD 501 and FR 761 fail by the 1 px extent and the 4 px clearance). States at 360 and 390 (16 loads x 7 frames):
-empty, focused and after Escape: no button box (48/48); typed and hover: button in layout, opacity 1 (36/36); a click on it clears,
+empty, focused and after Escape: no button box (48/48); typed and hover: button in layout, opacity 1 (32/32; R21-388-01 corrected the earlier 36/36); a click on it clears,
 fires `input`, the placeholder returns, focus stays (16/16); typed again: button back (16/16); overflow 0. The F-M7-01 crop sheet now
 has 12 NO FRAME cells (the Y' state cells, measured at N1, values printed). FR `/search` page field at 481: 4.00 px, inkClear 5, PASS.
 
@@ -386,3 +386,10 @@ byte-identical: that pair fails by the 1.94 px clearance only, as declared); F-N
 `example.invalid` LIKE pattern in evidence text: not personal addresses, the same strings are already committed in the kit and DEV
 console records; no work); F-N7-04 (LOW, stale `documentation/plans/` index: `doc-index` at N8); F-N7-05 (INFO, o1 at 497 lines: no
 addition there); F-N7-06 (INFO). API baseline not regenerated (CSS-only under `src/`; the one new export, `placeholderFit`, is in a test helper).
+
+#### 15.13s N9 end gate (14 Dec 2026)
+
+`144` (brief `143`; scope `2fba395a..c362c19b`; artifact `PLAN-issue388-site-designs-REVIEW-p5-o1.md` section 10): **PASS**, no CRIT,
+HIGH or MED; **merge ready: yes** (no in-scope HIGH or MED unresolved; the Home 360 clipping stays open, not accepted, visible to the
+owner). Ten records spot checks against `p5/results/`, nine equal; R21-388-01 (LOW, the typed-state count) corrected in the owner
+file (48/48: typed, hover and typed again x 16 loads) and in 15.13p; R21-388-02..04 INFO. Next: N10 push and one guarded merge.

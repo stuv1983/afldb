@@ -218,3 +218,73 @@ do not bear on any verdict here.
   `grid-long-row`/`grid-long-col` at 360/390 (measured PASS, no frame); placeholder clipping at the breakpoint pairs
   (480/481, 500/501, 549/550, 680/681: no frames, and the measured margins are not reliable); the cause of the 1-level
   frame differences.
+
+## 10. End gate (N9), 14 Dec 2026 (brief `143`; the brief's "section 8", numbered 10 because 8 and 9 exist)
+
+**Verdict: PASS. No CRIT, HIGH or MED. Merge-ready on the owner's condition "no unresolved in-scope HIGH or MED".**
+Scope: commits `eebdd132`, `45a026e4`, `67f42a15`, `fe553e80`, `c362c19b` over PR #69 head `2fba395a`, read from the working
+tree at `c362c19b`. I ran no command, wrote no code and spawned no agent. Sections 4 and 9 above describe Y' and are superseded
+for F-M7-01 by the Y'' evidence below; they are left as written.
+
+**Method and limits.** I read the rules and static cases on disk, not a diff (no Git). What I did not re-derive and rely on
+others for: the changed-file list and "forbidden zones empty" (closure `142`; `results/n3-summary.txt` item 0 for Y' to Y'');
+test, typecheck and lint results (closure `142`); every image (`124`, `140`, `142`); the `SHA256SUMS` digests (the entries
+exist; not re-hashed). A Grep of `src/` for the run's markers finds them only in the three design stylesheets.
+
+### 10.1 Code
+
+- **Scope of every rule.** Each selector starts at its design wrapper (`.site-design.ds-root.ds-<design>[data-site-design=…]`),
+  so no Classic page can match. Stats Desk O-1 (`stats-desk.css:2781-2871`) is inside `@media (max-width: 760px)` and names the
+  eight P5 page ids or `/search` `.ds-p5-nl .table-wrap`. I2 rungs: SD `:2716-2728` (500 px), CA `club-archive.css:2798-2812`
+  (549 px), FR `footy-record.css:2983-2996` (480 px), each on the P5 `/search` block only. F-M7-01: SD `:2742`, CA `:2286`
+  (`/search` only), FR `footy-record.css:570` (header field, every Footy Record page, as approved).
+- **O-1 on a table that does not scroll.** A sticky cell with no overflow is static; the only effect is the 9rem / 10rem floor
+  and wrapping. The eight P5 pages use single-row heads (`sd-p3-parts.tsx:89-95`, `sd-parts.tsx:66-68`, `sd-p5-parts.tsx:104`);
+  none uses `DsStatTable`'s two-row grouped head, where `thead tr > :first-child` would pin a sub-head. `SdTable`'s empty row
+  keeps its first cell and spans the rest (`sd-p3-parts.tsx:103-108`), so the pin still lands on the identity. No regression.
+- **NL pin and `:has()`.** The sticky rule is one selector list (`:2828-2830`); a browser without `:has()` drops the whole
+  list, so body and head lose the pin together and the table falls back to its pre-O-1 state. No half-pinned state.
+- **I2 negative margins.** SD -6 inside 16 px of main padding; FR -12; CA -16, which makes the card exactly viewport-wide.
+  Measured overflow 0 at 360, 390 and the bounds (`results/n4-summary.txt` items 5 and 1; `n5s-summary.txt` section 4).
+- **Cancel-button rule, value set without an input event.** `:placeholder-shown` follows the field's value, not events, so a
+  scripted or server-rendered value restores the button; `n4-summary.txt` item 3 (populated on load, 12 loads) agrees. While
+  the typewriter holds an empty placeholder the button may re-enter layout, with nothing to clip.
+- **Static cases fail without their fix.** F-M7-01 (`tests/site-design.test.ts:1670-1735`): exactly one rule per design, right
+  selector, no media, placed after the colour rule, no other stylesheet; `placeholderFit(317, 311, 326)` is -6 and fails, NaN
+  fails closed. O-1 (a)-(h), (g2), the wrap and P-bounds each assert a count or exact value that is 0 or absent without the
+  rule. The capture spec gates on the text area (`site-design-capture-p5.ts:486-489, 663-665, 723-724`).
+- **Boundaries.** No P5 `/search` placeholder under 12 px (P-floor case); one letter-spacing, CA `-0.02em` on `::placeholder`
+  only; the full-recapture waiver is used for the Y'' change alone and the admissibility table (plan 15.13q) names the three
+  groups carried by scope or re-take without an A/B test.
+
+### 10.2 Records (commit `c362c19b`)
+
+Spot checks against `p5/results/`, all equal unless marked:
+
+1. SD page 360 -6 to 9, 501 -1.59 to 13.41 (`n4-fail-before-pass-after.txt:9,15`).
+2. CA page 360 -4.08 to 11.92, 550 -8 to 8, 681 -6.87 to 9.13 (`:139,145,149`).
+3. FR header 360 -8.11 to 7.89, 761 1.94 to 17.94 (`:91,105`); Home SD -21, FR -8.11 unchanged (`:47,114`).
+4. pw-live sd 38/0, fr 37/0, ca 35/2 (`n4-pw-live-*.txt:3`).
+5. Deletions 1269 (`m6-cleanup.txt:17`) and 580 (`n5-cleanup.txt:79`); 1849 in `IssuesIndex.md` is their sum.
+6. Build ids at Y'' (`n3-h-build-records.txt`) and the N5s ids (`n5s-builds.txt`), with both host cleanups.
+7. Crop sheet 3200 x 4694, `522585c6…0d98`, 12 NO FRAME cells (`n5s-summary.txt:214-216`; `n5-cleanup.txt:70` holds the
+   superseded first build).
+8. Masked comparison SD 1074/1085, FR 784/1049 with 259 inside-only (`n4-masked-comparison.txt:10-13, 27-30`).
+9. E1: 139 + 38, styles 798/798, +26 B, pw-classic 6/6/4 (`n3-summary.txt:19-23`).
+10. **Not equal (LOW):** "button visible once typed (36/36)" (`EYEBALL-20261214.md:33`, plan 15.13p). `n5s-summary.txt` lists
+    16 loads with the button in layout in the typed, hover and typed-again frames: 32 or 48, never 36. The figure comes from
+    return `139`. Every listed frame passes, so the conclusion stands.
+
+No record claims owner acceptance of E10 or the evidence, a P5 exit, P6, acceptance of the Home clipping, or P1-P4 at 360:
+`README.md` E10 says "NOT yet satisfied"; `IssuesIndex.md` row 388 and `issues.md:56933-56939` say "not merged, not exited";
+the owner file opens with "nothing here is accepted on your behalf". The open Home clipping (R20-388-05) is visible to the
+owner in `EYEBALL-20261214.md:73-78`, `CHANGELOG.md:41`, `IssuesIndex.md` row 388, `issues.md:56938` and `README.md:194-196`.
+
+### 10.3 Findings
+
+| Id | Grade | Where | Finding |
+|---|---|---|---|
+| R21-388-01 | LOW | `EYEBALL-20261214.md:33`, plan 15.13p | "36/36" typed frames is not derivable from `n5s-summary.txt` (32 or 48). No work. |
+| R21-388-02 | INFO | `CHANGELOG.md:39` | "header search boxes … in every design": the Club Archive header placeholder is hidden by design at phone widths. |
+| R21-388-03 | INFO | `footy-record.css:2983-2996` | FR `/search` page field at 481 keeps exactly 4.00 px (not covered by the rule; at the gate, not under it). |
+| R21-388-04 | INFO | this review | Digests, the diff file list and test results were not re-derived here (no commands). |
