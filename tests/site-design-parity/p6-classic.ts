@@ -73,7 +73,9 @@ export function extractClassicP6(root: HNode, fixture: Fixture, base: Pick<Extra
     const tableId = matched.idOf ? matched.idOf(table) : matched.id;
     const printed = new Set<string>();
     headers.forEach((header, c) => defsOf(matched.cols(c, header)).forEach((def) => printed.add(def.col)));
-    p6.columns[tableId] = [...printed];
+    // A header-only Classic table (no body row, e.g. a player with no seasons) has no cell a design could hook, so it sets
+    // no column expectation (ISSUE-388 P6 F-FR-01, orchestrator ruling 15 Dec 2026); every table with a row still does.
+    if (bodyRows(table).length > 0) p6.columns[tableId] = [...printed];
     bodyRows(table).forEach((tr, i) => {
       const cells = cellsOf(tr);
       const row = matched.key ? matched.key(cells) : String(i + 1);

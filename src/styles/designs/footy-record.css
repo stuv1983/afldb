@@ -2994,3 +2994,297 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
     font-size: 0.75rem;
   }
 }
+
+/* ==========================================================================
+   P6 page presentations (AFLDB-ISSUE-388 P6): the AFLW front page and its nine children, /about and /privacy, plus the
+   not-found and error boundaries (CSS only). "The women's programme": the same paper, ink and brick-red as the AFL
+   pages. Every P6 root also carries `ds-fr-p5-page` and `ds-p6-page`, so the masthead, section, fold, notice, filter
+   panel, enquiry slip, pager and pinned-edge rules above apply unchanged; the rules below are the P6 additions only.
+   Each selector is scoped to a P6 page id (`[data-ds-page="aflw-home"]`), uses a P6-only `ds-p6-` class, or is the
+   boundary form `.ds-main > .empty` (R22-388-12). Colours come only from the tokens, so both dark paths follow.
+   ========================================================================== */
+
+/* A visible focus ring on every control and scroll region of a P6 page (keyboard). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Strips (the club, player and scoreboard figures; the AFLW overview): as many figures per row as fit, never fewer than two
+   at 360. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-fr-figures {
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-fr-figures dd {
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-fr-figures dt {
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-scoreboard dd {
+  font-size: 2rem;
+}
+
+/* Tables: a long name in a pinned first column wraps inside a measure on a phone, so the scrolling columns keep a window. */
+@media (max-width: 760.98px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-table .ds-pinned-table tbody th[data-ds-pin]:not(.ds-fr-pin-next) {
+    max-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-table .ds-table td[data-ds-col='player'],
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-table .ds-table td[data-ds-col='opponent'] {
+  min-width: 9rem;
+  white-space: normal;
+}
+
+/* Sort links (/aflw/players): one ruled row, the current sort marked and underlined (never colour alone). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-sort {
+  margin: 1.25rem 0 0;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-sort-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-sort-label {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-sort-link {
+  padding: 0.2rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 2px solid transparent;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-sort-link:hover {
+  color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-sort-link[aria-current='true'] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Filter text placeholders keep at least 14 px, clear of the field's edge. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-filters input::placeholder {
+  font-size: 0.875rem;
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-filters input {
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
+/* The record of the week: name and figure on one line, a scale rule across the full width beneath. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-leaders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-leaders li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.15rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-leader-name {
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-leader-value {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-leader-meter {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+/* /about and /privacy: Classic's prose set as a programme page. Paragraphs and list items keep a readable measure. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-prose p,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-prose li {
+  max-width: 46rem;
+  font-family: var(--ds-font-editorial);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-prose code {
+  padding: 0 0.25rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+  background: var(--bg-subtle);
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-list {
+  max-width: 46rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* The cookie table: a scrolling region with the cookie name pinned; its prose cells wrap (they never stretch the page). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table td {
+  min-width: 11rem;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table td[data-ds-pin] {
+  min-width: 7.5rem;
+  max-width: 9rem;
+  font-weight: 600;
+}
+
+/* /aflw: the enquiry slip is /search's, so its phone rungs are too (field 17px, placeholder 12px at 480 and narrower, padding
+   and margin as /search: the widest configured string clears the field by 21px at 360 and 51px at 390). The clear-button rule
+   is not repeated here: F-M7-01 allows exactly one cancel-button rule per design stylesheet. */
+@media (max-width: 600px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form {
+    flex-flow: row wrap;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form input[type='search'],
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form button[type='submit'] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry {
+    padding-inline: 6px;
+    margin-inline: -12px;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form input[type='search'] {
+    padding-inline: 6px;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form input[type='search']::placeholder {
+    font-size: 0.75rem;
+  }
+}
+
+/* Not-found and error boundaries (CSS only; `not-found.tsx` and `error.tsx` stay byte-identical). The boundary `div.empty` is the
+   direct child of `main#main.ds-main`, so these selectors reach it and nothing nested deeper: a P3 compare, P5 no-answer or
+   player-profile `.empty` is not matched. The "Try again" button and the links keep their focus ring and stay clickable. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty {
+  max-width: 46rem;
+  margin: 2.5rem 0 1rem;
+  padding: 1.25rem 0 1.5rem;
+  text-align: left;
+  background: transparent;
+  border-top: 4px double var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty p {
+  max-width: 40rem;
+  margin: 0 0 0.9rem;
+  font-family: var(--ds-font-editorial);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty p.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--text);
+  border: 2px solid var(--text);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty .btn:hover {
+  color: var(--text-invert);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty .btn-secondary {
+  color: var(--text);
+  background: transparent;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty .btn-secondary:hover {
+  color: var(--text-invert);
+  background: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty .btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-main > .empty p.empty-reference.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}

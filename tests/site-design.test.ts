@@ -1699,8 +1699,17 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
         }
         prev = selectors;
       });
-      expect(rules.length, `${design}: rules naming the cancel button`).toBe(1);
-      const [r] = rules;
+      // ISSUE-388 P6 (F-FR-02, orchestrator ruling 15 Dec 2026): the `/aflw` SearchBox may get its own hide rule, scoped to
+      // `[data-ds-page="aflw-home"]`, rooted at the design wrapper, outside media, `display: none` and nothing else.
+      const p6Rules = rules.filter((x) => x.selectors.every((s) => s.includes('[data-ds-page="aflw-home"]')));
+      for (const x of p6Rules) {
+        for (const s of x.selectors) expect(s.startsWith(sdPrefix(design)) && s.endsWith(CANCEL), `${design}: P6 ${s}`).toBe(true);
+        expect(x.media, `${design}: P6 cancel rule has no media query`).toBeNull();
+        expect(x.decls, `${design}: P6 cancel rule is display none only`).toEqual({ display: 'none' });
+      }
+      const p5Rules = rules.filter((x) => !p6Rules.includes(x));
+      expect(p5Rules.length, `${design}: rules naming the cancel button`).toBe(1);
+      const [r] = p5Rules;
       expect(r.selectors, `${design}: one selector, the affected field, empty state only`).toEqual([`${spec.field}${CANCEL}`]);
       expect(r.selectors[0].startsWith(sdPrefix(design)), `${design}: rooted at the design wrapper`).toBe(true);
       expect(r.media, `${design}: no media query (the strip is reserved at every width)`).toBeNull();
