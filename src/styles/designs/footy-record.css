@@ -3178,8 +3178,8 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 }
 
 /* /aflw: the enquiry slip is /search's, so its phone rungs are too (field 17px, placeholder 12px at 480 and narrower, padding
-   and margin as /search: the widest configured string clears the field by 21px at 360 and 51px at 390). The clear-button rule
-   is not repeated here: F-M7-01 allows exactly one cancel-button rule per design stylesheet. */
+   and margin as /search: the widest configured string clears the field by 21px at 360 and 51px at 390). The clear button has
+   its own page-scoped rule below (F-FR-02 ruling, 15 Dec 2026). */
 @media (max-width: 600px) {
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form {
     flex-flow: row wrap;
@@ -3204,6 +3204,13 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form input[type='search']::placeholder {
     font-size: 0.75rem;
   }
+}
+
+/* The AFLW front page's field (F-FR-02, F-M7-01 as on /search): Chromium keeps the hidden clear button in layout while a search
+   field is empty, so the placeholder had less room than the content box. Out of layout only while the placeholder shows; a rule
+   of its own, as an unknown pseudo-element would drop a whole selector list. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-fr-p5-page[data-ds-page="aflw-home"] .ds-fr-p5-enquiry form input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
 }
 
 /* Not-found and error boundaries (CSS only; `not-found.tsx` and `error.tsx` stay byte-identical). The boundary `div.empty` is the

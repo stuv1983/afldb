@@ -2997,6 +2997,13 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   opacity: 1;
 }
 
+/* F-S2-SD-02 (F-FR-02 ruling, 15 Dec 2026; F-M7-01 as on /search): the hidden clear button keeps its space while the field is
+   empty; out of layout only while the placeholder shows, in a rule of its own. The rung arithmetic above keeps the 15px as
+   margin (worst case). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-home"] .ds-p6-searchbox form input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
 @media (max-width: 600px) {
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-home"] .ds-p6-searchbox form {
     flex-flow: row wrap;

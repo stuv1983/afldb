@@ -497,11 +497,14 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     // P5 (plan section 7, Manifest row): each design's eight rendered routes join the manifest when that design lands.
     const P5_RENDERED = P5_PAGES.map((p) => p.replace(/^src\/app/, '').replace(/\/page\.tsx$/, ''));
     const P5_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
+    // P6 (plan section 7, E1-mid and manifest row): the twelve P6 routes join the manifest per design as it lands.
+    const P6_RENDERED = P6_PAGES.map((p) => p.replace(/^src\/app/, '').replace(/\/page\.tsx$/, ''));
+    const P6_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       // P5: the eight rendered routes list the designs landed so far; `/advanced-search` is redirect-only.
       const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk']
         : P4.includes(route) || (REDIRECT_ONLY_ROUTES as readonly string[]).includes(route) ? P4_LANDED
-          : P5_RENDERED.includes(route) ? P5_LANDED : [];
+          : P5_RENDERED.includes(route) ? P5_LANDED : P6_RENDERED.includes(route) ? P6_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());
     }
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
