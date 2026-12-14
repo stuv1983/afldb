@@ -6,12 +6,17 @@
      finish by running `phaneslight doc-index`.
      Consumers: NEVER bulk-read documentation folders, read _index.md first, load only what you need.
      Audit: `phaneslight doc-check`. -->
-# AFLDB-ISSUE-388 P6 execution plan (rev 39, 15 Dec 2026)
+# AFLDB-ISSUE-388 P6 execution plan (rev 40, 15 Dec 2026)
+
+**Rev 40 (owner decisions of 15 Dec 2026 at the S2 entry, verbatim in
+`issues/open/AFLDB-ISSUE-388-evidence/p6/OWNER-DECISIONS-20261215.md`, binding over this file):** OD-1 answered option (c)
+(section 9.5; ISSUE-398 decided in every readiness packet, 9.1); OD-2 answered (a) and (b) (E6 amended, rule 8.1 owner
+ruling; ISSUE-399); P6-R-01 confirmed conditionally (standing check SC-1, section 3); preflight exception PX-1 (section 10).
 
 **State: launch review PASS-WITH-MED (R22-388-01 to -23: 0 CRIT, 0 HIGH, 11 MED, 9 LOW, 3 INFO), every MED applied in the
 body (section 15). Verification pass (15 Dec): 10 of 11 MED RESOLVED, R22-388-10 residual (ledger rows) closed in the
 planning commit by the reviewer's acceptance check; no new CRIT/HIGH/MED; LOW -24/-25 and INFO -26 applied. Launch review PASS.**
-**Owner point OD-1 (section 9.5) needed before S2.** Owner launch
+**Owner point OD-1 (section 9.5) answered 15 Dec 2026 (option (c)); S2 started.** Owner launch
 instructions (15 Dec 2026, verbatim, binding over this file): `issues/open/AFLDB-ISSUE-388-evidence/p6/OWNER-LAUNCH-20261215.md`.
 Contract: `issues/open/AFLDB-ISSUE-388.md` section 4 row P6, sections 3.2-3.10, 5.1-5.8, 6, 6a-6, 7j. Templates and binding
 lessons: P2 plan sections 1, 3, 4, 12 (rulings I-1..I-16: early-return page branches, Classic JSX untouched, parity harness,
@@ -118,6 +123,10 @@ give no allowance: `app/layout-*.js` and `app/error-*.js` are masked-**equal** t
 is a FAIL and an owner item, except at a flip head the declared flip differences of P6-I-10 (R22-388-25). INFO classes, never Classic differences: streaming flush-timing on dynamic routes (equal on one of two runs); the
 route-level 404 error shell (R10-388-02); `/aflw/<unmatched>` hydration mismatch (pre-existing in Classic, 3.2.5).
 **Comparison base:** `1d819a91` (= `574948f8` code), built the same day against the same database.
+**Standing check SC-1 (owner P6-R-01, 15 Dec 2026; recorded by name each time at E1-mid, S4a and every S8 flip head):**
+`/about` and `/privacy` remain statically generated (route table symbol equal to base on cand and every design build),
+their Classic HTML equals base, and the existing parity checks (`/about`, `/privacy` text equality, E1 HTML) pass. A
+failure is a Classic difference (stop, owner item).
 
 ## 4. Tests (existing homes first)
 
@@ -143,7 +152,13 @@ tests/site-settings.test.ts tests/seo.test.ts tests/auth.test.ts`; `npm run type
 | E3 | Captures and responsive | Every P6 instance per design at 1440x900, 834x1112, 390x844, 360x780; 760 and 761 for every instance with a table, filter form or search field; light and dark (stored); one system-light and system-dark frame per design on `/aflw` at 390 and 1440; consent declined plus one unanswered frame per design on `/aflw` at 390 and 1440; theme toggle switched; AFLW nav swap in every shell (FR menu, SD tabs and rail, CA drawer open at 390). States per section 6. Zero hydration errors (except the declared `/aflw/<unmatched>`), zero unintended page-level horizontal scroll (`scrollWidth <= clientWidth + 0.5` on `html` and `body`), zero clipped `h1`-`h3`, `caption`, `figcaption`, `label`, `button`, `a`, `summary`, `th`, `legend`, `select` and `input` value text (ink or box extent beyond its clipping ancestor, kit `vr-probe`; R22-388-16), every frame's expected state asserted first; one frame per design and Classic of `/aflw/<unmatched segment>` at 390 and 1440 (mismatch logged as declared; final DOM shows the AFLW nav and the boundary; R22-388-19) |
 | E4 | Forbidden zones and data | Section 3 item 6 allowlist guard holds; no file under `src/search/`, `src/db/`, importers, migrations; no DB write by P6 code; `nl_search_log`/`app_health_events` deltas on DEV 0 around every DEV pass |
 | E5 | AFLW and missing-data semantics (P6-I-4) | Parity, both directions, per route and (table, row, column): **each nullable cell renders Classic's meaning** by its S1b kind (R22-388-02): the count and positions of `data-not-recorded` equal Classic's not-recorded cells; `absent` cells equal Classic's text and carry no `data-not-recorded`; 0 stays 0; `aflw-zero` cells print `0`; signed cells keep `-`; omitted columns omitted (scorer column after 2021); no attendance/umpire/award cell invented; note inventory equal (every Classic note, caveat and empty-state sentence in the design `main#main`); identity links equal; season labels from `season_key`; fixtures and named instances incl. 2017, Season Six and Seven (2022), 2020 (two conference ladders, no premier), 2026 in progress, a null ladder row, a non-2020 conference, a null club name, an unplayed/cancelled fixture context; **no AFL primitive or men's label in `main#main`** (static import test per P6-I-4, the token-subset check, the nav swap per shell frame; the header search field declared, OD-1) |
-| E6 | Not-found and error, CSS only | Both files SHA-equal to base; render tests pass; route table entry `/_not-found` unchanged per design; `/afldb-design-check-404` and one route-level `notFound()` per AFLW detail route in every design frame, both schemes, four widths, no hydration error, `h1` and actions visible, Classic text; error frames from the mandatory fault-injected run (P6-I-3 (b)) in each design at 1440/390/360, both schemes, against Classic base under the same fault, `main#main > .empty` inside the design wrapper, beacon payload asserted, "Try again" focusable and re-requesting; SYNTHETIC frames never satisfy E6; boundary CSS only as `.ds-main > .empty`, with the P3/P5/FR control frames pixel-equal (section 1); staff catch-all 404s Classic |
+| E6 | Not-found and error, CSS only | Both files SHA-equal to base; render tests pass; route table entry `/_not-found` unchanged per design; `/afldb-design-check-404` and one route-level `notFound()` per AFLW detail route in every design frame, both schemes, four widths, no hydration error, `h1` and actions visible, Classic text; error frames from the mandatory fault-injected run (P6-I-3 (b)) in each design at 1440/390/360, both schemes, against Classic base under the same fault, `main#main > .empty` inside the design wrapper, beacon payload asserted; **"Try again" (owner OD-2 (a), 15 Dec 2026, replacing "focusable and re-requesting"):
+keyboard accessible (reached by Tab with a visible focus ring), activated correctly by pointer click and by keyboard
+(Enter and Space, each from a fresh load), and its behaviour under the fault equal to Classic base under identical
+forced-error conditions (requests issued, boundary shown again or not, focus after activation, beacons), each measure
+recorded as demonstrated; E1-early demonstrated for pointer only: `reset()` re-renders without re-fetching, the only
+request is a second `PAGE_CRASH` beacon, the boundary shows again, base and Stats Desk equal; recovery itself is
+ISSUE-399, outside P6**; SYNTHETIC frames never satisfy E6; boundary CSS only as `.ds-main > .empty`, with the P3/P5/FR control frames pixel-equal (section 1); staff catch-all 404s Classic |
 | E7 | Live-path proof 5.6 items 1-5 per design | Route table per design equals base; `site-design-check --expect <d>` (incl. `/about`, `/privacy`, unmatched, on-demand slug) PASS with caching; `/aflw` repeat answers `x-nextjs-cache: HIT`/`STALE` without `private`/`no-store`; anonymous captures; item 4 no hydration error; item 5 `<title>`, canonical, robots, `h1`, JSON-LD (Breadcrumbs on four AFLW detail routes and `/about`) equal to Classic. Loopback, then the DEV cluster after the deploy (Classic) |
 | E8 | 5.4 items 1-5 and 5.5 with a design on the DEV cluster | Witnesses incl. `/aflw` (ISR 3600) with the after-window repeat; `/seasons/1964`, `/clubs/fitzroy` kept; dynamic AFLW routes "no ISR instance"; cold slug; preview 8/8, sign-out 1/1. Census guard first; admin 21 |
 | E9 | Fit, identity, keyboard, placeholders | Wide tables in a focusable named scroll region with `position: relative`; row identity visible at 0, mid and max horizontal scroll, light and dark, at **every declared width (360, 390, 760, 761, 834, 1440) where the region's `scrollWidth > clientWidth`**; widths with no overflow record "fits" with the two numbers (R22-388-09) (pinned first cell or an identity column wholly in view; P5 O-1 and V-VR-07 standards: reachable and clickable = pass, over-wide recorded LOW); pinned edge contrast at least 3:1 painted (pixel check), both schemes, at the same widths; FR desktop tables fit at 1440; long names and notes wrap (no ellipsis on identity text); **placeholders**: every configured string of every search field on P6 routes (AFLW `SearchBox` with `searchPlaceholdersAflw`, design header fields, `TableFilters` text placeholders) at 360/390 and each field breakpoint +/-1, light and dark, empty/focused/typed/cleared: font-size >= 12 px and clearance >= 4 px against the **rendered text area** from CDP (the F-M7-01 probe, `p5/tools/ph-probe.cjs`, `::-webkit-search-cancel-button` space included, fail closed on an unreadable text area), plus the reference-extent pixel check; keyboard: Tab order reaches skip link, nav, every control and scroll region with a visible focus ring; the AFLW `SearchBox` listbox operable by arrows and Escape |
@@ -196,17 +211,17 @@ is not acceptance. `afldb-closure` runs the visual checklist; otherwise `VISUAL:
 | S1a | worker A | `pages/types-p6.ts`; twelve dispatchers; one stub per design per route (Classic `h1`, JSON-LD, `data-ds-page`); twelve page branches; invariant, boundary SHA and render tests; guard; stylesheet projection | focused vitest, typecheck, lint gate |
 | S1b | worker B | Parity fixtures and cases; table `documentation/plans/PLAN-issue388-p6-parity.md` (every `\| null` field of `src/db/queries/aflw.ts` with Classic's rendering at `file:line` and one kind: `not-recorded`, `absent`, `aflw-zero`, `signed`, `omitted` (P6-I-4); notes; anchors; per-component reuse) | parity green on Classic self-tests |
 | E1-early | orchestrator | Host builds base and cand (stubs), one at a time; one stub design build; **error-boundary pilot** (P6-I-3 (b)) on base and that design build; `main#main > .empty` check | Classic difference stops S2, owner item; a failed pilot goes to the owner before S2 |
-| S2 | workers FR, SD, CA in parallel | Only new `<design>/pages/*` P6 files, that design's CSS (P6 rules and the boundary rules), `tests/site-design-parity/<design>.ts` | Starts only after the owner answers OD-1 (section 9.5); focused vitest, scope tests, allowlist guard |
-| E1-mid, manifest | orchestrator | Classic cand rebuilt at the first landed design; routes join the manifest per design | E1 subset |
+| S2 | workers FR, SD, CA in parallel | Only new `<design>/pages/*` P6 files, that design's CSS (P6 rules and the boundary rules), `tests/site-design-parity/<design>.ts` | OD-1 answered 15 Dec (option (c)); focused vitest, scope tests, allowlist guard |
+| E1-mid, manifest | orchestrator | Classic cand rebuilt at the first landed design; routes join the manifest per design | E1 subset; SC-1 |
 | S3 | worker E | `site-design-capture-p6*.ts`; kit `p6/tools/` copied from `p5/tools/` (tag, ledger, pacer, `ph-probe`, `vr-probe`, overflow, census, cleanup) | kit self-check |
-| S4a | orchestrator (workers per pass) | Builds base, cand, fr, sd, ca at the head; E1, E3, E5-E7, E9-E11 on loopback; P6-I-3 (b) error frames | evidence `p6/results/` |
+| S4a | orchestrator (workers per pass) | Builds base, cand, fr, sd, ca at the head; E1, E3, E5-E7, E9-E11 on loopback; P6-I-3 (b) error frames | evidence `p6/results/`; SC-1 |
 | S4v | orchestrator and workers only (the reviewer views frames once, at S6a; R22-388-15) | Direct frame review; contact sheets; findings graded on user impact | no open HIGH/MED |
 | S5 | `afldb-closure` | Independent typecheck, tests, lint, guard, drift, visual checklist | flag report |
 | S6a | `afldb-reviewer` | **Combined end-gate review** (code diff and the S4v frames, one pass) | no open CRIT/HIGH/MED |
 | S6b | orchestrator | Push, PR, one guarded merge (section 8); fresh verified backup; `sync-dev.ps1` deploy (Classic); E7 on the cluster | `STATUS PASS`, `SITE DESIGN CHECK PASS classic` |
 | S6c | orchestrator | **Owner gate A (admin 21)**; census guard; E8 on DEV; revoke, census | E8 |
 | S7 | orchestrator | Whole-site readiness sweep per design (P6-I-9); three readiness packets (section 9.1); **owner gate R** (one message, three separate approvals) | approvals recorded verbatim |
-| S8 | orchestrator | Per approved design: flip commit, E1 subset, closure delta, PR, guarded merge, DEV deploy (Classic), `/admin/settings` check | R5 |
+| S8 | orchestrator | Per approved design: flip commit, E1 subset, closure delta, PR, guarded merge, DEV deploy (Classic), `/admin/settings` check | R5; SC-1 |
 | S9 | orchestrator | Live-switch packets (section 9.2); **owner gate L** per design; the 5.7 sequence (9.3) | L2, L3 |
 | S10 | orchestrator, `afldb-closure` | Owner deactivates admin 21; census; telemetry cleanup; workspaces deleted; final closure; records; exit PR (guarded merge); owner eyeball and exit batch | E12, P6 exit |
 
@@ -248,7 +263,10 @@ at most three single-process loopback servers or one four-worker server alone, `
 
 Design and current readiness (`false`); complete route coverage (the manifest list, `uncoveredRoutes` empty at the head);
 every outstanding defect with grade, route, width and evidence (accepted LOWs per phase, ISSUE-394..397, the P1-P4-at-360
-findings from S7, the 360 Home clipping, the unscoped header search on AFLW pages per OD-1's answer); the R2 line with
+findings from S7, the 360 Home clipping, the unscoped header search on AFLW pages per OD-1's answer);
+**owner-decision lines (rev 40), each answered separately in the approval: ISSUE-398 (header search on AFLW pages:
+competition-aware search, explicit AFL-only labelling, or keep and declare) and ISSUE-399 (error recovery; E6 as
+amended is met or not, recovery itself tracked outside P6)**; the SC-1 results; the R2 line with
 every exception by ID and grade, reading "NOT PASS WITHOUT EXCEPTIONS" where any exists, each to be accepted or not by name
 in the approval; current visual evidence (contact sheets per phase and the S7 sweep sheets labelled "SWEEP (one instance,
 no states), not phase acceptance", hashes); regression and Classic parity results (E1, E11); exact switch procedure (the S8
@@ -319,6 +337,9 @@ live-switch packets (no work; reviewer's default); **(b)** authorise a scoped sh
 `/aflw` in the three headers (a shared-module edit with a layout-chunk delta: an added allowlist entry, Classic E1 owner
 item, decided before S2 so no evidence is invalidated); **(c)** track as a separate issue and decide at readiness. S0b and
 S1 proceed either way.
+**Answered 15 Dec 2026: option (c)** ("Retain the existing AFL search behaviour during P6 implementation"; no change to
+shared search behaviour, `src/search/` or database queries). Tracked as ISSUE-398; every readiness packet (9.1) carries
+its decision line. S2 unblocked.
 
 ## 10. DEV deploy, merge, telemetry, evidence, rollback
 
@@ -327,6 +348,12 @@ S1 proceed either way.
   `-BackupDir`, `-SiteDesignPlayer` (a cold slug); output never redirected or piped (ISSUE-390). After S6b the backup is
   copied to `/home/arm/backups/afldb-i388-p6-dev-<UTC>/` and hash-verified (P6-I-15). Deploy workspaces deleted after
   checks; a host delete refused by the permission classifier is recorded and handed back, never worked around (F-N11-01).
+- **Preflight exception PX-1 (owner, 15 Dec 2026):** `preflight --mode implementation` failed only "working tree is clean"
+  at S0b (7k P6-S0b) because of five pre-existing untracked files: `.codex/agents/afldb-closure.toml`,
+  `.codex/agents/afldb-mechanic.toml`, `.codex/agents/afldb-orchestrator.toml`, `.codex/agents/afldb-reviewer.toml`,
+  `.codex/agents/afldb-worker.toml`. They are never staged, committed, deleted or modified, and `.gitignore` is not changed.
+  Before every push, merge and deploy, `git status --porcelain` must list nothing but those five paths (as `?? .codex/`) and
+  the orchestrator's own intended uncommitted files, named in the record; anything else stops the run.
 - **Merge (each PR):** exactly one head-SHA-guarded GitHub API merge call after every gate passes; counted only when
   `git ls-remote origin refs/heads/main` and the API agree on the merge SHA and the merge tree equals the head tree. If it
   does not register, or any second attempt would be needed (a 5xx retry included): **stop and report**.
