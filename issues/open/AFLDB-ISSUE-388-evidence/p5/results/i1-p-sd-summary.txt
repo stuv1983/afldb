@@ -1,0 +1,54 @@
+== stats-desk build sd: 24 page loads, widths 360,390,500,501,600,601, rung bound 500px, reference config "today"
+-- box chain stats-desk /search 360 light: viewport 360x780; main pad 16/16 (class ds-main); page l=16 w=328; block(ds-p5-searchbox) l=16 w=328 margin 0/0 pad 0/0 border 0/0; form flex wrap=wrap gap=6.4px; field l=16 w=328 h=46.78 pad 12.8/12.8 border 1/1 font 16px
+   page field: content 300.4px, ph 12px "AFLDB Stats Sans", "AFLDB S ls normal colour rgb(75, 86, 80) contrast 7.65; field h 46.78; button ["328x42"]
+   header field: content 212px, ph 16px colour rgb(75, 86, 80) contrast 7.65 transparent=false; h 44; strings "Search or ask a question" 178px margin 34
+-- box chain stats-desk /search 390 light: viewport 390x844; main pad 16/16 (class ds-main); page l=16 w=358; block(ds-p5-searchbox) l=16 w=358 margin 0/0 pad 0/0 border 0/0; form flex wrap=wrap gap=6.4px; field l=16 w=358 h=46.78 pad 12.8/12.8 border 1/1 font 16px
+   page field: content 330.4px, ph 12px "AFLDB Stats Sans", "AFLDB S ls normal colour rgb(75, 86, 80) contrast 7.65; field h 46.78; button ["358x42"]
+   header field: content 242px, ph 16px colour rgb(75, 86, 80) contrast 7.65 transparent=false; h 44; strings "Search or ask a question" 178px margin 64
+-- strings stats-desk /search 360 light (today = today; content 300.4px; shown placeholder at the time of the read: Se...)
+   Search players, clubs, venues, seasons…                  text    221px  margin: today=79.4 P1=93 P1+P3=105 P1+P3m=105
+   Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin text    317px  margin: today=-16.6 P1=-3 P1+P3=9 P1+P3m=9
+   Try “Carlton vs Collingwood 1970”, “Round 5 1989”…       text    287px  margin: today=13.4 P1=27 P1+P3=39 P1+P3m=39
+   Try “Most career goals”, “Brownlow Medal leaders”…       text    285px  margin: today=15.4 P1=29 P1+P3=41 P1+P3m=41
+   Try “Hall of Fame legends”, “1995 Grand Final”…          text    262px  margin: today=38.4 P1=52 P1+P3=64 P1+P3m=64
+   Ask “Who won the Brownlow in 2004?”…                     text    223px  margin: today=77.4 P1=91 P1+P3=103 P1+P3m=103
+-- strings stats-desk /search 390 light (today = today; content 330.4px; shown placeholder at the time of the read: Search players, club...)
+   Search players, clubs, venues, seasons…                  text    221px  margin: today=109.4 P1=123 P1+P3=135 P1+P3m=135
+   Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin text    317px  margin: today=13.4 P1=27 P1+P3=39 P1+P3m=39
+   Try “Carlton vs Collingwood 1970”, “Round 5 1989”…       text    287px  margin: today=43.4 P1=57 P1+P3=69 P1+P3m=69
+   Try “Most career goals”, “Brownlow Medal leaders”…       text    285px  margin: today=45.4 P1=59 P1+P3=71 P1+P3m=71
+   Try “Hall of Fame legends”, “1995 Grand Final”…          text    262px  margin: today=68.4 P1=82 P1+P3=94 P1+P3m=94
+   Ask “Who won the Brownlow in 2004?”…                     text    223px  margin: today=107.4 P1=121 P1+P3=133 P1+P3m=133
+-- strings stats-desk /search?scope=aflw 360 light (today = today; content 300.4px; shown placeholder at the time of the read: Search AFLW players ...)
+   Search AFLW players and clubs…                           text    179px  margin: today=121.4 P1=135 P1+P3=147 P1+P3m=147
+   Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…    text    285px  margin: today=15.4 P1=29 P1+P3=41 P1+P3m=41
+   Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…        text    290px  margin: today=10.4 P1=24 P1+P3=36 P1+P3m=36
+   Try “Leading goalkickers”, “2024 AFLW Season”…           text    268px  margin: today=32.4 P1=46 P1+P3=58 P1+P3m=58
+   Try “Most disposals in AFLW”…                            text    169px  margin: today=131.4 P1=145 P1+P3=157 P1+P3m=157
+-- strings stats-desk /search?scope=aflw 390 light (today = today; content 330.4px; shown placeholder at the time of the read: Search AFLW players ...)
+   Search AFLW players and clubs…                           text    179px  margin: today=151.4 P1=165 P1+P3=177 P1+P3m=177
+   Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…    text    285px  margin: today=45.4 P1=59 P1+P3=71 P1+P3m=71
+   Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…        text    290px  margin: today=40.4 P1=54 P1+P3=66 P1+P3m=66
+   Try “Leading goalkickers”, “2024 AFLW Season”…           text    268px  margin: today=62.4 P1=76 P1+P3=88 P1+P3m=88
+   Try “Most disposals in AFLW”…                            text    169px  margin: today=161.4 P1=175 P1+P3=187 P1+P3m=187
+-- per config: min page margin by width (over both routes and schemes) | header min margin | limits
+   widths: 360/390/500/501/600/601
+   today                              page -16.6/13.4/123.4/13.4/112.4/32.4 | hdr 34/64/174/175/274/275 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -16.6 ; AFL 360 dark page margin -16.6
+   P1                                 page -3/27/137/13.4/112.4/32.4 | hdr 34/64/174/175/274/275 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -3 ; AFL 360 dark page margin -3
+   P1+P3                              page 9/39/149/13.4/112.4/32.4 | hdr 34/64/174/175/274/275 | margin>=4 everywhere: true | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+   P1+P3m                             page 9/39/149/13.4/112.4/32.4 | hdr 34/64/174/175/274/275 | margin>=4 everywhere: true | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+-- smallest rung set in sequence [today .. P1+P3m] meeting margin>=4 AND every hard limit at every measured width: P1+P3
+-- header field today (min margin; T = placeholder transparent, label carries the words) by width: 360:34 390:64 500:174 501:175 600:274 601:275
+-- states (today) by width: populated page field: scrollWidth/clientWidth, caret at end, reach end, last char inside, under button; focused page field margin; placeholder back after clear
+   360 light /search: scroll 469/326 caretAtEnd=true reachEnd=true lastInside=true (-15.4) underButton=false h=46.78; focused page min margin -16.6 activeIsField=true
+   390 light /search: scroll 469/356 caretAtEnd=true reachEnd=true lastInside=true (-15.4) underButton=false h=46.78; focused page min margin 13.4 activeIsField=true
+   500 light /search: scroll 469/466 caretAtEnd=true reachEnd=true lastInside=true (-15.4) underButton=false h=46.78; focused page min margin 123.4 activeIsField=true
+   501 light /search: scroll 469/467 caretAtEnd=true reachEnd=true lastInside=true (-15.4) underButton=false h=46.78; focused page min margin 13.4 activeIsField=true
+   600 light /search: scroll 566/566 caretAtEnd=true reachEnd=true lastInside=true (-112.4) underButton=false h=46.78; focused page min margin 112.4 activeIsField=true
+   601 light /search: scroll 486/486 caretAtEnd=true reachEnd=true lastInside=true (-32.4) underButton=false h=46.78; focused page min margin 32.4 activeIsField=true
+-- populated problems across all 24 loads: 0
+-- focused: fields not active after focus(): 0
+-- scheme read-back mismatches: 0; page overflow today: 0
+-- P3 margin-inline values (field edge to 10px): 360:P1+P3=-6px gap L/R 10/10 ; 390:P1+P3=-6px gap L/R 10/10 ; 500:P1+P3=-6px gap L/R 10/10 ; 501:P1+P3=-6px gap L/R 16/16 ; 600:P1+P3=-6px gap L/R 16/16 ; 601:P1+P3=-6px gap L/R 16/96.7

@@ -1,0 +1,13 @@
+N4 served builds and host state (AFLDB-ISSUE-388 P5 run 15.13 run 2, 14 Dec 2026; brief 131).
+Stamp S6 = 20261214T0222Z (the N3 builds, return 130; none rebuilt in N4). Commit Y'' fe553e80283978e411a72d39c90f015db093f06b for cand, sd, fr, ca; base 0c75e90b49e59e343c7210780cf9be35438eee1a.
+Host precheck (04:41:42Z host UTC, read-only): no 389x listener, no build lock; BUILD_ID and HEAD read from each workspace:
+  base 1QStygDUQ9g2JQBenQyYJ  head 0c75e90b49e59e343c7210780cf9be35438eee1a
+  cand XI_uqrZbL82iJ1Wy3E21z  head fe553e80283978e411a72d39c90f015db093f06b
+  sd   0tnxi5qTdzPmnzapsXae_  head fe553e80283978e411a72d39c90f015db093f06b
+  fr   b26e6xgs5uwXcfVFS-HJz  head fe553e80283978e411a72d39c90f015db093f06b
+  ca   P4cG-qY6CSlL3pdbDVPv7  head fe553e80283978e411a72d39c90f015db093f06b
+classic-nr.json (E6 input, written by the N3 pw-classic pass) present in the cand workspace p5/out.
+Kit /mnt/ssd/afldb-i388-p5-kit: 30 workstation hashes (28 tools + p5-nl.json + instances.json) all OK on the host after the ph-probe.cjs update (kit-n4.sha256), node --check OK, kit-selfcheck.sh KIT-SELFCHECK PASS (before the run).
+ph-probe.cjs: ONE kit addition (R19-388-07): mode `popload` (populated on load: logging /search?q= loads, planned, tagged, paced, ledgered), a populated-on-load reader, and an allowLogging flag on open(); the other modes are unchanged. Repo copy sha256 e1335a4289ceb3fda5ba27ada10621f5d657be283726ac36c3476b488d633fbe equals the host copy.
+Servers: three single servers (3893 fr, 3894 sd, 3895 ca; AFLDB_POOL_MAX=3, serve.sh slot budget passed), started 04:41:50Z and stopped at the end of the run (see n4-telemetry-passes.txt and n4-h-chain.txt). Before every pass (a4 in the chain): served BUILD_ID = expected (manifest 200, file, response header), all 30 earlier BUILD_IDs answer 404, anonymous /grid-solver 200 (vr-probe --precheck), stored grid_solver.audience public on every verify.
+Host disk /mnt/ssd 938G, 431G free at the start. Ports 3100 and 8090 untouched.

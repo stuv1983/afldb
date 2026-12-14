@@ -1,0 +1,47 @@
+ISSUE-388 P5 M2+M3: host builds at commit Y and Classic E1 (DEV-host loopback), 13 Dec 2026
+Commit Y 45a026e4bb6f18b639052094ae2528d3074b82e5 (claude/issue-388-p5; parent eebdd132); base 0c75e90b49e59e343c7210780cf9be35438eee1a.
+Stamp S3 = 20261213T0925Z. Host UTC, kit /mnt/ssd/afldb-i388-p5-kit. Workstation read-only Git; bundle 0c75e90b..45a026e4 sha256 789ed5092c9e5fc6c105a06c6a73528940ed61547007fcdcafe54112a51d9a50 equal on the host.
+
+1. Preconditions and kit
+- node v22.23.2; only 3100/8090 listened (never touched); no 389x listener; no build lock; 439G free.
+- Kit refreshed from repo p5/tools/* + p5-nl.json + instances.json: 29 file hashes equal on the host (sha256sum -c, 0 failures); kit-selfcheck.sh PASS. Working tree tools clean against HEAD.
+- Baseline before M3: DB tagged 41 = kit telemetry-i1 ledger 41, untagged 0, health 0, audience public.
+
+2. Builds (AFLDB_BUILD_WORKERS=4, one at a time through build.sh, disk check before each; 17 earlier P5 BUILD_IDs compared)
+- Deleted throwaway workspaces (I1/I2m, 20261213T0731Z): sd 5.3G 09:25:27Z, fr 5.5G 09:25:31Z, ca 5.8G 09:25:35Z.
+- base  ecywCPiAhXgXDFNTXcXRI  HEAD 0c75e90b  3.6G  09:25:35Z-09:31:01Z (5m26s)
+- cand  IFigHWgbKT5lhrfY8_uTR  HEAD 45a026e4  3.6G  09:31:01Z-09:39:00Z (7m59s)
+- sd    k_aAS6atK5nQ3fCt10mHR  HEAD 45a026e4  5.3G  09:39:00Z-09:45:38Z (6m38s)
+- fr    4E0esa6zyocaK3B8-Fu99  HEAD 45a026e4  5.5G  09:45:39Z-09:52:35Z (6m56s)
+- ca    Tf-nymggS8WMpziwLKSN2  HEAD 45a026e4  5.8G  09:52:36Z-09:59:24Z (6m48s)
+- Every BUILD_ID differs from all 17 earlier P5 ids (17 distinct ids: cand2, sd1, fr1, ca2, base, the V1a four, the V5a cand and ca1, I1 x3, I2m x3). Build records: buildWorkers 4 on all five.
+
+3. E1 (Classic cand vs base; servers cand 3891 and base 3892, AFLDB_POOL_MAX=3)
+- routes: cand, sd, fr, ca route tables IDENTICAL to base.
+- html all (planned 44): 177 routes, 138 EQUAL, 39 DIFFERENT, 44 logging loads. 38 are the V5a-identical set (layout:false, exact-equal). The 39th, coach-josh-carr-zero-games, differed on first load only (scripts cand/base 9/13, not exact-equal); the rerun (39 instances, 0 logging loads) reads it EQUAL with exact true and scripts 13/13. Rerun: 38 different, all layout:false, exact-equal, links 5/5, state n/a. See F-M3-01.
+- chunk gate (--chunk-files, --names /layout.js,/error.js): DIFFERENT only in the Club Archive nav module; /error.js masked-equal at 1320 B. Raw /layout.js cand 34689 B vs base 34661 B = +28 B = +26 B literal (,"/match-search":"/search") + 2 B module/action-id digit width over 52 masked-equal modules (53 modules each side, 1 differing 1105 B vs 1079 B). Identical to V5a.
+- css-bytes (planned 1, 0 logging): link counts 0 of 147 differ (5/5, 0/0); CSS +4085 transferred, +53666 decoded (V5a +3747/+47640; V5d +3752/+47647). Delta over V5a +338/+6026 is traced to src/styles/designs/{stats-desk,footy-record,club-archive}.css: git diff 01d8677a..45a026e4 -- src/ lists only those three files (+204/-19 lines). Declared under R13-388-08. 7 routes have a script-element count difference with equal chunk counts.
+- pw-classic (planned 22): cand 6 passed (31.6m), base 6 passed (31.6m), NR 4 passed (6.9m).
+- styles: candVsBase 798/798 equal; vs P1.0 0/78 for both cand and base (the accepted next/font token class, identical to V5a).
+- classic-font-check (planned 88): 174 routes cand and base, violations [] and [].
+- overflow cand (planned 1, 0 logging): 183 page loads, 0 scroll sideways, 0 wrong state, 22 logging instances measured inside the capture.
+
+4. Telemetry (M3 window start 2026-12-13T09:25:24Z; each pass reconciled by search-count --since and search-check straight after it)
+pass              planned  ledger  DB   verdict
+e1-html           44       44      44   equal
+e1-html-rerun     44 cap   0       0    equal
+e1-css-bytes      1        0       0    equal
+e1-pw-classic     22       22      22   equal
+e1-font           88       88      88   equal
+e1-overflow-cand  1        0       0    equal
+Untagged 0, health 0, references 0 after every pass. M3 window: ledger 154 = DB 154.
+Whole history (since 2026-12-13T07:40:06Z): telemetry-i1 41 + new cand ledger 154 = 195 = DB tagged 195 (kit single-ledger read db-above 41 is that other ledger). No tagged row deleted by this run.
+
+5. grid_solver.audience and designs
+- Read through search-count after every pass: stored public, updated_at 2026-12-10T04:56:41.454Z, unchanged.
+- Anonymous /grid-solver with the beta cookie (vr-probe.cjs --precheck, 0 logging loads): fr 200, sd 200, ca 200 (servers 3893-3895).
+
+6. End state
+- Every server stopped, no 389x listener, no build lock. 431G free of 938G.
+- Kept: base, cand, sd, fr, ca (stamp 20261213T0925Z) and the kit (15M; telemetry-i1 holds I1+I2m, the new ledger is in the cand workspace p5/telemetry).
+- No setting changed, no secret in argv or output, no admin session, no production, ports 3100/8090 untouched.

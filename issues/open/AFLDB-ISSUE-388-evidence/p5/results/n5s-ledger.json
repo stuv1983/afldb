@@ -1,0 +1,332 @@
+{
+ "note": "ISSUE-388 P5 N5s ledger (kit telemetry-n5s/, deleted with the kit): autocomplete reads only; 0 logging lines; no port 3893 file (the FR header field made no autocomplete read).",
+ "summary": {
+  "ports": {
+   "3894": {
+    "logging": 0,
+    "loggingAnswered": 0,
+    "loggingUnanswered": 0,
+    "autocomplete": 8,
+    "rscPrefetch": 0,
+    "rscPrefetchAnswered": 0,
+    "rscPrefetchUnanswered": 0,
+    "byBuild": {},
+    "byTool": {}
+   },
+   "3895": {
+    "logging": 0,
+    "loggingAnswered": 0,
+    "loggingUnanswered": 0,
+    "autocomplete": 8,
+    "rscPrefetch": 0,
+    "rscPrefetchAnswered": 0,
+    "rscPrefetchUnanswered": 0,
+    "byBuild": {},
+    "byTool": {}
+   }
+  },
+  "total": {
+   "logging": 0,
+   "loggingAnswered": 0,
+   "loggingUnanswered": 0,
+   "autocomplete": 16,
+   "rscPrefetch": 0,
+   "rscPrefetchAnswered": 0,
+   "rscPrefetchUnanswered": 0
+  }
+ },
+ "ledgers": {
+  "3894": [
+   {
+    "ev": "res",
+    "id": "48bae536665f",
+    "t": 1797230609246,
+    "wallAt": "2026-12-14T06:43:29.246Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "48bae536665f",
+    "status": 200,
+    "at": "2026-12-14T06:43:29.481Z"
+   },
+   {
+    "ev": "res",
+    "id": "c06643cc52f1",
+    "t": 1797230615671,
+    "wallAt": "2026-12-14T06:43:35.671Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c06643cc52f1",
+    "status": 200,
+    "at": "2026-12-14T06:43:35.809Z"
+   },
+   {
+    "ev": "res",
+    "id": "91d91c7a67c7",
+    "t": 1797230624673,
+    "wallAt": "2026-12-14T06:43:44.673Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "91d91c7a67c7",
+    "status": 200,
+    "at": "2026-12-14T06:43:44.846Z"
+   },
+   {
+    "ev": "res",
+    "id": "6c6612e88ac7",
+    "t": 1797230631251,
+    "wallAt": "2026-12-14T06:43:51.251Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6c6612e88ac7",
+    "status": 200,
+    "at": "2026-12-14T06:43:51.413Z"
+   },
+   {
+    "ev": "res",
+    "id": "6ffe2b5c2620",
+    "t": 1797230640378,
+    "wallAt": "2026-12-14T06:44:00.378Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6ffe2b5c2620",
+    "status": 200,
+    "at": "2026-12-14T06:44:00.509Z"
+   },
+   {
+    "ev": "res",
+    "id": "3c766572ca6c",
+    "t": 1797230646971,
+    "wallAt": "2026-12-14T06:44:06.971Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "3c766572ca6c",
+    "status": 200,
+    "at": "2026-12-14T06:44:07.104Z"
+   },
+   {
+    "ev": "res",
+    "id": "4f457d0e5fb3",
+    "t": 1797230656034,
+    "wallAt": "2026-12-14T06:44:16.034Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "4f457d0e5fb3",
+    "status": 200,
+    "at": "2026-12-14T06:44:16.194Z"
+   },
+   {
+    "ev": "res",
+    "id": "aefd705c5c66",
+    "t": 1797230662700,
+    "wallAt": "2026-12-14T06:44:22.700Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-sd"
+   },
+   {
+    "ev": "done",
+    "id": "aefd705c5c66",
+    "status": 200,
+    "at": "2026-12-14T06:44:22.837Z"
+   }
+  ],
+  "3895": [
+   {
+    "ev": "res",
+    "id": "117f411f313b",
+    "t": 1797231732040,
+    "wallAt": "2026-12-14T07:02:12.040Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "117f411f313b",
+    "status": 200,
+    "at": "2026-12-14T07:02:12.259Z"
+   },
+   {
+    "ev": "res",
+    "id": "e070ae4eb50c",
+    "t": 1797231738591,
+    "wallAt": "2026-12-14T07:02:18.591Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "e070ae4eb50c",
+    "status": 200,
+    "at": "2026-12-14T07:02:18.756Z"
+   },
+   {
+    "ev": "res",
+    "id": "e847155752d0",
+    "t": 1797231747532,
+    "wallAt": "2026-12-14T07:02:27.532Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "e847155752d0",
+    "status": 200,
+    "at": "2026-12-14T07:02:27.703Z"
+   },
+   {
+    "ev": "res",
+    "id": "1f610daf3ba3",
+    "t": 1797231754018,
+    "wallAt": "2026-12-14T07:02:34.018Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "1f610daf3ba3",
+    "status": 200,
+    "at": "2026-12-14T07:02:34.178Z"
+   },
+   {
+    "ev": "res",
+    "id": "edff857a6ce9",
+    "t": 1797231763156,
+    "wallAt": "2026-12-14T07:02:43.156Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "edff857a6ce9",
+    "status": 200,
+    "at": "2026-12-14T07:02:43.316Z"
+   },
+   {
+    "ev": "res",
+    "id": "598972538378",
+    "t": 1797231769823,
+    "wallAt": "2026-12-14T07:02:49.823Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "598972538378",
+    "status": 200,
+    "at": "2026-12-14T07:02:49.955Z"
+   },
+   {
+    "ev": "res",
+    "id": "3a947b9b9f73",
+    "t": 1797231779020,
+    "wallAt": "2026-12-14T07:02:59.020Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "3a947b9b9f73",
+    "status": 200,
+    "at": "2026-12-14T07:02:59.177Z"
+   },
+   {
+    "ev": "res",
+    "id": "8a505a4d6365",
+    "t": 1797231785705,
+    "wallAt": "2026-12-14T07:03:05.705Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "n5s-frames",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n5s-ca"
+   },
+   {
+    "ev": "done",
+    "id": "8a505a4d6365",
+    "status": 200,
+    "at": "2026-12-14T07:03:05.840Z"
+   }
+  ]
+ }
+}

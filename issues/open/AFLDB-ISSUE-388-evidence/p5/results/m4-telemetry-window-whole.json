@@ -1,0 +1,64 @@
+{
+  "note": "whole-history reconciliation, window since 2026-12-13T07:40:06Z: the kit single-ledger reading reports db-above by 41 because the 41 I1+I2m rows are in the telemetry-i1 ledger; the two-ledger window.cjs total equals the DB tagged count.",
+  "window_since": "2026-12-13T07:40:06Z",
+  "checked_at": "2026-12-13T13:34:36Z",
+  "kit_single_ledger_reconcile": {
+    "ledgerLogging": 818,
+    "ledgerAnswered": 818,
+    "ledgerUnanswered": 0,
+    "ledgerAutocomplete": 907,
+    "rscPrefetch": 169,
+    "rscPrefetchAnswered": 59,
+    "rscPrefetchUnanswered": 110,
+    "db": 859,
+    "verdict": "db-above",
+    "dbExcess": 41,
+    "possiblePrefetchWrites": 169
+  },
+  "window_cjs_two_ledgers": {
+    "per": [
+      {
+        "dir": "afldb-i388-p5-kit (telemetry-i1: I1 + I2m)",
+        "logging": 41,
+        "rscPrefetch": 0
+      },
+      {
+        "dir": "afldb-i388-p5-cand-20261213T0925Z (M3 154 + M4/M5 664)",
+        "logging": 818,
+        "rscPrefetch": 169
+      }
+    ],
+    "total": {
+      "logging": 859,
+      "rscPrefetch": 169,
+      "loggingAnswered": 859
+    }
+  },
+  "db_tagged": 859,
+  "untaggedSince": {
+    "total": 0,
+    "nullTag": 0,
+    "otherTag": 0
+  },
+  "healthSince": 0,
+  "search_check": {
+    "tagged": 859,
+    "untaggedChildren": 0,
+    "reviews": 0,
+    "feedback": 0,
+    "healthRefs": 0,
+    "referencesToTagged": 0
+  },
+  "m45_increments": {
+    "st1": 0,
+    "st2": 110,
+    "st3": 414,
+    "st4": 88,
+    "st5": 52,
+    "st6": 0,
+    "sum": 664
+  },
+  "tagged_total_before_m45": 195,
+  "tagged_total_after_m45": 859,
+  "rows_deleted": 0
+}

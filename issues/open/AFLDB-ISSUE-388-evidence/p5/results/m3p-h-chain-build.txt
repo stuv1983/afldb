@@ -1,0 +1,46 @@
+CHAIN START 2026-12-13T18:57:02Z stamp 20261213T1855Z
+PRESERVED-LEDGER-VERIFIED 2026-12-13T18:57:02Z
+DELETED /mnt/ssd/afldb-i388-p5-cand-20261213T0925Z size=4.9G at=2026-12-13T18:57:06Z present_after=no
+DELETED /mnt/ssd/afldb-i388-p5-sd-20261213T0925Z size=6.0G at=2026-12-13T18:57:09Z present_after=no
+=== disk avail 460546680 KB need 17825792 KB at 2026-12-13T18:57:09Z
+build cand rc=0 start=2026-12-13T18:57:09Z end=2026-12-13T19:05:04Z
+BUILT cand path=/mnt/ssd/afldb-i388-p5-cand-20261213T1855Z BUILD_ID=HJCrAA1aQeGD6gW_e8007 HEAD=67f42a150679d85261fdfdd3990b44beaa2ae296 expected=67f42a150679d85261fdfdd3990b44beaa2ae296 size=3.6G start=2026-12-13T18:57:09Z end=2026-12-13T19:05:04Z
+DIFFERS-FROM-EARLIER cand: yes (all 22 earlier P5 ids)
+=== disk avail 456812916 KB need 17825792 KB at 2026-12-13T19:05:04Z
+build sd rc=0 start=2026-12-13T19:05:04Z end=2026-12-13T19:11:28Z
+BUILT sd path=/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z BUILD_ID=DsZL9HXMljE5PXN8geKGD HEAD=67f42a150679d85261fdfdd3990b44beaa2ae296 expected=67f42a150679d85261fdfdd3990b44beaa2ae296 size=5.3G start=2026-12-13T19:05:04Z end=2026-12-13T19:11:28Z
+DIFFERS-FROM-EARLIER sd: yes (all 22 earlier P5 ids)
+CHAIN DONE 2026-12-13T19:11:29Z
+
+== build-cand-20261213T1855Z.log
+=== /mnt/ssd/afldb-i388-p5-cand-20261213T1855Z start 2026-12-13T18:57:09Z AFLDB_BUILD_WORKERS=4
+HEAD 67f42a150679d85261fdfdd3990b44beaa2ae296
+npm ci start 2026-12-13T18:57:51Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-13T19:00:18Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-13T19:05:03Z BUILD_ID HJCrAA1aQeGD6gW_e8007
+build-record: {"label":"cand","stamp":"20261213T1855Z","sha":"67f42a150679d85261fdfdd3990b44beaa2ae296","buildWorkers":4,"buildId":"HJCrAA1aQeGD6gW_e8007","design":"db","node":"v22.23.2","at":"2026-12-13T19:05:03.915Z"}
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-13T19:00:18.875Z"
+}
+route-table lines: 171
+size: 3.6G
+DONE 2026-12-13T19:05:04Z
+== build-sd-20261213T1855Z.log
+=== /mnt/ssd/afldb-i388-p5-sd-20261213T1855Z start 2026-12-13T19:05:04Z AFLDB_BUILD_WORKERS=4
+HEAD 67f42a150679d85261fdfdd3990b44beaa2ae296
+npm ci start 2026-12-13T19:05:45Z
+build start 2026-12-13T19:05:59Z design=stats-desk AFLDB_BUILD_WORKERS=4
+build end 2026-12-13T19:11:28Z BUILD_ID DsZL9HXMljE5PXN8geKGD
+build-record: {"label":"sd","stamp":"20261213T1855Z","sha":"67f42a150679d85261fdfdd3990b44beaa2ae296","buildWorkers":4,"buildId":"DsZL9HXMljE5PXN8geKGD","design":"stats-desk","node":"v22.23.2","at":"2026-12-13T19:11:28.268Z"}
+site-design.build.json: {
+  "design": "stats-desk",
+  "source": "env-unready",
+  "readAt": "2026-12-13T19:05:59.970Z"
+}
+route-table lines: 171
+size: 5.3G
+DONE 2026-12-13T19:11:28Z

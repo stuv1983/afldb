@@ -1,0 +1,106 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026). Stamp 20261214T0222Z, DEV-host loopback (ports 3893 fr, 3894 sd, 3895 ca; one single server each, AFLDB_POOL_MAX=3). Served builds at Y'' fe553e80 (base 0c75e90b): sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7 (each asserted before every pass; every earlier BUILD_ID answers 404; anonymous /grid-solver 200; grid_solver.audience stored public).
+Tool: p5/tools/ph-probe.cjs (CDP text area through DOM.describeNode pierce, DOM.getBoxModel content quads; pixel check at device scale factor 1, ink = max-channel difference > 40/255 from the band's modal colour, band = content box x text row; reference = the same field with the cancel button suppressed on that field only). Margin = textArea - textWidth, textArea = min(placeholder element, inner editor); PASS = abs(inkExtent - inkExtentRef) <= 1 and inkClear >= 4.
+Mode: --mode served on SERVED Y'' CSS (no injection): the PASS of record (R19-388-08). Routes /search (AFL list), /search?scope=aflw (AFLW list), / and /players; widths 360, 390, 834, 1440 and the bounds +/-1 (SD 500/501, 600/601; FR 480/481, 600/601, 760/761; CA 549/550, 680/681); stored light and dark (theme read back on every load); every configured string (page field: 6 AFL, 5 AFLW) or the field's own placeholder (header, Home); the widest string pinned for the pixel check (attrSurvives recorded as pinSurvives); states at 360 and 390 (light) and 360 (dark).
+Affected fields at Y'' (15.13l): SD page, CA page, FR header (the rule applies). Unaffected: SD header, FR page, CA header (margin >= 4 on served CSS; FR page R19-388-09). Home fields: record only (P1 at 360 not claimed, O-6).
+Served probe runs: sd 04:42:41-04:48:47Z, fr 04:48:49-04:56:04Z, ca 04:56:07-05:01:46Z (host UTC); 0 logging loads (autocomplete 12 and rsc-prefetch lines ledgered apart).
+
+# sd (stats-desk) ph-probe served at Y'' fe553e80: 64 loads, 112 field reads, fatal=none, notes=0, dsf 1, ink threshold 40/255
+   cdp ua nodes: #document-fragment; div#placeholder[-webkit-input-placeholder]; #text; div#text-field-container[-webkit-textfield-decoration-container]; div#editing-view-port; div; div#search-clear[-webkit-search-cancel-button]
+   page overflow loads (scrollWidth > innerWidth): 0/64; theme not confirmed: 0; status != 200: 0; selector matched on every read: true; pin survived on every read: true; placeholder vs inner editor > 0.5 px: 0; read errors: 0
+-- sd page [AFFECTED field: rule applied at Y'']: reads 32 (transparent-placeholder reads 0); min margin 9 at /search w360 light "Try “Scott Pendlebury”, “Dustin Mart"; min content-box margin 9 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 32 / FAIL 0 of 32; min inkClear 10; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 0/32 (required 0: OK)
+   light min margin by width: 360:9 390:39 500:149 501:13.41 600:112.41 601:32.7 834:94.09 1440:94.09
+   dark  min margin by width: 360:9 390:39 500:149 501:13.41 600:112.41 601:32.7 834:94.09 1440:94.09
+   /search: 360:9 390:39 500:149 501:13.41 600:112.41 601:32.7 834:94.09 1440:94.09
+   /search?scope=aflw: 360:36 390:66 500:176 501:57.41 600:156.41 601:76.7 834:138.09 1440:138.09
+   strings under 8 px margin: 0
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:10/0P 390:40/0P 500:150/0P 501:14.21/0P 600:113.21/0P 601:33.5/0P 834:94.89/0P 1440:94.89/0P
+-- sd header [unaffected: margin >= 4 on served CSS]: reads 64 (transparent-placeholder reads 0); min margin 19 at /search w360 light "Search or ask a question"; min content-box margin 34 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 64 / FAIL 0 of 64; min inkClear 20; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 64/64
+   light min margin by width: 360:19 390:49 500:159 501:160 600:259 601:260 834:138 1440:342
+   dark  min margin by width: 360:19 390:49 500:159 501:160 600:259 601:260 834:138 1440:342
+   /search: 360:19 390:49 500:159 501:160 600:259 601:260 834:138 1440:342
+   /search?scope=aflw: 360:19 390:49 500:159 501:160 600:259 601:260 834:138 1440:342
+   /: 360:19 390:49 500:159 501:160 600:259 601:260 834:138 1440:342
+   /players: 360:19 390:49 500:159 501:160 600:259 601:260 834:138 1440:342
+   strings under 8 px margin: 0
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:20/0P 390:50/0P 500:160/0P 501:161/0P 600:260/0P 601:261/0P 834:139/0P 1440:343/0P
+-- sd home [Home: record only]: reads 16 (transparent-placeholder reads 0); min margin -21 at / w360 light "Search or ask a question"; min content-box margin -6 (record); margin<4 reads 2; strings not fitting 2; pixel PASS 14 / FAIL 2 of 16; min inkClear 1; max |extent diff vs unclipped ref| 16; cancel button IN layout in empty non-transparent reads 16/16
+   light min margin by width: 360:-21(px FAIL 1) 390:9 500:119 501:120 600:219 601:220 834:421 1440:453
+   dark  min margin by width: 360:-21(px FAIL 1) 390:9 500:119 501:120 600:219 601:220 834:421 1440:453
+   /: 360:-21 390:9 500:119 501:120 600:219 601:220 834:421 1440:453
+   strings under 8 px margin: 2: / w360 light "Search or ask a question" margin -21 | / w360 dark "Search or ask a question" margin -21
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:1/16F 390:10/0P 500:120/0P 501:121/0P 600:220/0P 601:221/0P 834:422/0P 1440:454/0P
+-- sd STATES: 21 field reads (360 and 390 light, 360 dark); errors 0
+   page [affected] (6 reads): populated: caret at end 6, last char inside text area 6, not under cancel 6, cancel in layout and visible 6 | pointer click on cancel: value empty 6, input event 6, placeholder back 6, focus kept 6, cancel in layout after the clear (empty) 0 | type again: cancel in layout 6, visible 6 | Escape with text: cleared natively 6, focus kept 6 | suggestions list: visible after typing 6, closed after Escape 6 of 6 that were open
+   header (12 reads): populated: caret at end 12, last char inside text area 12, not under cancel 12, cancel in layout and visible 12 | pointer click on cancel: value empty 12, input event 12, placeholder back 12, focus kept 12, cancel in layout after the clear (empty) 12 | type again: cancel in layout 12, visible 12 | Escape with text: cleared natively 12, focus kept 12 | suggestions list: visible after typing 0, closed after Escape 0 of 0 that were open
+   home (3 reads): populated: caret at end 3, last char inside text area 3, not under cancel 3, cancel in layout and visible 3 | pointer click on cancel: value empty 3, input event 3, placeholder back 3, focus kept 3, cancel in layout after the clear (empty) 3 | type again: cancel in layout 3, visible 3 | Escape with text: cleared natively 3, focus kept 3 | suggestions list: visible after typing 0, closed after Escape 0 of 0 that were open
+-- sd failing reads (a string with margin < 4 or not fitting, a pixel FAIL, or a read error): 2
+   home / w360 light: "Search or ask a question" margin -21; pixel FAIL clear 1 extentDiff -16
+   home / w360 dark: "Search or ask a question" margin -21; pixel FAIL clear 1 extentDiff -16
+-- sd frames: 32 full-page frames (routes /search, /search?scope=aflw, /, /players), 60 images in total; border boxes of every field recorded per load (items[].borderBoxes)
+
+# fr (footy-record) ph-probe served at Y'' fe553e80: 80 loads, 140 field reads, fatal=none, notes=0, dsf 1, ink threshold 40/255
+   cdp ua nodes: #document-fragment; div#placeholder[-webkit-input-placeholder]; #text; div#text-field-container[-webkit-textfield-decoration-container]; div#editing-view-port; div; div#search-clear[-webkit-search-cancel-button]
+   page overflow loads (scrollWidth > innerWidth): 0/80; theme not confirmed: 0; status != 200: 0; selector matched on every read: true; pin survived on every read: true; placeholder vs inner editor > 0.5 px: 0; read errors: 0
+-- fr page [unaffected: margin >= 4 on served CSS]: reads 40 (transparent-placeholder reads 0); min margin 4 at /search w481 light "Try “Scott Pendlebury”, “Dustin Mart"; min content-box margin 20 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 40 / FAIL 0 of 40; min inkClear 5; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 40/40
+   light min margin by width: 360:5 390:35 480:125 481:4 600:119 601:17.06 760:164.89 761:165.83 834:186.48 1440:186.48
+   dark  min margin by width: 360:5 390:35 480:125 481:4 600:119 601:17.06 760:164.89 761:165.83 834:186.48 1440:186.48
+   /search: 360:5 390:35 480:125 481:4 600:119 601:17.06 760:164.89 761:165.83 834:186.48 1440:186.48
+   /search?scope=aflw: 360:27 390:57 480:147 481:31 600:146 601:44.06 760:191.89 761:192.83 834:213.48 1440:213.48
+   strings under 8 px margin: 4: /search w360 light "Try “Scott Pendlebury”, “Dustin Martin”," margin 5 | /search w360 dark "Try “Scott Pendlebury”, “Dustin Martin”," margin 5 | /search w481 light "Try “Scott Pendlebury”, “Dustin Martin”," margin 4 | /search w481 dark "Try “Scott Pendlebury”, “Dustin Martin”," margin 4
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:6/0P 390:36/0P 480:126/0P 481:5/0P 600:120/0P 601:18.08/0P 760:165.69/0P 761:166.66/0P 834:187.5/0P 1440:187.48/0P
+-- fr header [AFFECTED field: rule applied at Y'']: reads 80 (transparent-placeholder reads 0); min margin 7.89 at /search w360 light "Find a player or ask a question"; min content-box margin 8 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 80 / FAIL 0 of 80; min inkClear 7.89; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 0/80 (required 0: OK)
+   light min margin by width: 360:7.89 390:37.89 480:127.89 481:128.89 600:243.89 601:244.86 760:394.3 761:17.94 834:51.52 1440:187.89
+   dark  min margin by width: 360:7.89 390:37.89 480:127.89 481:128.89 600:243.89 601:244.86 760:394.3 761:17.94 834:51.52 1440:187.89
+   /search: 360:7.89 390:37.89 480:127.89 481:128.89 600:243.89 601:244.86 760:394.3 761:17.94 834:51.52 1440:187.89
+   /search?scope=aflw: 360:7.89 390:37.89 480:127.89 481:128.89 600:243.89 601:244.86 760:394.3 761:17.94 834:51.52 1440:187.89
+   /: 360:7.89 390:37.89 480:127.89 481:128.89 600:243.89 601:244.86 760:394.3 761:17.94 834:51.52 1440:187.89
+   /players: 360:7.89 390:37.89 480:127.89 481:128.89 600:243.89 601:244.86 760:394.3 761:17.94 834:51.52 1440:187.89
+   strings under 8 px margin: 8: /search w360 light "Find a player or ask a question" margin 7.89 | /search w360 dark "Find a player or ask a question" margin 7.89 | /search?scope=aflw w360 light "Find a player or ask a question" margin 7.89 | /search?scope=aflw w360 dark "Find a player or ask a question" margin 7.89 | / w360 light "Find a player or ask a question" margin 7.89 | / w360 dark "Find a player or ask a question" margin 7.89 | /players w360 light "Find a player or ask a question" margin 7.89 | /players w360 dark "Find a player or ask a question" margin 7.89
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:7.89/0P 390:37.89/0P 480:127.89/0P 481:128.89/0P 600:243.89/0P 601:244.88/0P 760:394.1/0P 761:19.06/0P 834:52.88/0P 1440:188.89/0P
+-- fr home [Home: record only]: reads 20 (transparent-placeholder reads 0); min margin -8.11 at / w360 light "Find a player or ask a question"; min content-box margin 8 (record); margin<4 reads 2; strings not fitting 2; pixel PASS 18 / FAIL 2 of 20; min inkClear 0.89; max |extent diff vs unclipped ref| 9; cancel button IN layout in empty non-transparent reads 20/20
+   light min margin by width: 360:-8.11(px FAIL 1) 390:21.89 480:111.89 481:112.89 600:227.89 601:228.86 760:303.89 761:291.89 834:291.89 1440:291.89
+   dark  min margin by width: 360:-8.11(px FAIL 1) 390:21.89 480:111.89 481:112.89 600:227.89 601:228.86 760:303.89 761:291.89 834:291.89 1440:291.89
+   /: 360:-8.11 390:21.89 480:111.89 481:112.89 600:227.89 601:228.86 760:303.89 761:291.89 834:291.89 1440:291.89
+   strings under 8 px margin: 2: / w360 light "Find a player or ask a question" margin -8.11 | / w360 dark "Find a player or ask a question" margin -8.11
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:0.89/9F 390:21.89/0P 480:111.89/0P 481:112.89/0P 600:227.89/0P 601:228.88/0P 760:303.69/0P 761:292.72/0P 834:292.91/0P 1440:292.89/0P
+-- fr STATES: 21 field reads (360 and 390 light, 360 dark); errors 0
+   page (6 reads): populated: caret at end 6, last char inside text area 6, not under cancel 6, cancel in layout and visible 6 | pointer click on cancel: value empty 6, input event 6, placeholder back 6, focus kept 6, cancel in layout after the clear (empty) 6 | type again: cancel in layout 6, visible 6 | Escape with text: cleared natively 6, focus kept 6 | suggestions list: visible after typing 6, closed after Escape 6 of 6 that were open
+   header [affected] (12 reads): populated: caret at end 12, last char inside text area 12, not under cancel 12, cancel in layout and visible 12 | pointer click on cancel: value empty 12, input event 12, placeholder back 12, focus kept 12, cancel in layout after the clear (empty) 0 | type again: cancel in layout 12, visible 12 | Escape with text: cleared natively 12, focus kept 12 | suggestions list: visible after typing 0, closed after Escape 0 of 0 that were open
+   home (3 reads): populated: caret at end 3, last char inside text area 3, not under cancel 3, cancel in layout and visible 3 | pointer click on cancel: value empty 3, input event 3, placeholder back 3, focus kept 3, cancel in layout after the clear (empty) 3 | type again: cancel in layout 3, visible 3 | Escape with text: cleared natively 3, focus kept 3 | suggestions list: visible after typing 0, closed after Escape 0 of 0 that were open
+-- fr failing reads (a string with margin < 4 or not fitting, a pixel FAIL, or a read error): 2
+   home / w360 light: "Find a player or ask a quest" margin -8.11; pixel FAIL clear 0.89 extentDiff -9
+   home / w360 dark: "Find a player or ask a quest" margin -8.11; pixel FAIL clear 0.89 extentDiff -8
+-- fr frames: 32 full-page frames (routes /search, /search?scope=aflw, /, /players), 60 images in total; border boxes of every field recorded per load (items[].borderBoxes)
+
+# ca (club-archive) ph-probe served at Y'' fe553e80: 64 loads, 112 field reads, fatal=none, notes=0, dsf 1, ink threshold 40/255
+   cdp ua nodes: #document-fragment; div#placeholder[-webkit-input-placeholder]; #text; div#text-field-container[-webkit-textfield-decoration-container]; div#editing-view-port; div; div#search-clear[-webkit-search-cancel-button]
+   page overflow loads (scrollWidth > innerWidth): 0/64; theme not confirmed: 0; status != 200: 0; selector matched on every read: true; pin survived on every read: true; placeholder vs inner editor > 0.5 px: 0; read errors: 0
+-- ca page [AFFECTED field: rule applied at Y'']: reads 32 (transparent-placeholder reads 0); min margin 8 at /search w550 light "Try “Scott Pendlebury”, “Dustin Mart"; min content-box margin 8 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 32 / FAIL 0 of 32; min inkClear 8.5; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 0/32 (required 0: OK)
+   light min margin by width: 360:11.92 390:41.92 549:199.98 550:8 680:130.22 681:9.13 834:104.97 1440:104.97
+   dark  min margin by width: 360:11.92 390:41.92 549:199.98 550:8 680:130.22 681:9.13 834:104.97 1440:104.97
+   /search: 360:11.92 390:41.92 549:199.98 550:8 680:130.22 681:9.13 834:104.97 1440:104.97
+   /search?scope=aflw: 360:35.76 390:65.76 549:223.82 550:48 680:170.22 681:49.13 834:144.97 1440:144.97
+   strings under 8 px margin: 0
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:12/0P 390:42/0P 549:199.53/0P 550:8.5/0P 680:131.61/0P 681:10.15/0P 834:105.58/0P 1440:105.56/0P
+-- ca header [unaffected: margin >= 4 on served CSS]: reads 64 (transparent-placeholder reads 48); min margin 156 at /search w834 light "Find a club, person or season"; min content-box margin -28 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 16 / FAIL 0 of 16; min inkClear 156.98; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 16/16
+   light min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   dark  min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   /search: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   /search?scope=aflw: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   /: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   /players: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   strings under 8 px margin: 0
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156.98/0P 1440:157/0P
+-- ca home [Home: record only]: reads 16 (transparent-placeholder reads 0); min margin 30.81 at / w360 light "Name, club, season"; min content-box margin 47 (record); margin<4 reads 0; strings not fitting 0; pixel PASS 16 / FAIL 0 of 16; min inkClear 31.81; max |extent diff vs unclipped ref| 0; cancel button IN layout in empty non-transparent reads 16/16
+   light min margin by width: 360:30.81 390:60.81 549:218.88 550:219.81 680:342.03 681:342.81 834:342.81 1440:342.81
+   dark  min margin by width: 360:30.81 390:60.81 549:218.88 550:219.81 680:342.03 681:342.81 834:342.81 1440:342.81
+   /: 360:30.81 390:60.81 549:218.88 550:219.81 680:342.03 681:342.81 834:342.81 1440:342.81
+   strings under 8 px margin: 0
+   pixel (min inkClear / max |extent diff|, P/F) by width: 360:31.81/0P 390:61.81/0P 549:220.35/0P 550:220.31/0P 680:343.42/0P 681:344.23/0P 834:343.83/0P 1440:343.81/0P
+-- ca STATES: 21 field reads (360 and 390 light, 360 dark); errors 0
+   page [affected] (6 reads): populated: caret at end 6, last char inside text area 6, not under cancel 6, cancel in layout and visible 6 | pointer click on cancel: value empty 6, input event 6, placeholder back 6, focus kept 6, cancel in layout after the clear (empty) 0 | type again: cancel in layout 6, visible 6 | Escape with text: cleared natively 6, focus kept 6 | suggestions list: visible after typing 6, closed after Escape 6 of 6 that were open
+   header (12 reads): populated: caret at end 12, last char inside text area 12, not under cancel 12, cancel in layout and visible 12 | pointer click on cancel: value empty 12, input event 12, placeholder back 12, focus kept 12, cancel in layout after the clear (empty) 12 | type again: cancel in layout 12, visible 12 | Escape with text: cleared natively 12, focus kept 12 | suggestions list: visible after typing 0, closed after Escape 0 of 0 that were open
+   home (3 reads): populated: caret at end 3, last char inside text area 3, not under cancel 3, cancel in layout and visible 3 | pointer click on cancel: value empty 3, input event 3, placeholder back 3, focus kept 3, cancel in layout after the clear (empty) 3 | type again: cancel in layout 3, visible 3 | Escape with text: cleared natively 3, focus kept 3 | suggestions list: visible after typing 0, closed after Escape 0 of 0 that were open
+-- ca failing reads (a string with margin < 4 or not fitting, a pixel FAIL, or a read error): 0
+-- ca frames: 32 full-page frames (routes /search, /search?scope=aflw, /, /players), 44 images in total; border boxes of every field recorded per load (items[].borderBoxes)
+

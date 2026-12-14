@@ -1,0 +1,154 @@
+{
+ "cand": {
+  "ports": {
+   "3891": {
+    "logging": 88,
+    "loggingAnswered": 88,
+    "loggingUnanswered": 0,
+    "autocomplete": 84,
+    "rscPrefetch": 26,
+    "rscPrefetchAnswered": 7,
+    "rscPrefetchUnanswered": 19,
+    "byBuild": {
+     "cand": 22,
+     "classic": 22,
+     "afldb-i388-p5-cand-20261214T0222Z": 44
+    },
+    "byTool": {
+     "html-compare": 22,
+     "capture-p5": 22,
+     "classic-font-check": 44
+    }
+   },
+   "3892": {
+    "logging": 66,
+    "loggingAnswered": 66,
+    "loggingUnanswered": 0,
+    "autocomplete": 50,
+    "rscPrefetch": 14,
+    "rscPrefetchAnswered": 5,
+    "rscPrefetchUnanswered": 9,
+    "byBuild": {
+     "base": 22,
+     "afldb-i388-p5-base-20261214T0222Z": 44
+    },
+    "byTool": {
+     "html-compare": 22,
+     "classic-font-check": 44
+    }
+   },
+   "3893": {
+    "logging": 142,
+    "loggingAnswered": 142,
+    "loggingUnanswered": 0,
+    "autocomplete": 189,
+    "rscPrefetch": 77,
+    "rscPrefetchAnswered": 31,
+    "rscPrefetchUnanswered": 46,
+    "byBuild": {
+     "fr": 4,
+     "footy-record": 138
+    },
+    "byTool": {
+     "ph-probe": 4,
+     "capture-p5": 138
+    }
+   },
+   "3894": {
+    "logging": 142,
+    "loggingAnswered": 142,
+    "loggingUnanswered": 0,
+    "autocomplete": 189,
+    "rscPrefetch": 69,
+    "rscPrefetchAnswered": 33,
+    "rscPrefetchUnanswered": 36,
+    "byBuild": {
+     "sd": 4,
+     "stats-desk": 138
+    },
+    "byTool": {
+     "ph-probe": 4,
+     "capture-p5": 138
+    }
+   },
+   "3895": {
+    "logging": 142,
+    "loggingAnswered": 142,
+    "loggingUnanswered": 0,
+    "autocomplete": 189,
+    "rscPrefetch": 69,
+    "rscPrefetchAnswered": 30,
+    "rscPrefetchUnanswered": 39,
+    "byBuild": {
+     "ca": 4,
+     "club-archive": 138
+    },
+    "byTool": {
+     "ph-probe": 4,
+     "capture-p5": 138
+    }
+   }
+  },
+  "total": {
+   "logging": 580,
+   "loggingAnswered": 580,
+   "loggingUnanswered": 0,
+   "autocomplete": 701,
+   "rscPrefetch": 255,
+   "rscPrefetchAnswered": 106,
+   "rscPrefetchUnanswered": 149
+  }
+ },
+ "n1": {
+  "ports": {
+   "3893": {
+    "logging": 0,
+    "loggingAnswered": 0,
+    "loggingUnanswered": 0,
+    "autocomplete": 24,
+    "rscPrefetch": 80,
+    "rscPrefetchAnswered": 33,
+    "rscPrefetchUnanswered": 47,
+    "byBuild": {},
+    "byTool": {}
+   },
+   "3894": {
+    "logging": 0,
+    "loggingAnswered": 0,
+    "loggingUnanswered": 0,
+    "autocomplete": 56,
+    "rscPrefetch": 110,
+    "rscPrefetchAnswered": 48,
+    "rscPrefetchUnanswered": 62,
+    "byBuild": {},
+    "byTool": {}
+   },
+   "3895": {
+    "logging": 0,
+    "loggingAnswered": 0,
+    "loggingUnanswered": 0,
+    "autocomplete": 24,
+    "rscPrefetch": 64,
+    "rscPrefetchAnswered": 28,
+    "rscPrefetchUnanswered": 36,
+    "byBuild": {},
+    "byTool": {}
+   }
+  },
+  "total": {
+   "logging": 0,
+   "loggingAnswered": 0,
+   "loggingUnanswered": 0,
+   "autocomplete": 104,
+   "rscPrefetch": 254,
+   "rscPrefetchAnswered": 109,
+   "rscPrefetchUnanswered": 145
+  }
+ },
+ "wholeHistory": {
+  "n1Logging": 0,
+  "n3CandLogging": 154,
+  "n4Logging": 426,
+  "dbTagged": 580
+ }
+}

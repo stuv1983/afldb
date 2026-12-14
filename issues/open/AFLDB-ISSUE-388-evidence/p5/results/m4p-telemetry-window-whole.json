@@ -1,0 +1,72 @@
+{
+  "note": "whole-history reconciliation, window since 2026-12-13T07:40:06Z: the kit single-ledger reading (new cand ledger only) reports db-above by 859 because the 41 + 818 earlier rows are in the telemetry-i1 and telemetry-y-cand ledgers; the three-ledger window.cjs total equals the DB tagged count.",
+  "window_since": "2026-12-13T07:40:06Z",
+  "checked_at": "2026-12-13T22:34:22Z",
+  "kit_single_ledger_reconcile": {
+    "ledgerLogging": 410,
+    "ledgerAnswered": 410,
+    "ledgerUnanswered": 0,
+    "ledgerAutocomplete": 397,
+    "rscPrefetch": 83,
+    "rscPrefetchAnswered": 36,
+    "rscPrefetchUnanswered": 47,
+    "db": 1269,
+    "verdict": "db-above",
+    "dbExcess": 859,
+    "possiblePrefetchWrites": 83
+  },
+  "window_cjs_three_ledgers": {
+    "per": [
+      {
+        "dir": "afldb-i388-p5-kit/telemetry-i1 (I1 + I2m)",
+        "logging": 41,
+        "rscPrefetch": 0
+      },
+      {
+        "dir": "afldb-i388-p5-kit/telemetry-y-cand (the preserved Y cand ledger: M3 154 + M4/M5 664)",
+        "logging": 818,
+        "rscPrefetch": 169
+      },
+      {
+        "dir": "afldb-i388-p5-cand-20261213T1855Z (M3p 154 + M4 at Y' 256)",
+        "logging": 410,
+        "rscPrefetch": 83
+      }
+    ],
+    "total": {
+      "logging": 1269,
+      "rscPrefetch": 252,
+      "loggingAnswered": 1269
+    }
+  },
+  "db_tagged": 1269,
+  "untaggedSince": {
+    "total": 0,
+    "nullTag": 0,
+    "otherTag": 0
+  },
+  "healthSince": 0,
+  "search_check": {
+    "tagged": 1269,
+    "untaggedChildren": 0,
+    "reviews": 0,
+    "feedback": 0,
+    "healthRefs": 0,
+    "referencesToTagged": 0
+  },
+  "m4p_increments": {
+    "st1": 0,
+    "st2": 66,
+    "st3": 138,
+    "st4": 0,
+    "st5": 52,
+    "st6": 0,
+    "p8": 0,
+    "note_lines": 0,
+    "sum": 256
+  },
+  "tagged_total_before_m4p": 1013,
+  "tagged_total_after_m4p": 1269,
+  "rows_deleted": 0,
+  "audience_stored": "public on every read"
+}

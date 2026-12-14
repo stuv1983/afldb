@@ -1,0 +1,22 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026), stamp 20261214T0222Z, DEV host loopback. Builds at Y'' fe553e80: sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7.
+Telemetry per pass (search-log-count.cjs --since <pass start>, ledger = lib-telemetry per-port ledgers). Tag afldb-issue388-p5; before each pass: served BUILD_ID asserted, grid_solver.audience public (read-only), anonymous /grid-solver 200.
+pass | planned | ledger | db (taggedSince) | untagged new | health new | refs | tagged total after
+st1 servers up | 0 | 0 | 0 | 0 | 0 | 0/0/0 | 154
+st2 ph-served x3 | 0 | 0 | 0 | 0 | 0 | 0/0/0 | 154
+st3 popload x3 | 12 (4 each) | 12 | 12 | 0 | 0 | 0/0/0 | 166
+st4 overflow x3 | 3 (1 each) | 0 | 0 | 0 | 0 | 0/0/0 | 166
+st5 pw-live a+b x3 | 444 budget (3 x (52+96)) | 414 | 414 | 0 | 0 | 0/0/0 | 580
+whole N4 (since 2026-12-14T04:41:43Z) | | 426 | 426 | 0 | 0 | 0/0/0 | 580
+Note: the planned figure is a budget (AFLDB_P5_PLANNED_LOADS +10%); the actual ledger per design is 4 ph-probe + 138 capture-p5 = 142 (ports 3893-3895); no pass exceeded its budget. The overflow stage reported ledger 0 = db 0 (VERIFY st4); the kit log line "22 logging instances measured" is not a ledger count.
+Whole history: telemetry-n1 ledger logging 0 + N3 cand ledger logging 154 (3891: 88, 3892: 66) + N4 426 = 580 = DB tagged total 580 (VERIFY whole-n4: ledger 426 db 426 equal; untagged 0; health 0; refs 0/0/0). totalLog 2448 -> 2874 (+426), totalHealth 62 unchanged. No row deleted (N5 deletes).
+
+--- VERIFY lines
+VERIFY st1: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 154 audience public OK
+VERIFY st2: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 154 audience public OK
+VERIFY st3: ledger 12 db 12 equal untagged 0 health 0 refs 0/0/0 tagged_total 166 audience public OK
+VERIFY st4: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 166 audience public OK
+VERIFY st5: ledger 414 db 414 equal untagged 0 health 0 refs 0/0/0 tagged_total 580 audience public OK
+VERIFY whole-n4: ledger 426 db 426 equal untagged 0 health 0 refs 0/0/0 tagged_total 580 audience public OK
+2026-12-14T05:58:58Z tagged all-time / totals: "tagged":580 "totalLog":2874 "totalHealth":62
+2026-12-14T05:58:58Z ledger totals cand: "total":{"logging":580,"loggingAnswered":580,"loggingUnanswered":0,"autocomplete":701,"rscPrefetch":255,"rscPrefetchAnswered":106,"rscPrefetchUnanswered":149}
+2026-12-14T05:58:58Z ledger totals n1: "total":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":104,"rscPrefetch":254,"rscPrefetchAnswered":109,"rscPrefetchUnanswered":145}

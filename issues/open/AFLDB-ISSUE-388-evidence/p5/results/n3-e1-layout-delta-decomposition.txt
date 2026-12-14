@@ -1,0 +1,4 @@
+# /layout.js cand vs base, decomposed by /d/tmp/n3/layout-delta-n3.cjs (host scratch helper, not a kit tool) on the chunk files pulled from the host
+# cand layout-189f95d9d581c15c.js 34689 B; base layout-391ac2ffcc021fbc.js 34663 B
+{"pieces":{"cand":51,"base":51},"matched":50,"matchedModulesRawDeltaBytes":0,"unmatched":{"cand":1,"base":1},"unmatchedCandBytes":[1105],"unmatchedBaseBytes":[1079],"totalRawDelta":26}
+{"maskedInsertedInCand":",\"/match-search\":\"/search\"","maskedInsertedInBase":"","maskedLenDelta":26}

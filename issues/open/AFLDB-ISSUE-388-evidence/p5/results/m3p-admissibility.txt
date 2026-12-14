@@ -1,0 +1,25 @@
+ISSUE-388 P5 M3p admissibility gate (R15-388-06), commit Y' = 67f42a150679d85261fdfdd3990b44beaa2ae296 (short 67f42a15), parent Y 45a026e4. Run 13 Dec 2026 on the workstation, read-only Git.
+
+$ git rev-parse HEAD claude/issue-388-p5
+67f42a150679d85261fdfdd3990b44beaa2ae296
+67f42a150679d85261fdfdd3990b44beaa2ae296
+
+$ git diff --name-only 45a026e4 67f42a15 -- src/
+src/styles/designs/stats-desk.css
+
+$ git diff --stat 45a026e4 67f42a15   (whole commit)
+ .../AFLDB-ISSUE-388-evidence/p5/tools/vr-probe.cjs | 60 +++++++++++++++++-----
+ src/styles/designs/stats-desk.css                  |  6 ++-
+ tests/site-design.test.ts                          | 13 +++++
+ 3 files changed, 64 insertions(+), 15 deletions(-)
+
+$ git diff -U0 45a026e4 67f42a15 -- src/   (every changed line under src/)
+@@ -2756 +2756 @@  one comment line (the word "wrap and" added to an existing comment inside the O-1 block)
+@@ -2809,0 +2810,3 @@  three new comment lines (F-M45-002 note), no selector
+@@ -2810,0 +2814 @@  one new declaration:  white-space: normal;
+
+The declaration sits in the existing rule whose selector line is unchanged (stats-desk.css line 2813, inside @media (max-width: 760px)):
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="search"], ... [data-ds-page="grid-solver"]) .ds-table-block[data-ds-table="board"] .ds-table td.ds-p5-sq
+No selector was added, removed or edited; the one changed rule is rooted at .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"].
+
+Result: src_files = ["src/styles/designs/stats-desk.css"]; selectors_ok = true. The fr and ca builds at Y (4E0esa6zyocaK3B8-Fu99, Tf-nymggS8WMpziwLKSN2) and their M5 evidence stay admissible and are NOT rebuilt; base (0c75e90b, ecywCPiAhXgXDFNTXcXRI) is NOT rebuilt.

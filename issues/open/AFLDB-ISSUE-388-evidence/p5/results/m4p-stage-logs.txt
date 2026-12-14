@@ -1,0 +1,138 @@
+# M4 at Y' chain stage log (host kit chain-m4p.sh stages pre st1..st7, chain-m4p-b.sh p8sd and final, chain-m4p-c.sh note-lines)
+# ISSUE-388 P5 run 15.13 M4 at Y' (commit 67f42a150679d85261fdfdd3990b44beaa2ae296; base 0c75e90b; FR and CA kept at Y 45a026e4), DEV-host loopback, stamps 20261213T1855Z (cand, sd) and 20261213T0925Z (base, fr, ca), window start 2026-12-13T20:57:15Z (host clock, UTC)
+
+NOTE: the first launch of st2 stopped at the assert of the base build (an unset BLAB[base] in the host scratch chain script; no logging load had run; servers stopped, then the chain was restarted from st2). The chain log therefore shows "ST2 body+seo START" twice.
+NOTE: the note-lines stage (host scratch read-only measurement, chain-m4p-c.sh) ran three times: run 1 wrote only errors (an R2 helper defined outside the page function and a missing lookup for the two long boards), run 2 measured without the colour read, run 3 is the result kept as m4p-note-lines.json. All three were non-logging /grid-solver loads (ledger 0 = DB 0 each time).
+
+2026-12-13T20:57:13Z PRE new stamp=20261213T1855Z design stamp(base,fr,ca)=20261213T0925Z
+2026-12-13T20:57:13Z listeners 389x: 0  lock: 0
+2026-12-13T20:57:13Z base BUILD_ID=ecywCPiAhXgXDFNTXcXRI head=0c75e90b49e59e343c7210780cf9be35438eee1a
+2026-12-13T20:57:13Z cand BUILD_ID=HJCrAA1aQeGD6gW_e8007 head=67f42a150679d85261fdfdd3990b44beaa2ae296
+2026-12-13T20:57:13Z fr BUILD_ID=4E0esa6zyocaK3B8-Fu99 head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T20:57:13Z sd BUILD_ID=DsZL9HXMljE5PXN8geKGD head=67f42a150679d85261fdfdd3990b44beaa2ae296
+2026-12-13T20:57:13Z ca BUILD_ID=Tf-nymggS8WMpziwLKSN2 head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T20:57:13Z classic-nr.json: -rw-rw-r-- 1 arm arm 7569374 Dec 14 07:23 /mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/p5/out/classic-nr.json  fetch-cache: ls: cannot access '/mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/p5/out/fetch-cache': No such file or directory 
+2026-12-13T20:57:13Z new cand ledger files: 2
+KIT-SELFCHECK PASS
+2026-12-13T20:57:15Z m4p window start 2026-12-13T20:57:15Z
+2026-12-13T20:57:15Z audience read: "stored":"public" tagged: "tagged":1013
+/dev/sdf1       938G  461G  430G  52% /mnt/ssd
+2026-12-13T20:57:15Z M4P CHAIN DONE (pre)
+2026-12-13T20:57:24Z ST1 sdcheck START 2026-12-13T20:57:24Z
+2026-12-13T20:57:29Z assert sd: -> OK
+2026-12-13T20:57:32Z sdcheck sd rc: EXIT=0
+VERIFY st1: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1013 audience public OK
+2026-12-13T20:57:45Z ST2 body+seo START 2026-12-13T20:57:45Z
+2026-12-13T20:59:54Z ST2 body+seo START 2026-12-13T20:59:54Z
+2026-12-13T21:00:08Z assert sd/cand/base: -> OK -> OK -> OK 
+2026-12-13T21:02:17Z body sd: 157 lines PASS, 9 FAIL; seo: 167 EQUAL 9 DIFFERENT
+VERIFY st2: ledger 66 db 66 equal untagged 0 health 0 refs 0/0/0 tagged_total 1079 audience public OK
+2026-12-13T21:02:30Z ST3 pw-live START 2026-12-13T21:02:30Z
+2026-12-13T21:02:35Z assert sd: -> OK
+2026-12-13T21:52:40Z pw-live sd a:  31 skipped; 23 passed (19.1m); b:  12 skipped; 15 passed (31.0m);
+VERIFY st3: ledger 138 db 138 equal untagged 0 health 0 refs 0/0/0 tagged_total 1217 audience public OK
+2026-12-13T21:52:40Z ST4 overflow START 2026-12-13T21:52:40Z
+2026-12-13T21:52:41Z assert sd: -> OK
+VERIFY st4: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1217 audience public OK
+2026-12-13T21:57:50Z ST5 probes START 2026-12-13T21:57:50Z
+2026-12-13T21:57:57Z assert fr: -> OK
+2026-12-13T21:57:58Z assert sd: -> OK
+2026-12-13T21:58:01Z assert ca: -> OK
+2026-12-13T22:30:15Z probe-m4p-sd-a.log: vr-probe sdYp done: 152 measurements, 130 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T22:06:04Z 
+2026-12-13T22:30:15Z probe-m4p-sd-p9.log: vr-probe sdYp done: 170 measurements, 24 images, logging=52 autocomplete=58 rscPrefetch=6 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T22:30:15Z 
+2026-12-13T22:30:15Z probe-m4p-fr-p4.log: vr-probe frY done: 48 measurements, 40 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T22:00:59Z 
+2026-12-13T22:30:15Z probe-m4p-ca-p4.log: vr-probe caY done: 48 measurements, 80 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T22:01:09Z 
+VERIFY st5: ledger 52 db 52 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+2026-12-13T22:30:15Z ST6 placeholder START 2026-12-13T22:30:15Z
+2026-12-13T22:30:17Z assert sd: -> OK
+2026-12-13T22:32:28Z placeholder sd: SERVED stats-desk w=601 loads=4 minMargin=32.4 (page 32.4, header 275; afl 32.4, aflw 76.4) marginOk=true | phFont>=16 contrast>=7.65 fieldH=46.78-46.78 buttons=74.31x46.78 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true i1-probe p sdYp don
+VERIFY st6: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+2026-12-13T22:32:28Z ST7 stop
+2026-12-13T22:32:48Z stop rc=0
+2026-12-13T22:32:48Z listeners 389x: 0  3100/8090 untouched: 2 listening
+2026-12-13T22:32:49Z whole-history (kit single-ledger): "reconcile":{"ledgerLogging":410,"ledgerAnswered":410,"ledgerUnanswered":0,"ledgerAutocomplete":397,"rscPrefetch":83,"rscPrefetchAnswered":36,"rscPrefetchUnanswered":47,"db":1269,"verdict":"db-above","stop":true,"dbExcess":859,"possiblePrefetchWrites":83}
+{"since":"2026-12-13T07:40:06Z","per":[{"dir":"afldb-i388-p5-kit","logging":41,"rscPrefetch":0},{"dir":"afldb-i388-p5-kit","logging":818,"rscPrefetch":169},{"dir":"afldb-i388-p5-cand-20261213T1855Z","logging":410,"rscPrefetch":83}],"total":{"logging":1269,"rscPrefetch":252,"loggingAnswered":1269}}
+2026-12-13T22:32:49Z untagged/health/references: "untaggedSince":{"total":0,"nullTag":0,"otherTag":0} healthSince="healthSince":0 tagged="tagged":1269
+{"at":"2026-12-13T22:32:49.243Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+2026-12-13T22:32:49Z M4P CHAIN DONE (st2 st3 st4 st5 st6 st7)
+2026-12-13T22:32:57Z P8-SD START 2026-12-13T22:32:57Z
+2026-12-13T22:33:02Z assert sd: -> OK
+2026-12-13T22:33:57Z probe-m4p-sd-p8.log: vr-probe sdYp done: 4 measurements, 12 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T22:33:57Z 
+VERIFY p8: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+2026-12-13T22:34:01Z FINAL stop and whole-history
+2026-12-13T22:34:22Z stop rc=0
+2026-12-13T22:34:22Z listeners 389x: 0  3100/8090 untouched: 2 listening
+2026-12-13T22:34:22Z whole-history (kit single-ledger): "reconcile":{"ledgerLogging":410,"ledgerAnswered":410,"ledgerUnanswered":0,"ledgerAutocomplete":397,"rscPrefetch":83,"rscPrefetchAnswered":36,"rscPrefetchUnanswered":47,"db":1269,"verdict":"db-above","stop":true,"dbExcess":859,"possiblePrefetchWrites":83}
+{"since":"2026-12-13T07:40:06Z","per":[{"dir":"afldb-i388-p5-kit","logging":41,"rscPrefetch":0},{"dir":"afldb-i388-p5-kit","logging":818,"rscPrefetch":169},{"dir":"afldb-i388-p5-cand-20261213T1855Z","logging":410,"rscPrefetch":83}],"total":{"logging":1269,"rscPrefetch":252,"loggingAnswered":1269}}
+2026-12-13T22:34:22Z untagged/health/references: "untaggedSince":{"total":0,"nullTag":0,"otherTag":0} healthSince="healthSince":0 tagged="tagged":1269
+{"at":"2026-12-13T22:34:22.628Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+2026-12-13T22:34:22Z M4P-B DONE (p8sd final)
+2026-12-13T22:36:19Z NOTE-LINES START 2026-12-13T22:36:19Z
+2026-12-13T22:36:24Z assert sd: -> OK
+2026-12-13T22:36:39Z note-lines: note-lines sdYp done: 12 records -> /mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/p5/out/m4p/note-lines.json EXIT=0 2026-12-13T22:36:39Z 
+VERIFY nl: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+2026-12-13T22:36:44Z listeners 389x: 0
+2026-12-13T22:36:44Z M4P-C DONE
+2026-12-13T22:37:06Z NOTE-LINES START 2026-12-13T22:37:06Z
+2026-12-13T22:37:10Z assert sd: -> OK
+2026-12-13T22:37:45Z note-lines: note-lines sdYp done: 48 records -> /mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/p5/out/m4p/note-lines.json EXIT=0 2026-12-13T22:37:45Z 
+VERIFY nl: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+2026-12-13T22:37:49Z listeners 389x: 0
+2026-12-13T22:37:49Z M4P-C DONE
+2026-12-13T22:38:00Z NOTE-LINES START 2026-12-13T22:38:00Z
+2026-12-13T22:38:05Z assert sd: -> OK
+2026-12-13T22:38:39Z note-lines: note-lines sdYp done: 48 records -> /mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/p5/out/m4p/note-lines.json EXIT=0 2026-12-13T22:38:39Z 
+VERIFY nl: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+2026-12-13T22:38:44Z listeners 389x: 0
+2026-12-13T22:38:44Z M4P-C DONE
+
+## stop logs
+-- stop-restart-st2.log
+stopped group 2613105 (/mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/repo/.next/standalone)
+listener after: 
+stopped group 2613163 (/mnt/ssd/afldb-i388-p5-base-20261213T0925Z/repo/.next/standalone)
+listener after: 
+stopped group 2613317 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+listener after: 
+listener after: 
+
+-- stop-st1.log
+START 2026-12-13T20:57:32Z stop-st1 planned=0 pass=default phase=stop PW_PROJECTS=
+listener after: 
+listener after: 
+stopped group 2612463 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+stopped straggler 2612463 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-13T20:57:44Z
+
+-- stop-st2.log
+START 2026-12-13T21:02:17Z stop-st2 planned=0 pass=default phase=stop PW_PROJECTS=
+stopped group 2616320 (/mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/repo/.next/standalone)
+listener after: 
+stopped group 2616425 (/mnt/ssd/afldb-i388-p5-base-20261213T0925Z/repo/.next/standalone)
+listener after: 
+stopped group 2616526 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-13T21:02:30Z
+
+-- stop-final.log
+listener after: 
+listener after: 
+stopped group 2619819 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+stopped group 2690758 (/mnt/ssd/afldb-i388-p5-fr-20261213T0925Z/repo/.next/standalone)
+listener after: 
+stopped group 2690866 (/mnt/ssd/afldb-i388-p5-ca-20261213T0925Z/repo/.next/standalone)
+listener after: 
+
+-- stop-final2.log
+listener after: 
+listener after: 
+listener after: 
+listener after: 
+listener after: 

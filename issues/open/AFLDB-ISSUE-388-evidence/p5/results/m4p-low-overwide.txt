@@ -1,0 +1,311 @@
+# decision 1 / V-VR-07 LOW register: every overWide entry (P9 item.overWide + overWideAll; P4 audit.overWide), grouped over schemes, then the full per-scheme list
+# ISSUE-388 P5 run 15.13 M4 at Y' (commit 67f42a150679d85261fdfdd3990b44beaa2ae296; base 0c75e90b; FR and CA kept at Y 45a026e4), DEV-host loopback, stamps 20261213T1855Z (cand, sd) and 20261213T0925Z (base, fr, ca), window start 2026-12-13T20:57:15Z (host clock, UTC)
+
+## GROUPED (light and dark merged where identical)
+123 grouped rows from 176 entries
+stats-desk (P9) | ms-example-1 | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-1 | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-2 | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-2 | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-3 | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-3 | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-4 | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-example-4 | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-filtered | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-filtered | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-notice | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-notice | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-two-clubs | 360 | 0:ds:results | col 7 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | ms-two-clubs | 360 | 0:ds:results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-default | 360 | 0:ds:players | col 1 | 333 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-default | 390 | 0:ds:players | col 1 | 333 px | win 212 px | schemes dark+light
+stats-desk (P9) | players-page-2 | 360 | 0:ds:players | col 1 | 266 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-page-2 | 390 | 0:ds:players | col 1 | 266 px | win 212 px | schemes dark+light
+stats-desk (P9) | players-name-smith | 360 | 0:ds:players | col 1 | 267 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-name-smith | 390 | 0:ds:players | col 1 | 267 px | win 212 px | schemes dark+light
+stats-desk (P9) | players-games-min-300 | 360 | 0:ds:players | col 1 | 333 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-games-min-300 | 390 | 0:ds:players | col 1 | 333 px | win 212 px | schemes dark+light
+stats-desk (P9) | players-club-season | 360 | 0:ds:players | col 1 | 380 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-club-season | 390 | 0:ds:players | col 1 | 380 px | win 212 px | schemes dark+light
+stats-desk (P9) | players-filter-error | 360 | 0:ds:players | col 1 | 333 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-filter-error | 390 | 0:ds:players | col 1 | 333 px | win 212 px | schemes dark+light
+stats-desk (P9) | players-sort-brownlow-asc | 360 | 0:ds:players | col 1 | 413 px | win 182 px | schemes dark+light
+stats-desk (P9) | players-sort-brownlow-asc | 390 | 0:ds:players | col 1 | 413 px | win 212 px | schemes dark+light
+stats-desk (P9) | compare-pre1965 | 360 | 1:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | compare-modern | 360 | 2:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | compare-modern-teammates | 360 | 2:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | compare-modern-opponents | 360 | 2:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | compare-modern-per-game | 360 | 2:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | compare-modern-best | 360 | 2:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | compare-no-honours | 360 | 2:ds:match-by-match | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P9) | nl-coach-record | 360 | 0:ds:players | col 1 | 238 px | win 182 px | schemes dark+light
+stats-desk (P9) | nl-coach-record | 390 | 0:ds:players | col 1 | 238 px | win 212 px | schemes dark+light
+stats-desk (P9) | aflw-results-players | 360 | 0:ds:aflw-players | col 1 | 221 px | win 182 px | schemes dark+light
+stats-desk (P9) | aflw-results-players | 390 | 0:ds:aflw-players | col 1 | 221 px | win 212 px | schemes dark+light
+stats-desk (P4 sdYp) | compare-modern | 360 | r3:Match by match, shared matches | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P4 sdYp) | compare-pre1965 | 360 | r2:Match by match, shared matches | col 2 | 186 px | win 182 px | schemes dark+light
+stats-desk (P4 sdYp) | players-default | 360 | r1:Players, career totals | col 1 | 333 px | win 182 px | schemes dark+light
+stats-desk (P4 sdYp) | players-default | 390 | r1:Players, career totals | col 1 | 333 px | win 212 px | schemes dark+light
+stats-desk (P4 sdYp) | ms-example-1 | 360 | r1:Match search results | col 4 | 204 px | win 182 px | schemes dark+light
+stats-desk (P4 sdYp) | ms-example-1 | 360 | r1:Match search results | col 7 | 186 px | win 182 px | schemes dark+light
+footy-record (P4 frY) | players-default | 360 | r1:Players | col 1 | 323 px | win 180 px | schemes dark+light
+footy-record (P4 frY) | players-default | 390 | r1:Players | col 1 | 323 px | win 210 px | schemes dark+light
+club-archive (P4 caY) | compare-modern | 360 | r3:Match by match | col 2 | 204.59 px | win 177.41 px | schemes dark+light
+club-archive (P4 caY) | compare-pre1965 | 360 | r2:Match by match | col 2 | 204.59 px | win 177.41 px | schemes dark+light
+club-archive (P4 caY) | players-default | 360 | r1:Players | col 1 | 367.59 px | win 167.41 px | schemes dark+light
+club-archive (P4 caY) | players-default | 390 | r1:Players | col 1 | 367.59 px | win 197.41 px | schemes dark+light
+club-archive (P4 caY) | ms-example-1 | 360 | r1:Match search results | col 4 | 255.59 px | win 205.41 px | schemes dark+light
+club-archive (P4 caY) | ms-example-1 | 390 | r1:Match search results | col 4 | 255.59 px | win 235.41 px | schemes dark+light
+  ms-example-1 | 360 | light | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-example-1 | 390 | light | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-example-1 | 360 | dark | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-example-1 | 390 | dark | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-example-2 | 360 | light | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-example-2 | 390 | light | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-example-2 | 360 | dark | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-example-2 | 390 | dark | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-example-3 | 360 | light | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-example-3 | 390 | light | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-example-3 | 360 | dark | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-example-3 | 390 | dark | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-example-4 | 360 | light | col 3 | 128/182 |  |  | schemes region 0:results
+  ms-example-4 | 390 | light | col 3 | 128/212 |  |  | schemes region 0:results
+  ms-example-4 | 360 | dark | col 3 | 128/182 |  |  | schemes region 0:results
+  ms-example-4 | 390 | dark | col 3 | 128/212 |  |  | schemes region 0:results
+  ms-filtered | 360 | light | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-filtered | 390 | light | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-filtered | 360 | dark | col 3 | 131/182 |  |  | schemes region 0:results
+  ms-filtered | 390 | dark | col 3 | 131/212 |  |  | schemes region 0:results
+  ms-notice | 360 | light | col 3 | 128/182 |  |  | schemes region 0:results
+  ms-notice | 390 | light | col 3 | 128/212 |  |  | schemes region 0:results
+  ms-notice | 360 | dark | col 3 | 128/182 |  |  | schemes region 0:results
+  ms-notice | 390 | dark | col 3 | 128/212 |  |  | schemes region 0:results
+  ms-two-clubs | 360 | light | col 3 | 99/182 |  |  | schemes region 0:results
+  ms-two-clubs | 390 | light | col 3 | 99/212 |  |  | schemes region 0:results
+  ms-two-clubs | 360 | dark | col 3 | 99/182 |  |  | schemes region 0:results
+  ms-two-clubs | 390 | dark | col 3 | 99/212 |  |  | schemes region 0:results
+  players-page-268-null-clubs | 360 | light | col 3 | 77.89/182 |  |  | schemes region 0:players
+  players-page-268-null-clubs | 360 | dark | col 3 | 77.89/182 |  |  | schemes region 0:players
+  players-club-season | 360 | light | col 3 | 77.89/182 |  |  | schemes region 0:players
+  players-club-season | 390 | light | col 3 | 77.89/212 |  |  | schemes region 0:players
+  players-club-season | 360 | dark | col 3 | 77.89/182 |  |  | schemes region 0:players
+  players-club-season | 390 | dark | col 3 | 77.89/212 |  |  | schemes region 0:players
+  players-sort-brownlow-asc | 360 | light | col 3 | 77.89/182 |  |  | schemes region 0:players
+  players-sort-brownlow-asc | 390 | light | col 3 | 77.89/212 |  |  | schemes region 0:players
+  players-sort-brownlow-asc | 360 | dark | col 3 | 77.89/182 |  |  | schemes region 0:players
+  players-sort-brownlow-asc | 390 | dark | col 3 | 77.89/212 |  |  | schemes region 0:players
+  compare-pre1965 | 360 | light | col 4 | 89.33/182 |  |  | schemes region 1:match-by-match
+  compare-pre1965 | 360 | dark | col 4 | 89.33/182 |  |  | schemes region 1:match-by-match
+  compare-modern | 360 | light | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern | 390 | light | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern | 360 | dark | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern | 390 | dark | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-teammates | 360 | light | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-teammates | 390 | light | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-teammates | 360 | dark | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-teammates | 390 | dark | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-opponents | 360 | light | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-opponents | 390 | light | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-opponents | 360 | dark | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-opponents | 390 | dark | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-per-game | 360 | light | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-per-game | 390 | light | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-per-game | 360 | dark | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-per-game | 390 | dark | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-best | 360 | light | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-best | 390 | light | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-modern-best | 360 | dark | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-modern-best | 390 | dark | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-no-honours | 360 | light | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-no-honours | 390 | light | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  compare-no-honours | 360 | dark | col 4 | 140.2/182 |  |  | schemes region 2:match-by-match
+  compare-no-honours | 390 | dark | col 4 | 140.2/212 |  |  | schemes region 2:match-by-match
+  venue-mcg-p1 | 360 | light | col 2 | 131/182 |  |  | schemes region 0:match-history
+  venue-mcg-p1 | 360 | dark | col 2 | 131/182 |  |  | schemes region 0:match-history
+  venue-mcg-p2 | 360 | light | col 2 | 131/182 |  |  | schemes region 0:match-history
+  venue-mcg-p2 | 360 | dark | col 2 | 131/182 |  |  | schemes region 0:match-history
+  nl-coach-record | 360 | light | col 2 | 91.33/184 |  |  | schemes region 1:nl-answer
+  nl-coach-record | 360 | dark | col 2 | 91.33/184 |  |  | schemes region 1:nl-answer
+
+
+## FULL (from bf8.cjs)
+## LOW_OVERWIDE (decision 1 / V-VR-07): design | instance | width | scheme | region | column index | column width | window
+stats-desk (P9) | ms-example-1 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-1 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-1 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-1 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | players-default | 360 | light | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-default | 390 | light | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-default | 360 | dark | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-default | 390 | dark | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-page-2 | 360 | light | 0:ds:players | col 1 | 266 px | win 182 px
+stats-desk (P9) | players-page-2 | 390 | light | 0:ds:players | col 1 | 266 px | win 212 px
+stats-desk (P9) | players-page-2 | 360 | dark | 0:ds:players | col 1 | 266 px | win 182 px
+stats-desk (P9) | players-page-2 | 390 | dark | 0:ds:players | col 1 | 266 px | win 212 px
+stats-desk (P9) | players-name-smith | 360 | light | 0:ds:players | col 1 | 267 px | win 182 px
+stats-desk (P9) | players-name-smith | 390 | light | 0:ds:players | col 1 | 267 px | win 212 px
+stats-desk (P9) | players-name-smith | 360 | dark | 0:ds:players | col 1 | 267 px | win 182 px
+stats-desk (P9) | players-name-smith | 390 | dark | 0:ds:players | col 1 | 267 px | win 212 px
+stats-desk (P9) | players-games-min-300 | 360 | light | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-games-min-300 | 390 | light | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-games-min-300 | 360 | dark | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-games-min-300 | 390 | dark | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-club-season | 360 | light | 0:ds:players | col 1 | 380 px | win 182 px
+stats-desk (P9) | players-club-season | 390 | light | 0:ds:players | col 1 | 380 px | win 212 px
+stats-desk (P9) | players-club-season | 360 | dark | 0:ds:players | col 1 | 380 px | win 182 px
+stats-desk (P9) | players-club-season | 390 | dark | 0:ds:players | col 1 | 380 px | win 212 px
+stats-desk (P9) | players-filter-error | 360 | light | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-filter-error | 390 | light | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-filter-error | 360 | dark | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-filter-error | 390 | dark | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-sort-brownlow-asc | 360 | light | 0:ds:players | col 1 | 413 px | win 182 px
+stats-desk (P9) | players-sort-brownlow-asc | 390 | light | 0:ds:players | col 1 | 413 px | win 212 px
+stats-desk (P9) | players-sort-brownlow-asc | 360 | dark | 0:ds:players | col 1 | 413 px | win 182 px
+stats-desk (P9) | players-sort-brownlow-asc | 390 | dark | 0:ds:players | col 1 | 413 px | win 212 px
+stats-desk (P9) | compare-pre1965 | 360 | light | 1:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-pre1965 | 360 | dark | 1:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-teammates | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-teammates | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-opponents | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-opponents | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-per-game | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-per-game | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-best | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-best | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-no-honours | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-no-honours | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | nl-coach-record | 360 | light | 0:ds:players | col 1 | 238 px | win 182 px
+stats-desk (P9) | nl-coach-record | 390 | light | 0:ds:players | col 1 | 238 px | win 212 px
+stats-desk (P9) | nl-coach-record | 360 | dark | 0:ds:players | col 1 | 238 px | win 182 px
+stats-desk (P9) | nl-coach-record | 390 | dark | 0:ds:players | col 1 | 238 px | win 212 px
+stats-desk (P9) | aflw-results-players | 360 | light | 0:ds:aflw-players | col 1 | 221 px | win 182 px
+stats-desk (P9) | aflw-results-players | 390 | light | 0:ds:aflw-players | col 1 | 221 px | win 212 px
+stats-desk (P9) | aflw-results-players | 360 | dark | 0:ds:aflw-players | col 1 | 221 px | win 182 px
+stats-desk (P9) | aflw-results-players | 390 | dark | 0:ds:aflw-players | col 1 | 221 px | win 212 px
+stats-desk (P4 sdYp) | compare-modern | 360 | light | r3:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | compare-modern | 360 | dark | r3:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | compare-pre1965 | 360 | light | r2:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | compare-pre1965 | 360 | dark | r2:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 360 | light | r1:Players, career totals | col 1 | 333 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 360 | dark | r1:Players, career totals | col 1 | 333 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 390 | light | r1:Players, career totals | col 1 | 333 px | win 212 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 390 | dark | r1:Players, career totals | col 1 | 333 px | win 212 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | light | r1:Match search results | col 4 | 204 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | light | r1:Match search results | col 7 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | dark | r1:Match search results | col 4 | 204 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | dark | r1:Match search results | col 7 | 186 px | win 182 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 360 | light | r1:Players | col 1 | 323 px | win 180 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 360 | dark | r1:Players | col 1 | 323 px | win 180 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 390 | light | r1:Players | col 1 | 323 px | win 210 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 390 | dark | r1:Players | col 1 | 323 px | win 210 px | states 0/mid/max
+club-archive (P4 caY) | compare-modern | 360 | light | r3:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | compare-modern | 360 | dark | r3:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | compare-pre1965 | 360 | light | r2:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | compare-pre1965 | 360 | dark | r2:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 360 | light | r1:Players | col 1 | 367.59 px | win 167.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 360 | dark | r1:Players | col 1 | 367.59 px | win 167.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 390 | light | r1:Players | col 1 | 367.59 px | win 197.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 390 | dark | r1:Players | col 1 | 367.59 px | win 197.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 360 | light | r1:Match search results | col 4 | 255.59 px | win 205.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 360 | dark | r1:Match search results | col 4 | 255.59 px | win 205.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 390 | light | r1:Match search results | col 4 | 255.59 px | win 235.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 390 | dark | r1:Match search results | col 4 | 255.59 px | win 235.41 px | states 0/mid/max
+LOW entries: 106 (P9 78; P4 sd 12, fr 4, ca 12)
+P9 sampling straddles (not LOW, listed apart): 70
+  ms-example-1 | 360 | light | region 0:results | col 3 | 131/182
+  ms-example-1 | 390 | light | region 0:results | col 3 | 131/212
+  ms-example-1 | 360 | dark | region 0:results | col 3 | 131/182
+  ms-example-1 | 390 | dark | region 0:results | col 3 | 131/212
+  ms-example-2 | 360 | light | region 0:results | col 3 | 131/182
+  ms-example-2 | 390 | light | region 0:results | col 3 | 131/212
+  ms-example-2 | 360 | dark | region 0:results | col 3 | 131/182
+  ms-example-2 | 390 | dark | region 0:results | col 3 | 131/212
+  ms-example-3 | 360 | light | region 0:results | col 3 | 131/182
+  ms-example-3 | 390 | light | region 0:results | col 3 | 131/212
+  ms-example-3 | 360 | dark | region 0:results | col 3 | 131/182
+  ms-example-3 | 390 | dark | region 0:results | col 3 | 131/212
+  ms-example-4 | 360 | light | region 0:results | col 3 | 128/182
+  ms-example-4 | 390 | light | region 0:results | col 3 | 128/212
+  ms-example-4 | 360 | dark | region 0:results | col 3 | 128/182
+  ms-example-4 | 390 | dark | region 0:results | col 3 | 128/212
+  ms-filtered | 360 | light | region 0:results | col 3 | 131/182
+  ms-filtered | 390 | light | region 0:results | col 3 | 131/212
+  ms-filtered | 360 | dark | region 0:results | col 3 | 131/182
+  ms-filtered | 390 | dark | region 0:results | col 3 | 131/212
+  ms-notice | 360 | light | region 0:results | col 3 | 128/182
+  ms-notice | 390 | light | region 0:results | col 3 | 128/212
+  ms-notice | 360 | dark | region 0:results | col 3 | 128/182
+  ms-notice | 390 | dark | region 0:results | col 3 | 128/212
+  ms-two-clubs | 360 | light | region 0:results | col 3 | 99/182
+  ms-two-clubs | 390 | light | region 0:results | col 3 | 99/212
+  ms-two-clubs | 360 | dark | region 0:results | col 3 | 99/182
+  ms-two-clubs | 390 | dark | region 0:results | col 3 | 99/212
+  players-page-268-null-clubs | 360 | light | region 0:players | col 3 | 77.89/182
+  players-page-268-null-clubs | 360 | dark | region 0:players | col 3 | 77.89/182
+  players-club-season | 360 | light | region 0:players | col 3 | 77.89/182
+  players-club-season | 390 | light | region 0:players | col 3 | 77.89/212
+  players-club-season | 360 | dark | region 0:players | col 3 | 77.89/182
+  players-club-season | 390 | dark | region 0:players | col 3 | 77.89/212
+  players-sort-brownlow-asc | 360 | light | region 0:players | col 3 | 77.89/182
+  players-sort-brownlow-asc | 390 | light | region 0:players | col 3 | 77.89/212
+  players-sort-brownlow-asc | 360 | dark | region 0:players | col 3 | 77.89/182
+  players-sort-brownlow-asc | 390 | dark | region 0:players | col 3 | 77.89/212
+  compare-pre1965 | 360 | light | region 1:match-by-match | col 4 | 89.33/182
+  compare-pre1965 | 360 | dark | region 1:match-by-match | col 4 | 89.33/182
+  compare-modern | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-teammates | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-teammates | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-teammates | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-teammates | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-opponents | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-opponents | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-opponents | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-opponents | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-per-game | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-per-game | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-per-game | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-per-game | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-best | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-best | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-best | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-best | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-no-honours | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-no-honours | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-no-honours | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-no-honours | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  venue-mcg-p1 | 360 | light | region 0:match-history | col 2 | 131/182
+  venue-mcg-p1 | 360 | dark | region 0:match-history | col 2 | 131/182
+  venue-mcg-p2 | 360 | light | region 0:match-history | col 2 | 131/182
+  venue-mcg-p2 | 360 | dark | region 0:match-history | col 2 | 131/182
+  nl-coach-record | 360 | light | region 1:nl-answer | col 2 | 91.33/184
+  nl-coach-record | 360 | dark | region 1:nl-answer | col 2 | 91.33/184
+

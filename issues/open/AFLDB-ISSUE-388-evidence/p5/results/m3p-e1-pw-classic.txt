@@ -1,0 +1,17 @@
+== pw-classic-cand.log
+Running 30 tests using 1 worker
+  24 skipped
+  6 passed (31.8m)
+== pw-classic-base.log
+Running 30 tests using 1 worker
+  24 skipped
+  6 passed (31.3m)
+== pw-classic-nr.log
+Running 51 tests using 1 worker
+  47 skipped
+  4 passed (6.9m)
+== host pass log tail
+  47 skipped
+  4 passed (6.9m)
+EXIT=0
+2026-12-13T20:23:31Z

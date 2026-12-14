@@ -1,0 +1,111 @@
+# after-siren (nl-after-siren-event) P9 instance, both schemes, controls and row heights, wrap isolation, non-PASS P9 instances, synthetic P9s/P9n (siren7.cjs)
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+== P9|nl-after-siren-event|light: PASS {viewport=PASS,mq=PASS,pageOverflow=PASS,pinLeft=PASS,pinAlpha=PASS,pinBg=PASS,pinEdge=PASS,pinWindow=PASS,pinHead=PASS,pinHit=PASS,identityVisible=PASS,seasonRound=PASS,columnsAll=PASS,wrapWidth=PASS,wrapInside=PASS,wrapNoScroll=PASS,wrapNoEllipsis=PASS,wrapVisible=PASS,controlN=PASS,controlWrap=PASS,noSticky=PASS,rowHeaderWrap=N/A,wrapNone=PASS} (merged over widths; any FAIL would show here)
+  w=360 K=2 N=241.02 max=593 clientWidth=328 playerCell=144 | samples 6: pinLeft PASS (max |left-expected| 0) | s>=N set 4 identityVisible n/a (pin reachable) | alpha true bgEq true edge true window 184/184/184/184 hit true
+     partlyOutside: {"cellW":144,"N":241.02,"cw":328,"hiddenAtS0":57.02,"sRange":"0 <= s < 57.02","observedAtS0":true} | columns seen {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true} (sweep 61) | col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":160,"6":109}
+     wrap: head "What happened" cell width 160..160 (bad 0) head 160 sStar 485 n 62 notWhole 0 notHit 0 scrollsInside 0 ellipsis 0 overflowNotVisible 0 whiteSpace ["normal"] textOverflow ["clip"] tallest 59 rowHeights {"n":62,"min":59,"max":59}
+     controls: {"n":{"label":"SYNTHETIC: the Item N pin rules deleted through the CSSOM, then put back","deleted":1,"restored":1,"selectors":[".site-design.ds-root.ds-stats-desk[data-site-design=\"stats-desk\"] .ds-page[data-ds-page=\"search\"] .ds-p5-nl .table-wrap table:has(> tbody > tr > td.wide:first-c"],"disabledPinLeft":"FAIL","restoredPinLeft":"PASS"},"wrap":{"label":"SYNTHETIC: the wrap rule deleted through the CSSOM, then put back","deleted":1,"restored":1,"selectors":[".site-design.ds-root.ds-stats-desk[data-site-design=\"stats-desk\"] .ds-page[data-ds-page=\"search\"] .ds-p5-nl .table-wrap tbody > tr > td.wide:nth-child(3) ~ td:n"],"disabledWidth":{"widthMin":269,"widthMax":269,"verdict":"FAIL","tallest":59,"rowHeights":{"n":62,"min":38,"max":59,"distinct":[38,59]}},"restoredWidth":{"widthMin":160,"widthMax":160,"verdict":"PASS","tallest":59,"rowHeights":{"n":62,"min":59,"max":59,"distinct":[59]}}}}
+     shots: 4
+  w=390 K=2 N=241.02 max=563 clientWidth=358 playerCell=144 | samples 6: pinLeft PASS (max |left-expected| 0) | s>=N set 4 identityVisible n/a (pin reachable) | alpha true bgEq true edge true window 214/214/214/214 hit true
+     partlyOutside: {"cellW":144,"N":241.02,"cw":358,"hiddenAtS0":27.02,"sRange":"0 <= s < 27.02","observedAtS0":true} | columns seen {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true} (sweep 58) | col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":160,"6":109}
+     wrap: head "What happened" cell width 160..160 (bad 0) head 160 sStar 455 n 62 notWhole 0 notHit 0 scrollsInside 0 ellipsis 0 overflowNotVisible 0 whiteSpace ["normal"] textOverflow ["clip"] tallest 59 rowHeights {"n":62,"min":59,"max":59}
+     shots: 4
+  w=760 K=2 N=241.02 max=193 clientWidth=728 playerCell=144 | samples 6: pinLeft PASS (max |left-expected| 0) | s>=N set 0 EMPTY (max+1 < N: six pin verdicts N/A when identityVisible PASS) identityVisible PASS
+     partlyOutside: {"cellW":144,"N":241.02,"cw":728,"hiddenAtS0":0,"sRange":"none","observedAtS0":false} | columns seen {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true} (sweep 21) | col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":160,"6":109}
+     wrap: head "What happened" cell width 160..160 (bad 0) head 160 sStar 85 n 62 notWhole 0 notHit 0 scrollsInside 0 ellipsis 0 overflowNotVisible 0 whiteSpace ["normal"] textOverflow ["clip"] tallest 59 rowHeights {"n":62,"min":59,"max":59}
+  761: no siren item (wide regions 1); mq=false docOverflow={"sw":761,"iw":761,"over":false}
+  834: no siren item (wide regions 1); mq=false docOverflow={"sw":834,"iw":834,"over":false}
+  1440: no siren item (wide regions 1); mq=false docOverflow={"sw":1440,"iw":1440,"over":false}
+== P9|nl-after-siren-event|dark: PASS {viewport=PASS,mq=PASS,pageOverflow=PASS,pinLeft=PASS,pinAlpha=PASS,pinBg=PASS,pinEdge=PASS,pinWindow=PASS,pinHead=PASS,pinHit=PASS,identityVisible=PASS,seasonRound=PASS,columnsAll=PASS,wrapWidth=PASS,wrapInside=PASS,wrapNoScroll=PASS,wrapNoEllipsis=PASS,wrapVisible=PASS,controlN=PASS,controlWrap=PASS,noSticky=PASS,rowHeaderWrap=N/A,wrapNone=PASS} (merged over widths; any FAIL would show here)
+  w=360 K=2 N=241.02 max=593 clientWidth=328 playerCell=144 | samples 6: pinLeft PASS (max |left-expected| 0) | s>=N set 4 identityVisible n/a (pin reachable) | alpha true bgEq true edge true window 184/184/184/184 hit true
+     partlyOutside: {"cellW":144,"N":241.02,"cw":328,"hiddenAtS0":57.02,"sRange":"0 <= s < 57.02","observedAtS0":true} | columns seen {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true} (sweep 61) | col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":160,"6":109}
+     wrap: head "What happened" cell width 160..160 (bad 0) head 160 sStar 485 n 62 notWhole 0 notHit 0 scrollsInside 0 ellipsis 0 overflowNotVisible 0 whiteSpace ["normal"] textOverflow ["clip"] tallest 59 rowHeights {"n":62,"min":59,"max":59}
+     controls: {"n":{"label":"SYNTHETIC: the Item N pin rules deleted through the CSSOM, then put back","deleted":1,"restored":1,"selectors":[".site-design.ds-root.ds-stats-desk[data-site-design=\"stats-desk\"] .ds-page[data-ds-page=\"search\"] .ds-p5-nl .table-wrap table:has(> tbody > tr > td.wide:first-c"],"disabledPinLeft":"FAIL","restoredPinLeft":"PASS"},"wrap":{"label":"SYNTHETIC: the wrap rule deleted through the CSSOM, then put back","deleted":1,"restored":1,"selectors":[".site-design.ds-root.ds-stats-desk[data-site-design=\"stats-desk\"] .ds-page[data-ds-page=\"search\"] .ds-p5-nl .table-wrap tbody > tr > td.wide:nth-child(3) ~ td:n"],"disabledWidth":{"widthMin":269,"widthMax":269,"verdict":"FAIL","tallest":59,"rowHeights":{"n":62,"min":38,"max":59,"distinct":[38,59]}},"restoredWidth":{"widthMin":160,"widthMax":160,"verdict":"PASS","tallest":59,"rowHeights":{"n":62,"min":59,"max":59,"distinct":[59]}}}}
+     shots: 4
+  w=390 K=2 N=241.02 max=563 clientWidth=358 playerCell=144 | samples 6: pinLeft PASS (max |left-expected| 0) | s>=N set 4 identityVisible n/a (pin reachable) | alpha true bgEq true edge true window 214/214/214/214 hit true
+     partlyOutside: {"cellW":144,"N":241.02,"cw":358,"hiddenAtS0":27.02,"sRange":"0 <= s < 27.02","observedAtS0":true} | columns seen {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true} (sweep 58) | col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":160,"6":109}
+     wrap: head "What happened" cell width 160..160 (bad 0) head 160 sStar 455 n 62 notWhole 0 notHit 0 scrollsInside 0 ellipsis 0 overflowNotVisible 0 whiteSpace ["normal"] textOverflow ["clip"] tallest 59 rowHeights {"n":62,"min":59,"max":59}
+     shots: 4
+  w=760 K=2 N=241.02 max=193 clientWidth=728 playerCell=144 | samples 6: pinLeft PASS (max |left-expected| 0) | s>=N set 0 EMPTY (max+1 < N: six pin verdicts N/A when identityVisible PASS) identityVisible PASS
+     partlyOutside: {"cellW":144,"N":241.02,"cw":728,"hiddenAtS0":0,"sRange":"none","observedAtS0":false} | columns seen {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true} (sweep 21) | col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":160,"6":109}
+     wrap: head "What happened" cell width 160..160 (bad 0) head 160 sStar 85 n 62 notWhole 0 notHit 0 scrollsInside 0 ellipsis 0 overflowNotVisible 0 whiteSpace ["normal"] textOverflow ["clip"] tallest 59 rowHeights {"n":62,"min":59,"max":59}
+  761: no siren item (wide regions 1); mq=false docOverflow={"sw":761,"iw":761,"over":false}
+  834: no siren item (wide regions 1); mq=false docOverflow={"sw":834,"iw":834,"over":false}
+  1440: no siren item (wide regions 1); mq=false docOverflow={"sw":1440,"iw":1440,"over":false}
+== wrap isolation (390 light, wrap rule disabled vs enabled)
+P9w|nl-player-career-list|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=72 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-player-game|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=15 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-team-aggregate|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=36 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-head-to-head|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=10 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-club-season|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=18 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-coach-record|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=258 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-after-siren-player|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=12 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+P9w|nl-achievement-summary|390|light PASS {stickyIdentical=PASS,boxesIdentical=PASS,restored=PASS} :: cells=42 deletedRules=1 stickyDiff=0 boxDiff=0 structureSame=true
+== P9 per instance (merged over widths): any non-PASS
+instance records 152; non-PASS 54
+  P9|ms-example-1|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-1|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-2|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-2|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-3|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-3|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-4|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-example-4|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-filtered|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-filtered|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-notice|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-notice|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-two-clubs|light FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|ms-two-clubs|dark FAIL {columns=FAIL} failing=360:ds:results:columns ; 390:ds:results:columns
+  P9|players-page-268-null-clubs|light FAIL {columns=FAIL} failing=360:ds:players:columns
+  P9|players-page-268-null-clubs|dark FAIL {columns=FAIL} failing=360:ds:players:columns
+  P9|players-club-season|light FAIL {columns=FAIL} failing=360:ds:players:columns ; 390:ds:players:columns
+  P9|players-club-season|dark FAIL {columns=FAIL} failing=360:ds:players:columns ; 390:ds:players:columns
+  P9|players-sort-brownlow-asc|light FAIL {columns=FAIL} failing=360:ds:players:columns ; 390:ds:players:columns
+  P9|players-sort-brownlow-asc|dark FAIL {columns=FAIL} failing=360:ds:players:columns ; 390:ds:players:columns
+  P9|compare-pre1965|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns
+  P9|compare-pre1965|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns
+  P9|compare-modern|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-teammates|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-teammates|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-opponents|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-opponents|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-per-game|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-per-game|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-best|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-modern-best|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-no-honours|light FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|compare-no-honours|dark FAIL {columns=FAIL} failing=360:ds:match-by-match:columns ; 390:ds:match-by-match:columns
+  P9|venue-mcg-p1|light FAIL {columns=FAIL} failing=360:ds:match-history:columns
+  P9|venue-mcg-p1|dark FAIL {columns=FAIL} failing=360:ds:match-history:columns
+  P9|venue-mcg-p2|light FAIL {columns=FAIL} failing=360:ds:match-history:columns
+  P9|venue-mcg-p2|dark FAIL {columns=FAIL} failing=360:ds:match-history:columns
+  P9|grid-default|light FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-default|dark FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-solved|light FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-solved|dark FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-empty-axis|light FAIL {bgEqual=FAIL,columns=FAIL,board=FAIL,boardWindow=FAIL} failing=360:ds:board:bgEqual ; 360:ds:board:columns ; 360:ds:board:board
+  P9|grid-empty-axis|dark FAIL {bgEqual=FAIL,columns=FAIL,board=FAIL,boardWindow=FAIL} failing=360:ds:board:bgEqual ; 360:ds:board:columns ; 360:ds:board:board
+  P9|grid-drilldown-p2|light FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-drilldown-p2|dark FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|nl-coach-record|light FAIL {columns=FAIL} failing=360:ds:players:columns ; 360:nl:nl-answer:columns ; 390:ds:players:columns
+  P9|nl-coach-record|dark FAIL {columns=FAIL} failing=360:ds:players:columns ; 360:nl:nl-answer:columns ; 390:ds:players:columns
+  P9|aflw-results-players|light FAIL {columns=FAIL} failing=360:ds:aflw-players:columns ; 390:ds:aflw-players:columns
+  P9|aflw-results-players|dark FAIL {columns=FAIL} failing=360:ds:aflw-players:columns ; 390:ds:aflw-players:columns
+  P9|grid-long-row|light FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-long-row|dark FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-long-col|light FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+  P9|grid-long-col|dark FAIL {bgEqual=FAIL} failing=360:ds:board:bgEqual ; 390:ds:board:bgEqual
+== P9s synthetic identity and P9n negative controls
+P9s|players-default|360|light PASS {window120=PASS,identity=PASS,pinned=PASS} :: SYNTHETIC len=30 win=182 pinned=51 pinRight=161 regionRight=343 identityFail=0/1
+P9s|match-16726-bv-full|360|light PASS {window120=PASS,identity=PASS,pinned=PASS} :: SYNTHETIC len=30 win=182 pinned=24 pinRight=161 regionRight=343 identityFail=0/1
+P9s|compare-modern|360|light PASS {window120=PASS,identity=PASS,pinned=PASS} :: SYNTHETIC len=30 win=182 pinned=8 pinRight=161 regionRight=343 identityFail=0/1
+P9s|players-default|360|dark PASS {window120=PASS,identity=PASS,pinned=PASS} :: SYNTHETIC len=30 win=182 pinned=51 pinRight=161 regionRight=343 identityFail=0/1
+P9s|match-16726-bv-full|360|dark PASS {window120=PASS,identity=PASS,pinned=PASS} :: SYNTHETIC len=30 win=182 pinned=24 pinRight=161 regionRight=343 identityFail=0/1
+P9s|compare-modern|360|dark PASS {window120=PASS,identity=PASS,pinned=PASS} :: SYNTHETIC len=30 win=182 pinned=8 pinRight=161 regionRight=343 identityFail=0/1
+P9n|players-default|360|light PASS {baselinePasses=PASS,disabledFails=PASS,restoredPasses=PASS} :: SYNTHETIC cssom-deleteRule deleted=2 baseline={"pin":"PASS","identity":"PASS","ePaint":"PASS"} disabled={"pin":"FAIL","identity":"FAIL","ePaint":"FAIL"} restored={"pin":"PASS","identity":"PASS","ePaint":"PASS"}
+P9n|players-default|360|dark PASS {baselinePasses=PASS,disabledFails=PASS,restoredPasses=PASS} :: SYNTHETIC cssom-deleteRule deleted=2 baseline={"pin":"PASS","identity":"PASS","ePaint":"PASS"} disabled={"pin":"FAIL","identity":"FAIL","ePaint":"FAIL"} restored={"pin":"PASS","identity":"PASS","ePaint":"PASS"}
+P9n|grid-solved|360|light PASS {baselinePasses=PASS,disabledFails=PASS,restoredPasses=PASS} :: SYNTHETIC cssom-deleteRule deleted=2 baseline={"pin":"PASS","identity":"PASS","ePaint":"PASS"} disabled={"pin":"FAIL","identity":"FAIL","ePaint":"FAIL"} restored={"pin":"PASS","identity":"PASS","ePaint":"PASS"}
+P9n|grid-solved|360|dark PASS {baselinePasses=PASS,disabledFails=PASS,restoredPasses=PASS} :: SYNTHETIC cssom-deleteRule deleted=2 baseline={"pin":"PASS","identity":"PASS","ePaint":"PASS"} disabled={"pin":"FAIL","identity":"FAIL","ePaint":"FAIL"} restored={"pin":"PASS","identity":"PASS","ePaint":"PASS"}

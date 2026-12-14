@@ -1,0 +1,86 @@
+== club-archive build ca: 24 page loads, widths 360,390,549,550,680,681, rung bound 549px, reference config "11px today"
+-- box chain club-archive /search 360 light: viewport 360x780; main pad 16/16 (class ds-main); page l=16 w=328; block(ds-ca-enquiry) l=16 w=328 margin 0/0 pad 12/12 border 4/1; form flex wrap=wrap gap=8px; field l=32 w=299 h=48 pad 8/8 border 1/1 font 17px
+   page field: content 281px, ph 11px "Libre Franklin", "Libre Fra ls normal colour rgb(107, 90, 64) contrast 6.26; field h 48; button ["299x48"]
+   header field: content 203px, ph 17px colour rgba(0, 0, 0, 0) contrast 1 transparent=true; h 48; strings "Find a club, person or season" 231px margin -28
+-- box chain club-archive /search 390 light: viewport 390x844; main pad 16/16 (class ds-main); page l=16 w=358; block(ds-ca-enquiry) l=16 w=358 margin 0/0 pad 12/12 border 4/1; form flex wrap=wrap gap=8px; field l=32 w=329 h=48 pad 8/8 border 1/1 font 17px
+   page field: content 311px, ph 11px "Libre Franklin", "Libre Fra ls normal colour rgb(107, 90, 64) contrast 6.26; field h 48; button ["329x48"]
+   header field: content 233px, ph 17px colour rgba(0, 0, 0, 0) contrast 1 transparent=true; h 48; strings "Find a club, person or season" 231px margin 2
+-- strings club-archive /search 360 light (today = 11px today; content 281px; shown placeholder at the time of the read: Se...)
+   Search players, clubs, venues, seasons…                  text    205px  margin: 11:today=76 11:P1=80 11:P1+P2=92 11:P1+P2+P3=124 11:P1+P2+P3m=104 12:P4=51 12:P4+P1=55 12:P4+P1+P2=67 12:P4+P1+P2+P3=99 12:P4+P1+P2+P3m=79
+   Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin text    300px  margin: 11:today=-19 11:P1=-15 11:P1+P2=-3 11:P1+P2+P3=29 11:P1+P2+P3m=9 12:P4=-50 12:P4+P1=-46 12:P4+P1+P2=-34 12:P4+P1+P2+P3=-2 12:P4+P1+P2+P3m=-22
+   Try “Carlton vs Collingwood 1970”, “Round 5 1989”…       text    274px  margin: 11:today=7 11:P1=11 11:P1+P2=23 11:P1+P2+P3=55 11:P1+P2+P3m=35 12:P4=-19 12:P4+P1=-15 12:P4+P1+P2=-3 12:P4+P1+P2+P3=29 12:P4+P1+P2+P3m=9
+   Try “Most career goals”, “Brownlow Medal leaders”…       text    263px  margin: 11:today=18 11:P1=22 11:P1+P2=34 11:P1+P2+P3=66 11:P1+P2+P3m=46 12:P4=-18 12:P4+P1=-14 12:P4+P1+P2=-2 12:P4+P1+P2+P3=30 12:P4+P1+P2+P3m=10
+   Try “Hall of Fame legends”, “1995 Grand Final”…          text    246px  margin: 11:today=35 11:P1=39 11:P1+P2=51 11:P1+P2+P3=83 11:P1+P2+P3m=63 12:P4=9 12:P4+P1=13 12:P4+P1+P2=25 12:P4+P1+P2+P3=57 12:P4+P1+P2+P3m=37
+   Ask “Who won the Brownlow in 2004?”…                     text    211px  margin: 11:today=70 11:P1=74 11:P1+P2=86 11:P1+P2+P3=118 11:P1+P2+P3m=98 12:P4=47 12:P4+P1=51 12:P4+P1+P2=63 12:P4+P1+P2+P3=95 12:P4+P1+P2+P3m=75
+-- strings club-archive /search 390 light (today = 11px today; content 311px; shown placeholder at the time of the read: Search players, club...)
+   Search players, clubs, venues, seasons…                  text    205px  margin: 11:today=106 11:P1=110 11:P1+P2=122 11:P1+P2+P3=154 11:P1+P2+P3m=134 12:P4=81 12:P4+P1=85 12:P4+P1+P2=97 12:P4+P1+P2+P3=129 12:P4+P1+P2+P3m=109
+   Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin text    300px  margin: 11:today=11 11:P1=15 11:P1+P2=27 11:P1+P2+P3=59 11:P1+P2+P3m=39 12:P4=-20 12:P4+P1=-16 12:P4+P1+P2=-4 12:P4+P1+P2+P3=28 12:P4+P1+P2+P3m=8
+   Try “Carlton vs Collingwood 1970”, “Round 5 1989”…       text    274px  margin: 11:today=37 11:P1=41 11:P1+P2=53 11:P1+P2+P3=85 11:P1+P2+P3m=65 12:P4=11 12:P4+P1=15 12:P4+P1+P2=27 12:P4+P1+P2+P3=59 12:P4+P1+P2+P3m=39
+   Try “Most career goals”, “Brownlow Medal leaders”…       text    263px  margin: 11:today=48 11:P1=52 11:P1+P2=64 11:P1+P2+P3=96 11:P1+P2+P3m=76 12:P4=12 12:P4+P1=16 12:P4+P1+P2=28 12:P4+P1+P2+P3=60 12:P4+P1+P2+P3m=40
+   Try “Hall of Fame legends”, “1995 Grand Final”…          text    246px  margin: 11:today=65 11:P1=69 11:P1+P2=81 11:P1+P2+P3=113 11:P1+P2+P3m=93 12:P4=39 12:P4+P1=43 12:P4+P1+P2=55 12:P4+P1+P2+P3=87 12:P4+P1+P2+P3m=67
+   Ask “Who won the Brownlow in 2004?”…                     text    211px  margin: 11:today=100 11:P1=104 11:P1+P2=116 11:P1+P2+P3=148 11:P1+P2+P3m=128 12:P4=77 12:P4+P1=81 12:P4+P1+P2=93 12:P4+P1+P2+P3=125 12:P4+P1+P2+P3m=105
+-- strings club-archive /search?scope=aflw 360 light (today = 11px today; content 281px; shown placeholder at the time of the read: Search AFLW players ...)
+   Search AFLW players and clubs…                           text    169px  margin: 11:today=112 11:P1=116 11:P1+P2=128 11:P1+P2+P3=160 11:P1+P2+P3m=140 12:P4=90 12:P4+P1=94 12:P4+P1+P2=106 12:P4+P1+P2+P3=138 12:P4+P1+P2+P3m=118
+   Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…    text    269px  margin: 11:today=12 11:P1=16 11:P1+P2=28 11:P1+P2+P3=60 11:P1+P2+P3m=40 12:P4=-11 12:P4+P1=-7 12:P4+P1+P2=5 12:P4+P1+P2+P3=37 12:P4+P1+P2+P3m=17
+   Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…        text    270px  margin: 11:today=11 11:P1=15 11:P1+P2=27 11:P1+P2+P3=59 11:P1+P2+P3m=39 12:P4=-24 12:P4+P1=-20 12:P4+P1+P2=-8 12:P4+P1+P2+P3=24 12:P4+P1+P2+P3m=4
+   Try “Leading goalkickers”, “2024 AFLW Season”…           text    255px  margin: 11:today=26 11:P1=30 11:P1+P2=42 11:P1+P2+P3=74 11:P1+P2+P3m=54 12:P4=-5 12:P4+P1=-1 12:P4+P1+P2=11 12:P4+P1+P2+P3=43 12:P4+P1+P2+P3m=23
+   Try “Most disposals in AFLW”…                            text    155px  margin: 11:today=126 11:P1=130 11:P1+P2=142 11:P1+P2+P3=174 11:P1+P2+P3m=154 12:P4=107 12:P4+P1=111 12:P4+P1+P2=123 12:P4+P1+P2+P3=155 12:P4+P1+P2+P3m=135
+-- strings club-archive /search?scope=aflw 390 light (today = 11px today; content 311px; shown placeholder at the time of the read: Search AFLW players ...)
+   Search AFLW players and clubs…                           text    169px  margin: 11:today=142 11:P1=146 11:P1+P2=158 11:P1+P2+P3=190 11:P1+P2+P3m=170 12:P4=120 12:P4+P1=124 12:P4+P1+P2=136 12:P4+P1+P2+P3=168 12:P4+P1+P2+P3m=148
+   Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…    text    269px  margin: 11:today=42 11:P1=46 11:P1+P2=58 11:P1+P2+P3=90 11:P1+P2+P3m=70 12:P4=19 12:P4+P1=23 12:P4+P1+P2=35 12:P4+P1+P2+P3=67 12:P4+P1+P2+P3m=47
+   Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…        text    270px  margin: 11:today=41 11:P1=45 11:P1+P2=57 11:P1+P2+P3=89 11:P1+P2+P3m=69 12:P4=6 12:P4+P1=10 12:P4+P1+P2=22 12:P4+P1+P2+P3=54 12:P4+P1+P2+P3m=34
+   Try “Leading goalkickers”, “2024 AFLW Season”…           text    255px  margin: 11:today=56 11:P1=60 11:P1+P2=72 11:P1+P2+P3=104 11:P1+P2+P3m=84 12:P4=25 12:P4+P1=29 12:P4+P1+P2=41 12:P4+P1+P2+P3=73 12:P4+P1+P2+P3m=53
+   Try “Most disposals in AFLW”…                            text    155px  margin: 11:today=156 11:P1=160 11:P1+P2=172 11:P1+P2+P3=204 11:P1+P2+P3m=184 12:P4=137 12:P4+P1=141 12:P4+P1+P2=153 12:P4+P1+P2+P3=185 12:P4+P1+P2+P3m=165
+-- per config: min page margin by width (over both routes and schemes) | header min margin | limits
+   widths: 360/390/549/550/680/681
+   11px today                         page -19/11/169/8/130/9 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 false contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -19 ; AFL 360 dark page margin -19
+   11px P1                            page -15/15/173/8/130/9 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 false contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -15 ; AFL 360 dark page margin -15
+   11px P1+P2                         page -3/27/185/8/130/9 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 false contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -3 ; AFL 360 dark page margin -3
+   11px P1+P2+P3                      page 29/59/218/8/130/9 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: true | font>=12 false contrast true fieldH true buttonBox true inputFont true noOverflow true
+   11px P1+P2+P3m                     page 9/39/198/8/130/9 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: true | font>=12 false contrast true fieldH true buttonBox true inputFont true noOverflow true
+   12px P4                            page -50/-20/138/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -50 ; AFL 360 dark page margin -50 ; AFL 390 light page margin -20 ; AFL 390 dark page margin -20 (+2)
+   12px P4+P1                         page -46/-16/142/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -46 ; AFL 360 dark page margin -46 ; AFL 390 light page margin -16 ; AFL 390 dark page margin -16 (+2)
+   12px P4+P1+P2                      page -34/-4/154/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -34 ; AFL 360 dark page margin -34 ; AFL 390 light page margin -4 ; AFL 390 dark page margin -4 (+2)
+   12px P4+P1+P2+P3                   page -2/28/187/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -2 ; AFL 360 dark page margin -2
+   12px P4+P1+P2+P3m                  page -22/8/167/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -22 ; AFL 360 dark page margin -22
+   ALT spine-0 (on 12px P4+P1+P2+P3)  page -6/24/183/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -6 ; AFL 360 dark page margin -6
+   ALT spine+borders-0                page -5/25/184/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -5 ; AFL 360 dark page margin -5
+   ALT letter-spacing -0.01em         page 4.96/34.96/193.96/145.96/267.96/146.96 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: true | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+   ALT letter-spacing -0.02em         page 11.92/41.92/200.92/152.92/274.92/153.92 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: true | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+   ALT font Libre Caslon Text         page -12/18/177/129/251/130 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -12 ; AFL 360 dark page margin -12
+   ALT font Courier Prime             page -77/-47/112/64/186/65 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: false | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+      first failures: AFL 360 light page margin -77 ; AFL 360 dark page margin -77 ; AFL 390 light page margin -47 ; AFL 390 dark page margin -47 (+4)
+   ALT CSS-drawn fixed text           page -2/28/187/139/261/140 | hdr -28/2/160/161/283/284 | margin>=4 everywhere: true | font>=12 true contrast true fieldH true buttonBox true inputFont true noOverflow true
+-- smallest rung set in sequence [11px today .. 11px P1+P2+P3m] meeting margin>=4 AND every hard limit at every measured width: none within P1-P4
+-- smallest rung set in sequence [12px P4 .. 12px P4+P1+P2+P3m] meeting margin>=4 AND every hard limit at every measured width: none within P1-P4
+-- ALT spine-0 (on 12px P4+P1+P2+P3): allOk=false (margin false, font true, contrast true, fieldH true, btn true) AFL 360 light page margin -6 ; AFL 360 dark page margin -6
+-- ALT spine+borders-0: allOk=false (margin false, font true, contrast true, fieldH true, btn true) AFL 360 light page margin -5 ; AFL 360 dark page margin -5
+-- ALT letter-spacing -0.01em: allOk=true (margin true, font true, contrast true, fieldH true, btn true)
+-- ALT letter-spacing -0.02em: allOk=true (margin true, font true, contrast true, fieldH true, btn true)
+-- ALT font Libre Caslon Text: allOk=false (margin false, font true, contrast true, fieldH true, btn true) AFL 360 light page margin -12 ; AFL 360 dark page margin -12
+-- ALT font Courier Prime: allOk=false (margin false, font true, contrast true, fieldH true, btn true) AFL 360 light page margin -77 ; AFL 360 dark page margin -77
+-- ALT CSS-drawn fixed text: allOk=true (margin true, font true, contrast true, fieldH true, btn true)
+-- header field today (min margin; T = placeholder transparent, label carries the words) by width: 360:-28T 390:2T 549:160T 550:161T 680:283T 681:284T
+-- states (today) by width: populated page field: scrollWidth/clientWidth, caret at end, reach end, last char inside, under button; focused page field margin; placeholder back after clear
+   360 light /search: scroll 494/297 caretAtEnd=true reachEnd=true lastInside=true (-16) underButton=false h=48; focused page min margin -19 activeIsField=true
+   390 light /search: scroll 494/327 caretAtEnd=true reachEnd=true lastInside=true (-16) underButton=false h=48; focused page min margin 11 activeIsField=true
+   549 light /search: scroll 494/485 caretAtEnd=true reachEnd=true lastInside=true (-16) underButton=false h=48; focused page min margin 169 activeIsField=true
+   550 light /search: scroll 494/486 caretAtEnd=true reachEnd=true lastInside=true (-16) underButton=false h=48; focused page min margin 8 activeIsField=true
+   680 light /search: scroll 608/608 caretAtEnd=true reachEnd=true lastInside=true (-130) underButton=false h=48; focused page min margin 130 activeIsField=true
+   681 light /search: scroll 502/495 caretAtEnd=true reachEnd=true lastInside=true (-16) underButton=false h=48; focused page min margin 9 activeIsField=true
+-- populated problems across all 24 loads: 0
+-- focused: fields not active after focus(): 0
+-- scheme read-back mismatches: 0; page overflow today: 0
+-- P3 margin-inline values (field edge to 10px): 360:11px P1+P2+P3=-16px gap L/R 10/7 ; 360:12px P4+P1+P2+P3=-16px gap L/R 10/7 ; 360:ALT spine-0 (on 12px P4+P1+P2+P3)=-12px gap L/R 10/11 ; 360:ALT spine+borders-0=-12px gap L/R 10/10 ; 360:ALT letter-spacing -0.01em=-16px gap L/R 10/7 ; 360:ALT letter-spacing -0.02em=-16px gap L/R 10/7 ; 360:ALT font Libre Caslon Text=-16px gap L/R 10/7 ; 360:ALT font Courier Prime=-16px gap L/R 10/7 ; 360:ALT CSS-drawn fixed text=-16px gap L/R 10/7 ; 390:11px P1+P2+P3=-16px gap L/R 10/7 ; 390:12px P4+P1+P2+P3=-16px gap L/R 10/7 ; 390:ALT spine-0 (on 12px P4+P1+P2+P3)=-12px gap L/R 10/11 ; 390:ALT spine+borders-0=-12px gap L/R 10/10 ; 390:ALT letter-spacing -0.01em=-16px gap L/R 10/7 ; 390:ALT letter-spacing -0.02em=-16px gap L/R 10/7 ; 390:ALT font Libre Caslon Text=-16px gap L/R 10/7 ; 390:ALT font Courier Prime=-16px gap L/R 10/7 ; 390:ALT CSS-drawn fixed text=-16px gap L/R 10/7 ; 549:11px P1+P2+P3=-16.47px gap L/R 10/7 ; 549:12px P4+P1+P2+P3=-16.47px gap L/R 10/7
+-- CSS-drawn fixed text "Search or ask a question" at 12px: AFL 360: text 142px in 329px (margin 187) h 48 vs field 48 ; AFL 390: text 142px in 359px (margin 217) h 48 vs field 48 ; AFL 549: text 142px in 518px (margin 376) h 48 vs field 48 ; AFL 550: text 142px in 470px (margin 328) h 48 vs field 48 ; AFL 680: text 142px in 592px (margin 450) h 48 vs field 48 ; AFL 681: text 142px in 471px (margin 329) h 48 vs field 48 ; AFLW 360: text 142px in 329px (margin 187) h 48 vs field 48 ; AFLW 390: text 142px in 359px (margin 217) h 48 vs field 48 ; AFLW 549: text 142px in 518px (margin 376) h 48 vs field 48 ; AFLW 550: text 142px in 470px (margin 328) h 48 vs field 48 ; AFLW 680: text 142px in 592px (margin 450) h 48 vs field 48 ; AFLW 681: text 142px in 471px (margin 329) h 48 vs field 48

@@ -10,8 +10,9 @@
 //             about:blank page (canvas); ink = a pixel whose colour differs from the band's modal colour by more than INK_THR (max channel difference, of 255); band = the input's content box horizontally, and the text row vertically (the content centre +/- max(6, 0.6 x the placeholder font size) px, so an inset focus ring at the field's edge is never read as ink). inkClear = textAreaRight - inkRight.
 //             REFERENCE extent = the same field with `<field>::-webkit-search-cancel-button { display: none }` injected on that field only. PASS = abs(inkExtent - inkExtentRef) <= 1 and inkClear >= 4.
 //   states    empty, focused, populated (longest string, End), cleared by a pointer click on the cancel button, typed again, Escape with text, the suggestions list (reads only, ledgered).
-// Modes: cause (A: served CSS vs the cancel button hidden, 360 and 390, light, /search and /players), served (B + D: served CSS, the whole matrix, before-set frames), candidate (C: the committed-selector candidate rule injected).
-// Usage: node ph-probe.cjs <repo-with-playwright> <base-url> <out-dir> --mode cause|served|candidate --design <d> --build <label> [--shots <dir>] [--widths a,b] [--routes /a,/b] [--inject <css-file>] [--no-states]
+// Modes: cause (A: served CSS vs the cancel button hidden, 360 and 390, light, /search and /players), served (B + D: served CSS, the whole matrix, before-set frames), candidate (C: the committed-selector candidate rule injected),
+//        popload (N4, R19-388-07: populated on load, /search?q=<an existing p5-nl.json logging query> at 360 and 390, light and dark: a LOGGING load each, planned, tagged, paced and ledgered by the target).
+// Usage: node ph-probe.cjs <repo-with-playwright> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots <dir>] [--widths a,b] [--routes /a,/b] [--inject <css-file>] [--no-states] [--query /search?q=...]
 //        AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory); AFLDB_P5_PLANNED_LOADS and AFLDB_P5_PASS_ID label the loads (this probe makes no logging load).
 // Output: <out-dir>/ph-<mode>-<build>.json and images under --shots. No secret, cookie, DSN or HTML body is written.
 const fs = require('node:fs');
@@ -82,7 +83,7 @@ const shotsDir = flag('--shots') || path.join(outDir || '.', 'shots');
 const WIDTHS_FLAG = (flag('--widths') || '').split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
 const ROUTES_FLAG = (flag('--routes') || '').split(',').map((s) => s.trim()).filter(Boolean);
 const INJECT = flag('--inject') ? fs.readFileSync(flag('--inject'), 'utf8') : ''; const NO_STATES = argv.includes('--no-states');
-if (!repo || !url || !outDir || !['cause', 'served', 'candidate'].includes(mode) || !design) { console.error('usage: node ph-probe.cjs <repo> <base-url> <out-dir> --mode cause|served|candidate --design <d> --build <label> [--shots dir] [--widths a,b] [--routes /a,/b] [--inject css] [--no-states]'); process.exit(2); }
+if (!repo || !url || !outDir || !['cause', 'served', 'candidate', 'popload'].includes(mode) || !design) { console.error('usage: node ph-probe.cjs <repo> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots dir] [--widths a,b] [--routes /a,/b] [--inject css] [--no-states] [--query /search?q=...]'); process.exit(2); }
 const SCHEMES = ['light', 'dark']; const INK_THR = 40; const DSF = 1; const R2 = (n) => Math.round(n * 100) / 100;
 const vpFor = (w) => (w === 390 ? { width: 390, height: 844 } : { width: w, height: w <= 480 ? 780 : 900 });
 const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
@@ -113,8 +114,8 @@ async function mkCtx(vp, scheme) {
   await ctx.addInitScript((t) => { try { localStorage.setItem('afldb-theme', t); } catch { /* storage unavailable */ } }, scheme);
   return ctx;
 }
-async function open(route, vp, scheme, fn) {
-  if (isLoggingSearch(route)) throw new Error(`REFUSE: logging URL ${route.slice(0, 60)}`);
+async function open(route, vp, scheme, fn, allowLogging = false) {
+  if (isLoggingSearch(route) && !allowLogging) throw new Error(`REFUSE: logging URL ${route.slice(0, 60)}`);
   const ctx = await mkCtx(vp, scheme); const page = await ctx.newPage();
   try {
     const resp = await gotoSettled(page, url + route); await sleep(page, 300);
@@ -256,11 +257,39 @@ async function causeLoad(route, w, scheme) {
   });
 }
 
+// N4 (R19-388-07): populated on load. Each field that holds the query is read at rest (unfocused, pointer away), hovered, focused, then emptied (fill('')) and read again. The first character's left is the inner editor's left at scrollLeft 0 (text-align start); the text area's left is read in the empty state (placeholder element left). Not shifted = within 0.5 px.
+const POP_Q = flag('--query') || '/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals';
+const visOf = (c) => { const cc = c.cancel && c.cancel.leftVp !== undefined ? c.cancel : null; return !!cc && c.cancelInLayout && cc.computed.visibility !== 'hidden' && parseFloat(cc.computed.opacity || '1') > 0; };
+async function popLoad(w, scheme) {
+  const vp = vpFor(w);
+  await open(POP_Q, vp, scheme, async ({ page, status, theme, themeOk }) => {
+    const item = { route: POP_Q, width: w, scheme, status, theme, themeOk, viewport: vp, dsf: DSF, fields: [] }; J.items.push(item); const tags = await call(page, 'tag'); item.borderBoxes = tags.map((t) => ({ i: t.i, where: t.where, box: t.box }));
+    for (const t of tags) {
+      const f = { i: t.i, where: t.where, ownPlaceholder: t.placeholder, selector: fieldSel(t.where), selectorMatches: await call(page, 'matches', t.i, fieldSel(t.where)) }; item.fields.push(f);
+      try {
+        const hd = await page.$(`input[data-ph-i="${t.i}"]`); await call(page, 'blur'); await page.mouse.move(1, 1); await sleep(page, 200); const s0 = await call(page, 'state', t.i);
+        f.value = s0.value; f.valueEmpty = s0.valueEmpty; f.placeholderShown = s0.placeholderShown; f.activeAtRest = s0.active; if (s0.valueEmpty) { f.populated = false; continue; } f.populated = true;
+        const rest = await cdpRead(page, t.i); const pop = await call(page, 'pop', t.i); await call(page, 'top'); const rc = await call(page, 'rect', t.i, 8);
+        f.restShot = save(`pop__${design}__${w}__${scheme}__${t.where}${t.i}__rest`, await page.screenshot({ fullPage: true, clip: { x: rc.x, y: rc.y, width: rc.w, height: rc.h }, animations: 'disabled', caret: 'hide' }));
+        f.rest = { ...slim(rest), scrollLeft: pop.scrollLeft, scrollWidth: pop.scrollWidth, clientWidth: pop.clientWidth, cancelVisible: visOf(rest), innerNotOverCancel: rest.cancel && Number.isFinite(rest.cancel.left) && Number.isFinite(rest.innerR) ? rest.innerR <= rest.cancel.left + 0.5 : null };
+        await hd.hover({ position: { x: 24, y: 8 } }); await sleep(page, 250); const hov = await cdpRead(page, t.i); f.hover = { cancelInLayout: hov.cancelInLayout, cancelVisible: visOf(hov), opacity: hov.cancel && hov.cancel.computed ? hov.cancel.computed.opacity : null };
+        await page.mouse.move(1, 1); await hd.focus(); await sleep(page, 400); const foc = await cdpRead(page, t.i); f.focus = { cancelInLayout: foc.cancelInLayout, cancelVisible: visOf(foc), opacity: foc.cancel && foc.cancel.computed ? foc.cancel.computed.opacity : null, innerL: foc.innerL };
+        await hd.fill(''); await sleep(page, 450); await call(page, 'blur'); await sleep(page, 200); const emp = await cdpRead(page, t.i);
+        f.empty = { cancelInLayout: emp.cancelInLayout, innerL: emp.innerL, phL: emp.phL, textAreaLeft: emp.textAreaLeft, textArea: emp.textArea, contentL: emp.contentL };
+        f.firstCharLeft = { innerLPopulated: rest.innerL, textAreaLeftEmpty: emp.textAreaLeft, innerLEmpty: emp.innerL, shift: R2(rest.innerL - emp.textAreaLeft), shiftVsEmptyInner: R2(rest.innerL - emp.innerL), scrollLeft: pop.scrollLeft, withinHalfPx: Math.abs(rest.innerL - emp.textAreaLeft) <= 0.5 && pop.scrollLeft === 0 };
+      } catch (e) { if (e.fatal) throw e; f.error = String(e.message).split('\n')[0].slice(0, 200); }
+    }
+    item.doc = await call(page, 'docOverflow');
+    console.log(`popload ${design} ${w} ${scheme} status=${status} ${item.fields.filter((f) => f.populated).map((f) => `${f.where}${f.i}:len=${f.value.length} inLayout=${f.rest && f.rest.cancelInLayout} visRest=${f.rest && f.rest.cancelVisible} visHover=${f.hover && f.hover.cancelVisible} shift=${f.firstCharLeft && f.firstCharLeft.shift} emptyInLayout=${f.empty && f.empty.cancelInLayout}`).join(' ') || 'NO POPULATED FIELD'} over=${item.doc.over}`);
+  }, true);
+}
+
 // ---- main ------------------------------------------------------------------------------------------------------------------------------------------
 (async () => {
   browser = await chromium.launch(); fs.mkdirSync(outDir, { recursive: true }); dec = await browser.newPage(); await dec.goto('about:blank'); let fatal = null;
   const step = async (label, f) => { if (fatal) return; try { await f(); } catch (e) { const m = String(e && e.message ? e.message : e).split('\n')[0].slice(0, 200); J.notes.push(`STEP ${label}: ${m}`); console.log(`STEP ERROR ${label}: ${m}`); if (e && e.fatal) fatal = m; } };
   if (mode === 'cause') { const widths = WIDTHS_FLAG.length ? WIDTHS_FLAG : [360, 390]; for (const route of ROUTES_FLAG.length ? ROUTES_FLAG : ['/search', '/players']) for (const w of widths) await step(`cause ${route} ${w}`, () => causeLoad(route, w, 'light')); }
+  else if (mode === 'popload') { const widths = WIDTHS_FLAG.length ? WIDTHS_FLAG : [360, 390]; for (const w of widths) for (const s of SCHEMES) await step(`popload ${w} ${s}`, () => popLoad(w, s)); }
   else { const widths = WIDTHS_FLAG.length ? WIDTHS_FLAG : WIDTHS[design]; for (const route of ROUTES_FLAG.length ? ROUTES_FLAG : ROUTES) for (const w of widths) for (const s of SCHEMES) await step(`${mode} ${route} ${w} ${s}`, () => runLoad(route, w, s, mode)); }
   await browser.close(); J.finishedAt = new Date().toISOString(); J.telemetry = target.report(); J.images = images; J.fatal = fatal;
   fs.writeFileSync(path.join(outDir, `ph-${mode}-${build}.json`), JSON.stringify(J, null, 1)); const t = J.telemetry;

@@ -1,0 +1,194 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026). Stamp 20261214T0222Z, DEV-host loopback (ports 3893 fr, 3894 sd, 3895 ca; one single server each, AFLDB_POOL_MAX=3). Served builds at Y'' fe553e80 (base 0c75e90b): sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7 (each asserted before every pass; every earlier BUILD_ID answers 404; anonymous /grid-solver 200; grid_solver.audience stored public).
+Tool: p5/tools/ph-probe.cjs (CDP text area through DOM.describeNode pierce, DOM.getBoxModel content quads; pixel check at device scale factor 1, ink = max-channel difference > 40/255 from the band's modal colour, band = content box x text row; reference = the same field with the cancel button suppressed on that field only). Margin = textArea - textWidth, textArea = min(placeholder element, inner editor); PASS = abs(inkExtent - inkExtentRef) <= 1 and inkClear >= 4.
+FAIL-before = N1 (n1-served-<d>.json: served CSS at Y' 67f42a15, throwaway builds, ph-probe served mode); PASS-after = N4 (n4-served-<d>.json: served CSS at Y'' fe553e80). Same probe, same matrix, same routes and widths; per field, width and scheme: the minimum corrected margin over routes and strings, and the pixel verdict (FAIL if any read FAILs).
+Flips FAIL -> PASS on served CSS: SD page 360 and 501; FR header 360 and 761; CA page 360, 550 and 681 (each both schemes). Home fields unchanged (SD Home 360 -21, FR Home 360 -8.11: not affected by the rule, recorded).
+
+# sd FAIL-before (N1 served Y' 67f42a15) vs PASS-after (N4 served Y'' fe553e80): per field and width and scheme: min margin over routes and strings; pixel verdict (FAIL if any read FAILs)
+-- sd page [affected]
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |       -6  FAIL     |        9  PASS     | FAIL -> PASS (margin +15)
+   360    dark   |       -6  FAIL     |        9  PASS     | FAIL -> PASS (margin +15)
+   390    light  |       24  PASS     |       39  PASS     |  (margin +15)
+   390    dark   |       24  PASS     |       39  PASS     |  (margin +15)
+   500    light  |      134  PASS     |      149  PASS     |  (margin +15)
+   500    dark   |      134  PASS     |      149  PASS     |  (margin +15)
+   501    light  |    -1.59  FAIL     |    13.41  PASS     | FAIL -> PASS (margin +15)
+   501    dark   |    -1.59  FAIL     |    13.41  PASS     | FAIL -> PASS (margin +15)
+   600    light  |    97.41  PASS     |   112.41  PASS     |  (margin +15)
+   600    dark   |    97.41  PASS     |   112.41  PASS     |  (margin +15)
+   601    light  |     17.7  PASS     |     32.7  PASS     |  (margin +15)
+   601    dark   |     17.7  PASS     |     32.7  PASS     |  (margin +15)
+   834    light  |    79.09  PASS     |    94.09  PASS     |  (margin +15)
+   834    dark   |    79.09  PASS     |    94.09  PASS     |  (margin +15)
+   1440   light  |    79.09  PASS     |    94.09  PASS     |  (margin +15)
+   1440   dark   |    79.09  PASS     |    94.09  PASS     |  (margin +15)
+   failing reads (margin < 4 or pixel FAIL): N1 4 of 32; N4 0 of 32
+-- sd header
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |       19  PASS     |       19  PASS     |  (margin +0)
+   360    dark   |       19  PASS     |       19  PASS     |  (margin +0)
+   390    light  |       49  PASS     |       49  PASS     |  (margin +0)
+   390    dark   |       49  PASS     |       49  PASS     |  (margin +0)
+   500    light  |      159  PASS     |      159  PASS     |  (margin +0)
+   500    dark   |      159  PASS     |      159  PASS     |  (margin +0)
+   501    light  |      160  PASS     |      160  PASS     |  (margin +0)
+   501    dark   |      160  PASS     |      160  PASS     |  (margin +0)
+   600    light  |      259  PASS     |      259  PASS     |  (margin +0)
+   600    dark   |      259  PASS     |      259  PASS     |  (margin +0)
+   601    light  |      260  PASS     |      260  PASS     |  (margin +0)
+   601    dark   |      260  PASS     |      260  PASS     |  (margin +0)
+   834    light  |      138  PASS     |      138  PASS     |  (margin +0)
+   834    dark   |      138  PASS     |      138  PASS     |  (margin +0)
+   1440   light  |      342  PASS     |      342  PASS     |  (margin +0)
+   1440   dark   |      342  PASS     |      342  PASS     |  (margin +0)
+   failing reads (margin < 4 or pixel FAIL): N1 0 of 64; N4 0 of 64
+-- sd home
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |      -21  FAIL     |      -21  FAIL     |  (margin +0)
+   360    dark   |      -21  FAIL     |      -21  FAIL     |  (margin +0)
+   390    light  |        9  PASS     |        9  PASS     |  (margin +0)
+   390    dark   |        9  PASS     |        9  PASS     |  (margin +0)
+   500    light  |      119  PASS     |      119  PASS     |  (margin +0)
+   500    dark   |      119  PASS     |      119  PASS     |  (margin +0)
+   501    light  |      120  PASS     |      120  PASS     |  (margin +0)
+   501    dark   |      120  PASS     |      120  PASS     |  (margin +0)
+   600    light  |      219  PASS     |      219  PASS     |  (margin +0)
+   600    dark   |      219  PASS     |      219  PASS     |  (margin +0)
+   601    light  |      220  PASS     |      220  PASS     |  (margin +0)
+   601    dark   |      220  PASS     |      220  PASS     |  (margin +0)
+   834    light  |      421  PASS     |      421  PASS     |  (margin +0)
+   834    dark   |      421  PASS     |      421  PASS     |  (margin +0)
+   1440   light  |      453  PASS     |      453  PASS     |  (margin +0)
+   1440   dark   |      453  PASS     |      453  PASS     |  (margin +0)
+   failing reads (margin < 4 or pixel FAIL): N1 2 of 16; N4 2 of 16
+
+# fr FAIL-before (N1 served Y' 67f42a15) vs PASS-after (N4 served Y'' fe553e80): per field and width and scheme: min margin over routes and strings; pixel verdict (FAIL if any read FAILs)
+-- fr page
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |        5  PASS     |        5  PASS     |  (margin +0)
+   360    dark   |        5  PASS     |        5  PASS     |  (margin +0)
+   390    light  |       35  PASS     |       35  PASS     |  (margin +0)
+   390    dark   |       35  PASS     |       35  PASS     |  (margin +0)
+   480    light  |      125  PASS     |      125  PASS     |  (margin +0)
+   480    dark   |      125  PASS     |      125  PASS     |  (margin +0)
+   481    light  |        4  PASS     |        4  PASS     |  (margin +0)
+   481    dark   |        4  PASS     |        4  PASS     |  (margin +0)
+   600    light  |      119  PASS     |      119  PASS     |  (margin +0)
+   600    dark   |      119  PASS     |      119  PASS     |  (margin +0)
+   601    light  |    17.06  PASS     |    17.06  PASS     |  (margin +0)
+   601    dark   |    17.06  PASS     |    17.06  PASS     |  (margin +0)
+   760    light  |   164.89  PASS     |   164.89  PASS     |  (margin +0)
+   760    dark   |   164.89  PASS     |   164.89  PASS     |  (margin +0)
+   761    light  |   165.83  PASS     |   165.83  PASS     |  (margin +0)
+   761    dark   |   165.83  PASS     |   165.83  PASS     |  (margin +0)
+   834    light  |   186.48  PASS     |   186.48  PASS     |  (margin +0)
+   834    dark   |   186.48  PASS     |   186.48  PASS     |  (margin +0)
+   1440   light  |   186.48  PASS     |   186.48  PASS     |  (margin +0)
+   1440   dark   |   186.48  PASS     |   186.48  PASS     |  (margin +0)
+   failing reads (margin < 4 or pixel FAIL): N1 0 of 40; N4 0 of 40
+-- fr header [affected]
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |    -8.11  FAIL     |     7.89  PASS     | FAIL -> PASS (margin +16)
+   360    dark   |    -8.11  FAIL     |     7.89  PASS     | FAIL -> PASS (margin +16)
+   390    light  |    21.89  PASS     |    37.89  PASS     |  (margin +16)
+   390    dark   |    21.89  PASS     |    37.89  PASS     |  (margin +16)
+   480    light  |   111.89  PASS     |   127.89  PASS     |  (margin +16)
+   480    dark   |   111.89  PASS     |   127.89  PASS     |  (margin +16)
+   481    light  |   112.89  PASS     |   128.89  PASS     |  (margin +16)
+   481    dark   |   112.89  PASS     |   128.89  PASS     |  (margin +16)
+   600    light  |   227.89  PASS     |   243.89  PASS     |  (margin +16)
+   600    dark   |   227.89  PASS     |   243.89  PASS     |  (margin +16)
+   601    light  |   228.86  PASS     |   244.86  PASS     |  (margin +16)
+   601    dark   |   228.86  PASS     |   244.86  PASS     |  (margin +16)
+   760    light  |    378.3  PASS     |    394.3  PASS     |  (margin +16)
+   760    dark   |    378.3  PASS     |    394.3  PASS     |  (margin +16)
+   761    light  |     1.94  FAIL     |    17.94  PASS     | FAIL -> PASS (margin +16)
+   761    dark   |     1.94  FAIL     |    17.94  PASS     | FAIL -> PASS (margin +16)
+   834    light  |    35.52  PASS     |    51.52  PASS     |  (margin +16)
+   834    dark   |    35.52  PASS     |    51.52  PASS     |  (margin +16)
+   1440   light  |   171.89  PASS     |   187.89  PASS     |  (margin +16)
+   1440   dark   |   171.89  PASS     |   187.89  PASS     |  (margin +16)
+   failing reads (margin < 4 or pixel FAIL): N1 16 of 80; N4 0 of 80
+-- fr home
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |    -8.11  FAIL     |    -8.11  FAIL     |  (margin +0)
+   360    dark   |    -8.11  FAIL     |    -8.11  FAIL     |  (margin +0)
+   390    light  |    21.89  PASS     |    21.89  PASS     |  (margin +0)
+   390    dark   |    21.89  PASS     |    21.89  PASS     |  (margin +0)
+   480    light  |   111.89  PASS     |   111.89  PASS     |  (margin +0)
+   480    dark   |   111.89  PASS     |   111.89  PASS     |  (margin +0)
+   481    light  |   112.89  PASS     |   112.89  PASS     |  (margin +0)
+   481    dark   |   112.89  PASS     |   112.89  PASS     |  (margin +0)
+   600    light  |   227.89  PASS     |   227.89  PASS     |  (margin +0)
+   600    dark   |   227.89  PASS     |   227.89  PASS     |  (margin +0)
+   601    light  |   228.86  PASS     |   228.86  PASS     |  (margin +0)
+   601    dark   |   228.86  PASS     |   228.86  PASS     |  (margin +0)
+   760    light  |   303.89  PASS     |   303.89  PASS     |  (margin +0)
+   760    dark   |   303.89  PASS     |   303.89  PASS     |  (margin +0)
+   761    light  |   291.89  PASS     |   291.89  PASS     |  (margin +0)
+   761    dark   |   291.89  PASS     |   291.89  PASS     |  (margin +0)
+   834    light  |   291.89  PASS     |   291.89  PASS     |  (margin +0)
+   834    dark   |   291.89  PASS     |   291.89  PASS     |  (margin +0)
+   1440   light  |   291.89  PASS     |   291.89  PASS     |  (margin +0)
+   1440   dark   |   291.89  PASS     |   291.89  PASS     |  (margin +0)
+   failing reads (margin < 4 or pixel FAIL): N1 2 of 20; N4 2 of 20
+
+# ca FAIL-before (N1 served Y' 67f42a15) vs PASS-after (N4 served Y'' fe553e80): per field and width and scheme: min margin over routes and strings; pixel verdict (FAIL if any read FAILs)
+-- ca page [affected]
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |    -4.08  FAIL     |    11.92  PASS     | FAIL -> PASS (margin +16)
+   360    dark   |    -4.08  FAIL     |    11.92  PASS     | FAIL -> PASS (margin +16)
+   390    light  |    25.92  PASS     |    41.92  PASS     |  (margin +16)
+   390    dark   |    25.92  PASS     |    41.92  PASS     |  (margin +16)
+   549    light  |   183.98  PASS     |   199.98  PASS     |  (margin +16)
+   549    dark   |   183.98  PASS     |   199.98  PASS     |  (margin +16)
+   550    light  |       -8  FAIL     |        8  PASS     | FAIL -> PASS (margin +16)
+   550    dark   |       -8  FAIL     |        8  PASS     | FAIL -> PASS (margin +16)
+   680    light  |   114.22  PASS     |   130.22  PASS     |  (margin +16)
+   680    dark   |   114.22  PASS     |   130.22  PASS     |  (margin +16)
+   681    light  |    -6.87  FAIL     |     9.13  PASS     | FAIL -> PASS (margin +16)
+   681    dark   |    -6.87  FAIL     |     9.13  PASS     | FAIL -> PASS (margin +16)
+   834    light  |    88.97  PASS     |   104.97  PASS     |  (margin +16)
+   834    dark   |    88.97  PASS     |   104.97  PASS     |  (margin +16)
+   1440   light  |    88.97  PASS     |   104.97  PASS     |  (margin +16)
+   1440   dark   |    88.97  PASS     |   104.97  PASS     |  (margin +16)
+   failing reads (margin < 4 or pixel FAIL): N1 6 of 32; N4 0 of 32
+-- ca header
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |      n/a  NA       |      n/a  NA       | 
+   360    dark   |      n/a  NA       |      n/a  NA       | 
+   390    light  |      n/a  NA       |      n/a  NA       | 
+   390    dark   |      n/a  NA       |      n/a  NA       | 
+   549    light  |      n/a  NA       |      n/a  NA       | 
+   549    dark   |      n/a  NA       |      n/a  NA       | 
+   550    light  |      n/a  NA       |      n/a  NA       | 
+   550    dark   |      n/a  NA       |      n/a  NA       | 
+   680    light  |      n/a  NA       |      n/a  NA       | 
+   680    dark   |      n/a  NA       |      n/a  NA       | 
+   681    light  |      n/a  NA       |      n/a  NA       | 
+   681    dark   |      n/a  NA       |      n/a  NA       | 
+   834    light  |      156  PASS     |      156  PASS     |  (margin +0)
+   834    dark   |      156  PASS     |      156  PASS     |  (margin +0)
+   1440   light  |      156  PASS     |      156  PASS     |  (margin +0)
+   1440   dark   |      156  PASS     |      156  PASS     |  (margin +0)
+   failing reads (margin < 4 or pixel FAIL): N1 0 of 64; N4 0 of 64
+-- ca home
+   width  scheme | N1 margin  N1 pixel  | N4 margin  N4 pixel  | change
+   360    light  |    30.81  PASS     |    30.81  PASS     |  (margin +0)
+   360    dark   |    30.81  PASS     |    30.81  PASS     |  (margin +0)
+   390    light  |    60.81  PASS     |    60.81  PASS     |  (margin +0)
+   390    dark   |    60.81  PASS     |    60.81  PASS     |  (margin +0)
+   549    light  |   218.88  PASS     |   218.88  PASS     |  (margin +0)
+   549    dark   |   218.88  PASS     |   218.88  PASS     |  (margin +0)
+   550    light  |   219.81  PASS     |   219.81  PASS     |  (margin +0)
+   550    dark   |   219.81  PASS     |   219.81  PASS     |  (margin +0)
+   680    light  |   342.03  PASS     |   342.03  PASS     |  (margin +0)
+   680    dark   |   342.03  PASS     |   342.03  PASS     |  (margin +0)
+   681    light  |   342.81  PASS     |   342.81  PASS     |  (margin +0)
+   681    dark   |   342.81  PASS     |   342.81  PASS     |  (margin +0)
+   834    light  |   342.81  PASS     |   342.81  PASS     |  (margin +0)
+   834    dark   |   342.81  PASS     |   342.81  PASS     |  (margin +0)
+   1440   light  |   342.81  PASS     |   342.81  PASS     |  (margin +0)
+   1440   dark   |   342.81  PASS     |   342.81  PASS     |  (margin +0)
+   failing reads (margin < 4 or pixel FAIL): N1 0 of 16; N4 0 of 16
+

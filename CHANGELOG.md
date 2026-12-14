@@ -33,6 +33,13 @@ commit.
   - Each design's player comparison explains the dash under Leader (level, or cannot be compared) in a caption above the table. The Leader text is unchanged.
   - The Stats Desk search placeholder is readable in dark mode.
   - Classic is unchanged.
+- 13-14 December 2026, under the owner's conditional acceptance (PR #69):
+  - 360 px is now the minimum supported phone width for these pages (earlier phases are not claimed at 360 px).
+  - Stats Desk keeps each row's name pinned, with a visible edge, on the wide tables of these pages at 760 px and narrower; long Grid Solver row questions and board squares wrap so every square stays usable.
+  - The search page and header search boxes show the whole example prompt at 360 px in every design, with text no smaller than 12 px. The Stats Desk after-siren table keeps the player pinned, and its "What happened" column wraps.
+  - An empty search box in Stats Desk and Club Archive `/search` and in the Footy Record header no longer reserves room for the browser's hidden clear button, which had cut the end of the prompt at 360 px. The clear button still appears once text is typed.
+  - Not yet fixed: the Stats Desk and Footy Record home page search boxes still cut the longest prompt at 360 px.
+  - Classic is unchanged.
 
 ### ISSUE-388 P4: design presentations of the records, awards, Brownlow, Hall of Fame and honour-team pages (11-12 December 2026; PR #65 merged as `03411d33`, deployed to DEV)
 

@@ -1,0 +1,102 @@
+=== serve.log
+START 2026-12-13T10:00:30Z serve planned=0 phase=serve
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=1766630,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3892 0.0.0.0:* users:(("next-server (v1",pid=1766808,fd=21))
+EXIT=0
+2026-12-13T10:00:34Z
+
+=== serve-designs.log
+START 2026-12-13T11:38:50Z serve-designs planned=0 phase=serve-designs
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=1924153,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=1924237,fd=21))
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":9,"free":88}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1924305,fd=21))
+EXIT=0
+2026-12-13T11:38:56Z
+
+=== stop-e1.log
+START 2026-12-13T11:38:30Z stop-e1 planned=0 phase=stop
+stopped group 1766630 (/mnt/ssd/afldb-i388-p5-cand-20261213T0925Z/repo/.next/standalone)
+listener after: 
+stopped group 1766808 (/mnt/ssd/afldb-i388-p5-base-20261213T0925Z/repo/.next/standalone)
+listener after: 
+listener after: 
+listener after: 
+listener after: 
+EXIT=0
+2026-12-13T11:38:50Z
+
+=== stop-final.log
+START 2026-12-13T11:39:04Z stop-final planned=0 phase=stop
+listener after: 
+listener after: 
+stopped group 1924153 (/mnt/ssd/afldb-i388-p5-fr-20261213T0925Z/repo/.next/standalone)
+listener after: 
+stopped group 1924237 (/mnt/ssd/afldb-i388-p5-sd-20261213T0925Z/repo/.next/standalone)
+listener after: 
+stopped group 1924305 (/mnt/ssd/afldb-i388-p5-ca-20261213T0925Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-13T11:39:24Z
+
+=== precheck-fr.txt
+PRECHECK fr /grid-solver anonymous-beta status=200
+
+=== precheck-sd.txt
+PRECHECK sd /grid-solver anonymous-beta status=200
+
+=== precheck-ca.txt
+PRECHECK ca /grid-solver anonymous-beta status=200
+
+=== chain-e1.log
+2026-12-13T10:00:30Z E1 CHAIN START stamp 20261213T0925Z window 2026-12-13T09:25:24Z
+2026-12-13T10:00:30Z PASS serve planned=0 since=2026-12-13T10:00:30Z: serve
+2026-12-13T10:00:34Z PASS serve rc=0
+VERIFY serve: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 41 audience public OK
+2026-12-13T10:00:34Z routes rc=0 : 4 IDENTICAL
+2026-12-13T10:00:34Z PASS e1-html planned=44 since=2026-12-13T10:00:34Z: html all
+2026-12-13T10:01:59Z PASS e1-html rc=1
+VERIFY e1-html: ledger 44 db 44 equal untagged 0 health 0 refs 0/0/0 tagged_total 85 audience public OK
+2026-12-13T10:01:59Z PASS e1-html-rerun planned=44 since=2026-12-13T10:01:59Z: html all /mnt/ssd/afldb-i388-p5-cand-20261213T0925Z/p5/out/html-compare/html-compare.json
+2026-12-13T10:02:02Z PASS e1-html-rerun rc=1
+VERIFY e1-html-rerun: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 85 audience public OK
+2026-12-13T10:02:02Z chunk gate
+2026-12-13T10:02:02Z chunk gate rc=1
+2026-12-13T10:02:02Z layout-delta: {"pieces":{"cand":53,"base":53},"matched":52,"matchedModulesRawDeltaBytes":2,"unmatched":{"cand":1,"base":1},"unmatchedCandBytes":[1105],"unmatchedBaseBytes":[1079],"totalRawDelta":28}
+{"maskedInsertedInCand":",\"/match-search\":\"/search\"","maskedInsertedInBase":"","maskedLenDelta":26}
+2026-12-13T10:02:02Z PASS e1-css-bytes planned=1 since=2026-12-13T10:02:02Z: css-bytes
+2026-12-13T10:02:17Z PASS e1-css-bytes rc=0
+VERIFY e1-css-bytes: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 85 audience public OK
+2026-12-13T10:02:18Z PASS e1-pw-classic planned=22 since=2026-12-13T10:02:18Z: pw-classic
+2026-12-13T11:12:28Z PASS e1-pw-classic rc=0
+VERIFY e1-pw-classic: ledger 22 db 22 equal untagged 0 health 0 refs 0/0/0 tagged_total 107 audience public OK
+2026-12-13T11:12:29Z styles rc=0
+2026-12-13T11:12:29Z PASS e1-font planned=88 since=2026-12-13T11:12:29Z: classic-font-check
+2026-12-13T11:33:34Z PASS e1-font rc=0
+VERIFY e1-font: ledger 88 db 88 equal untagged 0 health 0 refs 0/0/0 tagged_total 195 audience public OK
+2026-12-13T11:33:34Z PASS e1-overflow-cand planned=1 since=2026-12-13T11:33:34Z: overflow cand
+2026-12-13T11:38:30Z PASS e1-overflow-cand rc=0
+VERIFY e1-overflow-cand: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 195 audience public OK
+2026-12-13T11:38:50Z stop-e1 rc=0
+2026-12-13T11:38:56Z serve-designs rc=0
+2026-12-13T11:38:59Z precheck fr rc=0 : PRECHECK fr /grid-solver anonymous-beta status=200
+2026-12-13T11:39:01Z precheck sd rc=0 : PRECHECK sd /grid-solver anonymous-beta status=200
+2026-12-13T11:39:04Z precheck ca rc=0 : PRECHECK ca /grid-solver anonymous-beta status=200
+2026-12-13T11:39:24Z stop-final rc=0
+2026-12-13T11:39:24Z listeners: 0
+2026-12-13T11:39:25Z E1 CHAIN DONE
+

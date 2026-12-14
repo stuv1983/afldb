@@ -1,0 +1,118 @@
+# telemetry per pass (15.6): planned loads, ledger vs DB (search-count --since), untagged, health, references; rows NOT deleted (M6 deletes)
+# ISSUE-388 P5 run 15.13 M4 at Y' (commit 67f42a150679d85261fdfdd3990b44beaa2ae296; base 0c75e90b; FR and CA kept at Y 45a026e4), DEV-host loopback, stamps 20261213T1855Z (cand, sd) and 20261213T0925Z (base, fr, ca), window start 2026-12-13T20:57:15Z (host clock, UTC)
+
+pass plan as set in the chain: st1 sdcheck 0 | st2 body+seo 75 (cumulative, shared pass id e7-20261213T1855Z; 3 builds x 22 = 66 expected) | st3 pw-live A 52 + B 96 (148 planned; 138 actual) | st4 overflow 1 (floor; in-capture logging instances are counted by the ledger) | st5 sd P1a-P7 0 + P9 52; FR and CA P4 0 | st6 placeholder 0 | p8 (sd, /grid-solver?g= URLs only) 0 | note-lines (host scratch read, /grid-solver URLs only) 0
+table: pass | planned | ledger logging | DB tagged increment | verdict
+  st1 sdcheck | 0 | 0 | 0 | equal
+  st2 body+seo | 75 | 66 | 66 | equal
+  st3 pw-live A+B | 148 | 138 | 138 | equal
+  st4 overflow | 1 | 0 | 0 | equal
+  st5 probes | 52 | 52 | 52 | equal (autocomplete 58 and rscPrefetch 6 are ledgered apart, not counted as logging loads)
+  st6 placeholder | 0 | 0 | 0 | equal
+  p8 | 0 | 0 | 0 | equal
+  nl (note-lines) | 0 | 0 | 0 | equal
+DB tagged total: 1013 before (41 + 818 + 154) -> 1013 + 66 + 138 + 52 = 1269 after.
+
+VERIFY st1: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1013 audience public OK
+VERIFY st2: ledger 66 db 66 equal untagged 0 health 0 refs 0/0/0 tagged_total 1079 audience public OK
+VERIFY st3: ledger 138 db 138 equal untagged 0 health 0 refs 0/0/0 tagged_total 1217 audience public OK
+VERIFY st4: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1217 audience public OK
+VERIFY st5: ledger 52 db 52 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+VERIFY st6: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+VERIFY p8: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+VERIFY nl: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+VERIFY nl: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+VERIFY nl: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 1269 audience public OK
+
+## the note-lines stage (run twice; the first run wrote no usable result, see m4p-stage-logs): last run's logs
+-- note-lines.log
+note-lines sdYp done: 48 records -> /mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/p5/out/m4p/note-lines.json
+EXIT=0 2026-12-13T22:38:39Z
+
+-- count-nl.log
+CHECK 2026-12-13T22:38:44Z nl since=2026-12-13T22:38:00Z
+{"at":"2026-12-13T22:38:44.125Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1269,"totalLog":3563,"totalHealth":62,"since":"2026-12-13T22:38:00Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+-- check-nl.log
+{"at":"2026-12-13T22:38:44.266Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+-- nl.log
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=2742044,fd=21))
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(earlier x16)=[ 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 ] file=DsZL9HXMljE5PXN8geKGD expected=DsZL9HXMljE5PXN8geKGD -> OK
+PRECHECK sdYp /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 2742044 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=2743496,fd=21))
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(earlier x16)=[ 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 ] file=DsZL9HXMljE5PXN8geKGD expected=DsZL9HXMljE5PXN8geKGD -> OK
+PRECHECK sdYp /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 2743496 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=2745031,fd=21))
+ASSERT sd port=3894 header=none manifest(expected)=200 manifest(earlier x16)=[ 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 ] file=DsZL9HXMljE5PXN8geKGD expected=DsZL9HXMljE5PXN8geKGD -> OK
+PRECHECK sdYp /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 2745031 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+
+
+## search-count / search-check output after each stage
+CHECK 2026-12-13T20:57:44Z st1 since=2026-12-13T20:57:24Z
+{"at":"2026-12-13T20:57:45.111Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1013,"totalLog":3307,"totalHealth":62,"since":"2026-12-13T20:57:24Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T20:57:45.251Z","mode":"check","tag":"afldb-issue388-p5","tagged":1013,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T21:02:30Z st2 since=2026-12-13T20:59:54Z
+{"at":"2026-12-13T21:02:30.249Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1079,"totalLog":3373,"totalHealth":62,"since":"2026-12-13T20:59:54Z","taggedSince":66,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":66,"ledgerAnswered":66,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":66,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T21:02:30.399Z","mode":"check","tag":"afldb-issue388-p5","tagged":1079,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T21:52:40Z st3 since=2026-12-13T21:02:30Z
+{"at":"2026-12-13T21:52:40.389Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1217,"totalLog":3511,"totalHealth":62,"since":"2026-12-13T21:02:30Z","taggedSince":138,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":138,"ledgerAnswered":138,"ledgerUnanswered":0,"ledgerAutocomplete":164,"rscPrefetch":28,"rscPrefetchAnswered":15,"rscPrefetchUnanswered":13,"db":138,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T21:52:40.535Z","mode":"check","tag":"afldb-issue388-p5","tagged":1217,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T21:57:49Z st4 since=2026-12-13T21:52:40Z
+{"at":"2026-12-13T21:57:50.097Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1217,"totalLog":3511,"totalHealth":62,"since":"2026-12-13T21:52:40Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":9,"rscPrefetch":9,"rscPrefetchAnswered":3,"rscPrefetchUnanswered":6,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T21:57:50.238Z","mode":"check","tag":"afldb-issue388-p5","tagged":1217,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T22:30:15Z st5 since=2026-12-13T21:57:50Z
+{"at":"2026-12-13T22:30:15.663Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1269,"totalLog":3563,"totalHealth":62,"since":"2026-12-13T21:57:50Z","taggedSince":52,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":52,"ledgerAnswered":52,"ledgerUnanswered":0,"ledgerAutocomplete":58,"rscPrefetch":6,"rscPrefetchAnswered":4,"rscPrefetchUnanswered":2,"db":52,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T22:30:15.806Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T22:32:28Z st6 since=2026-12-13T22:30:15Z
+{"at":"2026-12-13T22:32:28.315Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1269,"totalLog":3563,"totalHealth":62,"since":"2026-12-13T22:30:15Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":32,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T22:32:28.456Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T22:34:01Z p8 since=2026-12-13T22:32:57Z
+{"at":"2026-12-13T22:34:01.706Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1269,"totalLog":3563,"totalHealth":62,"since":"2026-12-13T22:32:57Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T22:34:01.853Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+CHECK 2026-12-13T22:38:44Z nl since=2026-12-13T22:38:00Z
+{"at":"2026-12-13T22:38:44.125Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1269,"totalLog":3563,"totalHealth":62,"since":"2026-12-13T22:38:00Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+{"at":"2026-12-13T22:38:44.266Z","mode":"check","tag":"afldb-issue388-p5","tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0

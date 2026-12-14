@@ -1,0 +1,8 @@
+I2m telemetry reconciliation (R13-388-06). Window start 2026-12-13T08:42:48Z (kit window-start-i2m.txt, before the CSS copy and the builds).
+Planned logging loads: 14 = P9 first run 10 (after-siren 2 + wrap isolation 8, pass i2m-p9, planned 10) + P9 re-run after the sweep-step fix 2 (pass i2m-p9b, planned 2, no wrap isolation) + head-clip read 2 (pass i2m-headclip, planned 2, scratch kit script). The placeholder runs (pass i2m-p-<sd|fr|ca>) are /search and /search?scope=aflw only (non-logging); each filled field is a ledgered autocomplete read, never a logging load.
+Baseline before the first logging load (window): tagged 27 (I1), totalLog 2321, totalHealth 62, untagged since 0, health since 0 (search-count-before.json).
+After all passes, servers idle: search-log-count --since 2026-12-13T08:42:48Z --ledger telemetry-i1 -> taggedSince 14, ledgerLogging 14, ledgerAnswered 14, db 14, verdict equal; untaggedSince total 0 (null 0, other 0); healthSince 0; gridAudience public (stored 2026-12-10T04:56:41Z, unchanged).
+Whole-history: tagged 41 = ledger 41 (I1 27 + I2m 14), verdict equal; totalLog 2321 -> 2335 (+14); totalHealth 62 unchanged.
+search-log-cleanup --check (read only): tagged 41, untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0.
+Intermediate reads: after the first P9 run tagged 39 (ledger 39 equal); after the re-run and the head-clip read tagged 41.
+NO rows deleted (the 10.2 delete is at M6 with the whole ledger). The shared ledger dir /mnt/ssd/afldb-i388-p5-kit/telemetry-i1 now carries I1 + I2m; a copy is in results/i2m-ledger.json (3 ports).

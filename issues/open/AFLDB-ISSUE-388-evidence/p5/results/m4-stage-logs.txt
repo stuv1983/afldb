@@ -1,0 +1,87 @@
+# M4/M5 chain stage log (host kit chain-m45.sh, stages pre st1..st7); same log serves M5
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+2026-12-13T11:47:27Z PRE stamp=20261213T0925Z window=2026-12-13T09:25:24Z
+2026-12-13T11:47:27Z listeners 389x: 0  lock: 0
+2026-12-13T11:47:27Z base BUILD_ID=ecywCPiAhXgXDFNTXcXRI head=0c75e90b49e59e343c7210780cf9be35438eee1a
+2026-12-13T11:47:27Z cand BUILD_ID=IFigHWgbKT5lhrfY8_uTR head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T11:47:27Z fr BUILD_ID=4E0esa6zyocaK3B8-Fu99 head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T11:47:27Z sd BUILD_ID=k_aAS6atK5nQ3fCt10mHR head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T11:47:27Z ca BUILD_ID=Tf-nymggS8WMpziwLKSN2 head=45a026e4bb6f18b639052094ae2528d3074b82e5
+KIT-SELFCHECK PASS
+2026-12-13T11:47:29Z m45 window start 2026-12-13T11:47:29Z
+2026-12-13T11:47:29Z audience read: "stored":"public"
+/dev/sdf1       938G  460G  431G  52% /mnt/ssd
+2026-12-13T11:47:29Z M45 CHAIN DONE (pre)
+
+2026-12-13T11:47:27Z PRE stamp=20261213T0925Z window=2026-12-13T09:25:24Z
+2026-12-13T11:47:27Z listeners 389x: 0  lock: 0
+2026-12-13T11:47:27Z base BUILD_ID=ecywCPiAhXgXDFNTXcXRI head=0c75e90b49e59e343c7210780cf9be35438eee1a
+2026-12-13T11:47:27Z cand BUILD_ID=IFigHWgbKT5lhrfY8_uTR head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T11:47:27Z fr BUILD_ID=4E0esa6zyocaK3B8-Fu99 head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T11:47:27Z sd BUILD_ID=k_aAS6atK5nQ3fCt10mHR head=45a026e4bb6f18b639052094ae2528d3074b82e5
+2026-12-13T11:47:27Z ca BUILD_ID=Tf-nymggS8WMpziwLKSN2 head=45a026e4bb6f18b639052094ae2528d3074b82e5
+KIT-SELFCHECK PASS
+2026-12-13T11:47:29Z m45 window start 2026-12-13T11:47:29Z
+2026-12-13T11:47:29Z audience read: "stored":"public"
+/dev/sdf1       938G  460G  431G  52% /mnt/ssd
+2026-12-13T11:47:29Z M45 CHAIN DONE (pre)
+2026-12-13T11:47:40Z ST1 sdcheck START 2026-12-13T11:47:40Z
+2026-12-13T11:47:45Z assert fr: -> OK
+2026-12-13T11:47:49Z sdcheck fr rc: EXIT=0
+2026-12-13T11:48:14Z assert sd: -> OK
+2026-12-13T11:48:18Z sdcheck sd rc: EXIT=0
+2026-12-13T11:48:43Z assert ca: -> OK
+2026-12-13T11:48:47Z sdcheck ca rc: EXIT=0
+VERIFY st1: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 195 audience public OK
+2026-12-13T11:49:08Z ST2 body+seo START 2026-12-13T11:49:08Z
+2026-12-13T11:49:11Z == design fr
+2026-12-13T11:49:22Z assert fr/cand/base: -> OK -> OK -> OK 
+2026-12-13T11:51:30Z body fr: 157 lines PASS, 9 FAIL; seo: 167 EQUAL 9 DIFFERENT
+2026-12-13T11:51:34Z == design sd
+2026-12-13T11:51:43Z assert sd/cand/base: -> OK -> OK -> OK 
+2026-12-13T11:52:43Z body sd: 157 lines PASS, 9 FAIL; seo: 167 EQUAL 9 DIFFERENT
+2026-12-13T11:52:47Z == design ca
+2026-12-13T11:52:57Z assert ca/cand/base: -> OK -> OK -> OK 
+2026-12-13T11:53:58Z body ca: 157 lines PASS, 9 FAIL; seo: 167 EQUAL 9 DIFFERENT
+VERIFY st2: ledger 110 db 110 equal untagged 0 health 0 refs 0/0/0 tagged_total 305 audience public OK
+2026-12-13T11:54:22Z ST3 pw-live START 2026-12-13T11:54:22Z
+2026-12-13T11:54:27Z assert fr: -> OK
+2026-12-13T11:54:32Z assert sd: -> OK
+2026-12-13T11:54:36Z assert ca: -> OK
+2026-12-13T12:44:04Z pw-live fr a:  33 skipped; 21 passed (17.9m); b:  11 skipped; 16 passed (30.3m);
+2026-12-13T12:44:04Z pw-live sd a:  31 skipped; 23 passed (18.5m); b:  4 failed; 12 skipped; 11 passed (30.1m);
+2026-12-13T12:44:04Z pw-live ca a:  33 skipped; 21 passed (18.7m); b:  2 failed; 11 skipped; 14 passed (30.7m);
+VERIFY st3: ledger 414 db 414 equal untagged 0 health 0 refs 0/0/0 tagged_total 719 audience public OK
+2026-12-13T12:44:05Z ST4 overflow+frfit START 2026-12-13T12:44:05Z
+2026-12-13T12:44:07Z assert fr: -> OK
+2026-12-13T12:44:10Z assert sd: -> OK
+2026-12-13T12:44:11Z assert ca: -> OK
+VERIFY st4: ledger 88 db 88 equal untagged 0 health 0 refs 0/0/0 tagged_total 807 audience public OK
+2026-12-13T12:59:39Z ST5 probes START 2026-12-13T12:59:39Z
+2026-12-13T12:59:40Z assert fr: -> OK
+2026-12-13T12:59:43Z assert sd: -> OK
+2026-12-13T12:59:46Z assert ca: -> OK
+2026-12-13T13:31:57Z probe-m4-sd-a.log: vr-probe sdY done: 152 measurements, 130 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T13:07:46Z 
+2026-12-13T13:31:57Z probe-m4-sd-p9.log: vr-probe sdY done: 170 measurements, 24 images, logging=52 autocomplete=58 rscPrefetch=6 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T13:31:57Z 
+2026-12-13T13:31:57Z probe-m5-fr-a.log: vr-probe frY done: 72 measurements, 86 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T13:04:10Z 
+2026-12-13T13:31:57Z probe-m5-fr-p8.log: vr-probe frY done: 4 measurements, 12 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T13:04:50Z 
+2026-12-13T13:31:57Z probe-m5-ca-a.log: vr-probe caY done: 72 measurements, 120 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0 EXIT=0 2026-12-13T13:04:24Z 
+VERIFY st5: ledger 52 db 52 equal untagged 0 health 0 refs 0/0/0 tagged_total 859 audience public OK
+2026-12-13T13:31:58Z ST6 placeholder START 2026-12-13T13:31:58Z
+2026-12-13T13:32:00Z assert fr: -> OK
+2026-12-13T13:32:02Z assert sd: -> OK
+2026-12-13T13:32:04Z assert ca: -> OK
+2026-12-13T13:34:15Z placeholder fr: SERVED footy-record w=601 loads=4 minMargin=33 (page 33, header 245; afl 33, aflw 60) marginOk=true | phFont>=15 contrast>=5.96 fieldH=50-50 buttons=96.52x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true i1-probe p frY done: 24 items, 32 
+2026-12-13T13:34:15Z placeholder sd: SERVED stats-desk w=601 loads=4 minMargin=32.4 (page 32.4, header 275; afl 32.4, aflw 76.4) marginOk=true | phFont>=16 contrast>=7.65 fieldH=46.78-46.78 buttons=74.31x46.78 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true i1-probe p sdY done
+2026-12-13T13:34:15Z placeholder ca: SERVED club-archive w=681 loads=4 minMargin=9 (page 9, header null; afl 9, aflw 49) marginOk=true | phFont>=17 contrast>=6.19 fieldH=48-48 buttons=94.84x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true i1-probe p caY done: 24 items, 32 im
+VERIFY st6: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 859 audience public OK
+2026-12-13T13:34:15Z ST7 stop
+2026-12-13T13:34:36Z stop rc=0
+2026-12-13T13:34:36Z listeners 389x: 0  3100/8090 untouched: 2 listening
+2026-12-13T13:34:36Z whole-history (kit single-ledger): "reconcile":{"ledgerLogging":818,"ledgerAnswered":818,"ledgerUnanswered":0,"ledgerAutocomplete":907,"rscPrefetch":169,"rscPrefetchAnswered":59,"rscPrefetchUnanswered":110,"db":859,"verdict":"db-above","stop":true,"dbExcess":41,"possiblePrefetchWrites":169}
+{"since":"2026-12-13T07:40:06Z","per":[{"dir":"afldb-i388-p5-kit","logging":41,"rscPrefetch":0},{"dir":"afldb-i388-p5-cand-20261213T0925Z","logging":818,"rscPrefetch":169}],"total":{"logging":859,"rscPrefetch":169,"loggingAnswered":859}}
+2026-12-13T13:34:36Z untagged/health/references: "untaggedSince":{"total":0,"nullTag":0,"otherTag":0} healthSince="healthSince":0 tagged="tagged":859
+{"at":"2026-12-13T13:34:36.592Z","mode":"check","tag":"afldb-issue388-p5","tagged":859,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+2026-12-13T13:34:36Z M45 CHAIN DONE (st1 st2 st3 st4 st5 st6 st7)

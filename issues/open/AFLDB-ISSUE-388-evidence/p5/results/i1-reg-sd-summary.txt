@@ -1,0 +1,19 @@
+REG nl-player-career-single regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG nl-player-career-list regions=1 before=24 after=24 same=true afterEqExpected=true uncovered=0
+REG nl-player-game regions=1 before=3 after=3 same=true afterEqExpected=true uncovered=0
+REG nl-player-season regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG nl-team-match regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG nl-team-aggregate regions=1 before=18 after=18 same=true afterEqExpected=true uncovered=0
+REG nl-head-to-head regions=1 before=3 after=3 same=true afterEqExpected=true uncovered=0
+REG nl-team-streak regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG nl-club-season regions=1 before=3 after=3 same=true afterEqExpected=true uncovered=0
+REG nl-coach-record regions=1 before=43 after=43 same=true afterEqExpected=true uncovered=0
+REG nl-after-siren-player regions=1 before=3 after=3 same=true afterEqExpected=true uncovered=0
+REG nl-count regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG nl-achievement-summary regions=1 before=21 after=21 same=true afterEqExpected=true uncovered=0
+REG nl-family regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG legacy-player regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG legacy-club-draws-27 regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+REG legacy-club-minor-premiers-130 regions=0 before=0 after=0 same=true afterEqExpected=true uncovered=0
+i1-probe reg sd done: 17 items, 0 images, logging=17 autocomplete=16 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0
+EXIT 0 2026-12-13T07:48:24Z

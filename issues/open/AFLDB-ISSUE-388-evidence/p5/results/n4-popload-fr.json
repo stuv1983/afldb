@@ -1,0 +1,637 @@
+{
+ "mode": "popload",
+ "design": "footy-record",
+ "build": "fr",
+ "startedAt": "2026-12-14T05:02:07.536Z",
+ "dsf": 1,
+ "inkThreshold": 40,
+ "items": [
+  {
+   "route": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "width": 360,
+   "scheme": "light",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 360,
+    "height": 780
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "value": "",
+     "valueEmpty": true,
+     "placeholderShown": true,
+     "activeAtRest": false,
+     "populated": false
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "ownPlaceholder": "Search players, clubs, venues, seasons…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "value": "players with more than 300 games and 500 goals",
+     "valueEmpty": false,
+     "placeholderShown": false,
+     "activeAtRest": false,
+     "populated": true,
+     "restShot": "pop__footy-record__360__light__page1__rest.png",
+     "rest": {
+      "contentW": 324,
+      "viewW": 308,
+      "innerW": 308,
+      "phW": null,
+      "textArea": null,
+      "phInnerDiff": null,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 317,
+       "right": 329,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 8,
+      "contentR": 332,
+      "innerL": 8,
+      "innerR": 316,
+      "phL": null,
+      "phR": null,
+      "scrollLeft": 0,
+      "scrollWidth": 381,
+      "clientWidth": 336,
+      "cancelVisible": false,
+      "innerNotOverCancel": true
+     },
+     "hover": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1"
+     },
+     "focus": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1",
+      "innerL": 8
+     },
+     "empty": {
+      "cancelInLayout": true,
+      "innerL": 8,
+      "phL": 8,
+      "textAreaLeft": 8,
+      "textArea": 308,
+      "contentL": 8
+     },
+     "firstCharLeft": {
+      "innerLPopulated": 8,
+      "textAreaLeftEmpty": 8,
+      "innerLEmpty": 8,
+      "shift": 0,
+      "shiftVsEmptyInner": 0,
+      "scrollLeft": 0,
+      "withinHalfPx": true
+     }
+    }
+   ],
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 16,
+      "t": 158.97,
+      "w": 247.89,
+      "h": 50
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 10,
+      "t": 454.55,
+      "w": 340,
+      "h": 50
+     }
+    }
+   ],
+   "doc": {
+    "sw": 360,
+    "iw": 360,
+    "over": false
+   }
+  },
+  {
+   "route": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "width": 360,
+   "scheme": "dark",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 360,
+    "height": 780
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "value": "",
+     "valueEmpty": true,
+     "placeholderShown": true,
+     "activeAtRest": false,
+     "populated": false
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "ownPlaceholder": "Search players, clubs, venues, seasons…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "value": "players with more than 300 games and 500 goals",
+     "valueEmpty": false,
+     "placeholderShown": false,
+     "activeAtRest": false,
+     "populated": true,
+     "restShot": "pop__footy-record__360__dark__page1__rest.png",
+     "rest": {
+      "contentW": 324,
+      "viewW": 308,
+      "innerW": 308,
+      "phW": null,
+      "textArea": null,
+      "phInnerDiff": null,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 317,
+       "right": 329,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 8,
+      "contentR": 332,
+      "innerL": 8,
+      "innerR": 316,
+      "phL": null,
+      "phR": null,
+      "scrollLeft": 0,
+      "scrollWidth": 381,
+      "clientWidth": 336,
+      "cancelVisible": false,
+      "innerNotOverCancel": true
+     },
+     "hover": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1"
+     },
+     "focus": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1",
+      "innerL": 8
+     },
+     "empty": {
+      "cancelInLayout": true,
+      "innerL": 8,
+      "phL": 8,
+      "textAreaLeft": 8,
+      "textArea": 308,
+      "contentL": 8
+     },
+     "firstCharLeft": {
+      "innerLPopulated": 8,
+      "textAreaLeftEmpty": 8,
+      "innerLEmpty": 8,
+      "shift": 0,
+      "shiftVsEmptyInner": 0,
+      "scrollLeft": 0,
+      "withinHalfPx": true
+     }
+    }
+   ],
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 16,
+      "t": 158.97,
+      "w": 247.89,
+      "h": 50
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 10,
+      "t": 454.55,
+      "w": 340,
+      "h": 50
+     }
+    }
+   ],
+   "doc": {
+    "sw": 360,
+    "iw": 360,
+    "over": false
+   }
+  },
+  {
+   "route": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "width": 390,
+   "scheme": "light",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "value": "",
+     "valueEmpty": true,
+     "placeholderShown": true,
+     "activeAtRest": false,
+     "populated": false
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "ownPlaceholder": "Search players, clubs, venues, seasons…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "value": "players with more than 300 games and 500 goals",
+     "valueEmpty": false,
+     "placeholderShown": false,
+     "activeAtRest": false,
+     "populated": true,
+     "restShot": "pop__footy-record__390__light__page1__rest.png",
+     "rest": {
+      "contentW": 354,
+      "viewW": 338,
+      "innerW": 338,
+      "phW": null,
+      "textArea": null,
+      "phInnerDiff": null,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 347,
+       "right": 359,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 8,
+      "contentR": 362,
+      "innerL": 8,
+      "innerR": 346,
+      "phL": null,
+      "phR": null,
+      "scrollLeft": 0,
+      "scrollWidth": 381,
+      "clientWidth": 366,
+      "cancelVisible": false,
+      "innerNotOverCancel": true
+     },
+     "hover": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1"
+     },
+     "focus": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1",
+      "innerL": 8
+     },
+     "empty": {
+      "cancelInLayout": true,
+      "innerL": 8,
+      "phL": 8,
+      "textAreaLeft": 8,
+      "textArea": 338,
+      "contentL": 8
+     },
+     "firstCharLeft": {
+      "innerLPopulated": 8,
+      "textAreaLeftEmpty": 8,
+      "innerLEmpty": 8,
+      "shift": 0,
+      "shiftVsEmptyInner": 0,
+      "scrollLeft": 0,
+      "withinHalfPx": true
+     }
+    }
+   ],
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 16,
+      "t": 158.97,
+      "w": 277.89,
+      "h": 50
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 10,
+      "t": 454.55,
+      "w": 370,
+      "h": 50
+     }
+    }
+   ],
+   "doc": {
+    "sw": 390,
+    "iw": 390,
+    "over": false
+   }
+  },
+  {
+   "route": "/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals",
+   "width": 390,
+   "scheme": "dark",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "value": "",
+     "valueEmpty": true,
+     "placeholderShown": true,
+     "activeAtRest": false,
+     "populated": false
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "ownPlaceholder": "Search players, clubs, venues, seasons…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "value": "players with more than 300 games and 500 goals",
+     "valueEmpty": false,
+     "placeholderShown": false,
+     "activeAtRest": false,
+     "populated": true,
+     "restShot": "pop__footy-record__390__dark__page1__rest.png",
+     "rest": {
+      "contentW": 354,
+      "viewW": 338,
+      "innerW": 338,
+      "phW": null,
+      "textArea": null,
+      "phInnerDiff": null,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 347,
+       "right": 359,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 8,
+      "contentR": 362,
+      "innerL": 8,
+      "innerR": 346,
+      "phL": null,
+      "phR": null,
+      "scrollLeft": 0,
+      "scrollWidth": 381,
+      "clientWidth": 366,
+      "cancelVisible": false,
+      "innerNotOverCancel": true
+     },
+     "hover": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1"
+     },
+     "focus": {
+      "cancelInLayout": true,
+      "cancelVisible": true,
+      "opacity": "1",
+      "innerL": 8
+     },
+     "empty": {
+      "cancelInLayout": true,
+      "innerL": 8,
+      "phL": 8,
+      "textAreaLeft": 8,
+      "textArea": 338,
+      "contentL": 8
+     },
+     "firstCharLeft": {
+      "innerLPopulated": 8,
+      "textAreaLeftEmpty": 8,
+      "innerLEmpty": 8,
+      "shift": 0,
+      "shiftVsEmptyInner": 0,
+      "scrollLeft": 0,
+      "withinHalfPx": true
+     }
+    }
+   ],
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 16,
+      "t": 158.97,
+      "w": 277.89,
+      "h": 50
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 10,
+      "t": 454.55,
+      "w": 370,
+      "h": 50
+     }
+    }
+   ],
+   "doc": {
+    "sw": 390,
+    "iw": 390,
+    "over": false
+   }
+  }
+ ],
+ "notes": [],
+ "uaNodes": [
+  {
+   "name": "#document-fragment",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": null
+  },
+  {
+   "name": "div",
+   "id": "placeholder",
+   "pseudo": "-webkit-input-placeholder",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "#text",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "placeholder"
+  },
+  {
+   "name": "div",
+   "id": "text-field-container",
+   "pseudo": "-webkit-textfield-decoration-container",
+   "attrs": [
+    "id",
+    "pseudo",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "div",
+   "id": "editing-view-port",
+   "pseudo": null,
+   "attrs": [
+    "id"
+   ],
+   "parentId": "text-field-container"
+  },
+  {
+   "name": "div",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "editing-view-port"
+  },
+  {
+   "name": "#text",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "div"
+  },
+  {
+   "name": "div",
+   "id": "search-clear",
+   "pseudo": "-webkit-search-cancel-button",
+   "attrs": [
+    "pseudo",
+    "id"
+   ],
+   "parentId": "text-field-container"
+  }
+ ],
+ "finishedAt": "2026-12-14T05:02:26.909Z",
+ "telemetry": {
+  "cls": "loopback",
+  "port": "3893",
+  "build": "fr",
+  "tool": "ph-probe",
+  "passId": "n4-popload-fr",
+  "planned": 4,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 4,
+  "autocomplete": 4,
+  "rscPrefetch": 0
+ },
+ "images": [
+  "pop__footy-record__360__light__page1__rest.png",
+  "pop__footy-record__360__dark__page1__rest.png",
+  "pop__footy-record__390__light__page1__rest.png",
+  "pop__footy-record__390__dark__page1__rest.png"
+ ],
+ "fatal": null
+}

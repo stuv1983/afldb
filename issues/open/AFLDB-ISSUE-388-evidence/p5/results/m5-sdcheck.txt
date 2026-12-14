@@ -1,0 +1,30 @@
+# sdcheck footy-record and club-archive (serve-four alone, workers 1-4)
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+## fr
+START 2026-12-13T11:47:45Z sdcheck-fr planned=0 pass=m45-sdcheck-fr phase=sdcheck fr PW_PROJECTS=
+release: site design check: expect footy-record, workers: 4, 7 paths
+release: PASS / status=200 design=footy-record cache=STALE workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=footy-record cache=STALE workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/bruce-reid-2407 status=200 design=footy-record cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=footy-record cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS footy-record
+EXIT=0
+2026-12-13T11:47:49Z
+
+## ca
+START 2026-12-13T11:48:43Z sdcheck-ca planned=0 pass=m45-sdcheck-ca phase=sdcheck ca PW_PROJECTS=
+release: site design check: expect club-archive, workers: 4, 7 paths
+release: PASS / status=200 design=club-archive cache=STALE workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/esava-ratugolea-4255 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=club-archive cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS club-archive
+EXIT=0
+2026-12-13T11:48:47Z

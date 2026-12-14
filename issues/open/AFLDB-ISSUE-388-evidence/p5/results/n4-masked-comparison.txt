@@ -1,0 +1,103 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026), stamp 20261214T0222Z, DEV host loopback. Builds at Y'' fe553e80: sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7.
+R19-388-05 masked carry-forward comparison. Mask = the border box of every search field recorded by the N4 served probe (header always; page field on /search routes; home field on /), inflated 2 px; equality is exact (any channel differing = a differing pixel). Differences are clustered on a 16 px grid.
+Part 1: every re-taken pw-live frame vs its counterpart (sd: r7 live/sd at Y'; fr, ca: r6 live/{fr,ca} at Y). Only frames whose width equals the viewport width are masked (full-page frames); clips are compared unmasked.
+Part 2: N4 probe before__* frames vs the N1 before set (Y'), 4 routes x widths 360/390/834/1440 x light/dark.
+NOTE: a first run applied no mask to the p5 frames (name pattern); the numbers below are from the corrected run (masks applied).
+
+=== PART 1 pw-live
+## N4pw sd pw: new 2026-12-14-issue388-p5-r8/live/sd vs old 2026-12-14-issue388-p5-r7/live/sd
+   compared 1085; missing in old (new only) 0; missing in new (old only) 0
+   width 360: frames 420; byte-identical 417; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   width 390: frames 436; byte-identical 432; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 3; size differs 0
+   width 834: frames 36; byte-identical 34; equal outside the mask (differ only inside a field box) 0; DIFFERENT outside the mask 2; size differs 0
+   width 1440: frames 193; byte-identical 191; equal outside the mask (differ only inside a field box) 0; DIFFERENT outside the mask 2; size differs 0
+   frames different outside the mask: 9
+     x2 [x1-2 y3-5 n3 max2] [x356-356 y3-4 n2 max1] :: p5/stats-desk/match-4866-pre1965__390x844__light__scrolled-squad-geelong-2.png | p5/stats-desk/match-9524-draw__390x844__light__scrolled-squad-geelong-2.png
+     x2 [x910-911 y162-164 n3 max1] [x910-911 y204-206 n3 max1] :: p5/stats-desk/nl-coach-record__1440x900__dark.png | p5/stats-desk/search-none__1440x900__dark.png
+     x1 [x1-2 y3-4 n2 max1] [x356-356 y3-4 n2 max1] :: p5/stats-desk/match-2762-bv-null-stats__390x844__light__scrolled-squad-richmond-2.png
+     x1 [x326-326 y4-5 n2 max1] [x1-1 y3-3 n1 max1] :: p5/stats-desk/match-9524-draw__360x780__dark__scrolled-squad-geelong-2.png
+     x1 [x1-2 y3-5 n3 max2] [x326-326 y3-4 n2 max1] :: p5/stats-desk/match-9524-draw__360x780__light__scrolled-squad-geelong-2.png
+     x1 [x29-49 y21-39 n21 max58] [x662-663 y197-199 n3 max1] [x662-663 y239-241 n3 max1] :: p5/stats-desk/search-none__834x1112__dark.png
+     x1 [x29-49 y21-39 n21 max58] [x662-663 y197-199 n4 max1] [x662-663 y239-241 n4 max1] :: p5/stats-desk/search-none__834x1112__light.png
+   inside the field boxes (frames with a recorded box): 12 box reads; rest-of-box (border, padding, button zone) differing pixels in 0; text-strip differing pixels in 4; ink-left differs by more than 1 px in 0
+
+
+## N4pw fr pw: new 2026-12-14-issue388-p5-r8/live/fr vs old 2026-12-13-issue388-p5-r6/live/fr
+   compared 1049; missing in old (new only) 0; missing in new (old only) 0
+   width 360: frames 398; byte-identical 144; equal outside the mask (differ only inside a field box) 254; DIFFERENT outside the mask 0; size differs 0
+   width 390: frames 424; byte-identical 422; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 0; size differs 0
+   width 834: frames 35; byte-identical 31; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 2; size differs 0
+   width 1440: frames 192; byte-identical 187; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 4; size differs 0
+   frames different outside the mask: 6
+     x3 [x194-305 y764-776 n714 max228] [x570-681 y764-776 n714 max228] [x947-1058 y764-776 n714 max228] [x194-296 y1041-1053 n653 max228] :: p5/footy-record/grid-default__1440x900__light.png | p5/footy-record/grid-drilldown-p2__1440x900__light.png | p5/footy-record/grid-solved__1440x900__light.png
+     x1 [x57-168 y979-991 n728 max206] [x57-168 y1440-1449 n717 max206] [x57-159 y1256-1268 n673 max206] [x456-558 y1256-1268 n673 max206] :: p5/footy-record/grid-default__834x1112__dark.png
+     x1 [x57-168 y979-991 n714 max228] [x57-168 y1440-1449 n689 max228] [x57-159 y1256-1268 n653 max228] [x456-558 y1256-1268 n653 max228] :: p5/footy-record/grid-default__834x1112__light.png
+     x1 [x194-305 y764-776 n728 max206] [x570-681 y764-776 n728 max206] [x947-1058 y764-776 n728 max206] [x194-296 y1041-1053 n673 max206] :: p5/footy-record/grid-solved__1440x900__dark.png
+   inside the field boxes (frames with a recorded box): 345 box reads; rest-of-box (border, padding, button zone) differing pixels in 1; text-strip differing pixels in 261; ink-left differs by more than 1 px in 0
+     rest-of-box diff header p4/footy-record/brownlow-index__390x844__light__anchor-brownlow-winners.png: 20 px (text strip 429)
+
+
+## N4pw ca pw: new 2026-12-14-issue388-p5-r8/live/ca vs old 2026-12-13-issue388-p5-r6/live/ca
+   compared 1045; missing in old (new only) 0; missing in new (old only) 0
+   width 360: frames 398; byte-identical 397; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 0; size differs 0
+   width 390: frames 420; byte-identical 418; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 1; size differs 0
+   width 834: frames 35; byte-identical 33; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 0; size differs 0
+   width 1440: frames 192; byte-identical 190; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 0; size differs 0
+   frames different outside the mask: 1
+     x1 [x89-275 y597-652 n1399 max216] [x89-275 y384-437 n1193 max216] [x89-275 y198-241 n846 max216] [x89-275 y326-352 n679 max216] :: p4/club-archive/brownlow-index__390x844__light__anchor-brownlow-winners.png
+   inside the field boxes (frames with a recorded box): 13 box reads; rest-of-box (border, padding, button zone) differing pixels in 0; text-strip differing pixels in 6; ink-left differs by more than 1 px in 0
+
+
+=== PART 2 probe frames vs N1
+## N4probe sd probe: new 2026-12-14-issue388-p5-r8/n4/sd vs old 2026-12-14-issue388-p5-r8/n1/sd
+   compared 32; missing in old (new only) 0; missing in new (old only) 40 old-only e.g. cause__stats-desk___players__360__header0__injected.png, cause__stats-desk___players__360__header0__served.png, cause__stats-desk___players__390__header0__injected.png
+   width 360: frames 8; byte-identical 4; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 2; size differs 0
+   width 390: frames 8; byte-identical 4; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 2; size differs 0
+   width 834: frames 8; byte-identical 6; equal outside the mask (differ only inside a field box) 0; DIFFERENT outside the mask 2; size differs 0
+   width 1440: frames 8; byte-identical 4; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 3; size differs 0
+   frames different outside the mask: 9
+     x1 [x910-911 y162-164 n4 max1] [x910-911 y204-206 n4 max1] :: before__stats-desk___search__1440__light.png
+     x1 [x573-694 y839-871 n1293 max217] [x581-694 y774-809 n1283 max217] [x273-442 y579-588 n1117 max170] [x581-694 y579-614 n1097 max217] :: before__stats-desk_____1440__dark.png
+     x1 [x573-694 y839-871 n1283 max227] [x581-694 y774-809 n1273 max227] [x273-442 y579-588 n1115 max242] [x581-694 y579-614 n1083 max227] :: before__stats-desk_____1440__light.png
+     x1 [x231-344 y830-930 n2171 max217] [x223-344 y1090-1122 n1293 max217] [x231-344 y1025-1060 n1283 max217] [x17-186 y830-839 n1117 max170] :: before__stats-desk_____360__dark.png
+     x1 [x238-344 y1025-1060 n1196 max227] [x228-344 y960-992 n1181 max227] [x17-186 y830-839 n1115 max242] [x15-177 y1025-1034 n1107 max242] :: before__stats-desk_____360__light.png
+     x1 [x261-374 y853-930 n1732 max217] [x253-374 y1090-1122 n1293 max217] [x261-374 y1025-1060 n1283 max217] [x16-147 y1090-1102 n1020 max170] :: before__stats-desk_____390__dark.png
+     x1 [x261-374 y853-930 n1714 max227] [x253-374 y1090-1122 n1283 max227] [x261-374 y1025-1060 n1273 max227] [x16-147 y1090-1102 n1017 max242] :: before__stats-desk_____390__light.png
+     x1 [x689-810 y873-905 n1293 max217] [x697-810 y808-843 n1283 max217] [x25-194 y613-622 n1117 max170] [x697-810 y613-648 n1097 max217] :: before__stats-desk_____834__dark.png
+     x1 [x689-810 y873-905 n1283 max227] [x697-810 y808-843 n1273 max227] [x25-194 y613-622 n1115 max242] [x697-810 y613-648 n1083 max227] :: before__stats-desk_____834__light.png
+   inside the field boxes (frames with a recorded box): 28 box reads; rest-of-box (border, padding, button zone) differing pixels in 0; text-strip differing pixels in 5; ink-left differs by more than 1 px in 0
+
+## N4probe fr probe: new 2026-12-14-issue388-p5-r8/n4/fr vs old 2026-12-14-issue388-p5-r8/n1/fr
+   compared 32; missing in old (new only) 0; missing in new (old only) 40 old-only e.g. cause__footy-record___players__360__header0__injected.png, cause__footy-record___players__360__header0__served.png, cause__footy-record___players__390__header0__injected.png
+   width 360: frames 8; byte-identical 0; equal outside the mask (differ only inside a field box) 6; DIFFERENT outside the mask 2; size differs 0
+   width 390: frames 8; byte-identical 5; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   width 834: frames 8; byte-identical 5; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   width 1440: frames 8; byte-identical 4; equal outside the mask (differ only inside a field box) 2; DIFFERENT outside the mask 2; size differs 0
+   frames different outside the mask: 8
+     x1 [x587-688 y1129-1238 n2577 max219] [x588-688 y1268-1308 n1610 max219] [x587-687 y1408-1448 n1583 max219] [x163-344 y1133-1143 n1388 max219] :: before__footy-record_____1440__dark.png
+     x1 [x587-688 y1129-1238 n2541 max219] [x588-688 y1268-1308 n1605 max219] [x587-687 y1408-1448 n1563 max219] [x163-344 y1133-1143 n1378 max219] :: before__footy-record_____1440__light.png
+     x1 [x243-343 y1592-1702 n2759 max219] [x244-344 y1453-1493 n1610 max219] [x243-344 y1383-1423 n1426 max219] [x17-198 y1317-1327 n1388 max219] :: before__footy-record_____360__dark.png
+     x1 [x246-343 y1592-1702 n2775 max219] [x16-187 y1526-1536 n1479 max219] [x243-343 y1313-1353 n1446 max219] [x16-177 y1666-1679 n1430 max219] :: before__footy-record_____360__light.png
+     x1 [x273-374 y1273-1382 n2577 max219] [x274-374 y1412-1452 n1610 max219] [x273-373 y1552-1592 n1583 max219] [x17-198 y1277-1287 n1388 max219] :: before__footy-record_____390__dark.png
+     x1 [x273-374 y1273-1382 n2541 max219] [x274-374 y1412-1452 n1605 max219] [x273-373 y1552-1592 n1563 max219] [x17-198 y1277-1287 n1378 max219] :: before__footy-record_____390__light.png
+     x1 [x709-809 y1193-1300 n2934 max219] [x708-808 y1333-1373 n1583 max219] [x708-809 y1124-1164 n1426 max219] [x26-207 y1058-1072 n1392 max219] :: before__footy-record_____834__dark.png
+     x1 [x709-809 y1193-1300 n2927 max219] [x708-808 y1333-1373 n1563 max219] [x708-809 y1124-1164 n1415 max219] [x26-207 y1058-1072 n1382 max219] :: before__footy-record_____834__light.png
+   inside the field boxes (frames with a recorded box): 34 box reads; rest-of-box (border, padding, button zone) differing pixels in 0; text-strip differing pixels in 12; ink-left differs by more than 1 px in 0
+
+## N4probe ca probe: new 2026-12-14-issue388-p5-r8/n4/ca vs old 2026-12-14-issue388-p5-r8/n1/ca
+   compared 32; missing in old (new only) 0; missing in new (old only) 24 old-only e.g. cause__club-archive___players__360__header0__injected.png, cause__club-archive___players__360__header0__served.png, cause__club-archive___players__390__header0__injected.png
+   width 360: frames 8; byte-identical 5; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   width 390: frames 8; byte-identical 5; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   width 834: frames 8; byte-identical 5; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   width 1440: frames 8; byte-identical 5; equal outside the mask (differ only inside a field box) 1; DIFFERENT outside the mask 2; size differs 0
+   frames different outside the mask: 8
+     x1 [x165-404 y863-878 n2432 max204] [x162-402 y939-954 n2314 max204] [x162-379 y1239-1259 n2271 max204] [x162-340 y1014-1034 n1916 max204] :: before__club-archive_____1440__dark.png
+     x1 [x165-404 y863-878 n2408 max206] [x162-402 y939-954 n2300 max206] [x162-379 y1239-1259 n2248 max206] [x162-340 y1014-1034 n1899 max206] :: before__club-archive_____1440__light.png
+     x1 [x19-258 y1076-1091 n2432 max204] [x16-256 y1205-1220 n2314 max204] [x16-233 y1614-1634 n2271 max204] [x16-194 y1334-1354 n1916 max204] :: before__club-archive_____360__dark.png
+     x1 [x19-258 y1076-1091 n2408 max206] [x15-246 y1409-1428 n2397 max206] [x16-204 y1539-1559 n1974 max206] [x26-137 y1672-1709 n1434 max195] :: before__club-archive_____360__light.png
+     x1 [x16-374 y1441-1480 n3466 max212] [x19-258 y957-972 n2432 max204] [x16-256 y1086-1101 n2314 max204] [x16-194 y1216-1236 n1920 max204] :: before__club-archive_____390__dark.png
+     x1 [x16-374 y1441-1480 n3424 max206] [x19-258 y957-972 n2408 max206] [x16-256 y1086-1101 n2300 max206] [x16-194 y1216-1236 n1903 max206] :: before__club-archive_____390__light.png
+     x1 [x28-267 y860-879 n2436 max204] [x25-265 y935-954 n2318 max204] [x25-242 y1236-1256 n2280 max204] [x25-203 y1010-1030 n1921 max204] :: before__club-archive_____834__dark.png
+     x1 [x28-267 y860-879 n2412 max206] [x25-265 y935-954 n2304 max206] [x25-242 y1236-1256 n2257 max206] [x25-203 y1010-1030 n1904 max206] :: before__club-archive_____834__light.png
+   inside the field boxes (frames with a recorded box): 24 box reads; rest-of-box (border, padding, button zone) differing pixels in 0; text-strip differing pixels in 4; ink-left differs by more than 1 px in 0
+

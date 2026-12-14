@@ -1,0 +1,14 @@
+I1 telemetry reconciliation (R13-388-06). Window start 2026-12-13T07:40:06Z.
+Planned logging loads: 27 = N pilot 2 (pass i1-n-sd-pilot, 360 light+dark) + Part N 8 (pass i1-n-sd, 4 widths x 2 schemes, planned 8) + regression 17 (pass i1-reg-sd, planned 17). Part P loads are /search and /search?scope=aflw (non-logging); each filled field is a ledgered autocomplete read (151, not logging).
+--- ledger summary
+{"ports":{"3893":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":24,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3894":{"logging":27,"loggingAnswered":27,"loggingUnanswered":0,"autocomplete":55,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{"sd":27},"byTool":{"i1-probe":27}},"3895":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":72,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}}},"total":{"logging":27,"loggingAnswered":27,"loggingUnanswered":0,"autocomplete":151,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0}}
+
+--- search-count --since window start, --ledger
+{"at":"2026-12-13T08:08:02.682Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":27,"totalLog":2321,"totalHealth":62,"since":"2026-12-13T07:40:06Z","taggedSince":27,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":27,"ledgerAnswered":27,"ledgerUnanswered":0,"ledgerAutocomplete":151,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":27,"verdict":"equal","stop":false}}
+
+--- search-check (read-only)
+{"at":"2026-12-13T08:08:02.823Z","mode":"check","tag":"afldb-issue388-p5","tagged":27,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+
+Baseline before the first load: tagged 0, totalLog 2294, totalHealth 62. After: tagged 27, totalLog 2321 (+27), totalHealth 62, untagged since window 0, health since window 0, references to tagged 0. Verdict equal (27 = 27). NO rows deleted (the 10.2 delete is at M6 with the whole ledger).
+Preserved ledger: kit dir telemetry-i1/ (port-3893, 3894, 3895 .ledger.jsonl) and p5/results/i1-ledger.json.
+Servers: sd 3894 stopped, fr 3893 stopped, ca 3895 stopped; listeners 389x after: 0; 3100 and 8090 untouched.

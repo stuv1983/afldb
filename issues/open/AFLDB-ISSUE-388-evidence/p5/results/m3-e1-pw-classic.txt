@@ -1,0 +1,19 @@
+== pw-classic-cand.log
+Running 30 tests using 1 worker
+  24 skipped
+  6 passed (31.6m)
+== pw-classic-base.log
+Running 30 tests using 1 worker
+  24 skipped
+  6 passed (31.6m)
+== pw-classic-nr.log
+Running 51 tests using 1 worker
+  47 skipped
+  4 passed (6.9m)
+== host pass log tail
+  Slow test file: [capture-1440] â€º tests/admin-nav/site-design-capture-p5.ts (5.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  47 skipped
+  4 passed (6.9m)
+EXIT=0
+2026-12-13T11:12:28Z
