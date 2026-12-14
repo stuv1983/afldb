@@ -37,4 +37,8 @@ node html-compare.cjs --self-test || fail "html-compare self-test"
 node search-log-count.cjs --self-test || fail "search-log-count self-test"
 # E1-early F-005: html --self and html --rerun-from must write to distinct directories (a static check; run.sh needs a host to run)
 { grep -q 'SUF=-self' run.sh && grep -q 'SUF=-rerun' run.sh && grep -q 'html-compare\$SUF' run.sh; } || fail "run.sh html: --self and --rerun-from do not use distinct output directories"
+# P6 S3: the P6 pw-live and pw-classic filters exist and the P5 pw-live filter (E11) was not removed; the fault server mode and the placeholder-route listing exist (static)
+{ grep -q 'pw-live-p6)' run.sh && grep -q 'p\[2-6\]:classic' run.sh && grep -q 'PW_GREP_P6' run.sh && grep -q 'p\[45\]:' run.sh && grep -q 'fault) #' run.sh; } || fail "run.sh: a P6 phase or filter is missing, or the P5 pw-live filter was removed"
+grep -q -- '--fault' serve.sh || fail "serve.sh: the --fault server mode is missing"
+node routes.cjs ph-routes p6 > /dev/null || fail "routes.cjs ph-routes p6"
 [ "$bad" = 0 ] && echo "KIT-SELFCHECK PASS" || { echo "KIT-SELFCHECK FAIL"; exit 1; }

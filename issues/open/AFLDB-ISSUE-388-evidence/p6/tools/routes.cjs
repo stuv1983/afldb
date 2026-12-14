@@ -332,8 +332,18 @@ const capture = (group, design) => (group === 'banner'
       const o = { name: r.name, path: r.path, audience: r.audience, expect: r.expect, logging: r.logging };
       if (r.widths) o.widths = r.widths;
       if (r.state) o.state = r.state;
+      // P6 S3: the p6 group's entries also carry the page id, the absent page id (a route-level 404) and the declared states: the capture spec selects P6 instances by `states`
+      if (r.group === 'p6') { o.pageId = r.pageId || null; if (r.absentPageId) o.absentPageId = r.absentPageId; o.states = r.states || []; }
       return o;
     }));
+// P6 S3 (R22-388-01): the boundary control frames. The NL no-answer frame is the baseline no-result query (a LOGGING load, paced and ledgered, two per design pass);
+// the compare empty states are non-logging; the Footy Record player profile is the P2 control instance. All at 1440 and 390, light, saved under stable names.
+const P6_CONTROL_NL = { name: 'search-no-results', path: '/search?q=zzqxv', state: { kind: 'no-results', q: 'zzqxv' } };
+const P6_CONTROL_FRAMES = [
+  { name: 'clubs-compare-empty', path: '/clubs/compare' },
+  { name: 'coaches-compare-empty', path: '/coaches/compare' },
+  { name: 'player-profile-jack-dyer', path: '/players/jack-dyer-6244', only: 'footy-record' },
+];
 const accepts = (r) => r.expectAny || [r.expect];
 // A redirect route declares its Location; compared by path and query so a relative or a loopback-absolute Location both pass.
 const locationOk = (r, loc) => {
@@ -341,14 +351,18 @@ const locationOk = (r, loc) => {
   if (!loc) return false;
   try { const u = new URL(loc, 'http://loopback.invalid'); return `${u.pathname}${u.search}` === r.location; } catch { return false; }
 };
-module.exports = { loadNlFile, nlFileCandidates, loadP6File, p6FileCandidates, P6_E1_BASELINE_NAMES, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS, GRID_LONG_ROW, GRID_LONG_COL };
+module.exports = { P6_CONTROL_NL, P6_CONTROL_FRAMES, loadNlFile, nlFileCandidates, loadP6File, p6FileCandidates, P6_E1_BASELINE_NAMES, ROUTES, pick, capture, accepts, locationOk, isLoggingSearch, RESERVED_COLD_MATCH_IDS, GRID_DEFAULT, GRID_EMPTY_AXIS, GRID_LONG_ROW, GRID_LONG_COL };
 
 if (require.main === module) {
   // node routes.cjs capture|full [group] [design]  -> one JSON line (shell use);  count-logging [group]  -> the number of logging instances
   const [mode, group, design] = process.argv.slice(2);
   if (mode === 'capture') process.stdout.write(JSON.stringify(capture(group || 'p5all', design || undefined))); // P6: `capture p6` or `capture p6e1`
   else if (mode === 'full') process.stdout.write(JSON.stringify(pick(group || 'all')));
-  else if (mode === 'count-logging') process.stdout.write(String(pick(group || 'all').filter((r) => r.logging).length));
+  else if (mode === 'ph-routes') { // P6 S3: the first capturable 200 instance of each P6 page id (the pages ph-probe measures: SearchBox and TableFilters placeholders), comma separated
+    const seen = new Set(); const out = [];
+    for (const r of pick('p6')) { if (r.noCapture || r.expect !== 200 || !r.pageId || seen.has(r.pageId)) continue; seen.add(r.pageId); out.push(r.path); }
+    process.stdout.write(out.join(','));
+  } else if (mode === 'count-logging') process.stdout.write(String(pick(group || 'all').filter((r) => r.logging).length));
   else if (mode === 'self-test') {
     const assert = require('node:assert/strict');
     const ids = new Set(pick('p5all').map((r) => r.pageId).filter(Boolean));
@@ -388,6 +402,9 @@ if (require.main === module) {
     assert.ok(p6.every((r) => e1.some((x) => x.path === r.path)), 'p6e1 holds every P6 instance');
     assert.equal(e1.length, 11 + p6.length - 4, 'p6e1 = 11 anonymous baseline routes + P6 instances, less the four the two sets share (/about, /privacy, /aflw, the unmatched URL)');
     assert.ok(capture('p6e1').length > 0 && capture('p6e1').every((r) => !p6.some((x) => x.name === r.name && x.noCapture)), 'capture(p6e1) drops redirects');
+    assert.ok(isLoggingSearch(P6_CONTROL_NL.path) && P6_CONTROL_FRAMES.every((c) => !isLoggingSearch(c.path)), 'P6 control frames: only the NL no-answer frame is a logging URL');
+    assert.ok(capture('p6all').filter((r) => r.pageId !== undefined && Array.isArray(r.states)).length === capture('p6all').length, 'capture(p6all) entries carry pageId and states');
+    assert.ok(capture('p6all').some((r) => r.absentPageId === 'aflw-club'), 'capture(p6all) carries absentPageId on the route-level 404s');
     for (const c of inst.cold_assignment || []) assert.ok(!pick('all').some((r) => r.path.includes(c.route)), `cold men's slug ${c.route} is not a route instance`);
     assert.equal((inst.cold_assignment || []).length, 16, '16 cold men\'s player slugs assigned');
     assert.deepEqual((inst.summary && inst.summary.missing) || [], [], 'instances.json records no missing instance');
@@ -410,5 +427,5 @@ if (require.main === module) {
       assert.equal(loadNlFile(tools)[0][0], 'from-env', 'AFLDB_P5_NL_FILE is the last resort');
     } finally { if (savedEnv === undefined) delete process.env.AFLDB_P5_NL_FILE; else process.env.AFLDB_P5_NL_FILE = savedEnv; fs.rmSync(root, { recursive: true, force: true }); }
     console.log(`routes self-test: p5 ${pick('p5').length}, p5-nl ${pick('p5-nl').length}, p6 ${pick('p6').length}, p6e1 ${pick('p6e1').length}, all ${pick('all').length} instances; page ids ${[...ids, ...p6Ids].join(',')}`);
-  } else { console.error('usage: node routes.cjs capture|full|count-logging|self-test [group] [design]   (P6 groups: p6, p6-baseline, p6all, p6e1)'); process.exit(2); }
+  } else { console.error('usage: node routes.cjs capture|full|count-logging|ph-routes|self-test [group] [design]   (P6 groups: p6, p6-baseline, p6all, p6e1)'); process.exit(2); }
 }

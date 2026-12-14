@@ -1273,13 +1273,16 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     for (const h of pins) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
   });
 
-  it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids', () => {
+  it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids, or only P6 ids', () => {
     const hits = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky' || sdO1Pin(h.selector));
     expect(hits.length).toBeGreaterThanOrEqual(8);
     for (const h of hits) {
       expect(h.selector.startsWith(SD_O1_ROOT), `${h.selector} starts at <SD> .ds-page`).toBe(true);
       const ids = Array.from(h.selector.matchAll(/\[data-ds-page="([^"]+)"\]/g), (m) => m[1]);
       expect(ids.length, `${h.selector} names a data-ds-page id`).toBeGreaterThan(0);
+      // ISSUE-388 P6 (F-S2-SD-01, orchestrator ruling 15 Dec 2026): a separate P6 pin family naming only P6 page ids (never
+      // mixed with a P5 id). It obeys O-1 (a) and (c)-(f) like the P5 family; the P6 scoping test keeps it after the banner.
+      if (ids.every((id) => P6_PAGE_IDS.includes(id))) continue;
       for (const id of ids) expect(SD_P5_PAGES as readonly string[], h.selector).toContain(id);
       // the table rules take all eight P5 ids (as the 761px wrap rule does); only the NL pin is /search-only
       if (!h.selector.includes('.ds-p5-nl')) expect([...ids].sort(), h.selector).toEqual([...SD_P5_PAGES].sort());

@@ -12,6 +12,8 @@
 //   states    empty, focused, populated (longest string, End), cleared by a pointer click on the cancel button, typed again, Escape with text, the suggestions list (reads only, ledgered).
 // Modes: cause (A: served CSS vs the cancel button hidden, 360 and 390, light, /search and /players), served (B + D: served CSS, the whole matrix, before-set frames), candidate (C: the committed-selector candidate rule injected),
 //        popload (N4, R19-388-07: populated on load, /search?q=<an existing p5-nl.json logging query> at 360 and 390, light and dark: a LOGGING load each, planned, tagged, paced and ledgered by the target).
+// P6 S3 (15 Dec 2026): a `filter` field is every input[type=search] with a placeholder inside main#main that is not the page SearchBox: the TableFilters text fields of the P6 routes (E9). Its selector is the
+//        generic `main#main form input[type="search"]` (S2 owns the design CSS; the probe MEASURES the field as served). Routes: `node routes.cjs ph-routes p6` (run.sh phase `ph`).
 // Usage: node ph-probe.cjs <repo-with-playwright> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots <dir>] [--widths a,b] [--routes /a,/b] [--inject <css-file>] [--no-states] [--query /search?q=...]
 //        AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory); AFLDB_P5_PLANNED_LOADS and AFLDB_P5_PASS_ID label the loads (this probe makes no logging load).
 // Output: <out-dir>/ph-<mode>-<build>.json and images under --shots. No secret, cookie, DSN or HTML body is written.
@@ -24,7 +26,7 @@ const { makeTarget, readEnv, betaCookie, gotoSettled, isLoggingSearch } = requir
 function LIB() {
   const V = {}; const R2 = (n) => Math.round(n * 100) / 100; const vis = (el) => el.getClientRects().length > 0;
   const alphaOf = (color) => { const c = color.trim().toLowerCase(); if (c === 'transparent') return 0; const slash = /\/\s*([\d.]+)(%?)\s*\)$/.exec(c); if (slash) return parseFloat(slash[1]) / (slash[2] ? 100 : 1); const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c); return legacy ? parseFloat(legacy[1]) / (legacy[2] ? 100 : 1) : null; };
-  const whereOf = (el) => (el.name === 'q' && el.closest('main#main') !== null && el.closest('form.search-form') !== null ? 'page' : el.closest('[data-ds-home-search]') !== null ? 'home' : (el.closest('[data-ds-search]') !== null || el.closest('header') !== null) ? 'header' : 'other');
+  const whereOf = (el) => (el.name === 'q' && el.closest('main#main') !== null && el.closest('form.search-form') !== null ? 'page' : el.closest('[data-ds-home-search]') !== null ? 'home' : (el.closest('[data-ds-search]') !== null || el.closest('header') !== null) ? 'header' : (el.type === 'search' && el.closest('main#main') !== null) ? 'filter' : 'other');
   const fieldEls = () => Array.from(document.querySelectorAll('input[placeholder]')).filter((el) => vis(el) && el.type !== 'hidden' && whereOf(el) !== 'other');
   const el = (i) => document.querySelector(`input[data-ph-i="${i}"]`);
   V.docOverflow = () => { const sw = document.documentElement.scrollWidth; const iw = window.innerWidth; return { sw, iw, over: sw > iw }; };
@@ -99,9 +101,9 @@ const sleep = (page, ms) => page.waitForTimeout(ms);
 // the committed selectors of each design's fields (the rooted selectors of the design CSS)
 const DROOT = { 'stats-desk': '.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]', 'footy-record': '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"]', 'club-archive': '.site-design.ds-root.ds-club-archive[data-site-design="club-archive"]' };
 const FSEL = {
-  'stats-desk': { page: '.ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]', header: '.ds-sd-search input', home: '.ds-home-search input' },
-  'footy-record': { page: ".ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']", header: '.ds-fr-search-row input', home: '.ds-page .ds-fr-home-search-row input' },
-  'club-archive': { page: '.ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]', header: '.ds-ca-search-input', home: '.ds-ca-home-input' } };
+  'stats-desk': { page: '.ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]', header: '.ds-sd-search input', home: '.ds-home-search input', filter: 'main#main form input[type="search"]' },
+  'footy-record': { page: ".ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']", header: '.ds-fr-search-row input', home: '.ds-page .ds-fr-home-search-row input', filter: 'main#main form input[type="search"]' },
+  'club-archive': { page: '.ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]', header: '.ds-ca-search-input', home: '.ds-ca-home-input', filter: 'main#main form input[type="search"]' } };
 const fieldSel = (where) => `${DROOT[design]} ${FSEL[design][where]}`;
 const candidateCss = () => Object.keys(FSEL[design]).map((w) => `${fieldSel(w)}:placeholder-shown::-webkit-search-cancel-button { display: none; }`).join('\n');
 const causeCss = () => Object.keys(FSEL[design]).map((w) => `${fieldSel(w)}::-webkit-search-cancel-button { display: none; }`).join('\n');

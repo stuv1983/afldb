@@ -11,7 +11,8 @@
 #   (build.sh creates every workspace with the label and stamp it is given; ports are 3890-3899 only, 3100 and 8090 are never used)
 # Phases (S4a: no admin needed; S4b: admin 21 only, after the owner reactivates it and the main session says so):
 #   S4a  serve | serve-designs | serve-four [cand|fr|sd|ca] | stop | routes | html [group] [--self | <previous html-compare.json>] | e1mid <label> | sdcheck
-#        | pw-classic | pw-live <fr|sd|ca> [--consent-unanswered] | pw-profile <fr|sd|ca> | pw-404 <fr|sd|ca> | body | seo | frfit | overflow <fr|sd|ca|cand>
+#        | pw-classic | pw-live <fr|sd|ca> [--consent-unanswered] | pw-live-p6 <fr|sd|ca> [--consent-unanswered] | fault <base|cand|fr|sd|ca> | fault-compare <fr|sd|ca>
+#        | ph <fr|sd|ca> [extra ph-probe flags] | pw-profile <fr|sd|ca> | pw-404 <fr|sd|ca> | body | seo | frfit | overflow <fr|sd|ca|cand>
 #        | styles <baseline-computed-style.json> | css-bytes | classic-font-check | search-count [--since <iso>] | search-check | search-delete <n> | ledger
 #   S4b  census <label> | reset | isr | pw-preview | pw-signout | after-window | revoke | abort | shred
 #        census labels: after-reactivation | before-reset | after-reset | after-revoke | after-deactivation | any other label (print only)
@@ -23,6 +24,13 @@
 # Secrets come from 0600 files and the workspace .env into the environment, never argv, and are never printed. The Super Admin clear-telemetry action is never opened.
 # Evidence lands in <cand workspace>/p5/out (phase outputs and logs); the capture specs write images and JSON there.
 # Capture env contract (kept): AFLDB_E2E_P2/P3/P4=1 gates, AFLDB_E2E_DESIGN, AFLDB_E2E_CONSENT, AFLDB_E2E_CLASSIC_NR_FILE, AFLDB_E2E_CAPTURE_ROUTES (JSON from routes.cjs capture).
+# P6 S3 (15 Dec 2026): the P6 passes are gated by AFLDB_E2E_P6=1 (exported with the earlier gates) and titled `[p6:<design>] ...` and `[p6:classic] ...`. `pw-live-p6` runs them with
+# `routes.cjs capture p6all <design>` and the filter `\[p6:` (PW_GREP_P6 overrides it); pw-classic's default filter is now `\[p[2-6]:classic` (a superset of the P5 one; PW_GREP_CLASSIC overrides it) and also
+# exports AFLDB_E2E_P6=1, so the Classic file gains its top-level `p6` key; `pw-live` (the E11 P5 replay, filter `\[p[45]:`, group p5all) is UNCHANGED. Planned logging loads of one pw-live-p6 design pass:
+# 2 (the NL no-answer control frame /search?q=zzqxv at 1440 and 390, each with one ledgered autocomplete request); the AFLW SearchBox pass adds 4 autocomplete requests per project width of 1440 and 390 (ledgered, not
+# logging). `fault` (E6 error boundary, owner OD-2): ONE build per invocation, a single server on :3896 started with `serve.sh --fault`, then tools/fault-pilot.cjs at FAULT_WIDTHS (default 1440,390,360) over
+# FAULT_ROUTES (default /aflw/clubs,/aflw/seasons,/aflw/venues), writing <out>/fault/fault-pilot-<label>.json and .txt (labels base, cand, fr, sd, ca); `fault-compare <d>` writes fault-compare-<d>.txt (design vs base).
+# `ph <d>` runs ph-probe (--mode served) over `routes.cjs ph-routes p6` for the SearchBox and TableFilters placeholders (E9; no logging load). Nothing here reaches a database but the servers' own reads.
 # P5: the P5 passes are gated by AFLDB_E2E_P5=1 (exported with the earlier gates) and titled `[p5:<design>] ...` and `[p5:classic] ...`; the pw-live filter is
 # `\[p[45]:` and the pw-classic filter `\[p[2345]:classic`; PW_GREP / PW_GREP_CLASSIC / PW_GREP_PROFILE override them. AFLDB_E2E_TELEMETRY_DIR,
 # AFLDB_E2E_PASS_ID and AFLDB_E2E_PLANNED_LOADS carry the telemetry controls to the capture spec. The kit dir is passed as AFLDB_KIT_DIR (probe-overflow's in-page probe).
@@ -64,7 +72,7 @@ TELE="$C/p6/telemetry"
 export AFLDB_P5_TELEMETRY_DIR="$TELE" AFLDB_KIT_DIR="$K"
 export AFLDB_P5_PASS_ID="${AFLDB_P5_PASS_ID:-$PHASE${ARG:+-${ARG##*/}}}"
 PLANNED="${AFLDB_P5_PLANNED_LOADS:-0}"; export AFLDB_P5_PLANNED_LOADS="$PLANNED"
-case "$PHASE" in html|e1mid|body|seo|frfit|overflow|css-bytes|classic-font-check|pw-classic|pw-live|pw-profile|pw-404|isr|after-window|pw-preview|pw-signout)
+case "$PHASE" in html|e1mid|body|seo|frfit|overflow|css-bytes|classic-font-check|pw-classic|pw-live|pw-live-p6|pw-profile|pw-404|isr|after-window|pw-preview|pw-signout)
   [ "$PLANNED" != 0 ] || echo "WARNING: AFLDB_P5_PLANNED_LOADS is unset or 0: this pass is unbudgeted (paced and ledgered, but no +10% refusal)" ;;
 esac
 envval() { node -e 'const fs=require("fs");for(const l of fs.readFileSync(process.argv[1],"utf8").split("\n")){const t=l.trim();if(!t||t[0]==="#")continue;const i=t.indexOf("=");if(i<0)continue;if(t.slice(0,i).trim()!==process.argv[2])continue;let v=t.slice(i+1).trim();if((v[0]==="\""&&v.endsWith("\""))||(v[0]==="'"'"'"&&v.endsWith("'"'"'")))v=v.slice(1,-1);process.stdout.write(v)}' "$1" "$2"; }
@@ -195,8 +203,8 @@ case "$PHASE" in
   pw-classic) # E1 Classic captures of cand and base (unchanged Classic mode, every route instance), then the Classic not-recorded file (E6)
     PW_ROUTES=all-no-route-404-nolog pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-cand.log"
     PW_ROUTES=all-no-route-404-nolog pw "http://localhost:$PB" "$OUT/pw-classic-base" "$B/repo" ${CONSENT:+AFLDB_E2E_CONSENT=$CONSENT} -- --no-deps --project=capture-1440 --project=capture-834 --project=capture-390 2>&1 | tee "$OUT/pw-classic-base.log"
-    PW_ROUTES=all pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_DESIGN=classic AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
-      -- --no-deps --project=capture-1440 --grep "${PW_GREP_CLASSIC:-\\[p[2345]:classic}" 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
+    PW_ROUTES=all pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_P6=1 AFLDB_E2E_DESIGN=classic AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
+      -- --no-deps --project=capture-1440 --grep "${PW_GREP_CLASSIC:-\\[p[2-6]:classic}" 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
   pw-live) d="$ARG"; W="${WS[$d]:?pw-live needs fr, sd or ca}"   # E3-E6, E9 and E7 item 3: anonymous, env-unready build, P5 capture routes (and P4 for the earlier gates)
     # Consent is DECLINED by default (plan 6). The one consent-unanswered pass per design is `pw-live <d> --consent-unanswered`: banner placement only
     # (/search at 1440 and 390 for the P5 banner pass, /brownlow/2003 kept), output suffix -unanswered.
@@ -205,6 +213,23 @@ case "$PHASE" in
     if [ "$FLAG" = "--consent-unanswered" ]; then CONSENT_MODE=unanswered; S_="-unanswered"; GRP=banner; elif [ -n "$FLAG" ]; then echo "unknown flag $FLAG"; exit 2; fi
     PW_ROUTES="$GRP" PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT="$CONSENT_MODE" AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
       -- --no-deps ${PW_PROJECTS:---project=capture-1440 --project=capture-834 --project=capture-390} --grep "${PW_GREP:-\\[p[45]:}" 2>&1 | tee "$OUT/pw-live-$d$S_.log" ;;   # PW_PROJECTS (S4a): a subset of the capture projects, to keep a pass inside the 60 min globalTimeout (F-S3b-04)
+  pw-live-p6) d="$ARG"; W="${WS[$d]:?pw-live-p6 needs fr, sd or ca}"   # P6 E3, E5, E6 (not found), E9, E10 and the R22-388-01 control frames: anonymous, env-unready build, group p6all
+    [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (E5 and E6 need the Classic p6 key)"; exit 4; }
+    CONSENT_MODE=declined; S_=""
+    if [ "$FLAG" = "--consent-unanswered" ]; then CONSENT_MODE=unanswered; S_="-unanswered"; elif [ -n "$FLAG" ]; then echo "unknown flag $FLAG"; exit 2; fi
+    PW_ROUTES=p6all PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-live-p6-$d$S_" "$W/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_P6=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT="$CONSENT_MODE" AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
+      -- --no-deps ${PW_PROJECTS:---project=capture-1440 --project=capture-834 --project=capture-390} --grep "${PW_GREP_P6:-\\[p6:}" 2>&1 | tee "$OUT/pw-live-p6-$d$S_.log" ;;
+  fault) # E6 error boundary under a fault-injected server (owner OD-2): ONE build per invocation; the server is started with --fault on :3896 and stopped afterwards
+    t="${ARG:?fault takes base, cand, fr, sd or ca}"; PF=3896; FO="$OUT/fault"; mkdir -p "$FO"
+    case "$t" in base) W="$B" ;; cand) W="$C" ;; fr|sd|ca) W="${WS[$t]}" ;; *) echo "fault takes base, cand, fr, sd or ca"; exit 2 ;; esac
+    bash "$K/serve.sh" start "$W" "$PF" --fault
+    rc=0; node "$K/fault-pilot.cjs" "$W/repo" "http://127.0.0.1:$PF" "$t" "$FO" --routes "${FAULT_ROUTES:-/aflw/clubs,/aflw/seasons,/aflw/venues}" --widths "${FAULT_WIDTHS:-1440,390,360}" || rc=$?
+    bash "$K/serve.sh" stop "$W" "$PF"; exit "$rc" ;;
+  fault-compare) d="${ARG:?fault-compare takes fr, sd or ca}"   # every behavioural measure of the design against the base under the same fault; a design-only difference is a FINDING
+    node "$K/fault-pilot.cjs" --compare "$OUT/fault/fault-pilot-base.json" "$OUT/fault/fault-pilot-$d.json" "$OUT/fault/fault-compare-$d.txt" ;;
+  ph) d="${ARG:?ph takes fr, sd or ca}"; W="${WS[$d]:?}"   # E9 placeholders on the P6 routes (SearchBox and TableFilters text fields): F-M7-01 rendered text-area measure, reference-extent pixel check, fail closed
+    mkdir -p "$OUT/ph-$d"
+    node "$K/ph-probe.cjs" "$W/repo" "http://127.0.0.1:${PORT[$d]}" "$OUT/ph-$d" --mode served --design "${DESIGN[$d]}" --build "$d" --shots "$OUT/ph-$d/shots" --routes "$(node "$K/routes.cjs" ph-routes p6)" ${FLAG:+"$FLAG"} 2>&1 | tee "$OUT/ph-$d.txt" ;;
   pw-profile) d="$ARG"; W="${WS[$d]:?pw-profile needs fr, sd or ca}"   # the P4 profile states and recaptures kept for the P5 re-run: the P4 profile tests (frames, stored light and dark, and the Brownlow-cell assertion)
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (the profile Brownlow assertion needs the Classic p4 section)"; exit 4; }
     PW_ROUTES=p4-profile PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-profile-$d" "$W/repo" AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
