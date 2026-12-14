@@ -1,0 +1,13 @@
+stats-desk worker 1: bytes 81276 placeholder-cancel-selector count 1; .ds-page:is( inside 760px blocks count 9
+stats-desk worker 2: bytes 81276 placeholder-cancel-selector count 1; .ds-page:is( inside 760px blocks count 9
+stats-desk worker 3: bytes 81276 placeholder-cancel-selector count 1; .ds-page:is( inside 760px blocks count 9
+stats-desk worker 4: bytes 81276 placeholder-cancel-selector count 1; .ds-page:is( inside 760px blocks count 9
+footy-record worker 1: bytes 80164 placeholder-cancel-selector count 1
+footy-record worker 2: bytes 80164 placeholder-cancel-selector count 1
+footy-record worker 3: bytes 80164 placeholder-cancel-selector count 1
+footy-record worker 4: bytes 80164 placeholder-cancel-selector count 1
+club-archive worker 1: bytes 72238 placeholder-cancel-selector count 1
+club-archive worker 2: bytes 72238 placeholder-cancel-selector count 1
+club-archive worker 3: bytes 72238 placeholder-cancel-selector count 1
+club-archive worker 4: bytes 72238 placeholder-cancel-selector count 1
+CSS WITNESS PASS

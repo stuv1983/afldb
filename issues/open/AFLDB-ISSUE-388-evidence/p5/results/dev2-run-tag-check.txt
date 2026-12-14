@@ -1,0 +1,20 @@
+check 2026-12-14T07:47:50Z
+MainPID 3515715 run-tag count 0
+worker pid 3515722 run-tag count 0
+worker pid 3515723 run-tag count 0
+worker pid 3515724 run-tag count 0
+worker pid 3515726 run-tag count 0
+workers 4, accepting 0, unreadable 0
+.env run-tag line count 0 (/home/arm/projects/afldb/.env)
+unit: EnvironmentFiles=/home/arm/projects/afldb/.env (ignore_errors=no)
+unit: DropInPaths=/etc/systemd/system/afldb.service.d/release-route.conf
+VERDICT: NOT ACCEPTED (workers 4, accepting 0, unreadable 0): the cluster sees non-logging /search instances only; NL instances are loopback-only
+
+-- explicit count-only reads after the restart
+unit run-tag count: 0
+env run-tag count: 0
+      6 x-afldb-worker: 1 x-afldb-build: 758OdT0rsI-9Lkq81Mgil code=200 
+      6 x-afldb-worker: 2 x-afldb-build: 758OdT0rsI-9Lkq81Mgil code=200 
+      6 x-afldb-worker: 3 x-afldb-build: 758OdT0rsI-9Lkq81Mgil code=200 
+      6 x-afldb-worker: 4 x-afldb-build: 758OdT0rsI-9Lkq81Mgil code=200 
+localhost:3100: 200

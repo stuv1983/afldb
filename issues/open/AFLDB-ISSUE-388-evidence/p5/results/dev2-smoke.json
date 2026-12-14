@@ -1,0 +1,320 @@
+{
+ "at": "2026-12-14T07:51:16.683Z",
+ "telemetry": {
+  "cls": "cluster",
+  "port": "3100",
+  "build": "dev-smoke",
+  "tool": "n11-smoke",
+  "passId": null,
+  "planned": 0,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 0,
+  "autocomplete": 0,
+  "rscPrefetch": 0
+ },
+ "rows": [
+  {
+   "width": 390,
+   "name": "search-none",
+   "route": "/search",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Search"
+   ],
+   "h1Pre": [
+    "Search"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-search-none.png"
+  },
+  {
+   "width": 390,
+   "name": "qm-bare-404",
+   "route": "/search/qualifying-matches",
+   "status": 404,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Page not found"
+   ],
+   "h1Pre": [],
+   "h1Equal": false,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-qm-bare-404.png"
+  },
+  {
+   "width": 390,
+   "name": "ms-examples",
+   "route": "/match-search",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Match Search"
+   ],
+   "h1Pre": [
+    "Match Search"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-ms-examples.png"
+  },
+  {
+   "width": 390,
+   "name": "players-default",
+   "route": "/players",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Players"
+   ],
+   "h1Pre": [
+    "Players"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-players-default.png"
+  },
+  {
+   "width": 390,
+   "name": "compare-pick",
+   "route": "/players/compare",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Compare players"
+   ],
+   "h1Pre": [
+    "Compare players"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-compare-pick.png"
+  },
+  {
+   "width": 390,
+   "name": "match-16726-bv-full",
+   "route": "/matches/16726",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Melbourne v St Kilda"
+   ],
+   "h1Pre": [
+    "Melbourne v St Kilda"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-match-16726-bv-full.png"
+  },
+  {
+   "width": 390,
+   "name": "venue-mcg-p1",
+   "route": "/venues/melbourne-cricket-ground/matches",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Melbourne Cricket Ground — Match History"
+   ],
+   "h1Pre": [
+    "Melbourne Cricket Ground — Match History"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-venue-mcg-p1.png"
+  },
+  {
+   "width": 390,
+   "name": "grid-default",
+   "route": "/grid-solver",
+   "status": 200,
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "overflow": false,
+   "h1": [
+    "Grid solver"
+   ],
+   "h1Pre": [
+    "Grid solver"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "390-grid-default.png"
+  },
+  {
+   "width": 1440,
+   "name": "search-none",
+   "route": "/search",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Search"
+   ],
+   "h1Pre": [
+    "Search"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-search-none.png"
+  },
+  {
+   "width": 1440,
+   "name": "qm-bare-404",
+   "route": "/search/qualifying-matches",
+   "status": 404,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Page not found"
+   ],
+   "h1Pre": [],
+   "h1Equal": false,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-qm-bare-404.png"
+  },
+  {
+   "width": 1440,
+   "name": "ms-examples",
+   "route": "/match-search",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Match Search"
+   ],
+   "h1Pre": [
+    "Match Search"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-ms-examples.png"
+  },
+  {
+   "width": 1440,
+   "name": "players-default",
+   "route": "/players",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Players"
+   ],
+   "h1Pre": [
+    "Players"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-players-default.png"
+  },
+  {
+   "width": 1440,
+   "name": "compare-pick",
+   "route": "/players/compare",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Compare players"
+   ],
+   "h1Pre": [
+    "Compare players"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-compare-pick.png"
+  },
+  {
+   "width": 1440,
+   "name": "match-16726-bv-full",
+   "route": "/matches/16726",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Melbourne v St Kilda"
+   ],
+   "h1Pre": [
+    "Melbourne v St Kilda"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-match-16726-bv-full.png"
+  },
+  {
+   "width": 1440,
+   "name": "venue-mcg-p1",
+   "route": "/venues/melbourne-cricket-ground/matches",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Melbourne Cricket Ground — Match History"
+   ],
+   "h1Pre": [
+    "Melbourne Cricket Ground — Match History"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-venue-mcg-p1.png"
+  },
+  {
+   "width": 1440,
+   "name": "grid-default",
+   "route": "/grid-solver",
+   "status": 200,
+   "scrollWidth": 1440,
+   "innerWidth": 1440,
+   "overflow": false,
+   "h1": [
+    "Grid solver"
+   ],
+   "h1Pre": [
+    "Grid solver"
+   ],
+   "h1Equal": true,
+   "h1Present": true,
+   "dsPage": 0,
+   "frame": "1440-grid-default.png"
+  }
+ ]
+}
