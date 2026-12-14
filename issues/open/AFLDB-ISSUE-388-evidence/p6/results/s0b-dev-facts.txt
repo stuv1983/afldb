@@ -1,0 +1,126 @@
+S0b facts 2026-12-14T19:56:17Z
+== 1 release status
+release: current  574948f840c4-758OdT0rsI-9Lkq81Mgil revision 574948f840c4d7c3d248f15adf8b9296cc426405 BUILD_ID 758OdT0rsI-9Lkq81Mgil development
+release: previous 216000d47d6c-59UkLIDVmf1GHklNhqtij revision 216000d47d6c451b7788627ff2869c05275901d7 BUILD_ID 59UkLIDVmf1GHklNhqtij
+release: design   classic (source env)
+release: memory   afldb MemoryCurrent 774 MB
+release: process  3515715 runs in /home/arm/afldb-releases/releases/574948f840c4-758OdT0rsI-9Lkq81Mgil
+release: health   200 status=ok database=ok
+release: build    /_next/static/758OdT0rsI-9Lkq81Mgil/_buildManifest.js 200
+release: build    /_next/static/59UkLIDVmf1GHklNhqtij/_buildManifest.js 404 (previous; expect 404)
+release: activation service InvocationID 35d23f8c05d14168a0fda5a94a85e787 NRestarts 1 ActiveEnter 2026-12-14T07:47:36.000Z
+release: activation restarted since promote (InvocationID c65378910e834e24b0a1592a7e24262e -> 35d23f8c05d14168a0fda5a94a85e787)
+release: activation 1 apt run(s) since the promote: 2026-12-14T16:17:03.000Z
+release: STATUS PASS 574948f840c4-758OdT0rsI-9Lkq81Mgil
+rc=0
+live checkout HEAD 574948f840c4d7c3d248f15adf8b9296cc426405 branch dev-v2-main
+service: MainPID=3515715 ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":16}
+x-afldb-worker: 2 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 4 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 3 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 1 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 2 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 4 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 3 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+x-afldb-worker: 1 x-afldb-build: 758OdT0rsI-9Lkq81Mgil 
+== 2 disk
+df: Filesystem                         Size  Used Avail Use% Mounted on
+df: /dev/sdf1                          938G  435G  456G  49% /mnt/ssd
+df: /dev/mapper/ubuntu--vg-ubuntu--lv  232G  151G   70G  69% /
+== 3 releases
+current -> releases/574948f840c4-758OdT0rsI-9Lkq81Mgil
+previous -> releases/216000d47d6c-59UkLIDVmf1GHklNhqtij
+release dirs: 7
+  03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ 851M
+  0878299f1f9f-j4b8alNTzPzBIgtNwxeeP 845M
+  216000d47d6c-59UkLIDVmf1GHklNhqtij 864M
+  4bd63b473852-urK2fBnLyCKIe_b1PS5qs 848M
+  574948f840c4-758OdT0rsI-9Lkq81Mgil 852M
+  a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba 850M
+  ae697d89dfce-quBzYmYJ1tc3uAegbuIYV 849M
+releases total 5.9G
+== 4 workspaces
+ws: /mnt/ssd/afldb-i388-p6-kit
+listeners: 127.0.0.1:3100 *:8090 
+== 5 retained P5 backup
+  total 38368
+  drwx------ 2 arm arm     4096 Dec 14 21:58 .
+  drwxrwxr-x 4 arm arm     4096 Dec 14 21:58 ..
+  -rw------- 1 arm arm 39229844 Dec 14 18:36 afldb_dev-20261214T073613Z.dump
+  -rw------- 1 arm arm       99 Dec 14 18:36 dump.json
+  -rw------- 1 arm arm      666 Dec 14 18:36 live-counts.json
+  -rw------- 1 arm arm      694 Dec 14 18:36 migrated-counts.json
+  -rw------- 1 arm arm      694 Dec 14 18:36 restored-counts.json
+  -rw------- 1 arm arm      570 Dec 14 21:58 RETENTION.txt
+  -rw------- 1 arm arm      257 Dec 14 18:36 SHA256SUMS
+  -rw------- 1 arm arm       46 Dec 14 18:36 toc.txt
+  -rw------- 1 arm arm      861 Dec 14 18:36 verify-counts.txt
+  -rw------- 1 arm arm      756 Dec 14 18:36 verify-migrate.txt
+  -rw------- 1 arm arm      746 Dec 14 18:36 verify-privileges.txt
+  -rw------- 1 arm arm       42 Dec 14 18:36 verify-restore.txt
+  sha: afldb_dev-20261214T073613Z.dump: OK
+  sha: live-counts.json: OK
+  sha: dump.json: OK
+  RETENTION: ISSUE-388 P5 DEV deploy backup (BACKUP-VERIFIED 2026-12-14T07:36Z; restore parity and migration rehearsal recorded in the repository at issues/open/AFLDB-ISSUE-388-evidence/p5/results/dev2-backup-ph-verify.txt). Moved out of the disposable deploy workspace /mnt/ssd/afldb-i388-p5-dev-20261214T0735Z before its deletion (owner-authorised 14 Dec 2026). Contains auth data: keep mode 700/600. Retain until the next ISSUE-388 DEV deploy holds its own BACKUP-VERIFIED backup; deletion is the owner's call. Not in ~/backups/afldb on purpose (backup.sh prunes that directory). 
+== 6 run-tag environment
+  check 2026-12-14T19:56:25Z
+  MainPID 3515715 run-tag count 0
+  worker pid 3515722 run-tag count 0
+  worker pid 3515723 run-tag count 0
+  worker pid 3515724 run-tag count 0
+  worker pid 3515726 run-tag count 0
+  workers 4, accepting 0, unreadable 0
+  .env run-tag line count 0 (/home/arm/projects/afldb/.env)
+  unit: EnvironmentFiles=/home/arm/projects/afldb/.env (ignore_errors=no)
+  unit: DropInPaths=/etc/systemd/system/afldb.service.d/release-route.conf
+  VERDICT: NOT ACCEPTED (workers 4, accepting 0, unreadable 0): the cluster sees non-logging /search instances only; NL instances are loopback-only
+== 7 admin 21 census (read-only, expect after-deactivation)
+{
+  "at": "2026-12-14T19:56:25.517Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": true,
+    "disabledAt": "2026-12-12T19:43:45.859Z",
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 99,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 99
+    },
+    {
+      "action": "admin.logout",
+      "n": 11
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 33
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 179
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": {
+    "expect": "after-deactivation",
+    "pass": true
+  }
+}
+rc=0
+== 8 telemetry census, grid audience (read-only)
+{"at":"2026-12-14T19:56:25.637Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":62,"since":"2026-12-14T07:00:00Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+rc=0
+== 9 connections
+{"db":"afldb_dev","max":100,"reserved":3,"used":10,"free":87,"storedDesign":"\"classic\""}
+done 2026-12-14T19:56:25Z
