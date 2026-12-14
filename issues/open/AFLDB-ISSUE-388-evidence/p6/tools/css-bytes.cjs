@@ -9,7 +9,7 @@
 // P5 changes: every request goes through a lib-telemetry loopback target (run-tag header, paced and ledgered when it would log, foreign origins
 // refused). The default group is `all-nolog` (every instance that cannot write an nl_search_log row), so a default run adds no logging load; a
 // group naming logging instances is allowed but each of those loads is paced and counted against AFLDB_P5_PLANNED_LOADS. Refuses a cand/base pair
-// whose recorded AFLDB_BUILD_WORKERS differs (build.sh writes <workspace>/p5/build-record.json).
+// whose recorded AFLDB_BUILD_WORKERS differs (build.sh writes <workspace>/p6/build-record.json).
 // Usage: node css-bytes.cjs <cand-repo> <cand-base-url> <base-repo> <base-base-url> <out.json> [<routes group>]
 //        (AFLDB_P5_TELEMETRY_DIR names the pacer/ledger directory; AFLDB_P5_PASS_ID and AFLDB_P5_PLANNED_LOADS set the budget)
 const fs = require('node:fs');

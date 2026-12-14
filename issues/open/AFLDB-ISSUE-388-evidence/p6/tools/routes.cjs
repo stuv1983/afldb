@@ -179,7 +179,7 @@ function loadP6File(dir = __dirname) {
 }
 // The two staff pages of the 13 baseline routes (plan 5.1) that an anonymous GET can compare. /admin and /admin/settings need a signed-in session (E10, S6c).
 const P6_BASELINE = [
-  ['beta', '/beta', null, { noCapture: true }],
+  ['beta', '/beta', null, { noCapture: true, expect: 307, location: '/' }], // E1-early: the kit sends a valid beta cookie, so /beta redirects to / (src/app/beta/page.tsx:23)
   ['admin-login', '/admin/login', null, { noCapture: true }],
 ];
 // The 13 baseline routes by instance name (resolved from the other groups); home, player, club, season and the no-match search are P2/P3/P5-nl routes.

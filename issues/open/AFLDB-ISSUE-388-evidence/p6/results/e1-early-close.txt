@@ -1,0 +1,12 @@
+stopped group 788627 (/mnt/ssd/afldb-i388-p6-cand-20261214T2012Z/repo/.next/standalone)
+listener after: 
+stopped group 788687 (/mnt/ssd/afldb-i388-p6-base-20261214T1959Z/repo/.next/standalone)
+listener after: 
+listener after: 
+listener after: 
+listeners: 127.0.0.1:3100 *:8090 
+3.6G /mnt/ssd/afldb-i388-p6-base-20261214T1959Z
+3.7G /mnt/ssd/afldb-i388-p6-cand-20261214T2012Z
+828K /mnt/ssd/afldb-i388-p6-kit
+5.3G /mnt/ssd/afldb-i388-p6-sd-20261214T2020Z
+{"at":"2026-12-14T20:33:34.008Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":10,"totalLog":2304,"totalHealth":62,"since":"2026-12-14T20:27:15Z","taggedSince":10,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":10,"ledgerAnswered":10,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":10,"verdict":"equal","stop":false}}

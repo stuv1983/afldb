@@ -1,0 +1,21 @@
+== chunk gate cand vs base
+cand /error.js                      1320 B sha256 9012a8cacaa8 (error-be90f441cc63e576.js)
+cand /layout.js                    34689 B sha256 89cf31981a4a (layout-fb04c8ea7ac7d0ac.js)
+base /admin/layout.js               3356 B sha256 466fbb0a6b88 (layout-30d4b498042f3c1f.js)
+base /error.js                      1320 B sha256 eb288508e10d (error-9b131df37264b128.js)
+base /layout.js                    34687 B sha256 82c4a76d1291 (layout-1a467edda3120741.js)
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate EQUAL
+== chunk gate sd vs base (INFO for a design build)
+base /admin/layout.js               3356 B sha256 466fbb0a6b88 (layout-30d4b498042f3c1f.js)
+base /error.js                      1320 B sha256 eb288508e10d (error-9b131df37264b128.js)
+base /layout.js                    34687 B sha256 82c4a76d1291 (layout-1a467edda3120741.js)
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate EQUAL
+== css-bytes rerun
+css: cand 5 sheet(s) 34343/296721; base 5 sheet(s) 34343/296721; added 0 transferred, 0 decoded
+link counts: 52 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 1 routes with a different script-element or chunk count cand vs base: /clubs/fitzroy scripts 30/29 chunks 9/9
+telemetry: logging loads cand 1 base 1; refused 0
+== ledger
+{"ports":{"3891":{"logging":3,"loggingAnswered":3,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{"cand":3},"byTool":{"html-compare":1,"css-bytes":2}},"3892":{"logging":7,"loggingAnswered":7,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{"base-b":2,"base-a":2,"base":3},"byTool":{"html-compare":5,"css-bytes":2}}},"total":{"logging":10,"loggingAnswered":10,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0}}
+== search-count
+{"at":"2026-12-14T20:29:17.614Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":10,"totalLog":2304,"totalHealth":62,"since":"2026-12-14T20:27:15Z","taggedSince":10,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":10,"ledgerAnswered":10,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":10,"verdict":"equal","stop":false}}

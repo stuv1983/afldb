@@ -199,7 +199,7 @@ async function gotoSettled(page, url, opt = {}) {
 
 // ---- build record (AFLDB_BUILD_WORKERS per build; E1 refuses a base/cand pair whose recorded cap differs) ---------------------------------
 function readBuildRecord(repo) {
-  const f = path.join(repo, '..', 'p5', 'build-record.json'); // <workspace>/repo -> <workspace>/p5/build-record.json (build.sh)
+  const f = path.join(repo, '..', 'p6', 'build-record.json'); // <workspace>/repo -> <workspace>/p6/build-record.json (build.sh)
   if (!fs.existsSync(f)) throw new Refused(`no build record ${f}`, 'no-build-record');
   return JSON.parse(fs.readFileSync(f, 'utf8'));
 }
