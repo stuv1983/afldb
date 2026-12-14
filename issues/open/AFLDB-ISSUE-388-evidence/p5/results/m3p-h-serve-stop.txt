@@ -1,0 +1,36 @@
+=== serve.log
+START 2026-12-13T19:11:36Z serve planned=0 phase=serve base=20261213T0925Z cand=20261213T1855Z design=20261213T1855Z
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=2472723,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3892 0.0.0.0:* users:(("next-server (v1",pid=2472781,fd=21))
+EXIT=0
+2026-12-13T19:11:40Z
+=== stop-e1.log
+START 2026-12-13T20:49:38Z stop-e1 planned=0 phase=stop base=20261213T0925Z cand=20261213T1855Z design=20261213T1855Z
+stopped group 2472723 (/mnt/ssd/afldb-i388-p5-cand-20261213T1855Z/repo/.next/standalone)
+listener after: 
+stopped group 2472781 (/mnt/ssd/afldb-i388-p5-base-20261213T0925Z/repo/.next/standalone)
+listener after: 
+listener after: 
+EXIT=0
+2026-12-13T20:49:50Z
+=== serve-sd.txt
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=2603043,fd=21))
+=== precheck-sd.txt
+PRECHECK sd /grid-solver anonymous-beta status=200
+=== stop-final.log
+START 2026-12-13T20:49:55Z stop-final planned=0 phase=stop base=20261213T0925Z cand=20261213T1855Z design=20261213T1855Z
+listener after: 
+listener after: 
+stopped group 2603043 (/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-13T20:50:07Z

@@ -164,7 +164,10 @@ Candidates below are unverified unless marked; the lookup replaces them. Logging
 
 ## 6. Visual evidence declaration (5.3; before any apply)
 
-- **Viewports:** 1440x900, 834x1112, 390x844. **Schemes:** stored light and stored dark on every capture.
+- **Viewports:** 1440x900, 834x1112, 390x844; **and 360x780 from amendment 15.13** (owner O-6, 13 Dec 2026: 360 px is the minimum
+  supported mobile viewport; a 360 step inside the 390 capture project, see 15.13a). Phases P1-P4 have no 360 px evidence of any
+  kind and are not claimed at 360 (a tracked follow-up on ISSUE-388). Before this run the only 360 measurement was probe P2 of
+  the 13 Dec visual review, an observation on the P5 grid-solver builder. **Schemes:** stored light and stored dark on every capture.
 - **Consent:** declined from the start (R7-388-14); one unanswered frame per design at 390 and 1440 on `/search`.
 - **Screens:** each design at 1440 and 390 covers every section 5 instance; 834 covers one instance per route. Classic: the
   same instances on the candidate against base (E1). `/grid-solver` bodies per P5-I-5.

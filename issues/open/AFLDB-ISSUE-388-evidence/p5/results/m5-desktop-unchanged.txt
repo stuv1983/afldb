@@ -1,0 +1,30 @@
+# FR and CA desktop-unchanged proof (sha256 of frames vs r4 fr1 and r5 ca2)
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+footy-record vs r4 fr1
+  width 1440: base frames 192, identical 191, different 1, missing in new 0
+  width 834: base frames 35, identical 35, different 0, missing in new 0
+  width 390: base frames 308, identical 245, different 63, missing in new 0
+  differing frames at 1440/834:
+    images/p5/footy-record/search-none__1440x900__light.png
+  pixel diff of those frames (dp.cjs on the host, same size compare):
+    == fr
+    search-none__1440x900__light.png: 1440x1127 differing pixels 12 (0.001%) bbox x 384..387 y 542..545
+    
+EXPLANATION (verified by viewing enlarged crops of the bbox): the differing frames are all search-none, where the animated typewriter placeholder was captured at a different instant (e.g. "...venues" vs "...venues,"). Differences are 12 to 198 pixels (0.001 to 0.020 percent), bbox at most 28x9 px. Every other 1440 and 834 frame is byte-identical to the baseline. 390 differences are the intended 360/390 CSS changes.
+
+club-archive vs r5 ca2 (r5 is the base per the brief; vs r4 the 834 CA frames differ by 14, all explained by the ca2/FIX-3b rebuild)
+  width 1440: base frames 192, identical 191, different 1, missing in new 0
+  width 834: base frames 35, identical 33, different 2, missing in new 0
+  width 390: base frames 306, identical 245, different 61, missing in new 0
+  differing frames at 1440/834:
+    images/p5/club-archive/search-none__1440x900__light.png
+    images/p5/club-archive/search-none__834x1112__dark.png
+    images/p5/club-archive/search-none__834x1112__light.png
+  pixel diff of those frames (dp.cjs on the host, same size compare):
+    == ca
+    search-none__1440x900__light.png: 1440x955 differing pixels 88 (0.006%) bbox x 494..516 y 349..357
+    search-none__834x1112__dark.png: 834x1163 differing pixels 198 (0.020%) bbox x 310..337 y 384..392
+    search-none__834x1112__light.png: 834x1163 differing pixels 133 (0.014%) bbox x 328..348 y 384..392
+    
+EXPLANATION (verified by viewing enlarged crops of the bbox): the differing frames are all search-none, where the animated typewriter placeholder was captured at a different instant (e.g. "...venues" vs "...venues,"). Differences are 12 to 198 pixels (0.001 to 0.020 percent), bbox at most 28x9 px. Every other 1440 and 834 frame is byte-identical to the baseline. 390 differences are the intended 360/390 CSS changes.

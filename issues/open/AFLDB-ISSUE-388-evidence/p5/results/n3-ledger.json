@@ -1,0 +1,64 @@
+{
+ "cand_ledger_dir": "<cand workspace>/p5/telemetry (afldb-i388-p5-cand-20261214T0222Z)",
+ "sha256": {
+  "port-3891.ledger.jsonl": "ddc0c8480bb399c160ceca10dc697b5374cdc2d92afcd41954a7a381946913d9",
+  "port-3892.ledger.jsonl": "8bddcac1314ee0e165e62037e9fe105ef0fa0e7b9af0301e570f1cf1b8fef6c5"
+ },
+ "lines": {
+  "port-3891": 368,
+  "port-3892": 248
+ },
+ "summary": {
+  "ports": {
+   "3891": {
+    "logging": 88,
+    "loggingAnswered": 88,
+    "loggingUnanswered": 0,
+    "autocomplete": 84,
+    "rscPrefetch": 26,
+    "byBuild": {
+     "cand": 22,
+     "classic": 22,
+     "afldb-i388-p5-cand-20261214T0222Z": 44
+    },
+    "byTool": {
+     "html-compare": 22,
+     "capture-p5": 22,
+     "classic-font-check": 44
+    }
+   },
+   "3892": {
+    "logging": 66,
+    "loggingAnswered": 66,
+    "loggingUnanswered": 0,
+    "autocomplete": 50,
+    "rscPrefetch": 14,
+    "byBuild": {
+     "base": 22,
+     "afldb-i388-p5-base-20261214T0222Z": 44
+    },
+    "byTool": {
+     "html-compare": 22,
+     "classic-font-check": 44
+    }
+   }
+  },
+  "total": {
+   "logging": 154,
+   "loggingAnswered": 154,
+   "loggingUnanswered": 0,
+   "autocomplete": 134,
+   "rscPrefetch": 40,
+   "rscPrefetchAnswered": 12,
+   "rscPrefetchUnanswered": 28
+  }
+ },
+ "telemetry_n1": {
+  "dir": "/mnt/ssd/afldb-i388-p5-kit/telemetry-n1",
+  "logging": 0,
+  "autocomplete": 104,
+  "rscPrefetch": 254
+ },
+ "db_tagged": 154,
+ "note": "autocomplete and rsc-prefetch lines are ledgered apart and wrote no tagged row"
+}

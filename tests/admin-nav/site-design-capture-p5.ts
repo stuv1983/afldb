@@ -1,6 +1,7 @@
 // tests | Playwright P5 capture passes for ISSUE-388 site designs
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 
 import { expect, test, type Browser, type BrowserContext, type Locator, type Page, type Request as PwRequest, type Response as PwResponse } from '@playwright/test';
@@ -10,8 +11,8 @@ import type { Consent, P3Deps, Theme } from './site-design-capture-p3';
 import { openAllDetails } from './site-design-capture-p3-tables';
 import { P4_KEYS, compareP4, readDesignP4, readLayout, type P4Key } from './site-design-capture-p4-tables';
 import {
-  dropEmptyClassicTextGaps, firstDiff, isSearchPath, loadKit, locationPath, measurePlaceholders, navHeightRule, p5PathId,
-  readConfiguredPlaceholders, readShell, reduceClassicP5, shellProblems, suggestsOnLoad, type ClassicP5, type GateRead, type KitTarget, type P5Route, type Shell, type ShellRefFile,
+  PLACEHOLDER_MIN_MARGIN, dropEmptyClassicTextGaps, firstDiff, isSearchPath, loadKit, locationPath, measurePlaceholders, navHeightRule, p5PathId,
+  pinRuleProblems, placeholderMarginProblems, placeholderMinMargin, readConfiguredPlaceholders, readPinCensus, readRegionHandles, readShell, reduceClassicP5, shellProblems, suggestsOnLoad, type ClassicP5, type GateRead, type KitTarget, type P5Route, type Shell, type ShellRefFile,
 } from './site-design-capture-p5-tables';
 
 /**
@@ -39,7 +40,24 @@ import {
  * Outputs under AFLDB_E2E_EVIDENCE_DIR (<d> design, <w> viewport width):
  *   images/p5/<d>/<name>__<w>x<h>__<light|dark>[__<state>].png (+ region and element shots)
  *   capture-meta.p5.<d>.<w>.json   per frame: status, overflow probe, hydration verdict, request tag summary, logging loads, console errors
- *   p5-checks.<d>.<w>.json         sections frames, states-expected, e3-open, e5-scroll, parity, nl, e9, shell, placeholders, declared, open-list, journey, tray, gate, banner
+ *   p5-checks.<d>.<w>.json         sections frames, states-expected, e3-open, e5-scroll, parity, nl, e9, shell, placeholders, declared, open-list, journey, tray, gate, banner, long-row
+ *                                  (long-row, 390 run only: /grid-solver with the catalogue's longest row question at 390, 360 and 834; no frame is saved)
+ *                                  M1-B (O-6) adds, in the 390 run only: long-col (the same question as column 3, 360 390 834), and from the 360 step (`visit360`) frames-360, e5-scroll-360,
+ *                                  e9-360, states-expected-360, skipped-360, declared-360; from the dark 390 frames e5-scroll-dark; from `o1Rule` (Stats Desk, every width) o1-pin (<= 760) and
+ *                                  o1-sticky (>= 761). The 360 and dark files carry `360x780` / `390x844__dark` in their names; no existing key or file name changes.
+ *                                  I2-B (13 Dec 2026, R16-388-04 and -06) adds ONE record key, `e9-dark` (the dark 390 pass: readConfiguredPlaceholders + measurePlaceholders on the frame's own
+ *                                  already-loaded page, per route, key `<name>`; no frame, no extra load), and these fields inside existing records: `margin` on every `placeholders` entry of
+ *                                  `e9`, `e9-360` and `e9-dark`, `minMargin` and `marginProblems` beside `allFit`, and `identityIndexes` in place of `exception` inside every `census` of
+ *                                  `o1-pin`, `o1-sticky`, `e5-scroll-360` and `e5-scroll-dark` (and `o1Exception` is no longer written). Frames, frame names, files and logging loads are unchanged
+ *                                  against r4: `nl-after-siren-event` is already an instance of `p5-nl.json` (a logging `nl-answer` instance of the 1440 and 390 lists), so it already has its 390 and
+ *                                  360 frames, records and ledgered loads in every run; what changes is that its pin census (Season-first) is judged instead of excused.
+ *   R16-388-04 / -06 hard expectations (all `expect.soft`, which fails the test like every other check here): at 360 (both themes, `visit360`) and at 390 (light `deepChecks`, dark `e9-dark`)
+ *                                  every search-box and header placeholder keeps >= 4 px (`PLACEHOLDER_MIN_MARGIN`) or is transparent (red on `eebdd132`, green once the I2 rungs are served);
+ *                                  at <= 760 an NL table with no pinned `td.wide` (and head cell at the same index) FAILS, including the Season-first after-siren table.
+ *   F-M7-01 (14 Dec 2026, plan 15.13j-15.13l): `measurePlaceholders` measures every margin and fit against the RENDERED TEXT AREA read through CDP
+ *                                  (`textArea`; `contentMargin` kept as a record), not the content box, which passed strings Chromium visibly cut because an
+ *                                  empty search field keeps its hidden clear button in layout; an unreadable text area fails closed. Red on Y' `67f42a15`,
+ *                                  green once the F-M7-01 rules are served.
  *   p5-telemetry.<d>.<w>.json      the kit's report (logging and autocomplete loads, refused, aborted, blocked, swallowed beacons) after each test
  * Assertions are soft, so a failing frame still produces evidence and the remaining frames run.
  */
@@ -50,12 +68,18 @@ type Open = {
   page: Page; probe: Probe; reqs: PwRequest[]; status: number; route: P5Route; events: Array<string | null>; healthFrom: number; loggingBefore: number;
 };
 type Deep = { classic: ClassicP5 | undefined; ref: Pick<Shell, 'header' | 'nav' | 'wordmark'> | null };
-type Shot = { name: string; theme: Theme; state?: string; full?: boolean; docs?: number };
+type Vp = { width: number; height: number };
+type Shot = { name: string; theme: Theme; state?: string; full?: boolean; docs?: number; vp?: Vp };
 type ClassicFile = { p5?: ClassicP5 } & Record<string, unknown>;
 
 const THEMES: readonly Theme[] = ['light', 'dark'];
 const DESIGNS = ['footy-record', 'stats-desk', 'club-archive'];
 const ALL_WIDTHS = [1440, 834, 390];
+/** O-6 (amendments 15.13, 15.13a R15-388-03): 360 px is the minimum supported mobile viewport; the 360 step runs inside the 390 project at this size and names every file with the literal below. */
+const VIEWPORT_360: Vp = { width: 360, height: 780 };
+const LABEL_360 = '360x780';
+/** R15-388-03 (5): a route with more wide regions than this FAILS the 360 / dark-390 region pass; nothing is truncated. */
+const MAX_WIDE_REGIONS = 12;
 const CRITERION: Record<P4Key, string> = {
   h1: 'E5', notRecorded: 'E6', zero: 'E6', cells: 'E6', order: 'E6', brownlow: 'E5', texts: 'E4/E5', marked: 'E5', links: 'E6',
   segments: 'E6', notices: 'E3', anchors: 'E3', dash: 'E6',
@@ -72,6 +96,71 @@ const P5_NAMED: Record<string, string> = {
 const BANNER_ROUTE: P5Route = { name: 'search-none', path: '/search', audience: 'public', expect: 200, state: { kind: 'none' } };
 const isAutocomplete = (r: PwResponse): boolean => new URL(r.url()).pathname === '/api/search/autocomplete';
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e)).split('\n')[0].slice(0, 200);
+
+/**
+ * ISSUE-388 P5 visual review regression coverage (plan PLAN-issue388-site-designs-REVIEW-p5-visual.md section 9; findings C-012, V-FR-07 (b)). A wide scroll
+ * region that pins its first column must leave a window to read the rest in, and on the grid board the last-column squares must lie wholly in that window.
+ */
+const MIN_PIN_WINDOW = 120;
+type PinGeometry = {
+  pinned: number; pinRight: number | null; regionLeft: number; regionRight: number; window: number | null;
+  squares: Array<{ l: number; r: number }>; scrollLeft: number; max: number;
+};
+
+/**
+ * Runs in the page, on a scroll region already scrolled to the end. A pinned cell is sticky with a non-auto `left` (a sticky-top-only header pins nothing
+ * sideways). The region clips at its padding box, so its right edge is `rect.left + clientLeft + clientWidth` (the left border is part of the offset).
+ * Self-contained: Playwright serialises it.
+ */
+const readPinGeometry = (el: Element): PinGeometry => {
+  const cells = Array.from(el.querySelectorAll('th,td'));
+  const pinned = cells.filter((c) => {
+    const cs = getComputedStyle(c);
+    return cs.position === 'sticky' && cs.left !== 'auto';
+  });
+  const box = el.getBoundingClientRect();
+  const regionLeft = box.left + el.clientLeft;
+  const regionRight = regionLeft + el.clientWidth;
+  const pinRight = pinned.length > 0 ? Math.max(...pinned.map((c) => c.getBoundingClientRect().right)) : null;
+  const squares = Array.from(el.querySelectorAll('tbody tr'))
+    .map((tr) => (tr as HTMLTableRowElement).cells[(tr as HTMLTableRowElement).cells.length - 1])
+    .filter((c): c is HTMLTableCellElement => c !== undefined && !pinned.includes(c))
+    .map((c) => {
+      const r = c.getBoundingClientRect();
+      return { l: r.left, r: r.right };
+    });
+  return {
+    pinned: pinned.length, pinRight, regionLeft, regionRight, window: pinRight === null ? null : regionRight - pinRight, squares,
+    scrollLeft: el.scrollLeft, max: el.scrollWidth - el.clientWidth,
+  };
+};
+
+/** The problems of one scrolled-to-the-end region (an empty list passes). `board` adds the last-column squares rule. */
+const pinProblems = (g: PinGeometry, board: boolean): string[] => {
+  const problems: string[] = [];
+  if (g.pinned > 0 && g.window !== null && g.window < MIN_PIN_WINDOW) problems.push(`the window beside the pinned column is ${g.window.toFixed(1)} px, under ${MIN_PIN_WINDOW}`);
+  if (board) {
+    const lo = g.pinRight ?? g.regionLeft;
+    const out = g.squares.filter((s) => s.l < lo - 0.5 || s.r > g.regionRight + 0.5);
+    if (g.squares.length === 0) problems.push('no last-column square was found');
+    else if (out.length > 0) problems.push(`${out.length} of ${g.squares.length} last-column squares are not wholly inside ${lo.toFixed(1)} to ${g.regionRight.toFixed(1)}`);
+  }
+  return problems;
+};
+
+/** `GRID_LONG_ROW` of the host kit's routes.cjs (AFLDB_KIT_DIR, as `loadKit`): the catalogue's longest row question as row 1. It is not a route instance. */
+function gridLongRowToken(): string {
+  return gridKitToken('GRID_LONG_ROW');
+}
+
+/** `GRID_LONG_COL` of the same routes.cjs (M1-B, R15-388-02): the same catalogue question as column 3. Not a route instance, not a /search URL. */
+function gridKitToken(name: 'GRID_LONG_ROW' | 'GRID_LONG_COL'): string {
+  const dir = process.env.AFLDB_KIT_DIR;
+  if (!dir) throw new Error(`AFLDB_KIT_DIR is not set: the long-row check reads ${name} from the host kit routes.cjs (run.sh exports it)`);
+  const token = (createRequire(join(dir, 'kit-loader.cjs'))('./routes.cjs') as Record<string, unknown>)[name];
+  if (typeof token !== 'string' || token === '') throw new Error(`routes.cjs in the kit does not export ${name} (V4 / M1-B kit tool)`);
+  return token;
+}
 
 function readDesignName(): string {
   const raw = process.env.AFLDB_E2E_DESIGN;
@@ -120,12 +209,12 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
 
   // --- contexts, pages --------------------------------------------------------------------------------------------------------
 
-  async function newContext(browser: Browser, theme: Theme | null, o: { mode?: Consent; beta?: boolean; compare?: number[] } = {}): Promise<BrowserContext> {
+  async function newContext(browser: Browser, theme: Theme | null, o: { mode?: Consent; beta?: boolean; compare?: number[]; viewport?: Vp } = {}): Promise<BrowserContext> {
     const use = test.info().project.use;
     const base = baseURL();
     expect(base, 'baseURL is not configured').toBeTruthy();
     const ctx = await target().newContext(browser, {
-      baseURL: base, viewport: use.viewport ?? undefined, userAgent: use.userAgent, deviceScaleFactor: 1, proxy: use.proxy,
+      baseURL: base, viewport: o.viewport ?? use.viewport ?? undefined, userAgent: use.userAgent, deviceScaleFactor: 1, proxy: use.proxy,
       storageState: { cookies: [], origins: [] },
     });
     const cookies: Array<{ name: string; value: string; url: string }> = [];
@@ -155,7 +244,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     return ctx;
   }
 
-  async function withCtx<T>(browser: Browser, theme: Theme | null, fn: (ctx: BrowserContext) => Promise<T>, o: { mode?: Consent; beta?: boolean; compare?: number[] } = {}): Promise<T> {
+  async function withCtx<T>(browser: Browser, theme: Theme | null, fn: (ctx: BrowserContext) => Promise<T>, o: { mode?: Consent; beta?: boolean; compare?: number[]; viewport?: Vp } = {}): Promise<T> {
     const ctx = await newContext(browser, theme, o);
     try {
       return await fn(ctx);
@@ -199,11 +288,11 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
   }
 
   /** R11-388-03: the instance is in its expected /search state (no "Too many searches", no error shell) before anything is captured or compared. */
-  async function expectState(o: Open): Promise<void> {
+  async function expectState(o: Open, section = 'states-expected'): Promise<void> {
     if (!kit().needsState(o.route)) return;
     const r = await kit().assertDom(o.page, o.route.state, { status: o.status, strict: design === 'classic' });
     expect.soft(r.ok, `${o.route.path} [p5:${design}] expected state ${r.kind}: ${r.problems.join('; ')}`).toBe(true);
-    record('states-expected', o.route.name, r);
+    record(section, o.route.name, r);
   }
 
   /** Dismiss an open suggestions list with Escape (after its response arrived) and assert no list is visible (P2-F7). */
@@ -275,7 +364,8 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
 
   /** Screenshot, E3 hygiene numbers (the kit's overflow probe runs here, in the same load), request tags and meta for the page as it stands. */
   async function snap(o: Open, shot: Shot, extra: Record<string, unknown> = {}): Promise<void> {
-    const vp = d.viewport();
+    // M1-B: `shot.vp` names a size other than the project's (the 360 step, inside the 390 project): the file name carries it, the meta stays in the project's own meta file and its `viewport` is not overwritten
+    const vp = shot.vp ?? d.viewport();
     const key = `${shot.name}__${vp.width}x${vp.height}__${shot.theme}${shot.state ? `__${shot.state}` : ''}`;
     const image = join('images', 'p5', design, `${key}.png`);
     mkdirSync(join(d.evidenceDir(), dirname(image)), { recursive: true });
@@ -293,8 +383,8 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     expect.soft(requests.missingTag, `${key}: every request carries x-afldb-run-tag`).toEqual([]);
     expect.soft(requests.searchDocuments, `${key}: /search document requests`).toBe(shot.docs ?? (isSearchPath(o.route.path) ? 1 : 0));
     await page.screenshot({ path: join(d.evidenceDir(), image), fullPage: shot.full !== false, animations: 'disabled', caret: 'hide' });
-    d.mergeJson(`capture-meta.p5.${design}.${vp.width}.json`, (json) => {
-      json.viewport = vp;
+    d.mergeJson(`capture-meta.p5.${design}.${shot.vp ? width() : vp.width}.json`, (json) => {
+      if (!shot.vp) json.viewport = vp;
       json.design = design;
       json.consent = consent;
       json.targetClass = cls;
@@ -322,15 +412,15 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
   }
 
   /** The frame: structural checks, screenshot, then every disclosure opened and overflow read again; a logging flag that disagrees with the ledger is a defect. */
-  async function frame(o: Open, route: P5Route, theme: Theme, state?: string, extra: Record<string, unknown> = {}): Promise<void> {
+  async function frame(o: Open, route: P5Route, theme: Theme, state?: string, extra: Record<string, unknown> = {}, as: { vp?: Vp; section?: string } = {}): Promise<void> {
     await frameChecks(o.page, route);
-    await snap(o, { name: route.name, theme, state }, { path: route.path, ...extra });
+    await snap(o, { name: route.name, theme, state, vp: as.vp }, { path: route.path, ...extra });
     const opened = await openAllDetails(o.page);
     const overflow = await o.page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
     expect.soft(overflow.scrollWidth <= overflow.innerWidth, `${route.name}-${theme}: page-level horizontal scroll with every disclosure open (${JSON.stringify(overflow)})`).toBe(true);
     const delta = target().report().logging - o.loggingBefore;
     expect.soft(route.logging ? delta >= 1 : delta === 0, `${route.path}: ${delta} logging load(s) in this frame; the route is declared ${route.logging ? 'logging' : 'non-logging'}`).toBe(true);
-    record('frames', `${route.name}-${theme}${state ? `-${state}` : ''}`, { path: route.path, status: o.status, loggingLoads: delta, disclosuresOpened: opened });
+    record(as.section ?? 'frames', `${route.name}-${theme}${state ? `-${state}` : ''}`, { path: route.path, status: o.status, loggingLoads: delta, disclosuresOpened: opened });
   }
 
   // --- Classic file -------------------------------------------------------------------------------------------------------------------
@@ -393,8 +483,11 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     const cfg = pageId === 'search' && ok ? await readConfiguredPlaceholders(page) : { source: 'n/a', list: [] as string[] };
     if (pageId === 'search' && ok) expect.soft(cfg.list.length, `${key}: the configured search placeholders could be read (${cfg.source})`).toBeGreaterThan(0);
     const fits = await measurePlaceholders(page, cfg.list);
-    for (const f of fits) expect.soft(f.fits, `${key}: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in ${f.contentWidth.toFixed(1)}px (P2-F8)`).toBe(true);
-    record('e9', key, { ...layout, placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits });
+    for (const f of fits) expect.soft(f.fits, `${key}: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in a ${f.textArea.toFixed(1)}px text area (content box ${f.contentWidth.toFixed(1)}px; F-M7-01) (P2-F8)`).toBe(true);
+    // R16-388-04 (hard): at 390 every search-box and header string keeps PLACEHOLDER_MIN_MARGIN px (or is transparent); 834 and 1440 are wide enough that only the plain fit is read
+    const marginProblems = width() <= 390 ? placeholderMarginProblems(fits) : [];
+    if (width() <= 390) expect.soft(marginProblems, `${key}: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04, ${width()} light)`).toEqual([]);
+    record('e9', key, { ...layout, placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, minMargin: placeholderMinMargin(fits), marginProblems });
     // shell geometry (R10-388-01): the frame's header, nav and wordmark equal the design's frame of `/`, and nothing overlaps
     expect.soft(shell.overlaps, `${key}: shell boxes do not overlap`).toEqual([]);
     if (deep.ref) expect.soft(shellProblems(deep.ref, shell, d.viewport().height), `${key}: shell boxes equal the design's frame of / at ${width()} (R10-388-01; ${navHeightRule(deep.ref, d.viewport().height).rule})`).toEqual([]);
@@ -412,7 +505,29 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       }
       if (html !== null) nlCheck(html, route, deep.classic);
     }
+    await o1Rule(o, route, theme);
     if (width() === 390) await scrollRegions(o, route);
+  }
+
+  /**
+   * O-1 (amendments 15.13, R15-388-03 (1)), Stats Desk only, keyed on the page's real viewport width: at 760 or less every wide region (`[data-ds-scroll]` and `.ds-p5-nl .table-wrap`) has a
+   * pinned head corner and a pinned first cell in every body row (pinned count = body rows + 1); at 761 or more NO region holds a sticky-left cell. Reads only (no scroll, no frame); the
+   * records are new keys `o1-pin` (<= 760) and `o1-sticky` (>= 761), so the existing 390 and 1440 records are not touched.
+   */
+  async function o1Rule(o: Open, route: P5Route, theme: Theme): Promise<void> {
+    if (design !== 'stats-desk' || route.expect !== 200) return;
+    const vw = o.page.viewportSize()?.width ?? 0;
+    const handles = await readRegionHandles(o.page, true);
+    const rows: Array<Record<string, unknown>> = [];
+    for (const [i, h] of handles.entries()) {
+      const wide = await h.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+      if (vw <= 760 && !wide) continue;
+      const census = await h.evaluate(readPinCensus);
+      const problems = pinRuleProblems(census, vw);
+      expect.soft(problems, `${route.name} ${theme} at ${vw}: ${census.kind} region ${i} (${census.table || 'no table hook'}) follows the Stats Desk O-1 pin rule`).toEqual([]);
+      rows.push({ region: i, wide, ...census, problems });
+    }
+    record(vw <= 760 ? 'o1-pin' : 'o1-sticky', `${route.name}-${theme}-${vw}`, { viewportWidth: vw, regions: handles.length, checked: rows.length, rows });
   }
 
   /** E4 / 15.8: the NL answer section of a design equals Classic's after the clientRef and useId renumbering rules; no NL answer, no clientRef input. */
@@ -452,13 +567,131 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       });
       await o.page.waitForTimeout(200);
       expect.soft(result.after, `${route.name}: ${table} scrolls sideways inside its region (scrollLeft ${result.before} to ${result.after})`).toBeGreaterThan(result.before);
+      // C-012 / V-FR-07 (b) (visual review FIX-1, FIX-2): at the end of its scroll a pinned region keeps a window of 120 px or more, and on the board every last-column square lies wholly in it
+      const pin = await region.evaluate(readPinGeometry);
+      const pinFound = pinProblems(pin, table === 'board');
+      expect.soft(pinFound, `${route.name}: ${table} at maximum scroll keeps a readable window${table === 'board' ? ' and every last-column square inside it' : ''}`).toEqual([]);
       const file = join('images', 'p5', design, `${route.name}__${width()}x${d.viewport().height}__light__scrolled-${slug(table)}-${n}.png`);
       mkdirSync(join(d.evidenceDir(), dirname(file)), { recursive: true });
       await region.screenshot({ path: join(d.evidenceDir(), file), animations: 'disabled', caret: 'hide' });
-      moved.push({ table, ...result });
+      moved.push({ table, ...result, pin: { ...pin, squares: pin.squares.length, squaresOutside: pin.pinRight === null ? null : pin.squares.filter((s) => s.l < (pin.pinRight ?? 0) - 0.5 || s.r > pin.regionRight + 0.5).length }, pinProblems: pinFound });
     }
     record('e5-scroll', route.name, { regions: total, wide: wide.length, moved });
     if (wide.length > 0) await snap(o, { name: route.name, theme: 'light', state: 'tables-scrolled' }, { path: route.path, scrolledRegions: moved.length });
+  }
+
+  /**
+   * The region pass of the 360 step and of the dark 390 frames (M1-B; R15-388-01, -03): every wide region (`[data-ds-scroll]`, plus `.ds-p5-nl .table-wrap` on Stats Desk) scrolled to its far edge, the
+   * C-012 pin geometry read (`readPinGeometry`/`pinProblems`), a region shot named with the pass's own size label and theme, and on Stats Desk the O-1 pin census asserted against the page's real viewport
+   * width. More than MAX_WIDE_REGIONS wide regions FAILS (nothing is truncated). Returns the record; the caller stores it under its own key. A frame `tables-scrolled` follows when any region scrolled.
+   */
+  async function regionPass(o: Open, route: P5Route, theme: Theme, as: { size: Vp; label: string; frameVp?: Vp }): Promise<Record<string, unknown> | null> {
+    if (route.expect !== 200) return null;
+    const { page } = o;
+    const vw = page.viewportSize()?.width ?? 0;
+    expect.soft(vw, `${route.name} ${theme}: the viewport is ${as.size.width} wide before the region pass`).toBe(as.size.width);
+    const handles = await readRegionHandles(page, design === 'stats-desk');
+    const wide: number[] = [];
+    for (const [i, h] of handles.entries()) if (await h.evaluate((el) => el.scrollWidth > el.clientWidth + 1)) wide.push(i);
+    expect.soft(wide.length <= MAX_WIDE_REGIONS, `${route.name} ${theme} ${as.label}: ${wide.length} wide regions, more than ${MAX_WIDE_REGIONS} (the pass does not truncate, so it fails)`).toBe(true);
+    const moved: Array<Record<string, unknown>> = [];
+    for (const [n, i] of wide.entries()) {
+      const h = handles[i];
+      await h.scrollIntoViewIfNeeded();
+      const census = await h.evaluate(readPinCensus);
+      const table = census.table || `region-${i}`;
+      const result = await h.evaluate((el) => {
+        const before = el.scrollLeft;
+        el.scrollLeft = el.scrollWidth - el.clientWidth;
+        return { before, after: el.scrollLeft, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+      });
+      await page.waitForTimeout(200);
+      expect.soft(result.after, `${route.name} ${theme} ${as.label}: ${table} scrolls sideways inside its region (scrollLeft ${result.before} to ${result.after})`).toBeGreaterThan(result.before);
+      const pin = await h.evaluate(readPinGeometry);
+      const pinFound = pinProblems(pin, table === 'board');
+      expect.soft(pinFound, `${route.name} ${theme} ${as.label}: ${table} at maximum scroll keeps a readable window${table === 'board' ? ' and every last-column square inside it' : ''}`).toEqual([]);
+      const o1 = design === 'stats-desk' ? pinRuleProblems(census, vw) : [];
+      if (design === 'stats-desk') expect.soft(o1, `${route.name} ${theme} at ${vw}: ${census.kind} region ${i} (${table}) follows the Stats Desk O-1 pin rule`).toEqual([]);
+      const file = join('images', 'p5', design, `${route.name}__${as.label}__${theme}__scrolled-${slug(table)}-${n}.png`);
+      mkdirSync(join(d.evidenceDir(), dirname(file)), { recursive: true });
+      await h.screenshot({ path: join(d.evidenceDir(), file), animations: 'disabled', caret: 'hide' });
+      moved.push({
+        table, kind: census.kind, ...result, census, o1Problems: o1,
+        pin: { ...pin, squares: pin.squares.length, squaresOutside: pin.pinRight === null ? null : pin.squares.filter((s) => s.l < (pin.pinRight ?? 0) - 0.5 || s.r > pin.regionRight + 0.5).length }, pinProblems: pinFound,
+      });
+    }
+    if (wide.length > 0) await snap(o, { name: route.name, theme, state: 'tables-scrolled', vp: as.frameVp }, { path: route.path, scrolledRegions: moved.length });
+    return { regions: handles.length, wide: wide.length, moved };
+  }
+
+  /**
+   * THE 360 STEP (O-6; amendments 15.13 "O-6 coverage", 15.13a R15-388-03 and -04). Runs inside the 390 project (`onlyWidths(390)`; no new Playwright project, so P2-P4 and the 390 frame set
+   * are untouched), once per theme, in a context made at 360x780 (so every page is LOADED at 360, not resized). For every P5 route instance of the 390 list (the same `p5Routes().filter(widthOk)`):
+   *   frames        one frame `<name>__360x780__<theme>` (every frame check, the kit overflow probe, disclosures opened), record `frames-360` key `<name>-<theme>`; innerWidth asserted 360 first
+   *   e5-scroll-360 per route and theme: page overflow (documentElement.scrollWidth <= innerWidth, hard), then every wide region at maximum scroll: readPinGeometry/pinProblems, a region shot
+   *                 `<name>__360x780__<theme>__scrolled-<table>-<n>`, the Stats Desk O-1 pin census (hard, keyed on page.viewportSize().width), and one `tables-scrolled` frame; > 12 wide regions FAILS
+   *   e9-360        readConfiguredPlaceholders + measurePlaceholders on every route, `fits` per string; I2-B (R16-388-04): hard, every search-box and header string keeps >= 4 px or is transparent
+   *   states-expected-360, skipped-360   the /search state assertion (own key) and, per route, the checks NOT run at 360 (shell geometry: no 360 reference file; E5/E6 parity; E4; layout) and why
+   * and, in the dark 390 frames pass (see `visit`): `e5-scroll-dark` (the pin checks and `<name>__390x844__dark__scrolled-<table>-<n>` shots + a dark `tables-scrolled` frame).
+   * Added per design and theme: 1 frame per route of the 390 list at 360, + 1 `tables-scrolled` frame per route with a wide region (200 routes only), + 1 region shot per wide region; the dark 390 pass adds
+   * the same `tables-scrolled` frame and region shots at 390. The 390 LIGHT frames, records and frame count are not changed. Every 360 route load is a load of its own: a logging /search instance of
+   * the 390 list is a logging load again (paced and ledgered by the kit), so AFLDB_E2E_PLANNED_LOADS grows by two (themes) per logging instance.
+   */
+  async function visit360(ctx: BrowserContext, route: P5Route, theme: Theme): Promise<void> {
+    const key = `${route.name}-${theme}`;
+    let o: Open;
+    try {
+      o = await open(ctx, route);
+    } catch (e) {
+      expect.soft(false, `${route.path} [p5:${design}] 360: could not be opened (${message(e)})`).toBe(true);
+      return;
+    }
+    try {
+      const inner = await o.page.evaluate(() => window.innerWidth);
+      expect.soft(inner, `${route.path} [p5:${design}] ${theme}: innerWidth is 360 before the frame`).toBe(360);
+      const dataTheme = await o.page.evaluate(() => document.documentElement.dataset.theme ?? null);
+      if (route.expect === 200) expect.soft(dataTheme, `${route.path} <html data-theme> at 360`).toBe(theme);
+      await expectState(o, 'states-expected-360');
+      await dismissSuggestions(o);
+      const overflow = await o.page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+      expect.soft(overflow.scrollWidth <= overflow.innerWidth, `${route.name}-${theme}: page-level horizontal scroll at 360 (${JSON.stringify(overflow)})`).toBe(true);
+      await frame(o, route, theme, undefined, { viewportLabel: LABEL_360 }, { vp: VIEWPORT_360, section: 'frames-360' });
+      // R15-388-04 / R16-388-04: every configured placeholder string and every visible input's placeholder, measured at 360; `fits` per string, and (hard, I2-B) every search-box and header string keeps >= 4 px
+      const pageId = p5PathId(route.path);
+      const cfg = pageId === 'search' && route.expect === 200 ? await readConfiguredPlaceholders(o.page) : { source: 'n/a', list: [] as string[] };
+      const fits = await measurePlaceholders(o.page, cfg.list);
+      for (const f of fits) expect.soft(f.fits, `${route.name}-${theme} 360: ${f.where} placeholder${f.shown ? '' : ' (configured, not shown)'} "${f.text}" ${f.textWidth.toFixed(1)}px in a ${f.textArea.toFixed(1)}px text area (content box ${f.contentWidth.toFixed(1)}px; F-M7-01) (E9 at 360, R15-388-04)`).toBe(true);
+      const marginProblems = placeholderMarginProblems(fits);
+      expect.soft(marginProblems, `${route.name}-${theme} 360: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04)`).toEqual([]);
+      record('e9-360', key, { placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, allFit: fits.every((f) => f.fits), minMargin: placeholderMinMargin(fits), marginProblems });
+      const regions = await regionPass(o, route, theme, { size: VIEWPORT_360, label: LABEL_360, frameVp: VIEWPORT_360 });
+      record('e5-scroll-360', key, { path: route.path, viewport: LABEL_360, overflow, ...(regions ?? { skipped: `status ${route.expect}: no design body, so no scroll region` }) });
+      record('skipped-360', key, {
+        shell: 'no 360 reference file: the shell boxes are not compared to a reference at 360 (R15-388-03 (4)); overlap is not read either',
+        parity: parityOk() ? 'E5/E6 parity against Classic is not repeated at 360; the 390 run records it' : `E5/E6 parity is not run for ${design} at this project width (parityOk() is false); not run at 360`,
+        nl: 'the E4 NL subtree comparison is not repeated at 360; the 390 and 1440 runs record it',
+        e9Layout: 'scroll-region focusable, named and position checks and the unwrapped-table check (I-6) run at 390 only',
+      });
+    } catch (e) {
+      expect.soft(false, `${route.path} [p5:${design}] 360: frame failed (${message(e)})`).toBe(true);
+    } finally {
+      await o.page.close();
+    }
+  }
+
+  async function step360(browser: Browser, theme: Theme): Promise<void> {
+    test.setTimeout(30 * 60_000);
+    const list = p5Routes().filter(widthOk);
+    expect(list.length, 'the route list names no P5 instance for the 390 list').toBeGreaterThan(0);
+    await withCtx(browser, theme, async (ctx) => {
+      for (const route of list) {
+        if (cls === 'cluster' && route.logging) {
+          record('declared-360', route.name, { loopbackOnly: 'a logging /search instance is never loaded on the DEV cluster (R11-388-23)' });
+          continue;
+        }
+        await visit360(ctx, route, theme);
+      }
+    }, { viewport: VIEWPORT_360 });
   }
 
   async function visit(ctx: BrowserContext, route: P5Route, theme: Theme, deep: Deep | null): Promise<void> {
@@ -480,6 +713,20 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       const shell = deep ? await readShell(o.page) : null;
       await frame(o, route, theme);
       if (deep && shell) await deepChecks(o, route, theme, deep, html, shell);
+      else if (theme === 'dark' && width() === 390) {
+        // M1-B (R15-388-03 (3)): the pin checks and scrolled shots at 390 in dark too (light has them in `deepChecks`); own record key, own `__dark__` files; the light 390 records are untouched
+        const vp = d.viewport();
+        // I2-B (R16-388-04, owner 15.13f: light AND dark at 390): the same placeholder reading on this frame's own page, hard margin, own record key `e9-dark`; no frame, no second load
+        if (route.expect === 200) {
+          const cfg = p5PathId(route.path) === 'search' ? await readConfiguredPlaceholders(o.page) : { source: 'n/a', list: [] as string[] };
+          const fits = await measurePlaceholders(o.page, cfg.list);
+          const marginProblems = placeholderMarginProblems(fits);
+          expect.soft(marginProblems, `${route.name}-dark 390: every search-box and header placeholder keeps a margin of ${PLACEHOLDER_MIN_MARGIN}px or more (R16-388-04)`).toEqual([]);
+          record('e9-dark', route.name, { placeholderSource: cfg.source, configuredPlaceholders: cfg.list, placeholders: fits, allFit: fits.every((f) => f.fits), minMargin: placeholderMinMargin(fits), marginProblems });
+        }
+        const pass = await regionPass(o, route, theme, { size: vp, label: `${vp.width}x${vp.height}` });
+        if (pass) record('e5-scroll-dark', route.name, { path: route.path, ...pass });
+      }
     } catch (e) {
       expect.soft(false, `${route.path} [p5:${design}]: frame failed (${message(e)})`).toBe(true);
     } finally {
@@ -723,6 +970,55 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
         await o.page.close();
       }
     });
+    if (width() === 390) await longRowCheck(browser);
+  }
+
+  /**
+   * C-012 / V-FR-07 (b) regression (visual review FIX-1, FIX-2): "a long row label leaves at least one square visible". Opens `/grid-solver?g=<GRID_LONG_ROW>`
+   * (the catalogue's longest row question as row 1; not a route instance, not a /search URL, so nothing is logged and no frame is saved), scrolls the board to
+   * its end at 390 and then, on the same page resized, at 834, and asserts softly: a window of 120 px or more beside the pinned column, and every last-column
+   * square wholly between the pinned column's right edge and the region's right edge. Runs once, in the 390 pass.
+   * M1-B (O-6, R15-388-02): 360 (360x780) is added to 390 and 834 on the same page, record key `360` beside `390` and `834`; and the same catalogue question as COLUMN 3
+   * (`GRID_LONG_COL` of the kit routes.cjs) runs at 360, 390 and 834, records in the section `long-col`. innerWidth is asserted equal to each size after the resize.
+   */
+  async function longRowCheck(browser: Browser): Promise<void> {
+    const cases: Array<{ section: string; name: string; token: string }> = [
+      { section: 'long-row', name: 'grid-long-row', token: gridLongRowToken() },
+      { section: 'long-col', name: 'grid-long-col', token: gridKitToken('GRID_LONG_COL') },
+    ];
+    for (const c of cases) await longBoardCheck(browser, c.section, { name: c.name, path: `/grid-solver?g=${c.token}`, audience: 'public', expect: 200 });
+  }
+
+  async function longBoardCheck(browser: Browser, section: string, route: P5Route): Promise<void> {
+    await withCtx(browser, 'light', async (ctx) => {
+      const o = await open(ctx, route);
+      try {
+        for (const size of [{ width: 390, height: d.viewport().height }, VIEWPORT_360, { width: 834, height: 1112 }]) {
+          await o.page.setViewportSize(size);
+          await d.settle(o.page);
+          expect.soft(await o.page.evaluate(() => window.innerWidth), `${route.name}: innerWidth is ${size.width} after the resize`).toBe(size.width);
+          const handle = await o.page.evaluateHandle(() => {
+            const wrapper = document.querySelector('[data-ds-table="board"]');
+            if (!wrapper) return null;
+            return wrapper.matches('[data-ds-scroll]') ? wrapper : (wrapper.querySelector('[data-ds-scroll]') ?? wrapper.closest('[data-ds-scroll]'));
+          });
+          const region = handle.asElement();
+          expect.soft(region, `${route.path.slice(0, 40)}: the board's scroll region exists at ${size.width}`).toBeTruthy();
+          if (!region) continue;
+          await region.scrollIntoViewIfNeeded();
+          await region.evaluate((el) => {
+            el.scrollLeft = el.scrollWidth - el.clientWidth;
+          });
+          await o.page.waitForTimeout(200);
+          const geo = await region.evaluate(readPinGeometry);
+          const found = pinProblems(geo, true);
+          expect.soft(found, `a long ${section === 'long-col' ? 'column' : 'row'} label at ${size.width} leaves a window of at least ${MIN_PIN_WINDOW} px and every last-column square inside it`).toEqual([]);
+          record(section, String(size.width), { path: route.path, ...geo, squares: geo.squares.length, problems: found });
+        }
+      } finally {
+        await o.page.close();
+      }
+    });
   }
 
   async function bannerPass(browser: Browser): Promise<void> {
@@ -802,7 +1098,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
     d.mergeJson(`p5-telemetry.${design}.${width()}.json`, (json) => { json[test.info().title] = rep; });
   }
 
-  return { p5Routes, framesPass, statesPass, openListPass, trayPass, journeyPass, gridPass, bannerPass, classicPass, beforeTest, afterTest };
+  return { p5Routes, framesPass, step360, statesPass, openListPass, trayPass, journeyPass, gridPass, bannerPass, classicPass, beforeTest, afterTest };
 }
 
 export function registerP5(d: P5Deps): void {
@@ -829,6 +1125,17 @@ export function registerP5(d: P5Deps): void {
         declinedOnly();
         test.skip(run.p5Routes().length === 0, 'the route list holds no P5 instance (run.sh pw-live gives it)');
         await run.framesPass(browser, theme);
+      });
+    }
+
+    // O-6 (M1-B): the 360 step, inside the 390 project (see `visit360` for what it adds); one test per theme
+    for (const theme of THEMES) {
+      test(`${tag}360 step, stored ${theme}: ${LABEL_360} frames, page overflow, pin checks and scrolled regions, placeholders`, async ({ browser }) => {
+        designOnly();
+        declinedOnly();
+        onlyWidths(390);
+        test.skip(run.p5Routes().length === 0, 'the route list holds no P5 instance (run.sh pw-live gives it)');
+        await run.step360(browser, theme);
       });
     }
 

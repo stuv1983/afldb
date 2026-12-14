@@ -1,0 +1,13 @@
+DELETED /mnt/ssd/afldb-i388-p5-cand-20261212T1956Z size=3.7G at=2026-12-12T21:56:28Z present_after=no
+BUILT base path=/mnt/ssd/afldb-i388-p5-base-20261212T2156Z BUILD_ID=UbOfdyksl5wmJmdxkeEu2 HEAD=0c75e90b49e59e343c7210780cf9be35438eee1a size=3.6G start=2026-12-12T21:56:28Z end=2026-12-12T22:02:01Z
+BUILT cand path=/mnt/ssd/afldb-i388-p5-cand-20261212T2156Z BUILD_ID=5MExxlrsfMri31veDiu08 HEAD=01d8677a486a7e38edb3e2d576635c2a21cc3a67 size=3.6G start=2026-12-12T22:02:02Z end=2026-12-12T22:10:04Z
+DIFFERS-FROM-V1A cand: yes (old 8MeSGDz179xkqPhFBswC_)
+DELETED /mnt/ssd/afldb-i388-p5-fr-20261212T1956Z size=5.6G at=2026-12-12T22:10:08Z present_after=no
+BUILT fr path=/mnt/ssd/afldb-i388-p5-fr-20261212T2156Z BUILD_ID=MLsTpjFqhTcg0aRKhpuVf HEAD=01d8677a486a7e38edb3e2d576635c2a21cc3a67 size=5.5G start=2026-12-12T22:10:08Z end=2026-12-12T22:16:55Z
+DIFFERS-FROM-V1A fr: yes (old GOyAEHAGx4bEWyJ_KdMWL)
+DELETED /mnt/ssd/afldb-i388-p5-sd-20261212T1956Z size=5.4G at=2026-12-12T22:16:59Z present_after=no
+BUILT sd path=/mnt/ssd/afldb-i388-p5-sd-20261212T2156Z BUILD_ID=mcqql-B4iN87bzlvjJgIl HEAD=01d8677a486a7e38edb3e2d576635c2a21cc3a67 size=5.3G start=2026-12-12T22:16:59Z end=2026-12-12T22:23:34Z
+DIFFERS-FROM-V1A sd: yes (old 3ctAbANiuM1d7GwpXGQS4)
+DELETED /mnt/ssd/afldb-i388-p5-ca-20261212T1956Z size=5.9G at=2026-12-12T22:23:40Z present_after=no
+BUILT ca path=/mnt/ssd/afldb-i388-p5-ca-20261212T2156Z BUILD_ID=YY6GlFKxOoCv4jmHL1GSK HEAD=01d8677a486a7e38edb3e2d576635c2a21cc3a67 size=5.7G start=2026-12-12T22:23:40Z end=2026-12-12T22:30:28Z
+DIFFERS-FROM-V1A ca: yes (old B2dMKQ61TkF4Rott8rs_H)

@@ -1,0 +1,757 @@
+{
+ "mode": "cause",
+ "design": "footy-record",
+ "build": "fr",
+ "startedAt": "2026-12-14T01:49:04.891Z",
+ "dsf": 1,
+ "inkThreshold": 40,
+ "items": [
+  {
+   "route": "/search",
+   "width": 360,
+   "scheme": "light",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "widest": [
+      "Find a player or ask a question",
+      220,
+      1
+     ],
+     "pinSurvives": true,
+     "geom": {
+      "w": 247.89,
+      "h": 50,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 244,
+      "contentWidth": 228,
+      "fontSize": 17,
+      "textOverflow": "clip"
+     },
+     "served": {
+      "contentW": 227.89,
+      "viewW": 211.89,
+      "innerW": 211.89,
+      "phW": 211.89,
+      "textArea": 211.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 222.89,
+       "right": 234.89,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 10,
+      "contentR": 237.89,
+      "innerL": 10,
+      "innerR": 221.89,
+      "phL": 10,
+      "phR": 221.89,
+      "shot": "cause__footy-record___search__360__header0__served.png",
+      "domContentWidth": 228
+     },
+     "injected": {
+      "contentW": 227.89,
+      "viewW": 227.89,
+      "innerW": 227.89,
+      "phW": 227.89,
+      "textArea": 227.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 237.89,
+      "innerL": 10,
+      "innerR": 237.89,
+      "phL": 10,
+      "phR": 237.89,
+      "shot": "cause__footy-record___search__360__header0__injected.png",
+      "domContentWidth": 228
+     },
+     "check": {
+      "servedExpected": 211.89,
+      "servedInner": 211.89,
+      "servedMatches": true,
+      "injectedInner": 227.89,
+      "injectedContent": 227.89,
+      "injectedRestores": true,
+      "servedGapBased": 16
+     },
+     "confirmed": true
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "widest": [
+      "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+      303,
+      0
+     ],
+     "pinSurvives": true,
+     "geom": {
+      "w": 340,
+      "h": 50,
+      "padL": 6,
+      "padR": 6,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 336,
+      "contentWidth": 324,
+      "fontSize": 17,
+      "textOverflow": "ellipsis"
+     },
+     "served": {
+      "contentW": 324,
+      "viewW": 308,
+      "innerW": 308,
+      "phW": 308,
+      "textArea": 308,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 317,
+       "right": 329,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 8,
+      "contentR": 332,
+      "innerL": 8,
+      "innerR": 316,
+      "phL": 8,
+      "phR": 316,
+      "shot": "cause__footy-record___search__360__page1__served.png",
+      "domContentWidth": 324
+     },
+     "injected": {
+      "contentW": 324,
+      "viewW": 324,
+      "innerW": 324,
+      "phW": 324,
+      "textArea": 324,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 8,
+      "contentR": 332,
+      "innerL": 8,
+      "innerR": 332,
+      "phL": 8,
+      "phR": 332,
+      "shot": "cause__footy-record___search__360__page1__injected.png",
+      "domContentWidth": 324
+     },
+     "check": {
+      "servedExpected": 308,
+      "servedInner": 308,
+      "servedMatches": true,
+      "injectedInner": 324,
+      "injectedContent": 324,
+      "injectedRestores": true,
+      "servedGapBased": 16
+     },
+     "confirmed": true
+    }
+   ]
+  },
+  {
+   "route": "/search",
+   "width": 390,
+   "scheme": "light",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "widest": [
+      "Find a player or ask a question",
+      220,
+      1
+     ],
+     "pinSurvives": true,
+     "geom": {
+      "w": 277.89,
+      "h": 50,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 274,
+      "contentWidth": 258,
+      "fontSize": 17,
+      "textOverflow": "clip"
+     },
+     "served": {
+      "contentW": 257.89,
+      "viewW": 241.89,
+      "innerW": 241.89,
+      "phW": 241.89,
+      "textArea": 241.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 252.89,
+       "right": 264.89,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 10,
+      "contentR": 267.89,
+      "innerL": 10,
+      "innerR": 251.89,
+      "phL": 10,
+      "phR": 251.89,
+      "shot": "cause__footy-record___search__390__header0__served.png",
+      "domContentWidth": 258
+     },
+     "injected": {
+      "contentW": 257.89,
+      "viewW": 257.89,
+      "innerW": 257.89,
+      "phW": 257.89,
+      "textArea": 257.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 267.89,
+      "innerL": 10,
+      "innerR": 267.89,
+      "phL": 10,
+      "phR": 267.89,
+      "shot": "cause__footy-record___search__390__header0__injected.png",
+      "domContentWidth": 258
+     },
+     "check": {
+      "servedExpected": 241.89,
+      "servedInner": 241.89,
+      "servedMatches": true,
+      "injectedInner": 257.89,
+      "injectedContent": 257.89,
+      "injectedRestores": true,
+      "servedGapBased": 16
+     },
+     "confirmed": true
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "widest": [
+      "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+      303,
+      0
+     ],
+     "pinSurvives": true,
+     "geom": {
+      "w": 370,
+      "h": 50,
+      "padL": 6,
+      "padR": 6,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 366,
+      "contentWidth": 354,
+      "fontSize": 17,
+      "textOverflow": "ellipsis"
+     },
+     "served": {
+      "contentW": 354,
+      "viewW": 338,
+      "innerW": 338,
+      "phW": 338,
+      "textArea": 338,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 347,
+       "right": 359,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 8,
+      "contentR": 362,
+      "innerL": 8,
+      "innerR": 346,
+      "phL": 8,
+      "phR": 346,
+      "shot": "cause__footy-record___search__390__page1__served.png",
+      "domContentWidth": 354
+     },
+     "injected": {
+      "contentW": 354,
+      "viewW": 354,
+      "innerW": 354,
+      "phW": 354,
+      "textArea": 354,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 8,
+      "contentR": 362,
+      "innerL": 8,
+      "innerR": 362,
+      "phL": 8,
+      "phR": 362,
+      "shot": "cause__footy-record___search__390__page1__injected.png",
+      "domContentWidth": 354
+     },
+     "check": {
+      "servedExpected": 338,
+      "servedInner": 338,
+      "servedMatches": true,
+      "injectedInner": 354,
+      "injectedContent": 354,
+      "injectedRestores": true,
+      "servedGapBased": 16
+     },
+     "confirmed": true
+    }
+   ]
+  },
+  {
+   "route": "/players",
+   "width": 360,
+   "scheme": "light",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "widest": [
+      "Find a player or ask a question",
+      220,
+      1
+     ],
+     "pinSurvives": true,
+     "geom": {
+      "w": 247.89,
+      "h": 50,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 244,
+      "contentWidth": 228,
+      "fontSize": 17,
+      "textOverflow": "clip"
+     },
+     "served": {
+      "contentW": 227.89,
+      "viewW": 211.89,
+      "innerW": 211.89,
+      "phW": 211.89,
+      "textArea": 211.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 222.89,
+       "right": 234.89,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 10,
+      "contentR": 237.89,
+      "innerL": 10,
+      "innerR": 221.89,
+      "phL": 10,
+      "phR": 221.89,
+      "shot": "cause__footy-record___players__360__header0__served.png",
+      "domContentWidth": 228
+     },
+     "injected": {
+      "contentW": 227.89,
+      "viewW": 227.89,
+      "innerW": 227.89,
+      "phW": 227.89,
+      "textArea": 227.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 237.89,
+      "innerL": 10,
+      "innerR": 237.89,
+      "phL": 10,
+      "phR": 237.89,
+      "shot": "cause__footy-record___players__360__header0__injected.png",
+      "domContentWidth": 228
+     },
+     "check": {
+      "servedExpected": 211.89,
+      "servedInner": 211.89,
+      "servedMatches": true,
+      "injectedInner": 227.89,
+      "injectedContent": 227.89,
+      "injectedRestores": true,
+      "servedGapBased": 16
+     },
+     "confirmed": true
+    }
+   ]
+  },
+  {
+   "route": "/players",
+   "width": 390,
+   "scheme": "light",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "widest": [
+      "Find a player or ask a question",
+      220,
+      1
+     ],
+     "pinSurvives": true,
+     "geom": {
+      "w": 277.89,
+      "h": 50,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 274,
+      "contentWidth": 258,
+      "fontSize": 17,
+      "textOverflow": "clip"
+     },
+     "served": {
+      "contentW": 257.89,
+      "viewW": 241.89,
+      "innerW": 241.89,
+      "phW": 241.89,
+      "textArea": 241.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 16,
+      "cancelInLayout": true,
+      "cancel": {
+       "boxW": 12,
+       "boxH": 12,
+       "marginTotal": 4,
+       "left": 252.89,
+       "right": 264.89,
+       "computed": {
+        "display": "block",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       }
+      },
+      "contentL": 10,
+      "contentR": 267.89,
+      "innerL": 10,
+      "innerR": 251.89,
+      "phL": 10,
+      "phR": 251.89,
+      "shot": "cause__footy-record___players__390__header0__served.png",
+      "domContentWidth": 258
+     },
+     "injected": {
+      "contentW": 257.89,
+      "viewW": 257.89,
+      "innerW": 257.89,
+      "phW": 257.89,
+      "textArea": 257.89,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 267.89,
+      "innerL": 10,
+      "innerR": 267.89,
+      "phL": 10,
+      "phR": 267.89,
+      "shot": "cause__footy-record___players__390__header0__injected.png",
+      "domContentWidth": 258
+     },
+     "check": {
+      "servedExpected": 241.89,
+      "servedInner": 241.89,
+      "servedMatches": true,
+      "injectedInner": 257.89,
+      "injectedContent": 257.89,
+      "injectedRestores": true,
+      "servedGapBased": 16
+     },
+     "confirmed": true
+    }
+   ]
+  }
+ ],
+ "notes": [],
+ "uaNodes": [
+  {
+   "name": "#document-fragment",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": null
+  },
+  {
+   "name": "div",
+   "id": "placeholder",
+   "pseudo": "-webkit-input-placeholder",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "#text",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "placeholder"
+  },
+  {
+   "name": "div",
+   "id": "text-field-container",
+   "pseudo": "-webkit-textfield-decoration-container",
+   "attrs": [
+    "id",
+    "pseudo",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "div",
+   "id": "editing-view-port",
+   "pseudo": null,
+   "attrs": [
+    "id"
+   ],
+   "parentId": "text-field-container"
+  },
+  {
+   "name": "div",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "editing-view-port"
+  },
+  {
+   "name": "div",
+   "id": "search-clear",
+   "pseudo": "-webkit-search-cancel-button",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "text-field-container"
+  }
+ ],
+ "finishedAt": "2026-12-14T01:49:18.316Z",
+ "telemetry": {
+  "cls": "loopback",
+  "port": "3893",
+  "build": "fr",
+  "tool": "ph-probe",
+  "passId": "n1-cause-fr",
+  "planned": 0,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 0,
+  "autocomplete": 0,
+  "rscPrefetch": 0
+ },
+ "images": [
+  "cause__footy-record___search__360__header0__served.png",
+  "cause__footy-record___search__360__header0__injected.png",
+  "cause__footy-record___search__360__page1__served.png",
+  "cause__footy-record___search__360__page1__injected.png",
+  "cause__footy-record___search__390__header0__served.png",
+  "cause__footy-record___search__390__header0__injected.png",
+  "cause__footy-record___search__390__page1__served.png",
+  "cause__footy-record___search__390__page1__injected.png",
+  "cause__footy-record___players__360__header0__served.png",
+  "cause__footy-record___players__360__header0__injected.png",
+  "cause__footy-record___players__390__header0__served.png",
+  "cause__footy-record___players__390__header0__injected.png"
+ ],
+ "fatal": null
+}

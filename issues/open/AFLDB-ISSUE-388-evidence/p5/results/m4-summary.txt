@@ -1,0 +1,32 @@
+# M4/M5 summary (measured results only; no judgement); also the M5 summary
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+SCOPE: full re-capture of sd, fr, ca at commit Y 45a026e4 on the DEV-host loopback (servers 3893-3895 for the design runs; kit single servers within the 15.7 budget), then SD probes (M4) and FR/CA probes (M5), placeholder matrix, telemetry reconciliation. Every server stopped at 2026-12-13T13:34:36Z; no 389x listener; 3100 and 8090 untouched (2 listening, not probed); workspaces and kit kept for M6. No telemetry rows deleted.
+
+SERVED BUILD IDS (assert OK before every stage: served id = expected, 14 earlier ids 404, anonymous /grid-solver 200):
+  sd k_aAS6atK5nQ3fCt10mHR | fr 4E0esa6zyocaK3B8-Fu99 | ca Tf-nymggS8WMpziwLKSN2 (all head 45a026e4) | cand IFigHWgbKT5lhrfY8_uTR | base ecywCPiAhXgXDFNTXcXRI (head 0c75e90b)
+
+KIT EDIT: vr-probe.cjs gained the R17-388-02 control read of row heights with the wrap rule disabled and restored (sha256 51bbe216654aaffbf1d75565be9499c2e6de48a1343c83dad4f105b5ba2e7979, host copy equal, node --check OK, kit-selfcheck PASS).
+
+STAGE RESULTS
+  sdcheck: PASS on fr, sd, ca (workers 1-4).
+  body witness: per design 83 routes, 74 PASS, 9 FAIL (the 9 declared 404 instances: qm-bare-404, qm-malformed-404, match-leading-zero-404, match-zero-404, match-trailing-text-404, match-oversized-404, match-unknown-404, venue-unknown-404, qm-wrong-grain-404).
+  seo: per design 176 comparisons, 167 EQUAL, 9 DIFFERENT (same 9 routes).
+  pw-live (consent declined, 60 min global timeout, split A/B): fr A 21 passed / 33 skipped, B 16 passed / 11 skipped, 0 failed; sd A 23 passed / 31 skipped, B 11 passed / 4 failed / 12 skipped; ca A 21 passed, B 14 passed / 2 failed / 11 skipped.
+  overflow: 183 loads each, 0 sideways, 0 wrong state. frfit: 22 loads at 1440 (0 failures) + 66 loads at all widths (0 failures).
+  Records vs r4: frame counts identical per project (fr 190/20/190, sd 191/21/191, ca 190/20/190, same frame names); no existing record key removed or count-changed except long-row 2->3; new keys at 390: e9-dark, e5-scroll-dark, states-expected-360, frames-360, e9-360, e5-scroll-360, skipped-360, long-col; sd also o1-pin (390) and o1-sticky (1440, 834).
+
+pw-live FAILURES (measured; hard expect.soft Errors, 6 in total):
+  sd grid-empty-axis board at maximum scroll: "3 of 3 last-column squares are not wholly inside 177.0 to 373.0" at 390 light and dark; "...177.0 to 343.0" at 360 light and dark.
+  ca match-16726-bv-full squad-st-kilda at 360 light and dark: "the window beside the pinned column is 119.4 px, under 120".
+  fr: none.
+
+E9 placeholder records (pw-live, min margin per width, hard failures = margin under 4 px):
+  fr 390: 38 (header), e9-360: 8 (header "Find a player or ask a question"), e9-dark 38; sd 390: 39, e9-360: 9 (search-box), e9-dark 39; ca 390: 41.9, e9-360: 11.9, e9-dark 41.9. Not fitting: 0 everywhere; hard failures 0.
+
+SD PIN CENSUS: o1-pin 390: 74 records, 81 regions, 78 checked, 0 sticky problems; o1-sticky 1440/834: sticky cells 0; e5-scroll-360 156 of 156 wide regions pinned equal expected, min window 166; nl-after-siren-event identity column index [2] pinned 63/63 at 360 light and dark, window 184, problems 0; e5-scroll-dark 78/78 pinned.
+
+PROBES (see m4-probe-summary.txt, m5-probe-summary.txt): SD P1a PASS x6 widths; P1b FAIL at 360 and 390 (grid-empty-axis r1/r2/r6/caption), PASS 760/761/834/1440; P1c PASS x6; P3 PASS x6; P7 PASS; P4 PASS 17 rows, N/A 26 rows, FAIL (b) at compare-modern 360, compare-pre1965 360, players-default 360 and 390, ms-example-1 360 (b and c); P9 non-PASS instances listed in m4-after-siren.txt. FR P1a and P1c grid 360/390 FAIL r3 only (first square hit element span.ds-fr-p5-square); P4 (b) players-default 360/390. CA P4 (b) FAIL compare-modern 360, compare-pre1965 360, players-default 360/390, ms-example-1 360/390. FR P8 PASS (m5-p8.txt).
+AFTER-SIREN: see m4-after-siren.txt. At 760: pinLeft PASS, identityVisible PASS, the six s>=N verdicts N/A. Row heights with the wrap rule deleted 38..59 px (distinct 38, 59), with it 59 px on all 62 rows.
+PLACEHOLDER (m4-placeholder-summary.txt): 0 strings under 8 px in all three designs; 0 hard-limit deviations; R17-388-01 frames attrSurvives true on all 8 frames per design (360 and 390, AFL and AFLW, both schemes).
+TELEMETRY: per pass ledger = DB; st1 0, st2 110, st3 414, st4 88, st5 52, st6 0; untagged 0, health 0, references 0 throughout; whole history 41 (telemetry-i1) + 818 (cand ledger) = 859 = DB tagged.

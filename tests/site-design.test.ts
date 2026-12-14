@@ -863,6 +863,8 @@ import * as spath from 'node:path';
 import { parse as parseCss } from 'postcss';
 import type { AtRule, Container, Rule } from 'postcss';
 
+import { PLACEHOLDER_MIN_MARGIN, placeholderFit, placeholderMarginProblems, type PlaceholderFit } from './admin-nav/site-design-capture-p5-tables';
+
 const SD_ROOT = spath.resolve(__dirname, '..');
 const SD_DESIGNS = ['footy-record', 'stats-desk', 'club-archive'] as const;
 type SdFile = 'frame' | (typeof SD_DESIGNS)[number];
@@ -903,7 +905,18 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
   'preview-banner-inner': 'part of the preview banner',
   'theme-toggle': 'the existing ThemeToggle (same storage key) renders in every shell',
   'not-recorded': 'Classic-fallback page bodies mark "not recorded" with it',
+  'table-wrap': 'the reused Classic NL answer tables scroll in it; the P5 O-1 pin is scoped under .ds-p5-nl (plan 15.13a R15-388-01)',
+  wide: 'the identity cell of a reused Classic NL answer table is the row\'s one `td.wide` (first in 12 of the 13 tables, third in the after-siren event table); the P5 O-1 pin names it by that class at any index with its index-matched head (K = 1 and 3), and the one wrap rule hooks td.wide:nth-child(3) (plan 15.13c Item N, 15.13f; R16-388-06, -08)',
   empty: 'not-found markup is restyled by CSS only (plan 3.4)',
+};
+
+/**
+ * Allowlisted Classic classes a selector may name only beneath a given ancestor (F-M1A-01, plan 15.13a R15-388-01): the NL
+ * answer table classes are reachable only through the Stats Desk P5 `.ds-p5-nl` wrapper, never from any other rule or design.
+ */
+const SD_CLASSIC_CLASS_REQUIRES: Record<string, string> = {
+  'table-wrap': '.ds-p5-nl .table-wrap',
+  wide: '.ds-p5-nl .table-wrap ',
 };
 
 function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): string[] {
@@ -932,6 +945,11 @@ function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): st
   if (/(^|[^\w-])(?:html|body|:root)(?![\w-])/.test(after)) out.push(`html, body or :root inside the scoped part: ${raw}`);
   for (const match of rest.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
     const cls = match[1];
+    const needs = SD_CLASSIC_CLASS_REQUIRES[cls];
+    if (needs !== undefined && !rest.includes(needs)) {
+      out.push(`class .${cls} is allowlisted only beneath ${needs.trim()}: ${raw}`);
+      continue;
+    }
     if (cls.startsWith('ds-') || cls === 'site-design' || cls in SD_CLASSIC_CLASS_ALLOWLIST) continue;
     out.push(`class .${cls} is neither ds-*, site-design nor allowlisted: ${raw}`);
   }
@@ -1059,6 +1077,661 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const wrap = hits.find((h) => h.selector.includes(".ds-fr-fit .ds-table tbody th[scope='row']"));
     expect(wrap?.selector).toContain('.ds-fr-fit .ds-table td');
     expect(wrap?.decls['white-space']).toBe('normal');
+  });
+
+  // ISSUE-388 P5 visual review fixes FIX-1 to FIX-5 (13 Dec 2026; documentation/plans/PLAN-issue388-site-designs-REVIEW-p5-visual.md section 9,
+  // "Regression coverage. Static" items 1 to 5). Same `parseCss` helpers as the two cases above; each case names the finding it guards.
+  type SdRuleHit = { selector: string; media: string | null; decls: Record<string, string> };
+  const sdRuleHits = (file: SdFile, keep: (selector: string) => boolean): SdRuleHit[] => {
+    const hits: SdRuleHit[] = [];
+    parseCss(sdCss(file)).walkRules((rule) => {
+      const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+      const media = parent?.type === 'atrule' && parent.name === 'media' ? (parent.params ?? null) : null;
+      const decls: Record<string, string> = {};
+      rule.walkDecls((d) => {
+        decls[d.prop] = d.value.trim();
+      });
+      for (const selector of rule.selectors.map(sdNorm)) if (keep(selector)) hits.push({ selector, media, decls });
+    });
+    return hits;
+  };
+
+  it('FIX-1 (C-012, V-FR-07 b): Footy Record releases the grid board from max-content below 1000 px, page-scoped and outside .ds-fr-fit', () => {
+    const board = sdRuleHits('footy-record', (s) => s.includes("[data-ds-page='grid-solver']") && s.includes("[data-ds-table='board']"));
+    const table = board.find((h) => h.selector.endsWith('.ds-table'));
+    expect(table, 'a grid-solver board rule ending .ds-table').toBeTruthy();
+    expect(table?.decls['min-width']).toBe('0');
+    expect(table?.selector).not.toContain('.ds-fr-fit');
+    expect(table?.media).toBe('(max-width: 999.98px)');
+    const header = board.find((h) => h.selector.endsWith("tbody th[scope='row']"));
+    expect(header, 'a grid-solver board rule on tbody th[scope=row]').toBeTruthy();
+    expect(header?.decls['overflow-wrap']).toBe('anywhere');
+    expect(header?.selector).not.toContain('.ds-fr-fit');
+    expect(header?.media).toBe('(max-width: 999.98px)');
+  });
+
+  it('FIX-2 (C-012): Club Archive lets the grid board row question wrap below 900 px, page-scoped', () => {
+    const header = sdRuleHits('club-archive', (s) => s.includes('[data-ds-page="grid-solver"]') && s.includes('[data-ds-table="board"]') && s.endsWith('tbody th[scope="row"]'));
+    expect(header.length, 'one board row-header rule').toBe(1);
+    expect(header[0].decls['white-space']).toBe('normal');
+    expect(header[0].decls['min-width']).toBe('9rem');
+    expect(header[0].decls['overflow-wrap']).toBe('anywhere');
+    expect(header[0].media).toBe('(max-width: 899.98px)');
+  });
+
+  // FIX-3 (V-CA-02, V-VR-03): the pinned edge of a P5 table is at least 3:1 against every background a pinned table row can sit on.
+  const sdHex = (value: string): [number, number, number] => {
+    const m = /^#([0-9a-f]{6})$/i.exec(value.trim());
+    if (!m) throw new Error(`not a #rrggbb colour: ${value}`);
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const sdLuminance = ([r, g, b]: [number, number, number]): number => {
+    const lin = (c: number): number => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  };
+  const sdContrast = (a: string, b: string): number => {
+    const x = sdLuminance(sdHex(a));
+    const y = sdLuminance(sdHex(b));
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  /** Custom-property values declared by the rules whose selector list includes `selectorText` (last declaration wins). */
+  const sdTokenValues = (css: string, selectorText: string, where: 'top' | 'dark-media'): Record<string, string> => {
+    const values: Record<string, string> = {};
+    parseCss(css).walkRules((rule) => {
+      const parent = rule.parent;
+      const top = parent?.type === 'root';
+      const darkMedia = parent?.type === 'atrule'
+        && (parent as AtRule).name.toLowerCase() === 'media'
+        && /prefers-color-scheme:\s*dark/i.test((parent as AtRule).params);
+      if (where === 'top' ? !top : !darkMedia) return;
+      if (!rule.selectors.map(sdNorm).includes(selectorText)) return;
+      rule.walkDecls((d) => {
+        if (d.prop.startsWith('--')) values[d.prop] = d.value.trim();
+      });
+    });
+    return values;
+  };
+  const SD_EDGE_RULES = {
+    'footy-record': (s: string) => s.includes('.ds-fr-p5-page .ds-pinned-table') && (s.endsWith('[data-ds-pin]') || s.endsWith('.ds-th-pin')),
+    'club-archive': (s: string) => s.includes('[data-ds-page="grid-solver"]') && s.includes('.ds-table tbody th[scope="row"]') && !s.includes('[data-ds-table="board"]'),
+  } as const;
+  const SD_EDGE_BACKGROUNDS = ['--bg', '--bg-raised', '--bg-subtle', '--bg-hover'] as const;
+
+  it.each(['footy-record', 'club-archive'] as const)('FIX-3 (V-CA-02, V-VR-03): the %s P5 pinned-edge colour is at least 3:1 on every background, light and dark', (design) => {
+    const css = sdCss(design);
+    const prefix = sdPrefix(design);
+    const edge = sdRuleHits(design, SD_EDGE_RULES[design]).filter((h) => h.decls['box-shadow'] !== undefined);
+    expect(edge.length, `${design}: a P5 pinned-edge rule that sets box-shadow`).toBeGreaterThanOrEqual(1);
+    const schemes: Array<[string, Record<string, string>]> = [
+      ['light', sdTokenValues(css, prefix, 'top')],
+      ['stored dark', sdTokenValues(css, `:root[data-theme='dark'] ${prefix}`, 'top')],
+      ['system dark', sdTokenValues(css, `:root:not([data-theme='light']) ${prefix}`, 'dark-media')],
+    ];
+    for (const hit of edge) {
+      const token = /var\((--[\w-]+)\)\s*$/.exec(hit.decls['box-shadow'])?.[1];
+      expect(token, `${design}: the edge colour of "${hit.selector}" is a token`).toBeTruthy();
+      if (design === 'club-archive') {
+        // FIX-3b (V-CA-02): its tables are border-collapse: collapse, where an OUTER 1px shadow on the pinned cell was measured as declared but not painted (vr-probe (e-paint),
+        // 13 Dec 2026), so the edge is drawn INSIDE the pinned cell's own box: an inset shadow with a negative x offset.
+        expect(hit.decls['box-shadow'], `${design}: "${hit.selector}" draws its edge as an inset shadow with a negative x offset`)
+          .toMatch(/^inset\s+-\d*\.?\d+px\s+0(?:px)?\s+0(?:px)?\s+var\(--[\w-]+\)\s*$/);
+      }
+      for (const [scheme, tokens] of schemes) {
+        for (const bg of SD_EDGE_BACKGROUNDS) {
+          expect(tokens[token as string], `${design} ${scheme}: ${token} is declared`).toBeTruthy();
+          expect(
+            sdContrast(tokens[token as string], tokens[bg]),
+            `${design} ${scheme}: ${token} (${tokens[token as string]}) against ${bg} (${tokens[bg]})`,
+          ).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it('FIX-5 (V-SD-06, V-VR-02): the Stats Desk P5 search placeholder sets var(--text-muted) at full opacity, outside any media query', () => {
+    const rules = sdRuleHits('stats-desk', (s) => s.includes('[data-ds-page="search"]') && s.includes('.ds-p5-searchbox') && s.endsWith('input[type="search"]::placeholder'))
+      .filter((h) => h.decls.color !== undefined);
+    expect(rules.length, 'one P5 search placeholder colour rule').toBe(1);
+    expect(rules[0].decls.color).toBe('var(--text-muted)');
+    expect(rules[0].decls.opacity).toBe('1');
+    expect(rules[0].media).toBeNull();
+  });
+
+  it('FIX-4 (V-CA-04): the three compare sources carry the one Leader sentence on both tables, and it never says "dash"', () => {
+    const sentence = '— under Leader means neither player leads: the two figures are level, or cannot be compared.';
+    expect(sentence).toContain('level');
+    expect(sentence).not.toMatch(/dash/i);
+    expect(sentence).not.toMatch(/shown as/i);
+    // the existing `dash` rule (site-design-capture-p4-tables.ts:420-423): no "— ... not rec", no "— means/=/is not recorded"
+    expect(/—/.test(sentence) && /not rec/i.test(sentence)).toBe(false);
+    expect(sentence).not.toMatch(/—\s*(means|=|is)\s+not\s+recorded/i);
+    for (const rel of [
+      'src/components/site-design/club-archive/pages/p5-compare-parts.tsx',
+      'src/components/site-design/footy-record/pages/fr-p5-compare.tsx',
+      'src/components/site-design/stats-desk/pages/sd-p5-compare.tsx',
+    ]) {
+      const source = sdRead(rel);
+      expect(source.split(sentence).length - 1, `${rel}: the sentence appears once`).toBe(1);
+      expect(source.split('caption={LEADER_NOTE}').length - 1, `${rel}: the career and the statistics table both take it as their caption`).toBe(2);
+    }
+  });
+
+  // ---- O-1 (ISSUE-388 P5, plan 15.13 and 15.13a R15-388-01, -02, -03 (7), -09, -10; 13 Dec 2026) ----
+  // Stats Desk pinned row identity at 760 px and narrower: the first cell of every row of every P5 `.ds-table` in a
+  // `[data-ds-scroll]` region (head corner included), and of the reused NL answer tables' one `td.wide` per row at any index
+  // (first in 12 of the 13 tables, third in the after-siren event table) with its index-matched head (plan 15.13c Item N, 15.13f).
+  const SD_P5_PAGES = [
+    'search', 'search-qualifying-matches', 'match-search', 'players-index', 'players-compare', 'match', 'venue-matches', 'grid-solver',
+  ] as const;
+  const SD_O1_MEDIA = '(max-width: 760px)';
+  const SD_O1_ROOT = `${sdPrefix('stats-desk')} .ds-page`;
+  /** The region's inner width at 360 px: 360 less main padding 16 + 16 less the region border 1 + 1 (390 measured 356). */
+  const SD_O1_REGION_360 = 326;
+  /** The NL answer-table rules (Item N, plan 15.13c, 15.13f): `/search` only, under `.ds-p5-nl .table-wrap`. */
+  const SD_O1_NL_ROOT = `${SD_O1_ROOT}[data-ds-page="search"] .ds-p5-nl .table-wrap`;
+  /** The head over the identity column, matched by index to the `td.wide` hook at the same index (K = 1 or 3). */
+  const sdO1NlHead = (k: number): string => `${SD_O1_NL_ROOT} table:has(> tbody > tr > td.wide:nth-child(${k})) > thead > tr > th:nth-child(${k})`;
+  /** The after-siren "What happened" wrap rule's selector (plan 15.13f "The 'What happened' wrap"). */
+  const SD_O1_NL_WRAP = `${SD_O1_NL_ROOT} tbody > tr > td.wide:nth-child(3) ~ td:nth-child(6)`;
+  // A pinned-cell rule: the table family ends `:first-child` inside a scroll region; the NL family ends `td.wide` (body) or
+  // `th:nth-child(1|3)` (the head over the identity column). The wrap rule ends `td:nth-child(6)` and is not a pin.
+  const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && (
+    (/:first-child$/.test(s) && s.includes('[data-ds-scroll]'))
+    || (s.includes('.ds-p5-nl .table-wrap') && /(?:td\.wide|th:nth-child\((?:1|3)\))$/.test(s))
+  );
+  const sdO1Px = (value: string | undefined): number => {
+    const m = /^(\d*\.?\d+)(rem|px)$/.exec(value ?? '');
+    return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
+  };
+  /** The last declaration of `prop` among the hits for exactly `selector` (source order). */
+  const sdO1Last = (hits: SdRuleHit[], selector: string, prop: string): string | undefined => (
+    [...hits].reverse().find((h) => h.selector === selector && h.decls[prop] !== undefined)?.decls[prop]
+  );
+
+  it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const sticky = hits.filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length, 'rules declaring position: sticky').toBeGreaterThanOrEqual(2);
+    for (const h of sticky) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    const pins = hits.filter((h) => sdO1Pin(h.selector));
+    expect(pins.length, 'pinned first-cell rules').toBeGreaterThanOrEqual(8);
+    for (const h of pins) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+  });
+
+  it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids', () => {
+    const hits = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky' || sdO1Pin(h.selector));
+    expect(hits.length).toBeGreaterThanOrEqual(8);
+    for (const h of hits) {
+      expect(h.selector.startsWith(SD_O1_ROOT), `${h.selector} starts at <SD> .ds-page`).toBe(true);
+      const ids = Array.from(h.selector.matchAll(/\[data-ds-page="([^"]+)"\]/g), (m) => m[1]);
+      expect(ids.length, `${h.selector} names a data-ds-page id`).toBeGreaterThan(0);
+      for (const id of ids) expect(SD_P5_PAGES as readonly string[], h.selector).toContain(id);
+      // the table rules take all eight P5 ids (as the 761px wrap rule does); only the NL pin is /search-only
+      if (!h.selector.includes('.ds-p5-nl')) expect([...ids].sort(), h.selector).toEqual([...SD_P5_PAGES].sort());
+    }
+  });
+
+  it('O-1 (c): a pinned cell is position: sticky, left: 0 and carries a z-index', () => {
+    const sticky = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(2);
+    for (const h of sticky) {
+      expect(h.decls.left, `${h.selector} left`).toBe('0');
+      expect(h.decls['z-index'], `${h.selector} z-index`).toMatch(/^\d+$/);
+    }
+  });
+
+  it('O-1 (d): body cells, the hovered row and the head corner pin on an opaque token background, for the table family and the NL family', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const selectors = Array.from(new Set(hits.filter((h) => sdO1Pin(h.selector) && h.decls.background !== undefined).map((h) => h.selector)));
+    const opaque = /^var\(--bg(?:-subtle|-raised|-hover)?\)$/;
+    for (const [family, inFamily] of [
+      ['table', (s: string) => s.includes('[data-ds-scroll]')],
+      ['nl', (s: string) => s.includes('.ds-p5-nl .table-wrap')],
+    ] as const) {
+      const members = selectors.filter(inFamily);
+      const body = members.filter((s) => s.includes('tbody') && !s.includes(':hover') && !s.includes('thead'));
+      const hover = members.filter((s) => s.includes(':hover'));
+      const head = members.filter((s) => s.includes('thead'));
+      expect(body.length, `${family}: a body-cell background rule`).toBeGreaterThanOrEqual(1);
+      expect(hover.length, `${family}: a hovered-row background rule`).toBeGreaterThanOrEqual(1);
+      expect(head.length, `${family}: a head-corner background rule`).toBeGreaterThanOrEqual(1);
+      for (const s of body) expect(sdO1Last(hits, s, 'background'), s).toBe('var(--bg)');
+      for (const s of hover) expect(sdO1Last(hits, s, 'background'), s).toBe('var(--bg-hover)');
+      for (const s of head) expect(sdO1Last(hits, s, 'background'), s).toBe('var(--bg-subtle)');
+      for (const s of [...body, ...hover, ...head]) expect(sdO1Last(hits, s, 'background'), s).toMatch(opaque);
+    }
+  });
+
+  it('O-1 (e): the pinned edge is an inset negative-x token shadow, at least 3:1 on every background, light and dark', () => {
+    const css = sdCss('stats-desk');
+    const prefix = sdPrefix('stats-desk');
+    const sticky = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(2);
+    const schemes: Array<[string, Record<string, string>]> = [
+      ['light', sdTokenValues(css, prefix, 'top')],
+      ['stored dark', sdTokenValues(css, `:root[data-theme='dark'] ${prefix}`, 'top')],
+      ['system dark', sdTokenValues(css, `:root:not([data-theme='light']) ${prefix}`, 'dark-media')],
+    ];
+    for (const hit of sticky) {
+      const shadow = hit.decls['box-shadow'];
+      expect(shadow, `${hit.selector} draws an edge`).toBeTruthy();
+      // review 12.2 / FIX-3b: stats-desk tables are border-collapse: collapse, so an outer shadow on a pinned cell does not paint
+      expect(shadow, `${hit.selector} draws its edge as an inset shadow with a negative x offset`)
+        .toMatch(/^inset\s+-\d*\.?\d+px\s+0(?:px)?\s+0(?:px)?\s+var\(--[\w-]+\)\s*$/);
+      const token = /var\((--[\w-]+)\)\s*$/.exec(shadow)?.[1];
+      for (const [scheme, tokens] of schemes) {
+        for (const bg of SD_EDGE_BACKGROUNDS) {
+          expect(tokens[token as string], `${scheme}: ${token} is declared`).toBeTruthy();
+          expect(
+            sdContrast(tokens[token as string], tokens[bg]),
+            `${scheme}: ${token} (${tokens[token as string]}) against ${bg} (${tokens[bg]})`,
+          ).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it('O-1 (f): a pinned cell wraps, with an explicit min-width equal to its width, never a max-width, and leaves the window the plan names at 360', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const pins = hits.filter((h) => sdO1Pin(h.selector));
+    expect(pins.length).toBeGreaterThanOrEqual(8);
+    for (const h of pins) expect(h.decls['max-width'], `${h.selector} sets no max-width`).toBeUndefined();
+    const sticky = hits.filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(2);
+    for (const h of sticky) {
+      expect(h.decls['white-space'], `${h.selector} white-space`).toBe('normal');
+      expect(h.decls['overflow-wrap'], `${h.selector} overflow-wrap`).toBe('anywhere');
+      expect(h.decls['min-width'], `${h.selector} declares a min-width`).toBeTruthy();
+      expect(h.decls.width, `${h.selector} width equals its min-width`).toBe(h.decls['min-width']);
+      // R15-388-02: every pinned column other than the board's leaves a window of 120 px or more in the region at 360
+      expect(SD_O1_REGION_360 - sdO1Px(h.decls.width), `${h.selector} window at 360`).toBeGreaterThanOrEqual(120);
+    }
+    // the board: the row question W_q and one square column W_s fit the region at 360, the window being at least max(120, W_s)
+    const square = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} td.ds-p5-sq`);
+    const squareWidth = sdO1Px(square?.decls['min-width']);
+    expect(squareWidth, 'the square column floor (td.ds-p5-sq min-width) is a length').toBeGreaterThan(0);
+    const board = pins.filter((h) => h.selector.includes('[data-ds-table="board"]'));
+    expect(board.length, 'a board pinned-width rule').toBeGreaterThanOrEqual(1);
+    for (const h of board) {
+      expect(h.decls['min-width'], `${h.selector} declares a min-width`).toBeTruthy();
+      expect(h.decls.width, `${h.selector} width equals its min-width`).toBe(h.decls['min-width']);
+      expect(SD_O1_REGION_360 - sdO1Px(h.decls.width), `${h.selector} board window at 360`)
+        .toBeGreaterThanOrEqual(Math.max(120, squareWidth));
+    }
+  });
+
+  it('O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const square = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} td.ds-p5-sq`);
+    const heads = hits.filter((h) => h.selector.startsWith(SD_O1_ROOT) && h.selector.includes('[data-ds-table="board"]') && h.selector.endsWith('thead th:not(:first-child)'));
+    expect(heads.length, 'one board column-head rule').toBe(1);
+    expect(heads[0].media).toBe(SD_O1_MEDIA);
+    expect(heads[0].decls['white-space']).toBe('normal');
+    expect(heads[0].decls['overflow-wrap']).toBe('anywhere');
+    expect(heads[0].decls['min-width']).toBe(square?.decls['min-width']);
+  });
+
+  it('O-1 (g2) (F-M45-002, plan 15.13h): the board squares wrap at 760 px and narrower, so no square note widens a square column past W_s', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    // `.ds-page .ds-table td { white-space: nowrap }` outranks the base `td.ds-p5-sq` rule, so the wrap must come from an O-1 rule
+    // rooted at `.ds-page` that ends `.ds-table td.ds-p5-sq` (a higher specificity), inside the O-1 media query
+    const nowrap = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} .ds-page .ds-table td` && h.decls['white-space'] === 'nowrap');
+    expect(nowrap, 'the table-cell nowrap rule this case guards against').toBeTruthy();
+    const squares = hits.filter((h) => h.selector.startsWith(SD_O1_ROOT) && h.selector.includes('[data-ds-table="board"]') && h.selector.endsWith('.ds-table td.ds-p5-sq'));
+    expect(squares.length, 'one board square rule').toBe(1);
+    expect(squares[0].media).toBe(SD_O1_MEDIA);
+    expect(squares[0].decls['white-space'], 'a square wraps').toBe('normal');
+    expect(squares[0].decls['overflow-wrap']).toBe('anywhere');
+  });
+
+  it('O-1 (h) rewritten (Item N, plan 15.13c and 15.13f, R16-388-06 and -08): the NL answer tables pin their one td.wide at any index and the index-matched head (K = 1 and 3), no other :nth-child, no :first-child, overriding Classic\'s min-width: 12rem', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    // the five NL selectors: sticky body, body background, hover background, head sticky (K = 1, 3), head background (K = 1, 3)
+    // = 7 hits over 4 selectors (the sticky rule is one list of three; the body and head backgrounds are separate rules)
+    const nl = hits.filter((h) => sdO1Pin(h.selector) && h.selector.includes('.ds-p5-nl .table-wrap'));
+    const body = `${SD_O1_NL_ROOT} tbody td.wide`;
+    const hover = `${SD_O1_NL_ROOT} tbody tr:hover > td.wide`;
+    expect(nl.length, 'NL pin hits (sticky list of 3, body bg, hover bg, 2 head bg)').toBe(7);
+    expect(Array.from(new Set(nl.map((h) => h.selector))).sort(), 'the NL pin selectors').toEqual([body, hover, sdO1NlHead(1), sdO1NlHead(3)].sort());
+    for (const h of nl) {
+      expect(h.selector.startsWith(SD_O1_NL_ROOT), `${h.selector} is /search-scoped under .ds-p5-nl .table-wrap`).toBe(true);
+      // body selectors end td.wide (no :first-child), so the Season-first table is pinned at its own td.wide index
+      if (!h.selector.includes('thead')) expect(h.selector.endsWith('td.wide'), `${h.selector} ends td.wide`).toBe(true);
+    }
+    const pick = (selector: string, prop: string): SdRuleHit[] => nl.filter((h) => h.selector === selector && h.decls[prop] !== undefined);
+    expect(pick(body, 'position').length, 'a sticky body rule').toBe(1);
+    expect(pick(body, 'position')[0].decls.position).toBe('sticky');
+    expect(sdO1Last(hits, body, 'background'), 'body background').toBe('var(--bg)');
+    expect(sdO1Last(hits, hover, 'background'), 'hover background').toBe('var(--bg-hover)');
+    for (const k of [1, 3]) {
+      expect(pick(sdO1NlHead(k), 'position').length, `a sticky head rule at K = ${k}`).toBe(1);
+      expect(pick(sdO1NlHead(k), 'position')[0].decls.position).toBe('sticky');
+      expect(sdO1Last(hits, sdO1NlHead(k), 'background'), `head background at K = ${k}`).toBe('var(--bg-subtle)');
+    }
+    // every :nth-child in an NL rule is the td.wide hook or its index-matched th (same K in the same selector), K in {1, 3};
+    // the wrap rule's `td.wide:nth-child(3) ~ td:nth-child(6)` is the only other :nth-child form
+    for (const h of hits.filter((x) => x.selector.includes('.ds-p5-nl'))) {
+      expect(h.selector, `${h.selector} uses no :first-child`).not.toContain(':first-child');
+      if (h.selector === SD_O1_NL_WRAP) continue;
+      const nth = Array.from(h.selector.matchAll(/([\w.]+):nth-child\((\d+)\)/g), (m) => ({ tag: m[1], k: Number(m[2]) }));
+      expect(nth.length, `${h.selector}: its :nth-child count`).toBe(h.selector.includes('thead') ? 2 : 0);
+      if (nth.length === 0) continue;
+      expect(nth.map((n) => n.tag).sort(), `${h.selector}: the td.wide hook and its th`).toEqual(['td.wide', 'th']);
+      expect(new Set(nth.map((n) => n.k)).size, `${h.selector}: the same K in the hook and the head`).toBe(1);
+      expect([1, 3], `${h.selector}: K`).toContain(nth[0].k);
+    }
+    // Classic's `td.wide { min-width: 12rem }` (globals.css:515) is 192 px: the pinned cell takes the explicit smaller width
+    const sticky = nl.filter((h) => h.decls.position === 'sticky');
+    expect(sticky.length, 'sticky NL selectors (body, head K = 1, head K = 3)').toBe(3);
+    for (const h of sticky) {
+      expect(sdO1Px(h.decls['min-width']), `${h.selector}: the pinned cell overrides min-width: 12rem`).toBeLessThan(192);
+      expect(h.decls.width, `${h.selector}: width equals min-width`).toBe(h.decls['min-width']);
+    }
+  });
+
+  // ---- N3 and the wrap hook: a parse of the reused NL answer markup (plan 15.13c N3, 15.13f, R16-388-08) ----
+  type SdNlCell = { attrs: string; inner: string; index: number };
+  const sdNlCellRe = (tag: 'td' | 'th'): RegExp => new RegExp(`<${tag}(\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'g');
+  const sdNlCells = (src: string, tag: 'td' | 'th'): SdNlCell[] => (
+    Array.from(src.matchAll(sdNlCellRe(tag)), (m) => ({ attrs: m[1] ?? '', inner: m[2], index: m.index ?? 0 }))
+  );
+  /** What precedes the identity cell: only whole `td`/`th` elements, none spanning, nothing conditional (`{... &&`, a ternary). */
+  const sdNlPrefixDefects = (prefix: string, tag: 'td' | 'th', label: string): string[] => {
+    const defects: string[] = [];
+    for (const cell of sdNlCells(prefix, tag)) {
+      if (/\b(?:colSpan|rowSpan)\b/.test(cell.attrs)) defects.push(`${label}: a spanning ${tag} (${sdNorm(cell.attrs)}) before the identity`);
+    }
+    const rest = sdNorm(prefix.replace(sdNlCellRe(tag), ''));
+    if (rest !== '') defects.push(`${label}: markup other than whole ${tag} cells before the identity: ${rest}`);
+    return defects;
+  };
+  type SdNlTable = { fn: string; headRow: string; rows: string[] };
+  const sdNlTables = (src: string): SdNlTable[] => Array.from(src.matchAll(/<table>([\s\S]*?)<\/table>/g), (m) => {
+    const fn = Array.from(src.slice(0, m.index ?? 0).matchAll(/^(?:export )?function (\w+)\(/gm)).pop()?.[1] ?? '';
+    const thead = /<thead>([\s\S]*?)<\/thead>/.exec(m[1])?.[1] ?? '';
+    const tbody = /<tbody>([\s\S]*?)<\/tbody>/.exec(m[1])?.[1] ?? '';
+    return {
+      fn,
+      headRow: /<tr>([\s\S]*?)<\/tr>/.exec(thead)?.[1] ?? '',
+      rows: Array.from(tbody.matchAll(/<tr(?:\s[^>]*)?>([\s\S]*?)<\/tr>/g), (r) => r[1]),
+    };
+  });
+  const sdNlAnalyse = (table: SdNlTable) => {
+    const defects: string[] = [];
+    const ks: number[] = [];
+    let wide = 0;
+    for (const row of table.rows) {
+      const hooks = Array.from(row.matchAll(/<td\s+className="(?:[^"]*\s)?wide(?:\s[^"]*)?"/g));
+      wide += hooks.length;
+      if (hooks.length !== 1) {
+        defects.push(`${table.fn}: ${hooks.length} td.wide in a body row (exactly one is required)`);
+        continue;
+      }
+      const prefix = row.slice(0, hooks[0].index ?? 0);
+      defects.push(...sdNlPrefixDefects(prefix, 'td', table.fn));
+      ks.push(sdNlCells(prefix, 'td').length + 1);
+    }
+    const k = ks[0] ?? 0;
+    if (ks.some((x) => x !== k)) defects.push(`${table.fn}: td.wide at different indices ${ks.join(',')}`);
+    const heads = sdNlCells(table.headRow, 'th');
+    let headBefore = -1;
+    if (heads.length < k || k < 1) {
+      defects.push(`${table.fn}: no head cell at index ${k}`);
+    } else {
+      const prefix = table.headRow.slice(0, heads[k - 1].index);
+      defects.push(...sdNlPrefixDefects(prefix, 'th', `${table.fn} head`));
+      headBefore = sdNlCells(prefix, 'th').length;
+    }
+    return { fn: table.fn, k, wide, defects, headBefore, heads, firstRowCells: sdNlCells(table.rows[0] ?? '', 'td') };
+  };
+  const sdNlSource = (): ReturnType<typeof sdNlAnalyse>[] => sdNlTables(sdRead('src/components/NlAnswerSection.tsx')).map(sdNlAnalyse);
+
+  it('N3 (R16-388-08): every NL answer table renders one td.wide per body row at index 1 or 3, its head sits at the same index, and no conditional, colSpan or rowSpan cell precedes either', () => {
+    const tables = sdNlSource();
+    // 13 tables, 14 td.wide cells (HeadToHeadTable has two body rows); K is 1 in 12 tables and 3 in the after-siren event table
+    expect(tables.length, 'NL answer tables (<table> blocks)').toBe(13);
+    expect(tables.reduce((n, t) => n + t.wide, 0), 'td.wide cells').toBe(14);
+    for (const t of tables) {
+      expect(t.defects, t.fn).toEqual([]);
+      expect([1, 3], `${t.fn}: the td.wide index`).toContain(t.k);
+      expect(t.headBefore, `${t.fn}: th before the identity head equals td before td.wide (K - 1)`).toBe(t.k - 1);
+    }
+    expect(tables.filter((t) => t.k === 1).length, 'tables with the identity first').toBe(12);
+    expect(tables.filter((t) => t.k === 3).map((t) => t.fn)).toEqual(['AfterSirenEventTable']);
+  });
+
+  it('N3 negative: the parser flags a conditional, a colSpan or a second td.wide before or beside the identity', () => {
+    const table = (row: string, head: string): SdNlTable => ({ fn: 'T', headRow: head, rows: [row] });
+    expect(sdNlAnalyse(table('<td className="num">1</td><td className="wide">a</td>', '<th scope="col">A</th><th scope="col">B</th>')).defects).toEqual([]);
+    expect(sdNlAnalyse(table('{x && <td>1</td>}<td className="wide">a</td>', '<th>A</th><th>B</th>')).defects.length).toBeGreaterThan(0);
+    expect(sdNlAnalyse(table('<td colSpan={2}>1</td><td className="wide">a</td>', '<th>A</th><th>B</th>')).defects.length).toBeGreaterThan(0);
+    expect(sdNlAnalyse(table('<td className="wide">a</td><td className="wide">b</td>', '<th>A</th><th>B</th>')).defects.length).toBeGreaterThan(0);
+    expect(sdNlAnalyse(table('<td className="wide">a</td>', '{x && <th>A</th>}<th>B</th>')).defects.length).toBeGreaterThan(0);
+  });
+
+  it('Wrap hook (plan 15.13f): the one table with td.wide third is AfterSirenEventTable, its sixth head is "What happened" and its sixth body cell is the plain label cell', () => {
+    const third = sdNlSource().filter((t) => t.k === 3);
+    expect(third.map((t) => t.fn), 'tables with td.wide third').toEqual(['AfterSirenEventTable']);
+    expect(third[0].heads[5]?.inner.trim(), 'the sixth head').toBe('What happened');
+    const sixth = third[0].firstRowCells[5];
+    expect(sixth?.attrs.trim(), 'the sixth body cell is a plain <td> (no class, no span)').toBe('');
+    expect(sixth?.inner.trim(), 'the sixth body cell holds the label').toBe('{afterSirenEventLabel(r)}');
+    // R17-388-03: nothing conditional or spanning anywhere before the sixth cell, in the body row and in the head row, so the rendered sixth cell is the label cell
+    const tbl = sdNlTables(sdRead('src/components/NlAnswerSection.tsx')).find((t) => t.fn === 'AfterSirenEventTable');
+    const row = tbl?.rows[0] ?? '';
+    const rowCells = sdNlCells(row, 'td');
+    expect(rowCells.length, 'body cells in the after-siren row').toBeGreaterThanOrEqual(6);
+    expect(sdNlPrefixDefects(row.slice(0, rowCells[5].index), 'td', 'AfterSirenEventTable before the sixth cell')).toEqual([]);
+    const headCells = sdNlCells(tbl?.headRow ?? '', 'th');
+    expect(headCells.length, 'head cells in the after-siren table').toBeGreaterThanOrEqual(6);
+    expect(sdNlPrefixDefects((tbl?.headRow ?? '').slice(0, headCells[5].index), 'th', 'AfterSirenEventTable head before the sixth cell')).toEqual([]);
+  });
+
+  it('Wrap (plan 15.13f, F-I1-03): one rule wraps the after-siren "What happened" cell at 10rem, 760px and narrower, /search and .ds-p5-nl .table-wrap scoped, nothing else', () => {
+    const wrap = sdRuleHits('stats-desk', (s) => s.includes('td.wide:nth-child(3) ~ td:nth-child(6)'));
+    expect(wrap.length, 'rules naming td.wide:nth-child(3) ~ td:nth-child(6)').toBe(1);
+    const [rule] = wrap;
+    expect(rule.selector).toBe(SD_O1_NL_WRAP);
+    expect(rule.selector.startsWith(`${SD_O1_ROOT}[data-ds-page="search"] .ds-p5-nl .table-wrap `)).toBe(true);
+    expect(rule.media).toBe(SD_O1_MEDIA);
+    expect(rule.decls['white-space']).toBe('normal');
+    expect(rule.decls['overflow-wrap']).toBe('break-word');
+    expect(rule.decls['min-width']).toBe('10rem');
+    expect(rule.decls.width).toBe(rule.decls['min-width']);
+    for (const prop of ['max-width', 'height', 'max-height', 'text-overflow', 'overflow', 'position']) {
+      expect(rule.decls[prop], `the wrap rule sets no ${prop}`).toBeUndefined();
+    }
+    expect(Object.keys(rule.decls).sort(), 'the wrap rule sets only these four properties').toEqual(['min-width', 'overflow-wrap', 'white-space', 'width']);
+    // the window beside the pinned player at 360 is 328 - 144 = 184 px; the cell leaves at least 4 px
+    expect(sdO1Px(rule.decls.width), 'the wrap column fits the window at 360 with 4 px spare').toBeLessThanOrEqual(184 - 4);
+  });
+
+  // ---- Item P: the /search placeholder rungs (plan 15.13c Item P, 15.13d R16-388-02 and -04, 15.13f; owner answers 13 Dec) ----
+  /** A signed px or rem length in px (`-6px`, `0.75rem`); NaN for anything else. */
+  const sdPx = (value: string | undefined): number => {
+    const m = /^(-?\d*\.?\d+)(rem|px)$/.exec(value ?? '');
+    return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
+  };
+  const SD_P_SD = `${sdPrefix('stats-desk')} .ds-page[data-ds-page="search"]`;
+  const SD_P_FR = `${sdPrefix('footy-record')} .ds-page.ds-fr-p5-page[data-ds-page="search"]`;
+  const SD_P_CA = `${sdPrefix('club-archive')} .ds-page[data-ds-page="search"]`;
+  /** Per design: the font-step bound it already had, the selector fragment that marks a P5 `/search` rule, and the rung declarations. */
+  const SD_P = {
+    'stats-desk': {
+      bound: '(max-width: 500px)',
+      marker: '.ds-p5-searchbox',
+      block: `${SD_P_SD} .ds-p5-searchbox`,
+      field: `${SD_P_SD} .ds-p5-searchbox form input[type="search"]`,
+      rungs: [
+        [`${SD_P_SD} .ds-p5-searchbox form input[type="search"]`, 'padding-inline', '6px'],
+        [`${SD_P_SD} .ds-p5-searchbox`, 'margin-inline', '-6px'],
+        [`${SD_P_SD} .ds-p5-searchbox form input[type="search"]::placeholder`, 'font-size', '12px'],
+      ],
+    },
+    'footy-record': {
+      bound: '(max-width: 480px)',
+      marker: '.ds-fr-p5-enquiry',
+      block: `${SD_P_FR} .ds-fr-p5-enquiry`,
+      field: `${SD_P_FR} .ds-fr-p5-enquiry form input[type='search']`,
+      rungs: [
+        [`${SD_P_FR} .ds-fr-p5-enquiry form input[type='search']`, 'padding-inline', '6px'],
+        [`${SD_P_FR} .ds-fr-p5-enquiry`, 'padding-inline', '6px'],
+        [`${SD_P_FR} .ds-fr-p5-enquiry`, 'margin-inline', '-12px'],
+        [`${SD_P_FR} .ds-fr-p5-enquiry form input[type='search']::placeholder`, 'font-size', '0.75rem'],
+      ],
+    },
+    'club-archive': {
+      bound: '(max-width: 549px)',
+      marker: '.ds-ca-enquiry',
+      block: `${SD_P_CA} .ds-ca-enquiry`,
+      field: `${SD_P_CA} .ds-ca-enquiry form input[type="search"]`,
+      rungs: [
+        [`${SD_P_CA} .ds-ca-enquiry form input[type="search"]`, 'padding-inline', '6px'],
+        [`${SD_P_CA} .ds-ca-enquiry`, 'padding-inline', '6px'],
+        [`${SD_P_CA} .ds-ca-enquiry`, 'margin-inline', '-16px'],
+        [`${SD_P_CA} .ds-ca-enquiry form input[type="search"]::placeholder`, 'font-size', '12px'],
+        [`${SD_P_CA} .ds-ca-enquiry form input[type="search"]::placeholder`, 'letter-spacing', '-0.02em'],
+      ],
+    },
+  } as const;
+
+  it('P-floor (owner 12 px floor): every P5 /search ::placeholder rule that sets font-size gives at least 12 px, in every media query, in all three designs', () => {
+    for (const design of SD_DESIGNS) {
+      const spec = SD_P[design];
+      const sized = sdRuleHits(design, (s) => s.includes(spec.marker) && s.endsWith('::placeholder')).filter((h) => h.decls['font-size'] !== undefined);
+      expect(sized.length, `${design}: P5 /search placeholder rules that set font-size`).toBeGreaterThanOrEqual(1);
+      for (const h of sized) {
+        expect(sdPx(h.decls['font-size']), `${design}: ${h.selector} (${h.media ?? 'no media'}) font-size ${h.decls['font-size']}`).toBeGreaterThanOrEqual(12);
+      }
+    }
+  });
+
+  it('P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design\'s bound query; the box chain at 360 leaves at least 4 px', () => {
+    for (const design of SD_DESIGNS) {
+      const spec = SD_P[design];
+      for (const [selector, prop, value] of spec.rungs) {
+        const hits = sdRuleHits(design, (s) => s === selector).filter((h) => h.decls[prop] !== undefined);
+        expect(hits.length, `${design}: ${selector} declares ${prop} once`).toBe(1);
+        expect(hits[0].decls[prop], `${design}: ${selector} ${prop}`).toBe(value);
+        expect(hits[0].media, `${design}: ${selector} ${prop} sits only inside ${spec.bound}`).toBe(spec.bound);
+      }
+    }
+    const decl = (design: (typeof SD_DESIGNS)[number], selector: string, prop: string): number => sdPx(
+      sdRuleHits(design, (s) => s === selector).filter((h) => h.decls[prop] !== undefined).pop()?.decls[prop],
+    );
+    // Box chain at 360, from the declared rung values; the unchanged parts are constants from the I1 box-chain read
+    // (i1-summary.txt, "Page field box chain"): main padding 16 each side (`.ds-main`), the field border (SD 1, FR 2, CA 1),
+    // the SD block's own padding and border 0, the CA spine 4 and right border 1. The widest string is the I1 measurement at 12 px
+    // (CA at -0.02em): SD 317, FR 303, CA 317.1.
+    const MAIN = 16;
+    const sd = SD_P['stats-desk'];
+    const sdContent = 360 - 2 * (MAIN + decl('stats-desk', sd.block, 'margin-inline') + 0 + 1 + decl('stats-desk', sd.field, 'padding-inline'));
+    expect(sdContent, 'Stats Desk content width at 360').toBe(326);
+    expect(sdContent - 317, 'Stats Desk clearance at 360').toBeGreaterThanOrEqual(4);
+    const fr = SD_P['footy-record'];
+    const frContent = 360 - 2 * (MAIN + decl('footy-record', fr.block, 'margin-inline') + decl('footy-record', fr.block, 'padding-inline') + 0 + 2
+      + decl('footy-record', fr.field, 'padding-inline'));
+    expect(frContent, 'Footy Record content width at 360').toBe(324);
+    expect(frContent - 303, 'Footy Record clearance at 360').toBeGreaterThanOrEqual(4);
+    const ca = SD_P['club-archive'];
+    const caPad = decl('club-archive', ca.block, 'padding-inline');
+    const caMargin = decl('club-archive', ca.block, 'margin-inline');
+    const caField = decl('club-archive', ca.field, 'padding-inline');
+    const caContent = 360 - (MAIN + caMargin + 4 + caPad + 1 + caField) - (MAIN + caMargin + 1 + caPad + 1 + caField);
+    expect(caContent, 'Club Archive content width at 360').toBe(329);
+    expect(caContent - 317.1, 'Club Archive clearance at 360').toBeGreaterThanOrEqual(4);
+  });
+
+  it('CA letter-spacing (owner 13 Dec, Option 1): exactly one letter-spacing among the Club Archive P5 /search rules, -0.02em on ::placeholder only, inside (max-width: 549px); none in Stats Desk or Footy Record', () => {
+    const ca = sdRuleHits('club-archive', (s) => s.includes('.ds-ca-enquiry')).filter((h) => h.decls['letter-spacing'] !== undefined);
+    expect(ca.length, 'Club Archive P5 /search rules with letter-spacing').toBe(1);
+    expect(ca[0].selector.endsWith('::placeholder'), `${ca[0].selector} ends ::placeholder (never the input)`).toBe(true);
+    expect(ca[0].decls['letter-spacing']).toBe('-0.02em');
+    expect(ca[0].media).toBe('(max-width: 549px)');
+    for (const design of ['stats-desk', 'footy-record'] as const) {
+      // the search FIELD and its placeholder; the Footy Record submit button's own pre-existing letter-spacing (the button label) is not the field
+      const hits = sdRuleHits(design, (s) => s.includes(SD_P[design].marker) && s.includes('input[type=')).filter((h) => h.decls['letter-spacing'] !== undefined);
+      expect(hits.map((h) => h.selector), `${design}: no letter-spacing on a P5 /search field or placeholder rule`).toEqual([]);
+    }
+  });
+
+  // ---- F-M7-01 (owner 14 Dec 2026 "Option 1", plan 15.13j-15.13l): the hidden clear button kept its space in an empty search field ----
+  const CANCEL = ':placeholder-shown::-webkit-search-cancel-button';
+  const SD_CANCEL = {
+    'stats-desk': { field: `${SD_P_SD} .ds-p5-searchbox form input[type="search"]`, colour: `${SD_P_SD} .ds-p5-searchbox form input[type="search"]::placeholder` },
+    'footy-record': { field: `${sdPrefix('footy-record')} .ds-fr-search-row input[type="search"]`, colour: `${sdPrefix('footy-record')} .ds-fr-search-row input::placeholder` },
+    'club-archive': { field: `${SD_P_CA} .ds-ca-enquiry form input[type="search"]`, colour: `${sdPrefix('club-archive')} .ds-ca-enquiry form input[type="search"]::placeholder` },
+  } as const;
+
+  it('F-M7-01: each design hides the clear button of its affected search field only while the placeholder shows, in one standalone rule beside the placeholder colour rule, under no media query', () => {
+    for (const design of SD_DESIGNS) {
+      const spec = SD_CANCEL[design];
+      const rules: { selectors: string[]; media: string | null; decls: Record<string, string>; prev: string[] }[] = [];
+      let prev: string[] = [];
+      parseCss(sdCss(design)).walkRules((rule) => {
+        const selectors = rule.selectors.map(sdNorm);
+        if (rule.selector.includes('-webkit-search-cancel-button')) {
+          const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
+          const media = parent?.type === 'atrule' ? `@${parent.name ?? ''} ${parent.params ?? ''}` : null;
+          const decls: Record<string, string> = {};
+          rule.walkDecls((d) => {
+            decls[d.prop] = d.value.trim();
+          });
+          rules.push({ selectors, media, decls, prev });
+        }
+        prev = selectors;
+      });
+      expect(rules.length, `${design}: rules naming the cancel button`).toBe(1);
+      const [r] = rules;
+      expect(r.selectors, `${design}: one selector, the affected field, empty state only`).toEqual([`${spec.field}${CANCEL}`]);
+      expect(r.selectors[0].startsWith(sdPrefix(design)), `${design}: rooted at the design wrapper`).toBe(true);
+      expect(r.media, `${design}: no media query (the strip is reserved at every width)`).toBeNull();
+      expect(r.decls, `${design}: display none and nothing else`).toEqual({ display: 'none' });
+      expect(r.prev, `${design}: placed right after the field's placeholder colour rule`).toEqual([spec.colour]);
+    }
+  });
+
+  it('F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched)', () => {
+    const found: string[] = [];
+    const walk = (dir: string): void => {
+      for (const e of sfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = spath.join(dir, e.name);
+        if (e.isDirectory()) walk(full);
+        else if (/\.(css|scss)$/.test(e.name) && sfs.readFileSync(full, 'utf8').includes('-webkit-search-cancel-button')) found.push(spath.relative(SD_ROOT, full).split(spath.sep).join('/'));
+      }
+    };
+    walk(spath.join(SD_ROOT, 'src'));
+    expect(found.sort()).toEqual(SD_DESIGNS.map((d) => `src/styles/designs/${d}.css`).sort());
+  });
+
+  it('F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed', () => {
+    // N1 (Y' 67f42a15), Stats Desk /search at 360: the widest AFL string 317 px; content box 326 px; text area 311 px (hidden clear button in layout)
+    const cut = placeholderFit(317, 311, 326, false);
+    expect(cut.contentMargin, 'the old reading: 9 px, a pass').toBe(9);
+    expect(cut.margin, 'the rendered reading: cut by 6 px').toBe(-6);
+    expect(cut.fits).toBe(false);
+    const row = (where: PlaceholderFit['where'], textArea: number, transparent = false): PlaceholderFit => {
+      const f = placeholderFit(317, textArea, 326, transparent);
+      return { where, name: 'q', shown: true, text: 'Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…', textWidth: 317, contentWidth: 326, textArea, ...f, transparent };
+    };
+    expect(placeholderMarginProblems([row('search-box', 311)]).length, 'search-box cut: a problem').toBe(1);
+    expect(placeholderMarginProblems([row('header', 311)]).length, 'header cut: a problem').toBe(1);
+    expect(row('page', 311).fits, 'a Home or filter field cut: fits is false').toBe(false);
+    // the F-M7-01 rule restores the text area to the content box: 9 px, green
+    expect(placeholderMarginProblems([row('search-box', 326)])).toEqual([]);
+    expect(placeholderFit(317, 326, 326, false).margin).toBeGreaterThanOrEqual(PLACEHOLDER_MIN_MARGIN);
+    // 3 px of clearance is still under the floor
+    expect(placeholderMarginProblems([row('search-box', 320)]).length).toBe(1);
+    // an unreadable text area never passes, unless the placeholder is transparent
+    expect(placeholderFit(100, Number.NaN, 300, false).fits).toBe(false);
+    expect(Number.isNaN(placeholderFit(100, Number.NaN, 300, false).margin)).toBe(true);
+    expect(placeholderMarginProblems([row('search-box', Number.NaN)]).length, 'NaN text area: a problem').toBe(1);
+    expect(placeholderFit(100, Number.NaN, 300, true).fits, 'transparent placeholder').toBe(true);
+    expect(placeholderMarginProblems([row('header', Number.NaN, true)])).toEqual([]);
   });
 
   // P2-F6 (R7-388-20): the `.visually-hidden` "not recorded" text is absolutely positioned, so a scroll region or a

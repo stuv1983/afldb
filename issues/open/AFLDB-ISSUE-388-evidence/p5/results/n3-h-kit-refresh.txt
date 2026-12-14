@@ -1,0 +1,7 @@
+ISSUE-388 P5 N3 kit refresh (host /mnt/ssd/afldb-i388-p5-kit), 14 Dec 2026
+- Source: repo p5/tools/* (28 files) + p5-nl.json + instances.json = 30 files; CR bytes in none (grep -lU); node --check vr-probe.cjs and ph-probe.cjs OK on the workstation and on the host.
+- Transport: kit-n3.tar (sha256 06f65baff6f494bdaaa86263e48c1c4614f53d2cec11a9069062ec7f7b147f5a, equal on the host) extracted over the kit dir; sha256sum -c kit-n3.sha256 on the host: 30 OK, 0 failed.
+- The repo ph-probe.cjs is the Y'' version.
+- kit-selfcheck.sh: KIT-SELFCHECK PASS.
+- Bundle p5-n3.bundle (0c75e90b..claude/issue-388-p5; head fe553e80283978e411a72d39c90f015db093f06b), sha256 74538d64a6a2fe228ab3185e4cfaa9d838802734565778cc7b94ee2d9b08bab4, equal on the host.
+- Host scratch helpers added (not kit tools): stamp-n3.txt, window-start-n3.txt, chain-n3.sh, e1-n3.sh, r-n3.sh, chk-n3.sh, builtcss-n3.cjs, layout-delta-n3.cjs, kit-n3.sha256, n3/ (pass logs), n3-records-*.txt, build-*-20261214T0222Z.log.

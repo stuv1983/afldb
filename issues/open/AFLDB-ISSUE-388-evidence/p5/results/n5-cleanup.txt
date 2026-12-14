@@ -1,0 +1,82 @@
+// deploy | N5 Part 0 classification evidence and cleanup record
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+
+N5 (14 Dec 2026), plan 15.13j/15.13m/15.13o, briefs 133 and 136. STATE: COMPLETE. Part 0 (first run, record below, kept), then Part A (sheets) and Part B (telemetry delete, host cleanup, archive) in the resumed run (sections PART A and PART B at the end).
+Part 0 stop reason (first run): the brief's stop rule ("if served and rule-removed differ in those regions, STOP and report before Part A") tripped literally on one pair (FR 834 light);
+the repeat loads below show the difference is a load-to-load two-variant flip that the rule does not cause. The orchestrator ruled (15.13o): F-N4-01, F-N4-02 and F-N5-01 are a load-to-load 1 px rendering variant independent of the F-M7-01 rule; no evidence invalidated.
+
+Host: stamp 20261214T0222Z, kit /mnt/ssd/afldb-i388-p5-kit; fr b26e6xgs5uwXcfVFS-HJz (3893), ca P4cG-qY6CSlL3pdbDVPv7 (3895); head fe553e80283978e411a72d39c90f015db093f06b.
+Servers: single loopback servers (AFLDB_POOL_MAX=3), asserted (BUILD_ID == expected, 30 earlier ids 404, anonymous /grid-solver 200). Stopped at the end; no 389x listener; 3100 and 8090 untouched.
+Tool: host scratch p5 kit helper part0.cjs (sha256 prefix 6f0db45a1d61cab5; kit lib-telemetry target context: run-tag header, beacon sink, loopback only, ledgered; no existing kit tool edited).
+Capture settings as the pw-live spec: deviceScaleFactor 1, Desktop Chrome user agent, loopback proxy bypass, stored theme light (init script, data-theme read back = light), afldb_beta cookie, afldb_consent declined,
+goto load, settle (networkidle <= 8 s, fonts ready, 500 ms), screenshot animations disabled caret hide; FR full page; CA viewport clip (full:false) after the #brownlow-winners anchor was in view (inView poll as the p4 spec).
+Non-logging loads only (/grid-solver, /brownlow#brownlow-winners, and for the repeat set eight p4 anchor-route pre-visits); no /search?q=. Each load in a fresh context.
+
+PART 0 (a): three ways per frame
+ way 1 served CSS; way 2 served CSS again (determinism); way 3 served CSS with the F-M7-01 rule deleted through the CSSOM right after `load` (before settle).
+ Rule found and removed: yes in all 3 rule-removed loads. Each page's CSS holds 3 standalone depth-0 rules whose selector ends :placeholder-shown::-webkit-search-cancel-button (one per design file:
+ fbfdf3bba41fe962.css = Club Archive, d9b6e9f2e3739f60.css = Footy Record, 228ebec1e5911bfb.css = Stats Desk), each block exactly `display: none;`. The one rooted at the page's own design wrapper was deleted
+ (FR: .ds-fr-search-row input[type="search"] rule; CA: [data-ds-page="search"] .ds-ca-enquiry form input[type="search"] rule); deleted count 1 per load; 5 stylesheets in the document.
+ Telemetry: ledger 0 = DB 0 after the pass; untagged 0, health 0, references 0/0/0, DB tagged 580 (unchanged); logging/autocomplete/rsc-prefetch/beacon counts all 0.
+
+(b) pixel comparison (exact: any channel differs; clusters merged on a 16 px grid)  [sha256 prefixes: served/again/removed/r8/r6]
+ FR grid-default 1440x900 light (size 1440x3219 everywhere)  fd9df8ec / bd951be4 / fd9df8ec / bd951be4 / fd9df8ec
+   served vs again            4101 px differ, 6 clusters, ~111x12 px each (x194-305 y764-776; x570-681 y764-776; x947-1058 y764-776; x194-296 y1041-1053; x570-672 y1041-1053; x947-1049 y1041-1053), max channel 228
+   served vs rule-removed     IDENTICAL (0 px)        again vs rule-removed 4101 px (the same 6 clusters)
+   served vs r8               4101 px (same 6)        served vs r6  IDENTICAL        again vs r8 IDENTICAL        again vs r6 4101 px        rule-removed vs r8 4101 px        rule-removed vs r6 IDENTICAL
+ FR grid-default 834x1112 light (size 834x3691 everywhere)  20f6ff89 / 9b780d5d / 9b780d5d / 20f6ff89 / 9b780d5d  (served = the r8 variant here)
+   served vs again            3310 px differ, 5 clusters (x57-168 y979-991 n714; x57-168 y1440-1449 n689; x57-159 y1256-1268 n653; x456-558 y1256-1268 n653; x42-130 y1664-1676 n601), max 228
+   served vs rule-removed     3310 px (the same 5 clusters)   <- the pair that tripped the stop rule        again vs rule-removed IDENTICAL
+   served vs r8 IDENTICAL; served vs r6 3310 px; again vs r8 3310 px; again vs r6 IDENTICAL; rule-removed vs r8 3310 px; rule-removed vs r6 IDENTICAL
+ CA brownlow-index 390x844 light, #brownlow-winners anchor (size 390x844 everywhere)  92f8d246 / 92f8d246 / 92f8d246 / 3f6fd7e9 / 92f8d246
+   served vs again IDENTICAL; served vs rule-removed IDENTICAL; served = again = rule-removed = r6 (byte-identical); each vs r8: 5636 px, 8 clusters, all x89-275 (y597-652 n1399; y384-437 n1193; y198-241 n846; y326-352 n679; y810-837 n648; y682-709 n497; +2), max 216
+ r8 vs r6 (the two pw-live frames): FR 1440 4101 px, FR 834 3310 px, CA 5636 px, in exactly the same clusters.
+ Crops (served vs again/rule-removed/r8, 4x for FR, 3x for CA; third panel = red where any channel differs): reports/ui-evidence/2026-12-14-issue388-p5-r8/part0/crops/ (6 PNG). They show the same words one pixel up and one pixel right or left.
+
+(c) repeat set to separate the rule from load-to-load variation (same builds, same servers, non-logging, 54 more loads, ledger 0 = DB 0 after each pass)
+ 6 rounds, served and rule-removed alternating in opposite order each round, fresh context each load (part0-rounds/), plus a 3-round set (part0-previsit/) in which the CA frame follows the eight p4 anchor-route pre-visits in the same context (FR frames in that set have none).
+ Each frame takes exactly TWO byte-distinct variants over all loads (r6 and r8 = the two pw-live variants), whichever CSS is served:
+   FR 1440 light  served  r8 r6 r8 r6 r6 r6 | r6 r6 r6 (3-round set, no pre-visit for FR)      rule-removed  r6 r6 r6 r6 r6 r6 | r6 r6 r6
+   FR 834 light   served  r8 r6 r8 r6 r6 r6 | r8 r6 r6                        rule-removed  r6 r8 r6 r6 r6 r6 | r6 r6 r6
+   CA 390 anchor  served  r6 r6 r6 r8 r8 r8 | r6 r6 r8                        rule-removed  r8 r6 r8 r6 r6 r8 | r6 r6 r6   (the r8 variant appears with the rule REMOVED in 3 of 6 plain rounds)
+ So the variant is not set by the rule: the rule-removed page produces the r8 variant too (FR 834 round 2; CA rounds 1, 3, 6) and the served page produces the r6 variant. FR 1440 rule-removed never gave r8 in 9 loads
+ (served gave it 2 of 9): consistent with a minority variant, not with a cause. Files: part0-rounds.json, part0-previsit.json under reports/ui-evidence/2026-12-14-issue388-p5-r8/ (gitignored).
+ Reading (measured; not a classification): the 1 px shift of the Grid Solver "Played in a decade" label text (FR) and of the Brownlow name column text (CA) is a non-deterministic variant of the same build and CSS,
+ present with the F-M7-01 rule deleted, so the rule does not reach those pixels. I did not find the mechanism (text positioning / font raster timing is a candidate; not tested).
+
+Ledgers after Part 0: telemetry-n1 0 + cand-workspace ledger 154 + N4 426 = 580 = DB tagged 580; Part 0 and repeat passes added 0 rows (planned 0, logged 0). Whole-window check (since 2026-12-14T06:11:43Z): ledger 0 = db 0, untagged 0, health 0, refs 0/0/0, audience public.
+At the end of the first run nothing was deleted (the deletions are recorded under PART B below).
+Scratch (workstation, outside the repo): D:\tmp\n5 (part0.cjs, chain-n5.sh, cmp-p0.cjs, rounds-an.cjs, part0-compare.json, rounds-*.json). Host scratch: kit n5/ and chain-n5.sh, part0.cjs (deleted with the kit, see PART B; the logs are in the archive).
+
+PRECONDITION (resumed run, before anything else): host: no chain-n5.sh, part0.cjs, serve.sh, kit node or Playwright process, none under the P5 workspaces (the next-server processes present were the DEV 3100 release and an unrelated dashboard, cwd outside /mnt/ssd), 389x listeners 0, no build lock, 3100 and 8090 listening (not mine), workspaces base/cand/sd/fr/ca-20261214T0222Z and the kit present. Workstation: no node process from D:\tmp\n5 (the node processes present were the Codex runtime and the Playwright MCP server, not mine). Nothing waited for, nothing killed.
+
+PART A (sheets; resumed run). Script (workstation scratch): C:\Users\stuar\AppData\Local\Temp\claude\s\698962423731\scratchpad\n5\contact-r8.cjs (copy of m6\contact-r7.cjs; the buildCrops function replaced by buildFM701), report.json beside it. Output folder reports/ui-evidence/2026-12-14-issue388-p5-r8/contact-sheets/ (gitignored: .gitignore:52 /reports/ui-evidence/, confirmed with git check-ignore). Every sheet was read back as a whole image; every cell rendered; only the labelled substitute and NO FRAME cells below are not plain frames.
+ Banner on each full and 360 sheet: "<design> at Y'' fe553e80, build <id>, frames r8/live/<d>" (sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7). Eight rows (1440, 834, 390, 360, light and dark). Substitutions as at r7 (labelled in each cell [SUBSTITUTE], brown label bar):
+   SD a: /match-search 834 light and dark = ms-examples (form only). SD b: /players/compare 834 light = compare-modern ... from-tray, dark = compare-pick; /matches/16726 834 = match-4866-pre1965; /grid-solver 834 = grid-default.
+   FR a: /match-search 834 = ms-examples. FR b: /players/compare 834 = compare-pick; /matches/16726 834 = match-4866-pre1965; /grid-solver 834 = grid-default.
+   CA a: none. CA b: /match-search 834 = ms-examples; /players/compare 834 = compare-pick. CA c: /matches/16726 834 = match-4866-pre1965; /grid-solver 834 = grid-default.
+   Empty cells: none on any full or 360 sheet.
+ sheet                      px         bytes     sha256
+   p5-stats-desk-a.png       2824x5488  4021057   67f925517f6b171bbd155e58a2295031ec77bcb62ddf3e838267f04ecbaa64c2
+   p5-stats-desk-b.png       2258x5488  3699920   cae94d5ac6cdf45841c8ab2ffaadccf2b589dc1f3cb1874a21d867205e8d59f3
+   p5-footy-record-a.png     2832x7582  5327878   e7a1c3e21a2c5986ccb6ea47facb61cf998e7801393a59a3825d9663777a2705
+   p5-footy-record-b.png     2264x7582  5022975   1cb84805d4267c95b914b16847b91bba22ba0d2fe019d484c8c55130bef615b1
+   p5-club-archive-a.png     1966x5340  1283682   0aac022e8a406164d84447400b683eee8704d4de9039cecb017cca41e6eb9148
+   p5-club-archive-b.png     1966x5340  1529569   7d0c9e275dd1042cb1e5bf47ffe00fcbe101777e9c165cb08eeb8e9bf5a1fc4c
+   p5-club-archive-c.png     1966x5340  1576153   0db110ef2347720253224618b299a0ec95b808403206f49dbd75d1fb5dc5b055
+   p5-stats-desk-360.png     4158x5744  4630633   0688c4c253f8d126b71deb2575173a30b1c0c2c931c4081557f2b8d6824a7bcf   (83 instances, light left / dark right, top 560 px at 0.8)
+   p5-footy-record-360.png   4158x5744  3537062   cc6e4ee6207845bea08353f1e338f9452c593023569874c801d0540c9a476ab6   (83 instances)
+   p5-club-archive-360.png   4158x5744  3529543   ad8c8c2482c9af7fe41342b47d1d4d142532b53c2733e431715b04da2fadb190   (83 instances)
+   p5-f-m7-01-crops.png      3200x3842  803322    7bdbda91661420a90ab4fd7abb21fd2dd4bb4368d4457a2f7566f231f6f9bbef
+ sha256sum over the 11 files equals the script report. Superseded: the r7 sheets (reports/ui-evidence/2026-12-14-issue388-p5-r7/contact-sheets/, SD at Y', FR and CA at Y) for every cell they share; the r4 (13 Dec) sheets stay superseded as the r7 return said. Nothing under r7 was edited.
+ F-M7-01 crop sheet p5-f-m7-01-crops.png: per affected field (SD /search page field, CA /search page field, FR header field on /search): BEFORE (Y' 67f42a15, r8/n1: sd p-SdGjGEldpasUP5xcA7j, fr -BK2akjbBfZVsoI2R7QJb, ca LXCkJQqBMxOlr8-V1mm8b) beside AFTER (Y'' fe553e80, r8/n4: builds as above) at rest with the widest configured string, 360 and 390, light and dark (47 image cells, x2 nearest), each labelled with build, width, scheme, state, margin, inkClear and pixel verdict from n1/n4-served-<d>.json; the bound+1 widths where Y' failed (SD 501, CA 550 and 681, FR header 761), both schemes; then typed, clear-button and cleared states; then the SD Home and FR Home 360 crops in a row labelled "recorded, outside the approved scope (P1 at 360)"; then the row "F-N4-01/-02: load-to-load variant (15.13o)" (r6 frame, r8 frame, Part 0 served, served again, rule-removed, per frame, crops x4 for the FR select text at 1440 and 834 and x3 for the CA name column; each labelled by whole-frame comparison: FR 1440 served = r6 variant, again = r8, rule-removed = r6; FR 834 served = r8, again = r6, rule-removed = r6; CA served = again = rule-removed = r6, r8 frame = r8 variant).
+ NO FRAME cells (labelled, drawn dashed, not silent): 34. (1) The bound+1 widths, SD 501, CA 550 and 681, FR header 761, light and dark, BEFORE and AFTER (16): the probe saves a pixel shot of the field at 360 and 390 only; the cell carries the measured margin, inkClear and verdict (SD 501 -1.59 inkClear 0.21 FAIL to 13.41 inkClear 14.21 PASS; CA 550 -8 inkClear 1.5 FAIL to 8 inkClear 8.5 PASS; CA 681 -6.87 inkClear 0.15 FAIL to 9.13 inkClear 10.15 PASS; FR header 761 1.94 inkClear 3.06 FAIL to 17.94 inkClear 19.06 PASS). (2) The typed, clear-button and cleared states (18): N1 and N4 recorded these as measurements only (states in n1/n4-served-<d>.json), no image of them exists; each cell prints the recorded values (typed "Ma": clear in layout and visible; longest string: last glyph inside the text area and not under the clear button; click on clear: value empty, placeholder back, focus kept, clear no longer in layout on the affected field).
+ Finding (INFO): the brief asked for typed and cleared crops; none were saved by N1 or N4, so those cells are measurement text, not images. I did not start servers to capture new ones (that is new logging traffic outside this brief).
+
+PART B (telemetry delete, cleanup; resumed run). All through the plan section 13 commands (host ssh with the afldb_dev key, BatchMode; kit run.sh search-count and search-check; search-log-count.cjs on the kept N1 ledger; the kit search-delete; tar; rm of the named P5 paths; one read-only GET).
+ Servers: none running, 389x listeners 0, no build lock, 3100 and 8090 listening (not mine).
+ Ledgers (whole history): telemetry-n1 logging 0 + cand 20261214T0222Z ledger logging 580 (N3 154 + N4 426; Part 0 added 0) = 580. DB tagged (afldb-issue388-p5) before = 580 = ledger total. --check before: untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0. totalLog 2874 (untagged 2294). A check-only run (06:27:20Z) preceded the delete run (06:27:46Z); both read 580 = 580.
+ ONE 10.2 delete (kit search-delete 580, tag afldb-issue388-p5 only, db afldb_dev asserted): {"expected":580,"countInTransaction":580,"deleted":580,"after":{"tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0}}. Recount tagged 0; --check after all zero. totalLog 2874 -> 2294 (= 2874 - 580). Untagged before 2294 = after 2294 (untouched).
+ Archive: D:\tmp\afldb-i388-p5-fm701-host-evidence-20261214\host-text-evidence-n5-20261214.tgz, 1686434 bytes, 353 files, sha256 9cff8cf06bd84b1cc03195f3b74731ca109d54c8e9953ec2a09087fcfb686818 (the .sha256 file beside it). Contents: kit *.log/*.json/*.jsonl/*.txt/*.sh/*.cjs/*.sha256 (all earlier N1/N3/N4/N5 logs, the Part 0 logs in n5/ and the Part B logs in n5b/, ledgers telemetry-n1), cand p5/out and p5/telemetry text files. Excluded: images, .env, secret, cookie, storage, auth paths, html-compare, node_modules. Extracted and scanned: no DSN with credentials, no token; the only e-mail-like strings are git@github.com in build scripts and an example.invalid LIKE pattern in a kit script. An earlier archive made before the delete (353 -> 346 files, without n5b) was replaced by this one.
+ Deleted (host, case-guarded to the exact names; size, time UTC): /mnt/ssd/afldb-i388-p5-base-20261214T0222Z 3.7G 06:28:16; -ca- 6.4G 06:28:20; -cand- 4.9G 06:28:24; -fr- 6.1G 06:28:28; -sd- 5.9G 06:28:32; kit /mnt/ssd/afldb-i388-p5-kit 22M 06:28:32; scratch /home/arm/n5-archive-tmp. Proof: ls -d /mnt/ssd/afldb-i388-p5-* -> none; no build lock; 389x listeners none; 3100 (127.0.0.1) and 8090 (*) listening before and after, untouched; DEV /api/health read-only GET http_code=200; /mnt/ssd 429G free before, 456G after.
+ Workstation scratch left (outside the repo): D:\tmp\n5 (partb5.sh, arch5.sh, dele5.sh, dele5.out, arch-x2 extraction), the scratchpad n5 folder.

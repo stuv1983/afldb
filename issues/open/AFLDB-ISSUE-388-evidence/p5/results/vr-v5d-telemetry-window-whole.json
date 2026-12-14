@@ -1,0 +1,87 @@
+{
+  "note": "V5d whole-window telemetry at the end of Part A (before any deletion), 13 Dec 2026. Kit search-count reads db-above because the preserved ledgers telemetry-v2-cand0 and telemetry-v5-cand1 are outside the V5d cand ledger; the three-ledger sum equals the DB.",
+  "window": {
+    "since": "2026-12-12T20:04:28Z",
+    "per": [
+      {
+        "dir": "afldb-i388-p5-kit",
+        "logging": 4,
+        "rscPrefetch": 16
+      },
+      {
+        "dir": "afldb-i388-p5-kit",
+        "logging": 638,
+        "rscPrefetch": 145
+      },
+      {
+        "dir": "afldb-i388-p5-cand-20261213T0206Z",
+        "logging": 226,
+        "rscPrefetch": 34
+      }
+    ],
+    "total": {
+      "logging": 868,
+      "rscPrefetch": 195,
+      "loggingAnswered": 868
+    }
+  },
+  "kitSearchCount": {
+    "at": "2026-12-13T04:17:41.544Z",
+    "db": "afldb_dev",
+    "tag": "afldb-issue388-p5",
+    "tagged": 868,
+    "totalLog": 3162,
+    "totalHealth": 62,
+    "since": "2026-12-12T20:04:28Z",
+    "taggedSince": 868,
+    "untaggedSince": {
+      "total": 0,
+      "nullTag": 0,
+      "otherTag": 0
+    },
+    "healthSince": 0,
+    "gridAudience": {
+      "stored": "public",
+      "updatedAt": "2026-12-10T04:56:41.454Z",
+      "public": true
+    },
+    "reconcile": {
+      "ledgerLogging": 226,
+      "ledgerAnswered": 226,
+      "ledgerUnanswered": 0,
+      "ledgerAutocomplete": 148,
+      "rscPrefetch": 34,
+      "rscPrefetchAnswered": 11,
+      "rscPrefetchUnanswered": 23,
+      "db": 868,
+      "verdict": "db-above",
+      "stop": true,
+      "dbExcess": 642,
+      "possiblePrefetchWrites": 34
+    }
+  },
+  "kitSearchCheck": {
+    "at": "2026-12-13T04:17:41.689Z",
+    "mode": "check",
+    "tag": "afldb-issue388-p5",
+    "tagged": 868,
+    "untaggedChildren": 0,
+    "reviews": 0,
+    "feedback": 0,
+    "healthRefs": 0,
+    "referencesToTagged": 0
+  },
+  "reconciliation": {
+    "ledgersSum": 868,
+    "dbTaggedSinceWindowStart": 868,
+    "dbTaggedTotal": 868,
+    "equal": true,
+    "untaggedSinceWindowStart": 0,
+    "healthSinceWindowStart": 0,
+    "references": 0,
+    "untaggedChildren": 0,
+    "reviews": 0,
+    "feedback": 0,
+    "healthRefs": 0
+  }
+}

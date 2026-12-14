@@ -1,0 +1,18 @@
+== route tables, run with design stamp 20261213T1855Z (cand, sd compared; fr and ca absent at that stamp, so their diff lines are empty)
+== afldb-i388-p5-cand-20261213T1855Z vs base
+IDENTICAL
+== afldb-i388-p5-fr-20261213T1855Z vs base
+== afldb-i388-p5-sd-20261213T1855Z vs base
+IDENTICAL
+== afldb-i388-p5-ca-20261213T1855Z vs base
+
+== route tables, run with design stamp 20261213T0925Z (kept fr and ca; sd absent at that stamp)
+== afldb-i388-p5-cand-20261213T1855Z vs base
+IDENTICAL
+== afldb-i388-p5-fr-20261213T0925Z vs base
+IDENTICAL
+== afldb-i388-p5-sd-20261213T0925Z vs base
+== afldb-i388-p5-ca-20261213T0925Z vs base
+IDENTICAL
+
+== reading: cand, sd, fr, ca route tables each IDENTICAL to the kept base (ecywCPiAhXgXDFNTXcXRI, stamp 20261213T0925Z)

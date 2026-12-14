@@ -1,0 +1,66 @@
+# N1 ca (ph-probe at Y' 67f42a15; ink threshold 40/255 max-channel, dsf 1); cdp nodes: #document-fragment<-null; div#placeholder[-webkit-input-placeholder]<-#document-fragment; #text<-placeholder; div#text-field-container[-webkit-textfield-decoration-container]<-#document-fragment; div#editing-view-port<-text-field-container; div<-editing-view-port; div#search-clear[-webkit-search-cancel-button]<-text-field-container
+
+## A. CAUSE (light; served CSS vs <field>::-webkit-search-cancel-button{display:none}; widths in CSS px from content quads)
+/search 360 header: SERVED content=203 viewport=187 inner=187 placeholder=187 textArea=187 | cancel box 12x12 margins(L/R)=1px/3px total 4 display=block opacity=0 pointer-events=none | content-inner gap=16 expected inner=187 | INJECTED content=203 inner=203 placeholder=203 cancelInLayout=false => CONFIRMED
+/search 360 page: SERVED content=329 viewport=313 inner=313 placeholder=313 textArea=313 | cancel box 12x12 margins(L/R)=1px/3px total 4 display=block opacity=0 pointer-events=none | content-inner gap=16 expected inner=313 | INJECTED content=329 inner=329 placeholder=329 cancelInLayout=false => CONFIRMED
+/search 390 header: SERVED content=233 viewport=217 inner=217 placeholder=217 textArea=217 | cancel box 12x12 margins(L/R)=1px/3px total 4 display=block opacity=0 pointer-events=none | content-inner gap=16 expected inner=217 | INJECTED content=233 inner=233 placeholder=233 cancelInLayout=false => CONFIRMED
+/search 390 page: SERVED content=359 viewport=343 inner=343 placeholder=343 textArea=343 | cancel box 12x12 margins(L/R)=1px/3px total 4 display=block opacity=0 pointer-events=none | content-inner gap=16 expected inner=343 | INJECTED content=359 inner=359 placeholder=359 cancelInLayout=false => CONFIRMED
+/players 360 header: SERVED content=203 viewport=187 inner=187 placeholder=187 textArea=187 | cancel box 12x12 margins(L/R)=1px/3px total 4 display=block opacity=0 pointer-events=none | content-inner gap=16 expected inner=187 | INJECTED content=203 inner=203 placeholder=203 cancelInLayout=false => CONFIRMED
+/players 390 header: SERVED content=233 viewport=217 inner=217 placeholder=217 textArea=217 | cancel box 12x12 margins(L/R)=1px/3px total 4 display=block opacity=0 pointer-events=none | content-inner gap=16 expected inner=217 | INJECTED content=233 inner=233 placeholder=233 cancelInLayout=false => CONFIRMED
+
+## B. FAIL-BEFORE (served Y' CSS): 64 loads, 112 field reads, fatal=none, notes=0, page overflow loads=0, theme not confirmed=0, selector matched=true, pin survived=true, placeholder/inner differ >0.5px=0
+-- page field: reads=32 (transparent placeholder reads 0); min corrected margin=-8; min content-box margin=8; rows with margin<4 or not fitting=6; pixel FAIL=6/32
+   /search min margin by width: 360:-4.08(px FAIL 2) 390:25.92 549:183.98 550:-8(px FAIL 2) 680:114.22 681:-6.87(px FAIL 2) 834:88.97 1440:88.97
+   /search?scope=aflw min margin by width: 360:19.76 390:49.76 549:207.82 550:32 680:154.22 681:33.13 834:128.97 1440:128.97
+   pixel (min inkClear / max |extent diff vs unclipped ref|, over routes and schemes): 360:0/4F 390:26/0P 549:183.53/0P 550:1.5/9F 680:115.61/0P 681:0.15/6F 834:89.58/0P 1440:89.56/0P
+-- header field: reads=64 (transparent placeholder reads 48); min corrected margin=156; min content-box margin=-28; rows with margin<4 or not fitting=0; pixel FAIL=0/16
+   /search min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   /search?scope=aflw min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   / min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   /players min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156 1440:156
+   pixel (min inkClear / max |extent diff vs unclipped ref|, over routes and schemes): 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:156.98/0P 1440:157/0P
+-- home field: reads=16 (transparent placeholder reads 0); min corrected margin=30.81; min content-box margin=47; rows with margin<4 or not fitting=0; pixel FAIL=0/16
+   / min margin by width: 360:30.81 390:60.81 549:218.88 550:219.81 680:342.03 681:342.81 834:342.81 1440:342.81
+   pixel (min inkClear / max |extent diff vs unclipped ref|, over routes and schemes): 360:31.81/0P 390:61.81/0P 549:220.35/0P 550:220.31/0P 680:343.42/0P 681:344.23/0P 834:343.83/0P 1440:343.81/0P
+-- failing reads: 6
+   page /search w360: "Try “Scott Pendlebury”, “Dus" text 317.08 area 313 margin -4.08 (content margin 11.92); pixel FAIL inkClear 0 extentDiff -4
+   page /search w550: "Try “Scott Pendlebury”, “Dus" text 462 area 454 margin -8 (content margin 8); pixel FAIL inkClear 1.5 extentDiff -9
+   page /search w681: "Try “Scott Pendlebury”, “Dus" text 462 area 455.13 margin -6.87 (content margin 9); pixel FAIL inkClear 0.15 extentDiff -6
+
+## C. PROVISIONAL PASS (candidate rule injected per field: <committed selector>:placeholder-shown::-webkit-search-cancel-button { display: none; }; R19-388-08 provisional only): 64 loads, 112 field reads, fatal=none, notes=0, page overflow loads=0, theme not confirmed=0, selector matched=true, pin survived=true, placeholder/inner differ >0.5px=0
+-- page field: reads=32 (transparent placeholder reads 0); min corrected margin=8; min content-box margin=8; rows with margin<4 or not fitting=0; pixel FAIL=0/32
+   /search min margin by width: 360:11.92 390:41.92 549:199.98 550:8 680:130.22 681:9.13 834:104.97 1440:104.97
+   /search?scope=aflw min margin by width: 360:35.76 390:65.76 549:223.82 550:48 680:170.22 681:49.13 834:144.97 1440:144.97
+   pixel (min inkClear / max |extent diff vs unclipped ref|, over routes and schemes): 360:12/0P 390:42/0P 549:199.53/0P 550:8.5/0P 680:131.61/0P 681:10.15/0P 834:105.58/0P 1440:105.56/0P
+-- header field: reads=64 (transparent placeholder reads 48); min corrected margin=171; min content-box margin=-28; rows with margin<4 or not fitting=0; pixel FAIL=0/16
+   /search min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:171 1440:171
+   /search?scope=aflw min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:171 1440:171
+   / min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:171 1440:171
+   /players min margin by width: 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:171 1440:171
+   pixel (min inkClear / max |extent diff vs unclipped ref|, over routes and schemes): 360:transp 390:transp 549:transp 550:transp 680:transp 681:transp 834:171.98/0P 1440:172/0P
+-- home field: reads=16 (transparent placeholder reads 0); min corrected margin=46.81; min content-box margin=47; rows with margin<4 or not fitting=0; pixel FAIL=0/16
+   / min margin by width: 360:46.81 390:76.81 549:234.88 550:235.81 680:358.03 681:358.81 834:358.81 1440:358.81
+   pixel (min inkClear / max |extent diff vs unclipped ref|, over routes and schemes): 360:47.81/0P 390:77.81/0P 549:236.35/0P 550:236.31/0P 680:359.42/0P 681:360.23/0P 834:359.83/0P 1440:359.81/0P
+-- failing reads: 0
+
+## STATES served: 21 field reads (360 and 390 light, 360 dark); errors=0
+   populated: caret at end 21/21; last char inside text area 21; not under cancel 21; cancel visible 21
+   pointer click on cancel: cleared 21, input event 21, placeholder back 21, focus kept 21, cancel in layout after clear (empty) 21
+   type again: cancel in layout 21, visible 21; suggestions list visible (page field) 6/6
+   Escape with text: field cleared natively 21, focus kept 21, list closed after (page) 6/6
+   empty-state cancel in layout over ALL served reads (non-transparent): 64/64
+
+## STATES candidate: 21 field reads (360 and 390 light, 360 dark); errors=0
+   populated: caret at end 21/21; last char inside text area 21; not under cancel 21; cancel visible 21
+   pointer click on cancel: cleared 21, input event 21, placeholder back 21, focus kept 21, cancel in layout after clear (empty) 0
+   type again: cancel in layout 21, visible 21; suggestions list visible (page field) 6/6
+   Escape with text: field cleared natively 21, focus kept 21, list closed after (page) 6/6
+   empty-state cancel in layout over ALL candidate reads (non-transparent): 0/64
+
+## BEFORE SET (served Y' CSS frames, full page, border boxes of every field recorded in ph-served-ca.json items[].borderBoxes)
+frames=32 (routes /search, /search?scope=aflw, /, /players; widths 360, 390, 834, 1440; light and dark); reports/ui-evidence/2026-12-14-issue388-p5-r8/n1/ca/before__*.png
+
+## AFFECTED-FIELD TABLE (served Y' CSS; affected = min corrected margin < 4 or any pixel FAIL, over every string, width and scheme)
+ca page: min margin -8; pixel FAIL 6; failing widths [360,550,681] => AFFECTED; with candidate rule: min margin 8, pixel FAIL 0
+ca header: min margin 156; pixel FAIL 0; failing widths [] => not affected; with candidate rule: min margin 171, pixel FAIL 0
+ca home: min margin 30.81; pixel FAIL 0; failing widths [] => not affected; with candidate rule: min margin 46.81, pixel FAIL 0

@@ -1,0 +1,57 @@
+{
+  "gate": "masked module bodies (E1-early F-001)",
+  "equal": false,
+  "problems": [
+    "/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+  ],
+  "layoutBytesInfo": {
+    "cand": [
+      {
+        "name": "/error.js",
+        "file": "error-7c25226f5678624e.js",
+        "bytes": 1320,
+        "sha256": "5bb223ee6e42466ce38013bc809c8a6dfd6763a15eebcd4177e7f922852d2290"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-6f8d0ae3f43365b1.js",
+        "bytes": 34689,
+        "sha256": "4e89ec59868aea9f9a9b1fa69a1c7fee7650594db0605a740433f14a571c904a"
+      }
+    ],
+    "base": [
+      {
+        "name": "/error.js",
+        "file": "error-2e7d3c6c4e85ee1a.js",
+        "bytes": 1320,
+        "sha256": "9c32c2f1e25bc48e0bfb53f1fa61c51436765f502fda0ff246483cdb81997152"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-54774a130cdbab7e.js",
+        "bytes": 34661,
+        "sha256": "9e071311628cc999c5ce185d9f2d8e5433a113391187bb5049a436068be17c6b"
+      }
+    ]
+  },
+  "minifierNaming": [],
+  "chunks": [
+    {
+      "name": "/layout.js",
+      "equal": false,
+      "maskedEqual": false,
+      "minifierNaming": false,
+      "namingModules": [],
+      "modulesCand": 53,
+      "modulesBase": 53,
+      "onlyCand": [
+        "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+      ],
+      "onlyBase": [
+        "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/players\",\"/draft\",\"/records\",\"/venues\"],n=[\"/aflw/clubs\",\"/aflw/seasons\",\"/aflw/players\",\"/aflw/venues\"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi"
+      ],
+      "maskedSha256Cand": "ac859d988457def582ada1a34dab238c0cb48e390e32f859625ef5bae5938ac0",
+      "maskedSha256Base": "31fbc408dfe5b0fc7c3c79182b091167157a43e4886cd9167f4a1573ecf16eb1"
+    }
+  ]
+}

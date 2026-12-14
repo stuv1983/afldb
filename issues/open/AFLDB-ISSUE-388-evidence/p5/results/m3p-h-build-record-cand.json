@@ -1,0 +1,10 @@
+{
+  "label": "cand",
+  "stamp": "20261213T1855Z",
+  "sha": "67f42a150679d85261fdfdd3990b44beaa2ae296",
+  "buildWorkers": 4,
+  "buildId": "HJCrAA1aQeGD6gW_e8007",
+  "design": "db",
+  "node": "v22.23.2",
+  "at": "2026-12-13T19:05:03.915Z"
+}

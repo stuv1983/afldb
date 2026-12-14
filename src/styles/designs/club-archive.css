@@ -2278,6 +2278,15 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   opacity: 1;
 }
 
+/* F-M7-01 (AFLDB-ISSUE-388 P5, plan 15.13j-15.13l; owner 14 Dec "Option 1"): Chromium keeps the hidden clear button
+   (`::-webkit-search-cancel-button`, 12px plus 1px and 3px margins) in layout while the field is empty, so the placeholder had
+   16px less room than the content box (N1: 329 to 313px at 360). Out of layout only while the placeholder shows; the native
+   button returns as soon as text is typed. No media query: the reserved strip applies at every width (550px read -8px, 681px
+   -6.87px). A rule of its own, beside the placeholder colour rule (an unknown pseudo-element would drop a whole selector list). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-ca-enquiry form button[type="submit"] {
   min-width: 88px;
   min-height: 48px;
@@ -2731,7 +2740,15 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     left: 0;
     z-index: 1;
     background: var(--bg-raised);
-    box-shadow: 1px 0 0 var(--border);
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+
+  /* C-012 (AFLDB-ISSUE-388 P5 visual review, FIX-2): the grid board's row question is a `th[scope="row"]` that never wrapped, so a long
+     question pinned a column as wide as the region (471.59px in 356px at 390) and left no square to see. It now has a floor and wraps. */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="grid-solver"] [data-ds-table="board"] .ds-table tbody th[scope="row"] {
+    min-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -2739,10 +2756,8 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
    button drops to its own row, the field takes the whole row (a wrapping row; the field's flex-basis is its width) and the
    card and field give back a little side padding (card 1.1rem to 0.75rem, field 0.75rem to 0.5rem). Arithmetic at 390 (gutter
    16, card border 4+1, card padding 12, field border 1): row 195.0px of content before; full row 358-29-2-16 = 311px. The
-   longest configured string is 462px at 17px, so at 11px (the floor) it is 298.9px: 12.1px to spare. At 12px it would be
-   326.1px, which does not fit, so 11px is the only size that does. The step to 11px is taken at 549px and narrower; from 550px
-   the 17px strings fit the full row (470 against 462 at 550px), and from 681px the row layout does (478 at 681px). The
-   field's own font-size stays 17px. */
+   17px strings fit the full row from 550px (470 against 462 at 550px) and the row layout holds from 681px (478 at 681px). The
+   field's own font-size stays 17px. The placeholder step and the phone rungs are the next block (549px and narrower). */
 @media (max-width: 680px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry {
     padding: 0.75rem;
@@ -2762,8 +2777,36 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   }
 }
 
+/* /search placeholder step and phone rungs (AFLDB-ISSUE-388 P5, 13 Dec 2026 Item P, plan 15.13c, 15.13d R16-388-01 to -03,
+   15.13f; owner answer 13 Dec "Option 1"). The old 11px step is gone: the placeholder is 12px at every width, the owner's floor,
+   and `letter-spacing: -0.02em` on the `::placeholder` ONLY (never on the typed text) brings the longest example inside the
+   field. All of it is taken at 549px and narrower only (the bound is `max-width: 549px`); from 550px nothing here applies and the
+   17px strings stand (470px of content against 462px, 8px clear, I1). The field's own font-size (17px), its min-height (48px), the
+   button box, the colours and the contrast are untouched; every rotating example is kept.
+   Box chain (a P5 `/search` page: `.ds-main` padding 16, the card's 4px spine and 1px right border, field border 1; I1, 13 Dec):
+   content = viewport - (16 + card margin + 4 + card padding + 1 + field padding) - (16 + card margin + 1 + card padding + 1 +
+   field padding); by default the card padding is 12 and the field padding 8 (the 680px block above).
+   Rungs: P1 field `padding-inline: 6px`; P2 card `padding-inline: 6px`; P3 card `margin-inline: -16px` (the card sits flush with
+   the viewport, the field 10px from it on the spine side and 7px on the other; on the card alone, so no other `/search` block
+   moves). Content = viewport - 31 (17 on the spine side, 14 on the other): 360 - 17 - 14 = 329px. The widest configured string is
+   331px at 12px, which would not fit at 360, and about 317.1px at -0.02em (I1 measured, AFL and AFLW):
+     360: 329px of content, 11.9px to spare (281px before the rungs at 11px: 19px short).
+     390: 359px, 41.9px to spare.
+     549 (the bound): 518px, 187px to spare at 12px and about 201px at -0.02em.
+     550 (rungs off, 12px step off, 17px strings, card padding 12, field padding 8): 8px to spare (470px against 462px).
+   Placement: after the 680px block above and the base card, field and placeholder rules, so each rung wins on source order. */
 @media (max-width: 549px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry {
+    padding-inline: 6px;
+    margin-inline: -16px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"] {
+    padding-inline: 6px;
+  }
+
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]::placeholder {
-    font-size: 11px;
+    font-size: 12px;
+    letter-spacing: -0.02em;
   }
 }

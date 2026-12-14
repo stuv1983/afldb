@@ -1,0 +1,58 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026), stamp 20261214T0222Z, DEV host loopback. Builds at Y'' fe553e80: sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7.
+2026-12-14T04:41:42Z PRE stamp=20261214T0222Z (base, cand, sd, fr, ca all at this stamp)
+2026-12-14T04:41:42Z listeners 389x: 0  lock: 0
+2026-12-14T04:41:42Z base BUILD_ID=1QStygDUQ9g2JQBenQyYJ head=0c75e90b49e59e343c7210780cf9be35438eee1a
+2026-12-14T04:41:42Z cand BUILD_ID=XI_uqrZbL82iJ1Wy3E21z head=fe553e80283978e411a72d39c90f015db093f06b
+2026-12-14T04:41:42Z fr BUILD_ID=b26e6xgs5uwXcfVFS-HJz head=fe553e80283978e411a72d39c90f015db093f06b
+2026-12-14T04:41:42Z sd BUILD_ID=0tnxi5qTdzPmnzapsXae_ head=fe553e80283978e411a72d39c90f015db093f06b
+2026-12-14T04:41:42Z ca BUILD_ID=P4cG-qY6CSlL3pdbDVPv7 head=fe553e80283978e411a72d39c90f015db093f06b
+2026-12-14T04:41:42Z classic-nr.json: -rw-rw-r-- 1 arm arm 7569374 Dec 14 15:03 /mnt/ssd/afldb-i388-p5-cand-20261214T0222Z/p5/out/classic-nr.json
+2026-12-14T04:41:42Z cand ledger files: 2; telemetry-n1 files: 3
+KIT-SELFCHECK PASS
+2026-12-14T04:41:43Z n4 window start 2026-12-14T04:41:43Z
+2026-12-14T04:41:43Z audience read: "stored":"public" tagged: "tagged":154 totalLog: "totalLog":2448 totalHealth: "totalHealth":62
+/dev/sdf1       938G  460G  431G  52% /mnt/ssd
+2026-12-14T04:41:43Z N4 CHAIN DONE (pre)
+2026-12-14T04:41:50Z ST1 serve + assert START 2026-12-14T04:41:50Z
+2026-12-14T04:41:59Z assert fr: -> OK | PRECHECK fr /grid-solver anonymous-beta status=200
+2026-12-14T04:42:02Z assert sd: -> OK | PRECHECK sd /grid-solver anonymous-beta status=200
+2026-12-14T04:42:05Z assert ca: -> OK | PRECHECK ca /grid-solver anonymous-beta status=200
+VERIFY st1: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 154 audience public OK
+2026-12-14T04:42:05Z N4 CHAIN DONE (st1)
+2026-12-14T04:42:41Z ST2 ph-probe served START 2026-12-14T04:42:41Z
+2026-12-14T04:42:44Z assert sd: -> OK | PRECHECK sd /grid-solver anonymous-beta status=200
+2026-12-14T04:48:47Z ph-probe served sd: served stats-desk /players 1440 dark fields=1 min=header:342/PASS over=false ph-probe served sd done: 64 items, 60 images, logging=0 autocomplete=12 rscPrefetch=32 beacons=0 blocked=0 refused=0 notes=0  EXIT=0 2026-12-14T04:48:47Z
+2026-12-14T04:48:49Z assert fr: -> OK | PRECHECK fr /grid-solver anonymous-beta status=200
+2026-12-14T04:56:04Z ph-probe served fr: served footy-record /players 1440 dark fields=1 min=header:187.89/PASS over=false ph-probe served fr done: 80 items, 60 images, logging=0 autocomplete=12 rscPrefetch=40 beacons=0 blocked=0 refused=0 notes=0  EXIT=0 2026-12-14T04:56:04Z
+2026-12-14T04:56:07Z assert ca: -> OK | PRECHECK ca /grid-solver anonymous-beta status=200
+2026-12-14T05:01:46Z ph-probe served ca: served club-archive /players 1440 dark fields=1 min=header:156/PASS over=false ph-probe served ca done: 64 items, 44 images, logging=0 autocomplete=12 rscPrefetch=32 beacons=0 blocked=0 refused=0 notes=0  EXIT=0 2026-12-14T05:01:46Z
+VERIFY st2: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 154 audience public OK
+2026-12-14T05:01:46Z ST3 popload START 2026-12-14T05:01:46Z
+2026-12-14T05:02:06Z popload sd: 4 load lines; ph-probe popload sd done: 4 items, 4 images, logging=4 autocomplete=4 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 EXIT=0 2026-12-14T05:02:06Z
+2026-12-14T05:02:26Z popload fr: 4 load lines; ph-probe popload fr done: 4 items, 4 images, logging=4 autocomplete=4 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 EXIT=0 2026-12-14T05:02:26Z
+2026-12-14T05:02:47Z popload ca: 4 load lines; ph-probe popload ca done: 4 items, 4 images, logging=4 autocomplete=4 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 EXIT=0 2026-12-14T05:02:47Z
+VERIFY st3: ledger 12 db 12 equal untagged 0 health 0 refs 0/0/0 tagged_total 166 audience public OK
+2026-12-14T05:02:47Z ST4 overflow START 2026-12-14T05:02:47Z
+2026-12-14T05:02:50Z assert fr: -> OK | PRECHECK fr /grid-solver anonymous-beta status=200
+2026-12-14T05:02:53Z assert sd: -> OK | PRECHECK sd /grid-solver anonymous-beta status=200
+2026-12-14T05:02:55Z assert ca: -> OK | PRECHECK ca /grid-solver anonymous-beta status=200
+2026-12-14T05:08:15Z overflow fr: 1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWR
+2026-12-14T05:08:15Z overflow sd: 1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWR
+2026-12-14T05:08:15Z overflow ca: 1440|/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWR
+VERIFY st4: ledger 0 db 0 equal untagged 0 health 0 refs 0/0/0 tagged_total 166 audience public OK
+2026-12-14T05:08:15Z ST5 pw-live START 2026-12-14T05:08:15Z
+2026-12-14T05:08:17Z assert fr: -> OK | PRECHECK fr /grid-solver anonymous-beta status=200
+2026-12-14T05:08:18Z assert sd: -> OK | PRECHECK sd /grid-solver anonymous-beta status=200
+2026-12-14T05:08:19Z assert ca: -> OK | PRECHECK ca /grid-solver anonymous-beta status=200
+2026-12-14T05:58:37Z pw-live fr a:  33 skipped; 21 passed (18.0m); b:  11 skipped; 16 passed (30.8m);
+2026-12-14T05:58:37Z pw-live sd a:  31 skipped; 23 passed (18.4m); b:  12 skipped; 15 passed (30.6m);
+2026-12-14T05:58:37Z pw-live ca a:  33 skipped; 21 passed (18.8m); b:  2 failed; 11 skipped; 14 passed (31.4m);
+VERIFY st5: ledger 414 db 414 equal untagged 0 health 0 refs 0/0/0 tagged_total 580 audience public OK
+2026-12-14T05:58:37Z ST6 stop
+2026-12-14T05:58:57Z stop rc=0
+2026-12-14T05:58:57Z listeners 389x: 0  3100/8090 untouched: 2 listening
+VERIFY whole-n4: ledger 426 db 426 equal untagged 0 health 0 refs 0/0/0 tagged_total 580 audience public OK
+2026-12-14T05:58:58Z tagged all-time / totals: "tagged":580 "totalLog":2874 "totalHealth":62
+2026-12-14T05:58:58Z ledger totals cand: "total":{"logging":580,"loggingAnswered":580,"loggingUnanswered":0,"autocomplete":701,"rscPrefetch":255,"rscPrefetchAnswered":106,"rscPrefetchUnanswered":149}
+2026-12-14T05:58:58Z ledger totals n1: "total":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":104,"rscPrefetch":254,"rscPrefetchAnswered":109,"rscPrefetchUnanswered":145}
+2026-12-14T05:58:58Z N4 CHAIN DONE (st2 st3 st4 st5 st6)

@@ -1,0 +1,100 @@
+I2m served-only placeholder summary (13 Dec 2026). Throwaway builds at eebdd132 + uncommitted I2 CSS (sd TWGRJ6N4tWfXuSRee0mv2, fr QprY4XOuwbwk5niBLCPF9, ca FdaMErr__1S9zSickaeVQ). MEASUREMENT ONLY, not binding evidence (R13-388-01, R16-388-09): the binding pass is M4/M5 at commit Y.
+comparison basis: configs.today of each I1 item (eebdd132 served CSS) vs the same item at I2m; hard limits: placeholder font >= 12 px, contrast, field and button boxes, field font-size, page overflow.
+
+################ sd
+SERVED stats-desk w=360 loads=4 minMargin=9 (page 9, header 34; afl 9, aflw 34) marginOk=true | phFont>=12 contrast>=7.65 fieldH=46.78-46.78 buttons=340x42 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED stats-desk w=390 loads=4 minMargin=39 (page 39, header 64; afl 39, aflw 64) marginOk=true | phFont>=12 contrast>=7.65 fieldH=46.78-46.78 buttons=370x42 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED stats-desk w=500 loads=4 minMargin=149 (page 149, header 174; afl 149, aflw 174) marginOk=true | phFont>=12 contrast>=7.65 fieldH=46.78-46.78 buttons=480x42 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED stats-desk w=501 loads=4 minMargin=13.4 (page 13.4, header 175; afl 13.4, aflw 57.4) marginOk=true | phFont>=16 contrast>=7.65 fieldH=46.78-46.78 buttons=469x42 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED stats-desk w=600 loads=4 minMargin=112.4 (page 112.4, header 274; afl 112.4, aflw 156.4) marginOk=true | phFont>=16 contrast>=7.65 fieldH=46.78-46.78 buttons=568x42 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED stats-desk w=601 loads=4 minMargin=32.4 (page 32.4, header 275; afl 32.4, aflw 76.4) marginOk=true | phFont>=16 contrast>=7.65 fieldH=46.78-46.78 buttons=74.31x46.78 inputFont=16 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+
+compared 24 items against I1 "today"
+-- min margin by width (page|header, all routes, both schemes, empty-state strings) --
+   360: min 9 (page 9, header 34) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   390: min 39 (page 39, header 64) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   500: min 149 (page 149, header 174) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   501: min 13.4 (page 13.4, header 175) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   600: min 112.4 (page 112.4, header 274) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   601: min 32.4 (page 32.4, header 275) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+-- strings under 8 px margin (non-transparent placeholders): 0
+-- strings under 4 px margin: 0
+-- differences from I1 "today" (field/button boxes, font sizes, contrast, letter-spacing, typed text, overflow): 12
+   /search 360 light page: button 328x42->340x42; fieldW 328->340; fieldL 16->10
+   /search 360 dark page: button 328x42->340x42; fieldW 328->340; fieldL 16->10
+   /search 390 light page: button 358x42->370x42; fieldW 358->370; fieldL 16->10
+   /search 390 dark page: button 358x42->370x42; fieldW 358->370; fieldL 16->10
+   /search 500 light page: button 468x42->480x42; fieldW 468->480; fieldL 16->10
+   /search 500 dark page: button 468x42->480x42; fieldW 468->480; fieldL 16->10
+   /search?scope=aflw 360 light page: button 328x42->340x42; fieldW 328->340; fieldL 16->10
+   /search?scope=aflw 360 dark page: button 328x42->340x42; fieldW 328->340; fieldL 16->10
+   /search?scope=aflw 390 light page: button 358x42->370x42; fieldW 358->370; fieldL 16->10
+   /search?scope=aflw 390 dark page: button 358x42->370x42; fieldW 358->370; fieldL 16->10
+   /search?scope=aflw 500 light page: button 468x42->480x42; fieldW 468->480; fieldL 16->10
+   /search?scope=aflw 500 dark page: button 468x42->480x42; fieldW 468->480; fieldL 16->10
+
+################ fr
+SERVED footy-record w=360 loads=4 minMargin=8 (page 21, header 8; afl 8, aflw 8) marginOk=true | phFont>=12 contrast>=5.96 fieldH=50-50 buttons=340x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED footy-record w=390 loads=4 minMargin=38 (page 51, header 38; afl 38, aflw 38) marginOk=true | phFont>=12 contrast>=5.96 fieldH=50-50 buttons=370x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED footy-record w=480 loads=4 minMargin=128 (page 141, header 128; afl 128, aflw 128) marginOk=true | phFont>=12 contrast>=5.96 fieldH=50-50 buttons=460x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED footy-record w=481 loads=4 minMargin=20 (page 20, header 129; afl 20, aflw 47) marginOk=true | phFont>=15 contrast>=5.96 fieldH=50-50 buttons=417x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED footy-record w=600 loads=4 minMargin=135 (page 135, header 244; afl 135, aflw 162) marginOk=true | phFont>=15 contrast>=5.96 fieldH=50-50 buttons=532x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED footy-record w=601 loads=4 minMargin=33 (page 33, header 245; afl 33, aflw 60) marginOk=true | phFont>=15 contrast>=5.96 fieldH=50-50 buttons=96.52x50 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+
+compared 24 items against I1 "today"
+-- min margin by width (page|header, all routes, both schemes, empty-state strings) --
+   360: min 8 (page 21, header 8) at /search light header "Find a player or ask a question"
+   390: min 38 (page 51, header 38) at /search light header "Find a player or ask a question"
+   480: min 128 (page 141, header 128) at /search light header "Find a player or ask a question"
+   481: min 20 (page 20, header 129) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   600: min 135 (page 135, header 244) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   601: min 33 (page 33, header 245) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+-- strings under 8 px margin (non-transparent placeholders): 0
+-- strings under 4 px margin: 0
+-- differences from I1 "today" (field/button boxes, font sizes, contrast, letter-spacing, typed text, overflow): 12
+   /search 360 light page: button 296x50->340x50; fieldW 296->340; fieldL 32->10
+   /search 360 dark page: button 296x50->340x50; fieldW 296->340; fieldL 32->10
+   /search 390 light page: button 326x50->370x50; fieldW 326->370; fieldL 32->10
+   /search 390 dark page: button 326x50->370x50; fieldW 326->370; fieldL 32->10
+   /search 480 light page: button 416x50->460x50; fieldW 416->460; fieldL 32->10
+   /search 480 dark page: button 416x50->460x50; fieldW 416->460; fieldL 32->10
+   /search?scope=aflw 360 light page: button 296x50->340x50; fieldW 296->340; fieldL 32->10
+   /search?scope=aflw 360 dark page: button 296x50->340x50; fieldW 296->340; fieldL 32->10
+   /search?scope=aflw 390 light page: button 326x50->370x50; fieldW 326->370; fieldL 32->10
+   /search?scope=aflw 390 dark page: button 326x50->370x50; fieldW 326->370; fieldL 32->10
+   /search?scope=aflw 480 light page: button 416x50->460x50; fieldW 416->460; fieldL 32->10
+   /search?scope=aflw 480 dark page: button 416x50->460x50; fieldW 416->460; fieldL 32->10
+
+################ ca
+SERVED club-archive w=360 loads=4 minMargin=11.92 (page 11.92, header null; afl 11.92, aflw 35.76) marginOk=true | phFont>=12 contrast>=6.19 fieldH=48-48 buttons=343x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=-0.24px inputLS=normal inputLSnormal=true
+SERVED club-archive w=390 loads=4 minMargin=41.92 (page 41.92, header null; afl 41.92, aflw 65.76) marginOk=true | phFont>=12 contrast>=6.19 fieldH=48-48 buttons=373x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=-0.24px inputLS=normal inputLSnormal=true
+SERVED club-archive w=549 loads=4 minMargin=199.92 (page 199.92, header null; afl 199.92, aflw 223.76) marginOk=true | phFont>=12 contrast>=6.19 fieldH=48-48 buttons=531.06x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=-0.24px inputLS=normal inputLSnormal=true
+SERVED club-archive w=550 loads=4 minMargin=8 (page 8, header null; afl 8, aflw 48) marginOk=true | phFont>=17 contrast>=6.19 fieldH=48-48 buttons=488x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED club-archive w=680 loads=4 minMargin=130 (page 130, header null; afl 130, aflw 170) marginOk=true | phFont>=17 contrast>=6.19 fieldH=48-48 buttons=610.22x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+SERVED club-archive w=681 loads=4 minMargin=9 (page 9, header null; afl 9, aflw 49) marginOk=true | phFont>=17 contrast>=6.19 fieldH=48-48 buttons=94.84x48 inputFont=17 overflowLoads=0 populatedProblems=0/8 | placeholderLS=normal inputLS=normal inputLSnormal=true
+
+compared 24 items against I1 "today"
+-- min margin by width (page|header, all routes, both schemes, empty-state strings) --
+   360: min -28 (page 11.92, header -28) at /search light header "Find a club, person or season"
+   390: min 2 (page 41.92, header 2) at /search light header "Find a club, person or season"
+   549: min 160 (page 199.92, header 160) at /search light header "Find a club, person or season"
+   550: min 8 (page 8, header 161) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   680: min 130 (page 130, header 283) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+   681: min 9 (page 9, header 284) at /search light page "Try “Scott Pendlebury”, “Dustin Martin”,"
+-- strings under 8 px margin (non-transparent placeholders): 0
+-- strings under 4 px margin: 0
+-- differences from I1 "today" (field/button boxes, font sizes, contrast, letter-spacing, typed text, overflow): 12
+   /search 360 light page: button 299x48->343x48; fieldW 299->343; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search 360 dark page: button 299x48->343x48; fieldW 299->343; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search 390 light page: button 329x48->373x48; fieldW 329->373; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search 390 dark page: button 329x48->373x48; fieldW 329->373; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search 549 light page: button 487.06x48->531.06x48; fieldW 487.06->531.06; fieldL 32.47->10.47; phFont 11->12; phLS normal->-0.24px
+   /search 549 dark page: button 487.06x48->531.06x48; fieldW 487.06->531.06; fieldL 32.47->10.47; phFont 11->12; phLS normal->-0.24px
+   /search?scope=aflw 360 light page: button 299x48->343x48; fieldW 299->343; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search?scope=aflw 360 dark page: button 299x48->343x48; fieldW 299->343; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search?scope=aflw 390 light page: button 329x48->373x48; fieldW 329->373; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search?scope=aflw 390 dark page: button 329x48->373x48; fieldW 329->373; fieldL 32->10; phFont 11->12; phLS normal->-0.24px
+   /search?scope=aflw 549 light page: button 487.06x48->531.06x48; fieldW 487.06->531.06; fieldL 32.47->10.47; phFont 11->12; phLS normal->-0.24px
+   /search?scope=aflw 549 dark page: button 487.06x48->531.06x48; fieldW 487.06->531.06; fieldL 32.47->10.47; phFont 11->12; phLS normal->-0.24px
+
+form shots (360 and 390, light and dark, AFL and AFLW; today-empty and populated): reports/ui-evidence/2026-12-13-issue388-p5-i2m/{sd,fr,ca}/ (16 each)

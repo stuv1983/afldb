@@ -1,0 +1,40 @@
+// deploy | M6 at Y prime telemetry delete and host cleanup record
+M6 at Y' (67f42a15) cleanup record, AFLDB-ISSUE-388 P5 run 15.13, 13 Dec 2026 UTC (14 Dec local).
+Host: DEV (afldb_dev). Tag: afldb-issue388-p5 only. Scripts were host scratch (kit m6-stgB.sh, /home/arm/m6-stgD.sh, since removed).
+
+== Telemetry (whole history, three ledgers) ==
+window since 2026-12-12T20:04:28Z (node window.cjs over the three ledger dirs):
+  kit telemetry-i1                          logging 41
+  kit telemetry-y-cand                      logging 818  (rscPrefetch 169)
+  cand 20261213T1855Z p5/telemetry          logging 410  (rscPrefetch 83)
+  total logging 1269, loggingAnswered 1269
+DB tagged before (search-count, no --since): 1269  = ledger 1269  -> equal, delete authorised
+totalLog before (tagged + untagged): 3563  => untagged before 3563 - 1269 = 2294
+--check before: untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0
+389x listeners before delete: none
+
+Deletion (kit search-delete 1269, one transaction, database afldb_dev, tag afldb-issue388-p5):
+{"at":"2026-12-13T22:51:36.291Z","mode":"delete","tag":"afldb-issue388-p5","before":{"tagged":1269,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0},"expected":1269,"countInTransaction":1269,"deleted":1269,"after":{"tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0}}
+recount: tagged 0; totalLog 2294 (expected 3563 - 1269 = 2294, OK); totalHealth 62; grid_solver.audience stored public (updatedAt 2026-12-10T04:56:41Z)
+--check after: tagged 0, untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0
+untagged before 2294, untagged after 2294: untouched.
+An earlier check-only run of the same script (no delete) at 2026-12-13T22:51:31Z read the same figures.
+
+== Host text-evidence archive ==
+D:\tmp\afldb-i388-p5-o1-host-evidence-20261214\host-text-evidence-20261214.tgz
+4994607 bytes, 992 files; sha256 583c563d93356c2bdd0fd46af197df29490fd2ce01d69a9f11a5b3731a941984 (also in the .sha256 file beside it)
+Content: the kit dir and p5/ of the five workspaces; no png/jpg/webm/har/trace, no .env, no secret/admin.* files, no bundles/tars,
+no fetch-cache or html dirs. Scan of the extracted tree: no DSN, password value, token or cookie; the only addresses are git@github.com (x2)
+and a %@example.invalid pattern; the kit scripts mention admin.secret paths only as file reads. norm-redacted/*.html (redacted normalised pages) are included.
+
+== Workspaces deleted (case-guarded exact names; every stamp present) ==
+/mnt/ssd/afldb-i388-p5-base-20261213T0925Z  3.7G  2026-12-13T22:52:15Z  present_after=no
+/mnt/ssd/afldb-i388-p5-ca-20261213T0925Z    6.4G  2026-12-13T22:52:21Z  present_after=no
+/mnt/ssd/afldb-i388-p5-cand-20261213T1855Z  4.6G  2026-12-13T22:52:25Z  present_after=no
+/mnt/ssd/afldb-i388-p5-fr-20261213T0925Z    6.1G  2026-12-13T22:52:31Z  present_after=no
+/mnt/ssd/afldb-i388-p5-sd-20261213T1855Z    6.0G  2026-12-13T22:52:36Z  present_after=no
+/mnt/ssd/afldb-i388-p5-kit                  27M   2026-12-13T22:52:36Z  present_after=no
+ls -d /mnt/ssd/afldb-i388-p5-*: none. Build lock: none. 389x listeners: none.
+Listeners 3100 (127.0.0.1) and 8090 (*) present before and after, untouched.
+DEV /api/health (read-only GET, loopback 3100): http_code=200.
+/mnt/ssd free: 429G before deletion, 456G after.

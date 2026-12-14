@@ -27,6 +27,19 @@ commit.
   - one extra stylesheet link per page;
   - 26 bytes in the shared layout chunk for that Club Archive trail entry. The rendered output does not change, and the owner accepted the difference.
 - No design is ready, so none can yet be selected as the live design; the designs are visible only through the admin preview. DEV serves Classic from release `216000d47d6c-59UkLIDVmf1GHklNhqtij`. Production is unchanged.
+- 13 December 2026, after a targeted visual review (PR #69, not merged, not on DEV):
+  - Footy Record and Club Archive Grid Solver boards at phone width: the row question now wraps and the board shrinks to fit, so every square stays visible and tappable beside a long question.
+  - The pinned first column in Footy Record and Club Archive tables on the search and tool pages now has a visible edge (3:1 or more), so a column scrolled under it reads as cut off.
+  - Each design's player comparison explains the dash under Leader (level, or cannot be compared) in a caption above the table. The Leader text is unchanged.
+  - The Stats Desk search placeholder is readable in dark mode.
+  - Classic is unchanged.
+- 13-14 December 2026, under the owner's conditional acceptance (PR #69):
+  - 360 px is now the minimum supported phone width for these pages (earlier phases are not claimed at 360 px).
+  - Stats Desk keeps each row's name pinned, with a visible edge, on the wide tables of these pages at 760 px and narrower; long Grid Solver row questions and board squares wrap so every square stays usable.
+  - The search page and header search boxes show the whole example prompt at 360 px in every design, with text no smaller than 12 px. The Stats Desk after-siren table keeps the player pinned, and its "What happened" column wraps.
+  - An empty search box in Stats Desk and Club Archive `/search` and in the Footy Record header no longer reserves room for the browser's hidden clear button, which had cut the end of the prompt at 360 px. The clear button still appears once text is typed.
+  - Not yet fixed: the Stats Desk and Footy Record home page search boxes still cut the longest prompt at 360 px.
+  - Classic is unchanged.
 
 ### ISSUE-388 P4: design presentations of the records, awards, Brownlow, Hall of Fame and honour-team pages (11-12 December 2026; PR #65 merged as `03411d33`, deployed to DEV)
 

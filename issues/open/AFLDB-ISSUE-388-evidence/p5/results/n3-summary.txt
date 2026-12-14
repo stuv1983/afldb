@@ -1,0 +1,40 @@
+ISSUE-388 P5 N3 (run 15.13 run 2): host builds at Y'' and Classic E1 re-proven, DEV-host loopback, 14 Dec 2026 (host UTC)
+Commit Y'' fe553e80283978e411a72d39c90f015db093f06b (claude/issue-388-p5; parent Y' 67f42a15); base 0c75e90b49e59e343c7210780cf9be35438eee1a.
+Stamp S6 = 20261214T0222Z (base, cand, sd, fr, ca). Kit /mnt/ssd/afldb-i388-p5-kit. This pass is BINDING evidence for Y''.
+
+0. Admissibility gate: PASS (n3-admissibility.txt). Only the three design CSS files under src/, 9 added and 0 deleted lines each, every added selector rooted at its design wrapper and ending :placeholder-shown::-webkit-search-cancel-button.
+
+1. Preconditions and kit: node v22.23.2; only 3100/8090 listened (never touched); no 389x listener; no build lock; 477 GB free of 938 GB; no P5 workspace present. Kit refreshed (30 hashes equal, node --check OK, kit-selfcheck PASS), bundle sha256 equal on the host (n3-h-kit-refresh.txt).
+
+2. Builds (AFLDB_BUILD_WORKERS=4, one at a time through build.sh, disk check >= 30 GB before each; 28 earlier P5 BUILD_IDs compared) (n3-h-build-records.txt, n3-h-build-record-*.json)
+   base  1QStygDUQ9g2JQBenQyYJ  HEAD 0c75e90b  02:17:05Z-02:22:41Z (5m36s)  3.6G
+   cand  XI_uqrZbL82iJ1Wy3E21z  HEAD fe553e80  02:22:41Z-02:30:48Z (8m07s, incl. typecheck and direct-build check)  3.6G
+   sd    0tnxi5qTdzPmnzapsXae_  HEAD fe553e80  02:30:48Z-02:37:23Z (6m35s)  5.3G
+   fr    b26e6xgs5uwXcfVFS-HJz  HEAD fe553e80  02:37:24Z-02:44:15Z (6m51s)  5.5G
+   ca    P4cG-qY6CSlL3pdbDVPv7  HEAD fe553e80  02:44:16Z-02:51:04Z (6m48s)  5.8G
+   Every BUILD_ID differs from all 28 earlier ids (including returns 112, 118, 128).
+
+3. E1 (Classic cand at Y'' vs base; servers cand 3891 and base 3892)
+   routes: cand, sd, fr, ca each IDENTICAL to base (n3-e1-route-tables.txt).
+   html all (planned 44): 177 routes, 139 EQUAL, 38 DIFFERENT, 44 logging loads. The 38 names equal the M3p set exactly; all layout:false, exact-equal, links/scripts/chunks equal. Rerun on the 38: the same 38, 0 logging loads.
+   chunk gate (--chunk-files, --names /layout.js,/error.js): DIFFERENT only in the Club Archive nav module (1 of 51 modules; +26 B, only the literal ,"/match-search":"/search"). Raw /layout.js cand 34689 B vs base 34663 B = +26 B (digit width equal this time; M3p +28 B). /error.js masked-equal (not in the problem list); raw cand 1318 B vs base 1320 B. Decomposition: 50 modules masked-equal, raw delta 0 (n3-e1-layout-delta-decomposition.txt).
+   css-bytes (planned 1, 0 logging): link counts 0 of 147 differ (5/5, 0/0); CSS +4164 transferred, +54245 decoded (cand 34343/296721, base 30179/242476). Y' was +4082/+53685: the Y'' increment is +82 transferred and +560 decoded. 560 B = 196 + 166 + 198 characters, the three minified standalone rules (n3-r19-04-builtcss.json); nothing else. Delta against base traced to src/styles/designs/*.css only. 13 routes show a script-element count difference with equal chunk counts (M3p 12, M3 7, V5a 10): cold-render noise, declared under R13-388-08.
+   pw-classic (planned 22): cand 6 passed (31.7m), base 6 passed (31.6m), NR 4 passed (6.9m).
+   styles: candVsBase 798/798 equal; vs P1.0 0/78 for both cand and base (the accepted next/font token class).
+   classic-font-check (planned 88): 174 routes on cand and base, violations [] and [].
+   overflow cand (planned 1): 183 page loads, 0 scroll sideways, 0 wrong state, 22 logging instances measured inside the capture.
+
+4. R19-388-04 built CSS (n3-r19-04-builtcss.json): each of sd, fr, ca holds 3 occurrences in total, one per design CSS file, each a standalone rule (one selector ending ::-webkit-search-cancel-button, block exactly display:none, nesting depth 0, no media query). Per design CSS file the count is exactly 1.
+   FINDING F-N3-01: the cand (Classic) build ships the same five CSS files as the design builds (the three design stylesheets are compiled into every build, the declared css-bytes growth), so its count is 3, NOT 0 as the brief and 15.13k expect. The base build holds 0. The rules are rooted at the design wrapper, which no Classic page carries; E1 styles 798/798 equal.
+   Minified rules:
+   sd: .site-design.ds-root.ds-stats-desk[data-site-design=stats-desk] .ds-page[data-ds-page=search] .ds-p5-searchbox form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}
+   fr: .site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-fr-search-row input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}
+   ca: .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page=search] .ds-ca-enquiry form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}
+
+5. Telemetry (window start 2026-12-14T02:17:05Z; each pass reconciled straight after it; n3-telemetry-passes.txt)
+   e1-html 44=44, rerun 0=0, css-bytes 0=0, pw-classic 22=22, font 88=88, overflow 0=0; untagged 0, health 0, references 0 after every pass.
+   Whole history: telemetry-n1 0 + new cand ledger 154 = 154 = DB tagged 154 (0 before this run); totalLog 2294 -> 2448; totalHealth 62 unchanged. No row deleted.
+
+6. grid_solver.audience stored public on every read (updated_at 2026-12-10T04:56:41.454Z, unchanged). Anonymous /grid-solver with the beta cookie: sd 200, fr 200, ca 200 (vr-probe --precheck, 0 logging loads) (n3-h-prechecks.txt).
+
+7. End state: every server stopped, no 389x listener, no build lock; 3100/8090 untouched. Kept: base, cand, sd, fr, ca at 20261214T0222Z and the kit (telemetry-n1 and the new ledger in the cand workspace p5/telemetry). 431G free of 938G. No setting changed, no secret in argv or output, no admin session, no production.

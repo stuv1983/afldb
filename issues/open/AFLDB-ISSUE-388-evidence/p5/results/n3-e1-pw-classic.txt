@@ -1,0 +1,12 @@
+== pw-classic-cand.log
+Running 30 tests using 1 worker
+  24 skipped
+  6 passed (31.7m)
+== pw-classic-base.log
+Running 30 tests using 1 worker
+  24 skipped
+  6 passed (31.6m)
+== pw-classic-nr.log
+Running 51 tests using 1 worker
+  47 skipped
+  4 passed (6.9m)

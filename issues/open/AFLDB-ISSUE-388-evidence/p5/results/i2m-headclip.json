@@ -1,0 +1,374 @@
+{
+ "light|360": {
+  "text": "What happened",
+  "cellWidth": 160,
+  "cellHeight": 34.5,
+  "textWidth": 107.25,
+  "padL": 12,
+  "padR": 12,
+  "contentWidth": 136,
+  "scrollWidth": 160,
+  "clientWidth": 160,
+  "whiteSpace": "nowrap",
+  "overflow": "visible/visible",
+  "textOverflow": "clip",
+  "textRight": 787.27,
+  "cellRight": 828.02,
+  "clipped": false,
+  "wrapped": false,
+  "heads": [
+   {
+    "t": "Season",
+    "w": 73.89,
+    "sw": 74,
+    "cw": 74
+   },
+   {
+    "t": "Round (as recorded)",
+    "w": 167.13,
+    "sw": 167,
+    "cw": 167
+   },
+   {
+    "t": "Player",
+    "w": 144,
+    "sw": 144,
+    "cw": 144
+   },
+   {
+    "t": "Club",
+    "w": 132,
+    "sw": 132,
+    "cw": 132
+   },
+   {
+    "t": "Opponent",
+    "w": 135,
+    "sw": 135,
+    "cw": 135
+   },
+   {
+    "t": "What happened",
+    "w": 160,
+    "sw": 160,
+    "cw": 160
+   },
+   {
+    "t": "Match",
+    "w": 109,
+    "sw": 109,
+    "cw": 109
+   }
+  ]
+ },
+ "light|390": {
+  "text": "What happened",
+  "cellWidth": 160,
+  "cellHeight": 34.5,
+  "textWidth": 107.25,
+  "padL": 12,
+  "padR": 12,
+  "contentWidth": 136,
+  "scrollWidth": 160,
+  "clientWidth": 160,
+  "whiteSpace": "nowrap",
+  "overflow": "visible/visible",
+  "textOverflow": "clip",
+  "textRight": 787.27,
+  "cellRight": 828.02,
+  "clipped": false,
+  "wrapped": false,
+  "heads": [
+   {
+    "t": "Season",
+    "w": 73.89,
+    "sw": 74,
+    "cw": 74
+   },
+   {
+    "t": "Round (as recorded)",
+    "w": 167.13,
+    "sw": 167,
+    "cw": 167
+   },
+   {
+    "t": "Player",
+    "w": 144,
+    "sw": 144,
+    "cw": 144
+   },
+   {
+    "t": "Club",
+    "w": 132,
+    "sw": 132,
+    "cw": 132
+   },
+   {
+    "t": "Opponent",
+    "w": 135,
+    "sw": 135,
+    "cw": 135
+   },
+   {
+    "t": "What happened",
+    "w": 160,
+    "sw": 160,
+    "cw": 160
+   },
+   {
+    "t": "Match",
+    "w": 109,
+    "sw": 109,
+    "cw": 109
+   }
+  ]
+ },
+ "light|760": {
+  "text": "What happened",
+  "cellWidth": 160,
+  "cellHeight": 34.5,
+  "textWidth": 107.25,
+  "padL": 12,
+  "padR": 12,
+  "contentWidth": 136,
+  "scrollWidth": 160,
+  "clientWidth": 160,
+  "whiteSpace": "nowrap",
+  "overflow": "visible/visible",
+  "textOverflow": "clip",
+  "textRight": 787.27,
+  "cellRight": 828.02,
+  "clipped": false,
+  "wrapped": false,
+  "heads": [
+   {
+    "t": "Season",
+    "w": 73.89,
+    "sw": 74,
+    "cw": 74
+   },
+   {
+    "t": "Round (as recorded)",
+    "w": 167.13,
+    "sw": 167,
+    "cw": 167
+   },
+   {
+    "t": "Player",
+    "w": 144,
+    "sw": 144,
+    "cw": 144
+   },
+   {
+    "t": "Club",
+    "w": 132,
+    "sw": 132,
+    "cw": 132
+   },
+   {
+    "t": "Opponent",
+    "w": 135,
+    "sw": 135,
+    "cw": 135
+   },
+   {
+    "t": "What happened",
+    "w": 160,
+    "sw": 160,
+    "cw": 160
+   },
+   {
+    "t": "Match",
+    "w": 109,
+    "sw": 109,
+    "cw": 109
+   }
+  ]
+ },
+ "dark|360": {
+  "text": "What happened",
+  "cellWidth": 160,
+  "cellHeight": 34.5,
+  "textWidth": 107.25,
+  "padL": 12,
+  "padR": 12,
+  "contentWidth": 136,
+  "scrollWidth": 160,
+  "clientWidth": 160,
+  "whiteSpace": "nowrap",
+  "overflow": "visible/visible",
+  "textOverflow": "clip",
+  "textRight": 787.27,
+  "cellRight": 828.02,
+  "clipped": false,
+  "wrapped": false,
+  "heads": [
+   {
+    "t": "Season",
+    "w": 73.89,
+    "sw": 74,
+    "cw": 74
+   },
+   {
+    "t": "Round (as recorded)",
+    "w": 167.13,
+    "sw": 167,
+    "cw": 167
+   },
+   {
+    "t": "Player",
+    "w": 144,
+    "sw": 144,
+    "cw": 144
+   },
+   {
+    "t": "Club",
+    "w": 132,
+    "sw": 132,
+    "cw": 132
+   },
+   {
+    "t": "Opponent",
+    "w": 135,
+    "sw": 135,
+    "cw": 135
+   },
+   {
+    "t": "What happened",
+    "w": 160,
+    "sw": 160,
+    "cw": 160
+   },
+   {
+    "t": "Match",
+    "w": 109,
+    "sw": 109,
+    "cw": 109
+   }
+  ]
+ },
+ "dark|390": {
+  "text": "What happened",
+  "cellWidth": 160,
+  "cellHeight": 34.5,
+  "textWidth": 107.25,
+  "padL": 12,
+  "padR": 12,
+  "contentWidth": 136,
+  "scrollWidth": 160,
+  "clientWidth": 160,
+  "whiteSpace": "nowrap",
+  "overflow": "visible/visible",
+  "textOverflow": "clip",
+  "textRight": 787.27,
+  "cellRight": 828.02,
+  "clipped": false,
+  "wrapped": false,
+  "heads": [
+   {
+    "t": "Season",
+    "w": 73.89,
+    "sw": 74,
+    "cw": 74
+   },
+   {
+    "t": "Round (as recorded)",
+    "w": 167.13,
+    "sw": 167,
+    "cw": 167
+   },
+   {
+    "t": "Player",
+    "w": 144,
+    "sw": 144,
+    "cw": 144
+   },
+   {
+    "t": "Club",
+    "w": 132,
+    "sw": 132,
+    "cw": 132
+   },
+   {
+    "t": "Opponent",
+    "w": 135,
+    "sw": 135,
+    "cw": 135
+   },
+   {
+    "t": "What happened",
+    "w": 160,
+    "sw": 160,
+    "cw": 160
+   },
+   {
+    "t": "Match",
+    "w": 109,
+    "sw": 109,
+    "cw": 109
+   }
+  ]
+ },
+ "dark|760": {
+  "text": "What happened",
+  "cellWidth": 160,
+  "cellHeight": 34.5,
+  "textWidth": 107.25,
+  "padL": 12,
+  "padR": 12,
+  "contentWidth": 136,
+  "scrollWidth": 160,
+  "clientWidth": 160,
+  "whiteSpace": "nowrap",
+  "overflow": "visible/visible",
+  "textOverflow": "clip",
+  "textRight": 787.27,
+  "cellRight": 828.02,
+  "clipped": false,
+  "wrapped": false,
+  "heads": [
+   {
+    "t": "Season",
+    "w": 73.89,
+    "sw": 74,
+    "cw": 74
+   },
+   {
+    "t": "Round (as recorded)",
+    "w": 167.13,
+    "sw": 167,
+    "cw": 167
+   },
+   {
+    "t": "Player",
+    "w": 144,
+    "sw": 144,
+    "cw": 144
+   },
+   {
+    "t": "Club",
+    "w": 132,
+    "sw": 132,
+    "cw": 132
+   },
+   {
+    "t": "Opponent",
+    "w": 135,
+    "sw": 135,
+    "cw": 135
+   },
+   {
+    "t": "What happened",
+    "w": 160,
+    "sw": 160,
+    "cw": 160
+   },
+   {
+    "t": "Match",
+    "w": 109,
+    "sw": 109,
+    "cw": 109
+   }
+  ]
+ }
+}

@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-import type { Browser, BrowserContext, Page } from '@playwright/test';
+import type { Browser, BrowserContext, ElementHandle, Page } from '@playwright/test';
 
 import { clean, closest, findAll, findFirst, hasClass, parseHtml, textOf, type HNode } from '../site-design-parity/html';
 import { NORMALISE, type ColDef, type P4Spec, type ReadOpts } from '../site-design-parity/p4-spec';
@@ -306,17 +306,121 @@ export async function readConfiguredPlaceholders(page: Page): Promise<Configured
 
 export type PlaceholderFit = {
   where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number;
+  /** F-M7-01 (plan 15.13j-15.13l): the rendered text area in CSS px (the user-agent placeholder and inner-editor boxes, read through CDP,
+   * the smaller of the two); NaN when it could not be read, which fails every non-transparent row (fail closed, R19-388-01). */
+  textArea: number;
+  /** `textArea - textWidth` in CSS px, unrounded; negative when the text is cut; NaN when the text area is unknown. */
+  margin: number;
+  /** `contentWidth - textWidth`: the pre-F-M7-01 reading, kept as a record only (it ignored the space Chromium keeps for the hidden clear button). */
+  contentMargin: number;
   fits: boolean; transparent: boolean;
 };
 
+/** R16-388-04: the clearance, in CSS px, a placeholder string must keep between its measured text and the field's rendered text area (rendering slack). */
+export const PLACEHOLDER_MIN_MARGIN = 4;
+
 /**
- * Each visible placeholder input measured with its `::placeholder` font against its content box: the page's SearchBox input once per
+ * F-M7-01 (AFLDB-ISSUE-388 P5, owner 14 Dec 2026 "Option 1", plan 15.13j-15.13l): the judgement of one placeholder string. The margin and the fit are
+ * taken against the RENDERED text area, never the content box: an empty `input[type="search"]` in Chromium keeps its hidden clear button
+ * (`::-webkit-search-cancel-button`, 11-12 px plus 4 px of margins) in layout, so the text area was 15-16 px narrower than the content box and
+ * the content-box margin passed strings that were visibly cut (Stats Desk 360: content margin 9, text-area margin -6). An unknown text area
+ * (NaN) never fits unless the placeholder is transparent.
+ */
+export function placeholderFit(textWidth: number, textArea: number, contentWidth: number, transparent: boolean): { margin: number; contentMargin: number; fits: boolean } {
+  const known = Number.isFinite(textArea);
+  return { margin: known ? textArea - textWidth : Number.NaN, contentMargin: contentWidth - textWidth, fits: transparent || (known && textWidth <= textArea) };
+}
+
+type CdpNode = { backendNodeId: number; localName?: string; nodeName?: string; attributes?: string[]; children?: CdpNode[]; shadowRoots?: CdpNode[]; shadowRootType?: string };
+type CdpSession = Awaited<ReturnType<BrowserContext['newCDPSession']>>;
+
+/** The content-quad width (CSS px) of a box-model quad `[x1,y1,x2,y2,x3,y3,x4,y4]`; never the integer `BoxModel.width` (R19-388-03). */
+const quadWidth = (q: number[]): number => Math.max(q[0], q[2], q[4], q[6]) - Math.min(q[0], q[2], q[4], q[6]);
+
+/**
+ * F-M7-01: the rendered text area of the input tagged `data-p5-ph="<k>"`, read through CDP from its user-agent shadow tree (port of the kit's
+ * `ph-probe.cjs` cdpRead, N1 return `128`): `DOM.describeNode` with `pierce` reaches `div#placeholder` (pseudo `-webkit-input-placeholder`) and the
+ * inner editor (the element child of `div#editing-view-port`, or `#inner-editor`); the text area is the smaller content-quad width. The field must be
+ * empty with a placeholder shown when this runs (the caller pins both). NaN on any failure.
+ */
+async function placeholderTextArea(cdp: CdpSession, k: number): Promise<number> {
+  try {
+    const ev = (await cdp.send('Runtime.evaluate', { expression: `document.querySelector('input[data-p5-ph="${k}"]')` })) as { result?: { objectId?: string } };
+    const objectId = ev.result?.objectId;
+    if (!objectId) return Number.NaN;
+    const { node } = (await cdp.send('DOM.describeNode', { objectId, pierce: true, depth: -1 })) as { node: CdpNode };
+    const ua: Array<{ id: number; name: string; parent: number | null; attrs: Record<string, string> }> = [];
+    const walk = (n: CdpNode, shadow: string | null, parent: number | null): void => {
+      const attrs: Record<string, string> = {};
+      const at = n.attributes ?? [];
+      for (let i = 0; i + 1 < at.length; i += 2) attrs[at[i]] = at[i + 1];
+      if (shadow === 'user-agent') ua.push({ id: n.backendNodeId, name: n.localName || n.nodeName || '', parent, attrs });
+      for (const r of n.shadowRoots ?? []) walk(r, r.shadowRootType ?? 'shadow', n.backendNodeId);
+      for (const c of n.children ?? []) walk(c, shadow, n.backendNodeId);
+    };
+    walk(node, null, null);
+    const view = ua.find((n) => n.attrs.id === 'editing-view-port');
+    const inner = ua.find((n) => n.attrs.id === 'inner-editor') ?? (view ? ua.find((n) => n.parent === view.id && n.name !== '#text') : undefined);
+    const ph = ua.find((n) => n.attrs.id === 'placeholder' || n.attrs.pseudo === '-webkit-input-placeholder');
+    if (!inner || !ph) return Number.NaN;
+    const width = async (id: number): Promise<number> => {
+      const { model } = (await cdp.send('DOM.getBoxModel', { backendNodeId: id })) as { model: { content: number[] } };
+      return quadWidth(model.content);
+    };
+    return Math.min(await width(ph.id), await width(inner.id));
+  } catch {
+    return Number.NaN;
+  }
+}
+
+/**
+ * Each visible placeholder input measured with its `::placeholder` font against its RENDERED TEXT AREA (F-M7-01): the page's SearchBox input once per
  * configured string (the placeholder is set and restored inside one synchronous evaluate, so React never re-renders in between), every
  * other input with its own placeholder. A fully transparent `::placeholder` (Club Archive's phone header, whose label carries the words)
  * is reported as `transparent` and counts as fitting, exactly as the P2 header check accepts it.
+ *
+ * How it is measured. `textArea`: per input, once, through CDP (`placeholderTextArea`) with the field momentarily empty and a non-empty placeholder
+ * pinned (the value and placeholder are set without events and restored at once, so React state is untouched); the text area does not depend on
+ * the placeholder string. `textWidth` is `canvas.measureText(text).width` in the computed `::placeholder` font (`font-style font-weight font-size
+ * font-family`, after the computed `text-transform`) PLUS the computed `::placeholder` `letter-spacing` (Chromium resolves it to px, so `-0.02em` at
+ * 12 px reads `-0.24px`) times the number of code points, because CSS adds the spacing after every character and `measureText` is called
+ * without a `letterSpacing` of its own. `margin` and `fits` come from `placeholderFit` (text area); `contentMargin` (content box) is a record only.
+ * Worked example (N1, Stats Desk `/search` at 360 on the Y' build, the widest AFL string 317 px): content box 326 px (content margin 9, the old
+ * false pass), text area 311 px with the hidden clear button in layout (margin -6: cut, red), 326 px once the F-M7-01 rule removes it (margin 9: green).
  */
 export async function measurePlaceholders(page: Page, configured: string[]): Promise<PlaceholderFit[]> {
-  return page.evaluate((cfg: string[]) => {
+  const count = await page.evaluate(() => {
+    const inputs = Array.from(document.querySelectorAll('input[placeholder]'))
+      .filter((el) => el.getClientRects().length > 0 && (el as HTMLInputElement).type !== 'hidden') as HTMLInputElement[];
+    inputs.forEach((el, k) => {
+      el.setAttribute('data-p5-ph', String(k));
+      el.setAttribute('data-p5-ph-v', el.value);
+      el.setAttribute('data-p5-ph-p', el.placeholder);
+      el.value = '';
+      if (!el.placeholder) el.placeholder = 'x';
+    });
+    return inputs.length;
+  });
+  const areas: number[] = [];
+  let cdp: CdpSession | null = null;
+  try {
+    cdp = await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable');
+    await cdp.send('DOM.getDocument', { depth: 0 });
+  } catch {
+    cdp = null;
+  }
+  for (let k = 0; k < count; k += 1) areas.push(cdp ? await placeholderTextArea(cdp, k) : Number.NaN);
+  if (cdp) await cdp.detach().catch(() => undefined);
+  await page.evaluate(() => {
+    for (const el of Array.from(document.querySelectorAll('input[data-p5-ph]')) as HTMLInputElement[]) {
+      el.value = el.getAttribute('data-p5-ph-v') ?? '';
+      el.placeholder = el.getAttribute('data-p5-ph-p') ?? '';
+      el.removeAttribute('data-p5-ph-v');
+      el.removeAttribute('data-p5-ph-p');
+    }
+  });
+  return page.evaluate(({ cfg, areas: textAreas }: { cfg: string[]; areas: number[] }) => {
     const canvas = document.createElement('canvas').getContext('2d');
     const alphaOf = (color: string): number | null => {
       const c = color.trim().toLowerCase();
@@ -326,10 +430,13 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
       const legacy = /^rgba\(\s*[^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/.exec(c);
       return legacy ? parseFloat(legacy[1]) / (legacy[2] ? 100 : 1) : null;
     };
-    const out: Array<{ where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number; fits: boolean; transparent: boolean }> = [];
-    const inputs = Array.from(document.querySelectorAll('input[placeholder]'))
-      .filter((el) => el.getClientRects().length > 0 && (el as HTMLInputElement).type !== 'hidden') as HTMLInputElement[];
+    const out: Array<{ where: 'search-box' | 'header' | 'page'; name: string; shown: boolean; text: string; textWidth: number; contentWidth: number; textArea: number; margin: number; contentMargin: number; fits: boolean; transparent: boolean }> = [];
+    const inputs = (Array.from(document.querySelectorAll('input[data-p5-ph]')) as HTMLInputElement[])
+      .sort((a, b) => Number(a.getAttribute('data-p5-ph')) - Number(b.getAttribute('data-p5-ph')));
     for (const input of inputs) {
+      const k = Number(input.getAttribute('data-p5-ph'));
+      const raw = textAreas[k];
+      const textArea = typeof raw === 'number' && Number.isFinite(raw) ? raw : Number.NaN;
       const original = input.placeholder;
       const box = input.name === 'q' && input.closest('main#main') !== null && input.closest('form.search-form') !== null;
       const header = input.closest('[data-ds-search]') !== null || input.closest('header') !== null;
@@ -346,15 +453,36 @@ export async function measurePlaceholders(page: Page, configured: string[]): Pro
         const spacing = ph.letterSpacing === 'normal' ? 0 : parseFloat(ph.letterSpacing) || 0;
         const textWidth = (canvas?.measureText(text).width ?? 0) + spacing * Array.from(text).length;
         const transparent = alphaOf(ph.color) === 0;
+        // placeholderFit, inlined (this runs in the page): margin and fit against the text area, content margin kept as a record
+        const known = Number.isFinite(textArea);
         out.push({
-          where: box ? 'search-box' : header ? 'header' : 'page', name: input.name, shown: s === original, text, textWidth, contentWidth,
-          fits: textWidth <= contentWidth || transparent, transparent,
+          where: box ? 'search-box' : header ? 'header' : 'page', name: input.name, shown: s === original, text, textWidth, contentWidth, textArea,
+          margin: known ? textArea - textWidth : Number.NaN, contentMargin: contentWidth - textWidth, fits: transparent || (known && textWidth <= textArea), transparent,
         });
       }
       input.placeholder = original;
+      input.removeAttribute('data-p5-ph');
     }
     return out;
-  }, configured);
+  }, { cfg: configured, areas });
+}
+
+/**
+ * R16-388-04 (hard, I2-B), for the 360 and 390 readings: every search-box and header placeholder string keeps `PLACEHOLDER_MIN_MARGIN` px of its
+ * RENDERED TEXT AREA (F-M7-01) or is fully transparent; an unknown text area (NaN margin) is a problem. Other inputs (`where: 'page'`, e.g. the
+ * Home and filter forms) are read by the `fits` check, which is also taken against the text area. An empty list passes. Red on the Y' `67f42a15`
+ * builds (N1, text area: Stats Desk page field -6 px at 360 and -1.59 at 501; Club Archive -4.08 at 360, -8 at 550, -6.87 at 681; Footy Record header
+ * -8.11 at 360 and 1.94 at 761), green once the F-M7-01 rules are served (provisional N1: 9, 11.92 and 7.89 at 360).
+ */
+export function placeholderMarginProblems(fits: PlaceholderFit[], min: number = PLACEHOLDER_MIN_MARGIN): string[] {
+  return fits.filter((f) => f.where !== 'page' && !f.transparent && !(f.margin >= min))
+    .map((f) => `${f.where}${f.shown ? '' : ' (configured, not shown)'} "${f.text}": margin ${f.margin.toFixed(2)}px (${f.textWidth.toFixed(2)}px of a ${f.textArea.toFixed(2)}px text area; content box ${f.contentWidth.toFixed(2)}px), need ${min}px`);
+}
+
+/** The smallest margin over the search-box and header strings that are not transparent, or null when there is none (a record field, not an assertion). */
+export function placeholderMinMargin(fits: PlaceholderFit[]): number | null {
+  const m = fits.filter((f) => f.where !== 'page' && !f.transparent).map((f) => f.margin);
+  return m.length > 0 ? Math.min(...m) : null;
 }
 
 /**
@@ -442,4 +570,80 @@ export function shellProblems(want: ShellBoxes, got: ShellBoxes, viewportHeight:
     if (delta.length > 0) out.push(`${key}: ${delta.join(', ')}`);
   }
   return out;
+}
+
+// --- O-6 / O-1 (amendments 15.13, 15.13a R15-388-01 and R15-388-03): the Stats Desk pin rule at phone widths -------------------------
+
+/**
+ * The scroll regions of the page: every `[data-ds-scroll]` element and, on Stats Desk only (`withNl`), every `.ds-p5-nl .table-wrap` (the reused
+ * Classic NL answer tables, R15-388-01) that neither lies inside nor holds a `[data-ds-scroll]`. Document order, `[data-ds-scroll]` first. The
+ * caller owns the returned handles for the life of the page.
+ */
+export async function readRegionHandles(page: Page, withNl: boolean): Promise<Array<ElementHandle<Element>>> {
+  const list = await page.evaluateHandle((nl: boolean) => {
+    const ds = Array.from(document.querySelectorAll('[data-ds-scroll]'));
+    const wraps = nl ? Array.from(document.querySelectorAll('.ds-p5-nl .table-wrap')).filter((w) => !ds.some((r) => r === w || r.contains(w) || w.contains(r))) : [];
+    return [...ds, ...wraps];
+  }, withNl);
+  const out: Array<ElementHandle<Element>> = [];
+  for (const [, handle] of await list.getProperties()) {
+    const el = handle.asElement();
+    if (el) out.push(el);
+  }
+  return out;
+}
+
+export type PinCensus = {
+  kind: 'ds' | 'nl'; table: string; bodyRows: number; hasHead: boolean; headPinned: boolean; bodyPinned: number; pinned: number; expected: number;
+  /** I2-B (R16-388-06): the distinct 0-based cell indexes of the identity cells (a `[data-ds-scroll]` region: 0; an NL region: where its body rows hold `td.wide`; none when no row has one). */
+  identityIndexes: number[];
+};
+
+/**
+ * Runs in the page on one region. A pinned cell is sticky with a non-auto `left` (as `readPinGeometry`). `expected` is the body rows plus the head
+ * corner (R15-388-03 (1): pinned count = rows + 1).
+ *
+ * I2-B (R16-388-06): the owner exception for the Season-first NL table is gone (the `exception` flag is removed). The identity cell of a body row is the
+ * row's first cell in a `[data-ds-scroll]` region and the row's `td.wide` in an NL region (any index: the after-siren table has it third); the head cell
+ * over it is the head row's cell at the same index, so a head `th` is judged at the index the body rows hold their identity, never at an assumed one.
+ * Self-contained: Playwright serialises it.
+ */
+export const readPinCensus = (el: Element): PinCensus => {
+  const kind = el.matches('[data-ds-scroll]') ? 'ds' : 'nl';
+  const holder = el.closest('[data-ds-table]') ?? el.querySelector('[data-ds-table]');
+  const table = holder?.getAttribute('data-ds-table') ?? (kind === 'nl' ? 'nl-answer' : '');
+  const t = el.querySelector('table');
+  const stickyLeft = (c: Element): boolean => {
+    const cs = getComputedStyle(c);
+    return cs.position === 'sticky' && cs.left !== 'auto';
+  };
+  const headRows = t && t.tHead ? Array.from(t.tHead.rows) : [];
+  const head = headRows.length > 0 ? headRows[headRows.length - 1] : null;
+  const body = t ? Array.from(t.tBodies).flatMap((b) => Array.from(b.rows)) : [];
+  const identityOf = (r: HTMLTableRowElement): HTMLTableCellElement | null => (kind === 'nl' ? (Array.from(r.cells).find((c) => c.matches('td.wide')) ?? null) : (r.cells[0] ?? null));
+  const identity = body.map(identityOf);
+  const identityIndexes = Array.from(new Set(identity.filter((c): c is HTMLTableCellElement => c !== null).map((c) => c.cellIndex))).sort((a, b) => a - b);
+  const headIndexes = identityIndexes.length > 0 ? identityIndexes : [0];
+  const pinned = Array.from(el.querySelectorAll('th,td')).filter(stickyLeft).length;
+  return {
+    kind, table, bodyRows: body.length, hasHead: head !== null,
+    headPinned: head !== null && headIndexes.every((i) => head.cells[i] !== undefined && stickyLeft(head.cells[i])),
+    bodyPinned: identity.filter((c) => c !== null && stickyLeft(c)).length, pinned, expected: body.length + (head ? 1 : 0), identityIndexes,
+  };
+};
+
+/**
+ * Stats Desk's hard expectation, keyed on the page's real viewport width (R15-388-03 (1), R16-388-06): at 760 or less a wide region has a pinned head cell over its
+ * identity column and a pinned identity cell in every body row (pinned count = body rows + 1, never 0), and an NL table with no `td.wide` in any body row FAILS (the
+ * former Season-first exception no longer applies); at 761 or more it holds no sticky-left cell. An empty list passes.
+ */
+export function pinRuleProblems(c: PinCensus, viewportWidth: number): string[] {
+  if (viewportWidth > 760) return c.pinned > 0 ? [`${c.pinned} sticky-left cell(s) at ${viewportWidth}, where the O-1 rule does not apply (expected 0)`] : [];
+  const problems: string[] = [];
+  if (c.kind === 'nl' && c.bodyRows > 0 && c.identityIndexes.length === 0) problems.push('no body row holds a td.wide identity cell, so nothing can be pinned (R16-388-06: no pinned td.wide is a failure)');
+  if (c.identityIndexes.length > 1) problems.push(`the identity cells sit at more than one index (${c.identityIndexes.join(', ')}); the head cell cannot be matched to one`);
+  if (c.hasHead && !c.headPinned) problems.push('the head cell over the identity column is not pinned');
+  if (c.bodyPinned !== c.bodyRows) problems.push(`${c.bodyPinned} of ${c.bodyRows} body rows have a pinned identity cell (the first cell, or the td.wide of an NL table)`);
+  if (c.pinned !== c.expected) problems.push(`${c.pinned} pinned cells, expected ${c.expected} (body rows + the head corner)`);
+  return problems;
 }

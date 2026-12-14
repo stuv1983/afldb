@@ -12,6 +12,13 @@ import {
 } from '@/components/site-design/stats-desk/pages/sd-p5-parts';
 import { clubPath, formatDate, formatNumber, formatSpan, NOT_RECORDED, playerPath } from '@/lib/format';
 
+/**
+ * The note both comparison tables carry (V-CA-04, ISSUE-388 P5 visual review FIX-4). The Leader column prints `—` for a tie and for a
+ * figure that cannot be compared (`leader()` in `src/app/players/compare/page.tsx`, unchanged), and the site footer says `—` means not
+ * collected; this sentence says what the mark means in this column. It is the same in all three designs and never calls the mark a "dash".
+ */
+const LEADER_NOTE = '— under Leader means neither player leads: the two figures are level, or cannot be compared.';
+
 /** The two pickers with their `a` and `b` fields and the `rel` and `basis` carried as hidden inputs (Classic's form). */
 export function CompareForm({ aPlayer, bPlayer, rel, basis }: Pick<PlayersCompareDesignProps, 'aPlayer' | 'bPlayer' | 'rel' | 'basis'>) {
   return (
@@ -131,6 +138,7 @@ export function CompareBody(p: PlayersCompareComparisonProps) {
         <P5Table
           tableName="career"
           ariaLabel="Career measures, side by side"
+          caption={LEADER_NOTE}
           head={<><P5Th>Measure</P5Th><P5Th end>{aPlayer.displayName}</P5Th><P5Th end>{bPlayer.displayName}</P5Th><P5Th>Leader</P5Th></>}
         >
           {p.careerRows.map((row) => (
@@ -159,6 +167,7 @@ export function CompareBody(p: PlayersCompareComparisonProps) {
           <P5Table
             tableName="statistics"
             ariaLabel="Statistics, side by side"
+            caption={LEADER_NOTE}
             head={<><P5Th>Statistic</P5Th><P5Th end>{aPlayer.displayName}</P5Th><P5Th end>{bPlayer.displayName}</P5Th><P5Th>Leader</P5Th></>}
           >
             {p.statRows.map((row) => (

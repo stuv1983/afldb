@@ -1,0 +1,237 @@
+{
+ "note": "R19-388-04 on the BUILT CSS (.next/static/css, host helper builtcss-n3.cjs): occurrences of -webkit-search-cancel-button per build. Each rule text is the minified rule. standalone = one selector, ending ::-webkit-search-cancel-button, block exactly display:none, nesting depth 0.",
+ "FINDING": "The cand (Classic) build ships the same five CSS files as sd, fr and ca (identical file names and sizes): the three design stylesheets are compiled into every build (the declared css-bytes growth, R13-388-08), so the cand count is 3, not 0 as the brief and 15.13k expect. The base build (0c75e90b, before P5) holds 0.",
+ "builds": {
+  "sd": {
+   "dir": "afldb-i388-p5-sd-20261214T0222Z/repo/.next/static/css",
+   "files": [
+    {
+     "file": "228ebec1e5911bfb.css",
+     "bytes": 81276,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-stats-desk[data-site-design=stats-desk] .ds-page[data-ds-page=search] .ds-p5-searchbox form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "d9b6e9f2e3739f60.css",
+     "bytes": 80164,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-fr-search-row input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "fbfdf3bba41fe962.css",
+     "bytes": 72238,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page=search] .ds-ca-enquiry form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    }
+   ],
+   "total": 3,
+   "problems": [],
+   "cssFiles": 5
+  },
+  "fr": {
+   "dir": "afldb-i388-p5-fr-20261214T0222Z/repo/.next/static/css",
+   "files": [
+    {
+     "file": "228ebec1e5911bfb.css",
+     "bytes": 81276,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-stats-desk[data-site-design=stats-desk] .ds-page[data-ds-page=search] .ds-p5-searchbox form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "d9b6e9f2e3739f60.css",
+     "bytes": 80164,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-fr-search-row input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "fbfdf3bba41fe962.css",
+     "bytes": 72238,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page=search] .ds-ca-enquiry form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    }
+   ],
+   "total": 3,
+   "problems": [],
+   "cssFiles": 5
+  },
+  "ca": {
+   "dir": "afldb-i388-p5-ca-20261214T0222Z/repo/.next/static/css",
+   "files": [
+    {
+     "file": "228ebec1e5911bfb.css",
+     "bytes": 81276,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-stats-desk[data-site-design=stats-desk] .ds-page[data-ds-page=search] .ds-p5-searchbox form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "d9b6e9f2e3739f60.css",
+     "bytes": 80164,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-fr-search-row input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "fbfdf3bba41fe962.css",
+     "bytes": 72238,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page=search] .ds-ca-enquiry form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    }
+   ],
+   "total": 3,
+   "problems": [],
+   "cssFiles": 5
+  },
+  "cand": {
+   "dir": "afldb-i388-p5-cand-20261214T0222Z/repo/.next/static/css",
+   "files": [
+    {
+     "file": "228ebec1e5911bfb.css",
+     "bytes": 81276,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-stats-desk[data-site-design=stats-desk] .ds-page[data-ds-page=search] .ds-p5-searchbox form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "d9b6e9f2e3739f60.css",
+     "bytes": 80164,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-fr-search-row input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    },
+    {
+     "file": "fbfdf3bba41fe962.css",
+     "bytes": 72238,
+     "count": 1,
+     "rules": [
+      {
+       "rule": ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page=search] .ds-ca-enquiry form input[type=search]:placeholder-shown::-webkit-search-cancel-button{display:none}",
+       "selectorCount": 1,
+       "selectorsAllEnd": true,
+       "block": "display:none",
+       "nestingDepth": 0,
+       "ok": true,
+       "standalone": true
+      }
+     ]
+    }
+   ],
+   "total": 3,
+   "problems": [],
+   "cssFiles": 5
+  },
+  "base": {
+   "dir": "afldb-i388-p5-base-20261214T0222Z/repo/.next/static/css",
+   "files": [],
+   "total": 0,
+   "problems": [],
+   "cssFiles": 5
+  }
+ }
+}

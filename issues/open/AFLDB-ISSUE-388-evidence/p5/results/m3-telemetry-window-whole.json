@@ -1,0 +1,23 @@
+{
+ "note": "Whole-history reconcile (R13-388-06, 15.6). The kit's single-ledger search-count reads db-above by exactly the rows of the other ledger; the two-ledger sum equals the DB.",
+ "history_since": "2026-12-13T07:40:06Z",
+ "ledgers": [
+  {"ledger": "kit telemetry-i1 (I1 27 + I2m 14)", "logging": 41, "rscPrefetch": 0},
+  {"ledger": "cand 20261213T0925Z p5/telemetry (M3)", "logging": 154, "rscPrefetch": 40}
+ ],
+ "ledger_total_logging": 195,
+ "db_tagged_total": 195,
+ "kit_single_ledger_read_since_history_start": {"ledgerLogging": 154, "db": 195, "verdict": "db-above", "dbExcess": 41, "explained_by": "telemetry-i1 ledger outside the new cand ledger (41)"},
+ "m3_window": {"since": "2026-12-13T09:25:24Z", "ledgerLogging": 154, "db": 154, "verdict": "equal", "untaggedSince": 0, "healthSince": 0},
+ "check": {"untaggedChildren": 0, "reviews": 0, "feedback": 0, "healthRefs": 0, "referencesToTagged": 0},
+ "grid_solver_audience": {"stored": "public", "updatedAt": "2026-12-10T04:56:41.454Z"},
+ "baseline_before_m3": {"tagged": 41, "at": "2026-12-13T09:24:48Z"},
+ "passes": [
+  {"pass": "e1-html", "planned": 44, "logging": 44, "tagged_db": 44},
+  {"pass": "e1-html-rerun", "planned": 44, "logging": 0, "tagged_db": 0},
+  {"pass": "e1-css-bytes", "planned": 1, "logging": 0, "tagged_db": 0},
+  {"pass": "e1-pw-classic", "planned": 22, "logging": 22, "tagged_db": 22},
+  {"pass": "e1-font", "planned": 88, "logging": 88, "tagged_db": 88},
+  {"pass": "e1-overflow-cand", "planned": 1, "logging": 0, "tagged_db": 0}
+ ]
+}

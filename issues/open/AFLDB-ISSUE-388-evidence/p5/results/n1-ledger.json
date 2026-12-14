@@ -1,0 +1,6449 @@
+{
+ "note": "preserved copy of the N1 pacer ledger (host /mnt/ssd/afldb-i388-p5-kit/telemetry-n1); logging lines 0; autocomplete 104; rsc-prefetch 254 (ledgered apart, no row written)",
+ "lines": 714,
+ "kinds": {
+  "res:autocomplete": 104,
+  "done:": 356,
+  "res:rsc-prefetch": 254
+ },
+ "ports": {
+  "3893": [
+   {
+    "ev": "res",
+    "id": "153865fca87a",
+    "t": 1797212966938,
+    "wallAt": "2026-12-14T01:49:26.938Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "153865fca87a",
+    "status": 200,
+    "at": "2026-12-14T01:49:27.136Z"
+   },
+   {
+    "ev": "res",
+    "id": "18ffc0a3a993",
+    "t": 1797212969438,
+    "wallAt": "2026-12-14T01:49:29.438Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "18ffc0a3a993",
+    "status": 200,
+    "at": "2026-12-14T01:49:29.694Z"
+   },
+   {
+    "ev": "res",
+    "id": "0d9a23802dcc",
+    "t": 1797212980264,
+    "wallAt": "2026-12-14T01:49:40.264Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "0d9a23802dcc",
+    "status": 200,
+    "at": "2026-12-14T01:49:40.398Z"
+   },
+   {
+    "ev": "res",
+    "id": "366637723f96",
+    "t": 1797212982764,
+    "wallAt": "2026-12-14T01:49:42.764Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "366637723f96",
+    "status": 200,
+    "at": "2026-12-14T01:49:43.016Z"
+   },
+   {
+    "ev": "res",
+    "id": "90226bc49332",
+    "t": 1797212993605,
+    "wallAt": "2026-12-14T01:49:53.605Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "90226bc49332",
+    "status": 200,
+    "at": "2026-12-14T01:49:53.753Z"
+   },
+   {
+    "ev": "res",
+    "id": "0616f9492ceb",
+    "t": 1797212996105,
+    "wallAt": "2026-12-14T01:49:56.105Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "0616f9492ceb",
+    "status": 200,
+    "at": "2026-12-14T01:49:56.316Z"
+   },
+   {
+    "ev": "res",
+    "id": "17f44b985d5c",
+    "t": 1797213074670,
+    "wallAt": "2026-12-14T01:51:14.670Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "17f44b985d5c",
+    "status": 200,
+    "at": "2026-12-14T01:51:14.792Z"
+   },
+   {
+    "ev": "res",
+    "id": "8b1ce03b85de",
+    "t": 1797213077170,
+    "wallAt": "2026-12-14T01:51:17.170Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8b1ce03b85de",
+    "status": 200,
+    "at": "2026-12-14T01:51:17.424Z"
+   },
+   {
+    "ev": "res",
+    "id": "2332c2b00a2e",
+    "t": 1797213088025,
+    "wallAt": "2026-12-14T01:51:28.025Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2332c2b00a2e",
+    "status": 200,
+    "at": "2026-12-14T01:51:28.197Z"
+   },
+   {
+    "ev": "res",
+    "id": "e8b79602ccb7",
+    "t": 1797213090525,
+    "wallAt": "2026-12-14T01:51:30.525Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "e8b79602ccb7",
+    "status": 200,
+    "at": "2026-12-14T01:51:30.753Z"
+   },
+   {
+    "ev": "res",
+    "id": "ea5d86f181bb",
+    "t": 1797213101419,
+    "wallAt": "2026-12-14T01:51:41.419Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "ea5d86f181bb",
+    "status": 200,
+    "at": "2026-12-14T01:51:41.649Z"
+   },
+   {
+    "ev": "res",
+    "id": "8e3d27aeb18a",
+    "t": 1797213103919,
+    "wallAt": "2026-12-14T01:51:43.919Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8e3d27aeb18a",
+    "status": 200,
+    "at": "2026-12-14T01:51:44.144Z"
+   },
+   {
+    "ev": "res",
+    "id": "3155caec4ec1",
+    "t": 1797213174850,
+    "wallAt": "2026-12-14T01:52:54.850Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "3155caec4ec1",
+    "status": 0,
+    "at": "2026-12-14T01:52:54.908Z"
+   },
+   {
+    "ev": "res",
+    "id": "f899ed39eded",
+    "t": 1797213177350,
+    "wallAt": "2026-12-14T01:52:57.350Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "f899ed39eded",
+    "status": 200,
+    "at": "2026-12-14T01:52:57.379Z"
+   },
+   {
+    "ev": "res",
+    "id": "a48cf0b34f38",
+    "t": 1797213187394,
+    "wallAt": "2026-12-14T01:53:07.394Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "a48cf0b34f38",
+    "status": 0,
+    "at": "2026-12-14T01:53:07.462Z"
+   },
+   {
+    "ev": "res",
+    "id": "03c6d409592b",
+    "t": 1797213189894,
+    "wallAt": "2026-12-14T01:53:09.894Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "03c6d409592b",
+    "status": 0,
+    "at": "2026-12-14T01:53:09.923Z"
+   },
+   {
+    "ev": "res",
+    "id": "b08d8ffea5da",
+    "t": 1797213199994,
+    "wallAt": "2026-12-14T01:53:19.994Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "b08d8ffea5da",
+    "status": 0,
+    "at": "2026-12-14T01:53:20.037Z"
+   },
+   {
+    "ev": "res",
+    "id": "d45180e98df9",
+    "t": 1797213202494,
+    "wallAt": "2026-12-14T01:53:22.494Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "d45180e98df9",
+    "status": 200,
+    "at": "2026-12-14T01:53:22.524Z"
+   },
+   {
+    "ev": "res",
+    "id": "25e8636b7f62",
+    "t": 1797213212826,
+    "wallAt": "2026-12-14T01:53:32.826Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "25e8636b7f62",
+    "status": 0,
+    "at": "2026-12-14T01:53:32.856Z"
+   },
+   {
+    "ev": "res",
+    "id": "bc74c2ee3d61",
+    "t": 1797213215326,
+    "wallAt": "2026-12-14T01:53:35.326Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "bc74c2ee3d61",
+    "status": 200,
+    "at": "2026-12-14T01:53:35.354Z"
+   },
+   {
+    "ev": "res",
+    "id": "186eaa7318fe",
+    "t": 1797213219176,
+    "wallAt": "2026-12-14T01:53:39.176Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "186eaa7318fe",
+    "status": 0,
+    "at": "2026-12-14T01:53:39.207Z"
+   },
+   {
+    "ev": "res",
+    "id": "e4dbc246b7c8",
+    "t": 1797213221676,
+    "wallAt": "2026-12-14T01:53:41.676Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "e4dbc246b7c8",
+    "status": 200,
+    "at": "2026-12-14T01:53:41.704Z"
+   },
+   {
+    "ev": "res",
+    "id": "7dba1f070972",
+    "t": 1797213225242,
+    "wallAt": "2026-12-14T01:53:45.242Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "7dba1f070972",
+    "status": 0,
+    "at": "2026-12-14T01:53:45.274Z"
+   },
+   {
+    "ev": "res",
+    "id": "6ed23a3cf7fa",
+    "t": 1797213227742,
+    "wallAt": "2026-12-14T01:53:47.742Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "6ed23a3cf7fa",
+    "status": 0,
+    "at": "2026-12-14T01:53:47.761Z"
+   },
+   {
+    "ev": "res",
+    "id": "e477a01d539c",
+    "t": 1797213231328,
+    "wallAt": "2026-12-14T01:53:51.328Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "e477a01d539c",
+    "status": 0,
+    "at": "2026-12-14T01:53:51.384Z"
+   },
+   {
+    "ev": "res",
+    "id": "2fcb01a39949",
+    "t": 1797213233828,
+    "wallAt": "2026-12-14T01:53:53.828Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2fcb01a39949",
+    "status": 200,
+    "at": "2026-12-14T01:53:53.853Z"
+   },
+   {
+    "ev": "res",
+    "id": "4c49f038c9fa",
+    "t": 1797213237330,
+    "wallAt": "2026-12-14T01:53:57.330Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "4c49f038c9fa",
+    "status": 0,
+    "at": "2026-12-14T01:53:57.380Z"
+   },
+   {
+    "ev": "res",
+    "id": "20457e6900a2",
+    "t": 1797213239830,
+    "wallAt": "2026-12-14T01:53:59.830Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "20457e6900a2",
+    "status": 200,
+    "at": "2026-12-14T01:53:59.859Z"
+   },
+   {
+    "ev": "res",
+    "id": "35d82df8b625",
+    "t": 1797213243475,
+    "wallAt": "2026-12-14T01:54:03.475Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "35d82df8b625",
+    "status": 0,
+    "at": "2026-12-14T01:54:03.524Z"
+   },
+   {
+    "ev": "res",
+    "id": "9d166be229c5",
+    "t": 1797213245975,
+    "wallAt": "2026-12-14T01:54:05.975Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "9d166be229c5",
+    "status": 0,
+    "at": "2026-12-14T01:54:05.995Z"
+   },
+   {
+    "ev": "res",
+    "id": "e48b5268833f",
+    "t": 1797213249525,
+    "wallAt": "2026-12-14T01:54:09.525Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "e48b5268833f",
+    "status": 0,
+    "at": "2026-12-14T01:54:09.558Z"
+   },
+   {
+    "ev": "res",
+    "id": "fc35da87dd44",
+    "t": 1797213252025,
+    "wallAt": "2026-12-14T01:54:12.025Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "fc35da87dd44",
+    "status": 200,
+    "at": "2026-12-14T01:54:12.041Z"
+   },
+   {
+    "ev": "res",
+    "id": "15a96eae4180",
+    "t": 1797213255658,
+    "wallAt": "2026-12-14T01:54:15.658Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "15a96eae4180",
+    "status": 0,
+    "at": "2026-12-14T01:54:15.709Z"
+   },
+   {
+    "ev": "res",
+    "id": "2bf7e71d87e1",
+    "t": 1797213258158,
+    "wallAt": "2026-12-14T01:54:18.158Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2bf7e71d87e1",
+    "status": 200,
+    "at": "2026-12-14T01:54:18.180Z"
+   },
+   {
+    "ev": "res",
+    "id": "9eb202faa332",
+    "t": 1797213261792,
+    "wallAt": "2026-12-14T01:54:21.792Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "9eb202faa332",
+    "status": 0,
+    "at": "2026-12-14T01:54:21.842Z"
+   },
+   {
+    "ev": "res",
+    "id": "96e1895aaac6",
+    "t": 1797213264292,
+    "wallAt": "2026-12-14T01:54:24.292Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "96e1895aaac6",
+    "status": 200,
+    "at": "2026-12-14T01:54:24.314Z"
+   },
+   {
+    "ev": "res",
+    "id": "40277fc5e8cd",
+    "t": 1797213267790,
+    "wallAt": "2026-12-14T01:54:27.790Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "40277fc5e8cd",
+    "status": 0,
+    "at": "2026-12-14T01:54:27.840Z"
+   },
+   {
+    "ev": "res",
+    "id": "c3b9fb7bfa50",
+    "t": 1797213270290,
+    "wallAt": "2026-12-14T01:54:30.290Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "c3b9fb7bfa50",
+    "status": 200,
+    "at": "2026-12-14T01:54:30.314Z"
+   },
+   {
+    "ev": "res",
+    "id": "b6d6c8136cec",
+    "t": 1797213273670,
+    "wallAt": "2026-12-14T01:54:33.670Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "b6d6c8136cec",
+    "status": 0,
+    "at": "2026-12-14T01:54:33.704Z"
+   },
+   {
+    "ev": "res",
+    "id": "40c19787a9b3",
+    "t": 1797213276170,
+    "wallAt": "2026-12-14T01:54:36.170Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "40c19787a9b3",
+    "status": 200,
+    "at": "2026-12-14T01:54:36.191Z"
+   },
+   {
+    "ev": "res",
+    "id": "e1b40824306e",
+    "t": 1797213279724,
+    "wallAt": "2026-12-14T01:54:39.724Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "e1b40824306e",
+    "status": 0,
+    "at": "2026-12-14T01:54:39.780Z"
+   },
+   {
+    "ev": "res",
+    "id": "61543ff02088",
+    "t": 1797213282224,
+    "wallAt": "2026-12-14T01:54:42.224Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "61543ff02088",
+    "status": 200,
+    "at": "2026-12-14T01:54:42.252Z"
+   },
+   {
+    "ev": "res",
+    "id": "5887ec3f69e0",
+    "t": 1797213285709,
+    "wallAt": "2026-12-14T01:54:45.709Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "5887ec3f69e0",
+    "status": 0,
+    "at": "2026-12-14T01:54:45.748Z"
+   },
+   {
+    "ev": "res",
+    "id": "61c6dda33876",
+    "t": 1797213288209,
+    "wallAt": "2026-12-14T01:54:48.209Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "61c6dda33876",
+    "status": 200,
+    "at": "2026-12-14T01:54:48.225Z"
+   },
+   {
+    "ev": "res",
+    "id": "bc6717b53ffe",
+    "t": 1797213291740,
+    "wallAt": "2026-12-14T01:54:51.740Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "bc6717b53ffe",
+    "status": 0,
+    "at": "2026-12-14T01:54:51.793Z"
+   },
+   {
+    "ev": "res",
+    "id": "2878b6213337",
+    "t": 1797213294240,
+    "wallAt": "2026-12-14T01:54:54.240Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2878b6213337",
+    "status": 200,
+    "at": "2026-12-14T01:54:54.265Z"
+   },
+   {
+    "ev": "res",
+    "id": "374c7ec6e6d6",
+    "t": 1797213297908,
+    "wallAt": "2026-12-14T01:54:57.908Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "374c7ec6e6d6",
+    "status": 0,
+    "at": "2026-12-14T01:54:57.946Z"
+   },
+   {
+    "ev": "res",
+    "id": "1569a0a56bbc",
+    "t": 1797213300408,
+    "wallAt": "2026-12-14T01:55:00.408Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "1569a0a56bbc",
+    "status": 200,
+    "at": "2026-12-14T01:55:00.439Z"
+   },
+   {
+    "ev": "res",
+    "id": "4c289d09f11c",
+    "t": 1797213304251,
+    "wallAt": "2026-12-14T01:55:04.251Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "4c289d09f11c",
+    "status": 0,
+    "at": "2026-12-14T01:55:04.290Z"
+   },
+   {
+    "ev": "res",
+    "id": "8a429900fccb",
+    "t": 1797213306751,
+    "wallAt": "2026-12-14T01:55:06.751Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8a429900fccb",
+    "status": 200,
+    "at": "2026-12-14T01:55:06.775Z"
+   },
+   {
+    "ev": "res",
+    "id": "9ce0c40fa909",
+    "t": 1797213310652,
+    "wallAt": "2026-12-14T01:55:10.652Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "9ce0c40fa909",
+    "status": 0,
+    "at": "2026-12-14T01:55:10.694Z"
+   },
+   {
+    "ev": "res",
+    "id": "7095a2da26e8",
+    "t": 1797213313152,
+    "wallAt": "2026-12-14T01:55:13.152Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-fr"
+   },
+   {
+    "ev": "done",
+    "id": "7095a2da26e8",
+    "status": 200,
+    "at": "2026-12-14T01:55:13.174Z"
+   },
+   {
+    "ev": "res",
+    "id": "f68aadfa742b",
+    "t": 1797213396032,
+    "wallAt": "2026-12-14T01:56:36.032Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "f68aadfa742b",
+    "status": 200,
+    "at": "2026-12-14T01:56:36.173Z"
+   },
+   {
+    "ev": "res",
+    "id": "ea56cd395078",
+    "t": 1797213398532,
+    "wallAt": "2026-12-14T01:56:38.532Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "ea56cd395078",
+    "status": 200,
+    "at": "2026-12-14T01:56:38.750Z"
+   },
+   {
+    "ev": "res",
+    "id": "50479f232e9f",
+    "t": 1797213409520,
+    "wallAt": "2026-12-14T01:56:49.520Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "50479f232e9f",
+    "status": 200,
+    "at": "2026-12-14T01:56:49.685Z"
+   },
+   {
+    "ev": "res",
+    "id": "ba444735a1a6",
+    "t": 1797213412020,
+    "wallAt": "2026-12-14T01:56:52.020Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "ba444735a1a6",
+    "status": 200,
+    "at": "2026-12-14T01:56:52.270Z"
+   },
+   {
+    "ev": "res",
+    "id": "40a68ace3a97",
+    "t": 1797213422954,
+    "wallAt": "2026-12-14T01:57:02.954Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "40a68ace3a97",
+    "status": 200,
+    "at": "2026-12-14T01:57:03.104Z"
+   },
+   {
+    "ev": "res",
+    "id": "96ca094335c2",
+    "t": 1797213425454,
+    "wallAt": "2026-12-14T01:57:05.454Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "96ca094335c2",
+    "status": 200,
+    "at": "2026-12-14T01:57:05.662Z"
+   },
+   {
+    "ev": "res",
+    "id": "d29792b2d157",
+    "t": 1797213506757,
+    "wallAt": "2026-12-14T01:58:26.757Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "d29792b2d157",
+    "status": 200,
+    "at": "2026-12-14T01:58:26.921Z"
+   },
+   {
+    "ev": "res",
+    "id": "4ad8cb47a1d2",
+    "t": 1797213509257,
+    "wallAt": "2026-12-14T01:58:29.257Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "4ad8cb47a1d2",
+    "status": 200,
+    "at": "2026-12-14T01:58:29.476Z"
+   },
+   {
+    "ev": "res",
+    "id": "0302229703bb",
+    "t": 1797213520072,
+    "wallAt": "2026-12-14T01:58:40.072Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "0302229703bb",
+    "status": 200,
+    "at": "2026-12-14T01:58:40.229Z"
+   },
+   {
+    "ev": "res",
+    "id": "fae959d643b4",
+    "t": 1797213522572,
+    "wallAt": "2026-12-14T01:58:42.572Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "fae959d643b4",
+    "status": 200,
+    "at": "2026-12-14T01:58:42.792Z"
+   },
+   {
+    "ev": "res",
+    "id": "6b1016ea0629",
+    "t": 1797213533379,
+    "wallAt": "2026-12-14T01:58:53.379Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "6b1016ea0629",
+    "status": 200,
+    "at": "2026-12-14T01:58:53.515Z"
+   },
+   {
+    "ev": "res",
+    "id": "9d942b17e8fd",
+    "t": 1797213535879,
+    "wallAt": "2026-12-14T01:58:55.879Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "9d942b17e8fd",
+    "status": 200,
+    "at": "2026-12-14T01:58:56.080Z"
+   },
+   {
+    "ev": "res",
+    "id": "110f0ce33038",
+    "t": 1797213609522,
+    "wallAt": "2026-12-14T02:00:09.522Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "110f0ce33038",
+    "status": 0,
+    "at": "2026-12-14T02:00:09.559Z"
+   },
+   {
+    "ev": "res",
+    "id": "b6c00d774efd",
+    "t": 1797213612022,
+    "wallAt": "2026-12-14T02:00:12.022Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "b6c00d774efd",
+    "status": 200,
+    "at": "2026-12-14T02:00:12.052Z"
+   },
+   {
+    "ev": "res",
+    "id": "edcde14a55c9",
+    "t": 1797213622143,
+    "wallAt": "2026-12-14T02:00:22.143Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "edcde14a55c9",
+    "status": 0,
+    "at": "2026-12-14T02:00:22.179Z"
+   },
+   {
+    "ev": "res",
+    "id": "f63f93782145",
+    "t": 1797213624643,
+    "wallAt": "2026-12-14T02:00:24.643Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "f63f93782145",
+    "status": 0,
+    "at": "2026-12-14T02:00:24.669Z"
+   },
+   {
+    "ev": "res",
+    "id": "2e5e82d28130",
+    "t": 1797213634464,
+    "wallAt": "2026-12-14T02:00:34.464Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2e5e82d28130",
+    "status": 0,
+    "at": "2026-12-14T02:00:34.494Z"
+   },
+   {
+    "ev": "res",
+    "id": "63e25d750f6f",
+    "t": 1797213636964,
+    "wallAt": "2026-12-14T02:00:36.964Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "63e25d750f6f",
+    "status": 200,
+    "at": "2026-12-14T02:00:36.982Z"
+   },
+   {
+    "ev": "res",
+    "id": "66d771ec6d2c",
+    "t": 1797213646982,
+    "wallAt": "2026-12-14T02:00:46.982Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "66d771ec6d2c",
+    "status": 0,
+    "at": "2026-12-14T02:00:47.014Z"
+   },
+   {
+    "ev": "res",
+    "id": "cc2db9779e4a",
+    "t": 1797213649482,
+    "wallAt": "2026-12-14T02:00:49.482Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "cc2db9779e4a",
+    "status": 200,
+    "at": "2026-12-14T02:00:49.508Z"
+   },
+   {
+    "ev": "res",
+    "id": "fc90e9221dc8",
+    "t": 1797213653193,
+    "wallAt": "2026-12-14T02:00:53.193Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "fc90e9221dc8",
+    "status": 0,
+    "at": "2026-12-14T02:00:53.223Z"
+   },
+   {
+    "ev": "res",
+    "id": "846e89439ca7",
+    "t": 1797213655693,
+    "wallAt": "2026-12-14T02:00:55.693Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "846e89439ca7",
+    "status": 200,
+    "at": "2026-12-14T02:00:55.710Z"
+   },
+   {
+    "ev": "res",
+    "id": "68f578a0da55",
+    "t": 1797213659474,
+    "wallAt": "2026-12-14T02:00:59.474Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "68f578a0da55",
+    "status": 0,
+    "at": "2026-12-14T02:00:59.504Z"
+   },
+   {
+    "ev": "res",
+    "id": "8e125dbc8e19",
+    "t": 1797213661974,
+    "wallAt": "2026-12-14T02:01:01.974Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8e125dbc8e19",
+    "status": 200,
+    "at": "2026-12-14T02:01:01.999Z"
+   },
+   {
+    "ev": "res",
+    "id": "708078cf84b1",
+    "t": 1797213665591,
+    "wallAt": "2026-12-14T02:01:05.591Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "708078cf84b1",
+    "status": 0,
+    "at": "2026-12-14T02:01:05.627Z"
+   },
+   {
+    "ev": "res",
+    "id": "2bf218c61b92",
+    "t": 1797213668091,
+    "wallAt": "2026-12-14T02:01:08.091Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2bf218c61b92",
+    "status": 200,
+    "at": "2026-12-14T02:01:08.118Z"
+   },
+   {
+    "ev": "res",
+    "id": "84a2156f82da",
+    "t": 1797213671872,
+    "wallAt": "2026-12-14T02:01:11.872Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "84a2156f82da",
+    "status": 0,
+    "at": "2026-12-14T02:01:11.905Z"
+   },
+   {
+    "ev": "res",
+    "id": "de063b01681b",
+    "t": 1797213674372,
+    "wallAt": "2026-12-14T02:01:14.372Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "de063b01681b",
+    "status": 200,
+    "at": "2026-12-14T02:01:14.398Z"
+   },
+   {
+    "ev": "res",
+    "id": "5b004fc68b03",
+    "t": 1797213678159,
+    "wallAt": "2026-12-14T02:01:18.159Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "5b004fc68b03",
+    "status": 0,
+    "at": "2026-12-14T02:01:18.213Z"
+   },
+   {
+    "ev": "res",
+    "id": "32b674ba7cf1",
+    "t": 1797213680659,
+    "wallAt": "2026-12-14T02:01:20.659Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "32b674ba7cf1",
+    "status": 200,
+    "at": "2026-12-14T02:01:20.688Z"
+   },
+   {
+    "ev": "res",
+    "id": "8478e4ac0a5d",
+    "t": 1797213684591,
+    "wallAt": "2026-12-14T02:01:24.591Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8478e4ac0a5d",
+    "status": 0,
+    "at": "2026-12-14T02:01:24.642Z"
+   },
+   {
+    "ev": "res",
+    "id": "9dead5a5f96f",
+    "t": 1797213687091,
+    "wallAt": "2026-12-14T02:01:27.091Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "9dead5a5f96f",
+    "status": 200,
+    "at": "2026-12-14T02:01:27.120Z"
+   },
+   {
+    "ev": "res",
+    "id": "69b70459a10f",
+    "t": 1797213690924,
+    "wallAt": "2026-12-14T02:01:30.924Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "69b70459a10f",
+    "status": 0,
+    "at": "2026-12-14T02:01:30.975Z"
+   },
+   {
+    "ev": "res",
+    "id": "144d3c74600b",
+    "t": 1797213693424,
+    "wallAt": "2026-12-14T02:01:33.424Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "144d3c74600b",
+    "status": 200,
+    "at": "2026-12-14T02:01:33.452Z"
+   },
+   {
+    "ev": "res",
+    "id": "8589e7d1ebec",
+    "t": 1797213697357,
+    "wallAt": "2026-12-14T02:01:37.357Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8589e7d1ebec",
+    "status": 0,
+    "at": "2026-12-14T02:01:37.414Z"
+   },
+   {
+    "ev": "res",
+    "id": "8271ea5e9a62",
+    "t": 1797213699857,
+    "wallAt": "2026-12-14T02:01:39.857Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "8271ea5e9a62",
+    "status": 200,
+    "at": "2026-12-14T02:01:39.876Z"
+   },
+   {
+    "ev": "res",
+    "id": "2d95a718ff26",
+    "t": 1797213703606,
+    "wallAt": "2026-12-14T02:01:43.606Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "2d95a718ff26",
+    "status": 0,
+    "at": "2026-12-14T02:01:43.637Z"
+   },
+   {
+    "ev": "res",
+    "id": "bb330936a588",
+    "t": 1797213706106,
+    "wallAt": "2026-12-14T02:01:46.106Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "bb330936a588",
+    "status": 200,
+    "at": "2026-12-14T02:01:46.131Z"
+   },
+   {
+    "ev": "res",
+    "id": "65e67eb61541",
+    "t": 1797213709952,
+    "wallAt": "2026-12-14T02:01:49.952Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "65e67eb61541",
+    "status": 0,
+    "at": "2026-12-14T02:01:49.995Z"
+   },
+   {
+    "ev": "res",
+    "id": "ad8dacdc8498",
+    "t": 1797213712452,
+    "wallAt": "2026-12-14T02:01:52.452Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "ad8dacdc8498",
+    "status": 0,
+    "at": "2026-12-14T02:01:52.478Z"
+   },
+   {
+    "ev": "res",
+    "id": "5c947c4af3a9",
+    "t": 1797213716187,
+    "wallAt": "2026-12-14T02:01:56.187Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "5c947c4af3a9",
+    "status": 0,
+    "at": "2026-12-14T02:01:56.215Z"
+   },
+   {
+    "ev": "res",
+    "id": "d3ada27af718",
+    "t": 1797213718687,
+    "wallAt": "2026-12-14T02:01:58.687Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "d3ada27af718",
+    "status": 0,
+    "at": "2026-12-14T02:01:58.714Z"
+   },
+   {
+    "ev": "res",
+    "id": "e311c77c0108",
+    "t": 1797213722558,
+    "wallAt": "2026-12-14T02:02:02.558Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "e311c77c0108",
+    "status": 0,
+    "at": "2026-12-14T02:02:02.607Z"
+   },
+   {
+    "ev": "res",
+    "id": "96aab3e519ea",
+    "t": 1797213725058,
+    "wallAt": "2026-12-14T02:02:05.058Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "96aab3e519ea",
+    "status": 200,
+    "at": "2026-12-14T02:02:05.087Z"
+   },
+   {
+    "ev": "res",
+    "id": "fc54f11c7435",
+    "t": 1797213728732,
+    "wallAt": "2026-12-14T02:02:08.732Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "fc54f11c7435",
+    "status": 0,
+    "at": "2026-12-14T02:02:08.762Z"
+   },
+   {
+    "ev": "res",
+    "id": "c5e91e3d7ae6",
+    "t": 1797213731232,
+    "wallAt": "2026-12-14T02:02:11.232Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "c5e91e3d7ae6",
+    "status": 0,
+    "at": "2026-12-14T02:02:11.258Z"
+   },
+   {
+    "ev": "res",
+    "id": "87bbf0eb480d",
+    "t": 1797213734973,
+    "wallAt": "2026-12-14T02:02:14.973Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "87bbf0eb480d",
+    "status": 0,
+    "at": "2026-12-14T02:02:15.022Z"
+   },
+   {
+    "ev": "res",
+    "id": "f19d650e9607",
+    "t": 1797213737473,
+    "wallAt": "2026-12-14T02:02:17.473Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "f19d650e9607",
+    "status": 200,
+    "at": "2026-12-14T02:02:17.491Z"
+   },
+   {
+    "ev": "res",
+    "id": "445833108c09",
+    "t": 1797213741376,
+    "wallAt": "2026-12-14T02:02:21.376Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "445833108c09",
+    "status": 0,
+    "at": "2026-12-14T02:02:21.420Z"
+   },
+   {
+    "ev": "res",
+    "id": "b68521c04d8b",
+    "t": 1797213743876,
+    "wallAt": "2026-12-14T02:02:23.876Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "b68521c04d8b",
+    "status": 200,
+    "at": "2026-12-14T02:02:23.901Z"
+   },
+   {
+    "ev": "res",
+    "id": "a2771610afb8",
+    "t": 1797213747793,
+    "wallAt": "2026-12-14T02:02:27.793Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "a2771610afb8",
+    "status": 0,
+    "at": "2026-12-14T02:02:27.825Z"
+   },
+   {
+    "ev": "res",
+    "id": "1875bc5cb59f",
+    "t": 1797213750293,
+    "wallAt": "2026-12-14T02:02:30.293Z",
+    "port": "3893",
+    "build": "fr",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-fr"
+   },
+   {
+    "ev": "done",
+    "id": "1875bc5cb59f",
+    "status": 200,
+    "at": "2026-12-14T02:02:30.319Z"
+   }
+  ],
+  "3894": [
+   {
+    "ev": "res",
+    "id": "7f7974acca6b",
+    "t": 1797212155319,
+    "wallAt": "2026-12-14T01:35:55.319Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7f7974acca6b",
+    "status": 200,
+    "at": "2026-12-14T01:35:55.525Z"
+   },
+   {
+    "ev": "res",
+    "id": "bcf7b906c625",
+    "t": 1797212157819,
+    "wallAt": "2026-12-14T01:35:57.819Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ab",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "res",
+    "id": "759c03c546ed",
+    "t": 1797212165299,
+    "wallAt": "2026-12-14T01:36:05.299Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "759c03c546ed",
+    "status": 200,
+    "at": "2026-12-14T01:36:05.437Z"
+   },
+   {
+    "ev": "res",
+    "id": "b491a0f1f1c7",
+    "t": 1797212167799,
+    "wallAt": "2026-12-14T01:36:07.799Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ab",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "res",
+    "id": "88ac5d8c00c5",
+    "t": 1797212205165,
+    "wallAt": "2026-12-14T01:36:45.165Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "88ac5d8c00c5",
+    "status": 200,
+    "at": "2026-12-14T01:36:45.361Z"
+   },
+   {
+    "ev": "res",
+    "id": "71aa78e76548",
+    "t": 1797212207665,
+    "wallAt": "2026-12-14T01:36:47.665Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "71aa78e76548",
+    "status": 200,
+    "at": "2026-12-14T01:36:47.913Z"
+   },
+   {
+    "ev": "res",
+    "id": "5f3589f03225",
+    "t": 1797212241097,
+    "wallAt": "2026-12-14T01:37:21.097Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "5f3589f03225",
+    "status": 200,
+    "at": "2026-12-14T01:37:21.292Z"
+   },
+   {
+    "ev": "res",
+    "id": "060c3c85ed85",
+    "t": 1797212243597,
+    "wallAt": "2026-12-14T01:37:23.597Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "060c3c85ed85",
+    "status": 200,
+    "at": "2026-12-14T01:37:23.931Z"
+   },
+   {
+    "ev": "res",
+    "id": "77bc4def1931",
+    "t": 1797212289443,
+    "wallAt": "2026-12-14T01:38:09.443Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "77bc4def1931",
+    "status": 200,
+    "at": "2026-12-14T01:38:09.620Z"
+   },
+   {
+    "ev": "res",
+    "id": "bb312998d7ec",
+    "t": 1797212291943,
+    "wallAt": "2026-12-14T01:38:11.943Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "bb312998d7ec",
+    "status": 200,
+    "at": "2026-12-14T01:38:12.173Z"
+   },
+   {
+    "ev": "res",
+    "id": "99994eeb4e0c",
+    "t": 1797212302326,
+    "wallAt": "2026-12-14T01:38:22.326Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "99994eeb4e0c",
+    "status": 200,
+    "at": "2026-12-14T01:38:22.457Z"
+   },
+   {
+    "ev": "res",
+    "id": "c09792dd059d",
+    "t": 1797212304826,
+    "wallAt": "2026-12-14T01:38:24.826Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c09792dd059d",
+    "status": 200,
+    "at": "2026-12-14T01:38:25.035Z"
+   },
+   {
+    "ev": "res",
+    "id": "2ce8fa4352f9",
+    "t": 1797212315170,
+    "wallAt": "2026-12-14T01:38:35.170Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "2ce8fa4352f9",
+    "status": 200,
+    "at": "2026-12-14T01:38:35.316Z"
+   },
+   {
+    "ev": "res",
+    "id": "6d3806c60a29",
+    "t": 1797212317670,
+    "wallAt": "2026-12-14T01:38:37.670Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6d3806c60a29",
+    "status": 200,
+    "at": "2026-12-14T01:38:37.972Z"
+   },
+   {
+    "ev": "res",
+    "id": "0c5a81f86dc4",
+    "t": 1797212376474,
+    "wallAt": "2026-12-14T01:39:36.474Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "0c5a81f86dc4",
+    "status": 200,
+    "at": "2026-12-14T01:39:36.619Z"
+   },
+   {
+    "ev": "res",
+    "id": "43344b142712",
+    "t": 1797212378974,
+    "wallAt": "2026-12-14T01:39:38.974Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "43344b142712",
+    "status": 200,
+    "at": "2026-12-14T01:39:39.188Z"
+   },
+   {
+    "ev": "res",
+    "id": "75c83c326077",
+    "t": 1797212389336,
+    "wallAt": "2026-12-14T01:39:49.336Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "75c83c326077",
+    "status": 200,
+    "at": "2026-12-14T01:39:49.465Z"
+   },
+   {
+    "ev": "res",
+    "id": "3d1bb4f1fa38",
+    "t": 1797212391836,
+    "wallAt": "2026-12-14T01:39:51.836Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "3d1bb4f1fa38",
+    "status": 200,
+    "at": "2026-12-14T01:39:52.082Z"
+   },
+   {
+    "ev": "res",
+    "id": "166aba2baa9f",
+    "t": 1797212402193,
+    "wallAt": "2026-12-14T01:40:02.193Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "166aba2baa9f",
+    "status": 200,
+    "at": "2026-12-14T01:40:02.314Z"
+   },
+   {
+    "ev": "res",
+    "id": "7af6c7d561fd",
+    "t": 1797212404693,
+    "wallAt": "2026-12-14T01:40:04.693Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7af6c7d561fd",
+    "status": 200,
+    "at": "2026-12-14T01:40:04.902Z"
+   },
+   {
+    "ev": "res",
+    "id": "0394c97e127b",
+    "t": 1797212455941,
+    "wallAt": "2026-12-14T01:40:55.941Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "0394c97e127b",
+    "status": 0,
+    "at": "2026-12-14T01:40:55.983Z"
+   },
+   {
+    "ev": "res",
+    "id": "1eafb08bb22b",
+    "t": 1797212458441,
+    "wallAt": "2026-12-14T01:40:58.441Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "1eafb08bb22b",
+    "status": 200,
+    "at": "2026-12-14T01:40:58.457Z"
+   },
+   {
+    "ev": "res",
+    "id": "719df7e5cb71",
+    "t": 1797212468041,
+    "wallAt": "2026-12-14T01:41:08.041Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "719df7e5cb71",
+    "status": 0,
+    "at": "2026-12-14T01:41:08.077Z"
+   },
+   {
+    "ev": "res",
+    "id": "2a61fc69bee8",
+    "t": 1797212470541,
+    "wallAt": "2026-12-14T01:41:10.541Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "2a61fc69bee8",
+    "status": 200,
+    "at": "2026-12-14T01:41:10.558Z"
+   },
+   {
+    "ev": "res",
+    "id": "fdaec3846825",
+    "t": 1797212480076,
+    "wallAt": "2026-12-14T01:41:20.076Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "fdaec3846825",
+    "status": 0,
+    "at": "2026-12-14T01:41:20.108Z"
+   },
+   {
+    "ev": "res",
+    "id": "f794ab0c25a7",
+    "t": 1797212482576,
+    "wallAt": "2026-12-14T01:41:22.576Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f794ab0c25a7",
+    "status": 200,
+    "at": "2026-12-14T01:41:22.594Z"
+   },
+   {
+    "ev": "res",
+    "id": "c77a2e48479d",
+    "t": 1797212492271,
+    "wallAt": "2026-12-14T01:41:32.271Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c77a2e48479d",
+    "status": 0,
+    "at": "2026-12-14T01:41:32.334Z"
+   },
+   {
+    "ev": "res",
+    "id": "13820b50bceb",
+    "t": 1797212494771,
+    "wallAt": "2026-12-14T01:41:34.771Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "13820b50bceb",
+    "status": 200,
+    "at": "2026-12-14T01:41:34.788Z"
+   },
+   {
+    "ev": "res",
+    "id": "a659701eb430",
+    "t": 1797212498388,
+    "wallAt": "2026-12-14T01:41:38.388Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a659701eb430",
+    "status": 0,
+    "at": "2026-12-14T01:41:38.445Z"
+   },
+   {
+    "ev": "res",
+    "id": "863947133388",
+    "t": 1797212500888,
+    "wallAt": "2026-12-14T01:41:40.888Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "863947133388",
+    "status": 200,
+    "at": "2026-12-14T01:41:40.916Z"
+   },
+   {
+    "ev": "res",
+    "id": "c9d3b012aaee",
+    "t": 1797212504488,
+    "wallAt": "2026-12-14T01:41:44.488Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c9d3b012aaee",
+    "status": 0,
+    "at": "2026-12-14T01:41:44.532Z"
+   },
+   {
+    "ev": "res",
+    "id": "0bafb990ae06",
+    "t": 1797212506988,
+    "wallAt": "2026-12-14T01:41:46.988Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "0bafb990ae06",
+    "status": 0,
+    "at": "2026-12-14T01:41:47.016Z"
+   },
+   {
+    "ev": "res",
+    "id": "6c58f3d0e28c",
+    "t": 1797212510658,
+    "wallAt": "2026-12-14T01:41:50.658Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6c58f3d0e28c",
+    "status": 0,
+    "at": "2026-12-14T01:41:50.689Z"
+   },
+   {
+    "ev": "res",
+    "id": "8927b1f6d994",
+    "t": 1797212513158,
+    "wallAt": "2026-12-14T01:41:53.158Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "8927b1f6d994",
+    "status": 200,
+    "at": "2026-12-14T01:41:53.186Z"
+   },
+   {
+    "ev": "res",
+    "id": "c5d335dcc077",
+    "t": 1797212516659,
+    "wallAt": "2026-12-14T01:41:56.659Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c5d335dcc077",
+    "status": 0,
+    "at": "2026-12-14T01:41:56.711Z"
+   },
+   {
+    "ev": "res",
+    "id": "fae333cbef3c",
+    "t": 1797212519159,
+    "wallAt": "2026-12-14T01:41:59.159Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "fae333cbef3c",
+    "status": 200,
+    "at": "2026-12-14T01:41:59.189Z"
+   },
+   {
+    "ev": "res",
+    "id": "5e6ad13e3198",
+    "t": 1797212522837,
+    "wallAt": "2026-12-14T01:42:02.837Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "5e6ad13e3198",
+    "status": 0,
+    "at": "2026-12-14T01:42:02.894Z"
+   },
+   {
+    "ev": "res",
+    "id": "095d45bf22e6",
+    "t": 1797212525337,
+    "wallAt": "2026-12-14T01:42:05.337Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "095d45bf22e6",
+    "status": 200,
+    "at": "2026-12-14T01:42:05.365Z"
+   },
+   {
+    "ev": "res",
+    "id": "47b8cffad003",
+    "t": 1797212529021,
+    "wallAt": "2026-12-14T01:42:09.021Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "47b8cffad003",
+    "status": 0,
+    "at": "2026-12-14T01:42:09.069Z"
+   },
+   {
+    "ev": "res",
+    "id": "12c05650e0e5",
+    "t": 1797212531521,
+    "wallAt": "2026-12-14T01:42:11.521Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "12c05650e0e5",
+    "status": 200,
+    "at": "2026-12-14T01:42:11.541Z"
+   },
+   {
+    "ev": "res",
+    "id": "bf21e4148695",
+    "t": 1797212535028,
+    "wallAt": "2026-12-14T01:42:15.028Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "bf21e4148695",
+    "status": 0,
+    "at": "2026-12-14T01:42:15.059Z"
+   },
+   {
+    "ev": "res",
+    "id": "c69cd5f719f3",
+    "t": 1797212537528,
+    "wallAt": "2026-12-14T01:42:17.528Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c69cd5f719f3",
+    "status": 200,
+    "at": "2026-12-14T01:42:17.545Z"
+   },
+   {
+    "ev": "res",
+    "id": "d848d839f0c8",
+    "t": 1797212540820,
+    "wallAt": "2026-12-14T01:42:20.820Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d848d839f0c8",
+    "status": 0,
+    "at": "2026-12-14T01:42:20.853Z"
+   },
+   {
+    "ev": "res",
+    "id": "2360ff3c44ea",
+    "t": 1797212543320,
+    "wallAt": "2026-12-14T01:42:23.320Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "2360ff3c44ea",
+    "status": 200,
+    "at": "2026-12-14T01:42:23.337Z"
+   },
+   {
+    "ev": "res",
+    "id": "6903e19dd98a",
+    "t": 1797212546630,
+    "wallAt": "2026-12-14T01:42:26.630Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6903e19dd98a",
+    "status": 0,
+    "at": "2026-12-14T01:42:26.660Z"
+   },
+   {
+    "ev": "res",
+    "id": "d30ca8afcb97",
+    "t": 1797212549130,
+    "wallAt": "2026-12-14T01:42:29.130Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d30ca8afcb97",
+    "status": 200,
+    "at": "2026-12-14T01:42:29.146Z"
+   },
+   {
+    "ev": "res",
+    "id": "169618a823c6",
+    "t": 1797212552590,
+    "wallAt": "2026-12-14T01:42:32.590Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "169618a823c6",
+    "status": 0,
+    "at": "2026-12-14T01:42:32.627Z"
+   },
+   {
+    "ev": "res",
+    "id": "ff7cc329c992",
+    "t": 1797212555090,
+    "wallAt": "2026-12-14T01:42:35.090Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "ff7cc329c992",
+    "status": 200,
+    "at": "2026-12-14T01:42:35.110Z"
+   },
+   {
+    "ev": "res",
+    "id": "7a9a96ce048d",
+    "t": 1797212558556,
+    "wallAt": "2026-12-14T01:42:38.556Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7a9a96ce048d",
+    "status": 0,
+    "at": "2026-12-14T01:42:38.587Z"
+   },
+   {
+    "ev": "res",
+    "id": "6e8a5857f45c",
+    "t": 1797212561056,
+    "wallAt": "2026-12-14T01:42:41.056Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6e8a5857f45c",
+    "status": 200,
+    "at": "2026-12-14T01:42:41.073Z"
+   },
+   {
+    "ev": "res",
+    "id": "32bd6c08e41e",
+    "t": 1797212564589,
+    "wallAt": "2026-12-14T01:42:44.589Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "32bd6c08e41e",
+    "status": 0,
+    "at": "2026-12-14T01:42:44.620Z"
+   },
+   {
+    "ev": "res",
+    "id": "d1bc63b4896b",
+    "t": 1797212567089,
+    "wallAt": "2026-12-14T01:42:47.089Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d1bc63b4896b",
+    "status": 200,
+    "at": "2026-12-14T01:42:47.105Z"
+   },
+   {
+    "ev": "res",
+    "id": "a9d4ef923ec0",
+    "t": 1797212632961,
+    "wallAt": "2026-12-14T01:43:52.961Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a9d4ef923ec0",
+    "status": 200,
+    "at": "2026-12-14T01:43:53.106Z"
+   },
+   {
+    "ev": "res",
+    "id": "7030b219d902",
+    "t": 1797212635461,
+    "wallAt": "2026-12-14T01:43:55.461Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7030b219d902",
+    "status": 200,
+    "at": "2026-12-14T01:43:55.682Z"
+   },
+   {
+    "ev": "res",
+    "id": "f4ef3b1efc1b",
+    "t": 1797212645978,
+    "wallAt": "2026-12-14T01:44:05.978Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f4ef3b1efc1b",
+    "status": 200,
+    "at": "2026-12-14T01:44:06.109Z"
+   },
+   {
+    "ev": "res",
+    "id": "d6c380514746",
+    "t": 1797212648478,
+    "wallAt": "2026-12-14T01:44:08.478Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d6c380514746",
+    "status": 200,
+    "at": "2026-12-14T01:44:08.713Z"
+   },
+   {
+    "ev": "res",
+    "id": "c5443beace19",
+    "t": 1797212658988,
+    "wallAt": "2026-12-14T01:44:18.988Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c5443beace19",
+    "status": 200,
+    "at": "2026-12-14T01:44:19.110Z"
+   },
+   {
+    "ev": "res",
+    "id": "3adfef192454",
+    "t": 1797212661488,
+    "wallAt": "2026-12-14T01:44:21.488Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "3adfef192454",
+    "status": 200,
+    "at": "2026-12-14T01:44:21.696Z"
+   },
+   {
+    "ev": "res",
+    "id": "86adae185f5a",
+    "t": 1797212722572,
+    "wallAt": "2026-12-14T01:45:22.572Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "86adae185f5a",
+    "status": 200,
+    "at": "2026-12-14T01:45:22.690Z"
+   },
+   {
+    "ev": "res",
+    "id": "20f0d526a208",
+    "t": 1797212725072,
+    "wallAt": "2026-12-14T01:45:25.072Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "20f0d526a208",
+    "status": 200,
+    "at": "2026-12-14T01:45:25.277Z"
+   },
+   {
+    "ev": "res",
+    "id": "a58398aa67de",
+    "t": 1797212735535,
+    "wallAt": "2026-12-14T01:45:35.535Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a58398aa67de",
+    "status": 200,
+    "at": "2026-12-14T01:45:35.655Z"
+   },
+   {
+    "ev": "res",
+    "id": "1b32cebcdd70",
+    "t": 1797212738035,
+    "wallAt": "2026-12-14T01:45:38.035Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "1b32cebcdd70",
+    "status": 200,
+    "at": "2026-12-14T01:45:38.236Z"
+   },
+   {
+    "ev": "res",
+    "id": "43631a4fc195",
+    "t": 1797212748485,
+    "wallAt": "2026-12-14T01:45:48.485Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "43631a4fc195",
+    "status": 200,
+    "at": "2026-12-14T01:45:48.604Z"
+   },
+   {
+    "ev": "res",
+    "id": "fc6abd291582",
+    "t": 1797212750985,
+    "wallAt": "2026-12-14T01:45:50.985Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "fc6abd291582",
+    "status": 200,
+    "at": "2026-12-14T01:45:51.186Z"
+   },
+   {
+    "ev": "res",
+    "id": "38d1d0a12a3f",
+    "t": 1797212805126,
+    "wallAt": "2026-12-14T01:46:45.126Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "38d1d0a12a3f",
+    "status": 0,
+    "at": "2026-12-14T01:46:45.169Z"
+   },
+   {
+    "ev": "res",
+    "id": "581627a2ec8f",
+    "t": 1797212807626,
+    "wallAt": "2026-12-14T01:46:47.626Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "581627a2ec8f",
+    "status": 200,
+    "at": "2026-12-14T01:46:47.641Z"
+   },
+   {
+    "ev": "res",
+    "id": "bf28abdcebc3",
+    "t": 1797212817292,
+    "wallAt": "2026-12-14T01:46:57.292Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "bf28abdcebc3",
+    "status": 0,
+    "at": "2026-12-14T01:46:57.322Z"
+   },
+   {
+    "ev": "res",
+    "id": "759a1b09ffb1",
+    "t": 1797212819792,
+    "wallAt": "2026-12-14T01:46:59.792Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "759a1b09ffb1",
+    "status": 0,
+    "at": "2026-12-14T01:46:59.807Z"
+   },
+   {
+    "ev": "res",
+    "id": "f0ba94b42298",
+    "t": 1797212829376,
+    "wallAt": "2026-12-14T01:47:09.376Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f0ba94b42298",
+    "status": 0,
+    "at": "2026-12-14T01:47:09.416Z"
+   },
+   {
+    "ev": "res",
+    "id": "9461bba5cfec",
+    "t": 1797212831876,
+    "wallAt": "2026-12-14T01:47:11.876Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "9461bba5cfec",
+    "status": 200,
+    "at": "2026-12-14T01:47:11.893Z"
+   },
+   {
+    "ev": "res",
+    "id": "a490acaabf87",
+    "t": 1797212853014,
+    "wallAt": "2026-12-14T01:47:33.014Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a490acaabf87",
+    "status": 0,
+    "at": "2026-12-14T01:47:33.171Z"
+   },
+   {
+    "ev": "res",
+    "id": "cf3862e3fb41",
+    "t": 1797212855514,
+    "wallAt": "2026-12-14T01:47:35.514Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "cf3862e3fb41",
+    "status": 200,
+    "at": "2026-12-14T01:47:35.541Z"
+   },
+   {
+    "ev": "res",
+    "id": "82cbb3616d76",
+    "t": 1797212858957,
+    "wallAt": "2026-12-14T01:47:38.957Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "82cbb3616d76",
+    "status": 0,
+    "at": "2026-12-14T01:47:39.000Z"
+   },
+   {
+    "ev": "res",
+    "id": "c00d1de6cf19",
+    "t": 1797212861457,
+    "wallAt": "2026-12-14T01:47:41.457Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c00d1de6cf19",
+    "status": 200,
+    "at": "2026-12-14T01:47:41.478Z"
+   },
+   {
+    "ev": "res",
+    "id": "dd8add26fa54",
+    "t": 1797212864815,
+    "wallAt": "2026-12-14T01:47:44.815Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "dd8add26fa54",
+    "status": 0,
+    "at": "2026-12-14T01:47:44.847Z"
+   },
+   {
+    "ev": "res",
+    "id": "c81fec407cd9",
+    "t": 1797212867315,
+    "wallAt": "2026-12-14T01:47:47.315Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c81fec407cd9",
+    "status": 0,
+    "at": "2026-12-14T01:47:47.337Z"
+   },
+   {
+    "ev": "res",
+    "id": "6188a0a46b86",
+    "t": 1797212870661,
+    "wallAt": "2026-12-14T01:47:50.661Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6188a0a46b86",
+    "status": 0,
+    "at": "2026-12-14T01:47:50.696Z"
+   },
+   {
+    "ev": "res",
+    "id": "be2e94784902",
+    "t": 1797212873161,
+    "wallAt": "2026-12-14T01:47:53.161Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "be2e94784902",
+    "status": 200,
+    "at": "2026-12-14T01:47:53.179Z"
+   },
+   {
+    "ev": "res",
+    "id": "72d2e7492e1f",
+    "t": 1797212946640,
+    "wallAt": "2026-12-14T01:49:06.640Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "72d2e7492e1f",
+    "status": 200,
+    "at": "2026-12-14T01:49:06.870Z"
+   },
+   {
+    "ev": "res",
+    "id": "7ef2e89d0b72",
+    "t": 1797212949140,
+    "wallAt": "2026-12-14T01:49:09.140Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7ef2e89d0b72",
+    "status": 200,
+    "at": "2026-12-14T01:49:09.405Z"
+   },
+   {
+    "ev": "res",
+    "id": "7c28fdbd1da6",
+    "t": 1797212960043,
+    "wallAt": "2026-12-14T01:49:20.043Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7c28fdbd1da6",
+    "status": 200,
+    "at": "2026-12-14T01:49:20.201Z"
+   },
+   {
+    "ev": "res",
+    "id": "65081d75dd21",
+    "t": 1797212962543,
+    "wallAt": "2026-12-14T01:49:22.543Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "65081d75dd21",
+    "status": 200,
+    "at": "2026-12-14T01:49:22.796Z"
+   },
+   {
+    "ev": "res",
+    "id": "f8b3aa5dd575",
+    "t": 1797212973291,
+    "wallAt": "2026-12-14T01:49:33.291Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f8b3aa5dd575",
+    "status": 200,
+    "at": "2026-12-14T01:49:33.438Z"
+   },
+   {
+    "ev": "res",
+    "id": "a19c6735a532",
+    "t": 1797212975791,
+    "wallAt": "2026-12-14T01:49:35.791Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a19c6735a532",
+    "status": 200,
+    "at": "2026-12-14T01:49:36.021Z"
+   },
+   {
+    "ev": "res",
+    "id": "b3847d033574",
+    "t": 1797213037963,
+    "wallAt": "2026-12-14T01:50:37.963Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "b3847d033574",
+    "status": 200,
+    "at": "2026-12-14T01:50:38.130Z"
+   },
+   {
+    "ev": "res",
+    "id": "198ba421c3e5",
+    "t": 1797213040463,
+    "wallAt": "2026-12-14T01:50:40.463Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "198ba421c3e5",
+    "status": 200,
+    "at": "2026-12-14T01:50:40.670Z"
+   },
+   {
+    "ev": "res",
+    "id": "d18e88099bce",
+    "t": 1797213051058,
+    "wallAt": "2026-12-14T01:50:51.058Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d18e88099bce",
+    "status": 200,
+    "at": "2026-12-14T01:50:51.192Z"
+   },
+   {
+    "ev": "res",
+    "id": "e94ab3b72f06",
+    "t": 1797213053558,
+    "wallAt": "2026-12-14T01:50:53.558Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "e94ab3b72f06",
+    "status": 200,
+    "at": "2026-12-14T01:50:53.779Z"
+   },
+   {
+    "ev": "res",
+    "id": "36958618d88d",
+    "t": 1797213064147,
+    "wallAt": "2026-12-14T01:51:04.147Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "36958618d88d",
+    "status": 200,
+    "at": "2026-12-14T01:51:04.294Z"
+   },
+   {
+    "ev": "res",
+    "id": "fd9643ec94f1",
+    "t": 1797213066647,
+    "wallAt": "2026-12-14T01:51:06.647Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "fd9643ec94f1",
+    "status": 200,
+    "at": "2026-12-14T01:51:06.852Z"
+   },
+   {
+    "ev": "res",
+    "id": "2136388ec1f0",
+    "t": 1797213120902,
+    "wallAt": "2026-12-14T01:52:00.902Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "2136388ec1f0",
+    "status": 0,
+    "at": "2026-12-14T01:52:00.981Z"
+   },
+   {
+    "ev": "res",
+    "id": "f929d9523508",
+    "t": 1797213123402,
+    "wallAt": "2026-12-14T01:52:03.402Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f929d9523508",
+    "status": 200,
+    "at": "2026-12-14T01:52:03.435Z"
+   },
+   {
+    "ev": "res",
+    "id": "43b0a60874c1",
+    "t": 1797213133436,
+    "wallAt": "2026-12-14T01:52:13.436Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "43b0a60874c1",
+    "status": 0,
+    "at": "2026-12-14T01:52:13.473Z"
+   },
+   {
+    "ev": "res",
+    "id": "8fb3aeedb508",
+    "t": 1797213135936,
+    "wallAt": "2026-12-14T01:52:15.936Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "8fb3aeedb508",
+    "status": 200,
+    "at": "2026-12-14T01:52:15.962Z"
+   },
+   {
+    "ev": "res",
+    "id": "7612bb190521",
+    "t": 1797213145947,
+    "wallAt": "2026-12-14T01:52:25.947Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7612bb190521",
+    "status": 0,
+    "at": "2026-12-14T01:52:25.990Z"
+   },
+   {
+    "ev": "res",
+    "id": "0fa8c88bb50b",
+    "t": 1797213148447,
+    "wallAt": "2026-12-14T01:52:28.447Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "0fa8c88bb50b",
+    "status": 200,
+    "at": "2026-12-14T01:52:28.472Z"
+   },
+   {
+    "ev": "res",
+    "id": "332d161ac797",
+    "t": 1797213158465,
+    "wallAt": "2026-12-14T01:52:38.465Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "332d161ac797",
+    "status": 0,
+    "at": "2026-12-14T01:52:38.503Z"
+   },
+   {
+    "ev": "res",
+    "id": "ea9f2988a9b5",
+    "t": 1797213160965,
+    "wallAt": "2026-12-14T01:52:40.965Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "ea9f2988a9b5",
+    "status": 200,
+    "at": "2026-12-14T01:52:40.985Z"
+   },
+   {
+    "ev": "res",
+    "id": "c62ff0004822",
+    "t": 1797213164786,
+    "wallAt": "2026-12-14T01:52:44.786Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c62ff0004822",
+    "status": 0,
+    "at": "2026-12-14T01:52:44.825Z"
+   },
+   {
+    "ev": "res",
+    "id": "534164a53f3c",
+    "t": 1797213167286,
+    "wallAt": "2026-12-14T01:52:47.286Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "534164a53f3c",
+    "status": 200,
+    "at": "2026-12-14T01:52:47.309Z"
+   },
+   {
+    "ev": "res",
+    "id": "ff651243ebfa",
+    "t": 1797213170894,
+    "wallAt": "2026-12-14T01:52:50.894Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "ff651243ebfa",
+    "status": 0,
+    "at": "2026-12-14T01:52:50.943Z"
+   },
+   {
+    "ev": "res",
+    "id": "4e2bd8dc4f9e",
+    "t": 1797213173394,
+    "wallAt": "2026-12-14T01:52:53.394Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "4e2bd8dc4f9e",
+    "status": 0,
+    "at": "2026-12-14T01:52:53.409Z"
+   },
+   {
+    "ev": "res",
+    "id": "2a07f406a9f3",
+    "t": 1797213176694,
+    "wallAt": "2026-12-14T01:52:56.694Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "2a07f406a9f3",
+    "status": 0,
+    "at": "2026-12-14T01:52:56.725Z"
+   },
+   {
+    "ev": "res",
+    "id": "a3d6542cff2f",
+    "t": 1797213179194,
+    "wallAt": "2026-12-14T01:52:59.194Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a3d6542cff2f",
+    "status": 200,
+    "at": "2026-12-14T01:52:59.219Z"
+   },
+   {
+    "ev": "res",
+    "id": "c2bdda4be978",
+    "t": 1797213182796,
+    "wallAt": "2026-12-14T01:53:02.796Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c2bdda4be978",
+    "status": 0,
+    "at": "2026-12-14T01:53:02.845Z"
+   },
+   {
+    "ev": "res",
+    "id": "d45962691327",
+    "t": 1797213185296,
+    "wallAt": "2026-12-14T01:53:05.296Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d45962691327",
+    "status": 200,
+    "at": "2026-12-14T01:53:05.325Z"
+   },
+   {
+    "ev": "res",
+    "id": "6cad6364e9db",
+    "t": 1797213188826,
+    "wallAt": "2026-12-14T01:53:08.826Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6cad6364e9db",
+    "status": 0,
+    "at": "2026-12-14T01:53:08.855Z"
+   },
+   {
+    "ev": "res",
+    "id": "9229e91671a9",
+    "t": 1797213191326,
+    "wallAt": "2026-12-14T01:53:11.326Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "9229e91671a9",
+    "status": 200,
+    "at": "2026-12-14T01:53:11.351Z"
+   },
+   {
+    "ev": "res",
+    "id": "046a8196b3d6",
+    "t": 1797213194877,
+    "wallAt": "2026-12-14T01:53:14.877Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "046a8196b3d6",
+    "status": 0,
+    "at": "2026-12-14T01:53:14.916Z"
+   },
+   {
+    "ev": "res",
+    "id": "d4135911370c",
+    "t": 1797213197377,
+    "wallAt": "2026-12-14T01:53:17.377Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d4135911370c",
+    "status": 200,
+    "at": "2026-12-14T01:53:17.394Z"
+   },
+   {
+    "ev": "res",
+    "id": "76da5830006f",
+    "t": 1797213200944,
+    "wallAt": "2026-12-14T01:53:20.944Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "76da5830006f",
+    "status": 0,
+    "at": "2026-12-14T01:53:21.001Z"
+   },
+   {
+    "ev": "res",
+    "id": "550082d5ddc3",
+    "t": 1797213203444,
+    "wallAt": "2026-12-14T01:53:23.444Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "550082d5ddc3",
+    "status": 200,
+    "at": "2026-12-14T01:53:23.471Z"
+   },
+   {
+    "ev": "res",
+    "id": "4d5304662a64",
+    "t": 1797213207009,
+    "wallAt": "2026-12-14T01:53:27.009Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "4d5304662a64",
+    "status": 0,
+    "at": "2026-12-14T01:53:27.058Z"
+   },
+   {
+    "ev": "res",
+    "id": "f17cf87e3c74",
+    "t": 1797213209509,
+    "wallAt": "2026-12-14T01:53:29.509Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f17cf87e3c74",
+    "status": 200,
+    "at": "2026-12-14T01:53:29.534Z"
+   },
+   {
+    "ev": "res",
+    "id": "4a9183ea7425",
+    "t": 1797213213026,
+    "wallAt": "2026-12-14T01:53:33.026Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "4a9183ea7425",
+    "status": 0,
+    "at": "2026-12-14T01:53:33.056Z"
+   },
+   {
+    "ev": "res",
+    "id": "aaab06db9c90",
+    "t": 1797213215526,
+    "wallAt": "2026-12-14T01:53:35.526Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "aaab06db9c90",
+    "status": 200,
+    "at": "2026-12-14T01:53:35.551Z"
+   },
+   {
+    "ev": "res",
+    "id": "a8d4aab42e4f",
+    "t": 1797213219311,
+    "wallAt": "2026-12-14T01:53:39.311Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a8d4aab42e4f",
+    "status": 0,
+    "at": "2026-12-14T01:53:39.341Z"
+   },
+   {
+    "ev": "res",
+    "id": "20bedeea310b",
+    "t": 1797213221811,
+    "wallAt": "2026-12-14T01:53:41.811Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "20bedeea310b",
+    "status": 200,
+    "at": "2026-12-14T01:53:41.837Z"
+   },
+   {
+    "ev": "res",
+    "id": "ca0dbf570fdf",
+    "t": 1797213225593,
+    "wallAt": "2026-12-14T01:53:45.593Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "ca0dbf570fdf",
+    "status": 0,
+    "at": "2026-12-14T01:53:45.644Z"
+   },
+   {
+    "ev": "res",
+    "id": "25f49c110d6e",
+    "t": 1797213228093,
+    "wallAt": "2026-12-14T01:53:48.093Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "25f49c110d6e",
+    "status": 200,
+    "at": "2026-12-14T01:53:48.111Z"
+   },
+   {
+    "ev": "res",
+    "id": "7b520011df6b",
+    "t": 1797213231993,
+    "wallAt": "2026-12-14T01:53:51.993Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "7b520011df6b",
+    "status": 0,
+    "at": "2026-12-14T01:53:52.033Z"
+   },
+   {
+    "ev": "res",
+    "id": "d95f33354329",
+    "t": 1797213234493,
+    "wallAt": "2026-12-14T01:53:54.493Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-sd"
+   },
+   {
+    "ev": "done",
+    "id": "d95f33354329",
+    "status": 200,
+    "at": "2026-12-14T01:53:54.509Z"
+   },
+   {
+    "ev": "res",
+    "id": "3f707dd53e8c",
+    "t": 1797213305555,
+    "wallAt": "2026-12-14T01:55:05.555Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "3f707dd53e8c",
+    "status": 200,
+    "at": "2026-12-14T01:55:05.700Z"
+   },
+   {
+    "ev": "res",
+    "id": "dfb0c6bd533a",
+    "t": 1797213308055,
+    "wallAt": "2026-12-14T01:55:08.055Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "dfb0c6bd533a",
+    "status": 200,
+    "at": "2026-12-14T01:55:08.277Z"
+   },
+   {
+    "ev": "res",
+    "id": "4bbe9ec33b3c",
+    "t": 1797213318914,
+    "wallAt": "2026-12-14T01:55:18.914Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "4bbe9ec33b3c",
+    "status": 200,
+    "at": "2026-12-14T01:55:19.070Z"
+   },
+   {
+    "ev": "res",
+    "id": "bed71bb5527f",
+    "t": 1797213321414,
+    "wallAt": "2026-12-14T01:55:21.414Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "bed71bb5527f",
+    "status": 200,
+    "at": "2026-12-14T01:55:21.659Z"
+   },
+   {
+    "ev": "res",
+    "id": "f6642e764851",
+    "t": 1797213332428,
+    "wallAt": "2026-12-14T01:55:32.428Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f6642e764851",
+    "status": 200,
+    "at": "2026-12-14T01:55:32.574Z"
+   },
+   {
+    "ev": "res",
+    "id": "bc7eaf26272e",
+    "t": 1797213334928,
+    "wallAt": "2026-12-14T01:55:34.928Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "bc7eaf26272e",
+    "status": 200,
+    "at": "2026-12-14T01:55:35.148Z"
+   },
+   {
+    "ev": "res",
+    "id": "a4315dc2acf2",
+    "t": 1797213398790,
+    "wallAt": "2026-12-14T01:56:38.790Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "a4315dc2acf2",
+    "status": 200,
+    "at": "2026-12-14T01:56:38.949Z"
+   },
+   {
+    "ev": "res",
+    "id": "dd699b57005a",
+    "t": 1797213401290,
+    "wallAt": "2026-12-14T01:56:41.290Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "dd699b57005a",
+    "status": 200,
+    "at": "2026-12-14T01:56:41.541Z"
+   },
+   {
+    "ev": "res",
+    "id": "c756d89bcbb6",
+    "t": 1797213412270,
+    "wallAt": "2026-12-14T01:56:52.270Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c756d89bcbb6",
+    "status": 200,
+    "at": "2026-12-14T01:56:52.424Z"
+   },
+   {
+    "ev": "res",
+    "id": "8d2a06aee205",
+    "t": 1797213414770,
+    "wallAt": "2026-12-14T01:56:54.770Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "8d2a06aee205",
+    "status": 200,
+    "at": "2026-12-14T01:56:54.989Z"
+   },
+   {
+    "ev": "res",
+    "id": "9d2f92ad824b",
+    "t": 1797213425626,
+    "wallAt": "2026-12-14T01:57:05.626Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "9d2f92ad824b",
+    "status": 200,
+    "at": "2026-12-14T01:57:05.749Z"
+   },
+   {
+    "ev": "res",
+    "id": "f1bf87b38c2f",
+    "t": 1797213428126,
+    "wallAt": "2026-12-14T01:57:08.126Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f1bf87b38c2f",
+    "status": 200,
+    "at": "2026-12-14T01:57:08.344Z"
+   },
+   {
+    "ev": "res",
+    "id": "53d5cecbb23b",
+    "t": 1797213484601,
+    "wallAt": "2026-12-14T01:58:04.601Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "53d5cecbb23b",
+    "status": 0,
+    "at": "2026-12-14T01:58:04.647Z"
+   },
+   {
+    "ev": "res",
+    "id": "47ae1fd1188e",
+    "t": 1797213487101,
+    "wallAt": "2026-12-14T01:58:07.101Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "47ae1fd1188e",
+    "status": 200,
+    "at": "2026-12-14T01:58:07.129Z"
+   },
+   {
+    "ev": "res",
+    "id": "269b0dd33811",
+    "t": 1797213497117,
+    "wallAt": "2026-12-14T01:58:17.117Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "269b0dd33811",
+    "status": 0,
+    "at": "2026-12-14T01:58:17.155Z"
+   },
+   {
+    "ev": "res",
+    "id": "57996e1feedf",
+    "t": 1797213499617,
+    "wallAt": "2026-12-14T01:58:19.617Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "57996e1feedf",
+    "status": 200,
+    "at": "2026-12-14T01:58:19.632Z"
+   },
+   {
+    "ev": "res",
+    "id": "dfdf75d99467",
+    "t": 1797213509726,
+    "wallAt": "2026-12-14T01:58:29.726Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "dfdf75d99467",
+    "status": 0,
+    "at": "2026-12-14T01:58:29.771Z"
+   },
+   {
+    "ev": "res",
+    "id": "220e82a0a291",
+    "t": 1797213512226,
+    "wallAt": "2026-12-14T01:58:32.226Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "220e82a0a291",
+    "status": 200,
+    "at": "2026-12-14T01:58:32.255Z"
+   },
+   {
+    "ev": "res",
+    "id": "cee6469d9b3a",
+    "t": 1797213522265,
+    "wallAt": "2026-12-14T01:58:42.265Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "cee6469d9b3a",
+    "status": 0,
+    "at": "2026-12-14T01:58:42.319Z"
+   },
+   {
+    "ev": "res",
+    "id": "0a7bfd51a6ae",
+    "t": 1797213524765,
+    "wallAt": "2026-12-14T01:58:44.765Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "0a7bfd51a6ae",
+    "status": 0,
+    "at": "2026-12-14T01:58:44.791Z"
+   },
+   {
+    "ev": "res",
+    "id": "afc933a30829",
+    "t": 1797213528401,
+    "wallAt": "2026-12-14T01:58:48.401Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "afc933a30829",
+    "status": 0,
+    "at": "2026-12-14T01:58:48.432Z"
+   },
+   {
+    "ev": "res",
+    "id": "76a507f36d2b",
+    "t": 1797213530901,
+    "wallAt": "2026-12-14T01:58:50.901Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "76a507f36d2b",
+    "status": 200,
+    "at": "2026-12-14T01:58:50.921Z"
+   },
+   {
+    "ev": "res",
+    "id": "e712913efe99",
+    "t": 1797213534733,
+    "wallAt": "2026-12-14T01:58:54.733Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "e712913efe99",
+    "status": 0,
+    "at": "2026-12-14T01:58:54.763Z"
+   },
+   {
+    "ev": "res",
+    "id": "f8a3f03899e2",
+    "t": 1797213537233,
+    "wallAt": "2026-12-14T01:58:57.233Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f8a3f03899e2",
+    "status": 200,
+    "at": "2026-12-14T01:58:57.259Z"
+   },
+   {
+    "ev": "res",
+    "id": "f8f06270dafe",
+    "t": 1797213540899,
+    "wallAt": "2026-12-14T01:59:00.899Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f8f06270dafe",
+    "status": 0,
+    "at": "2026-12-14T01:59:00.949Z"
+   },
+   {
+    "ev": "res",
+    "id": "6867c64f27d6",
+    "t": 1797213543399,
+    "wallAt": "2026-12-14T01:59:03.399Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6867c64f27d6",
+    "status": 200,
+    "at": "2026-12-14T01:59:03.417Z"
+   },
+   {
+    "ev": "res",
+    "id": "6f30bc6da03f",
+    "t": 1797213547233,
+    "wallAt": "2026-12-14T01:59:07.233Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "6f30bc6da03f",
+    "status": 0,
+    "at": "2026-12-14T01:59:07.266Z"
+   },
+   {
+    "ev": "res",
+    "id": "5b0951ed1ab8",
+    "t": 1797213549733,
+    "wallAt": "2026-12-14T01:59:09.733Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "5b0951ed1ab8",
+    "status": 200,
+    "at": "2026-12-14T01:59:09.758Z"
+   },
+   {
+    "ev": "res",
+    "id": "daf78711af1d",
+    "t": 1797213553467,
+    "wallAt": "2026-12-14T01:59:13.467Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "daf78711af1d",
+    "status": 0,
+    "at": "2026-12-14T01:59:13.514Z"
+   },
+   {
+    "ev": "res",
+    "id": "09cb3458e731",
+    "t": 1797213555967,
+    "wallAt": "2026-12-14T01:59:15.967Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "09cb3458e731",
+    "status": 0,
+    "at": "2026-12-14T01:59:15.992Z"
+   },
+   {
+    "ev": "res",
+    "id": "0dd4c7f3a35f",
+    "t": 1797213559751,
+    "wallAt": "2026-12-14T01:59:19.751Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "0dd4c7f3a35f",
+    "status": 0,
+    "at": "2026-12-14T01:59:19.780Z"
+   },
+   {
+    "ev": "res",
+    "id": "8dc1bcd5b970",
+    "t": 1797213562251,
+    "wallAt": "2026-12-14T01:59:22.251Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "8dc1bcd5b970",
+    "status": 200,
+    "at": "2026-12-14T01:59:22.277Z"
+   },
+   {
+    "ev": "res",
+    "id": "f52fc5c7beec",
+    "t": 1797213566032,
+    "wallAt": "2026-12-14T01:59:26.032Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "f52fc5c7beec",
+    "status": 0,
+    "at": "2026-12-14T01:59:26.080Z"
+   },
+   {
+    "ev": "res",
+    "id": "995781f55f3e",
+    "t": 1797213568532,
+    "wallAt": "2026-12-14T01:59:28.532Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "995781f55f3e",
+    "status": 0,
+    "at": "2026-12-14T01:59:28.554Z"
+   },
+   {
+    "ev": "res",
+    "id": "18cecc708144",
+    "t": 1797213572345,
+    "wallAt": "2026-12-14T01:59:32.345Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "18cecc708144",
+    "status": 0,
+    "at": "2026-12-14T01:59:32.376Z"
+   },
+   {
+    "ev": "res",
+    "id": "be430568b406",
+    "t": 1797213574845,
+    "wallAt": "2026-12-14T01:59:34.845Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "be430568b406",
+    "status": 200,
+    "at": "2026-12-14T01:59:34.870Z"
+   },
+   {
+    "ev": "res",
+    "id": "4f883f54947a",
+    "t": 1797213578514,
+    "wallAt": "2026-12-14T01:59:38.514Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "4f883f54947a",
+    "status": 0,
+    "at": "2026-12-14T01:59:38.560Z"
+   },
+   {
+    "ev": "res",
+    "id": "dd36d17b9804",
+    "t": 1797213581014,
+    "wallAt": "2026-12-14T01:59:41.014Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "dd36d17b9804",
+    "status": 200,
+    "at": "2026-12-14T01:59:41.030Z"
+   },
+   {
+    "ev": "res",
+    "id": "48cc4daa162d",
+    "t": 1797213584762,
+    "wallAt": "2026-12-14T01:59:44.762Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "48cc4daa162d",
+    "status": 0,
+    "at": "2026-12-14T01:59:44.794Z"
+   },
+   {
+    "ev": "res",
+    "id": "666c94afa6a7",
+    "t": 1797213587262,
+    "wallAt": "2026-12-14T01:59:47.262Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "666c94afa6a7",
+    "status": 200,
+    "at": "2026-12-14T01:59:47.289Z"
+   },
+   {
+    "ev": "res",
+    "id": "c4e740e5cfb9",
+    "t": 1797213591081,
+    "wallAt": "2026-12-14T01:59:51.081Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "c4e740e5cfb9",
+    "status": 0,
+    "at": "2026-12-14T01:59:51.113Z"
+   },
+   {
+    "ev": "res",
+    "id": "3135229ecfa0",
+    "t": 1797213593581,
+    "wallAt": "2026-12-14T01:59:53.581Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "3135229ecfa0",
+    "status": 200,
+    "at": "2026-12-14T01:59:53.605Z"
+   },
+   {
+    "ev": "res",
+    "id": "cb3c34e4914c",
+    "t": 1797213597311,
+    "wallAt": "2026-12-14T01:59:57.311Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "cb3c34e4914c",
+    "status": 0,
+    "at": "2026-12-14T01:59:57.341Z"
+   },
+   {
+    "ev": "res",
+    "id": "70074bae5856",
+    "t": 1797213599811,
+    "wallAt": "2026-12-14T01:59:59.811Z",
+    "port": "3894",
+    "build": "sd",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-sd"
+   },
+   {
+    "ev": "done",
+    "id": "70074bae5856",
+    "status": 200,
+    "at": "2026-12-14T01:59:59.835Z"
+   }
+  ],
+  "3895": [
+   {
+    "ev": "res",
+    "id": "191891560941",
+    "t": 1797212987235,
+    "wallAt": "2026-12-14T01:49:47.235Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "191891560941",
+    "status": 200,
+    "at": "2026-12-14T01:49:47.468Z"
+   },
+   {
+    "ev": "res",
+    "id": "a96b847ab726",
+    "t": 1797212989735,
+    "wallAt": "2026-12-14T01:49:49.735Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "a96b847ab726",
+    "status": 200,
+    "at": "2026-12-14T01:49:49.993Z"
+   },
+   {
+    "ev": "res",
+    "id": "2b4140b52c59",
+    "t": 1797212999912,
+    "wallAt": "2026-12-14T01:49:59.912Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "2b4140b52c59",
+    "status": 200,
+    "at": "2026-12-14T01:50:00.069Z"
+   },
+   {
+    "ev": "res",
+    "id": "de78d3c2a9c3",
+    "t": 1797213002412,
+    "wallAt": "2026-12-14T01:50:02.412Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "de78d3c2a9c3",
+    "status": 200,
+    "at": "2026-12-14T01:50:02.647Z"
+   },
+   {
+    "ev": "res",
+    "id": "8808033bbef6",
+    "t": 1797213012700,
+    "wallAt": "2026-12-14T01:50:12.700Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "8808033bbef6",
+    "status": 200,
+    "at": "2026-12-14T01:50:12.848Z"
+   },
+   {
+    "ev": "res",
+    "id": "42e8ba8599c8",
+    "t": 1797213015200,
+    "wallAt": "2026-12-14T01:50:15.200Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "42e8ba8599c8",
+    "status": 200,
+    "at": "2026-12-14T01:50:15.423Z"
+   },
+   {
+    "ev": "res",
+    "id": "39017f99dd16",
+    "t": 1797213073789,
+    "wallAt": "2026-12-14T01:51:13.789Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "39017f99dd16",
+    "status": 200,
+    "at": "2026-12-14T01:51:14.037Z"
+   },
+   {
+    "ev": "res",
+    "id": "53973035cae1",
+    "t": 1797213076289,
+    "wallAt": "2026-12-14T01:51:16.289Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "53973035cae1",
+    "status": 200,
+    "at": "2026-12-14T01:51:16.506Z"
+   },
+   {
+    "ev": "res",
+    "id": "827265775c68",
+    "t": 1797213086370,
+    "wallAt": "2026-12-14T01:51:26.370Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "827265775c68",
+    "status": 200,
+    "at": "2026-12-14T01:51:26.498Z"
+   },
+   {
+    "ev": "res",
+    "id": "3387bbccf106",
+    "t": 1797213088870,
+    "wallAt": "2026-12-14T01:51:28.870Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "3387bbccf106",
+    "status": 200,
+    "at": "2026-12-14T01:51:29.085Z"
+   },
+   {
+    "ev": "res",
+    "id": "cdb41d074a24",
+    "t": 1797213099288,
+    "wallAt": "2026-12-14T01:51:39.288Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "cdb41d074a24",
+    "status": 200,
+    "at": "2026-12-14T01:51:39.427Z"
+   },
+   {
+    "ev": "res",
+    "id": "0aeb96c491f2",
+    "t": 1797213101788,
+    "wallAt": "2026-12-14T01:51:41.788Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "0aeb96c491f2",
+    "status": 200,
+    "at": "2026-12-14T01:51:42.018Z"
+   },
+   {
+    "ev": "res",
+    "id": "0f102b5a3a89",
+    "t": 1797213152748,
+    "wallAt": "2026-12-14T01:52:32.748Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "0f102b5a3a89",
+    "status": 0,
+    "at": "2026-12-14T01:52:32.787Z"
+   },
+   {
+    "ev": "res",
+    "id": "70e7abef0e26",
+    "t": 1797213155248,
+    "wallAt": "2026-12-14T01:52:35.248Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "70e7abef0e26",
+    "status": 200,
+    "at": "2026-12-14T01:52:35.278Z"
+   },
+   {
+    "ev": "res",
+    "id": "20c6a7c4ca7d",
+    "t": 1797213164823,
+    "wallAt": "2026-12-14T01:52:44.823Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "20c6a7c4ca7d",
+    "status": 0,
+    "at": "2026-12-14T01:52:44.865Z"
+   },
+   {
+    "ev": "res",
+    "id": "c62ce9ac2e26",
+    "t": 1797213167323,
+    "wallAt": "2026-12-14T01:52:47.323Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "c62ce9ac2e26",
+    "status": 0,
+    "at": "2026-12-14T01:52:47.350Z"
+   },
+   {
+    "ev": "res",
+    "id": "88c21ab2530a",
+    "t": 1797213176697,
+    "wallAt": "2026-12-14T01:52:56.697Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "88c21ab2530a",
+    "status": 0,
+    "at": "2026-12-14T01:52:56.729Z"
+   },
+   {
+    "ev": "res",
+    "id": "9857ba7861e6",
+    "t": 1797213179197,
+    "wallAt": "2026-12-14T01:52:59.197Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "9857ba7861e6",
+    "status": 200,
+    "at": "2026-12-14T01:52:59.222Z"
+   },
+   {
+    "ev": "res",
+    "id": "6812a11a6dc2",
+    "t": 1797213188935,
+    "wallAt": "2026-12-14T01:53:08.935Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "6812a11a6dc2",
+    "status": 0,
+    "at": "2026-12-14T01:53:08.974Z"
+   },
+   {
+    "ev": "res",
+    "id": "466fe5ff08ad",
+    "t": 1797213191435,
+    "wallAt": "2026-12-14T01:53:11.435Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "466fe5ff08ad",
+    "status": 200,
+    "at": "2026-12-14T01:53:11.462Z"
+   },
+   {
+    "ev": "res",
+    "id": "e29822516c51",
+    "t": 1797213194721,
+    "wallAt": "2026-12-14T01:53:14.721Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "e29822516c51",
+    "status": 0,
+    "at": "2026-12-14T01:53:14.757Z"
+   },
+   {
+    "ev": "res",
+    "id": "330747e23ccd",
+    "t": 1797213197221,
+    "wallAt": "2026-12-14T01:53:17.221Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "330747e23ccd",
+    "status": 200,
+    "at": "2026-12-14T01:53:17.236Z"
+   },
+   {
+    "ev": "res",
+    "id": "47e551df221d",
+    "t": 1797213200217,
+    "wallAt": "2026-12-14T01:53:20.217Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "47e551df221d",
+    "status": 0,
+    "at": "2026-12-14T01:53:20.267Z"
+   },
+   {
+    "ev": "res",
+    "id": "860f3d274130",
+    "t": 1797213202717,
+    "wallAt": "2026-12-14T01:53:22.717Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "860f3d274130",
+    "status": 200,
+    "at": "2026-12-14T01:53:22.745Z"
+   },
+   {
+    "ev": "res",
+    "id": "0a4fb4bb67a1",
+    "t": 1797213205780,
+    "wallAt": "2026-12-14T01:53:25.780Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "0a4fb4bb67a1",
+    "status": 0,
+    "at": "2026-12-14T01:53:25.828Z"
+   },
+   {
+    "ev": "res",
+    "id": "cad42ae762e8",
+    "t": 1797213208280,
+    "wallAt": "2026-12-14T01:53:28.280Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "cad42ae762e8",
+    "status": 200,
+    "at": "2026-12-14T01:53:28.305Z"
+   },
+   {
+    "ev": "res",
+    "id": "270eb13ad71d",
+    "t": 1797213211330,
+    "wallAt": "2026-12-14T01:53:31.330Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "270eb13ad71d",
+    "status": 0,
+    "at": "2026-12-14T01:53:31.372Z"
+   },
+   {
+    "ev": "res",
+    "id": "3563722c8271",
+    "t": 1797213213830,
+    "wallAt": "2026-12-14T01:53:33.830Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "3563722c8271",
+    "status": 0,
+    "at": "2026-12-14T01:53:33.859Z"
+   },
+   {
+    "ev": "res",
+    "id": "abfab3db8f30",
+    "t": 1797213216911,
+    "wallAt": "2026-12-14T01:53:36.911Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "abfab3db8f30",
+    "status": 0,
+    "at": "2026-12-14T01:53:36.968Z"
+   },
+   {
+    "ev": "res",
+    "id": "b9a259175c4c",
+    "t": 1797213219411,
+    "wallAt": "2026-12-14T01:53:39.411Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "b9a259175c4c",
+    "status": 200,
+    "at": "2026-12-14T01:53:39.430Z"
+   },
+   {
+    "ev": "res",
+    "id": "e161226b64e9",
+    "t": 1797213222480,
+    "wallAt": "2026-12-14T01:53:42.480Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "e161226b64e9",
+    "status": 0,
+    "at": "2026-12-14T01:53:42.534Z"
+   },
+   {
+    "ev": "res",
+    "id": "22665282ff87",
+    "t": 1797213224980,
+    "wallAt": "2026-12-14T01:53:44.980Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "22665282ff87",
+    "status": 200,
+    "at": "2026-12-14T01:53:44.997Z"
+   },
+   {
+    "ev": "res",
+    "id": "e6edea9db987",
+    "t": 1797213228028,
+    "wallAt": "2026-12-14T01:53:48.028Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "e6edea9db987",
+    "status": 0,
+    "at": "2026-12-14T01:53:48.076Z"
+   },
+   {
+    "ev": "res",
+    "id": "f610c79bc937",
+    "t": 1797213230528,
+    "wallAt": "2026-12-14T01:53:50.528Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "f610c79bc937",
+    "status": 200,
+    "at": "2026-12-14T01:53:50.563Z"
+   },
+   {
+    "ev": "res",
+    "id": "74870de64853",
+    "t": 1797213233511,
+    "wallAt": "2026-12-14T01:53:53.511Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "74870de64853",
+    "status": 0,
+    "at": "2026-12-14T01:53:53.572Z"
+   },
+   {
+    "ev": "res",
+    "id": "993d1b3eba8b",
+    "t": 1797213236011,
+    "wallAt": "2026-12-14T01:53:56.011Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "993d1b3eba8b",
+    "status": 200,
+    "at": "2026-12-14T01:53:56.041Z"
+   },
+   {
+    "ev": "res",
+    "id": "6db93d82a786",
+    "t": 1797213238958,
+    "wallAt": "2026-12-14T01:53:58.958Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "6db93d82a786",
+    "status": 0,
+    "at": "2026-12-14T01:53:58.983Z"
+   },
+   {
+    "ev": "res",
+    "id": "9f551f006b5b",
+    "t": 1797213241458,
+    "wallAt": "2026-12-14T01:54:01.458Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "9f551f006b5b",
+    "status": 200,
+    "at": "2026-12-14T01:54:01.487Z"
+   },
+   {
+    "ev": "res",
+    "id": "00d7de0a3b00",
+    "t": 1797213245273,
+    "wallAt": "2026-12-14T01:54:05.273Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "00d7de0a3b00",
+    "status": 0,
+    "at": "2026-12-14T01:54:05.297Z"
+   },
+   {
+    "ev": "res",
+    "id": "72e729e22db8",
+    "t": 1797213247773,
+    "wallAt": "2026-12-14T01:54:07.773Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "72e729e22db8",
+    "status": 200,
+    "at": "2026-12-14T01:54:07.805Z"
+   },
+   {
+    "ev": "res",
+    "id": "d908505b7646",
+    "t": 1797213251836,
+    "wallAt": "2026-12-14T01:54:11.836Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "d908505b7646",
+    "status": 0,
+    "at": "2026-12-14T01:54:11.866Z"
+   },
+   {
+    "ev": "res",
+    "id": "7285527ab4e0",
+    "t": 1797213254336,
+    "wallAt": "2026-12-14T01:54:14.336Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "7285527ab4e0",
+    "status": 200,
+    "at": "2026-12-14T01:54:14.357Z"
+   },
+   {
+    "ev": "res",
+    "id": "cd9332e4cc1d",
+    "t": 1797213258437,
+    "wallAt": "2026-12-14T01:54:18.437Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "cd9332e4cc1d",
+    "status": 0,
+    "at": "2026-12-14T01:54:18.466Z"
+   },
+   {
+    "ev": "res",
+    "id": "5eab9851db88",
+    "t": 1797213260937,
+    "wallAt": "2026-12-14T01:54:20.937Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-served-ca"
+   },
+   {
+    "ev": "done",
+    "id": "5eab9851db88",
+    "status": 200,
+    "at": "2026-12-14T01:54:20.963Z"
+   },
+   {
+    "ev": "res",
+    "id": "c3a621c0426c",
+    "t": 1797213322791,
+    "wallAt": "2026-12-14T01:55:22.791Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "c3a621c0426c",
+    "status": 200,
+    "at": "2026-12-14T01:55:22.940Z"
+   },
+   {
+    "ev": "res",
+    "id": "e7fd3b815ec8",
+    "t": 1797213325291,
+    "wallAt": "2026-12-14T01:55:25.291Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "e7fd3b815ec8",
+    "status": 200,
+    "at": "2026-12-14T01:55:25.508Z"
+   },
+   {
+    "ev": "res",
+    "id": "33378739a4eb",
+    "t": 1797213335674,
+    "wallAt": "2026-12-14T01:55:35.674Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "33378739a4eb",
+    "status": 200,
+    "at": "2026-12-14T01:55:35.842Z"
+   },
+   {
+    "ev": "res",
+    "id": "0305e82b17de",
+    "t": 1797213338174,
+    "wallAt": "2026-12-14T01:55:38.174Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "0305e82b17de",
+    "status": 200,
+    "at": "2026-12-14T01:55:38.413Z"
+   },
+   {
+    "ev": "res",
+    "id": "9cc29d847f13",
+    "t": 1797213348652,
+    "wallAt": "2026-12-14T01:55:48.652Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CScott%20Pendlebury%E2%80%9D%2C%20%E2%80%9CDustin%20Martin%E2%80%9D%2C%20%E2%80%9CLance%20Franklin%E2%80%9D%E2%80%A6",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "9cc29d847f13",
+    "status": 200,
+    "at": "2026-12-14T01:55:48.800Z"
+   },
+   {
+    "ev": "res",
+    "id": "c7853247aaf8",
+    "t": 1797213351152,
+    "wallAt": "2026-12-14T01:55:51.152Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "c7853247aaf8",
+    "status": 200,
+    "at": "2026-12-14T01:55:51.368Z"
+   },
+   {
+    "ev": "res",
+    "id": "d92a34d98f68",
+    "t": 1797213410578,
+    "wallAt": "2026-12-14T01:56:50.578Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "d92a34d98f68",
+    "status": 200,
+    "at": "2026-12-14T01:56:50.742Z"
+   },
+   {
+    "ev": "res",
+    "id": "511f72ba698d",
+    "t": 1797213413078,
+    "wallAt": "2026-12-14T01:56:53.078Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "511f72ba698d",
+    "status": 200,
+    "at": "2026-12-14T01:56:53.323Z"
+   },
+   {
+    "ev": "res",
+    "id": "dbf9f0dcc708",
+    "t": 1797213423271,
+    "wallAt": "2026-12-14T01:57:03.271Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "dbf9f0dcc708",
+    "status": 200,
+    "at": "2026-12-14T01:57:03.428Z"
+   },
+   {
+    "ev": "res",
+    "id": "60839e3f8095",
+    "t": 1797213425771,
+    "wallAt": "2026-12-14T01:57:05.771Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "60839e3f8095",
+    "status": 200,
+    "at": "2026-12-14T01:57:05.992Z"
+   },
+   {
+    "ev": "res",
+    "id": "5658b8da1621",
+    "t": 1797213436005,
+    "wallAt": "2026-12-14T01:57:16.005Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Try%20%E2%80%9CDaisy%20Pearce%E2%80%9D%2C%20%E2%80%9CErin%20Phillips%E2%80%9D%2C%20%E2%80%9CMonique%20Conti%E2%80%9D%E2%80%A6&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "5658b8da1621",
+    "status": 200,
+    "at": "2026-12-14T01:57:16.156Z"
+   },
+   {
+    "ev": "res",
+    "id": "8d4fad6480bf",
+    "t": 1797213438505,
+    "wallAt": "2026-12-14T01:57:18.505Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/api/search/autocomplete?q=Ma&scope=aflw",
+    "kind": "autocomplete",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "8d4fad6480bf",
+    "status": 200,
+    "at": "2026-12-14T01:57:18.722Z"
+   },
+   {
+    "ev": "res",
+    "id": "842b6d5296d5",
+    "t": 1797213491025,
+    "wallAt": "2026-12-14T01:58:11.025Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "842b6d5296d5",
+    "status": 0,
+    "at": "2026-12-14T01:58:11.050Z"
+   },
+   {
+    "ev": "res",
+    "id": "c6ef9d950100",
+    "t": 1797213493525,
+    "wallAt": "2026-12-14T01:58:13.525Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "c6ef9d950100",
+    "status": 200,
+    "at": "2026-12-14T01:58:13.554Z"
+   },
+   {
+    "ev": "res",
+    "id": "998607a299c0",
+    "t": 1797213502873,
+    "wallAt": "2026-12-14T01:58:22.873Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "998607a299c0",
+    "status": 0,
+    "at": "2026-12-14T01:58:22.899Z"
+   },
+   {
+    "ev": "res",
+    "id": "95a6d02fca26",
+    "t": 1797213505373,
+    "wallAt": "2026-12-14T01:58:25.373Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "95a6d02fca26",
+    "status": 200,
+    "at": "2026-12-14T01:58:25.395Z"
+   },
+   {
+    "ev": "res",
+    "id": "ec315b324a44",
+    "t": 1797213514891,
+    "wallAt": "2026-12-14T01:58:34.891Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "ec315b324a44",
+    "status": 0,
+    "at": "2026-12-14T01:58:34.940Z"
+   },
+   {
+    "ev": "res",
+    "id": "0432a77121c0",
+    "t": 1797213517391,
+    "wallAt": "2026-12-14T01:58:37.391Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "0432a77121c0",
+    "status": 0,
+    "at": "2026-12-14T01:58:37.418Z"
+   },
+   {
+    "ev": "res",
+    "id": "a11d6e8bf438",
+    "t": 1797213526800,
+    "wallAt": "2026-12-14T01:58:46.800Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "a11d6e8bf438",
+    "status": 0,
+    "at": "2026-12-14T01:58:46.829Z"
+   },
+   {
+    "ev": "res",
+    "id": "b75c701b679e",
+    "t": 1797213529300,
+    "wallAt": "2026-12-14T01:58:49.300Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "b75c701b679e",
+    "status": 200,
+    "at": "2026-12-14T01:58:49.326Z"
+   },
+   {
+    "ev": "res",
+    "id": "5dcbc05d8888",
+    "t": 1797213532518,
+    "wallAt": "2026-12-14T01:58:52.518Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "5dcbc05d8888",
+    "status": 0,
+    "at": "2026-12-14T01:58:52.561Z"
+   },
+   {
+    "ev": "res",
+    "id": "71d1c129110c",
+    "t": 1797213535018,
+    "wallAt": "2026-12-14T01:58:55.018Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "71d1c129110c",
+    "status": 200,
+    "at": "2026-12-14T01:58:55.039Z"
+   },
+   {
+    "ev": "res",
+    "id": "13fbeca3eed5",
+    "t": 1797213538148,
+    "wallAt": "2026-12-14T01:58:58.148Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "13fbeca3eed5",
+    "status": 0,
+    "at": "2026-12-14T01:58:58.188Z"
+   },
+   {
+    "ev": "res",
+    "id": "67c4a20c514d",
+    "t": 1797213540648,
+    "wallAt": "2026-12-14T01:59:00.648Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "67c4a20c514d",
+    "status": 200,
+    "at": "2026-12-14T01:59:00.665Z"
+   },
+   {
+    "ev": "res",
+    "id": "d8d47f309287",
+    "t": 1797213543665,
+    "wallAt": "2026-12-14T01:59:03.665Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "d8d47f309287",
+    "status": 0,
+    "at": "2026-12-14T01:59:03.707Z"
+   },
+   {
+    "ev": "res",
+    "id": "a6e251f091ee",
+    "t": 1797213546165,
+    "wallAt": "2026-12-14T01:59:06.165Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "a6e251f091ee",
+    "status": 200,
+    "at": "2026-12-14T01:59:06.193Z"
+   },
+   {
+    "ev": "res",
+    "id": "d943668eb777",
+    "t": 1797213549328,
+    "wallAt": "2026-12-14T01:59:09.328Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "d943668eb777",
+    "status": 0,
+    "at": "2026-12-14T01:59:09.360Z"
+   },
+   {
+    "ev": "res",
+    "id": "6519bd8d6e02",
+    "t": 1797213551828,
+    "wallAt": "2026-12-14T01:59:11.828Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "6519bd8d6e02",
+    "status": 200,
+    "at": "2026-12-14T01:59:11.857Z"
+   },
+   {
+    "ev": "res",
+    "id": "43a81acff610",
+    "t": 1797213555083,
+    "wallAt": "2026-12-14T01:59:15.083Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "43a81acff610",
+    "status": 0,
+    "at": "2026-12-14T01:59:15.130Z"
+   },
+   {
+    "ev": "res",
+    "id": "c049be67b5af",
+    "t": 1797213557583,
+    "wallAt": "2026-12-14T01:59:17.583Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "c049be67b5af",
+    "status": 200,
+    "at": "2026-12-14T01:59:17.597Z"
+   },
+   {
+    "ev": "res",
+    "id": "75b5e9394c20",
+    "t": 1797213560736,
+    "wallAt": "2026-12-14T01:59:20.736Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "75b5e9394c20",
+    "status": 0,
+    "at": "2026-12-14T01:59:20.765Z"
+   },
+   {
+    "ev": "res",
+    "id": "64901a36f924",
+    "t": 1797213563236,
+    "wallAt": "2026-12-14T01:59:23.236Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "64901a36f924",
+    "status": 200,
+    "at": "2026-12-14T01:59:23.262Z"
+   },
+   {
+    "ev": "res",
+    "id": "8cef570db961",
+    "t": 1797213566447,
+    "wallAt": "2026-12-14T01:59:26.447Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "8cef570db961",
+    "status": 0,
+    "at": "2026-12-14T01:59:26.484Z"
+   },
+   {
+    "ev": "res",
+    "id": "1626c9b3d1e4",
+    "t": 1797213568947,
+    "wallAt": "2026-12-14T01:59:28.947Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "1626c9b3d1e4",
+    "status": 200,
+    "at": "2026-12-14T01:59:28.964Z"
+   },
+   {
+    "ev": "res",
+    "id": "62823c56c0a3",
+    "t": 1797213572237,
+    "wallAt": "2026-12-14T01:59:32.237Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "62823c56c0a3",
+    "status": 0,
+    "at": "2026-12-14T01:59:32.267Z"
+   },
+   {
+    "ev": "res",
+    "id": "52f8ed5eb1a1",
+    "t": 1797213574737,
+    "wallAt": "2026-12-14T01:59:34.737Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "52f8ed5eb1a1",
+    "status": 0,
+    "at": "2026-12-14T01:59:34.760Z"
+   },
+   {
+    "ev": "res",
+    "id": "d0f4b8b1e034",
+    "t": 1797213578024,
+    "wallAt": "2026-12-14T01:59:38.024Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "d0f4b8b1e034",
+    "status": 0,
+    "at": "2026-12-14T01:59:38.056Z"
+   },
+   {
+    "ev": "res",
+    "id": "a1a2647c5adf",
+    "t": 1797213580524,
+    "wallAt": "2026-12-14T01:59:40.524Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "a1a2647c5adf",
+    "status": 200,
+    "at": "2026-12-14T01:59:40.540Z"
+   },
+   {
+    "ev": "res",
+    "id": "1b7307b60fe3",
+    "t": 1797213584597,
+    "wallAt": "2026-12-14T01:59:44.597Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "1b7307b60fe3",
+    "status": 0,
+    "at": "2026-12-14T01:59:44.619Z"
+   },
+   {
+    "ev": "res",
+    "id": "c1e4e2cb677a",
+    "t": 1797213587097,
+    "wallAt": "2026-12-14T01:59:47.097Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "c1e4e2cb677a",
+    "status": 200,
+    "at": "2026-12-14T01:59:47.121Z"
+   },
+   {
+    "ev": "res",
+    "id": "19af598d2515",
+    "t": 1797213591060,
+    "wallAt": "2026-12-14T01:59:51.060Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "19af598d2515",
+    "status": 0,
+    "at": "2026-12-14T01:59:51.079Z"
+   },
+   {
+    "ev": "res",
+    "id": "7801c8ed74b1",
+    "t": 1797213593560,
+    "wallAt": "2026-12-14T01:59:53.560Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "7801c8ed74b1",
+    "status": 200,
+    "at": "2026-12-14T01:59:53.586Z"
+   },
+   {
+    "ev": "res",
+    "id": "1319bba6a273",
+    "t": 1797213597388,
+    "wallAt": "2026-12-14T01:59:57.388Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "1319bba6a273",
+    "status": 0,
+    "at": "2026-12-14T01:59:57.409Z"
+   },
+   {
+    "ev": "res",
+    "id": "a17bd0654b19",
+    "t": 1797213599888,
+    "wallAt": "2026-12-14T01:59:59.888Z",
+    "port": "3895",
+    "build": "ca",
+    "tool": "ph-probe",
+    "url": "/search?q=Michael+Tuck&_rsc=tXyZJ52UQVBCVsD3",
+    "kind": "rsc-prefetch",
+    "pass": "n1-candidate-ca"
+   },
+   {
+    "ev": "done",
+    "id": "a17bd0654b19",
+    "status": 200,
+    "at": "2026-12-14T01:59:59.904Z"
+   }
+  ]
+ }
+}

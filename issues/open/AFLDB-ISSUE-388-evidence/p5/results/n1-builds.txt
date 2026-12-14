@@ -1,0 +1,10 @@
+N1 builds and host state (AFLDB-ISSUE-388 P5 run 15.13 run 2, 14 Dec 2026). Stamp S5 = 20261214T0128Z. Bundle 0c75e90b..claude/issue-388-p5, head 67f42a150679d85261fdfdd3990b44beaa2ae296 (Y'), sha256 8626c307ef1495bc09c59080f0635fa12a15dd8d144779d83b44ccb58bc286fc (equal on the host).
+Kit: /mnt/ssd/afldb-i388-p5-kit, 30 workstation hashes (28 tools + p5-nl.json + instances.json) all OK on the host, node --check ph-probe.cjs OK, kit-selfcheck.sh KIT-SELFCHECK PASS. ph-probe.cjs sha256 cb3edb44415bc35a0974c40e34d9021ce84b735c9e3b59101ced4c30cf937401 equals the host copy.
+No `cand` build: the pacer ledger dir is the kit's telemetry-n1 and search-log-count / search-log-cleanup take any workspace repo (as I1 decided); the sd workspace was used for the counts.
+Builds, one at a time (disk check before each 456G, 451G, 445G free; AFLDB_BUILD_WORKERS=4; through build.sh; HEAD = 67f42a15 in each):
+  sd  BUILD_ID p-SdGjGEldpasUP5xcA7j   build 01:29:04Z-01:34:45Z, wall 397 s (clone+npm ci+build), 5.3G
+  fr  BUILD_ID -BK2akjbBfZVsoI2R7QJb   build 01:35:42Z-01:41:36Z, wall 410 s, 5.5G
+  ca  BUILD_ID LXCkJQqBMxOlr8-V1mm8b   build 01:42:32Z-01:48:32Z, wall 416 s, 5.8G
+Each BUILD_ID differs from every earlier P5 BUILD_ID (returns 101, 112, 118: ecywCPiAhXgXDFNTXcXRI, IFigHWgbKT5lhrfY8_uTR, k_aAS6atK5nQ3fCt10mHR, 4E0esa6zyocaK3B8-Fu99, Tf-nymggS8WMpziwLKSN2, HJCrAA1aQeGD6gW_e8007, DsZL9HXMljE5PXN8geKGD, VU1eVBxpv36AbJPwnr4ID, RegNFr5mjh0cAfxpEVmM4, nbI2fzc3BAv7P5Nhj27Vm).
+Servers: loopback ports 3893 (fr), 3894 (sd), 3895 (ca), one process each at AFLDB_POOL_MAX=3 (serve.sh slot budget passed, never more than three, never while a build ran beyond the 26 budget). Probe runs 01:48-02:04Z; a first sd partial run was stopped by me (PID) after a probe fix (the pixel band) and re-run in full.
+End state: servers stopped, 0 listeners on 389x, no build lock. Throwaway workspaces DELETED: sd 5.3G at 2026-12-14T02:04:48Z, fr 5.5G at 02:04:51Z, ca 5.8G at 02:04:56Z. The kit is KEPT (19M: scripts, n1-out/, n1-shots/, telemetry-n1/). /mnt/ssd 456G free.

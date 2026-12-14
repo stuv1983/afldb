@@ -1,0 +1,13 @@
+I2m throwaway builds, DEV host (13 Dec 2026). MEASUREMENT ONLY, not binding evidence (R13-388-01, R16-388-09). Label i2m = "eebdd132 + uncommitted I2 CSS, throwaway".
+Base: the three I1 workspaces (stamp 20261213T0731Z, HEAD eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a, git status = exactly the three design CSS files modified).
+Copied into EACH workspace's repo/src/styles/designs/ (sha256 equal to the workstation working-tree files, checked after the copy and again after the builds):
+  stats-desk.css   c9b4adc3331334a27... (full c9b4adc3331334a27134d5c88ad945ac6fa8cb248ec8763a21ba08be2cb707df)
+  footy-record.css 041a3bf6c37d0dca7... (full 041a3bf6c37d0dca78092dbf43600f31908477d938efe275e45b66bbf8d078ce)
+  club-archive.css 7dbe7b3661504cd9f... (full 7dbe7b3661504cd9fbe854bb96f76d4be114f1919c5e2101f4b6d3f8fd997fe1)
+Kit tools copied to /mnt/ssd/afldb-i388-p5-kit: vr-probe.cjs, i1-probe.cjs; kit-selfcheck PASS. i1-probe.cjs sha256 8934eceaf5929860... (unchanged from the repo). vr-probe.cjs at the first copy 8ca54d0d...; the SIREN_STEP edit (30 -> 10) made it c8d948b076b8db7ea67b802f1f49bd5b3184fb99f5249cfb3ae8d2749866d512 in BOTH the repo copy and the host copy (sha256 equal).
+DEVIATION from "through the kit's build.sh": build.sh clones a fresh workspace and refuses an existing one, so it cannot take the copied CSS. The builds ran IN PLACE through a host scratch script (kit rebuild-i2m.sh, not a repo file) that mirrors build.sh: the same build lock (/mnt/ssd/afldb-i388-p5-build.lock), disk check >= 40G before each, AFLDB_BUILD_WORKERS=4, rm -rf .next, `AFLDB_SITE_DESIGN=<design> AFLDB_SITE_DESIGN_ALLOW_UNREADY=1 npm run build`, ONE at a time (chain-i2m.sh). Each BUILD_ID differs from I1's.
+sd: build 2026-12-13T08:43:07Z -> 08:48:45Z (340 s)  BUILD_ID TWGRJ6N4tWfXuSRee0mv2  (I1: VU1eVBxpv36AbJPwnr4ID)  design stats-desk  size 5.3G
+fr: build 2026-12-13T08:48:50Z -> 08:54:33Z (348 s)  BUILD_ID QprY4XOuwbwk5niBLCPF9  (I1: RegNFr5mjh0cAfxpEVmM4)  design footy-record  size 5.5G
+ca: build 2026-12-13T08:54:37Z -> 09:00:34Z (361 s)  BUILD_ID FdaMErr__1S9zSickaeVQ  (I1: nbI2fzc3BAv7P5Nhj27Vm)  design club-archive  size 5.8G
+Records per workspace: p5/build-record-i2m.json, p5/build-output-i2m.log (the I1 build-record.json is kept). Kit logs: rebuild-i2m-{sd,fr,ca}.log, chain-i2m.log.
+Host end state: workspaces /mnt/ssd/afldb-i388-p5-{sd 5.3G,fr 5.5G,ca 5.8G}-20261213T0731Z and kit /mnt/ssd/afldb-i388-p5-kit 13M KEPT; every server stopped; listeners 389x 0; 3100 and 8090 untouched; /mnt/ssd 439G free; no build lock.

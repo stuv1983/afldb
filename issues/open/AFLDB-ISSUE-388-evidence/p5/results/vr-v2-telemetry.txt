@@ -1,0 +1,12 @@
+ISSUE-388 P5 V2 probe, telemetry reconciliation (DEV host loopback, afldb_dev, tag afldb-issue388-p5). Read-only reads only.
+Window: since 2026-12-12T20:04:28Z (V1a start). Reads taken at 20:38:20Z (before), 21:11:33Z (before cand0), 21:17:46Z (after cand0, idle 25 s).
+Pass v2-fr   fr0   port 3893  planned 0  logging 0  tagged DB +0  autocomplete 0  rscPrefetch 0  beacons 0  EQUAL (no ledger lines)
+Pass v2-sd   sd0   port 3894  planned 3  logging 3  tagged DB +3  autocomplete 6 (probe log)  beacons 0  EQUAL at 20:49:41Z (since 20:44:38Z: untagged 0, health 0)
+Pass v2-ca   ca0   port 3895  planned 0  logging 0  tagged DB +0  autocomplete 0  rscPrefetch 0  beacons 0  EQUAL (no ledger lines)
+Pass v2-r2-fr/sd/ca re-runs  planned 0  logging 0 each (P6x, sd0 only, uses scope=aflw which isLoggingSearch refuses). Ledger totals for port 3894 at the end: logging 3, autocomplete 18, rscPrefetch 12 (rscPrefetch and autocomplete are non-logging and write no nl_search_log row; the post-re-run autocomplete/rscPrefetch excess over the first pass is not attributed per pass by the probe log)
+Pass v2-cand cand0  port 3891  planned 1  logging 1  tagged DB +1  autocomplete 6  rscPrefetch 4 (ledger, non-logging)  beacons 0  EQUAL (since 21:11:36Z: untagged 0, health 0)
+Whole window since 20:04:28Z: ledgerLogging 4 = db 4, ledgerAnswered 4, unanswered 0, untaggedSince 0 (nullTag 0, otherTag 0), healthSince 0, verdict equal, stop false.
+search-check: tagged 4, untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0.
+grid_solver.audience stored public (updatedAt 2026-12-10T04:56:41Z), unchanged before and after every pass; anonymous /grid-solver 200 on fr0, sd0, ca0, cand0 through the kit context.
+Budget: 4 logging loads planned and run (sd0 390 light, sd0 390 dark, sd0 834 dark, cand0 390 light), none refused, none blocked. Ledger per port: 3891 logging 1 (byBuild cand0), 3894 logging 3 (byBuild sd0), byTool vr-probe.
+End state: all four servers stopped (stop path per server), no listener on 3890-3899, none on 3100/8090 touched. Workspaces and kit kept. No rows deleted by this run.

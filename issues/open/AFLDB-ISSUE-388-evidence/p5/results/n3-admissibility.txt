@@ -1,0 +1,14 @@
+ISSUE-388 P5 N3 admissibility gate (run first, workstation, read-only git), 14 Dec 2026
+git rev-parse HEAD = fe553e80283978e411a72d39c90f015db093f06b (Y''); parent Y' = 67f42a150679d85261fdfdd3990b44beaa2ae296.
+git diff --name-only 67f42a15 fe553e80 -- src/ lists exactly:
+  src/styles/designs/club-archive.css
+  src/styles/designs/footy-record.css
+  src/styles/designs/stats-desk.css
+git diff --numstat 67f42a15 fe553e80 -- src/ : 9 added, 0 deleted in each file (0 deleted lines under src/).
+Added selectors (one per file; the rest of each hunk is a comment and "display: none;"):
+  club-archive: .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .ds-ca-enquiry form input[type="search"]:placeholder-shown::-webkit-search-cancel-button
+  footy-record: .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-search-row input[type="search"]:placeholder-shown::-webkit-search-cancel-button
+  stats-desk:   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="search"] .ds-p5-searchbox form input[type="search"]:placeholder-shown::-webkit-search-cancel-button
+Each starts with its design wrapper .site-design.ds-root.ds-<design>[data-site-design="<design>"] and ends :placeholder-shown::-webkit-search-cancel-button.
+Other files changed Y' to Y'': p5/tools/ph-probe.cjs, tests/admin-nav/site-design-capture-p5-tables.ts, tests/admin-nav/site-design-capture-p5.ts, tests/site-design.test.ts (not under src/).
+VERDICT: PASS

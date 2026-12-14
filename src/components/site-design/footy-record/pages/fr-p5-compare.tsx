@@ -30,6 +30,13 @@ type Honours = PlayersCompareComparisonProps['honoursA'];
 type CareerRow = PlayersCompareComparisonProps['careerRows'][number];
 type StatRow = PlayersCompareComparisonProps['statRows'][number];
 
+/**
+ * The note both comparison tables carry (V-CA-04, ISSUE-388 P5 visual review FIX-4). The Leader column prints `—` for a tie and for a
+ * figure that cannot be compared (`leader()` in `src/app/players/compare/page.tsx`, unchanged), and the site footer says `—` means not
+ * collected; this sentence says what the mark means in this column. It is the same in all three designs and never calls the mark a "dash".
+ */
+const LEADER_NOTE = '— under Leader means neither player leads: the two figures are level, or cannot be compared.';
+
 /** The pickers and the two hidden fields of Classic's form: `a`, `b`, `rel` and `basis`, with Classic's button. */
 export function FrCompareForm({
   aPlayer,
@@ -234,6 +241,7 @@ export function FrCompareBody({
         <FrP5Table
           id="career"
           ariaLabel="Career measures, side by side"
+          caption={LEADER_NOTE}
           columns={careerColumns}
           rows={careerRows}
           rowKey={(r) => r.label}
@@ -247,6 +255,7 @@ export function FrCompareBody({
           <FrP5Table
             id="statistics"
             ariaLabel="Statistics, side by side"
+            caption={LEADER_NOTE}
             columns={statColumns}
             rows={statRows}
             rowKey={(r) => r.label}

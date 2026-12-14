@@ -1,0 +1,12 @@
+I1 throwaway builds, DEV host (13 Dec 2026). INVESTIGATION ONLY: nothing here is binding evidence (R13-388-01, R16-388-09).
+stamp 20261213T0731Z, SHA eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a, bundle 0c75e90b..claude/issue-388-p5 sha256 02b7faf2758e5ed489fd51fa683b92f2249b87ade3dd7ea587675d59c0c178b5 (equal on host), AFLDB_BUILD_WORKERS=4, node v22.23.2
+cand build SKIPPED: the pacer/ledger directory is only AFLDB_P5_TELEMETRY_DIR (lib-telemetry.cjs telemetryDir mkdir -p), here /mnt/ssd/afldb-i388-p5-kit/telemetry-i1; search-log-count / -cleanup take any workspace repo (the sd one); serve.sh needs no cand workspace.
+
+== sd: {"label":"sd","stamp":"20261213T0731Z","sha":"eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a","buildWorkers":4,"buildId":"VU1eVBxpv36AbJPwnr4ID","design":"stats-desk","node":"v22.23.2","at":"2026-12-13T07:37:56.591Z"}
+HEAD eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a build start 2026-12-13T07:32:24Z design=stats-desk AFLDB_BUILD_WORKERS=4 build end 2026-12-13T07:37:56Z BUILD_ID VU1eVBxpv36AbJPwnr4ID route-table lines: 171 size: 5.3G DONE 2026-12-13T07:37:57Z 
+== fr: {"label":"fr","stamp":"20261213T0731Z","sha":"eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a","buildWorkers":4,"buildId":"RegNFr5mjh0cAfxpEVmM4","design":"footy-record","node":"v22.23.2","at":"2026-12-13T07:44:45.107Z"}
+HEAD eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a build start 2026-12-13T07:38:53Z design=footy-record AFLDB_BUILD_WORKERS=4 build end 2026-12-13T07:44:45Z BUILD_ID RegNFr5mjh0cAfxpEVmM4 route-table lines: 171 size: 5.5G DONE 2026-12-13T07:44:45Z 
+== ca: {"label":"ca","stamp":"20261213T0731Z","sha":"eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a","buildWorkers":4,"buildId":"nbI2fzc3BAv7P5Nhj27Vm","design":"club-archive","node":"v22.23.2","at":"2026-12-13T07:51:37.654Z"}
+HEAD eebdd1323bf4d79a4598fdd9e7ec6df1c5ca8a6a build start 2026-12-13T07:45:39Z design=club-archive AFLDB_BUILD_WORKERS=4 build end 2026-12-13T07:51:37Z BUILD_ID nbI2fzc3BAv7P5Nhj27Vm route-table lines: 171 size: 5.8G DONE 2026-12-13T07:51:38Z 
+
+workspaces kept: /mnt/ssd/afldb-i388-p5-sd-20261213T0731Z 5.3G, -fr- 5.5G, -ca- 5.8G; kit /mnt/ssd/afldb-i388-p5-kit 11M (before this staging); /mnt/ssd free 439G after

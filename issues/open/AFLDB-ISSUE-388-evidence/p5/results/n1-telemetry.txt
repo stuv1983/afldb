@@ -1,0 +1,8 @@
+N1 telemetry (tag afldb-issue388-p5). Window start 2026-12-14T01:20:00Z (before the first host command that could send a request).
+Baseline (read-only, before any probe): tagged 0, totalLog 2294, totalHealth 62, grid_solver.audience public.
+Plan: ph-probe makes NO logging load (a /search?q= URL is refused by the probe; /search and /search?scope=aflw carry no q). Planned logging loads 0.
+Ledger (kit telemetry-n1, ports 3893/3894/3895): logging 0, answered 0, unanswered 0; autocomplete 104 (reads: filling the page SearchBox field, ledgered); rsc-prefetch 254 (Next client-router prefetch of /search?q= chips and links on Home and /search; ledgered apart, never counted as logging; 109 answered, 145 unanswered because the browser context closed first).
+After all runs (servers idle), search-log-count --since window start --ledger telemetry-n1: tagged 0 = ledger logging 0, verdict EQUAL; untaggedSince total 0 (null 0, other 0); healthSince 0; totalLog 2294 (unchanged), totalHealth 62 (unchanged); gridAudience stored public (unchanged).
+search-log-cleanup --check (read only): tagged 0, untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0.
+No row deleted (N5 does the delete; 0 tagged rows exist). The ledger is preserved on the host in telemetry-n1/ (sha256 3893 3cfd6e571756ed09b289587733378746abb3848bc8f81db3892a781e8fc7a5a3, 3894 f82047f4bb11e0869661aef204756c6c5cd34415b465613507dc3e0778119835, 3895 c49716da91ff8fc85b66ecf6183f99aa86c85d7c91666f59e8b91190dec72f41) and copied to p5/results/n1-ledger.json (714 lines).
+Per-run probe tallies (logging 0 each): cause sd/fr/ca 0 autocomplete 0 rsc; served sd 12/32, fr 12/40, ca 12/32 (autocomplete/rsc-prefetch); candidate sd 12/32, fr 12/40, ca 12/32.

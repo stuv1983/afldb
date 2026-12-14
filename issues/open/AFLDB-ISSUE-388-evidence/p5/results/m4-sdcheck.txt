@@ -1,0 +1,15 @@
+# sdcheck stats-desk (serve-four alone, workers 1-4)
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+START 2026-12-13T11:48:14Z sdcheck-sd planned=0 pass=m45-sdcheck-sd phase=sdcheck sd PW_PROJECTS=
+release: site design check: expect stats-desk, workers: 4, 7 paths
+release: PASS / status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/beau-mccreery-1060 status=200 design=stats-desk cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=stats-desk cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS stats-desk
+EXIT=0
+2026-12-13T11:48:18Z

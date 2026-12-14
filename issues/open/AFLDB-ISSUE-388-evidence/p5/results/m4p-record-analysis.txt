@@ -1,0 +1,44 @@
+# record analysis stats-desk (an8.cjs; record keys, frame counts, E4/E5/E6/E9 margins, o1-pin, e5-scroll-360 pin census, long-row/long-col) vs the r6 sd records
+# ISSUE-388 P5 run 15.13 M4 at Y' (commit 67f42a150679d85261fdfdd3990b44beaa2ae296; base 0c75e90b; FR and CA kept at Y 45a026e4), DEV-host loopback, stamps 20261213T1855Z (cand, sd) and 20261213T0925Z (base, fr, ca), window start 2026-12-13T20:57:15Z (host clock, UTC)
+
+## sd stats-desk 1440
+  record keys vs r6: new [] removed [] count-changed [] | frames r6 191 -> 191; same frame names: true
+  frames=191 loggingLoads=45 status!=200: 36 (404 instances are declared) | frames-360=0
+  E4 nl subtree 17/17 equal | E5/E6 parity problems 0 (routes 74)
+  e9 (light, project width): records 83, strings 575, not fitting 0, min margin 78.6 at players-default page "max"; by field {"header":356,"search-box":94.40000000000009,"page":78.6}; hard failures 0
+  o1-sticky: records 74; regions 81 checked 81; sticky cells 0; problems 0; keys of one: viewportWidth,regions,checked,rows
+  states-expected: 30 records, not ok 0
+  other keys: shell 84 declared 13 skipped-360 0
+## sd stats-desk 834
+  record keys vs r6: new [] removed [] count-changed [] | frames r6 21 -> 21; same frame names: true
+  frames=21 loggingLoads=4 status!=200: 0 (404 instances are declared) | frames-360=0
+  E4 nl subtree 0/0 equal | E5/E6 parity problems 0 (routes 0)
+  e9 (light, project width): records 10, strings 63, not fitting 0, min margin 64.6 at players-default page "max"; by field {"header":152,"search-box":94.40000000000009,"page":64.6}; hard failures 0
+  o1-sticky: records 10; regions 10 checked 10; sticky cells 0; problems 0; keys of one: viewportWidth,regions,checked,rows
+  states-expected: 4 records, not ok 0
+  other keys: shell 11 declared 2 skipped-360 0
+## sd stats-desk 390
+  record keys vs r6: new [] removed [] count-changed [] | frames r6 191 -> 191; same frame names: true
+  frames=191 loggingLoads=45 status!=200: 36 (404 instances are declared) | frames-360=166
+  E4 nl subtree 0/0 equal | E5/E6 parity problems 0 (routes 0)
+  e9 (light, project width): records 83, strings 575, not fitting 0, min margin 39 at search-none search-box "Try “Scott Pendlebury”, “Dusti"; by field {"header":64,"search-box":39,"page":97.60000000000001}; hard failures 0
+  e9-360 (360 step, light+dark keys): records 166, strings 1148, not fitting 0, min margin 9 at search-none-light search-box "Try “Scott Pendlebury”, “Dusti"; by field {"header":34,"search-box":9,"page":82.6}; hard failures 0
+  e9-dark (dark, project width): records 74, strings 566, not fitting 0, min margin 39 at search-none search-box "Try “Scott Pendlebury”, “Dusti"; by field {"header":64,"search-box":39,"page":97.60000000000001}; hard failures 0
+  e5-scroll: routes 74 regions 72 wide 72 moved 72 fully pinned (pinned==expected) 0 | min window 196 | problems 0
+    after-siren: nl-after-siren-event: 
+  e5-scroll-360: routes 166 regions 162 wide 156 moved 156 fully pinned (pinned==expected) 156 | min window 166 | problems 0
+    after-siren: nl-after-siren-event-light: nl-answer idx[2] pinned 63/63 window 184 problems 0 || nl-after-siren-event-dark: nl-answer idx[2] pinned 63/63 window 184 problems 0
+    identity index census: 156 regions with identityIndexes; nl-answer regions 12; with index 2: nl-after-siren-event-light,nl-after-siren-event-dark
+  e5-scroll-dark: routes 74 regions 81 wide 78 moved 78 fully pinned (pinned==expected) 78 | min window 196 | problems 0
+    after-siren: nl-after-siren-event: nl-answer idx[2] pinned 63/63 window 214 problems 0
+    identity index census: 78 regions with identityIndexes; nl-answer regions 6; with index 2: nl-after-siren-event
+  o1-pin: records 74; regions 81 checked 78; sticky cells 0; problems 0; keys of one: viewportWidth,regions,checked,rows
+  long-row 360: pinned=4 pinRight=177 regionLeft=17 regionRight=343 window=166 squares=3 scrollLeft=266/266 problems=[]
+  long-row 390: pinned=4 pinRight=177 regionLeft=17 regionRight=373 window=196 squares=3 scrollLeft=236/236 problems=[]
+  long-row 834: pinned=0 pinRight=null regionLeft=25 regionRight=809 window=null squares=3 scrollLeft=0/0 problems=[]
+  long-col 360: pinned=4 pinRight=177 regionLeft=17 regionRight=343 window=166 squares=3 scrollLeft=266/266 problems=[]
+  long-col 390: pinned=4 pinRight=177 regionLeft=17 regionRight=373 window=196 squares=3 scrollLeft=236/236 problems=[]
+  long-col 834: pinned=0 pinRight=null regionLeft=25 regionRight=809 window=null squares=3 scrollLeft=155/155 problems=[]
+  states-expected: 30 records, not ok 0
+  states-expected-360: 29 records, not ok 0
+  other keys: shell 84 declared 13 skipped-360 166

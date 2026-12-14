@@ -56,16 +56,16 @@ records: `results/s4a-h-build-record-*.json`, `s4a2-h-build-record-*.json`, `s4a
 
 | # | State | Evidence |
 |---|---|---|
-| E1 | **PASS.** Classic equals baseline: route tables identical on every build; normalised HTML exact-equal (E1-early 177/177; S4a 176/177 plus `coach-josh-carr-zero-games`, a flush-timing instance that also differs base against base; S4a2 177/177; S4a3 139 + 38 `layout:false`); styles 798/798; fonts 0 violations; css-bytes declared (3.6 (1)). Masked layout/error gate (F-001, F-009): equal apart from minifier naming and the **P5-E1-LAYOUT** module, owner-accepted 12 Dec | `results/e1-early-*`, `s4a-e-html-compare-*`, `s4a2-e-html-compare*`, `s4a3-e-html-compare*`, `s4a3-e-css-bytes.json`, `e1-early-layout-analysis.txt` |
-| E2 | **PASS.** Closure re-check (`51-closure-S5-recheck`, `636b859e`): typecheck clean; focused 1601/1601; NL 1059/1059; lint 338/43 (baseline); full DB-free 13671 passed with only environment failures. After `934fb00f`: `tests/site-design.test.ts` 304/304 | returns 28, 51, 53 |
-| E3 | **PASS.** Captures and parity on all three designs; S4a2 0 soft failures; S4a3 Footy Record `pw-live` 35 passed, 0 failed; V-FR-01 fixed and re-proved; V-SD-01 not reproduced (INFO); V-SD-02, V-FR-02/V-SD-08 declared LOW | `results/s4a2-h-pw-live-*`, `s4a3-h-check-*`, `s4a3-e-vsd01.json` |
+| E1 | **PASS at Y'' `fe553e80` (14 Dec, N3):** routes identical; HTML 139 equal + 38 layout-only; only P5-E1-LAYOUT; styles 798/798; css-bytes growth over Y' equals the three F-M7-01 rules; E1 also PASS at Y and Y' (M3, M3'). Earlier: **PASS.** Classic equals baseline: route tables identical on every build; normalised HTML exact-equal (E1-early 177/177; S4a 176/177 plus `coach-josh-carr-zero-games`, a flush-timing instance that also differs base against base; S4a2 177/177; S4a3 139 + 38 `layout:false`); styles 798/798; fonts 0 violations; css-bytes declared (3.6 (1)). Masked layout/error gate (F-001, F-009): equal apart from minifier naming and the **P5-E1-LAYOUT** module, owner-accepted 12 Dec | `results/n3-e1-*`, `m3-e1-*`, `m3p-e1-*`, `results/e1-early-*`, `s4a-e-html-compare-*`, `s4a2-e-html-compare*`, `s4a3-e-html-compare*`, `s4a3-e-css-bytes.json`, `e1-early-layout-analysis.txt` |
+| E2 | **PASS at Y'' (14 Dec, closure `142`):** typecheck 0; focused + NL 2688/2688 (`site-design.test.ts` 329/329, F-M7-01 cases red on Y' and green); `lint:gate` 338/43. Earlier: **PASS.** Closure re-check (`51-closure-S5-recheck`, `636b859e`): typecheck clean; focused 1601/1601; NL 1059/1059; lint 338/43 (baseline); full DB-free 13671 passed with only environment failures. After `934fb00f`: `tests/site-design.test.ts` 304/304 | return `142`, returns 28, 51, 53 |
+| E3 | **PASS at Y'' (14 Dec, N4):** pw-live sd 38/0, fr 37/0, ca 35 passed and 2 failed (the decision-2 LOW, owner-graded, ISSUE-394). Earlier: **PASS.** Captures and parity on all three designs; S4a2 0 soft failures; S4a3 Footy Record `pw-live` 35 passed, 0 failed; V-FR-01 fixed and re-proved; V-SD-01 not reproduced (INFO); V-SD-02, V-FR-02/V-SD-08 declared LOW | `results/n4-pw-live-*`, `results/s4a2-h-pw-live-*`, `s4a3-h-check-*`, `s4a3-e-vsd01.json` |
 | E4 | **PASS.** NL subtree helper 17/17 equal in all three designs (S4a, S4a2) | `results/s4a-h-e4-nl-subtree.json`, `s4a2-h-e4-nl-subtree.json` |
 | E5 | **PASS.** Anonymous 307 to `/beta` and beta-cookie 200 on all five builds; Grid Solver nav entry in every design shell; stored audience `public` unchanged; non-public gate paths declared "no instance" (mocked page-level gate case and zero-deleted-lines guard carry the proof) | `results/s4a-h-e5-grid-gate-*.json`, `s4a2-h-e5-grid-gate.json` |
 | E6 | **PASS** (S4a2, S4a3). Not-recorded versus zero preserved (V-FR-02/V-SD-08 ruled: the dash is Classic's own text) | returns 38, 47 |
 | E7 | **PASS.** Loopback: site-design-check 4/4 per build, body and SEO differ only on the 9 route-level 404s (accepted R10-388-02 class), S4a3 Footy Record body 74 + 9 404s, SEO 167 + 9. **On the DEV cluster PASS** (see Runs and Builds): release route table (170 lines) identical to loopback base and cand; site-design-check PASS classic (`lachlan-keeffe-8368`); body 141 routes, 0 failing; SEO cluster 155/155, DEV against the Classic cand 155/155 EQUAL | `results/s4a2-e-site-design-check-*`, `s4a2-e-seo-compare-*`, `dev-e7-*` |
 | E8 | **PASS** on loopback (S4b) and on the DEV cluster (see E8) | `results/s4b-*`, `dev-e8-*` |
-| E9 | **PASS.** Overflow 0 sideways (183 loads) per build; Footy Record fit 1440 0 failures; placeholder margins at 390: fr 3.0 px, ca 2.0 px, sd 13.4 px after the F-S4a-01 CSS fix | `results/s4a2-e-probe--overflow-*`, `s4a3-e-probe--overflow-fr.*`, `s4a3-e-fr-fit-*` |
-| E10 | Closure PASS (28, 51, 53); end-gate review PASS-WITH-MED (R12-388-01 fixed `934fb00f`); PR #67 merged `216000d4`; DEV deploy exit 0; E7 and E8 on the DEV cluster PASS; tagged rows and every host workspace cleaned up. **Owner part PENDING:** contact-sheet acceptance and deactivation of admin 21 (see `EYEBALL-20261212.md`) | `results/dev-*`, `EYEBALL-20261212.md` |
+| E9 | **PASS at Y'' (14 Dec, N4/N5s):** overflow 0 at 360/390/834/1440; placeholder clearance on the rendered text area (F-M7-01) at least 4 px on every P5 field: SD page min 9, CA page 8, FR header 7.89, FR page 4.00, SD header 19; pixel checks pass. The earlier margins below were taken on the content box and are superseded. Earlier: **PASS.** Overflow 0 sideways (183 loads) per build; Footy Record fit 1440 0 failures; placeholder margins at 390: fr 3.0 px, ca 2.0 px, sd 13.4 px after the F-S4a-01 CSS fix | `results/n4-matrix.txt`, `n4-fail-before-pass-after.*`, `n5s-*`, `results/s4a2-e-probe--overflow-*`, `s4a3-e-probe--overflow-fr.*`, `s4a3-e-fr-fit-*` |
+| E10 | **14 Dec:** run 15.13 (O-1, O-6, I2, Y', Y'') closure `142` PASS; independent review `140` PASS-WITH-MED; owner file `EYEBALL-20261214.md`. The owner's conditional acceptance of 13 Dec is NOT yet satisfied (merge, DEV deploy and smoke pending). Earlier: Closure PASS (28, 51, 53); end-gate review PASS-WITH-MED (R12-388-01 fixed `934fb00f`); PR #67 merged `216000d4`; DEV deploy exit 0; E7 and E8 on the DEV cluster PASS; tagged rows and every host workspace cleaned up. **Owner part PENDING:** the owner withheld E10 on 13 Dec; revised sheets and the targeted visual review in `EYEBALL-20261213.md`; deactivation of admin 21 | `EYEBALL-20261214.md`, `results/dev-*`, `results/vr-*`, `EYEBALL-20261212.md`, `EYEBALL-20261213.md` |
 
 ## E8
 
@@ -145,6 +145,55 @@ scan clean) is archived at `D:\tmp\afldb-i388-p5-host-evidence-20261212\p5-host-
 SHA-256 `a15519ca851e634b3de6f2cae8ce7f30ad3553dcebbf85a95762fe2f6079b460`; file list SHA-256
 `987e357e0f03e2cd8622686327529d1d5e80c9593e629149163bc55a14b4a042`). Frames: `reports/ui-evidence/2026-12-12-issue388-p5*/`
 (gitignored).
+
+## Targeted visual review (13 Dec 2026)
+
+The owner withheld E10. Owner file: `EYEBALL-20261213.md` (verdicts, seven revised sheets, crops, owner items). Plan: issue plan
+7j and amendment 15.12; review artifact `documentation/plans/PLAN-issue388-site-designs-REVIEW-p5-visual.md`. Probe tool
+`tools/vr-probe.cjs` (run only through the kit browser context); `tools/routes.cjs` exports `GRID_LONG_ROW`.
+
+| Run | Code head | Builds | Outcome | Evidence prefix |
+|---|---|---|---|---|
+| V1a/V2 (before) | `357d3acd` | cand0, fr0, sd0, ca0 (stamp `20261212T1956Z`) | 13 probes; C-012 window 0 px (fr0) and 0.41 px (ca0) at 390 | `results/vr-v1a-*`, `vr-v2-*` |
+| FIX-3b gate | `01d8677a` | fr1, ca1 | (e-paint) FAIL ca1 114/114, PASS fr1 36/36 before the CSS change | `results/vr-fix3b-*` |
+| V5a/V5b (after) | `01d8677a` | base, cand1, fr1, sd1, ca1 (stamp `20261212T2156Z`) | Classic E1 PASS; pw-live 0 failed x3; every confirmed finding passes except V-CA-02 | `results/vr-v5a-*`, `vr-v5b-*` |
+| V5d/V5c (after FIX-3b, cleanup) | `e8ce9d75` | cand2, ca2 (stamp `20261213T0206Z`) | Classic E1 subset PASS; CA pass as V5b; (e-paint) PASS 34/34; 868 tagged rows deleted, recount 0; every workspace and the kit deleted | `results/vr-v5d-*`, `vr-v5c-cleanup.txt` |
+
+Tagged rows, whole window from 2026-12-12T20:04:28Z: 4 (V2), 158 (to V5a), 642 (to V5b), **868** (to V5d) = DB; 0 untagged, 0 health
+events, 0 references; deleted in one verified transaction, recount 0. Host text evidence archive:
+`D:\tmp\afldb-i388-p5-vr-host-evidence-20261213\host-text-evidence-20261213.tgz` (23,533,466 bytes, SHA-256
+`8cbcd0153141c391f64a3681a15621a097ba1eacc90912119f7c1f3b24653f2f`). Frames: `reports/ui-evidence/2026-12-13-issue388-p5-r4/`,
+`-r5/` and `-visual-review/` (gitignored). DEV not redeployed; admin 21 not used.
+
+## Run 15.13 (13-14 Dec 2026): O-1, O-6, I2, Y' and the F-M7-01 fix Y''
+
+Owner's conditional acceptance of 13 Dec and F-M7-01 decision of 14 Dec (verbatim in the issue plan 7j). Plans:
+`documentation/plans/PLAN-issue388-p5-amendments-o1.md` (15.13-15.13h) and `PLAN-issue388-p5-amendments-o1b.md` (15.13i-15.13r;
+admissibility assessment in 15.13q). Owner file: `EYEBALL-20261214.md`. Kit additions: `tools/i1-probe.cjs`, `tools/ph-probe.cjs`
+(CDP text-area read, pixel check, states, `popload`); `results/n5s-frames.cjs` is the N5s capture script.
+
+| Run | Code head | Builds (BUILD_ID) | Outcome | Evidence prefix |
+|---|---|---|---|---|
+| I1 (measurement only) | `eebdd132` | throwaway | Placeholder margins per string at 360/390 (content-box measure, later found biased) | `results/i1-*` |
+| I2m (measurement only) | pre-`45a026e4` | throwaway | After-siren pin and wrap; header clip read | `results/i2m-*` |
+| M2/M3 at Y | `45a026e4` | base `ecywCPiAhXgXDFNTXcXRI`, cand `IFigHWgbKT5lhrfY8_uTR`, sd `k_aAS6atK5nQ3fCt10mHR`, fr `4E0esa6zyocaK3B8-Fu99`, ca `Tf-nymggS8WMpziwLKSN2` | Classic E1 PASS | `results/m3-*` |
+| M4/M5 at Y | `45a026e4` | as M2/M3 | Placeholder (content box), after-siren, P8 PASS; stop on (B)-(E) | `results/m4-*`, `m5-*` |
+| M2/M3 at Y' | `67f42a15` | cand `HJCrAA1aQeGD6gW_e8007`, sd `DsZL9HXMljE5PXN8geKGD` (base, fr, ca kept, admissible) | Classic E1 PASS | `results/m3p-*` |
+| M4 at Y' | `67f42a15` | as above | SD pw-live 38/0; (B) resolved; decision-1 LOW register | `results/m4p-*` |
+| M6 | `67f42a15` | - | r7 sheets; 1269 tagged rows deleted, recount 0; host clean | `results/m6-cleanup.txt` |
+| N1 (cause, FAIL-before) | `67f42a15` | throwaway sd `p-SdGjGEldpasUP5xcA7j`, fr `-BK2akjbBfZVsoI2R7QJb`, ca `LXCkJQqBMxOlr8-V1mm8b` | Cause confirmed 18/18; text-area measure FAILs SD page 360/501, CA page 360/550/681, FR header 360/761 | `results/n1-*` |
+| N3 at Y'' | `fe553e80` | base `1QStygDUQ9g2JQBenQyYJ` (`0c75e90b`), cand `XI_uqrZbL82iJ1Wy3E21z`, sd `0tnxi5qTdzPmnzapsXae_`, fr `b26e6xgs5uwXcfVFS-HJz`, ca `P4cG-qY6CSlL3pdbDVPv7` | Admissibility PASS; Classic E1 PASS (only P5-E1-LAYOUT; css-bytes growth = the three rules) | `results/n3-*` |
+| N4 at Y'' | `fe553e80` | as N3 | Placeholder matrix PASS (min SD 9, CA 8, FR header 7.89; pixel 32/32, 32/32, 80/80); pw-live sd 38/0, fr 37/0, ca 35/2 (decision-2 LOW); overflow 0; masked carry-forward comparison | `results/n4-*` |
+| N5 / N5s | `fe553e80` | N5s throwaway sd `2QLGMh4j2cu3bre3jfHYw`, fr `EcfxbUHEZ8e0duoUiRICJ`, ca `5PXAc0I5jv2bZOt8S8rRB` | Part 0: F-N4-01/-02 a load-to-load 1 px variant; 11 r8 sheets; 580 tagged rows deleted, recount 0; bound+1 and state frames (324, 0 tagged rows); host clean | `results/n5-cleanup.txt`, `n5s-*` |
+
+Frames: `reports/ui-evidence/2026-12-13-issue388-p5-r6/` (FR, CA at Y), `2026-12-14-issue388-p5-r7/` (SD at Y'),
+`2026-12-14-issue388-p5-r8/` (Y'': `live/`, `n1/`, `n4/`, `n5s/`, `part0*/`, `contact-sheets/`) (gitignored). Host text archives:
+`D:\tmp\afldb-i388-p5-fm701-host-evidence-20261214\host-text-evidence-n5-20261214.tgz` (SHA-256
+`9cff8cf06bd84b1cc03195f3b74731ca109d54c8e9953ec2a09087fcfb686818`). DEV not redeployed in these runs; admin 21 not used.
+
+**360 px.** From P5 on, 360 x 780 is the minimum supported mobile viewport (O-6). Phases P1-P4 have no 360 px evidence of any kind
+and are not claimed at 360 (a tracked follow-up on ISSUE-388). Recorded there, open and not accepted: the Stats Desk Home field
+(-21 px) and the Footy Record Home field (-8.11 px) cut the longest prompt at 360.
 
 ## Harness rules (kit `tools/`)
 

@@ -1,0 +1,592 @@
+# P8 (F-V5b-02) wrapped-square-link test, footy-record, real instance on grid-solved, link "Scott Harding"
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+rows: P8|grid|390|light verdict=PASS ; P8|grid|390|dark verdict=PASS ; P8|grid|360|light verdict=PASS ; P8|grid|360|dark verdict=PASS
+
+## P8|grid|390|light
+{
+ "status": 200,
+ "theme": "light",
+ "themeOk": true,
+ "state": null,
+ "mode": "real",
+ "synthetic": false,
+ "synthText": null,
+ "route": "grid-solved",
+ "link": {
+  "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX...",
+  "text": "Scott Harding",
+  "rowLabel": "X+ career games (50)",
+  "colLabel": "Played in a decade (2010)",
+  "lines": [
+   {
+    "l": 266,
+    "t": 397.34375,
+    "r": 314.8125,
+    "b": 419.34375,
+    "w": 48.81,
+    "h": 22,
+    "cx": 290.40625,
+    "cy": 408.34375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   },
+   {
+    "l": 266,
+    "t": 425.234375,
+    "r": 326.53125,
+    "b": 447.234375,
+    "w": 60.53,
+    "h": 22,
+    "cx": 296.265625,
+    "cy": 436.234375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   }
+  ],
+  "pinRight": 136,
+  "regionRight": 374,
+  "scrollLeft": 122,
+  "max": 122
+ },
+ "ariaCurrentRendered": false,
+ "expectedHeading": "X+ career games (50) × Played in a decade (2010)",
+ "clicks": [
+  {
+   "li": 0,
+   "click": {
+    "x": 290.41,
+    "y": 408.34
+   },
+   "scrollOk": true,
+   "scrollLeft": 122,
+   "max": 122,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__390__light__drilldown-line1.png"
+   ]
+  },
+  {
+   "li": 1,
+   "click": {
+    "x": 296.27,
+    "y": 436.23
+   },
+   "scrollOk": true,
+   "scrollLeft": 122,
+   "max": 122,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__390__light__drilldown-line2.png"
+   ]
+  }
+ ],
+ "images": [
+  "P8__frY__390__light__lines.png",
+  "P8__frY__390__light__drilldown-line1.png",
+  "P8__frY__390__light__drilldown-line2.png"
+ ],
+ "verdicts": {
+  "precondition": "PASS",
+  "rectsInside": "PASS",
+  "hitEachLine": "PASS",
+  "inViewport": "PASS",
+  "scrollMax": "PASS",
+  "destinationUrl": "PASS",
+  "heading": "PASS",
+  "squareOpen": "PASS",
+  "ariaCurrent": "N/A",
+  "listHasText": "PASS"
+ },
+ "verdict": "PASS",
+ "deciding": "route=grid-solved link=\"Scott Harding\" lines=2 rects=[266..314.81x397.34..419.34,266..326.53x425.23..447.23] pinRight=136 regionRight=374 scroll=122/122 hit=[true,true] clicks=[true/true/true,true/tru..."
+}
+
+## P8|grid|390|dark
+{
+ "status": 200,
+ "theme": "dark",
+ "themeOk": true,
+ "state": null,
+ "mode": "real",
+ "synthetic": false,
+ "synthText": null,
+ "route": "grid-solved",
+ "link": {
+  "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX...",
+  "text": "Scott Harding",
+  "rowLabel": "X+ career games (50)",
+  "colLabel": "Played in a decade (2010)",
+  "lines": [
+   {
+    "l": 266,
+    "t": 397.34375,
+    "r": 314.8125,
+    "b": 419.34375,
+    "w": 48.81,
+    "h": 22,
+    "cx": 290.40625,
+    "cy": 408.34375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   },
+   {
+    "l": 266,
+    "t": 425.234375,
+    "r": 326.53125,
+    "b": 447.234375,
+    "w": 60.53,
+    "h": 22,
+    "cx": 296.265625,
+    "cy": 436.234375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   }
+  ],
+  "pinRight": 136,
+  "regionRight": 374,
+  "scrollLeft": 122,
+  "max": 122
+ },
+ "ariaCurrentRendered": false,
+ "expectedHeading": "X+ career games (50) × Played in a decade (2010)",
+ "clicks": [
+  {
+   "li": 0,
+   "click": {
+    "x": 290.41,
+    "y": 408.34
+   },
+   "scrollOk": true,
+   "scrollLeft": 122,
+   "max": 122,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__390__dark__drilldown-line1.png"
+   ]
+  },
+  {
+   "li": 1,
+   "click": {
+    "x": 296.27,
+    "y": 436.23
+   },
+   "scrollOk": true,
+   "scrollLeft": 122,
+   "max": 122,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__390__dark__drilldown-line2.png"
+   ]
+  }
+ ],
+ "images": [
+  "P8__frY__390__dark__lines.png",
+  "P8__frY__390__dark__drilldown-line1.png",
+  "P8__frY__390__dark__drilldown-line2.png"
+ ],
+ "verdicts": {
+  "precondition": "PASS",
+  "rectsInside": "PASS",
+  "hitEachLine": "PASS",
+  "inViewport": "PASS",
+  "scrollMax": "PASS",
+  "destinationUrl": "PASS",
+  "heading": "PASS",
+  "squareOpen": "PASS",
+  "ariaCurrent": "N/A",
+  "listHasText": "PASS"
+ },
+ "verdict": "PASS",
+ "deciding": "route=grid-solved link=\"Scott Harding\" lines=2 rects=[266..314.81x397.34..419.34,266..326.53x425.23..447.23] pinRight=136 regionRight=374 scroll=122/122 hit=[true,true] clicks=[true/true/true,true/tru..."
+}
+
+## P8|grid|360|light
+{
+ "status": 200,
+ "theme": "light",
+ "themeOk": true,
+ "state": null,
+ "mode": "real",
+ "synthetic": false,
+ "synthText": null,
+ "route": "grid-solved",
+ "link": {
+  "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX...",
+  "text": "Scott Harding",
+  "rowLabel": "X+ career games (50)",
+  "colLabel": "Played in a decade (2010)",
+  "lines": [
+   {
+    "l": 236,
+    "t": 365.09375,
+    "r": 284.8125,
+    "b": 387.09375,
+    "w": 48.81,
+    "h": 22,
+    "cx": 260.40625,
+    "cy": 376.09375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   },
+   {
+    "l": 236,
+    "t": 392.984375,
+    "r": 296.53125,
+    "b": 414.984375,
+    "w": 60.53,
+    "h": 22,
+    "cx": 266.265625,
+    "cy": 403.984375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   }
+  ],
+  "pinRight": 136,
+  "regionRight": 344,
+  "scrollLeft": 152,
+  "max": 152
+ },
+ "ariaCurrentRendered": false,
+ "expectedHeading": "X+ career games (50) × Played in a decade (2010)",
+ "clicks": [
+  {
+   "li": 0,
+   "click": {
+    "x": 260.41,
+    "y": 376.09
+   },
+   "scrollOk": true,
+   "scrollLeft": 152,
+   "max": 152,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__360__light__drilldown-line1.png"
+   ]
+  },
+  {
+   "li": 1,
+   "click": {
+    "x": 266.27,
+    "y": 403.98
+   },
+   "scrollOk": true,
+   "scrollLeft": 152,
+   "max": 152,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__360__light__drilldown-line2.png"
+   ]
+  }
+ ],
+ "images": [
+  "P8__frY__360__light__lines.png",
+  "P8__frY__360__light__drilldown-line1.png",
+  "P8__frY__360__light__drilldown-line2.png"
+ ],
+ "verdicts": {
+  "precondition": "PASS",
+  "rectsInside": "PASS",
+  "hitEachLine": "PASS",
+  "inViewport": "PASS",
+  "scrollMax": "PASS",
+  "destinationUrl": "PASS",
+  "heading": "PASS",
+  "squareOpen": "PASS",
+  "ariaCurrent": "N/A",
+  "listHasText": "PASS"
+ },
+ "verdict": "PASS",
+ "deciding": "route=grid-solved link=\"Scott Harding\" lines=2 rects=[236..284.81x365.09..387.09,236..296.53x392.98..414.98] pinRight=136 regionRight=344 scroll=152/152 hit=[true,true] clicks=[true/true/true,true/tru..."
+}
+
+## P8|grid|360|dark
+{
+ "status": 200,
+ "theme": "dark",
+ "themeOk": true,
+ "state": null,
+ "mode": "real",
+ "synthetic": false,
+ "synthText": null,
+ "route": "grid-solved",
+ "link": {
+  "href": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX...",
+  "text": "Scott Harding",
+  "rowLabel": "X+ career games (50)",
+  "colLabel": "Played in a decade (2010)",
+  "lines": [
+   {
+    "l": 236,
+    "t": 365.09375,
+    "r": 284.8125,
+    "b": 387.09375,
+    "w": 48.81,
+    "h": 22,
+    "cx": 260.40625,
+    "cy": 376.09375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   },
+   {
+    "l": 236,
+    "t": 392.984375,
+    "r": 296.53125,
+    "b": 414.984375,
+    "w": 60.53,
+    "h": 22,
+    "cx": 266.265625,
+    "cy": 403.984375,
+    "inside": true,
+    "inViewport": true,
+    "hitOk": true,
+    "hit": "a"
+   }
+  ],
+  "pinRight": 136,
+  "regionRight": 344,
+  "scrollLeft": 152,
+  "max": 152
+ },
+ "ariaCurrentRendered": false,
+ "expectedHeading": "X+ career games (50) × Played in a decade (2010)",
+ "clicks": [
+  {
+   "li": 0,
+   "click": {
+    "x": 260.41,
+    "y": 376.09
+   },
+   "scrollOk": true,
+   "scrollLeft": 152,
+   "max": 152,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__360__dark__drilldown-line1.png"
+   ]
+  },
+  {
+   "li": 1,
+   "click": {
+    "x": 266.27,
+    "y": 403.98
+   },
+   "scrollOk": true,
+   "scrollLeft": 152,
+   "max": 152,
+   "nav": true,
+   "urlOk": true,
+   "url": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhc",
+   "mark": {
+    "found": true,
+    "dsOpen": true,
+    "openOn": "span.ds-fr-p5-square",
+    "ariaCurrent": null,
+    "anyAriaCurrent": false,
+    "dsOpenCount": 1
+   },
+   "drill": {
+    "present": true,
+    "headings": [
+     "X+ career games (50) × Played in a decade (2010)",
+     "Eligible players"
+    ],
+    "exact": true,
+    "includes": true,
+    "timedOut": false,
+    "listHasText": true,
+    "len": 815
+   },
+   "drilldownShot": [
+    "P8__frY__360__dark__drilldown-line2.png"
+   ]
+  }
+ ],
+ "images": [
+  "P8__frY__360__dark__lines.png",
+  "P8__frY__360__dark__drilldown-line1.png",
+  "P8__frY__360__dark__drilldown-line2.png"
+ ],
+ "verdicts": {
+  "precondition": "PASS",
+  "rectsInside": "PASS",
+  "hitEachLine": "PASS",
+  "inViewport": "PASS",
+  "scrollMax": "PASS",
+  "destinationUrl": "PASS",
+  "heading": "PASS",
+  "squareOpen": "PASS",
+  "ariaCurrent": "N/A",
+  "listHasText": "PASS"
+ },
+ "verdict": "PASS",
+ "deciding": "route=grid-solved link=\"Scott Harding\" lines=2 rects=[236..284.81x365.09..387.09,236..296.53x392.98..414.98] pinRight=136 regionRight=344 scroll=152/152 hit=[true,true] clicks=[true/true/true,true/tru..."
+}

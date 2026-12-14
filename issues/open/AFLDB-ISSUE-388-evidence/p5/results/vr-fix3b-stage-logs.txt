@@ -1,0 +1,212 @@
+##### fix3b.log
+FIX3B START 2026-12-13T01:48:53Z
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=1179149,fd=21))
+ASSERT fr port=3893 header=none manifest(expected)=200 manifest(v1a)=404 file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> OK
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":10,"free":87}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1179425,fd=21))
+ASSERT ca port=3895 header=none manifest(expected)=200 manifest(v1a)=404 file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> OK
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 1179149 (/mnt/ssd/afldb-i388-p5-fr-20261212T2156Z/repo/.next/standalone)
+listener after: 
+stopped group 1179425 (/mnt/ssd/afldb-i388-p5-ca-20261212T2156Z/repo/.next/standalone)
+listener after: 
+-- 389x listeners after:
+none
+FIX3B EXIT=0 2026-12-13T01:53:18Z
+##### fix3b-r2.log
+FIX3B START 2026-12-13T01:55:17Z
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=1188702,fd=21))
+ASSERT fr port=3893 header=none manifest(expected)=200 manifest(v1a)=404 file=MLsTpjFqhTcg0aRKhpuVf expected=MLsTpjFqhTcg0aRKhpuVf v1a=GOyAEHAGx4bEWyJ_KdMWL -> OK
+PRECHECK fr1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":10,"free":87}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1188941,fd=21))
+ASSERT ca port=3895 header=none manifest(expected)=200 manifest(v1a)=404 file=YY6GlFKxOoCv4jmHL1GSK expected=YY6GlFKxOoCv4jmHL1GSK v1a=B2dMKQ61TkF4Rott8rs_H -> OK
+PRECHECK ca1 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+stopped group 1188702 (/mnt/ssd/afldb-i388-p5-fr-20261212T2156Z/repo/.next/standalone)
+listener after: 
+stopped group 1188941 (/mnt/ssd/afldb-i388-p5-ca-20261212T2156Z/repo/.next/standalone)
+listener after: 
+-- 389x listeners after:
+none
+FIX3B EXIT=0 2026-12-13T01:59:42Z
+##### count-f3b.log
+CHECK 2026-12-13T01:53:18Z f3b since=2026-12-13T01:48:53Z
+{"at":"2026-12-13T01:53:18.582Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":642,"totalLog":2936,"totalHealth":62,"since":"2026-12-13T01:48:53Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+##### check-f3b.log
+{"at":"2026-12-13T01:53:18.731Z","mode":"check","tag":"afldb-issue388-p5","tagged":642,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+##### count-f3br2.log
+CHECK 2026-12-13T01:59:41Z f3br2 since=2026-12-13T01:55:17Z
+{"at":"2026-12-13T01:59:42.080Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":642,"totalLog":2936,"totalHealth":62,"since":"2026-12-13T01:55:17Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+##### check-f3br2.log
+{"at":"2026-12-13T01:59:42.228Z","mode":"check","tag":"afldb-issue388-p5","tagged":642,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+##### f3b-probe-fr.log
+START 2026-12-13T01:49:02Z probe3-fr probes=P4 pass=f3b-fr build=fr1
+P4|compare-modern|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@96),r3:PASS(1@112)] regions=3 scrolling=3 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.66/6.66 hitFail=0/21
+P4|compare-modern|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@96),r3:PASS(1@112)] regions=3 scrolling=3 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.71/6.71 hitFail=0/21
+P4|compare-modern|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r3:PASS(1@112)] regions=3 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=50 minAlpha=1 edge=6.66/6.66 hitFail=0/403
+P4|compare-modern|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r3:PASS(1@112)] regions=3 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=50 minAlpha=1 edge=6.71/6.71 hitFail=0/403
+P4|compare-pre1965|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@113)] regions=2 scrolling=2 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.66/6.66 hitFail=0/21
+P4|compare-pre1965|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@113)] regions=2 scrolling=2 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.71/6.71 hitFail=0/21
+P4|compare-pre1965|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r2:PASS(1@113)] regions=2 scrolling=1 failing=[] firstScrolling@max win=671 pinnedN=29 minAlpha=1 edge=6.66/6.66 hitFail=0/252
+P4|compare-pre1965|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r2:PASS(1@113)] regions=2 scrolling=1 failing=[] firstScrolling@max win=671 pinnedN=29 minAlpha=1 edge=6.71/6.71 hitFail=0/252
+P4|grid-solved|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@120),r2:N/A(1@151)] regions=2 scrolling=2 failing=[] firstScrolling@max win=238 pinnedN=4 minAlpha=1 edge=6.66/5.76 hitFail=0/9
+P4|grid-solved|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@120),r2:N/A(1@151)] regions=2 scrolling=2 failing=[] firstScrolling@max win=238 pinnedN=4 minAlpha=1 edge=6.71/5.4 hitFail=0/9
+P4|grid-solved|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|grid-solved|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|players-default|390|light FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=FAIL c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[r1:Players:b] firstScrolling@max win=210 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/200
+P4|players-default|390|dark FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=FAIL c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[r1:Players:b] firstScrolling@max win=210 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/200
+P4|players-default|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[] firstScrolling@max win=636 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/353
+P4|players-default|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[] firstScrolling@max win=636 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/353
+P4|match-16726-bv-full|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@91),r2:N/A(1@144),r3:PASS(1@191)] regions=3 scrolling=3 failing=[] firstScrolling@max win=267 pinnedN=3 minAlpha=1 edge=6.66/6.66 hitFail=0/10
+P4|match-16726-bv-full|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@91),r2:N/A(1@144),r3:PASS(1@191)] regions=3 scrolling=3 failing=[] firstScrolling@max win=267 pinnedN=3 minAlpha=1 edge=6.71/6.71 hitFail=0/10
+P4|match-16726-bv-full|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|match-16726-bv-full|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|ms-example-1|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/150
+P4|ms-example-1|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/150
+P4|ms-example-1|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/300
+P4|ms-example-1|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/300
+P4|qm-rows-geelong|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@77)] regions=1 scrolling=1 failing=[] firstScrolling@max win=281 pinnedN=28 minAlpha=1 edge=6.66/6.66 hitFail=0/108
+P4|qm-rows-geelong|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@77)] regions=1 scrolling=1 failing=[] firstScrolling@max win=281 pinnedN=28 minAlpha=1 edge=6.71/6.71 hitFail=0/108
+P4|qm-rows-geelong|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|qm-rows-geelong|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=101 minAlpha=1 edge=6.66/6.66 hitFail=0/300
+P4|venue-mcg-p1|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=101 minAlpha=1 edge=6.71/6.71 hitFail=0/300
+P4|venue-mcg-p1|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+vr-probe fr1 done: 32 measurements, 24 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0
+EXIT=0
+2026-12-13T01:50:56Z
+##### f3b-probe-ca.log
+START 2026-12-13T01:49:02Z probe3-ca probes=P4,P4x pass=f3b-ca build=ca1
+P4|compare-modern|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:FAIL(0@94),r3:N/A(0@119)] regions=3 scrolling=3 failing=[r1:Career comparison:ePaint,r2:Statistics comparison:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.95/5.95 hitFail=0/21
+P4|compare-modern|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:FAIL(0@94),r3:N/A(0.09@122)] regions=3 scrolling=3 failing=[r1:Career comparison:ePaint,r2:Statistics comparison:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.76/5.76 hitFail=0/21
+P4|compare-modern|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=N/A] borderAdjusted[b=PASS c=PASS] ePaint[r3:N/A(0.02@122)] regions=3 scrolling=1 failing=[] firstScrolling@max win=633.41 pinnedN=50 minAlpha=1 edge=5.95/5.95 hitFail=0/421
+P4|compare-modern|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=N/A] borderAdjusted[b=PASS c=PASS] ePaint[r3:N/A(0.04@122)] regions=3 scrolling=1 failing=[] firstScrolling@max win=633.41 pinnedN=50 minAlpha=1 edge=5.76/5.76 hitFail=0/421
+P4|compare-pre1965|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:N/A(0.07@122)] regions=2 scrolling=2 failing=[r1:Career comparison:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.95/5.95 hitFail=0/21
+P4|compare-pre1965|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:N/A(0.07@122)] regions=2 scrolling=2 failing=[r1:Career comparison:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.76/5.76 hitFail=0/21
+P4|compare-pre1965|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=N/A] borderAdjusted[b=PASS c=PASS] ePaint[r2:N/A(0.06@122)] regions=2 scrolling=1 failing=[] firstScrolling@max win=633.41 pinnedN=29 minAlpha=1 edge=5.95/5.95 hitFail=0/252
+P4|compare-pre1965|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=N/A] borderAdjusted[b=PASS c=PASS] ePaint[r2:N/A(0.07@122)] regions=2 scrolling=1 failing=[] firstScrolling@max win=633.41 pinnedN=29 minAlpha=1 edge=5.76/5.76 hitFail=0/252
+P4|grid-solved|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:N/A(0.05@145),r2:FAIL(0.1@161)] regions=2 scrolling=2 failing=[r2:Eligible players:ePaint] firstScrolling@max win=212 pinnedN=4 minAlpha=1 edge=5.95/4.6 hitFail=0/9
+P4|grid-solved|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:N/A(0.05@145),r2:FAIL(0.11@161)] regions=2 scrolling=2 failing=[r2:Eligible players:ePaint] firstScrolling@max win=212 pinnedN=4 minAlpha=1 edge=5.76/5.19 hitFail=0/9
+P4|grid-solved|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|grid-solved|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|players-default|390|light FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.03@160)] regions=1 scrolling=1 failing=[r1:Players:b,ePaint] firstScrolling@max win=197.41 pinnedN=51 minAlpha=1 edge=5.95/5.95 hitFail=0/200
+P4|players-default|390|dark FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.03@160)] regions=1 scrolling=1 failing=[r1:Players:b,ePaint] firstScrolling@max win=197.41 pinnedN=51 minAlpha=1 edge=5.76/5.76 hitFail=0/200
+P4|players-default|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|players-default|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|match-16726-bv-full|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.01@98),r2:FAIL(0@148),r3:FAIL(0.01@208)] regions=3 scrolling=3 failing=[r1:Quarter by quarter:ePaint,r2:Melbourne players:ePaint,r3:St Kilda players:ePaint] firstScrolling@max win=256.41 pinnedN=3 minAlpha=1 edge=5.95/5.95 hitFail=0/8
+P4|match-16726-bv-full|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.01@98),r2:FAIL(0@148),r3:FAIL(0.01@208)] regions=3 scrolling=3 failing=[r1:Quarter by quarter:ePaint,r2:Melbourne players:ePaint,r3:St Kilda players:ePaint] firstScrolling@max win=256.41 pinnedN=3 minAlpha=1 edge=5.76/5.76 hitFail=0/8
+P4|match-16726-bv-full|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|match-16726-bv-full|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|ms-example-1|390|light FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.04@122)] regions=1 scrolling=1 failing=[r1:Match search results:b,ePaint] firstScrolling@max win=235.41 pinnedN=51 minAlpha=1 edge=5.95/5.95 hitFail=0/150
+P4|ms-example-1|390|dark FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.04@122)] regions=1 scrolling=1 failing=[r1:Match search results:b,ePaint] firstScrolling@max win=235.41 pinnedN=51 minAlpha=1 edge=5.76/5.76 hitFail=0/150
+P4|ms-example-1|834|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@119)] regions=1 scrolling=1 failing=[r1:Match search results:ePaint] firstScrolling@max win=661.41 pinnedN=51 minAlpha=1 edge=5.95/5.95 hitFail=0/300
+P4|ms-example-1|834|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@119)] regions=1 scrolling=1 failing=[r1:Match search results:ePaint] firstScrolling@max win=661.41 pinnedN=51 minAlpha=1 edge=5.76/5.76 hitFail=0/300
+P4|qm-rows-geelong|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.01@86)] regions=1 scrolling=1 failing=[r1:Every qualifying game:ePaint] firstScrolling@max win=271.41 pinnedN=28 minAlpha=1 edge=5.95/5.95 hitFail=0/81
+P4|qm-rows-geelong|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.03@86)] regions=1 scrolling=1 failing=[r1:Every qualifying game:ePaint] firstScrolling@max win=271.41 pinnedN=28 minAlpha=1 edge=5.76/5.76 hitFail=0/81
+P4|qm-rows-geelong|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|qm-rows-geelong|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.07@123)] regions=1 scrolling=1 failing=[r1:Melbourne Cricket Ground match history:ePaint] firstScrolling@max win=234.41 pinnedN=101 minAlpha=1 edge=5.95/5.95 hitFail=0/300
+P4|venue-mcg-p1|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.1@123)] regions=1 scrolling=1 failing=[r1:Melbourne Cricket Ground match history:ePaint] firstScrolling@max win=234.41 pinnedN=101 minAlpha=1 edge=5.76/5.76 hitFail=0/300
+P4|venue-mcg-p1|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4x|season-1964|390|light FAIL [a=PASS b=PASS c=PASS d=FAIL e=FAIL f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:N/A(0.09@144),r2:N/A(0.03@114),r3:N/A(0@141),r4:N/A(0@112),r5:N/A(0.01@144),r6:N/A(0.08@110),r7:N/A(0.01@144),r8:N/A(0.01@111),r9:N/A(0.1@144),r10:N/A(0@116),r11:N/A(0@141),r12:N/A(0.07@119),r13:N/A(0.01@144),r14:N/A(0.08@120),r15:N/A(0.1@144),r16:N/A(0@109),r17:N/A(0.01@144),r18:N/A(0.05@120),r19:N/A(0.08@144),r20:N/A(0.08@120),r21:N/A(0@141),r22:N/A(0.02@106),r23:N/A(0@141),r24:N/A(0.01@112),r25:N/A(0@141),r26:N/A(0.02@114),r27:N/A(0@141),r28:N/A(0@112),r29:N/A(0@141),r30:N/A(0.03@108),r31:N/A(0@141),r32:N/A(0.08@110),r33:N/A(0@141),r34:N/A(0@115),r35:N/A(0@141),r36:N/A(0.01@118),r37:N/A(0.01@116),r38:N/A(0.07@121),r39:N/A(0.09@122),r40:FAIL(0@176)] regions=42 scrolling=40 failing=[r1:Ladder after Round 1:d,e,r2:Round 1:e,r3:Ladder after Round 2:d,e,r4:Round 2:e,r5:Ladder after Round 3:d,e] firstScrolling@max win=185.41 pinnedN=13 minAlpha=1 edge=1.66/1.66 hitFail=0/60
+P4x|season-1964|390|dark FAIL [a=PASS b=PASS c=PASS d=FAIL e=FAIL f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:N/A(0.11@144),r2:N/A(0.08@114),r3:N/A(0@141),r4:N/A(0@112),r5:N/A(0.04@144),r6:N/A(0.09@110),r7:N/A(0.03@144),r8:N/A(0.01@111),r9:N/A(0.11@144),r10:N/A(0@116),r11:N/A(0.02@144),r12:N/A(0.07@119),r13:N/A(0.03@144),r14:N/A(0.1@120),r15:N/A(0.13@144),r16:N/A(0@109),r17:N/A(0.02@144),r18:N/A(0.1@120),r19:N/A(0.11@144),r20:N/A(0.11@120),r21:N/A(0@141),r22:N/A(0.03@106),r23:N/A(0@141),r24:N/A(0.01@112),r25:N/A(0@141),r26:N/A(0.02@114),r27:N/A(0@141),r28:N/A(0@112),r29:N/A(0@141),r30:N/A(0.07@108),r31:N/A(0@141),r32:N/A(0.11@110),r33:N/A(0@141),r34:N/A(0@115),r35:N/A(0@141),r36:N/A(0.01@118),r37:N/A(0.03@119),r38:N/A(0.2@121),r39:N/A(0.16@122),r40:FAIL(0@176)] regions=42 scrolling=40 failing=[r1:Ladder after Round 1:d,e,r2:Round 1:e,r3:Ladder after Round 2:d,e,r4:Round 2:e,r5:Ladder after Round 3:d,e] firstScrolling@max win=185.41 pinnedN=13 minAlpha=1 edge=1.36/1.36 hitFail=0/60
+vr-probe ca1 done: 34 measurements, 66 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0
+EXIT=0
+2026-12-13T01:52:49Z
+##### f3br2-probe-fr.log
+START 2026-12-13T01:55:26Z probe3-fr probes=P4 pass=f3br2-fr build=fr1
+P4|compare-modern|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@96),r3:PASS(1@112)] regions=3 scrolling=3 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.66/6.66 hitFail=0/21
+P4|compare-modern|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@96),r3:PASS(1@112)] regions=3 scrolling=3 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.71/6.71 hitFail=0/21
+P4|compare-modern|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r3:PASS(1@112)] regions=3 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=50 minAlpha=1 edge=6.66/6.66 hitFail=0/403
+P4|compare-modern|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r3:PASS(1@112)] regions=3 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=50 minAlpha=1 edge=6.71/6.71 hitFail=0/403
+P4|compare-pre1965|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@113)] regions=2 scrolling=2 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.66/6.66 hitFail=0/21
+P4|compare-pre1965|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@127),r2:PASS(1@113)] regions=2 scrolling=2 failing=[] firstScrolling@max win=231 pinnedN=8 minAlpha=1 edge=6.71/6.71 hitFail=0/21
+P4|compare-pre1965|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r2:PASS(1@113)] regions=2 scrolling=1 failing=[] firstScrolling@max win=671 pinnedN=29 minAlpha=1 edge=6.66/6.66 hitFail=0/252
+P4|compare-pre1965|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r2:PASS(1@113)] regions=2 scrolling=1 failing=[] firstScrolling@max win=671 pinnedN=29 minAlpha=1 edge=6.71/6.71 hitFail=0/252
+P4|grid-solved|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@120),r2:PASS(1@151)] regions=2 scrolling=2 failing=[] firstScrolling@max win=238 pinnedN=4 minAlpha=1 edge=6.66/5.76 hitFail=0/9
+P4|grid-solved|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@120),r2:PASS(1@151)] regions=2 scrolling=2 failing=[] firstScrolling@max win=238 pinnedN=4 minAlpha=1 edge=6.71/5.4 hitFail=0/9
+P4|grid-solved|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|grid-solved|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|players-default|390|light FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=FAIL c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[r1:Players:b] firstScrolling@max win=210 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/200
+P4|players-default|390|dark FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=FAIL c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[r1:Players:b] firstScrolling@max win=210 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/200
+P4|players-default|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[] firstScrolling@max win=636 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/353
+P4|players-default|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@148)] regions=1 scrolling=1 failing=[] firstScrolling@max win=636 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/353
+P4|match-16726-bv-full|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@91),r2:PASS(1@144),r3:PASS(1@191)] regions=3 scrolling=3 failing=[] firstScrolling@max win=267 pinnedN=3 minAlpha=1 edge=6.66/6.66 hitFail=0/10
+P4|match-16726-bv-full|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@91),r2:PASS(1@144),r3:PASS(1@191)] regions=3 scrolling=3 failing=[] firstScrolling@max win=267 pinnedN=3 minAlpha=1 edge=6.71/6.71 hitFail=0/10
+P4|match-16726-bv-full|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|match-16726-bv-full|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|ms-example-1|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/150
+P4|ms-example-1|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/150
+P4|ms-example-1|834|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=51 minAlpha=1 edge=6.66/6.66 hitFail=0/300
+P4|ms-example-1|834|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=672 pinnedN=51 minAlpha=1 edge=6.71/6.71 hitFail=0/300
+P4|qm-rows-geelong|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@77)] regions=1 scrolling=1 failing=[] firstScrolling@max win=281 pinnedN=28 minAlpha=1 edge=6.66/6.66 hitFail=0/108
+P4|qm-rows-geelong|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@77)] regions=1 scrolling=1 failing=[] firstScrolling@max win=281 pinnedN=28 minAlpha=1 edge=6.71/6.71 hitFail=0/108
+P4|qm-rows-geelong|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|qm-rows-geelong|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|390|light PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=101 minAlpha=1 edge=6.66/6.66 hitFail=0/300
+P4|venue-mcg-p1|390|dark PASS [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(1@112)] regions=1 scrolling=1 failing=[] firstScrolling@max win=246 pinnedN=101 minAlpha=1 edge=6.71/6.71 hitFail=0/300
+P4|venue-mcg-p1|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+vr-probe fr1 done: 32 measurements, 24 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0
+EXIT=0
+2026-12-13T01:57:21Z
+##### f3br2-probe-ca.log
+START 2026-12-13T01:55:26Z probe3-ca probes=P4,P4x pass=f3br2-ca build=ca1
+P4|compare-modern|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:FAIL(0@94),r3:FAIL(0.07@123)] regions=3 scrolling=3 failing=[r1:Career comparison:ePaint,r2:Statistics comparison:ePaint,r3:Match by match:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.95/5.95 hitFail=0/21
+P4|compare-modern|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:FAIL(0@94),r3:FAIL(0.09@122)] regions=3 scrolling=3 failing=[r1:Career comparison:ePaint,r2:Statistics comparison:ePaint,r3:Match by match:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.76/5.76 hitFail=0/21
+P4|compare-modern|834|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r3:FAIL(0.05@123)] regions=3 scrolling=1 failing=[r3:Match by match:ePaint] firstScrolling@max win=633.41 pinnedN=50 minAlpha=1 edge=5.95/5.95 hitFail=0/421
+P4|compare-modern|834|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r3:FAIL(0.05@123)] regions=3 scrolling=1 failing=[r3:Match by match:ePaint] firstScrolling@max win=633.41 pinnedN=50 minAlpha=1 edge=5.76/5.76 hitFail=0/421
+P4|compare-pre1965|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:FAIL(0.07@122)] regions=2 scrolling=2 failing=[r1:Career comparison:ePaint,r2:Match by match:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.95/5.95 hitFail=0/21
+P4|compare-pre1965|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@136),r2:FAIL(0.07@122)] regions=2 scrolling=2 failing=[r1:Career comparison:ePaint,r2:Match by match:ePaint] firstScrolling@max win=218.41 pinnedN=8 minAlpha=1 edge=5.76/5.76 hitFail=0/21
+P4|compare-pre1965|834|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r2:FAIL(0.06@122)] regions=2 scrolling=1 failing=[r2:Match by match:ePaint] firstScrolling@max win=633.41 pinnedN=29 minAlpha=1 edge=5.95/5.95 hitFail=0/252
+P4|compare-pre1965|834|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r2:FAIL(0.07@122)] regions=2 scrolling=1 failing=[r2:Match by match:ePaint] firstScrolling@max win=633.41 pinnedN=29 minAlpha=1 edge=5.76/5.76 hitFail=0/252
+P4|grid-solved|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.06@147),r2:FAIL(0.1@161)] regions=2 scrolling=2 failing=[r1:The board:ePaint,r2:Eligible players:ePaint] firstScrolling@max win=212 pinnedN=4 minAlpha=1 edge=5.95/4.6 hitFail=0/9
+P4|grid-solved|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.06@147),r2:FAIL(0.11@161)] regions=2 scrolling=2 failing=[r1:The board:ePaint,r2:Eligible players:ePaint] firstScrolling@max win=212 pinnedN=4 minAlpha=1 edge=5.76/5.19 hitFail=0/9
+P4|grid-solved|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|grid-solved|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=2 scrolling=0 failing=[]
+P4|players-default|390|light FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.05@161)] regions=1 scrolling=1 failing=[r1:Players:b,ePaint] firstScrolling@max win=197.41 pinnedN=51 minAlpha=1 edge=5.95/5.95 hitFail=0/200
+P4|players-default|390|dark FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.07@161)] regions=1 scrolling=1 failing=[r1:Players:b,ePaint] firstScrolling@max win=197.41 pinnedN=51 minAlpha=1 edge=5.76/5.76 hitFail=0/200
+P4|players-default|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|players-default|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|match-16726-bv-full|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.01@98),r2:FAIL(0@148),r3:FAIL(0.01@208)] regions=3 scrolling=3 failing=[r1:Quarter by quarter:ePaint,r2:Melbourne players:ePaint,r3:St Kilda players:ePaint] firstScrolling@max win=256.41 pinnedN=3 minAlpha=1 edge=5.95/5.95 hitFail=0/8
+P4|match-16726-bv-full|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.01@98),r2:FAIL(0@148),r3:FAIL(0.02@209)] regions=3 scrolling=3 failing=[r1:Quarter by quarter:ePaint,r2:Melbourne players:ePaint,r3:St Kilda players:ePaint] firstScrolling@max win=256.41 pinnedN=3 minAlpha=1 edge=5.76/5.76 hitFail=0/8
+P4|match-16726-bv-full|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|match-16726-bv-full|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=3 scrolling=0 failing=[]
+P4|ms-example-1|390|light FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.07@123)] regions=1 scrolling=1 failing=[r1:Match search results:b,ePaint] firstScrolling@max win=235.41 pinnedN=51 minAlpha=1 edge=5.95/5.95 hitFail=0/150
+P4|ms-example-1|390|dark FAIL [a=PASS b=FAIL c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=FAIL c=PASS] ePaint[r1:FAIL(0.11@123)] regions=1 scrolling=1 failing=[r1:Match search results:b,ePaint] firstScrolling@max win=235.41 pinnedN=51 minAlpha=1 edge=5.76/5.76 hitFail=0/150
+P4|ms-example-1|834|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@119)] regions=1 scrolling=1 failing=[r1:Match search results:ePaint] firstScrolling@max win=661.41 pinnedN=51 minAlpha=1 edge=5.95/5.95 hitFail=0/300
+P4|ms-example-1|834|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0@119)] regions=1 scrolling=1 failing=[r1:Match search results:ePaint] firstScrolling@max win=661.41 pinnedN=51 minAlpha=1 edge=5.76/5.76 hitFail=0/300
+P4|qm-rows-geelong|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.03@87)] regions=1 scrolling=1 failing=[r1:Every qualifying game:ePaint] firstScrolling@max win=271.41 pinnedN=28 minAlpha=1 edge=5.95/5.95 hitFail=0/81
+P4|qm-rows-geelong|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.03@86)] regions=1 scrolling=1 failing=[r1:Every qualifying game:ePaint] firstScrolling@max win=271.41 pinnedN=28 minAlpha=1 edge=5.76/5.76 hitFail=0/81
+P4|qm-rows-geelong|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|qm-rows-geelong|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|390|light FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.07@123)] regions=1 scrolling=1 failing=[r1:Melbourne Cricket Ground match history:ePaint] firstScrolling@max win=234.41 pinnedN=101 minAlpha=1 edge=5.95/5.95 hitFail=0/300
+P4|venue-mcg-p1|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=PASS f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.1@123)] regions=1 scrolling=1 failing=[r1:Melbourne Cricket Ground match history:ePaint] firstScrolling@max win=234.41 pinnedN=101 minAlpha=1 edge=5.76/5.76 hitFail=0/300
+P4|venue-mcg-p1|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4x|season-1964|390|light FAIL [a=PASS b=PASS c=PASS d=FAIL e=FAIL f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.09@144),r2:FAIL(0.05@115),r3:FAIL(0@141),r4:FAIL(0@112),r5:FAIL(0.01@144),r6:FAIL(0.08@110),r7:FAIL(0.01@144),r8:FAIL(0.01@111),r9:FAIL(0.1@144),r10:FAIL(0@116),r11:FAIL(0@141),r12:FAIL(0.08@120),r13:FAIL(0.01@144),r14:FAIL(0.08@120),r15:FAIL(0.1@144),r16:FAIL(0@109),r17:FAIL(0.01@144),r18:FAIL(0.05@120),r19:FAIL(0.08@144),r20:FAIL(0.11@121),r21:FAIL(0@141),r22:FAIL(0.02@106),r23:FAIL(0@141),r24:FAIL(0.01@112),r25:FAIL(0@141),r26:FAIL(0.08@115),r27:FAIL(0@141),r28:FAIL(0.02@116),r29:FAIL(0@141),r30:FAIL(0.09@109),r31:FAIL(0@141),r32:FAIL(0.08@110),r33:FAIL(0@141),r34:FAIL(0@115),r35:FAIL(0@141),r36:FAIL(0.01@118),r37:FAIL(0.19@120),r38:FAIL(0.07@121),r39:FAIL(0.09@122),r40:FAIL(0@176)] regions=42 scrolling=40 failing=[r1:Ladder after Round 1:d,e,ePaint,r2:Round 1:e,ePaint,r3:Ladder after Round 2:d,e,ePaint,r4:Round 2:e,ePaint,r5:Ladder after Round 3:d,e,ePaint] firstScrolling@max win=185.41 pinnedN=13 minAlpha=1 edge=1.66/1.66 hitFail=0/60
+P4x|season-1964|390|dark FAIL [a=PASS b=PASS c=PASS d=FAIL e=FAIL f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.11@144),r2:FAIL(0.08@114),r3:FAIL(0@141),r4:FAIL(0@112),r5:FAIL(0.04@144),r6:FAIL(0.09@110),r7:FAIL(0.03@144),r8:FAIL(0.01@111),r9:FAIL(0.11@144),r10:FAIL(0@116),r11:FAIL(0.02@144),r12:FAIL(0.11@120),r13:FAIL(0.03@144),r14:FAIL(0.1@120),r15:FAIL(0.13@144),r16:FAIL(0@109),r17:FAIL(0.02@144),r18:FAIL(0.1@120),r19:FAIL(0.11@144),r20:FAIL(0.12@121),r21:FAIL(0@141),r22:FAIL(0.03@106),r23:FAIL(0@141),r24:FAIL(0.01@112),r25:FAIL(0@141),r26:FAIL(0.08@115),r27:FAIL(0@141),r28:FAIL(0.03@116),r29:FAIL(0@141),r30:FAIL(0.1@109),r31:FAIL(0@141),r32:FAIL(0.11@110),r33:FAIL(0@141),r34:FAIL(0@115),r35:FAIL(0@141),r36:FAIL(0.02@119),r37:FAIL(0.19@120),r38:FAIL(0.2@121),r39:FAIL(0.16@122),r40:FAIL(0@176)] regions=42 scrolling=40 failing=[r1:Ladder after Round 1:d,e,ePaint,r2:Round 1:e,ePaint,r3:Ladder after Round 2:d,e,ePaint,r4:Round 2:e,ePaint,r5:Ladder after Round 3:d,e,ePaint] firstScrolling@max win=185.41 pinnedN=13 minAlpha=1 edge=1.36/1.36 hitFail=0/60
+vr-probe ca1 done: 34 measurements, 66 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0
+EXIT=0
+2026-12-13T01:59:13Z

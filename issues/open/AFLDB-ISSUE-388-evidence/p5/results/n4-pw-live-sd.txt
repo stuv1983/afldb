@@ -1,0 +1,11 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026), stamp 20261214T0222Z, DEV host loopback. Builds at Y'' fe553e80: sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7.
+pw-live in full on stats-desk (E9 e9, e9-360, e9-dark): pass a = --project=capture-1440 --project=capture-834 (planned 52 logging loads), pass b = --project=capture-390 (includes the 360 step; planned 96); run concurrently with the other two designs, one worker each.
+Counts: pass a: 23 passed, 31 skipped (18.4m); pass b: 15 passed, 12 skipped (30.6m); 38 passed, 0 failed.
+Skipped = tests that belong to the other capture projects (not run in these passes), as in M4/M5.
+Frames: reports/ui-evidence/2026-12-14-issue388-p5-r8/live/sd/ (gitignored).
+
+--- soft-failure grouping (sf-n4.cjs over both logs)
+res/chain/pw-live-a-sd.log pw-live-b-sd.log: running 27 tests, 1 worker; skipped 12; passed 15 (30.6m)
+res/chain/pw-live-a-sd.log failed test titles: 0
+res/chain/pw-live-a-sd.log soft-failure groups: 0
+

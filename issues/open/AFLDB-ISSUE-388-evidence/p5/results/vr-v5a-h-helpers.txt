@@ -1,0 +1,110 @@
+=== chain-v5a.sh
+#!/usr/bin/env bash
+# V5a build chain (host scratch): delete the V1a cand workspace, then base, cand, and for each design delete its V1a workspace and rebuild it.
+# One build at a time, disk check before each, stop at the first failure. Run on the DEV host.
+set -uo pipefail
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
+K=/mnt/ssd/afldb-i388-p5-kit
+S2="$(cat $K/stamp-v5a.txt)"
+BASE_SHA=0c75e90b49e59e343c7210780cf9be35438eee1a
+CAND_SHA=01d8677a486a7e38edb3e2d576635c2a21cc3a67
+V1A=20261212T1956Z
+REC="$K/v5a-records-$S2.txt"
+: > "$REC"
+declare -A OLDID=( [cand]=8MeSGDz179xkqPhFBswC_ [fr]=GOyAEHAGx4bEWyJ_KdMWL [sd]=3ctAbANiuM1d7GwpXGQS4 [ca]=B2dMKQ61TkF4Rott8rs_H )
+disk_ok() {
+  local avail_kb need_kb=$(( 17 * 1024 * 1024 ))
+  avail_kb="$(df --output=avail -k /mnt/ssd | tail -1 | tr -d ' ')"
+  echo "=== disk avail ${avail_kb} KB need ${need_kb} KB at $(date -u +%FT%TZ)"
+  [ "$avail_kb" -ge "$need_kb" ]
+}
+del_old() { # <label>
+  local w="/mnt/ssd/afldb-i388-p5-$1-$V1A" sz
+  case "$w" in /mnt/ssd/afldb-i388-p5-cand-20261212T1956Z|/mnt/ssd/afldb-i388-p5-fr-20261212T1956Z|/mnt/ssd/afldb-i388-p5-sd-20261212T1956Z|/mnt/ssd/afldb-i388-p5-ca-20261212T1956Z) ;; *) echo "REFUSE delete $w"; return 4 ;; esac
+  [ -d "$w" ] || { echo "DELETE-NOTE $w absent"; return 0; }
+  sz="$(du -sh "$w" | cut -f1)"
+  rm -rf "$w"
+  echo "DELETED $w size=$sz at=$(date -u +%FT%TZ) present_after=$([ -e "$w" ] && echo yes || echo no)" | tee -a "$REC"
+}
+build_one() { # <label> <sha> [bundle]
+  local l="$1" sha="$2" bun="${3:-}" w t0 t1 id head sz
+  disk_ok || { echo "STOP: disk below threshold before $l"; return 3; }
+  w="/mnt/ssd/afldb-i388-p5-$l-$S2"
+  t0="$(date -u +%FT%TZ)"
+  bash "$K/build.sh" "$l" "$S2" "$sha" $bun > "$K/build-$l-$S2.log" 2>&1
+  local rc=$?
+  t1="$(date -u +%FT%TZ)"
+  echo "build $l rc=$rc start=$t0 end=$t1"
+  [ "$rc" = 0 ] || { echo "STOP: build $l failed"; return "$rc"; }
+  id="$(cat "$w/repo/.next/standalone/.next/BUILD_ID")"
+  head="$(cd "$w/repo" && git rev-parse HEAD)"
+  sz="$(du -sh "$w" | cut -f1)"
+  echo "BUILT $l path=$w BUILD_ID=$id HEAD=$head size=$sz start=$t0 end=$t1" | tee -a "$REC"
+  if [ -n "${OLDID[$l]:-}" ]; then
+    [ "$id" != "${OLDID[$l]}" ] && echo "DIFFERS-FROM-V1A $l: yes (old ${OLDID[$l]})" | tee -a "$REC" || { echo "DIFFERS-FROM-V1A $l: NO (old ${OLDID[$l]})" | tee -a "$REC"; return 5; }
+  fi
+}
+echo "CHAIN START $(date -u +%FT%TZ) stamp $S2"
+del_old cand || exit $?
+build_one base "$BASE_SHA" || exit $?
+build_one cand "$CAND_SHA" "$K/p5-v5a.bundle" || exit $?
+for L in fr sd ca; do
+  del_old "$L" || exit $?
+  build_one "$L" "$CAND_SHA" "$K/p5-v5a.bundle" || exit $?
+done
+echo "CHAIN DONE $(date -u +%FT%TZ)"
+=== r5.sh
+#!/usr/bin/env bash
+# V5a pass wrapper (host scratch): r5.sh <logname> <planned> <phase> [arg] [flag]   (env PASS=<pass id> optional)
+K=/mnt/ssd/afldb-i388-p5-kit; S=$(cat $K/stamp-v5a.txt)
+N="$1"; PL="$2"; shift 2
+mkdir -p $K/v5a
+export AFLDB_P5_PLANNED_LOADS="$PL"
+[ -z "${PASS:-}" ] || export AFLDB_P5_PASS_ID="$PASS"
+echo "START $(date -u +%FT%TZ) $N planned=$PL phase=$*" > $K/v5a/$N.log
+bash $K/run.sh $K $S $S $S "$@" >> $K/v5a/$N.log 2>&1; rc=$?
+echo "EXIT=$rc" >> $K/v5a/$N.log; date -u +%FT%TZ >> $K/v5a/$N.log
+exit $rc
+=== chk5.sh
+#!/usr/bin/env bash
+# V5a post-pass reconcile (host scratch): chk5.sh <name> <since-iso>  -> search-count --since (ledger vs DB) then search-check (references)
+K=/mnt/ssd/afldb-i388-p5-kit; S=$(cat $K/stamp-v5a.txt); N="$1"; SINCE="$2"
+mkdir -p $K/v5a
+{ echo "CHECK $(date -u +%FT%TZ) $N since=$SINCE"; AFLDB_P5_PASS_ID=chk-$N AFLDB_P5_PLANNED_LOADS=0 bash $K/run.sh $K $S $S $S search-count --since "$SINCE"; echo "COUNT-EXIT=$?"; } > $K/v5a/count-$N.log 2>&1
+{ AFLDB_P5_PASS_ID=chk-$N AFLDB_P5_PLANNED_LOADS=0 bash $K/run.sh $K $S $S $S search-check; echo "CHECK-EXIT=$?"; } > $K/v5a/check-$N.log 2>&1
+tail -c 1500 $K/v5a/count-$N.log; echo ----; tail -c 700 $K/v5a/check-$N.log
+=== window.cjs
+// whole-window ledger reconcile helper (host scratch): sums logging/rscPrefetch over every preserved ledger plus the current one since an ISO time
+const path = require('path'); const t = require('/mnt/ssd/afldb-i388-p5-kit/lib-telemetry.cjs');
+const since = process.argv[2]; const dirs = process.argv.slice(3);
+const tot = { logging: 0, rscPrefetch: 0, loggingAnswered: 0 }; const per = [];
+for (const d of dirs) { const s = t.summarise(d, { since }); per.push({ dir: path.basename(path.dirname(d)) === 'p5' ? path.basename(path.dirname(path.dirname(d))) : path.basename(path.dirname(d)), logging: s.total.logging, rscPrefetch: s.total.rscPrefetch }); for (const k of Object.keys(tot)) tot[k] += s.total[k]; }
+console.log(JSON.stringify({ since, per, total: tot }));
+=== layout-delta2-v5a.cjs
+// V5a host scratch: decompose the raw /layout.js byte delta cand vs base per module, using html-compare.cjs's own split and mask rules (copied).
+const fs = require('fs');
+const [cf, bf] = process.argv.slice(2);
+const ACTION_RE = /(createServerReference\)?\()"[0-9a-f]{40,}"/g;
+const MODULE_SPLIT = /,(?=\d+:(?:\([\w$,\s]*\)=>|[\w$]+=>|function\s*\())/;
+const RUNTIME_RE = /\},([\w$]+)=>\{\1\.O\(/g;
+const maskPiece = (s) => s.replace(ACTION_RE, '$1"ACTIONID"').replace(/^\d+:/, '#:').replace(/(?<![.\w$])([A-Za-z_$]{1,2})\(\d{2,}\)/g, '$1(#)').replace(/\.bind\(([\w$]+),\d+/g, '.bind($1,#').replace(/\.e\(\d+\)/g, '.e(#)').replace(/\.s=\d+/g, '.s=#').replace(/\.O\(0,\[[\d,\s]*\]/g, '.O(0,[#]').replace(/\[\[[\d,\s]*\]/g, '[[#]');
+function pieces(text) {
+  const p = text.indexOf('push([['); const open = p < 0 ? -1 : text.indexOf('{', p); let tailAt = -1;
+  for (const m of text.matchAll(RUNTIME_RE)) tailAt = m.index;
+  const raws = [text.slice(0, open + 1), ...text.slice(open + 1, tailAt).split(MODULE_SPLIT), text.slice(tailAt)];
+  return raws.map((r, i) => ({ raw: r, key: (i === 0 ? 'head:' : i === raws.length - 1 ? 'tail:' : 'module:') + maskPiece(r) }));
+}
+const c = pieces(fs.readFileSync(cf, 'utf8')), b = pieces(fs.readFileSync(bf, 'utf8'));
+const bytes = (s) => Buffer.byteLength(s);
+const mapB = new Map(); for (const x of b) { if (!mapB.has(x.key)) mapB.set(x.key, []); mapB.get(x.key).push(x); }
+let matchedDelta = 0, matched = 0; const unC = [];
+for (const x of c) { const l = mapB.get(x.key); if (l && l.length) { const y = l.shift(); matched += 1; matchedDelta += bytes(x.raw) - bytes(y.raw); } else unC.push(x); }
+const unB = [...mapB.values()].flat();
+// separators: the commas removed by split are the same count in both when module counts are equal
+console.log(JSON.stringify({ pieces: { cand: c.length, base: b.length }, matched, matchedModulesRawDeltaBytes: matchedDelta, unmatched: { cand: unC.length, base: unB.length },
+  unmatchedCandBytes: unC.map((x) => bytes(x.raw)), unmatchedBaseBytes: unB.map((x) => bytes(x.raw)), totalRawDelta: bytes(fs.readFileSync(cf, 'utf8')) - bytes(fs.readFileSync(bf, 'utf8')) }));
+if (unC.length === 1 && unB.length === 1) {
+  const a = unC[0].key, d = unB[0].key; let i = 0; while (i < a.length && i < d.length && a[i] === d[i]) i++;
+  let j = 0; while (j < a.length - i && j < d.length - i && a[a.length - 1 - j] === d[d.length - 1 - j]) j++;
+  console.log(JSON.stringify({ maskedInsertedInCand: a.slice(i, a.length - j), maskedInsertedInBase: d.slice(i, d.length - j), maskedLenDelta: a.length - d.length }));
+}

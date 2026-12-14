@@ -1,0 +1,15 @@
+{
+ "note": "Whole-history reconcile (R13-388-06, 15.6) after M3p. The kit's single-ledger search-count reads only the new cand ledger; the sum over every preserved ledger plus the new one equals the DB tagged total.",
+ "history_since": "2026-12-13T07:40:06Z",
+ "ledgers": [
+  {"ledger": "kit telemetry-i1 (I1 27 + I2m 14)", "logging": 41, "rscPrefetch": 0},
+  {"ledger": "kit telemetry-y-cand (preserved cand ledger at Y: M3 154 + M4/M5 664)", "logging": 818, "rscPrefetch": 169},
+  {"ledger": "cand 20261213T1855Z p5/telemetry (M3p, Y')", "logging": 154, "rscPrefetch": 40}
+ ],
+ "ledger_total_logging": 1013,
+ "db_tagged_total": 1013,
+ "pre_run_db_tagged_total": 859,
+ "m3p_window": {"since": "2026-12-13T18:55:59Z", "ledgerLogging": 154, "db": 154, "verdict": "equal", "untaggedSince": 0, "healthSince": 0, "referencesToTagged": 0, "healthRefs": 0, "untaggedChildren": 0},
+ "gridAudience": {"stored": "public", "updatedAt": "2026-12-10T04:56:41.454Z"},
+ "tagged_rows_deleted_by_this_run": 0
+}

@@ -1,0 +1,55 @@
+== Part N sd: 8 loads, started 2026-12-13T07:44:43.798Z, telemetry logging=8 autocomplete=7
+360 light: table K=3 rows=62 cols=7 state=true; region cw=328 regionLeft=16; N=241.02 max=702
+   control (served CSS only): sticky-left cells 0; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:BAD(left 15.02) max/2@375:BAD(left -117.98) max@750:BAD(left -492.98); pinned at max: false => FAIL (not pinned); cellW 192
+   rules: sticky-left cells 63; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:ok(left 16) max/2@351:ok(left 16) max@702:ok(left 16)
+   pin checks for s>=N (N,N+1,max/2,max): alpha1=true bgEqualNext=true edge=true window>=120=true (window 184) headSame=true; leftOk all=true; Season/Round wholly visible at s=0: true
+   columns wholly visible+hit at some s: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":false,"6":true}; col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":109}; max visible width {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":184,"6":108.98}; (control all: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true})
+   partly outside before pin: 0 <= s < 57.02 (cell 144px at N=241.02, region 328px; hidden at s=0: 57.02px); control: 0 <= s < 105.02
+   synthetic 30-char: N+1: cell 144x80 (row2 59) window 184 pinned=true | max: cell 144x80 (row2 59) window 184 pinned=true
+   P3m (.ds-main padding-inline 10px): region clientWidth [328] -> [340]; window 196; doc over false
+   frames: control i1__sd__nl-after-siren__360__light__control__s-0.png, i1__sd__nl-after-siren__360__light__control__s-N-1.png, i1__sd__nl-after-siren__360__light__control__s-max.png | rules i1__sd__nl-after-siren__360__light__rules__s-0.png, i1__sd__nl-after-siren__360__light__rules__s-N-1.png, i1__sd__nl-after-siren__360__light__rules__s-max.png
+390 light: table K=3 rows=62 cols=7 state=true; region cw=358 regionLeft=16; N=241.02 max=672
+   control (served CSS only): sticky-left cells 0; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:BAD(left 15.02) max/2@360:BAD(left -102.98) max@720:BAD(left -462.98); pinned at max: false => FAIL (not pinned); cellW 192
+   rules: sticky-left cells 63; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:ok(left 16) max/2@336:ok(left 16) max@672:ok(left 16)
+   pin checks for s>=N (N,N+1,max/2,max): alpha1=true bgEqualNext=true edge=true window>=120=true (window 214) headSame=true; leftOk all=true; Season/Round wholly visible at s=0: true
+   columns wholly visible+hit at some s: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":false,"6":true}; col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":109}; max visible width {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":214,"6":108.98}; (control all: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true})
+   partly outside before pin: 0 <= s < 27.02 (cell 144px at N=241.02, region 358px; hidden at s=0: 27.02px); control: 0 <= s < 75.02
+   synthetic 30-char: N+1: cell 144x80 (row2 59) window 214 pinned=true | max: cell 144x80 (row2 59) window 214 pinned=true
+   P3m (.ds-main padding-inline 10px): region clientWidth [358] -> [370]; window 226; doc over false
+   frames: control i1__sd__nl-after-siren__390__light__control__s-0.png, i1__sd__nl-after-siren__390__light__control__s-N-1.png, i1__sd__nl-after-siren__390__light__control__s-max.png | rules i1__sd__nl-after-siren__390__light__rules__s-0.png, i1__sd__nl-after-siren__390__light__rules__s-N-1.png, i1__sd__nl-after-siren__390__light__rules__s-max.png
+760 light: table K=3 rows=62 cols=7 state=true; region cw=728 regionLeft=16; N=241.02 max=302
+   control (served CSS only): sticky-left cells 0; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:BAD(left 15.02) max/2@175:ok(left 82.02) max@350:BAD(left -92.98); pinned at max: false => FAIL (not pinned); cellW 192
+   rules: sticky-left cells 63; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:ok(left 16) max/2@151:ok(left 106.02) max@302:ok(left 16)
+   pin checks for s>=N (N,N+1,max): alpha1=true bgEqualNext=true edge=true window>=120=true (window 584) headSame=true; leftOk all=true; Season/Round wholly visible at s=0: true
+   columns wholly visible+hit at some s: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true}; col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":109}; max visible width {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":108.98}; (control all: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true})
+   partly outside before pin: none (cell 144px at N=241.02, region 728px; hidden at s=0: 0px); control: none
+   synthetic 30-char: N+1: cell 144x80 (row2 59) window 584 pinned=true | max: cell 144x80 (row2 59) window 584 pinned=true
+   frames: control  | rules 
+761 light: matchMedia(max-width:760)=false sticky-left cells served=0 with rules=0; docOverflow {"sw":761,"iw":761,"over":false}; state true
+360 dark: table K=3 rows=62 cols=7 state=true; region cw=328 regionLeft=16; N=241.02 max=702
+   control (served CSS only): sticky-left cells 0; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:BAD(left 15.02) max/2@375:BAD(left -117.98) max@750:BAD(left -492.98); pinned at max: false => FAIL (not pinned); cellW 192
+   rules: sticky-left cells 63; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:ok(left 16) max/2@351:ok(left 16) max@702:ok(left 16)
+   pin checks for s>=N (N,N+1,max/2,max): alpha1=true bgEqualNext=true edge=true window>=120=true (window 184) headSame=true; leftOk all=true; Season/Round wholly visible at s=0: true
+   columns wholly visible+hit at some s: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":false,"6":true}; col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":109}; max visible width {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":184,"6":108.98}; (control all: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true})
+   partly outside before pin: 0 <= s < 57.02 (cell 144px at N=241.02, region 328px; hidden at s=0: 57.02px); control: 0 <= s < 105.02
+   synthetic 30-char: N+1: cell 144x80 (row2 59) window 184 pinned=true | max: cell 144x80 (row2 59) window 184 pinned=true
+   P3m (.ds-main padding-inline 10px): region clientWidth [328] -> [340]; window 196; doc over false
+   frames: control  | rules i1__sd__nl-after-siren__360__dark__rules__s-0.png, i1__sd__nl-after-siren__360__dark__rules__s-N-1.png, i1__sd__nl-after-siren__360__dark__rules__s-max.png
+390 dark: table K=3 rows=62 cols=7 state=true; region cw=358 regionLeft=16; N=241.02 max=672
+   control (served CSS only): sticky-left cells 0; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:BAD(left 15.02) max/2@360:BAD(left -102.98) max@720:BAD(left -462.98); pinned at max: false => FAIL (not pinned); cellW 192
+   rules: sticky-left cells 63; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:ok(left 16) max/2@336:ok(left 16) max@672:ok(left 16)
+   pin checks for s>=N (N,N+1,max/2,max): alpha1=true bgEqualNext=true edge=true window>=120=true (window 214) headSame=true; leftOk all=true; Season/Round wholly visible at s=0: true
+   columns wholly visible+hit at some s: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":false,"6":true}; col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":109}; max visible width {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":214,"6":108.98}; (control all: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true})
+   partly outside before pin: 0 <= s < 27.02 (cell 144px at N=241.02, region 358px; hidden at s=0: 27.02px); control: 0 <= s < 75.02
+   synthetic 30-char: N+1: cell 144x80 (row2 59) window 214 pinned=true | max: cell 144x80 (row2 59) window 214 pinned=true
+   P3m (.ds-main padding-inline 10px): region clientWidth [358] -> [370]; window 226; doc over false
+   frames: control  | rules i1__sd__nl-after-siren__390__dark__rules__s-0.png, i1__sd__nl-after-siren__390__dark__rules__s-N-1.png, i1__sd__nl-after-siren__390__dark__rules__s-max.png
+760 dark: table K=3 rows=62 cols=7 state=true; region cw=728 regionLeft=16; N=241.02 max=302
+   control (served CSS only): sticky-left cells 0; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:BAD(left 15.02) max/2@175:ok(left 82.02) max@350:BAD(left -92.98); pinned at max: false => FAIL (not pinned); cellW 192
+   rules: sticky-left cells 63; 0@0:ok(left 257.02) N-1@240:ok(left 17.02) N@241:ok(left 16.02) N+1@242:ok(left 16) max/2@151:ok(left 106.02) max@302:ok(left 16)
+   pin checks for s>=N (N,N+1,max): alpha1=true bgEqualNext=true edge=true window>=120=true (window 584) headSame=true; leftOk all=true; Season/Round wholly visible at s=0: true
+   columns wholly visible+hit at some s: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true}; col widths {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":109}; max visible width {"0":73.89,"1":167.13,"2":144,"3":132,"4":135,"5":269,"6":108.98}; (control all: {"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true})
+   partly outside before pin: none (cell 144px at N=241.02, region 728px; hidden at s=0: 0px); control: none
+   synthetic 30-char: N+1: cell 144x80 (row2 59) window 584 pinned=true | max: cell 144x80 (row2 59) window 584 pinned=true
+   frames: control  | rules 
+761 dark: matchMedia(max-width:760)=false sticky-left cells served=0 with rules=0; docOverflow {"sw":761,"iw":761,"over":false}; state true

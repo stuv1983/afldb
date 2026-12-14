@@ -1,0 +1,28 @@
+ISSUE-388 P5 N5s throwaway builds and host cleanup record, 14 Dec 2026 (brief 138). Host streamanator; stamp S7 20261214T0634Z; bundle 0c75e90b..claude/issue-388-p5 (sha256 d0530a61be18081698f16b492739444a4042a6f4d75068972da6570c1e6e542e, equal on the host); kit tar sha256 1fda6d1665e07071dd450281a9ae8e8254e90b87249058132d0f65593c48df7c (equal on the host); 30 kit file hashes OK on the host; kit-selfcheck PASS; ph-probe.cjs on the host equal to the repo working-tree copy.
+Y'' = fe553e80283978e411a72d39c90f015db093f06b in all three workspaces (git rev-parse HEAD checked). One build at a time (disk check >= 30 GB first: 477 GB, 472 GB, 466 GB free), AFLDB_BUILD_WORKERS=4 through build.sh; no base and no cand build (the ledger dir was the kit's telemetry-n5s).
+2026-12-14T06:42:33Z build sd rc=0 start=2026-12-14T06:35:59Z end=2026-12-14T06:42:33Z
+2026-12-14T06:42:34Z BUILT sd BUILD_ID=2QLGMh4j2cu3bre3jfHYw standalone_id=2QLGMh4j2cu3bre3jfHYw HEAD=fe553e80283978e411a72d39c90f015db093f06b expected=fe553e80283978e411a72d39c90f015db093f06b size=5.3G start=2026-12-14T06:35:59Z end=2026-12-14T06:42:33Z
+2026-12-14T06:42:34Z DIFFERS-FROM-EARLIER sd: yes (all 33 earlier P5 ids)
+2026-12-14T06:51:24Z build fr rc=0 start=2026-12-14T06:44:36Z end=2026-12-14T06:51:24Z
+2026-12-14T06:51:25Z BUILT fr BUILD_ID=EcfxbUHEZ8e0duoUiRICJ standalone_id=EcfxbUHEZ8e0duoUiRICJ HEAD=fe553e80283978e411a72d39c90f015db093f06b expected=fe553e80283978e411a72d39c90f015db093f06b size=5.5G start=2026-12-14T06:44:36Z end=2026-12-14T06:51:24Z
+2026-12-14T06:51:25Z DIFFERS-FROM-EARLIER fr: yes (all 33 earlier P5 ids)
+2026-12-14T07:01:20Z build ca rc=0 start=2026-12-14T06:54:28Z end=2026-12-14T07:01:20Z
+2026-12-14T07:01:20Z BUILT ca BUILD_ID=5PXAc0I5jv2bZOt8S8rRB standalone_id=5PXAc0I5jv2bZOt8S8rRB HEAD=fe553e80283978e411a72d39c90f015db093f06b expected=fe553e80283978e411a72d39c90f015db093f06b size=5.8G start=2026-12-14T06:54:28Z end=2026-12-14T07:01:20Z
+2026-12-14T07:01:20Z DIFFERS-FROM-EARLIER ca: yes (all 33 earlier P5 ids)
+Each design build answered 200 on /_next/static/<its BUILD_ID>/_buildManifest.js and 404 on all 33 earlier P5 ids; .next/BUILD_ID = standalone BUILD_ID for each.
+Build records (p5/build-record.json): sd design stats-desk, fr footy-record, ca club-archive; buildWorkers 4; node v22.23.2; site-design.build.json source env-unready (loopback-only proof builds).
+
+Cleanup (07:04 UTC, after the images were copied and hashed equal on both sides; no process of ours running, no build lock, no 389x listener):
+start 2026-12-14T07:04:05Z
+listeners 389x: 0  lock: 0
+processes under /mnt/ssd/afldb-i388-p5-*: 0
+deleted /mnt/ssd/afldb-i388-p5-sd-20261214T0634Z size=5.3G at=2026-12-14T07:04:09Z
+deleted /mnt/ssd/afldb-i388-p5-fr-20261214T0634Z size=5.5G at=2026-12-14T07:04:13Z
+deleted /mnt/ssd/afldb-i388-p5-ca-20261214T0634Z size=5.8G at=2026-12-14T07:04:17Z
+deleted /mnt/ssd/afldb-i388-p5-kit size=11M at=2026-12-14T07:04:17Z
+remaining /mnt/ssd/afldb-i388-p5-*: 0
+lock: 0
+listeners 389x: 0  3100/8090 listening: 2
+health 200
+/dev/sdf1       938G  435G  456G  49% /mnt/ssd
+end 2026-12-14T07:04:17Z

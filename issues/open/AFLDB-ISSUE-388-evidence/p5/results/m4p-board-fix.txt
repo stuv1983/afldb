@@ -1,0 +1,438 @@
+# board fix (B), background correction (C), LOW table and (c) fails (bf8.cjs over the sdYp, frY, caY probe results and the host-scratch note-lines.json)
+# ISSUE-388 P5 run 15.13 M4 at Y' (commit 67f42a150679d85261fdfdd3990b44beaa2ae296; base 0c75e90b; FR and CA kept at Y 45a026e4), DEV-host loopback, stamps 20261213T1855Z (cand, sd) and 20261213T0925Z (base, fr, ca), window start 2026-12-13T20:57:15Z (host clock, UTC)
+
+## BOARD_FIX: every board x width x scheme (P9 board / boardWindow per width recomputed from the record: board = n>0 && bad==0; boardWindow = win >= max(120, widest); record verdicts quoted)
+-- grid-empty-axis light: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 1; )
+   834: no board item (wide regions 1; )
+   1440: no board item (wide regions 0; )
+-- grid-empty-axis dark: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 1; )
+   834: no board item (wide regions 1; )
+   1440: no board item (wide regions 0; )
+-- grid-long-row light: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-long-row dark: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-long-col light: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 1; )
+   834: no board item (wide regions 1; )
+   1440: no board item (wide regions 1; )
+-- grid-long-col dark: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 1; )
+   834: no board item (wide regions 1; )
+   1440: no board item (wide regions 1; )
+-- grid-solved light: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-solved dark: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-default light: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-default dark: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-drilldown-p2 light: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+-- grid-drilldown-p2 dark: P9 merged PASS {all PASS} (board=PASS boardWindow=PASS bgEqual=PASS columns=PASS)
+   360: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 166; pinRight 177 regionRight 343; board PASS boardWindow PASS; states win 166/166/166
+   390: region 0 squares inside 3/3 (bad 0); square column width (widest) 144; window 196; pinRight 177 regionRight 373; board PASS boardWindow PASS; states win 196/196/196
+   760: board region 0: does not scroll at this width
+   761: no board item (wide regions 0; )
+   834: no board item (wide regions 0; )
+   1440: no board item (wide regions 0; )
+
+## P1a (grid-solved), P1b (grid-empty-axis), P1c (grid-default): per width and scheme
+P1a|grid-solved|360|light: PASS {all PASS} :: cell widths [144] win 166 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=343] n=3 pinRight=177 regionRight=343 win=166 max=266 cellL=[199,199,199] cellR=[343,343,343] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true/true/
+P1a|grid-solved|360|dark: PASS {all PASS} :: cell widths [144] win 166 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=343] n=3 pinRight=177 regionRight=343 win=166 max=266 cellL=[199,199,199] cellR=[343,343,343] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true/true/
+P1a|grid-solved|390|light: PASS {all PASS} :: cell widths [144] win 196 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=373] n=3 pinRight=177 regionRight=373 win=196 max=236 cellL=[229,229,229] cellR=[373,373,373] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true/true/
+P1a|grid-solved|390|dark: PASS {all PASS} :: cell widths [144] win 196 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=373] n=3 pinRight=177 regionRight=373 win=196 max=236 cellL=[229,229,229] cellR=[373,373,373] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true/true/
+P1a|grid-solved|760|light: PASS {all PASS} :: cell widths [188.69] win 566 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=743] n=3 pinRight=177 regionRight=743 win=566 max=0 cellL=[554.31,554.31,554.31] cellR=[743,743,743] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=tru
+P1a|grid-solved|760|dark: PASS {all PASS} :: cell widths [188.69] win 566 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=743] n=3 pinRight=177 regionRight=743 win=566 max=0 cellL=[554.31,554.31,554.31] cellR=[743,743,743] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=tru
+P1a|grid-solved|761|light: PASS {all PASS} :: cell widths [192] win 711 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=736] n=3 pinRight=24 regionRight=736 win=711 max=0 cellL=[544,544,544] cellR=[736,736,736] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true/true/tru
+P1a|grid-solved|761|dark: PASS {all PASS} :: cell widths [192] win 711 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=736] n=3 pinRight=24 regionRight=736 win=711 max=0 cellL=[544,544,544] cellR=[736,736,736] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true/true/tru
+P1a|grid-solved|834|light: PASS {all PASS} :: cell widths [203.44] win 784 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=809] n=3 pinRight=24 regionRight=809 win=784 max=0 cellL=[605.56,605.56,605.56] cellR=[809,809,809] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true
+P1a|grid-solved|834|dark: PASS {all PASS} :: cell widths [203.44] win 784 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=809] n=3 pinRight=24 regionRight=809 win=784 max=0 cellL=[605.56,605.56,605.56] cellR=[809,809,809] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=true
+P1a|grid-solved|1440|light: PASS {all PASS} :: cell widths [224.7] win 866 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=1139] n=3 pinRight=272 regionRight=1139 win=866 max=0 cellL=[914.3,914.3,914.3] cellR=[1139,1139,1139] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=t
+P1a|grid-solved|1440|dark: PASS {all PASS} :: cell widths [224.7] win 866 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS regionRightInner=1139] n=3 pinRight=272 regionRight=1139 win=866 max=0 cellL=[914.3,914.3,914.3] cellR=[1139,1139,1139] hit=[a.ds-p5-sq-name,a.ds-p5-sq-name,a.ds-p5-sq-name] click=t
+P1b|grid-empty-axis|360|light: PASS {all PASS} :: cell widths [144] win 166 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=343] noData=3 win=166 cellW=[144,144,144] captionW=[104,104,104] focusVisAligned=[48,48,48] focusVis0=[48,12,48] hit=[a,a,a]
+P1b|grid-empty-axis|360|dark: PASS {all PASS} :: cell widths [144] win 166 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=343] noData=3 win=166 cellW=[144,144,144] captionW=[104,104,104] focusVisAligned=[48,48,48] focusVis0=[48,12,48] hit=[a,a,a]
+P1b|grid-empty-axis|390|light: PASS {all PASS} :: cell widths [144] win 196 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=373] noData=3 win=196 cellW=[144,144,144] captionW=[104,104,104] focusVisAligned=[48,48,48] focusVis0=[48,42,48] hit=[a,a,a]
+P1b|grid-empty-axis|390|dark: PASS {all PASS} :: cell widths [144] win 196 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=373] noData=3 win=196 cellW=[144,144,144] captionW=[104,104,104] focusVisAligned=[48,48,48] focusVis0=[48,42,48] hit=[a,a,a]
+P1b|grid-empty-axis|760|light: PASS {all PASS} :: cell widths [188.66,188.69] win 566 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=743] noData=3 win=566 cellW=[188.66,188.66,188.69] captionW=[163,163,163] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|760|dark: PASS {all PASS} :: cell widths [188.66,188.69] win 566 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=743] noData=3 win=566 cellW=[188.66,188.66,188.69] captionW=[163,163,163] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|761|light: PASS {all PASS} :: cell widths [247] win 711 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=736] noData=3 win=711 cellW=[247,247,247] captionW=[227,227,227] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|761|dark: PASS {all PASS} :: cell widths [247] win 711 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=736] noData=3 win=711 cellW=[247,247,247] captionW=[227,227,227] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|834|light: PASS {all PASS} :: cell widths [247] win 784 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=809] noData=3 win=784 cellW=[247,247,247] captionW=[227,227,227] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|834|dark: PASS {all PASS} :: cell widths [247] win 784 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=809] noData=3 win=784 cellW=[247,247,247] captionW=[227,227,227] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|1440|light: PASS {all PASS} :: cell widths [247] win 866 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=1139] noData=3 win=866 cellW=[247,247,247] captionW=[227,227,227] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1b|grid-empty-axis|1440|dark: PASS {all PASS} :: cell widths [247] win 866 hit ["a"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS caption=PASS regionRightInner=1139] noData=3 win=866 cellW=[247,247,247] captionW=[227,227,227] focusVisAligned=[48,48,48] focusVis0=[48,48,48] hit=[a,a,a]
+P1c|grid-default|360|light: PASS {all PASS} :: cell widths [144] win 166 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=166] form labelLen=69 window=166 pinRight=177 regionRight=343 widestSquare=144 grade=none tooWide=0 cellL=[199,199,199]
+P1c|grid-default|360|dark: PASS {all PASS} :: cell widths [144] win 166 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=166] form labelLen=69 window=166 pinRight=177 regionRight=343 widestSquare=144 grade=none tooWide=0 cellL=[199,199,199]
+P1c|grid-default|390|light: PASS {all PASS} :: cell widths [144] win 196 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=196] form labelLen=69 window=196 pinRight=177 regionRight=373 widestSquare=144 grade=none tooWide=0 cellL=[229,229,229]
+P1c|grid-default|390|dark: PASS {all PASS} :: cell widths [144] win 196 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=196] form labelLen=69 window=196 pinRight=177 regionRight=373 widestSquare=144 grade=none tooWide=0 cellL=[229,229,229]
+P1c|grid-default|760|light: PASS {all PASS} :: cell widths [188.69] win 566 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=566] form labelLen=69 window=566 pinRight=177 regionRight=743 widestSquare=188.69 grade=none tooWide=0 cellL=[554.31,554.31,554.31]
+P1c|grid-default|760|dark: PASS {all PASS} :: cell widths [188.69] win 566 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=566] form labelLen=69 window=566 pinRight=177 regionRight=743 widestSquare=188.69 grade=none tooWide=0 cellL=[554.31,554.31,554.31]
+P1c|grid-default|761|light: PASS {all PASS} :: cell widths [192] win 711 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=711] form labelLen=69 window=711 pinRight=24 regionRight=736 widestSquare=192 grade=none tooWide=0 cellL=[544,544,544]
+P1c|grid-default|761|dark: PASS {all PASS} :: cell widths [192] win 711 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=711] form labelLen=69 window=711 pinRight=24 regionRight=736 widestSquare=192 grade=none tooWide=0 cellL=[544,544,544]
+P1c|grid-default|834|light: PASS {all PASS} :: cell widths [192] win 784 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=784] form labelLen=69 window=784 pinRight=24 regionRight=809 widestSquare=192 grade=none tooWide=0 cellL=[617,617,617]
+P1c|grid-default|834|dark: PASS {all PASS} :: cell widths [192] win 784 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=784] form labelLen=69 window=784 pinRight=24 regionRight=809 widestSquare=192 grade=none tooWide=0 cellL=[617,617,617]
+P1c|grid-default|1440|light: PASS {all PASS} :: cell widths [192] win 866 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=866] form labelLen=69 window=866 pinRight=272 regionRight=1139 widestSquare=192 grade=none tooWide=0 cellL=[947,947,947]
+P1c|grid-default|1440|dark: PASS {all PASS} :: cell widths [192] win 866 hit ["a.ds-p5-sq-name"] r3 [true,true,true] | borderAdjusted[r1=PASS r2=PASS r6=PASS winInner=866] form labelLen=69 window=866 pinRight=272 regionRight=1139 widestSquare=192 grade=none tooWide=0 cellL=[947,947,947]
+
+## P8 (SD, P8 method on a wrapped square link at max scroll)
+P8|grid|390|light PASS {listHasText=N/A} mode=synthetic route=grid-solved link={"text":"Montgomery Featherstone","lines":[{"l":239,"r":320,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"},{"l":239,"r":326,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"}],"pinRight":177,"regionRight":373,"scrollLeft":236,"max":236} clicks=[{"li":0,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true},{"li":1,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true}]
+P8|grid|390|dark PASS {listHasText=N/A} mode=synthetic route=grid-solved link={"text":"Montgomery Featherstone","lines":[{"l":239,"r":320,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"},{"l":239,"r":326,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"}],"pinRight":177,"regionRight":373,"scrollLeft":236,"max":236} clicks=[{"li":0,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true},{"li":1,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true}]
+P8|grid|360|light PASS {listHasText=N/A} mode=synthetic route=grid-solved link={"text":"Montgomery Featherstone","lines":[{"l":209,"r":290,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"},{"l":209,"r":296,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"}],"pinRight":177,"regionRight":343,"scrollLeft":266,"max":266} clicks=[{"li":0,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true},{"li":1,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true}]
+P8|grid|360|dark PASS {listHasText=N/A} mode=synthetic route=grid-solved link={"text":"Montgomery Featherstone","lines":[{"l":209,"r":290,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"},{"l":209,"r":296,"inside":true,"hitOk":true,"hit":"a.ds-p5-sq-name"}],"pinRight":177,"regionRight":343,"scrollLeft":266,"max":266} clicks=[{"li":0,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true},{"li":1,"nav":true,"urlOk":true,"open":true,"aria":"true","head":true}]
+
+## NOTE_LINES (host scratch note-lines.cjs: every board square at max scroll; note line count = distinct line tops of the note text range; link lines = getClientRects of the player link)
+grid-empty-axis|360|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [3,1] (last column [3,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|390|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [3,1] (last column [3,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|760|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [2,1] (last column [2,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|761|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[489,736,247],[489,736,247],[489,736,247]]); all square td widths [247], note widths [227], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 106/106, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 3, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|360|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|390|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|760|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|761|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|360|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|390|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|760|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[493.94,743,249.06],[493.94,743,249.06],[493.94,743,249.06]]); all square td widths [158.47,249.06], note widths [138.47,229.06], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|761|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[244,736.13,492.13],[244,736.13,492.13],[244,736.13,492.13]]); all square td widths [192,492.13], note widths [172,472.13], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 228/228, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 3, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|360|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|390|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|760|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|761|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|360|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|390|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|760|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|761|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|360|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|390|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|760|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|761|light region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(255, 255, 255); --bg-hover rgb(230, 239, 233); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(230, 239, 233)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|360|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [3,1] (last column [3,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|390|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [3,1] (last column [3,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|760|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [2,1] (last column [2,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-empty-axis|761|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[489,736,247],[489,736,247],[489,736,247]]); all square td widths [247], note widths [227], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 106/106, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 3, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|360|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|390|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|760|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-row|761|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|360|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|390|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|760|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[493.94,743,249.06],[493.94,743,249.06],[493.94,743,249.06]]); all square td widths [158.47,249.06], note widths [138.47,229.06], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-long-col|761|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[244,736.13,492.13],[244,736.13,492.13],[244,736.13,492.13]]); all square td widths [192,492.13], note widths [172,472.13], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 228/228, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 3, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|360|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|390|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|760|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-solved|761|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|360|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|390|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|760|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-default|761|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|360|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[199,343,144],[199,343,144],[199,343,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 266/266, pinRight 177, regionRight 344 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|390|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[229,373,144],[229,373,144],[229,373,144]]); all square td widths [144], note widths [124], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 236/236, pinRight 177, regionRight 374 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 6, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|760|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[554.31,743,188.69],[554.31,743,188.69],[554.31,743,188.69]]); all square td widths [188.66,188.69], note widths [168.66,168.69], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight 177, regionRight 744 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+grid-drilldown-p2|761|dark region 0: squares 9 (last column index 3: 3); LAST-COLUMN squares wholly inside pinRight..regionRight 3/3 (td [[544,736,192],[544,736,192],[544,736,192]]); all square td widths [192], note widths [172], note line counts [1] (last column [1,1,1]), link line counts (last column) [1,1,1], scroll 0/0, pinRight null, regionRight 737 (bounding box; the probes use the border-adjusted 343/373), squares left of the last column not wholly inside (under or beside the pin, expected at max scroll) 0, links with 2+ lines 0
+     colours: --bg rgb(14, 21, 18); --bg-hover rgb(31, 43, 37); pinned body cell bg []; open square(s) [{"cell":1,"row":1,"bg":"rgb(31, 43, 37)"}]; other squares bg ["rgba(0, 0, 0, 0)"]
+
+## BG_CORRECTION: P9 bgEqual per board instance (the open square is skipped; openPair = pinned vs the open square recorded beside)
+grid-empty-axis light: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-empty-axis dark: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-long-row light: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-long-row dark: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-long-col light: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-long-col dark: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-solved light: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-solved dark: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-default light: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-default dark: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-drilldown-p2 light: bgEqual=PASS; states with colourBad 0; openPair records 0
+grid-drilldown-p2 dark: bgEqual=PASS; states with colourBad 0; openPair records 0
+colourSample shape (grid-solved light 360, state 0): []
+
+## LOW_OVERWIDE (decision 1 / V-VR-07): design | instance | width | scheme | region | column index | column width | window
+stats-desk (P9) | ms-example-1 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-1 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-1 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-1 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-2 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-3 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-example-4 | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-filtered | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-notice | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | light | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | light | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | dark | 0:ds:results | col 7 | 186 px | win 182 px
+stats-desk (P9) | ms-two-clubs | 360 | dark | 0:ds:results | col 4 | 204 px | win 182 px
+stats-desk (P9) | players-default | 360 | light | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-default | 390 | light | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-default | 360 | dark | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-default | 390 | dark | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-page-2 | 360 | light | 0:ds:players | col 1 | 266 px | win 182 px
+stats-desk (P9) | players-page-2 | 390 | light | 0:ds:players | col 1 | 266 px | win 212 px
+stats-desk (P9) | players-page-2 | 360 | dark | 0:ds:players | col 1 | 266 px | win 182 px
+stats-desk (P9) | players-page-2 | 390 | dark | 0:ds:players | col 1 | 266 px | win 212 px
+stats-desk (P9) | players-name-smith | 360 | light | 0:ds:players | col 1 | 267 px | win 182 px
+stats-desk (P9) | players-name-smith | 390 | light | 0:ds:players | col 1 | 267 px | win 212 px
+stats-desk (P9) | players-name-smith | 360 | dark | 0:ds:players | col 1 | 267 px | win 182 px
+stats-desk (P9) | players-name-smith | 390 | dark | 0:ds:players | col 1 | 267 px | win 212 px
+stats-desk (P9) | players-games-min-300 | 360 | light | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-games-min-300 | 390 | light | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-games-min-300 | 360 | dark | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-games-min-300 | 390 | dark | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-club-season | 360 | light | 0:ds:players | col 1 | 380 px | win 182 px
+stats-desk (P9) | players-club-season | 390 | light | 0:ds:players | col 1 | 380 px | win 212 px
+stats-desk (P9) | players-club-season | 360 | dark | 0:ds:players | col 1 | 380 px | win 182 px
+stats-desk (P9) | players-club-season | 390 | dark | 0:ds:players | col 1 | 380 px | win 212 px
+stats-desk (P9) | players-filter-error | 360 | light | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-filter-error | 390 | light | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-filter-error | 360 | dark | 0:ds:players | col 1 | 333 px | win 182 px
+stats-desk (P9) | players-filter-error | 390 | dark | 0:ds:players | col 1 | 333 px | win 212 px
+stats-desk (P9) | players-sort-brownlow-asc | 360 | light | 0:ds:players | col 1 | 413 px | win 182 px
+stats-desk (P9) | players-sort-brownlow-asc | 390 | light | 0:ds:players | col 1 | 413 px | win 212 px
+stats-desk (P9) | players-sort-brownlow-asc | 360 | dark | 0:ds:players | col 1 | 413 px | win 182 px
+stats-desk (P9) | players-sort-brownlow-asc | 390 | dark | 0:ds:players | col 1 | 413 px | win 212 px
+stats-desk (P9) | compare-pre1965 | 360 | light | 1:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-pre1965 | 360 | dark | 1:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-teammates | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-teammates | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-opponents | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-opponents | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-per-game | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-per-game | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-best | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-modern-best | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-no-honours | 360 | light | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | compare-no-honours | 360 | dark | 2:ds:match-by-match | col 2 | 186 px | win 182 px
+stats-desk (P9) | nl-coach-record | 360 | light | 0:ds:players | col 1 | 238 px | win 182 px
+stats-desk (P9) | nl-coach-record | 390 | light | 0:ds:players | col 1 | 238 px | win 212 px
+stats-desk (P9) | nl-coach-record | 360 | dark | 0:ds:players | col 1 | 238 px | win 182 px
+stats-desk (P9) | nl-coach-record | 390 | dark | 0:ds:players | col 1 | 238 px | win 212 px
+stats-desk (P9) | aflw-results-players | 360 | light | 0:ds:aflw-players | col 1 | 221 px | win 182 px
+stats-desk (P9) | aflw-results-players | 390 | light | 0:ds:aflw-players | col 1 | 221 px | win 212 px
+stats-desk (P9) | aflw-results-players | 360 | dark | 0:ds:aflw-players | col 1 | 221 px | win 182 px
+stats-desk (P9) | aflw-results-players | 390 | dark | 0:ds:aflw-players | col 1 | 221 px | win 212 px
+stats-desk (P4 sdYp) | compare-modern | 360 | light | r3:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | compare-modern | 360 | dark | r3:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | compare-pre1965 | 360 | light | r2:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | compare-pre1965 | 360 | dark | r2:Match by match, shared matches | col 2 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 360 | light | r1:Players, career totals | col 1 | 333 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 360 | dark | r1:Players, career totals | col 1 | 333 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 390 | light | r1:Players, career totals | col 1 | 333 px | win 212 px | states 0/mid/max
+stats-desk (P4 sdYp) | players-default | 390 | dark | r1:Players, career totals | col 1 | 333 px | win 212 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | light | r1:Match search results | col 4 | 204 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | light | r1:Match search results | col 7 | 186 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | dark | r1:Match search results | col 4 | 204 px | win 182 px | states 0/mid/max
+stats-desk (P4 sdYp) | ms-example-1 | 360 | dark | r1:Match search results | col 7 | 186 px | win 182 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 360 | light | r1:Players | col 1 | 323 px | win 180 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 360 | dark | r1:Players | col 1 | 323 px | win 180 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 390 | light | r1:Players | col 1 | 323 px | win 210 px | states 0/mid/max
+footy-record (P4 frY) | players-default | 390 | dark | r1:Players | col 1 | 323 px | win 210 px | states 0/mid/max
+club-archive (P4 caY) | compare-modern | 360 | light | r3:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | compare-modern | 360 | dark | r3:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | compare-pre1965 | 360 | light | r2:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | compare-pre1965 | 360 | dark | r2:Match by match | col 2 | 204.59 px | win 177.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 360 | light | r1:Players | col 1 | 367.59 px | win 167.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 360 | dark | r1:Players | col 1 | 367.59 px | win 167.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 390 | light | r1:Players | col 1 | 367.59 px | win 197.41 px | states 0/mid/max
+club-archive (P4 caY) | players-default | 390 | dark | r1:Players | col 1 | 367.59 px | win 197.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 360 | light | r1:Match search results | col 4 | 255.59 px | win 205.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 360 | dark | r1:Match search results | col 4 | 255.59 px | win 205.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 390 | light | r1:Match search results | col 4 | 255.59 px | win 235.41 px | states 0/mid/max
+club-archive (P4 caY) | ms-example-1 | 390 | dark | r1:Match search results | col 4 | 255.59 px | win 235.41 px | states 0/mid/max
+LOW entries: 106 (P9 78; P4 sd 12, fr 4, ca 12)
+P9 sampling straddles (not LOW, listed apart): 70
+  ms-example-1 | 360 | light | region 0:results | col 3 | 131/182
+  ms-example-1 | 390 | light | region 0:results | col 3 | 131/212
+  ms-example-1 | 360 | dark | region 0:results | col 3 | 131/182
+  ms-example-1 | 390 | dark | region 0:results | col 3 | 131/212
+  ms-example-2 | 360 | light | region 0:results | col 3 | 131/182
+  ms-example-2 | 390 | light | region 0:results | col 3 | 131/212
+  ms-example-2 | 360 | dark | region 0:results | col 3 | 131/182
+  ms-example-2 | 390 | dark | region 0:results | col 3 | 131/212
+  ms-example-3 | 360 | light | region 0:results | col 3 | 131/182
+  ms-example-3 | 390 | light | region 0:results | col 3 | 131/212
+  ms-example-3 | 360 | dark | region 0:results | col 3 | 131/182
+  ms-example-3 | 390 | dark | region 0:results | col 3 | 131/212
+  ms-example-4 | 360 | light | region 0:results | col 3 | 128/182
+  ms-example-4 | 390 | light | region 0:results | col 3 | 128/212
+  ms-example-4 | 360 | dark | region 0:results | col 3 | 128/182
+  ms-example-4 | 390 | dark | region 0:results | col 3 | 128/212
+  ms-filtered | 360 | light | region 0:results | col 3 | 131/182
+  ms-filtered | 390 | light | region 0:results | col 3 | 131/212
+  ms-filtered | 360 | dark | region 0:results | col 3 | 131/182
+  ms-filtered | 390 | dark | region 0:results | col 3 | 131/212
+  ms-notice | 360 | light | region 0:results | col 3 | 128/182
+  ms-notice | 390 | light | region 0:results | col 3 | 128/212
+  ms-notice | 360 | dark | region 0:results | col 3 | 128/182
+  ms-notice | 390 | dark | region 0:results | col 3 | 128/212
+  ms-two-clubs | 360 | light | region 0:results | col 3 | 99/182
+  ms-two-clubs | 390 | light | region 0:results | col 3 | 99/212
+  ms-two-clubs | 360 | dark | region 0:results | col 3 | 99/182
+  ms-two-clubs | 390 | dark | region 0:results | col 3 | 99/212
+  players-page-268-null-clubs | 360 | light | region 0:players | col 3 | 77.89/182
+  players-page-268-null-clubs | 360 | dark | region 0:players | col 3 | 77.89/182
+  players-club-season | 360 | light | region 0:players | col 3 | 77.89/182
+  players-club-season | 390 | light | region 0:players | col 3 | 77.89/212
+  players-club-season | 360 | dark | region 0:players | col 3 | 77.89/182
+  players-club-season | 390 | dark | region 0:players | col 3 | 77.89/212
+  players-sort-brownlow-asc | 360 | light | region 0:players | col 3 | 77.89/182
+  players-sort-brownlow-asc | 390 | light | region 0:players | col 3 | 77.89/212
+  players-sort-brownlow-asc | 360 | dark | region 0:players | col 3 | 77.89/182
+  players-sort-brownlow-asc | 390 | dark | region 0:players | col 3 | 77.89/212
+  compare-pre1965 | 360 | light | region 1:match-by-match | col 4 | 89.33/182
+  compare-pre1965 | 360 | dark | region 1:match-by-match | col 4 | 89.33/182
+  compare-modern | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-teammates | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-teammates | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-teammates | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-teammates | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-opponents | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-opponents | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-opponents | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-opponents | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-per-game | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-per-game | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-per-game | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-per-game | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-best | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-best | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-modern-best | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-modern-best | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  compare-no-honours | 360 | light | region 2:match-by-match | col 4 | 140.2/182
+  compare-no-honours | 390 | light | region 2:match-by-match | col 4 | 140.2/212
+  compare-no-honours | 360 | dark | region 2:match-by-match | col 4 | 140.2/182
+  compare-no-honours | 390 | dark | region 2:match-by-match | col 4 | 140.2/212
+  venue-mcg-p1 | 360 | light | region 0:match-history | col 2 | 131/182
+  venue-mcg-p1 | 360 | dark | region 0:match-history | col 2 | 131/182
+  venue-mcg-p2 | 360 | light | region 0:match-history | col 2 | 131/182
+  venue-mcg-p2 | 360 | dark | region 0:match-history | col 2 | 131/182
+  nl-coach-record | 360 | light | region 1:nl-answer | col 2 | 91.33/184
+  nl-coach-record | 360 | dark | region 1:nl-answer | col 2 | 91.33/184
+
+## P4_C_FAILS (each (c) FAIL with lastOverWide, rightOk, cLow / cSTOP)
+stats-desk sdYp P4|ms-example-1|360|light r1 Match search results @max: (c) FAIL cLow lastOverWide=true rightOk=true ok=false minL=157.19 maxR=343.19 regionRight=343 win=182
+stats-desk sdYp P4|ms-example-1|360|dark r1 Match search results @max: (c) FAIL cLow lastOverWide=true rightOk=true ok=false minL=157.19 maxR=343.19 regionRight=343 win=182
+(c) FAILS: cLow 2 state-records, cSTOP 0
+
+## P4 verdict census per design (b = every over-wide column reachable; c; others)
+stats-desk sdYp: {"a":{"PASS":40,"N/A":56},"b":{"PASS":44,"N/A":52},"c":{"PASS":42,"N/A":52,"FAIL":2},"d":{"PASS":40,"N/A":56},"e":{"PASS":40,"N/A":56},"f":{"PASS":44,"N/A":52},"ePaint":{"PASS":40,"N/A":56}}
+   P4 rows not PASS/N-A: 2 P4|ms-example-1|360|light FAIL{c=FAIL}; P4|ms-example-1|360|dark FAIL{c=FAIL}
+footy-record frY: {"a":{"PASS":40,"N/A":8},"b":{"PASS":40,"N/A":8},"c":{"PASS":40,"N/A":8},"d":{"PASS":40,"N/A":8},"e":{"PASS":40,"N/A":8},"f":{"PASS":40,"N/A":8},"ePaint":{"PASS":40,"N/A":8}}
+   P4 rows not PASS/N-A: 0
+club-archive caY: {"a":{"PASS":38,"N/A":10},"b":{"PASS":38,"N/A":10},"c":{"PASS":38,"N/A":10},"d":{"PASS":38,"N/A":10},"e":{"PASS":38,"N/A":10},"f":{"PASS":38,"N/A":10},"ePaint":{"PASS":38,"N/A":10}}
+   P4 rows not PASS/N-A: 0

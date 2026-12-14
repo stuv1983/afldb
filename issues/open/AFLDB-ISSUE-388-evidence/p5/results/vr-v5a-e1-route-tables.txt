@@ -1,0 +1,11 @@
+START 2026-12-12T22:30:45Z routes planned=0 phase=routes
+== afldb-i388-p5-cand-20261212T2156Z vs base
+IDENTICAL
+== afldb-i388-p5-fr-20261212T2156Z vs base
+IDENTICAL
+== afldb-i388-p5-sd-20261212T2156Z vs base
+IDENTICAL
+== afldb-i388-p5-ca-20261212T2156Z vs base
+IDENTICAL
+EXIT=0
+2026-12-12T22:30:45Z

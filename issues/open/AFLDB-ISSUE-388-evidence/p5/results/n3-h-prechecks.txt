@@ -1,0 +1,3 @@
+PRECHECK sd /grid-solver anonymous-beta status=200
+PRECHECK fr /grid-solver anonymous-beta status=200
+PRECHECK ca /grid-solver anonymous-beta status=200

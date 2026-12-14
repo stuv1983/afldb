@@ -1,0 +1,19 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026), stamp 20261214T0222Z, DEV host loopback. Builds at Y'' fe553e80: sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7.
+pw-live in full on club-archive (E9 e9, e9-360, e9-dark): pass a = --project=capture-1440 --project=capture-834 (planned 52 logging loads), pass b = --project=capture-390 (includes the 360 step; planned 96); run concurrently with the other two designs, one worker each.
+Counts: pass a: 21 passed, 33 skipped (18.8m); pass b: 14 passed, 2 failed, 11 skipped (31.4m); 35 passed, 2 failed (both soft, one group).
+Skipped = tests that belong to the other capture projects (not run in these passes), as in M4/M5.
+Frames: reports/ui-evidence/2026-12-14-issue388-p5-r8/live/ca/ (gitignored).
+
+--- soft-failure grouping (sf-n4.cjs over both logs)
+res/chain/pw-live-a-ca.log pw-live-b-ca.log: running 27 tests, 1 worker; failed 2; skipped 11; passed 14 (31.4m)
+res/chain/pw-live-a-ca.log failed test titles: 5
+  
+  [capture-390] [p5:club-archive] 360 step, stored light: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders
+  [capture-390] [p5:club-archive] 360 step, stored dark: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders
+res/chain/pw-live-a-ca.log soft-failure groups: 1
+  GROUP x2 [[capture-390] [p5:club-archive] 360 step, stored light: 360x780 frames, page overflow, pin]: squad-st-kilda at maximum scroll keeps a readable window
+     members: match-16726-bv-full light 360x780: squad-st-kilda at maximum scroll keeps a readable window | match-16726-bv-full dark 360x780: squad-st-kilda at maximum scroll keeps a readable window
+     received: Array [ | "the window beside the pinned column is 119.4 px, under 120"
+
+
+Reading: the single group is the known LOW exception D (match-16726-bv-full, squad-st-kilda, window beside the pinned column 119.4 px at 360, limit 120), light and dark; identical to the r6 record (an-n4 on r6 itself gives the same 2 problems). No other soft failure.

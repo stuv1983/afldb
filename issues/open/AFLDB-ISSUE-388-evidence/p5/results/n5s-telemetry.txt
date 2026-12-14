@@ -1,0 +1,17 @@
+ISSUE-388 P5 N5s telemetry and reconciliation record, 14 Dec 2026 (brief 138). Non-logging loads only: no /search?q= URL was loaded (isLoggingSearch refuses it in n5s-frames.cjs); planned logging loads 0.
+Window start 2026-12-14T06:35:56Z. Ledger directory = the kit dir telemetry-n5s/ (no cand build); kit tools: search-log-count.cjs --since <window start> --ledger, search-log-cleanup.cjs --check (read only; afldb_dev asserted).
+
+COUNTS base-sd: ledgerLogging 0 db 0 equal tagged 0 untagged 0 health 0 refs 0/0/0 totalLog 2294 totalHealth 62 audience public rscPrefetch 0 OK
+"stored":"public"
+COUNTS after-sd: ledgerLogging 0 db 0 equal tagged 0 untagged 0 health 0 refs 0/0/0 totalLog 2294 totalHealth 62 audience public rscPrefetch 0 OK
+COUNTS after-fr: ledgerLogging 0 db 0 equal tagged 0 untagged 0 health 0 refs 0/0/0 totalLog 2294 totalHealth 62 audience public rscPrefetch 0 OK
+COUNTS after-ca: ledgerLogging 0 db 0 equal tagged 0 untagged 0 health 0 refs 0/0/0 totalLog 2294 totalHealth 62 audience public rscPrefetch 0 OK
+COUNTS whole: ledgerLogging 0 db 0 equal tagged 0 untagged 0 health 0 refs 0/0/0 totalLog 2294 totalHealth 62 audience public rscPrefetch 0 OK
+2026-12-14T07:03:22Z ledger: "total":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":16,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0}
+
+Baseline (before any server): tagged afldb-issue388-p5 = 0, totalLog 2294, totalHealth 62, grid_solver.audience stored public (unchanged).
+After every design pass and over the whole window: ledger logging 0 = DB tagged 0 (verdict equal), untagged rows in window 0, health events in window 0, references to tagged rows 0/0/0, totalLog 2294 and totalHealth 62 unchanged, audience public.
+Ledger: logging 0, autocomplete 16 (sd 8 on port 3894, ca 8 on port 3895, fr 0), rsc-prefetch 0, beacons 0, blocked 0, refused 0. The 16 autocomplete reads came from typing in the SD and CA /search page fields; they are not logging loads and wrote no row (tagged 0).
+Frame script reports: sd logging=0 autocomplete=8 rscPrefetch=0; fr logging=0 autocomplete=0 rscPrefetch=0; ca logging=0 autocomplete=8 rscPrefetch=0.
+No tagged row appeared, so nothing was stopped and nothing was deleted: no DB write or delete of any kind was made in this pass (every DB statement was a SELECT through the kit).
+Servers: sd 3894, fr 3893, ca 3895, one at a time, single process, AFLDB_POOL_MAX=3 (kit serve.sh slot budget passed each time: live connections max 100, reserved 3, used 7, free 90). All stopped; no 389x listener after each pass and after cleanup; ports 3100 and 8090 untouched (only the read-only health GET).

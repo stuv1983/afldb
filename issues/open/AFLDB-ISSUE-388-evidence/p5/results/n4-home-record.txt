@@ -1,0 +1,34 @@
+ISSUE-388 P5 run 15.13 run 2, N4 (brief 131, 14 Dec 2026). Stamp 20261214T0222Z, DEV-host loopback (ports 3893 fr, 3894 sd, 3895 ca; one single server each, AFLDB_POOL_MAX=3). Served builds at Y'' fe553e80 (base 0c75e90b): sd 0tnxi5qTdzPmnzapsXae_, fr b26e6xgs5uwXcfVFS-HJz, ca P4cG-qY6CSlL3pdbDVPv7 (each asserted before every pass; every earlier BUILD_ID answers 404; anonymous /grid-solver 200; grid_solver.audience stored public).
+Tool: p5/tools/ph-probe.cjs (CDP text area through DOM.describeNode pierce, DOM.getBoxModel content quads; pixel check at device scale factor 1, ink = max-channel difference > 40/255 from the band's modal colour, band = content box x text row; reference = the same field with the cancel button suppressed on that field only). Margin = textArea - textWidth, textArea = min(placeholder element, inner editor); PASS = abs(inkExtent - inkExtentRef) <= 1 and inkClear >= 4.
+Home fields (record only; 15.13l: P1 at 360 is not claimed and no Home rule exists). Values from the served-Y'' matrix (ph-probe served, route /).
+
+# sd Home field (record only, 15.13l: P1 at 360 not claimed)
+   w360 light: text "Search or ask a question" 178 px, text area 157, content box 172, margin -21, pixel FAIL clear 1
+   w360 dark: text "Search or ask a question" 178 px, text area 157, content box 172, margin -21, pixel FAIL clear 1
+   w390 light: text "Search or ask a question" 178 px, text area 187, content box 202, margin 9, pixel PASS clear 10
+   w390 dark: text "Search or ask a question" 178 px, text area 187, content box 202, margin 9, pixel PASS clear 10
+   w834 light: text "Search or ask a question" 178 px, text area 599, content box 614, margin 421, pixel PASS clear 422
+   w834 dark: text "Search or ask a question" 178 px, text area 599, content box 614, margin 421, pixel PASS clear 422
+   w1440 light: text "Search or ask a question" 178 px, text area 631, content box 646, margin 453, pixel PASS clear 454
+   w1440 dark: text "Search or ask a question" 178 px, text area 631, content box 646, margin 453, pixel PASS clear 454
+
+# fr Home field (record only, 15.13l: P1 at 360 not claimed)
+   w360 light: text "Find a player or ask a question" 220 px, text area 211.89, content box 228, margin -8.11, pixel FAIL clear 0.89
+   w360 dark: text "Find a player or ask a question" 220 px, text area 211.89, content box 228, margin -8.11, pixel FAIL clear 0.89
+   w390 light: text "Find a player or ask a question" 220 px, text area 241.89, content box 258, margin 21.89, pixel PASS clear 21.89
+   w390 dark: text "Find a player or ask a question" 220 px, text area 241.89, content box 258, margin 21.89, pixel PASS clear 22.89
+   w834 light: text "Find a player or ask a question" 232 px, text area 523.89, content box 540, margin 291.89, pixel PASS clear 292.91
+   w834 dark: text "Find a player or ask a question" 232 px, text area 523.89, content box 540, margin 291.89, pixel PASS clear 292.91
+   w1440 light: text "Find a player or ask a question" 232 px, text area 523.89, content box 540, margin 291.89, pixel PASS clear 292.89
+   w1440 dark: text "Find a player or ask a question" 232 px, text area 523.89, content box 540, margin 291.89, pixel PASS clear 292.89
+
+# ca Home field (record only, 15.13l: P1 at 360 not claimed)
+   w360 light: text "Name, club, season" 153 px, text area 183.81, content box 200, margin 30.81, pixel PASS clear 31.81
+   w360 dark: text "Name, club, season" 153 px, text area 183.81, content box 200, margin 30.81, pixel PASS clear 31.81
+   w390 light: text "Name, club, season" 153 px, text area 213.81, content box 230, margin 60.81, pixel PASS clear 61.81
+   w390 dark: text "Name, club, season" 153 px, text area 213.81, content box 230, margin 60.81, pixel PASS clear 61.81
+   w834 light: text "Name, club, season" 153 px, text area 495.81, content box 512, margin 342.81, pixel PASS clear 343.83
+   w834 dark: text "Name, club, season" 153 px, text area 495.81, content box 512, margin 342.81, pixel PASS clear 343.83
+   w1440 light: text "Name, club, season" 153 px, text area 495.81, content box 512, margin 342.81, pixel PASS clear 343.81
+   w1440 dark: text "Name, club, season" 153 px, text area 495.81, content box 512, margin 342.81, pixel PASS clear 343.81
+

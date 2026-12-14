@@ -1,0 +1,20 @@
+# SD desktop-unchanged proof (sha256 of frames vs r4 sd1)
+# ISSUE-388 P5 run 15.13 M4/M5, commit Y 45a026e4 (base 0c75e90b), DEV-host loopback, stamp 20261213T0925Z, window start 2026-12-13T11:47:29Z
+
+stats-desk vs r4 sd1
+  width 1440: base frames 193, identical 192, different 1, missing in new 0
+  width 834: base frames 36, identical 34, different 2, missing in new 0
+  width 390: base frames 303, identical 53, different 250, missing in new 0
+  differing frames at 1440/834:
+    images/p5/stats-desk/search-none__1440x900__light.png
+    images/p5/stats-desk/search-none__834x1112__dark.png
+    images/p5/stats-desk/search-none__834x1112__light.png
+  pixel diff of those frames (dp.cjs on the host, same size compare):
+    == sd
+    search-none__1440x900__light.png: 1440x900 differing pixels 15 (0.001%) bbox x 499..502 y 189..192
+    search-none__834x1112__dark.png: 834x1112 differing pixels 52 (0.006%) bbox x 259..266 y 217..224
+    search-none__834x1112__light.png: 834x1112 differing pixels 15 (0.002%) bbox x 251..254 y 223..226
+    
+EXPLANATION (verified by viewing enlarged crops of the bbox): the differing frames are all search-none, where the animated typewriter placeholder was captured at a different instant (e.g. "...venues" vs "...venues,"). Differences are 12 to 198 pixels (0.001 to 0.020 percent), bbox at most 28x9 px. Every other 1440 and 834 frame is byte-identical to the baseline. 390 differences are the intended 360/390 CSS changes.
+
+761: no 761 capture project exists; the proof at 761 is the P9 pass over nl-after-siren-event and every SD instance: noSticky PASS (0 sticky cells), wrapNone PASS, docOverflow none at 761/834/1440. o1-sticky records at 1440 (74 loads) and 834 (10 loads): sticky cells 0, 0 problems.

@@ -1,0 +1,11 @@
+ISSUE-388 P5 M3p: the cand ledger at Y preserved before the old cand workspace was deleted (13 Dec 2026, host UTC)
+Source: /mnt/ssd/afldb-i388-p5-cand-20261213T0925Z/p5/telemetry (BUILD_ID IFigHWgbKT5lhrfY8_uTR, Y 45a026e4: M3 154 + M4/M5 664 logging rows)
+Copy:   /mnt/ssd/afldb-i388-p5-kit/telemetry-y-cand/   (cp -a, then diff -r source copy -> equal), hashed in /mnt/ssd/afldb-i388-p5-kit/telemetry-y-cand.sha256, re-verified (sha256sum -c: 5 OK) by chain-m3p.sh immediately before the delete and again at the end.
+Row counts read back (jsonl lines): port-3891 412, port-3892 292, port-3893 1072, port-3894 1011, port-3895 783 = 3570 lines; window.cjs since 2026-12-13T07:40:06Z: logging 818, rscPrefetch 169 (equal to the search-count --since 2026-12-13T09:25:24Z reading 818 = DB 818 taken before the run).
+sha256 (file, ledger):
+24f7ffbc8666849af4964bbee15d8c48382188b4aeb4999223cacae4fe0d28b1  port-3891.ledger.jsonl
+81434715ed543a1a0f2143f347e108439b0136a3a9f7bb7cec14c8568c6541f7  port-3892.ledger.jsonl
+06ff9549eeaf8e147b505a29b08a5084541007f1ec3fa823f0cfa94dcefa1478  port-3893.ledger.jsonl
+f42bcfb0c7993af08dd14bea99af0ba54a7d059eae88623baf27808f21e3500a  port-3894.ledger.jsonl
+fe70384dc657aa70f96824cb27e801dd394f258f1de3cd9bafed9f452e3f87dc  port-3895.ledger.jsonl
+The old cand workspace was then deleted (4.9G at 2026-12-13T18:57:06Z); the preserved ledger was not deleted and no tagged DB row was deleted.

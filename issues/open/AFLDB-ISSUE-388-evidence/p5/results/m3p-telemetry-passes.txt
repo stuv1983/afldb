@@ -1,0 +1,72 @@
+=== count-serve
+CHECK 2026-12-13T19:11:40Z serve since=2026-12-13T19:11:36Z
+{"at":"2026-12-13T19:11:40.251Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":859,"totalLog":3153,"totalHealth":62,"since":"2026-12-13T19:11:36Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-serve
+{"at":"2026-12-13T19:11:40.390Z","mode":"check","tag":"afldb-issue388-p5","tagged":859,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-e1-html
+CHECK 2026-12-13T19:13:05Z e1-html since=2026-12-13T19:11:40Z
+{"at":"2026-12-13T19:13:05.584Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":903,"totalLog":3197,"totalHealth":62,"since":"2026-12-13T19:11:40Z","taggedSince":44,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":44,"ledgerAnswered":44,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":44,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-e1-html
+{"at":"2026-12-13T19:13:05.724Z","mode":"check","tag":"afldb-issue388-p5","tagged":903,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-e1-html-rerun
+CHECK 2026-12-13T19:13:07Z e1-html-rerun since=2026-12-13T19:13:05Z
+{"at":"2026-12-13T19:13:08.098Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":903,"totalLog":3197,"totalHealth":62,"since":"2026-12-13T19:13:05Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-e1-html-rerun
+{"at":"2026-12-13T19:13:08.234Z","mode":"check","tag":"afldb-issue388-p5","tagged":903,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-e1-css-bytes
+CHECK 2026-12-13T19:13:23Z e1-css-bytes since=2026-12-13T19:13:08Z
+{"at":"2026-12-13T19:13:23.700Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":903,"totalLog":3197,"totalHealth":62,"since":"2026-12-13T19:13:08Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-e1-css-bytes
+{"at":"2026-12-13T19:13:23.847Z","mode":"check","tag":"afldb-issue388-p5","tagged":903,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-e1-pw-classic
+CHECK 2026-12-13T20:23:31Z e1-pw-classic since=2026-12-13T19:13:23Z
+{"at":"2026-12-13T20:23:31.210Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":925,"totalLog":3219,"totalHealth":62,"since":"2026-12-13T19:13:23Z","taggedSince":22,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":22,"ledgerAnswered":22,"ledgerUnanswered":0,"ledgerAutocomplete":25,"rscPrefetch":3,"rscPrefetchAnswered":1,"rscPrefetchUnanswered":2,"db":22,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-e1-pw-classic
+{"at":"2026-12-13T20:23:31.361Z","mode":"check","tag":"afldb-issue388-p5","tagged":925,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-e1-font
+CHECK 2026-12-13T20:44:39Z e1-font since=2026-12-13T20:23:31Z
+{"at":"2026-12-13T20:44:39.611Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1013,"totalLog":3307,"totalHealth":62,"since":"2026-12-13T20:23:31Z","taggedSince":88,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":88,"ledgerAnswered":88,"ledgerUnanswered":0,"ledgerAutocomplete":100,"rscPrefetch":28,"rscPrefetchAnswered":11,"rscPrefetchUnanswered":17,"db":88,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-e1-font
+{"at":"2026-12-13T20:44:39.750Z","mode":"check","tag":"afldb-issue388-p5","tagged":1013,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-e1-overflow-cand
+CHECK 2026-12-13T20:49:38Z e1-overflow-cand since=2026-12-13T20:44:39Z
+{"at":"2026-12-13T20:49:38.222Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1013,"totalLog":3307,"totalHealth":62,"since":"2026-12-13T20:44:39Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"ledgerAutocomplete":10,"rscPrefetch":10,"rscPrefetchAnswered":2,"rscPrefetchUnanswered":8,"db":0,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-e1-overflow-cand
+{"at":"2026-12-13T20:49:38.366Z","mode":"check","tag":"afldb-issue388-p5","tagged":1013,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+
+=== count-whole-window
+CHECK 2026-12-13T20:50:07Z whole-window since=2026-12-13T18:55:59Z
+{"at":"2026-12-13T20:50:07.520Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":1013,"totalLog":3307,"totalHealth":62,"since":"2026-12-13T18:55:59Z","taggedSince":154,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":154,"ledgerAnswered":154,"ledgerUnanswered":0,"ledgerAutocomplete":134,"rscPrefetch":40,"rscPrefetchAnswered":14,"rscPrefetchUnanswered":26,"db":154,"verdict":"equal","stop":false}}
+COUNT-EXIT=0
+
+=== check-whole-window
+{"at":"2026-12-13T20:50:07.677Z","mode":"check","tag":"afldb-issue388-p5","tagged":1013,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+

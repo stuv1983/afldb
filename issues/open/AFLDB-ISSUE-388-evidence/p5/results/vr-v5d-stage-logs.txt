@@ -1,0 +1,336 @@
+ISSUE-388 P5 V5d host stage logs (kit /mnt/ssd/afldb-i388-p5-kit/v5d), 13 Dec 2026. Long error lines cut at 400 characters.
+
+################ stg1.log
+STAGE1 START 2026-12-13T02:21:12Z S2=20261212T2156Z S3=20261213T0206Z cand2=C0GT9x0SO7bIcGpeSpO9l ca2=VSDbltdB8I43db-gCFfdk
+-- 389x listeners at start:
+none
+-- build lock: none
+START 2026-12-13T02:21:12Z aud planned=0 phase=search-count
+{"at":"2026-12-13T02:21:12.937Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":642,"totalLog":2936,"totalHealth":62,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-13T02:21:12Z
+ASSERT-FOUR ca
+ASSERT ca port=3895 header=VSDbltdB8I43db-gCFfdk manifest(S3 id)=200 manifest(S2 id)=404 file=VSDbltdB8I43db-gCFfdk expected=VSDbltdB8I43db-gCFfdk s2=YY6GlFKxOoCv4jmHL1GSK -> OK
+PRECHECK ca2 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+START 2026-12-13T02:21:17Z sdcheck-ca planned=0 phase=sdcheck ca
+release: site design check: expect club-archive, workers: 4, 7 paths
+release: PASS / status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/esava-ratugolea-4255 status=200 design=club-archive cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=club-archive cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS club-archive
+EXIT=0
+2026-12-13T02:21:20Z
+-- 389x listeners after sdcheck:
+none
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 000
+listener: 
+ASSERT ca (single)
+ASSERT ca port=3895 header=none manifest(S3 id)=000 manifest(S2 id)=000 file=VSDbltdB8I43db-gCFfdk expected=VSDbltdB8I43db-gCFfdk s2=YY6GlFKxOoCv4jmHL1GSK -> EQUALS-OR-SEES-S2
+FAILED Error: connect ECONNREFUSED 127.0.0.1:3895
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+PRECHECK-EXIT=1
+START 2026-12-13T02:23:35Z probe-ca planned=0 probes=P4,P4x pass=pregate-ca build=ca2
+ERROR P4|compare-modern|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=2604&b=10244
+ERROR P4|compare-modern|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=2604&b=10244
+ERROR P4|compare-modern|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=2604&b=10244
+ERROR P4|compare-modern|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=2604&b=10244
+ERROR P4|compare-pre1965|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=6244&b=3786
+ERROR P4|compare-pre1965|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=6244&b=3786
+ERROR P4|compare-pre1965|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=6244&b=3786
+ERROR P4|compare-pre1965|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players/compare?a=6244&b=3786
+ERROR P4|grid-solved|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcy
+ERROR P4|grid-solved|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcy
+ERROR P4|grid-solved|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcy
+ERROR P4|grid-solved|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcy
+ERROR P4|players-default|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players
+ERROR P4|players-default|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players
+ERROR P4|players-default|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players
+ERROR P4|players-default|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/players
+ERROR P4|match-16726-bv-full|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/matches/16726
+ERROR P4|match-16726-bv-full|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/matches/16726
+ERROR P4|match-16726-bv-full|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/matches/16726
+ERROR P4|match-16726-bv-full|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/matches/16726
+ERROR P4|ms-example-1|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc
+ERROR P4|ms-example-1|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc
+ERROR P4|ms-example-1|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc
+ERROR P4|ms-example-1|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc
+ERROR P4|qm-rows-geelong|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zI
+ERROR P4|qm-rows-geelong|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zI
+ERROR P4|qm-rows-geelong|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zI
+ERROR P4|qm-rows-geelong|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zI
+ERROR P4|venue-mcg-p1|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/venues/melbourne-cricket-ground/matches
+ERROR P4|venue-mcg-p1|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/venues/melbourne-cricket-ground/matches
+ERROR P4|venue-mcg-p1|834|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/venues/melbourne-cricket-ground/matches
+ERROR P4|venue-mcg-p1|834|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/venues/melbourne-cricket-ground/matches
+ERROR P4x|season-1964|390|light: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/seasons/1964
+ERROR P4x|season-1964|390|dark: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/seasons/1964
+vr-probe ca2 done: 34 measurements, 0 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0
+EXIT=0
+2026-12-13T02:23:38Z
+NOT stopping 1221321 ()
+listener after: 
+-- 389x listeners after:
+none
+P4x|season-1964|390|dark ERROR page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3895/seasons/1964
+--
+(e-paint) wide window (-2..+2, size tolerance 3): {"PASS":0,"FAIL":0,"N/A":0}  min best fraction n/a
+(e-paint) spec window (-2..+1):                    {"PASS":0,"FAIL":0,"N/A":0}  min best fraction n/a
+per width|scheme: {}
+GATE FAIL (PASS 0, FAIL 0, N/A 0; spec window PASS 0, FAIL 0, N/A 0)
+CHECK 2026-12-13T02:23:54Z stg1 since=2026-12-13T02:21:12Z
+{"at":"2026-12-13T02:23:54.950Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":642,"totalLog":2936,"totalHealth":62,"since":"2026-12-13T02:21:12Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"le
+COUNT-EXIT=0
+----
+{"at":"2026-12-13T02:23:55.090Z","mode":"check","tag":"afldb-issue388-p5","tagged":642,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+STAGE1 EXIT=0 2026-12-13T02:23:55Z
+
+################ stg1b.log
+STAGE1B START 2026-12-13T02:24:36Z
+-- 389x listeners:
+none
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1226062,fd=21))
+ASSERT ca (single)
+ASSERT ca port=3895 header=none manifest(S3 id)=200 manifest(S2 id)=404 file=VSDbltdB8I43db-gCFfdk expected=VSDbltdB8I43db-gCFfdk s2=YY6GlFKxOoCv4jmHL1GSK -> OK
+PRECHECK ca2 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+P4|venue-mcg-p1|390|dark FAIL [a=PASS b=PASS c=PASS d=PASS e=FAIL f=PASS ePaint=PASS] borderAdjusted[b=PASS c=PASS] ePaint[r1:PASS(0.99@122)] regions=1 scrolling=1 failing=[r1:Melbourne Cricket Ground match history:e] firstScrolling@max win=234.41 pinnedN=101 minAlpha=1 edge=null/null hitFail=0/300
+P4|venue-mcg-p1|834|light N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4|venue-mcg-p1|834|dark N/A [a=N/A b=N/A c=N/A d=N/A e=N/A f=N/A ePaint=N/A] borderAdjusted[b=N/A c=N/A] ePaint[] regions=1 scrolling=0 failing=[]
+P4x|season-1964|390|light FAIL [a=PASS b=PASS c=PASS d=FAIL e=FAIL f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.09@144),r2:FAIL(0.05@115),r3:FAIL(0@141),r4:FAIL(0@112),r5:FAIL(0.01@144),r6:FAIL(0.08@110),r7:FAIL(0.01@144),r8:FAIL(0.01@111),r9:FAIL(0.1@144),r10:FAIL(0@116),r11:FAIL(0@141),r12:FAIL(0.08@120),r13:FAIL(0.01@144),r14:FAIL(0.08@120),r15:FAIL(0.1@144),r16:FAIL(0@109
+P4x|season-1964|390|dark FAIL [a=PASS b=PASS c=PASS d=FAIL e=FAIL f=PASS ePaint=FAIL] borderAdjusted[b=PASS c=PASS] ePaint[r1:FAIL(0.11@144),r2:FAIL(0.08@114),r3:FAIL(0@141),r4:FAIL(0@112),r5:FAIL(0.04@144),r6:FAIL(0.09@110),r7:FAIL(0.03@144),r8:FAIL(0.01@111),r9:FAIL(0.11@144),r10:FAIL(0@116),r11:FAIL(0.02@144),r12:FAIL(0.11@120),r13:FAIL(0.03@144),r14:FAIL(0.1@120),r15:FAIL(0.13@144),r16:FAIL(0@
+vr-probe ca2 done: 34 measurements, 66 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0; notes=0
+EXIT=0
+2026-12-13T02:28:37Z
+stopped group 1226062 (/mnt/ssd/afldb-i388-p5-ca-20261213T0206Z/repo/.next/standalone)
+listener after: 
+-- 389x listeners after:
+none
+P4x|season-1964|390|dark FAIL r1:FAIL(wide 0.11@144 spec 0.11@144 d=143.59 img=332x553/330.41x551.5 rows=12 px=499) e=FAIL | r2:FAIL(wide 0.08@114 spec 0.08@114 d=113.59 img=332x320/330.41x319.19 rows=6 px=273) e=FAIL | r3:FAIL(wide 0@141 spec 0@141 d=143.59 img=332x553/330.41x551.5 rows=12 px=499) e=FAIL | r4:FAIL(wide 0@112 spec 0@112 d=114.59 img=332x321/330.41x319.19 rows=6 px=273) e=FAIL | r5
+--
+(e-paint) wide window (-2..+2, size tolerance 3): {"PASS":34,"FAIL":80,"N/A":0}  min best fraction 0
+(e-paint) spec window (-2..+1):                    {"PASS":34,"FAIL":80,"N/A":0}  min best fraction 0
+per width|scheme: {"390|light":{"PASS":14,"FAIL":40,"N/A":0},"390|dark":{"PASS":14,"FAIL":40,"N/A":0},"834|light":{"PASS":3,"FAIL":0,"N/A":0},"834|dark":{"PASS":3,"FAIL":0,"N/A":0}}
+GATE FAIL (PASS 34, FAIL 80, N/A 0; spec window PASS 34, FAIL 80, N/A 0)
+CHECK 2026-12-13T02:28:56Z stg1b since=2026-12-13T02:24:36Z
+{"at":"2026-12-13T02:28:56.977Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":642,"totalLog":2936,"totalHealth":62,"since":"2026-12-13T02:24:36Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"le
+COUNT-EXIT=0
+----
+{"at":"2026-12-13T02:28:57.121Z","mode":"check","tag":"afldb-issue388-p5","tagged":642,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+STAGE1B EXIT=0 2026-12-13T02:28:57Z
+
+################ stg2.log
+STAGE2 START 2026-12-13T02:30:17Z
+START 2026-12-13T02:30:20Z serve-cb planned=0 phase=serve
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3891 0.0.0.0:* users:(("next-server (v1",pid=1233468,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3892 0.0.0.0:* users:(("next-server (v1",pid=1233543,fd=21))
+EXIT=0
+2026-12-13T02:30:24Z
+ASSERT cand port=3891 header=none manifest(S3 id)=200 manifest(S2 id)=404 file=C0GT9x0SO7bIcGpeSpO9l expected=C0GT9x0SO7bIcGpeSpO9l s2=5MExxlrsfMri31veDiu08 -> OK
+PRECHECK cand2 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+-- slot check: LISTEN 0      511        127.0.0.1:3892  0.0.0.0:* LISTEN 0      511        127.0.0.1:3891  0.0.0.0:* 
+== cand-20261213T0206Z vs base
+IDENTICAL
+== fr-20261212T2156Z vs base
+IDENTICAL
+== sd-20261212T2156Z vs base
+IDENTICAL
+== ca-20261213T0206Z vs base
+IDENTICAL
+nl-family                                  EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+unanswerable-yet                           EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+unanswerable-plain                         EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+legacy-player                              EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+legacy-club-draws-27                       EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+legacy-club-minor-premiers-130             EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+intent-matchup                             EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+aflw-results-players                       EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+aflw-results-clubs                         EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+qm-rows-geelong                            EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+qm-empty-brisbane-lions                    EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:7/7 chunks cand/base:5/5 layout:true state:ok status:200/200
+qm-wrong-grain-404                         EQUAL cand=base(declared links removed):true exact:true links cand/base:0/0 fontPreload cand/base:0/0 scripts cand/base:5/5 chunks cand/base:5/5 layout:true state:n/a status:404/404
+html-compare: 177 routes, 38 different; stylesheet links cand/base seen: 0/0, 5/5; logging loads 44; blocked 0
+EXIT=1
+2026-12-13T02:31:50Z
+CHECK 2026-12-13T02:31:50Z e1-html since=2026-12-13T02:30:26Z
+{"at":"2026-12-13T02:31:50.377Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":686,"totalLog":2980,"totalHealth":62,"since":"2026-12-13T02:30:26Z","taggedSince":44,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":44,"ledgerAnswered":44,"ledgerUnanswered":0,
+COUNT-EXIT=0
+----
+{"at":"2026-12-13T02:31:50.525Z","mode":"check","tag":"afldb-issue388-p5","tagged":686,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+match-2762-bv-null-stats                   DIFFERENT cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:false state:n/a status:200/200
+match-16726-bv-full                        DIFFERENT cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:false state:n/a status:200/200
+match-16838-grand-final                    DIFFERENT cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:false state:n/a status:200/200
+match-9524-draw                            DIFFERENT cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:false state:n/a status:200/200
+match-15973-null-attendance                DIFFERENT cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:false state:n/a status:200/200
+html-compare: 38 routes, 38 different; stylesheet links cand/base seen: 5/5; logging loads 0; blocked 0
+EXIT=1
+2026-12-13T02:31:52Z
+CHECK 2026-12-13T02:31:52Z e1-html-rerun since=2026-12-13T02:31:50Z
+{"at":"2026-12-13T02:31:53.023Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":686,"totalLog":2980,"totalHealth":62,"since":"2026-12-13T02:31:50Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"le
+COUNT-EXIT=0
+----
+{"at":"2026-12-13T02:31:53.157Z","mode":"check","tag":"afldb-issue388-p5","tagged":686,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+cand /error.js                      1320 B sha256 5bb223ee6e42 (error-7c25226f5678624e.js)
+cand /layout.js                    34689 B sha256 4e89ec59868a (layout-6f8d0ae3f43365b1.js)
+base /error.js                      1320 B sha256 9c32c2f1e25b (error-2e7d3c6c4e85ee1a.js)
+base /layout.js                    34661 B sha256 9e071311628c (layout-54774a130cdbab7e.js)
+  ONLY CAND /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l="club-archive",t=["/clubs","/seasons","/players","/draft","/records","/venues"],n=["/aflw/clubs","/aflw/seasons","/aflw/players","/aflw/venues"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi
+  ONLY BASE /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l="club-archive",t=["/clubs","/seasons","/players","/draft","/records","/venues"],n=["/aflw/clubs","/aflw/seasons","/aflw/players","/aflw/venues"];function i(e){let a=(0,r.Wy)(e),s=a?r.yW:r.vk,i=a?n:t;return[...i.flatMap(e=>s.fi
+html-compare --chunk-files: 2 cand chunks, 2 base chunks, masked module gate DIFFERENT: /layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)
+CHUNK-GATE-EXIT=1
+raw layout bytes: cand 34689 base 34661
+{"pieces":{"cand":53,"base":53},"matched":52,"matchedModulesRawDeltaBytes":2,"unmatched":{"cand":1,"base":1},"unmatchedCandBytes":[1105],"unmatchedBaseBytes":[1079],"totalRawDelta":28}
+{"maskedInsertedInCand":",\"/match-search\":\"/search\"","maskedInsertedInBase":"","maskedLenDelta":26}
+START 2026-12-13T02:31:53Z e1-css-bytes planned=1 phase=css-bytes
+css: cand 5 sheet(s) 33931/290123; base 5 sheet(s) 30179/242476; added 3752 transferred, 47647 decoded
+link counts: 147 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 16 routes with a different script-element or chunk count cand vs base: /seasons/1964 scripts 21/22 chunks 10/10; /seasons/1999 scripts 29/28 chunks 10/10; /clubs/fitzroy scripts 30/29 chunks 9/9; /clubs/footscray scripts 29/28 chunks 9/9; /clubs/sydney scripts 32/33 chunks 9/9; /clubs/western-bulldogs scripts 28/29 chunks 9/9; /clubs/university scripts 21/20 chunks 9/9; /coache
+telemetry: logging loads cand 0 base 0; refused 0
+EXIT=0
+2026-12-13T02:32:08Z
+CHECK 2026-12-13T02:32:08Z e1-css-bytes since=2026-12-13T02:31:53Z
+{"at":"2026-12-13T02:32:08.510Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":686,"totalLog":2980,"totalHealth":62,"since":"2026-12-13T02:31:53Z","taggedSince":0,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":0,"ledgerAnswered":0,"ledgerUnanswered":0,"le
+COUNT-EXIT=0
+----
+{"at":"2026-12-13T02:32:08.654Z","mode":"check","tag":"afldb-issue388-p5","tagged":686,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+-- 389x listeners:
+LISTEN 0      511        127.0.0.1:3892  0.0.0.0:*
+LISTEN 0      511        127.0.0.1:3891  0.0.0.0:*
+STAGE2 EXIT=0 2026-12-13T02:32:08Z
+
+################ stg3.log
+STAGE3 START 2026-12-13T02:32:21Z
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":13,"free":84}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=1236091,fd=21))
+ASSERT ca port=3895 header=none manifest(S3 id)=200 manifest(S2 id)=404 file=VSDbltdB8I43db-gCFfdk expected=VSDbltdB8I43db-gCFfdk s2=YY6GlFKxOoCv4jmHL1GSK -> OK
+PRECHECK ca2 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+ASSERT cand port=3891 header=none manifest(S3 id)=200 manifest(S2 id)=404 file=C0GT9x0SO7bIcGpeSpO9l expected=C0GT9x0SO7bIcGpeSpO9l s2=5MExxlrsfMri31veDiu08 -> OK
+PRECHECK cand2 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+SIDE-CHAIN DONE 2026-12-13T02:48:37Z
+STAGE3 EXIT=0 2026-12-13T03:42:02Z
+
+################ stg4.log
+STAGE4 START 2026-12-13T03:42:17Z
+ASSERT ca port=3895 header=none manifest(S3 id)=200 manifest(S2 id)=404 file=VSDbltdB8I43db-gCFfdk expected=VSDbltdB8I43db-gCFfdk s2=YY6GlFKxOoCv4jmHL1GSK -> OK
+PRECHECK ca2 /grid-solver anonymous-beta status=200
+PRECHECK-EXIT=0
+START 2026-12-13T03:42:20Z e1-styles planned=0 phase=styles /mnt/ssd/afldb-i388-p5-cand-20261213T0206Z/repo/issues/open/AFLDB-ISSUE-388-evidence/baseline/computed-style.json
+candVsP10: 0/78 equal; differing: about__1440x900__dark, about__1440x900__light, about__390x844__dark, about__390x844__light, about__834x1112__dark, about__834x1112__light, admin-login__1440x900__dark, admin-login__1440x900__light ...
+baseVsP10: 0/78 equal; differing: about__1440x900__dark, about__1440x900__light, about__390x844__dark, about__390x844__light, about__834x1112__dark, about__834x1112__light, admin-login__1440x900__dark, admin-login__1440x900__light ...
+candVsBase: 798/798 equal
+bannerVsNoBanner: 0/0 equal
+counts: {"baseline":78,"cand":798,"base":798,"candBanner":0}
+EXIT=0
+2026-12-13T03:42:20Z
+  -  59 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:club-archive] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  60 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:club-archive] E9 layout fit: scroll regions, figcaptions, placeholders (124ms)
+  -  61 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:club-archive] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  62 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:club-archive] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  63 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:club-archive] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  64 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:club-archive] consent unanswered: banner placement on /brownlow/2003
+  -  65 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:club-archive] classic tables of the P4 instances read for the design comparison
+  ✓  66 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:932:11 › site design capture P5 (ISSUE-388) › [p5:club-archive] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (7.4m)
+  ✓  67 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:932:11 › site design capture P5 (ISSUE-388) › [p5:club-archive] routes, stored dark: frames and E3 checks (6.1m)
+  ✓  68 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:940:9 › site design capture P5 (ISSUE-388) › [p5:club-archive] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (28.2s)
+  ✓  69 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:947:11 › site design capture P5 (ISSUE-388) › [p5:club-archive] open-list frames (SearchBox typed, PlayerPicker), stored light (5.2s)
+  ✓  70 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:947:11 › site design capture P5 (ISSUE-388) › [p5:club-archive] open-list frames (SearchBox typed, PlayerPicker), stored dark (5.1s)
+  -  71 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:955:9 › site design capture P5 (ISSUE-388) › [p5:club-archive] stats-desk compare tray carries two players into /players/compare
+  ✓  72 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:962:9 › site design capture P5 (ISSUE-388) › [p5:club-archive] declared header-search journey: / to /search (tagged, paced, ledgered) (11.3s)
+  ✓  73 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:970:9 › site design capture P5 (ISSUE-388) › [p5:club-archive] /grid-solver anonymous: design body, nav entry, status equals Classic (E5) (6.8s)
+  -  74 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:977:9 › site design capture P5 (ISSUE-388) › [p5:club-archive] consent unanswered: banner placement on /search
+  -  75 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:984:9 › site design capture P5 (ISSUE-388) › [p5:club-archive] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture-p5.ts (14.5m)
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture-p5.ts (14.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  40 skipped
+  35 passed (34.7m)
+EXIT=0
+2026-12-13T04:17:06Z
+STAGE4 EXIT=0 2026-12-13T04:17:06Z
+
+################ stg5.log
+STAGE5 START 2026-12-13T04:17:25Z
+CHECK 2026-12-13T04:17:25Z stg4 since=2026-12-13T03:42:17Z
+{"at":"2026-12-13T04:17:25.800Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":868,"totalLog":3162,"totalHealth":62,"since":"2026-12-13T03:42:17Z","taggedSince":94,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":94,"ledgerAnswered":94,"ledgerUnanswered":0,
+COUNT-EXIT=0
+----
+{"at":"2026-12-13T04:17:25.950Z","mode":"check","tag":"afldb-issue388-p5","tagged":868,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+## ca club-archive 1440: frames=190 loggingLoads=45 | e5-scroll regions=0 wide=0 moved=0 pinProblems=0 | regions with a pinned column measured=0, min window over the non-board ones=n/a
+   long-row: no section in the 1440 file (the 390 run records both 390 and 834)
+   e9: placeholders measured=574 not fitting=0 min margin=71.8px
+   parity problems=0 | nl subtree 17/17 equal | gate={"anon":307,"beta":200,"nav":1}
+## ca club-archive 834: frames=20 loggingLoads=4 | e5-scroll regions=0 wide=0 moved=0 pinProblems=0 | regions with a pinned column measured=0, min window over the non-board ones=n/a
+   long-row: no section in the 834 file (the 390 run records both 390 and 834)
+   e9: placeholders measured=63 not fitting=0 min margin=61.8px
+   parity problems=0 | nl subtree 0/0 equal | gate=undefined
+## ca club-archive 390: frames=190 loggingLoads=45 | e5-scroll regions=72 wide=71 moved=71 pinProblems=0 | regions with a pinned column measured=71, min window over the non-board ones=149.40625
+   e5-scroll board grid-default: window=212 pinRight=161 squares=3 squaresOutside=0
+   e5-scroll board grid-solved: window=212 pinRight=161 squares=3 squaresOutside=0
+   e5-scroll board grid-empty-axis: window=212 pinRight=161 squares=3 squaresOutside=0
+   e5-scroll board grid-drilldown-p2: window=212 pinRight=161 squares=3 squaresOutside=0
+   long-row 390 (recorded by the 390 run): pinned=4 pinRight=161 regionLeft=17 regionRight=373 window=212 squares=3 scrollLeft=220/220 problems=[]
+   long-row 834 (recorded by the 390 run): pinned=4 pinRight=292.375 regionLeft=26.015625 regionRight=808.015625 window=515.640625 squares=3 scrollLeft=0/0 problems=[]
+   e9: placeholders measured=574 not fitting=0 min margin=2px
+   parity problems=0 | nl subtree 17/17 equal | gate={"anon":307,"beta":200,"nav":1}
+START 2026-12-13T04:17:26Z stop-5 planned=0 phase=stop
+stopped group 1233468 (/mnt/ssd/afldb-i388-p5-cand-20261213T0206Z/repo/.next/standalone)
+listener after: 
+stopped group 1233543 (/mnt/ssd/afldb-i388-p5-base-20261212T2156Z/repo/.next/standalone)
+listener after: 
+stopped group 1236091 (/mnt/ssd/afldb-i388-p5-ca-20261213T0206Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-13T04:17:38Z
+-- 389x listeners after stop:
+none
+-- build lock: none
+-- no 53300 / too-many-connections in server logs:
+none found
+WHOLE-WINDOW LEDGER: {"since":"2026-12-12T20:04:28Z","per":[{"dir":"afldb-i388-p5-kit","logging":4,"rscPrefetch":16},{"dir":"afldb-i388-p5-kit","logging":638,"rscPrefetch":145},{"dir":"afldb-i388-p5-cand-20261213T0206Z","logging":226,"rscPrefetch":34}],"total":{"logging":868,"rscPrefetch":195,"loggingAnswered":868}}
+CHECK 2026-12-13T04:17:41Z whole since=2026-12-12T20:04:28Z
+{"at":"2026-12-13T04:17:41.544Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":868,"totalLog":3162,"totalHealth":62,"since":"2026-12-12T20:04:28Z","taggedSince":868,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":226,"ledgerAnswered":226,"ledgerUnanswered"
+COUNT-EXIT=1
+----
+{"at":"2026-12-13T04:17:41.689Z","mode":"check","tag":"afldb-issue388-p5","tagged":868,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+CHECK-EXIT=0
+PASS e1-html: {"ports":{"3891":{"logging":22,"loggingAnswered":22,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{"cand":22},"byTool":{"html-compare":22}},"3892":{"logging":22,"loggingAnswered":22,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,
+PASS e1-html-rerun: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS e1-css-bytes: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS e1-pw-classic: {"ports":{"3891":{"logging":22,"loggingAnswered":22,"loggingUnanswered":0,"autocomplete":25,"rscPrefetch":3,"rscPrefetchAnswered":1,"rscPrefetchUnanswered":2,"byBuild":{"classic":22},"byTool":{"capture-p5":22}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,
+PASS pw-live-ca: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS overflow-ca: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS v5d-ca: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS v5d-cand: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS pregate-ca2: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS pre-ca: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS pre-cand: {"ports":{"3891":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{},"byTool":{}},"3892":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byB
+PASS e7-20261213T0206Z (body+seo): {"ports":{"3891":{"logging":22,"loggingAnswered":22,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"byBuild":{"cand":22},"byTool":{"body-witness":22}},"3892":{"logging":22,"loggingAnswered":22,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,
+STAGE5 EXIT=0 2026-12-13T04:17:42Z

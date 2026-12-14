@@ -1,0 +1,67 @@
+ISSUE-388 P5 V5c cleanup, run at the end of V5d, 13 Dec 2026 (DEV host loopback; plan section 13 as approved 12 Dec 2026)
+
+=== Part B verification before deletion (host stgB.log)
+LEDGER-WHOLE-WINDOW {"since":"2026-12-12T20:04:28Z","per":[{"dir":"afldb-i388-p5-kit","logging":4,"rscPrefetch":16},{"dir":"afldb-i388-p5-kit","logging":638,"rscPrefetch":145},{"dir":"afldb-i388-p5-cand-20261213T0206Z","logging":226,"rscPrefetch":34}],"total":{"logging":868,"rscPrefetch":195,"loggingAnswered":868}}
+N=868
+COUNT-EXIT=1
+{"at":"2026-12-13T04:20:43.669Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":868,"totalLog":3162,"totalHealth":62,"since":"2026-12-12T20:04:28Z","taggedSince":868,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":226,"ledgerAnswered":226,"ledgerUnanswered":0,"ledgerAutocomplete":148,"rscPrefetch":34,"rscPrefetchAnswered":11,"rscPrefetchUnanswered":23,"db":868,"verdict":"db-above","stop":true,"dbExcess":642,"possiblePrefetchWrites":34}}
+CHECK-EXIT=0
+{"at":"2026-12-13T04:20:43.820Z","mode":"check","tag":"afldb-issue388-p5","tagged":868,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+DB tagged=868 ledger N=868 totalLog before=3162
+
+=== verified deletion and recount
+DELETE START 2026-12-13T04:20:43Z n=868
+DELETE-EXIT=0
+{"at":"2026-12-13T04:20:44.067Z","mode":"delete","tag":"afldb-issue388-p5","before":{"tagged":868,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0},"expected":868,"countInTransaction":868,"deleted":868,"after":{"tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0}}
+COUNT-AFTER-EXIT=0
+{"at":"2026-12-13T04:20:44.202Z","db":"afldb_dev","tag":"afldb-issue388-p5","tagged":0,"totalLog":2294,"totalHealth":62,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CHECK-AFTER-EXIT=0
+{"at":"2026-12-13T04:20:44.339Z","mode":"check","tag":"afldb-issue388-p5","tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+AFTER tagged=0 totalLog=2294 expected totalLog=2294 -> OK
+PARTB EXIT=0 2026-12-13T04:20:44Z
+
+Counts: tagged before 868; whole-window ledger 868 (4 V2 + 638 V5a/V5b cand1 + 226 V5d); deleted 868; recount 0; totalLog 3162 -> 2294 (= 3162 - 868), so untagged rows untouched; untagged since window start 0; health since window start 0; references 0; untagged children, reviews, feedback, health refs 0 before and after. grid_solver.audience stored 'public' throughout (read only).
+
+=== Part B step 9: host text evidence archive
+path: D:\tmp\afldb-i388-p5-vr-host-evidence-20261213\host-text-evidence-20261213.tgz
+size: 23533466 bytes, 857 entries; sha256 8cbcd0153141c391f64a3681a15621a097ba1eacc90912119f7c1f3b24653f2f (host and workstation equal)
+contents: logs, JSON and ledgers of kit v5a/v5b/v5d dirs, preserved ledgers (telemetry-v2-cand0, telemetry-v5-cand1), cand1 and ca1 text tars, p5 dirs of the five workspaces. Excluded: images, video, HAR, traces, state, .env, secret dirs, admin.* files, bundles and tars, and the raw fetched HTML (fetch-cache, html-compare html and norm dirs; they carry the public contact address and are reproducible from the compare JSON). Scanned: no DSN, key, bearer, set-cookie; the only addresses are git@github.com and a SQL LIKE pattern.
+first attempt (37166075 bytes, sha256 7c7e40e8e6f057a5b7408aebda2238dc5722468491bd50a785584d2c9c1eb2e3) included the raw fetched HTML and was deleted unretained after the scan found the public contact address in it; replaced by the file above.
+transient: the host copy was staged at /tmp/v5d-host-text-evidence.tgz for hashing and removed (absent afterwards).
+
+=== Part B step 10: deletions (host stgD output)
+DELETE START 2026-12-13T04:22:56Z
+-- 389x listeners:
+none
+-- build lock: none
+-- 3100 and 8090 listeners before:
+127.0.0.1:3100
+*:8090
+-- P5 paths before:
+/mnt/ssd/afldb-i388-p5-base-20261212T2156Z
+/mnt/ssd/afldb-i388-p5-ca-20261213T0206Z
+/mnt/ssd/afldb-i388-p5-cand-20261213T0206Z
+/mnt/ssd/afldb-i388-p5-fr-20261212T2156Z
+/mnt/ssd/afldb-i388-p5-kit
+/mnt/ssd/afldb-i388-p5-sd-20261212T2156Z
+DELETED /mnt/ssd/afldb-i388-p5-base-20261212T2156Z size=3.7G at=2026-12-13T04:22:59Z present_after=no
+DELETED /mnt/ssd/afldb-i388-p5-ca-20261213T0206Z size=6.3G at=2026-12-13T04:23:03Z present_after=no
+DELETED /mnt/ssd/afldb-i388-p5-cand-20261213T0206Z size=4.6G at=2026-12-13T04:23:06Z present_after=no
+DELETED /mnt/ssd/afldb-i388-p5-fr-20261212T2156Z size=5.9G at=2026-12-13T04:23:09Z present_after=no
+DELETED /mnt/ssd/afldb-i388-p5-kit size=26M at=2026-12-13T04:23:09Z present_after=no
+DELETED /mnt/ssd/afldb-i388-p5-sd-20261212T2156Z size=5.7G at=2026-12-13T04:23:12Z present_after=no
+-- P5 paths after (ls -d):
+none
+-- build lock: none
+-- 389x listeners:
+none
+-- 3100 and 8090 listeners after:
+127.0.0.1:3100
+*:8090
+-- DEV /api/health (read-only GET, loopback):
+http_code=200
+/dev/sdf1       938G  435G  456G  49% /mnt/ssd
+DELETE END 2026-12-13T04:23:12Z
+
+Workspace list deleted: base-20261212T2156Z 3.7G 04:22:59Z; ca-20261213T0206Z 6.3G 04:23:03Z; cand-20261213T0206Z 4.6G 04:23:06Z; fr-20261212T2156Z 5.9G 04:23:09Z; kit 26M 04:23:09Z; sd-20261212T2156Z 5.7G 04:23:12Z. Earlier in V5d: cand-20261212T2156Z 4.8G 02:06:22Z; ca-20261212T2156Z 6.3G 02:14:25Z (both rebuilt at S3 and removed).
+Proof: ls -d /mnt/ssd/afldb-i388-p5-* = none; build lock none; no 389x listener; listeners 3100 and 8090 present before and after (never touched); /api/health http_code=200; /mnt/ssd 49% used, 456G free.
