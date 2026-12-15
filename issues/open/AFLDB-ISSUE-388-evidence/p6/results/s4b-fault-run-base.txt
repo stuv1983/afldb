@@ -1,0 +1,83 @@
+START 2026-12-15T16:22:46Z fault-base planned=0 pass=- phase=fault base
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3896 0.0.0.0:* users:(("next-server (v1",pid=2561608,fd=21))
+fault env count (3 expected): 3
+base-1440-light-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-1440-light-_aflw_seasons: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-1440-light-_aflw_venues: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-1440-dark-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-1440-dark-_aflw_seasons: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-1440-dark-_aflw_venues: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-390-light-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-390-light-_aflw_seasons: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-390-light-_aflw_venues: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-390-dark-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-390-dark-_aflw_seasons: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-390-dark-_aflw_venues: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-360-light-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-360-light-_aflw_seasons: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-360-light-_aflw_venues: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-360-dark-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-360-dark-_aflw_seasons: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+base-360-dark-_aflw_venues: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+FAULT-PILOT base: 18 frames, 0 check failure(s)
+stopped group 2561608 (/mnt/ssd/afldb-i388-p6-base-20261214T1959Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-15T16:36:51Z

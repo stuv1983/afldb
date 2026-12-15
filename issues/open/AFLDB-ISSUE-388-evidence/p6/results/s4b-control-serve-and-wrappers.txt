@@ -1,0 +1,53 @@
+START 2026-12-15T17:20:26Z ctl-serve planned=0 pass=- phase=serve-designs
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=2629285,fd=21))
+slot budget: running servers 1 cost 6, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 12 of 30
+live connections: {"max":100,"reserved":3,"used":8,"free":89}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=2629389,fd=21))
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":9,"free":88}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=2629458,fd=21))
+EXIT=0
+2026-12-15T17:20:34Z
+START 2026-12-15T17:22:23Z ctl-stop planned=0 pass=- phase=stop
+listener after: 
+listener after: 
+stopped group 2629285 (/mnt/ssd/afldb-i388-p6-fr-20261215T0935Z/repo/.next/standalone)
+listener after: 
+stopped group 2629389 (/mnt/ssd/afldb-i388-p6-sd-20261215T0935Z/repo/.next/standalone)
+listener after: 
+stopped group 2629458 (/mnt/ssd/afldb-i388-p6-ca-20261215T0935Z/repo/.next/standalone)
+listener after: 
+EXIT=0
+2026-12-15T17:22:43Z
+
+--- host wrapper s4b3-ctl.sh
+#!/usr/bin/env bash
+# R22-388-01 control run wrapper (host scratch, brief 25): control builds (1d819a91, stamp 20261215T0935Z) served; outputs under <cand>/p6/out-control (not out/)
+K=/mnt/ssd/afldb-i388-p6-kit; BS=20261214T1959Z; CS=20261215T1000Z; DS=20261215T0935Z
+N="$1"; PL="$2"; PID="$3"; shift 3
+mkdir -p $K/s4b3
+export AFLDB_P5_PLANNED_LOADS="$PL"
+[ "$PID" = - ] || export AFLDB_P5_PASS_ID="$PID"
+echo "START $(date -u +%FT%TZ) $N planned=$PL pass=$PID phase=$*" > $K/s4b3/$N.log
+bash $K/s4b3-run-ctl.sh $K $BS $CS $DS "$@" >> $K/s4b3/$N.log 2>&1; rc=$?
+echo "EXIT=$rc" >> $K/s4b3/$N.log; date -u +%FT%TZ >> $K/s4b3/$N.log
+echo "$N EXIT=$rc" >> $K/s4b3/done.txt
+exit $rc
+#!/usr/bin/env bash
+K=/mnt/ssd/afldb-i388-p6-kit
+export PW_GREP_P6="control frames"
+export PW_PROJECTS="--project=capture-1440 --project=capture-390"
+for d in fr sd ca; do bash $K/s4b3-ctl.sh ctl-pw-$d 4 ctl-pw-$d pw-live-p6 $d; done
+echo CTLCHAIN-DONE >> $K/s4b3/done.txt
+--- diff run.sh vs s4b3-run-ctl.sh (only OUT and NRFILE lines differ)
+69,70c69,70
+< OUT="$C/p6/out"
+< NRFILE="$OUT/classic-nr.json"   # written by pw-classic (Classic candidate), read by every pw-live (E6)
+---
+> OUT="$C/p6/out-control"
+> NRFILE="$C/p6/out/classic-nr.json"

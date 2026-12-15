@@ -1,0 +1,13 @@
+F-S3-02 pre-check (brief 25, 15 Dec 2026 host time): fault base run first, before any design fault frame; verbatim from s4b-fault-run-base.txt
+START 2026-12-15T16:22:46Z fault-base planned=0 pass=- phase=fault base
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+beta status: 200
+fault env count (3 expected): 3
+FAULT-PILOT base: 18 frames, 0 check failure(s)
+stopped group 2561608 (/mnt/ssd/afldb-i388-p6-base-20261214T1959Z/repo/.next/standalone)
+listener after: 
+HTTP 500 frames in base run: 18 of 18 (every frame line reads 'status 500'; CHECK-FAIL count 0)
+first frame line verbatim:
+base-1440-light-_aflw_clubs: status 500 empty true/direct false inWrapper false h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+beacon intercept: the pilot answers /api/health-event with 204 in the browser (page.route fulfill), so no PAGE_CRASH beacon reaches the server; health count before 68 (16:22:40Z), after base run 68 (16:37:05Z), after all runs 68 (17:22:55Z), healthSince 0; see s4b-fault-telemetry.txt
+VERDICT: PASS (500 on all 18 frames; env count 3 on base, fr, sd, ca; health delta 0). No kit file changed.
