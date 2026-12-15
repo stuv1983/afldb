@@ -299,10 +299,14 @@ export const styleRead = (): StyleRead => {
   };
 };
 
-/** In the page: the first body row's identity cell against its scroll region (self-contained: Playwright serialises it). */
+/**
+ * In the page: the first body row's identity cell against its scroll region (self-contained: Playwright serialises it).
+ * The identity cell is the row header (`th[scope=row]`) where the row has one, else the first cell (F-S4v-r1-01: the
+ * Stats Desk team sheets lead with the unpinned jumper and pin the player row header behind it).
+ */
 export const identityRead = (el: Element) => {
   const row = el.querySelector('tbody tr') as HTMLTableRowElement | null;
-  const cell = row ? row.cells[0] : null;
+  const cell = row ? (Array.from(row.cells).find((c) => c.tagName === 'TH' && c.getAttribute('scope') === 'row') ?? row.cells[0] ?? null) : null;
   if (!row || !cell) return { found: false as const };
   window.scrollTo({ top: Math.max(0, window.scrollY + row.getBoundingClientRect().top - window.innerHeight / 2), behavior: 'instant' });
   const box = el.getBoundingClientRect();
@@ -311,7 +315,7 @@ export const identityRead = (el: Element) => {
   const r = cell.getBoundingClientRect();
   // S4a: the pinned group may be several cells wide (a rank and a name): its painted edge is the right edge of the last sticky cell of the row
   let edge: Element = cell;
-  for (const c of Array.from(row.cells)) { if (getComputedStyle(c).position === 'sticky') edge = c; else break; }
+  for (const c of Array.from(row.cells).slice(cell.cellIndex)) { if (getComputedStyle(c).position === 'sticky') edge = c; else break; }
   const hit = document.elementFromPoint((Math.max(r.left, left) + Math.min(r.right, right)) / 2, r.top + Math.min(r.height / 2, 12));
   return {
     found: true as const, wholly: r.left >= left - 0.5 && r.right <= right + 0.5, hitInside: hit !== null && cell.contains(hit),
