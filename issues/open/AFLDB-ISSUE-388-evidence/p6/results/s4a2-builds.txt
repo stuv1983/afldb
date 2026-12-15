@@ -1,0 +1,20 @@
+ISSUE-388 P6 S4a at the final head fd205ce9 (worker, brief 24; host UTC 15 Dec 2026). Head fd205ce9671656eca5496360009e968df0937ffb.
+Bundle: incremental `git bundle create ^1d819a91 claude/issue-388-p6` on the workstation (read-only git), sha256 70963e066bc308744dac6d6b37443a64011089c588ad3457eb953773b80009b7,
+copied to /mnt/ssd/afldb-i388-p6-kit/p6-fd205ce9-inc.bundle (sha256 equal after copy). Working tree clean at bundle time (only the untracked .codex/).
+Kit sync (task 1): all 29 files of the repo issues/open/AFLDB-ISSUE-388-evidence/p6/tools/ checked with sha256sum -c on the host kit: all OK, no file needed copying.
+Builds one at a time (build.sh lock), AFLDB_BUILD_WORKERS=4 (recorded in each build-record.json). Stamps: cand 20261215T1000Z, design stamp 20261215T1005Z (shared by fr, sd, ca). Base kept: 20261214T1959Z (KgjisKL5lSVk5LnQotjCH).
+
+label  workspace                                      BUILD_ID                design        start..end (UTC)            site-design.build.json
+cand   /mnt/ssd/afldb-i388-p6-cand-20261215T1000Z      alUzE_fh2Pun29RorAKzw   db (classic)  09:58:19..10:06:24          design classic, source db; typecheck-before-build rc 0; direct next build refused (rc 1, record missing); npm run build ok
+fr     /mnt/ssd/afldb-i388-p6-fr-20261215T1005Z        4zY9dU5LZANzILzLSzwmh   footy-record  10:06:24..10:13:27          env-unready (loopback proof build)
+sd     /mnt/ssd/afldb-i388-p6-sd-20261215T1005Z        Ls_XhB4a-J-87ClK_-c4C   stats-desk    10:13:27..10:20:17          env-unready
+ca     /mnt/ssd/afldb-i388-p6-ca-20261215T1005Z        4jnc9HSlmZ9uX4rNgsRBX   club-archive  10:20:17..10:27:23          env-unready
+sizes: cand 3.6G, fr 5.5G, sd 5.3G, ca 5.8G. Route-table lines: 171 in each.
+
+== run.sh routes (E1 / E7 item 1: every build's route table vs base)
+== afldb-i388-p6-cand-20261215T1000Z vs base: IDENTICAL
+== afldb-i388-p6-fr-20261215T1005Z vs base: IDENTICAL
+== afldb-i388-p6-sd-20261215T1005Z vs base: IDENTICAL
+== afldb-i388-p6-ca-20261215T1005Z vs base: IDENTICAL
+SC-1 (route-table symbol): `├ ○ /about` and `├ ○ /privacy` (static) on base, cand, fr, sd and ca.
+Gate (tasks 1-3 stop rule): not tripped at the build stage.

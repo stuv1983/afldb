@@ -1,0 +1,48 @@
+== fetch 01 josh-carr
+norm: <script cand 13 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 01 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 02 josh-carr
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 02 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 03 josh-carr
+norm: <script cand 13 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 03 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 04 josh-carr
+norm: <script cand 13 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 04 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 05 josh-carr
+norm: <script cand 9 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 05 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 06 josh-carr
+norm: <script cand 13 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 06 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 07 josh-carr
+norm: <script cand 13 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 07 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 08 josh-carr
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 08 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 09 josh-carr
+norm: <script cand 13 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 09 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 10 josh-carr
+norm: <script cand 13 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 10 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 11 josh-carr
+norm: <script cand 13 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 11 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 12 josh-carr
+norm: <script cand 9 base 13; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true
+== fetch 12 dan-minogue
+norm: <script cand 9 base 9; flight segments cand 0 base 0; flight chars cand 0 base 0; flight joined equal true

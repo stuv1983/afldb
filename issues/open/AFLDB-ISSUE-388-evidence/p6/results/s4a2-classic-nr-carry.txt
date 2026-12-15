@@ -1,0 +1,7 @@
+ISSUE-388 P6 S4a final head: Classic read carried forward (brief 24 task 4). See s4a2-admissibility.txt for the basis.
+file   p6/out/classic-nr.json (the Classic not-recorded file; the only pw-classic output the counted passes read; top-level `p6` key present)
+from   /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/p6/out/classic-nr.json   (part A cand 3081a45c; written by the second pw-classic run)
+to     /mnt/ssd/afldb-i388-p6-cand-20261215T1000Z/p6/out/classic-nr.json   (new cand fd205ce9; cp -p, mode 0600)
+sha256 from 89f7d7dd4a1edd9040f056400ae6058897a2e655301e5361d3d9062e20e011b1
+sha256 to   89f7d7dd4a1edd9040f056400ae6058897a2e655301e5361d3d9062e20e011b1
+equal  true (9175373 bytes). pw-classic was NOT run in this dispatch.

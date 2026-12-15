@@ -1,0 +1,130 @@
+{
+ "file": "ph-served-fr.json",
+ "design": "footy-record",
+ "build": "fr",
+ "items": 240,
+ "images": 164,
+ "fatal": null,
+ "notes": 0,
+ "detailsOpened": 80,
+ "kinds": {
+  "header": {
+   "reads": 240,
+   "pass": 240,
+   "fail": 0,
+   "na": 0,
+   "error": 0,
+   "minCdpClearance": 7.89,
+   "minInkClear": 7.89,
+   "minFont": 17
+  },
+  "page": {
+   "reads": 20,
+   "pass": 20,
+   "fail": 0,
+   "na": 0,
+   "error": 0,
+   "minCdpClearance": 43,
+   "minInkClear": 44,
+   "minFont": 12
+  },
+  "filter": {
+   "reads": 80,
+   "pass": 80,
+   "fail": 0,
+   "na": 0,
+   "error": 0,
+   "minCdpClearance": 89.41,
+   "minInkClear": 89.6,
+   "minFont": 14
+  }
+ },
+ "nonPass": [],
+ "telemetry": {
+  "logging": 0,
+  "autocomplete": 6,
+  "beacons": 0,
+  "blocked": 0,
+  "refused": 0
+ },
+ "fontBelow12": 0,
+ "cdpClearanceBelow4": 0,
+ "stateErrors": 0,
+ "unstableReads": 0,
+ "notShown": 0,
+ "nonPassCount": 0,
+ "aflwHome": [
+  {
+   "w": 360,
+   "s": "light",
+   "where": "header",
+   "font": 17,
+   "minMargin": 7.89,
+   "inkClear": 7.89,
+   "pixel": "PASS"
+  },
+  {
+   "w": 360,
+   "s": "light",
+   "where": "page",
+   "font": 12,
+   "minMargin": 43,
+   "inkClear": 44,
+   "pixel": "PASS"
+  },
+  {
+   "w": 360,
+   "s": "dark",
+   "where": "header",
+   "font": 17,
+   "minMargin": 7.89,
+   "inkClear": 8.89,
+   "pixel": "PASS"
+  },
+  {
+   "w": 360,
+   "s": "dark",
+   "where": "page",
+   "font": 12,
+   "minMargin": 43,
+   "inkClear": 44,
+   "pixel": "PASS"
+  },
+  {
+   "w": 390,
+   "s": "light",
+   "where": "header",
+   "font": 17,
+   "minMargin": 37.89,
+   "inkClear": 37.89,
+   "pixel": "PASS"
+  },
+  {
+   "w": 390,
+   "s": "light",
+   "where": "page",
+   "font": 12,
+   "minMargin": 73,
+   "inkClear": 74,
+   "pixel": "PASS"
+  },
+  {
+   "w": 390,
+   "s": "dark",
+   "where": "header",
+   "font": 17,
+   "minMargin": 37.89,
+   "inkClear": 38.89,
+   "pixel": "PASS"
+  },
+  {
+   "w": 390,
+   "s": "dark",
+   "where": "page",
+   "font": 12,
+   "minMargin": 73,
+   "inkClear": 74,
+   "pixel": "PASS"
+  }
+ ]
+}
