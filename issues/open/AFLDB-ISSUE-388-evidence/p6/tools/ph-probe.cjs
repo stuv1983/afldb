@@ -14,6 +14,8 @@
 //        popload (N4, R19-388-07: populated on load, /search?q=<an existing p5-nl.json logging query> at 360 and 390, light and dark: a LOGGING load each, planned, tagged, paced and ledgered by the target).
 // P6 S3 (15 Dec 2026): a `filter` field is every input[type=search] with a placeholder inside main#main that is not the page SearchBox: the TableFilters text fields of the P6 routes (E9). Its selector is the
 //        generic `main#main form input[type="search"]` (S2 owns the design CSS; the probe MEASURES the field as served). Routes: `node routes.cjs ph-routes p6` (run.sh phase `ph`).
+// P6 S4a (15 Dec 2026, F-S4a-05): the TableFilters fields sit in a CLOSED `<details>`; the probe now opens the closed ancestors (as a reader does) before tagging, refuses to measure a field that is not painted (fail closed, pixel FAIL),
+//        and refuses a pixel read when the field moved between the rect read and the end of the screenshot. `--name=value` single-token flags are accepted (run.sh passes one optional extra argument); `--no-open-details` is a negative control only.
 // Usage: node ph-probe.cjs <repo-with-playwright> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots <dir>] [--widths a,b] [--routes /a,/b] [--inject <css-file>] [--no-states] [--query /search?q=...]
 //        AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory); AFLDB_P5_PLANNED_LOADS and AFLDB_P5_PASS_ID label the loads (this probe makes no logging load).
 // Output: <out-dir>/ph-<mode>-<build>.json and images under --shots. No secret, cookie, DSN or HTML body is written.
@@ -29,6 +31,11 @@ function LIB() {
   const whereOf = (el) => (el.name === 'q' && el.closest('main#main') !== null && el.closest('form.search-form') !== null ? 'page' : el.closest('[data-ds-home-search]') !== null ? 'home' : (el.closest('[data-ds-search]') !== null || el.closest('header') !== null) ? 'header' : (el.type === 'search' && el.closest('main#main') !== null) ? 'filter' : 'other');
   const fieldEls = () => Array.from(document.querySelectorAll('input[placeholder]')).filter((el) => vis(el) && el.type !== 'hidden' && whereOf(el) !== 'other');
   const el = (i) => document.querySelector(`input[data-ph-i="${i}"]`);
+  // P6 S4a F-S4a-05: a TableFilters text field lives in a CLOSED `<details>` (the filter panel) whose content Chromium still reports boxes for (getClientRects non-empty) while the pixels there are the NEXT visible content, so the
+  // probe read a field that is not painted. A reader opens the disclosure to type in the field; the probe does the same (instant, no animation) before it tags and measures. Only closed ancestors of a text field with a placeholder in main#main.
+  V.openDetails = () => { let n = 0; for (const e of Array.from(document.querySelectorAll('main#main input[type="search"][placeholder]'))) { const closed = []; for (let a = e.parentElement; a; a = a.parentElement) if (a.tagName === 'DETAILS' && !a.open) closed.push(a); for (const d of closed.reverse()) { d.open = true; n += 1; } } return n; };
+  // fail closed: a field is "shown" only with no closed <details> ancestor and checkVisibility() true (it is painted, not merely boxed)
+  V.shown = (i) => { const e = el(i); for (let a = e.parentElement; a; a = a.parentElement) if (a.tagName === 'DETAILS' && !a.open) return false; return typeof e.checkVisibility === 'function' ? e.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }) : true; };
   V.docOverflow = () => { const sw = document.documentElement.scrollWidth; const iw = window.innerWidth; return { sw, iw, over: sw > iw }; };
   V.blur = () => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); };
   V.theme = () => document.documentElement.dataset.theme ?? null;
@@ -79,12 +86,14 @@ function LIB() {
 // ---- driver ------------------------------------------------------------------------------------------------------------------------------------
 const argv = process.argv.slice(2);
 const [repo, url, outDir] = argv;
-const flag = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
+// Narrowing for a re-run: env AFLDB_PH_<NAME> (e.g. AFLDB_PH_WIDTHS=390, AFLDB_PH_ROUTES=/aflw/clubs) wins, then `--name=value` (one token, so run.sh's single optional extra argument can carry it), then `--name value`
+const flag = (n) => { const ev = process.env[`AFLDB_PH_${n.replace(/^--/, '').replace(/-/g, '_').toUpperCase()}`]; if (ev) return ev; const eq = argv.find((a) => a.startsWith(`${n}=`)); if (eq) return eq.slice(n.length + 1); const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
 const mode = flag('--mode'); const design = flag('--design'); const build = flag('--build') || design || 'ph';
 const shotsDir = flag('--shots') || path.join(outDir || '.', 'shots');
 const WIDTHS_FLAG = (flag('--widths') || '').split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
 const ROUTES_FLAG = (flag('--routes') || '').split(',').map((s) => s.trim()).filter(Boolean);
 const INJECT = flag('--inject') ? fs.readFileSync(flag('--inject'), 'utf8') : ''; const NO_STATES = argv.includes('--no-states');
+const NO_OPEN = argv.includes('--no-open-details'); // negative control only: reproduces the F-S4a-05 defect (closed filter panels left closed); the fail-closed guard must then FAIL every filter field
 if (!repo || !url || !outDir || !['cause', 'served', 'candidate', 'popload'].includes(mode) || !design) { console.error('usage: node ph-probe.cjs <repo> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots dir] [--widths a,b] [--routes /a,/b] [--inject css] [--no-states] [--query /search?q=...]'); process.exit(2); }
 const SCHEMES = ['light', 'dark']; const INK_THR = 40; const DSF = 1; const R2 = (n) => Math.round(n * 100) / 100;
 const vpFor = (w) => (w === 390 ? { width: 390, height: 844 } : { width: w, height: w <= 480 ? 780 : 900 });
@@ -122,6 +131,7 @@ async function open(route, vp, scheme, fn, allowLogging = false) {
   try {
     const resp = await gotoSettled(page, url + route); await sleep(page, 300);
     await page.evaluate(`(() => { window.__ph = (${LIB.toString()})(); return true; })()`);
+    if (!NO_OPEN) { const opened = await call(page, 'openDetails'); if (opened) { await sleep(page, 250); J.detailsOpened = (J.detailsOpened || 0) + opened; } }
     const theme = await call(page, 'theme'); return await fn({ page, ctx, status: resp ? resp.status() : null, theme, themeOk: theme === scheme });
   } finally { await ctx.close(); }
 }
@@ -175,8 +185,10 @@ const decode = (b64, band) => dec.evaluate(async ({ b64, band, thr }) => {
 // one field crop (document coordinates, scrolled to the top first) and the ink read against the CDP text area. relative CSS px: the input's border-box left is 0.
 async function inkOf(page, i, c, name, half) {
   await call(page, 'top'); await sleep(page, 80); const rc = await call(page, 'rect', i, 0); const buf = await page.screenshot({ fullPage: true, clip: { x: rc.x, y: rc.y, width: rc.w, height: rc.h }, animations: 'disabled', caret: 'hide' });
+  // F-S4a-05 fail-closed guard: the field must not have moved between the rect read and the end of the screenshot (the full-page capture resizes the viewport); a moved field is an unreadable crop, never a pass
+  const rc2 = await call(page, 'rect', i, 0); const stable = Math.abs(rc2.left - rc.left) <= 0.5 && Math.abs(rc2.top - rc.top) <= 0.5;
   const sx = rc.left - rc.x; const sy = rc.top - rc.y; const band = { x0: c.contentL + sx, x1: c.contentR + sx, y0: (c.contentT + c.contentB) / 2 + sy - half, y1: (c.contentT + c.contentB) / 2 + sy + half }; const r = await decode(buf.toString('base64'), band);
-  const o = { shot: name ? save(name, buf) : null, imgW: r.imgW, imgH: r.imgH, bg: r.bg, inkPixels: r.inkPixels, inkLeft: null, inkRight: null, inkExtent: null };
+  const o = { stable, shot: name ? save(name, buf) : null, imgW: r.imgW, imgH: r.imgH, bg: r.bg, inkPixels: r.inkPixels, inkLeft: null, inkRight: null, inkExtent: null };
   if (r.inkLeftPx !== null) { o.inkLeft = R2(r.inkLeftPx - sx); o.inkRight = R2(r.inkRightPx - sx); o.inkExtent = R2(o.inkRight - o.inkLeft); } return o;
 }
 // PASS = abs(inkExtent - inkExtentRef) <= 1 and inkClear >= 4 (R19-388-02); the reference is the same field with the cancel button suppressed on that field only
@@ -185,8 +197,8 @@ async function pixelCheck(page, i, c, nameBase, saveShot, half) {
   await setCss(page, 'ph-ref', `input[data-ph-i="${i}"]::-webkit-search-cancel-button { display: none; }`); await sleep(page, 150);
   const c2 = await cdpRead(page, i); const ref = await inkOf(page, i, c2, null, half); await setCss(page, 'ph-ref', ''); await sleep(page, 100);
   const inkClear = served.inkRight !== null && c.textAreaRight !== null ? R2(c.textAreaRight - served.inkRight) : null; const refClear = ref.inkRight !== null && c2.textAreaRight !== null ? R2(c2.textAreaRight - ref.inkRight) : null;
-  const dExt = served.inkExtent !== null && ref.inkExtent !== null ? R2(served.inkExtent - ref.inkExtent) : null; const pass = dExt !== null && inkClear !== null && Math.abs(dExt) <= 1 && inkClear >= 4;
-  return { served, ref: { inkLeft: ref.inkLeft, inkRight: ref.inkRight, inkExtent: ref.inkExtent, textArea: c2.textArea, cancelInLayout: c2.cancelInLayout }, inkClear, refClear, extentDiff: dExt, verdict: pass ? 'PASS' : 'FAIL' };
+  const dExt = served.inkExtent !== null && ref.inkExtent !== null ? R2(served.inkExtent - ref.inkExtent) : null; const pass = dExt !== null && inkClear !== null && Math.abs(dExt) <= 1 && inkClear >= 4 && served.stable && ref.stable;
+  return { served, ref: { stable: ref.stable, inkLeft: ref.inkLeft, inkRight: ref.inkRight, inkExtent: ref.inkExtent, textArea: c2.textArea, cancelInLayout: c2.cancelInLayout }, inkClear, refClear, extentDiff: dExt, verdict: pass ? 'PASS' : 'FAIL' };
 }
 // ---- PORT BLOCK 2 ends ----------------------------------------------------------------------------------------------------------------------------
 const slim = (c) => ({ contentW: c.contentW, viewW: c.viewW, innerW: c.innerW, phW: c.phW, textArea: c.textArea, phInnerDiff: c.phInnerDiff, phInnerDiffFlag: c.phInnerDiffFlag, gapInnerToContentRight: c.gapInnerToContentRight, cancelInLayout: c.cancelInLayout,
@@ -223,7 +235,9 @@ async function runLoad(route, w, scheme, rule) {
     for (const t of tags) {
       const f = { i: t.i, where: t.where, name: t.name, ownPlaceholder: t.placeholder, selector: fieldSel(t.where), selectorMatches: await call(page, 'matches', t.i, fieldSel(t.where)) }; item.fields.push(f);
       try {
-        await call(page, 'blur'); const st = await call(page, 'strings', t.i, cfg); f.geom = await call(page, 'geom', t.i); f.transparent = st.transparent; f.ph = st.ph; const wide = widestOf(st.rows); f.widest = { text: wide[0], textWidth: wide[1] };
+        await call(page, 'blur'); f.shown = await call(page, 'shown', t.i);
+        if (!f.shown) { f.pixel = { verdict: 'FAIL', reason: 'field not painted (a closed <details> ancestor or checkVisibility false); fail closed' }; f.rowsFail = 1; throw new Error('FAIL-CLOSED: field not painted (closed <details> ancestor or checkVisibility false)'); }
+        const st = await call(page, 'strings', t.i, cfg); f.geom = await call(page, 'geom', t.i); f.transparent = st.transparent; f.ph = st.ph; const wide = widestOf(st.rows); f.widest = { text: wide[0], textWidth: wide[1] };
         await call(page, 'pin', t.i, wide[0]); await sleep(page, 450); f.pinSurvives = (await call(page, 'attr', t.i)) === wide[0];
         const c = await cdpRead(page, t.i); f.cdp = slim(c); const ta = c.textArea;
         f.strings = st.rows.map(([s, tw, shown]) => { const margin = Number.isFinite(ta) ? R2(ta - tw) : null; const fits = st.transparent ? 1 : (Number.isFinite(ta) && tw <= ta ? 1 : 0); return [s, tw, R2(f.geom.contentWidth - tw), margin, fits, shown]; });

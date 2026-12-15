@@ -1,0 +1,12 @@
+ISSUE-388 P6 S4a brief 23 task 4: R22-388-01 control builds of the three designs at the base commit (worker, 15 Dec 2026).
+Command (one at a time, AFLDB_BUILD_WORKERS=4 exported by build.sh, no server of mine running, no bundle: the base 1d819a91 is origin/main, built the same way as the part B base workspace):
+  bash /mnt/ssd/afldb-i388-p6-kit/build.sh <fr|sd|ca> 20261215T0935Z 1d819a91d33dac269017924226993070758d2086
+  (build.sh requires the full sha: HEAD must equal it; the brief's short "1d819a91" resolves to this commit, the same one recorded in the base build record.)
+Control stamp: 20261215T0935Z (design-stamp argument of run.sh for the later part B captures; base 20261214T1959Z, cand 20261214T2148Z unchanged).
+  fr  /mnt/ssd/afldb-i388-p6-fr-20261215T0935Z  BUILD_ID tGOAGdXjug-qQp2n63KTd  built 09:33:54Z-09:40:40Z  rc 0  sha 1d819a91d33dac269017924226993070758d2086
+  sd  /mnt/ssd/afldb-i388-p6-sd-20261215T0935Z  BUILD_ID sJlhrOsiFKtCkIEeFA3MM  built 09:40:41Z-09:47:19Z  rc 0  sha 1d819a91d33dac269017924226993070758d2086
+  ca  /mnt/ssd/afldb-i388-p6-ca-20261215T0935Z  BUILD_ID cLbASdJZDLIxD86yyb5uG  built 09:47:20Z-09:54:10Z  rc 0  sha 1d819a91d33dac269017924226993070758d2086
+Base for comparison: /mnt/ssd/afldb-i388-p6-base-20261214T1959Z, BUILD_ID KgjisKL5lSVk5LnQotjCH, sha 1d819a91d33dac269017924226993070758d2086, buildWorkers 4 (same).
+Route tables: each control build's p6/route-table.txt (171 lines) is IDENTICAL to the base's p6/route-table.txt (diff clean) for fr, sd and ca.
+Each is a design-env-unready proof build (AFLDB_SITE_DESIGN=<design> AFLDB_SITE_DESIGN_ALLOW_UNREADY=1), loopback only; not served, not captured (part B does that). All workspaces kept; nothing deleted.
+Part A workspaces unchanged: fr/sd/ca 20261214T2200Z (3081a45c), cand 20261214T2148Z.
