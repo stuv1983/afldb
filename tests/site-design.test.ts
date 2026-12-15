@@ -1253,8 +1253,11 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   const SD_O1_NL_WRAP = `${SD_O1_NL_ROOT} tbody > tr > td.wide:nth-child(3) ~ td:nth-child(6)`;
   // A pinned-cell rule: the table family ends `:first-child` inside a scroll region; the NL family ends `td.wide` (body) or
   // `th:nth-child(1|3)` (the head over the identity column). The wrap rule ends `td:nth-child(6)` and is not a pin.
+  // ISSUE-388 P6 F-S4v-sd-360-v03-1: an AFLW team sheet's identity is its second cell (`th scope="row"` after the jumper number), so the
+  // P6 team-sheet pin also ends `th[scope="row"]` (body) or `thead tr > :nth-child(2)` (head), inside a scroll region.
   const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && (
     (/:first-child$/.test(s) && s.includes('[data-ds-scroll]'))
+    || (/(?:th\[scope="row"\]|thead tr > :nth-child\(2\))$/.test(s) && s.includes('[data-ds-scroll]') && s.includes('[data-ds-table^="team-sheet-"]'))
     || (s.includes('.ds-p5-nl .table-wrap') && /(?:td\.wide|th:nth-child\((?:1|3)\))$/.test(s))
   );
   const sdO1Px = (value: string | undefined): number => {
@@ -1400,6 +1403,65 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       expect(h.decls.width, `${h.selector} width equals its min-width`).toBe(h.decls['min-width']);
       expect(SD_O1_REGION_360 - sdO1Px(h.decls.width), `${h.selector} board window at 360`)
         .toBeGreaterThanOrEqual(Math.max(120, squareWidth));
+    }
+  });
+
+  it('O-1 (i) (F-S4v-sd-360-v03-1): an AFLW team sheet pins the player cell and its head (never the leading jumper number), in both rungs, and releases the jumper cell', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const sheet = `${SD_O1_ROOT}[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"]`;
+    const body = `${sheet} [data-ds-scroll] .ds-table tbody tr > th[scope="row"]`;
+    const hover = `${sheet} [data-ds-scroll] .ds-table tbody tr:hover > th[scope="row"]`;
+    const head = `${sheet} [data-ds-scroll] .ds-table thead tr > :nth-child(2)`;
+    for (const media of [SD_O1_MEDIA, SD_O1_P6_WIDE_MEDIA]) {
+      const at = (selector: string): SdRuleHit[] => hits.filter((h) => h.media === media && h.selector === selector);
+      for (const selector of [body, head]) {
+        const pin = at(selector).find((h) => h.decls.position === 'sticky');
+        expect(pin, `${media}: ${selector} is pinned`).toBeTruthy();
+        expect(pin?.decls.left).toBe('0');
+        expect(pin?.decls['z-index']).toBe('1');
+        expect(pin?.decls['box-shadow']).toBe('inset -1px 0 0 var(--text-faint)');
+      }
+      expect(at(body).find((h) => h.decls.background !== undefined)?.decls.background).toBe('var(--bg)');
+      expect(at(hover).find((h) => h.decls.background !== undefined)?.decls.background).toBe('var(--bg-hover)');
+      expect(at(head).find((h) => h.decls.background !== undefined)?.decls.background).toBe('var(--bg-subtle)');
+      // the jumper cell (and the head over it) is released back to a static, unshadowed cell, at a specificity above the pin family's
+      for (const part of ['tbody', 'thead']) {
+        const released = at(`${sheet} .ds-table ${part} tr > :first-child`).find((h) => h.decls.position === 'static');
+        expect(released, `${media}: the team-sheet ${part} first cell is released`).toBeTruthy();
+        expect(released?.decls['z-index']).toBe('auto');
+        expect(released?.decls['box-shadow']).toBe('none');
+      }
+    }
+    // the narrow rung keeps the pin family's width arithmetic (equal width and min-width, a 182px window at 360) and also resets the jumper cell's
+    const narrow = hits.find((h) => h.media === SD_O1_MEDIA && h.selector === body && h.decls.position === 'sticky');
+    expect(narrow?.decls['min-width']).toBe('9rem');
+    expect(narrow?.decls.width).toBe('9rem');
+    expect(narrow?.decls['white-space']).toBe('normal');
+    expect(narrow?.decls['overflow-wrap']).toBe('anywhere');
+    expect(SD_O1_REGION_360 - sdO1Px(narrow?.decls.width)).toBeGreaterThanOrEqual(120);
+    const released = hits.find((h) => h.media === SD_O1_MEDIA && h.selector === `${sheet} .ds-table tbody tr > :first-child`);
+    expect(released?.decls.width).toBe('auto');
+    expect(released?.decls['min-width']).toBe('0');
+    expect(released?.decls['white-space']).toBe('nowrap');
+    // only the team-sheet block names these selectors; every other P6 table keeps `:first-child` as its pinned identity cell
+    const rowPins = hits.filter((h) => sdO1Pin(h.selector) && /th\[scope="row"\]$/.test(h.selector));
+    for (const h of rowPins) expect(h.selector.startsWith(`${sheet} `), h.selector).toBe(true);
+  });
+
+  it('F-S4v-sd-360-v04-1: the season-span cells of /aflw/venues (Seasons) and /aflw/players (Span) wrap inside their cell instead of running under the pinned cell', () => {
+    const hits = sdRuleHits('stats-desk', (s) => s.startsWith(SD_O1_ROOT) && /\[data-ds-page="aflw-[a-z]+"\] \.ds-table td\[data-ds-col="(?:seasons|span)"\]$/.test(s));
+    expect(hits.map((h) => h.selector).sort()).toEqual([
+      `${SD_O1_ROOT}[data-ds-page="aflw-players"] .ds-table td[data-ds-col="span"]`,
+      `${SD_O1_ROOT}[data-ds-page="aflw-venues"] .ds-table td[data-ds-col="seasons"]`,
+    ]);
+    for (const h of hits) {
+      expect(h.media, `${h.selector} applies at every width`).toBeNull();
+      expect(h.decls['white-space']).toBe('normal');
+      expect(h.decls['overflow-wrap']).toBe('break-word');
+      expect(h.decls['min-width']).toBe('8rem');
+      // the floor leaves the cell inside the 182px window beside the 144px pinned cell at 360
+      expect(sdO1Px(h.decls['min-width'])).toBeLessThanOrEqual(SD_O1_REGION_360 - 144);
+      for (const p of ['max-width', 'width', 'position', 'text-align', 'overflow']) expect(h.decls[p], `${h.selector} sets no ${p}`).toBeUndefined();
     }
   });
 

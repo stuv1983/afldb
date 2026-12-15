@@ -3035,7 +3035,9 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 /* O-1 for P6 (F-S2-SD-01, owner ruling 15 Dec 2026; the P5 plan 15.13 and 15.13a R15-388-01 and -02 rules above, a separate family
    naming ONLY P6 page ids): at 760px and narrower the first cell of every row (the head corner included) of every `.ds-table` in
    a scroll region on a P6 table page is pinned, so a wide table never loses the row it is reading. The row identity is the first
-   cell (`th scope="row"`; the cookie table's is its first `td`); the ladder's is the club. F-S4a-02: the `/privacy` cookie table joins this
+   cell (`th scope="row"`; the cookie table's is its first `td`); the ladder's is the club. The one P6 table whose identity is NOT its
+   first cell is an AFLW team sheet (jumper number, then the player): it is un-pinned and re-pinned on the player by the F-S4v-sd-360-v03-1
+   block after the 761px rung. F-S4a-02: the `/privacy` cookie table joins this
    family (`privacy` is a P6 id), and the 761px-and-wider family follows this block. Same declarations, tokens and
    arithmetic as the P5 block: a pinned cell takes the background of the cell beside it (`--bg`, `--bg-hover` under the row hover,
    `--bg-subtle` for the head corner), draws its edge as an inset negative-x shadow in `--text-faint`, wraps (`white-space: normal;
@@ -3095,6 +3097,98 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="aflw-clubs"], [data-ds-page="aflw-club"], [data-ds-page="aflw-match-search"], [data-ds-page="aflw-match"], [data-ds-page="aflw-players"], [data-ds-page="aflw-player"], [data-ds-page="aflw-seasons"], [data-ds-page="aflw-season"], [data-ds-page="aflw-venues"], [data-ds-page="privacy"]) [data-ds-scroll] .ds-table thead tr > :first-child {
     background: var(--bg-subtle);
   }
+}
+
+/* F-S4v-sd-360-v03-1 (S4v direct frame review, 16 Dec 2026; plan rule 8.2): an AFLW team sheet (`/aflw/matches/<key>`,
+   `data-ds-page="aflw-match"`, the tables whose block hook starts `team-sheet-`) lists the jumper number first and the player second
+   (`th scope="row"`, Classic's order), so the first-cell pin above left the NUMBER pinned and the player's name scrolled away. Same
+   pattern as the Club Archive team sheet (P3, `club-archive.css` :2040-2070): the player cell and its column head (the head's second
+   cell) are pinned and the leading number cell scrolls under them; there is one pinned column, so every sticky offset is 0 and no
+   two stickies stack. Two rules per rung: (1) the first cell of those tables only is released back to its natural, unpinned box
+   (specificity ten against the pin family's nine; it carries no `[data-ds-scroll]`, so it is not itself a pin rule); (2) the player cell
+   takes the pin with the same declarations, tokens and arithmetic as the family above (narrow: 9rem, equal `width`, wrapping, a 182px
+   window at 360; wide: natural width), `--bg`, `--bg-hover` under the row hover, `--bg-subtle` for the head, edge `inset -1px 0 0
+   var(--text-faint)`. Every other P6 table already has `th scope="row"` as its first cell (audited: the ladder and leaders, the clubs,
+   club, players, seasons, venues, match-search and player tables), so none of them changes. VISUAL: UNVERIFIED (the S4v re-capture measures it). */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] .ds-table tbody tr > :first-child,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] .ds-table thead tr > :first-child {
+    position: static;
+    z-index: auto;
+    min-width: 0;
+    width: auto;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    box-shadow: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table tbody tr > th[scope="row"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table thead tr > :nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table tbody tr > th[scope="row"] {
+    background: var(--bg);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table tbody tr:hover > th[scope="row"] {
+    background: var(--bg-hover);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table thead tr > :nth-child(2) {
+    background: var(--bg-subtle);
+  }
+}
+
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] .ds-table tbody tr > :first-child,
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] .ds-table thead tr > :first-child {
+    position: static;
+    z-index: auto;
+    box-shadow: none;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table tbody tr > th[scope="row"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table thead tr > :nth-child(2) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table tbody tr > th[scope="row"] {
+    background: var(--bg);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table tbody tr:hover > th[scope="row"] {
+    background: var(--bg-hover);
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"] [data-ds-scroll] .ds-table thead tr > :nth-child(2) {
+    background: var(--bg-subtle);
+  }
+}
+
+/* F-S4v-sd-360-v04-1 (S4v direct frame review, 16 Dec 2026; plan rule 8.2): the season-span cell of `/aflw/venues` (`Seasons`) and
+   `/aflw/players` (`Span`) is an end-aligned text cell, so it is set in the mono face (`tbody [data-ds-align="end"]`) and inherits
+   `white-space: nowrap` from every `.ds-table` cell. A label such as `2022 (Season 6)–2025` is 20 mono characters, about 188px with
+   the cell padding, which is wider than the 182px window beside the 9rem pinned identity cell at 360: at no scroll offset was it
+   whole, and at the last offset its left part sat under the pin (`ason 6)–2025`). The cell now wraps (a break-word floor, never an
+   `anywhere` one) at a floor of 8rem (128px, inside the window), so a label breaks at its space or its dash instead of running
+   under the pin; where the region is wide enough the cell keeps its single line (a table cell grows to its content before it
+   wraps). Page ids and `td` only; no pin, width or alignment rule is touched. VISUAL: UNVERIFIED (the S4v re-capture measures it). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-venues"] .ds-table td[data-ds-col="seasons"],
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="aflw-players"] .ds-table td[data-ds-col="span"] {
+  min-width: 8rem;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* The boundary form (R22-388-01; AFLDB-ISSUE-388 P6, F-E1e-01): `error.tsx` and `not-found.tsx` stay byte-identical and render
