@@ -1465,6 +1465,20 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     }
   });
 
+  it('S6A-01: the Footy Record /privacy cookie table may shrink below max-content so its prose cells wrap', () => {
+    const cookies = '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table';
+    const table = sdRuleHits('footy-record', (s) => s === cookies);
+    expect(table).toHaveLength(1);
+    expect(table[0].media).toBeNull();
+    expect(table[0].decls['min-width']).toBe('0');
+    const cells = sdRuleHits('footy-record', (s) => s === `${cookies} td`);
+    expect(cells).toHaveLength(1);
+    expect(cells[0].decls['white-space']).toBe('normal');
+    // the shared rule this overrides is still max-content for every other Footy Record table
+    const shared = sdRuleHits('footy-record', (s) => s === '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table');
+    expect(shared.map((h) => h.decls['min-width'])).toContain('max-content');
+  });
+
   it('O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question', () => {
     const hits = sdRuleHits('stats-desk', () => true);
     const square = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} td.ds-p5-sq`);

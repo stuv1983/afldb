@@ -3163,7 +3163,14 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   border-bottom: 1px solid var(--border);
 }
 
-/* The cookie table: a scrolling region with the cookie name pinned; its prose cells wrap (they never stretch the page). */
+/* The cookie table: a scrolling region with the cookie name pinned; its prose cells wrap (they never stretch the page).
+   The shared `.ds-table { min-width: max-content }` would size the table to each prose cell's one-line width, so the
+   wrap rule below never took effect and Purpose ran as one line under 1000px (S6A-01): this table may shrink to its
+   cells' floors and keeps scrolling only where those floors exceed the region. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table {
+  min-width: 0;
+}
+
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table td {
   min-width: 11rem;
   vertical-align: top;
