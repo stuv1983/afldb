@@ -321,13 +321,15 @@ const BANNER = [{ name: 'search-none', path: '/search', audience: 'public', expe
 // `logging`, which the spec needs to assert the expected /search state and to pace logging loads.
 // group 'unmatched' (E7 item 4): only the P2 `unmatched` route. group 'all-no-route-404': `all` without the route-level 404 instances (absentPageId;
 // the P1a/P1b Classic routes test cannot pass the framework error shell). `design` drops a recapture that belongs to another design (onlyDesign).
+// S4a part A: both NO404 groups also drop `aflw-unmatched-segment` (/aflw/zz-not-a-page): the global not-found shell carries no html data-theme, which the generic P1a
+// routes test asserts on every route (first pw-classic run, 15 Dec: 6 failures, all that route). The route stays in [p6:classic] notFound and in the HTML compare.
 // S4a: group 'all-no-route-404-nolog' = 'all-no-route-404' without the logging NL instances. The generic (P1a) Classic capture makes its contexts with newCtx, not the kit's
 // telemetry factory, so a logging /search?q= load there would be tagged by the header but neither paced nor ledgered (the reconciliation would read db-above).
 const NO404 = new Set(['all-no-route-404', 'all-no-route-404-nolog']);
 const capture = (group, design) => (group === 'banner'
   ? BANNER
   : pick(group === 'unmatched' ? 'p2' : NO404.has(group) ? 'all' : group)
-    .filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched') && (!NO404.has(group) || !r.absentPageId) && (group !== 'all-no-route-404-nolog' || !r.logging) && (!design || !r.onlyDesign || r.onlyDesign === design))
+    .filter((r) => !r.noCapture && (group !== 'unmatched' || r.name === 'unmatched') && (!NO404.has(group) || (!r.absentPageId && r.name !== 'aflw-unmatched-segment')) && (group !== 'all-no-route-404-nolog' || !r.logging) && (!design || !r.onlyDesign || r.onlyDesign === design))
     .map((r) => {
       const o = { name: r.name, path: r.path, audience: r.audience, expect: r.expect, logging: r.logging };
       if (r.widths) o.widths = r.widths;

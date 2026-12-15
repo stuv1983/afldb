@@ -1,0 +1,4 @@
+START 2026-12-14T22:53:41Z before-count planned=0 pass=s4a-before phase=search-count
+{"at":"2026-12-14T22:53:41.864Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":102,"totalLog":2396,"totalHealth":62,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-14T22:53:41Z

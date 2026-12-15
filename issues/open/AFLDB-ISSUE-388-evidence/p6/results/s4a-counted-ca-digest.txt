@@ -1,0 +1,127 @@
+START 2026-12-15T04:24:31Z counted-ca planned=6 pass=s4a-p6-ca-counted phase=pw-live-p6 ca
+  6 failed
+  10 skipped
+  8 passed (39.7m)
+--- test list
+  ✘   1 [capture-1440] [p6:club-archive] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (2.4m)
+  ✘   2 [capture-1440] [p6:club-archive] routes, stored dark: E3 frames and checks, E9 tables and placeholders (2.0m)
+  ✓   3 [capture-1440] [p6:club-archive] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (15.2s)
+  ✓   4 [capture-1440] [p6:club-archive] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (25.6s)
+  ✓   5 [capture-1440] [p6:club-archive] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (8.3s)
+  ✓   6 [capture-1440] [p6:club-archive] E10 staff pages: /beta and /admin/login anonymous hold no .site-design (6.0s)
+  -   7 [capture-1440] [p6:club-archive] consent unanswered: banner placement on /aflw
+  -   8 [capture-1440] [p6:club-archive] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✘   9 [capture-834] [p6:club-archive] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (9.0m)
+  ✘  10 [capture-834] [p6:club-archive] routes, stored dark: E3 frames and checks, E9 tables and placeholders (9.0m)
+  -  11 [capture-834] [p6:club-archive] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  ✓  12 [capture-834] [p6:club-archive] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (26.4s)
+  -  13 [capture-834] [p6:club-archive] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -  14 [capture-834] [p6:club-archive] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  15 [capture-834] [p6:club-archive] consent unanswered: banner placement on /aflw
+  -  16 [capture-834] [p6:club-archive] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✘  17 [capture-390] [p6:club-archive] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (7.2m)
+  ✘  18 [capture-390] [p6:club-archive] routes, stored dark: E3 frames and checks, E9 tables and placeholders (7.3m)
+  ✓  19 [capture-390] [p6:club-archive] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (14.9s)
+  ✓  20 [capture-390] [p6:club-archive] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (46.2s)
+  ✓  21 [capture-390] [p6:club-archive] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (15.4s)
+  -  22 [capture-390] [p6:club-archive] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  23 [capture-390] [p6:club-archive] consent unanswered: banner placement on /aflw
+  -  24 [capture-390] [p6:club-archive] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+--- failure groups (count, normalised message)
+      1 privacy 834 light cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 834 light cookies scrolled max: the row identity stays visible {..}
+      1 privacy 834 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 834 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 834 dark cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 834 dark cookies scrolled max: the row identity stays visible {..}
+      1 privacy 834 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 834 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 761 light cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 761 light cookies scrolled max: the row identity stays visible {..}
+      1 privacy 761 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 761 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 761 dark cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 761 dark cookies scrolled max: the row identity stays visible {..}
+      1 privacy 761 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 761 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 760 light cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 760 light cookies scrolled max: the row identity stays visible {..}
+      1 privacy 760 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 760 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 760 dark cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 760 dark cookies scrolled max: the row identity stays visible {..}
+      1 privacy 760 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 760 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 390 light cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 390 light cookies scrolled max: the row identity stays visible {..}
+      1 privacy 390 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 390 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 390 dark cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 390 dark cookies scrolled max: the row identity stays visible {..}
+      1 privacy 390 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 390 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 360 light cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 360 light cookies scrolled max: the row identity stays visible {..}
+      1 privacy 360 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 360 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 360 dark cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 360 dark cookies scrolled max: the row identity stays visible {..}
+      1 privacy 360 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 360 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 1440 light cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 1440 light cookies scrolled max: the row identity stays visible {..}
+      1 privacy 1440 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 1440 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 1440 dark cookies scrolled mid: the row identity stays visible {..}
+      1 privacy 1440 dark cookies scrolled max: the row identity stays visible {..}
+      1 privacy 1440 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+      1 privacy 1440 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+--- every distinct failing (route, width, scheme, check) head, first 400
+privacy 1440 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 1440 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 1440 dark cookies scrolled max: the row identity stays visible {..}
+privacy 1440 dark cookies scrolled mid: the row identity stays visible {..}
+privacy 1440 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 1440 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 1440 light cookies scrolled max: the row identity stays visible {..}
+privacy 1440 light cookies scrolled mid: the row identity stays visible {..}
+privacy 360 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 360 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 360 dark cookies scrolled max: the row identity stays visible {..}
+privacy 360 dark cookies scrolled mid: the row identity stays visible {..}
+privacy 360 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 360 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 360 light cookies scrolled max: the row identity stays visible {..}
+privacy 360 light cookies scrolled mid: the row identity stays visible {..}
+privacy 390 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 390 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 390 dark cookies scrolled max: the row identity stays visible {..}
+privacy 390 dark cookies scrolled mid: the row identity stays visible {..}
+privacy 390 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 390 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 390 light cookies scrolled max: the row identity stays visible {..}
+privacy 390 light cookies scrolled mid: the row identity stays visible {..}
+privacy 760 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 760 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 760 dark cookies scrolled max: the row identity stays visible {..}
+privacy 760 dark cookies scrolled mid: the row identity stays visible {..}
+privacy 760 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 760 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 760 light cookies scrolled max: the row identity stays visible {..}
+privacy 760 light cookies scrolled mid: the row identity stays visible {..}
+privacy 761 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 761 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 761 dark cookies scrolled max: the row identity stays visible {..}
+privacy 761 dark cookies scrolled mid: the row identity stays visible {..}
+privacy 761 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 761 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 761 light cookies scrolled max: the row identity stays visible {..}
+privacy 761 light cookies scrolled mid: the row identity stays visible {..}
+privacy 834 dark cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 834 dark cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 834 dark cookies scrolled max: the row identity stays visible {..}
+privacy 834 dark cookies scrolled mid: the row identity stays visible {..}
+privacy 834 light cookies max: the identity cell is pinned (position sticky) in an overflowing region
+privacy 834 light cookies mid: the identity cell is pinned (position sticky) in an overflowing region
+privacy 834 light cookies scrolled max: the row identity stays visible {..}
+privacy 834 light cookies scrolled mid: the row identity stays visible {..}

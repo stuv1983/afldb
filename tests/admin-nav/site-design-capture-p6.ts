@@ -57,6 +57,8 @@ const PROJECT_WIDTHS: Record<number, number[]> = { 1440: [1440], 834: [834, 761,
 const vpOf = (width: number): Vp => ({ width, height: HEIGHT[width] ?? 900 });
 const message = (e: unknown): string => (e instanceof Error ? e.message : String(e)).split('\n')[0].slice(0, 200);
 const squash = (s: string): string => s.replace(/\s+/g, '');
+/** S4a hook fix (F-S3-01 shake-down): `innerText` applies a design's CSS text-transform (FR prints headings in capitals), so whole-text equality with Classic is case-blind. Every character is still compared. */
+const squashCi = (s: string): string => squash(s).toLowerCase();
 const isAutocomplete = (r: PwResponse): boolean => new URL(r.url()).pathname === '/api/search/autocomplete';
 /** R10-388-02: a route-level 404, the unmatched AFLW segment and the error boundary do not apply a stored dark theme (equal to Classic). */
 const skipStoredTheme = (r: P6Route): boolean => r.absentPageId !== undefined || r.name === 'aflw-unmatched-segment';
@@ -261,7 +263,8 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
     const verdict = { consoleMatches: o.probe.hydration, healthEvents: events2, failed: o.probe.hydration.length > 0 || events2.includes('RECOVERABLE_HYDRATION_ERROR') };
     if (declaredMismatch(route)) record('declared', `${route.name}@${vp.width}-${theme}`, { hydrationMismatch: verdict, note: 'declared: /aflw/<unmatched segment> (E1-early); the final DOM carries the AFLW nav and the boundary' });
     else expect.soft(verdict.failed, `${label}: hydration ${JSON.stringify(verdict)}`).toBe(false);
-    expect.soft(o.probe.errors.filter((e) => e.startsWith('pageerror:')), `${label}: page errors`).toEqual([]);
+    // S4a hook fix: the one declared Classic mismatch on /aflw/<unmatched segment> surfaces in the minified production build as React error #418 (a page error); only that error, only on that route
+    expect.soft(o.probe.errors.filter((e) => e.startsWith('pageerror:') && !(declaredMismatch(route) && /Minified React error #418\b/.test(e))), `${label}: page errors`).toEqual([]);
     const requests = await summarise(o.reqs);
     expect.soft(requests.missingTag, `${label}: every request carries x-afldb-run-tag`).toEqual([]);
     if (isAflwPath(route.path)) await navSwap(o, label);
@@ -308,15 +311,20 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
           await h.screenshot({ path: join(d.evidenceDir(), file), animations: 'disabled', caret: 'hide', timeout: 10_000 }).catch(() => undefined);
           s.shot = file;
           if (id.found && id.sticky) {
+            // S4a hook fix: the element screenshot above can scroll the page, so the geometry is read again (identityRead re-centres the row) and the edge is the right edge of the LAST pinned cell of the row
+            const at = await h.evaluate(identityRead);
+            expect.soft(at.found, `${label} ${g.table} ${stop}: the pinned row could not be re-read for the edge`).toBe(true);
+            if (at.found) {
             const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
-            const y = Math.round(id.top + 3);
-            const xs = [-3, -2, -1, 0, 1, 2].map((k) => Math.round(id.pinRight) + k);
-            const px = await readPixels(page.context(), png, [[Math.round(id.pinRight) - 8, y], [Math.round(id.pinRight) + 8, y], ...xs.map((x): [number, number] => [x, y])]);
+            const y = Math.round(at.top + 3);
+            const xs = [-3, -2, -1, 0, 1, 2].map((k) => Math.round(at.edgeRight) + k);
+            const px = await readPixels(page.context(), png, [[Math.round(at.edgeRight) - 8, y], [Math.round(at.edgeRight) + 8, y], ...xs.map((x): [number, number] => [x, y])]);
             const [left, right, ...edge] = px;
             const edgeBest = Math.max(...edge.map((e) => Math.min(contrastRatio(e, left), contrastRatio(e, right))));
             const sides = contrastRatio(left, right);
             s.edgeContrast = { best: Math.round(edgeBest * 100) / 100, sides: Math.round(sides * 100) / 100 };
             expect.soft(Math.max(edgeBest, sides) >= 3, `${label} ${g.table} ${stop}: pinned edge contrast ${JSON.stringify(s.edgeContrast)} < 3:1 (painted)`).toBe(true);
+            }
           } else if (id.found) {
             expect.soft(id.sticky, `${label} ${g.table} ${stop}: the identity cell is pinned (position sticky) in an overflowing region`).toBe(true);
           }
@@ -337,11 +345,26 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
     const read = await readDesignP4(page);
     const cols = await readDesignColumns(page);
     const main = ((await page.locator('main#main').first().innerText().catch(() => '')) ?? '').replace(/\s+/g, ' ');
-    const base = compareP4(classic, read);
-    const extra = compareP6(classic, read, cols, main);
+    // S4a hook fix: AFLW "From the vault" is one RANDOM meeting per pairing on every request (getAflwVaultMeetings), so its row identities cannot match between two loads. Its row count (and the rest of the page) is still compared.
+    let cl: ClassicP6 = classic;
+    let dg = read;
+    if (route.pageId === 'aflw-home') {
+      const VAULT = 'vault';
+      const isVault = (k: string): boolean => k.startsWith(`${VAULT}|`);
+      const drop = <T,>(r: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(r).filter(([k]) => !isVault(k)));
+      const want = classic.order[VAULT]?.length ?? 0;
+      const got = read.rows.filter((r) => r.table === VAULT && r.visible).length;
+      expect.soft(got, `${route.path} [p6:${design}] E5 vault: row count (rows are random per load, so only the count is compared)`).toBe(want);
+      cl = { ...classic, cells: classic.cells.filter((x) => x.table !== VAULT), brownlow: drop(classic.brownlow), texts: drop(classic.texts), links: drop(classic.links), segments: drop(classic.segments),
+        order: Object.fromEntries(Object.entries(classic.order).filter(([t]) => t !== VAULT)), contains: classic.contains.filter((k) => !isVault(k)), positional: classic.positional.filter((t) => t !== VAULT),
+        rows: classic.rows - want, p6: { ...classic.p6, absent: drop(classic.p6.absent), signed: drop(classic.p6.signed) } };
+      dg = { ...read, cells: read.cells.filter((x) => x.table !== VAULT), rows: read.rows.filter((x) => x.table !== VAULT) };
+    }
+    const base = compareP4(cl, dg);
+    const extra = compareP6(cl, dg, cols, main);
     for (const k of P4_KEYS) expect.soft(base.problems[k], `${route.path} [p6:${design}] E5 ${k}`).toEqual([]);
     for (const k of P6_KEYS) expect.soft(extra[k], `${route.path} [p6:${design}] E5 ${k}`).toEqual([]);
-    if (route.pageId === 'about' || route.pageId === 'privacy') expect.soft(squash(main) === squash(classic.mainText), `${route.path}: normalised text equals Classic's ${squash(main) === squash(classic.mainText) ? '' : firstDiff(main, classic.mainText)}`).toBe(true);
+    if (route.pageId === 'about' || route.pageId === 'privacy') expect.soft(squashCi(main) === squashCi(classic.mainText), `${route.path}: normalised text equals Classic's ${squashCi(main) === squashCi(classic.mainText) ? '' : firstDiff(main, classic.mainText)}`).toBe(true);
     record('e5', route.path, { problems: base.problems, p6: extra, detail: base.detail, width: vp.width });
   }
 
@@ -381,6 +404,9 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
   async function tabOrder(o: Open, vp: Vp): Promise<void> {
     const { page, route } = o;
     const seen: Array<{ key: string; ring: boolean; region: boolean; nav: boolean; skip: boolean }> = [];
+    // S4a hook fix: blur() leaves Chromium's sequential-focus start at the last focused control (the theme toggle, in the header), so the walk began mid-page; a fresh load starts at the document
+    await page.reload({ waitUntil: 'load' });
+    await d.settle(page);
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur?.(); window.scrollTo(0, 0); });
     for (let i = 0; i < 250; i += 1) {
       await page.keyboard.press('Tab');
@@ -390,8 +416,8 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
         const cs = getComputedStyle(a);
         const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow !== 'none' && cs.boxShadow !== '');
         return {
-          key: `${a.tagName.toLowerCase()}|${a.getAttribute('href') ?? a.getAttribute('name') ?? a.id ?? ''}|${(a.textContent ?? '').trim().slice(0, 30)}`,
-          ring: ring && a.matches(':focus-visible'), region: a.matches('[data-ds-scroll]'), nav: a.matches('a[data-ds-nav-item]'),
+          key: `${Array.from(document.querySelectorAll('*')).indexOf(a)}|${a.tagName.toLowerCase()}|${a.getAttribute('href') ?? a.getAttribute('name') ?? a.id ?? ''}|${(a.textContent ?? '').trim().slice(0, 30)}`,
+          ring: ring && a.matches(':focus-visible'), region: a.matches('[data-ds-scroll]'), nav: a.matches('a[data-ds-nav-item], button[data-ds-toggle]'), // S4a hook fix: where the nav is a collapsed drawer (Club Archive at 390) its keyboard entry is the drawer toggle
           skip: a.matches('a.skip-link, a[href="#main"]'),
         };
       });
@@ -492,7 +518,7 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
               expect.soft(await actions.count(), `${label}: actions visible`).toBeGreaterThan(0);
               const text = ((await empty.first().innerText().catch(() => '')) ?? '').replace(/\s+/g, ' ');
               const want = classic[route.path];
-              if (want) expect.soft(squash(text) === squash(want.emptyText), `${label}: Classic text ${firstDiff(text, want.emptyText)}`).toBe(true);
+              if (want) expect.soft(squashCi(text) === squashCi(want.emptyText), `${label}: Classic text ${firstDiff(text, want.emptyText)}`).toBe(true);
               else expect.soft(false, `${label}: the Classic file has no not-found read for ${route.path}`).toBe(true);
               const events2 = o.events.slice(o.healthFrom);
               expect.soft(o.probe.hydration.length > 0 && !declaredMismatch(route) ? o.probe.hydration : [], `${label}: no hydration error`).toEqual([]);

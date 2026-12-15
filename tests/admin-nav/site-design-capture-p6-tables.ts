@@ -304,15 +304,18 @@ export const identityRead = (el: Element) => {
   const row = el.querySelector('tbody tr') as HTMLTableRowElement | null;
   const cell = row ? row.cells[0] : null;
   if (!row || !cell) return { found: false as const };
-  window.scrollTo(0, Math.max(0, window.scrollY + row.getBoundingClientRect().top - window.innerHeight / 2));
+  window.scrollTo({ top: Math.max(0, window.scrollY + row.getBoundingClientRect().top - window.innerHeight / 2), behavior: 'instant' });
   const box = el.getBoundingClientRect();
   const left = box.left + el.clientLeft;
   const right = left + el.clientWidth;
   const r = cell.getBoundingClientRect();
+  // S4a: the pinned group may be several cells wide (a rank and a name): its painted edge is the right edge of the last sticky cell of the row
+  let edge: Element = cell;
+  for (const c of Array.from(row.cells)) { if (getComputedStyle(c).position === 'sticky') edge = c; else break; }
   const hit = document.elementFromPoint((Math.max(r.left, left) + Math.min(r.right, right)) / 2, r.top + Math.min(r.height / 2, 12));
   return {
     found: true as const, wholly: r.left >= left - 0.5 && r.right <= right + 0.5, hitInside: hit !== null && cell.contains(hit),
-    sticky: getComputedStyle(cell).position === 'sticky', pinRight: r.right, top: r.top, left: r.left, regionLeft: left, regionRight: right, text: (cell.textContent ?? '').trim().slice(0, 40),
+    sticky: getComputedStyle(cell).position === 'sticky', pinRight: r.right, edgeRight: edge.getBoundingClientRect().right, top: r.top, left: r.left, regionLeft: left, regionRight: right, text: (cell.textContent ?? '').trim().slice(0, 40),
   };
 };
 export const regionGeom = (el: Element) => ({

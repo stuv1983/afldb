@@ -1,0 +1,109 @@
+START 2026-12-15T03:09:07Z counted-fr planned=6 pass=s4a-p6-fr-counted phase=pw-live-p6 fr
+  1 failed
+  10 skipped
+  13 passed (39.0m)
+--- test list
+  ✘   1 [capture-1440] [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (2.3m)
+  ✓   2 [capture-1440] [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders (2.0m)
+  ✓   3 [capture-1440] [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (14.4s)
+  ✓   4 [capture-1440] [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (24.7s)
+  ✓   5 [capture-1440] [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (10.5s)
+  ✓   6 [capture-1440] [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design (6.0s)
+  -   7 [capture-1440] [p6:footy-record] consent unanswered: banner placement on /aflw
+  -   8 [capture-1440] [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✓   9 [capture-834] [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (8.6m)
+  ✓  10 [capture-834] [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders (8.7m)
+  -  11 [capture-834] [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  ✓  12 [capture-834] [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (24.6s)
+  -  13 [capture-834] [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -  14 [capture-834] [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  15 [capture-834] [p6:footy-record] consent unanswered: banner placement on /aflw
+  -  16 [capture-834] [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✓  17 [capture-390] [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (7.3m)
+  ✓  18 [capture-390] [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders (7.3m)
+  ✓  19 [capture-390] [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (13.7s)
+  ✓  20 [capture-390] [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (45.0s)
+  ✓  21 [capture-390] [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (19.7s)
+  -  22 [capture-390] [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  23 [capture-390] [p6:footy-record] consent unanswered: banner placement on /aflw
+  -  24 [capture-390] [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+--- failure groups (count, normalised message)
+      1 /aflw/seasons/2026 E5 texts
+      1 /aflw/seasons/2026 E5 order
+      1 /aflw/seasons/2026 E5 links
+      1 /aflw/seasons/2026 E5 cells
+      1 /aflw/players?games_min=100&games_max=10 E5 texts
+      1 /aflw/players?games_min=100&games_max=10 E5 order
+      1 /aflw/players?games_min=100&games_max=10 E5 links
+      1 /aflw/players?games_min=100&games_max=10 E5 cells
+      1 /aflw/players?games_min=100&games_max=10 E5 absent
+      1 /aflw/players E5 texts
+      1 /aflw/players E5 order
+      1 /aflw/players E5 links
+      1 /aflw/players E5 cells
+      1 /aflw/players E5 absent
+      1 /aflw/players?club=mel&games_min=50 E5 texts
+      1 /aflw/players?club=mel&games_min=50 E5 order
+      1 /aflw/players?club=mel&games_min=50 E5 links
+      1 /aflw/players?club=mel&games_min=50 E5 cells
+      1 /aflw/players?club=mel&games_min=50 E5 absent
+      1 /aflw/matches/7-1-gee-ric E5 zero
+      1 /aflw/matches/7-1-gee-ric E5 texts
+      1 /aflw/matches/7-1-gee-ric E5 signed
+      1 /aflw/matches/7-1-gee-ric E5 order
+      1 /aflw/matches/7-1-gee-ric E5 links
+      1 /aflw/matches/7-1-gee-ric E5 cells
+      1 /aflw/matches/2025-GF-kan-brl E5 zero
+      1 /aflw/matches/2025-GF-kan-brl E5 texts
+      1 /aflw/matches/2025-GF-kan-brl E5 order
+      1 /aflw/matches/2025-GF-kan-brl E5 links
+      1 /aflw/matches/2025-GF-kan-brl E5 cells
+      1 /aflw/matches/2017-6-col-gws E5 zero
+      1 /aflw/matches/2017-6-col-gws E5 texts
+      1 /aflw/matches/2017-6-col-gws E5 order
+      1 /aflw/matches/2017-6-col-gws E5 links
+      1 /aflw/matches/2017-6-col-gws E5 cells
+      1 /aflw/clubs/mel E5 texts
+      1 /aflw/clubs/mel E5 order
+      1 /aflw/clubs/mel E5 links
+      1 /aflw/clubs/mel E5 cells
+--- every distinct failing (route, width, scheme, check) head, first 400
+/aflw/clubs/mel E5 cells
+/aflw/clubs/mel E5 links
+/aflw/clubs/mel E5 order
+/aflw/clubs/mel E5 texts
+/aflw/matches/2017-6-col-gws E5 cells
+/aflw/matches/2017-6-col-gws E5 links
+/aflw/matches/2017-6-col-gws E5 order
+/aflw/matches/2017-6-col-gws E5 texts
+/aflw/matches/2017-6-col-gws E5 zero
+/aflw/matches/2025-GF-kan-brl E5 cells
+/aflw/matches/2025-GF-kan-brl E5 links
+/aflw/matches/2025-GF-kan-brl E5 order
+/aflw/matches/2025-GF-kan-brl E5 texts
+/aflw/matches/2025-GF-kan-brl E5 zero
+/aflw/matches/7-1-gee-ric E5 cells
+/aflw/matches/7-1-gee-ric E5 links
+/aflw/matches/7-1-gee-ric E5 order
+/aflw/matches/7-1-gee-ric E5 signed
+/aflw/matches/7-1-gee-ric E5 texts
+/aflw/matches/7-1-gee-ric E5 zero
+/aflw/players?club=mel&games_min=50 E5 absent
+/aflw/players?club=mel&games_min=50 E5 cells
+/aflw/players?club=mel&games_min=50 E5 links
+/aflw/players?club=mel&games_min=50 E5 order
+/aflw/players?club=mel&games_min=50 E5 texts
+/aflw/players E5 absent
+/aflw/players E5 cells
+/aflw/players E5 links
+/aflw/players E5 order
+/aflw/players E5 texts
+/aflw/players?games_min=100&games_max=10 E5 absent
+/aflw/players?games_min=100&games_max=10 E5 cells
+/aflw/players?games_min=100&games_max=10 E5 links
+/aflw/players?games_min=100&games_max=10 E5 order
+/aflw/players?games_min=100&games_max=10 E5 texts
+/aflw/seasons/2026 E5 cells
+/aflw/seasons/2026 E5 links
+/aflw/seasons/2026 E5 order
+/aflw/seasons/2026 E5 texts

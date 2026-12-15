@@ -1,0 +1,181 @@
+START 2026-12-14T22:53:57Z pw-classic planned=22 pass=s4a-pw-classic phase=pw-classic
+
+Running 33 tests using 1 worker
+
+  ✘   1 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (7.1m)
+  ✘   2 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (7.1m)
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1239:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1239:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1247:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1250:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -   7 [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:2139:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -   9 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  10 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1107:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  -  11 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:655:11 › site design capture P6 (ISSUE-388) › [p6] passes need AFLDB_E2E_P6=1
+  ✘  12 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (6.7m)
+  ✘  13 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (6.8m)
+  -  14 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1239:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  15 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1239:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  16 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1247:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  17 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1250:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -  18 [capture-834] › tests/admin-nav/site-design-capture.spec.ts:2139:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -  19 [capture-834] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -  20 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  21 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1107:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  -  22 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:655:11 › site design capture P6 (ISSUE-388) › [p6] passes need AFLDB_E2E_P6=1
+  ✘  23 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles (6.3m)
+  ✘  24 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles (6.3m)
+  -  25 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1239:9 › site design capture (P1a/P1b) › banner on, stored light: screenshots and computed styles
+  -  26 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1239:9 › site design capture (P1a/P1b) › banner on, stored dark: screenshots and computed styles
+  -  27 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1247:9 › site design capture (P1a/P1b) › per-design nav parity, including the AFLW swap
+  -  28 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1250:9 › site design capture (P1a/P1b) › preset and layout equality runs
+  -  29 [capture-390] › tests/admin-nav/site-design-capture.spec.ts:2139:9 › site design capture P2 (ISSUE-388) › [p2] passes need AFLDB_E2E_P2=1
+  -  30 [capture-390] › tests/admin-nav/site-design-capture-p3.ts:611:11 › site design capture P3 (ISSUE-388) › [p3] passes need AFLDB_E2E_P3=1
+  -  31 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:540:11 › site design capture P4 (ISSUE-388) › [p4] passes need AFLDB_E2E_P4=1
+  -  32 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1107:11 › site design capture P5 (ISSUE-388) › [p5] passes need AFLDB_E2E_P5=1
+  -  33 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:655:11 › site design capture P6 (ISSUE-388) › [p6] passes need AFLDB_E2E_P6=1
+
+
+  1) [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles 
+
+    Error: /aflw/zz-not-a-page <html data-theme>
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "light"
+    Received: null
+
+      621 |
+      622 |     const dataTheme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    > 623 |     expect(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          |                                                          ^
+      624 |
+      625 |     if (banner) {
+      626 |       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
+        at captureRoute (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:623:58)
+        at runPass (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:670:7)
+        at /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:1233:9
+
+    Error Context: test-results/site-design-capture-site-d-b6d6f-enshots-and-computed-styles-capture-1440/error-context.md
+
+  2) [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles 
+
+    Error: /aflw/zz-not-a-page <html data-theme>
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "dark"
+    Received: null
+
+      621 |
+      622 |     const dataTheme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    > 623 |     expect(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          |                                                          ^
+      624 |
+      625 |     if (banner) {
+      626 |       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
+        at captureRoute (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:623:58)
+        at runPass (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:670:7)
+        at /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:1233:9
+
+    Error Context: test-results/site-design-capture-site-d-d0709-enshots-and-computed-styles-capture-1440/error-context.md
+
+  3) [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles 
+
+    Error: /aflw/zz-not-a-page <html data-theme>
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "light"
+    Received: null
+
+      621 |
+      622 |     const dataTheme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    > 623 |     expect(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          |                                                          ^
+      624 |
+      625 |     if (banner) {
+      626 |       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
+        at captureRoute (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:623:58)
+        at runPass (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:670:7)
+        at /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:1233:9
+
+    Error Context: test-results/site-design-capture-site-d-b6d6f-enshots-and-computed-styles-capture-834/error-context.md
+
+  4) [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles 
+
+    Error: /aflw/zz-not-a-page <html data-theme>
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "dark"
+    Received: null
+
+      621 |
+      622 |     const dataTheme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    > 623 |     expect(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          |                                                          ^
+      624 |
+      625 |     if (banner) {
+      626 |       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
+        at captureRoute (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:623:58)
+        at runPass (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:670:7)
+        at /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:1233:9
+
+    Error Context: test-results/site-design-capture-site-d-d0709-enshots-and-computed-styles-capture-834/error-context.md
+
+  5) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles 
+
+    Error: /aflw/zz-not-a-page <html data-theme>
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "light"
+    Received: null
+
+      621 |
+      622 |     const dataTheme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    > 623 |     expect(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          |                                                          ^
+      624 |
+      625 |     if (banner) {
+      626 |       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
+        at captureRoute (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:623:58)
+        at runPass (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:670:7)
+        at /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:1233:9
+
+    Error Context: test-results/site-design-capture-site-d-b6d6f-enshots-and-computed-styles-capture-390/error-context.md
+
+  6) [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles 
+
+    Error: /aflw/zz-not-a-page <html data-theme>
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "dark"
+    Received: null
+
+      621 |
+      622 |     const dataTheme = await page.evaluate(() => document.documentElement.dataset.theme ?? null);
+    > 623 |     expect(dataTheme, `${route.path} <html data-theme>`).toBe(theme);
+          |                                                          ^
+      624 |
+      625 |     if (banner) {
+      626 |       await expect(page.locator('[data-preview-banner="active"]'), `${route.path} banner`).toHaveCount(1);
+        at captureRoute (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:623:58)
+        at runPass (/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:670:7)
+        at /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/repo/tests/admin-nav/site-design-capture.spec.ts:1233:9
+
+    Error Context: test-results/site-design-capture-site-d-d0709-enshots-and-computed-styles-capture-390/error-context.md
+
+  6 failed
+    [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles 
+    [capture-1440] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles 
+    [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles 
+    [capture-834] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles 
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored light: screenshots and computed styles 
+    [capture-390] › tests/admin-nav/site-design-capture.spec.ts:1231:11 › site design capture (P1a/P1b) › routes, stored dark: screenshots and computed styles 
+  27 skipped
+EXIT=1
+2026-12-14T23:34:25Z

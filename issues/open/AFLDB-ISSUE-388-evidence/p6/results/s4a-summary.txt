@@ -1,0 +1,10 @@
+ISSUE-388 P6 S4a part A (worker, 15 Dec 2026). Builds at 3081a45c: base 1d819a91 stamp 20261214T1959Z, cand jcnHgVdu6V_N98zmuyYLQ, fr voC_VLo_dMNUT8IuYMVXo, sd Hj_jcb_eEdERQykaNri_D, ca zI_agflIAxckkGGCPpZmT.
+Host pass order and exit codes: s4a-host-pass-order.txt. Window start 2026-12-14T22:53:41Z (host clock).
+
+1 pw-classic: first run (cand generic capture) failed 6/6 on /aflw/zz-not-a-page html[data-theme] (global not-found shell, no data-theme); run.sh set -e stopped before base and NR. Kit fix in routes.cjs (generic NO404 groups drop aflw-unmatched-segment). Second run: cand 6 passed, base 6 passed, NR 5 passed (classic-nr.json has p6 key: routes 41, notFound 6, e10).
+2 Shake-down (not counted): fr 3 passed 11 failed, sd 8/6, ca 7/7 (see s4a-shake-*-digest.txt). Hook fixes (diffs: s4a-hook-fixes-*.diff): declared #418 page error, case-blind text compare (CSS text-transform), tab order restart + unique key + drawer toggle as nav entry, pinned-edge re-read after element screenshot + last sticky cell edge, AFLW vault random rows (count only).
+3 Counted: fr 13 passed 1 failed; sd 8 passed 6 failed; ca 8 passed 6 failed; consent-unanswered 2 passed each (fr, sd, ca). 10 skipped per run = project-gated tests.
+4 ph: fr 240 items, sd 192, ca 192, 0 font <12, 0 CDP clearance failures; pixel step FAIL on TableFilters fields (fr 56, sd 32, ca 36) with CDP clearance 140-196 px and a crop that shows non-field content (probe defect suspected). /aflw 360/390 (SearchBox header+page): FR header 7.89/37.89, page 43/73; SD header 19/49, page 48/78; CA header transparent NA, page 35.76/65.76; all PASS.
+5 E11 pw-live: sd 38 passed 0 failed, fr 37/0, ca 35/2 (match-16726-bv-full squad-st-kilda at 360, light and dark = ISSUE-394).
+6 Telemetry: before tagged 102, ledger logging 92, totalLog 2396, health 62. After: tagged 556 (+454), ledger logging 546 (+454), totalLog 2850, db since window 454 = ledger 454 (equal), untagged 0, health 68 (+6, see finding F-S4a-09).
+7 All servers stopped; no 389x listener.
