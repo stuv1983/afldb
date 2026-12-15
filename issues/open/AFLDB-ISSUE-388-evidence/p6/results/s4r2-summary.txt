@@ -1,0 +1,50 @@
+ISSUE-388 P6 S4v R2: Stats Desk counted repeat at 5c526fa7 (worker, brief 80; host UTC 15 Dec 2026, 21:01 to 21:39). Test-hook-only change; no rebuild. No 389x listener afterwards.
+
+Head and tree
+  Workstation head 5c526fa7118673cca860e58315e633d0a7cc76fc. `git diff --name-only 15662e59 5c526fa7 -- src tests package.json package-lock.json playwright.admin-nav.config.ts` lists ONLY tests/admin-nav/site-design-capture-p6-tables.ts (no src/ change). The unfiltered diff also lists records files (IssuesIndex.md, issues.md, issues/open/AFLDB-ISSUE-388*.md evidence) and tools/first-paint-p6.cjs, which the brief's "only that file" wording did not anticipate; none of them is in src/.
+  Host: incremental bundle 15662e59..5c526fa7 (sha256 1762f496b2a5651ada56d1f1436abd8761aa9b2844ed434ff2c0bcc5093e3d88) in the kit dir; fetched and `git checkout --detach 5c526fa7` in /mnt/ssd/afldb-i388-p6-cand-20261215T1830Z/repo (the workspace the counted run executes tests from). The sd workspace (the server) was NOT touched: it keeps its R1 build HXXcM85-BIPcO8woLoaRR at 15662e59. Classic cand build yvvQ_0UvT9Lxs94fwSkna unchanged. Hook file sha256 d34a7f30...ccf.
+  Before the run, the R1 outputs were copied (cp -a) to cand p6/out/pw-live-p6-sd-r1, pw-live-p6-sd-unanswered-r1 and pw-live-p6-sd-r1.log so the compare has the R1 frames (the new run rewrites pw-live-p6-sd in place).
+
+Counted run (pw-live-p6 sd, AFLDB_P5_PLANNED_LOADS=6, pass id s4r2-p6-sd-counted; loopback :3894 single process, pg_stat_activity read by serve.sh: 90 free)
+  14 passed, 0 failed, 10 skipped (the skips are the capture-390 light/dark route passes that run in the 1440 project), 36.7 m. Expected 14/0: MET. R1 was 12/2.  s4r2-counted-sd.txt
+  Consent-unanswered: 2 passed, 22 skipped, 0 failed.  s4r2-consent-sd.txt
+
+E9, all widths 360-1440, both schemes (s4r2-e9-summary-sd.json)
+  reads 1152; failing reads 0 at every width; overflow regions not pinned 0.
+  width  reads  overflowing  pinned+sticky+hit  failing  min window  min edge contrast
+  360    378    63           378                0        146         5.9
+  390    372    62           372                0        176         5.9
+  760    150    25           150                0        582         5.9
+  761    126    21           126                0        552         5.9
+  834    90     15           90                 0        625         5.9
+  1440   36     6            36                 0        707         5.9
+
+E9 aflw-match team sheets (aflw-match-2017-gf, -post-2021, -negative-post-2021, -negative-scorers; both teams; light and dark; s4r2-e9-teamsheets-sd.json, s4r2-e9-teamsheets-fits.json)
+  Identity text is a player name on every read (names such as Emily Bates, Erin Phillips, Ashleigh Riddell, Isabel Dawes, Amy McDonald, Monique Conti; 0 numeric). R1's failure (128 messages) was the hook reading the jumper number; now 0.
+  360: 16 tables, 16 overflow (scrollWidth 635-657 vs clientWidth 326). 48 reads (start/mid/max x 16): found, wholly, hitInside, sticky 16/16 at each stop, 0 failing.
+       start: player cell left = region left + 36 px (number cell before it), window beside the pin min 146
+       mid and max: left = region left exactly (16/16 each), window min 182, edge contrast min 5.9 (16/16 reads carry a contrast)
+  390: 16 tables, 16 overflow (scrollWidth 635-657 vs clientWidth 356). 48 reads, found/wholly/hitInside/sticky 16/16 at each stop, 0 failing.
+       start: left offset 36, window min 176; mid and max: left = region left (16/16), window min 212, edge contrast min 5.9
+  760 : 16 tables, 16 fit (scrollWidth = clientWidth = 726); no overflow, no pin read needed
+  761 : 16 tables, 16 fit (711 = 711)
+  834 : 16 tables, 16 fit (784 = 784)
+  1440: 16 tables, 16 fit (866 = 866)
+  All edge contrasts >= 3:1 (min 5.9). Window beside the pin at 360 >= 120 px (min 146).
+
+Compare of every new counted PNG against the R1 counted PNG of the same name (cand p6/out/pw-live-p6-sd-r1/images vs pw-live-p6-sd/images; decoded RGBA; s4r2-compare-vs-r1.json)
+  new 1452, R1 1452, in R1 only 0, in new only 0 (same frame set, no size change).  EQUAL 1396; DIFFERENT 56.
+  aflw-home: 22 frames, 6547-8355 px, one bbox per width inside the home page's lower block (random "meeting drawn at random" vault block; the same 22 frames differed in R1). Expected class.
+  Anti-alias noise: 34 frames, 3-16 px each, max channel delta 2 on every frame (delta 1 on 18, delta 2 on 16): rounded-corner pixels of table regions (x 1-5 and region right edge, y 1-5 or the bottom corner). 0 size differences. Same class as R1 (24 noise frames then; the set of names is similar but not identical, as expected for corner antialias).
+  Noise by route (frames, max px): aflw-clubs-empty 2 (11), aflw-clubs-filtered 1 (7), aflw-match-negative-post-2021 3 (13), aflw-match-negative-scorers 2 (12), aflw-match-post-2021 4 (7), aflw-ms-grand-finals 2 (5), aflw-player-encoded-slug 1 (8), aflw-player-long-career 1 (6), aflw-player-matches-page-2 1 (9), aflw-player-shared-name 1 (9), aflw-season-2017 4 (13), aflw-season-2020 1 (9), aflw-season-2025-filtered 2 (10), aflw-season-2026 1 (3), aflw-seasons-empty 1 (11), aflw-seasons-error 2 (6), aflw-seasons 2 (16), aflw-venues-empty 2 (11), privacy 1 (8).
+  One frame is above the brief's literal 14 px bound: aflw-seasons__834x1112__dark__seasons-max.png, 16 px, max delta 2, all 16 pixels at the four rounded corners ((3,1)..(5,1), (780..782,1), (2,2)..(3,2), (780,2),(782,2), (1,3), (784,4..5), (1,428), (2,429), (3,430)); same nature as the rest. Recorded as INFO F-S4v-r2-01.
+  Nothing else differs: no frame of a non-noise, non-aflw-home class. aflw-match, aflw-venues and aflw-players counted frames are all equal to R1 except the corner-noise frames above. Pull to the workstation: none (no unexpected difference).
+
+Telemetry (afldb_dev, tag afldb-issue388-p6)
+  Before 21:01:45Z: tagged 1309 (expected 1309), nl_search_log 3603, app_health_events 68 (rows 63-68 present, count unchanged).  s4r2-search-count-before.txt, s4r2-ledger-before.txt (ledger total logging 231, the R1 window)
+  After 21:38:57Z: tagged 1312 (+3), nl_search_log 3606 (+3), app_health_events 68 (delta 0). Window since 21:01:45Z: taggedSince 3, untagged total 0 (null tag 0, other tag 0), healthSince 0; reconcile ledger 3 = DB 3 "equal". Ledger total logging 234 = 231 + 3; port 3894 capture-p6 6 (3 before), capture-p5 138 unchanged. 0 unanswered loading rows.  s4r2-search-count-after.txt, s4r2-ledger-after.txt
+  No 53300, no REFUSE, no refused start. No Classic request in this run (the SD server only; pw-classic not run).
+
+Servers: started one (SD, :3894, pid group 2914154); stopped by kit `stop` (listener after: empty). ss shows no 389x listener; no kit process left. The DEV unit on :3100 and unrelated processes were not touched.
+Not run (outside the brief): E1 (src unchanged), ph, E11, builds, pw-classic.
+Files written (repo): results/s4r2-* only. Host: kit s4r2-r.sh, s4r2-sd-chain.sh, s4r2/ (logs, teamsheet script), p6-5c526fa7-inc.bundle; cand p6/out/{pw-live-p6-sd-r1,pw-live-p6-sd-unanswered-r1,pw-live-p6-sd-r1.log,s4r2-*}; the new run's frames/json in pw-live-p6-sd and pw-live-p6-sd-unanswered; ledger files under cand p6/telemetry (port-3894 appended); cand repo detached at 5c526fa7.

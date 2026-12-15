@@ -1,0 +1,4 @@
+START 2026-12-15T21:01:45Z before-count planned=0 pass=- phase=search-count
+{"at":"2026-12-15T21:01:45.582Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1309,"totalLog":3603,"totalHealth":68,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-15T21:01:45Z
