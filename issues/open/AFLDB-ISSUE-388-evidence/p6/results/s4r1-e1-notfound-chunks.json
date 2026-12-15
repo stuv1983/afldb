@@ -1,0 +1,125 @@
+{
+  "docs": [
+    {
+      "path": "/afldb-design-check-404",
+      "status": "404/404",
+      "chunks": 9,
+      "rows": [
+        {
+          "name": "3794.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 241546
+        },
+        {
+          "name": "4bd1b696.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 201060
+        },
+        {
+          "name": "8500.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 8665
+        },
+        {
+          "name": "app/error.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 1320,
+          "baseBytes": 1320,
+          "modules": "3/3"
+        },
+        {
+          "name": "app/layout.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 34689,
+          "baseBytes": 34687,
+          "modules": "53/53"
+        },
+        {
+          "name": "app/page.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 5197,
+          "baseBytes": 5202,
+          "modules": "5/5"
+        },
+        {
+          "name": "main-app.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 529,
+          "baseBytes": 529,
+          "modules": "3/3"
+        },
+        {
+          "name": "polyfills.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 112594
+        },
+        {
+          "name": "webpack.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 3380
+        }
+      ]
+    },
+    {
+      "path": "/aflw/zz-not-a-page",
+      "status": "404/404",
+      "chunks": 9,
+      "rows": [
+        {
+          "name": "3794.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 241546
+        },
+        {
+          "name": "4bd1b696.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 201060
+        },
+        {
+          "name": "8500.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 8665
+        },
+        {
+          "name": "app/error.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 1320,
+          "baseBytes": 1320,
+          "modules": "3/3"
+        },
+        {
+          "name": "app/layout.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 34689,
+          "baseBytes": 34687,
+          "modules": "53/53"
+        },
+        {
+          "name": "app/page.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 5197,
+          "baseBytes": 5202,
+          "modules": "5/5"
+        },
+        {
+          "name": "main-app.js",
+          "result": "MASKED-EQUAL",
+          "candBytes": 529,
+          "baseBytes": 529,
+          "modules": "3/3"
+        },
+        {
+          "name": "polyfills.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 112594
+        },
+        {
+          "name": "webpack.js",
+          "result": "BYTE-EQUAL",
+          "bytes": 3380
+        }
+      ]
+    }
+  ],
+  "equal": true
+}

@@ -1,0 +1,10 @@
+ISSUE-388 P6 S4v R1 host re-validation at 15662e591b91a886f0496fb5a8a22caa31a35c99 (worker, brief 76; host UTC 15 Dec 2026, 18:16 to 20:52).
+Bundle: incremental `git bundle create ^1d819a91 claude/issue-388-p6` on the workstation (read-only git), sha256 e5ab14cb8b59176f7cbacd642cfb67fe0a1db2ce83766172c0fb83925053a37d, copied to /mnt/ssd/afldb-i388-p6-kit/p6-15662e59-inc.bundle (sha256 equal after copy). Tracked tree clean at bundle time.
+Kit sync: all 30 files of the repo p6/tools folder checked with sha256sum -c on the host kit: all OK, none copied.
+Builds one at a time under the build lock, AFLDB_BUILD_WORKERS=4 (recorded in each build-record.json). Stamps: cand 20261215T1830Z, sd 20261215T1835Z (the stamps are labels; host clock at start 18:18Z). Base kept: 20261214T1959Z (KgjisKL5lSVk5LnQotjCH).
+
+label  workspace                                      BUILD_ID                design        start..end (UTC)            site-design.build.json
+cand   /mnt/ssd/afldb-i388-p6-cand-20261215T1830Z      yvvQ_0UvT9Lxs94fwSkna   db (classic)  18:18:04..18:26:14          design classic, source db; typecheck-before-build rc 0; direct next build refused (rc 1, record missing); npm run build ok
+sd     /mnt/ssd/afldb-i388-p6-sd-20261215T1835Z        HXXcM85-BIPcO8woLoaRR   stats-desk    18:26:14..18:32:48          env-unready (loopback proof build)
+Route tables (results/s4r1-route-tables.txt): cand vs base IDENTICAL; sd vs base IDENTICAL (171 lines each). SC-1 symbol: `├ ○ /about` and `├ ○ /privacy` (static) on base, cand and sd.
+Only cand and sd were built (brief 76); fr and ca are not part of this re-validation (their CSS and TSX did not change: return 75).

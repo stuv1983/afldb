@@ -1,0 +1,196 @@
+START 2026-12-15T19:37:15Z ph-sd planned=0 pass=s4r1-ph-sd phase=ph sd
+served stats-desk /aflw 360 light fields=2 min=header:19/PASS page:48/PASS over=false
+served stats-desk /aflw 360 dark fields=2 min=header:19/PASS page:48/PASS over=false
+served stats-desk /aflw 390 light fields=2 min=header:49/PASS page:78/PASS over=false
+served stats-desk /aflw 390 dark fields=2 min=header:49/PASS page:78/PASS over=false
+served stats-desk /aflw 500 light fields=2 min=header:159/PASS page:188/PASS over=false
+served stats-desk /aflw 500 dark fields=2 min=header:159/PASS page:188/PASS over=false
+served stats-desk /aflw 501 light fields=2 min=header:160/PASS page:189/PASS over=false
+served stats-desk /aflw 501 dark fields=2 min=header:160/PASS page:189/PASS over=false
+served stats-desk /aflw 600 light fields=2 min=header:259/PASS page:156.41/PASS over=false
+served stats-desk /aflw 600 dark fields=2 min=header:259/PASS page:156.41/PASS over=false
+served stats-desk /aflw 601 light fields=2 min=header:260/PASS page:76.7/PASS over=false
+served stats-desk /aflw 601 dark fields=2 min=header:260/PASS page:76.7/PASS over=false
+served stats-desk /aflw 834 light fields=2 min=header:138/PASS page:138.09/PASS over=false
+served stats-desk /aflw 834 dark fields=2 min=header:138/PASS page:138.09/PASS over=false
+served stats-desk /aflw 1440 light fields=2 min=header:342/PASS page:138.09/PASS over=false
+served stats-desk /aflw 1440 dark fields=2 min=header:342/PASS page:138.09/PASS over=false
+served stats-desk /aflw/seasons/2017 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/seasons/2017 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/seasons/2017 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/seasons/2017 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/seasons/2017 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/seasons/2017 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/seasons/2017 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/seasons/2017 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/seasons/2017 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/seasons/2017 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/seasons/2017 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/seasons/2017 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/seasons/2017 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/seasons/2017 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/seasons/2017 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/seasons/2017 1440 dark fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/seasons 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/seasons 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/seasons 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/seasons 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/seasons 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/seasons 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/seasons 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/seasons 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/seasons 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/seasons 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/seasons 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/seasons 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/seasons 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/seasons 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/seasons 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/seasons 1440 dark fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/clubs 360 light fields=2 min=header:19/PASS filter:161.44/PASS over=false
+served stats-desk /aflw/clubs 360 dark fields=2 min=header:19/PASS filter:161.44/PASS over=false
+served stats-desk /aflw/clubs 390 light fields=2 min=header:49/PASS filter:191.44/PASS over=false
+served stats-desk /aflw/clubs 390 dark fields=2 min=header:49/PASS filter:191.44/PASS over=false
+served stats-desk /aflw/clubs 500 light fields=2 min=header:159/PASS filter:76.44/PASS over=false
+served stats-desk /aflw/clubs 500 dark fields=2 min=header:159/PASS filter:76.44/PASS over=false
+served stats-desk /aflw/clubs 501 light fields=2 min=header:160/PASS filter:76.94/PASS over=false
+served stats-desk /aflw/clubs 501 dark fields=2 min=header:160/PASS filter:76.94/PASS over=false
+served stats-desk /aflw/clubs 600 light fields=2 min=header:259/PASS filter:126.44/PASS over=false
+served stats-desk /aflw/clubs 600 dark fields=2 min=header:259/PASS filter:126.44/PASS over=false
+served stats-desk /aflw/clubs 601 light fields=2 min=header:260/PASS filter:126.94/PASS over=false
+served stats-desk /aflw/clubs 601 dark fields=2 min=header:260/PASS filter:126.94/PASS over=false
+served stats-desk /aflw/clubs 834 light fields=2 min=header:138/PASS filter:107.44/PASS over=false
+served stats-desk /aflw/clubs 834 dark fields=2 min=header:138/PASS filter:107.44/PASS over=false
+served stats-desk /aflw/clubs 1440 light fields=2 min=header:342/PASS filter:134.77/PASS over=false
+served stats-desk /aflw/clubs 1440 dark fields=2 min=header:342/PASS filter:134.77/PASS over=false
+served stats-desk /aflw/clubs/mel 360 light fields=2 min=header:19/PASS filter:161.44/PASS over=false
+served stats-desk /aflw/clubs/mel 360 dark fields=2 min=header:19/PASS filter:161.44/PASS over=false
+served stats-desk /aflw/clubs/mel 390 light fields=2 min=header:49/PASS filter:191.44/PASS over=false
+served stats-desk /aflw/clubs/mel 390 dark fields=2 min=header:49/PASS filter:191.44/PASS over=false
+served stats-desk /aflw/clubs/mel 500 light fields=2 min=header:159/PASS filter:76.44/PASS over=false
+served stats-desk /aflw/clubs/mel 500 dark fields=2 min=header:159/PASS filter:76.44/PASS over=false
+served stats-desk /aflw/clubs/mel 501 light fields=2 min=header:160/PASS filter:76.94/PASS over=false
+served stats-desk /aflw/clubs/mel 501 dark fields=2 min=header:160/PASS filter:76.94/PASS over=false
+served stats-desk /aflw/clubs/mel 600 light fields=2 min=header:259/PASS filter:126.44/PASS over=false
+served stats-desk /aflw/clubs/mel 600 dark fields=2 min=header:259/PASS filter:126.44/PASS over=false
+served stats-desk /aflw/clubs/mel 601 light fields=2 min=header:260/PASS filter:126.94/PASS over=false
+served stats-desk /aflw/clubs/mel 601 dark fields=2 min=header:260/PASS filter:126.94/PASS over=false
+served stats-desk /aflw/clubs/mel 834 light fields=2 min=header:138/PASS filter:107.44/PASS over=false
+served stats-desk /aflw/clubs/mel 834 dark fields=2 min=header:138/PASS filter:107.44/PASS over=false
+served stats-desk /aflw/clubs/mel 1440 light fields=2 min=header:342/PASS filter:134.77/PASS over=false
+served stats-desk /aflw/clubs/mel 1440 dark fields=2 min=header:342/PASS filter:134.77/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/matches/2017-gf-brl-ade 1440 dark fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/players 360 light fields=2 min=header:19/PASS filter:133.84/PASS over=false
+served stats-desk /aflw/players 360 dark fields=2 min=header:19/PASS filter:133.84/PASS over=false
+served stats-desk /aflw/players 390 light fields=2 min=header:49/PASS filter:163.84/PASS over=false
+served stats-desk /aflw/players 390 dark fields=2 min=header:49/PASS filter:163.84/PASS over=false
+served stats-desk /aflw/players 500 light fields=2 min=header:159/PASS filter:273.84/PASS over=false
+served stats-desk /aflw/players 500 dark fields=2 min=header:159/PASS filter:273.84/PASS over=false
+served stats-desk /aflw/players 501 light fields=2 min=header:160/PASS filter:274.84/PASS over=false
+served stats-desk /aflw/players 501 dark fields=2 min=header:160/PASS filter:274.84/PASS over=false
+served stats-desk /aflw/players 600 light fields=2 min=header:259/PASS filter:112.64/PASS over=false
+served stats-desk /aflw/players 600 dark fields=2 min=header:259/PASS filter:112.64/PASS over=false
+served stats-desk /aflw/players 601 light fields=2 min=header:260/PASS filter:113.14/PASS over=false
+served stats-desk /aflw/players 601 dark fields=2 min=header:260/PASS filter:113.14/PASS over=false
+served stats-desk /aflw/players 834 light fields=2 min=header:138/PASS filter:98.23/PASS over=false
+served stats-desk /aflw/players 834 dark fields=2 min=header:138/PASS filter:98.23/PASS over=false
+served stats-desk /aflw/players 1440 light fields=2 min=header:342/PASS filter:125.56/PASS over=false
+served stats-desk /aflw/players 1440 dark fields=2 min=header:342/PASS filter:125.56/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/players/Gabrielle_Biedenweg-Webster 1440 dark fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/match-search 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/match-search 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /aflw/match-search 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/match-search 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /aflw/match-search 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/match-search 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /aflw/match-search 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/match-search 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /aflw/match-search 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/match-search 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /aflw/match-search 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/match-search 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /aflw/match-search 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/match-search 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /aflw/match-search 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/match-search 1440 dark fields=1 min=header:342/PASS over=false
+served stats-desk /aflw/venues 360 light fields=2 min=header:19/PASS filter:161.44/PASS over=false
+served stats-desk /aflw/venues 360 dark fields=2 min=header:19/PASS filter:161.44/PASS over=false
+served stats-desk /aflw/venues 390 light fields=2 min=header:49/PASS filter:191.44/PASS over=false
+served stats-desk /aflw/venues 390 dark fields=2 min=header:49/PASS filter:191.44/PASS over=false
+served stats-desk /aflw/venues 500 light fields=2 min=header:159/PASS filter:76.44/PASS over=false
+served stats-desk /aflw/venues 500 dark fields=2 min=header:159/PASS filter:76.44/PASS over=false
+served stats-desk /aflw/venues 501 light fields=2 min=header:160/PASS filter:76.94/PASS over=false
+served stats-desk /aflw/venues 501 dark fields=2 min=header:160/PASS filter:76.94/PASS over=false
+served stats-desk /aflw/venues 600 light fields=2 min=header:259/PASS filter:126.44/PASS over=false
+served stats-desk /aflw/venues 600 dark fields=2 min=header:259/PASS filter:126.44/PASS over=false
+served stats-desk /aflw/venues 601 light fields=2 min=header:260/PASS filter:126.94/PASS over=false
+served stats-desk /aflw/venues 601 dark fields=2 min=header:260/PASS filter:126.94/PASS over=false
+served stats-desk /aflw/venues 834 light fields=2 min=header:138/PASS filter:107.44/PASS over=false
+served stats-desk /aflw/venues 834 dark fields=2 min=header:138/PASS filter:107.44/PASS over=false
+served stats-desk /aflw/venues 1440 light fields=2 min=header:342/PASS filter:134.77/PASS over=false
+served stats-desk /aflw/venues 1440 dark fields=2 min=header:342/PASS filter:134.77/PASS over=false
+served stats-desk /about 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /about 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /about 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /about 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /about 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /about 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /about 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /about 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /about 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /about 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /about 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /about 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /about 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /about 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /about 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /about 1440 dark fields=1 min=header:342/PASS over=false
+served stats-desk /privacy 360 light fields=1 min=header:19/PASS over=false
+served stats-desk /privacy 360 dark fields=1 min=header:19/PASS over=false
+served stats-desk /privacy 390 light fields=1 min=header:49/PASS over=false
+served stats-desk /privacy 390 dark fields=1 min=header:49/PASS over=false
+served stats-desk /privacy 500 light fields=1 min=header:159/PASS over=false
+served stats-desk /privacy 500 dark fields=1 min=header:159/PASS over=false
+served stats-desk /privacy 501 light fields=1 min=header:160/PASS over=false
+served stats-desk /privacy 501 dark fields=1 min=header:160/PASS over=false
+served stats-desk /privacy 600 light fields=1 min=header:259/PASS over=false
+served stats-desk /privacy 600 dark fields=1 min=header:259/PASS over=false
+served stats-desk /privacy 601 light fields=1 min=header:260/PASS over=false
+served stats-desk /privacy 601 dark fields=1 min=header:260/PASS over=false
+served stats-desk /privacy 834 light fields=1 min=header:138/PASS over=false
+served stats-desk /privacy 834 dark fields=1 min=header:138/PASS over=false
+served stats-desk /privacy 1440 light fields=1 min=header:342/PASS over=false
+served stats-desk /privacy 1440 dark fields=1 min=header:342/PASS over=false
+ph-probe served sd done: 192 items, 164 images, logging=0 autocomplete=6 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0
+EXIT=0
+2026-12-15T19:51:14Z

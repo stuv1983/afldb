@@ -1,0 +1,11 @@
+S4v R1 E9 per-width summary, new counted SD run (15662e59) vs final-head SD counted run (fd205ce9, s4a2-e9-summary-sd.json); from p6-checks.stats-desk.<w>.json (identity read = first cell of the first body row, hook unchanged)
+width | reads old/new | overflowing regions old/new | overflow reads pinned+hit old/new | failing reads old/new | min window old/new | min edge contrast old/new
+360 | 378/378 | 63/63 | 378/330 | 0/32 | 182/182 | 5.9/5.9
+390 | 378/372 | 63/62 | 378/324 | 0/32 | 212/212 | 5.9/5.9
+760 | 198/150 | 33/25 | 198/150 | 0/0 | 582/582 | 5.9/5.9
+761 | 126/126 | 21/21 | 126/126 | 0/0 | 552/552 | 5.9/5.9
+834 | 90/90 | 15/15 | 90/90 | 0/0 | 625/625 | 5.9/5.9
+1440 | 36/36 | 6/6 | 36/36 | 0/0 | 707/707 | 5.9/5.9
+failing reads new: 64; on team-sheet tables: 64; other: 0
+sample: aflw-match-2017-gf team-sheet-brl 390 light mid sw 635 cw 356 text 1 || aflw-match-2017-gf team-sheet-brl 390 light max sw 635 cw 356 text 1 || aflw-match-2017-gf team-sheet-ade 390 light mid sw 643 cw 356 text 13
+Reading: every failing read is a team-sheet table at 360 or 390 where the hook reads row.cells[0] (the jumper number, now deliberately un-pinned by F-S4v-sd-360-v03-1) and finds it scrolled out of the region and not sticky. 760 team sheets no longer overflow (33 -> 25 overflowing regions at 760); aflw-venues no longer overflows at 390 (63 -> 62 regions at 390).

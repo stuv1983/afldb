@@ -1,0 +1,4 @@
+START 2026-12-15T19:00:19Z after-count-e1 planned=0 pass=- phase=search-count --since 2026-12-15T18:33:24Z
+{"at":"2026-12-15T19:00:20.137Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1168,"totalLog":3462,"totalHealth":68,"since":"2026-12-15T18:33:24Z","taggedSince":90,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":90,"ledgerAnswered":90,"ledgerUnanswered":0,"ledgerAutocomplete":100,"rscPrefetch":28,"rscPrefetchAnswered":5,"rscPrefetchUnanswered":23,"db":90,"verdict":"equal","stop":false}}
+EXIT=0
+2026-12-15T19:00:20Z
