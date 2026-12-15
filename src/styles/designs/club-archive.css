@@ -3011,6 +3011,36 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   white-space: nowrap;
 }
 
+/* F-S4a-03 (counted re-run, 15 Dec 2026; orchestrator ruling F-S4a): the cookie table pinned nothing, so at 360 and 390 the
+   cookie's name scrolled out of the region while its description was read. Its first cell (a `td`, so the `th[scope="row"]`
+   pin below does not reach it) and the head corner are pinned at every width with the proven FIX-3b treatment: `--bg-raised`
+   (the region's own opaque surface, light and dark; the table has no row striping or hover), the edge drawn inside the cell as
+   `box-shadow: inset -1px 0 0 var(--text-faint)` (a border does not paint under `border-collapse: collapse`), `left: 0` and
+   `z-index: 1` over the scrolling cells. The region keeps its `position: relative` and `overflow-x: auto`. The table is
+   36rem (576px) wide, so the region can only overflow below roughly 610px of viewport; there (760px and narrower) the pinned
+   cell takes 9rem (144px) and wraps, so its text never widens the pin: window at 360 = 326 - 144 = 182px, never under 120px.
+   Wider than that the cell keeps its own width. The prose cells keep wrapping (`ds-p6-wrap`). VISUAL: UNVERIFIED. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies tbody tr > :first-child,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies thead tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-raised);
+  box-shadow: inset -1px 0 0 var(--text-faint);
+}
+
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies tbody tr > :first-child,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies thead tr > :first-child {
+    box-sizing: border-box;
+    width: 9rem;
+    min-width: 9rem;
+    max-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* The AFLW front page's field: Chromium keeps the hidden clear button in layout while a search field is empty, so the
    placeholder had 16px less room than the content box (F-M7-01, as /search). Out of layout only while the placeholder
    shows; a rule of its own, as an unknown pseudo-element would drop a whole selector list. */

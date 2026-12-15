@@ -403,27 +403,35 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
   /** Tab order from the page start: the skip link, the nav, every control of main and every scroll region receive a visible focus ring. */
   async function tabOrder(o: Open, vp: Vp): Promise<void> {
     const { page, route } = o;
-    const seen: Array<{ key: string; ring: boolean; region: boolean; nav: boolean; skip: boolean }> = [];
+    const seen: Array<{ key: string; ring: boolean; region: boolean; nav: boolean; navForm: 'link' | 'toggle' | null; skip: boolean }> = [];
     // S4a hook fix: blur() leaves Chromium's sequential-focus start at the last focused control (the theme toggle, in the header), so the walk began mid-page; a fresh load starts at the document
     await page.reload({ waitUntil: 'load' });
     await d.settle(page);
     await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur?.(); window.scrollTo(0, 0); });
+    // F-S4a-12: a drawer toggle counts as the nav entry only where no nav link is visible at this viewport (a non-zero box, not
+    // display:none or visibility:hidden, and checkVisibility()), decided once per walk before tabbing so a toggle cannot stand in for a visible nav
+    const navLinksVisible = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('a[data-ds-nav-item]')).some((el) => {
+      const cs = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' && el.checkVisibility();
+    }));
     for (let i = 0; i < 250; i += 1) {
       await page.keyboard.press('Tab');
-      const f = await page.evaluate(() => {
+      const f = await page.evaluate((linksVisible) => {
         const a = document.activeElement as HTMLElement | null;
         if (!a || a === document.body) return null;
         const cs = getComputedStyle(a);
         const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow !== 'none' && cs.boxShadow !== '');
         return {
           key: `${Array.from(document.querySelectorAll('*')).indexOf(a)}|${a.tagName.toLowerCase()}|${a.getAttribute('href') ?? a.getAttribute('name') ?? a.id ?? ''}|${(a.textContent ?? '').trim().slice(0, 30)}`,
-          ring: ring && a.matches(':focus-visible'), region: a.matches('[data-ds-scroll]'), nav: a.matches('a[data-ds-nav-item], button[data-ds-toggle]'), // S4a hook fix: where the nav is a collapsed drawer (Club Archive at 390) its keyboard entry is the drawer toggle
+          ring: ring && a.matches(':focus-visible'), region: a.matches('[data-ds-scroll]'),
+          navForm: a.matches('a[data-ds-nav-item]') ? 'link' as const : (!linksVisible && a.matches('button[data-ds-toggle]') ? 'toggle' as const : null),
           skip: a.matches('a.skip-link, a[href="#main"]'),
         };
-      });
+      }, navLinksVisible);
       if (f === null) break;
       if (seen.some((s) => s.key === f.key)) break;
-      seen.push(f);
+      seen.push({ ...f, nav: f.navForm !== null });
     }
     const expectedRegions = await page.locator('[data-ds-scroll]').count();
     const expectedControls = await page.locator('main#main a[href]:visible, main#main button:visible, main#main input:visible, main#main select:visible, main#main summary:visible').count();
@@ -433,7 +441,7 @@ function createRun(d: P3Deps, design: string, consent: Consent) {
     expect.soft(seen.filter((s) => s.region).length, `${label}: reaches every scroll region`).toBe(expectedRegions);
     expect.soft(seen.filter((s) => !s.ring).map((s) => s.key), `${label}: every stop shows a visible focus ring`).toEqual([]);
     expect.soft(seen.length >= expectedControls, `${label}: ${seen.length} stops for ${expectedControls} controls in main`).toBe(true);
-    record('tab-order', `${route.name}@${vp.width}`, { stops: seen.length, expectedControls, expectedRegions, withoutRing: seen.filter((s) => !s.ring).map((s) => s.key) });
+    record('tab-order', `${route.name}@${vp.width}`, { navLinksVisible, navForm: seen.find((s) => s.nav)?.navForm ?? null, stops: seen.length, expectedControls, expectedRegions, withoutRing: seen.filter((s) => !s.ring).map((s) => s.key) });
   }
 
   async function declaredPass(browser: Browser): Promise<void> {

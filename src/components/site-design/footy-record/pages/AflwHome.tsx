@@ -73,7 +73,7 @@ export function FootyRecordAflwHome({
         ) : (
           <ul className="ds-fr-ledger" data-ds-table="vault">
             {vault.map((m) => (
-              <li key={m.latestKey} data-ds-row={m.matchKey}>
+              <li key={m.latestKey} data-ds-row={encodeURIComponent(m.matchKey)}>
                 <span className="ds-fr-ledger-main">
                   <span data-ds-col="fixture" data-ds-kind="text">
                     <Link href={aflwMatchPath(m.matchKey)}>
@@ -110,7 +110,7 @@ export function FootyRecordAflwHome({
         </p>
         <ul className="ds-p6-leaders" data-ds-table="leaders">
           {leaders.map((p) => (
-            <li key={p.slug} data-ds-row={p.slug}>
+            <li key={p.slug} data-ds-row={encodeURIComponent(p.slug)}>
               <span className="ds-p6-leader-name" data-ds-col="player" data-ds-kind="text">
                 <Link href={aflwPlayerPath(p.slug)}>{p.displayName}</Link>
               </span>

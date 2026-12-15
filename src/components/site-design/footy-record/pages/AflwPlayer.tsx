@@ -178,7 +178,7 @@ export function FootyRecordAflwPlayer({
           id="season-by-season"
           columns={SEASON_COLUMNS}
           rows={seasons}
-          rowKey={(s) => s.seasonKey}
+          rowKey={(s) => encodeURIComponent(s.seasonKey)}
           ariaLabel="Season by season"
         />
       </FrFold>
@@ -203,7 +203,7 @@ export function FootyRecordAflwPlayer({
               id="match-log"
               columns={MATCH_COLUMNS}
               rows={matches.rows}
-              rowKey={(m) => m.matchKey}
+              rowKey={(m) => encodeURIComponent(m.matchKey)}
               ariaLabel="Match log"
             />
             <FrP6Pager>

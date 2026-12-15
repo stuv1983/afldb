@@ -77,7 +77,7 @@ export function FootyRecordAflwClubs({ clubs, seasonLabels, fields, values, desc
             id="clubs"
             columns={columns}
             rows={clubs}
-            rowKey={(c) => c.code}
+            rowKey={(c) => encodeURIComponent(c.code)}
             ariaLabel="Club records"
             caption="Club names are the current ones. The source applies them to every season it publishes, so a 2017 match already reads Kuwarna rather than Adelaide; no AFLW rename history exists in this data."
           />

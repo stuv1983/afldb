@@ -116,7 +116,7 @@ export function FootyRecordAflwMatchSearch({
           <FrP6Empty title="No matches meet those criteria">Try increasing a maximum or removing a filter.</FrP6Empty>
         ) : (
           <>
-            <FrP6Table id="results" columns={COLUMNS} rows={rows} rowKey={(m) => m.matchKey} ariaLabel="Matches" />
+            <FrP6Table id="results" columns={COLUMNS} rows={rows} rowKey={(m) => encodeURIComponent(m.matchKey)} ariaLabel="Matches" />
             <FrP6Pager>
               <Pagination basePath="/aflw/match-search" params={linkParams} page={page} pageSize={pageSize} total={total} />
             </FrP6Pager>

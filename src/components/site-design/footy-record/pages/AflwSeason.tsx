@@ -128,7 +128,7 @@ export function FootyRecordAflwSeason({
               id={id}
               columns={ladderColumns}
               rows={rows}
-              rowKey={(r) => r.teamCode}
+              rowKey={(r) => encodeURIComponent(r.teamCode)}
               ariaLabel={title}
               pin={2}
               caption="Home-and-away ladder at the end of the season."
@@ -152,7 +152,7 @@ export function FootyRecordAflwSeason({
         {matches.length === 0 ? (
           <FrP6Empty title="No matches match those filters">Try clearing the club or widening the margin.</FrP6Empty>
         ) : (
-          <FrP6Table id="results" columns={RESULT_COLUMNS} rows={matches} rowKey={(m) => m.matchKey} ariaLabel="Results" />
+          <FrP6Table id="results" columns={RESULT_COLUMNS} rows={matches} rowKey={(m) => encodeURIComponent(m.matchKey)} ariaLabel="Results" />
         )}
       </FrFold>
 
@@ -166,7 +166,7 @@ export function FootyRecordAflwSeason({
           id="leaders"
           columns={LEADER_COLUMNS}
           rows={leaders.rows}
-          rowKey={(p) => p.slug}
+          rowKey={(p) => encodeURIComponent(p.slug)}
           ariaLabel="Leading goalkickers"
           caption="Players who appeared this season, ranked by career goals. Season-only totals are on each player’s own page."
         />

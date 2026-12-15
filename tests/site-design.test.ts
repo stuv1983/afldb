@@ -1261,19 +1261,31 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const m = /^(\d*\.?\d+)(rem|px)$/.exec(value ?? '');
     return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
   };
+  /** ISSUE-388 P6 F-S4a-02 (orchestrator 4 ruling F-S4r-01, 15 Dec 2026): the P6 pin family (P6 page ids only, F-S2-SD-01) may also pin
+   *  from 761px up, because the AFLW tables and the cookie table overflow their regions at 761 to 1440 and E9 requires the identity cell
+   *  visible wherever a region overflows. That rung keeps the cell's natural width (no width, min-width or wrap; (f) covers the 760px rung). */
+  const SD_O1_P6_WIDE_MEDIA = '(min-width: 761px)';
+  const sdO1P6Only = (selector: string): boolean => {
+    const ids = Array.from(selector.matchAll(/\[data-ds-page="([^"]+)"\]/g), (m) => m[1]);
+    return ids.length > 0 && ids.every((id) => P6_PAGE_IDS.includes(id));
+  };
+  const sdO1P6Wide = (h: SdRuleHit): boolean => h.media === SD_O1_P6_WIDE_MEDIA && sdO1P6Only(h.selector);
   /** The last declaration of `prop` among the hits for exactly `selector` (source order). */
   const sdO1Last = (hits: SdRuleHit[], selector: string, prop: string): string | undefined => (
     [...hits].reverse().find((h) => h.selector === selector && h.decls[prop] !== undefined)?.decls[prop]
   );
 
-  it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else', () => {
+  it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else (P6-only rules may also sit in the 761px-and-wider rung)', () => {
     const hits = sdRuleHits('stats-desk', () => true);
     const sticky = hits.filter((h) => h.decls.position === 'sticky');
     expect(sticky.length, 'rules declaring position: sticky').toBeGreaterThanOrEqual(2);
-    for (const h of sticky) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    for (const h of sticky) expect(h.media === SD_O1_MEDIA || sdO1P6Wide(h), h.selector).toBe(true);
     const pins = hits.filter((h) => sdO1Pin(h.selector));
     expect(pins.length, 'pinned first-cell rules').toBeGreaterThanOrEqual(8);
-    for (const h of pins) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    for (const h of pins) expect(h.media === SD_O1_MEDIA || sdO1P6Wide(h), h.selector).toBe(true);
+    // every P5-id pin stays in the 760px rung only (the P5 contract is unchanged)
+    for (const h of pins.filter((x) => !sdO1P6Only(x.selector))) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    expect(sticky.filter(sdO1P6Wide).length, 'the P6 wide rung pins (F-S4a-02)').toBeGreaterThanOrEqual(1);
   });
 
   it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids, or only P6 ids', () => {
@@ -1357,8 +1369,18 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const pins = hits.filter((h) => sdO1Pin(h.selector));
     expect(pins.length).toBeGreaterThanOrEqual(8);
     for (const h of pins) expect(h.decls['max-width'], `${h.selector} sets no max-width`).toBeUndefined();
-    const sticky = hits.filter((h) => h.decls.position === 'sticky');
+    const sticky = hits.filter((h) => h.decls.position === 'sticky' && !sdO1P6Wide(h));
     expect(sticky.length).toBeGreaterThanOrEqual(2);
+    // the P6 761px-and-wider rung (F-S4r-01 ruling): natural width, so it declares no width, min-width or wrap override, and paints
+    // its edge with the FIX-3b inset shadow on an opaque background
+    const wide = hits.filter((h) => h.decls.position === 'sticky' && sdO1P6Wide(h));
+    expect(wide.length).toBeGreaterThanOrEqual(1);
+    for (const h of wide) {
+      for (const p of ['width', 'min-width', 'max-width', 'white-space', 'overflow-wrap']) expect(h.decls[p], `${h.selector} ${p}`).toBeUndefined();
+      expect(h.decls['box-shadow'], `${h.selector} painted edge`).toBe('inset -1px 0 0 var(--text-faint)');
+      const body = hits.find((x) => x.media === SD_O1_P6_WIDE_MEDIA && x.selector === h.selector && x.decls.background !== undefined);
+      expect(body?.decls.background, `${h.selector} opaque background`).toMatch(/^var\(--bg(-subtle)?\)$/);
+    }
     for (const h of sticky) {
       expect(h.decls['white-space'], `${h.selector} white-space`).toBe('normal');
       expect(h.decls['overflow-wrap'], `${h.selector} overflow-wrap`).toBe('anywhere');

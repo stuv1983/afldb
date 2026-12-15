@@ -61,6 +61,8 @@ const clubSeason = (over: Partial<AflwClubSeasonRow>): AflwClubSeasonRow => ({
 // --- Players ---------------------------------------------------------------------------------------------------------
 const LONG_NAME = 'Annabelle-Marguerite Featherstonehaugh-Cholmondeley-Wetherby';
 const LONG_SLUG = 'Annabelle-Marguerite_Featherstonehaugh-Cholmondeley-Wetherby';
+/** F-S4a-01: Classic's data holds slugs with a literal `%27` (an escaped apostrophe); its row identity is `encodeURIComponent(slug)`, i.e. `%2527`. */
+const APOS_SLUG = 'Orla_O%27Dwyer';
 const prow = (over: Partial<AflwPlayerListRow>): AflwPlayerListRow => ({
   slug: 'Alex_Example', displayName: 'Alex Example', clubNames: 'Brisbane', debutSeasonLabel: '2017', finalSeasonLabel: '2026',
   games: 120, goals: 12, disposals: 2500, marks: 300, tackles: 400, premierships: 2, ...over,
@@ -70,9 +72,10 @@ const PLAYER_ROWS = [
   prow({ slug: LONG_SLUG, displayName: LONG_NAME, clubNames: 'Brisbane, Kuwarna', goals: 0, marks: 0 }),
   prow({ slug: 'Bianca_Sample', displayName: 'Bianca Sample', clubNames: null, debutSeasonLabel: null, finalSeasonLabel: null, games: 1, goals: 0, disposals: 3, marks: 0, tackles: 0, premierships: 0 }),
   prow({ slug: 'Cara_Fixture', displayName: 'Cara Fixture', debutSeasonLabel: 'Season Six', finalSeasonLabel: 'Season Six', games: 9, premierships: 0 }),
+  prow({ slug: APOS_SLUG, displayName: 'Orla O’Dwyer', tackles: 0 }),
 ];
 const listZeros = (table: string, rows: AflwPlayerListRow[], cols: (r: AflwPlayerListRow) => Record<string, number>): string[][] => rows
-  .map((r) => zs(table, r.slug, cols(r)));
+  .map((r) => zs(table, encodeURIComponent(r.slug), cols(r)));
 const playerIdx = (r: AflwPlayerListRow) => ({ games: r.games, goals: r.goals, disposals: r.disposals, marks: r.marks, tackles: r.tackles });
 
 // --- Matches ---------------------------------------------------------------------------------------------------------
@@ -95,7 +98,7 @@ const mrow = (over: Partial<AflwMatchPlayerRow>): AflwMatchPlayerRow => ({
   playerSlug: 'Alex_Example', playerName: 'Alex Example', teamCode: 'brl', jumperNumber: '23', position: 'FWD', goals: 2, behinds: 1, kicks: 9, handballs: 5,
   disposals: 14, contested: 6, marks: 4, tackles: 0, hitouts: 0, metresGained: 312, fantasyPoints: 41, ...over,
 });
-const sheetZeros = (rows: AflwMatchPlayerRow[]): string[][] => rows.map((r) => zs(`team-sheet-${r.teamCode}`, r.playerSlug, {
+const sheetZeros = (rows: AflwMatchPlayerRow[]): string[][] => rows.map((r) => zs(`team-sheet-${r.teamCode}`, encodeURIComponent(r.playerSlug), {
   goals: r.goals, behinds: r.behinds, kicks: r.kicks, handballs: r.handballs, disposals: r.disposals, contested: r.contested, marks: r.marks, tackles: r.tackles, hitouts: r.hitouts,
 }));
 const ev = (eventSeq: number, period: number, clock: string, teamCode: string, clubName: string | null, eventType: string, playerName: string, points: number, hg: number, hb: number, ag: number, ab: number): AflwScoringEventRow => ({
@@ -147,12 +150,12 @@ const CLUB_SEASONS = [
   clubSeason({ seasonKey: '4', seasonLabel: '2020', ordinal: 4, conference: 'A', ladderRank: 2, played: 7, wins: 5, losses: 2, percentage: '150.10' }),
   clubSeason({ seasonKey: '1', seasonLabel: '2017', ordinal: 1, conference: 'B', ladderRank: 1, played: 8, wins: 7, losses: 1, isPremier: true }),
 ];
-const CLUB_PLAYERS = [PLAYER_ROWS[0], PLAYER_ROWS[1], prow({ slug: 'Cara_Fixture', displayName: 'Cara Fixture', clubNames: null, tackles: 0 })];
+const CLUB_PLAYERS = [PLAYER_ROWS[0], PLAYER_ROWS[1], prow({ slug: 'Cara_Fixture', displayName: 'Cara Fixture', clubNames: null, tackles: 0 }), PLAYER_ROWS[4]];
 const clubApply = (c: AflwClubRow, seasons: AflwClubSeasonRow[], rows: AflwPlayerListRow[], total: number): void => {
   Object.assign(state, { aflwClub: c, aflwClubSeasons: seasons, aflwSeasonOptions: SEASON_OPTIONS, aflwPlayers: { rows, total } });
 };
 const CLUB_FULL = fx('aflw-club', 'full', 'Brisbane: a null ladder row (2026), 2020 conference A, 2017 conference B, two premiers, a long player name, a null club list', {
-  apply: () => clubApply(BRL, CLUB_SEASONS, CLUB_PLAYERS, 3), props: withParams({ code: 'brl' }),
+  apply: () => clubApply(BRL, CLUB_SEASONS, CLUB_PLAYERS, 4), props: withParams({ code: 'brl' }),
   expected: done([clubStrip(BRL), ...listZeros('players', CLUB_PLAYERS, playerIdx)]), countsOnly: true,
   headings: ['Season by season', 'Players'], notices: ['Ladder positions are the home-and-away finish.'], anchors: ['players'], p4: { jsonLd: 1 },
   ...base({
@@ -187,6 +190,7 @@ const GF_PLAYERS = [
   mrow({}),
   mrow({ playerSlug: 'Bianca_Sample', playerName: 'Bianca Sample', jumperNumber: '3', position: 'DEF', goals: 0, behinds: 0, kicks: 3, handballs: 1, disposals: 4, contested: 1, marks: 0, tackles: 2, metresGained: -12, fantasyPoints: -3 }),
   mrow({ playerSlug: 'Cara_Fixture', playerName: 'Cara Fixture', teamCode: 'ade', jumperNumber: '9', goals: 1, behinds: 0, kicks: 11, handballs: 8, disposals: 19, contested: 9, marks: 5, tackles: 3, hitouts: 0, metresGained: 0, fantasyPoints: 32 }),
+  mrow({ playerSlug: APOS_SLUG, playerName: 'Orla O’Dwyer', jumperNumber: '11', position: 'MID' }),
 ];
 const GF_SCORING = [
   ev(1, 1, '12:03', 'ade', 'Kuwarna', 'Goal', 'Cara Fixture', 6, 0, 0, 1, 0),
@@ -227,8 +231,8 @@ const MATCH_DRAW = fx('aflw-match', 'post-2021-draw', 'a 2025 draw: no scorer co
 });
 
 // --- /aflw/players ----------------------------------------------------------------------------------------------------
-const PLAYERS_FULL = fx('aflw-players', 'full', 'four players: a long name, a null club list, null debut and final seasons, zero premierships, zero goals and marks', {
-  apply: () => Object.assign(state, { aflwPlayers: { rows: PLAYER_ROWS, total: 4 }, aflwClubOptions: [{ value: 'brl', label: 'Brisbane' }], aflwSeasonOptions: SEASON_OPTIONS }),
+const PLAYERS_FULL = fx('aflw-players', 'full', 'five players: a long name, a null club list, null debut and final seasons, zero premierships, zero goals and marks, an escaped-apostrophe slug (F-S4a-01)', {
+  apply: () => Object.assign(state, { aflwPlayers: { rows: PLAYER_ROWS, total: 5 }, aflwClubOptions: [{ value: 'brl', label: 'Brisbane' }], aflwSeasonOptions: SEASON_OPTIONS }),
   props: query({ sort: 'games' }), expected: done(listZeros('players', PLAYER_ROWS, playerIdx)), countsOnly: true, headings: ['Players'], p4: { jsonLd: 0 },
   notices: ['A player who did not score in a match is recorded as nought, which is what the source means by an empty scoring cell.'],
   ...base({
@@ -318,13 +322,14 @@ const ladderZeros = (rows: AflwLadderRow[]): string[][] => rows.map((r) => zs(r.
   rank: r.ladderRank, played: r.played, wins: r.wins, draws: r.draws, losses: r.losses, for: r.pointsFor, against: r.pointsAgainst, pts: r.premiershipPoints,
 }));
 const resultRow = (over: Partial<AflwMatchRow>): AflwMatchRow => match({ isFinal: false, roundType: 'home_and_away', roundNumber: 1, roundCode: 'R1', matchKey: '2022-r01-brl-ade', homeClubName: 'Brisbane', ...over });
+const SEASON_LEADERS = [PLAYER_ROWS[0], PLAYER_ROWS[1], PLAYER_ROWS[4]];
 const seasonApply = (s: AflwSeasonSummary, ladder: AflwLadderRow[], matches: AflwMatchRow[]): void => {
   Object.assign(state, {
     aflwSeason: s, aflwLadder: ladder, aflwSeasonMatches: matches, aflwClubOptions: [{ value: 'brl', label: 'Brisbane' }],
-    aflwPlayers: { rows: PLAYER_ROWS.slice(0, 2), total: 2 },
+    aflwPlayers: { rows: SEASON_LEADERS, total: 3 },
   });
 };
-const leaderZeros = (): string[] => PLAYER_ROWS.slice(0, 2).flatMap((r) => zs('leaders', r.slug, { games: r.games, goals: r.goals }));
+const leaderZeros = (): string[] => SEASON_LEADERS.flatMap((r) => zs('leaders', encodeURIComponent(r.slug), { games: r.games, goals: r.goals }));
 const seasonCommon = { countsOnly: true as const, p4: { jsonLd: 1 } };
 const LADDER_2020 = [
   lrow({ conference: 'A', teamCode: 'brl', ladderRank: 1, played: 7, premiershipPoints: 24, wins: 6, losses: 1, draws: 0 }),

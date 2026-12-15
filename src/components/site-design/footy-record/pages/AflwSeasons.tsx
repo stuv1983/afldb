@@ -97,7 +97,7 @@ export function FootyRecordAflwSeasons({ seasons, fields, values, described }: A
             id="seasons"
             columns={COLUMNS}
             rows={seasons}
-            rowKey={(s) => s.seasonKey}
+            rowKey={(s) => encodeURIComponent(s.seasonKey)}
             ariaLabel="Seasons"
             caption="Season Six and Season Seven were both played in 2022, so the calendar year does not identify a season. 2020 was abandoned at the semi-finals and awarded no premiership."
           />

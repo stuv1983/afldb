@@ -95,7 +95,7 @@ export function FootyRecordAflwClub({
           id="season-by-season"
           columns={SEASON_COLUMNS}
           rows={seasons}
-          rowKey={(s) => `${s.seasonKey}${s.conference ? `-${s.conference}` : ''}`}
+          rowKey={(s) => `${encodeURIComponent(s.seasonKey)}${s.conference ? `-${s.conference}` : ''}`}
           ariaLabel="Season by season"
           caption="Ladder positions are the home-and-away finish. 2020 was played as two conferences, so a rank that season is a rank within its conference."
         />
@@ -124,7 +124,7 @@ export function FootyRecordAflwClub({
             id="players"
             columns={PLAYER_COLUMNS}
             rows={players.rows}
-            rowKey={(p) => p.slug}
+            rowKey={(p) => encodeURIComponent(p.slug)}
             ariaLabel="Players"
             caption="Career totals span the player’s whole AFLW career, including any games for another club."
           />

@@ -149,7 +149,7 @@ export function FootyRecordAflwMatch({
               id={`team-sheet-${team.code}`}
               columns={SHEET_COLUMNS}
               rows={sheet}
-              rowKey={(p) => p.playerSlug}
+              rowKey={(p) => encodeURIComponent(p.playerSlug)}
               ariaLabel={`${team.name} — team sheet`}
               pin={2}
             />

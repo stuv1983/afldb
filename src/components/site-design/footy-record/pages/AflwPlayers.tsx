@@ -107,7 +107,7 @@ export function FootyRecordAflwPlayers({
               id="players"
               columns={COLUMNS}
               rows={rows}
-              rowKey={(p) => p.slug}
+              rowKey={(p) => encodeURIComponent(p.slug)}
               ariaLabel="Players"
               caption="Career totals across every AFLW season. A player who did not score in a match is recorded as nought, which is what the source means by an empty scoring cell."
             />
