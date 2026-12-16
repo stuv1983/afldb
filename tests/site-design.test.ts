@@ -1480,6 +1480,13 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(pin).toHaveLength(1);
     expect(pin[0].media).toBeNull();
     expect(pin[0].decls['overflow-wrap']).toBe('normal');
+    // F-S6a-r4-01: the cookie name is a <code>; the prose code rule breaks anywhere, so the pinned code is reset too
+    const prose = sdRuleHits('footy-record', (s) => s === '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-prose code');
+    expect(prose.map((h) => h.decls['overflow-wrap'])).toContain('anywhere');
+    const pinCode = sdRuleHits('footy-record', (s) => s === `${cookies} td[data-ds-pin] code`);
+    expect(pinCode).toHaveLength(1);
+    expect(pinCode[0].media).toBeNull();
+    expect(pinCode[0].decls['overflow-wrap']).toBe('normal');
     // the shared rule this overrides is still max-content for every other Footy Record table
     const shared = sdRuleHits('footy-record', (s) => s === '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table');
     expect(shared.map((h) => h.decls['min-width'])).toContain('max-content');

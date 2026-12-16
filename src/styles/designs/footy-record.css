@@ -3187,6 +3187,11 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   overflow-wrap: normal;
 }
 
+/* F-S6a-r4-01: the cookie name is a <code>, which the prose rule above lets break anywhere; inside the pinned cell it must not */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table td[data-ds-pin] code {
+  overflow-wrap: normal;
+}
+
 /* /aflw: the enquiry slip is /search's, so its phone rungs are too (field 17px, placeholder 12px at 480 and narrower, padding
    and margin as /search: the widest configured string clears the field by 21px at 360 and 51px at 390). The clear button has
    its own page-scoped rule below (F-FR-02 ruling, 15 Dec 2026). */
