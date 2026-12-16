@@ -6,7 +6,10 @@
      finish by running `phaneslight doc-index`.
      Consumers: NEVER bulk-read documentation folders, read _index.md first, load only what you need.
      Audit: `phaneslight doc-check`. -->
-# AFLDB-ISSUE-388 P6 execution plan (rev 40, 15 Dec 2026)
+# AFLDB-ISSUE-388 P6 execution plan (rev 41, 17 Dec 2026)
+
+**Rev 41 (owner decisions of 17 Dec 2026 on the S7 checkpoint):** section 16 adds the approved P1-P5 remediation (ten design-scoped items) and
+ISSUE-398 (competition-aware header search); it extends rule 8.2 and section 3 item 6 for those items only. Gate A = A1; gate R withheld.
 
 **Rev 40 (owner decisions of 15 Dec 2026 at the S2 entry, verbatim in
 `issues/open/AFLDB-ISSUE-388-evidence/p6/OWNER-DECISIONS-20261215.md`, binding over this file):** OD-1 answered option (c)
@@ -438,3 +441,84 @@ Review: `documentation/plans/PLAN-issue388-site-designs-REVIEW-p6.md` (PASS-WITH
 | R22-388-26 | INFO | Verification pass: the `main#main > .empty` frame assertion placed at E1-early (section 1) |
 
 Rulings: accept P6-I-2, 5, 7, 8, 13, 14; accept with amendment P6-I-1, 3, 4, 6, 9, 10, 11, 12, 15 (marked in section 2).
+
+## 16. Approved remediation and ISSUE-398 (rev 41, 17 Dec 2026)
+
+Authority: `issues/open/AFLDB-ISSUE-388-evidence/p6/OWNER-DECISIONS-20261217.md` (verbatim, binding over this file). It is the owner ruling that
+rule 8.2 asks for on P1-P5 pages, for the ten items of 16.1 only. Other owner answers: gate A = **A1** (admin 21 per window, disabled until the
+signed-in test is ready); E6 as amended **met**, ISSUE-399 stays open; gate R **withheld** for all three designs; health rows 63-68 **KEEP**; P5 and P6
+backups kept until P6 closure. No readiness flip, no live switch, `/beta` Classic, no production.
+
+### 16.1 Items, intended fix and closing measure (light and dark; a finding closes on a measured fix, never on a lower grade)
+
+| Item | Route | Intended fix (CSS rooted at the design wrapper and `[data-ds-page]`, unless stated) | Closes when |
+|---|---|---|---|
+| F-S7-01 FR, SD, CA | `/draft/[year]` "Drafted from" field | The field's grid cell spans two tracks wherever the filter grid has two or more; the hidden clear button leaves layout while the placeholder shows (F-M7-01 rule). Text unchanged | Every text placeholder of the panel: font >= 12 px, clearance >= 4 px in the rendered text area at 360, 390, 760, 761, 834, 1440 and at the new breakpoint +/-1; no page overflow; filter order, labels and submitted fields unchanged |
+| F-S7V-S03-1 FR | `/coaches/compare` Career | Below the width where the four-cell rows fit, the Career table reflows or wraps so that nothing is cut | All six values of both coaches wholly inside the table window at scroll 0 at 360 and 390 (or `scrollWidth <= clientWidth`); the same at 760-1440 |
+| F-S7V-S07-1 FR | `/coaches` name links | Row-header links get the design's plain-link cue: underline at rest, accent on hover | `text-decoration-line: underline` at rest; link text contrast >= 4.5:1 in both schemes; focus ring unchanged |
+| F-S7V-S17-1 CA | `/venues/[slug]` record board | Pinned label column wraps inside a measure, the figure cell is narrower or wraps between words | Every Figure value whole in the window beside the pinned column at scroll 0 at 360 and 390; row label whole at 0, mid, max |
+| F-S7V-S19-1 CA | `/hall-of-fame` All inductees | Same approach: name wraps in a measure, cell padding reduced on phones; a scroll cue | Name, Status (Legend and REMOVED badge with all four borders) and Category whole at scroll 0 at 360 and 390; Club and Career reachable; name pinned at 0, mid, max |
+| F-S7V-S20-1 CA | `/venues` | Venue name wraps and phone padding is reduced, so the three columns fit | `scrollWidth <= clientWidth` at 360 and 390, MATCHES header and values whole |
+| F-S7-02 FR, SD | `/` hero field at 360 | Clear-button rule as above; SD: less side padding or button on its own row below a measured width | Clearance >= 4 px, font >= 12 px at 320 (recorded), 359, 360, 390, 760, 761; at 1440 unchanged or better |
+
+Outcome list of the owner, applied to every item: where a table still scrolls it has a visible edge cue at rest on the side that has more (checked by
+pixels in both schemes), the cue goes at the far end, the region stays focusable and named, the pinned cell is opaque and keeps the row's identity.
+Classic is not changed; its own clipping (`/draft/[year]` 1440, `/` 360/390, `/coaches/compare` 390) is recorded as existing. Other LOWs are out of
+scope; one resolved as a by-product is recorded. If CSS cannot meet a measure, a small markup change in that design's own presentation module is
+allowed; a shared component, Classic CSS, data, wording or placeholder change is not: stop and report first.
+
+### 16.2 ISSUE-398 design (header search on AFLW routes)
+
+- **Existing contract (verified in source):** `scope=aflw` on `/search` -> `aflwOnlySearch` (`src/db/queries/search.ts:804`: players 20, clubs 6; no
+  AFL rows, no NL answer, no `nl_search_log` row); `/api/search/autocomplete?...&scope=aflw` -> AFLW clubs and players only. `SearchDesign` already
+  renders the scoped states. Reused unchanged; no edit in `src/search/`, `src/db/`, `src/app/` or `SearchBox`.
+- **Change:** new client module `src/components/site-design/header-search-scope.tsx`, used by the three header forms. `inAflw(pathname)` adds
+  `<input type="hidden" name="scope" value="aflw">` and AFLW wording (label and placeholder name players and clubs only, no seasons, no questions).
+  AFL routes keep today's markup and text.
+- **(i) `/search?scope=aflw`:** only when `pathname === '/search'` the module reads `useSearchParams()` inside `<Suspense>`. `/search` is
+  `force-dynamic`, so the server HTML already carries the scope (it works without JavaScript) and no static route calls the hook (no client bailout,
+  route table unchanged). A missing or other `scope` value is the AFL search, as in `search/page.tsx`. Cost: the field remounts on a soft navigation to or
+  from `/search` (unsubmitted header text is dropped there only).
+- **(ii) Error and 404 frames:** route-level `notFound()` and the error boundary keep the URL, so `/aflw/...` is scoped wherever the pathname is known.
+  `/aflw/<unmatched>` is served from the static not-found page: scoped after hydration (its declared mismatch), unscoped without JavaScript. Stated limit.
+- **(iii) Client navigation** AFL -> AFLW -> AFL adds and removes the field; tested with the static and the live DOM; hydration errors 0.
+- **(iv) Suggestions:** the headers have none today; none are added. Suggestions are verified on the `/aflw` and `/search?scope=aflw` SearchBox.
+- **Verify per design:** submitted search from every AFLW route kind, from `/search?scope=aflw` and without JavaScript; results link to `/aflw/...`; empty
+  state; a name held in both competitions returns the AFLW identity and no AFL row; AFL pages still unscoped; new wording passes the placeholder rule at
+  360, 390, 760, 761, 834, 1440; Classic HTML unchanged. ISSUE-398 resolves only after this passes.
+
+### 16.3 Allowed files (extends section 3 item 6 for this change; compared with `220a5859`)
+
+`src/styles/designs/{footy-record,stats-desk,club-archive}.css`; `footy-record/FootyRecordHeader.tsx`, `stats-desk/TopChrome.tsx`,
+`club-archive/Header.tsx` (the form only); the new `header-search-scope.tsx`; only if CSS fails, `footy-record/pages/CoachesIndex.tsx` and
+`club-archive/pages/{venue-tables,hof-tables,VenuesIndex}.tsx`. Tests and kit tools as disclosed. Anything else stops the run.
+
+### 16.4 Comparison base, invalidation and re-capture
+
+- **Base:** the Classic readiness-tree build at `53a7bc7d` (same `src/` as DEV `220a5859`), `-cand-20261216T0525Z`; design bases `-{fr,sd,ca}-20261216T0530Z`.
+- **Declared Classic differences:** stylesheet bytes (3.6 (1)); the shared `app/layout-*.js` chunk (the shells live in it, P5-E1-LAYOUT precedent,
+  accepted by the owner's ISSUE-398 approval) and, if the bundler moves it, the shared chunk holding `inAflw`. HTML, computed styles, fonts, redirects, every other chunk: equal.
+- **Carry-forward proof for P1-P5 (R23):** normalised HTML of every non-AFLW instance equal between the old and new build of each design; the CSS diff reaches only the
+  16.1 page ids (scope test). Both hold -> all P1-P5 and `/about`, `/privacy` evidence outside 16.1 is retained. E11 (P5 pw-live) runs again per design.
+
+| Evidence | Ruling | Action |
+|---|---|---|
+| 16.1 routes, the named design | Invalidated | Re-captured at six widths, light and dark, full page, plus scroll start, mid, max where a table still scrolls; `ph` filter counts |
+| AFLW routes, all designs, header strip (wording changes, geometry must not) | Header strip invalidated; page body retained by proof | One top-of-page frame per AFLW route and of `/search?scope=aflw` (empty, results, no result) at six widths, light and dark; the counted P6 pass runs again and its frames are compared with the retained ones with the header search masked: equal -> body retained, unequal -> the frame is current and is viewed |
+| Classic | E1 in full, SC-1 | Run once at the final head |
+| R3 live-path, E7 loopback, E9, E10 | Re-run per design | Three design builds at the final head |
+
+Every new frame that is kept as evidence is viewed; then `coverage-manifest.cjs` runs again (current, superseded, retained; GAP 0).
+
+### 16.5 Stages
+
+| Step | Work | Gate |
+|---|---|---|
+| R0 | `afldb-reviewer` launch review of this section | No CRIT or HIGH; MED applied |
+| R1 | Baseline and injection pre-checks on the existing readiness builds (measure before code); then the code, tests and scope tests | Focused suite, typecheck, lint gate 338/43, allowlist guard |
+| R2 | One final head; builds cand, fr, sd, ca; E1, SC-1; captures; ISSUE-398 checks; E9, E11, R3 | Telemetry ledger = database, 0 untagged, health delta 0 |
+| R3v | Frames viewed; findings by measure; manifest GAP 0 | No open MED or above |
+| R4 | `afldb-closure`, then one `afldb-reviewer` end-gate over code and frames | Flag report; no open CRIT, HIGH, MED |
+| R5 | Push, PR, one guarded merge, verified backup, Classic DEV deploy, E7, smoke, health, tagged-row deletion, workspace archive and cleanup, rollback readiness (previous release `verify` PASS, no rollback run) | Section 10 gates |
+| R6 | S6c (E8) prepared on the new DEV release without any sign-in | Census read-only: admin 21 disabled |
+| R7 | `p6/OWNER-CHECKPOINT-S7b-<date>.md` with three regenerated packets, every exception on its own row; then stop | Owner |
