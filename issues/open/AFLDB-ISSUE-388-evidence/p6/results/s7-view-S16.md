@@ -1,0 +1,18 @@
+# S7 sweep viewer S16 (ISSUE-388 P6)
+
+- Viewer: S16. Folder: `reports/ui-evidence/2026-12-16-issue388-p6-s7/review/ca-360/` (Club Archive, 360 px, build 53a7bc7d, each design tile beside its Classic REF).
+- Sheets: ca-360-s041 .. ca-360-s078 (clubs-index 360 light .. records-father-son 360 dark).
+- Count viewed: 38 of 38. Unviewed: none.
+- Routes covered: clubs-index, coach-compare-compared, coach-dan-minogue, coaches-index, compare-modern, draft, draft-1986, grid-solved, hall-of-fame, home, honour-team-afl-vfl, match-16726-bv-full, matches-jack-dyer, ms-filtered, player-jack-dyer, players-default, privacy, qm-rows-geelong, record-most-goals, records-after-siren, records-coaches, records-family, records-father-son (light and dark each). All SWEEP (one instance, no states); privacy is a P6 route accepted in S4v.
+- Native crops (scratch `C:/Users/stuar/AppData/Local/Temp/claude/s/111845478551/scratchpad/s7-S16/`): coaches-a.png, hof-a.png, ms-dark.png, rc-dark.png, fs-light.png (all used to settle doubts: link colour of name cells, dark match-search inputs; none showed a defect).
+
+| id | grade | design | route | width | scheme | sheet#tile | what | classic-equal? |
+|---|---|---|---|---|---|---|---|---|
+| F-S7V-S16-1 | LOW | ca | /awards/hall-of-fame | 360 | light and dark | s056#53 [3/34] (also s057-s059 #54) | In the Legends table the pinned first column loses the row separator above alternate rows (rules at some rows start only from the second column), so row grouping looks ragged; crop `hof-a.png`. Content and data intact. | no (cosmetic CA row-height/border mismatch between pinned and scrolling cells) |
+| F-S7V-S16-2 | LOW | ca | /coaches, /records/*, /awards/*, /matches/[id] tables | 360 | light and dark | s044#43, s054#52..., s073-s078 | Wide tables (coaches index Games column, father-son Son column, family members, quarter-by-quarter) show identity plus one or two columns; the rest is behind a horizontal scroll inside the table region with only a clipped sliver as the cue. No page-level sideways scroll; first column stays visible. | classic-equal (Classic shows the same cut, with an edge shadow) |
+| F-S7V-S16-3 | INFO | ca | /privacy | 360 | light and dark | s069#69, s070#70 | Cookie table Purpose text runs to the region edge; scrolls. Already accepted in S4v (F-S4r-02 / ISSUE-389 family). | classic-equal |
+| F-S7V-S16-4 | INFO | classic REF | clubs-index, draft, grid-solved, ms-filtered, compare (dark) | 360 | dark | s041#38, s051#48, s054#52, s064#64 | Reference only: Classic dark renders white cards/inputs with near-invisible text. The CA design tiles are correct (dark surfaces, readable text). Not a design finding. | n/a (Classic only) |
+
+Not-recorded meaning checked: CA player page shows `not rec.` tiles and the footnote "not rec. means not recorded. A recorded zero is shown as 0", 0 stays 0 (Won-lost-drawn, Brownlow votes), `No medal` kept; hall-of-fame unknown years shown as an em dash in both designs. No men's/AFLW label issue, no clipped h1-h3, no overlap, no focus-ring evidence on these static frames, dark text readable on all CA tiles.
+
+VIEWED: ca-360-s041.png, ca-360-s042.png, ca-360-s043.png, ca-360-s044.png, ca-360-s045.png, ca-360-s046.png, ca-360-s047.png, ca-360-s048.png, ca-360-s049.png, ca-360-s050.png, ca-360-s051.png, ca-360-s052.png, ca-360-s053.png, ca-360-s054.png, ca-360-s055.png, ca-360-s056.png, ca-360-s057.png, ca-360-s058.png, ca-360-s059.png, ca-360-s060.png, ca-360-s061.png, ca-360-s062.png, ca-360-s063.png, ca-360-s064.png, ca-360-s065.png, ca-360-s066.png, ca-360-s067.png, ca-360-s068.png, ca-360-s069.png, ca-360-s070.png, ca-360-s071.png, ca-360-s072.png, ca-360-s073.png, ca-360-s074.png, ca-360-s075.png, ca-360-s076.png, ca-360-s077.png, ca-360-s078.png
