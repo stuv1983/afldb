@@ -4,6 +4,7 @@
 // ISSUE-388 P6 (execution plan 16.4): two loopback builds side by side in a browser. Measures and reports; fixes nothing.
 // usage: node pair-probe.cjs header|styles <repo> <new-url> <old-url> <out.json> [--widths 390,1440]
 // header  one instance per page id outside AFLW and /search: the hydrated [data-ds-header] outerHTML (useId values replaced) is equal, no hydration error on either side (carry-forward proof, part 2)
+// (properties are sorted by name: Chromium lists custom properties in no fixed order)
 // styles  the E1 set (p6e1, non-logging): every element of <body>, in document order, has the same tag, class and full computed style, light and dark (Classic candidate against base)
 const fs = require('node:fs'); const path = require('node:path'); const { createRequire } = require('node:module');
 const { pick } = require('./routes.cjs'); const { makeTarget, readEnv, betaCookie, gotoSettled, isLoggingSearch } = require('./lib-telemetry.cjs');
@@ -13,7 +14,7 @@ const isPage = (r) => !isLoggingSearch(r.path) && (r.expect === undefined || r.e
 const routes = mode === 'styles' ? pick('p6e1').filter(isPage) : (() => { const seen = new Set(); return pick('all-nolog').filter(isPage).filter((r) => !/^\/(aflw|search|beta|admin)(\/|\?|$)/.test(r.path)).filter((r) => { const k = r.pageId || r.name; if (seen.has(k)) return false; seen.add(k); return true; }); })();
 const inPage = (m) => {
   if (m === 'header') { const h = document.querySelector('[data-ds-header]'); return h ? [h.outerHTML.replace(/_[Rr]_[\w-]*_/g, 'ID')] : null; }
-  return [...document.body.querySelectorAll('*')].filter((e) => !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(e.tagName)).map((e) => { const s = getComputedStyle(e); let t = `${e.tagName}.${e.getAttribute('class') || ''}|`; for (const p of s) t += `${p}:${s.getPropertyValue(p)};`; return t; });
+  return [...document.body.querySelectorAll('*')].filter((e) => !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(e.tagName)).map((e) => { const s = getComputedStyle(e); let t = `${e.tagName}.${e.getAttribute('class') || ''}|`; for (const p of [...s].sort()) t += `${p}:${s.getPropertyValue(p)};`; return t; });
 };
 (async () => {
   const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test'); const browser = await chromium.launch(); const cookie = (u) => ({ name: 'afldb_beta', value: betaCookie(readEnv(path.join(repo, '.env')), 6 * 3600), url: u }); const rows = []; let bad = 0;
