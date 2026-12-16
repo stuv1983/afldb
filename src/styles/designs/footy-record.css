@@ -3182,6 +3182,9 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   min-width: 7.5rem;
   max-width: 9rem;
   font-weight: 600;
+  /* F-S6a-r3-01: the pinned cookie name wraps only between words (never inside `afldb_consent`), so the cell is at least as
+     wide as its longest name */
+  overflow-wrap: normal;
 }
 
 /* /aflw: the enquiry slip is /search's, so its phone rungs are too (field 17px, placeholder 12px at 480 and narrower, padding

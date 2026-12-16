@@ -1474,6 +1474,12 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const cells = sdRuleHits('footy-record', (s) => s === `${cookies} td`);
     expect(cells).toHaveLength(1);
     expect(cells[0].decls['white-space']).toBe('normal');
+    // F-S6a-r3-01: prose cells may break anywhere, the pinned cookie name only between words
+    expect(cells[0].decls['overflow-wrap']).toBe('anywhere');
+    const pin = sdRuleHits('footy-record', (s) => s === `${cookies} td[data-ds-pin]`);
+    expect(pin).toHaveLength(1);
+    expect(pin[0].media).toBeNull();
+    expect(pin[0].decls['overflow-wrap']).toBe('normal');
     // the shared rule this overrides is still max-content for every other Footy Record table
     const shared = sdRuleHits('footy-record', (s) => s === '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table');
     expect(shared.map((h) => h.decls['min-width'])).toContain('max-content');
