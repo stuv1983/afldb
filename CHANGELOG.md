@@ -15,12 +15,12 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-388 P6: design presentations of the AFLW pages, About, Privacy and the not-found and error pages (14-16 December 2026)
+### ISSUE-388 P6: design presentations of the AFLW pages, About, Privacy and the not-found and error pages (14-16 December 2026; PR #71 merged as `220a5859`, deployed to DEV)
 
 - `/aflw` and its nine child routes (clubs, club detail, seasons, season detail, match, players, player detail, match search, venues), `/about` and `/privacy` now have Footy Record, Stats Desk and Club Archive presentations. The not-found and error pages take each design's frame through CSS only; `src/app/error.tsx` and `src/app/not-found.tsx` are unchanged.
   - AFLW pages keep AFLW's own data and labels. Each design's navigation switches to the AFLW sections on these routes, and no men's competition label or primitive appears in the page body.
   - The 38 nullable AFLW fields keep Classic's meaning in every design: not-recorded cells stay not recorded (never 0), 0 stays 0, signed values keep their minus sign, and the scorer column stays omitted after 2021. Seasons are labelled from their season key (for example `2022 (Season 7)`).
-  - Wide tables scroll inside a focusable region with the row's identity pinned at 360 px and wider, with a visible pinned edge (3:1 or more) in light and dark. On Stats Desk team sheets the player name, not the jumper number, is pinned. The Footy Record cookie table on `/privacy` wraps its descriptions.
+  - Wide tables scroll inside a focusable region with the row's identity pinned at 360 px and wider, with a visible pinned edge (3:1 or more) in light and dark. On Stats Desk team sheets the player name, not the jumper number, is pinned. The Footy Record cookie table on `/privacy` wraps its descriptions and never breaks a cookie name mid-word.
   - Search placeholders on these pages keep at least 12 px text and 4 px clearance, including beside the browser's clear button.
 - Classic is unchanged apart from declared differences: `/about` and `/privacy` now choose a design (owner-approved; they stay statically generated and their Classic HTML is byte-identical), and the design stylesheet files grew (Classic pages link no new stylesheet). Classic HTML of the baseline routes and of every AFLW, About and Privacy instance checked is identical to `main` before P6.
 - Unchanged and tracked separately: the design header search box still searches the men's competition on AFLW pages (ISSUE-398); "Try again" on the error page re-renders without recovering, in Classic too (ISSUE-399); a missing AFLW club name prints `null` (ISSUE-400); a stored dark theme is not applied on error and not-found pages (ISSUE-401).
