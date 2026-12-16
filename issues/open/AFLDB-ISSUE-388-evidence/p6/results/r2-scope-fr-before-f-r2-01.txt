@@ -1,0 +1,44 @@
+FAIL fr aflw-player-404 360 light server HTML scope null
+FAIL fr aflw-club-404 360 light server HTML scope null
+FAIL fr search-aflw-results 360 light server HTML scope false
+FAIL fr aflw-player-404 390 light server HTML scope null
+FAIL fr aflw-club-404 390 light server HTML scope null
+FAIL fr search-aflw-results 390 light server HTML scope false
+FAIL fr aflw-player-404 760 light server HTML scope null
+FAIL fr aflw-club-404 760 light server HTML scope null
+FAIL fr search-aflw-results 760 light server HTML scope false
+FAIL fr aflw-player-404 761 light server HTML scope null
+FAIL fr aflw-club-404 761 light server HTML scope null
+FAIL fr search-aflw-results 761 light server HTML scope false
+FAIL fr aflw-player-404 834 light server HTML scope null
+FAIL fr aflw-club-404 834 light server HTML scope null
+FAIL fr search-aflw-results 834 light server HTML scope false
+FAIL fr aflw-player-404 1440 light server HTML scope null
+FAIL fr aflw-club-404 1440 light server HTML scope null
+FAIL fr search-aflw-results 1440 light server HTML scope false
+FAIL fr aflw-player-404 360 dark server HTML scope null
+FAIL fr aflw-club-404 360 dark server HTML scope null
+FAIL fr search-aflw-results 360 dark server HTML scope false
+FAIL fr aflw-player-404 390 dark server HTML scope null
+FAIL fr aflw-club-404 390 dark server HTML scope null
+FAIL fr search-aflw-results 390 dark server HTML scope false
+FAIL fr aflw-player-404 760 dark server HTML scope null
+FAIL fr aflw-club-404 760 dark server HTML scope null
+FAIL fr search-aflw-results 760 dark server HTML scope false
+FAIL fr aflw-player-404 761 dark server HTML scope null
+FAIL fr aflw-club-404 761 dark server HTML scope null
+FAIL fr search-aflw-results 761 dark server HTML scope false
+FAIL fr aflw-player-404 834 dark server HTML scope null
+FAIL fr aflw-club-404 834 dark server HTML scope null
+FAIL fr search-aflw-results 834 dark server HTML scope false
+page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:3893/", waiting until "networkidle"
+
+    at gotoSettled (/mnt/ssd/afldb-i388-p6-kit/lib-telemetry.cjs:192:27)
+    at /mnt/ssd/afldb-i388-p6-kit/header-scope.cjs:47:68 {
+  log: [
+    '  - navigating to "http://127.0.0.1:3893/", waiting until "networkidle"'
+  ],
+  name: 'TimeoutError'
+}
