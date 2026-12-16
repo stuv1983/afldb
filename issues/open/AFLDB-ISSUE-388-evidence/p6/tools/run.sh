@@ -12,7 +12,7 @@
 # Phases (S4a: no admin needed; S4b: admin 21 only, after the owner reactivates it and the main session says so):
 #   S4a  serve | serve-designs | serve-four [cand|fr|sd|ca] | stop | routes | html [group] [--self | <previous html-compare.json>] | e1mid <label> | sdcheck
 #        | pw-classic | pw-live <fr|sd|ca> [--consent-unanswered] | pw-live-p6 <fr|sd|ca> [--consent-unanswered] | fault <base|cand|fr|sd|ca> | fault-compare <fr|sd|ca>
-#        | ph <fr|sd|ca> [extra ph-probe flags] | pw-profile <fr|sd|ca> | pw-404 <fr|sd|ca> | body | seo | frfit | overflow <fr|sd|ca|cand>
+#        | ph <fr|sd|ca> [extra ph-probe flags] | sweep <fr|sd|ca|cand> [--routes=a,b] [--widths=..] [--schemes=..] | pw-profile <fr|sd|ca> | pw-404 <fr|sd|ca> | body | seo | frfit | overflow <fr|sd|ca|cand>
 #        | styles <baseline-computed-style.json> | css-bytes | classic-font-check | search-count [--since <iso>] | search-check | search-delete <n> | ledger
 #   S4b  census <label> | reset | isr | pw-preview | pw-signout | after-window | revoke | abort | shred
 #        census labels: after-reactivation | before-reset | after-reset | after-revoke | after-deactivation | any other label (print only)
@@ -33,6 +33,10 @@
 # `ph <d>` runs ph-probe (--mode served) over `routes.cjs ph-routes p6` for the SearchBox and TableFilters placeholders (E9; no logging load). Nothing here reaches a database but the servers' own reads.
 # P6 S6a (16 Dec 2026): `ph` waits for the COMPLETED typewriter string before the `before__` frame and measures it (f.completed), and asserts the filter-field count on the default matrix: --expect-filter 80 (fr), 64 (sd), 64 (ca)
 # (exit 5 on a mismatch or a non-PASS filter field; exit 4 on a completed-string FAIL). A fresh per-string measure is `ph-probe.cjs --mode completed --routes <list> --widths <list>` (see its header); it is not a run.sh phase.
+# P6 S7 (16 Dec 2026, brief 110): `sweep <fr|sd|ca|cand>` runs tools/sweep-p6.cjs, the whole-site readiness sweep of ONE build (cand = the Classic candidate on :3891): every manifest route (one instance each) x widths 360,390,760,761,834,1440 x
+# stored light and dark, probes overflow / placeholder (completed string) / pinned identity / focus / hydration, frames at 360, 390 and 1440. No logging load (the /search?q= states are excluded by the tool). It writes
+# $OUT/sweep-<d>/sweep-<d>.json, sweep-<d>.txt and images/, and the console log $OUT/sweep-<d>.log. The ONE optional extra argument narrows a re-run (`--routes=a,b`, `--widths=360,390`, `--schemes=light`; env AFLDB_SWEEP_ROUTES / _WIDTHS / _SCHEMES
+# also work); the caller's page-load budget is AFLDB_SWEEP_PLANNED_LOADS (a plan over +10% of it is refused; unset = a printed warning). `node sweep-p6.cjs --list --design <d>` prints the route -> instance table without a browser or a server.
 # P5: the P5 passes are gated by AFLDB_E2E_P5=1 (exported with the earlier gates) and titled `[p5:<design>] ...` and `[p5:classic] ...`; the pw-live filter is
 # `\[p[45]:` and the pw-classic filter `\[p[2345]:classic`; PW_GREP / PW_GREP_CLASSIC / PW_GREP_PROFILE override them. AFLDB_E2E_TELEMETRY_DIR,
 # AFLDB_E2E_PASS_ID and AFLDB_E2E_PLANNED_LOADS carry the telemetry controls to the capture spec. The kit dir is passed as AFLDB_KIT_DIR (probe-overflow's in-page probe).
@@ -234,6 +238,10 @@ case "$PHASE" in
     # P6 S6a (16 Dec 2026): the default served matrix asserts its expected filter-field count (fr 80, sd 64, ca 64; S6a review item 7). A narrowed run (an extra flag, or AFLDB_PH_WIDTHS / AFLDB_PH_ROUTES / AFLDB_PH_MODE) measures a different set, so it asserts nothing.
     declare -A PHX=( [fr]=80 [sd]=64 [ca]=64 ); PHE="${PHX[$d]:?}"; { [ -z "$FLAG" ] && [ -z "${AFLDB_PH_WIDTHS:-}${AFLDB_PH_ROUTES:-}${AFLDB_PH_MODE:-}" ]; } || PHE=""
     node "$K/ph-probe.cjs" "$W/repo" "http://127.0.0.1:${PORT[$d]}" "$OUT/ph-$d" --mode served --design "${DESIGN[$d]}" --build "$d" --shots "$OUT/ph-$d/shots" --routes "$(node "$K/routes.cjs" ph-routes p6)" ${PHE:+--expect-filter="$PHE"} ${FLAG:+"$FLAG"} 2>&1 | tee "$OUT/ph-$d.txt" ;;
+  sweep) d="${ARG:?sweep takes fr, sd, ca or cand}"   # S7 whole-site readiness sweep (one build per invocation; P6-I-9, E3, E9); measures and reports, fixes nothing
+    if [ "$d" = cand ]; then swport="$PC"; swrepo="$C/repo"; swdesign=cand; else swport="${PORT[$d]:?sweep takes fr, sd, ca or cand}"; swrepo="${WS[$d]}/repo"; swdesign="$d"; fi
+    mkdir -p "$OUT/sweep-$d"
+    node "$K/sweep-p6.cjs" "$swrepo" "http://127.0.0.1:$swport" "$OUT/sweep-$d" --design "$swdesign" --label "$d" ${FLAG:+"$FLAG"} 2>&1 | tee "$OUT/sweep-$d.log" ;;
   pw-profile) d="$ARG"; W="${WS[$d]:?pw-profile needs fr, sd or ca}"   # the P4 profile states and recaptures kept for the P5 re-run: the P4 profile tests (frames, stored light and dark, and the Brownlow-cell assertion)
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (the profile Brownlow assertion needs the Classic p4 section)"; exit 4; }
     PW_ROUTES=p4-profile PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-profile-$d" "$W/repo" AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
