@@ -479,7 +479,8 @@ allowed; a shared component, Classic CSS, data, wording or placeholder change is
 - **Change:** new client module `src/components/site-design/header-search-scope.tsx`, used by the three header forms. `inAflw(pathname)` adds
   `<input type="hidden" name="scope" value="aflw">` and AFLW wording (label and placeholder name players and clubs only, no seasons, no questions).
   AFL routes keep today's markup and text.
-- **(i) `/search?scope=aflw`:** only when `pathname === '/search'` the module reads `useSearchParams()` inside `<Suspense>`. `/search` is
+- **(i) `/search?scope=aflw`:** only when `pathname === '/search'` the module reads `useSearchParams()`, **with no `<Suspense>`** (R2 finding F-R2-01 MED, fixed: with one, React
+  streamed the AFL fallback first on a result page over 12,800 bytes, so a reader without JavaScript got the AFL form). `/search` is
   `force-dynamic`, so the server HTML already carries the scope (it works without JavaScript) and no static route calls the hook (no client bailout,
   route table unchanged). A missing or other `scope` value is the AFL search, as in `search/page.tsx`. Cost: the field remounts on a soft navigation to or
   from `/search` (unsubmitted header text is dropped there only).
@@ -515,7 +516,7 @@ allowed; a shared component, Classic CSS, data, wording or placeholder change is
 | Evidence | Ruling | Action |
 |---|---|---|
 | 16.1 routes, the named design | Invalidated | Re-captured at six widths, light and dark, full page, plus scroll start, mid, max where a table still scrolls; `ph` filter counts |
-| `/search`, all states, all designs | Header strip invalidated (Suspense markers); body retained by the masked comparison | Top-of-page frame at six widths, light and dark |
+| `/search`, all states, all designs | Header strip re-captured; body retained by the masked comparison | Top-of-page frame at six widths, light and dark |
 | AFLW routes, all designs, header strip (wording changes, geometry must not: same header box under both wordings) | Header strip invalidated; page body retained by proof | One top-of-page frame per AFLW route and of `/search?scope=aflw` (empty, results, no result) at six widths, light and dark; the counted P6 pass runs again and its frames are compared with the retained ones with the header search masked: equal -> body retained, unequal -> the frame is current and is viewed |
 | Classic | E1 in full, SC-1 | Run once at the final head |
 | R3 live-path, E7 loopback, E9, E10 | Re-run per design | Three design builds at the final head |
@@ -527,7 +528,7 @@ Every new frame that is kept as evidence is viewed; then `coverage-manifest.cjs`
 | Step | Work | Gate |
 |---|---|---|
 | R0 | `afldb-reviewer` launch review of this section | No CRIT or HIGH; MED applied |
-| R1 | Baseline and injection pre-checks on the existing readiness builds (measure before code); then the code and tests: `site-design.test.ts:2941` exempts `header-search-scope.tsx` from the `useSearchParams`/`searchParams` tokens only, with cases for one hook call, `<Suspense>`, `/search` only, no `@/db/`, `@/search/`, `next/headers` import; the markup pin, the invariant and the scope test above | Focused suite, typecheck, lint gate 338/43, allowlist guard |
+| R1 | Baseline and injection pre-checks on the existing readiness builds (measure before code); then the code and tests: `site-design.test.ts:2941` exempts `header-search-scope.tsx` from the `useSearchParams`/`searchParams` tokens only, with cases for one hook call, no `<Suspense>`, `/search` only, no `@/db/`, `@/search/`, `next/headers` import; the markup pin, the invariant and the scope test above | Focused suite, typecheck, lint gate 338/43, allowlist guard |
 | R2 | One final head; builds cand, fr, sd, ca; E1, SC-1; captures; ISSUE-398 checks; E9, E11, R3 | Telemetry ledger = database, 0 untagged, health delta 0 |
 | R3v | Frames viewed; findings by measure; manifest GAP 0 | No open MED or above |
 | R4 | `afldb-closure`, then one `afldb-reviewer` end-gate over code and frames | Flag report; no open CRIT, HIGH, MED |

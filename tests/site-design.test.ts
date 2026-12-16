@@ -3508,10 +3508,12 @@ describe('design header search scope (AFLDB-ISSUE-398)', () => {
     }
   });
 
-  it('the scope module reads the query string once, inside Suspense, and reaches nothing else', () => {
+  it('the scope module reads the query string once, without a Suspense boundary, and reaches nothing else', () => {
     const src = p2Strip(sdRead(HEADER_SCOPE_FILE));
     expect(src.match(/useSearchParams\(/g)).toHaveLength(1);
-    expect(src).toMatch(/<Suspense fallback=\{form\(false\)\}>/);
+    // A boundary would stream the AFL form first on a large result page (React outlines it), so none, and /search stays dynamic.
+    expect(src).not.toContain('Suspense');
+    expect(sdRead('src/app/search/page.tsx')).toContain("export const dynamic = 'force-dynamic'");
     expect([...src.matchAll(/from '([^']+)'/g)].map((m) => m[1]).sort()).toEqual(['next/navigation', 'react']);
     expect(src).not.toMatch(/fetch\(|@\/db\/|@\/search\//);
   });

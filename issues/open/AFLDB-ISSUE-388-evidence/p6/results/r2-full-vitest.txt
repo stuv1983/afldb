@@ -1,0 +1,7 @@
+# ISSUE-388 P6 R2: full DB-free `npx vitest run` on the Windows workstation at 3fb37000 (17 Dec 2026, orchestrator 9)
+Test files: 113 failed | 207 passed | 2 skipped (322). Tests: 92 failed | 14037 passed | 233 skipped. Errors: 1. Two runs, same counts.
+Failing set = the P3/P4 environmental baseline (p4/results/e2-full-vitest.txt): 101 integration files refuse without a test database address, plus the 11 tooling suites named there
+(Python or workstation environment) and the one source-map parse error. No test of src/, the designs, search or settings fails.
+Focused list (plan section 4, 6 files): 2148/2148. Typecheck clean. Lint gate 338/43 (baseline).
+Failing tests by file: after-siren-normalisation 30, b1a-successor-lib 2, brownlow-season-artefact 15, draftguru-acquisition 2, father-son-reconciliation 11, fitzroy-core-import 4, height-reconciliation 10,
+prune-not-found 4, reference-data 2, sibling-reconciliation 12 (coach-reconciliation fails at load).
