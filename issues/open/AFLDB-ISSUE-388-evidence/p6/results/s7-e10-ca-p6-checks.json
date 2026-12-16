@@ -1,0 +1,76 @@
+{
+  "e10": {
+    "/beta": {
+      "light": {
+        "body|background-color": "rgb(255, 255, 255)",
+        "body|color": "rgb(17, 17, 17)",
+        "body|font-family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "body|font-size": "13px",
+        "h1|font-size": "32px",
+        "h1|font-family": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif",
+        "h1|color": "rgb(17, 17, 17)",
+        "a|color": "rgb(243, 239, 230)",
+        "a|text-decoration-line": "none",
+        "button|background-color": "rgba(0, 0, 0, 0)",
+        "button|color": "rgb(102, 102, 102)",
+        "button|border-top-left-radius": "0px",
+        "input|background-color": "rgba(0, 0, 0, 0)",
+        "input|color": "rgb(0, 0, 0)",
+        "input|border-top-color": "rgb(0, 0, 0)"
+      },
+      "dark": {
+        "body|background-color": "rgb(0, 0, 0)",
+        "body|color": "rgb(238, 238, 238)",
+        "body|font-family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "body|font-size": "13px",
+        "h1|font-size": "32px",
+        "h1|font-family": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif",
+        "h1|color": "rgb(238, 238, 238)",
+        "a|color": "rgb(17, 18, 20)",
+        "a|text-decoration-line": "none",
+        "button|background-color": "rgba(0, 0, 0, 0)",
+        "button|color": "rgb(136, 136, 136)",
+        "button|border-top-left-radius": "0px",
+        "input|background-color": "rgba(0, 0, 0, 0)",
+        "input|color": "rgb(255, 255, 255)",
+        "input|border-top-color": "rgb(255, 255, 255)"
+      }
+    },
+    "/admin/login": {
+      "light": {
+        "body|background-color": "rgb(255, 255, 255)",
+        "body|color": "rgb(17, 17, 17)",
+        "body|font-family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "body|font-size": "13px",
+        "h1|font-size": "32px",
+        "h1|font-family": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif",
+        "h1|color": "rgb(17, 17, 17)",
+        "a|color": "rgb(243, 239, 230)",
+        "a|text-decoration-line": "none",
+        "button|background-color": "rgba(0, 0, 0, 0)",
+        "button|color": "rgb(102, 102, 102)",
+        "button|border-top-left-radius": "0px",
+        "input|background-color": "rgba(0, 0, 0, 0)",
+        "input|color": "rgb(0, 0, 0)",
+        "input|border-top-color": "rgb(0, 0, 0)"
+      },
+      "dark": {
+        "body|background-color": "rgb(0, 0, 0)",
+        "body|color": "rgb(238, 238, 238)",
+        "body|font-family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "body|font-size": "13px",
+        "h1|font-size": "32px",
+        "h1|font-family": "Newsreader, \"Newsreader Fallback\", Georgia, \"Times New Roman\", serif",
+        "h1|color": "rgb(238, 238, 238)",
+        "a|color": "rgb(17, 18, 20)",
+        "a|text-decoration-line": "none",
+        "button|background-color": "rgba(0, 0, 0, 0)",
+        "button|color": "rgb(136, 136, 136)",
+        "button|border-top-left-radius": "0px",
+        "input|background-color": "rgba(0, 0, 0, 0)",
+        "input|color": "rgb(255, 255, 255)",
+        "input|border-top-color": "rgb(255, 255, 255)"
+      }
+    }
+  }
+}

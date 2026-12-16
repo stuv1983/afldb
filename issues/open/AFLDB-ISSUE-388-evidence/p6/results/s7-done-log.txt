@@ -1,0 +1,77 @@
+before-count EXIT=0
+before-ledger EXIT=0
+serve-fr-shake EXIT=0
+shake-fr EXIT=3
+stop-fr-shake EXIT=0
+SHAKE-DONE
+--- shake rerun (env narrowing; run.sh passes one extra arg)
+serve-fr-shake EXIT=0
+shake-fr EXIT=0
+stop-fr-shake EXIT=0
+SHAKE-DONE
+serve-cand EXIT=0
+serve-fr EXIT=0
+serve-sd EXIT=0
+sweep-sd EXIT=0
+sweep-fr EXIT=0
+sweep-cand EXIT=0
+stop-cand EXIT=0
+stop-fr EXIT=0
+stop-sd EXIT=0
+after-count-a EXIT=0
+after-ledger-a EXIT=0
+CHAIN-A-DONE
+serve-ca EXIT=0
+serve-sd-b EXIT=0
+first-paint-fp1 EXIT=0
+first-paint-fp2 EXIT=0
+first-paint-fp3 EXIT=0
+e10-sd EXIT=0
+fault-sd EXIT=0
+e10-sd run1 had an empty BUILD_ID/env (my path error); re-run follows
+e10-sd-rerun EXIT=0
+sweep-ca EXIT=0
+stop-sd-b EXIT=0
+stop-ca EXIT=0
+after-count-b EXIT=0
+after-ledger-b EXIT=0
+CHAIN-B-DONE
+serve-four-cand EXIT=0
+sdcheck-cand EXIT=0
+stop-four-cand EXIT=0
+serve-four-fr EXIT=0
+sdcheck-fr EXIT=0
+stop-four-fr EXIT=0
+serve-four-sd EXIT=0
+sdcheck-sd EXIT=0
+stop-four-sd EXIT=0
+serve-four-ca EXIT=0
+sdcheck-ca EXIT=0
+stop-four-ca EXIT=0
+CHAIN-C-DONE
+serve-cand-d EXIT=0
+serve-base-d EXIT=0
+aflw-cache-cand EXIT=0
+serve-fr-d EXIT=0
+body-fr EXIT=1
+seo-fr EXIT=1
+aflw-cache-fr EXIT=0
+e10-fr EXIT=0
+stop-fr-d EXIT=0
+serve-sd-d EXIT=0
+body-sd EXIT=1
+seo-sd EXIT=1
+aflw-cache-sd EXIT=0
+stop-sd-d EXIT=0
+serve-ca-d EXIT=0
+body-ca EXIT=1
+seo-ca EXIT=1
+aflw-cache-ca EXIT=0
+e10-ca EXIT=0
+stop-ca-d EXIT=0
+stop-base-d EXIT=0
+stop-cand-d EXIT=0
+after-count-cd EXIT=0
+after-ledger-cd EXIT=0
+CHAIN-D-DONE
+MASTER-DONE

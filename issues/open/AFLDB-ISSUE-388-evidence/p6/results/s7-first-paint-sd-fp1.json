@@ -1,0 +1,544 @@
+{
+ "tool": "first-paint-p6",
+ "design": "stats-desk",
+ "label": "sd",
+ "startedAt": "2026-12-16T08:57:37.213Z",
+ "widths": [
+  360,
+  390,
+  760
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "routes": [
+  {
+   "name": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "expect": 200
+  }
+ ],
+ "frames": [
+  {
+   "route": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "width": 360,
+   "height": 780,
+   "scheme": "light",
+   "status": 200,
+   "image": "sd-aflw-match-2017-gf__360x780__light__first-paint.png",
+   "errors": [],
+   "siteDesign": "stats-desk",
+   "pageId": "aflw-match",
+   "theme": "light",
+   "title": "Brisbane v Kuwarna — 2017 AFLW Match | AFLDB",
+   "h1": "Brisbane v Kuwarna",
+   "hydrated": true,
+   "toggleCount": 2,
+   "expanded": [
+    {
+     "tag": "button",
+     "toggle": "rail",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-rail",
+     "rendered": false,
+     "cls": "ds-sd-bar-button ds-sd-rail-toggle"
+    },
+    {
+     "tag": "button",
+     "toggle": "more",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-more",
+     "rendered": true,
+     "cls": "ds-sd-tab ds-sd-tab-more"
+    }
+   ],
+   "panels": [
+    {
+     "panel": "rail",
+     "id": "ds-sd-rail",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "panel": "more",
+     "id": "ds-sd-more",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "activeTag": "body",
+   "scroll": {
+    "x": 0,
+    "y": 0
+   },
+   "overflow": {
+    "htmlSW": 360,
+    "htmlCW": 360,
+    "bodySW": 360,
+    "bodyCW": 360,
+    "innerWidth": 360
+   },
+   "navExpandedCount": 2,
+   "navExpandedAllFalse": true,
+   "anyExpandedTrue": false,
+   "panelsAllClosed": true,
+   "overflowOk": true,
+   "themeOk": true,
+   "noScrollNoFocus": true,
+   "pass": true
+  },
+  {
+   "route": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "width": 360,
+   "height": 780,
+   "scheme": "dark",
+   "status": 200,
+   "image": "sd-aflw-match-2017-gf__360x780__dark__first-paint.png",
+   "errors": [],
+   "siteDesign": "stats-desk",
+   "pageId": "aflw-match",
+   "theme": "dark",
+   "title": "Brisbane v Kuwarna — 2017 AFLW Match | AFLDB",
+   "h1": "Brisbane v Kuwarna",
+   "hydrated": true,
+   "toggleCount": 2,
+   "expanded": [
+    {
+     "tag": "button",
+     "toggle": "rail",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-rail",
+     "rendered": false,
+     "cls": "ds-sd-bar-button ds-sd-rail-toggle"
+    },
+    {
+     "tag": "button",
+     "toggle": "more",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-more",
+     "rendered": true,
+     "cls": "ds-sd-tab ds-sd-tab-more"
+    }
+   ],
+   "panels": [
+    {
+     "panel": "rail",
+     "id": "ds-sd-rail",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "panel": "more",
+     "id": "ds-sd-more",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "activeTag": "body",
+   "scroll": {
+    "x": 0,
+    "y": 0
+   },
+   "overflow": {
+    "htmlSW": 360,
+    "htmlCW": 360,
+    "bodySW": 360,
+    "bodyCW": 360,
+    "innerWidth": 360
+   },
+   "navExpandedCount": 2,
+   "navExpandedAllFalse": true,
+   "anyExpandedTrue": false,
+   "panelsAllClosed": true,
+   "overflowOk": true,
+   "themeOk": true,
+   "noScrollNoFocus": true,
+   "pass": true
+  },
+  {
+   "route": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "width": 390,
+   "height": 844,
+   "scheme": "light",
+   "status": 200,
+   "image": "sd-aflw-match-2017-gf__390x844__light__first-paint.png",
+   "errors": [],
+   "siteDesign": "stats-desk",
+   "pageId": "aflw-match",
+   "theme": "light",
+   "title": "Brisbane v Kuwarna — 2017 AFLW Match | AFLDB",
+   "h1": "Brisbane v Kuwarna",
+   "hydrated": true,
+   "toggleCount": 2,
+   "expanded": [
+    {
+     "tag": "button",
+     "toggle": "rail",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-rail",
+     "rendered": false,
+     "cls": "ds-sd-bar-button ds-sd-rail-toggle"
+    },
+    {
+     "tag": "button",
+     "toggle": "more",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-more",
+     "rendered": true,
+     "cls": "ds-sd-tab ds-sd-tab-more"
+    }
+   ],
+   "panels": [
+    {
+     "panel": "rail",
+     "id": "ds-sd-rail",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "panel": "more",
+     "id": "ds-sd-more",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "activeTag": "body",
+   "scroll": {
+    "x": 0,
+    "y": 0
+   },
+   "overflow": {
+    "htmlSW": 390,
+    "htmlCW": 390,
+    "bodySW": 390,
+    "bodyCW": 390,
+    "innerWidth": 390
+   },
+   "navExpandedCount": 2,
+   "navExpandedAllFalse": true,
+   "anyExpandedTrue": false,
+   "panelsAllClosed": true,
+   "overflowOk": true,
+   "themeOk": true,
+   "noScrollNoFocus": true,
+   "pass": true
+  },
+  {
+   "route": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "width": 390,
+   "height": 844,
+   "scheme": "dark",
+   "status": 200,
+   "image": "sd-aflw-match-2017-gf__390x844__dark__first-paint.png",
+   "errors": [],
+   "siteDesign": "stats-desk",
+   "pageId": "aflw-match",
+   "theme": "dark",
+   "title": "Brisbane v Kuwarna — 2017 AFLW Match | AFLDB",
+   "h1": "Brisbane v Kuwarna",
+   "hydrated": true,
+   "toggleCount": 2,
+   "expanded": [
+    {
+     "tag": "button",
+     "toggle": "rail",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-rail",
+     "rendered": false,
+     "cls": "ds-sd-bar-button ds-sd-rail-toggle"
+    },
+    {
+     "tag": "button",
+     "toggle": "more",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-more",
+     "rendered": true,
+     "cls": "ds-sd-tab ds-sd-tab-more"
+    }
+   ],
+   "panels": [
+    {
+     "panel": "rail",
+     "id": "ds-sd-rail",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "panel": "more",
+     "id": "ds-sd-more",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "activeTag": "body",
+   "scroll": {
+    "x": 0,
+    "y": 0
+   },
+   "overflow": {
+    "htmlSW": 390,
+    "htmlCW": 390,
+    "bodySW": 390,
+    "bodyCW": 390,
+    "innerWidth": 390
+   },
+   "navExpandedCount": 2,
+   "navExpandedAllFalse": true,
+   "anyExpandedTrue": false,
+   "panelsAllClosed": true,
+   "overflowOk": true,
+   "themeOk": true,
+   "noScrollNoFocus": true,
+   "pass": true
+  },
+  {
+   "route": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "width": 760,
+   "height": 1112,
+   "scheme": "light",
+   "status": 200,
+   "image": "sd-aflw-match-2017-gf__760x1112__light__first-paint.png",
+   "errors": [],
+   "siteDesign": "stats-desk",
+   "pageId": "aflw-match",
+   "theme": "light",
+   "title": "Brisbane v Kuwarna — 2017 AFLW Match | AFLDB",
+   "h1": "Brisbane v Kuwarna",
+   "hydrated": true,
+   "toggleCount": 2,
+   "expanded": [
+    {
+     "tag": "button",
+     "toggle": "rail",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-rail",
+     "rendered": false,
+     "cls": "ds-sd-bar-button ds-sd-rail-toggle"
+    },
+    {
+     "tag": "button",
+     "toggle": "more",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-more",
+     "rendered": true,
+     "cls": "ds-sd-tab ds-sd-tab-more"
+    }
+   ],
+   "panels": [
+    {
+     "panel": "rail",
+     "id": "ds-sd-rail",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "panel": "more",
+     "id": "ds-sd-more",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "activeTag": "body",
+   "scroll": {
+    "x": 0,
+    "y": 0
+   },
+   "overflow": {
+    "htmlSW": 760,
+    "htmlCW": 760,
+    "bodySW": 760,
+    "bodyCW": 760,
+    "innerWidth": 760
+   },
+   "navExpandedCount": 2,
+   "navExpandedAllFalse": true,
+   "anyExpandedTrue": false,
+   "panelsAllClosed": true,
+   "overflowOk": true,
+   "themeOk": true,
+   "noScrollNoFocus": true,
+   "pass": true
+  },
+  {
+   "route": "aflw-match-2017-gf",
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "width": 760,
+   "height": 1112,
+   "scheme": "dark",
+   "status": 200,
+   "image": "sd-aflw-match-2017-gf__760x1112__dark__first-paint.png",
+   "errors": [],
+   "siteDesign": "stats-desk",
+   "pageId": "aflw-match",
+   "theme": "dark",
+   "title": "Brisbane v Kuwarna — 2017 AFLW Match | AFLDB",
+   "h1": "Brisbane v Kuwarna",
+   "hydrated": true,
+   "toggleCount": 2,
+   "expanded": [
+    {
+     "tag": "button",
+     "toggle": "rail",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-rail",
+     "rendered": false,
+     "cls": "ds-sd-bar-button ds-sd-rail-toggle"
+    },
+    {
+     "tag": "button",
+     "toggle": "more",
+     "role": null,
+     "inNav": true,
+     "expanded": "false",
+     "controls": "ds-sd-more",
+     "rendered": true,
+     "cls": "ds-sd-tab ds-sd-tab-more"
+    }
+   ],
+   "panels": [
+    {
+     "panel": "rail",
+     "id": "ds-sd-rail",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    },
+    {
+     "panel": "more",
+     "id": "ds-sd-more",
+     "hiddenAttr": true,
+     "display": "none",
+     "rendered": false,
+     "checkVisibility": false,
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "activeTag": "body",
+   "scroll": {
+    "x": 0,
+    "y": 0
+   },
+   "overflow": {
+    "htmlSW": 760,
+    "htmlCW": 760,
+    "bodySW": 760,
+    "bodyCW": 760,
+    "innerWidth": 760
+   },
+   "navExpandedCount": 2,
+   "navExpandedAllFalse": true,
+   "anyExpandedTrue": false,
+   "panelsAllClosed": true,
+   "overflowOk": true,
+   "themeOk": true,
+   "noScrollNoFocus": true,
+   "pass": true
+  }
+ ],
+ "images": [
+  "sd-aflw-match-2017-gf__360x780__light__first-paint.png",
+  "sd-aflw-match-2017-gf__360x780__dark__first-paint.png",
+  "sd-aflw-match-2017-gf__390x844__light__first-paint.png",
+  "sd-aflw-match-2017-gf__390x844__dark__first-paint.png",
+  "sd-aflw-match-2017-gf__760x1112__light__first-paint.png",
+  "sd-aflw-match-2017-gf__760x1112__dark__first-paint.png"
+ ],
+ "finishedAt": "2026-12-16T08:57:50.726Z",
+ "telemetry": {
+  "cls": "loopback",
+  "port": "3894",
+  "build": "sd",
+  "tool": "first-paint-p6",
+  "passId": "s7-first-paint-fp1",
+  "planned": 0,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 0,
+  "autocomplete": 0,
+  "rscPrefetch": 0
+ },
+ "fatal": null,
+ "summary": {
+  "frames": 6,
+  "pass": 6,
+  "fail": 0,
+  "navAllClosed": true,
+  "overflowFailures": 0,
+  "loggingLoads": 0,
+  "autocomplete": 0
+ }
+}

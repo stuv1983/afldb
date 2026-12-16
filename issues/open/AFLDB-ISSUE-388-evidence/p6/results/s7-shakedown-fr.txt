@@ -1,0 +1,8 @@
+sweep-p6 footy-record (fr) 2026-12-16T07:57:08.312Z -> 2026-12-16T07:57:13.373Z
+routes 1/50 manifest keys; widths 360; schemes light; loads 1/1; frames 1/1
+NOT SWEPT /advanced-search: redirect-only: it permanentRedirects to /players (no body, no page branch; P5-I-2), so its target is swept as /players
+EXCLUDED /search?q=<2+ characters> (every NL state: no-results, unanswerable, nl-answer, legacy-*, intent): logging render, excluded from the sweep
+PASS footy-record aflw-home 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__360__light.png
+TOTALS load P1/F0/NA0  overflow P1/F0/NA0  frame P1/F0/NA0  focus P1/F0/NA0  placeholder P1/F0/NA0  pinned P0/F0/NA1  hydration P1/F0/NA0
+TELEMETRY logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0 aborts=0
+FAILS 0

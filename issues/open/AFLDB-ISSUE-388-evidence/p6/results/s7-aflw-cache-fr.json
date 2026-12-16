@@ -1,0 +1,41 @@
+{
+  "label": "fr",
+  "base": "http://127.0.0.1:3893",
+  "path": "/aflw",
+  "reads": [
+    {
+      "n": 1,
+      "status": 200,
+      "cache": "STALE",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": null
+    },
+    {
+      "n": 2,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": null
+    },
+    {
+      "n": 3,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": null
+    }
+  ],
+  "repeats": [
+    {
+      "n": 2,
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 3,
+      "ok": true,
+      "reason": "HIT"
+    }
+  ],
+  "verdict": "PASS"
+}
