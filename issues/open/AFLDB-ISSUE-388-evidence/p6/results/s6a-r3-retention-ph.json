@@ -1,0 +1,163 @@
+{
+ "oldDir": "/mnt/ssd/afldb-i388-p6-cand-20261215T1000Z/p6/out/ph-fr/shots",
+ "newDir": "/mnt/ssd/afldb-i388-p6-cand-20261215T2200Z/p6/out/ph-fr/shots",
+ "newCount": 164,
+ "oldCount": 164,
+ "equal": 150,
+ "different": [
+  {
+   "rel": "before__footy-record___aflw__1440__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 6756,
+   "bbox": [
+    253,
+    658,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__1440__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 6621,
+   "bbox": [
+    253,
+    1143,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__360__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x3203",
+   "diffPixels": 6723,
+   "bbox": [
+    107,
+    649,
+    344,
+    1643
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__360__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x3203",
+   "diffPixels": 6783,
+   "bbox": [
+    16,
+    649,
+    343,
+    1643
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__390__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 6755,
+   "bbox": [
+    107,
+    608,
+    374,
+    1603
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__390__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 6667,
+   "bbox": [
+    107,
+    608,
+    374,
+    1603
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__834__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 6677,
+   "bbox": [
+    116,
+    1068,
+    809,
+    1384
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__834__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 6667,
+   "bbox": [
+    116,
+    619,
+    809,
+    1384
+   ]
+  },
+  {
+   "rel": "before__footy-record___privacy__360__dark.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "360x2599",
+   "oldDim": "360x2317"
+  },
+  {
+   "rel": "before__footy-record___privacy__360__light.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "360x2599",
+   "oldDim": "360x2317"
+  },
+  {
+   "rel": "before__footy-record___privacy__390__dark.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "390x2499",
+   "oldDim": "390x2217"
+  },
+  {
+   "rel": "before__footy-record___privacy__390__light.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "390x2499",
+   "oldDim": "390x2217"
+  },
+  {
+   "rel": "before__footy-record___privacy__834__dark.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "834x1905",
+   "oldDim": "834x1775"
+  },
+  {
+   "rel": "before__footy-record___privacy__834__light.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "834x1905",
+   "oldDim": "834x1775"
+  }
+ ],
+ "missingInOld": [],
+ "missingInNew": [],
+ "differentByFamily": {
+  "other": 14
+ },
+ "differentByPage": {
+  "before": 14
+ }
+}

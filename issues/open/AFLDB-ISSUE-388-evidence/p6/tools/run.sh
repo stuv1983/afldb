@@ -31,6 +31,8 @@
 # logging). `fault` (E6 error boundary, owner OD-2): ONE build per invocation, a single server on :3896 started with `serve.sh --fault`, then tools/fault-pilot.cjs at FAULT_WIDTHS (default 1440,390,360) over
 # FAULT_ROUTES (default /aflw/clubs,/aflw/seasons,/aflw/venues), writing <out>/fault/fault-pilot-<label>.json and .txt (labels base, cand, fr, sd, ca); `fault-compare <d>` writes fault-compare-<d>.txt (design vs base).
 # `ph <d>` runs ph-probe (--mode served) over `routes.cjs ph-routes p6` for the SearchBox and TableFilters placeholders (E9; no logging load). Nothing here reaches a database but the servers' own reads.
+# P6 S6a (16 Dec 2026): `ph` waits for the COMPLETED typewriter string before the `before__` frame and measures it (f.completed), and asserts the filter-field count on the default matrix: --expect-filter 80 (fr), 64 (sd), 64 (ca)
+# (exit 5 on a mismatch or a non-PASS filter field; exit 4 on a completed-string FAIL). A fresh per-string measure is `ph-probe.cjs --mode completed --routes <list> --widths <list>` (see its header); it is not a run.sh phase.
 # P5: the P5 passes are gated by AFLDB_E2E_P5=1 (exported with the earlier gates) and titled `[p5:<design>] ...` and `[p5:classic] ...`; the pw-live filter is
 # `\[p[45]:` and the pw-classic filter `\[p[2345]:classic`; PW_GREP / PW_GREP_CLASSIC / PW_GREP_PROFILE override them. AFLDB_E2E_TELEMETRY_DIR,
 # AFLDB_E2E_PASS_ID and AFLDB_E2E_PLANNED_LOADS carry the telemetry controls to the capture spec. The kit dir is passed as AFLDB_KIT_DIR (probe-overflow's in-page probe).
@@ -229,7 +231,9 @@ case "$PHASE" in
     node "$K/fault-pilot.cjs" --compare "$OUT/fault/fault-pilot-base.json" "$OUT/fault/fault-pilot-$d.json" "$OUT/fault/fault-compare-$d.txt" ;;
   ph) d="${ARG:?ph takes fr, sd or ca}"; W="${WS[$d]:?}"   # E9 placeholders on the P6 routes (SearchBox and TableFilters text fields): F-M7-01 rendered text-area measure, reference-extent pixel check, fail closed
     mkdir -p "$OUT/ph-$d"
-    node "$K/ph-probe.cjs" "$W/repo" "http://127.0.0.1:${PORT[$d]}" "$OUT/ph-$d" --mode served --design "${DESIGN[$d]}" --build "$d" --shots "$OUT/ph-$d/shots" --routes "$(node "$K/routes.cjs" ph-routes p6)" ${FLAG:+"$FLAG"} 2>&1 | tee "$OUT/ph-$d.txt" ;;
+    # P6 S6a (16 Dec 2026): the default served matrix asserts its expected filter-field count (fr 80, sd 64, ca 64; S6a review item 7). A narrowed run (an extra flag, or AFLDB_PH_WIDTHS / AFLDB_PH_ROUTES / AFLDB_PH_MODE) measures a different set, so it asserts nothing.
+    declare -A PHX=( [fr]=80 [sd]=64 [ca]=64 ); PHE="${PHX[$d]:?}"; { [ -z "$FLAG" ] && [ -z "${AFLDB_PH_WIDTHS:-}${AFLDB_PH_ROUTES:-}${AFLDB_PH_MODE:-}" ]; } || PHE=""
+    node "$K/ph-probe.cjs" "$W/repo" "http://127.0.0.1:${PORT[$d]}" "$OUT/ph-$d" --mode served --design "${DESIGN[$d]}" --build "$d" --shots "$OUT/ph-$d/shots" --routes "$(node "$K/routes.cjs" ph-routes p6)" ${PHE:+--expect-filter="$PHE"} ${FLAG:+"$FLAG"} 2>&1 | tee "$OUT/ph-$d.txt" ;;
   pw-profile) d="$ARG"; W="${WS[$d]:?pw-profile needs fr, sd or ca}"   # the P4 profile states and recaptures kept for the P5 re-run: the P4 profile tests (frames, stored light and dark, and the Brownlow-cell assertion)
     [ -s "$NRFILE" ] || { echo "REFUSE: $NRFILE missing; run pw-classic first (the profile Brownlow assertion needs the Classic p4 section)"; exit 4; }
     PW_ROUTES=p4-profile PW_DESIGN="${DESIGN[$d]}" pw "http://127.0.0.1:${PORT[$d]}" "$OUT/pw-profile-$d" "$W/repo" AFLDB_E2E_P4=1 AFLDB_E2E_DESIGN="${DESIGN[$d]}" AFLDB_E2E_CONSENT=declined AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \

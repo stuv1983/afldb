@@ -16,7 +16,17 @@
 //        generic `main#main form input[type="search"]` (S2 owns the design CSS; the probe MEASURES the field as served). Routes: `node routes.cjs ph-routes p6` (run.sh phase `ph`).
 // P6 S4a (15 Dec 2026, F-S4a-05): the TableFilters fields sit in a CLOSED `<details>`; the probe now opens the closed ancestors (as a reader does) before tagging, refuses to measure a field that is not painted (fail closed, pixel FAIL),
 //        and refuses a pixel read when the field moved between the rect read and the end of the screenshot. `--name=value` single-token flags are accepted (run.sh passes one optional extra argument); `--no-open-details` is a negative control only.
-// Usage: node ph-probe.cjs <repo-with-playwright> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots <dir>] [--widths a,b] [--routes /a,/b] [--inject <css-file>] [--no-states] [--query /search?q=...]
+// P6 S6a (16 Dec 2026, owner instruction 16 Dec item 3, brief 104): the S4v viewers judged placeholder clipping from a `before__` frame shot mid-typewriter ("Search AFLW players and cl"; SearchBox.tsx types 40 ms per
+//        character, holds the full string max(1200, interval) ms, deletes at 25 ms). The out-of-date item was that FRAME (and the absence of a completed-string measure), not the pinned-widest assertion nor the hook's width rule.
+//        (1) served mode: the `before__` frame is shot only when every animated field (configured list > 1) shows a FULL configured string unchanged for >= 300 ms (in-page poll, timeout 20 s, then NO frame and a counted FAIL
+//        `typewriter-not-complete`), and a MutationObserver proves the attribute did not move while the shot was taken (else retry, up to 3, then FAIL `typewriter-interrupted`). Each animated field also gets `f.completed` =
+//        {text, textWidth, textArea, margin, fontPx, pixel, verdict}: the RENDERED completed string, unpinned and unfocused (canvas width in the computed ::placeholder font, CDP text area, clearance >= 4, font >= 12 px, the
+//        same pixelCheck: ink clear >= 4 and extent against the cancel-suppressed reference). A transparent placeholder is NA-transparent as everywhere else. Every pinned-widest assertion below is unchanged.
+//        (2) `--mode completed --routes <list> --widths <list>` (both required; light and dark): per load and animated field, the natural cycle (no pin, no focus, pointer away) is followed through EVERY configured string;
+//        per string: the measure above, a viewport shot `cmp__<design>__<route>__<w>__<scheme>__<where><i>__s<k>.png` and the field crop `...__s<k>__served.png`; a configured string never completed is a FAIL.
+//        (3) `--expect-filter N` (served mode only): the count of `filter` fields measured must equal N and every one PASS (pixel PASS, no row failure, no error); prints `EXPECT-FILTER PASS N/N` or `EXPECT-FILTER FAIL got=<n> pass=<p> expected=<N>`
+//        and exits 5. run.sh `ph` passes fr 80, sd 64, ca 64 on the default matrix only. A completed-string FAIL exits 4 (fatal 3). `--tw-timeout <ms>` overrides the 20 s wait (default kept).
+// Usage: node ph-probe.cjs <repo-with-playwright> <base-url> <out-dir> --mode cause|served|candidate|popload|completed --design <d> --build <label> [--shots <dir>] [--widths a,b] [--routes /a,/b] [--inject <css-file>] [--no-states] [--query /search?q=...] [--expect-filter N] [--tw-timeout ms]
 //        AFLDB_P5_TELEMETRY_DIR is required (the pacer / ledger directory); AFLDB_P5_PLANNED_LOADS and AFLDB_P5_PASS_ID label the loads (this probe makes no logging load).
 // Output: <out-dir>/ph-<mode>-<build>.json and images under --shots. No secret, cookie, DSN or HTML body is written.
 const fs = require('node:fs');
@@ -68,6 +78,28 @@ function LIB() {
   V.pin = (i, t) => { const e = el(i); e.focus(); e.setAttribute('placeholder', t); return true; };
   V.setPh = (i, t) => { el(i).setAttribute('placeholder', t); return true; };
   V.attr = (i) => el(i).getAttribute('placeholder');
+  // P6 S6a: the typewriter. animList mirrors the list V.strings uses (the page field: the configured strings; any other: own placeholder plus data-ds-placeholders); a field is ANIMATED when the list holds more than one string.
+  V.animList = (i, cfg) => { const e = el(i); const orig = e.getAttribute('placeholder'); const page = whereOf(e) === 'page'; const h = e.closest('[data-ds-placeholders]'); let ds = []; try { ds = h ? JSON.parse(h.getAttribute('data-ds-placeholders') || '[]') : []; } catch { ds = []; }
+    return [...new Set(page && cfg.length ? cfg : [orig, ...ds.filter((x) => typeof x === 'string')])].filter((x) => x !== ''); };
+  V.animated = (cfg) => Array.from(document.querySelectorAll('input[data-ph-i]')).map((e) => ({ i: Number(e.getAttribute('data-ph-i')), list: V.animList(Number(e.getAttribute('data-ph-i')), cfg) })).filter((x) => x.list.length > 1);
+  // settle resolves when EVERY target's placeholder attribute equals a string of its list, is not its `after`, and has been unchanged for stableMs, at the same moment (the typewriter holds a full string >= 1200 ms). On success a
+  // MutationObserver then counts later placeholder writes of those fields (mutCount): a measure that outlasts the hold is detected and discarded. On timeout (or an error) ok is false and `pending` names the fields not complete.
+  V.settle = (targets, stableMs, timeoutMs) => new Promise((resolve) => {
+    const t0 = performance.now(); const st = targets.map((x) => ({ i: x.i, list: x.list, after: x.after === undefined ? null : x.after, val: null, since: t0 }));
+    const tick = () => { try { const now = performance.now(); const pending = [];
+      for (const s of st) { const v = el(s.i).getAttribute('placeholder'); if (v !== s.val) { s.val = v; s.since = now; } if (!(s.val !== null && s.list.includes(s.val) && s.val !== s.after && now - s.since >= stableMs)) pending.push(s.i); }
+      const waitedMs = Math.round(now - t0);
+      if (pending.length === 0) { if (window.__phObs) window.__phObs.disconnect(); window.__phMut = 0; const ob = new MutationObserver((rs) => { window.__phMut += rs.length; }); const texts = {};
+        for (const s of st) { ob.observe(el(s.i), { attributes: true, attributeFilter: ['placeholder'] }); texts[s.i] = s.val; } window.__phObs = ob; resolve({ ok: true, waitedMs, texts, pending: [] }); return; }
+      if (now - t0 >= timeoutMs) { resolve({ ok: false, waitedMs, texts: {}, pending }); return; }
+      setTimeout(tick, 20); } catch (err) { resolve({ ok: false, waitedMs: -1, texts: {}, pending: st.map((s) => s.i), error: String(err && err.message ? err.message : err).slice(0, 120) }); } };
+    tick(); });
+  V.mutCount = () => window.__phMut || 0;
+  // the RENDERED attribute as it is (no pin, no write): canvas width in the computed ::placeholder font, with the text-transform and letter-spacing the strings measure applies
+  V.measureAttr = (i) => { const e = el(i); const text0 = e.getAttribute('placeholder') || ''; const ph = getComputedStyle(e, '::placeholder'); let text = text0;
+    if (ph.textTransform === 'uppercase') text = text.toUpperCase(); else if (ph.textTransform === 'lowercase') text = text.toLowerCase();
+    const canvas = document.createElement('canvas').getContext('2d'); canvas.font = `${ph.fontStyle} ${ph.fontWeight} ${ph.fontSize} ${ph.fontFamily}`; const ls = ph.letterSpacing === 'normal' ? 0 : parseFloat(ph.letterSpacing) || 0;
+    return { text: text0, textWidth: R2(canvas.measureText(text).width + ls * Array.from(text).length), fontPx: R2(parseFloat(ph.fontSize)), transparent: alphaOf(ph.color) === 0, active: document.activeElement === e, valueEmpty: e.value === '' }; };
   V.rect = (i, pad) => { const r = el(i).getBoundingClientRect(); const x = Math.max(0, Math.floor(r.left + scrollX - pad)); const y = Math.max(0, Math.floor(r.top + scrollY - pad));
     return { x, y, w: Math.ceil(r.right + scrollX + pad) - x, h: Math.ceil(r.bottom + scrollY + pad) - y, left: r.left + scrollX, top: r.top + scrollY, vl: r.left, vt: r.top }; };
   V.matches = (i, sel) => { try { return [...document.querySelectorAll(sel)].includes(el(i)); } catch { return null; } };
@@ -94,13 +126,17 @@ const WIDTHS_FLAG = (flag('--widths') || '').split(',').map((s) => Number(s.trim
 const ROUTES_FLAG = (flag('--routes') || '').split(',').map((s) => s.trim()).filter(Boolean);
 const INJECT = flag('--inject') ? fs.readFileSync(flag('--inject'), 'utf8') : ''; const NO_STATES = argv.includes('--no-states');
 const NO_OPEN = argv.includes('--no-open-details'); // negative control only: reproduces the F-S4a-05 defect (closed filter panels left closed); the fail-closed guard must then FAIL every filter field
-if (!repo || !url || !outDir || !['cause', 'served', 'candidate', 'popload'].includes(mode) || !design) { console.error('usage: node ph-probe.cjs <repo> <base-url> <out-dir> --mode cause|served|candidate|popload --design <d> --build <label> [--shots dir] [--widths a,b] [--routes /a,/b] [--inject css] [--no-states] [--query /search?q=...]'); process.exit(2); }
+const EF = flag('--expect-filter'); const EXPECT_FILTER = EF === null ? null : Number(EF); // P6 S6a: the asserted count of filter fields (served mode only)
+const TW_STABLE_MS = 300; const TW_TIMEOUT_MS = Number(flag('--tw-timeout')) || 20000; const TW_TRIES = 3; // P6 S6a: a full string unchanged >= 300 ms; wait bounded at 20 s; a measure interrupted by the typewriter is retried up to 3 times
+if (!repo || !url || !outDir || !['cause', 'served', 'candidate', 'popload', 'completed'].includes(mode) || !design) { console.error('usage: node ph-probe.cjs <repo> <base-url> <out-dir> --mode cause|served|candidate|popload|completed --design <d> --build <label> [--shots dir] [--widths a,b] [--routes /a,/b] [--inject css] [--no-states] [--query /search?q=...] [--expect-filter N] [--tw-timeout ms]'); process.exit(2); }
+if (EXPECT_FILTER !== null && (!Number.isInteger(EXPECT_FILTER) || EXPECT_FILTER < 0 || mode !== 'served')) { console.error('--expect-filter takes a non-negative integer and only applies to --mode served'); process.exit(2); }
+if (mode === 'completed' && (!ROUTES_FLAG.length || !WIDTHS_FLAG.length)) { console.error('--mode completed needs --routes and --widths (one load per route x width x scheme; each load follows every configured string, so it is never run on the default matrix)'); process.exit(2); }
 const SCHEMES = ['light', 'dark']; const INK_THR = 40; const DSF = 1; const R2 = (n) => Math.round(n * 100) / 100;
 const vpFor = (w) => (w === 390 ? { width: 390, height: 844 } : { width: w, height: w <= 480 ? 780 : 900 });
 const { chromium } = createRequire(path.join(repo, 'package.json'))('@playwright/test');
 const env = readEnv(path.join(repo, '.env'));
 const target = makeTarget({ cls: 'loopback', base: url, build, tool: 'ph-probe', telemetryDir: process.env.AFLDB_P5_TELEMETRY_DIR });
-let browser; let dec; const J = { mode, design, build, startedAt: new Date().toISOString(), dsf: DSF, inkThreshold: INK_THR, items: [], notes: [], uaNodes: null };
+let browser; let dec; const J = { mode, design, build, startedAt: new Date().toISOString(), dsf: DSF, inkThreshold: INK_THR, items: [], notes: [], uaNodes: null, completedFail: 0, expectFilter: null };
 const images = []; const cdps = new WeakMap();
 const safeName = (name) => String(name).replace(/\+/g, 'plus').replace(/[^A-Za-z0-9_.\-]+/g, '-');
 const save = (name, buf) => { fs.mkdirSync(shotsDir, { recursive: true }); const f = `${safeName(name)}.png`; fs.writeFileSync(path.join(shotsDir, f), buf); images.push(f); return f; };
@@ -223,13 +259,86 @@ async function states(page, i, longest, isPage) {
   await hd.fill(''); await call(page, 'blur'); await sleep(page, 200); return S;
 }
 
+// ---- P6 S6a: the completed typewriter string (unpinned, unfocused) ---------------------------------------------------------------------------------
+const routeKey = (route) => route.replace(/[^A-Za-z0-9]+/g, '_');
+// One read of the string the field shows NOW (the caller waited for it to be complete and stable): optional viewport shot, canvas width, CDP text area, margin, font, the same pixelCheck. The typewriter keeps running (no pin, no focus), so a
+// MutationObserver (V.settle) and the attribute read-back prove it did not move: if it did the read is INTERRUPTED and discarded, never a pass.
+async function completedRead(page, t, expect, nameBase, shotPix, viewportName) {
+  const viewportShot = viewportName ? (await call(page, 'top'), save(viewportName, await page.screenshot({ animations: 'disabled', caret: 'hide' }))) : null;
+  const m = await call(page, 'measureAttr', t.i); const c = await cdpRead(page, t.i); const ta = Number.isFinite(c.textArea) ? c.textArea : null; const margin = ta !== null ? R2(ta - m.textWidth) : null;
+  const pixel = m.transparent ? { verdict: 'NA-transparent' } : await pixelCheck(page, t.i, c, nameBase, shotPix, Math.max(6, 0.6 * (m.fontPx || 12)));
+  const interrupted = (await call(page, 'mutCount')) > 0 || (await call(page, 'attr', t.i)) !== expect || m.text !== expect; const reasons = [];
+  if (m.active || !m.valueEmpty) reasons.push('focused-or-populated');
+  if (!m.transparent) { if (ta === null) reasons.push('text-area-unreadable'); else if (!(margin >= 4)) reasons.push('clearance<4px'); if (!(m.fontPx >= 12)) reasons.push('font<12px'); if (pixel.verdict !== 'PASS') reasons.push('pixel-check'); }
+  const verdict = interrupted ? 'INTERRUPTED' : reasons.length ? 'FAIL' : m.transparent ? 'NA-transparent' : 'PASS';
+  return { text: m.text, textWidth: m.textWidth, textArea: ta, margin, fontPx: m.fontPx, pixel, verdict, reasons, interrupted, viewportShot };
+}
+// served mode: ONE completed string of one animated field (no focus, no pin), retried while interrupted; a wait that times out is a FAIL (typewriter-not-complete), never a pass
+async function completedOne(page, t, list, nameBase, shotPix) {
+  const o = { configured: list.length, tries: 0, verdict: 'FAIL', reasons: ['typewriter-not-complete'] }; let waited = 0;
+  try {
+    for (let k = 1; k <= TW_TRIES; k++) {
+      o.tries = k; await call(page, 'blur'); await page.mouse.move(1, 1);
+      const r = await call(page, 'settle', [{ i: t.i, list, after: null }], TW_STABLE_MS, TW_TIMEOUT_MS); waited += r.waitedMs;
+      if (!r.ok) { o.verdict = 'FAIL'; o.reasons = ['typewriter-not-complete']; break; }
+      Object.assign(o, await completedRead(page, t, r.texts[t.i], nameBase, shotPix, null));
+      if (!o.interrupted) break; o.verdict = 'FAIL'; o.reasons = ['typewriter-interrupted'];
+    }
+  } catch (e) { if (e.fatal) throw e; o.verdict = 'FAIL'; o.reasons = [`error: ${String(e.message).split('\n')[0].slice(0, 120)}`]; }
+  o.waitedMs = waited; if (o.verdict === 'FAIL') J.completedFail += 1; return o;
+}
+// served mode: the `before__` frame only when every animated field is at the end of its string (all at once, each unchanged >= 300 ms); a timeout means NO frame and a counted FAIL
+async function frameShot(page, name, item) {
+  await call(page, 'blur'); await page.mouse.move(1, 1); await call(page, 'top'); await call(page, 'tag'); const cfg = (await call(page, 'cfg')).list; const animated = await call(page, 'animated', cfg);
+  const out = { animated: animated.map((a) => ({ i: a.i, strings: a.list.length })), tries: 0, ok: false, reason: null };
+  for (let k = 1; k <= TW_TRIES; k++) {
+    out.tries = k;
+    if (animated.length) { const r = await call(page, 'settle', animated.map((a) => ({ i: a.i, list: a.list, after: null })), TW_STABLE_MS, TW_TIMEOUT_MS); out.waitedMs = r.waitedMs; if (!r.ok) { out.reason = 'typewriter-not-complete'; out.pending = r.pending; break; } }
+    const buf = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
+    if (animated.length && (await call(page, 'mutCount')) > 0) { out.reason = 'typewriter-interrupted'; continue; }
+    item.frame = save(name, buf); out.ok = true; out.reason = null; break;
+  }
+  if (!out.ok) { J.completedFail += 1; J.notes.push(`frame ${name}: no frame (${out.reason})`); } return out;
+}
+// completed mode: one load, every animated field followed through EVERY configured string in turn (natural cycle: no pin, no focus, pointer away)
+async function completedLoad(route, w, scheme) {
+  const vp = vpFor(w); const rt = routeKey(route);
+  await open(route, vp, scheme, async ({ page, status, theme, themeOk }) => {
+    const item = { route, width: w, scheme, rule: 'completed', status, theme, themeOk, viewport: vp, dsf: DSF, fields: [] }; J.items.push(item); const tags = await call(page, 'tag'); const cfg = (await call(page, 'cfg')).list; item.configured = cfg.length;
+    for (const t of tags) {
+      const f = { i: t.i, where: t.where, name: t.name, ownPlaceholder: t.placeholder, selector: fieldSel(t.where), selectorMatches: await call(page, 'matches', t.i, fieldSel(t.where)), strings: [], interrupted: 0, reasons: [] }; item.fields.push(f);
+      try {
+        await call(page, 'blur'); await page.mouse.move(1, 1); f.shown = await call(page, 'shown', t.i);
+        if (!f.shown) { f.verdict = 'FAIL'; f.reasons = ['field not painted (closed <details> ancestor or checkVisibility false); fail closed']; J.completedFail += 1; continue; }
+        const list = await call(page, 'animList', t.i, cfg); f.list = list; if (list.length < 2) { f.verdict = 'NA-not-animated'; continue; }
+        const seen = new Set(); let after = null; let guard = 0; let waited = 0;
+        while (seen.size < list.length && guard++ < list.length * 3 + TW_TRIES) {
+          await call(page, 'blur'); await page.mouse.move(1, 1);
+          const r = await call(page, 'settle', [{ i: t.i, list, after }], TW_STABLE_MS, TW_TIMEOUT_MS); waited += r.waitedMs;
+          if (!r.ok) { f.reasons.push('typewriter-not-complete'); break; }
+          const text = r.texts[t.i]; after = text; if (seen.has(text)) continue;
+          const k = seen.size; const nm = `cmp__${design}__${rt}__${w}__${scheme}__${t.where}${t.i}__s${k}`; const m = await completedRead(page, t, text, nm, true, nm);
+          if (m.interrupted) { f.interrupted += 1; continue; }
+          seen.add(text); f.strings.push({ k, ...m }); if (m.verdict === 'FAIL') J.completedFail += 1;
+          console.log(`completed ${design} ${route} ${w} ${scheme} ${t.where}${t.i} s${k}/${list.length} "${text.slice(0, 40)}" width=${m.textWidth} area=${m.textArea} margin=${m.margin} font=${m.fontPx} pixel=${m.pixel.verdict} => ${m.verdict}${m.reasons.length ? ` (${m.reasons.join(',')})` : ''}`);
+        }
+        f.waitedMs = waited; f.unmeasured = list.filter((s) => !seen.has(s));
+        if (f.unmeasured.length) { f.reasons.push('configured-string-not-completed'); J.completedFail += 1; console.log(`completed ${design} ${route} ${w} ${scheme} ${t.where}${t.i} FAIL ${f.unmeasured.length} of ${list.length} configured strings never measured complete (interrupted=${f.interrupted})`); }
+        f.verdict = f.unmeasured.length || f.strings.some((s) => s.verdict === 'FAIL') ? 'FAIL' : 'PASS';
+      } catch (e) { if (e.fatal) throw e; f.error = String(e.message).split('\n')[0].slice(0, 200); f.verdict = 'FAIL'; J.completedFail += 1; }
+    }
+    item.doc = await call(page, 'docOverflow');
+    console.log(`completed ${design} ${route} ${w} ${scheme} fields=${item.fields.length} ${item.fields.map((f) => `${f.where}${f.i}:${f.verdict === undefined ? 'ERR' : f.verdict}${f.strings.length ? `(${f.strings.filter((s) => s.verdict !== 'FAIL').length}/${f.list.length})` : ''}`).join(' ')} over=${item.doc.over}`);
+  });
+}
+
 // ---- one load: the whole matrix (served or candidate), or the cause pair ----------------------------------------------------------------------------
 const widestOf = (rows) => rows.slice().sort((a, b) => b[1] - a[1])[0];
 async function runLoad(route, w, scheme, rule) {
   const vp = vpFor(w); const wantStates = !NO_STATES && (w === 360 || w === 390) && (scheme === 'light' || w === 360);
   await open(route, vp, scheme, async ({ page, status, theme, themeOk }) => {
     const item = { route, width: w, scheme, rule, status, theme, themeOk, viewport: vp, dsf: DSF, fields: [] }; J.items.push(item);
-    if (rule === 'served' && FRAME_W.includes(w)) { try { await call(page, 'top'); item.frame = save(`before__${design}__${route.replace(/[^A-Za-z0-9]+/g, '_')}__${w}__${scheme}`, await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' })); } catch (e) { J.notes.push(`frame ${route} ${w} ${scheme}: ${String(e.message).slice(0, 80)}`); } }
+    if (rule === 'served' && FRAME_W.includes(w)) { try { item.frameWait = await frameShot(page, `before__${design}__${route.replace(/[^A-Za-z0-9]+/g, '_')}__${w}__${scheme}`, item); } catch (e) { J.notes.push(`frame ${route} ${w} ${scheme}: ${String(e.message).slice(0, 80)}`); } }
     if (rule === 'candidate') { await setCss(page, 'ph-style', candidateCss() + INJECT); await sleep(page, 200); } else if (INJECT) { await setCss(page, 'ph-style', INJECT); await sleep(page, 200); }
     const tags = await call(page, 'tag'); item.borderBoxes = tags.map((t) => ({ i: t.i, where: t.where, box: t.box })); const cfg = (await call(page, 'cfg')).list; item.configured = cfg.length;
     for (const t of tags) {
@@ -237,6 +346,7 @@ async function runLoad(route, w, scheme, rule) {
       try {
         await call(page, 'blur'); f.shown = await call(page, 'shown', t.i);
         if (!f.shown) { f.pixel = { verdict: 'FAIL', reason: 'field not painted (a closed <details> ancestor or checkVisibility false); fail closed' }; f.rowsFail = 1; throw new Error('FAIL-CLOSED: field not painted (closed <details> ancestor or checkVisibility false)'); }
+        if (rule === 'served') { const animList = await call(page, 'animList', t.i, cfg); if (animList.length > 1) f.completed = await completedOne(page, t, animList, `ph__${design}__completed__${routeKey(route)}__${w}__${scheme}__${t.where}${t.i}`, w === 360 || w === 390); } // P6 S6a: BEFORE the pin below: unpinned, unfocused
         const st = await call(page, 'strings', t.i, cfg); f.geom = await call(page, 'geom', t.i); f.transparent = st.transparent; f.ph = st.ph; const wide = widestOf(st.rows); f.widest = { text: wide[0], textWidth: wide[1] };
         await call(page, 'pin', t.i, wide[0]); await sleep(page, 450); f.pinSurvives = (await call(page, 'attr', t.i)) === wide[0];
         const c = await cdpRead(page, t.i); f.cdp = slim(c); const ta = c.textArea;
@@ -249,7 +359,7 @@ async function runLoad(route, w, scheme, rule) {
       } catch (e) { if (e.fatal) throw e; f.error = String(e.message).split('\n')[0].slice(0, 200); }
     }
     item.doc = await call(page, 'docOverflow'); item.minMargin = Math.min(...item.fields.filter((f) => Number.isFinite(f.minMargin)).map((f) => f.minMargin));
-    console.log(`${rule} ${design} ${route} ${w} ${scheme} fields=${item.fields.length} min=${item.fields.map((f) => `${f.where}:${f.minMargin === undefined ? 'ERR' : f.minMargin}/${f.pixel ? f.pixel.verdict : '-'}`).join(' ')} over=${item.doc.over}`);
+    console.log(`${rule} ${design} ${route} ${w} ${scheme} fields=${item.fields.length} min=${item.fields.map((f) => `${f.where}:${f.minMargin === undefined ? 'ERR' : f.minMargin}/${f.pixel ? f.pixel.verdict : '-'}${f.completed ? `/completed:${f.completed.verdict}(${f.completed.margin})` : ''}`).join(' ')} over=${item.doc.over}${item.frameWait && !item.frameWait.ok ? ` FRAME-FAIL=${item.frameWait.reason}` : ''}`);
   });
 }
 // A. the cause: served CSS against the cancel button hidden (the four widths of the input, the inner editor and the cancel box), the frame of the field in both
@@ -306,9 +416,14 @@ async function popLoad(w, scheme) {
   const step = async (label, f) => { if (fatal) return; try { await f(); } catch (e) { const m = String(e && e.message ? e.message : e).split('\n')[0].slice(0, 200); J.notes.push(`STEP ${label}: ${m}`); console.log(`STEP ERROR ${label}: ${m}`); if (e && e.fatal) fatal = m; } };
   if (mode === 'cause') { const widths = WIDTHS_FLAG.length ? WIDTHS_FLAG : [360, 390]; for (const route of ROUTES_FLAG.length ? ROUTES_FLAG : ['/search', '/players']) for (const w of widths) await step(`cause ${route} ${w}`, () => causeLoad(route, w, 'light')); }
   else if (mode === 'popload') { const widths = WIDTHS_FLAG.length ? WIDTHS_FLAG : [360, 390]; for (const w of widths) for (const s of SCHEMES) await step(`popload ${w} ${s}`, () => popLoad(w, s)); }
+  else if (mode === 'completed') { for (const route of ROUTES_FLAG) for (const w of WIDTHS_FLAG) for (const s of SCHEMES) await step(`completed ${route} ${w} ${s}`, () => completedLoad(route, w, s)); }
   else { const widths = WIDTHS_FLAG.length ? WIDTHS_FLAG : WIDTHS[design]; for (const route of ROUTES_FLAG.length ? ROUTES_FLAG : ROUTES) for (const w of widths) for (const s of SCHEMES) await step(`${mode} ${route} ${w} ${s}`, () => runLoad(route, w, s, mode)); }
   await browser.close(); J.finishedAt = new Date().toISOString(); J.telemetry = target.report(); J.images = images; J.fatal = fatal;
+  // P6 S6a: the asserted filter-field count (S6a review item 7): the number of `filter` fields measured must equal the expected value and every one must PASS (pixel PASS, no row failure, no error)
+  if (EXPECT_FILTER !== null) { const fl = J.items.flatMap((it) => it.fields.filter((f) => f.where === 'filter')); const pass = fl.filter((f) => !f.error && f.pixel && f.pixel.verdict === 'PASS' && f.rowsFail === 0).length; J.expectFilter = { expected: EXPECT_FILTER, got: fl.length, pass, ok: fl.length === EXPECT_FILTER && pass === fl.length }; }
   fs.writeFileSync(path.join(outDir, `ph-${mode}-${build}.json`), JSON.stringify(J, null, 1)); const t = J.telemetry;
-  console.log(`ph-probe ${mode} ${build} done: ${J.items.length} items, ${images.length} images, logging=${t.logging} autocomplete=${t.autocomplete} rscPrefetch=${t.rscPrefetch} beacons=${t.beacons} blocked=${t.blocked.length} refused=${t.refused.length} notes=${J.notes.length}${fatal ? ` FATAL: ${fatal}` : ''}`);
-  for (const n of J.notes.slice(0, 12)) console.log(`NOTE ${n}`); if (fatal) process.exit(3);
+  console.log(`ph-probe ${mode} ${build} done: ${J.items.length} items, ${images.length} images, logging=${t.logging} autocomplete=${t.autocomplete} rscPrefetch=${t.rscPrefetch} beacons=${t.beacons} blocked=${t.blocked.length} refused=${t.refused.length} notes=${J.notes.length} completedFail=${J.completedFail}${fatal ? ` FATAL: ${fatal}` : ''}`);
+  for (const n of J.notes.slice(0, 12)) console.log(`NOTE ${n}`);
+  if (J.expectFilter) console.log(J.expectFilter.ok ? `EXPECT-FILTER PASS ${J.expectFilter.expected}/${J.expectFilter.expected}` : `EXPECT-FILTER FAIL got=${J.expectFilter.got} pass=${J.expectFilter.pass} expected=${J.expectFilter.expected}`);
+  if (fatal) process.exit(3); if (J.expectFilter && !J.expectFilter.ok) process.exit(5); if (J.completedFail > 0) { console.log(`COMPLETED-STRING FAIL ${J.completedFail}`); process.exit(4); }
 })().catch((e) => { console.error('FAILED', e && e.stack); process.exit(1); });
